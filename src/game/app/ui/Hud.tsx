@@ -671,7 +671,6 @@ export function Hud() {
             value={inFlight === null ? diamonds.balance : diamonds.balance - inFlight}
             reducedMotion={reducedMotion}
             remember
-            pile
             instant={inFlight !== null}
             mark={<DiamondMark heavy className="hud-mark" />}
           />

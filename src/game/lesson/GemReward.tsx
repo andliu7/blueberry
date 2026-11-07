@@ -308,7 +308,6 @@ function GemsScreen(p: GemRewardProps) {
             key={phase === "closed" ? "shut" : "pay"}
             value={phase === "closed" ? before : after}
             reducedMotion={still}
-            pile
             mark={<DiamondMark heavy className="hud-mark" />}
             payFrom={phase === "closed" || still ? undefined : before}
             payOrigin={mouth}

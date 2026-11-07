@@ -3,31 +3,15 @@
  * sheet and the shop all use this one component, so a balance looks the same
  * and moves the same wherever it is read.
  *
- * THE ANATOMY, ONE OBJECT UNDER ONE LIGHT. The coin and the rail paint from the same
- * three golds with the light from above and a little left (hud.css, HudIcons.tsx), and
- * the coin drops a soft contact shadow on the rail, so it sits in front of the bar.
- * The rail is a slot: the digits (CoinNumerals.tsx) sit fully inside it, white, with
- * room above and below. See coinCounter.test.ts.
- *
- * THE RAIL IS A METER: A DARK TRACK AND FLAT GOLD WITH A STRAIGHT LEADING EDGE. The
- * eye reads how full the treasury is before it reads the digits, and the digits
- * straddle the edge. The track keeps its length as the number grows, up to five
- * digits, so two balances compare by the gold alone.
- *
- * WHAT THE GOLD MEASURES. A full treasury is TREASURY_FULL coins, climbed in the rungs
- * of TREASURY_AT, each rung one equal step of the track. The first nine rungs are the
- * shelf's stacks, so the gold is also how far along the shelf a student is. It never
- * restarts: more coins always means more gold and a spend always means less. Coins
- * past the top are still kept and counted; the capacity is a scale and never a limit.
- *
- * THE EDGE CANNOT STAND IN A THOUSANDS GAP. Four digits start half way along the
- * track and the gap sits in the first quarter, and it goes the same way at every
- * length, so no nudge is needed. coinCounter.test.ts walks the balances to check.
+ * ONE COIN AND A NUMBER (owner, 6 Nov 2026: "the top right should be a singular
+ * coin"). The rail, the pile and the hand-cut digits of the November coin gauntlet
+ * read as a different game, so they are gone: the cell is drawn like its streak and
+ * energy neighbours, a mark and a plain number. The treasury helpers below still
+ * feed the readout sheet's shelf.
  *
  * THE ROLL. 1.1 seconds whatever the amount, measured off the bar, so a big
  * payout rolls faster rather than longer. The bar's counter does not otherwise
- * react. This one kicks as the roll starts, spins its top coin, runs a glint
- * along the rail, pops on landing and shows the amount as +N. A spend gets a dip
+ * react. This one kicks as the roll starts, spins its top coin, pops on landing and shows the amount as +N. A spend gets a dip
  * with no spin. Under reduced motion the number changes at once and +N stands
  * still for two seconds, so the fact survives without the movement.
  *
@@ -43,9 +27,8 @@
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useReducedMotionPref } from "@/lib/motionPref";
 import type { Point } from "../../chest/payoutPath";
-import { CoinNumerals } from "./CoinNumerals";
 import { CoinStream, streamCoinCount, streamSteps } from "./CoinStream";
-import { COIN_BODY, CoinEdgeStops } from "./HudIcons";
+import { CoinEdgeStops } from "./HudIcons";
 
 const ROLL_MS = 1100;
 const LAND_MS = 420;
@@ -176,32 +159,6 @@ function useCoinRoll(target: number, reducedMotion: boolean, remember: boolean, 
   return { shown, phase, gain };
 }
 
-/** The discs under the header's coin: the same thick edge, turning under the same light. */
-function CoinPile({ discs }: { readonly discs: number }) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  if (discs === 0) return null;
-  const slices = Array.from({ length: discs }, (_, i) => discs - i);
-  return (
-    <svg viewBox="0 0 24 30" className="coin-counter-pile" aria-hidden focusable="false">
-      <defs>
-        <linearGradient id={`${id}edge`} x1="0" y1="0" x2="1" y2="0">
-          <CoinEdgeStops />
-        </linearGradient>
-      </defs>
-      {slices.map((n) => (
-        <path
-          key={n}
-          d={COIN_BODY}
-          transform={`translate(0 ${n * 2})`}
-          fill={`url(#${id}edge)`}
-          stroke="var(--coin-line)"
-          strokeWidth="0.42"
-          strokeLinejoin="round"
-        />
-      ))}
-    </svg>
-  );
-}
 
 export function CoinCounter({
   value,
@@ -210,7 +167,6 @@ export function CoinCounter({
   size = "inline",
   remember = false,
   instant = false,
-  pile = false,
   payFrom,
   payOrigin,
   payDelay = 420,
@@ -228,8 +184,6 @@ export function CoinCounter({
   readonly remember?: boolean;
   /** Change the number at once, with the bump: coins landing one at a time set their own pace. */
   readonly instant?: boolean;
-  /** Draw the discs under the coin. */
-  readonly pile?: boolean;
   /**
    * Fly the gain in as coins, from this balance up to `value`. The header works
    * this out itself (`remember`); the reward screen passes it with `payOrigin`.
@@ -303,7 +257,6 @@ export function CoinCounter({
     setLandedAll(true);
     onPaid?.();
   }, [onPaid]);
-  const discs = pile ? pileDiscs(value) : 0;
   const down = gain !== null && gain.amount < 0;
   return (
     <span
@@ -313,24 +266,17 @@ export function CoinCounter({
       data-paying={flying ? "" : undefined}
       data-phase={phase}
       data-dir={down ? "down" : "up"}
-      style={{ "--cc-discs": discs, "--cc-frac": treasuryProgress(shown).fraction.toFixed(3) } as CSSProperties}
     >
-      <span className="coin-counter-rail" aria-hidden>
-        {/* Follows the rolling number through --cc-frac, so the gold climbs as the coins come in. */}
-        <span className="coin-counter-fill" data-coin-fill />
-        <span className="coin-counter-glint" />
-      </span>
+      {/* One coin and the number (owner, 6 Nov: "the top right should be a singular coin"). */}
       <span className="coin-counter-stack" aria-hidden>
-        <CoinPile discs={discs} />
         <span className="coin-counter-coin">{mark}</span>
       </span>
-      <span className="hud-value coin-counter-value" data-coin-value>
-        <span className="sr-only">{formatCoins(shown)}</span>
-        <CoinNumerals text={formatCoins(shown)} />
+      <span className="hud-value hud-ink-diamond coin-counter-value" data-coin-value>
+        {formatCoins(shown)}
       </span>
       {gain === null ? null : (
         <span key={gain.key} className="coin-counter-gain" data-hold={gain.key === -1 ? "" : undefined} aria-hidden>
-          <CoinNumerals text={`${gain.amount > 0 ? "+" : "−"}${formatCoins(Math.abs(gain.amount))}`} />
+          {`${gain.amount > 0 ? "+" : "−"}${formatCoins(Math.abs(gain.amount))}`}
         </span>
       )}
       <span className="sr-only" aria-live="polite">
