@@ -768,9 +768,20 @@
   font-variant-numeric: tabular-nums;
   padding-inline-start: var(--cc-lead);
 }
+/* The payout numbers on the reward and chest screens: the site font, not a cut of
+   its own (owner, 30 Nov). The outline and drop keep white digits legible on gold. */
 .coin-numerals {
   display: block;
   flex: none;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--cc-digit, currentColor);
+  -webkit-text-stroke: 0.09em var(--cc-digit-line, transparent);
+  paint-order: stroke fill;
+  text-shadow: 0 0.07em 0 var(--cc-digit-line, transparent);
 }
 .coin-counter[data-phase="rolling"][data-dir="up"] {
   animation: coin-kick 460ms var(--bb-ease-spring);
