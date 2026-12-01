@@ -1897,6 +1897,36 @@ function OrgoMapTrack({
      modal that drops focus on the body sends the next Tab back to the top of
      the document, which on this page is the app header. */
   const pickRef = useRef<HTMLButtonElement | null>(null);
+  /* THE SECTION YOU ARE IN, under the unit name (owner, 30 Nov 2026: "as I
+     scroll underneath the Unit 1 stuff in small text it should appear with the
+     current section we just scrolled past"). No scroll handler: this surface
+     never runs on scroll (pathwayTrailLayer.test.ts). An IntersectionObserver
+     watches a one-pixel band at the sticky card's bottom edge instead, and the
+     section crossing that band is the one the student has scrolled into. It
+     fires only at the crossings, so nothing runs per frame. */
+  const [passedSection, setPassedSection] = useState<string | null>(null);
+  useEffect(() => {
+    const bar = pickRef.current?.closest(".path-unitbar");
+    if (!bar || typeof IntersectionObserver === "undefined") return;
+    const line = Math.round(bar.getBoundingClientRect().bottom);
+    const below = Math.max(0, window.innerHeight - line - 1);
+    const inBand = new Set<Element>();
+    const sections = [...document.querySelectorAll<HTMLElement>("[data-section-label]")];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) inBand.add(entry.target);
+          else inBand.delete(entry.target);
+        }
+        const current = sections.find((el) => inBand.has(el));
+        setPassedSection(current?.dataset.sectionLabel ?? null);
+      },
+      { rootMargin: `-${line}px 0px -${below}px 0px` },
+    );
+    for (const el of sections) observer.observe(el);
+    return () => observer.disconnect();
+    // Rebuilt on a page turn, so the last unit's section never lingers.
+  }, [unit.id]);
   const [menuOpen, setMenuOpen] = useState(false);
   /* True for the moment the road fades out, before the list replaces it. */
   const [roadLeaving, setRoadLeaving] = useState(false);
@@ -2339,6 +2369,11 @@ function OrgoMapTrack({
                 </Fragment>
               ))}
             </span>
+            {/* Always drawn, empty until a section is scrolled into, so the sticky
+                card keeps one height and the road under it never jumps. */}
+            <span className="path-unitbar__section" aria-hidden data-empty={passedSection === null ? "" : undefined}>
+              {passedSection ?? " "}
+            </span>
           </span>
           <svg viewBox="0 0 24 24" className="path-unitbar__caret" aria-hidden>
             <path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -2483,7 +2518,7 @@ function OrgoMapTrack({
           return (
             // A keyed Fragment groups the section with the ad after it without adding a wrapper div.
             <Fragment key={section.number}>
-            <div className="path-section mx-auto flex w-full max-w-md flex-col" role="group" aria-labelledby={headingId}>
+            <div className="path-section mx-auto flex w-full max-w-md flex-col" role="group" aria-labelledby={headingId} data-section-label={`Section ${section.number} · ${section.title}`}>
               <SectionDivider id={headingId} eyebrow={`Section ${section.number}`} title={section.title} />
               {/* D2: the section's premade flashcards. A plain link built from imports already here, so the
                   path loads no deck code; every unit with a guide has decks (cards/sections/sectionRoute.ts). */}
