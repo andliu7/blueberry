@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { DEMO_TABS } from "@/lib/homeDemo";
 import { DESTINATIONS } from "@/lib/siteNav";
 import { redirectFor } from "@/lib/redirects";
-import { titleForRoute } from "@/lib/useDocumentTitle";
+import { labelForRoute } from "@/lib/useDocumentTitle";
 
 /**
  * The home phone demo (SITE-REPLAN.md section 7, beat 2; phase 4b's check: "each tab's link
@@ -26,7 +26,7 @@ describe("home phone demo", () => {
       expect(tab.href.startsWith("#/"), tab.href).toBe(true);
       const route = tab.href.slice(2).split("?")[0];
       expect(redirectFor(route), `${tab.href} is retired`).toBeNull();
-      expect(titleForRoute(route), `${tab.href} has no page`).not.toBe("blueberry · Not Found");
+      expect(labelForRoute(route), `${tab.href} has no page`).not.toBe("Not Found");
     }
   });
 

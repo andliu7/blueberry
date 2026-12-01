@@ -47,7 +47,7 @@ import { PATHWAY_UNITS } from "@/game/demo/pathwayMap";
 vi.setConfig({ testTimeout: 20_000 });
 import { LEARN_MAP, lessonsForUnit, partHref, partsForUnit, unitForFamily } from "@/data/learnMap";
 import { redirectFor } from "@/lib/redirects";
-import { titleForRoute } from "@/lib/useDocumentTitle";
+import { labelForRoute } from "@/lib/useDocumentTitle";
 import { SEARCH_EXAMPLES, searchLessons, searchReactions } from "@/lib/learnSearch";
 import { WORKED_EXAMPLE_REACTION, WORKED_EXAMPLE_SCHEME } from "@/data/workedExamples";
 import { readdirSync, readFileSync } from "node:fs";
@@ -149,7 +149,7 @@ describe("every old Learn address lands on a page", () => {
     // A redirect lands in one hop, on a live address with a tab title.
     const route = a.to.slice(2).split("?")[0]!;
     expect(redirectFor(route)).toBeNull();
-    expect(titleForRoute(route)).not.toContain("Not Found");
+    expect(labelForRoute(route)).not.toContain("Not Found");
   });
 });
 

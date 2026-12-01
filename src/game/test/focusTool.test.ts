@@ -12,7 +12,7 @@ import { ALL_TABS, TOOL_TABS, parseHash } from "../app/routes";
 import { FocusProvider, useFocus } from "../tabs/focus/FocusProvider";
 import { resetFocusStoreForTests } from "../../lib/useFocusTimer";
 import FocusTab from "../tabs/focus/FocusTab";
-import { titleForRoute } from "../../lib/useDocumentTitle";
+import { labelForRoute } from "../../lib/useDocumentTitle";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -24,7 +24,7 @@ describe("the focus tool is wired", () => {
     expect(tab?.parent).toBe("me");
     expect(TOOL_TABS.some((t) => t.id === "focus")).toBe(true);
     expect(parseHash("#/app/focus")).toEqual({ kind: "tab", tab: "focus", rest: [] });
-    expect(titleForRoute("app/focus")).toBe("blueberry · Focus timer");
+    expect(labelForRoute("app/focus")).toBe("Focus timer");
   });
 
   it("has its provider above the routes and a Settings row", () => {

@@ -1,16 +1,16 @@
 import { useEffect } from "react";
 
 /**
- * The tab title, following the route.
+ * The tab title: "Blueberry", and nothing else by default.
  *
- * The brand stays first and stays lowercase, matching the wordmark, so a row of
- * Blueberry tabs still lines up and is scannable by its shared prefix. The page
- * name goes after it, because a crowded tab strip truncates from the right and
- * the first word is the one that survives.
+ * Owner, 30 Nov 2026: the tab "should just say Blueberry. if we need to add more
+ * information it would be orgo II only if they are taking that at the moment".
+ * So the page name is gone from the tab (and from the name iOS gives a page
+ * saved to the home screen), and the one addition is the student's course when
+ * it is Orgo II: "Blueberry · Orgo II".
  *
- * Sentence case rather than the SHOUTING in the request: at 11px in a tab,
- * uppercase loses the ascenders and descenders that make a word recognisable at
- * a glance, which is the one job a tab title has.
+ * The per-route labels below stay, as `labelForRoute`: they still say which
+ * addresses exist (an unknown one is a 404), and the route tests check them.
  */
 
 const TITLES: Record<string, string> = {
@@ -69,19 +69,37 @@ const PREFIXES: [string, string][] = [
   ["d/", "Me"],
 ];
 
-export function titleForRoute(route: string): string {
+/** The page's own name, or "Not Found" for an address the site does not have. */
+export function labelForRoute(route: string): string {
   const exact = TITLES[route];
-  if (exact) return `blueberry · ${exact}`;
+  if (exact) return exact;
   for (const [prefix, label] of PREFIXES) {
-    if (route.startsWith(prefix)) return `blueberry · ${label}`;
+    if (route.startsWith(prefix)) return label;
   }
-  // An unknown route is a 404, and saying so beats a stale title from whatever
-  // page you were on before.
-  return route ? "blueberry · Not Found" : "blueberry";
+  return route ? "Not Found" : "Home";
+}
+
+/**
+ * The course the student has picked, read straight from the game's saved
+ * progress (src/game/app/progress.ts, STORAGE_KEY) so the site shell does not
+ * pull in the game's store to title a tab. Null when there is none or it
+ * cannot be read.
+ */
+function savedCourse(): string | null {
+  try {
+    const raw = localStorage.getItem("blueberry.progress.v2");
+    return raw === null ? null : (/"course":"(\w+)"/.exec(raw)?.[1] ?? null);
+  } catch {
+    return null;
+  }
+}
+
+export function titleForRoute(_route: string, course: string | null = null): string {
+  return course === "orgo_2" ? "Blueberry · Orgo II" : "Blueberry";
 }
 
 export function useDocumentTitle(route: string) {
   useEffect(() => {
-    document.title = titleForRoute(route);
+    document.title = titleForRoute(route, savedCourse());
   }, [route]);
 }

@@ -20,7 +20,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { PKA_TABLE, REACTIONS as CURRICULUM_REACTIONS } from "@blueberry/curriculum";
-import { titleForRoute } from "../../lib/useDocumentTitle";
+import { labelForRoute } from "../../lib/useDocumentTitle";
 import { REACTIONS as CARD_REACTIONS } from "../../data/reactions";
 import { hrefForGlossary, parseHash } from "../app/routes";
 import { DEFAULT_PKA_SETTINGS, TEXTBOOK_PRESET_ID } from "../settings/pka";
@@ -197,8 +197,8 @@ describe("glossary route", () => {
   });
 
   it("titles the page", () => {
-    expect(titleForRoute("app/glossary")).toBe("blueberry · Glossary");
-    expect(titleForRoute("app/glossary/name-acetophenone")).toBe("blueberry · Glossary");
+    expect(labelForRoute("app/glossary")).toBe("Glossary");
+    expect(labelForRoute("app/glossary/name-acetophenone")).toBe("Glossary");
   });
 });
 

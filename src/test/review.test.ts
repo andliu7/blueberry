@@ -28,7 +28,7 @@ import { readFileSync } from "node:fs";
 import { DECKS } from "@/data/decks";
 import { DECK_GROUPS, isReference } from "@/data/types";
 import { redirectFor } from "@/lib/redirects";
-import { titleForRoute } from "@/lib/useDocumentTitle";
+import { labelForRoute } from "@/lib/useDocumentTitle";
 import { dueAcross, tallyWords } from "@/lib/reviewProgress";
 import { NOT_FOUND_TITLE } from "@/lib/statusCopy";
 
@@ -129,7 +129,7 @@ describe("every old deck and folder address still resolves", () => {
     expect(document.body.textContent).not.toContain(NOT_FOUND);
     const route = a.to.slice(2);
     expect(redirectFor(route)).toBeNull();
-    expect(titleForRoute(route)).not.toContain("Not Found");
+    expect(labelForRoute(route)).not.toContain("Not Found");
   });
 });
 

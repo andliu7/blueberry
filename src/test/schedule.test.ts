@@ -20,7 +20,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { redirectFor } from "@/lib/redirects";
-import { titleForRoute } from "@/lib/useDocumentTitle";
+import { labelForRoute } from "@/lib/useDocumentTitle";
 import { DESTINATIONS, destinationFor } from "@/lib/siteNav";
 import { bookable, byDay, toIcs, type OfficeHour } from "@/lib/officeHours";
 
@@ -55,7 +55,7 @@ describe("Schedule's address", () => {
   });
 
   it("has a tab title", () => {
-    expect(titleForRoute("schedule")).toBe("blueberry · Schedule");
+    expect(labelForRoute("schedule")).toBe("Schedule");
   });
 
   it("is the header's Schedule destination", () => {
@@ -136,5 +136,14 @@ describe("office-hour helpers", () => {
     expect(ics).toContain("LOCATION:CHM 2201\\, room B");
     expect(ics).toContain("DESCRIPTION:Aldol\\; step 2");
     expect(ics.split("\r\n")[0]).toBe("BEGIN:VCALENDAR");
+  });
+});
+
+describe("the tab title (owner, 30 Nov 2026)", () => {
+  it("is just Blueberry, plus Orgo II only for a student taking it", async () => {
+    const { titleForRoute } = await import("@/lib/useDocumentTitle");
+    expect(titleForRoute("app/cards")).toBe("Blueberry");
+    expect(titleForRoute("app/cards", "orgo_1")).toBe("Blueberry");
+    expect(titleForRoute("app/cards", "orgo_2")).toBe("Blueberry · Orgo II");
   });
 });
