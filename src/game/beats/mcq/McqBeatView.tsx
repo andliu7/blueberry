@@ -523,7 +523,7 @@ export function McqBeatView({
           tone={reveal.matchedAnswer ? "right" : "wrong"}
           title={reveal.matchedAnswer ? "Nice!" : "Not quite"}
           combo={combo}
-          badge={!reveal.matchedAnswer && reveal.firstMeeting ? "First look, no penalty" : undefined}
+          badge={!reveal.matchedAnswer && reveal.firstMeeting ? "First tries don't count" : undefined}
           actionLabel={primaryLabel}
           onAction={onPrimary}
           actionDisabled={!primaryEnabled}

@@ -477,7 +477,7 @@ describe("the summary hears the calls", () => {
     expect(runHeadline(sessionSummary(state), runStats(state.ratings, [{ cardId: "c0", correct: true }]))).toBe(
       "Every call right, straight through",
     );
-    expect(runHeadline(sessionSummary(state), runStats(state.ratings, []))).toBe("Straight through, no repeats");
+    expect(runHeadline(sessionSummary(state), runStats(state.ratings, []))).toBe("No card needed a second look");
   });
 });
 

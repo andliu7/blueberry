@@ -20,7 +20,7 @@
   }
 }
 
-/* The small upper-case label over each part (Quick guess, Build the map). */
+/* The small upper-case label over each part (Guess first, Build the map). */
 .lesson-preview__label {
   font-size: 0.78rem;
   font-weight: 800;

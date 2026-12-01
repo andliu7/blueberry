@@ -144,7 +144,7 @@ describe("what the screen reports", () => {
   it("a clean run says so", () => {
     let state = startSession(THREE);
     for (let i = 0; i < 3; i += 1) state = rateCurrent(state, "good")!.state;
-    expect(summaryHeadline(sessionSummary(state))).toBe("Straight through, no repeats");
+    expect(summaryHeadline(sessionSummary(state))).toBe("No card needed a second look");
   });
 });
 

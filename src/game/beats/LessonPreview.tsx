@@ -120,7 +120,7 @@ export function LessonPreview({ node, priming, strip, reducedMotion, onStart, on
 
           {guess !== null && phase !== "map" ? (
             <section className="primer-guess" aria-labelledby="primer-guess-q">
-              <p className="lesson-preview__label">Quick guess, no score</p>
+              <p className="lesson-preview__label">Guess first. This one won't count.</p>
               <h3 id="primer-guess-q" className="primer-guess__q">
                 {halogenSubscripts(guess.prompt)}
               </h3>

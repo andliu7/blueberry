@@ -180,7 +180,7 @@ export function sessionSummary(state: ReviewSessionState): SessionSummary {
  */
 export function summaryHeadline(summary: SessionSummary): string {
   if (summary.reviewed === 0) return "Nothing reviewed yet";
-  if (summary.cameBack === 0) return "Straight through, no repeats";
+  if (summary.cameBack === 0) return "No card needed a second look";
   if (summary.cameBack === 1) return "One card needed a second look";
   return `${summary.cameBack} cards needed a second look`;
 }

@@ -41,7 +41,7 @@ export interface AnswerTrayProps {
    * an "N IN A ROW" chip by the title (owner direction 2026-10-15, item 2).
    */
   readonly combo?: number;
-  /** A short chip by the title for anything else worth one glance ("First look, no penalty"). */
+  /** A short chip by the title for anything else worth one glance ("First tries don't count"). */
   readonly badge?: string;
   /**
    * The one Bloom for this verdict, drawn at the right of the title row

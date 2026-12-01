@@ -79,7 +79,7 @@ describe("every Unit 1 lesson opens on its preview", () => {
         expect(html, node.id).not.toContain("mcq-sheet");
         continue;
       }
-      expect(html, node.id).toContain("Quick guess");
+      expect(html, node.id).toContain("Guess first");
       // Pick, then CHECK; SKIP passes the guess.
       expect(html, node.id).toContain(">Check<");
       expect(html, node.id).toContain(">Skip<");
