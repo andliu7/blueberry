@@ -122,7 +122,7 @@
       .boot-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin-bottom: 12vh;
         --mark: 128px; --hop: 56px; }
       .boot-air { height: var(--hop); }
-      .boot-hop { animation: boot-hop 5400ms infinite; }
+      .boot-hop { position: relative; z-index: 1; animation: boot-hop 5400ms infinite; }
       /* Bloom blinks now and then: once at about 1.6 s of each 9 s cycle and a double blink at
          about 6.3 s, so it never reads as a metronome. The lids close by squashing the eyes
          about their centre line, like the in-app berry's blink. */
@@ -131,15 +131,26 @@
         0%, 17.2%, 18.8%, 69.2%, 70.8%, 73.2%, 74.8%, 100% { transform: scaleY(1); }
         18%, 70%, 74% { transform: scaleY(0.08); }
       }
-      .boot-mark { position: relative; width: var(--mark); height: var(--mark); transform-origin: 50% 100%;
+      /* THE LANDING (owner, 30 Nov 2026: the berry "seems to hit something before
+         hitting its shadow"). The art's body ends at y 57 of its 64-unit box, so
+         the bottom 11% of the mark is empty: the berry landed on air above the
+         shadow and squashed about a point in that air. The squash now pivots on
+         the berry's own bottom (57/64 = 89%), and the floor is pulled up so its
+         centre sits just inside the berry's bottom edge: they overlap at contact. */
+      .boot-mark { position: relative; width: var(--mark); height: var(--mark); transform-origin: 50% 89%;
         animation: boot-squash 5400ms infinite; }
       .boot-mark > * { position: absolute; inset: 0; }
-      .boot-floor { width: calc(var(--mark) * 0.72); height: 18px; margin-top: -2px; border-radius: 50%;
+      .boot-floor { width: calc(var(--mark) * 0.72); height: 18px; margin-top: calc(var(--mark) * -0.13 - 9px); border-radius: 50%;
         background: radial-gradient(closest-side, var(--boot-floor), transparent); animation: boot-floor 5400ms infinite; }
       .boot-count { position: absolute; right: var(--boot-g); bottom: var(--boot-g); color: var(--boot-ink);
         font-size: clamp(120px, 31vw, 260px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
         text-align: right; text-shadow: 0 0.035em 0 var(--boot-lip); }
-      .boot-win { height: 1em; overflow: hidden; margin-bottom: -0.13em; padding-left: 0.04em; }
+      /* The window clips TOP AND BOTTOM ONLY, so digits roll through it. It was
+         overflow: hidden, which also cut the right edge: the tight letter-spacing
+         lets the last digit's ink and its lip run past its box, so 3, 8, 9 and
+         friends lost a sliver (owner, 30 Nov 2026). clip-path with negative side
+         insets keeps the sides open. */
+      .boot-win { height: 1em; overflow: visible; clip-path: inset(0 -0.3em 0 -0.3em); margin-bottom: -0.13em; padding-left: 0.04em; }
       .boot-strip > span { display: block; height: 1em; line-height: 1em; }
       .boot-name { position: absolute; left: var(--boot-g); bottom: calc(var(--boot-g) + 0.05 * clamp(120px, 31vw, 260px)); margin: 0; }
       .boot-name svg { display: block; height: clamp(30px, 4.2vw, 50px); width: auto; overflow: visible; }
