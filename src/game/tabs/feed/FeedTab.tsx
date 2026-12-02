@@ -89,6 +89,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { useStudyState } from "../social/useStudyState";
 import "../social/social.css";
 import { activityFeed, type ActivityKind } from "./activityModel";
+import { useDueSkills } from "../../practice-ladder/skillJournal";
 import { dailyQuestRows, feedModel, feedReminders, welcomeCard, welcomesBack, type DailyQuestRow, type WelcomeCard } from "./feedModel";
 import { NudgeCard, PostCard, RivalCard, TipCard, WeekCard, useCheers } from "./PostCards";
 import { weekModel } from "./weekModel";
@@ -140,16 +141,16 @@ export const FEED_TAB_REQUEST = Object.freeze({
  * darkening a fill the image draws bright (see DESIGN-TOKENS.md).
  */
 /** The quest flask. Violet liquid in pale violet glass, per the image. */
-const GLASS_TINT = "#eceaff";
-const LIQUID = "#917bf5";
-const LIQUID_DEEP = "#6944d2";
+const GLASS_TINT = "#e6ecff";
+const LIQUID = "#6787f3";
+const LIQUID_DEEP = "#3556ce";
 /** The cartoon flame: bright body, the streak token as its boundary. */
 const FLAME_BODY = "#ffa60e";
 const FLAME_CORE = "#ffd166";
 /** The card fan. */
 const CARD_PINK = "#f6a7a0";
-const CARD_VIOLET = "#aba1f2";
-const CARD_PALE = "#f1f0ff";
+const CARD_VIOLET = "#91a9f0";
+const CARD_PALE = "#edf1ff";
 
 const FLASK_BODY = "M10.6 4.5h2.8v5.1l4.9 8.1a1.6 1.6 0 0 1-1.4 2.4H7.1a1.6 1.6 0 0 1-1.4-2.4l4.9-8.1z";
 
@@ -381,7 +382,7 @@ function RaspberryAvatar() {
 function BlackberryAvatar() {
   return (
     <svg viewBox="0 0 32 32" className="feed-avatar" aria-hidden focusable="false">
-      <ClusterBody fill="#5b3a86" rim="#3a2159" />
+      <ClusterBody fill="#3a4685" rim="#212a59" />
       <BerryCrown cx={16} cy={9.4} />
       <BerryFace cx={16} cy={19.6} scale={0.9} />
     </svg>
@@ -479,7 +480,7 @@ function LabMatesInvite() {
         setStatus("Shared!");
       } else {
         await navigator.clipboard.writeText(url);
-        setStatus("Link copied! Paste it to a classmate.");
+        setStatus("Link copied. Send it to a classmate.");
       }
     } catch {
       // A closed share sheet says nothing; a blocked clipboard shows the link to copy by hand.
@@ -697,7 +698,9 @@ export default function FeedTab() {
     signedIn,
     playedHere: activity.length > 0,
   });
-  const reminders = feedReminders(study);
+  // Skills due for a revisit (practice-ladder, piece H) ride beside the card count.
+  const skillsDue = useDueSkills().length;
+  const reminders = feedReminders({ ...study, skillsDue });
   const [cheers, toggleCheer] = useCheers();
   const reducedMotion = useReducedMotionPref();
   const dayIndex = Math.floor(Date.now() / 86_400_000);
@@ -767,7 +770,7 @@ export default function FeedTab() {
               {isFlagOn("leaderboards") ? (
                 <MoreRow href={hrefForTab("leaderboards")} color="#b7791f" glyph="M8 20h8M12 16v4M7 4h10v5a5 5 0 0 1-10 0z" title="Leaderboards" line="Weekly leagues by XP" />
               ) : null}
-              <MoreRow href={hrefForTab("messages")} color="#5a3fd8" glyph="M5 6h14v9H10l-4 3v-3H5z" title="Messages" line="Bloom's check-in, and answers" />
+              <MoreRow href={hrefForTab("messages")} color="#2742a5" glyph="M5 6h14v9H10l-4 3v-3H5z" title="Messages" line="Bloom's check-in, and answers" />
               {isFlagOn("chat") ? (
                 <MoreRow href={hrefForTab("chat")} color="#2f7d33" glyph="M10.5 16a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zM15 15l4.5 4.5" title="Ask Blueberry" line="Your streak, cards and any reaction" />
               ) : null}

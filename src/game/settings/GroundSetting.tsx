@@ -28,7 +28,7 @@ const OPTIONS: readonly { readonly id: GroundPreset; readonly label: string }[] 
 function Chip({ id, custom }: { readonly id: GroundPreset; readonly custom: string }) {
   const light =
     id === "lavender"
-      ? { top: "#ece4ff", bottom: "#d8e6ff" }
+      ? { top: "#e1e7ff", bottom: "#d8e6ff" }
       : id === "white"
         ? { top: "#cfeaf6", bottom: "#ffffff" }
         : groundFor(id === "deepblue" ? DEEP_BLUE_HUE : hueOf(custom)).light;
@@ -74,7 +74,10 @@ export function GroundSetting() {
         </span>
       </div>
       <div className="me-seg-wrap">
-        <div className="me-seg me-seg--stack" role="group" aria-label="Page colour">
+        {/* me-seg--swatches: a grid, three across on a phone and five when the
+            pane is wide. Five in one flex row gave each label about 56px on a
+            390px phone, and "Lavender" ran into "Deep blue" (19 Nov). */}
+        <div className="me-seg me-seg--stack me-seg--swatches" role="group" aria-label="Page colour">
           {OPTIONS.map((option) => (
             <button
               key={option.id}

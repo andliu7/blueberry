@@ -44,10 +44,10 @@ import "./path-mascot.css";
 
 /** What Bloom says, in turn. Short, plain, friendly. */
 export const BLOOM_LINES: readonly string[] = Object.freeze([
-  "Keep going!",
+  "That tickles.",
   "One more lesson?",
-  "You've got this.",
-  "Nice work so far.",
+  "I saved your spot.",
+  "Still here. Still blue.",
 ]);
 
 /** How long a line stays up, in milliseconds. */

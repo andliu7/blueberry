@@ -299,6 +299,8 @@ export function feedReminders(study: {
   readonly reminders: { readonly hour: number | null; readonly examDate: string | null };
   readonly today: string;
   readonly input: { readonly streak: number; readonly todayCounted: boolean; readonly cardsDue: number };
+  /** Skills due for a revisit (practice-ladder/revisit.ts), beside the card count. */
+  readonly skillsDue?: number;
 }): readonly string[] {
   const lines: string[] = [];
   if (study.reminders.examDate !== null) {
@@ -310,6 +312,7 @@ export function feedReminders(study: {
     lines.push(`Your streak is at ${plural(study.input.streak, "day", "days")}. One lesson today keeps it going.`);
   }
   if (study.input.cardsDue > 0) lines.push(`${plural(study.input.cardsDue, "card is", "cards are")} due for review today.`);
+  if ((study.skillsDue ?? 0) > 0) lines.push(`${plural(study.skillsDue ?? 0, "skill is", "skills are")} due for a revisit.`);
   if (study.reminders.hour !== null) lines.push(`Your daily study reminder is set for ${hourLabel(study.reminders.hour)}.`);
   return lines;
 }

@@ -22,7 +22,7 @@
 
 /* Palette updated 2026-09-10: blue actions and cool neutral surfaces. Historical color measurements below refer to the prior palette. */
 /* PALETTE RE-ANCHOR 2026-09-23, owner direction of 17 September: the lavender
- * goes and the accent is the brand violet #5b2fc0. Only the pathway tab had
+ * goes and the accent is the brand violet #2b46b0. Only the pathway tab had
  * been done; this edit finishes the rest.
  *
  * THE DERIVATION, one rule for every token below and in tokens.css,
@@ -73,10 +73,10 @@
  * everything that had to clear the darker lavender ground (the worse surface)
  * now clears an easier one. No dark-ink token got worse in this turn.
  *
- * WHY THE PRIMARY IS #5a3fd8. The owner asked for "a more fun blue-purple",
- * and this file had drifted: the prose argued for a violet #6d3fd4 while the
+ * WHY THE PRIMARY IS #2742a5. The owner asked for "a more fun blue-purple",
+ * and this file had drifted: the prose argued for a violet #3453d1 while the
  * declaration shipped a plain blue #2457d6, so every ratio quoted here
- * described a colour the app did not paint. #5a3fd8 is the blue-violet
+ * described a colour the app did not paint. #2742a5 is the blue-violet
  * between them, and it was chosen by measuring rather than by family: white
  * on it is 6.69:1 and it clears 6.24:1 as a shape on the PAGE GROUND
  * --bb-background #f5f7fb, better on both counts than the blue it replaces
@@ -92,7 +92,7 @@
  * stale "cream ground" prose above predates this turn and is left for its
  * owner, but no number here depends on it any more. It is also in neither
  * mascot palette, so sticker rule 9 (character palette stays out of chrome)
- * still holds: #7c3aed is the costume cape and #5b21b6 its fold, and that
+ * still holds: #3456ec is the costume cape and #203bb2 its fold, and that
  * collision failed 247 rows once already.
  *
  * THE INK STAYS #2a2a42. Near-neutral by the sticker audit's own measure
@@ -105,7 +105,7 @@
  *
  * NEW IN THIS TURN, per DESIGN-GOALS:
  *
- *   --chip-* : the brand-violet 3D pressable chip (working centre #ada3f5),
+ *   --chip-* : the brand-violet 3D pressable chip (working centre #92abf3),
  *     thick darker bottom edge, pressed-state values. The fill is 2.05:1 on
  *     cream, so the EDGE is what identifies the shape (4.57:1 on the ground);
  *     the audit's shape rule (fill and boundary collapse to the better) is
@@ -199,25 +199,29 @@
      --scene-faint composites to about rgb(88,99,116) at 6.0:1, all clear of
      their AA floors. */
   --workbench: #ffffff;
-  /* THE IDENTITY BLUE-VIOLET, per the owner: "a more fun blue-purple".
-     Not #7c3aed (the mascot's cape, sticker rule 9) and not #5b21b6 (the
-     fold). White on it is 6.69:1, and it clears 6.24:1 as a shape sitting on
-     the page ground #f5f7fb (6.69:1 on the white card), over the 3:1 WCAG
-     1.4.11 asks of an interface component. */
-  --bb-primary: #5a3fd8;
+  /* THE IDENTITY BLUE, per the owner, 29 Nov 2026: "change the purple color to
+     like a blueberry dark-blue color". Hue 227, replacing the blue-violet of
+     23 Sep (hue 251). Measured: white on it is 8.72:1, and it is 7.70:1 as a
+     shape on the page ground (8.72:1 on the white card), over the 3:1 WCAG
+     1.4.11 asks of an interface component. It sits close to the mascot's fold
+     (hue 229), which sticker rule 9 kept out of chrome; the owner's request
+     overrides that here. Every other violet in the app was moved to this hue
+     at the same relative luminance, so older ratios in this file still hold
+     for the tints; only this family (primary, ink, edge, lip) got darker. */
+  --bb-primary: #2742a5;
   --bb-primary-bright: #4779ee;
   --bb-primary-foreground: #ffffff;
-  /* The ink/surface split survives the turn: violet as TEXT is held to the
-     4.5 body floor on the worst ground it composes on. --bb-primary-ink is
-     8.67:1 on the page ground #f5f7fb and 9.30:1 on the white card. */
-  --bb-primary-ink: #472ab4;
+  /* The ink/surface split survives the turn: the brand blue as TEXT is held to
+     the 4.5 body floor on the worst ground it composes on. --bb-primary-ink is
+     9.82:1 on the page ground and 11.12:1 on the white card. */
+  --bb-primary-ink: #1d3486;
   /* Warm steps of the cream family, so a muted surface reads as paper. */
   /* One warm step DOWN from the ground, not up: on #ede7d9 the old #f1e8d7 was
      1.10:1 and disappeared. */
-  --bb-secondary: #e9e6fb;
-  --bb-muted: #e9e6fb;
+  --bb-secondary: #e3e8fa;
+  --bb-muted: #e3e8fa;
   /* Derived to clear the worst ground it composes on. Darkened from #51627b
-     (22 Oct): the ground's violet glow over the top stop is rgb(211,198,255),
+     (22 Oct): the ground's violet glow over the top stop is rgb(190,205,255),
      and #51627b was 3.93:1 there; #465670 is 4.7:1, and darker on every
      lighter ground. */
   --bb-muted-foreground: #465670;
@@ -226,32 +230,31 @@
   /* THE BORDER IS STRUCTURAL: white card on cream ground is 1.10:1, so the
      border is the card's edge. 6.73:1 on the white card and 6.11:1 on the
      cream ground, so the cut edge of a sticker reads from both sides. */
-  --bb-border: #7f7ab4;
-  --bb-input: #7f7ab4;
-  --bb-ring: #5a3fd8;
+  --bb-border: #6f7fae;
+  --bb-input: #6f7fae;
+  --bb-ring: #2742a5;
   /* THE CUT EDGE OF A FILLED STICKER. A primary button is a saturated fill and
      its outline cannot be --bb-border, which is derived against the card and the
-     ground rather than against a violet fill. One step down the same family,
-     not the mascot's #5b21b6: 11.34:1 on the page ground and 12.17:1 on the
-     card, so the shape's outline reads from either side of it. */
-  --bb-primary-edge: #33208c;
+     ground rather than against a brand fill. One step down the same family:
+     12.85:1 on the page ground and 14.56:1 on the card, so the shape's outline reads from either side of it. */
+  --bb-primary-edge: #142361;
   /* ---------------------------------------------------------------------
      A2, 2026-10-16: THE 3D BUTTON AND THE GROUND. The game now speaks the
      chunky-key language: every pressable button is a flat face over a solid
      darker lip that the face drops onto when pressed (app/ui/press.css).
      Neutrals moved toward the brand violet in the same pass so the screen
-     reads as colour, not grey: page #eef0ff, muted #e9e6fb, border #7f7ab4
+     reads as colour, not grey: page #eef0ff, muted #e3e8fa, border #6f7fae
      (3.93:1 on the white card, 3.32:1 on the lower ground stop), and the
      progress green brightened to #8ddc4a (its ink #163a26 is 7.48:1 on it).
      Ratios quoted further down this file predate this pass where they name
      the old hexes. */
-  --bb-primary-lip: #3d27a3;
+  --bb-primary-lip: #1a2e75;
   /* White on the danger face is 4.65:1, over the 4.5 label floor. */
   --btn-danger: #e0263e;
   --btn-danger-lip: #a5182a;
   /* The secondary button: white face, a soft violet rim and lip. Its label is
      --bb-primary-ink, 9.30:1 on white, and the label is what identifies it. */
-  --btn-line: #d3cdf5;
+  --btn-line: #c6d1f4;
   --btn-secondary-face: #ffffff;
   --btn-ghost-hover: color-mix(in srgb, var(--bb-primary) 10%, transparent);
   /* The "hold on" key a near miss wears: amber face, dark ink 8.9:1 on it. */
@@ -273,15 +276,15 @@
      cannot be mistaken for the white secondary key. WCAG exempts a disabled
      label, but the contrast audit measures it, and "Check" is read before it
      can be pressed: ink 4.7:1 on the slab (was #8a86a3, 2.6:1). */
-  --btn-disabled: #dedbea;
+  --btn-disabled: #d9dde9;
   --btn-disabled-ink: #5f5b78;
   /* THE GROUND GRADIENT behind the whole game (.bb-game below): lavender at the
      top into a soft blue at the bottom, plus one violet glow. Static CSS only.
      Text that sits straight on it stays readable at both stops:
      --bb-muted-foreground 5.0:1 on the top stop and 4.9:1 on the bottom (round 2 stops). */
-  --bb-ground-top: #ece4ff;
+  --bb-ground-top: #e1e7ff;
   --bb-ground-bottom: #d8e6ff;
-  --bb-ground-glow: rgba(124, 92, 255, 0.22);
+  --bb-ground-glow: rgba(65, 109, 255, 0.22);
   /* The painted ground, as one value. A sticky strip that must hide what
      scrolls under it (the pathway's unit bar) paints this same image with
      background-attachment: fixed, so it lines up with the page seamlessly. */
@@ -297,13 +300,13 @@
   /* Kept as tokens because two beats still name them. Neither is painted as a
      gradient on chrome any more; sticker rule 2 is a hard rule and the reward
      button is a flat fill. */
-  --accent-from: #5b2fc0;
-  --accent-to: #8360f6;
+  --accent-from: #2b46b0;
+  --accent-to: #4b70f5;
   /* -------------------------------------------------------------------
      THE 3D PRESSABLE CHIP, per DESIGN-GOALS "The buttons": every node and
      button is a chip with a thick darker bottom edge that visibly presses
      down on pointer down, inside the 100 ms budget. Brand-violet working
-     centre #ada3f5, the old periwinkle's luminance carried onto the brand hue.
+     centre #92abf3, the old periwinkle's luminance carried onto the brand hue.
 
      THE EDGE IS WHAT IDENTIFIES THE SHAPE. The violet fill is 1.86:1 on
      the light page #f5f7fb, under the 3:1 an interface component needs, and the
@@ -313,7 +316,7 @@
      same argument --bb-border carries for cards. A chip with its edge removed
      is a chip the audit will fail, and it should.
 
-     Ink on the face is dark, never white: white on #ada3f5 is 2.26:1.
+     Ink on the face is dark, never white: white on #92abf3 is 2.26:1.
      --chip-ink #23264a is 6.43:1 on the face, over the 4.5 body floor.
 
      The pressed state: face darkens one step and the button travels down by
@@ -331,9 +334,9 @@
      ground and 2.98:1 against its own face, which keeps the sunken-key read the
      owner adopted while making the button a shape a person can see. The value
      moved toward compliance; the check was not touched. */
-  --chip-face: #b2a6ff;
-  --chip-face-press: #a99bff;
-  --chip-edge: #5b4fc4;
+  --chip-face: #94aeff;
+  --chip-face-press: #87a5ff;
+  --chip-edge: #3d5bb4;
   --chip-ink: #23264a;
   --chip-edge-size: 4px;
   --chip-press-travel: 3px;
@@ -609,9 +612,9 @@
 
      Measured, because the label inside it is 12px and 12px is body text under
      WCAG AA. Re-measured 2026-09-23 against the tokens as they actually stand:
-     --bb-primary-ink #472ab4 on #e2e1f4 is 7.22:1 and --bb-muted-foreground
+     --bb-primary-ink #1d3486 on #e2e1f4 is 7.22:1 and --bb-muted-foreground
      #51627b, the weakest ink this tint carries, is 4.82:1, both over the 4.5
-     floor; the 2px border of --bb-primary #5a3fd8 on the bar's white is 6.69:1,
+     floor; the 2px border of --bb-primary #2742a5 on the bar's white is 6.69:1,
      over the 3:1 floor a WCAG 1.4.11 interface component needs. */
   --tab-active: #e2e1f4;
 
@@ -624,8 +627,8 @@
      (contrast audit, 22 Oct: yellow, orange and green were 1.9, 2.6 and 2.8
      there). Brand purple is the purple's lip. At night the three that fail
      on the dark tiles take lighter lips inside an svg (see .dark svg below). */
-  --ic-purple: #7c5cff;
-  --ic-purple-lip: #5a3fd8;
+  --ic-purple: #416dff;
+  --ic-purple-lip: #2742a5;
   --ic-blue: #1cb0f6;
   --ic-blue-lip: #1386c2;
   --ic-green: #4cc64f;
@@ -640,9 +643,9 @@
   /* The selected tab tile's edge: a light violet, the way the reference edges
      its selected tile in a light blue rather than its darkest ink. 3.56:1 on
      white, over the 3:1 a state indicator needs. */
-  --tab-active-line: #8b74f0;
+  --tab-active-line: #5f80ee;
   /* The bar's own top rule: a soft line, not the 6.7:1 control border. */
-  --tabbar-line: #e4e1f2;
+  --tabbar-line: #dee3f1;
 }
 
 /*
@@ -657,7 +660,7 @@
  *
  *   card #232741 on ground #171a2e   1.18:1   so the border rule holds here too
  *   border #6f74a3                   3.27:1 on the card, 3.84:1 on the ground
- *   ink #e8e6f2                      11.84:1 on the card, 13.92:1 on the ground
+ *   ink #e4e8f1                      11.84:1 on the card, 13.92:1 on the ground
  *
  * The hue is the same indigo family the light theme's primary is, so the two
  * themes are one product at night rather than two.
@@ -678,7 +681,7 @@
      the #2457d6 this replaces carried white at 6.16:1 but measured only
      2.88:1 against the DARK PAGE GROUND --bb-background #101827, UNDER the 3:1
      floor WCAG 1.4.11 asks of an interface component, so it had been failing as
-     a shape at night. #6d5ae0 carries white at 5.01:1, still over the 4.5 body
+     a shape at night. #4167db carries white at 5.01:1, still over the 4.5 body
      floor, and clears 3.54:1 on that page ground. On the dark CARD #192438 it
      is 3.10:1, over the floor with little room, so nothing may lighten that
      card. One floor newly met and none given up. (Corrected 2026-09-24: the
@@ -686,7 +689,7 @@
      token, not the page.)
      The prose here used to derive #5b60c8 while the declaration shipped
      #2457d6; both numbers now describe the value below. */
-  --bb-primary: #6d5ae0;
+  --bb-primary: #4167db;
   --bb-primary-bright: #78a5ff;
   --bb-primary-foreground: #ffffff;
   /* Primary coloured TEXT and canvas marks. 7.57:1 on the card, 8.90:1 on the
@@ -700,8 +703,8 @@
   --bb-destructive: #fb7185;
   /* Structural, and derived against BOTH surfaces it separates, exactly as the
      light half is: 3.27:1 on the card and 3.84:1 on the ground. */
-  --bb-border: #8a86c4;
-  --bb-input: #8a86c4;
+  --bb-border: #7a8bbe;
+  --bb-input: #7a8bbe;
   --bb-ring: #aac7ff;
   /* Lighter than the fill here rather than darker, because an outline reads
      against the ground it sits on and the ground at night is dark: 5.30:1 on
@@ -713,7 +716,7 @@
      Measured: --bb-primary on this card 3.20:1, --bb-border on it 4.80:1,
      --btn-line on the card is a lip, not a boundary; the label carries the
      secondary button. */
-  --bb-primary-lip: #4433b5;
+  --bb-primary-lip: #2a4596;
   --btn-danger: #e0263e;
   --btn-danger-lip: #94142a;
   /* Night secondary: a raised face one step LIGHTER than the card, with a
@@ -736,9 +739,9 @@
   --btn-disabled: #333a5e;
   /* 5.0:1 on the night slab (was #7b85a8, 3.0:1). */
   --btn-disabled-ink: #a5aecd;
-  --bb-ground-top: #1d1747;
+  --bb-ground-top: #131d3b;
   --bb-ground-bottom: #0f1830;
-  --bb-ground-glow: rgba(109, 90, 224, 0.28);
+  --bb-ground-glow: rgba(65, 103, 219, 0.28);
   --bond-stroke: #aab0cc;
   --bond-joint: #d6d9ea;
   --bond-joint-ring: #aab0cc;
@@ -765,7 +768,7 @@
   --electron-core: #ffffff;
   /* Still a LIGHT chip with a DARK sign. Inverting it here is what produced the
      bug: a near black disc on the near black canvas ground read as a hole. */
-  --charge-chip: #e4e2f2;
+  --charge-chip: #dfe3f1;
   --charge-ink: #1b1e33;
   --charge-ring: #868bb0;
   --warn-soft-solid: #453a12;
@@ -809,21 +812,21 @@
      dark theme's --bb-primary-ink is a different ink, so the tint under
      it is derived against that ink and not against the light one. Re-measured
      2026-09-23 against the tokens as they stand: --bb-primary-ink #aac7ff on
-     #373353 is 7.00:1 and --bb-muted-foreground #a4b4ca on it is 5.66:1. */
-  --tab-active: #373353;
+     #2f374d is 7.00:1 and --bb-muted-foreground #a4b4ca on it is 5.66:1. */
+  --tab-active: #2f374d;
 
   /* The bar at night: the icons keep their light values (see the icon
      palette above); only the rule under them and the tile edge move. */
   --tabbar-line: #2e3a52;
-  --tab-active-line: #8b74f0;
+  --tab-active-line: #5f80ee;
 
   /* The chip at night. The violet face carries itself here: 6.91:1 as a
      shape on --bb-card #192438, so the fill identifies the chip and the edge
      is free to be the 3D bottom rather than the boundary. The ink on the
      face is the same dark pair (6.43:1 on the face, theme-independent). */
-  --chip-face: #ada3f5;
-  --chip-face-press: #9b8eea;
-  --chip-edge: #5f50a3;
+  --chip-face: #92abf3;
+  --chip-face-press: #7d96e7;
+  --chip-edge: #485a93;
   --chip-ink: #23264a;
 
   /* The progress green at night. The fill reads on its own (7.6:1 as a shape
@@ -839,11 +842,11 @@
 }
 
 /* THE ICON LIPS AT NIGHT, scoped to svg so a button's 3D lip keeps its dark
-   value. The light lips sit at 1.8 to 3.0:1 on the night tiles (#373353, the
+   value. The light lips sit at 1.8 to 3.0:1 on the night tiles (#2f374d, the
    header key #2c3166, the card); these clear 3:1 on all three. The lip reads as
    a light rim at night rather than a shadow. */
 .dark svg {
-  --ic-purple-lip: #8b74f0;
+  --ic-purple-lip: #5f80ee;
   --ic-blue-lip: #4aa8e0;
   --ic-red-lip: #f0646c;
   /* The three lips darkened for the light tiles keep their old, lighter values

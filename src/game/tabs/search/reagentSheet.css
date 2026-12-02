@@ -1,0 +1,192 @@
+/*
+ * The reagent search sheet (ReagentSheet.tsx). A sheet from the TOP on a
+ * phone, because it is pulled down from the top; a centred panel from 768px.
+ * The field and its lens are the reaction search's own (.sr-field, .sr-input
+ * in search.css). Padding sits on the panel, not the dialog, so a tap on the
+ * backdrop is a tap on the dialog itself (app/ui/dismiss.ts).
+ */
+.rg-sheet {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.rg-sheet:not([open]) {
+  display: none;
+}
+.rg-sheet::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.rg-sheet__panel {
+  --sr-on-bright: #131b37;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(32rem, 100%);
+  max-height: min(88dvh, 44rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 1rem 1rem;
+  border: 2px solid var(--bb-border);
+  border-top: 0;
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+}
+.rg-sheet[open] .rg-sheet__panel {
+  animation: rg-sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes rg-sheet-in {
+  from {
+    transform: translateY(-2.5rem);
+    opacity: 0;
+  }
+}
+.rg-sheet[data-motion="reduced"][open] .rg-sheet__panel {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rg-sheet[open] .rg-sheet__panel {
+    animation: none;
+  }
+}
+@media (min-width: 48rem) {
+  .rg-sheet {
+    align-items: center;
+  }
+  .rg-sheet__panel {
+    border-top: 2px solid var(--bb-border);
+    border-radius: 1.25rem;
+  }
+}
+
+.rg-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.rg-sheet__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+.rg-sheet__back,
+.rg-sheet__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: var(--hit-min, 2.75rem);
+  min-height: var(--hit-min, 2.75rem);
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--bb-foreground);
+  font: 800 0.9375rem/1 var(--font-display);
+  cursor: pointer;
+}
+.rg-sheet__back:hover,
+.rg-sheet__close:hover {
+  background: var(--bb-muted);
+}
+.rg-sheet__back:focus-visible,
+.rg-sheet__close:focus-visible,
+.rg-row:focus-visible,
+.rg-sheet__more:focus-visible {
+  outline: 3px solid var(--bb-primary);
+  outline-offset: 2px;
+}
+.rg-sheet__count {
+  margin: 0;
+  color: var(--bb-muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.rg-list {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rg-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: var(--hit-min, 2.75rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--bb-foreground) 12%, transparent);
+  border-radius: 0.875rem;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.rg-row:hover {
+  background: var(--bb-muted);
+}
+.rg-row__short {
+  font-weight: 900;
+  color: var(--bb-primary-ink);
+  overflow-wrap: anywhere;
+}
+.rg-row__full {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.rg-row__formula {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--bb-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.rg-sheet__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hit-min, 2.75rem);
+  border-radius: 0.875rem;
+  color: var(--bb-primary-ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rg-card {
+  display: grid;
+  gap: 0.75rem;
+}
+.rg-card__formula {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--bb-muted-foreground);
+}
+.rg-card__formula strong {
+  color: var(--bb-foreground);
+}
+.rg-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.rg-card__actions a {
+  text-decoration: none;
+}

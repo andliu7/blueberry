@@ -3,11 +3,11 @@
  * again 2026-11-03: they are tabs down the LEFT edge, each with an icon, never
  * a strip across the middle of the page and never in the bottom bar).
  *
- * Desktop: they are entries on the app's own left rail, right under Path
- * (Shell.tsx draws them). Phone: the rail is a bottom bar there and they must
- * not join it, so the Path screens carry a slim column of icon tabs on their
- * left edge instead, drawn here. Both read the same list, so the routes and
- * the labels cannot drift apart.
+ * Desktop: they are entries on the app's own left rail, at the same level as
+ * every other tab (owner, 2026-11-09; Shell.tsx draws them). Phone: the rail
+ * is a bottom bar there and they must not join it, so the Path screens carry
+ * a slim column of icon tabs on their left edge instead, drawn here. Both
+ * read the same list, so the routes and the labels cannot drift apart.
  */
 import { useEffect, useRef, type ReactNode } from "react";
 import type { EconomyEvent } from "@blueberry/economy";
@@ -19,17 +19,19 @@ import { dailyQuestRows } from "../feed/feedModel";
 import { CHALLENGE_SPECS, deriveChallenges } from "./challengesModel";
 import "./pathSideTabs.css";
 
-export type PathSide = "path" | "challenges" | "shop";
+export type PathSide = "path" | "train" | "challenges" | "shop";
 export type PathSection = Exclude<PathSide, "path">;
 
 export const PATH_SECTIONS: readonly { readonly id: PathSection; readonly label: string; readonly href: string }[] = [
+  // Train moved here from the bar on 1 Dec, when Focus took the centre slot.
+  { id: "train", label: "Train", href: hrefForTab("pathway", "train") },
   { id: "challenges", label: "Challenges", href: hrefForTab("pathway", "challenges") },
   { id: "shop", label: "Shop", href: hrefForTab("pathway", "shop") },
 ];
 
 /** Which Path section a #/app/pathway route is showing, from its rest segments. */
 export function pathSideOf(rest: readonly string[]): PathSide {
-  return rest[0] === "challenges" ? "challenges" : rest[0] === "shop" ? "shop" : "path";
+  return rest[0] === "train" ? "train" : rest[0] === "challenges" ? "challenges" : rest[0] === "shop" ? "shop" : "path";
 }
 
 /**

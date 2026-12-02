@@ -82,7 +82,7 @@ describe("the header cells are one anatomy", () => {
     expect(HUD_TSX.match(/<HudButton\b/g)?.length).toBe(3);
     // Every mark in the header row carries exactly the shared class, and no
     // Tailwind size of its own (the way the 20/32/20 split started).
-    const row = HUD_TSX.slice(HUD_TSX.indexOf("export function Hud()"), HUD_TSX.indexOf("function HudSheet("));
+    const row = HUD_TSX.slice(HUD_TSX.indexOf("export function Hud()"), HUD_TSX.indexOf("function HudPopover("));
     const reading = HUD_TSX.slice(HUD_TSX.indexOf("function ChargeReading("), HUD_TSX.indexOf("export function Hud()"));
     const marks = [...(row + reading).matchAll(/<(DiamondMark|FlameMark|ChargeMark)\b[\s\S]*?\/>/g)].map((m) => m[0]);
     expect(marks.length).toBe(3);
@@ -98,7 +98,7 @@ describe("the header cells are one anatomy", () => {
 
 describe("the row reads in the bar's order", () => {
   it("renders the streak first, then diamonds, then charge", () => {
-    const row = HUD_TSX.slice(HUD_TSX.indexOf("export function Hud()"), HUD_TSX.indexOf("function HudSheet("));
+    const row = HUD_TSX.slice(HUD_TSX.indexOf("export function Hud()"), HUD_TSX.indexOf("function HudPopover("));
     const order = [...row.matchAll(/<HudButton id="(\w+)"/g)].map((m) => m[1]);
     expect(order).toEqual(["streak", "diamonds", "charge"]);
   });

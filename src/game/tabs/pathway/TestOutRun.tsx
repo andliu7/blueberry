@@ -55,7 +55,7 @@ function saidOf(state: PracticeRunState, passed: boolean): string {
   const mark = examPassMark(size);
   return passed
     ? `${firstTimeRight(state)} of ${size} right first time, and ${mark} passes. The lessons it covers are lit.`
-    : `${firstTimeRight(state)} of ${size} right first time; ${mark} passes it. Nothing is lost: play the lessons, or try again.`;
+    : `${firstTimeRight(state)} of ${size} right first time, and ${mark} passes it. Play the lessons, or try again.`;
 }
 
 export function TestOutRun({ id, onExit, reducedMotion = false }: { readonly id: string; readonly onExit: () => void; readonly reducedMotion?: boolean }) {

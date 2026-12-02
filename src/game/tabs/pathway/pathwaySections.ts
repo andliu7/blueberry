@@ -47,6 +47,54 @@ export const SECTION_TITLES: Readonly<Record<string, string>> = Object.freeze({
   "u1-quiz-b": "Adding HX and X₂ to dienes",
   "u1-review-d": "Meet the Diels-Alder",
   "u1-quiz-d": "Diels-Alder products",
+  // Unit 6's three stage quizzes (UNIT-6-PLAN, 30 Nov 2026): the plan's section names.
+  "u6-quiz-a": "Formula, bonds and carbons",
+  "u6-quiz-b": "Reading a proton spectrum",
+  "u6-quiz-c": "Structure determination",
+  // Unit 4's three section quizzes (UNIT-4-PLAN, 30 Nov 2026): the guide's stage titles.
+  "u4-quiz-a": "Addition, then elimination",
+  "u4-quiz-b": "Benzyne, and choosing the route",
+  "u4-quiz-c": "Predict, plan, push arrows",
+  // Unit 2's three stage quizzes (UNIT-2-PLAN, 30 Nov 2026): the plan's stage names.
+  "u2-quiz-a": "Steady charges and which side wins",
+  "u2-quiz-b": "Rings that share electrons",
+  "u2-quiz-c": "What a group does, then its name",
+  // Unit 3's four stage quizzes (UNIT-3-PLAN, 30 Nov 2026): the plan's stage topics.
+  "u3-quiz-a": "Why the ring attacks, and where",
+  "u3-quiz-b": "Making the electrophile",
+  "u3-quiz-c": "Changing a group once it is on",
+  "u3-quiz-d": "Order of operations",
+  // Unit 7's four section quizzes (UNIT-7-PLAN, 30 Nov 2026): the plan's section names.
+  "u7-quiz-a": "Grignards, hydrides and faces",
+  "u7-quiz-b": "Hydrates and acetals",
+  "u7-quiz-c": "Imines, enamines and CH₂",
+  "u7-quiz-d": "Wittig, enones and routes",
+  // Unit 9's five section quizzes (UNIT-9-PLAN, 30 Nov 2026): the plan's section names.
+  "u9-quiz-a": "Enols and enolates",
+  "u9-quiz-b": "Halogens and alkyl groups",
+  "u9-quiz-c": "The aldol",
+  "u9-quiz-d": "The Claisen, and will it go?",
+  "u9-quiz-e": "Conjugate addition and annulation",
+  // Unit 5's four section quizzes (UNIT-5-PLAN, 30 Nov 2026): the plan's section names.
+  "u5-quiz-a": "Making OH leave",
+  "u5-quiz-b": "Oxidise, alkylate, mask",
+  "u5-quiz-c": "Ethers and the epoxide",
+  "u5-quiz-d": "Opening epoxides, making diols",
+  // Unit 8's five section quizzes (UNIT-8-PLAN, 1 Dec 2026): the plan's section names.
+  "u8-quiz-a": "The acid and the ladder",
+  "u8-quiz-b": "Up the ladder and down",
+  "u8-quiz-c": "Esters by equilibrium",
+  "u8-quiz-d": "Amides, nitriles and CO₂",
+  "u8-quiz-e": "Reductions, organometallics and routes",
+  // Unit 13's three section quizzes (UNIT-13-PLAN, 1 Dec 2026): the plan's stage names.
+  "u13-quiz-a": "The open chain",
+  "u13-quiz-b": "The ring is a hemiacetal",
+  "u13-quiz-c": "Reactions on the chain",
+  // Unit 10's four section quizzes (UNIT-10-PLAN, 1 Dec 2026): the plan's section names.
+  "u10-quiz-a": "The nitrogen lone pair",
+  "u10-quiz-b": "Making amines",
+  "u10-quiz-c": "Aniline and the diazonium salt",
+  "u10-quiz-d": "The diazonium toolkit, and planning",
 });
 
 /**
@@ -56,33 +104,17 @@ export const SECTION_TITLES: Readonly<Record<string, string>> = Object.freeze({
  * section; the value is that section's title.
  */
 export const SECTION_ENDS: Readonly<Record<string, string>> = Object.freeze({
-  // Units 2 and 6 are checkpoint units (unitShape.ts isCheckpointUnit): their
-  // lessons are the gate run, so the only section on the road is the side
-  // quests, and the title says so (audit 23 Oct, section 5 #4). Unit 2 has no
-  // side quest left: its two naming lessons became main-line gates (29 Oct, round 4).
-  "u3-sulfo": "Directing and the first reactions",
-  "u3-blocking": "Friedel-Crafts and blocking",
-  "u3-sequencing": "Changing groups and synthesis",
-  "u4-lg-order": "Addition-elimination (SNAr)",
-  "u5-oxidation": "Reactions of alcohols",
-  "u5-epoxidation": "Ethers and epoxides",
-  "u5-anti-diol": "Opening epoxides, making diols",
-  "u6-uv": "Side quests: 2D NMR and UV-Vis",
-  "u7-protect": "Hydrates and acetals",
-  "u7-hydride": "Amines, Grignards and hydrides",
-  "u7-to-ch2": "Wittig, enones and C=O to CH₂",
-  "u8-to-anhydride": "The reactivity ladder",
-  "u8-anhydride": "Down the ladder",
-  "u8-nitrile": "Hydrolysis and nitriles",
-  "u8-decarb": "Reductions and organometallics",
-  "u9-enolate-res": "Enols and α-acidity",
-  "u9-halo-base": "Enolates and α-halogenation",
-  "u9-intra": "The aldol",
-  "u9-crossed-claisen": "The Claisen",
-  "u9-acetoacetic": "Alkylating enolates",
-  "u9-retro": "Conjugate addition and annulation",
-  "u10-nitrile-red": "Basicity and reductions to amines",
-  "u10-diazo-sub": "Anilines and diazonium salts",
+  // Unit 2 is cut by its three stage quizzes since 30 Nov 2026 (SECTION_TITLES above), so it has no rows here.
+  // Unit 6 became a lesson unit on 30 Nov 2026 (UNIT-6-PLAN). Its stage
+  // quizzes cut its sections now, so it has no row here (SECTION_TITLES).
+  // Unit 3 is cut by its four stage quizzes since 30 Nov 2026 (SECTION_TITLES above), so it has no rows here.
+  // Unit 4 is cut by its three quizzes since 30 Nov 2026 (SECTION_TITLES above), so it has no rows here.
+  // Unit 5 is cut by its four section quizzes since 30 Nov 2026 (SECTION_TITLES above), so it has no rows here.
+  // Unit 7 is cut by its four section quizzes since 30 Nov 2026 (SECTION_TITLES above), so it has no rows here.
+  // Unit 8 is cut by its five section quizzes since 1 Dec 2026 (SECTION_TITLES above), so it has no rows here.
+  // Unit 9 is cut by its five section quizzes since 30 Nov 2026 (SECTION_TITLES above), so it has no rows here.
+  // Unit 13 is cut by its three section quizzes since 1 Dec 2026 (SECTION_TITLES above), so it has no rows here.
+  // Unit 10 is cut by its four section quizzes since 1 Dec 2026 (SECTION_TITLES above), so it has no rows here.
   "u11-phenoxide": "Phenol acidity and phenoxide",
   "u14-orthogonal": "Protecting amino acids",
 });

@@ -4,19 +4,21 @@
  * THREE SCREENS, each its own hash route so the browser back button and the
  * phone's back gesture step between them:
  *   #/app/me               the profile
- *   #/app/me/settings      the settings list (one-line rows)
+ *   #/app/me/settings      the settings panes (?focus=goal opens Goals,
+ *                          ?section=<id> any other pane)
  *   #/app/me/settings/pka  the pKa editor, opened from a settings row
  *   #/app/me/settings/syllabus  the syllabus import (STATUS C1), the same way
  *
- * THE PROFILE, top to bottom on a phone (at 1024px and up the calendar and
- * tools move to a side column so the wide screen is used):
- *   1. Profile: Bloom as the avatar, the student's name (editable), when they
- *      joined and which course they are on, and the SETTINGS button.
- *   2. Statistics: day streak, total XP, mastery rank, days studied.
- *   3. Streak calendar with today's goal track (owner placed it here).
- *   4. This week: XP per day for the last seven days, with the goal line.
- *   5. Achievements: five badges, each a ladder of levels with a meter.
- *   6. Your tools.
+ * BOTH THE PROFILE AND SETTINGS are a sections nav and one pane (SectionPanes,
+ * owner 19 Nov): a column on the left when wide, a sideways row of tabs on a
+ * phone. The profile's panes:
+ *   Overview: Bloom as the avatar, the student's name (editable), when they
+ *     joined and which course they are on, the SETTINGS button, saved chests,
+ *     and Statistics (day streak, total XP, mastery rank, days studied).
+ *   Progress: the streak calendar with today's goal track, and This week (XP
+ *     per day for the last seven days, with the goal line).
+ *   Achievements: five badges, each a ladder of levels with a meter.
+ *   Tools: your tools. Settings closes the nav as a link to its own screen.
  *
  * ONE SOURCE FOR EVERY NUMBER. Round 3 read lesson records the dev beta flag
  * fills in, beside activity it does not, and contradicted itself. Every figure
@@ -53,6 +55,7 @@ import { ArrowStyleSetting } from "../../settings/ArrowStyleSetting";
 import { GroundSetting } from "../../settings/GroundSetting";
 import { FocusSetting } from "../../settings/FocusSetting";
 import { ChestInventory } from "../../chest/ChestInventory";
+import { PaneIcon, SectionPanes, type PaneSection } from "./SectionPanes";
 import {
   activeCount,
   badgesFor,
@@ -806,96 +809,103 @@ function SettingsScreen() {
   const language = languageByCode(useLanguage());
   const [hoverPreview, toggleHoverPreview] = useStoredFlag("reference.hoverPreview");
   const [magnifier, toggleMagnifier] = useStoredFlag("reference.magnifier");
-  const goalRef = useRef<HTMLElement>(null);
   // Opened from the admin sidebar: the back key returns to the admin, and the Staff
   // row shows even on a dev localhost where the role is not staff (AdminGate lets
   // that machine in too). Read once per mount, like hashParam("focus") below.
   const [fromAdmin] = useState(cameFromAdmin);
   const showStaff = isStaffRole(role) || fromAdmin;
 
-  // useEffect with [] runs once, after the screen first paints: open at the
-  // top, or at the Goals group when the calendar's CHANGE GOAL sent us here.
+  // Staff first, not last (owner, 3 Nov: at the foot of the list it read as missing).
+  const sections: PaneSection[] = [
+    ...(showStaff ? [{ id: "staff", label: "Staff", icon: <PaneIcon name="staff" /> }] : []),
+    { id: "app", label: "App", icon: <PaneIcon name="sliders" /> },
+    { id: "goals", label: "Goals", icon: <PaneIcon name="target" /> },
+    { id: "lessons", label: "Lessons", icon: <PaneIcon name="flask" /> },
+    { id: "decks", label: "Reference decks", icon: <PaneIcon name="cards" /> },
+  ];
+  // The section to open: the calendar's CHANGE GOAL sends ?focus=goal, and the
+  // pKa and Syllabus screens send ?section=lessons on the way back. Read once.
+  const [section, setSection] = useState(() => {
+    if (hashParam("focus") === "goal") return "goals";
+    const asked = hashParam("section");
+    return sections.some((s) => s.id === asked) ? (asked as string) : (sections[0]?.id ?? "app");
+  });
+
+  // useEffect with [] runs once, after the screen first paints: open at the top.
   useEffect(() => {
-    if (hashParam("focus") === "goal") goalRef.current?.scrollIntoView({ block: "start" });
-    else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="me me--narrow">
+    <div className="me me--panes">
       {fromAdmin ? (
         <SubHeader title="Settings" backHref={hrefForAdmin("home")} backLabel="Back to admin" showLabel />
       ) : (
         <SubHeader title="Settings" backHref={hrefForTab("me")} backLabel="Back to Me" />
       )}
 
-      {/* First, not last (owner, 3 Nov: at the foot of the list it read as missing). */}
-      {showStaff ? (
-        <section className="me-card me-group" aria-labelledby="me-set-staff">
-          <h2 id="me-set-staff" className="me-group-title">
-            Staff
-          </h2>
-          <AdminRow />
-        </section>
-      ) : null}
+      <SectionPanes idBase="me-set" label="Settings sections" sections={sections} active={section} onSelect={setSection}>
+        {section === "staff" ? (
+          <div className="me-rows">
+            <AdminRow />
+          </div>
+        ) : null}
 
-      <section className="me-card me-group" aria-labelledby="me-set-app">
-        <h2 id="me-set-app" className="me-group-title">
-          App
-        </h2>
-        <ThemeSetting />
-        <GroundSetting />
-        <FocusSetting />
-        <button type="button" className="me-row" onClick={() => setLanguageOpen(true)}>
-          <span className="me-row-text">
-            <span className="me-row-title">Language</span>
-          </span>
-          <span className="me-row-value">{language.endonym}</span>
-          <span className="me-row-chevron" aria-hidden>
-            <Chevron />
-          </span>
-        </button>
-      </section>
+        {section === "app" ? (
+          <div className="me-rows">
+            <ThemeSetting />
+            <GroundSetting />
+            <FocusSetting />
+            <button type="button" className="me-row" onClick={() => setLanguageOpen(true)}>
+              <span className="me-row-text">
+                <span className="me-row-title">Language</span>
+              </span>
+              <span className="me-row-value">{language.endonym}</span>
+              <span className="me-row-chevron" aria-hidden>
+                <Chevron />
+              </span>
+            </button>
+          </div>
+        ) : null}
 
-      <section ref={goalRef} className="me-card me-group" aria-labelledby="me-set-goal" style={{ scrollMarginTop: "5rem" }}>
-        <h2 id="me-set-goal" className="me-group-title">
-          Goals
-        </h2>
-        <GoalSetting tier={economy.xp.goalTier} examWindow={economy.charge.examWindow} />
-        <ExamSetting examDate={examDate} daysLeft={economy.charge.examDaysLeft} today={today} />
-      </section>
+        {section === "goals" ? (
+          <div className="me-rows">
+            <GoalSetting tier={economy.xp.goalTier} examWindow={economy.charge.examWindow} />
+            <ExamSetting examDate={examDate} daysLeft={economy.charge.examDaysLeft} today={today} />
+          </div>
+        ) : null}
 
-      <section className="me-card me-group" aria-labelledby="me-set-lessons">
-        <h2 id="me-set-lessons" className="me-group-title">
-          Lessons
-        </h2>
-        <ArrowStyleSetting />
-        <a href={hrefForTab("me", "settings", "pka")} className="me-row">
-          <span className="me-row-text">
-            <span className="me-row-title">pKa values</span>
-            <span className="me-row-detail">Match your professor's table</span>
-          </span>
-          <span className="me-row-chevron" aria-hidden>
-            <Chevron />
-          </span>
-        </a>
-        <a href={hrefForTab("me", "settings", "syllabus")} className="me-row">
-          <span className="me-row-text">
-            <span className="me-row-title">Syllabus</span>
-            <span className="me-row-detail">Follow your course's schedule</span>
-          </span>
-          <span className="me-row-chevron" aria-hidden>
-            <Chevron />
-          </span>
-        </a>
-      </section>
+        {section === "lessons" ? (
+          <div className="me-rows">
+            <ArrowStyleSetting />
+            <a href={hrefForTab("me", "settings", "pka")} className="me-row">
+              <span className="me-row-text">
+                <span className="me-row-title">pKa values</span>
+                <span className="me-row-detail">Match your professor's table</span>
+              </span>
+              <span className="me-row-chevron" aria-hidden>
+                <Chevron />
+              </span>
+            </a>
+            <a href={hrefForTab("me", "settings", "syllabus")} className="me-row">
+              <span className="me-row-text">
+                <span className="me-row-title">Syllabus</span>
+                <span className="me-row-detail">Follow your course's schedule</span>
+              </span>
+              <span className="me-row-chevron" aria-hidden>
+                <Chevron />
+              </span>
+            </a>
+          </div>
+        ) : null}
 
-      <section className="me-card me-group" aria-labelledby="me-set-decks">
-        <h2 id="me-set-decks" className="me-group-title">
-          Reference decks
-        </h2>
-        <SwitchRow on={hoverPreview} title="Hover reveal" detail="Show the answer on hover" onToggle={toggleHoverPreview} />
-        <SwitchRow on={magnifier} title="Magnifier" detail="A lens for small print" onToggle={toggleMagnifier} />
-      </section>
+        {section === "decks" ? (
+          <div className="me-rows">
+            <SwitchRow on={hoverPreview} title="Hover reveal" detail="Show the answer on hover" onToggle={toggleHoverPreview} />
+            <SwitchRow on={magnifier} title="Magnifier" detail="A lens for small print" onToggle={toggleMagnifier} />
+          </div>
+        ) : null}
+      </SectionPanes>
 
       <LanguageSheet open={languageOpen} onClose={() => setLanguageOpen(false)} />
     </div>
@@ -909,7 +919,8 @@ function PkaScreen() {
   }, []);
   return (
     <div className="me me--narrow">
-      <SubHeader title="pKa values" backHref={hrefForTab("me", "settings")} backLabel="Back to Settings" />
+      {/* ?section=lessons: back lands on the Lessons pane this row lives in. */}
+      <SubHeader title="pKa values" backHref={`${hrefForTab("me", "settings")}?section=lessons`} backLabel="Back to Settings" />
       <Suspense fallback={<p className="me-muted font-bold">Loading pKa values…</p>}>
         <PkaSettings />
       </Suspense>
@@ -924,7 +935,7 @@ function SyllabusScreen() {
   }, []);
   return (
     <div className="me me--narrow">
-      <SubHeader title="Syllabus" backHref={hrefForTab("me", "settings")} backLabel="Back to Settings" />
+      <SubHeader title="Syllabus" backHref={`${hrefForTab("me", "settings")}?section=lessons`} backLabel="Back to Settings" />
       <Suspense fallback={<p className="me-muted font-bold">Loading your syllabus…</p>}>
         <SyllabusSettings />
       </Suspense>
@@ -957,48 +968,84 @@ function ProfileScreen() {
     window.scrollTo(0, 0);
   }, []);
 
-  // On a phone the two columns below are `display: contents` (me.css), so
-  // every section joins one list and the me-slot-* classes set its order:
-  // profile, chests, stats, calendar, week, badges, tools.
+  // The dashboard in panes (owner, 19 Nov): Overview holds the identity band,
+  // the saved chests and the four numbers; Progress the streak calendar and the
+  // week; then Achievements and Tools. Settings is a link, not a tab, because
+  // it opens its own screen. Every visit opens on Overview, so the chest banner
+  // ("Saved chests wait in Me") is always the first thing seen.
+  // ?section=<id> opens a pane directly: the header streak popup links to
+  // ?section=progress for the full calendar (owner, 1 Dec 2026).
+  const [section, setSection] = useState(() => {
+    const asked = hashParam("section");
+    return asked === "progress" || asked === "achievements" || asked === "tools" ? asked : "overview";
+  });
+  const unlocked = badges.filter((badge) => badge.level > 0).length;
+  const sections: PaneSection[] = [
+    { id: "overview", label: "Overview", icon: <PaneIcon name="person" />, title: null },
+    { id: "progress", label: "Progress", icon: <PaneIcon name="chart" /> },
+    { id: "achievements", label: "Achievements", icon: <PaneIcon name="medal" />, meta: `${unlocked}/${badges.length}`, title: null },
+    { id: "tools", label: "Tools", icon: <PaneIcon name="tools" />, title: "Your tools" },
+  ];
+
   return (
-    <div className="me">
-      <div className="me-col">
-        <Profile joined={joined} course={course} />
-        {/* Saved chests, right under the profile (owner, 20 Oct). */}
-        <ChestInventory saved={economy.chests.saved} className="me-slot-chests" />
+    <div className="me me--panes">
+      <SectionPanes
+        idBase="me-dash"
+        label="Me sections"
+        sections={sections}
+        active={section}
+        onSelect={setSection}
+        footer={
+          <a href={hrefForTab("me", "settings")} className="me-nav-item me-nav-link">
+            <span className="me-nav-icon" aria-hidden>
+              <PaneIcon name="gear" />
+            </span>
+            <span className="me-nav-label">Settings</span>
+          </a>
+        }
+      >
+        {section === "overview" ? (
+          <>
+            <Profile joined={joined} course={course} />
+            {/* Saved chests, right under the profile (owner, 20 Oct). */}
+            <ChestInventory saved={economy.chests.saved} className="me-slot-chests" />
 
-        <section className="me-slot-stats" aria-labelledby="me-stats-title">
-          <h2 id="me-stats-title" className="me-h2">
-            Statistics
-          </h2>
-          <div className="me-stats">
-            <Stat icon={<FlameMark lit={economy.streak.current > 0} className="me-stat-icon" />} value={String(economy.streak.current)} label="Day streak" />
-            <Stat icon={<BoltIcon />} value={economy.xp.total.toLocaleString("en-US")} label="Total XP" />
-            <Stat icon={<ShieldIcon />} value={economy.mastery.rank} label="Mastery rank" />
-            <Stat icon={<CalendarIcon />} value={String(days.length)} label={days.length === 1 ? "Day studied" : "Days studied"} />
+            <section className="me-slot-stats" aria-labelledby="me-stats-title">
+              <h2 id="me-stats-title" className="me-h2">
+                Statistics
+              </h2>
+              <div className="me-stats">
+                <Stat icon={<FlameMark lit={economy.streak.current > 0} className="me-stat-icon" />} value={String(economy.streak.current)} label="Day streak" />
+                <Stat icon={<BoltIcon />} value={economy.xp.total.toLocaleString("en-US")} label="Total XP" />
+                <Stat icon={<ShieldIcon />} value={economy.mastery.rank} label="Mastery rank" />
+                <Stat icon={<CalendarIcon />} value={String(days.length)} label={days.length === 1 ? "Day studied" : "Days studied"} />
+              </div>
+            </section>
+          </>
+        ) : null}
+
+        {section === "progress" ? (
+          <div className="me-progress">
+            <StreakCalendar journal={journal} tz={economy.tz} days={days} today={today} xpToday={economy.xp.today} goalXp={economy.xp.goalXp} />
+            <WeekChart days={week} goalXp={economy.xp.goalXp} />
           </div>
-        </section>
+        ) : null}
 
-        <WeekChart days={week} goalXp={economy.xp.goalXp} />
-        <Achievements badges={badges} />
-      </div>
+        {section === "achievements" ? <Achievements badges={badges} /> : null}
 
-      <aside className="me-col me-side" aria-label="Streak and tools">
-        <StreakCalendar journal={journal} tz={economy.tz} days={days} today={today} xpToday={economy.xp.today} goalXp={economy.xp.goalXp} />
-        <section className="me-card me-group me-slot-tools" aria-labelledby="me-tools">
-          <h2 id="me-tools" className="me-group-title">
-            Your tools
-          </h2>
-          <ToolRow tab="courses" title="Courses" detail="Organic Chemistry II is open." />
-          <ToolRow tab="periodic" title="Periodic table" detail="Also in the header, even mid lesson." />
-          <ToolRow tab="search" title="Reaction search" detail="Find a reaction by its reagents." />
-          <ToolRow tab="messages" title="Messages" detail="Bloom and your study reminders." />
-          {flagged.map((tab) => (
-            <ToolRow key={tab.id} tab={tab.id} title={tab.label} detail="Turned on for this device." />
-          ))}
-          {isStaffRole(role) ? <AdminRow /> : null}
-        </section>
-      </aside>
+        {section === "tools" ? (
+          <div className="me-rows">
+            <ToolRow tab="courses" title="Courses" detail="Organic Chemistry II is open." />
+            <ToolRow tab="periodic" title="Periodic table" detail="Also in the header, even mid lesson." />
+            <ToolRow tab="search" title="Reaction search" detail="Find a reaction by its reagents." />
+            <ToolRow tab="messages" title="Messages" detail="Bloom and your study reminders." />
+            {flagged.map((tab) => (
+              <ToolRow key={tab.id} tab={tab.id} title={tab.label} detail="Turned on for this device." />
+            ))}
+            {isStaffRole(role) ? <AdminRow /> : null}
+          </div>
+        ) : null}
+      </SectionPanes>
     </div>
   );
 }

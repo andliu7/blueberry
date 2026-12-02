@@ -189,7 +189,7 @@ export default function PkaSettings() {
            is not one: the numbers are applied, the questions still grade, and
            the only thing that has happened is that two sources disagree. */
         <section
-          aria-label="Conflicts with authored questions"
+          aria-label="Conflicts with written questions"
           className="rounded-2xl border p-5"
           style={{
             background: "var(--warn-soft-solid)",
@@ -204,8 +204,8 @@ export default function PkaSettings() {
           </h2>
           <p className="mt-1 text-scale-sm">
             Nothing has been changed for you. Your numbers are the numbers shown everywhere, and
-            these questions still grade on the order they were written with. This list is here so
-            you know where the two part company before an exam does it for you.
+            these questions still grade on the order they were written with. This list shows where
+            the two disagree, so you can check with your professor before an exam.
           </p>
           <ul className="mt-3 flex flex-col gap-3">
             {conflicts.map((conflict) => (
@@ -546,8 +546,8 @@ function LadderRow({
 const PROBLEM_REASON: Readonly<Record<PasteProblem, string>> = {
   no_number: "No number on this line, so there was nothing to use.",
   no_name: "A number with no name beside it.",
-  two_numbers: "Not a single number: this line has two. Set that rung by hand below.",
-  range: "A range, not a single number. Pick the one your professor marks to and set it by hand below.",
+  two_numbers: "This line has two numbers. Set that rung by hand below.",
+  range: "This line gives a range. Pick the number your professor marks to and set it by hand below.",
   out_of_range: `Looks like a slipped digit. Every rung sits between ${PKA_INPUT_MIN} and ${PKA_INPUT_MAX}.`,
 };
 

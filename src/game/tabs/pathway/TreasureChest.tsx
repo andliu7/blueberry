@@ -177,11 +177,11 @@ export function TreasureChest({
       detail: checkpointTitle === null ? "From the section chest" : `From the ${checkpointTitle} chest`,
       open: () => {
         // A ref, not state: two quick taps in one frame must not bank twice.
-        if (claimed.current) return { diamonds: 0, xp: 0 };
+        if (claimed.current) return { diamonds: 0 };
         claimed.current = true;
         const diamonds = progress.openChest(chestId);
         setPopping(!reducedMotion);
-        return { diamonds, xp: 0 };
+        return { diamonds };
       },
     });
   };

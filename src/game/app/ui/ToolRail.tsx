@@ -141,7 +141,7 @@ export function ToolSheet({ tool, onClose }: { readonly tool: ToolId | null; rea
             </div>
           </div>
           <div className="tool-body">
-            <Suspense fallback={<TabSkeleton label={definition.label} />}>
+            <Suspense fallback={<TabSkeleton label={definition.label} variant={tool === "periodic" ? "periodic" : tool === "spectra" ? "spectra" : "page"} />}>
               {tool === "periodic" ? <PeriodicTab selected={null} /> : tool === "focus" ? <FocusTab /> : tool === "spectra" ? <SpectraTab /> : <SearchTab query="" />}
             </Suspense>
           </div>

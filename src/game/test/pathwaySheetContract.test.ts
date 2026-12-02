@@ -174,7 +174,7 @@ describe("the challenge card's two states read at rest", () => {
       expect(model.challenge.note.length, state).toBeGreaterThan(0);
     }
     expect(nodeSheetModel({ ...base, state: "open" }).challenge.note).toBe(
-      "Clear this lesson first to unlock Challenge.",
+      "Clear this lesson first to open Challenge.",
     );
     for (const state of ["done", "review"] as const) {
       const model = nodeSheetModel({ ...base, state });

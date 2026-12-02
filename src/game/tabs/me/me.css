@@ -14,14 +14,14 @@
  */
 
 .me {
-  --me-on-bright: #1d1640;
+  --me-on-bright: #131b37;
   --me-line: var(--btn-line);
   --me-gap: 1.25rem;
   /* Locked badges: a mid grey that reads as a real shape on the white card. */
   --me-locked: color-mix(in srgb, var(--bb-muted-foreground) 42%, var(--bb-card));
   --me-locked-lip: color-mix(in srgb, var(--bb-muted-foreground) 78%, var(--bb-card));
   /* The profile band's scene: a lighter hill and soft white rings on purple. */
-  --me-band-hill: #9a80ff;
+  --me-band-hill: #6c8eff;
   --me-band-shape: rgba(255, 255, 255, 0.18);
   width: 100%;
   max-width: 64rem;
@@ -34,43 +34,319 @@
 
 @media (min-width: 1024px) {
   .me {
-    grid-template-columns: minmax(0, 1fr) 21rem;
-    align-items: start;
     padding: 1.5rem 1.5rem 3rem;
   }
-  .me-side {
-    position: sticky;
-    top: 1rem;
-  }
 }
 
-.me-col {
-  display: grid;
-  gap: var(--me-gap);
-  min-width: 0;
-}
-
-/* PHONE ORDER. Under 1024px the two columns dissolve (display: contents) so
-   every section is a direct item of .me, and `order` puts the streak
-   calendar right after Statistics instead of after the whole left column. */
-@media (max-width: 1023px) {
-  .me-col,
-  .me-side {
-    display: contents;
-  }
-  .me-slot-profile { order: 1; }
-  .me-slot-chests { order: 1; }
-  .me-slot-stats { order: 2; }
-  .me-slot-cal { order: 3; }
-  .me-slot-week { order: 4; }
-  .me-slot-badges { order: 5; }
-  .me-slot-tools { order: 6; }
-}
-
-/* Settings and pKa: one narrow column at every width, like a phone list. */
+/* pKa and Syllabus: one narrow column at every width, like a phone list. */
 .me.me--narrow {
   max-width: 40rem;
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* ------------------------------------------------------ sections panes -- */
+/*
+ * SectionPanes.tsx: the Me dashboard and Settings (owner, 19 Nov). One
+ * surface, no boxes inside boxes: the panel is the card, hairlines and space
+ * carry the groups. Wide (a container query, so the app's own sidebar is
+ * already subtracted): nav column + pane in one card. Narrow: a sticky strip
+ * of tabs under the app header, and the pane is the card.
+ */
+.me.me--panes {
+  max-width: 64rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.me-panes-host {
+  container: me-panes / inline-size;
+  min-width: 0;
+}
+
+.me-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+/* The tab strip. Sticky under the measured app header (--me-nav-top). A card
+   colour of its own, because the page ground is not a surface to write on
+   (Shell.tsx: coloured ink lives on a card). */
+.me-nav {
+  position: sticky;
+  top: var(--me-nav-top, 0px);
+  z-index: 5;
+  min-width: 0;
+  background: var(--bb-card);
+  border: 2px solid var(--me-line);
+  border-radius: 1rem;
+}
+
+/* A phone: the strip runs edge to edge like an app's sub bar, and on the Me
+   tab it meets the header with no ground between. */
+@media (max-width: 639px) {
+  .me-nav {
+    margin-inline: -1rem;
+    border-width: 0 0 2px;
+    border-radius: 0;
+  }
+  .me--panes > .me-panes-host:first-child .me-nav {
+    margin-top: -1rem;
+  }
+}
+
+.me-nav-scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 0.375rem 0.75rem;
+}
+
+.me-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fade only the edge with more hidden. A mask, so nothing is painted over the
+   tabs and the strip keeps its own colour underneath. */
+.me-nav-scroll[data-more-end="true"] {
+  mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+}
+.me-nav-scroll[data-more-start="true"] {
+  mask-image: linear-gradient(to left, black calc(100% - 2.5rem), transparent);
+}
+.me-nav-scroll[data-more-start="true"][data-more-end="true"] {
+  mask-image: linear-gradient(to right, transparent, black 2.5rem, black calc(100% - 2.5rem), transparent);
+}
+
+.me-nav-list,
+.me-nav-foot {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+/* A nav item: flat (a toolbar control, rule 5), colour only when chosen, no
+   movement. 44px tall at every width. */
+.me-nav-item {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  font: 800 0.9375rem/1.1 var(--font-display);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.me-nav-item[aria-selected="true"] {
+  background: var(--tab-active);
+  border-color: var(--tab-active-line);
+  color: var(--bb-primary-ink);
+}
+
+@media (hover: hover) {
+  .me-nav-item:hover:not([aria-selected="true"]) {
+    background: var(--bb-muted);
+    color: var(--bb-foreground);
+  }
+}
+
+/* Inset, because the scrolling strip clips anything drawn outside a tab. */
+.me-nav-item:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: -3px;
+}
+
+.me-nav-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.me-nav-icon svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.me-nav-meta {
+  display: none;
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pane, narrow: the one card. */
+.me-pane {
+  container: me-pane / inline-size;
+  min-width: 0;
+  background: var(--bb-card);
+  border: 2px solid var(--me-line);
+  border-radius: 1rem;
+  padding: 1rem;
+  overflow: clip;
+}
+
+.me-pane-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  font-weight: 900;
+  color: var(--bb-foreground);
+}
+
+.me-pane-body {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* Inside a pane the old cards lose their boxes; a hairline splits them. */
+.me-pane-body > .me-card,
+.me-progress > .me-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.me-pane .me-pane-body > * + *,
+.me-pane .me-progress > * + * {
+  border-top: 2px solid var(--me-line);
+  padding-top: 1.25rem;
+}
+
+/* The identity band is the pane's top edge, full bleed; its words keep the
+   pane's own side margin. */
+.me-pane-body > .me-hero {
+  --me-pane-pad: 1rem;
+  margin: -1rem -1rem 0;
+}
+.me-pane .me-hero-body {
+  padding: 0.875rem var(--me-pane-pad, 1rem) 0;
+}
+
+.me-progress {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* Wide pane: the calendar and the week side by side. */
+@container me-pane (min-width: 40rem) {
+  .me-progress {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .me-pane .me-progress > * + * {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* WIDE: one card, nav column on the left, a hairline, the pane. */
+@container me-panes (min-width: 42rem) {
+  .me-panel {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: 0;
+    background: var(--bb-card);
+    border: 2px solid var(--me-line);
+    border-radius: 1.25rem;
+    overflow: clip;
+  }
+  .me-nav {
+    align-self: start;
+    top: calc(var(--me-nav-top, 0px) + 0.75rem);
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .me-nav-scroll,
+  .me-nav-scroll[data-more-start="true"],
+  .me-nav-scroll[data-more-end="true"] {
+    flex-direction: column;
+    align-items: stretch;
+    overflow: visible;
+    padding: 1rem 0.75rem;
+    mask-image: none;
+  }
+  .me-nav-list,
+  .me-nav-foot {
+    flex-direction: column;
+  }
+  .me-nav-foot {
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--me-line);
+  }
+  .me-nav-item {
+    width: 100%;
+    padding: 0 0.75rem;
+  }
+  .me-nav-meta {
+    display: inline;
+  }
+  .me-pane {
+    min-height: 32rem;
+    border: 0;
+    border-left: 2px solid var(--me-line);
+    border-radius: 0;
+    padding: 1.5rem 1.75rem 2rem;
+  }
+  .me-pane-body > .me-hero {
+    --me-pane-pad: 1.75rem;
+    margin: -1.5rem -1.75rem 0;
+    border-radius: 0;
+  }
+  .me-pane-title {
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* The stat tiles: four across once the pane has room. */
+@container me-pane (min-width: 40rem) {
+  .me-pane .me-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Settings rows inside a pane: no card per group. Each setting is one item of
+   .me-rows and a hairline sits between items, so a row and the segment under
+   it stay one setting. Rows run to the hairlines' width, no further. */
+.me-rows {
+  display: grid;
+  min-width: 0;
+}
+.me-rows .me-row {
+  border-top: 0;
+  padding-inline: 0;
+}
+/* After the rule above and one class stronger than `> * + *`, so a row that
+   is itself an item (Focus timer, Language) still gets its hairline. */
+.me-rows > :not(:first-child) {
+  border-top: 2px solid var(--me-line);
+}
+.me-rows .me-seg-wrap {
+  padding: 0.125rem 0 1rem;
+}
+/* A control beside its label drops under it when the pane is too narrow. */
+.me-rows .me-row-static {
+  flex-wrap: wrap;
+  row-gap: 0.625rem;
+}
+.me-rows .me-row-static > .me-row-text {
+  flex: 1 1 6rem;
 }
 
 .me-subhead {
@@ -201,7 +477,7 @@ a.me-icon-btn {
   bottom: 0.125rem;
   height: 0.875rem;
   border-radius: 999px;
-  background: rgba(29, 22, 64, 0.28);
+  background: rgba(19, 27, 55, 0.28);
 }
 
 /* Settings, as a white key with a lip in the band's corner. */
@@ -886,6 +1162,19 @@ button.me-row:active {
   gap: 0.125rem;
   min-height: 3.5rem;
   padding: 0.375rem 0.25rem;
+}
+
+/* Page colour's five swatches: three across on a phone, five when the pane
+   is wide. In one flex row each label had about 56px at 390px and "Lavender"
+   ran into "Deep blue". */
+.me-seg--swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@container me-pane (min-width: 28rem) {
+  .me-seg--swatches {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .me-seg-sub {

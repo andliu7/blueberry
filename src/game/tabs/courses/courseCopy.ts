@@ -57,10 +57,10 @@ export const COURSE_SHORT: Record<CourseId, string> = {
 };
 
 export const COURSE_BLURB: Record<CourseId, string> = {
-  gen_chem_1: "Stoichiometry, gas laws, thermochemistry, and the habits of a correct number.",
+  gen_chem_1: "Stoichiometry, gas laws, thermochemistry, and getting the number right.",
   gen_chem_2: "Kinetics, equilibrium, acids and bases, titration curves, electrochemistry.",
   orgo_1: "Structure, stereochemistry, substitution and elimination, the first mechanisms.",
-  orgo_2: "Spectroscopy first, then aromatics, the acyl ladder, enolates. The flagship.",
+  orgo_2: "Spectroscopy first, then aromatics, the acyl ladder and enolates.",
   dat: "A review track over all four courses, weighted to what the DAT asks.",
   mcat: "The same review, weighted to the MCAT's chemistry and biochemistry overlap.",
 };

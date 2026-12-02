@@ -334,9 +334,17 @@ describe("the checkpoint run", () => {
     // planUnits itself lives in PathwayTab.tsx, which imports the app's hooks
     // and cannot load outside a document, so the control flow is reproduced
     // and every piece of arithmetic is imported.
-    const unit = PATHWAY_UNITS.find((candidate) => unitShape(candidate).checkpoint.length >= 3);
-    expect(unit, "the map must carry a unit with a real checkpoint").toBeDefined();
-    const checkpoint = unitShape(unit!).checkpoint;
+    // CHANGED 2026-11-30 (UNIT-2-PLAN): Unit 2 was the map's only all-gate unit and is a lesson unit now, so when
+    // no unit on the map has a checkpoint run, the layout is checked on a three-gate unit built here.
+    const unit =
+      PATHWAY_UNITS.find((candidate) => unitShape(candidate).checkpoint.length >= 3) ??
+      ({
+        id: "ux",
+        title: "Unit X",
+        nodes: [1, 2, 3].map((i) => ({ id: `ux-gate-${i}`, kind: "gate", title: `Gate ${i}`, blurb: "", playable: { kind: "beat", id: `ux-gate-${i}` } })),
+      } as unknown as (typeof PATHWAY_UNITS)[number]);
+    const checkpoint = unitShape(unit).checkpoint;
+    expect(checkpoint.length, "the checked unit must carry a real checkpoint").toBeGreaterThanOrEqual(3);
     const rows: TrailPoint[] = checkpoint.map((_node, i) => point(195 + trackWind(i) * 66, 120 + i * 88, "main"));
     const spine: TrailPoint[] = [point(195, 32, "main"), ...rows, point(195, 120 + rows.length * 88, "main")];
     const segments = trailSegments(spine);

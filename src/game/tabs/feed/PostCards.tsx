@@ -209,7 +209,7 @@ export function NudgeCard({ counted, streak, week }: { readonly counted: boolean
       </div>
       <p className="fp-when fp-when--solo">Today</p>
       <p className="fp-text fp-text--big">
-        {counted ? "Streak safe for today. Come back tomorrow to keep it going!" : "Complete a lesson every day to maintain your streak!"}
+        {counted ? "Today counts. See you tomorrow." : "One lesson today adds a day to your streak."}
       </p>
       <a href={hrefForTab(counted ? "cards" : "pathway")} className="fp-outline press">
         {counted ? "Review cards" : "Start a lesson"}

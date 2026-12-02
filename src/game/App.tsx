@@ -14,6 +14,7 @@
  */
 
 import { FocusProvider } from "./tabs/focus/FocusProvider";
+import { StrictGate } from "./tabs/focus/StrictGate";
 import { lazy, Suspense, useEffect } from "react";
 import { Shell } from "./app/Shell";
 import { useHashRoute, navigate } from "./app/useHashRoute";
@@ -31,6 +32,7 @@ import { isStaffRole } from "./admin/staff";
 import { AdminSignIn } from "./admin/AdminSignIn";
 import { getSupabase } from "@/lib/supabase";
 import { AssessmentScope } from "./app/ui/toolAccess";
+import { previewAllowed } from "./app/previewGate";
 
 const Onboarding = lazy(() => import("./onboarding/Onboarding"));
 const BeatRunner = lazy(() => import("./beats/BeatRunner").then((m) => ({ default: m.BeatRunner })));
@@ -69,6 +71,9 @@ const PilotArrowGallery = lazy(() => import("./tabs/trainer/engine/ArrowGallery"
  */
 const PilotTrainerGallery = lazy(() => import("./tabs/trainer/engine/TrainerGallery"));
 
+/** The stereocenter walk question's preview, at #/app/gallery/stereo-walk (gauntlet 30 Nov, piece C). Development only, lazy. */
+const StereoWalkGallery = lazy(() => import("./sandbox/StereoWalkGallery"));
+
 /**
  * The glossary, at #/app/glossary. Lazy like the tabs: its RDKit drawings and
  * the reaction table are about 25 KB gzipped that a student who never opens it
@@ -80,6 +85,8 @@ const NamingPage = lazy(() => import("./naming/NamingPage"));
 
 /** The shop, at #/app/shop. Lazy: only a student who opens it from the diamond counter pays for it. */
 const ShopPage = lazy(() => import("./shop/ShopPage"));
+/** The sandbox, at #/app/sandbox. Lazy: its stereo data and (when opened) Ketcher never join the first paint. */
+const SandboxPage = lazy(() => import("./sandbox/SandboxPage"));
 /** Saved mistakes and their practice run, at #/app/mistakes. */
 const MistakesPage = lazy(() => import("./mistakes/MistakesPage"));
 
@@ -90,6 +97,8 @@ const HexGallery = lazy(() => import("./app/ui/HexGallery"));
 
 /** The streak page states, at #/app/gallery/streak?state=lit. Development only, lazy. */
 const CelebrationGallery = lazy(() => import("./lesson/CelebrationGallery"));
+/** The full-screen Bloom moments, at #/app/gallery/moments?m=lesson. Development only, lazy. */
+const MomentsGallery = lazy(() => import("./mascot/moments/MomentsGallery"));
 const StreakGallery = lazy(() => import("./lesson/StreakGallery"));
 
 /** The lesson-start card states, at #/app/gallery/start?state=ready. Development only, lazy. */
@@ -106,6 +115,18 @@ const ChestGallery = lazy(() => import("./chest/ChestGallery"));
  */
 const AdminViewer = lazy(() => import("./admin/AdminViewer"));
 
+/**
+ * The paywall TEST preview, at #/app/pro/offer. The DEV check is written here,
+ * on the import itself, so a production build drops the whole chunk.
+ * previewAllowed() is the second lock, checked where the route renders.
+ */
+const PaywallPreview = import.meta.env.DEV ? lazy(() => import("./paywallPreview/PaywallPreview")) : null;
+
+/** True only on a dev server opened on this machine. */
+function proPreviewOpen(): boolean {
+  return previewAllowed({ dev: import.meta.env.DEV, hostname: window.location.hostname });
+}
+
 const params = new URLSearchParams(window.location.search);
 /** The measurement scripts need the canvas with no onboarding in front of it. */
 const MEASURING = params.get("auto") === "1" || params.get("stats") === "1" || params.get("targets") === "1";
@@ -120,7 +141,10 @@ function AppRoutes() {
   // that first demands a placement quiz is a workbench nobody reaches.
   // The staff viewer is exempt for the same reason: an admin on a fresh device
   // opens it to read lessons, not to take the placement quiz.
-  const needsOnboarding = !snapshot.onboardingDone && !MEASURING && route.kind !== "gallery" && route.kind !== "admin";
+  // The paywall test preview is exempt too, where it is allowed to render at all.
+  const proPreview = route.kind === "pro" && proPreviewOpen();
+  const needsOnboarding =
+    !snapshot.onboardingDone && !MEASURING && route.kind !== "gallery" && route.kind !== "admin" && !proPreview;
   useEffect(() => {
     if (needsOnboarding && route.kind !== "onboarding") navigate(hrefForOnboarding("welcome"));
   }, [needsOnboarding, route.kind]);
@@ -173,6 +197,14 @@ function Body({
         <Suspense fallback={<TabSkeleton label="the arrow workbench" />}>
           <BootReady />
           <PilotArrowGallery />
+        </Suspense>
+      );
+    }
+    if (route.name === "moments") {
+      return (
+        <Suspense fallback={<TabSkeleton label="the Bloom moments" />}>
+          <BootReady />
+          <MomentsGallery />
         </Suspense>
       );
     }
@@ -241,6 +273,14 @@ function Body({
         </Suspense>
       );
     }
+    if (route.name === "stereo-walk") {
+      return (
+        <Suspense fallback={<TabSkeleton label="the stereocenter walk" />}>
+          <BootReady />
+          <StereoWalkGallery />
+        </Suspense>
+      );
+    }
     if (route.name === "pilot-trainer") {
       return (
         <Suspense fallback={<TabSkeleton label="the pilot trainer" />}>
@@ -259,6 +299,18 @@ function Body({
 
   if (route.kind === "admin") return <AdminGate node={route.node} />;
 
+  if (route.kind === "pro") {
+    if (PaywallPreview !== null && proPreviewOpen()) {
+      return (
+        <Suspense fallback={<TabSkeleton label="the test preview" />}>
+          <BootReady />
+          <PaywallPreview step={route.step} reducedMotion={reducedMotion} />
+        </Suspense>
+      );
+    }
+    return <ToPath />;
+  }
+
   if (route.kind === "onboarding") {
     return (
       <Suspense fallback={<TabSkeleton label="the placement quiz" />}>
@@ -270,7 +322,7 @@ function Body({
 
   if (route.kind === "lesson" && reviewCheckpointFor(route.node) !== null) {
     return (
-      <Suspense fallback={<TabSkeleton label="the review" />}>
+      <Suspense fallback={<TabSkeleton label="the review" variant="quiz" />}>
         <BootReady />
         <ReviewRun key={route.node} id={route.node} reducedMotion={reducedMotion} onExit={() => navigate(hrefForTab("pathway"))} />
       </Suspense>
@@ -279,7 +331,7 @@ function Body({
 
   if (route.kind === "lesson" && TEST_OUT_ID.test(route.node)) {
     return (
-      <Suspense fallback={<TabSkeleton label="the test-out" />}>
+      <Suspense fallback={<TabSkeleton label="the test-out" variant="quiz" />}>
         <BootReady />
         <AssessmentScope>
           <TestOutRun key={route.node} id={route.node} reducedMotion={reducedMotion} onExit={() => navigate(hrefForTab("pathway"))} />
@@ -291,7 +343,7 @@ function Body({
   if (route.kind === "lesson") {
     const challenge = hashParam(CHALLENGE_PARAM) === "1";
     return (
-      <Suspense fallback={<TabSkeleton label="the lesson" />}>
+      <Suspense fallback={<TabSkeleton label="the lesson" variant="lesson" />}>
         <BootReady />
         {/* Keyed on node AND mode: a key change makes React throw the old
             runner away and mount a fresh one, so a Practice run can never
@@ -324,7 +376,7 @@ function Body({
 
   if (route.kind === "glossary") {
     return (
-      <Suspense fallback={<TabSkeleton label="the glossary" />}>
+      <Suspense fallback={<TabSkeleton label="the glossary" variant="glossary" />}>
         <BootReady />
         <GlossaryPage entry={route.entry} reducedMotion={reducedMotion} />
       </Suspense>
@@ -340,6 +392,24 @@ function Body({
     );
   }
 
+  if (route.kind === "sandbox") {
+    // A bar item since 2 Dec (owner: "replace the bottom right corner button
+    // with the sandbox"), so it renders inside the Shell, with the bar and the
+    // header around it. Same Shell element as the tab routes below, so going
+    // between Focus and Sandbox keeps the shell mounted and can slide.
+    return (
+      <Shell route={route}>
+        <Suspense fallback={<TabSkeleton label="the sandbox" />}>
+          <BootReady />
+          {/* Strict focus mode can switch the Sandbox off (Focus > Block apps); on by default. */}
+          <StrictGate surface="sandbox">
+            <SandboxPage mode={route.mode} id={route.id} reducedMotion={reducedMotion} />
+          </StrictGate>
+        </Suspense>
+      </Shell>
+    );
+  }
+
   if (route.kind === "naming") {
     return (
       <Suspense fallback={<TabSkeleton label="naming and acid-base" />}>
@@ -351,7 +421,7 @@ function Body({
 
   if (route.kind === "shop") {
     return (
-      <Suspense fallback={<TabSkeleton label="the shop" />}>
+      <Suspense fallback={<TabSkeleton label="the shop" variant="shop" />}>
         <BootReady />
         <ShopPage reducedMotion={reducedMotion} />
       </Suspense>
@@ -359,6 +429,17 @@ function Body({
   }
 
   return <Shell route={route} />;
+}
+
+/** A route that exists but has nothing to draw here lands on the path. */
+function ToPath() {
+  useEffect(() => navigate(hrefForTab("pathway")), []);
+  return (
+    <>
+      <BootReady />
+      <TabSkeleton label="Blueberry" />
+    </>
+  );
 }
 
 /**
@@ -443,7 +524,7 @@ function AdminGate({ node }: { readonly node: string | null }) {
     );
   }
   return (
-    <Suspense fallback={<TabSkeleton label="the lesson viewer" />}>
+    <Suspense fallback={<TabSkeleton label="the lesson viewer" variant="admin" />}>
       <BootReady />
       <AdminViewer node={node} />
     </Suspense>

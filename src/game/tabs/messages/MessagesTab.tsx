@@ -39,6 +39,15 @@ import {
   reminderLines,
   type ThreadId,
 } from "./messagesModel";
+import { describeNext, getFocusSession, scheduleState } from "@/lib/focusSession";
+import { useDueSkills } from "../../practice-ladder/skillJournal";
+
+/** The next scheduled focus session, or one open now, as a reminder line. */
+function focusNextLine(now: number): string | null {
+  const next = scheduleState(getFocusSession().plan.schedules, now);
+  if (next === null) return null;
+  return next.kind === "now" ? "a scheduled session is on now" : describeNext(next.startsAt, now);
+}
 import { answer, type AskState } from "../chat/askModel";
 import { ReactionAnswer } from "../chat/ReactionAnswer";
 import "../social/social.css";
@@ -91,12 +100,14 @@ export default function MessagesTab() {
   const open: ThreadId | null = rest[0] === "bloom" || rest[0] === "reminders" ? rest[0] : null;
 
   const state = useStudyState();
+  // Skills due for a revisit (practice-ladder, piece H): one line in Study reminders.
+  const skillsDue = useDueSkills(state.now).length;
   // useSyncExternalStore: React's tear-free way to read a store that lives outside React.
   const stored = useSyncExternalStore(messages.subscribe, messages.getSnapshot, messages.getSnapshot);
 
   // A few dozen strings at most, so it is rebuilt per render rather than memoised.
   const bloom = bloomThread(stored, bloomNudges(state.input), state.now, state.tz);
-  const reminders: ChatMessage[] = reminderLines({ ...state.reminders, today: state.today, cardsDue: state.input.cardsDue }).map(
+  const reminders: ChatMessage[] = reminderLines({ ...state.reminders, today: state.today, cardsDue: state.input.cardsDue, focusNext: focusNextLine(state.now), skillsDue }).map(
     (text, index) => ({ name: REMINDERS, title: REMINDERS_TITLE, text, time: index === 0 ? "Today" : undefined }),
   );
 

@@ -10,8 +10,8 @@
  *    the distance scrolled), instead of fading out over one section.
  *  - The stars are drawn in `currentColor`, so pathStars.css picks the colour
  *    per theme: soft violet on the light ground, near white at night.
- *  - The supernovas are a four-point star flash that closes to a red or blue
- *    glow with a slight ripple (owner, 2026-10-20); the look is in pathStars.css.
+ *  - No supernovas: the four-point flash and its red or blue glow came out on
+ *    2026-11-15 (owner: "remove supernovas in the background of the path").
  *
  * How it stays cheap (from the original):
  *  - Each layer is ONE 1px element whose box-shadow draws every star, so the
@@ -23,12 +23,11 @@
  *  - The pointer lean uses motion's useSpring, and the scroll follow writes
  *    the transform straight to the DOM in one requestAnimationFrame, so React
  *    never re-renders per frame.
- *  - Shooting stars and pops are elements that play a CSS animation and then
+ *  - Shooting stars are elements that play a CSS animation and then
  *    remove themselves.
  *  - Stars are generated in an effect after the first render.
  *  - With the tab hidden or under reduced motion (html[data-motion="reduced"])
- *    nothing runs: no drift, no follow, no shooting stars, no pops. Reduced
- *    motion shows two still supernova glows instead, so the sky keeps them.
+ *    nothing runs: no drift, no follow, no shooting stars.
  *
  * Decoration only: aria-hidden, pointer-events none.
  */
@@ -49,8 +48,6 @@ const FOLLOW = 0.07;
 const LEAN = 0.02;
 /** Seconds for the slowest layer to drift one tile; the others take 2x and 3x. */
 const DRIFT_S = 120;
-/** A supernova leaves a red or a blue glow; pathStars.css holds the colours per theme. */
-const POP_TONES = ["red", "blue"] as const;
 
 function shadows(count: number): string {
   const out: string[] = [];
@@ -131,26 +128,7 @@ export function PathStars() {
         }
         shoot();
       }, rand(4000, 10000));
-    // A supernova every 8 to 18 seconds: a four-point star flashes and closes,
-    // leaving a red or blue glow and one ripple. The four parts are empty <i>
-    // elements, each animated by its own keyframe in pathStars.css; the whole
-    // thing is gone after 2.8s, once the glow (0.45s delay + 2.2s) has faded.
-    const pop = () =>
-      later(() => {
-        if (live()) {
-          const el = spawn(
-            "path-stars-pop",
-            { left: `${rand(6, 94)}%`, top: `${rand(6, 88)}%`, "--s": `${rand(44, 80)}px` },
-            2800,
-          );
-          el.dataset.tone = POP_TONES[Math.floor(Math.random() * POP_TONES.length)];
-          el.innerHTML =
-            '<i class="path-stars-bloom"></i><i class="path-stars-flash"></i><i class="path-stars-glow"></i><i class="path-stars-ripple"></i>';
-        }
-        pop();
-      }, rand(8000, 18000));
     shoot();
-    pop();
 
     // Lean away from the pointer, read from the window because the path's
     // content sits above the sky and would swallow the sky's own events.
@@ -188,9 +166,6 @@ export function PathStars() {
         </div>
       </motion.div>
       <div ref={fxRef} className="path-stars-fx" />
-      {/* Reduced motion only (CSS shows them): two supernovas held as still glows. */}
-      <span className="path-stars-still" data-tone="red" style={{ left: "14%", top: "52%" }} />
-      <span className="path-stars-still" data-tone="blue" style={{ left: "78%", top: "64%" }} />
     </div>
   );
 }

@@ -41,7 +41,7 @@ export function bloomNudges(input: NudgeInput): readonly string[] {
   const lines: string[] = [input.name ? `Hi ${input.name}! Here is where you are today.` : "Hi! Here is where you are today."];
 
   if (input.streak === 0) lines.push("No streak yet. One lesson starts it.");
-  else if (input.todayCounted) lines.push(`Day ${input.streak} of your streak is done. Nice work.`);
+  else if (input.todayCounted) lines.push(`Day ${input.streak} of your streak is done. Anything else today is extra.`);
   else lines.push(`Your streak is at ${plural(input.streak, "day", "days")}. One lesson today keeps it going.`);
 
   lines.push(
@@ -100,6 +100,10 @@ export function reminderLines(input: {
   readonly examDate: string | null;
   readonly today: string;
   readonly cardsDue: number;
+  /** The next scheduled focus session as a line ("Next session Tue 6:00 pm"), from lib/focusSession.ts. */
+  readonly focusNext?: string | null;
+  /** Skills due for a revisit (practice-ladder/revisit.ts). */
+  readonly skillsDue?: number;
 }): readonly string[] {
   const lines: string[] = [];
   if (input.hour !== null) lines.push(`Your daily study reminder is set for ${hourLabel(input.hour)}.`);
@@ -110,6 +114,8 @@ export function reminderLines(input: {
     else if (left === 0) lines.push("Exam day. Good luck!");
   }
   if (input.cardsDue > 0) lines.push(`Today: ${plural(input.cardsDue, "card", "cards")} to review.`);
+  if ((input.skillsDue ?? 0) > 0) lines.push(`Today: ${plural(input.skillsDue ?? 0, "skill", "skills")} to revisit.`);
+  if (input.focusNext) lines.push(`Focus: ${input.focusNext}.`);
   return lines;
 }
 

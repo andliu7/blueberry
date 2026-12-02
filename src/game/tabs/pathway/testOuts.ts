@@ -25,8 +25,8 @@ import { reviewsAfter } from "./reviewCheckpoints";
 import { chestIdFor, splitSections } from "./pathwaySections";
 import { roadOf, unitShape } from "./unitShape";
 
-/** Units whose lessons have question pools to draw a test from (content/u1 to u10). */
-export const TEST_OUT_UNITS: ReadonlySet<string> = new Set(["u1", "u2", "u3", "u4", "u5", "u6", "u7", "u8", "u9", "u10"]);
+/** Units whose lessons have question pools to draw a test from (content/u1 to u10, and u13). */
+export const TEST_OUT_UNITS: ReadonlySet<string> = new Set(["u1", "u2", "u3", "u4", "u5", "u6", "u7", "u8", "u9", "u10", "u13"]);
 
 /** Questions in a unit exam. */
 export const UNIT_EXAM_SIZE = 20;

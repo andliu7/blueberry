@@ -1,0 +1,633 @@
+/*
+ * Page-shaped loading states (Skeleton.tsx). The shimmer itself is `.skeleton`
+ * in theme.css, which already freezes under reduced motion; this file only
+ * places blocks. Owner, 1 Dec 2026: "make the skeleton loading page actually
+ * match where the text boxes are on the page that's loading."
+ *
+ * This file is imported by Skeleton.tsx, which sits in the entry chunk, so its
+ * rules are on the page BEFORE the lazy chunk (and that chunk's own CSS)
+ * arrives. That is why the layouts are copied here rather than borrowed from
+ * the real pages' class names: a class whose CSS ships with the lazy chunk
+ * would be unstyled at exactly the moment the skeleton is on screen.
+ */
+
+/* IN THE COMPONENTS LAYER, so a Tailwind utility on a block (rounded-full,
+   flex-1, md:hidden, a margin) still wins over these defaults, the same way it
+   does over the rest of the app's component rules (index.css). Unlayered, the
+   `.sk-block` radius and `flex: none` silently beat every utility. */
+@layer components {
+  /* A line of text: a box one line-height tall with a bar about cap height
+     inside, so the bar sits where the glyphs will and the box takes the room the
+     line will. --sk-fs and --sk-lh come from the real text's style. */
+  .sk-line {
+    display: flex;
+    align-items: center;
+    height: var(--sk-lh, 1.5rem);
+    max-width: 100%;
+  }
+  .sk-line > .skeleton {
+    display: block;
+    width: 100%;
+    height: calc(var(--sk-fs, 1rem) * 0.72);
+    border-radius: 999px;
+  }
+  .sk-block {
+    display: block;
+    flex: none;
+    border-radius: 1rem;
+  }
+
+  .sk {
+    min-width: 0;
+  }
+
+  /* ---- Path (tabs/pathway: pathSideTabs.css + pathway.css) ---------------- */
+  .sk-path {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .sk-path__rail {
+    /* Sticky like .psec__rail: under a 61px header it settles at 4.5rem, which is where its tabs land. */
+    position: sticky;
+    top: 4.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 0 0 0.375rem;
+  }
+  .sk-path__tab {
+    width: 2.875rem;
+    height: 2.875rem;
+    border-radius: 0.875rem;
+  }
+  @media (min-width: 48rem) {
+    .sk-path {
+      display: block;
+    }
+    .sk-path__rail {
+      display: none;
+    }
+  }
+  .sk-path__bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.35rem 0 0.5rem;
+  }
+  /* 90px where the unit name wraps to two lines (a phone), 73px where it fits on one. */
+  .sk-path__card {
+    height: 5.625rem;
+    margin-bottom: 4px;
+    border-radius: 16px;
+  }
+  @media (min-width: 48rem) {
+    .sk-path__card {
+      height: 4.5625rem;
+    }
+  }
+  .sk-path__prog {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 0.25rem;
+  }
+  .sk-path__track {
+    flex: 1 1 auto;
+    height: 0.875rem;
+    border-radius: 999px;
+  }
+  .sk-path__section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 auto;
+    container-type: inline-size;
+  }
+  .sk-path__divider {
+    width: 14rem;
+    height: 3.4375rem;
+    margin-top: 3px;
+    border-radius: 16px;
+  }
+  .sk-path__cards-link {
+    width: 16.25rem;
+    height: 2.125rem;
+    margin-top: 0.6875rem;
+    border-radius: 16px;
+  }
+  /* One stop: the chip (88 x 76 with its lip) in a row padded by the path's
+     22px seam, pushed sideways by the wind like .path-row__slab. */
+  .sk-path__row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 22px 0;
+  }
+  .sk-path__node {
+    width: 5.5rem;
+    height: 4.75rem;
+    border-radius: 50%;
+    transform: translateX(calc(var(--wind, 0) * min(26px, 6.6vw, max(0px, calc((50cqi - 6.5rem) / 1.7)))));
+  }
+
+  /* ---- Shop (shop/shop.css) ----------------------------------------------- */
+  /* Inside the Path screen on a phone the rail lies in a row above the shop
+     (shop.css, .psec:has(... .shop-page[data-embedded])). */
+  @media (max-width: 47.99rem) {
+    .sk-path--shop {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sk-path__rail--row {
+      position: static;
+      flex-direction: row;
+      padding: 0.75rem 0.5rem 0;
+    }
+  }
+  .sk-shop__header {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem 0.625rem;
+    background: var(--bb-card);
+    border-bottom: 2px solid var(--bb-border);
+  }
+  .sk-shop__main {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    width: 100%;
+    min-width: 0;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1.25rem 0.75rem 2rem;
+  }
+  @media (max-width: 30rem) {
+    .sk-shop__main {
+      padding-inline: 0.5rem;
+    }
+  }
+  .sk-shop__ribbon-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0 0 0.75rem;
+  }
+  .sk-shop__ribbon {
+    width: min(100%, 26rem);
+    height: 44px;
+    border-radius: 0.25rem;
+  }
+  /* Measured at 1280 (2 Dec): 18px 16px of shelf padding and 16px between tiles
+     once the shelf is wide; the phone values are shop.css's narrow rule. */
+  .sk-shop__shelf {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 18px 16px;
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--bb-primary) 6%, var(--bb-card));
+  }
+  .sk-shop__shelf--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 43.99rem) {
+    .sk-shop__shelf {
+      gap: 1rem 0.375rem;
+      padding: 0.875rem 0.375rem;
+    }
+    .sk-shop__shelf--2 {
+      gap: 1rem 0.625rem;
+    }
+  }
+  .sk-shop__tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px 10px 20px;
+    border-radius: 16px;
+    background: var(--bb-card);
+  }
+  .sk-shop__rarity {
+    width: 100%;
+    height: 21px;
+    border-radius: 8px;
+  }
+  .sk-shop__art {
+    width: 100%;
+    aspect-ratio: 271 / 234;
+    border-radius: 14px;
+  }
+  /* A phone tile, measured at 390: tighter padding and gaps, a 1:1.3 art frame, a 40px key. */
+  @media (max-width: 43.99rem) {
+    .sk-shop__tile {
+      gap: 4px;
+      padding: 10px 7px 18px;
+    }
+    .sk-shop__tile .sk-line {
+      height: 15px;
+    }
+    .sk-shop__art {
+      aspect-ratio: 1 / 1.3;
+    }
+    .sk-shop__tile > .sk-shop__price {
+      height: 40px;
+      margin-top: 10px;
+    }
+  }
+  .sk-shop__price {
+    width: 100%;
+    height: 52px;
+    margin-top: 7px;
+    border-radius: 12px;
+  }
+
+  /* ---- Feed (tabs/feed/feed.css + tabs/social/social.css) ----------------- */
+  .sk-feed {
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  @media (min-width: 768px) {
+    .sk-feed {
+      padding: 1.5rem;
+    }
+  }
+  .sk-feed__main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    min-width: 0;
+  }
+  .sk-feed__welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+    margin-bottom: 8px;
+    border: 1px solid var(--bb-border);
+    border-radius: 26px;
+    background: var(--bb-card);
+  }
+  .sk-feed__banner {
+    width: 100%;
+    height: 156px;
+    border-radius: 16px;
+  }
+  .sk-feed__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 14px 16px;
+    margin-bottom: 28px;
+    border: 1px solid color-mix(in srgb, var(--bb-border) 70%, transparent);
+    border-radius: 26px;
+    background: var(--bb-card);
+  }
+  .sk-feed__rail {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .sk-feed {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: 2rem;
+      align-items: start;
+    }
+    .sk-feed__rail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 3px;
+    }
+  }
+
+  /* ---- Me (tabs/me/me.css, SectionPanes) ---------------------------------- */
+  .sk-me {
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+  }
+  @media (min-width: 1024px) {
+    .sk-me {
+      padding: 1.5rem 1.5rem 3rem;
+    }
+  }
+  .sk-me__host {
+    container: sk-me / inline-size;
+    min-width: 0;
+  }
+  .sk-me__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .sk-me__nav {
+    display: flex;
+    gap: 0.25rem;
+    overflow: hidden;
+    padding: 0.375rem 0.75rem;
+    background: var(--bb-card);
+    border: 2px solid var(--bb-border);
+    border-radius: 1rem;
+  }
+  @media (max-width: 639px) {
+    .sk-me__nav {
+      margin: -1rem -1rem 0;
+      border-width: 0 0 2px;
+      border-radius: 0;
+    }
+  }
+  .sk-me__item {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+  }
+  .sk-me__pane {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 1rem;
+    background: var(--bb-card);
+    border: 2px solid var(--bb-border);
+    border-radius: 1rem;
+    overflow: clip;
+  }
+  .sk-me__hero {
+    height: 10.5rem;
+    margin: -1rem -1rem 0;
+    border-radius: 0;
+    width: auto;
+  }
+  /* The pane's sections are split by a hairline, as .me-pane-body > * + * is. */
+  .sk-me__slot {
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--bb-border);
+  }
+  .sk-me__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  @container sk-me (min-width: 42rem) {
+    .sk-me__panel {
+      grid-template-columns: 13.5rem minmax(0, 1fr);
+      gap: 0;
+      background: var(--bb-card);
+      border: 2px solid var(--bb-border);
+      border-radius: 1.25rem;
+      overflow: clip;
+    }
+    .sk-me__nav {
+      flex-direction: column;
+      align-self: start;
+      margin: 0;
+      padding: 1rem 0.75rem;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .sk-me__item {
+      padding: 0 0.75rem;
+    }
+    .sk-me__pane {
+      min-height: 32rem;
+      border: 0;
+      border-left: 2px solid var(--bb-border);
+      border-radius: 0;
+      padding: 1.5rem 1.75rem 2rem;
+      align-content: start;
+    }
+    .sk-me__hero {
+      margin: -1.5rem -1.75rem 0;
+    }
+    .sk-me__stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- Glossary (glossary/glossary.css) ----------------------------------- */
+  .sk-gl__card {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.875rem;
+    margin-top: 0.625rem;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--bb-border);
+    border-radius: 1rem;
+    background: var(--bb-card);
+  }
+  .sk-gl__art {
+    display: grid;
+    place-items: center;
+  }
+  @media (min-width: 36rem) {
+    .sk-gl__card {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+
+  /* ---- Periodic table ----------------------------------------------------- */
+  .sk-pt__legend {
+    width: 100%;
+    height: 57px;
+    border-radius: 1rem;
+  }
+  .sk-pt__viewport {
+    padding: 6px;
+    border: 2px solid var(--bb-border);
+    border-radius: 1rem;
+    background: var(--bb-card);
+    overflow: hidden;
+  }
+  /* Measured at 1280: 51 x 49 tiles on a ~54px step, 21px between row 7 and the f-block. */
+  .sk-pt__table {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    grid-template-rows: repeat(7, auto) 10px repeat(2, auto);
+    gap: 5.5px 3.4px;
+    width: 100%;
+  }
+  .sk-pt__cell {
+    aspect-ratio: 51 / 49;
+    border-radius: 0.375rem;
+  }
+  .sk-pt__picked {
+    grid-column: 3 / 13;
+    grid-row: 1 / 4;
+    margin: 0 4px 6px;
+    border-radius: 0.75rem;
+  }
+  .sk-pt__detail {
+    width: 100%;
+    height: 434px;
+    border-radius: 1rem;
+  }
+  /* A phone does not shrink the table to fit: it opens at a readable 48 x 46
+     tile in a 487px pannable window, the rest off to the right (measured at 390). */
+  @media (max-width: 47.99rem) {
+    .sk-pt__viewport {
+      height: 487px;
+    }
+    .sk-pt__table {
+      grid-template-columns: repeat(18, 48px);
+      column-gap: 3px;
+      width: max-content;
+    }
+    .sk-pt__cell {
+      aspect-ratio: 48 / 46;
+    }
+    .sk-pt__detail {
+      height: 674px;
+    }
+  }
+
+  /* ---- Staff pages (admin/adminHome.css + adminHomeDesk.css) -------------- */
+  .sk-ah__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    overflow: hidden;
+    padding: 0.375rem 1rem;
+    border-bottom: 2px solid var(--bb-border);
+  }
+  .sk-ah__brand,
+  .sk-ah__label,
+  .sk-ah__icon {
+    display: none;
+  }
+  .sk-ah__item {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 0.75rem;
+  }
+  .sk-ah__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+  }
+  .sk-ah__desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+  }
+  .sk-ah__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--bb-border);
+    border-radius: 12px;
+    background: var(--bb-card);
+  }
+  /* Measured: 533 / 281 stacked on a phone, 449 / 362 side by side at 1280. */
+  .sk-ah__tasks {
+    min-height: 533px;
+  }
+  .sk-ah__note {
+    min-height: 281px;
+  }
+  @media (min-width: 900px) {
+    .sk-ah {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      align-items: start;
+    }
+    .sk-ah__nav {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      height: 100dvh;
+      padding: 1rem 0.75rem;
+      border-right: 2px solid var(--bb-border);
+      border-bottom: 0;
+    }
+    .sk-ah__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      height: 44px;
+      padding: 0 4px;
+      margin-bottom: 10px;
+    }
+    .sk-ah__label {
+      display: flex;
+    }
+    .sk-ah__icon {
+      display: block;
+    }
+    .sk-ah__main {
+      padding: 1rem 1.5rem 3rem;
+    }
+  }
+  @media (min-width: 1101px) {
+    .sk-ah__tasks {
+      min-height: 449px;
+    }
+    .sk-ah__note {
+      min-height: 362px;
+    }
+    .sk-ah__desk {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+      gap: 1.25rem;
+    }
+  }
+
+  /* ---- NMR and IR (tabs/spectra/rangeChart.css on periodic.css's .pt-root) - */
+  .sk-sp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    container-type: inline-size;
+  }
+  .sk-sp__layout {
+    display: grid;
+    gap: 0.875rem;
+  }
+  /* 885px tall in one column, 849px beside the side panel (measured 2 Dec). */
+  .sk-sp__graph {
+    width: 100%;
+    height: 885px;
+    border-radius: 1rem;
+  }
+  .sk-sp__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .sk-sp__panel {
+    width: 100%;
+    height: 36rem;
+    border-radius: 1rem;
+  }
+  @container (min-width: 60rem) {
+    .sk-sp__layout {
+      grid-template-columns: minmax(0, 1fr) 23rem;
+    }
+    .sk-sp__graph {
+      height: 849px;
+    }
+  }
+}

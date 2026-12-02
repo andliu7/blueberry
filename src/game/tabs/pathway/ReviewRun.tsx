@@ -130,7 +130,7 @@ export function ReviewRun({ id, onExit, reducedMotion = false }: { readonly id: 
               <p className="text-scale-base text-bb-foreground">
                 {passed
                   ? `${target} in a row on mixed problems. The next lesson is open, and there is a chest waiting on the path.`
-                  : `Not ${target} in a row this time. Nothing is lost by that. Try again and each lesson opens on a different question.`}
+                  : `Not ${target} in a row this time. Try again and each lesson opens on a different question.`}
               </p>
               {banked !== null && banked > 0 ? (
                 <p className="lesson-banked">

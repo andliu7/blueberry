@@ -70,7 +70,12 @@ export type TabId =
   | "chat"
   | "messages";
 
-export type TabPlacement = "nav" | "tool" | "collapsed" | "flagged";
+/**
+ * `menu` (owner, 1 Dec: "make the tabs be a side dashboard that they can
+ * open"): a destination that left the bar for the side menu behind the
+ * header's burger (app/ui/SideMenu.tsx). Me is the one tab with it.
+ */
+export type TabPlacement = "nav" | "menu" | "tool" | "collapsed" | "flagged";
 
 export interface TabDefinition {
   readonly id: TabId;
@@ -102,26 +107,36 @@ export interface TabDefinition {
  */
 export const ALL_TABS: readonly TabDefinition[] = Object.freeze([
   { id: "pathway", label: "Path", short: "Path", dataPhase: 6, placement: "nav", parent: "pathway" },
-  { id: "trainer", label: "Train", short: "Train", dataPhase: 5, placement: "nav", parent: "trainer" },
   { id: "cards", label: "Cards", short: "Cards", dataPhase: 5, placement: "nav", parent: "cards" },
+  // THE CENTRE TAB (gauntlet 1 Dec; owner, 30 Nov: "making a center tab come up
+  // (of 5 total tabs) and be a focus/sandbox setting"). The study timer and the
+  // Sandbox. It took Train's slot, as the owner's 2026-09-02 direction named:
+  // Train lives on as a Path section (#/app/pathway/train) and every old
+  // "#/app/trainer?reaction=" link still resolves, under Path.
+  { id: "focus", label: "Focus", short: "Focus", dataPhase: 5, placement: "nav", parent: "focus" },
   // Between Cards and Me, which is the order every committed unit image draws
   // and the order the calibration gate named. FeedTab.tsx asked for exactly
   // this row, as FEED_TAB_REQUEST, rather than describing it in a report.
   { id: "feed", label: "Feed", short: "Feed", dataPhase: 5, placement: "nav", parent: "feed" },
-  { id: "me", label: "Me", short: "Me", dataPhase: 5, placement: "nav", parent: "me" },
+  // Me left the bar for the side menu on 2 Dec (owner, 1 Dec: "replace the
+  // bottom right corner button with the sandbox"). Still a tab route, and still
+  // the parent the off-bar surfaces hang off; the side menu marks it.
+  { id: "me", label: "Me", short: "Me", dataPhase: 5, placement: "menu", parent: "me" },
   { id: "periodic", label: "Periodic table", short: "Table", dataPhase: 5, placement: "tool", parent: "me" },
   { id: "search", label: "Reaction search", short: "Search", dataPhase: 5, placement: "tool", parent: "me" },
-  // The study timer (owner, 28 Oct: "one of the tools in the toolbar and settings").
-  { id: "focus", label: "Focus timer", short: "Focus", dataPhase: 5, placement: "tool", parent: "me" },
   // NMR and IR reference (owner, 29 Oct). Hidden in challenges and tests: app/ui/toolAccess.tsx.
   { id: "spectra", label: "NMR and IR", short: "NMR", dataPhase: 5, placement: "tool", parent: "me" },
+  { id: "trainer", label: "Train", short: "Train", dataPhase: 5, placement: "collapsed", parent: "pathway" },
   { id: "courses", label: "Courses", short: "Courses", dataPhase: 5, placement: "collapsed", parent: "pathway" },
   { id: "leaderboards", label: "Leaderboards", short: "Boards", dataPhase: 6, placement: "flagged", parent: "me" },
   { id: "chat", label: "Ask Blueberry", short: "Chat", dataPhase: 7, placement: "flagged", parent: "me" },
   { id: "messages", label: "Messages", short: "Texts", dataPhase: 8, placement: "flagged", parent: "me" },
 ]);
 
-/** The bar. Five items, in this order, and five is the ceiling. */
+/**
+ * The tab routes that are bar items: Path, Cards, Focus, Feed. The bar itself
+ * is BAR_ITEMS below, which adds the Sandbox (a page route, not a tab id).
+ */
 export const NAV_TABS: readonly TabDefinition[] = Object.freeze(
   ALL_TABS.filter((tab) => tab.placement === "nav"),
 );
@@ -142,7 +157,11 @@ export const FLAGGED_TABS: readonly TabDefinition[] = Object.freeze(
   ALL_TABS.filter((tab) => tab.placement === "flagged"),
 );
 
+/** "focus" stays a ToolId so ToolSheet can still host it; since 1 Dec it is a tab, not a tools-menu row. */
 export type ToolId = "periodic" | "search" | "focus" | "spectra";
+
+/** The sandbox's two modes: build and inspect one molecule, or react two. */
+export type SandboxMode = "molecule" | "react";
 
 export type Route =
   | { readonly kind: "tab"; readonly tab: TabId; readonly rest: readonly string[] }
@@ -163,13 +182,22 @@ export type Route =
   /** Naming and acid-base reference: "#/app/naming". */
   | { readonly kind: "naming" }
   /**
-   * The shop: "#/app/shop". Reached from the diamond counter's sheet, never
-   * the bar. Diamonds earned by learning buy streak freezes and decks; no
-   * real money, no random boxes (shop/ShopPage.tsx).
+   * The shop on its own, with no shell around it. parseHash no longer returns
+   * this: since 2026-11-09 "#/app/shop" resolves to the Path tab's shop
+   * section, so the rail and the bar stay on screen. The kind is kept so
+   * App.tsx's branch still compiles until its owner removes it.
    */
   | { readonly kind: "shop" }
   /** The saved mistakes and their practice run: "#/app/mistakes" (mistakes/MistakesPage.tsx). */
   | { readonly kind: "mistakes" }
+  /**
+   * The sandbox (gauntlet 30 Nov): "#/app/sandbox" opens molecule mode,
+   * "#/app/sandbox/molecule/menthol" one molecule, "#/app/sandbox/react" and
+   * "#/app/sandbox/react/<id>" reaction mode. A full screen page like the
+   * glossary, so the five-tab bar stays five; the owner's 15 Nov plan is for it
+   * to take Train's place in the bar, which is a later, owner-approved swap.
+   */
+  | { readonly kind: "sandbox"; readonly mode: SandboxMode; readonly id: string | null }
   /**
    * Development surfaces. Deliberately NOT in ALL_TABS, so nothing renders a
    * link to them. Reached by typing the hash, which is the right amount of
@@ -181,7 +209,13 @@ export type Route =
    * on one lesson. Not in ALL_TABS; the only link to it is the staff-only row
    * on Me. A non-staff visitor who types the hash is sent to the path (App.tsx).
    */
-  | { readonly kind: "admin"; readonly node: string | null };
+  | { readonly kind: "admin"; readonly node: string | null }
+  /**
+   * The paywall test preview: "#/app/pro/offer". It renders only on a dev
+   * server on this machine (app/previewGate.ts). Everywhere else the route
+   * still resolves and App.tsx sends it to the path.
+   */
+  | { readonly kind: "pro"; readonly step: string };
 
 const TAB_IDS = new Set<string>(ALL_TABS.map((tab) => tab.id));
 
@@ -227,9 +261,17 @@ export function parseHash(hash: string): Route {
   if (head === "gallery") return { kind: "gallery", name: parts[1] ?? "berry" };
   if (head === "glossary") return { kind: "glossary", entry: parts[1] ?? null };
   if (head === "naming") return { kind: "naming" };
-  if (head === "shop") return { kind: "shop" };
+  // "#/app/shop" is the diamond counter's link and is in students' history.
+  // It lands on the shop inside the shell, so the rail's Shop item is lit
+  // (owner, 2026-11-09: Shop is a rail item like any other).
+  if (head === "shop") return { kind: "tab", tab: "pathway", rest: ["shop"] };
   if (head === "mistakes") return { kind: "mistakes" };
+  if (head === "sandbox") {
+    const mode: SandboxMode = parts[1] === "react" ? "react" : "molecule";
+    return { kind: "sandbox", mode, id: parts[1] === "react" || parts[1] === "molecule" ? (parts[2] ?? null) : null };
+  }
   if (head === "admin") return { kind: "admin", node: parts[1] ?? null };
+  if (head === "pro") return { kind: "pro", step: parts[1] ?? "offer" };
   if (head !== undefined && TAB_IDS.has(head)) {
     return { kind: "tab", tab: head as TabId, rest: parts.slice(1) };
   }
@@ -308,14 +350,58 @@ export function hrefForMistakes(): string {
   return `#/${BASE}/mistakes`;
 }
 
+/**
+ * A unit's reaction drill inside Cards (gauntlet 1 Dec 2026, piece F):
+ * #/app/cards/drill/<unit>. A sub-path of the Cards tab, so the Cards tab
+ * lights; CardsTab.tsx renders it lazily.
+ */
+export function hrefForDrill(unit: string): string {
+  return hrefForTab("cards", "drill", unit);
+}
+
+/** The drill unit a Cards tab route names (route.rest after the tab), or null. */
+export function parseDrillRoute(rest: readonly string[]): string | null {
+  return rest[0] === "drill" && rest[1] !== undefined && /^u\d+$/.test(rest[1]) ? rest[1] : null;
+}
+
+/**
+ * The practice ladder's revisit (gauntlet 1 Dec 2026, piece H): #/app/cards/revisit
+ * for every due skill, #/app/cards/revisit/<node> for one. A Cards sub-path, so
+ * the Cards tab lights; CardsTab.tsx renders it lazily.
+ */
+export function hrefForRevisit(skill?: string): string {
+  return skill === undefined ? hrefForTab("cards", "revisit") : hrefForTab("cards", "revisit", skill);
+}
+
+/** The revisit a Cards tab route names: null when it is not one, "" for every due skill, else the node id. */
+export function parseRevisitRoute(rest: readonly string[]): string | null {
+  if (rest[0] !== "revisit") return null;
+  return rest[1] ?? "";
+}
+
+/** The sandbox: molecule mode by default, optionally opened on one molecule or reaction id. */
+export function hrefForSandbox(mode: SandboxMode = "molecule", id?: string | null): string {
+  const tail = id === undefined || id === null ? "" : `/${encodeURIComponent(id)}`;
+  if (mode === "molecule" && tail === "") return `#/${BASE}/sandbox`;
+  return `#/${BASE}/sandbox/${mode}${tail}`;
+}
+
+/** DESIGN.md's name for hrefForSandbox, so either spelling a builder reaches for works. */
+export const sandboxHash = hrefForSandbox;
+
 /** The Naming and acid-base reference. */
 export function hrefForNaming(): string {
   return `#/${BASE}/naming`;
 }
 
-/** The shop, reached from the diamond counter. */
+/** The shop, reached from the diamond counter. Resolves to the Path tab's shop section. */
 export function hrefForShop(): string {
   return `#/${BASE}/shop`;
+}
+
+/** One step of the paywall test preview (offer, plans, checkout, done, cancelled). */
+export function hrefForPro(step: string): string {
+  return `#/${BASE}/pro/${encodeURIComponent(step)}`;
 }
 
 /** The staff lesson viewer, optionally opened on one lesson node. */
@@ -342,6 +428,63 @@ export function cameFromAdmin(): boolean {
 /** A development gallery, "#/app/gallery/berry" for the mascot (mascot/BerryGallery.tsx). */
 export function hrefForGallery(name = "berry"): string {
   return `#/${BASE}/gallery/${encodeURIComponent(name)}`;
+}
+
+/* ------------------------------------------------------------- the bar -- */
+
+/**
+ * THE BOTTOM BAR, 2 Dec (owner, 1 Dec: "replace the bottom right corner
+ * button with the sandbox rather than focus"). Five items, five is the
+ * ceiling: Path, Cards, Focus (the raised centre circle), Feed, Sandbox. Me
+ * and every other destination live in the side menu (app/ui/SideMenu.tsx).
+ *
+ * The Sandbox is not a TabId: "#/app/sandbox" has been its own route kind
+ * since 30 Nov and every link to it in a student's history keeps parsing the
+ * same way. The bar names it by href, and the shell draws it inside the bar's
+ * frame (App.tsx wraps the sandbox page in <Shell>).
+ */
+export type BarItemId = "pathway" | "cards" | "focus" | "feed" | "sandbox";
+
+export interface BarItem {
+  readonly id: BarItemId;
+  readonly label: string;
+  /** Short label for the phone bar. */
+  readonly short: string;
+  readonly href: string;
+}
+
+export const BAR_ITEMS: readonly BarItem[] = Object.freeze([
+  ...NAV_TABS.map((tab) => ({ id: tab.id as BarItemId, label: tab.label, short: tab.short, href: hrefForTab(tab.id) })),
+  { id: "sandbox" as const, label: "Sandbox", short: "Sandbox", href: hrefForSandbox() },
+]);
+
+/**
+ * The bar item a route lights, or null when the route lives in the side menu
+ * (Me, Settings, the tools) and nothing in the bar stands for it.
+ * "#/app/focus/sandbox" is gauntlet 3's in-Focus sandbox link; it now means
+ * the Sandbox tab (Shell redirects it), so it lights Sandbox.
+ */
+export function barItemOf(route: Route): BarItemId | null {
+  if (route.kind === "sandbox") return "sandbox";
+  if (route.kind !== "tab") return null;
+  if (route.tab === "focus" && route.rest[0] === "sandbox") return "sandbox";
+  const parent = tabDefinition(route.tab).parent;
+  return BAR_ITEMS.some((item) => item.id === parent) ? (parent as BarItemId) : null;
+}
+
+/**
+ * Which way the page slides when the bar item changes (owner, 1 Dec: "the
+ * timer to sandbox should be a sliding animation"). Only between Focus and
+ * Sandbox, and the direction follows the bar's order: moving right along the
+ * bar brings the new page in from the right. Null means no slide.
+ */
+export type SlideDirection = "from-right" | "from-left";
+const SLIDING: ReadonlySet<BarItemId> = new Set(["focus", "sandbox"]);
+export function barSlideDirection(from: BarItemId | null, to: BarItemId | null): SlideDirection | null {
+  if (from === null || to === null || from === to) return null;
+  if (!SLIDING.has(from) || !SLIDING.has(to)) return null;
+  const order = BAR_ITEMS.map((item) => item.id);
+  return order.indexOf(to) > order.indexOf(from) ? "from-right" : "from-left";
 }
 
 export function tabDefinition(id: TabId): TabDefinition {

@@ -203,12 +203,12 @@ export function answer(question: string, state: AskState, topicLabel: (reaction:
   const has = (...keys: string[]) => keys.some((key) => said.includes(key));
 
   if (has("streak")) {
-    if (state.streak === 0) return { kind: "text", text: "No streak yet. Finish one lesson today and it starts at 1!", link: { label: "Start a lesson", to: "pathway" } };
+    if (state.streak === 0) return { kind: "text", text: "No streak yet. Finish one lesson today and it starts at 1.", link: { label: "Start a lesson", to: "pathway" } };
     return {
       kind: "text",
       text: state.todayCounted
-        ? `You're on a ${plural(state.streak, "day", "day")} streak, and today already counts. Nice!`
-        : `You're on a ${plural(state.streak, "day", "day")} streak. One lesson today keeps it alive.`,
+        ? `You're on a ${plural(state.streak, "day", "day")} streak, and today already counts.`
+        : `You're on a ${plural(state.streak, "day", "day")} streak. One lesson today keeps it going.`,
       link: state.todayCounted ? undefined : { label: "Keep it going", to: "pathway" },
     };
   }
@@ -236,13 +236,13 @@ export function answer(question: string, state: AskState, topicLabel: (reaction:
 
   if (has("due", "review", "flashcards", "cards", "card")) {
     return state.cardsDue === 0
-      ? { kind: "text", text: "No cards are due today. You're all caught up!" }
+      ? { kind: "text", text: "No cards are due today. You're caught up." }
       : { kind: "text", text: `${plural(state.cardsDue, "card is", "cards are")} due today. A quick review keeps them fresh.`, link: { label: "Review cards", to: "cards" } };
   }
 
   if (has("next", "study", "learn", "start", "lesson")) {
     if (!state.hasCourse) return { kind: "text", text: "Pick a course first and I'll point you at lesson one.", link: { label: "Pick a course", to: "pathway" } };
-    if (state.nextLesson === null) return { kind: "text", text: "You've cleared every lesson on your path so far. Great work!" };
+    if (state.nextLesson === null) return { kind: "text", text: "You've cleared every lesson on your path so far." };
     return { kind: "text", text: `Next up on your path: ${state.nextLesson}.`, link: { label: "Start it", to: "pathway" } };
   }
 

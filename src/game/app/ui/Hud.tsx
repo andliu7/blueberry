@@ -98,10 +98,11 @@
  * for charge), one hue per system, so two numbers never answer the same
  * question in the same colour.
  *
- * WHY A <dialog> AND NOT A TOOLTIP. Every item opens a coach mark, and a coach
- * mark has to be dismissable by Escape, trap focus while it is up, and sit
- * above everything. Hand rolling those is three bugs; `showModal()` is none.
- * Same call, and the same comment, as LanguagePicker.tsx.
+ * POPUPS, NOT A MODAL (owner, 1 Dec 2026: "i don't like the focusing in on
+ * the coins and energy. or the streak. maybe just make them popups"). Until
+ * then every item opened a full-screen `showModal()` coach mark that dimmed
+ * the app round a zooming spotlight. Each item now opens a small anchored
+ * card under itself (HudPopover, below; placement in hudPopover.ts).
  *
  * ROUND FIVE, 2026-09-29: ONE ANATOMY, AND THE WEIGHT RUNS THE RIGHT WAY.
  *
@@ -174,14 +175,33 @@
  * button, so a press that slides off opens nothing.
  */
 
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
-import { deriveEconomy, type EconomySnapshot } from "@blueberry/economy";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
+import { deriveEconomy, type EconomyEvent, type EconomySnapshot } from "@blueberry/economy";
 import { economyOptions } from "../progress";
 import { useProgress, useReducedMotion } from "../hooks";
 import { Berry } from "../../mascot/Berry";
 import { stageChanged } from "../../mascot/progression/levelChange";
-import { CoinCounter, TreasuryShelf, treasuryNote } from "./CoinCounter";
+import { CoinCounter, formatCoins } from "./CoinCounter";
+import { CoinGoalBar } from "./CoinGoalBar";
 import { ChargeMark, DiamondMark, FlameMark, XpRing } from "./HudIcons";
+import { nextCoinGoal } from "../../shop/coinGoal";
+import { shelfGoals } from "../../shop/shelfGoals";
+import { placePopover, type PopoverPlacement } from "./hudPopover";
 import {
   hudModel,
   type ChargeReadout,
@@ -191,10 +211,9 @@ import {
   type StreakReadout,
   type StreakState,
 } from "./hudModel";
-import { closeOnBackdrop } from "./dismiss";
 import { hudDiamondsHold } from "./hudTargets";
-import { Press, pressClassName } from "./Press";
-import { hrefForShop } from "../routes";
+import { pressClassName } from "./Press";
+import { hrefForShop, hrefForTab } from "../routes";
 
 /**
  * How often the header re-derives against the wall clock.
@@ -235,13 +254,6 @@ function useLiveEconomy(): EconomySnapshot {
   return useMemo(() => deriveEconomy(journal, new Date().toISOString(), economyOptions(course)), [journal, course, tick]);
 }
 
-/** Where the coach mark's spotlight is cut, in viewport pixels. */
-interface Spot {
-  readonly x: number;
-  readonly y: number;
-  readonly r: number;
-}
-
 /**
  * Where a readout sits on the header's one ladder.
  *
@@ -256,7 +268,11 @@ interface ItemProps {
   readonly id: HudButtonId;
   readonly label: string;
   readonly rank: HudRank;
-  readonly onOpen: (id: HudButtonId, spot: Spot) => void;
+  /** Whether this readout's popup is the one open: `aria-expanded`. */
+  readonly expanded: boolean;
+  /** The id of the popup this readout controls: `aria-controls`. */
+  readonly popupId: string;
+  readonly onToggle: (id: HudButtonId, button: HTMLButtonElement) => void;
   /**
    * The streak cell's state, written onto the button as `data-streak` so a
    * test or a capture script can read which state is on screen from the DOM
@@ -293,12 +309,13 @@ const HUD_NAME: Readonly<Record<HudButtonId, string>> = { streak: "Streak", diam
  * made the streak "a number inside a chip". Pressability is still drawn: the
  * ground appears under a pointer, under focus, and on press.
  *
- * It measures itself on the way into the sheet rather than letting the sheet go
- * looking for it, because the button is the only thing that knows for certain
- * which element was pressed, and the spotlight has to be cut around exactly
- * that one.
+ * It hands itself to the popup rather than letting the popup go looking for
+ * it, because the button is the only thing that knows for certain which
+ * element was pressed, and the popup's arrow has to point at exactly that one.
+ * A second press on the same readout closes its popup (owner, 1 Dec 2026: no
+ * more "focusing in"; the readout opens a small card under itself).
  */
-function HudButton({ id, label, rank, onOpen, streak, children }: ItemProps) {
+function HudButton({ id, label, rank, expanded, popupId, onToggle, streak, children }: ItemProps) {
   return (
     <button
       type="button"
@@ -310,16 +327,11 @@ function HudButton({ id, label, rank, onOpen, streak, children }: ItemProps) {
       // counter; hudTargets.ts finds it by this attribute (HUD_DIAMONDS_ATTR)
       // so the chest never has to import the header. Only diamonds carries it.
       data-hud-diamonds={id === "diamonds" ? "" : undefined}
-      onClick={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        onOpen(id, {
-          x: rect.left + rect.width / 2,
-          y: rect.top + rect.height / 2,
-          r: Math.max(rect.width, rect.height) / 2 + 10,
-        });
-      }}
+      onClick={(event) => onToggle(id, event.currentTarget)}
       aria-label={label}
       aria-haspopup="dialog"
+      aria-expanded={expanded}
+      aria-controls={expanded ? popupId : undefined}
       className="press hud-item relative flex min-h-11 min-w-11 items-center justify-center"
     >
       {children}
@@ -391,7 +403,7 @@ const SPARKS = [0, 45, 90, 135, 180, 225, 270, 315];
  * (owner, Wave 2 pick A3: one row, no second row).
  *
  * THE +XP MOMENT (Wave 2 pick B1) LIVES HERE, because this is the one place
- * that sees every XP gain: a lesson, a quiz, a review, a chest, whatever paid
+ * that sees every XP gain: a lesson, a quiz, a review, whatever paid
  * it. When the lifetime total goes up:
  *
  *  1. "+N XP" pops in just under Bloom, and Bloom hops with happy eyes;
@@ -599,16 +611,20 @@ export function Hud() {
   const economy = useLiveEconomy();
   const reducedMotion = useReducedMotion();
   const model = useMemo(() => hudModel(economy), [economy]);
-  const [open, setOpen] = useState<HudButtonId | null>(null);
-  const [spot, setSpot] = useState<Spot | null>(null);
+  const [open, setOpen] = useState<OpenPopup | null>(null);
+  const popupId = useId();
+  // The shop shelf the coins popup aims at reads the journal, not the economy.
+  const { journal } = useProgress();
   const { stage, xp, diamonds, streak, charge } = model;
   // Diamonds from a chest still in the air (hudTargets.ts): the counter waits for them.
   const inFlight = useSyncExternalStore(hudDiamondsHold.subscribe, hudDiamondsHold.get, hudDiamondsHold.get);
 
-  const openItem = (id: HudButtonId, at: Spot) => {
-    setSpot(at);
-    setOpen(id);
+  // A second press on the open readout closes it; a press on another swaps.
+  const toggleItem = (id: HudButtonId, button: HTMLButtonElement) => {
+    setOpen((now) => (now !== null && now.id === id ? null : { id, button }));
   };
+  const openId = open?.id ?? null;
+  const closePopup = useCallback(() => setOpen(null), []);
 
   return (
     <>
@@ -635,7 +651,7 @@ export function Hud() {
           file carries why that swap is a gain rather than a loss of the
           legibility an earlier round bought.
         */}
-        <HudButton id="streak" label={`${streak.label}. ${xp.label}`} rank="lead" streak={streak.state} onOpen={openItem}>
+        <HudButton id="streak" label={`${streak.label}. ${xp.label}`} rank="lead" streak={streak.state} expanded={openId === "streak"} popupId={popupId} onToggle={toggleItem}>
           {/* THE FLAME SAYS WHICH OF FOUR STATES THE RUN IS IN, AS A SHAPE.
               hudModel derives `streak.state` once; FlameMark draws each one
               differently (grey outline; orange outline with a lit core; the
@@ -660,7 +676,7 @@ export function Hud() {
           </span>
         </HudButton>
 
-        <HudButton id="diamonds" label={diamonds.label} rank="peer" onOpen={openItem}>
+        <HudButton id="diamonds" label={diamonds.label} rank="peer" expanded={openId === "diamonds"} popupId={popupId} onToggle={toggleItem}>
           {/* THE ONE CELL WITH A GROUND, coin gauntlet, Nov 2026. Rounds five and
               six ruled every cell bare; the owner's coin brief asks for a stored
               treasury in this cell, so the rail lives on a child (the cell itself
@@ -676,116 +692,234 @@ export function Hud() {
           />
         </HudButton>
 
-        <HudButton id="charge" label={charge.label} rank="peer" onOpen={openItem}>
+        <HudButton id="charge" label={charge.label} rank="peer" expanded={openId === "charge"} popupId={popupId} onToggle={toggleItem}>
           <ChargeReading charge={charge} />
         </HudButton>
       </div>
 
-      <HudSheet
+      <HudPopover
+        id={popupId}
         model={model}
+        best={economy.streak.best}
+        journal={journal as readonly EconomyEvent[]}
         open={open}
-        spot={spot}
-        onClose={() => setOpen(null)}
+        onClose={closePopup}
         reducedMotion={reducedMotion}
       />
     </>
   );
 }
 
+/** Which readout's popup is open, and the button it hangs from. */
+interface OpenPopup {
+  readonly id: HudButtonId;
+  readonly button: HTMLButtonElement;
+}
+
+/** How long the closing pop plays before the card leaves the DOM. hud.css `hud-pop-out`. */
+const POP_OUT_MS = 140;
+
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 /**
- * The coach mark, and it is a MOMENT rather than a definition.
+ * The popup, and it replaces the coach mark (owner, 1 Dec 2026: "i don't like
+ * the focusing in on the coins and energy. or the streak. maybe just make them
+ * popups").
  *
- * The critic's second finding was about this panel, and it named exactly what
- * the bar does that round one did not: it draws the resource as a row of units
- * with one visibly spent, it cuts a spotlight ring around the counter it is
- * explaining, and it gives that one large primary CTA. All three are here, and
- * one of them is better than the bar's rather than equal to it.
+ * WHAT IT REPLACED. Every readout opened one full-viewport modal `<dialog>`
+ * that dimmed the whole app behind a spotlight ring cut round the pressed
+ * chip, with an iris that zoomed in from 2.6x, and a centred panel on top.
+ * That zoom and dim is the "focusing in". It is gone, and so is the dim.
  *
- *  - THE UNIT ROW. Charge draws thirty pips, seventeen lit, and the eighteenth
- *    partly filled because it is on its way. The bar draws a heart already
- *    spent; ours draws the one coming back, which is the honest picture of a
- *    limiter that refills and is the reason ECONOMY.md allows the mechanic.
- *  - THE SPOTLIGHT. A transparent circle over the pressed chip with a huge
- *    spread box shadow behind it, so the chip stays fully lit and everything
- *    else dims. `::backdrop` is transparent and this layer does the dimming,
- *    which is what makes a hole in it possible at all.
- *  - THE CTA. One button, full width, primary.
+ * WHAT IT IS NOW. A small card under the readout with an arrow at the
+ * readout's centre, popped in with a short scale and fade from that arrow.
+ * The page behind stays lit and live. It is NON-MODAL (`role="dialog"`, no
+ * `aria-modal`): a tap anywhere outside closes it and lands where it was
+ * aimed, Escape closes it and hands focus back to the readout, and Tab cycles
+ * inside it while it is up so the keyboard does not fall off the end into
+ * the page under it. hudPopover.ts places it: inside a 12px gutter on a
+ * phone (the coins sit near the right edge at 390), and a bottom sheet only
+ * when it cannot fit under the readout at all.
  *
- * And the eyebrow is gone. The critic caught "CHARGE" in small caps sitting
- * directly above the headline "17 of 30 charge", the same word twice in
- * adjacent lines. The model still carries `eyebrow`, because it is the dialog's
- * accessible name and it is the right sentence for that; it is simply never
- * rendered as a line of its own again.
+ * IT IS PORTALLED TO <body> so the header's own box, its border and any
+ * stacking context it sets can never clip it or sit over it.
  *
- * ONE DIALOG FOR ALL THREE, because only one can be open and three dialogs
- * would be three focus traps to keep straight.
+ * Reduced motion (either switch): no pop, the card simply appears and goes.
  */
-function HudSheet({
+function HudPopover({
+  id: domId,
   model,
+  best,
+  journal,
   open,
-  spot,
   onClose,
   reducedMotion,
 }: {
+  readonly id: string;
   readonly model: HudModel;
-  readonly open: HudButtonId | null;
-  readonly spot: Spot | null;
+  readonly best: number;
+  readonly journal: readonly EconomyEvent[];
+  readonly open: OpenPopup | null;
   readonly onClose: () => void;
   readonly reducedMotion: boolean;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
+  // What is drawn lags `open` by the closing pop, so the card can shrink out.
+  const [shown, setShown] = useState<OpenPopup | null>(open);
+  const [closing, setClosing] = useState(false);
+  const [place, setPlace] = useState<PopoverPlacement | null>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const titleId = `${domId}-title`;
 
   useEffect(() => {
-    const dialog = ref.current;
-    if (dialog === null) return;
-    if (open !== null && !dialog.open) dialog.showModal();
-    if (open === null && dialog.open) dialog.close();
-  }, [open]);
+    if (open !== null) {
+      setShown(open);
+      setClosing(false);
+      return;
+    }
+    if (shown === null) return;
+    if (reducedMotion) {
+      setShown(null);
+      return;
+    }
+    setClosing(true);
+    const timer = window.setTimeout(() => {
+      setShown(null);
+      setClosing(false);
+    }, POP_OUT_MS);
+    return () => window.clearTimeout(timer);
+    // `shown` is read, not watched: only `open` changing starts a close.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, reducedMotion]);
 
-  const readout = open === null ? null : model[open];
+  // Measure before paint, so the first frame the student sees is already in place.
+  const measure = useCallback(() => {
+    const card = cardRef.current;
+    if (card === null || shown === null) return;
+    const a = shown.button.getBoundingClientRect();
+    setPlace(
+      placePopover(
+        { left: a.left, top: a.top, width: a.width, height: a.height },
+        { width: card.offsetWidth, height: card.offsetHeight },
+        { width: document.documentElement.clientWidth || window.innerWidth, height: window.innerHeight },
+      ),
+    );
+  }, [shown]);
 
-  return (
-    <dialog
-      ref={ref}
-      data-hud-sheet={open ?? "closed"}
-      onClose={onClose}
-      onClick={closeOnBackdrop(ref, onClose)}
-      className="hud-sheet"
-      aria-label={readout === null ? "Progress detail" : readout.eyebrow}
+  useLayoutEffect(() => {
+    setPlace(null);
+    measure();
+  }, [measure, model]);
+
+  useEffect(() => {
+    if (shown === null) return;
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, true);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure, true);
+    };
+  }, [shown, measure]);
+
+  // Focus moves into the card as it opens, so a screen reader reads its name
+  // and the keyboard is where the content is.
+  // Once per opening, and only after it is placed: the card is
+  // `visibility: hidden` until measured, and a hidden element cannot take focus.
+  const focusedFor = useRef<OpenPopup | null>(null);
+  // A frame later, by which time the measured placement has painted.
+  useEffect(() => {
+    if (open === null || shown !== open || focusedFor.current === open) return;
+    const frame = requestAnimationFrame(() => {
+      focusedFor.current = open;
+      cardRef.current?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open, shown]);
+
+  // Outside tap and Escape. Pointerdown, so a tap that starts outside closes
+  // even if it ends on a scroll. The readout itself is not "outside": its own
+  // click toggles, and closing here first would make that click reopen it.
+  useEffect(() => {
+    if (open === null) return;
+    const down = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (target === null) return;
+      if (cardRef.current?.contains(target) || open.button.contains(target)) return;
+      onClose();
+    };
+    const key = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      onClose();
+      open.button.focus();
+    };
+    document.addEventListener("pointerdown", down, true);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", down, true);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open, onClose]);
+
+  // Tab cycles inside the card while it is up.
+  const trapTab = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") return;
+    const card = cardRef.current;
+    if (card === null) return;
+    const items = [...card.querySelectorAll<HTMLElement>(FOCUSABLE)];
+    if (items.length === 0) {
+      event.preventDefault();
+      return;
+    }
+    const first = items[0] as HTMLElement;
+    const last = items[items.length - 1] as HTMLElement;
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || active === card)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  if (shown === null || typeof document === "undefined") return null;
+  const readout = model[shown.id];
+  const sheet = place?.mode === "sheet";
+  const style: CSSProperties =
+    place === null
+      ? { visibility: "hidden", left: 0, top: 0 }
+      : place.mode === "sheet"
+        ? {}
+        : ({ left: `${place.left}px`, top: `${place.top}px`, "--hud-pop-arrow": `${place.arrow}px` } as CSSProperties);
+
+  return createPortal(
+    <div
+      ref={cardRef}
+      id={domId}
+      role="dialog"
+      aria-labelledby={titleId}
+      tabIndex={-1}
+      data-hud-popover={shown.id}
+      data-mode={sheet ? "sheet" : "anchored"}
+      data-state={closing ? "closing" : "open"}
+      className="hud-pop"
+      style={style}
+      onKeyDown={trapTab}
     >
-      {readout === null ? null : (
-        <>
-          <span
-            className="hud-spot"
-            aria-hidden
-            style={
-              spot === null
-                ? { display: "none" }
-                : { left: `${spot.x - spot.r}px`, top: `${spot.y - spot.r}px`, width: `${spot.r * 2}px`, height: `${spot.r * 2}px` }
-            }
-          />
-          <div className="hud-panel">
-            <HudSheetStrip model={model} id={readout.id} reducedMotion={reducedMotion} />
-            <h2 className="hud-panel-headline">{readout.headline}</h2>
-            <p className="hud-panel-line">{readout.line}</p>
-            {/* The shop hangs off the diamond counter, not the bar (five tabs is the ceiling). */}
-            {readout.id === "diamonds" ? (
-              <a
-                href={hrefForShop()}
-                data-open-shop
-                onClick={onClose}
-                className={`${pressClassName({ variant: "secondary", block: true })} mt-1`}
-              >
-                Spend coins in the shop
-              </a>
-            ) : null}
-            <Press block onClick={onClose} className="mt-1">
-              Keep going
-            </Press>
-          </div>
-        </>
-      )}
-    </dialog>
+      {sheet ? null : <span className="hud-pop-arrow" aria-hidden />}
+      <HudPopoverBody
+        model={model}
+        id={shown.id}
+        best={best}
+        journal={journal}
+        titleId={titleId}
+        headline={readout.headline}
+        line={readout.line}
+        reducedMotion={reducedMotion}
+        onClose={onClose}
+      />
+    </div>,
+    document.body,
   );
 }
 
@@ -859,72 +993,83 @@ function WeekStrip({
 }
 
 /**
- * The unit row at the top of the panel, per item.
+ * What each popup says, kept short because it is a popup and not a page.
  *
- * Charge draws Bloom at 76px over the pip row: at that size the halo's
- * thickness is legible as a meter gaining and losing weight, which is what
- * makes it a reading rather than a decoration. Coins have no unit row, because
- * the balance has no cap and a row would be drawing a fraction that does not
- * exist: they draw what has been stored instead, stacks on a shelf above the
- * balance (CoinCounter.tsx).
+ *  - Coins: the balance, what coins are for (`diamonds.line`), and the next
+ *    shelf unlock as the same CoinGoalBar a payout draws, then the shop.
+ *  - Charge: the level (a small charged Bloom and the thirty pips), when the
+ *    next point lands, and the price list of what spends and refills it.
+ *  - Streak: current and best, this week's seven days with today's goal ring,
+ *    and a link to the full streak calendar on Me, Progress.
  */
-function HudSheetStrip({
+function HudPopoverBody({
   model,
   id,
+  best,
+  journal,
+  titleId,
+  headline,
+  line,
   reducedMotion,
+  onClose,
 }: {
   readonly model: HudModel;
   readonly id: HudButtonId;
+  readonly best: number;
+  readonly journal: readonly EconomyEvent[];
+  readonly titleId: string;
+  readonly headline: string;
+  readonly line: string;
   readonly reducedMotion: boolean;
+  readonly onClose: () => void;
 }) {
+  const link = pressClassName({ variant: "secondary", block: true });
   switch (id) {
-    case "diamonds":
-      return (
-        <span className="hud-panel-mark">
-          <TreasuryShelf balance={model.diamonds.balance} />
-          <CoinCounter
-            value={model.diamonds.balance}
-            reducedMotion={reducedMotion}
-            size="hero"
-            mark={<DiamondMark heavy className="h-full w-full" />}
-          />
-          {/* What the rail's gold is drawing, in words. */}
-          <span className="hud-week-goal treasury-note">{treasuryNote(model.diamonds.balance)}</span>
-        </span>
-      );
-    case "streak":
+    case "diamonds": {
+      const balance = model.diamonds.balance;
+      const goal = nextCoinGoal(balance, balance, shelfGoals(journal));
       return (
         <>
-          <WeekStrip streak={model.streak} goalFraction={model.xp.fraction} goalMet={model.xp.met} />
-          {/* WHERE "8 of 20 XP today" LIVES NOW. It was a sub-line in the
-              header cell until round five, where it made the streak the only
-              readout asking for two numbers to be parsed, nested two levels
-              deep, in the cell that had to be the easiest one to read. The
-              header draws the fraction as the flame's level and as the ring
-              around today's square directly above this line; the words are
-              here, one press away, and they are `xp.headline` rather than a
-              second copy of the sentence. */}
-          <span className="hud-week-goal">{model.xp.headline}</span>
+          <span className="hud-pop-head">
+            <DiamondMark heavy className="hud-pop-mark" />
+            <h2 id={titleId} className="hud-pop-title">
+              {formatCoins(balance)} {balance === 1 ? "coin" : "coins"}
+            </h2>
+          </span>
+          <p className="hud-pop-line">{line}</p>
+          {goal === null ? (
+            <p className="hud-pop-line">You own every set on the shelf.</p>
+          ) : (
+            <CoinGoalBar goal={goal} shown={balance} className="hud-pop-goal" />
+          )}
+          <a href={hrefForShop()} data-open-shop onClick={onClose} className={link}>
+            Spend coins in the shop
+          </a>
         </>
       );
-    case "charge":
+    }
+    case "charge": {
+      const charge = model.charge;
       return (
-        <span className="hud-panel-charge">
-          <Berry
-            state="charged"
-            chargeLevel={model.charge.fraction}
-            mood={model.charge.examWindow ? "excited" : "happy"}
-            reducedMotion={reducedMotion}
-            sizePx={76}
-          />
-          {model.charge.examWindow ? null : <ChargePips charge={model.charge} />}
-          {model.charge.examWindow ? null : <span className="hud-charge-next">{model.charge.nextIn}</span>}
-          {/* THE PRICE LIST, ON REQUEST ONLY (owner, 20 Oct). The header never
-              shows a cost at the moment of spending; a student who wants to
-              know what a lesson takes taps the number and reads it here. */}
-          {model.charge.examWindow ? null : (
-            <dl className="hud-charge-facts">
-              {model.charge.facts.map((fact) => (
+        <>
+          <span className="hud-pop-head">
+            <Berry
+              state="charged"
+              chargeLevel={charge.fraction}
+              mood={charge.examWindow ? "excited" : "happy"}
+              reducedMotion={reducedMotion}
+              sizePx={40}
+            />
+            <h2 id={titleId} className="hud-pop-title">
+              {charge.examWindow ? headline : `${charge.current} of ${charge.cap} charge`}
+            </h2>
+          </span>
+          {charge.examWindow ? null : <ChargePips charge={charge} />}
+          {charge.examWindow ? null : <p className="hud-charge-next">{charge.nextIn}</p>}
+          <p className="hud-pop-line">{line}</p>
+          {charge.examWindow ? null : (
+            <dl className="hud-charge-facts" aria-label="What spends and refills charge">
+              {charge.facts.map((fact) => (
                 <div key={fact.label} className="hud-charge-fact">
                   <dt>{fact.label}</dt>
                   <dd>{fact.value}</dd>
@@ -932,7 +1077,28 @@ function HudSheetStrip({
               ))}
             </dl>
           )}
-        </span>
+        </>
+      );
+    }
+    case "streak":
+      return (
+        <>
+          <span className="hud-pop-head">
+            <FlameMark lit={model.streak.lit} fill={model.streak.lit ? 1 : model.xp.fraction} state={model.streak.state} className="hud-pop-mark" />
+            <h2 id={titleId} className="hud-pop-title">
+              {headline}
+            </h2>
+          </span>
+          <p className="hud-pop-best">
+            Best: {best} {best === 1 ? "day" : "days"}
+          </p>
+          <WeekStrip streak={model.streak} goalFraction={model.xp.fraction} goalMet={model.xp.met} />
+          <span className="hud-week-goal">{model.xp.headline}</span>
+          <p className="hud-pop-line">{line}</p>
+          <a href={`${hrefForTab("me")}?section=progress`} data-open-streak onClick={onClose} className={link}>
+            See your streak calendar
+          </a>
+        </>
       );
     default: {
       const unreachable: never = id;

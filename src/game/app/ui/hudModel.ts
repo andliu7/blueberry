@@ -282,7 +282,7 @@ function xpReadout(snapshot: EconomySnapshot): XpReadout {
  * stage line.
  */
 function xpBarLabel(toNextStage: number): string {
-  return `${toNextStage} XP to the next stage!`;
+  return `${toNextStage} XP to the next stage`;
 }
 
 function stageReadout(snapshot: EconomySnapshot): StageReadout {
@@ -311,7 +311,7 @@ function diamondReadout(snapshot: EconomySnapshot): DiamondReadout {
     headline: "Your coin treasury",
     // ECONOMY.md, rule 2: "Nothing buys correctness." Said plainly, because a
     // student who thinks the currency might buy an answer distrusts the grade.
-    line: "Earned by clearing nodes, flawless runs and streak milestones. They buy costumes and freezes, never answers.",
+    line: "Earned by clearing lessons, flawless runs and streak milestones. They buy costumes and freezes, never answers.",
     balance,
   };
 }

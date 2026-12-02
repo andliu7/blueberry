@@ -1,6 +1,7 @@
 /*
- * The tab bar. Five items at the bottom edge on a phone, five items in a left
- * rail above 768px, one component and two layouts.
+ * The tab bar. Five items at the bottom edge on a phone, and a left rail above
+ * 768px that adds Challenges and Shop at the same level (see the rail-only
+ * block below). One component and two layouts.
  *
  * WHY FIVE, AND WHY FIVE IS THE END OF IT. mobile-ui: "Five is the hard limit",
  * and "tabs are DESTINATIONS. Tools you reach for mid-task belong in the header
@@ -79,7 +80,11 @@
   z-index: 20;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  /* minmax(0, 1fr), not 1fr: a bare 1fr has an `auto` minimum, so SANDBOX,
+     the widest label, grew its column to 76px against the others' 70.5 and
+     pulled the Focus circle 2.8px left of the bar's centre (measured at 390,
+     2 Dec). Five truly equal columns put the middle one on the centre line. */
+  grid-auto-columns: minmax(0, 1fr);
   align-items: stretch;
   gap: 0.25rem;
   padding: 0.375rem 0.5rem;
@@ -112,6 +117,18 @@
   text-transform: uppercase;
   line-height: 1.1;
   text-decoration: none;
+  min-width: 0;
+}
+/* The labels never wrap, and below 376px they tighten their tracking so
+   SANDBOX fits inside its fifth of a 360px bar. */
+.tabbar-label {
+  white-space: nowrap;
+}
+@media (max-width: 23.5rem) {
+  .tabbar-item {
+    padding-inline: 0;
+    letter-spacing: 0.01em;
+  }
 }
 
 /* Hover is a quiet wash, desktop pointers only. Tab items are flat (no lip):
@@ -182,7 +199,10 @@
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 0.375rem;
+    /* A 60px pitch: a 52px item (32 icon + 16 padding + 4 border) and 8px
+       between. The reference rail's pitch, so seven items and the wordmark
+       fit a short laptop window without the rail scrolling. */
+    gap: 0.5rem;
     width: 15rem;
     padding: 0.75rem;
     border-top: 0;
@@ -198,23 +218,29 @@
     letter-spacing: 0.06em;
   }
 
+  /* 32px on the rail, where the label sits beside the icon and carries the
+     name. The phone bar keeps 40px (above): there the icon is most of the item. */
   .tabbar-icon {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2rem;
+    height: 2rem;
   }
 }
 
 /*
- * PATH'S TWO SECTIONS, Challenges and Shop (owner, 2026-11-03). On the rail
- * they sit right under Path, indented with a smaller icon so they read as
- * Path's children. On the phone they are not in the bar at all: the Path
- * screens carry their own left column (tabs/pathway/pathSideTabs.css).
+ * CHALLENGES AND SHOP, rail only (owner, 2026-11-09: "challenges and shop
+ * should go on the same tablist level as the others"). Above 48rem they are
+ * ordinary rail items: this block gives them no size, indent, gap or type of
+ * their own, so they measure the same as Path or Me. On the phone they are
+ * not in the bar at all ("on an app it would just be train cards feed and
+ * me"): the Path screens carry their own left column
+ * (tabs/pathway/pathSideTabs.css).
  *
- * While one of them is open, Path carries aria-current="true" (its parent).
- * The phone bar lights it like the selected tab, since Path is still where
- * the student is; the rail only inks its label, so one tile is lit there.
+ * While one of them is open, Path carries aria-current="true" on the phone
+ * only, painted like the selected tab since Path is the lit item there. On
+ * the rail Shell.tsx gives Path no aria-current at all, so exactly one rail
+ * item is marked, to the eye and to a screen reader.
  */
-.tabbar-sub {
+.tabbar-rail-only {
   display: none;
 }
 .tabbar-item[aria-current="true"] {
@@ -223,20 +249,8 @@
   color: var(--bb-primary-ink);
 }
 @media (min-width: 48rem) {
-  .tabbar-sub {
+  .tabbar-rail-only {
     display: flex;
-    margin-inline-start: 1.75rem;
-    gap: 0.75rem;
-    padding: 0.25rem 0.75rem;
-    font-size: var(--text-scale-xs);
-  }
-  .tabbar-sub .tabbar-icon {
-    width: 2rem;
-    height: 2rem;
-  }
-  .tabbar-item[aria-current="true"] {
-    border-color: transparent;
-    background: transparent;
   }
 }
 
@@ -277,13 +291,13 @@
  * a link and every pressable there has one: it lifts 2px on hover, sinks into
  * the lip on press, and the card wobbles once (mark-dance, copied from
  * andliu-portfolio app/globals.css). Outline and lip are the word's deep tone:
- * #2a1d7a by day, #9d8bff at night. The face is white by day (owner, 17 Oct:
+ * #182b64 by day, #7596ff at night. The face is white by day (owner, 17 Oct:
  * "make the frame around Blueberry white"); at night it keeps the card colour,
  * since the word's night tones are pale and would vanish on white.
  */
 @media (min-width: 48rem) {
   .tabbar-brand {
-    --brand-frame: #2a1d7a;
+    --brand-frame: #182b64;
     display: flex;
     align-items: center;
     width: fit-content;
@@ -302,7 +316,7 @@
       box-shadow 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .dark .tabbar-brand {
-    --brand-frame: #9d8bff;
+    --brand-frame: #7596ff;
     background: var(--bb-card);
   }
   .tabbar-brand:focus-visible {
@@ -362,12 +376,12 @@ html[data-motion="reduced"] .brand-lockup {
  * THE WORDMARK, logo C (owner, 2026-10-17): "Blue" over "Berry", left aligned,
  * lavender over light at night and violet over deep indigo by day. Each letter
  * rolls to a face in the other line's colour on hover or focus (BrandMark.tsx
- * says where the mechanic comes from). Night tones: #9d8bff and #ece8ff on the
- * rail's card; day tones: #5a3fd8 and #2a1d7a.
+ * says where the mechanic comes from). Night tones: #7596ff and #e4eaff on the
+ * rail's card; day tones: #2742a5 and #182b64.
  */
 .brand-mark {
-  --brand-top: #5a3fd8;
-  --brand-bottom: #2a1d7a;
+  --brand-top: #2742a5;
+  --brand-bottom: #182b64;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -378,8 +392,8 @@ html[data-motion="reduced"] .brand-lockup {
   letter-spacing: -0.03em;
 }
 .dark .brand-mark {
-  --brand-top: #9d8bff;
-  --brand-bottom: #ece8ff;
+  --brand-top: #7596ff;
+  --brand-bottom: #e4eaff;
 }
 .brand-mark__line {
   display: block;
@@ -431,4 +445,101 @@ html[data-motion="reduced"] .brand-mark__roll {
 }
 html[data-motion="reduced"] .tabbar-brand:is(:hover, :focus-visible) .brand-mark__face--a {
   color: var(--brand-other);
+}
+
+/*
+ * THE RAISED CENTRE TAB (gauntlet 1 Dec): Focus, the study timer and the
+ * Sandbox. On the phone its icon sits on a dark blue disc lifted above the
+ * bar, so the thumb finds it first. The disc's negative margin equals its
+ * padding, so the item's box (and the bar height test/nodeSheetSeam.test.ts
+ * recomputes) does not change; the lift is a transform, which moves no layout.
+ * On the rail it is an ordinary item.
+ */
+.tabbar-centre-disc {
+  display: grid;
+  place-items: center;
+  /* ALIGNMENT, 2 Dec (owner: "make sure that the focus circle button is
+     aligned properly"). The margin cancels the padding AND the 2px border, so
+     the disc takes exactly the 40px icon box in flow, like the other four
+     icons, and FOCUS sits on the same line as the other labels. At -0.5rem it
+     cancelled only the padding, so the disc was 44px in flow and pushed the
+     FOCUS label 4px below the rest. Pinned in test/tabbarMenu.test.ts. */
+  margin: -0.625rem;
+  padding: 0.5rem;
+  border: 2px solid var(--bb-primary-lip);
+  border-radius: 999px;
+  background: var(--bb-primary);
+  box-shadow: 0 4px 0 var(--bb-primary-lip);
+  transform: translateY(-0.875rem);
+}
+.tabbar-item--centre[aria-current="page"],
+.tabbar-item--centre[aria-current="true"] {
+  border-color: transparent;
+  background: transparent;
+}
+.tabbar-item--centre[aria-current="page"] .tabbar-centre-disc {
+  outline: 3px solid var(--tab-active-line);
+  outline-offset: 2px;
+}
+@media (min-width: 48rem) {
+  .tabbar-centre-disc {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+  .tabbar-item--centre[aria-current="page"] {
+    border-color: var(--tab-active-line);
+    background: var(--tab-active);
+  }
+  .tabbar-item--centre[aria-current="page"] .tabbar-centre-disc {
+    outline: 0;
+  }
+}
+
+/*
+ * THE SANDBOX INSIDE THE SHELL (2 Dec). The sandbox page was drawn for a full
+ * screen of its own: a 100dvh column whose tool dock sticks to the viewport's
+ * bottom edge. Inside the shell the bottom edge is the tab bar's, so the dock
+ * sticks just above the bar instead, and the column stops claiming a whole
+ * screen under a header. Scoped to the shell's sandbox view only.
+ */
+[data-shell-view="sandbox"] .sbx {
+  min-height: 0;
+}
+[data-shell-view="sandbox"] .sbx-dock {
+  bottom: var(--tabbar-height);
+}
+
+/*
+ * PULL TO SEARCH (app/ui/PullToSearch.tsx). While the shell is mounted the
+ * page owns the pull from the top, so the browser's own pull to refresh and
+ * its overscroll bounce are switched off on the root. They would otherwise
+ * both answer the same finger.
+ */
+html.bb-pull-search {
+  overscroll-behavior-y: none;
+}
+.pull-search {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+  left: 50%;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--bb-foreground) 12%, transparent);
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-muted-foreground);
+  font: 800 0.875rem/1 var(--font-display);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.pull-search[data-pull-search="ready"] {
+  border-color: var(--bb-primary);
+  color: var(--bb-primary-ink);
 }

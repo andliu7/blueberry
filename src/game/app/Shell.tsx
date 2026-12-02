@@ -2,8 +2,10 @@
  * The app shell: header, the tab bar, and the outlet the current tab renders in.
  *
  * FIVE TABS. Owner amendment of 2026-08-28 as amended at the calibration gate
- * of 2026-09-01, quoted in full in routes.ts and in CLAUDE.md. Path, Train,
- * Cards, Feed, Me. The periodic table and the reaction search are header TOOLS,
+ * of 2026-09-01, quoted in full in routes.ts and in CLAUDE.md. Since 2 Dec:
+ * Path, Cards, Focus (the raised centre tab), Feed, Sandbox (BAR_ITEMS in
+ * routes.ts), with Train a Path section and Me and everything else in the side
+ * menu behind the header's burger (app/ui/SideMenu.tsx, rows in app/menu.ts). The periodic table and the reaction search are header TOOLS,
  * not destinations; Courses collapsed to a link because there is one course;
  * leaderboards, chat and tutor messages sit behind app/flags.ts. Every id still
  * parses and every route still resolves, so a link a student already has lands
@@ -65,11 +67,15 @@
  * rectangle.
  */
 
-import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { useVisibleTools } from "./ui/toolAccess";
-import { NAV_TABS, hrefForTab, tabDefinition, type Route, type TabId, type ToolId } from "./routes";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { BAR_ITEMS, barItemOf, barSlideDirection, hrefForSandbox, tabDefinition, type BarItem, type BarItemId, type Route, type SlideDirection, type TabId, type ToolId } from "./routes";
+import { useAuth } from "@/lib/AuthContext";
+import { useReducedMotionPref } from "@/lib/motionPref";
+import { isStaffRole } from "../admin/staff";
+import { MenuButton, SideMenu } from "./ui/SideMenu";
+import { PullToSearch } from "./ui/PullToSearch";
 import { isFlagOn } from "./flags";
-import { TabSkeleton } from "./ui/Skeleton";
+import { TabSkeleton, skeletonVariantFor } from "./ui/Skeleton";
 import { BootReady } from "./Loader";
 import { BrandMark } from "./ui/BrandMark";
 import { useReducedMotion } from "./hooks";
@@ -77,9 +83,11 @@ import { CourseChip } from "./ui/CourseChip";
 import { Hud } from "./ui/Hud";
 import { ChestHost } from "../chest/ChestHost";
 import { UpsellHost } from "../upsell/UpsellHost";
+import { HearHost } from "../onboarding/HearHost";
 import { NotOpenYet } from "./ui/NotOpenYet";
 import { ToolSheet } from "./ui/ToolRail";
-import { TabIcon, ToolsIcon } from "./ui/TabIcon";
+import { TabIcon } from "./ui/TabIcon";
+import { StrictGate, surfaceOfTab } from "../tabs/focus/StrictGate";
 import "./ui/tabs.css";
 // Importing this paints the student's saved page colour, so it applies before Settings is ever opened.
 import "../settings/groundTheme";
@@ -108,31 +116,92 @@ const MessagesTab = lazy(() => import("../tabs/messages/MessagesTab"));
  * accessible state and the CSS hook the active chip hangs off, which means the
  * two can never disagree: there is no second boolean to keep in sync.
  */
-function TabLink({ tab, current }: { readonly tab: TabId; readonly current: "page" | "true" | undefined }) {
-  const definition = tabDefinition(tab);
+function TabLink({ item, current }: { readonly item: BarItem; readonly current: "page" | "true" | undefined }) {
+  // The centre tab (Focus, 1 Dec) is the raised one: its icon sits on a disc
+  // lifted above the bar on the phone. The disc is drawn by tabs.css and keeps
+  // the item's box the same size, so the bar's height test still holds.
+  const centre = item.id === "focus";
   return (
-    <a href={hrefForTab(tab)} aria-current={current} className="press tabbar-item">
-      <TabIcon tab={tab} className="tabbar-icon" />
-      <span className="md:hidden">{definition.short}</span>
-      <span className="hidden md:inline">{definition.label}</span>
+    <a href={item.href} aria-current={current} data-bar-item={item.id} className={`press tabbar-item${centre ? " tabbar-item--centre" : ""}`}>
+      {centre ? (
+        <span className="tabbar-centre-disc" aria-hidden>
+          <TabIcon tab={item.id} className="tabbar-icon" />
+        </span>
+      ) : (
+        <TabIcon tab={item.id} className="tabbar-icon" />
+      )}
+      <span className="tabbar-label md:hidden">{item.short}</span>
+      <span className="tabbar-label hidden md:inline">{item.label}</span>
     </a>
   );
 }
 
 /**
- * Challenges or Shop on the desktop rail, grouped under Path (owner,
- * 2026-11-03). Hidden below md in tabs.css: on a phone the bar is a bottom bar
- * and these two must not join it; the Path screens draw their own left column
- * there (PathwaySideTabs.tsx). While one of them is open, Path is marked
- * aria-current="true", its parent, so the phone bar still lights Path.
+ * THE FOCUS AND SANDBOX SLIDE (owner, 1 Dec: "the timer to sandbox should be
+ * a sliding animation"). When the lit bar item moves between Focus and
+ * Sandbox, the page comes in from the side the new item sits on: Sandbox is
+ * right of Focus, so going to it slides in from the right and coming back
+ * slides in from the left. Web Animations on the <main>, so nothing remounts
+ * and nothing moves in the layout; reduced motion swaps instantly.
  */
-function PathSectionLink({ id, label, href, active }: { readonly id: PathSection; readonly label: string; readonly href: string; readonly active: boolean }) {
+const SLIDE_MS = 280;
+function useBarSlide(bar: BarItemId | null, reducedMotion: boolean) {
+  const main = useRef<HTMLElement>(null);
+  const previous = useRef(bar);
+  const [direction, setDirection] = useState<SlideDirection | null>(null);
+  useLayoutEffect(() => {
+    const from = previous.current;
+    previous.current = bar;
+    const next = barSlideDirection(from, bar);
+    setDirection(next);
+    const node = main.current;
+    if (next === null || reducedMotion || node === null || typeof node.animate !== "function") return;
+    const offset = next === "from-right" ? "36%" : "-36%";
+    const animation = node.animate(
+      [
+        { transform: `translateX(${offset})`, opacity: 0 },
+        { transform: "translateX(0)", opacity: 1 },
+      ],
+      { duration: SLIDE_MS, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+    );
+    return () => animation.cancel();
+  }, [bar, reducedMotion]);
+  return { main, direction };
+}
+
+/**
+ * Challenges or Shop on the desktop rail. Owner, 2026-11-09: "challenges and
+ * shop should go on the same tablist level as the others", so each is drawn
+ * exactly like a tab: same classes, same icon box, same label, same
+ * aria-current="page" tile. The one difference is the phone, where the bar
+ * stays the five tabs ("on an app it would just be train cards feed and me"):
+ * tabs.css hides these two below md and the Path screens keep their own left
+ * column there (PathwaySideTabs.tsx). While one of them is open, Path is the
+ * lit item of the phone bar (aria-current="true") and carries no aria-current
+ * at all on the rail, so the rail exposes exactly one current item.
+ */
+function RailSectionLink({ id, label, href, active }: { readonly id: PathSection; readonly label: string; readonly href: string; readonly active: boolean }) {
   return (
-    <a href={href} aria-current={active ? "page" : undefined} className="press tabbar-item tabbar-sub" data-path-section={id}>
+    <a href={href} aria-current={active ? "page" : undefined} className="press tabbar-item tabbar-rail-only" data-path-section={id}>
       <TabIcon tab={id} className="tabbar-icon" />
       <span>{label}</span>
     </a>
   );
+}
+
+/**
+ * True when the bar is the desktop rail. The same 48rem line tabs.css turns
+ * the bar into a rail at, read live so a resized window follows it.
+ */
+const RAIL_QUERY = "(min-width: 48rem)";
+function subscribeRail(onChange: () => void): () => void {
+  if (typeof window.matchMedia !== "function") return () => {};
+  const query = window.matchMedia(RAIL_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+function readRail(): boolean {
+  return typeof window.matchMedia === "function" && window.matchMedia(RAIL_QUERY).matches;
 }
 
 /**
@@ -159,18 +228,37 @@ function Outlet({
   // between renders.
   const reducedMotion = useReducedMotion();
   if (route.kind !== "tab") return null;
-  const rest = route.rest;
-  switch (route.tab) {
+  return (
+    <StrictGate surface={surfaceOfTab(route.tab, route.rest)}>
+      <OutletBody tab={route.tab} rest={route.rest} reducedMotion={reducedMotion} onImmersiveChange={onImmersiveChange} />
+    </StrictGate>
+  );
+}
+
+function OutletBody({
+  tab,
+  rest,
+  reducedMotion,
+  onImmersiveChange,
+}: {
+  readonly tab: TabId;
+  readonly rest: readonly string[];
+  readonly reducedMotion: boolean;
+  readonly onImmersiveChange: (immersive: boolean) => void;
+}) {
+  switch (tab) {
     case "trainer":
       return <TrainerTab reducedMotion={reducedMotion} />;
     case "pathway": {
       const side = pathSideOf(rest);
       return (
         <PathSections active={side}>
-          {side === "challenges" ? (
+          {side === "train" ? (
+            <TrainerTab reducedMotion={reducedMotion} />
+          ) : side === "challenges" ? (
             <ChallengesPath />
           ) : side === "shop" ? (
-            <Suspense fallback={<TabSkeleton label="the shop" />}>
+            <Suspense fallback={<TabSkeleton label="the shop" variant="path-shop" />}>
               <ShopPage reducedMotion={reducedMotion} embedded />
             </Suspense>
           ) : (
@@ -192,7 +280,7 @@ function Outlet({
     case "periodic":
       return <PeriodicTab selected={rest[0] ?? null} />;
     case "focus":
-      return <FocusTab />;
+      return <FocusTab view={rest[0] === "sandbox" ? "sandbox" : "timer"} />;
     case "spectra":
       return <SpectraTab />;
     case "leaderboards":
@@ -212,138 +300,23 @@ function Outlet({
       // and Study reminders) run on local state and need no server.
       return <MessagesTab />;
     default: {
-      const unreachable: never = route.tab;
+      const unreachable: never = tab;
       return <>{unreachable}</>;
     }
   }
 }
 
 /**
- * The header's tool slot: ONE control, standing in for two tools.
- *
- * WHY ONE AND NOT TWO. Every committed goal image draws a header of a flask
- * chip and two readouts and nothing else, and the two bare outlined icon
- * buttons the build carried are the loudest single divergence from that frame:
- * at 390px they were 94px of chrome sitting between the course and the scores,
- * at the same weight as both. CLAUDE.md's placement table is what stops the
- * answer being "delete them": the periodic table and the reaction search are
- * reachable from every screen and from inside a lesson, full stop. So the
- * shell header spends one slot rather than two, and the slot opens a menu of
- * the two.
- *
- * WHAT THIS COSTS, said plainly: reaching the periodic table from a TAB is two
- * taps now instead of one. That is the right place to spend it. The tap that
- * has to stay one is the one taken mid problem, and the lesson header is a
- * different row: beats/BeatRunner.tsx renders the full ToolRail with both
- * buttons directly, and nothing here changes that.
- *
- * WHY A <dialog> FOR A TWO ROW MENU. Escape, focus trapping and the top layer,
- * from the platform. Same call and the same reasoning as ToolRail.tsx,
- * CourseChip.tsx, LanguagePicker.tsx and Hud.tsx; this is the fifth use of one
- * pattern rather than a fifth pattern.
- *
- * THE MARK IS THE TWO TOOLS, NOT A WRENCH. A wrench means "settings" in every
- * app a student has ever used, and settings live on Me. ToolsIcon (in
- * TabIcon.tsx, with the rest of the set) draws three table cells and the
- * search lens, so the button pictures what is behind it.
+ * THE HEADER'S TOOL SLOT IS GONE, 2 Dec. The one "Tools" control that opened
+ * the periodic table, the reaction search and NMR and IR became rows in the
+ * side menu (app/menu.ts), which open the same sheets (ToolSheet) over the
+ * current screen. Still two taps from every screen, the same count as before,
+ * and the 44px it freed is the burger's, so the header still fits at 360.
+ * The lesson header keeps both tools directly (beats/BeatRunner.tsx).
  */
-function HeaderTools({ route }: { readonly route: Route }) {
-  const tools = useVisibleTools();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [tool, setTool] = useState<ToolId | null>(null);
-  const menu = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
-    const dialog = menu.current;
-    if (dialog === null) return;
-    if (menuOpen && !dialog.open) dialog.showModal();
-    if (!menuOpen && dialog.open) dialog.close();
-  }, [menuOpen]);
-
-  /*
-   * A ROUTE CHANGE CLOSES THE MENU AND THE SHEET. This header stays mounted
-   * across tabs, so without this the periodic table stayed open over the Me
-   * page after the hash moved (critic, round 1). The hash router hands the
-   * shell a new `route` object on every hash change, so an effect keyed on it
-   * runs exactly once per navigation. (A window "hashchange" listener does not
-   * work here: the router's own listener re-renders first, the effect
-   * re-subscribes mid-dispatch, and the new listener misses the event.)
-   */
-  useEffect(() => {
-    setMenuOpen(false);
-    setTool(null);
-  }, [route]);
-
-  return (
-    <>
-      <button
-        type="button"
-        data-header-tools
-        // Click, not pointer down: the face sinks on press (:active) and the
-        // menu opens on release over the button, so sliding off cancels.
-        onClick={() => setMenuOpen(true)}
-        aria-haspopup="dialog"
-        aria-label="Tools: the periodic table, the reaction search and the focus timer"
-        className="lip-button header-tools inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2"
-      >
-        <ToolsIcon className="h-7 w-7" />
-        {/* The word on desktop, where the row has room: an icon-only control
-            between the course chip and the language button read as a
-            launcher grid with no name. The phone row has no room for it. */}
-        <span className="header-tools__label hidden md:inline">Tools</span>
-      </button>
-
-      <dialog
-        ref={menu}
-        data-tools-menu={menuOpen ? "open" : "closed"}
-        className="tools-menu"
-        aria-label="Tools"
-        onClose={() => setMenuOpen(false)}
-        onClick={(event) => {
-          // The dialog element is the full viewport ground; the panel is not.
-          if (event.target === menu.current) setMenuOpen(false);
-        }}
-      >
-        <div className="tools-menu__panel">
-          <span className="tools-menu__grip" aria-hidden />
-          {/* A visible way out (A1 round 5 critic): the sheet sits over the
-              bottom of the screen, so a close button beside the title rather
-              than relying on the grip or a tap outside. */}
-          <div className="tools-menu__head">
-            <h2 className="tools-menu__title">Tools</h2>
-            <button type="button" className="tools-menu__close" aria-label="Close tools" onClick={() => setMenuOpen(false)}>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
-          <ul className="tools-menu__list">
-            {tools.map((entry) => (
-              <li key={entry.id}>
-                <button
-                  type="button"
-                  className="tools-menu__row"
-                  data-tool-row={entry.id}
-                  onClick={() => {
-                    setMenuOpen(false);
-                    setTool(entry.id as ToolId);
-                  }}
-                >
-                  <span className="tools-menu__mark" aria-hidden>
-                    <TabIcon tab={entry.id} className="h-8 w-8" />
-                  </span>
-                  <span className="tools-menu__name">{entry.label}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </dialog>
-
-      <ToolSheet tool={tool} onClose={() => setTool(null)} />
-    </>
-  );
-}
+/** The reagent search sheet, loaded on its first open (it carries the glossary's data). */
+const ReagentSheet = lazy(() => import("../tabs/search/ReagentSheet"));
 
 export function Shell({ route, children }: { readonly route: Route; readonly children?: ReactNode }) {
   /**
@@ -359,16 +332,63 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
   const [immersive, setImmersive] = useState(false);
   const onImmersiveChange = useCallback((next: boolean) => setImmersive(next), []);
   const activeTab = route.kind === "tab" ? route.tab : null;
-  const label = activeTab === null ? "the page" : tabDefinition(activeTab).label;
-  // The bar lights the tab the current route lives UNDER, so #/courses lights
-  // Path and #/chat lights Me. A bar with nothing lit reads as broken, and six
-  // of the ten routes are off-bar now. See TabDefinition.parent.
-  const litTab = activeTab === null ? null : tabDefinition(activeTab).parent;
-  // Challenges and Shop are sections of Path with their own rail entries.
+  // The bar lights the item the current route lives UNDER, so #/courses lights
+  // Path and the sandbox lights Sandbox. Routes that live in the side menu (Me,
+  // Settings, the tools) light nothing here; the menu marks them instead.
+  const litTab = barItemOf(route);
+  // Challenges and Shop render inside the Path screen and have their own rail entries.
   const pathSide = route.kind === "tab" && route.tab === "pathway" ? pathSideOf(route.rest) : null;
+  const section = PATH_SECTIONS.find((one) => one.id === pathSide) ?? null;
+  // The header names the screen that is open, so on Challenges or Shop it
+  // says so and not "Path" (the lit rail item and the title must agree).
+  const label =
+    section !== null ? section.label : route.kind === "sandbox" ? "Sandbox" : activeTab === null ? "the page" : tabDefinition(activeTab).label;
+  const rail = useSyncExternalStore(subscribeRail, readRail);
+  // What the lit tab says while a section is open: nothing on the rail, where
+  // the section's own item is the current page; "true" on the phone bar, where
+  // Path is the only item standing for it.
+  const litCurrent = section === null ? "page" : rail ? undefined : "true";
+
+  // The OS setting OR the site's own Reduce motion switch (html[data-motion],
+  // src/lib/motionPref.ts): either one turns the slide, the menu's slide-in
+  // and the pull indicator's travel off. The game hook alone reads only the OS.
+  const osReducedMotion = useReducedMotion();
+  const siteReducedMotion = useReducedMotionPref();
+  const reducedMotion = osReducedMotion || siteReducedMotion;
+  const { main, direction } = useBarSlide(litTab, reducedMotion);
+  const { role } = useAuth();
+  const burger = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [tool, setTool] = useState<ToolId | null>(null);
+  const [reagents, setReagents] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const openReagents = useCallback(() => setReagents(true), []);
+
+  /*
+   * A ROUTE CHANGE CLOSES THE MENU AND EVERY SHEET. This shell stays mounted
+   * across tabs, so without it a sheet stayed open over the next page. The
+   * router hands the shell a new `route` object on every hash change, so an
+   * effect keyed on it runs once per navigation.
+   */
+  useEffect(() => {
+    setMenuOpen(false);
+    setTool(null);
+    setReagents(false);
+  }, [route]);
+
+  /*
+   * GAUNTLET 3'S IN-FOCUS SANDBOX LINK. "#/app/focus/sandbox" was the Sandbox
+   * half of the Focus tab; the Sandbox is its own bar item now, so the old
+   * address lands on it. replace(), not an assignment, so the back button
+   * does not bounce straight back here.
+   */
+  const focusSandbox = route.kind === "tab" && route.tab === "focus" && route.rest[0] === "sandbox";
+  useEffect(() => {
+    if (focusSandbox) window.location.replace(hrefForSandbox());
+  }, [focusSandbox]);
 
   return (
-    <div className="bb-ground flex min-h-dvh flex-col md:flex-row">
+    <div className="bb-ground flex min-h-dvh flex-col md:flex-row" data-shell-view={route.kind === "sandbox" ? "sandbox" : undefined}>
       <nav aria-label="Tabs" className={`tabbar order-last md:order-first ${immersive ? "tabbar--away" : ""}`}>
         {/* THE WORDMARK LINKS TO THE WEBSITE (owner, 2026-10-17: "it should
             also be a link to the home or the website, for now while it's on
@@ -408,16 +428,13 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
         <a href="#/" className="tabbar-brand" aria-label="Blueberry website" title="Back to the Blueberry website">
           <BrandMark />
         </a>
-        {NAV_TABS.map((tab) => (
-          <Fragment key={tab.id}>
-            <TabLink
-              tab={tab.id}
-              current={tab.id !== litTab ? undefined : pathSide === "challenges" || pathSide === "shop" ? "true" : "page"}
-            />
-            {tab.id === "pathway"
-              ? PATH_SECTIONS.map((section) => <PathSectionLink key={section.id} {...section} active={section.id === pathSide} />)
-              : null}
-          </Fragment>
+        {/* The five bar items, then the rail-only Path sections after them
+            (Me, which they used to sit before, moved to the side menu). */}
+        {BAR_ITEMS.map((item) => (
+          <TabLink key={item.id} item={item} current={item.id === litTab ? litCurrent : undefined} />
+        ))}
+        {PATH_SECTIONS.map((section) => (
+          <RailSectionLink key={section.id} {...section} active={section.id === pathSide} />
         ))}
       </nav>
 
@@ -490,7 +507,9 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
                 one screen (this plus the page title) broke heading navigation.
                 The ONE exception is the Path, which draws no title of its own
                 (A2 round 4: the audit found no h1 on the home screen), so there
-                this label is the page's h1. */}
+                this label is the page's h1. Challenges and Shop render inside
+                the Path screen with no h1 either (the embedded shop hides its
+                own header), so the label is their h1 too and reads their name. */}
             {activeTab === "pathway" ? (
               <h1 className="bb-h1 hidden truncate pr-1 text-bb-foreground lg:block">{label}</h1>
             ) : (
@@ -501,15 +520,21 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
                 overlapping things at a glance and the course is the one a
                 student cannot work out from the lit tab underneath. */}
             <CourseChip />
-            <HeaderTools route={route} />
           </div>
-          {/* The Feed is a calm screen: no score counters over it. */}
-          {activeTab === "feed" ? null : <Hud />}
+          {/* THE READOUTS, THEN THE BURGER, at the right end (owner, 1 Dec: "a
+              burger icon on the top right"). The burger is the row's last
+              control and `shrink-0`, so at 360 the readouts give way first;
+              their popups anchor to their own marks (Hud.tsx), not the row. */}
+          <div data-header-end className="flex shrink-0 items-center gap-0.5 sm:gap-2">
+            {/* The Feed is a calm screen: no score counters over it. */}
+            {activeTab === "feed" ? null : <Hud />}
+            <MenuButton open={menuOpen} onOpen={() => setMenuOpen(true)} buttonRef={burger} />
+          </div>
         </header>
 
-        <main className="min-h-0 flex-1">
+        <main ref={main} className="min-h-0 flex-1" data-bar-slide={direction ?? undefined}>
           {children ?? (
-            <Suspense fallback={<TabSkeleton label={label} />}>
+            <Suspense fallback={<TabSkeleton label={label} variant={skeletonVariantFor(route)} />}>
               {/* Renders nothing. It cannot mount until this boundary has
                   resolved, which is the honest definition of "the page behind
                   the loader is in position". See app/Loader.tsx. */}
@@ -523,6 +548,28 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
       <ChestHost />
       {/* The Pro sheet, after the chest, never over it (upsell/UpsellHost.tsx). */}
       <UpsellHost />
+      {/* "How did you hear about us?", once, on the path after the first cleared lesson (onboarding/HearHost.tsx). */}
+      <HearHost onPath={route.kind === "tab" && route.tab === "pathway" && route.rest.length === 0} />
+
+      {/* The side menu, and the sheets its rows open (app/ui/SideMenu.tsx). */}
+      <SideMenu
+        open={menuOpen}
+        route={route}
+        staff={isStaffRole(role)}
+        reducedMotion={reducedMotion}
+        returnFocusTo={burger}
+        onClose={closeMenu}
+        onSearch={openReagents}
+        onTool={setTool}
+      />
+      <ToolSheet tool={tool} onClose={() => setTool(null)} />
+      {/* Pull down from the top of a page to search reagents, touch only (app/ui/PullToSearch.tsx). */}
+      <PullToSearch enabled={!immersive && !menuOpen && !reagents && tool === null} reducedMotion={reducedMotion} onOpen={openReagents} />
+      {reagents ? (
+        <Suspense fallback={null}>
+          <ReagentSheet reducedMotion={reducedMotion} onClose={() => setReagents(false)} />
+        </Suspense>
+      ) : null}
 
     </div>
   );

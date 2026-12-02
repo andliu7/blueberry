@@ -607,7 +607,7 @@ function flippedMessage(earlier: PkaConflictSide, later: PkaConflictSide): strin
     `${midSentence(earlier.label)} at ${formatPka(earlier.value)}, which ranks those two the ` +
     `opposite way to the answer this question is marked on. Your number is still the number ` +
     `shown, and the question still grades on the ladder it was written with. The flag is here so ` +
-    `you can take it to your professor, rather than the app picking a side quietly.`
+    `you can take it to your professor. The app does not pick a side.`
   );
 }
 
@@ -625,7 +625,7 @@ function tieUnrecordedMessage(earlier: PkaConflictSide, later: PkaConflictSide):
     `Your table gives ${midSentence(earlier.label)} and ${midSentence(later.label)} the same ` +
     `value, ${formatPka(earlier.value)}. This question ranks ${midSentence(earlier.label)} first ` +
     `and records no tie between them, so the numbers no longer say which of the two comes first. ` +
-    `The authored order is what it grades on.`
+    `It grades on the order it was written with.`
   );
 }
 

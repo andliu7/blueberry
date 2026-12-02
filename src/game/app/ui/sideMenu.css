@@ -1,0 +1,249 @@
+/*
+ * The side menu (SideMenu.tsx) and its burger.
+ *
+ * Owner, 1 Dec: "a light grey with a faint border and the same white so it
+ * kinda blends against the background". So: the panel's ground is a light
+ * grey mixed from the theme's own ink and card (no new colour), it has one
+ * faint 1px rule on its open edge, and the rows on it are the card white with
+ * an even fainter 1px rule, so they read as part of the page rather than as
+ * buttons stuck on top of it. At night the same mixes give a slightly lifted
+ * card colour, so it blends there too.
+ */
+.side-menu {
+  --menu-ground: color-mix(in srgb, var(--bb-foreground) 4%, var(--bb-card));
+  --menu-line: color-mix(in srgb, var(--bb-foreground) 12%, transparent);
+  --menu-row-line: color-mix(in srgb, var(--bb-foreground) 7%, transparent);
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  justify-content: flex-end;
+}
+.side-menu:not([open]) {
+  display: none;
+}
+.side-menu::backdrop {
+  background: rgb(10 14 40 / 0.28);
+}
+
+.side-menu__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(20rem, 86vw);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0.875rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-left: 1px solid var(--menu-line);
+  background: var(--menu-ground);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+}
+.side-menu[open] .side-menu__panel {
+  animation: side-menu-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes side-menu-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+.side-menu[data-motion="reduced"][open] .side-menu__panel {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-menu[open] .side-menu__panel {
+    animation: none;
+  }
+}
+
+.side-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.side-menu__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+.side-menu__close {
+  display: grid;
+  place-items: center;
+  width: var(--hit-min, 2.75rem);
+  height: var(--hit-min, 2.75rem);
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--bb-foreground);
+  cursor: pointer;
+}
+.side-menu__close:hover {
+  background: var(--bb-card);
+}
+
+/* Search reagents: the one action, so it leads and looks like a field. */
+.side-menu__search {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--menu-line);
+  border-radius: 0.875rem;
+  background: var(--bb-card);
+  color: var(--bb-muted-foreground);
+  font: 800 1rem/1 var(--font-display);
+  text-align: left;
+  cursor: pointer;
+}
+.side-menu__search:hover {
+  color: var(--bb-foreground);
+}
+
+.side-menu__group {
+  display: grid;
+  gap: 0.375rem;
+}
+.side-menu__group-title {
+  margin: 0.25rem 0.25rem 0;
+  color: var(--bb-muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.side-menu__list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.side-menu__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: var(--hit-min, 2.75rem);
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--menu-row-line);
+  border-radius: 0.875rem;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font: 800 0.9375rem/1.2 var(--font-display);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.side-menu__row:hover {
+  border-color: var(--menu-line);
+}
+/* Where the student is now: the bar's own selected tile, so the two agree. */
+.side-menu__row[aria-current="page"] {
+  border-color: var(--tab-active-line);
+  background: var(--tab-active);
+  color: var(--bb-primary-ink);
+}
+.side-menu__mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+}
+.side-menu__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.side-menu__icon--line {
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--bb-muted-foreground);
+}
+.side-menu__row:focus-visible,
+.side-menu__search:focus-visible,
+.side-menu__close:focus-visible,
+.menu-burger:focus-visible {
+  outline: 3px solid var(--bb-primary);
+  outline-offset: 2px;
+}
+
+/* The burger: flat, 44px, ink; the header's last control. */
+.menu-burger {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--hit-min, 2.75rem);
+  height: var(--hit-min, 2.75rem);
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--bb-foreground);
+  cursor: pointer;
+}
+.menu-burger:hover {
+  background: var(--bb-muted);
+}
+.menu-burger[aria-expanded="true"] {
+  background: var(--tab-active);
+}
+
+/*
+ * THE HEADER AT 360 (2 Dec). The burger is 44px the header did not have: at
+ * 390 the row (level, XP bar, streak, coins, charge, burger) measured 384 in
+ * 378 of room, and at 360 it ran 30px past the edge and the burger was
+ * clipped. Two steps, and no hit box shrinks in either:
+ *   below 400px  the readouts' gaps close from 4px to 2px (10px back)
+ *   below 384px  the XP words go (the bar, the level badge and the screen
+ *                reader line stay), 40px more
+ * Measured at 360 and 390 in NOTES.md.
+ */
+@media (max-width: 24.9375rem) {
+  [data-app-header] .hud-row {
+    gap: 0.125rem;
+  }
+  [data-app-header] .hud-xp {
+    margin-right: 0;
+  }
+}
+@media (max-width: 23.9375rem) {
+  [data-app-header] .hud-xp-line {
+    display: none;
+  }
+  [data-app-header] .hud-xp-col {
+    width: 3.5rem;
+  }
+}
+/*
+ * BIG NUMBERS (verifier, 2 Dec). The two steps above were measured with 2,840
+ * coins and a 2 day streak, which left 6px at 390. A 365 day streak and
+ * 128,840 coins pushed the burger 32px off a 390 screen, where the shell's
+ * overflow clip hid it. So on a phone the readout group may shrink, and the
+ * only thing that gives is the XP column (its bar gets shorter, never under
+ * 1.75rem); once that column is under 4.5rem its words go too. The burger
+ * (flex: none) and every 44px readout keep their size.
+ */
+@media (max-width: 39.9375rem) {
+  [data-app-header] > [data-header-end],
+  [data-app-header] .hud-row {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  [data-app-header] .hud-xp-col {
+    min-width: 1.75rem;
+    container-type: inline-size;
+  }
+}
+@container (max-width: 4.5rem) {
+  [data-app-header] .hud-xp-line {
+    display: none;
+  }
+}

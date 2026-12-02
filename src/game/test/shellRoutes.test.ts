@@ -30,6 +30,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   ALL_TABS,
+  BAR_ITEMS,
   FLAGGED_TABS,
   NAV_TABS,
   TOOL_TABS,
@@ -43,24 +44,33 @@ import { OPEN_COURSE_IDS, isCourseOpen } from "../app/courses";
 
 describe("the bar", () => {
   it("never carries more than five items, which is mobile-ui's hard limit", () => {
-    expect(NAV_TABS.length).toBeLessThanOrEqual(5);
+    expect(BAR_ITEMS.length).toBeLessThanOrEqual(5);
   });
 
-  it("carries exactly the five the amendment names, in order", () => {
-    expect(NAV_TABS.map((tab) => tab.id)).toEqual(["pathway", "trainer", "cards", "feed", "me"]);
+  it("carries exactly the five, in order, Focus in the centre and Sandbox bottom right (2 Dec)", () => {
+    expect(BAR_ITEMS.map((item) => item.id)).toEqual(["pathway", "cards", "focus", "feed", "sandbox"]);
+    // The tab-route four; the Sandbox is its own route kind, named by href.
+    expect(NAV_TABS.map((tab) => tab.id)).toEqual(["pathway", "cards", "focus", "feed"]);
+  });
+
+  it("moves Train under Path, where its deep links still land", () => {
+    expect(tabDefinition("trainer").placement).toBe("collapsed");
+    expect(tabDefinition("trainer").parent).toBe("pathway");
+    expect(parseHash("#/app/trainer?reaction=williamson")).toEqual({ kind: "tab", tab: "trainer", rest: [] });
   });
 
   it("sits on the ceiling, so the count and the limit are now the same number", () => {
     // Written as an equality rather than folded into the rule above, because
     // the two say different things: one is mobile-ui's limit and one is the
     // fact that the bar has spent all of it.
-    expect(NAV_TABS.length).toBe(5);
+    expect(BAR_ITEMS.length).toBe(5);
   });
 
-  it("puts Feed between Cards and Me, which is the order every goal image draws", () => {
-    const order = NAV_TABS.map((tab) => tab.id);
-    expect(order.indexOf("feed")).toBe(order.indexOf("cards") + 1);
-    expect(order.indexOf("me")).toBe(order.indexOf("feed") + 1);
+  it("keeps Feed just before Sandbox, with the Focus centre tab between Cards and Feed (2 Dec)", () => {
+    const order = BAR_ITEMS.map((item) => item.id);
+    expect(order.indexOf("feed")).toBe(order.indexOf("focus") + 1);
+    expect(order.indexOf("focus")).toBe(order.indexOf("cards") + 1);
+    expect(order.indexOf("sandbox")).toBe(order.indexOf("feed") + 1);
   });
 
   it("makes Feed a destination and not a flagged surface", () => {
@@ -72,14 +82,15 @@ describe("the bar", () => {
   });
 
   it("gives every bar item a short label that fits a phone column", () => {
-    for (const tab of NAV_TABS) {
-      expect(tab.short.length).toBeGreaterThan(0);
-      expect(tab.short.length).toBeLessThanOrEqual(6);
+    // Seven since 2 Dec, for SANDBOX; measured unclipped at 360 (reports/ui-round-dec02/tabbar/NOTES.md).
+    for (const item of BAR_ITEMS) {
+      expect(item.short.length).toBeGreaterThan(0);
+      expect(item.short.length).toBeLessThanOrEqual(7);
     }
   });
 
-  it("puts the periodic table, the reaction search and the focus timer in the header, not the bar", () => {
-    expect(TOOL_TABS.map((tab) => tab.id)).toEqual(["periodic", "search", "focus", "spectra"]);
+  it("puts the periodic table, the reaction search and NMR and IR in the header, not the bar", () => {
+    expect(TOOL_TABS.map((tab) => tab.id)).toEqual(["periodic", "search", "spectra"]);
     for (const tool of TOOL_TABS) {
       expect(NAV_TABS.some((tab) => tab.id === tool.id)).toBe(false);
     }
@@ -91,8 +102,10 @@ describe("the bar", () => {
 
   it("gives every tab exactly one placement", () => {
     const counted = [...NAV_TABS, ...TOOL_TABS, ...FLAGGED_TABS].length;
-    // ALL_TABS is those three plus the collapsed course browser.
-    expect(counted + 1).toBe(ALL_TABS.length);
+    // ALL_TABS is those three plus the two collapsed ones (the course browser
+    // and Train) and Me, which moved to the side menu on 2 Dec.
+    expect(tabDefinition("me").placement).toBe("menu");
+    expect(counted + 3).toBe(ALL_TABS.length);
   });
 });
 
@@ -138,12 +151,12 @@ describe("no deep link 404s", () => {
     expect(parseHash(hrefForTab("feed"))).toEqual({ kind: "tab", tab: "feed", rest: [] });
   });
 
-  it("lights a real bar item for every route in the product", () => {
-    // A bar with nothing lit reads as broken. `parent` is what the shell reads,
-    // so every tab's parent has to BE a bar item, including the new one's.
+  it("files every route under a bar item or under Me, which the side menu marks (2 Dec)", () => {
+    // Since Me left the bar, a route under it lights nothing in the bar and
+    // the side menu marks it instead (app/menu.ts, test/tabbarMenu.test.ts).
     for (const tab of ALL_TABS) {
       const parent = tabDefinition(tab.id as TabId).parent;
-      expect(NAV_TABS.some((nav) => nav.id === parent)).toBe(true);
+      expect(NAV_TABS.some((nav) => nav.id === parent) || parent === "me").toBe(true);
     }
   });
 

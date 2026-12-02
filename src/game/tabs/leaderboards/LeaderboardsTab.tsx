@@ -204,7 +204,7 @@ const LEAGUES = [
   { name: "Silver", face: "#d5dbe6", edge: "#8f9bb0" },
   { name: "Gold", face: "#ffc233", edge: "#c98a00" },
   { name: "Sapphire", face: "#4f8bff", edge: "#1f4fc4" },
-  { name: "Blueberry", face: "#5a3fd8", edge: "#2c1a8a" },
+  { name: "Blueberry", face: "#2742a5", edge: "#152b72" },
 ] as const;
 
 function Shield({ face, edge, locked }: { readonly face: string; readonly edge: string; readonly locked: boolean }) {
@@ -262,7 +262,7 @@ function SeatCard({ name, weekTotal }: { readonly name: string | null; readonly 
       <h2 className="text-lg">Your seat</h2>
       {name === null ? (
         <p className="text-[0.9375rem] font-semibold text-bb-muted-foreground">
-          Boards show only the name you pick here. Pick a nickname, not your full name. No name keeps you off the boards.
+          Boards show only the name you pick here, so use a nickname. Leave it blank to stay off the boards.
         </p>
       ) : (
         <div className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-b-4 border-bb-primary bg-[color-mix(in_srgb,var(--bb-primary)_14%,var(--bb-card))] px-3">
@@ -300,7 +300,7 @@ function SeatCard({ name, weekTotal }: { readonly name: string | null; readonly 
         </button>
       </form>
       <p className="text-[0.9375rem] font-semibold text-bb-foreground empty:hidden" role="status">
-        {justSaved ? (name === null ? "Saved. You'll stay off the boards." : `Saved! You'll show up as ${name}.`) : ""}
+        {justSaved ? (name === null ? "Saved. You'll stay off the boards." : `Saved. You'll show up as ${name}.`) : ""}
       </p>
     </section>
   );
@@ -360,9 +360,9 @@ function LeagueDetailsBody({ name }: { readonly name: string | null }) {
   return (
     <div className="social-card mt-3 flex flex-col divide-y-2 divide-[color:var(--btn-line)] [&>*]:py-5 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
       <ul className="flex flex-col gap-3">
-        <HowRow color="#5a3fd8" glyph="M13 4 7 13h5l-1 7 6-9h-5z">Every lesson and review earns XP.</HowRow>
+        <HowRow color="#2742a5" glyph="M13 4 7 13h5l-1 7 6-9h-5z">Every lesson and review earns XP.</HowRow>
         <HowRow color="#c2410c" glyph="M5 18V10M12 18V6M19 18v-5">You race students in your course each week.</HowRow>
-        <HowRow color="#2f7d33" glyph="M6 12.5 10 16.5 18 8.5">Only the nickname you pick shows, nothing else about you.</HowRow>
+        <HowRow color="#2f7d33" glyph="M6 12.5 10 16.5 18 8.5">Other students see only the nickname you pick.</HowRow>
       </ul>
       <LeagueLadder />
       <WeekCard days={week.days} total={week.total} goal={snapshot.economy.xp.goalXp} />

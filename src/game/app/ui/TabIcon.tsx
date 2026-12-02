@@ -1,6 +1,6 @@
 /**
  * Every navigation icon in /app: the five bar tabs, the off-bar surfaces, and
- * the two Path sections (Challenges, Shop) that sit under Path on the rail. Inline SVG rather than an icon package, so the shell's entry chunk
+ * Challenges and Shop, which are rail items on desktop and the Path screen's left column on a phone. Inline SVG rather than an icon package, so the shell's entry chunk
  * carries a handful of shapes and not a font.
  *
  * ONE SET, ONE CONSTRUCTION (owner, 2026-10-15: redesign every icon, the old
@@ -35,7 +35,7 @@ import type { ReactElement } from "react";
 import type { TabId } from "../routes";
 
 /** A drawable icon: any tab, plus the two Path sections that are not tabs of their own. */
-export type IconId = TabId | "challenges" | "shop";
+export type IconId = TabId | "train" | "challenges" | "shop" | "sandbox";
 
 /* Palette shorthands, so the drawings below read as colour names. */
 const PURPLE = "var(--ic-purple)";
@@ -102,7 +102,7 @@ function Lens({ cx, cy, r }: { readonly cx: number; readonly cy: number; readonl
  * The drawings, one per tab id. Each returns the inside of a 24 unit box and
  * paints back to front, so a later shape covers an earlier one.
  */
-const DRAWINGS: Record<IconId, () => ReactElement> = {
+const DRAWINGS: Record<Exclude<IconId, "train">, () => ReactElement> = {
   /* PATH: one lesson node from the path itself, a purple disc on its lip with
      a white star. The tab opens a column of exactly these, so the icon is a
      small picture of the screen behind it. */
@@ -194,6 +194,21 @@ const DRAWINGS: Record<IconId, () => ReactElement> = {
       <circle cx="12" cy="14" r="8.6" fill={GREEN_LIP} />
       <circle cx="12" cy="12.8" r="8.6" fill={GREEN} />
       <path d="M12 7.6V13l3.4 2.2" stroke={WHITE} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </>
+  ),
+
+  /* SANDBOX (bar item since 2 Dec): a little ball and stick molecule, an
+     orange atom bonded to two blue ones, each ball on its own lip. */
+  sandbox: () => (
+    <>
+      <path d="M7 16.6L12 9.4L18 15.4" stroke={BLUE_LIP} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <circle cx="6.4" cy="17.6" r="4.4" fill={BLUE_LIP} />
+      <circle cx="6.4" cy="16.6" r="4.4" fill={BLUE} />
+      <circle cx="18" cy="16.4" r="4" fill={BLUE_LIP} />
+      <circle cx="18" cy="15.4" r="4" fill={BLUE} />
+      <circle cx="12" cy="8.6" r="5.6" fill={ORANGE_LIP} />
+      <circle cx="12" cy="7.4" r="5.6" fill={ORANGE} />
+      <circle cx="10.2" cy="5.8" r="1.5" fill={WHITE} />
     </>
   ),
 
@@ -302,7 +317,8 @@ const DRAWINGS: Record<IconId, () => ReactElement> = {
 };
 
 export function TabIcon({ tab, className = "" }: { readonly tab: IconId; readonly className?: string }) {
-  const Drawing = DRAWINGS[tab];
+  // The Train section on Path (1 Dec) wears the trainer's own drawing.
+  const Drawing = DRAWINGS[tab === "train" ? "trainer" : tab];
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden focusable="false">
       <Drawing />

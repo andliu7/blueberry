@@ -392,7 +392,7 @@ export function unitNote(units: readonly PathwayUnit[], status: MapPathwayStatus
   if (!hasContent(unit)) {
     const after = unitOpenedAfter(units, index).opens;
     const route = before !== null && after !== null ? `: ${unitNumber(after.title)} opens when you finish ${unitNumber(before.title)}` : "";
-    return `Coming soon. Nothing in ${name} is written yet, so it never holds you back${route}.`;
+    return `Coming soon. ${name} is not written yet, so it never holds you back${route}.`;
   }
   if (status.units.get(unit.id)?.reachable !== true) return `Locked. Finish ${unitNumber(blockingUnit(units, status).title)} to open this.`;
   if (before === null) return null;

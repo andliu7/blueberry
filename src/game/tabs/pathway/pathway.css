@@ -154,7 +154,7 @@
      plus its lip. The dark engrave tone by default, which is what clears 3:1
      on the dimmed, locked, gold and white side faces. The open and current
      violet faces take white with a dark lip below, a white glyph on a
-     coloured node. White on #8b6df2 is 3.83:1. */
+     coloured node. White on #5a7bf0 is 3.83:1. */
   --node-glyph: var(--node-engrave);
   --node-glyph-lip: var(--node-lip-light);
   position: relative;
@@ -246,8 +246,8 @@
    * (it is never the only thing identifying a state, per theme.css), so these
    * are recorded, not claimed:
    *
-   *   open  light #8b6df2 at .34  on the page #f5f7fb   seam 1.94  bloom 1.47
-   *   open  dark  #a98ffc at .38  on the page #101827   seam 3.34  bloom 2.04
+   *   open  light #5a7bf0 at .34  on the page #f5f7fb   seam 1.94  bloom 1.47
+   *   open  dark  #809bfc at .38  on the page #101827   seam 3.34  bloom 2.04
    *   done  light #7ed957 at .30  on the page #f5f7fb   seam 1.29  bloom 1.17
    *   done  dark  #7ed957 at .22  on the page #101827   seam 2.60  bloom 1.62
    *
@@ -297,7 +297,7 @@
    * blue-purple to the green over 280ms rather than snapping.
    *
    * MEASURED, because theme.css's .press block bans colour transitions whose
-   * MIDPOINT fails a floor and it is right to: the midpoint of #8b6df2 and
+   * MIDPOINT fails a floor and it is right to: the midpoint of #5a7bf0 and
    * #7ed957 is about #85a3a5, and --progress-ink #163a26 on it is 4.9:1, over
    * the 3.0 an identifiable graphic needs and over the 4.5 for text. No frame
    * of this fade paints a pair that fails.
@@ -520,7 +520,7 @@
   /*
    * A SECOND CHANNEL, AND IT IS SIZE.
    *
-   * A critic measured current and open as the SAME face, rgb(139,109,242) in
+   * A critic measured current and open as the SAME face, rgb(90,123,240) in
    * light, separated only by glow alpha 0.498 against 0.34. That is real and
    * it is by design: the states sheet draws the live chip on the open chip's
    * own periwinkle, and repainting it would invent a sixth face this file has
@@ -707,37 +707,37 @@
  * floor (the contrast audit reads computed colours; a filter would make it
  * report a pair that is not on screen):
  *
- *   ink   #23264a on #9b8fc4     4.92:1   over the 4.5 body floor
- *   line  #584a86 on the cream   6.55:1   the cut edge that identifies it
- *   cut   #30265c on #9b8fc4     4.57:1   over the 3.0 graphics floor
+ *   ink   #23264a on #8895c1     4.92:1   over the 4.5 body floor
+ *   line  #45517d on the cream   6.55:1   the cut edge that identifies it
+ *   cut   #212c51 on #8895c1     4.57:1   over the 3.0 graphics floor
  */
 /*
- * RE-DERIVED AGAIN 2026-09-24, out of the mud. #9b8fc4 in daylight and
- * #433b5e at night were the ramp's hue with so much drained that the night
+ * RE-DERIVED AGAIN 2026-09-24, out of the mud. #8895c1 in daylight and
+ * #383f59 at night were the ramp's hue with so much drained that the night
  * face sat at 1.71:1 on its page, a grey disc with a lit ring, and dim is
  * four of the five chips on Unit 1's first screen. The owner's ramp is "a
  * fun blue-purple"; dim has to be that colour with less of it, not a
  * different mood. Same hue, more of it kept, still a clear step under the
- * open face (#8b6df2 light, #a98ffc dark).
+ * open face (#5a7bf0 light, #809bfc dark).
  *
  * Measured on the REAL page grounds (#f5f7fb light, #101827 dark), never
  * on the retired cream, authored as values and never a filter per the S2
  * floor:
  *
- *   ink   #23264a on #a695d8     5.47:1   over the 4.5 body floor
- *   cut   #30265c on #a695d8     5.08:1   over the 3.0 graphics floor
- *   line  #584a86 on the page    7.15:1   the cut edge that identifies it
- *   face  #a695d8 on the page    2.47:1   recorded; the line carries the shape
+ *   ink   #23264a on #8d9dd5     5.47:1   over the 4.5 body floor
+ *   cut   #212c51 on #8d9dd5     5.08:1   over the 3.0 graphics floor
+ *   line  #45517d on the page    7.15:1   the cut edge that identifies it
+ *   face  #8d9dd5 on the page    2.47:1   recorded; the line carries the shape
  *
  */
 .path-node--dim,
 .path-node--queued {
-  --node-face: #a695d8;
-  --node-face-press: #9a88cf;
-  --node-edge: #584a86;
-  --node-line: #584a86;
+  --node-face: #8d9dd5;
+  --node-face-press: #8090cc;
+  --node-edge: #45517d;
+  --node-line: #45517d;
   --node-ink: #23264a;
-  --node-engrave: #30265c;
+  --node-engrave: #212c51;
   --node-lip-light: rgb(255 255 255 / 0.5);
   /* Optional work does not bloom. See the locked block above. */
   --node-glow: transparent;
@@ -751,7 +751,7 @@
 .dark .path-start {
   /* Brighter at night (A1 round 5 critic: the violet-on-navy tag read weaker
      than the lesson names). The rim and lip stay the secondary key's. */
-  color: #e9e2ff;
+  color: #dee6ff;
 }
 .dark .path-node--review {
   --node-face: #b45309;
@@ -761,7 +761,7 @@
   --node-ink: #ffffff;
 }
 /* The cut at night rides the ramp's own value, the same way the light theme
-   does: #2a1d63 on the night face #a98ffc measures 5.5:1. The hand-set
+   does: #192754 on the night face #809bfc measures 5.5:1. The hand-set
    #242c52 here was derived against the retired periwinkle #9ba8f5. */
 .dark .path-node {
   --node-engrave: var(--path-open-engrave);
@@ -802,18 +802,18 @@
    * moved, saturation and lightness kept exactly, so every contrast pair the
    * states sheet measured still holds.
    *
-   * AND OUT OF THE MUD, 2026-09-24. #433b5e measured 1.71:1 on the night
-   * page #101827, the ground's own tone with a ring drawn on it. #5b4d85 is
+   * AND OUT OF THE MUD, 2026-09-24. #383f59 measured 1.71:1 on the night
+   * page #101827, the ground's own tone with a ring drawn on it. #48547d is
    * the same hue at 2.41:1, still well under the open face's 6.79:1 so it
    * reads as drained, and no longer as unlit. Measured: ink #ccd1e9 on it
-   * 4.87:1, cut #b7abde 3.48:1, line #8e7dc5 on the page 4.98:1.
+   * 4.87:1, cut #a4b1db 3.48:1, line #7585c1 on the page 4.98:1.
    */
-  --node-face: #5b4d85;
-  --node-face-press: #4f4276;
-  --node-edge: #342b4f;
-  --node-line: #8e7dc5;
+  --node-face: #48547d;
+  --node-face-press: #3e496f;
+  --node-edge: #282f4a;
+  --node-line: #7585c1;
   --node-ink: #ccd1e9;
-  --node-engrave: #b7abde;
+  --node-engrave: #a4b1db;
   --node-lip-light: rgb(0 0 0 / 0.4);
 }
 
@@ -1055,6 +1055,26 @@
 .path-row__slab {
   position: relative;
   transform: translateX(calc(var(--wind) * var(--wind-step)));
+}
+/*
+ * THE SWING FITS THE COLUMN IT IS IN (phone overlap pass, 19 Nov). The step
+ * above is sized for a column centred with 23px a side, but on a phone the
+ * Path's trophy and shop rail (pathSideTabs.css) takes 56px on the left, so the
+ * column is the viewport less 88px. At 360 a side quest on the right lean
+ * reached the screen edge and one on the left lean ran into the rail; at 320 it
+ * left the screen. So the step is also capped by the room the column really
+ * has: the mascot is the widest thing hung outboard (4px + its 72px lane past a
+ * 44px half chip, 120px from the chip's centre), the page's 16px padding is the
+ * most it may spill, and 1.7 is the cycle's peak (WIND_CYCLE). That leaves
+ * (50cqi - 104px) / 1.7 of step. At 390 and up it is the larger term, so the
+ * swing there is unchanged; it only tightens on narrower phones. cqi reads the
+ * .path-track container, set just below.
+ */
+.path-track {
+  container-type: inline-size;
+}
+.path-track > .path-row {
+  --wind-step: min(26px, 6.6vw, max(0px, calc((50cqi - 6.5rem) / 1.7)));
 }
 /*
  * THE MASCOT, on the lean side, feet on the chip's base line. ABSOLUTE, so a
@@ -1310,9 +1330,9 @@
  * (g11 measured their faces 1.10 vs 1.75). Authored values, never a filter
  * (S2 floor). Measured on the page grounds (#f5f7fb light, #101827 dark):
  *
- *   light open    engrave #5b4fa0 on #ffffff 7.3:1   line #8a90b3 on page 3.0:1
+ *   light open    engrave #475890 on #ffffff 7.3:1   line #8a90b3 on page 3.0:1
  *   light locked  engrave #6b7096 on page    4.6:1   line #8a90b3 on page 3.0:1
- *   dark open     engrave #c9b8ff on #262c45 8.6:1   line #7a81a8 on page 4.6:1
+ *   dark open     engrave #aec0ff on #262c45 8.6:1   line #7a81a8 on page 4.6:1
  *   dark locked   engrave #a3a9cc on page    8.0:1   line #7a81a8 on page 4.6:1
  *
  * Done and review keep the road's green and amber: a finished side quest is
@@ -1320,11 +1340,11 @@
  */
 .path-side .path-node:not(.path-node--done):not(.path-node--review) {
   --node-face: #ffffff;
-  --node-face-press: #efeaff;
+  --node-face-press: #e7edff;
   --node-edge: #d9dceb;
   --node-line: #8a90b3;
   --node-ink: #23264a;
-  --node-engrave: #5b4fa0;
+  --node-engrave: #475890;
   --node-lip-light: rgb(255 255 255 / 0.7);
   --node-glyph: var(--node-engrave);
   --node-glyph-lip: var(--node-lip-light);
@@ -1352,8 +1372,8 @@
   --node-face-press: #2f3654;
   --node-edge: #151a2b;
   --node-line: #7a81a8;
-  --node-ink: #efeaff;
-  --node-engrave: #c9b8ff;
+  --node-ink: #e7edff;
+  --node-engrave: #aec0ff;
   --node-lip-light: rgb(255 255 255 / 0.12);
 }
 .dark .path-side .path-node--locked {
@@ -1828,8 +1848,10 @@
   flex: none;
 }
 /* On a narrow phone the label moves under the book instead of going: an
-   unlabelled book icon was not read as the guidebook (P2 critic, round 2). */
-@media (max-width: 26rem) {
+   unlabelled book icon was not read as the guidebook (P2 critic, round 2).
+   30rem since the phone overlap pass (19 Nov): at 430 the side-by-side key
+   took 150px and pushed the unit name to four lines. */
+@media (max-width: 30rem) {
   .path-unitcard__guide {
     flex-direction: column;
     justify-content: center;
@@ -2006,15 +2028,15 @@
    * its done chip was --progress #b3df92, a soft sage. Two quiet colours a
    * step apart is not a ramp a student can see move.
    *
-   * THE VIOLET IS THE OWNER'S OWN. #5b2fc0, chosen 2026-09-17 and living in
-   * theme.css only as --accent-from, is the brand anchor; #8b6df2 is that hue
+   * THE VIOLET IS THE OWNER'S OWN. #2b46b0, chosen 2026-09-17 and living in
+   * theme.css only as --accent-from, is the brand anchor; #5a7bf0 is that hue
    * lifted to a face a dark mark can be cut into. Measured on the cream
    * ground #f1ede2 and on the face itself:
    *
-   *   --path-open-wall  #4a2aa8 on the cream    8.4:1   the shape's outline
-   *   --path-open-line  #3f2394 on the cream    9.5:1   the cut edge
-   *   --path-open-face  #8b6df2, engrave on it  3.8:1   over the 3.0 floor
-   *   --path-open-ink   #17103a on the face     4.8:1   over the 4.5 floor
+   *   --path-open-wall  #253d95 on the cream    8.4:1   the shape's outline
+   *   --path-open-line  #1f3582 on the cream    9.5:1   the cut edge
+   *   --path-open-face  #5a7bf0, engrave on it  3.8:1   over the 3.0 floor
+   *   --path-open-ink   #0d1530 on the face     4.8:1   over the 4.5 floor
    *
    * The FILL is not asked to clear a floor it cannot: the wall and the line
    * carry it, which is the same pay-for-the-fill-with-an-edge argument
@@ -2031,17 +2053,17 @@
    * and the contrast audit's measured pairs elsewhere would all have to be
    * re-derived. This is the smaller, checkable change.
    */
-  --path-open-face: #8b6df2;
-  --path-open-face-press: #7a5ae8;
-  --path-open-wall: #4a2aa8;
-  --path-open-line: #3f2394;
-  --path-open-ink: #17103a;
+  --path-open-face: #5a7bf0;
+  --path-open-face-press: #466ae5;
+  --path-open-wall: #253d95;
+  --path-open-line: #1f3582;
+  --path-open-ink: #0d1530;
   /* The cut. #2f3a68 was derived against the old periwinkle face and measures
-     2.89:1 on this one, under the 3.0 an identifiable graphic needs; #2a1d63
+     2.89:1 on this one, under the 3.0 an identifiable graphic needs; #192754
      is 3.83:1 and is still a tone of the chip's own colour, which is what
      keeps the motif a cut and not a decal. */
-  --path-open-engrave: #2a1d63;
-  --path-open-glow: rgb(139 109 242 / 0.34);
+  --path-open-engrave: #192754;
+  --path-open-glow: rgb(90 123 240 / 0.34);
   --path-done-face: #7ed957;
   --path-done-wall: #3f8c28;
   /* The rim, through a name, so no green TOKEN ever appears inside a border
@@ -2056,10 +2078,10 @@
      what the chip is wearing. Two stops so the pulse is a swell, not a flash.
      .64, up from .55, so its band (2.14:1 on this page) is the brightest
      light on the page: above the open seam at 1.94 and done at 1.29. */
-  --path-halo: rgb(139 109 242 / 0.64);
-  --path-halo-soft: rgb(139 109 242 / 0.24);
+  --path-halo: rgb(90 123 240 / 0.64);
+  --path-halo-soft: rgb(90 123 240 / 0.24);
   /* The START tag's pale fill. --bb-primary-ink is 6.85:1 on it. */
-  --path-start-fill: #efeaff;
+  --path-start-fill: #e7edff;
   /* The concept lightbulb sticker, and the challenge stopwatch's one warm
      accent. Both are sticker fills carrying dark or white marks, never text. */
   --path-badge-gold: #f5c451;
@@ -2102,20 +2124,20 @@
    * this file already follows and which an earlier round got backwards.
    * Measured on the night ground #171a2e:
    *
-   *   --path-open-face  #a98ffc   6.6:1   the shape
+   *   --path-open-face  #809bfc   6.6:1   the shape
    *   --path-done-face  #7ed957   9.8:1   the shape
    *
-   * and the cut inverts nothing: #2a1d63 is 5.5:1 on the lighter night face,
+   * and the cut inverts nothing: #192754 is 5.5:1 on the lighter night face,
    * so the motif is still a dark groove in a lit button rather than a light
    * scratch, which is what a groove looks like under any light.
    */
-  --path-open-face: #a98ffc;
-  --path-open-face-press: #977bf3;
-  --path-open-wall: #4a2aa8;
-  --path-open-line: #6d4fd6;
-  --path-open-ink: #17103a;
-  --path-open-engrave: #2a1d63;
-  --path-open-glow: rgb(169 143 252 / 0.38);
+  --path-open-face: #809bfc;
+  --path-open-face-press: #6b88f2;
+  --path-open-wall: #253d95;
+  --path-open-line: #3d5ed2;
+  --path-open-ink: #0d1530;
+  --path-open-engrave: #192754;
+  --path-open-glow: rgb(128 155 252 / 0.38);
   --path-done-face: #7ed957;
   --path-done-wall: #3d7d27;
   --path-done-rim: #58a838;
@@ -2124,12 +2146,12 @@
      3.34 and the halo's 4.13. It was 5.08, the loudest light on the page on
      the one chip the student was finished with. */
   --path-done-glow: rgb(126 217 87 / 0.22);
-  /* .72, up from .55: the band composites to #7e6ec0, 4.13:1 on the night
+  /* .72, up from .55: the band composites to #6377bb, 4.13:1 on the night
      page, the brightest light on it. It was 2.92, under the open chip's own
      seam. Measured with the real WCAG formula, not quoted. */
-  --path-halo: rgb(169 143 252 / 0.72);
-  --path-halo-soft: rgb(169 143 252 / 0.24);
-  --path-start-fill: #2a2352;
+  --path-halo: rgb(128 155 252 / 0.72);
+  --path-halo-soft: rgb(128 155 252 / 0.24);
+  --path-start-fill: #1f2848;
   --path-badge-gold: #f5c451;
   --path-badge-hot: #ff8f78;
   --path-ring-track: #6f74a3;
@@ -2292,6 +2314,25 @@
   line-height: 1.25;
   color: var(--bb-foreground);
 }
+/* NO STUB RULES ON A NARROW COLUMN (phone overlap pass, 19 Nov). Beside a card
+   three quarters wide, a phone's column left each rule 20 to 27px, a stub that
+   ran into the card's edge on one side and the trophy rail on the other. Under
+   22rem of column the rules go and the card may take the full width, so a long
+   title wraps less. The section is a container for this one query. */
+.path-section {
+  container-type: inline-size;
+}
+@container (max-width: 22rem) {
+  .path-divider__rule {
+    display: none;
+  }
+  .path-divider {
+    justify-content: center;
+  }
+  .path-divider__card {
+    max-width: 100%;
+  }
+}
 
 /*
  * THE TREASURE CHEST (TreasureChest.tsx), owner 2026-10-17: "treasure boxes
@@ -2338,7 +2379,7 @@
   overflow: visible;
 }
 .path-chest__shadow {
-  fill: rgb(20 10 60 / 0.18);
+  fill: rgb(8 18 49 / 0.18);
 }
 .dark .path-chest__shadow {
   fill: rgb(0 0 0 / 0.35);
@@ -2362,14 +2403,21 @@
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  background: #3b3355;
+  background: #303751;
   color: #ffffff;
-  box-shadow: 0 3px 0 #1f1a33;
+  box-shadow: 0 3px 0 #181d2e;
 }
 /* Ready: a tag like START, in the chest's gold. */
+/* ROOM FOR THE TAG (phone overlap pass, 19 Nov). The tag used to hang 1.4rem
+   above the chest into the row before it, so TEST OUT sat 2px under the
+   concept check's chip, on its road, beside its side quests. The chest now
+   keeps that band inside its own box, so the tag has its own room. */
+.path-chest:has(> .path-chest__tag) {
+  padding-top: 1.5rem;
+}
 .path-chest__tag {
   position: absolute;
-  top: -1.4rem;
+  top: 0.1rem;
   z-index: 1;
   padding: 0.2rem 0.7rem;
   border: 2px solid #b8650f;

@@ -115,6 +115,8 @@ import { checkpointQuestions, difficultyForNode } from "../../pathway-sheet/node
 import { nameSide, revealWords, trackWind, withBreakHints } from "./pathwayLayout";
 import { reviewHolding, reviewsAfter, type ReviewCheckpoint } from "./reviewCheckpoints";
 import { clearedIdsOf, pathStatus, sectionWaits } from "./sectionStarts";
+import { useAuth } from "@/lib/AuthContext";
+import { openForStaff } from "../../admin/staffUnlock";
 import { useSyllabusMap } from "../../syllabus/useSyllabusMap";
 import { readCelebration, type Celebration } from "./unlockCelebration";
 import { splitSections, type SectionStop } from "./pathwaySections";
@@ -1126,7 +1128,7 @@ function TrackNode({
     node.state === "locked"
       ? "Opens when the unit before it is done"
       : node.problemCount === 0
-        ? "Not yet authored"
+        ? "Not written yet"
         : `${plural(node.problemCount, "problem", "problems")}`;
   const href = hrefForTab("courses", course, node.topic);
   return (
@@ -1735,12 +1737,20 @@ function SectionDivider({ id, eyebrow, title }: { readonly id: string; readonly 
       setShown(true);
       return;
     }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        setShown(true);
-        observer.disconnect();
-      }
-    });
+    // WHOLLY IN VIEW, ABOVE THE TAB BAR (phone overlap pass, 19 Nov). Firing on
+    // the first visible pixel started the rise while the title was still under
+    // the bottom bar, so a phone saw the letters half risen and cut by their
+    // clips ("Adding HX and X2 to d..."). threshold 1 waits for the whole title,
+    // and the bottom margin keeps the bar's band out of the root.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShown(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -18% 0px", threshold: 1 },
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -2576,7 +2586,7 @@ function OrgoMapTrack({
                     <TabIcon tab="courses" className="path-mention__icon" />
                     <span className="path-mention__text">
                       <span className="path-mention__name">{node.title}</span>
-                      <span className="path-mention__note">Mentioned in the course. Reading only, no exercise.</span>
+                      <span className="path-mention__note">Mentioned in the course. It is reading only.</span>
                     </span>
                   </li>
                 ))}
@@ -2624,7 +2634,7 @@ function OrgoMapTrack({
               const soonSaid =
                 plan.checkSoon.length > 0
                   ? `Coming soon: its ${plural(plan.checkSoon.length, "question is", "questions are")} being written`
-                  : "Coming soon: nothing in this unit is written yet";
+                  : "Coming soon. This unit is not written yet";
               const detail = waitsForLessons
                 ? `${placeSaid(place) ?? "Unit checkpoint"}. ${checkWaitNote}`
                 : isCheck && nodeStatus.queued
@@ -2780,7 +2790,9 @@ export default function PathwayTab({ reducedMotion }: { readonly reducedMotion: 
   const clearedIds = useMemo(() => clearedIdsOf(snapshot.journal), [snapshot.journal]);
   const passedIds = useMemo(() => passedTests(snapshot.journal), [snapshot.journal]);
   // Every layer of the unlock rule in order: the map's own, the review stops, then the open section starts (sectionStarts.ts).
-  const base = useMemo(() => pathStatus(PATHWAY_UNITS, snapshot.journal, clearedIds), [snapshot.journal, clearedIds]);
+  // Staff (role from profiles) see every written stop open: drawn only, nothing is journalled or granted (admin/staffUnlock.ts).
+  const { role } = useAuth();
+  const base = useMemo(() => openForStaff(role, pathStatus(PATHWAY_UNITS, snapshot.journal, clearedIds)), [role, snapshot.journal, clearedIds]);
   // The student's syllabus (STATUS C1) moves START to this week's unit; it opens and locks nothing (syllabus/syllabusStart.ts).
   const syllabus = useSyllabusMap();
   const gated = useMemo(() => (syllabus === null ? base : syllabus.map.withSyllabusStart(PATHWAY_UNITS, base, syllabus.plan, clearedIds)), [base, syllabus, clearedIds]);

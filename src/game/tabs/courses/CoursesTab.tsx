@@ -87,7 +87,7 @@ function CourseList() {
       <div className="flex flex-col gap-1">
         <h1 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">Courses</h1>
         <p className="text-scale-sm text-bb-muted-foreground">
-          One is open. The other five are scoped, and they arrive in the order below.
+          One is open. The other five are planned, and they arrive in the order below.
         </p>
       </div>
 
@@ -152,7 +152,7 @@ function CourseList() {
       })}
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-scale-xs font-bold uppercase tracking-wide text-bb-muted-foreground">Being authored</h2>
+        <h2 className="text-scale-xs font-bold uppercase tracking-wide text-bb-muted-foreground">Being written</h2>
         {closed.map((course) => (
           <div
             key={course}
@@ -207,7 +207,7 @@ function CourseComingSoon({ course }: { readonly course: CourseId }) {
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center gap-4 px-4 py-10 text-center md:py-16">
       <span className="rounded-full border-2 border-bb-border bg-bb-muted px-3 py-1 text-scale-xs font-bold text-bb-muted-foreground">
-        {closedCourseTag(course) ?? "Being authored"}
+        {closedCourseTag(course) ?? "Being written"}
       </span>
       <h1 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">{COURSE_LABEL[course]}</h1>
       <p className="text-scale-base text-bb-muted-foreground">{COURSE_BLURB[course]}</p>
@@ -257,7 +257,7 @@ function TopicList({ course }: { readonly course: CourseId }) {
                 <span className="flex-1">
                   <span className="block text-scale-base font-medium">{definition.label}</span>
                   <span className="block text-scale-xs text-bb-muted-foreground">
-                    {count === 0 ? "Problems not yet authored" : `${plural(count, "problem", "problems")}`}
+                    {count === 0 ? "No problems written yet" : `${plural(count, "problem", "problems")}`}
                     {definition.course !== course ? ` · from ${COURSE_LABEL[definition.course]}` : ""}
                   </span>
                 </span>
