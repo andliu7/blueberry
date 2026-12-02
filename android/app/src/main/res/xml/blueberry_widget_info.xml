@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget. Default 3x2 (4x2 on wide grids), resizes down to 2x2.
+     updatePeriodMillis is the floor Android allows (30 min); the app also
+     redraws on every BlueberryWidgets.write(). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:targetCellWidth="3"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_medium"
+    android:previewLayout="@layout/widget_medium"
+    android:description="@string/widget_description"
+    android:widgetCategory="home_screen" />

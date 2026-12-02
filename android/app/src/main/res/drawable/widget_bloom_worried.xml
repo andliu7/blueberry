@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from src/game/mascot/BlueberryMark.tsx + mascot.css (mood "stressed").
+     Bloom is imported, never redrawn: change the source, then regenerate with
+     reports/native-dec01/gen_bloom.py. Widget mood: worried. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- body: circle r23, radial gradient cx33% cy27% r84% of its box -->
+    <path android:pathData="M9,34 A23,23 0 1,0 55,34 A23,23 0 1,0 9,34 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="24.18"
+                android:centerY="23.42"
+                android:gradientRadius="38.64">
+                <item android:offset="0" android:color="#FFA8C6FF" />
+                <item android:offset="0.28" android:color="#FF3A66E0" />
+                <item android:offset="0.66" android:color="#FF1C3C9E" />
+                <item android:offset="1" android:color="#FF0A1A4F" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group android:pivotX="19" android:pivotY="26" android:rotation="-30">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.26"
+            android:pathData="M13,26 A6,4.1 0 1,0 25,26 A6,4.1 0 1,0 13,26 Z" />
+    </group>
+    <!-- calyx: five lobes, translate(32 15.5) scale(1 0.62) -->
+    <group android:translateX="32" android:translateY="15.5" android:scaleY="0.62">
+        <group android:rotation="0">
+            <path android:pathData="M0,-11 C2.8,-6.7 3.7,-2.8 2.6,0 C1.6,2.2 -1.6,2.2 -2.6,0 C-3.7,-2.8 -2.8,-6.7 0,-11 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear"
+                        android:startX="-1.48" android:startY="-11"
+                        android:endX="1.48" android:endY="1.65">
+                        <item android:offset="0" android:color="#FF2F5AD4" />
+                        <item android:offset="1" android:color="#FF0F2462" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+        <group android:rotation="72">
+            <path android:pathData="M0,-11 C2.8,-6.7 3.7,-2.8 2.6,0 C1.6,2.2 -1.6,2.2 -2.6,0 C-3.7,-2.8 -2.8,-6.7 0,-11 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear"
+                        android:startX="-1.48" android:startY="-11"
+                        android:endX="1.48" android:endY="1.65">
+                        <item android:offset="0" android:color="#FF2F5AD4" />
+                        <item android:offset="1" android:color="#FF0F2462" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+        <group android:rotation="144">
+            <path android:pathData="M0,-11 C2.8,-6.7 3.7,-2.8 2.6,0 C1.6,2.2 -1.6,2.2 -2.6,0 C-3.7,-2.8 -2.8,-6.7 0,-11 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear"
+                        android:startX="-1.48" android:startY="-11"
+                        android:endX="1.48" android:endY="1.65">
+                        <item android:offset="0" android:color="#FF2F5AD4" />
+                        <item android:offset="1" android:color="#FF0F2462" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+        <group android:rotation="216">
+            <path android:pathData="M0,-11 C2.8,-6.7 3.7,-2.8 2.6,0 C1.6,2.2 -1.6,2.2 -2.6,0 C-3.7,-2.8 -2.8,-6.7 0,-11 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear"
+                        android:startX="-1.48" android:startY="-11"
+                        android:endX="1.48" android:endY="1.65">
+                        <item android:offset="0" android:color="#FF2F5AD4" />
+                        <item android:offset="1" android:color="#FF0F2462" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+        <group android:rotation="288">
+            <path android:pathData="M0,-11 C2.8,-6.7 3.7,-2.8 2.6,0 C1.6,2.2 -1.6,2.2 -2.6,0 C-3.7,-2.8 -2.8,-6.7 0,-11 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear"
+                        android:startX="-1.48" android:startY="-11"
+                        android:endX="1.48" android:endY="1.65">
+                        <item android:offset="0" android:color="#FF2F5AD4" />
+                        <item android:offset="1" android:color="#FF0F2462" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+        <path android:fillColor="#14266E" android:pathData="M-3.6,0 A3.6,3.6 0 1,0 3.6,0 A3.6,3.6 0 1,0 -3.6,0 Z" />
+    </group>
+    <path android:fillColor="#0B0B14" android:pathData="M20.3,33 A3.2,5.7 0 1,0 26.7,33 A3.2,5.7 0 1,0 20.3,33 Z" />
+    <path android:fillColor="#0B0B14" android:pathData="M37.3,33 A3.2,5.7 0 1,0 43.7,33 A3.2,5.7 0 1,0 37.3,33 Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.9" android:pathData="M21.4,30.4 A1,1.5 0 1,0 23.4,30.4 A1,1.5 0 1,0 21.4,30.4 Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.9" android:pathData="M38.4,30.4 A1,1.5 0 1,0 40.4,30.4 A1,1.5 0 1,0 38.4,30.4 Z" />
+    <group android:pivotY="43.35" android:scaleY="0.08">
+        <path android:strokeColor="#0B0B14" android:strokeWidth="2.2" android:strokeLineCap="round"
+            android:pathData="M26.5,42.4 Q32,46.2 37.5,42.4" />
+    </group>
+</vector>

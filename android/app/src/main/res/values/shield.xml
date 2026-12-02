@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Focus shield (app blocking). Its own file so other native pieces never edit the same one. -->
+<resources>
+    <!-- Blueberry palette: primary #2742a5 on the lavender ground. -->
+    <color name="shield_primary">#2742A5</color>
+    <color name="shield_primary_dark">#1B2F7A</color>
+    <color name="shield_ground">#F3F1FB</color>
+    <color name="shield_ink">#1D2340</color>
+    <color name="shield_ink_soft">#5A6080</color>
+    <color name="shield_leaf">#3E9B5B</color>
+    <color name="shield_white">#FFFFFF</color>
+
+    <string name="shield_title">Focus session on</string>
+    <string name="shield_body">This app is paused until your session ends. Bloom is keeping your seat warm.</string>
+    <string name="shield_back">Back to Blueberry</string>
+    <string name="shield_home">Go to home screen</string>
+    <string name="shield_channel">Focus session</string>
+    <string name="shield_notification_text">Chosen apps are paused until the timer ends.</string>
+    <string name="shield_end">End session</string>
+    <string name="shield_picker_title">Apps to pause during focus</string>
+    <string name="shield_picker_hint">Blueberry covers these while a session runs. Everything else stays open.</string>
+    <string name="shield_picker_cancel">Cancel</string>
+    <string name="shield_picker_done">Done</string>
+    <plurals name="shield_picker_count">
+        <item quantity="one">%d app chosen</item>
+        <item quantity="other">%d apps chosen</item>
+    </plurals>
+
+    <style name="ShieldTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/shield_ground</item>
+        <item name="colorPrimary">@color/shield_primary</item>
+        <item name="colorAccent">@color/shield_primary</item>
+        <item name="android:statusBarColor">@color/shield_ground</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

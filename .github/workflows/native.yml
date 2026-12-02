@@ -1,0 +1,171 @@
+name: Native builds
+
+# The phone app (Capacitor 9 around the same web build). It never runs on main,
+# so it can never touch the Pages deploy in deploy.yml. Push to a branch named
+# native/<anything>, or run it by hand from the Actions tab.
+#
+# iOS builds here because the owner's PC is Windows and has no Xcode. The repo
+# is public, so macOS minutes are free. The build is for the Simulator and
+# unsigned (CODE_SIGNING_ALLOWED=NO): no Apple account, certificate, profile or
+# team id exists yet, and none may ever be written into this file or the repo.
+# Signing and TestFlight come later from GitHub secrets the owner adds himself;
+# reports/native-dec01/CONTRACT.md lists their names.
+
+on:
+  push:
+    branches: ['native/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Publishable values only (they are in the public site bundle anyway); the
+  # same secrets deploy.yml reads. Unset builds an app that cannot sign in.
+  VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+  VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+  VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+  VITE_APPS_SCRIPT_ENDPOINT: ${{ secrets.VITE_APPS_SCRIPT_ENDPOINT }}
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # The Capacitor 9 CLI refuses to run below Node 24.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      # Swift Package Manager, no CocoaPods: ios/App/CapApp-SPM/Package.swift
+      # points into node_modules, which is why npm ci comes first.
+      - run: npx cap sync ios
+
+      - name: Build for the iOS Simulator (unsigned)
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tee build/xcodebuild.log | tail -n 60
+
+      # The App target depends on and embeds the Screen Time extensions
+      # (reports/native-dec01/NOTES-ios-blocking.md), so the build above
+      # compiled them. Fail loudly if one went missing from the bundle.
+      - name: Check the app-blocking extensions are embedded
+        run: |
+          set -euo pipefail
+          APP="build/ios/Build/Products/Debug-iphonesimulator/App.app"
+          for EXT in ShieldMonitor ShieldConfig ShieldAction; do
+            test -x "$APP/PlugIns/$EXT.appex/$EXT" || { echo "missing $EXT.appex"; exit 1; }
+            /usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$APP/PlugIns/$EXT.appex/Info.plist"
+          done
+          test -f "$APP/PlugIns/ShieldConfig.appex/Bloom.png"
+          # App Store Connect refuses a bundle that uses UserDefaults without a
+          # privacy manifest (ITMS-91053): the app and every extension carry one.
+          for B in "$APP" "$APP/PlugIns/ShieldMonitor.appex" "$APP/PlugIns/ShieldConfig.appex" \
+                   "$APP/PlugIns/ShieldAction.appex" "$APP/PlugIns/BlueberryWidgets.appex"; do
+            test -f "$B/PrivacyInfo.xcprivacy" || { echo "missing privacy manifest in $B"; exit 1; }
+          done
+          grep -E "error:|warning: .*Shield" build/xcodebuild.log || true
+
+      # The home-screen widget (reports/native-dec01/NOTES-ios-widgets.md):
+      # embedded, a WidgetKit extension, Bloom's art compiled into it.
+      - name: Check the widget extension is embedded
+        run: |
+          set -euo pipefail
+          WX="build/ios/Build/Products/Debug-iphonesimulator/App.app/PlugIns/BlueberryWidgets.appex"
+          test -x "$WX/BlueberryWidgets" || { echo "missing BlueberryWidgets.appex"; exit 1; }
+          test "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$WX/Info.plist")" = "com.apple.widgetkit-extension"
+          test -f "$WX/Assets.car"
+          MOODS=$(xcrun assetutil --info "$WX/Assets.car" | grep -o 'Bloom-[a-z]*' | sort -u | tee /dev/stderr | wc -l | tr -d ' ')
+          test "$MOODS" -ge 5 || { echo "expected 5 Bloom moods in the widget, found $MOODS"; exit 1; }
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLSchemes:0' \
+            "build/ios/Build/Products/Debug-iphonesimulator/App.app/Info.plist" | grep -qx dev.andliu.blueberry
+
+      - name: Smoke test, boot a simulator and launch the app
+        run: |
+          set -euo pipefail
+          APP="build/ios/Build/Products/Debug-iphonesimulator/App.app"
+          test -d "$APP"
+          UDID=$(xcrun simctl list devices available -j \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r,v in sorted(d.items(), reverse=True) if "iOS" in r for x in v if x["name"].startswith("iPhone")))')
+          echo "Simulator $UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" dev.andliu.blueberry
+          sleep 15
+          # Still running 15 s later means the web view loaded without a crash.
+          xcrun simctl spawn "$UDID" launchctl list | grep -q dev.andliu.blueberry
+          xcrun simctl io "$UDID" screenshot build/ios-smoke.png
+
+      # What a widget tap does: the app's URL scheme moves the web view to the
+      # Focus tab (BlueberryWidgetsPlugin). The screenshot should show Focus,
+      # or the sign-in page when the build has no Supabase values.
+      - name: Smoke test, open the widget's Focus link
+        run: |
+          set -euo pipefail
+          xcrun simctl openurl booted dev.andliu.blueberry://focus
+          sleep 6
+          xcrun simctl spawn booted launchctl list | grep -q dev.andliu.blueberry
+          xcrun simctl io booted screenshot build/ios-focus-link.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Blueberry-ios-simulator
+          path: |
+            build/ios/Build/Products/Debug-iphonesimulator/App.app
+            build/ios-smoke.png
+            build/ios-focus-link.png
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+
+      - name: Assemble debug APK and run unit tests
+        working-directory: android
+        # Generated on Windows, so git may not carry the executable bit.
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug testDebugUnitTest --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Blueberry-android-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

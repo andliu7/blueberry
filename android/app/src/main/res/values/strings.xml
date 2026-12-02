@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Blueberry</string>
+    <string name="title_activity_main">Blueberry</string>
+    <string name="package_name">dev.andliu.blueberry</string>
+    <string name="custom_url_scheme">dev.andliu.blueberry</string>
+</resources>

@@ -1,3 +1,6 @@
+// First on purpose: in the phone app an empty hash becomes #/app before the
+// router reads it. A no-op on the website (no native bridge, no native code).
+import '@/native/startPath'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -22,12 +25,10 @@ installGradientCursor()
 // A dynamic import, so its 2 KB load beside the first screen instead of in it.
 void import('@/lib/analytics').then((analytics) => analytics.installAnalytics())
 
-// The liquid-glass logo reveal: once per session, landing page only, after the page has
-// loaded and the browser is idle. Never in the first-open path; see lib/glassSplash.
-const afterLoad = () =>
-  window.setTimeout(() => void import('@/lib/glassSplash').then((m) => m.mountGlassSplash()), 1200)
-if (document.readyState === 'complete') afterLoad()
-else window.addEventListener('load', afterLoad, { once: true })
+// The liquid-glass logo reveal (lib/glassSplash) is no longer mounted here: since
+// 9 Nov the counting loader in index.html covers every cold load, and a second
+// full-screen moment straight after it was one loader too many. The module is
+// kept, so mounting it again is one import.
 
 // Outside App on purpose. The turning sheet has to survive the route change it
 // is covering, and anything inside App unmounts with the page it belongs to.

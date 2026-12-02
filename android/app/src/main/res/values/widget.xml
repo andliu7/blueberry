@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget. Its own file so other native pieces never edit the same one.
+     Blueberry palette: primary #2742a5 on the lavender ground. Night values in values-night/widget.xml. -->
+<resources>
+    <color name="widget_ground">#F3F1FB</color>
+    <color name="widget_tile">#FFFFFF</color>
+    <color name="widget_ink">#1D2340</color>
+    <color name="widget_ink_soft">#5A6080</color>
+    <color name="widget_accent_text">#2742A5</color>
+    <color name="widget_button">#2742A5</color>
+    <color name="widget_button_ledge">#1B2F7A</color>
+    <color name="widget_on_button">#FFFFFF</color>
+
+    <string name="widget_label">Blueberry</string>
+    <string name="widget_description">Your streak, cards due and focus minutes, with a button that starts a focus session.</string>
+    <string name="widget_streak_label">day streak</string>
+    <string name="widget_cards_label">cards due</string>
+    <string name="widget_focus_label">min focus today</string>
+    <string name="widget_start_focus">Start focus</string>
+    <string name="widget_start_focus_short">Focus</string>
+    <string name="widget_empty_value">–</string>
+    <string name="widget_note_empty">Open Blueberry to fill this in</string>
+    <string name="widget_note_stale">Open Blueberry to refresh</string>
+    <string name="widget_bloom_description">Bloom</string>
+    <plurals name="widget_streak_short">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+</resources>

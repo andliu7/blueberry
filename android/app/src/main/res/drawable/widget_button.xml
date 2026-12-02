@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blueberry's chunky button: a solid ledge 3dp under the face. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/widget_button_ledge" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+    <item android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/widget_button" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget, dark launcher. Bloom keeps his own blue in both themes. -->
+<resources>
+    <color name="widget_ground">#161A33</color>
+    <color name="widget_tile">#222849</color>
+    <color name="widget_ink">#EEF0FF</color>
+    <color name="widget_ink_soft">#A9AECB</color>
+    <color name="widget_accent_text">#AEBEFF</color>
+    <color name="widget_button">#3A57C4</color>
+    <color name="widget_button_ledge">#1B2F7A</color>
+    <color name="widget_on_button">#FFFFFF</color>
+</resources>

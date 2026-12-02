@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloom, calm: a round blueberry with a leaf crown, closed happy eyes. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <!-- leaf -->
+    <path
+        android:fillColor="@color/shield_leaf"
+        android:pathData="M80,30 C88,14 104,10 116,14 C112,28 98,36 80,34 Z" />
+    <!-- berry -->
+    <path
+        android:fillColor="@color/shield_primary"
+        android:pathData="M80,34 C112,34 136,58 136,90 C136,122 112,146 80,146 C48,146 24,122 24,90 C24,58 48,34 80,34 Z" />
+    <!-- crown -->
+    <path
+        android:fillColor="@color/shield_primary_dark"
+        android:pathData="M68,40 L74,50 L80,40 L86,50 L92,40 L90,56 L70,56 Z" />
+    <!-- shine -->
+    <path
+        android:fillColor="#5C78D6"
+        android:pathData="M50,70 C54,60 62,54 70,52 C66,58 60,66 58,76 Z" />
+    <!-- closed eyes -->
+    <path
+        android:strokeColor="@color/shield_white"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M56,92 Q64,84 72,92 M88,92 Q96,84 104,92" />
+    <!-- smile -->
+    <path
+        android:strokeColor="@color/shield_white"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M70,110 Q80,118 90,110" />
+</vector>
