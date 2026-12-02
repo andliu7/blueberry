@@ -8,20 +8,22 @@
 import { checkpointNodeId, pathwayNode } from "../../demo/pathwayMap";
 import { U1_POOLS, mergePools } from "../../content/u1";
 // Unit 2 draft pools join the lookup so its nodes have something to play (CHANGED 2026-10-17).
-import { U2_EXAM_IDS, U2_POOLS } from "../../content/u2";
+import { U2_EXAM_IDS, U2_EXAM_NMR_IDS, U2_POOLS } from "../../content/u2";
 import { U2T_POOLS } from "../../content/u2tools";
 import { U2E_POOLS } from "../../content/u2energy";
 import { STAGE_CD_EXAM_IDS } from "../../content/u1/stage-cd";
 import { U3_POOLS } from "../../content/u3";
 import { U4_POOLS } from "../../content/u4";
 import { U5_POOLS } from "../../content/u5";
-import { U6_NMR_PRODUCT_KEY, U6_NMR_PRODUCT_POOLS, U6_POOLS } from "../../content/u6";
+import { U6_EXAM_SOURCES, U6_NMR_PRODUCT_KEY, U6_NMR_PRODUCT_POOLS, U6_POOLS } from "../../content/u6";
 import { U7_POOLS } from "../../content/u7";
 import { U8_POOLS, U8_TEST_ONLY } from "../../content/u8";
 // Unit 9 draft pools (ADDED 2026-10-17, scripts/u9_pools.py).
 import { U9_POOLS } from "../../content/u9";
 // Unit 10 draft pools (ADDED 2026-10-17, scripts/u10_pools.py).
 import { U10_POOLS } from "../../content/u10";
+// Unit 13 draft pools and its exam lists (ADDED 1 Dec 2026, scripts/u13_pools.py).
+import { U13_EXAM_SOURCES, U13_POOLS } from "../../content/u13";
 // Unit 0 ("Start here") draft pools and its test out quiz (ADDED 2026-10-17).
 import { U0_EXAM_CHAPTERS, U0_EXAM_IDS, U0_POOLS } from "../../content/u0";
 import { lessonTrainerFor } from "../../content/u1/lessonTrainers";
@@ -52,13 +54,19 @@ export const U1_EXAM_C_IDS: readonly string[] = Object.freeze(["u1-cd-qc-why-wea
 /** Side quests whose loan to their unit's exam the owner picked, in place of their first graded problems. */
 const EXAM_LENDS: Readonly<Record<string, readonly string[]>> = Object.freeze({
   "u1-quiz-c": U1_EXAM_C_IDS,
+  // Unit 6 (UNIT-6-PLAN, Checkpoints, 30 Nov 2026): the two side quest items the plan names for the exam.
+  "u6-ms": ["u6-ms-which-br"],
+  "u6-2d": ["u6-2d-hsqc-none"],
+  // Unit 2 (UNIT-2-PLAN, 30 Nov 2026): u2-nmr is a side quest now; the plan keeps its two exam items for a covered syllabus.
+  "u2-nmr": U2_EXAM_NMR_IDS,
 });
 
 const EXAM_SOURCES: Readonly<Record<string, readonly (readonly string[] | string)[]>> = Object.freeze({
   [checkpointNodeId("u1")]: ["u1-quiz-a", "u1-quiz-b", STAGE_CD_EXAM_IDS],
   // Unit 2 draft: the ids u2_pools.py sets aside for the exam, split by the lesson they come from so the run
   // interleaves topics in teaching order (Hückel, charged, annulene, heterocycle, NMR, then round again) instead of in blocks.
-  [checkpointNodeId("u2")]: ["u2-huckel", "u2-charged", "u2-annulene", "u2-hetero", "u2-nmr"].map((node) =>
+  // 30 Nov 2026: u2-nmr left the list when it became a side quest (it lends through EXAM_LENDS).
+  [checkpointNodeId("u2")]: ["u2-huckel", "u2-charged", "u2-annulene", "u2-hetero"].map((node) =>
     U2_EXAM_IDS.filter((id) => (U2_POOLS[node] ?? []).some((entry) => entry.id === id)),
   ),
   // Unit 0's test out quiz (u0-check): the ids u0_pools.py sets aside, split by chapter so chapters 2 to 8 interleave.
@@ -73,20 +81,17 @@ const EXAM_SOURCES: Readonly<Record<string, readonly (readonly string[] | string
       .filter((entry) => entry.item.kind !== "mcq" || entry.item.beat.levels.some((level) => level > 0))
       .map((entry) => entry.id),
   ),
-  // Unit 6 (audit 23 Oct, top-25 #15): the derived mix was u6-dou's questions plus u6-ir's match board,
-  // whose IR band numbers the owner had not signed off. Now the graded entries of these four lessons,
-  // interleaved in teaching order, by the same rule as Unit 4's row; the 2D NMR and UV side quests stay off.
-  // u6-ir went live 24 Oct with a pool of its own, but whether the exam draws it is the owner's call, so not yet.
-  [checkpointNodeId("u6")]: ["u6-dou", "u6-hnmr", "u6-cnmr", "u6-ms"].map((node) =>
-    (U6_POOLS[node] ?? [])
-      .filter((entry) => entry.item.kind !== "mcq" || entry.item.beat.levels.some((level) => level > 0))
-      .map((entry) => entry.id),
-  ),
+  // Unit 6, 30 Nov 2026 (UNIT-6-PLAN, Checkpoints; owner question 6, the plan's proposal built): the plan's 20-item mix,
+  // u6-ir included, in lists scripts/u6_pools.py writes so the run interleaves the three sections and ends on a full
+  // structure drawing. Mass spectrometry is a side quest now, so it lends only through EXAM_LENDS.
+  [checkpointNodeId("u6")]: U6_EXAM_SOURCES,
+  // Unit 13, 1 Dec 2026 (UNIT-13-PLAN u13-check): three graded items from each Stage B and C lesson, interleaved.
+  [checkpointNodeId("u13")]: U13_EXAM_SOURCES,
 });
 
 /** Every unit's pools in one table. Node ids carry their unit prefix, so keys cannot collide. */
 // mergePools throws on a node or entry id written twice, so a unit collision fails at import, never silently overwrites.
-const ALL_POOLS: UnitPools = mergePools(U1_POOLS, U2_POOLS, U2T_POOLS, U2E_POOLS, U3_POOLS, U4_POOLS, U5_POOLS, U6_POOLS, U6_NMR_PRODUCT_POOLS, U7_POOLS, U8_POOLS, U9_POOLS, U10_POOLS, U0_POOLS);
+const ALL_POOLS: UnitPools = mergePools(U1_POOLS, U2_POOLS, U2T_POOLS, U2E_POOLS, U3_POOLS, U4_POOLS, U5_POOLS, U6_POOLS, U6_NMR_PRODUCT_POOLS, U7_POOLS, U8_POOLS, U9_POOLS, U10_POOLS, U13_POOLS, U0_POOLS);
 
 /**
  * What a node's Challenge adds to its own pool. Radical items may reach a quiz
@@ -166,6 +171,7 @@ const EXAM_RUNS: ReadonlySet<string> = new Set([
   checkpointNodeId("u1"),
   checkpointNodeId("u4"),
   checkpointNodeId("u6"),
+  checkpointNodeId("u13"),
 ]);
 
 export function isExamRun(nodeId: string): boolean {

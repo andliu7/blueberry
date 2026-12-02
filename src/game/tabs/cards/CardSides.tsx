@@ -95,7 +95,10 @@ export function TermSide({ card, size, onInfo }: { readonly card: Card; readonly
     const start = reaction?.reactants ?? card.sides?.setup ?? card.front;
     const art = reaction?.art;
     const reagents = reagentText(card);
-    const linkedReagents = onInfo === undefined ? null : <LinkedReagents card={card} onInfo={onInfo} />;
+    // Called as a function, not mounted as <LinkedReagents />: an element is never
+    // null, so the plain reagent line below never drew when no step had a link
+    // (the reagents vanished from Test, Write and the term list).
+    const linkedReagents = onInfo === undefined ? null : LinkedReagents({ card, onInfo });
     return (
       <div className={`ct-term ct-term--${size}`}>
         <figure className="ct-mol">
@@ -138,6 +141,19 @@ export function TermSide({ card, size, onInfo }: { readonly card: Card; readonly
       <p className="ct-words">{card.front}</p>
     </div>
   );
+}
+
+/**
+ * The side a question shows and the side that answers it. Turned round
+ * (`reversed`, Learn's "answer with the term" on a plain card) the definition
+ * asks and the term answers.
+ */
+export function QuestionSide({ card, size, reversed, onInfo }: { readonly card: Card; readonly size: SideSize; readonly reversed: boolean; readonly onInfo?: OnInfo }) {
+  return reversed ? <DefinitionSide card={card} size={size} onInfo={onInfo} /> : <TermSide card={card} size={size} onInfo={onInfo} />;
+}
+
+export function AnswerSide({ card, size, reversed, onInfo }: { readonly card: Card; readonly size: SideSize; readonly reversed: boolean; readonly onInfo?: OnInfo }) {
+  return reversed ? <TermSide card={card} size={size} onInfo={onInfo} /> : <DefinitionSide card={card} size={size} onInfo={onInfo} />;
 }
 
 export function DefinitionSide({

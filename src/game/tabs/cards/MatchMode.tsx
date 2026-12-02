@@ -1,7 +1,7 @@
 /**
  * Match mode: up to six cards laid out as twelve tiles, questions and
  * answers mixed. Tap one, tap its partner; a pair clears, a wrong pair
- * flashes red and adds a second to the clock. Practice only.
+ * flashes amber and adds a second to the clock. Practice only.
  *
  * The clock starts on the first tap, not on arrival, so reading the board
  * is free, and nothing moves on first paint. The best time is kept per deck
@@ -42,7 +42,7 @@ export function MatchMode({
     return () => window.clearInterval(timer);
   }, [startedAt, finalMs]);
 
-  // A wrong pair shows red for a moment, then clears.
+  // A wrong pair shows amber for a moment, then clears.
   useEffect(() => {
     if (wrong.length === 0) return;
     const timer = window.setTimeout(() => setWrong([]), 450);
@@ -63,7 +63,7 @@ export function MatchMode({
   };
 
   if (pairs < 2) {
-    return <p className="ct-empty">Match needs at least two cards. Add another card to this deck.</p>;
+    return <p className="ct-empty">Match needs two cards. This deck does not have them yet.</p>;
   }
 
   const tap = (tile: MatchTile) => {
@@ -104,18 +104,18 @@ export function MatchMode({
     return (
       <section className="ct-panel ct-done" aria-label="Match results">
         <Berry mood="cheer" behaviour="celebrate" sizePx={88} reducedMotion={reducedMotion} />
-        <h2 className="ct-done__title">{isBest ? "New best time!" : "All matched!"}</h2>
+        <h2 className="ct-done__title">{isBest ? "New best time!" : "All matched."}</h2>
         <div className="ct-tiles">
-          <div className="ct-stat ct-stat--yellow">
+          <div className="ct-stat">
             <span className="ct-stat__label">Time</span>
             <span className="ct-stat__value">{formatSeconds(finalMs)}s</span>
           </div>
-          <div className="ct-stat ct-stat--purple">
+          <div className="ct-stat">
             <span className="ct-stat__label">Best</span>
             <span className="ct-stat__value">{best === null ? "-" : `${formatSeconds(best)}s`}</span>
           </div>
         </div>
-        <button type="button" className="ct-btn ct-btn--go" onClick={restart}>
+        <button type="button" className="ct-btn" onClick={restart}>
           Play again
         </button>
       </section>

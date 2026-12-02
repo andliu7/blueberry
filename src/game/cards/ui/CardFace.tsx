@@ -120,18 +120,21 @@ export function CardFace({ card, revealed, onReveal, schedulerState, frontPrompt
       {revealed ? (
         <Back card={card} scheme={scheme} />
       ) : (
-        <p className="mt-auto text-right text-scale-sm text-bb-muted-foreground">
+        <p className="card-face__hint mt-auto text-right text-scale-sm text-bb-muted-foreground">
           {frontPrompt ?? "Tap to reveal the answer"}
         </p>
       )}
     </>
   );
 
-  if (revealed || frontPrompt !== undefined) return <div className="card-paper">{body}</div>;
+  // --plain marks a question card (no scheme), which the run centres and
+  // sets larger (cards.css, ".run__card .card-paper--plain").
+  const paper = scheme === null ? "card-paper card-paper--plain" : "card-paper";
+  if (revealed || frontPrompt !== undefined) return <div className={paper}>{body}</div>;
   return (
     <button
       type="button"
-      className="card-paper press"
+      className={`${paper} press`}
       onClick={onReveal}
       aria-label="Reveal the answer"
       data-hover-label="Reveal"
@@ -144,8 +147,11 @@ export function CardFace({ card, revealed, onReveal, schedulerState, frontPrompt
 /** A question card's front: its structure when it has one, then the prompt. */
 function PlainFront({ card }: { readonly card: Card }) {
   const structure = structureOnCard(card);
+  // Past this length the run keeps the question at its list size: a long
+  // fill-the-gap line set large would push its own answer off a phone.
+  const long = card.front.length > 140;
   return (
-    <>
+    <div className={`card-face__q ${long ? "card-face__q--long" : ""}`}>
       {structure !== null && (
         <div className="h-36 w-full">
           <MoleculeSvg step={structure.step} scene={structure.scene} progress={0} reducedMotion={false} />
@@ -153,7 +159,7 @@ function PlainFront({ card }: { readonly card: Card }) {
       )}
       {/* A premade section card draws its guide row (sections/SectionFigure.tsx). */}
       <SectionFigure card={card} side="front" size="big" />
-      <p className="whitespace-pre-line text-scale-lg font-semibold leading-snug">{card.front}</p>
+      <p className="card-face__prompt whitespace-pre-line text-scale-lg font-semibold leading-snug">{card.front}</p>
       {card.quiz?.options !== undefined && (
         <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-scale-base" aria-label={card.quiz.kind === "multi" ? "Pick every right option" : "Pick one"}>
           {card.quiz.options.map((option, i) => (
@@ -163,7 +169,7 @@ function PlainFront({ card }: { readonly card: Card }) {
           ))}
         </ul>
       )}
-    </>
+    </div>
   );
 }
 
@@ -173,7 +179,7 @@ function Back({ card, scheme }: { readonly card: Card; readonly scheme: Reaction
     return (
       <div className="rxn-reveal">
         <SectionFigure card={card} side="back" size="big" />
-        <p className="whitespace-pre-line text-scale-lg font-semibold leading-snug">{card.back}</p>
+        <p className="card-face__answer whitespace-pre-line text-scale-lg font-semibold leading-snug">{card.back}</p>
         {card.why.trim().length > 0 && (
           <p className="whitespace-pre-line text-scale-sm leading-normal text-bb-muted-foreground">{card.why}</p>
         )}

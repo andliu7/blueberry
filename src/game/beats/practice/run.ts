@@ -30,6 +30,16 @@
  * share of problems right FIRST time (EXAM_PASS), not on a run. Reason: a run
  * of three let a 14-problem unit exam be cleared after 4 answers.
  *
+ * A LESSON WITH PARTS over the same run (documentation/designs/lesson-parts.md,
+ * 19 Nov 2026; beats/parts/plan.ts builds its queue): Practice ENDS WHEN
+ * CLEARED. Cleared means `clearAt` counted answers (simple 2, hard 3) that
+ * cover at least 2 ideas, with no missed question still waiting to come back.
+ * A counted answer is one of this lesson's questions, right on the first pick.
+ * A miss does not reset anything; the missed question comes back REQUEUE_GAP
+ * later and must be answered right, but its return does not count. The
+ * earlier-lesson question is asked and never counted. The try ends, uncleared,
+ * at the cap (simple 6, hard 8). Exam and Challenge rules are untouched.
+ *
  * `run` is not the streak. "Streak" is the daily streak currency
  * (documentation/ECONOMY.md); this counter pays nothing and is said on screen
  * as "N in a row".
@@ -82,6 +92,96 @@ export interface PracticeRunState {
   readonly challenge: boolean;
   /** A unit exam: the whole set plays, misses come back once, passes on EXAM_PASS. Optional so older saves still load. */
   readonly exam?: boolean;
+  /** A lesson with parts: Practice ends when cleared (see the header). Absent on every other run. */
+  readonly lesson?: LessonRule;
+  /** Lesson only: the ids that count toward the clear so far, in order. */
+  readonly counted?: readonly string[];
+  /** Lesson only: a making question (a drawing) has been answered right. */
+  readonly made?: boolean;
+}
+
+/** The clear rule a lesson with parts hands its Practice run. Plain data, so the run stays pure. */
+export interface LessonRule {
+  /** Counted answers that clear it: simple 2, hard 3. */
+  readonly clearAt: number;
+  /** Questions asked before the try ends uncleared, returns and the earlier-lesson question included. */
+  readonly cap: number;
+  /** Which idea each of THIS lesson's questions tests. An id that is not here never counts. */
+  readonly ideaOf: Readonly<Record<string, number>>;
+  /** Asked, with normal feedback, and never counted either way: the earlier-lesson question. */
+  readonly uncounted: readonly string[];
+  /** A hard drawing lesson: one of these must be answered right before it clears. Null otherwise. */
+  readonly making: readonly string[] | null;
+}
+
+/** A lesson's Practice over a queue plan.ts already mixed. A repeated id is dropped. */
+export function startLessonRun(ids: readonly string[], lesson: LessonRule): PracticeRunState {
+  return { ...startPracticeRun(ids), lesson, counted: [], made: false };
+}
+
+/** Missed questions still waiting to come back. Each must be answered right before a lesson clears. */
+export function waitingMisses(state: PracticeRunState): readonly string[] {
+  return state.missed.filter((id) => state.queue.includes(id));
+}
+
+/**
+ * Whether a lesson's Practice is cleared: enough counted answers, on at least
+ * two ideas, nothing missed still waiting, and the drawing done where one is owed.
+ */
+export function lessonCleared(state: PracticeRunState): boolean {
+  const rule = state.lesson;
+  if (rule === undefined) return false;
+  const counted = state.counted ?? [];
+  if (counted.length < rule.clearAt) return false;
+  if (new Set(counted.map((id) => rule.ideaOf[id])).size < 2) return false;
+  if (waitingMisses(state).length > 0) return false;
+  return rule.making === null || state.made === true;
+}
+
+/** The idea of the first missed question, for "Try again" to open on. Null with no miss. */
+export function missedIdea(state: PracticeRunState): number | null {
+  const rule = state.lesson;
+  if (rule === undefined) return null;
+  for (const id of state.missed) {
+    const idea = rule.ideaOf[id];
+    if (idea !== undefined && !rule.uncounted.includes(id)) return idea;
+  }
+  return null;
+}
+
+/**
+ * A lesson answer. `counts` is false when a right pick still may not count:
+ * a two-option question whose say-why step was missed or could not be asked.
+ */
+function answerLesson(state: PracticeRunState, rule: LessonRule, id: string, correct: boolean, counts: boolean): PracticeRunState {
+  const rest = state.queue.slice(1);
+  const outside = rule.uncounted.includes(id);
+  const returned = state.missed.includes(id);
+  let queue = rest;
+  // Every miss on this lesson's own question comes back, as often as it is missed: the cap is the exit.
+  if (!correct && !outside) {
+    const at = Math.min(REQUEUE_GAP, rest.length);
+    queue = [...rest.slice(0, at), id, ...rest.slice(at)];
+  }
+  const counted = state.counted ?? [];
+  const adds = correct && counts && !outside && !returned && rule.ideaOf[id] !== undefined && !counted.includes(id);
+  const run = correct ? state.run + 1 : 0;
+  const answered = state.answered + 1;
+  const next: PracticeRunState = {
+    queue,
+    run,
+    best: Math.max(state.best, run),
+    requeued: !correct && !outside && !state.requeued.includes(id) ? [...state.requeued, id] : state.requeued,
+    answered,
+    correct: state.correct + (correct ? 1 : 0),
+    missed: correct || returned ? state.missed : [...state.missed, id],
+    finished: false,
+    challenge: false,
+    lesson: rule,
+    counted: adds ? [...counted, id] : counted,
+    made: state.made === true || (correct && rule.making !== null && rule.making.includes(id)),
+  };
+  return { ...next, finished: lessonCleared(next) || answered >= rule.cap || queue.length === 0 };
 }
 
 /** A session over a pool, in authored order. A repeated id is dropped: a pool never pads. */
@@ -107,10 +207,11 @@ function missedRun(state: PracticeRunState): number {
   return state.run >= RUN_TIERS[1].at ? state.run - 1 : 0;
 }
 
-/** The problem on screen was answered. Ignored once the session is over. */
-export function answerProblem(state: PracticeRunState, correct: boolean): PracticeRunState {
+/** The problem on screen was answered. Ignored once the session is over. `counts` is read by a lesson only. */
+export function answerProblem(state: PracticeRunState, correct: boolean, counts = true): PracticeRunState {
   const id = currentProblem(state);
   if (id === null) return state;
+  if (state.lesson !== undefined) return answerLesson(state, state.lesson, id, correct, counts);
   const rest = state.queue.slice(1);
   const run = correct ? state.run + 1 : missedRun(state);
   const best = Math.max(state.best, run);
@@ -171,6 +272,7 @@ export function examPassed(state: PracticeRunState): boolean {
 /** Whether this session clears the node: the first tier was reached at some point, or, for an exam, it passed. */
 export function cleared(state: PracticeRunState): boolean {
   if (state.exam === true) return examPassed(state);
+  if (state.lesson !== undefined) return lessonCleared(state);
   return state.best >= CLEAR_AT;
 }
 

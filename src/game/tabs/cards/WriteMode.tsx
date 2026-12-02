@@ -12,18 +12,22 @@ import { useState } from "react";
 import { seededShuffle } from "@/lib/helpers";
 import { Berry } from "../../mascot/Berry";
 import type { Card } from "../../cards/types";
-import { DefinitionSide, TermSide, type OnInfo } from "./CardSides";
-import { answersMatch, answerText } from "./studyModel";
+import { AnswerSide, QuestionSide, type OnInfo } from "./CardSides";
+import { answerFor, isReversed, type AnswerWith } from "./learnModel";
+import { answersMatch } from "./studyModel";
 
 export function WriteMode({
   cards,
   reducedMotion,
   onInfo,
+  answerWith = "definition",
 }: {
   readonly cards: readonly Card[];
   readonly reducedMotion: boolean;
   /** Opens a glossary entry from an info icon on the question or the shown answer. */
   readonly onInfo?: OnInfo;
+  /** The deck's answer-with setting (learnModel.ts): "term" turns plain cards round. */
+  readonly answerWith?: AnswerWith;
 }) {
   const [seed, setSeed] = useState(() => Date.now() % 100000);
   // useState with a function computes the order once per round, not per keystroke.
@@ -50,20 +54,9 @@ export function WriteMode({
     return (
       <section className="ct-panel ct-done" aria-label="Write results">
         <Berry mood={score >= 70 ? "cheer" : "curious"} behaviour={score >= 70 ? "celebrate" : "idle"} sizePx={88} reducedMotion={reducedMotion} />
-        <h2 className="ct-done__title">{score >= 70 ? "You wrote them all!" : "Good practice!"}</h2>
-        <div className="ct-tiles">
-          <div className="ct-stat ct-stat--green">
-            <span className="ct-stat__label">Right</span>
-            <span className="ct-stat__value">
-              {right} / {order.length}
-            </span>
-          </div>
-          <div className="ct-stat ct-stat--purple">
-            <span className="ct-stat__label">Score</span>
-            <span className="ct-stat__value">{score}%</span>
-          </div>
-        </div>
-        <button type="button" className="ct-btn ct-btn--go" onClick={restart}>
+        <h2 className="ct-done__title">{right === order.length ? `All ${order.length} right.` : `${right} of ${order.length} right.`}</h2>
+        <p className="ct-done__note">Practice only. Your review schedule stays as it is.</p>
+        <button type="button" className="ct-btn" onClick={restart}>
           Write again
         </button>
       </section>
@@ -72,10 +65,12 @@ export function WriteMode({
 
   const card = order[index]!;
   const isReaction = card.reaction !== undefined || card.sides !== undefined;
+  const reversed = isReversed(card, answerWith);
+  const answerOf = answerFor(answerWith);
 
   const check = () => {
     if (typed.trim().length === 0) return;
-    const ok = answersMatch(typed, card);
+    const ok = answersMatch(typed, card, answerOf);
     setResult(ok ? "right" : "wrong");
     if (ok) setRight((value) => value + 1);
   };
@@ -98,7 +93,7 @@ export function WriteMode({
         <span style={{ width: `${(index / order.length) * 100}%` }} />
       </div>
       <div className="ct-qcard">
-        <TermSide card={card} size="big" onInfo={onInfo} />
+        <QuestionSide card={card} size="big" reversed={reversed} onInfo={onInfo} />
       </div>
       {/* A form so Enter checks the answer, the way any text box submits. */}
       <form
@@ -110,8 +105,11 @@ export function WriteMode({
         }}
       >
         <label className="ct-ask" htmlFor="ct-write-input">
-          {isReaction ? "Name the product" : "Type the answer"}
+          {isReaction ? "Name the product" : reversed ? "Type the term" : "Type the answer"}
         </label>
+        <p id="ct-write-note" className="sr-only">
+          Capitals, spaces and punctuation do not matter.
+        </p>
         <input
           id="ct-write-input"
           className="ct-input"
@@ -123,27 +121,33 @@ export function WriteMode({
           spellCheck={false}
           autoFocus
           onChange={(event) => setTyped(event.target.value)}
-          placeholder="Type here"
+          aria-describedby="ct-write-note"
         />
-        <div className={`ct-tray ${result === "right" ? "ct-tray--right" : result === "wrong" ? "ct-tray--wrong" : ""}`} role={result === null ? undefined : result === "right" ? "status" : "alert"}>
-          {result === null ? (
-            <>
-              <button type="button" className="ct-btn ct-btn--ghost" onClick={() => setResult("wrong")}>
-                I don't know
-              </button>
-              <button type="submit" className="ct-btn ct-btn--go" disabled={typed.trim().length === 0}>
-                Check
-              </button>
-            </>
-          ) : (
-            <>
+        {/* Before the check the two buttons sit in the page, right under the
+            box: a sticky tray there rode up over the input on a phone. */}
+        {result === null ? (
+          <div className="ct-write__actions">
+            <button type="button" className="ct-btn ct-btn--ghost" onClick={() => setResult("wrong")}>
+              I don't know
+            </button>
+            <button type="submit" className="ct-btn" disabled={typed.trim().length === 0}>
+              Check
+            </button>
+          </div>
+        ) : (
+          <div className={`ct-tray ${result === "right" ? "ct-tray--right" : "ct-tray--wrong"}`} role={result === "right" ? "status" : "alert"}>
               <div className="ct-tray__text">
-                <span className="ct-tray__title">{result === "right" ? "Correct!" : "Not quite. Here's the answer:"}</span>
+                <span className="ct-tray__title">{result === "right" ? "Right." : "Not quite. The answer:"}</span>
                 {result === "wrong" && (
                   <div className="ct-tray__answer">
-                    <DefinitionSide card={card} size="small" onInfo={onInfo} />
-                    <span className="sr-only">{answerText(card)}</span>
+                    <AnswerSide card={card} size="small" reversed={reversed} onInfo={onInfo} />
+                    <span className="sr-only">{answerOf(card)}</span>
                   </div>
+                )}
+                {result === "wrong" && typed.trim().length > 0 && (
+                  <p className="ct-lsaid ct-lsaid--inline">
+                    <span>You said</span> {typed.trim()}
+                  </p>
                 )}
               </div>
               <div className="ct-tray__actions">
@@ -159,13 +163,12 @@ export function WriteMode({
                     I was right
                   </button>
                 )}
-                <button type="submit" className={`ct-btn ${result === "right" ? "ct-btn--go" : "ct-btn--red"}`} autoFocus>
+                <button type="submit" className={`ct-btn ${result === "right" ? "ct-btn--good" : ""}`} autoFocus>
                   Continue
                 </button>
               </div>
-            </>
-          )}
-        </div>
+          </div>
+        )}
       </form>
     </section>
   );

@@ -14,11 +14,16 @@ import {
   cleared,
   currentProblem,
   endSaid,
+  lessonCleared,
+  missedIdea,
   nextTier,
+  startLessonRun,
   startPracticeRun,
   stopRun,
   tierFor,
   unreachableTiers,
+  waitingMisses,
+  type LessonRule,
   type PracticeRunState,
 } from "../beats/practice/run";
 import { readBestRun, recordBestRun } from "../beats/practice/bestRun";
@@ -220,5 +225,114 @@ describe("a Challenge over the same run: no second chance", () => {
     const state = play(startPracticeRun(ids(3)), [true, true, true]);
     expect(state.finished).toBe(true);
     expect(challengePassed(state)).toBe(false);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* A lesson with parts: Practice ends when cleared                     */
+/* (documentation/designs/lesson-parts.md)                             */
+/* ------------------------------------------------------------------ */
+
+describe("a lesson's Practice ends when it is cleared", () => {
+  // Six of the lesson's own questions on three ideas, and one earlier-lesson question.
+  const ideaOf = { a1: 0, a2: 0, b1: 1, b2: 1, c1: 2, c2: 2 };
+  const rule = (over: Partial<LessonRule> = {}): LessonRule => ({ clearAt: 2, cap: 6, ideaOf, uncounted: ["old"], making: null, ...over });
+  const run = (queue: readonly string[], over: Partial<LessonRule> = {}) => startLessonRun(queue, rule(over));
+
+  it("clears a simple lesson at 2 right on 2 ideas, and stops asking", () => {
+    const state = play(run(["a1", "b1", "c1", "a2"]), [true, true]);
+    expect(lessonCleared(state)).toBe(true);
+    expect(cleared(state)).toBe(true);
+    expect(state.finished).toBe(true);
+    expect(state.answered).toBe(2);
+    expect(state.counted).toEqual(["a1", "b1"]);
+  });
+
+  it("clears a hard lesson at 3, not at 2", () => {
+    const two = play(run(["a1", "b1", "c1", "a2"], { clearAt: 3, cap: 8 }), [true, true]);
+    expect(two.finished).toBe(false);
+    const three = answerProblem(two, true);
+    expect(three.finished).toBe(true);
+    expect(lessonCleared(three)).toBe(true);
+  });
+
+  it("does not clear on 2 right that test one idea", () => {
+    const state = play(run(["a1", "a2", "b1", "c1"]), [true, true]);
+    expect(state.counted).toEqual(["a1", "a2"]);
+    expect(state.finished).toBe(false);
+    expect(lessonCleared(answerProblem(state, true))).toBe(true);
+  });
+
+  it("a miss does not reset the count: it comes back 2 later and blocks the clear until it is right", () => {
+    // a1 right, b1 missed, c1 right: 2 counted on 2 ideas, but b1 is still waiting.
+    let state = play(run(["a1", "b1", "c1", "a2", "b2", "c2"]), [true, false]);
+    expect(state.counted).toEqual(["a1"]);
+    expect(state.queue.indexOf("b1")).toBe(Math.min(REQUEUE_GAP, 4));
+    expect(waitingMisses(state)).toEqual(["b1"]);
+    state = answerProblem(state, true);
+    expect(state.counted).toEqual(["a1", "c1"]);
+    expect(state.finished).toBe(false);
+    expect(lessonCleared(state)).toBe(false);
+    // The question before the return, then the return itself.
+    state = answerProblem(state, true);
+    expect(currentProblem(state) === "b1" || state.finished).toBe(true);
+    if (!state.finished) state = answerProblem(state, true);
+    expect(lessonCleared(state)).toBe(true);
+    expect(state.finished).toBe(true);
+  });
+
+  it("does not count a returned miss when it is answered right", () => {
+    // b1 missed first, so the counted answers must come from other questions.
+    let state = play(run(["b1", "a1", "old", "c1"], { cap: 8 }), [false, true]);
+    expect(currentProblem(state)).toBe("old");
+    state = answerProblem(state, true);
+    expect(currentProblem(state)).toBe("b1");
+    state = answerProblem(state, true);
+    expect(state.counted).toEqual(["a1"]);
+    expect(waitingMisses(state)).toEqual([]);
+    expect(state.finished).toBe(false);
+  });
+
+  it("asks the earlier-lesson question and never counts it, right or wrong", () => {
+    const right = play(run(["a1", "old", "b1"]), [true, true]);
+    expect(right.counted).toEqual(["a1"]);
+    expect(right.finished).toBe(false);
+    const wrong = play(run(["a1", "old", "b1"]), [true, false]);
+    expect(wrong.counted).toEqual(["a1"]);
+    // It does not come back and does not block the clear.
+    expect(wrong.queue).toEqual(["b1"]);
+    expect(lessonCleared(answerProblem(wrong, true))).toBe(true);
+  });
+
+  it("does not count a two-option pick whose say-why was not right", () => {
+    let state = answerProblem(run(["a1", "b1", "c1"]), true, false);
+    expect(state.counted).toEqual([]);
+    state = play(state, [true]);
+    expect(state.finished).toBe(false);
+    expect(lessonCleared(answerProblem(state, true))).toBe(true);
+  });
+
+  it("a hard drawing lesson needs its drawing among the right answers", () => {
+    const over = { clearAt: 3, cap: 8, making: ["c1"] } as const;
+    const noDrawing = play(run(["a1", "b1", "a2", "c1", "b2"], over), [true, true, true]);
+    expect(noDrawing.counted?.length).toBe(3);
+    expect(noDrawing.finished).toBe(false);
+    expect(lessonCleared(answerProblem(noDrawing, true))).toBe(true);
+  });
+
+  it("ends uncleared at the cap, simple 6, with the missed idea named for the next try", () => {
+    const state = play(run(["a1", "b1", "c1", "a2", "b2", "c2"]), [false, false, false, false, false, false]);
+    expect(state.finished).toBe(true);
+    expect(state.answered).toBe(6);
+    expect(cleared(state)).toBe(false);
+    expect(missedIdea(state)).toBe(0);
+  });
+
+  it("leaves the plain practice run, the exam and the Challenge on their own rules", () => {
+    const plain = play(startPracticeRun(ids(6)), [true, true]);
+    expect(plain.lesson).toBeUndefined();
+    expect(plain.finished).toBe(false);
+    expect(cleared(play(plain, [true]))).toBe(true);
+    expect(lessonCleared(plain)).toBe(false);
   });
 });

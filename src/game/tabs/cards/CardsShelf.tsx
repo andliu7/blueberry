@@ -1,8 +1,8 @@
 /**
  * The cards tab's home: today's review up top, then every deck as a row.
- * This is app chrome, so it speaks the app's chunky language (a purple hero
- * with a lipped button, outlined rows that sink when pressed); the deck page
- * a row opens is the clean set page (DeckSet.tsx).
+ * This is app chrome, so it speaks the app's chunky language (the review card
+ * with the screen's one violet key, outlined rows that sink when pressed);
+ * the deck page a row opens is the set page (DeckSet.tsx).
  *
  * The numbers come from cards/ui's own models, untouched: the hero's count
  * is landing.reviewQueue's length, the same list the button plays, and each
@@ -25,6 +25,8 @@ import { Berry } from "../../mascot/Berry";
 import { ChevronIcon, FlashcardsIcon, PlusIcon } from "./StudyIcons";
 import { splitSegments } from "./studyModel";
 import { plural } from "@/lib/helpers";
+// Skills due for a revisit (gauntlet 1 Dec 2026, piece H), under the card count.
+import { RevisitHeroRow } from "../../practice-ladder/SkillSurfaces";
 
 // React.lazy: the premade section decks list (SectionDecks.tsx) is fetched
 // after the shelf draws, so it never slows the review hero above it.
@@ -80,9 +82,9 @@ export function CardsShelf({
               Today's review
             </h2>
             <p className="ct-hero__num">{hero.due}</p>
-            <p className="ct-hero__sub">{hero.due === 0 ? "All caught up! Nothing is fading yet." : hero.subline}</p>
+            <p className="ct-hero__sub">{hero.due === 0 ? "Nothing to review today. The days ahead are below." : hero.subline}</p>
           </div>
-          <Berry mood={hero.due === 0 ? "cheer" : "curious"} sizePx={96} reducedMotion={reducedMotion} className="ct-hero__berry" />
+          <Berry mood={hero.due === 0 ? "cheer" : "curious"} sizePx={72} reducedMotion={reducedMotion} className="ct-hero__berry" />
         </div>
         <div className="ct-week" role="list" aria-label="Cards coming due this week">
           {forecast.map((day, index) => (
@@ -99,9 +101,14 @@ export function CardsShelf({
             </div>
           ))}
         </div>
-        <button type="button" className="ct-btn ct-btn--white" disabled={hero.buttonDisabled} onClick={() => onStart(reviewQueue(snapshot, journal, now))}>
-          {hero.buttonDisabled ? "Nothing due" : `Start review`}
-        </button>
+        {/* The screen's one violet key. With nothing due it is not drawn: the
+            line above already says so, and a dead button says it twice. */}
+        {!hero.buttonDisabled && (
+          <button type="button" className="ct-btn ct-btn--block" onClick={() => onStart(reviewQueue(snapshot, journal, now))}>
+            Start review
+          </button>
+        )}
+        <RevisitHeroRow primary={hero.buttonDisabled} />
       </section>
 
       <section className="ct-shelf__group" aria-labelledby="ct-decks-title">
@@ -109,7 +116,7 @@ export function CardsShelf({
           <h2 id="ct-decks-title" className="ct-shelf__title">
             Your decks
           </h2>
-          <button type="button" className="ct-btn ct-btn--small ct-btn--purple" onClick={onCompose}>
+          <button type="button" className="ct-btn ct-btn--small ct-btn--outline" onClick={onCompose}>
             <PlusIcon />
             New card
           </button>
@@ -160,7 +167,7 @@ function DeckRow({
             {due > 0 && <span className="ct-due">{due} due</span>}
           </span>
           <span className="ct-deck__meta">
-            {plural(count, "card", "cards")}, {percent}% mastered
+            {plural(count, "card", "cards")} · {percent}% mastered
           </span>
           <span className="ct-split ct-split--thin" aria-hidden="true">
             {segments.length === 0 ? (
@@ -264,8 +271,8 @@ function ImportCard({ source, onOpenDeck }: { readonly source: DeckSource; reado
             </p>
           ))}
           {importedId !== null && (
-            <button type="button" className="ct-btn ct-btn--small ct-btn--go" onClick={() => onOpenDeck(importedId)}>
-              Open it
+            <button type="button" className="ct-btn ct-btn--small ct-btn--outline" onClick={() => onOpenDeck(importedId)}>
+              Open the deck
             </button>
           )}
         </div>

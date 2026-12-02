@@ -15,11 +15,21 @@
  *
  * Every pool entry is a draft, so the header carries the human-gate mark
  * while any entry in the run is a placeholder.
+ *
+ * A LESSON WITH PARTS (documentation/designs/lesson-parts.md) plays its
+ * Practice here through the `lesson` prop: a queue beats/parts/plan.ts mixed,
+ * ended by the clear rule in run.ts, with no tier header and no "Stop here".
+ * It banks the one node_cleared, with the lesson's FIXED step count, and hands
+ * the ending to its caller (beats/parts/PartsLesson.tsx), which shows Wrap or
+ * "Not cleared yet". Its Practice count is never saved. "Practice more" is the
+ * `free` prop: the rest of the pool, no clear, no event.
  */
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { canFail, clearsBeat, type BeatResult, type MasteryLevel, type McqBeat } from "../types";
-import { checkpointUnitFor, pathwayNode } from "../../demo/pathwayMap";
+import { canFail, clearsBeat, rightFirstTry, type BeatResult, type MasteryLevel, type McqBeat } from "../types";
+import { checkpointUnitFor, economyKindFor, isSectionFinal, pathwayNode } from "../../demo/pathwayMap";
+import { hrefForLesson } from "../../app/routes";
+import type { ChargeGateNode } from "../../charge/chargeGateModel";
 import { HUMAN_GATE_MARK } from "../../pathway-sheet/nodeSheetModel";
 import { showDraftMarks } from "../../app/flags";
 import { ChipPress } from "../ChipPress";
@@ -41,16 +51,29 @@ import {
   cleared,
   currentProblem,
   endSaid,
+  missedIdea,
   nextTier,
+  startLessonRun,
   startPracticeRun,
   stopRun,
   unreachableTiers,
+  type LessonRule,
   type PracticeRunState,
 } from "./run";
 import { plural } from "@/lib/helpers";
 import { withFirstStep } from "../../content/u1/workedFade";
 import { U1_POOLS } from "../../content/u1";
 import { sayWhyBeatFor } from "../sayWhy";
+// The practice ladder (gauntlet 1 Dec 2026, piece H): harder after two right, easier after a miss, "got it" at the top.
+import { answer as ladderAnswer, ladderItems, startLadder, startRungFor, topRungOf, type LadderState } from "../../practice-ladder/ladder";
+import { ladderOrder } from "../../practice-ladder/inRun";
+import { appendSkillEvent, memoriesNow } from "../../practice-ladder/skillJournal";
+import { backInWords } from "../../practice-ladder/revisit";
+// UI round 2 Dec 2026: the why after every graded question, and an ending that names the skill and its misses.
+import { WhyStep, preloadSimpler } from "../../practice-ladder/WhyStep";
+import { missedIdeas, runVerdict } from "../../practice-ladder/explain";
+import { poolHomeOf } from "./pools";
+import "../../practice-ladder/ladder.css";
 
 const McqRunner = lazy(() => import("../mcq/McqRunner").then((m) => ({ default: m.McqRunner })));
 const SortBeatView = lazy(() => import("../sort/SortBeatView").then((m) => ({ default: m.SortBeatView })));
@@ -58,6 +81,16 @@ const MatchBoardFromSpec = lazy(() => import("../match/MatchBoard").then((m) => 
 const DrawBeatView = lazy(() => import("../draw/DrawBeatView").then((m) => ({ default: m.DrawBeatView })));
 const KeqTypedQuestion = lazy(() => import("../../energy/KeqTypedQuestion").then((m) => ({ default: m.KeqTypedQuestion })));
 const NmrProductQuestion = lazy(() => import("../../tabs/spectra/NmrProductQuestion").then((m) => ({ default: m.NmrProductQuestion })));
+// "Practise again" is a fresh entry, so it charges like any other start (resume/ResumePrompt.tsx START OVER does the same).
+const ChargeGate = lazy(() => import("../../charge/ChargeGate").then((m) => ({ default: m.ChargeGate })));
+
+/** The charge sheet's node for a fresh run of this lesson, built as the resume screen builds it. */
+function againGateNode(node: string): ChargeGateNode {
+  const mapNode = pathwayNode(node);
+  const kind = mapNode?.playable !== undefined ? economyKindFor(mapNode.kind, mapNode.playable) : "concept";
+  const final = isSectionFinal(mapNode ?? { id: node });
+  return { id: node, kind, title: mapNode?.title ?? node, href: hrefForLesson(node), ...(final ? { final: true } : {}) };
+}
 
 /**
  * A missed problem comes back with its options moved round by one, so the
@@ -73,6 +106,42 @@ function levelOf(levels: readonly MasteryLevel[]): MasteryLevel {
   return levels.find((level) => canFail(level)) ?? levels[0] ?? 1;
 }
 
+/** What the progress store held just before and just after a lesson's clear, for the Wrap receipt. */
+type Snapshot = ReturnType<(typeof import("../../app/progress"))["progress"]["getSnapshot"]>;
+
+/** How a lesson's Practice ended. `clear` is set only when the live run cleared and was banked. */
+export interface PracticeLessonEnd {
+  readonly cleared: boolean;
+  /** The idea of the first missed question, for "Try again" to open on. */
+  readonly missedIdea: number | null;
+  readonly clear: { readonly diamonds: number; readonly before: Snapshot; readonly after: Snapshot } | null;
+}
+
+/** The Practice part of a lesson with parts. Built by beats/parts/PartsLesson.tsx. */
+export interface PracticeLesson {
+  /** Every entry the queue may hold, the earlier-lesson question included. */
+  readonly pool: readonly PoolEntry[];
+  /** The mixed order for this try (beats/parts/plan.ts mixQueue). */
+  readonly queue: readonly string[];
+  readonly rule: LessonRule;
+  /** Starter steps plus clearAt: what a clear reports, however many questions were asked. */
+  readonly fixedSteps: number;
+  /** Starter steps right on the first pick, for the first-try count a clear reports. */
+  readonly starterRight: number;
+  /** The flawless bonus was already lost before Practice (a Starter miss or hint, or an earlier try). */
+  readonly flawlessLost: boolean;
+  /** The lesson's own progress bar, given the counted answers so far. */
+  readonly bar: (counted: number) => ReactNode;
+  readonly onMiss: () => void;
+  readonly onEnd: (end: PracticeLessonEnd) => void;
+}
+
+/** "Practice more": the rest of a cleared lesson's pool. No clear, no pay, no event. */
+export interface PracticeFree {
+  readonly pool: readonly PoolEntry[];
+  readonly onEnd: () => void;
+}
+
 export interface PracticeRunnerProps {
   readonly node: string;
   readonly onExit: () => void;
@@ -81,17 +150,72 @@ export interface PracticeRunnerProps {
   readonly reducedMotion?: boolean;
   /** Play the node's Challenge set with no second chance (run.ts). A pass banks challenge_passed, never a clear. */
   readonly challenge?: boolean;
+  /** Play a lesson's Practice part: ends when cleared (run.ts lesson rule). */
+  readonly lesson?: PracticeLesson;
+  /** Play "Practice more": free practice that writes no event. */
+  readonly free?: PracticeFree;
 }
 
-export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, challenge = false }: PracticeRunnerProps) {
-  const pool = useMemo(() => (challenge ? challengePool(node) : practicePool(node)), [node, challenge]);
+/**
+ * "Practise again" on a laddered ending opens the charge sheet, then starts a fresh run in place: the round
+ * key throws the old run's state away, the plain React way (see the header).
+ */
+export function PracticeRunner(props: PracticeRunnerProps) {
+  const [round, setRound] = useState(0);
+  return (
+    <PracticeRun
+      key={round}
+      {...props}
+      onAgain={() => {
+        clearSave(browserStorage(), props.node);
+        setRound((n) => n + 1);
+      }}
+    />
+  );
+}
+
+function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge = false, lesson, free, onAgain }: PracticeRunnerProps & { readonly onAgain: () => void }) {
+  const parts = lesson !== undefined || free !== undefined;
+  const pool = useMemo(
+    () => lesson?.pool ?? free?.pool ?? (challenge ? challengePool(node) : practicePool(node)),
+    [node, challenge, lesson?.pool, free?.pool],
+  );
   // A unit exam plays the whole set and passes on first-try share, never on a run (run.ts, exam mode).
-  const exam = !challenge && isExamRun(node);
+  const exam = !challenge && !parts && isExamRun(node);
   const byId = useMemo(() => new Map(pool.map((entry) => [entry.id, entry])), [pool]);
-  const [state, setState] = useState<PracticeRunState>(() => startPracticeRun(pool.map((entry) => entry.id), challenge, exam));
+  // THE LADDER rides on plain practice and "Practice more" only. A Challenge, a unit exam and
+  // a lesson with parts keep their own order and rules untouched (DESIGN H2).
+  const laddered = !challenge && !exam && lesson === undefined;
+  const items = useMemo(() => ladderItems(pool), [pool]);
+  const top = useMemo(() => topRungOf(items), [items]);
+  const [ladder, setLadder] = useState<LadderState>(() => startLadder(node, startRungFor(0, memoriesNow().get(node)?.slipped === true)));
+  const [state, setState] = useState<PracticeRunState>(() => {
+    if (lesson !== undefined) return startLessonRun(lesson.queue, lesson.rule);
+    const fresh = startPracticeRun(pool.map((entry) => entry.id), challenge, exam);
+    return laddered ? ladderOrder(fresh, items, ladder) : fresh;
+  });
+  // The start rung also reads the unit's pace (beats/pace.ts), which needs the journal. Before the first answer only.
+  useEffect(() => {
+    if (!laddered) return;
+    let live = true;
+    void Promise.all([import("../../app/progress"), import("../pace")]).then(([{ progress }, { paceForNode }]) => {
+      if (!live) return;
+      const rung = startRungFor(paceForNode(progress.getSnapshot().journal, node), memoriesNow().get(node)?.slipped === true);
+      const next = startLadder(node, rung);
+      // Only before the first answer: a run already under way keeps the rung it earned.
+      setState((run) => (run.answered === 0 ? ladderOrder(run, items, next) : run));
+      setLadder((was) => (was.streakAtRung > 0 || was.gotIt || was.rung === rung ? was : next));
+    });
+    return () => {
+      live = false;
+    };
+    // Read once per node: the pace does not move during a run.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [node, laddered]);
   // Save as you go (resume/lessonSave.ts): a run saved on an earlier visit, offered before the first problem.
+  // A lesson's Practice count is never saved (the bookmark holds the part only), so it never resumes here.
   const [resumable, setResumable] = useState<PracticeRunState | null>(() =>
-    loadPractice(browserStorage(), node, pool.map((entry) => entry.id), challenge),
+    parts ? null : loadPractice(browserStorage(), node, pool.map((entry) => entry.id), challenge),
   );
   const [banked, setBanked] = useState<number | null>(null);
   const bankedOnce = useRef(false);
@@ -103,6 +227,9 @@ export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, 
   const [judged, setJudged] = useState<boolean | null>(null);
   // "Say why" first (Unit 1 review suggestion 3): the problem key whose reason step is done.
   const [whyDone, setWhyDone] = useState<string | null>(null);
+  // The charge sheet "Practise again" opens, or null while it is closed.
+  const [againGate, setAgainGate] = useState<ChargeGateNode | null>(null);
+  const againRef = useRef<HTMLButtonElement>(null);
   const shownRun = judged === null ? state.run : judged ? state.run + 1 : 0;
 
   // Write the run after every judged answer, as if its Continue had been
@@ -110,16 +237,48 @@ export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, 
   // is not written: the ending banks it, and replaying that last problem is
   // better than a bookmark past a clear that never landed.
   useEffect(() => {
-    if (resumable !== null) return;
+    if (resumable !== null || parts) return;
     const next = judged === null ? state : answerProblem(state, judged);
     if (judged !== null && next.finished && !state.finished) return;
     savePractice(browserStorage(), node, pool.map((entry) => entry.id), next);
-  }, [state, judged, resumable, node, pool]);
+  }, [state, judged, resumable, node, pool, parts]);
 
-  const answer = (result: BeatResult | null) => {
+  // A two-option question whose first pick was right: it counts only once its say-why step is right too.
+  const [whyOwed, setWhyOwed] = useState<{ readonly key: string; readonly result: BeatResult } | null>(null);
+  // THE WHY SCREEN (UI round 2 Dec 2026): on a laddered run every graded answer shows the item's own
+  // explanation before the run moves on. The answer is held here, judged but not committed, so the count
+  // in the header already shows it and Continue commits it exactly as the surface's own Continue used to.
+  const [whyShown, setWhyShown] = useState<{ readonly key: string; readonly result: BeatResult | null; readonly counts: boolean } | null>(null);
+  useEffect(() => {
+    if (laddered) void preloadSimpler();
+  }, [laddered]);
+  const answer = (result: BeatResult | null, counts = true) => {
+    const on = currentProblem(state);
+    if (laddered && on !== null && byId.has(on)) {
+      setWhyShown({ key: `${on}:${state.answered}`, result, counts });
+      return;
+    }
+    commit(result, counts);
+  };
+  const commit = (result: BeatResult | null, counts = true) => {
+    setWhyShown(null);
     firstResult.current = null;
     setJudged(null);
-    setState((live) => answerProblem(live, result !== null && clearsBeat(result)));
+    setWhyOwed(null);
+    // In a lesson a hinted answer is not a first pick, so it is a miss like any other.
+    const right = result !== null && (lesson !== undefined ? rightFirstTry(result) : clearsBeat(result));
+    if (!right) lesson?.onMiss();
+    if (!laddered) {
+      setState((live) => answerProblem(live, right, counts));
+      return;
+    }
+    const nextLadder = ladderAnswer(ladder, right, top);
+    // The first "got it" of this session is journalled once. It pays nothing (practice-ladder/skillJournal.ts).
+    if (nextLadder.gotIt && !ladder.gotIt) {
+      appendSkillEvent({ kind: "skill_got_it", at: new Date().toISOString(), skill: node, ...(currentProblem(state) !== null ? { items: [currentProblem(state)!] } : {}) });
+    }
+    setLadder(nextLadder);
+    setState((live) => ladderOrder(answerProblem(live, right, counts), items, nextLadder));
   };
   const keepFirst = (result: BeatResult) => {
     if (firstResult.current === null) {
@@ -147,35 +306,68 @@ export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, 
     }
     // An exam has no in-a-row rule, so it records no in-a-row best (round 4 critic: a failed u2-check saved one).
     if (state.exam !== true) recordBestRun(node, state.best);
+    // "Practice more" writes no event: nothing below this block runs for it.
+    if (free !== undefined) {
+      free.onEnd();
+      return;
+    }
     // An uncleared session banks nothing, and the ending shows no payout line.
+    if (lesson !== undefined && !cleared(state)) lesson.onEnd({ cleared: false, missedIdea: missedIdea(state), clear: null });
     if (!cleared(state)) return;
     let live = true;
     const spine = pathwayNode(node)?.kind === "spine";
-    void Promise.all([import("../../app/progress"), import("../../upsell/noteLessonClear")]).then(([{ progress }, { noteLessonClear }]) => {
+    void Promise.all([import("../../app/progress"), import("../../upsell/noteLessonClear"), import("../../chest/chestFlow")]).then(([{ progress }, { noteLessonClear }, { earnChestForClear }]) => {
+      const before = progress.getSnapshot();
       const diamonds = progress.clearNode(node, "concept", {
-        flawless: state.missed.length === 0,
-        stepsInOneSitting: state.answered,
+        // A lesson's flawless bonus spans its Starter and every try, so the mark its bookmark carries is read too.
+        flawless: state.missed.length === 0 && lesson?.flawlessLost !== true,
+        // A lesson with parts reports its FIXED step count (starter steps + clearAt), so asking more never pays more.
+        stepsInOneSitting: lesson !== undefined ? lesson.fixedSteps : state.answered,
         spine,
+        ...(lesson !== undefined ? { cleared: Math.min(lesson.fixedSteps, lesson.starterRight + (state.counted?.length ?? 0)) } : {}),
       });
+      const after = progress.getSnapshot();
+      // A section's last lesson saves its chest, as the seven-slot lesson's ending does.
+      if (lesson !== undefined) earnChestForClear(progress, node);
       // The Pro sheet may ask, on the way back to the path (upsell/upsellRule.ts).
-      noteLessonClear(progress.getSnapshot());
+      noteLessonClear(after);
       if (live) setBanked(diamonds);
+      if (live) lesson?.onEnd({ cleared: true, missedIdea: null, clear: { diamonds, before, after } });
     });
     return () => {
       live = false;
     };
+    // `lesson` and `free` are read once, when the run ends; the ref above stops a second pass.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, node]);
 
   const id = currentProblem(state);
   const entry: PoolEntry | undefined = id === null ? undefined : byId.get(id);
   const draft = pool.some((item) => item.placeholder);
-  const status: StatusProps = { state, shownRun, draft, poolSize: pool.length, onStop: () => setState(stopRun) };
+  // A lesson question must be able to count a miss: never the cannot-fail rung. The MCQ session
+  // drops a question that does not list the rung it is played at, so a first-meeting question
+  // (levels [0]) is handed over listing rung 1. Its words, options and answer are untouched.
+  const rung = (levels: readonly MasteryLevel[]): MasteryLevel => (parts && !canFail(levelOf(levels)) ? 1 : levelOf(levels));
+  const graded = (beat: McqBeat): McqBeat => (beat.levels.includes(rung(beat.levels)) ? beat : { ...beat, levels: [rung(beat.levels)] });
+  const status: StatusProps = {
+    state,
+    shownRun,
+    draft,
+    poolSize: pool.length,
+    onStop: () => setState(stopRun),
+    ...(laddered && pool.length > 0 ? { ladder: { rung: Math.min(ladder.rung, top), top, gotIt: ladder.gotIt } } : {}),
+    ...(lesson !== undefined
+      ? { bar: lesson.bar(state.counted?.length ?? 0), note: id !== null && lesson.rule.uncounted.includes(id) ? "From an earlier lesson" : null }
+      : free !== undefined
+        ? { bar: <p className="run-count__label">Practice more</p>, note: null }
+        : {}),
+  };
   const header = <RunHeader {...status} onExit={onExit} />;
 
   if (pool.length === 0) {
     return (
       <div className="beat-runner beat-runner--empty" role="status">
-        <p>This practice set is still being written. Pick another node and come back.</p>
+        <p>This practice set is still being written. Pick another lesson and come back.</p>
         <Press onClick={onExit}>
           Back to the pathway
         </Press>
@@ -217,6 +409,9 @@ export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, 
     );
   }
 
+  // A lesson's ending belongs to its caller (Wrap or "Not cleared yet"), reached through onEnd above.
+  if (entry === undefined && parts) return <div className="beat-runner" role="status" aria-label="Finishing" />;
+
   if (entry === undefined) {
     return (
       // The ending drops the live count: "0 in a row" over "Lesson cleared" contradicts itself.
@@ -228,17 +423,50 @@ export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, 
               {state.challenge ? (challengePassed(state) ? "Challenge passed" : "Not this time") : cleared(state) ? (checkpointUnitFor(node) !== null ? "Checkpoint cleared" : "Lesson cleared") : "Not cleared yet"}
             </h2>
             <p className="text-scale-base text-bb-foreground">{endSaid(state)}</p>
+            {laddered ? (
+              <LadderVerdict
+                node={node}
+                gotIt={ladder.gotIt}
+                rung={Math.min(ladder.rung, top)}
+                top={top}
+                missed={state.missed}
+                explanationOf={(one) => byId.get(one)?.explanation}
+              />
+            ) : null}
             {banked !== null && banked > 0 ? (
               <p className="lesson-banked">
                 +{plural(banked, "coin", "coins")}
               </p>
             ) : null}
-            <ChipPress className="mt-2 w-full" onClick={onFinish ?? onExit}>
-              Continue
-            </ChipPress>
+            {laddered ? (
+              <div className="ladder-verdict__keys">
+                <ChipPress onClick={onFinish ?? onExit}>Continue</ChipPress>
+                <ChipPress ref={againRef} variant="quiet" onClick={() => setAgainGate(againGateNode(node))}>
+                  Practise again
+                </ChipPress>
+              </div>
+            ) : (
+              <ChipPress className="mt-2 w-full" onClick={onFinish ?? onExit}>
+                Continue
+              </ChipPress>
+            )}
           </div>
           </div>
         </div>
+        {againGate !== null ? (
+          <Suspense fallback={null}>
+            <ChargeGate
+              node={againGate}
+              onClose={() => {
+                setAgainGate(null);
+                // As on the resume screen: the sheet's keys close on pointerdown, so focus comes back a tick later.
+                window.setTimeout(() => againRef.current?.focus({ preventScroll: true }), 0);
+              }}
+              onStarted={onAgain}
+              reducedMotion={reducedMotion}
+            />
+          </Suspense>
+        ) : null}
       </div>
     );
   }
@@ -248,7 +476,8 @@ export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, 
   // THE FADE (Unit 1 review suggestion 1): the run's first problem carries the
   // worked example's first step in its brief; every later one carries nothing.
   // Never on a Challenge or an exam, which promise no help.
-  const fade = state.answered === 0 && !state.challenge && state.exam !== true;
+  // Not in a lesson with parts either: its Learn part shows the worked example itself.
+  const fade = state.answered === 0 && !state.challenge && state.exam !== true && !parts;
   // SAY WHY FIRST (Unit 1 review suggestion 3, the owner's standing rule): a
   // missed problem that comes back opens on its reason, asked at level 0 so it
   // cannot fail, then the problem itself. Not on a Challenge or an exam.
@@ -256,6 +485,51 @@ export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, 
     state.missed.includes(entry.id) && !state.challenge && state.exam !== true && whyDone !== key
       ? sayWhyBeatFor(entry, U1_POOLS[node] ?? pool, Object.values(U1_POOLS).flat())
       : null;
+  // The say-why a two-option question owes before its right pick may count (lesson rule).
+  if (whyShown !== null && whyShown.key === key) {
+    const held = whyShown;
+    return (
+      <WhyStep
+        key={`whyshown:${key}`}
+        entry={entry}
+        right={held.result !== null && clearsBeat(held.result)}
+        home={poolHomeOf(entry.id) ?? node}
+        // "Stop here" on the why screen commits the held answer first, so the ending counts it.
+        header={
+          <RunHeader
+            {...status}
+            onStop={() => {
+              commit(held.result, held.counts);
+              setState(stopRun);
+            }}
+            onExit={onExit}
+          />
+        }
+        onContinue={() => commit(held.result, held.counts)}
+      />
+    );
+  }
+  const owed = whyOwed !== null && whyOwed.key === key ? sayWhyBeatFor(entry, U1_POOLS[node] ?? pool, Object.values(U1_POOLS).flat()) : null;
+  if (whyOwed !== null && owed !== null) {
+    return (
+      <div className="beat-runner">
+        <div className="beat-runner__stage">
+          <Suspense fallback={<p role="status">Loading the next problem.</p>}>
+            <McqRunner
+              key={`owed:${key}`}
+              node={node}
+              level={1}
+              beats={[owed]}
+              onExit={onExit}
+              reducedMotion={reducedMotion}
+              progressSlot={<RunStatus {...status} />}
+              onDone={(results) => answer(whyOwed.result, results[0] !== undefined && rightFirstTry(results[0]))}
+            />
+          </Suspense>
+        </div>
+      </div>
+    );
+  }
   if (sayWhy !== null) {
     return (
       <div className="beat-runner">
@@ -285,15 +559,24 @@ export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, 
             <McqRunner
               key={key}
               node={node}
-              level={levelOf(item.beat.levels)}
-              beats={[state.missed.includes(entry.id) ? rotated(item.beat) : fade ? withFirstStep(node, item.beat) : item.beat]}
+              level={rung(item.beat.levels)}
+              beats={[graded(state.missed.includes(entry.id) ? rotated(item.beat) : fade ? withFirstStep(node, item.beat) : item.beat)]}
               onExit={onExit}
               reducedMotion={reducedMotion}
               progressSlot={<RunStatus {...status} />}
               onProgress={(progress) => {
                 if (progress.answered > 0) setJudged(progress.cleared > 0);
               }}
-              onDone={(results) => answer(results[0] ?? null)}
+              onDone={(results) => {
+                const result = results[0] ?? null;
+                // Two options: a right first pick owes its say-why before it may count. With none to ask, it does not count.
+                if (lesson !== undefined && item.beat.options.length === 2 && result !== null && rightFirstTry(result) && !state.missed.includes(entry.id)) {
+                  if (sayWhyBeatFor(entry, U1_POOLS[node] ?? pool, Object.values(U1_POOLS).flat()) !== null) setWhyOwed({ key, result });
+                  else answer(result, false);
+                  return;
+                }
+                answer(result);
+              }}
             />
           ) : null}
           {item.kind === "sort" ? (
@@ -333,8 +616,8 @@ export function PracticeRunner({ node, onExit, onFinish, reducedMotion = false, 
  * "N in a row", drawn as the one lesson bar (LessonBar.tsx) every lesson
  * header carries, filling toward the next tier, with a short count after it.
  * A2 round 6: the tier used to sit in a second line floating over the
- * question ("3 in a row unlocks Pro"); it is folded into the count now
- * ("0 of 3 for Pro"), so the header is one row like every other lesson's.
+ * question ("3 in a row unlocks Pro"); it was folded into the count, and on
+ * 2 Dec 2026 the count's words left too, so the header is the bar alone.
  */
 function RunCount({ state, run }: { readonly state: PracticeRunState; readonly run: number }) {
   // An exam counts questions, not a run: "Question 3 of 14".
@@ -352,20 +635,95 @@ function RunCount({ state, run }: { readonly state: PracticeRunState; readonly r
   // A Challenge has no tiers to aim for: every problem in the set, first time.
   const next = state.challenge ? null : nextTier(run);
   const goal = next?.at ?? Math.max(run, 1);
+  // UI round 2 Dec 2026 (judges' list): the tier count ("0 of 3 for Pro") left the question's header.
+  // It read as the paid plan and sat in the question's way; the bar still fills toward the next tier,
+  // a screen reader still hears the count, and the ending names the tier reached (run.ts endSaid).
   return (
     <div className="run-count__row">
-      <LessonBar
-        fraction={run / goal}
-        label={next !== null ? `Right in a row, ${next.at} for ${next.name}` : "Right in a row"}
-      />
-      <p className="run-count__label" aria-live="polite">
-        {next !== null ? `${run} of ${next.at} for ${next.name}` : `${run} in a row`}
-      </p>
+      <LessonBar fraction={run / goal} label={next !== null ? `${run} right in a row` : "Right in a row"} />
+      {next === null ? (
+        <p className="run-count__label" aria-live="polite">
+          {`${run} in a row`}
+        </p>
+      ) : null}
     </div>
   );
 }
 
+/**
+ * The laddered ending, made specific (UI round 2 Dec 2026, judges' list): which
+ * skill, where it stands, what the misses were about, and when it comes back.
+ * "Practise again" sits under Continue (see the ending above).
+ */
+function LadderVerdict({
+  node,
+  gotIt,
+  rung,
+  top,
+  missed,
+  explanationOf,
+}: {
+  readonly node: string;
+  readonly gotIt: boolean;
+  readonly rung: number;
+  readonly top: number;
+  readonly missed: readonly string[];
+  readonly explanationOf: (id: string) => string | undefined;
+}) {
+  const memory = memoriesNow().get(node);
+  const back = gotIt && memory !== undefined ? backInWords(memory, Date.now()) : null;
+  const verdict = runVerdict({ skill: pathwayNode(node)?.title ?? "This skill", gotIt, rung, top, back, misses: missed.length });
+  const ideas = missedIdeas(missed, explanationOf);
+  return (
+    <div className="ladder-verdict" role="status">
+      {gotIt ? (
+        <p className="ladder-gotit">
+          <span className="ladder-gotit__mark" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18">
+              <path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          {verdict.status}
+        </p>
+      ) : (
+        <p className="ladder-verdict__skill">{verdict.status}</p>
+      )}
+      {ideas.length > 0 ? (
+        <>
+          <p className="ladder-verdict__label">{missed.length === 1 ? "What you missed" : `What you missed (${missed.length})`}</p>
+          <ul className="ladder-verdict__missed">
+            {ideas.map((idea) => (
+              <li key={idea}>{idea}</li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="ladder-verdict__line">No misses this run.</p>
+      )}
+      <p className="ladder-verdict__line">{verdict.when}</p>
+    </div>
+  );
+}
+
+/** The ladder's rung beside the count: three steps, filled to the rung, and "Got it" once held. */
+function LadderPips({ rung, top, gotIt }: { readonly rung: number; readonly top: number; readonly gotIt: boolean }) {
+  const label = gotIt ? "Got it" : `Level ${rung} of ${top}`;
+  return (
+    <span className="ladder-pips" role="img" aria-label={label} title={label} data-gotit={gotIt ? "true" : "false"}>
+      {Array.from({ length: top }, (_, i) => (
+        <span key={i} className="ladder-pips__step" data-on={i < rung ? "true" : "false"} style={{ height: `${8 + i * 5}px` }} />
+      ))}
+    </span>
+  );
+}
+
 interface StatusProps {
+  /** The ladder's rung, on a laddered run only. */
+  readonly ladder?: { readonly rung: number; readonly top: number; readonly gotIt: boolean };
+  /** A lesson with parts draws its own bar here, in place of the tier count and "Stop here". */
+  readonly bar?: ReactNode;
+  /** One short line under that bar ("From an earlier lesson"), or null. */
+  readonly note?: string | null;
   readonly state: PracticeRunState;
   /** The count to show: state.run, or the judged-but-not-yet-continued value. */
   readonly shownRun: number;
@@ -380,7 +738,20 @@ interface StatusProps {
  * MCQ runner's own top bar (where it rides as `progressSlot`) and the header
  * the other surfaces get say the same thing.
  */
-function RunStatus({ state, shownRun, draft, poolSize, onStop }: StatusProps) {
+function RunStatus({ state, shownRun, draft, poolSize, onStop, bar, note, ladder }: StatusProps) {
+  // A lesson with parts: its own bar, no tier and no Stop. The lesson ends when it is cleared.
+  if (bar !== undefined) {
+    return (
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">{bar}</div>
+          {ladder !== undefined ? <LadderPips {...ladder} /> : null}
+        </div>
+        {note != null ? <p className="parts-note">{note}</p> : null}
+        {draft && showDraftMarks() ? <p className="text-scale-xs text-bb-muted-foreground">{HUMAN_GATE_MARK}</p> : null}
+      </div>
+    );
+  }
   const shut = unreachableTiers(poolSize);
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
@@ -388,6 +759,7 @@ function RunStatus({ state, shownRun, draft, poolSize, onStop }: StatusProps) {
         <div className="min-w-0 flex-1">
           <RunCount state={state} run={shownRun} />
         </div>
+        {ladder !== undefined ? <LadderPips {...ladder} /> : null}
         {cleared(state) && !state.finished && !state.challenge && state.exam !== true ? <ChipPress block={false} variant="quiet" onClick={onStop}>Stop here</ChipPress> : null}
       </div>
       {draft && showDraftMarks() ? <p className="text-scale-xs text-bb-muted-foreground">{HUMAN_GATE_MARK}</p> : null}

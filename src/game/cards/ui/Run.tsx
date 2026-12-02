@@ -26,6 +26,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { REACTIONS } from "../../../data/reactions";
+import { pressClassName } from "../../app/ui/Press";
 import { runLinksFor } from "../../glossary/cardLinks";
 import { playCorrect } from "../../sound/gameSound";
 import { GlossaryPeekHost, InfoChip } from "../../tabs/cards/MoleculeInfo";
@@ -260,8 +261,8 @@ export function Run({ cards, source, journal, onExit, credit, reducedMotion = fa
     return (
       <div className="run items-center justify-center gap-3 p-6" role="dialog" aria-modal="true">
         <p className="text-scale-base">That card is no longer in your deck.</p>
-        <button type="button" className="cards-ghost press" onClick={onExit}>
-          Back to the decks
+        <button type="button" className={pressClassName({ variant: "secondary" })} onClick={onExit}>
+          Back to your decks
         </button>
       </div>
     );
@@ -314,14 +315,14 @@ export function Run({ cards, source, journal, onExit, credit, reducedMotion = fa
       {/* After a pick the streak joins the verdict in the dock instead
           (verdictLine), and this row's height goes to the card's why. */}
       {!(state.revealed && choices !== null) && (
-      <div className="flex min-h-7 items-center justify-center px-4" aria-live="polite">
+      <div className="run__note" aria-live="polite">
         {stats.streak >= 2 && (
           <span className="rounded-full bg-[color:var(--progress)] px-3 py-0.5 text-scale-sm font-bold text-[color:var(--progress-ink)]">
             {stats.streak} in a row
           </span>
         )}
         {state.requeued.includes(card.id) && stats.streak < 2 && (
-          <span className="text-scale-sm text-bb-muted-foreground">Second look at this one. Nothing is lost by that.</span>
+          <span className="text-scale-sm text-bb-muted-foreground">Second look at this one.</span>
         )}
       </div>
       )}
@@ -377,7 +378,9 @@ export function Run({ cards, source, journal, onExit, credit, reducedMotion = fa
         ) : choices !== null ? (
           <PredictOptions choices={choices} onCall={callIt} />
         ) : (
-          <button type="button" className="chip3d press bb-title-face w-full text-scale-lg font-bold" onClick={flip}>
+          // The game's own key (app/ui/press.css), so the run's main action
+          // is the same object as a lesson's CHECK.
+          <button type="button" className={pressClassName({ size: "lg", block: true })} onClick={flip}>
             Show the answer
           </button>
         )}
@@ -494,7 +497,7 @@ function PredictOptions({
           </button>
         ))}
       </div>
-      <button type="button" className="cards-ghost press w-full text-scale-sm" onClick={() => onCall(null)}>
+      <button type="button" className={pressClassName({ variant: "ghost", size: "sm", block: true })} onClick={() => onCall(null)}>
         I don't know yet
       </button>
     </div>
@@ -580,7 +583,7 @@ function RunSummary({
   const tomorrow = forecast[1]?.count ?? 0;
   const week = forecast.slice(1).reduce((sum, day) => sum + day.count, 0);
   return (
-    <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 overflow-y-auto p-6 pt-10">
+    <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 overflow-y-auto p-4 pt-10 sm:p-6 sm:pt-10">
       <div className="flex flex-col items-center gap-1 text-center">
         <p className="bb-title-face m-0 text-[4rem] font-bold leading-none">{summary.reviewed}</p>
         <p className="m-0 text-scale-sm font-semibold uppercase tracking-wide text-bb-muted-foreground">
@@ -631,11 +634,7 @@ function RunSummary({
         {plural(tomorrow, "card tomorrow", "cards tomorrow")}, {week} over the next six days.
       </p>
 
-      <button
-        type="button"
-        className="chip3d chip3d--go press bb-title-face mt-auto w-full text-scale-lg font-bold"
-        onClick={onDone}
-      >
+      <button type="button" className={`${pressClassName({ size: "lg", block: true })} mt-auto shrink-0`} onClick={onDone}>
         Done
       </button>
     </div>

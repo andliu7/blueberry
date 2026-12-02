@@ -3,8 +3,9 @@
  *
  * The cards tab's deck screen follows a flashcard set page: a big card to
  * flip, a row of study modes (Flashcards, Learn, Test, Match, Write), and the
- * full term list. Learn is the real spaced review (cards/ui/Run.tsx, which
- * grades and schedules). Test, Match and Write are PRACTICE: they never call
+ * full term list. Learn is the adaptive ladder (learnModel.ts, LearnMode.tsx),
+ * whose got it rates a card through the store once a day; the spaced review
+ * run (cards/ui/Run.tsx) stays a tap away. Test, Match and Write are PRACTICE: they never call
  * the scheduler, so playing a round of Match cannot move a card's due date.
  *
  * WHAT THIS FILE NEVER DOES: write chemistry. A card's answer is the string
@@ -29,8 +30,9 @@ import { seededShuffle } from "@/lib/helpers";
 export type StudyMode = "flashcards" | "learn" | "test" | "match" | "write";
 
 export const STUDY_MODES: readonly { readonly id: StudyMode; readonly label: string }[] = [
-  { id: "flashcards", label: "Flashcards" },
+  // Learn first: it is the one mode that grades and climbs (learnModel.ts).
   { id: "learn", label: "Learn" },
+  { id: "flashcards", label: "Flashcards" },
   { id: "test", label: "Test" },
   { id: "match", label: "Match" },
   { id: "write", label: "Write" },
@@ -64,8 +66,8 @@ function normaliseAnswer(text: string): string {
     .replace(/[^a-z0-9]/g, "");
 }
 
-export function answersMatch(typed: string, card: Card): boolean {
-  const want = normaliseAnswer(answerText(card));
+export function answersMatch(typed: string, card: Card, answerOf: (card: Card) => string = answerText): boolean {
+  const want = normaliseAnswer(answerOf(card));
   return want.length > 0 && normaliseAnswer(typed) === want;
 }
 
@@ -86,12 +88,20 @@ export interface TextChoice {
  * when the deck holds no second distinct answer, because a one-option
  * question is not a question.
  */
-export function textChoices(card: Card, deck: readonly Card[], seed: number): readonly TextChoice[] | null {
-  const own = answerText(card);
-  const seen = new Set([normaliseAnswer(own)]);
+export function textChoices(
+  card: Card,
+  deck: readonly Card[],
+  seed: number,
+  /** What counts as an answer: the back by default, the front when Learn answers with the term. */
+  answerOf: (card: Card) => string = answerText,
+  /** Words no option may be: the card's own starting material (choiceModel.ts). */
+  exclude: readonly string[] = [],
+): readonly TextChoice[] | null {
+  const own = answerOf(card);
+  const seen = new Set([normaliseAnswer(own), ...exclude.map(normaliseAnswer)]);
   const wrong: TextChoice[] = [];
   for (const other of seededShuffle(deck, seed)) {
-    const label = answerText(other);
+    const label = answerOf(other);
     const key = normaliseAnswer(label);
     if (key.length === 0 || seen.has(key)) continue;
     seen.add(key);

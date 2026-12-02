@@ -42,8 +42,8 @@
      the fill is what tells the states apart. */
   --cell-new-fill: transparent;
   --cell-new-edge: #51627b;
-  --cell-learning-fill: #b8affa;
-  --cell-learning-edge: #645e8e;
+  --cell-learning-fill: #a0b6f9;
+  --cell-learning-edge: #586384;
   --cell-due-fill: #dbb051;
   --cell-due-edge: #a87f2e;
   --cell-young-fill: #b3df92;
@@ -70,8 +70,8 @@
   --rxn-base-ink: #bae6fd;
 
   --cell-new-edge: #a4b4ca;
-  --cell-learning-fill: #5f50a3;
-  --cell-learning-edge: #ada3f5;
+  --cell-learning-fill: #485a93;
+  --cell-learning-edge: #92abf3;
   --cell-due-fill: #7a5c1c;
   --cell-due-edge: #dbb051;
   --cell-young-fill: #2b4a2a;
@@ -192,6 +192,15 @@
   padding: 1rem;
   text-align: left;
   box-shadow: 0 6px 0 0 color-mix(in srgb, var(--bb-border) 55%, transparent);
+}
+
+/* A question card's front: the drawing, the prompt and any options, as one
+   group. Everywhere but the run it is a plain stack with the paper's gap. */
+.card-face__q {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.875rem;
 }
 
 /* A deck or card ROW on the paper: a horizontal list item. Its own modifier
@@ -555,15 +564,32 @@
   z-index: 40;
   display: flex;
   flex-direction: column;
-  background: var(--bb-background);
+  /* The app's own ground (theme.css --bb-ground-image), so the run is the
+     same place as the tab it opened from and not a white sheet over it. */
+  background-color: var(--bb-background);
+  background-image: var(--bb-ground-image);
   color: var(--bb-foreground);
+  /* ONE COLUMN, 40rem AT MOST. Each row pads itself in to that column
+     instead of being capped and centred, so the stage's scrollbar stays at
+     the screen edge and a phone keeps its 1rem gutter. */
+  --run-gutter: max(1rem, calc((100% - 40rem) / 2));
 }
 
 .run__top {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: max(0.5rem, env(safe-area-inset-top)) 1rem 0.5rem;
+  padding: max(0.5rem, env(safe-area-inset-top)) var(--run-gutter) 0.5rem;
+}
+
+/* The streak, or the "second look" line: one fixed-height row, so the card
+   under it never moves when the line comes and goes. */
+.run__note {
+  display: flex;
+  min-height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--run-gutter);
 }
 
 /* Segmented progress, one segment per card: a run of eight reads as eight
@@ -591,12 +617,79 @@
   background: var(--chip-face);
 }
 
+/* THE CARD FILLS THE STAGE. The stage is a column and the card grows into
+   whatever the progress row and the dock leave, so a short question is a
+   full card with its words in the middle, not a strip under the bar. A card
+   taller than the stage keeps its own height and the stage scrolls. */
 .run__stage {
+  display: flex;
   flex: 1;
   min-height: 0;
+  flex-direction: column;
+  gap: 0.5rem;
   overflow-y: auto;
-  padding: 0.25rem 1rem 1rem;
+  padding: 0.25rem var(--run-gutter) 0.75rem;
   overscroll-behavior: contain;
+}
+
+.run__stage > .run__card {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.run__card > .card-paper {
+  flex: 1 0 auto;
+}
+
+/* The scheme sits in the middle of the card's free height. */
+.run__card .rxn-scheme {
+  flex: 1 0 auto;
+  justify-content: center;
+}
+
+/* A QUESTION CARD IN THE RUN: the prompt centred and set large, the way a
+   paper flashcard is written. After the flip the answer takes the lower
+   half at the same size, under the paper's own rule. */
+.run__card .card-face__q {
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.run__card .card-face__prompt,
+.run__card .card-paper--plain .card-face__answer {
+  font-size: clamp(1.375rem, 1.1rem + 1.4vw, 1.75rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.run__card .card-face__q--long .card-face__prompt {
+  font-size: 1.125rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.run__card .card-face__q ul {
+  width: 100%;
+  text-align: left;
+}
+
+.run__card .card-paper--plain .rxn-reveal {
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.run__card .card-face__hint {
+  text-align: center;
+}
+
+.run__stage > .run__info {
+  flex: none;
+  justify-content: center;
 }
 
 /* The draggable card. pan-y hands vertical drags to the browser's scroll and
@@ -639,13 +732,15 @@
   color: var(--chip-ink);
 }
 
+/* The dock sits straight on the ground, in the card's column: its keys and
+   rows carry their own faces, and the two lines of text it can hold are the
+   foreground and muted inks theme.css measures against both ground stops. */
 .run__dock {
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 0.625rem;
-  border-top: 1px solid color-mix(in srgb, var(--bb-border) 45%, transparent);
-  background: var(--bb-card);
-  padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+  padding: 0.25rem var(--run-gutter) max(0.75rem, env(safe-area-inset-bottom));
 }
 
 /* THE THREE PRODUCTS TO CALL, one row each, in the dock. Round 2 set them as

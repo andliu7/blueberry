@@ -31,6 +31,7 @@ import { useRef, useState } from "react";
 import type { Card, CardQuizKind, DeckId, DeckSnapshot, DeckSource } from "../types";
 import { REVEAL_LABELS } from "../types";
 import { PERSONAL_DECK_ID, PERSONAL_DECK_TITLE } from "../store";
+import { pressClassName } from "../../app/ui/Press";
 import { CardFace } from "./CardFace";
 import {
   COMPOSER_REVEAL_FIELDS,
@@ -155,7 +156,7 @@ export function ComposeScreen({ snapshot, source, onBack }: ComposeScreenProps) 
   const deckTitle = deckId === NEW_DECK ? "a new deck" : (decks.find((d) => d.id === deckId)?.title ?? PERSONAL_DECK_TITLE);
 
   return (
-    <div className="flex flex-col gap-4 px-4 pb-8 pt-3" onKeyDown={saveOnCtrlEnter}>
+    <div className="flex flex-col gap-4 pb-8" onKeyDown={saveOnCtrlEnter}>
       <div className="flex items-center gap-2">
         <button
           type="button"
@@ -320,12 +321,9 @@ export function ComposeScreen({ snapshot, source, onBack }: ComposeScreenProps) 
       )}
 
       <div className="flex flex-col gap-2">
-        <button
-          type="button"
-          className="chip3d chip3d--go bb-title-face w-full text-scale-lg font-bold"
-          disabled={problems.length > 0}
-          onClick={save}
-        >
+        {/* The game's own key (app/ui/press.css): violet when the card can be
+            saved, the flat grey slab until then. */}
+        <button type="button" className={pressClassName({ size: "lg", block: true })} disabled={problems.length > 0} onClick={save}>
           Add card
         </button>
         <p className="m-0 min-h-5 text-center text-scale-sm text-bb-muted-foreground" role="status">
@@ -366,7 +364,7 @@ export function ComposeScreen({ snapshot, source, onBack }: ComposeScreenProps) 
           </p>
           <CardFace card={preview} revealed={previewBack} onReveal={() => setPreviewBack(true)} />
           {previewBack && (
-            <button type="button" className="cards-ghost press self-start" onClick={() => setPreviewBack(false)}>
+            <button type="button" className={`${pressClassName({ variant: "secondary", size: "sm" })} self-start`} onClick={() => setPreviewBack(false)}>
               Show the front
             </button>
           )}

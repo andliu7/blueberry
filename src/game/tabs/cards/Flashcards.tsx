@@ -15,6 +15,10 @@
  * next card never shows the previous answer spinning back. The slide-in only
  * plays after an arrow press (`slide` is null on first paint), and the CSS
  * drops both the slide and the turn under reduced motion.
+ *
+ * THE DECK HAS AN END. Next on the last card lands on a short "that is all
+ * of them" panel with a way back to the first card, so going through five
+ * cards finishes somewhere instead of stopping at a greyed arrow.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -30,18 +34,22 @@ export function Flashcards({
   stars,
   onToggleStar,
   onInfo,
+  onLearn,
 }: {
   readonly cards: readonly Card[];
   readonly stars: ReadonlySet<string>;
   readonly onToggleStar: (cardId: string) => void;
   /** Opens a glossary entry from the chip row under the card. */
   readonly onInfo?: OnInfo;
+  /** The end panel's next step: Learn, the mode that grades. */
+  readonly onLearn?: () => void;
 }) {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [slide, setSlide] = useState<"left" | "right" | null>(null);
   const [shuffleSeed, setShuffleSeed] = useState<number | null>(null);
   const [starredOnly, setStarredOnly] = useState(false);
+  const [ended, setEnded] = useState(false);
   const touchX = useRef<number | null>(null);
 
   const starredCount = cards.filter((card) => stars.has(card.id)).length;
@@ -50,9 +58,25 @@ export function Flashcards({
   const safeIndex = Math.min(index, Math.max(0, order.length - 1));
   const card = order[safeIndex];
 
+  const restart = () => {
+    setEnded(false);
+    setIndex(0);
+    setFlipped(false);
+    setSlide(null);
+  };
+
   const go = (step: 1 | -1) => {
+    // Back from the end panel returns to the last card, where it was left.
+    if (ended) {
+      if (step === -1) setEnded(false);
+      return;
+    }
     const next = safeIndex + step;
-    if (next < 0 || next >= order.length) return;
+    if (next < 0) return;
+    if (next >= order.length) {
+      setEnded(true);
+      return;
+    }
     setIndex(next);
     setFlipped(false);
     setSlide(step === 1 ? "right" : "left");
@@ -62,8 +86,11 @@ export function Flashcards({
   // anywhere, and space on a focused button is left to the button.
   // The ref holds the latest `go` and flip so the listener, added once, never
   // calls a stale copy (a common way to pair a one-time listener with state).
-  const keys = useRef({ go, flip: () => setFlipped((value) => !value) });
-  keys.current = { go, flip: () => setFlipped((value) => !value) };
+  const flip = () => {
+    if (!ended) setFlipped((value) => !value);
+  };
+  const keys = useRef({ go, flip });
+  keys.current = { go, flip };
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       // A modal is open over the card (the glossary sheet): its keys scroll
@@ -84,16 +111,32 @@ export function Flashcards({
   }, []);
 
   if (card === undefined) {
-    return <p className="ct-empty">This deck has no cards yet. Add one from the deck list.</p>;
+    return <p className="ct-empty">This deck has no cards yet.</p>;
   }
 
   const starred = stars.has(card.id);
-  const progress = ((safeIndex + 1) / order.length) * 100;
+  const progress = ended ? 100 : ((safeIndex + 1) / order.length) * 100;
   // The glossary chips follow the face that shows: start materials and reagents, or the product.
-  const links = onInfo === undefined ? [] : flipped ? glossaryLinksFor(card).definition : glossaryLinksFor(card).term;
+  const links = onInfo === undefined || ended ? [] : flipped ? glossaryLinksFor(card).definition : glossaryLinksFor(card).term;
 
   return (
     <section className="ct-flash" aria-label="Flashcards">
+      {ended ? (
+        <div className="ct-flash__end" role="status">
+          <h2 className="ct-done__title">{order.length === 1 ? "That is the one card." : `That is all ${order.length}.`}</h2>
+          <p>Flipping through does not change your schedule. Learn is the mode that does.</p>
+          <div className="ct-done__actions">
+            <button type="button" className={`ct-btn ${onLearn === undefined ? "" : "ct-btn--outline"}`} autoFocus={onLearn === undefined} onClick={restart}>
+              Back to the first card
+            </button>
+            {onLearn !== undefined && (
+              <button type="button" className="ct-btn" autoFocus onClick={onLearn}>
+                Learn these
+              </button>
+            )}
+          </div>
+        </div>
+      ) : (
       <div
         className="ct-flip"
         onTouchStart={(event) => {
@@ -142,6 +185,7 @@ export function Flashcards({
           <StarIcon filled={starred} />
         </button>
       </div>
+      )}
 
       {onInfo !== undefined && links.length > 0 && (
         <div className="ct-info-row" role="group" aria-label="In the glossary">
@@ -163,23 +207,21 @@ export function Flashcards({
             aria-pressed={shuffleSeed !== null}
             onClick={() => {
               setShuffleSeed((seed) => (seed === null ? Date.now() % 100000 : null));
-              setIndex(0);
-              setFlipped(false);
-              setSlide(null);
+              restart();
             }}
           >
-            <ShuffleIcon className="h-5 w-5" />
+            <ShuffleIcon />
             <span>Shuffle</span>
           </button>
         </div>
         <div className="ct-controls__nav">
-          <button type="button" className="ct-round" onClick={() => go(-1)} disabled={safeIndex === 0} aria-label="Previous card">
+          <button type="button" className="ct-nav" onClick={() => go(-1)} disabled={safeIndex === 0 && !ended} aria-label="Previous card">
             <ArrowIcon direction="left" />
           </button>
           <span className="ct-count" aria-live="polite">
-            {safeIndex + 1} / {order.length}
+            {ended ? order.length : safeIndex + 1} / {order.length}
           </span>
-          <button type="button" className="ct-round" onClick={() => go(1)} disabled={safeIndex === order.length - 1} aria-label="Next card">
+          <button type="button" className="ct-nav" onClick={() => go(1)} disabled={ended} aria-label={safeIndex === order.length - 1 ? "Finish" : "Next card"}>
             <ArrowIcon direction="right" />
           </button>
         </div>
@@ -192,17 +234,15 @@ export function Flashcards({
             title={starredCount === 0 ? "Star a card to study only those" : undefined}
             onClick={() => {
               setStarredOnly((value) => !value);
-              setIndex(0);
-              setFlipped(false);
-              setSlide(null);
+              restart();
             }}
           >
-            <StarIcon filled={starredOnly && starredCount > 0} className="h-5 w-5" />
-            <span>Starred{starredCount > 0 ? ` (${starredCount})` : ""}</span>
+            <StarIcon filled={starredOnly && starredCount > 0} />
+            <span>Starred only{starredCount > 0 ? ` (${starredCount})` : ""}</span>
           </button>
         </div>
       </div>
-      <p className="ct-hint">Space flips. Arrow keys move. On a phone, swipe.</p>
+      <p className="ct-hint ct-hint--keys">Space flips the card. The arrow keys move.</p>
     </section>
   );
 }

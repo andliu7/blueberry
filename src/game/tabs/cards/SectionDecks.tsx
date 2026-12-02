@@ -23,10 +23,12 @@ import {
   type SectionDeckRef,
 } from "../../cards/sections/sectionDecks";
 import { sectionDeckHref } from "../../cards/sections/sectionRoute";
-import { hrefForTab } from "../../app/routes";
+import { hrefForDrill, hrefForTab } from "../../app/routes";
+import { drillCount, drillUnits, hasDrill } from "../../cards/drill/units";
 import { DeckSet } from "./DeckSet";
 import { ChevronIcon, FlashcardsIcon } from "./StudyIcons";
 import { isStudyMode, type StudyMode } from "./studyModel";
+import { creditLearn } from "./learnModel";
 import { plural } from "@/lib/helpers";
 
 /** "Unit 3 · Electrophilic Aromatic Substitution", or Unit 0's own name. */
@@ -46,12 +48,16 @@ export function sectionShelfModel(): readonly { readonly unitId: string; readonl
 /** The shelf group: one fold per unit, its decks inside as links. */
 export function SectionShelf() {
   const units = sectionShelfModel();
+  // Units with a reaction drill but no decks yet (Unit 12, Unit 13) still get a fold, holding only the drill.
+  const drillOnly = drillUnits()
+    .map((d) => d.unit)
+    .filter((unit) => !units.some((u) => u.unitId === unit));
   return (
     <section className="ct-shelf__group" aria-labelledby="ct-premade-title">
       <h2 id="ct-premade-title" className="ct-shelf__title">
         Flashcards for every section
       </h2>
-      <p className="ct-deck__meta">Premade from each unit's lessons. Open one to flip through it, or press Learn to add it to your review.</p>
+      <p className="ct-deck__meta">One deck per section, made from that unit's lessons. Flip through any of them. Learn adds the deck to your review.</p>
       {units.map((unit) => (
         // <details> is the browser's own fold: no state to keep, and it opens from the keyboard.
         <details key={unit.unitId} className="ct-premade">
@@ -60,6 +66,7 @@ export function SectionShelf() {
             <span className="ct-deck__meta">{plural(unit.decks.length, "deck", "decks")}</span>
           </summary>
           <ul className="ct-deck-list">
+            <DrillRow unitId={unit.unitId} />
             {unit.decks.map(({ ref, size, href }) => (
               <li key={ref.id}>
                 <a className="ct-deck ct-deck--link" href={href}>
@@ -77,7 +84,55 @@ export function SectionShelf() {
           </ul>
         </details>
       ))}
+      {drillOnly.map((unitId) => (
+        <details key={unitId} className="ct-premade">
+          <summary className="ct-premade__head">
+            <span className="ct-deck__title">{unitHeading(unitId)}</span>
+            <span className="ct-deck__meta">Reaction drill</span>
+          </summary>
+          <ul className="ct-deck-list">
+            <DrillRow unitId={unitId} />
+          </ul>
+        </details>
+      ))}
     </section>
+  );
+}
+
+/**
+ * The first row of a unit's fold: its reaction drill (gauntlet 1 Dec, piece F),
+ * only for a unit whose reactions the drill covers. A unit with no reaction
+ * rows shows no drill row, never an empty drill.
+ */
+function DrillRow({ unitId }: { readonly unitId: string }) {
+  if (!hasDrill(unitId)) return null;
+  const families = drillCount(unitId);
+  return (
+    <li>
+      <a className="ct-deck ct-deck--link" href={hrefForDrill(unitId)}>
+        <span className="ct-ring" aria-hidden="true">
+          <DrillIcon />
+        </span>
+        <span className="ct-deck__body">
+          <span className="ct-deck__title">Reaction drill</span>
+          <span className="ct-deck__meta">
+            {unitId === "u0" ? "Orgo I review, " : ""}
+            {plural(families, "reaction type", "reaction types")}
+          </span>
+        </span>
+        <ChevronIcon className="ct-deck__chev" />
+      </a>
+    </li>
+  );
+}
+
+/** A reaction arrow in the deck ring, drawn in the ring icons' own stroke. */
+function DrillIcon() {
+  return (
+    <svg className="ct-ring__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 6.5h6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
   );
 }
 
@@ -112,8 +167,8 @@ export function SectionDeckScreen({ unitId, deckKey, mode, snapshot, source, red
   if (ref === null) {
     return (
       <div className="ct-set">
-        <p className="ct-empty">That deck isn't here any more.</p>
-        <a className="ct-btn ct-btn--go" href={hrefForTab("cards")}>
+        <p className="ct-empty">That deck is not here any more.</p>
+        <a className="ct-btn" href={hrefForTab("cards")}>
           Back to your decks
         </a>
       </div>
@@ -123,7 +178,7 @@ export function SectionDeckScreen({ unitId, deckKey, mode, snapshot, source, red
     return (
       <div className="ct-set">
         <p className="ct-empty" role="status">
-          Opening {ref.title}...
+          Opening {ref.title}
         </p>
       </div>
     );
@@ -144,6 +199,11 @@ export function SectionDeckScreen({ unitId, deckKey, mode, snapshot, source, red
       onLearn={(picked) => {
         adoptSectionDeck(source, ref, cards);
         onLearn(picked);
+      }}
+      // Got it in Learn adds the deck to the student's review (as Learn always has), then rates the card once a day.
+      onGotIt={(card) => {
+        adoptSectionDeck(source, ref, cards);
+        creditLearn(source, card, new Date());
       }}
       onRemove={(card) => source.removeCard(card.id)}
     />

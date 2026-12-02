@@ -45,22 +45,48 @@ import { Run } from "../../cards/ui/Run";
 import { useDeckSnapshot } from "../../cards/ui/useDeck";
 import { useReducedMotion } from "../../app/hooks";
 import { progress } from "../../app/progress";
-import { hrefForTab } from "../../app/routes";
+import { hrefForTab, parseDrillRoute, parseRevisitRoute } from "../../app/routes";
 import { navigate, useHashRoute } from "../../app/useHashRoute";
 import { loadMistakes } from "../trainer/mistakes";
 import { CardsShelf } from "./CardsShelf";
 import { DeckSet } from "./DeckSet";
 import { isStudyMode, type StudyMode } from "./studyModel";
+import { creditLearn } from "./learnModel";
 import { parseSectionRoute } from "../../cards/sections/sectionRoute";
 import "./cardsTab.css";
 
 // React.lazy: the premade section decks' screen is its own file, fetched the
 // first time a student opens one, so the Cards tab's first load is unchanged.
 const SectionDeckScreen = lazy(() => import("./SectionDecks").then((m) => ({ default: m.SectionDeckScreen })));
+// The per-unit reaction drill (gauntlet 1 Dec, piece F): its screen and each unit's data are their own chunks.
+const DrillScreen = lazy(() => import("../../cards/drill/DrillScreen"));
+// The practice ladder's revisit (gauntlet 1 Dec, piece H): its own chunk, fetched when a revisit opens.
+const RevisitScreen = lazy(() => import("../../practice-ladder/RevisitScreen"));
 
 export interface CardsTabProps {
   /** Told when a full screen session starts and ends, so the shell can hide the bar. */
   readonly onImmersiveChange?: (immersive: boolean) => void;
+}
+
+const STUDY_MODES_FULL_SCREEN: ReadonlySet<string> = new Set(["learn", "test", "match", "write"]);
+
+/** True on a deck's or section deck's study mode, and on a drill: the screens with answer controls at the bottom. */
+export function isStudying(rest: readonly string[]): boolean {
+  if (parseDrillRoute(rest) !== null) return true;
+  const section = parseSectionRoute(rest);
+  if (section !== null) return section.mode !== undefined && STUDY_MODES_FULL_SCREEN.has(section.mode);
+  return rest[0] === "deck" && rest[1] !== undefined && rest[2] !== undefined && STUDY_MODES_FULL_SCREEN.has(rest[2]);
+}
+
+/**
+ * True on one set's pages: a deck or section deck in any mode, and the drill.
+ * On a phone the app header (level, XP, coins, battery) scrolls off these
+ * instead of holding its 64px over the card (cardsTab.css, .ct-setpage; not .ct-set, which is DeckSet's own column). The
+ * shelf keeps it: that is where the student checks them.
+ */
+export function isSetPage(rest: readonly string[]): boolean {
+  if (parseDrillRoute(rest) !== null || parseSectionRoute(rest) !== null) return true;
+  return rest[0] === "deck" && rest[1] !== undefined;
 }
 
 export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
@@ -81,7 +107,13 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
     seedStarterDeck(source);
   }, [source]);
 
-  const immersive = run !== null;
+  // A study mode (Learn, Test, Match, Write) and the drill are full screen tasks
+  // too (ui round 2 Dec): the bottom bar steps away so it cannot sit over the
+  // answer controls, and on a phone the header scrolls off instead of sticking
+  // (cardsTab.css, .ct-study). Flashcards, the set's default, keeps both.
+  const studying = isStudying(rest);
+  // A revisit is a full screen task like a review run, so the bar steps away for it too (piece H).
+  const immersive = run !== null || rest[0] === "revisit" || studying;
   useEffect(() => {
     onImmersiveChange?.(immersive);
     return () => onImmersiveChange?.(false);
@@ -94,8 +126,22 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
   };
 
   const section = parseSectionRoute(rest);
+  const drillUnit = parseDrillRoute(rest);
+  const revisit = parseRevisitRoute(rest);
   let body;
-  if (section !== null) {
+  if (revisit !== null) {
+    body = (
+      <Suspense fallback={null}>
+        <RevisitScreen key={revisit} skill={revisit === "" ? null : revisit} reducedMotion={reducedMotion} />
+      </Suspense>
+    );
+  } else if (drillUnit !== null) {
+    body = (
+      <Suspense fallback={null}>
+        <DrillScreen unit={drillUnit} />
+      </Suspense>
+    );
+  } else if (section !== null) {
     body = (
       // Suspense shows nothing for the moment the lazy screen is fetched.
       <Suspense fallback={null}>
@@ -120,8 +166,8 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
     if (!isMistakes && stored === undefined) {
       body = (
         <div className="ct-set">
-          <p className="ct-empty">That deck isn't here any more.</p>
-          <a className="ct-btn ct-btn--go" href={hrefForTab("cards")}>
+          <p className="ct-empty">That deck is not here any more.</p>
+          <a className="ct-btn" href={hrefForTab("cards")}>
             Back to your decks
           </a>
         </div>
@@ -141,6 +187,11 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
           onMode={(next) => window.location.replace(hrefForTab("cards", "deck", deckId, next))}
           onBack={() => navigate(hrefForTab("cards"))}
           onLearn={startRun}
+          // Learn's got it rates through the same seam the review run uses, once a day (learnModel.ts).
+          onGotIt={(card) => {
+            adoptMistakeDrafts(source, [card]);
+            creditLearn(source, card, new Date());
+          }}
           onRemove={(card) => source.removeCard(card.id)}
         />
       );
@@ -160,7 +211,7 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
   }
 
   return (
-    <div className="ct-root">
+    <div className={`ct-root${studying ? " ct-study" : ""}${isSetPage(rest) ? " ct-setpage" : ""}`}>
       {body}
       {run !== null && (
         <Run cards={run} source={source} journal={journal} onExit={() => setRun(null)} credit={(graded) => progress.finishCardRun(graded)} reducedMotion={reducedMotion} />
