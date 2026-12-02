@@ -1,0 +1,31 @@
+Chapter 2: Review of Acid-Base Chemistry
+Chapters 12 and 13: Review of IR and NMR Spectroscopy
+7/14 Chapter 17: Chemistry of Alcohols – Alcohols as Leaving Groups, Dehydration Reactions, Reactions with Hydrogen Halides. Chapter 18: Chemistry of Ethers – Ethers as Leaving Groups, Acid catalyzed cleavage
+7/15 Chapter 17: Chemistry of Alcohols – Oxidation of Alcohols. Chapter 18: Epoxides – Formation and Reactions with Nucleophiles, Grignard reagents, and Organolithium reagents, Acid-Catalyzed Ring Opening
+7/16  Chapters 14:  NBS, Introduction to Conjugated Systems, Electrophilic Addition to Conjugated Dienes (Kinetic and Thermodynamic Control), Molecular Orbital theory
+7/17  Chapter 14: Electrophilic Addition to Conjugated Dienes (Kinetic and Thermodynamic Control)
+7/20  Chapter 14: Diels Alder Reaction
+7/21  Chapter 14: Diels Alder Reaction
+7/22  Chapter 15: Acidity of phenol and o, m, p substituents. Chapter 15: Aromaticity
+7/23 Chapter 15: Acidity and Reactions of Benzene and its Derivatives, Electrophilic Aromatic Substitution (EAS), Halogenation, Friedel-Crafts Alkylation and Acylation, Sulfonation, Nitration. Chapter 15: Reactions of Benzene and its Derivatives, Nucleophilic Aromatic Substitution
+7/24  Chapter 19: Introduction and Nomenclature of Carbonyl compounds, Reactions of Aldehydes and Ketones: Nucleophilic addition
+7/27  Exam 1 (50 minutes)
+7/28  Chapter 19: Reactions of Aldehydes and Ketones: Addition of Grignard and Organolithium reagents, Metal Hydride Reductions
+7/29  Chapter 19: Reactions of Aldehydes and Ketones: Acid-Base Catalyzed Formation of Acetals, Formation of Imines and Enamines, Alkylation of Enamines
+7/30  Chapter 19: Reactions of Aldehydes and Ketones: Wittig Reaction, Wolff-Kishner Reduction
+7/31  Chapter 20: Acidity of Carboxylic Acids, Reactions of Carboxylic Acids: Carbonation of Grignard Reagent, Reduction by Lithium Aluminum Hydride
+8/3  Chapter 20: Reactions of Carboxylic acids: Acid-Base, Fischer Esterification, Conversion to Acid Halides, Decarboxylation
+8/4  Chapter 21: Introduction and Reactivity of Carboxylic Acid Derivatives, Reactions of Carboxylic Acid Derivatives
+8/5  Chapter 21: Hydrolysis of Carboxylic Acid Derivatives
+8/6  Chapter 21: Reactions of Carboxylic Acid Derivatives: Nucleophilic Acyl Substitution of Carboxylic Acid Derivatives
+8/7  Chapter 21: Reactions of Carboxylic Acid Derivatives: Grignard Reagents, Organolithium reagents, Gilman Reagents, NaBH4, LiAlH4, DIBALH
+8/10  Chapter 22: a-Halogenation, Enolate Anions and Enamines, Aldol and Mixed Aldol
+8/11  EXAM 2 (50 minutes)
+8/12  Chapter 22: Alkylation of Enamines, Claisen and Diekmann Condensations
+8/13  Chapter 22: Acetoacetic Ester and Malonic Ester Syntheses Conjugate Addition to a, b-Unsaturated Carbonyl Compounds (Michael Addition)
+8/14  Chapter 22: Conjugate Addition to a, b-Unsaturated Carbonyl Compounds (Michael addition), Robinson Annulation
+8/17  Chapter 24: Amines, Alkylation of Amines, Gabriel Synthesis, Formation of Diazonium Salts, Schiemann and Sandmeyer Reactions
+8/18  Chapters 24: Amines, Schiemann and Sandmeyer Reactions, Hoffmann Elimination and Cope Elimination
+8/19  Chapter 25: Carbohydrates, Oxidation by Periodic Acid
+8/20  Chapter 25: Carbohydrates, Oxidation by Periodic Acid
+8/21  EXAM 3 (50 minutes)

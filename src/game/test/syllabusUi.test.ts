@@ -99,18 +99,20 @@ describe("the syllabus screen", () => {
     const saved = syllabusStore.getSnapshot()!;
     expect(saved.unitOrder).toEqual(["u2", "u1", "u3", "u4", "u5", "u7", "u8", "u9", "u10"]);
     expect(saved.notCovered).toEqual(["u5"]);
-    expect([...saved.sideQuests].sort()).toEqual(["u10-hofmann-e", "u4-benzyne"]);
+    expect([...saved.sideQuests].sort()).toEqual([]); // benzyne (30 Nov) and Hofmann elimination (1 Dec 2026) are on their units' main lines
     expect(text()).toContain("Saved. Your path follows this order now.");
     expect(button("Save my syllabus").disabled).toBe(true);
   });
 
-  it("switches a side quest off before saving", () => {
+  it("switches a side quest on before saving", () => {
     paste("pdf-table.txt");
-    const benzyne = [...host.querySelectorAll('[data-unit="u4"] input[role="switch"]')].find((input) => input.parentElement?.textContent?.includes("Benzyne")) as HTMLInputElement;
-    expect(benzyne.checked).toBe(true);
-    act(() => benzyne.click());
+    // CHANGED 1 Dec 2026: Hofmann elimination, the switch this turned off, joined Unit 10's main line (UNIT-10-PLAN), and
+    // the table names no other side quest, so this now turns the Cope elimination on.
+    const cope = [...host.querySelectorAll('[data-unit="u10"] input[role="switch"]')].find((input) => input.parentElement?.textContent?.includes("Cope elimination")) as HTMLInputElement;
+    expect(cope.checked).toBe(false);
+    act(() => cope.click());
     act(() => button("Save my syllabus").click());
-    expect(syllabusStore.getSnapshot()!.sideQuests).toEqual(["u10-hofmann-e"]);
+    expect(syllabusStore.getSnapshot()!.sideQuests).toEqual(["u10-cope"]);
   });
 
   it("reopens on the saved plan, and Clear empties it", () => {

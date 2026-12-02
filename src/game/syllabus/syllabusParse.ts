@@ -99,22 +99,95 @@ function takeChapters(text: string): { readonly chapters: number[]; readonly res
   return { chapters: [...new Set(chapters)], rest };
 }
 
+const GREEK: Readonly<Record<string, string>> = { a: "alpha", b: "beta", g: "gamma", "α": "alpha", "β": "beta", "γ": "gamma" };
+
+/**
+ * Names typed without their symbols, spelled out so the commas in them do not
+ * split topics: "a, b-unsaturated" and "α,β-unsaturated" become
+ * "alpha-beta-unsaturated", "a-halogenation" becomes "alpha-halogenation",
+ * and "o, m, p" (or "ortho, meta and para") becomes "ortho-meta-para".
+ */
+function spellOut(text: string): string {
+  return text
+    .replace(/(?<![a-z\d])([abgαβγ])\s*,\s*([bgβγ])\s*-\s*(?=[a-z])/gi, (_all, one: string, two: string) => `${GREEK[one.toLowerCase()]}-${GREEK[two.toLowerCase()]}-`)
+    .replace(/(?<![a-z\d-])([abgαβγ])\s*-(?=[a-z]{3})/gi, (_all, one: string) => `${GREEK[one.toLowerCase()]}-`)
+    .replace(/\b(?:o|ortho)-?\s*,\s*(?:m|meta)-?\s*,?\s*(?:(?:and|&|or)\s+)?(?:p|para)\b-?/gi, "ortho-meta-para");
+}
+
+const PREPOSITION = /^(?:with|to|by|in|on|for|from|as|at|via|under|into|using)$/i;
+
+/**
+ * "A and B": two topics, except that a head both share is handed back to the
+ * first, "Claisen and Dieckmann Condensations" being "Claisen Condensations"
+ * and "Dieckmann Condensations". The head is what the second part has beyond
+ * the first part's length (one to three words, not opening on a preposition
+ * other than "of", and not already in the first part). A filler first part
+ * ("Introduction and Nomenclature of ...") is left to be dropped.
+ */
+function splitAnd(piece: string): string[] {
+  const parts = piece.split(/\s+(?:and|&)\s+|^\s*(?:and|&)\s+/i);
+  if (parts.length !== 2 || parts[0]!.trim() === "" || FILLER.test(parts[0]!.trim())) return parts;
+  const before = parts[0]!.trim().split(/\s+/);
+  const after = parts[1]!.trim().split(/\s+/);
+  const extra = after.length - before.length;
+  if (extra < 1 || extra > 3) return parts;
+  const head = after.slice(before.length);
+  const seen = new Set(before.map((word) => word.toLowerCase()));
+  if (PREPOSITION.test(head[0]!) || head.some((word) => seen.has(word.toLowerCase()))) return parts;
+  // An abbreviation is a whole name ("IR and 1H NMR", "IR and NMR Spectroscopy"), and "1H" or "13C" is a label, not a modifier.
+  if (before.every((word) => /^[A-Z0-9]{2,}$/.test(word)) || /\d/.test(after[0]!)) return parts;
+  return [`${parts[0]!.trim()} ${head.join(" ")}`, parts[1]!];
+}
+
+/** A sub-topic too generic to place without the heading it sits under: "Epoxides – Formation, Reactions with Nucleophiles". */
+const GENERIC = /^(?:formation|reactions?|preparation|synthes[ie]s|properties|structure|nomenclature|naming|acidity|basicity|uses?|mechanisms?)\b/i;
+
+function tidy(part: string): string {
+  return part.replace(/\u0001/g, ",").replace(/^[\s\-–*.'"]+|[\s\-–*.,'"]+$/g, "").replace(/\s+/g, " ");
+}
+
+function keep(part: string): boolean {
+  return /[a-z]{2}/i.test(part) && !FILLER.test(part) && !/^\d+$/.test(part);
+}
+
 /** Splits what is left into topic phrases and drops filler. */
 function topicsOf(text: string): string[] {
-  return (
-    text
-      // "1,2- vs 1,4-addition" keeps its commas: they are inside a name, not between topics.
-      .replace(/(\d),(\d)/g, "$1\u0001$2")
-      .replace(/\bvs\./gi, "vs")
-      .replace(/\b\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)|\b\d{1,2}:\d{2}\b/gi, " ")
-      .replace(/\((?:cont(?:inued|'d|d)?\.?)\)/gi, " ")
-      .replace(/[()[\]{}]/g, ",")
-      .replace(/\bpp?\.\s*\d+(?:\s*[-–]\s*\d+)?/gi, " ")
-      .replace(/\b(?:read(?:ing)?|hw|homework|problem set|ps)\s*\d*\s*(?:due)?\s*:?/gi, ",")
-      .split(/\s*(?:[,;|/]|\s&\s|\band\b|\s[-–\u2014]\s|:|\.\s|\s\+\s)\s*/i)
-      .map((part) => part.replace(/\u0001/g, ",").replace(/^[\s\-–*.'"]+|[\s\-–*.,'"]+$/g, "").replace(/\s+/g, " "))
-      .filter((part) => /[a-z]{2}/i.test(part) && !FILLER.test(part) && !/^\d+$/.test(part))
-  );
+  const prepared = spellOut(text)
+    // "1,2- vs 1,4-addition" keeps its commas: they are inside a name, not between topics.
+    .replace(/(\d),(\d)/g, "$1\u0001$2")
+    .replace(/\bvs\./gi, "vs")
+    .replace(/\b\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)|\b\d{1,2}:\d{2}\b/gi, " ")
+    // An exam's length, "(50 minutes)", is not a topic.
+    .replace(/\(?\b\d{1,3}\s*-?\s*(?:minutes?|mins?|hours?|hrs?)\b\.?\)?/gi, " ")
+    // "Benzene and its Derivatives" is benzene: those derivatives are not acid derivatives.
+    .replace(/\s+and\s+(?:its|their)\s+derivatives\b/gi, " ")
+    .replace(/\((?:cont(?:inued|'d|d)?\.?)\)/gi, " ")
+    .replace(/[()[\]{}]/g, ",")
+    .replace(/\bpp?\.\s*\d+(?:\s*[-–]\s*\d+)?/gi, " ")
+    .replace(/\b(?:read(?:ing)?|hw|homework|problem set|ps)\s*\d*\s*(?:due)?\s*:?/gi, ",");
+  const out: string[] = [];
+  // Sentences first, so a heading ("Chemistry of Alcohols – ...") reaches only its own list.
+  for (const sentence of prepared.split(/\s*(?::|;|\.\s|\.$)\s*/)) {
+    let list = sentence;
+    let heading: string | null = null;
+    const dashed = /^\s*([^,]{2,40}?)\s[-–—]\s(.+)$/.exec(sentence);
+    if (dashed !== null && dashed[1]!.trim().split(/\s+/).length <= 4) {
+      heading = tidy(dashed[1]!);
+      list = dashed[2]!;
+      if (keep(heading)) out.push(heading);
+    }
+    const headWords = heading === null ? [] : heading.toLowerCase().replace(/\b(?:chemistry|introduction|intro|of|to|the)\b/g, " ").split(/[^a-z]+/).filter((word) => word.length > 2);
+    for (const piece of list.split(/\s*(?:[,|/]|\s[-–—]\s|\s\+\s)\s*/)) {
+      for (const part of splitAnd(piece)) {
+        const topic = tidy(part);
+        if (!keep(topic)) continue;
+        const lower = topic.toLowerCase();
+        const placed = heading !== null && GENERIC.test(topic) && headWords.length > 0 && !headWords.some((word) => lower.includes(word.replace(/s$/, "")));
+        out.push(placed ? `${heading}: ${topic}` : topic);
+      }
+    }
+  }
+  return out;
 }
 
 function isHeader(text: string): boolean {

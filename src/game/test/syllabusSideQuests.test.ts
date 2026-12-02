@@ -39,23 +39,24 @@ describe("with no syllabus", () => {
   });
 });
 
-describe("with a syllabus that covers Gabriel synthesis", () => {
-  const covered = new Set(["u10-gabriel"]);
+describe("with a syllabus that covers Cope elimination", () => {
+  const covered = new Set(["u10-cope"]);
   const u10 = unit("u10");
 
   it("places each side quest in the section of its latest prerequisite", () => {
-    const gabriel = u10.nodes.find((node) => node.id === "u10-gabriel")!;
+    const cope = u10.nodes.find((node) => node.id === "u10-cope")!;
     const azo = u10.nodes.find((node) => node.id === "u10-azo")!;
-    expect(branchSection(u10, gabriel)).toBe(1);
-    expect(branchSection(u10, azo)).toBe(2);
+    // CHANGED 1 Dec 2026: Unit 10 has four sections (UNIT-10-PLAN); Gabriel is on the main line, so Cope (Section A) stands in.
+    expect(branchSection(u10, cope)).toBe(1);
+    expect(branchSection(u10, azo)).toBe(4);
   });
 
   it("joins the unit exam's sources and its own section's, and no other section's", () => {
     const exam = testOutFor(unitExamId("u10"), PATHWAY_UNITS, covered)!;
-    expect(exam.sources).toContain("u10-gabriel");
+    expect(exam.sources).toContain("u10-cope");
     const [first, second] = unitSections(u10);
-    expect(testOutFor(first!.testId!, PATHWAY_UNITS, covered)!.sources).toContain("u10-gabriel");
-    expect(testOutFor(second!.testId!, PATHWAY_UNITS, covered)!.sources).not.toContain("u10-gabriel");
+    expect(testOutFor(first!.testId!, PATHWAY_UNITS, covered)!.sources).toContain("u10-cope");
+    expect(testOutFor(second!.testId!, PATHWAY_UNITS, covered)!.sources).not.toContain("u10-cope");
   });
 
   it("is never lit by a pass, so it stays optional and the unlock rule is untouched", () => {
@@ -64,25 +65,25 @@ describe("with a syllabus that covers Gabriel synthesis", () => {
       if (withIt === null) continue;
       const without = testOutFor(id, PATHWAY_UNITS, new Set())!;
       expect(withIt.lights, id).toEqual(without.lights);
-      expect(withIt.lights, id).not.toContain("u10-gabriel");
+      expect(withIt.lights, id).not.toContain("u10-cope");
     }
   });
 
   it("reads the saved plan by default", () => {
-    syllabusStore.replace(plan(["u10-gabriel"]));
-    expect(testOutFor(unitExamId("u10"))!.sources).toContain("u10-gabriel");
+    syllabusStore.replace(plan(["u10-cope"]));
+    expect(testOutFor(unitExamId("u10"))!.sources).toContain("u10-cope");
     expect(testOutFor(unitExamId("u10"))!.sources).not.toContain("u10-azo");
   });
 
   it("a side quest the student marked not covered does not count", () => {
-    syllabusStore.replace({ ...plan(["u10-gabriel"]), notCovered: ["u10-gabriel"] });
+    syllabusStore.replace({ ...plan(["u10-cope"]), notCovered: ["u10-cope"] });
     expect(coveredSideQuests()).toEqual(new Set());
   });
 
   it("nor does one inside a unit or a section the student marked not covered", () => {
-    syllabusStore.replace({ ...plan(["u10-gabriel", "u10-azo"]), notCovered: ["u10"] });
+    syllabusStore.replace({ ...plan(["u10-cope", "u10-azo"]), notCovered: ["u10"] });
     expect(coveredSideQuests()).toEqual(new Set());
-    syllabusStore.replace({ ...plan(["u10-gabriel", "u10-azo"]), notCovered: [sectionKey("u10", 1)] });
+    syllabusStore.replace({ ...plan(["u10-cope", "u10-azo"]), notCovered: [sectionKey("u10", 1)] });
     expect(coveredSideQuests()).toEqual(new Set(["u10-azo"]));
   });
 });
@@ -126,13 +127,13 @@ describe("the unit checkpoint mix, on the real map", () => {
 });
 
 describe("the node sheet's side quest line", () => {
-  const sheet = (id: string, onSyllabus?: boolean): SheetNode => ({ id, kind: "branch", state: "open", title: "Gabriel synthesis", blurb: "", practiceHref: "#/app/lesson/" + id, ...(onSyllabus === undefined ? {} : { onSyllabus }) });
+  const sheet = (id: string, onSyllabus?: boolean): SheetNode => ({ id, kind: "branch", state: "open", title: "Cope elimination", blurb: "", practiceHref: "#/app/lesson/" + id, ...(onSyllabus === undefined ? {} : { onSyllabus }) });
 
   it("says optional with no syllabus, and names exactly where it counts when covered", () => {
-    expect(nodeSheetModel(sheet("u10-gabriel")).practiceDetail).toBe("Optional side quest. It is not on the unit checkpoint.");
+    expect(nodeSheetModel(sheet("u10-cope")).practiceDetail).toBe("Optional side quest. It is not on the unit checkpoint.");
     // PathwayTab sets onSyllabus from the plan; the sheet model never reads the store (first-open bytes).
-    syllabusStore.replace(plan(["u10-gabriel"]));
-    expect(nodeSheetModel(sheet("u10-gabriel")).practiceDetail).toBe("Optional side quest. It is not on the unit checkpoint.");
-    expect(nodeSheetModel(sheet("u10-gabriel", true)).practiceDetail).toBe("On your syllabus, so it counts on the unit checkpoint, its section test and the unit exam.");
+    syllabusStore.replace(plan(["u10-cope"]));
+    expect(nodeSheetModel(sheet("u10-cope")).practiceDetail).toBe("Optional side quest. It is not on the unit checkpoint.");
+    expect(nodeSheetModel(sheet("u10-cope", true)).practiceDetail).toBe("On your syllabus, so it counts on the unit checkpoint, its section test and the unit exam.");
   });
 });

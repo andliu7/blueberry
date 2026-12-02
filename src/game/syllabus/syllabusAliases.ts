@@ -21,6 +21,8 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   conjugation: "u1",
   "conjugated dienes": "u1",
   "conjugated systems": "u1",
+  // HX on a diene, against "hydrogen halides" (Unit 5, alcohols) when it sits inside a longer line.
+  "addition of hydrogen halides": "u1-12v14",
   dienes: "u1",
   resonance: "u1-allylic",
   "allylic cations": "u1-allylic",
@@ -69,6 +71,12 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   "donors and withdrawers": "u2-ewg-edg",
   "pka and keq": "u2-keq-pka",
   "acid base equilibrium": "u2-keq-pka",
+  // "Review of Acid-Base Chemistry" (McMurry ch 2): "review" and "chemistry" are filler words.
+  "acid base": "u2-keq-pka",
+  "ortho meta para": "u2-nomen",
+  // "Acidity of phenol and o, m, p substituents": how a ring substituent moves the pKa.
+  "ortho meta para substituents": "u2-ewg-edg",
+  "substituent effects": "u2-ewg-edg",
   "iupac priority": "u2-nomen-priority",
   "functional group priority": "u2-nomen-priority",
   "lowest locants": "u2-nomen-priority",
@@ -121,6 +129,9 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   mesylates: "u5-tosylate",
   dehydration: "u5-dehydration",
   "alcohol oxidation": "u5-oxidation",
+  // "Reactions with Hydrogen Halides" under alcohols: R-OH to R-X.
+  "hydrogen halides": "u5-roh-rx",
+  "alcohols with hx": "u5-roh-rx",
   oxidation: "u5-oxidation",
   pcc: "u5-oxidation",
   jones: "u5-oxidation",
@@ -131,9 +142,14 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   mcpba: "u5-epoxidation",
   "epoxide opening": "u5-ep-acid",
   "epoxide ring opening": "u5-ep-acid",
+  "acid catalyzed ring opening": "u5-ep-acid",
+  "base catalyzed ring opening": "u5-ep-base",
+  "epoxide formation": "u5-epoxidation",
   dihydroxylation: "u5-syn-diol",
   oso4: "u5-syn-diol",
   "ether cleavage": "u5-cleavage",
+  "acid catalyzed cleavage": "u5-cleavage",
+  "acidic cleavage": "u5-cleavage",
   "swern oxidation": "u5-swern",
   swern: "u5-swern",
   "sharpless epoxidation": "u5-sharpless",
@@ -184,6 +200,9 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   hwe: "u7-hwe",
   cannizzaro: "u7-cannizzaro",
   thioacetals: "u7-thioacetal",
+  "nomenclature of carbonyl compounds": "u7-naming",
+  "carbonyl nomenclature": "u7-naming",
+  "aldehyde ketone nomenclature": "u7-naming",
   // Unit 8
   "carboxylic acids": "u8",
   "carboxylic acid derivatives": "u8",
@@ -192,6 +211,11 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   "nucleophilic acyl substitution": "u8-tetrahedral",
   "acyl chlorides": "u8-acylcl-all",
   "acid chlorides": "u8-acylcl-all",
+  "acid halides": "u8-acylcl-all",
+  "acyl halides": "u8-acylcl-all",
+  "conversion to acid halides": "u8-to-acylcl",
+  "conversion to acid chlorides": "u8-to-acylcl",
+  "lithium aluminum hydride": "u8-lialh4",
   anhydrides: "u8-anhydride",
   esters: "u8-hydrolysis",
   "fischer esterification": "u8-fischer",
@@ -203,8 +227,13 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   nitriles: "u8-nitrile",
   lialh4: "u8-lialh4",
   dibal: "u8-dibal",
+  dibalh: "u8-dibal",
+  "dibal h": "u8-dibal",
   "gilman reagents": "u8-gilman",
   decarboxylation: "u8-decarb",
+  // CO2 on a Grignard makes a carboxylic acid; in a Grignard-only line the chapter decides.
+  carbonation: "u8",
+  carboxylation: "u8",
   "hell volhard zelinsky": "u8-hvz",
   hvz: "u8-hvz",
   "weinreb amide": "u8-weinreb",
@@ -220,18 +249,23 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   "aldol reaction": "u9-aldol",
   "aldol condensation": "u9-aldol-cond",
   "crossed aldol": "u9-crossed",
+  "mixed aldol": "u9-crossed",
   // Not bare "claisen": it names the condensation (Unit 9) and the rearrangement (Units 11, 12), so it is flagged.
   "claisen condensation": "u9-claisen",
   dieckmann: "u9-dieckmann",
+  "dieckmann condensation": "u9-dieckmann",
   "enolate alkylation": "u9-alkylation",
   "malonic ester synthesis": "u9-malonic",
   "acetoacetic ester synthesis": "u9-acetoacetic",
+  "acetoacetic ester": "u9-acetoacetic",
+  "malonic ester": "u9-malonic",
   michael: "u9-michael",
   "michael addition": "u9-michael",
   "robinson annulation": "u9-robinson",
   "haloform reaction": "u9-haloform",
   haloform: "u9-haloform",
   "stork enamine": "u9-stork",
+  "enamine alkylation": "u9-stork",
   mannich: "u9-mannich",
   knoevenagel: "u9-knoevenagel",
   reformatsky: "u9-reformatsky",
@@ -243,6 +277,8 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   diazonium: "u10-diazonium",
   "diazonium salts": "u10-diazonium",
   sandmeyer: "u10-diazo-sub",
+  schiemann: "u10-diazo-sub",
+  "balz schiemann": "u10-diazo-sub",
   "gabriel synthesis": "u10-gabriel",
   gabriel: "u10-gabriel",
   "hofmann rearrangement": "u10-hofmann-r",
@@ -269,10 +305,52 @@ export const SYLLABUS_ALIASES: Readonly<Record<string, string>> = {
   cycloadditions: "u12-da",
   // Units 13 to 15
   carbohydrates: "u13",
+  // Not "oxidation" (Unit 5): periodic acid in a carbohydrate chapter cuts the sugar.
+  "periodic acid": "u13-periodic",
+  "periodate cleavage of diols": "u5-diol-cleave",
   sugars: "u13",
   "amino acids": "u14",
   peptides: "u14",
   proteins: "u14",
   lipids: "u15",
   "multistep synthesis": "u15-boss",
+};
+
+/**
+ * Names more than one unit teaches. SYLLABUS_ALIASES holds the usual home,
+ * which wins when the line gives no chapter; these are the other homes, and
+ * the line's chapter (syllabusChapters.ts) picks among them all. Each value
+ * is a list of map targets, checked like the aliases.
+ */
+export const ALSO_TAUGHT: Readonly<Record<string, readonly string[]>> = {
+  // Unit 3 uses it after an acylation; an aldehydes-and-ketones chapter teaches it as a C=O reaction.
+  "wolff kishner": ["u7-to-ch2"],
+  clemmensen: ["u7-to-ch2"],
+  // In a carboxylic acids chapter, acid-base is the acid's own acidity.
+  "acid base": ["u8-acidity"],
+  // In an alpha-substitution chapter, enamines are Stork alkylation.
+  enamines: ["u9-stork"],
+  // In an enolate chapter, conjugate addition is the Michael block.
+  "conjugate addition": ["u9-michael"],
+};
+
+/**
+ * Spellings that are known words themselves, so the one-typo correction in
+ * syllabusMatch.ts cannot catch them, read as the map spells them. Both sides
+ * of a match pass through this, so "Woodward-Hoffmann" still meets itself.
+ */
+export const SPELLING_VARIANTS: Readonly<Record<string, string>> = {
+  hoffmann: "hofmann",
+  hoffman: "hofmann",
+  hofman: "hofmann",
+  diekmann: "dieckmann",
+  dieckman: "dieckmann",
+  fisher: "fischer",
+  clemmenson: "clemmensen",
+  clemenson: "clemmensen",
+  wolf: "wolff",
+  kishener: "kishner",
+  freidel: "friedel",
+  sandmayer: "sandmeyer",
+  annelation: "annulation",
 };

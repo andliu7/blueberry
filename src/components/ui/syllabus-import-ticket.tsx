@@ -150,7 +150,7 @@ export function SyllabusImportTicket({
   return (
     <Dialog open onOpenChange={(next) => { if (!next) { reset(); setOpen(false); } }}>
       <DialogContent className="max-h-[88vh] w-full max-w-2xl overflow-y-auto p-5 sm:p-6">
-        <div className={cn(draft && "rounded-2xl ring-2 ring-[#bbb1eb] dark:ring-[#3d2599]", className)}>
+        <div className={cn(draft && "rounded-2xl ring-2 ring-[#a8b7e9] dark:ring-[#203784]", className)}>
       <div className="flex items-start justify-between gap-3 pr-12">
         <div>
           <h2 className="text-base font-semibold text-card-foreground">
@@ -159,7 +159,7 @@ export function SyllabusImportTicket({
           <p className="mt-1 text-sm text-muted-foreground">
             {draft
               ? "Check these before saving. Dates printed without a year are the ones it gets wrong."
-              : "A PDF under 3MB. Nothing is saved until you have looked at what it found."}
+              : "A PDF under 3MB. You check what it found before anything is saved."}
           </p>
         </div>
         {/* No close button here. `DialogContent` draws its own, and this panel
@@ -212,7 +212,7 @@ export function SyllabusImportTicket({
                       checked={!off}
                       onChange={() => toggle(d.id)}
                       aria-label={`Include ${d.title}`}
-                      className="mt-3 size-4 shrink-0 cursor-pointer accent-[#6b51dd]"
+                      className="mt-3 size-4 shrink-0 cursor-pointer accent-[#3b60d9]"
                     />
                     <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-2">
                       <div className="flex flex-col gap-1.5 sm:col-span-2">

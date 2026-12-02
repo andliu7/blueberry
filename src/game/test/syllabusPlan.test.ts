@@ -28,7 +28,7 @@ const PLAN: SyllabusPlan = {
   unitOrder: ["u1", "u2", "u3", "u4", "u5"],
   sectionOrder: { u3: [2, 1, 3] },
   notCovered: [],
-  sideQuests: ["u4-benzyne"],
+  sideQuests: ["u4-isotope"],
   exams: [
     { date: "2026-09-30", title: "Exam 1", unitIds: ["u1", "u2", "u3"] },
     { date: "2026-11-04", title: "Exam 2", unitIds: ["u4", "u5"] },
@@ -100,7 +100,7 @@ describe("sanitisePlan", () => {
       sectionOrder: { u1: [1, 0, 2.5, 3], u99: [1] },
       notCovered: ["u3", "u3/s2", "nope", "u1-allylic"],
       // u1-allylic is a lesson, not a side quest.
-      sideQuests: ["u4-benzyne", "u1-allylic", "made-up"],
+      sideQuests: ["u4-isotope", "u1-allylic", "made-up"],
       exams: [{ date: "2026-13-45x", title: "Exam 1", unitIds: ["u1", "zz"] }, { title: 4 }],
     });
     expect(plan).toEqual({
@@ -110,7 +110,7 @@ describe("sanitisePlan", () => {
       unitOrder: ["u1"],
       sectionOrder: { u1: [1, 3] },
       notCovered: ["u3", "u3/s2", "u1-allylic"],
-      sideQuests: ["u4-benzyne"],
+      sideQuests: ["u4-isotope"],
       exams: [{ date: null, title: "Exam 1", unitIds: ["u1"] }],
     });
   });

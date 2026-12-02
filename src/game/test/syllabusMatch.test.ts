@@ -105,7 +105,9 @@ describe("matchLines and buildPlan", () => {
       { date: "2026-11-04", title: "Exam 2", unitIds: ["u4", "u5", "u7"] },
       { date: "2026-12-14", title: "Final Exam", unitIds: ["u8", "u9", "u10"] },
     ]);
-    expect([...plan.sideQuests].sort()).toEqual(["u10-hofmann-e", "u4-benzyne"]);
+    // Benzyne is on Unit 4's main line since 30 Nov 2026 (UNIT-4-PLAN), so naming it switches no side quest on.
+    // Hofmann elimination joined Unit 10's main line on 1 Dec 2026 (UNIT-10-PLAN), so it switches none on either.
+    expect([...plan.sideQuests].sort()).toEqual([]);
     expect(plan.notCovered).toEqual([]);
   });
 
@@ -115,7 +117,8 @@ describe("matchLines and buildPlan", () => {
     expect(flagged).toEqual(["Ch 18", "Photosynthesis in plants"]);
     const plan = buildPlan(rows, 0);
     expect(plan.unitOrder).toEqual(["u1", "u2", "u3", "u11", "u10"]);
-    expect([...plan.sideQuests].sort()).toEqual(["u10-gabriel", "u10-hofmann-r", "u11-claisen-r"]);
+    // Gabriel and the Hofmann rearrangement joined Unit 10's main line on 1 Dec 2026 (UNIT-10-PLAN).
+    expect([...plan.sideQuests].sort()).toEqual(["u11-claisen-r"]);
     // The exam date is read even though "Ch 15-17" maps to nothing.
     expect(plan.exams[0]).toEqual({ date: "2026-09-30", title: "Exam 1", unitIds: ["u1", "u2", "u3"] });
   });
@@ -137,7 +140,7 @@ describe("matchLines and buildPlan", () => {
     expect(plan.weeks).toEqual([]);
     // "dienes" sits in Unit 1's third section, so it comes first; the rest follow in map order.
     expect(plan.sectionOrder.u1).toEqual([3, 1, 2, 4]);
-    expect(plan.sideQuests).toEqual(["u4-benzyne"]);
+    expect(plan.sideQuests).toEqual([]); // benzyne is a main-line lesson since 30 Nov 2026
   });
 
   it("a flagged topic counts only once the student picks for it", () => {

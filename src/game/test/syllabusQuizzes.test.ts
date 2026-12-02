@@ -60,7 +60,7 @@ describe("with nothing covered", () => {
   });
 
   it("a covered side quest the student also marked not covered counts for nothing", () => {
-    const plan: SyllabusPlan = { version: 1, updatedAt: 1, weeks: [], unitOrder: ["u4"], sectionOrder: {}, notCovered: ["u4-benzyne"], sideQuests: ["u4-benzyne"], exams: [] };
+    const plan: SyllabusPlan = { version: 1, updatedAt: 1, weeks: [], unitOrder: ["u4"], sectionOrder: {}, notCovered: ["u4-dow"], sideQuests: ["u4-dow"], exams: [] };
     syllabusStore.replace(plan);
     expect(practicePool(checkpointNodeId("u4"))).toEqual(practicePool(checkpointNodeId("u4"), undefined, none));
   });
@@ -76,7 +76,7 @@ describe("a covered side quest on its unit's pool-played checkpoint", () => {
 
   it("every lending side quest, covered alone, is asked on it, and the exam keeps its length", () => {
     const checked = pooled.flatMap((entry) => lending(entry).map((one) => [entry.id, one.id] as const));
-    expect(checked.map(([, id]) => id)).toEqual(expect.arrayContaining(["u4-benzyne", "u4-dow", "u1-nbs"]));
+    expect(checked.map(([, id]) => id)).toEqual(expect.arrayContaining(["u4-isotope", "u4-dow", "u1-nbs"]));
     for (const [unitId, id] of checked) {
       const check = checkpointNodeId(unitId);
       const pool = practicePool(check, undefined, new Set([id]));
@@ -97,8 +97,8 @@ describe("a covered side quest on its unit's pool-played checkpoint", () => {
   });
 
   it("reads the saved plan by default", () => {
-    syllabusStore.replace({ version: 1, updatedAt: 1, weeks: [], unitOrder: ["u4"], sectionOrder: {}, notCovered: [], sideQuests: ["u4-benzyne"], exams: [] });
-    expect(homes(practicePool(checkpointNodeId("u4")))).toContain("u4-benzyne");
+    syllabusStore.replace({ version: 1, updatedAt: 1, weeks: [], unitOrder: ["u4"], sectionOrder: {}, notCovered: [], sideQuests: ["u4-dow"], exams: [] });
+    expect(homes(practicePool(checkpointNodeId("u4")))).toContain("u4-dow");
   });
 });
 
@@ -145,11 +145,26 @@ describe("a covered side quest on the concept checks of its unit", () => {
     }
   });
 
-  it("Units 4, 9 and 10 have no stage quiz or review stop, so benzyne, Stork and Hofmann join only the checkpoint and the tests", () => {
-    for (const id of ["u4-benzyne", "u9-stork", "u10-hofmann-e"]) {
-      const at = PATHWAY_UNITS.find((entry) => entry.nodes.some((one) => one.id === id))!;
-      expect(sideQuestStop(at, node(id)), id).toBeNull();
-      expect(sideQuestsFor(checkpointNodeId(at.id), new Set([id])), id).toEqual([id]);
-    }
+  // Unit 4 has three section quizzes since 30 Nov 2026 (UNIT-4-PLAN) and benzyne is on its main line, so its side
+  // quests join the Stage B quiz they hang before.
+  it("Unit 4's side quests join the benzyne section quiz", () => {
+    expect(sideQuestStop(unit("u4"), node("u4-isotope"))).toBe("u4-quiz-b");
+    expect(sideQuestStop(unit("u4"), node("u4-dow"))).toBe("u4-quiz-b");
+  });
+
+  // Unit 9 has five section quizzes since 30 Nov 2026 (UNIT-9-PLAN) and Stork is on its main line, so its side quests
+  // join the section quiz they hang before.
+  it("Unit 9's side quests join the section quiz after the lesson they hang from", () => {
+    expect(sideQuestStop(unit("u9"), node("u9-mannich"))).toBe("u9-quiz-b");
+    expect(sideQuestStop(unit("u9"), node("u9-reformatsky"))).toBe("u9-quiz-d");
+  });
+
+  // CHANGED 1 Dec 2026: Unit 10 has four section quizzes (UNIT-10-PLAN) and Hofmann elimination is on its main line,
+  // so its side quests join the section quiz they hang before, and the unit checkpoint too.
+  it("Unit 10's side quests join the section quiz after the lesson they hang from, and the checkpoint", () => {
+    expect(sideQuestStop(unit("u10"), node("u10-cope"))).toBe("u10-quiz-a");
+    expect(sideQuestStop(unit("u10"), node("u10-curtius"))).toBe("u10-quiz-b");
+    expect(sideQuestStop(unit("u10"), node("u10-azo"))).toBe("u10-quiz-d");
+    for (const id of ["u10-cope"]) expect(sideQuestsFor(checkpointNodeId("u10"), new Set([id])), id).toEqual([id]);
   });
 });

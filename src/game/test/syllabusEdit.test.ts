@@ -8,7 +8,7 @@ import { matchLines, unitCandidate } from "../syllabus/syllabusMatch";
 import { parseSyllabus } from "../syllabus/syllabusParse";
 
 const FALL = new Date(2026, 7, 20, 12);
-const PASTE = "Week 1: Dienes, Diels-Alder\nWeek 2: Aromaticity\nWeek 3: EAS\nWeek 4: Substitution\nWeek 5: Amines, Gabriel synthesis";
+const PASTE = "Week 1: Dienes, Diels-Alder\nWeek 2: Aromaticity\nWeek 3: EAS\nWeek 4: Substitution\nWeek 5: Amines, Curtius rearrangement";
 const run = (state: EditState, ...actions: EditAction[]) => actions.reduce(syllabusEdit, state);
 const read = () => run(EMPTY_EDIT, { type: "read", rows: matchLines(parseSyllabus(PASTE, FALL)), now: 1 });
 
@@ -16,7 +16,7 @@ describe("syllabusEdit", () => {
   it("reads a paste into a plan, leaving the flagged line out of the order", () => {
     const state = read();
     expect(state.plan!.unitOrder).toEqual(["u1", "u2", "u3", "u10"]);
-    expect(state.plan!.sideQuests).toEqual(["u10-gabriel"]);
+    expect(state.plan!.sideQuests).toEqual(["u10-curtius"]);
     expect(state.rows[3]!.matches[0]!.bucket).toBe("low");
   });
 
@@ -48,16 +48,17 @@ describe("syllabusEdit", () => {
 
   it("switches a side quest on and off", () => {
     const state = read();
-    const on = run(state, { type: "toggleSideQuest", nodeId: "u4-benzyne" });
-    expect(on.plan!.sideQuests).toEqual(["u10-gabriel", "u4-benzyne"]);
-    expect(run(on, { type: "toggleSideQuest", nodeId: "u10-gabriel" }).plan!.sideQuests).toEqual(["u4-benzyne"]);
+    const on = run(state, { type: "toggleSideQuest", nodeId: "u4-dow" });
+    expect(on.plan!.sideQuests).toEqual(["u10-curtius", "u4-dow"]);
+    expect(run(on, { type: "toggleSideQuest", nodeId: "u10-curtius" }).plan!.sideQuests).toEqual(["u4-dow"]);
   });
 
   it("adds a unit the syllabus did not name, with its sections, and puts back one marked not covered", () => {
     const state = read();
     const added = run(state, { type: "addUnit", unitId: "u6" });
     expect(added.plan!.unitOrder).toEqual(["u1", "u2", "u3", "u10", "u6"]);
-    expect(added.plan!.sectionOrder.u6).toEqual([1]);
+    // Three sections since Unit 6 became a lesson unit (30 Nov 2026, UNIT-6-PLAN).
+    expect(added.plan!.sectionOrder.u6).toEqual([1, 2, 3]);
     const back = run(state, { type: "toggleCovered", key: "u2" }, { type: "addUnit", unitId: "u2" });
     expect(back.plan!.notCovered).toEqual([]);
     expect(back.plan!.unitOrder).toEqual(state.plan!.unitOrder);
@@ -71,7 +72,7 @@ describe("syllabusEdit", () => {
   });
 
   it("resolving a flag adds its unit after its week's neighbours and keeps the hand edits", () => {
-    const edited = run(read(), { type: "moveUnit", unitId: "u2", by: -1 }, { type: "toggleCovered", key: "u1-da" }, { type: "toggleSideQuest", nodeId: "u10-gabriel" });
+    const edited = run(read(), { type: "moveUnit", unitId: "u2", by: -1 }, { type: "toggleCovered", key: "u1-da" }, { type: "toggleSideQuest", nodeId: "u10-curtius" });
     const resolved = run(edited, { type: "resolve", row: 3, topic: 0, choice: unitCandidate("u4") });
     expect(resolved.plan!.unitOrder).toEqual(["u2", "u1", "u3", "u4", "u10"]);
     expect(resolved.plan!.notCovered).toEqual(["u1-da"]);

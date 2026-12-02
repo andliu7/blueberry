@@ -19,8 +19,9 @@ import { useId, useMemo, useReducer, useState, useSyncExternalStore, type ReactN
 import { PATHWAY_UNITS, unitName, unitNumber } from "../demo/pathwayMap";
 import { unitSections } from "../tabs/pathway/testOuts";
 import { syllabusEdit, type EditState } from "./syllabusEdit";
-import { accepted, isFlagged, matchLines, unitCandidate } from "./syllabusMatch";
-import { parseSyllabus } from "./syllabusParse";
+import type { BookId } from "./syllabusChapters";
+import { accepted, isFlagged, unitCandidate } from "./syllabusMatch";
+import { BOOK_CHOICES, bookFromPaste, readSyllabus } from "./syllabusRead";
 import { sectionKey, syllabusStore, type SyllabusPlan } from "./syllabusPlan";
 import { needsTermStart, sanitisePlan, shortDate, weekOfUnit } from "./syllabusWeeks";
 import { getSyllabusSyncStatus, subscribeSyllabusSyncStatus, type SyllabusSyncStatus } from "./syllabusSync";
@@ -85,6 +86,9 @@ export default function SyllabusSettings() {
     if (state.rows.length === 0 && same(state.plan, seen)) send({ type: "load", plan: saved });
   }
   const [draft, setDraft] = useState("");
+  // The textbook, so a line's chapter can settle a topic the words leave open.
+  // A paste that names McMurry sets it; the student can change it either way.
+  const [book, setBook] = useState<BookId>("unknown");
   const [notice, setNotice] = useState<string | null>(null);
   // Any edit after a save clears the "Saved" line, so "Not saved yet" can show.
   const dispatch: Dispatch = (action) => {
@@ -94,14 +98,29 @@ export default function SyllabusSettings() {
   const fieldId = useId();
   const fileId = useId();
 
-  const read = () => {
-    dispatch({ type: "read", rows: matchLines(parseSyllabus(draft)) });
+  const read = (through: BookId = book) => {
+    dispatch({ type: "read", rows: readSyllabus(draft, through) });
+  };
+
+  const changeDraft = (text: string) => {
+    // Only when the paste starts naming a book: a student who switched to Not
+    // sure keeps that choice while they go on typing below "McMurry".
+    const named = bookFromPaste(text);
+    if (named !== null && named !== bookFromPaste(draft)) setBook(named);
+    setDraft(text);
+  };
+
+  // A different book after a read reads the paste again, so the flags follow the picker.
+  const pickBook = (next: BookId) => {
+    if (next === book) return;
+    setBook(next);
+    if (state.rows.length > 0 && draft.trim() !== "") read(next);
   };
 
   const pickFile = (file: File | undefined) => {
     if (file === undefined) return;
     const reader = new FileReader();
-    reader.onload = () => setDraft(typeof reader.result === "string" ? reader.result : "");
+    reader.onload = () => changeDraft(typeof reader.result === "string" ? reader.result : "");
     reader.readAsText(file);
   };
 
@@ -114,6 +133,7 @@ export default function SyllabusSettings() {
     syllabusStore.replace(null);
     send({ type: "clear" });
     setDraft("");
+    setBook("unknown");
     setNotice("Cleared. Your path is back to Blueberry's order.");
   };
 
@@ -130,14 +150,31 @@ export default function SyllabusSettings() {
         <textarea
           id={fieldId}
           value={draft}
-          onChange={(event) => setDraft(event.currentTarget.value)}
+          onChange={(event) => changeDraft(event.currentTarget.value)}
           rows={6}
           spellCheck={false}
           placeholder={"Week 3: Aromaticity, Huckel\nOct 14  Exam 2: Ch 15-17"}
           className="mt-3 w-full rounded-2xl border-2 border-bb-input bg-bb-card px-3 py-2 text-scale-base"
         />
+        <fieldset className="mt-3">
+          <legend className="text-scale-sm font-semibold">Your textbook</legend>
+          <div className="mt-1 flex flex-wrap gap-2" data-book={book}>
+            {BOOK_CHOICES.map((choice) => (
+              <button
+                key={choice.id}
+                type="button"
+                aria-pressed={book === choice.id}
+                className={`btn3d btn3d--sm ${book === choice.id ? "btn3d--primary" : "btn3d--secondary"}`}
+                onClick={() => pickBook(choice.id)}
+              >
+                {choice.label}
+              </button>
+            ))}
+          </div>
+          <p className="mt-1 text-scale-sm me-muted">With the book, a line that names a chapter tells Blueberry which unit it means.</p>
+        </fieldset>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <button type="button" disabled={draft.trim() === ""} onClick={read} className="btn3d btn3d--primary">
+          <button type="button" disabled={draft.trim() === ""} onClick={() => read()} className="btn3d btn3d--primary">
             Read my syllabus
           </button>
           <label htmlFor={fileId} className="btn3d btn3d--secondary">

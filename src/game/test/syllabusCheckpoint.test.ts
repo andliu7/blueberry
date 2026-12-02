@@ -76,9 +76,11 @@ describe("with nothing covered", () => {
 describe("a covered side quest on its unit's checkpoint", () => {
   const all = PATHWAY_UNITS.flatMap((unit) => sideQuests(unit).map((node) => [unit, node.id] as const));
 
-  it("covers the real side quests, benzyne, Stork, Hofmann elimination and the inverse demand Diels-Alder among them", () => {
+  // Benzyne joined Unit 4's main line on 30 Nov 2026 (UNIT-4-PLAN); the isotope proof is Unit 4's side quest here now.
+  // Stork joined Unit 9's main line the same day (UNIT-9-PLAN); Mannich stands in for Unit 9's side quests. Hofmann elimination joined Unit 10's main line on 1 Dec 2026 (UNIT-10-PLAN); the Cope elimination stands in.
+  it("covers the real side quests, the isotope proof, Mannich, the Cope elimination and the inverse demand Diels-Alder among them", () => {
     expect(all.length).toBeGreaterThan(40);
-    expect(all.map(([, id]) => id)).toEqual(expect.arrayContaining(["u4-benzyne", "u9-stork", "u10-hofmann-e", "u1-ied"]));
+    expect(all.map(([, id]) => id)).toEqual(expect.arrayContaining(["u4-isotope", "u9-mannich", "u10-cope", "u1-ied"]));
   });
 
   it("every playable side quest, covered alone, is asked on its unit's checkpoint", () => {
@@ -111,17 +113,17 @@ describe("a covered side quest on its unit's checkpoint", () => {
   });
 
   it("a missed lent question comes back in the recycle pass", () => {
-    const unit = unitOf("u9-stork");
-    const plan = checkpointPlan(unit, checkpointNodeId(unit.id), new Set(["u9-stork"]))!;
-    const lent = lessonRecogniseBeats("u9-stork")[0]!;
+    const unit = unitOf("u9-mannich"); // u9-stork until it joined the main line, 30 Nov 2026
+    const plan = checkpointPlan(unit, checkpointNodeId(unit.id), new Set(["u9-mannich"]))!;
+    const lent = lessonRecogniseBeats("u9-mannich")[0]!;
     expect(recycleBeatsFor(plan, [lent.id]).map((beat) => beat.id)).toEqual([lent.id]);
   });
 
   it("reads the saved plan by default", () => {
-    syllabusStore.replace({ version: 1, updatedAt: 1, weeks: [], unitOrder: ["u10"], sectionOrder: {}, notCovered: [], sideQuests: ["u10-hofmann-e"], exams: [] });
-    const unit = unitOf("u10-hofmann-e");
+    syllabusStore.replace({ version: 1, updatedAt: 1, weeks: [], unitOrder: ["u10"], sectionOrder: {}, notCovered: [], sideQuests: ["u10-cope"], exams: [] });
+    const unit = unitOf("u10-cope");
     const asked = (checkpointPlan(unit, checkpointNodeId(unit.id))?.steps ?? []).flatMap((step) => (step.beat.kind === "mcq" ? stepRecogniseBeats(step.beat).map((beat) => beat.id) : []));
-    expect(asksSideQuest(asked, "u10-hofmann-e")).toBe(true);
+    expect(asksSideQuest(asked, "u10-cope")).toBe(true);
   });
 });
 

@@ -42,9 +42,9 @@ describe("with nothing covered, against the pools with no side quest layer", () 
       expect(challengePool(id), id).toEqual(pools.challengePool(id));
     }
     expect(nonEmpty).toBeGreaterThan(10);
-    // The copy really has no layer: with Benzyne covered only the live pool asks it.
+    // The copy really has no layer: with the Dow side quest covered only the live pool asks it.
     const u4 = checkpointNodeId("u4");
-    const covered = new Set(["u4-benzyne"]);
+    const covered = new Set(["u4-dow"]);
     expect(practicePool(u4, undefined, covered)).not.toEqual(pools.practicePool(u4, undefined, covered));
   });
 
