@@ -1,0 +1,295 @@
+// @vitest-environment jsdom
+/**
+ * A lesson with parts, mounted for real over a jsdom localStorage
+ * (beats/parts/PartsLesson.tsx, design: documentation/designs/lesson-parts.md).
+ *
+ *   1. The lesson opens on its first part with the four part names, and none
+ *      of the old wrapper screens (free guess, Skip, tier header, Stop here).
+ *   2. The Starter counts: a wrong pick shows a hint and never the answer, and
+ *      it and a pressed hint both lose the flawless bonus, in the bookmark.
+ *   3. A bookmark is a claim. One that says Wrap, or holds a malformed part,
+ *      opens at Practice or the Starter and banks nothing.
+ *   4. Practice ends when cleared: 2 right in a simple lesson reaches Wrap and
+ *      writes ONE node_cleared with the fixed step count.
+ *   5. A try that reaches the cap ends on "Not cleared yet" and banks nothing.
+ */
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { progress } from "../app/progress";
+import { BeatRunner } from "../beats/BeatRunner";
+import { fixedSteps, partsFor } from "../beats/parts/plan";
+import { partsPool } from "../beats/parts/pool";
+import { saveKey } from "../resume/lessonSave";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+// Every case mounts the whole lesson runner. In the full suite the first mount can pass 5s, so the file gets room.
+vi.setConfig({ testTimeout: 30000 });
+
+const NODE = "u1-allylic";
+const PARTS = partsFor(NODE)!;
+
+let host: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  if (window.matchMedia === undefined) {
+    window.matchMedia = ((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    })) as unknown as typeof window.matchMedia;
+  }
+  Element.prototype.scrollTo = function scrollTo() {};
+  Element.prototype.scrollIntoView = function scrollIntoView() {};
+  HTMLDialogElement.prototype.showModal ??= function showModal(this: HTMLDialogElement) {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close ??= function close(this: HTMLDialogElement) {
+    this.open = false;
+  };
+  window.localStorage.clear();
+  clearsBefore = allClears().length;
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  root = createRoot(host);
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  host.remove();
+});
+
+async function settle(until: () => boolean, tries = 80): Promise<void> {
+  for (let i = 0; i < tries && !until(); i += 1) {
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    });
+  }
+}
+
+const text = () => host.textContent ?? "";
+const said = (el: Element) => (el.textContent ?? "").replace(/\s+/g, " ").trim();
+const buttons = () => [...host.querySelectorAll("button")].filter((b) => !b.disabled && b.getAttribute("aria-disabled") !== "true");
+const button = (label: string) => buttons().find((b) => said(b) === label || b.getAttribute("aria-label") === label);
+const options = () => buttons().filter((b) => b.hasAttribute("aria-pressed") && !b.className.includes("lesson-report"));
+const currentPart = () => said(host.querySelector('.parts-bar__names [aria-current="step"]') ?? host);
+
+async function press(label: string): Promise<boolean> {
+  await settle(() => button(label) !== undefined, 40);
+  const el = button(label);
+  if (el === undefined) return false;
+  act(() => el.click());
+  await settle(() => false, 2);
+  return true;
+}
+
+function mount(): void {
+  act(() => root.render(createElement(BeatRunner, { node: NODE, onExit: () => {}, reducedMotion: true })));
+}
+
+function bookmark(fields: Record<string, unknown>): void {
+  window.localStorage.setItem(saveKey(NODE), JSON.stringify({ v: 1, kind: "parts", node: NODE, savedAt: new Date().toISOString(), ...fields }));
+}
+
+const saved = () => JSON.parse(window.localStorage.getItem(saveKey(NODE)) ?? "null") as Record<string, unknown> | null;
+// The progress store is one object for the whole file, so each test counts the clears written since it began.
+let clearsBefore = 0;
+const allClears = () => progress.storedJournal().filter((event) => event.kind === "node_cleared" && event.nodeId === NODE);
+const clears = () => allClears().slice(clearsBefore);
+
+/** The question on screen, when it is one of the lesson's own multiple-choice questions. */
+function onScreen() {
+  for (const entry of partsPool(NODE)) {
+    if (entry.item.kind !== "mcq") continue;
+    const beat = entry.item.beat;
+    const shown = options().filter((b) => beat.options.some((o) => said(b).includes(o.text) || b.getAttribute("aria-label") === o.text));
+    if (text().includes(beat.prompt.replace(/\s+/g, " ")) && shown.length === beat.options.length) return beat;
+  }
+  return null;
+}
+
+/** Answer the question on screen right or wrong, then pass its feedback. False when no question is up. */
+async function answer(right: boolean): Promise<boolean> {
+  await settle(() => options().length > 1 && button("Check") === undefined && host.querySelector("button") !== null, 40);
+  const beat = onScreen();
+  const all = options();
+  if (all.length === 0) return false;
+  let target = all[0]!;
+  if (beat !== null) {
+    const correct = beat.options.find((o) => o.id === beat.correctOptionId)!.text;
+    const isRight = (b: Element) => said(b).includes(correct) || b.getAttribute("aria-label") === correct;
+    target = (right ? all.find(isRight) : all.find((b) => !isRight(b))) ?? target;
+  }
+  act(() => target.click());
+  await press("Check");
+  await settle(() => host.querySelector("[data-answer-tray]") !== null, 20);
+  for (const label of ["Continue", "Try again", "Got it", "Next"]) {
+    if (button(label) !== undefined) {
+      await press(label);
+      break;
+    }
+  }
+  return true;
+}
+
+describe("a lesson with parts opens on its named parts", () => {
+  it("shows Learn first for the unit's first lesson, with the takeaway and no old wrapper", async () => {
+    mount();
+    await settle(() => text().includes("The takeaway"));
+    expect(PARTS.order).toBe("learn-first");
+    expect([...host.querySelectorAll(".parts-bar__names li")].map(said)).toEqual(["Learn", "Starter", "Practice", "Wrap"]);
+    expect(currentPart()).toBe("Learn");
+    expect(text()).toContain(PARTS.takeaway.text);
+    for (const gone of ["Guess first", "Skip", "Stop here", "Still agree", "The map of this lesson", "for Pro", "for Master", "for Prodigy"]) {
+      expect(text(), gone).not.toContain(gone);
+    }
+    expect(host.querySelector("[data-preview]")).toBeNull();
+    expect(clears()).toEqual([]);
+  });
+
+  it("walks Learn one card per tap and hands on to the Starter by name", async () => {
+    mount();
+    await settle(() => text().includes("Learn, card 1 of"));
+    const total = Number(/card 1 of (\d+)/.exec(text())![1]);
+    expect(total).toBeLessThanOrEqual(6);
+    for (let card = 1; card < total; card += 1) expect(await press("Next")).toBe(true);
+    expect(text()).toContain(`card ${total} of ${total}`);
+    expect(await press("Starter")).toBe(true);
+    await settle(() => currentPart() === "Starter");
+    expect(text()).toContain(`Starter, step 1 of ${PARTS.starter.steps.length}`);
+    expect(saved()?.part).toBe("starter");
+  });
+});
+
+describe("the Starter counts", () => {
+  const first = partsPool(NODE).find((entry) => entry.id === PARTS.starter.steps[0]!.source)!;
+  const beat = first.item.kind === "mcq" ? first.item.beat : null;
+
+  it("a wrong pick shows where to look, not the answer, and loses the flawless bonus", async () => {
+    bookmark({ part: "starter", starterDone: false, flawlessLost: false, hintsUsed: 0 });
+    mount();
+    await settle(() => text().includes("Starter, step 1"));
+    expect(button("Skip")).toBeUndefined();
+    const right = beat!.options.find((o) => o.id === beat!.correctOptionId)!;
+    const wrong = options().find((b) => !said(b).includes(right.text) && b.getAttribute("aria-label") !== right.text)!;
+    act(() => wrong.click());
+    await press("Check");
+    await settle(() => host.querySelector('[data-answer-tray="wrong"]') !== null);
+    const tray = said(host.querySelector('[data-answer-tray="wrong"]')!);
+    expect(tray).toContain("Not yet");
+    expect(tray).toContain(PARTS.starter.steps[0]!.hints[0]);
+    if (right.why !== undefined && right.why.length > 0) expect(tray).not.toContain(right.why);
+    expect(host.querySelector('[data-state="correct"]')).toBeNull();
+    expect(saved()?.flawlessLost).toBe(true);
+    expect(saved()?.starterDone).toBe(false);
+    // Try again: the same question, still unanswered.
+    await press("Try again");
+    expect(text()).toContain("Starter, step 1");
+    expect(clears()).toEqual([]);
+  });
+
+  it("a pressed hint is kept in the bookmark, and survives leaving and coming back", async () => {
+    bookmark({ part: "starter", starterDone: false, flawlessLost: false, hintsUsed: 0 });
+    mount();
+    await settle(() => text().includes("Starter, step 1"));
+    await press("Hint. Using one loses the flawless bonus");
+    await settle(() => saved()?.hintsUsed === 1);
+    expect(text()).toContain(PARTS.starter.steps[0]!.hints[0]);
+    expect(saved()).toMatchObject({ hintsUsed: 1, flawlessLost: true });
+    // Leave and resume: the marks are read back, not reset.
+    act(() => root.unmount());
+    root = createRoot(host);
+    mount();
+    await settle(() => text().includes("Starter, step 1"));
+    await press("Hint. Using one loses the flawless bonus");
+    await settle(() => saved()?.hintsUsed === 2);
+    expect(saved()).toMatchObject({ hintsUsed: 2, flawlessLost: true });
+  });
+});
+
+describe("a bookmark is a claim and never banks", () => {
+  const cases: readonly [string, Record<string, unknown>, string][] = [
+    ["says Wrap with the Starter done", { part: "wrap", starterDone: true, flawlessLost: false, hintsUsed: 0 }, "Practice"],
+    ["says Wrap with the Starter not done", { part: "wrap", starterDone: false }, "Starter"],
+    ["holds an unknown part", { part: "cleared", starterDone: true }, "Practice"],
+    ["holds a malformed part", { part: { name: "wrap" }, starterDone: "yes" }, "Starter"],
+    ["holds no part at all", { starterDone: true }, "Practice"],
+  ];
+  for (const [name, fields, opens] of cases) {
+    it(`a bookmark that ${name} opens at ${opens}`, async () => {
+      bookmark(fields);
+      mount();
+      // Practice loads its runner lazily, and a cold load can take seconds: wait for the part's own bar.
+      await settle(() => host.querySelector('.parts-bar__names [aria-current="step"]') !== null, 600);
+      await settle(() => false, 6);
+      expect(currentPart()).toBe(opens);
+      expect(text()).not.toContain("Lesson cleared");
+      expect(clears()).toEqual([]);
+    });
+  }
+});
+
+describe("Practice ends when it is cleared", () => {
+  it("2 right in a simple lesson reaches Wrap and writes one clear with the fixed step count", async () => {
+    bookmark({ part: "practice", starterDone: true, flawlessLost: false, hintsUsed: 0 });
+    mount();
+    await settle(() => currentPart() === "Practice" && options().length > 1);
+    expect(text()).not.toContain("Stop here");
+    let asked = 0;
+    for (; asked < 8 && !text().includes("Lesson cleared"); asked += 1) {
+      await answer(true);
+      await settle(() => text().includes("Lesson cleared") || options().length > 1, 40);
+    }
+    await settle(() => text().includes("Lesson cleared"));
+    expect(text()).toContain("Lesson cleared");
+    // A simple lesson: 2 counted answers, and a two-option question may add its say-why step.
+    expect(asked).toBeLessThanOrEqual(4);
+    expect(currentPart()).toBe("Wrap");
+    expect(text()).toContain(PARTS.takeaway.text);
+    for (const label of ["Next lesson", "Back to path", "Practice more"]) expect(button(label), label).toBeDefined();
+    const banked = clears();
+    expect(banked.length).toBe(1);
+    expect(banked[0]).toMatchObject({ stepsInOneSitting: fixedSteps(PARTS), flawless: true });
+    expect(fixedSteps(PARTS)).toBe(4);
+    // The lesson is done: its bookmark is gone.
+    expect(saved()).toBeNull();
+    // "Practice more" is free practice: it writes no event.
+    const events = progress.storedJournal().length;
+    await press("Practice more");
+    await settle(() => text().includes("Practice more") && options().length > 1);
+    await answer(true);
+    await settle(() => false, 6);
+    expect(progress.storedJournal().length).toBe(events);
+    expect(clears().length).toBe(1);
+  }, 30000);
+
+  it("a try that reaches the cap ends on Not cleared yet and banks nothing", async () => {
+    bookmark({ part: "practice", starterDone: true, flawlessLost: false, hintsUsed: 0 });
+    mount();
+    await settle(() => currentPart() === "Practice" && options().length > 1);
+    for (let i = 0; i < 30 && !text().includes("Not cleared yet"); i += 1) {
+      await answer(false);
+      await settle(() => text().includes("Not cleared yet") || options().length > 1, 40);
+    }
+    expect(text()).toContain("Not cleared yet");
+    expect(text()).toContain("No XP yet");
+    expect(button("Try again")).toBeDefined();
+    expect(button("See the idea again")).toBeDefined();
+    expect(clears()).toEqual([]);
+    // The Starter stays done, the bookmark holds the lesson at Practice, and the lost bonus stays lost.
+    expect(saved()).toMatchObject({ part: "practice", starterDone: true, flawlessLost: true });
+    await press("Try again");
+    await settle(() => currentPart() === "Practice" && options().length > 1);
+    expect(currentPart()).toBe("Practice");
+    expect(saved()).toMatchObject({ part: "practice", flawlessLost: true });
+    expect(clears()).toEqual([]);
+  }, 40000);
+});

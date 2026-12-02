@@ -27,6 +27,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { BeatRunner } from "../beats/BeatRunner";
+import { partsFor } from "../beats/parts/plan";
 import { mcqVisualFor } from "../beats/mcq/mcqFigures";
 import {
   guessFor,
@@ -65,7 +66,17 @@ describe("every Unit 1 lesson opens on its preview", () => {
   });
 
   it("renders the preview, with its guess, as the first screen, before any lesson question", () => {
-    for (const node of LESSONS) {
+    // RETIRED for a lesson with parts (documentation/designs/lesson-parts.md): the free guess, the map and
+    // "Still agree?" are cut there, and partsLesson.test.ts and u1LessonParts.test.ts hold what replaced them.
+    // A lesson the parts generator refused still opens on its preview, so those are checked here.
+    const withPreview = LESSONS.filter((node) => partsFor(node.id) === null);
+    expect(withPreview.length).toBeLessThan(LESSONS.length);
+    for (const node of LESSONS.filter((one) => partsFor(one.id) !== null)) {
+      const html = renderToStaticMarkup(createElement(BeatRunner, { node: node.id, onExit: () => {} }));
+      expect(html, node.id).not.toContain("data-preview=");
+      expect(html, node.id).not.toContain("Guess first");
+    }
+    for (const node of withPreview) {
       expect(planLesson(node.id), node.id).not.toBeNull();
       const html = renderToStaticMarkup(createElement(BeatRunner, { node: node.id, onExit: () => {} }));
       expect(html, node.id).toContain(`data-preview="${node.id}"`);

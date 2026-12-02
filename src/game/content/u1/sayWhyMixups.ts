@@ -55,76 +55,76 @@ export interface Mixup {
 export const SAY_WHY_MIXUPS: Readonly<Record<string, Mixup>> = {
   // Stage A: cations and radicals.
   "cat-ring-locked": {
-    text: "A C=C inside a ring is locked, so it cannot share a positive charge.",
-    fix: "A ring C=C next to the charged carbon shares the charge just as a chain C=C does.",
+    text: "A ring holds its C=C in place, so it cannot share a positive charge.",
+    fix: "A ring C=C next to the charged carbon shares the charge the same way a chain C=C does, since being in a ring does not stop its pi electrons shifting over.",
   },
   "cat-identical-one": {
     text: "Two identical contributors are really one structure, so allyl has no second contributor.",
-    fix: "Identical contributors are still two contributors: the + is shared by both end carbons.",
+    fix: "Identical contributors are still two contributors, so both end carbons share the +.",
   },
   "rad-ring-locked": {
-    text: "A C=C inside a ring is locked, so it cannot share a radical's odd electron.",
-    fix: "A ring C=C next to the radical carbon shares the odd electron just as a chain C=C does.",
+    text: "A ring holds its C=C in place, so it cannot share a radical's odd electron.",
+    fix: "A ring C=C next to the radical carbon shares the odd electron the same way a chain C=C does, since what counts is a pi bond right next to the radical carbon.",
   },
   "rad-alkyl-hurts": {
     text: "Alkyl groups destabilise a radical, as they destabilise a carbanion.",
-    fix: "A radical carbon is one electron short of an octet, so electron donation from alkyl groups helps it.",
+    fix: "A radical carbon is one electron short of an octet, which is why electron donation from alkyl groups helps it.",
   },
   // Stage B: HX and X2 on dienes. An H+ mix-up stands only against an HX item, a halogen one only against X2.
   "add-inner-proton": {
     text: "H+ adds to an inner carbon of the diene.",
-    fix: "H+ adds to an end carbon. Only that leaves a cation next to the other C=C, so the charge can spread.",
+    fix: "H+ adds to an end carbon, because only that leaves a cation next to the other C=C, where the charge can spread.",
   },
   "add-x-on-subst": {
     text: "A halogen on a 3° carbon makes the product more stable, as a 3° carbon steadies a +.",
-    fix: "Halogen position does not set which of these products is more stable; the substitution of the C=C does.",
+    fix: "The substitution of the C=C sets which of these products is more stable, and where the halogens sit does not change that.",
   },
   "hx-less-subst-cation": {
     text: "H+ goes on the end carbon that leaves the less substituted cation.",
-    fix: "H+ goes on the end that leaves the better allylic cation, with more carbons on its charged carbons.",
+    fix: "H+ goes on the end that leaves the better allylic cation, with more carbons on its charged carbons, since the better cation forms over the lower barrier.",
   },
   "kvt-thermo-is-fast": {
     text: "The thermodynamic product is the one that forms faster.",
-    fix: "The one that forms faster is the kinetic product; the thermodynamic one sits in the deeper well.",
+    fix: "The one that forms faster is the kinetic product, because speed comes from the lower hump. The thermodynamic one sits in the deeper well.",
   },
   // Only on a cold item, where a believer draws the more stable product, the 1,4 one with the more substituted C=C.
   "kvt-stable-is-fast": {
     text: "The more stable product is always the quicker one to form.",
-    fix: "How fast a product forms is set by its hump, and how stable it is by its well. The two need not match.",
+    fix: "How fast a product forms is set by its hump, how stable it is by its well. Since those are different parts of the diagram, the two need not match.",
   },
   "x2-equiv-both": {
     text: "One equivalent of X2 adds to both C=C bonds of a diene.",
-    fix: "One equivalent saturates one C=C; it takes two to saturate both.",
+    fix: "One equivalent saturates one C=C, so it takes two to saturate both.",
   },
   "x2-halonium-closed": {
     text: "X2 adds only 1,2 to a diene, because the halonium ion never opens.",
-    fix: "With a diene the halonium ion opens to an allylic cation, so both ends are reachable.",
+    fix: "With a diene the halonium ion opens to an allylic cation, which is why both ends are reachable.",
   },
   // Stage C: NBS.
   "nbs-adds-across": {
     text: "NBS adds Br across the C=C, as a bottle of Br2 does.",
-    fix: "NBS keeps Br2 at a trace, too little for Br2 to add across the C=C.",
+    fix: "NBS keeps Br2 at a trace, which is too little for Br2 to add across the C=C.",
   },
   "nbs-vinylic": {
     text: "The vinylic C-H, on a carbon of the C=C, breaks first.",
-    fix: "A vinylic C-H is one of the strongest C-H bonds: the radical it would leave sits at right angles to the pi bond.",
+    fix: "A vinylic C-H is one of the strongest C-H bonds, because the radical it would leave sits at right angles to the pi bond and cannot be shared.",
   },
   "nbs-least-crowded": {
     text: "Br• takes the least crowded H, at the far end of the chain.",
-    fix: "Crowding barely matters to Br•. An end CH3 has 1° C-H bonds, the strongest sp3 C-H bonds in the chain.",
+    fix: "Crowding barely matters to Br•. An end CH3 is a poor target since its 1° C-H bonds are the strongest sp3 C-H bonds in the chain.",
   },
   "nbs-conc-br2": {
     text: "Concentrated Br2 makes allylic bromination cleaner.",
-    fix: "Allylic selectivity needs Br2 dilute; concentrated Br2 adds across the C=C.",
+    fix: "Allylic selectivity needs Br2 dilute, because concentrated Br2 adds across the C=C.",
   },
   "nbs-hbr-peroxide": {
     text: "HBr with a peroxide works by radicals, so it brominates the allylic C-H.",
-    fix: "HBr with a peroxide adds H and Br across the C=C, anti-Markovnikov, by a radical chain.",
+    fix: "HBr with a peroxide adds H and Br across the C=C, anti-Markovnikov, by a radical chain, so it does not keep the double bond.",
   },
   // Stage D: Diels-Alder.
   "phile-delta-on-attached": {
-    text: "A withdrawing group puts δ+ on the C=C carbon it is attached to.",
-    fix: "The pull leaves δ+ on the far CH2 of the dienophile, not on the carbon carrying the group.",
+    text: "A withdrawing group puts δ+ on the C=C carbon it sits on.",
+    fix: "The pull leaves δ+ on the far CH2 of the dienophile, not on the carbon carrying the group, because the C=C pair slides toward the group.",
   },
   "diene-c2-delta-far": {
     text: "A donor on diene C2 sends δ− to the far end, C4.",
@@ -137,11 +137,11 @@ export const SAY_WHY_MIXUPS: Readonly<Record<string, Mixup>> = {
   },
   "st-trans-stabler": {
     text: "The trans product is more stable, so the two esters end up trans.",
-    fix: "Which product is more stable does not decide this: once a ring carbon is sp3, nothing here lets it trade its two groups.",
+    fix: "Stability does not decide this, because once a ring carbon is sp3, nothing here lets it trade its two groups.",
   },
   "st-heat-scramble": {
     text: "Heat flips ring groups between faces after the ring forms, so both relations form.",
-    fix: "Moving a group to the other face would mean breaking one of its bonds, and heat alone does not do that here.",
+    fix: "Moving a group to the other face would mean breaking one of its bonds, which heat alone does not do here.",
   },
 };
 
@@ -173,16 +173,16 @@ export const SAY_WHY_STEPS: Readonly<Record<string, SayWhyStep>> = {
   // HX on dienes.
   // A believer in either mix-up picks the 1,2 product, Cl or Br on the 3° carbon: the kinetic one.
   "u1-hx-label-thermo": { mixups: ["kvt-thermo-is-fast", "add-x-on-subst"] }, // 4-chloro-4-methylpent-2-ene, both
-  "u1-qb-mp2-warm": { reason: "The products can re-form, so the one with the more substituted alkene wins.", mixups: ["add-x-on-subst", "kvt-thermo-is-fast"] }, // 4-bromo-4-methylpent-2-ene, both
-  "u1-hx-dmb-warm": { reason: "The products can re-form, so the one with the more substituted alkene wins.", mixups: ["add-x-on-subst", "add-inner-proton"] }, // 3-bromo-2,3-dimethylbut-1-ene; 4-bromo-2,3-dimethylbut-1-ene
-  "u1-hx-mp4-warm": { reason: "The more stable product wins, and alkene substitution decides which.", mixups: ["add-x-on-subst", "hx-less-subst-cation"] }, // 4-bromo-4-methylpent-2-ene; 3-bromo-4-methylpent-1-ene or 1-bromo-4-methylpent-2-ene
+  "u1-qb-mp2-warm": { reason: "The products can re-form, so they settle on the one with the more substituted alkene.", mixups: ["add-x-on-subst", "kvt-thermo-is-fast"] }, // 4-bromo-4-methylpent-2-ene, both
+  "u1-hx-dmb-warm": { reason: "Warm products can re-form, and the more substituted alkene is the more stable one.", mixups: ["add-x-on-subst", "add-inner-proton"] }, // 3-bromo-2,3-dimethylbut-1-ene; 4-bromo-2,3-dimethylbut-1-ene
+  "u1-hx-mp4-warm": { reason: "Reversible conditions favour the more stable product, and alkene substitution decides which that is.", mixups: ["add-x-on-subst", "hx-less-subst-cation"] }, // 4-bromo-4-methylpent-2-ene; 3-bromo-4-methylpent-1-ene or 1-bromo-4-methylpent-2-ene
   "u1-hx-dmb-cold": { reason: COLD, mixups: ["add-inner-proton", "kvt-stable-is-fast"] }, // 4-bromo-2,3-dimethylbut-1-ene; 1-bromo-2,3-dimethylbut-2-ene
   // X2 on dienes.
   "u1-x2-warm-br": { reason: WARM_REFORM, mixups: ["x2-equiv-both", "x2-halonium-closed"] }, // 1,2,3,4-tetrabromobutane; 3,4-dibromobut-1-ene
   "u1-x2-dmb-warm": { reason: WARM_REFORM, mixups: ["x2-equiv-both", "x2-halonium-closed"] }, // the tetrachloride; 3,4-dichloro-2,3-dimethylbut-1-ene
-  "u1-x2-isoprene-warm": { reason: "Products re-form, so the dihalide with the better alkene wins.", mixups: ["x2-halonium-closed", "add-x-on-subst"] }, // either 1,2 dibromide; 3,4-dibromo-3-methylbut-1-ene
-  "u1-qb-isoprene-cl2": { reason: "Products re-form, so the dihalide with the better alkene wins.", mixups: ["x2-halonium-closed", "add-x-on-subst"] }, // either 1,2 dichloride; 3,4-dichloro-3-methylbut-1-ene
-  "u1-x2-draw-warm": { reason: "The more stable dibromide wins; alkene substitution decides which.", mixups: ["x2-halonium-closed", "x2-equiv-both"] }, // 3,4-dibromobut-1-ene; 1,2,3,4-tetrabromobutane
+  "u1-x2-isoprene-warm": { reason: "Products re-form, so the dihalide with the better alkene builds up.", mixups: ["x2-halonium-closed", "add-x-on-subst"] }, // either 1,2 dibromide; 3,4-dibromo-3-methylbut-1-ene
+  "u1-qb-isoprene-cl2": { reason: "Because products re-form, the dichloride with the better alkene ends up major.", mixups: ["x2-halonium-closed", "add-x-on-subst"] }, // either 1,2 dichloride; 3,4-dichloro-3-methylbut-1-ene
+  "u1-x2-draw-warm": { reason: "Warm favours the more stable dibromide, and alkene substitution decides which one that is.", mixups: ["x2-halonium-closed", "x2-equiv-both"] }, // 3,4-dibromobut-1-ene; 1,2,3,4-tetrabromobutane
   "u1-x2-dmb-cold": { reason: COLD, mixups: ["x2-equiv-both", "kvt-stable-is-fast"] }, // 1,2,3,4-tetrabromo-2,3-dimethylbutane; 1,4-dibromo-2,3-dimethylbut-2-ene
   // NBS.
   "u1-cd-nbsp-cyclopentene": { reason: "Put Br on the allylic carbon, then check the shifted product.", mixups: ["nbs-adds-across", "nbs-vinylic"] }, // trans-1,2-dibromide; 1-bromocyclopentene

@@ -51,6 +51,8 @@ import { coveredSideQuests } from "../syllabus/syllabusPlan";
 import type { McqBeat } from "./types";
 import type { TrainerRef } from "./types";
 import type { PoolEntry } from "../content/u1/types";
+import { STEREO_WALK_POOLS } from "../content/stereo/pool";
+import type { StereoPoolEntry } from "../sandbox/stereoWalkSpec";
 
 /* ------------------------------------------------------------------ */
 /* The slots                                                            */
@@ -149,6 +151,8 @@ export type ResolvedBeat =
   | { readonly kind: "draw"; readonly node: string }
   /** The node's typed pKa-to-Keq items (energy/KeqTypedQuestion), worked on the student's own calculator. */
   | { readonly kind: "poolKeq"; readonly node: string }
+  /** The node's stereocenter walks (sandbox/StereoWalkQuestion, content/stereo/pool.ts): find it, rank by stepping out, R or S. */
+  | { readonly kind: "poolStereo"; readonly node: string }
   /**
    * The trainer engine inside a lesson: the node's own mechanism, the same full screen.
    * `draws` names the node whose "Draw it" items play first, inside the same
@@ -168,6 +172,7 @@ export const SLOT_FOR_KIND: Readonly<Record<ResolvedBeat["kind"], ContentSlot>> 
   poolMatch: "connect",
   draw: "produce",
   poolKeq: "produce",
+  poolStereo: "produce",
   synthesis: "produce",
   mechanism: "produce",
   resonance: "produce",
@@ -288,6 +293,16 @@ function matchBoardsForNode(node: string) {
  */
 export function lessonPoolItems(node: string, kind: "sort" | "match" | "draw" | "keqTyped"): readonly PoolEntry[] {
   return lessonPool(node).filter((entry) => entry.item.kind === kind);
+}
+
+/**
+ * A lesson node's stereocenter walks (content/stereo/pool.ts), in authored
+ * order. Kept beside the unit pools rather than in the PoolItem union: see
+ * sandbox/stereoWalkSpec.ts for why. The pool file holds only molecule ids,
+ * so this import is small; the stereo data loads with the lazy question.
+ */
+export function lessonStereoItems(node: string): readonly StereoPoolEntry[] {
+  return STEREO_WALK_POOLS[node] ?? [];
 }
 
 /**
@@ -449,6 +464,9 @@ export function planLesson(node: string, options: PlanOptions = {}): LessonPlan 
   } else if (lessonPoolItems(node, "keqTyped").length > 0) {
     // Typed pKa-to-Keq work: the produce slot of an energy node, which has no trainer or drawing.
     steps.push({ slot: "produce", beat: { kind: "poolKeq", node } });
+  } else if (lessonStereoItems(node).length > 0) {
+    // The stereocenter walk (30 Nov 2026): the produce slot of a node with no trainer, drawing or Keq work.
+    steps.push({ slot: "produce", beat: { kind: "poolStereo", node } });
   }
 
   return steps.length === 0 ? null : { node, steps };
@@ -782,6 +800,7 @@ export const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = Object.freeze({
   poolMatch: "Match the pairs",
   draw: "Draw it",
   poolKeq: "Work the number",
+  poolStereo: "Walk the stereocenter",
   synthesis: "Build the synthesis",
   mechanism: "Push the electrons",
   resonance: "Find the resonance form",
@@ -816,6 +835,7 @@ export const SLOT_FOR_BADGE: Readonly<Record<BadgeKind, LessonSlot>> = Object.fr
   poolMatch: "connect",
   draw: "produce",
   poolKeq: "produce",
+  poolStereo: "produce",
   synthesis: "produce",
   mechanism: "produce",
   resonance: "produce",

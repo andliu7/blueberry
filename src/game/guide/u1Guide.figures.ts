@@ -12,7 +12,7 @@ import type { GuideExample } from "./types";
 
 export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
   "u1-allylic": {
-    "caption": "The allyl cation: one ion, two contributors. Only the electrons move.",
+    "caption": "The allyl cation is one ion drawn as two contributors. Only the electrons move.",
     "panels": [
       {
         "kind": "mol",
@@ -97,7 +97,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-rank-cation": {
-    "caption": "When substitution ties, resonance breaks the tie: a 3° allylic cation beats a 3° alkyl one.",
+    "caption": "When substitution ties, resonance breaks the tie. A 3° allylic cation beats a 3° alkyl one.",
     "panels": [
       {
         "kind": "mol",
@@ -442,7 +442,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-12v14": {
-    "caption": "H⁺ on C1 of butadiene leaves an allylic cation: the charge is shared by C2 and C4.",
+    "caption": "H⁺ on C1 of butadiene leaves an allylic cation. The charge is shared by C2 and C4.",
     "panels": [
       {
         "kind": "mol",
@@ -712,7 +712,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-energy-diagram": {
-    "caption": "Lower hump: faster (kinetic). Deeper well: more stable (thermodynamic).",
+    "caption": "The lower hump is faster (kinetic). The deeper well is more stable (thermodynamic).",
     "panels": [
       {
         "kind": "energy"
@@ -721,7 +721,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-hx-dienes": {
-    "caption": "Isoprene: protonate the end that leaves the best cation, then cold gives the 1,2 product.",
+    "caption": "On isoprene, protonate the end that leaves the best cation. Cold then gives the 1,2 product.",
     "panels": [
       {
         "kind": "mol",
@@ -821,7 +821,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-x2": {
-    "caption": "Br₂ adds 1,2 or 1,4 through the same allylic cation. Warm, the 1,4 dibromide wins.",
+    "caption": "Br₂ adds 1,2 or 1,4 through the same allylic cation. When it is warm the 1,4 dibromide builds up, since its C=C carries more carbons.",
     "panels": [
       {
         "kind": "mol",
@@ -1046,7 +1046,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-nbs-practice": {
-    "caption": "Hex-1-ene: the radical's two ends differ, so both products form.",
+    "caption": "In hex-1-ene the radical's two ends differ, and both products form.",
     "panels": [
       {
         "kind": "mol",
@@ -1218,7 +1218,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-mo": {
-    "caption": "Butadiene: four p orbitals, four π MOs, four electrons. HOMO ψ2, LUMO ψ3.",
+    "caption": "Butadiene has four p orbitals, four π MOs and four electrons. Its HOMO is ψ2 and its LUMO is ψ3.",
     "panels": [
       {
         "kind": "ladder",
@@ -1255,7 +1255,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-da": {
-    "caption": "Two new σ bonds, one ring. The new C=C sits where the diene's single bond was.",
+    "caption": "Two new σ bonds close one ring. The new C=C sits where the diene's single bond was.",
     "panels": [
       {
         "kind": "mol",
@@ -1658,7 +1658,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-da-predict": {
-    "caption": "A 2-substituted diene puts δ− on C1, which joins the dienophile's δ+ CH2: the 1,4 product (para).",
+    "caption": "A 2-substituted diene puts δ− on C1. C1 joins the dienophile's δ+ CH2 and gives the 1,4 product (para).",
     "panels": [
       {
         "kind": "mol",
@@ -2002,7 +2002,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-da-3d": {
-    "caption": "Fumarate is trans, so the esters land on opposite faces. A chiral product from achiral reagents is racemic.",
+    "caption": "Fumarate is trans, and the esters land on opposite faces. A chiral product from achiral reagents is racemic.",
     "panels": [
       {
         "kind": "mol",
@@ -2145,7 +2145,7 @@ export const U1_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u1-ied": {
-    "caption": "An O on the C=C donates its lone pair: an electron-rich alkene, a poor normal-demand dienophile.",
+    "caption": "An O on the C=C donates its lone pair. That makes an electron-rich alkene and a poor normal-demand dienophile.",
     "panels": [
       {
         "kind": "mol",

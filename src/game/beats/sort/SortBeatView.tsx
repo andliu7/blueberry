@@ -609,7 +609,7 @@ export function SortBeatView({
               )}
             </>
           )}
-          {!canFail(level) ? <p>First meeting: this one is a look, not a test.</p> : null}
+          {!canFail(level) ? <p>This is your first time seeing it, so it is not graded.</p> : null}
         </AnswerTray>
       ) : (
         <div className="sort-beat__actions foot-bleed">
@@ -617,7 +617,7 @@ export function SortBeatView({
             Check
           </ChipPress>
           {!canFail(level) ? (
-            <span className="sort-beat__how">First meeting: this one is a look, not a test.</span>
+            <span className="sort-beat__how">This is your first time seeing it, so it is not graded.</span>
           ) : null}
         </div>
       )}

@@ -16,7 +16,7 @@
  */
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BeatRunner } from "../beats/BeatRunner";
 import { lessonPoolItems, planLesson, reportStep, startRun } from "../beats/template";
@@ -70,6 +70,10 @@ async function settle(until: () => boolean, tries = 60): Promise<void> {
 }
 
 const promptUp = () => host.querySelector('[data-resume="continue"]') !== null;
+
+// A lesson with parts (beats/parts) keeps its own bookmark and never saves a Practice count, so these two
+// cases mount the runner as it plays a lesson WITHOUT a parts row: the same lesson with the row switched off.
+vi.mock("../beats/parts/plan", async (original) => ({ ...(await original<typeof import("../beats/parts/plan")>()), partsFor: () => null }));
 
 describe("a practice node keeps its save through the lesson runner's mount", () => {
   it("offers the saved run, and the bookmark is still there", async () => {

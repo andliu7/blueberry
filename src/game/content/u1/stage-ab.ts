@@ -48,22 +48,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "vinyl",
               "text": "The + sits on a carbon of the C=C",
-              "why": "Here the charge sits ON a carbon of the double bond, not next to it. Its empty orbital points at right angles to the pi bond, so the pi electrons cannot reach it and there is no second contributor."
+              "why": "Here the charge sits ON a carbon of the double bond rather than beside it. Its empty orbital points at right angles to the pi bond. The pi electrons cannot reach it, which rules out a second contributor."
             },
             {
               "id": "allyl",
               "text": "The + sits one bond from the C=C",
-              "why": "The charged carbon is bonded to one end of a C=C. The pi electrons can shift toward it, which moves the charge to the far end, so C1 and C3 share it. That neighbouring pi bond is what allylic means."
+              "why": "The charged carbon has a C=C right next door. Its pi electrons can slide toward the charge and push the + out to the far end. Now C1 shares it with C3. That neighbouring pi bond is what allylic means."
             },
             {
               "id": "homo",
               "text": "The + sits two bonds from the C=C",
-              "why": "There is a C=C in the molecule, but one carbon too far away. A CH2 sits between the charge and the pi bond, so no arrow connects them and the charge stays on one carbon."
+              "why": "There is a C=C in the molecule, but it is one carbon too far away. With a CH2 in the way, no arrow can connect the pi bond to the charge. The charge stays put on one carbon."
             }
           ]
         }
       },
-      "explanation": "Allylic means the charged carbon is bonded to a carbon of a C=C. A charge on the double bond carbon itself (vinyl), or one carbon further away, gets no resonance.",
+      "explanation": "The charged carbon has a single bond to one carbon of a C=C. A charge on a C=C carbon itself (vinyl) gets no resonance. Nor does a charge one carbon further out. In both, no pi pair can reach the empty orbital.",
       "provenance": "scripts/u1_pools_ab.py: contributors enumerated with ResonanceMolSupplier; only the allyl cation has the charge on two carbons. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -81,34 +81,78 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the carbons that share the positive charge in the allyl cation.",
+          "prompt": "Pick the carbons that share the + charge in the allyl cation.",
           "correctOptionId": "c13",
           "options": [
             {
               "id": "c1",
               "text": "C1 only",
-              "why": "That is one contributor read as the whole story. Push the C2=C3 pi electrons toward C1 and the charge appears on C3. The real ion is a blend of both pictures."
+              "why": "That is only one of the contributors. Push the C2=C3 pi electrons toward C1 to see the charge appear on C3. The real ion is a blend of both pictures."
             },
             {
               "id": "c13",
               "text": "C1 and C3",
-              "why": "Push the pi bond toward C1: C1 gains a bond and C3 loses one. So the charge sits on C1 in one contributor and on C3 in the other, and the real ion shares it between the two ends."
+              "why": "When the pi bond shifts toward C1, C1 gains a bond while C3 loses one. The charge sits on C1 in one contributor, on C3 in the other. The real ion is a blend of the two, with part of the charge at each end."
             },
             {
               "id": "c2",
               "text": "C2, the middle carbon",
-              "why": "C2 is the carbon the pi bond swings across. It has four bonds in both contributors, so it never carries the charge."
+              "why": "C2 is the carbon the pi bond swings across. It has four bonds in both contributors, so it carries none of the charge."
             },
             {
               "id": "all",
               "text": "All three carbons equally",
-              "why": "Only a carbon that ends up with three bonds in some contributor carries the charge. C2 has four bonds in both pictures, so the charge skips it."
+              "why": "Only a carbon with three bonds in some contributor carries the charge. C2 has four bonds in both pictures, so the charge does not land there."
             }
           ]
         }
       },
-      "explanation": "In an allyl system the charge is shared by the two END carbons, C1 and C3. The middle carbon keeps four bonds in every contributor.",
+      "explanation": "In an allyl system the two END carbons share the charge, which means C1 and C3. The middle carbon keeps four bonds in every contributor, so it carries none of it.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier on the allyl cation. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u1-allylic-where-c4",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u1-allylic-where-c4",
+          "node": "u1-allylic",
+          "conceptIds": [
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Pick the carbons that share the + charge in this cation.",
+          "correctOptionId": "c24",
+          "options": [
+            {
+              "id": "c2",
+              "text": "C2 only",
+              "why": "That is only one of the contributors. Push the C3=C4 pi electrons toward C2 to see the charge appear on C4. The real ion is a blend of both pictures."
+            },
+            {
+              "id": "c24",
+              "text": "C2 and C4",
+              "why": "When the pi bond shifts toward C2, C2 gains a bond while C4 loses one. The charge sits on C2 in one contributor, on C4 in the other. The real ion is a blend of the two."
+            },
+            {
+              "id": "c3",
+              "text": "C3, the middle carbon",
+              "why": "C3 is the carbon the pi bond swings across. It has four bonds in both contributors, so it carries none of the charge."
+            },
+            {
+              "id": "c12",
+              "text": "C1 and C2",
+              "why": "C1 is a CH3 with four bonds and no pi bond to move. The charge is shared across the C=C, between C2 and C4."
+            }
+          ]
+        }
+      },
+      "explanation": "The two END carbons of the allyl system share the charge, here C2 and C4. C3 keeps four bonds in every contributor, so it carries none of it.",
+      "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier on the but-3-en-2-yl cation (C2 and C4); C3 is uncharged in every contributor. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -131,22 +175,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "atoms",
               "text": "A hydrogen has moved along the chain",
-              "why": "Moving an atom makes a different molecule, which is a reaction and not resonance. Every atom here sits in the same place in both drawings."
+              "why": "Move an atom and you have a different molecule. That is a reaction, not resonance. Every atom here sits in the same place in both drawings."
             },
             {
               "id": "flip",
               "text": "Which form the ion is in at that moment",
-              "why": "The ion does not flip back and forth. It is one structure at all times, a blend of both drawings, with the charge spread over C1 and C3."
+              "why": "You picked a flip between forms. The ion does not flip back and forth. It is one structure the whole time, a blend that holds part of the charge on each end carbon."
             },
             {
               "id": "electrons",
               "text": "Only where the electrons are drawn",
-              "why": "Same atoms, same positions, same hydrogens. Only the pi electrons and the charge are drawn in a different place, and that is all resonance ever changes."
+              "why": "No atom has moved, not even a hydrogen. Resonance only ever redraws electrons. Here that means the pi pair with its charge."
             }
           ]
         }
       },
-      "explanation": "Resonance contributors differ only in where electrons are drawn. Atoms never move, and the real species is one blend of all its contributors.",
+      "explanation": "Resonance contributors differ only in where electrons are drawn. The atoms stay put, so the real species does not switch between drawings. It is one blend of all of them.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms the two drawings are contributors of one ion with identical atoms and hydrogens. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -170,22 +214,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c1",
               "text": "C1, the carbon the H joined",
-              "why": "C1 used the C1=C2 pi pair to bond the H+. It now has four bonds, three H and C2, so it carries no charge."
+              "why": "C1 used the C1=C2 pi pair to bond the H+. That gives it four bonds (three H plus C2), so it carries no charge."
             },
             {
               "id": "c2",
               "text": "C2, next door to C1",
-              "why": "The C1=C2 pi pair went into the new C-H bond, so C2 is left with three bonds and an empty p orbital: the +. The C3=C4 pi bond beside it can share that + with C4."
+              "why": "The C1=C2 pi pair went into the new C-H bond. C2 is left with three bonds around an empty p orbital. That empty orbital is the +. The C3=C4 pi bond next to it can share that + with C4."
             },
             {
               "id": "c3",
               "text": "C3",
-              "why": "C3 keeps its C3=C4 double bond, so it still has four bonds and no charge. The + sits on the carbon that lost its pi pair."
+              "why": "C3 keeps its C3=C4 double bond, so it still has four bonds. The + goes to the carbon that lost its pi pair. That carbon is C2."
             }
           ]
         }
       },
-      "explanation": "H+ bonds to C1 with the C1=C2 pi pair, which leaves C2 with three bonds: the +. The C=C beside C2 makes it an allylic cation.",
+      "explanation": "H+ bonds to C1 with the C1=C2 pi pair, which leaves C2 with three bonds and the +. A diene is a molecule with two C=C bonds, like buta-1,3-diene. Its other C=C sits right beside C2, so this is an allylic cation.",
       "provenance": "scripts/u1_pools_ab.py: H+ put on C1 of the mapped diene; the charged carbon read off the result, its contributors from ResonanceMolSupplier (C2 and C4), and the cation checked against diene_addition. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -299,8 +343,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "H+ goes on the end carbon, so the + lands on C2, right next to the remaining C=C. That pi bond can shift over and share the charge with C4.",
-          "lookAt": "Put the H on C1, then put the + on the carbon next to it. It is allylic, which is why this end gets protonated.",
+          "why": "With H+ on the end carbon, the + lands on C2, right next to the remaining C=C. That pi bond can shift over to share the charge with C4.",
+          "lookAt": "Put the H on C1, then put the + on the carbon next to it. This end gets protonated because that cation is allylic.",
           "start": "C=CC=C",
           "misses": [
             {
@@ -308,19 +352,19 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C4H7/c1-3-4-2/h3H,1-2,4H2/q+1",
               "smiles": "C=CC[CH2+]",
               "name": "the cation from H+ on C2",
-              "says": "That + sits on an end carbon with no C=C beside it, so nothing can share it. The prompt puts the H on C1."
+              "says": "That + sits on an end carbon with no C=C beside it. Nothing can share it. The prompt puts the H on C1."
             },
             {
               "id": "product",
               "inchi": "InChI=1S/C4H7Br/c1-3-4(2)5/h3-4H,1H2,2H3",
               "smiles": "C=CC(C)Br",
               "name": "the finished product",
-              "says": "That is after bromide arrives. Stop one step earlier: draw the cation, with its +."
+              "says": "That is after bromide arrives. Stop one step earlier and draw the cation, with its +."
             }
           ]
         }
       },
-      "explanation": "Protonating the end carbon of a diene gives an allylic cation: the charge is shared by C2 and C4.",
+      "explanation": "Protonating the end carbon of a diene gives an allylic cation, because the + lands next to the other C=C. C2 and C4 share the charge.",
       "provenance": "scripts/u1_pools_ab.py: cation from diene_addition, the end-carbon orientation; contributors from ResonanceMolSupplier share one InChI; misses built from the same diene. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -346,22 +390,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "res",
               "text": "tert-Butyl has resonance",
-              "why": "No pi bond sits next to either charged carbon, so neither has a second contributor. The difference here is hyperconjugation alone."
+              "why": "You picked resonance. No pi bond sits next to either charged carbon, so neither has a second contributor. The difference here is hyperconjugation alone."
             },
             {
               "id": "hyper",
               "text": "More C-H bonds feed the empty p orbital",
-              "why": "Each neighbouring carbon brings C-H bonds that can lean into the empty orbital. tert-Butyl has three such carbons and ethyl has one."
+              "why": "Each carbon next door brings C-H bonds that lean into the empty orbital. tert-Butyl has three such carbons. Ethyl has one."
             },
             {
               "id": "withdraw",
               "text": "Methyl groups pull density away",
-              "why": "It is the other way round. Alkyl groups donate into an electron-poor carbon, which is why more of them helps a cation."
+              "why": "It is the other way round. Because alkyl groups feed electron density to an electron-poor carbon, each one you add steadies a cation a little more."
             }
           ]
         }
       },
-      "explanation": "Alkyl groups stabilise a carbocation by hyperconjugation: their C-H and C-C bonds donate into the empty p orbital. An empty orbital gains a lot from that donation, which is why substitution counts for so much on a cation.",
+      "explanation": "Alkyl groups stabilise a carbocation by hyperconjugation, in which their C-H and C-C bonds donate into the empty p orbital. An empty orbital gains a lot from that donation, and substitution counts for a lot on a cation.",
       "provenance": "scripts/u1_pools_ab.py: neither species has a second charge position; substitution 3 against 1. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -380,28 +424,28 @@ export const STAGE_AB_POOLS: UnitPools = {
             1
           ],
           "prompt": "Pick the most stable cation.",
-          "brief": "Look for a pi bond the charge can actually share.",
+          "brief": "Look for a pi bond the charge can share.",
           "correctOptionId": "allyl",
           "options": [
             {
               "id": "vinyl",
               "text": "The vinyl cation",
-              "why": "A double bond is right there, but the charge sits on one of its own carbons. That empty orbital is at right angles to the pi bond, so the pi electrons cannot reach it and there is no second contributor."
+              "why": "You picked the vinyl cation. Its charge sits on a C=C carbon itself. That empty orbital is at right angles to the pi bond. The pi electrons cannot reach it, so there is no second contributor."
             },
             {
               "id": "ethyl",
               "text": "The ethyl cation",
-              "why": "One carbon neighbour gives a little hyperconjugation and nothing else. There is no pi bond, so the charge stays on one carbon."
+              "why": "One carbon neighbour gives a little hyperconjugation. There is no pi bond, so the charge stays on one carbon."
             },
             {
               "id": "allyl",
               "text": "The allyl cation",
-              "why": "The charged carbon sits next to a C=C, so the pi electrons can shift over and put the charge on C3 as well. Sharing the charge beats leaving it on one primary carbon."
+              "why": "The charged carbon sits next to a C=C. Its pi electrons can shift over and put the charge on C3 as well. Sharing the charge beats leaving it on one 1° carbon."
             }
           ]
         }
       },
-      "explanation": "A C=C helps only when it is NEXT to the charged carbon. A charge on the alkene carbon itself (vinyl) gets no resonance.",
+      "explanation": "A C=C helps only when it is NEXT to the charged carbon. In the vinyl cation the charge is on a C=C carbon itself. Its empty orbital is at right angles to the pi bond, so there is no resonance.",
       "provenance": "scripts/u1_pools_ab.py: most stable by dominance over charge positions and substitution. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -426,22 +470,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "crotyl",
               "text": "The but-3-en-2-yl cation is more stable",
-              "why": "Its best charged carbon is secondary, just like isopropyl's. On top of that, resonance spreads the charge over a second carbon. Same substitution plus resonance wins."
+              "why": "Its best charged carbon is secondary, like isopropyl's. On top of that, resonance spreads the charge over a second carbon. With substitution equal, that extra help decides it."
             },
             {
               "id": "ipr",
               "text": "The isopropyl cation is more stable",
-              "why": "Isopropyl's charged carbon is secondary, but so is the but-3-en-2-yl cation's best one. Isopropyl has no C=C next door, so its one carbon holds the whole charge."
+              "why": "Isopropyl's charged carbon is secondary, but so is the but-3-en-2-yl cation's best one. Isopropyl has no C=C next door. Its one carbon holds the whole charge."
             },
             {
               "id": "tie",
               "text": "They are about as stable as each other",
-              "why": "Count the substitution first: both have a secondary charged carbon, so that part ties. Then look for resonance. Only the but-3-en-2-yl cation has it, so the tie breaks."
+              "why": "Count the substitution first. Both have a secondary charged carbon, so that part ties. Then look for resonance. Only the but-3-en-2-yl cation has it. That breaks the tie."
             }
           ]
         }
       },
-      "explanation": "Same substitution, plus resonance: a 2° allylic cation beats a 2° alkyl cation, because resonance spreads the charge over a second carbon.",
+      "explanation": "A 2° allylic cation beats a 2° alkyl cation. Both have the same substitution. Resonance spreads the allylic charge over a second carbon.",
       "provenance": "scripts/u1_pools_ab.py: compare() dominance: crotyl (2 charge positions, best 2°) over isopropyl (1 position, 2°); takeaway scale 3 against 2. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -465,22 +509,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "equal",
               "text": "Both count equally",
-              "why": "Both are real, and they are not equal. A contributor that puts the charge where more carbons can help it weighs more."
+              "why": "Both are real, but they are not equal. A contributor that puts the charge where more carbons can help it weighs more."
             },
             {
               "id": "sec",
               "text": "The one with + on the 2° carbon",
-              "why": "That carbon has two carbon neighbours to donate into its empty orbital, so this picture is lower in energy and counts for more."
+              "why": "That carbon has two carbon neighbours to donate into its empty orbital. Their help lowers this picture's energy, which is why it counts for more."
             },
             {
               "id": "pri",
               "text": "The one with + on the 1° carbon",
-              "why": "This contributor puts the charge where fewer carbons help it. It still matters, which is why a nucleophile can attack there, but it is the smaller share."
+              "why": "This contributor puts the charge where fewer carbons help it. It still matters (it is why a nucleophile can attack there), but it is the smaller share."
             }
           ]
         }
       },
-      "explanation": "Contributors are not equal. The one with the charge on the more substituted carbon counts for more.",
+      "explanation": "Contributors are not equal. The one with the charge on the more substituted carbon counts for more. More carbons there donate into the empty orbital.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms the two drawings are one ion; substitution counted at each charge position. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -504,22 +548,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "C1 and C3",
-              "why": "That is one arrow push. The C=C made by that push can push again, which moves the charge on to C5."
+              "why": "You picked two carbons, which is one arrow push. The C=C that push made can push again. That carries the charge on to C5."
             },
             {
               "id": "five",
               "text": "All five carbons",
-              "why": "C2 and C4 keep four bonds in every contributor, so they never carry the charge. It lands on every other carbon."
+              "why": "C2 keeps four bonds in every contributor, as does C4, so neither ever carries the charge. It lands on every other carbon."
             },
             {
               "id": "three",
               "text": "C1, C3 and C5",
-              "why": "Push the C2=C3 pi bond toward C1 and the charge moves to C3; push C4=C5 toward C3 and it moves to C5. That is three contributors, with the charge on three carbons."
+              "why": "Pushing the C2=C3 pi bond toward C1 moves the charge to C3. Pushing C4=C5 toward C3 then moves it to C5. That makes three contributors, with the charge on three carbons."
             }
           ]
         }
       },
-      "explanation": "Keep pushing arrows until the charge stops moving. In a conjugated chain it lands on every other carbon.",
+      "explanation": "Keep pushing arrows until the charge stops moving. Conjugated means each C=C is joined to the next by one single bond. In a conjugated chain the charge lands on every other carbon. The carbons in between keep four bonds in every contributor.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -543,22 +587,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tie",
               "text": "They tie, both are 3°",
-              "why": "Both charged carbons are tertiary, so substitution ties. Only one also has a C=C next door, and resonance is extra help on top."
+              "why": "Both charged carbons are tertiary, so substitution ties. Only one of them also has a C=C next door to add resonance on top."
             },
             {
               "id": "tbu",
               "text": "tert-Butyl",
-              "why": "Three methyls is strong help, and the allylic cation has that same substitution plus a second carbon to share the charge."
+              "why": "Three methyls is strong help. The allylic cation has that same substitution plus a second carbon to share the charge."
             },
             {
               "id": "allyl",
               "text": "The 3° allylic cation",
-              "why": "Same substitution at the charged carbon, plus resonance with the C=C next door. Both effects count, and it wins on the second."
+              "why": "It has the same substitution at the charged carbon, plus resonance with the C=C next door. Substitution ties, so the resonance puts it ahead."
             }
           ]
         }
       },
-      "explanation": "When substitution ties, resonance breaks the tie. A 3° allylic cation beats a 3° alkyl one.",
+      "explanation": "When substitution ties, resonance breaks the tie, so a 3° allylic cation beats a 3° alkyl one.",
       "provenance": "scripts/u1_pools_ab.py: dominance: equal substitution, more charge positions. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -576,33 +620,33 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Count both effects, then pick the most stable cation.",
+          "prompt": "Score both effects for each cation. Pick the most stable one.",
           "correctOptionId": "crotyl",
           "options": [
             {
               "id": "ipr",
               "text": "isopropyl, 2°",
-              "why": "Secondary is good, and the 2° allylic cation has a secondary charged carbon too, plus resonance on top."
+              "why": "Secondary is good. The 2° allylic cation has a secondary charged carbon too, plus resonance on top."
             },
             {
               "id": "allyl",
               "text": "allyl, 1° allylic",
-              "why": "It has resonance, but both charged carbons are primary. The 2° allylic cation has the same resonance and a methyl as well."
+              "why": "It has resonance, but both charged carbons are primary. The 2° allylic cation has the same resonance with a methyl as well."
             },
             {
               "id": "et",
               "text": "ethyl, 1°",
-              "why": "A primary carbon and no resonance, so it is the least helped of the four."
+              "why": "Its primary carbon gets no resonance help either, so of the four it gets the least."
             },
             {
               "id": "crotyl",
               "text": "2° allylic",
-              "why": "It is the only one that scores on both counts: resonance shares the charge, and the better charged carbon is secondary."
+              "why": "It is the only one that scores twice. Resonance shares its charge, and its better charged carbon is 2°."
             }
           ]
         }
       },
-      "explanation": "Score each cation on resonance and on substitution. The one that is at least as good on both and better on one wins.",
+      "explanation": "Score each cation on resonance, then on substitution. The most stable one is at least as good as the rest on both. It is also better on one.",
       "provenance": "scripts/u1_pools_ab.py: most stable by dominance over charge positions and substitution. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -612,7 +656,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-cat-ladder-alkyl",
       "topic": "carbocation_stability_and_rearrangement",
       "difficulty": 1000,
-      "problemPrompt": "Rank these four carbocations by stability, most stable first: tert-butyl, isopropyl, ethyl and methyl.",
+      "problemPrompt": "Rank the tert-butyl, isopropyl, ethyl and methyl carbocations by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -639,9 +683,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "me"
       ],
       "solution": {
-        "whatHappened": "tert-Butyl, then isopropyl, then ethyl, then methyl.",
-        "why": "Each carbon bonded to the cationic carbon brings C-H and C-C bonds that lean into the empty p orbital, which is hyperconjugation. More neighbouring carbons means more of that help, so 3° beats 2° beats 1° beats methyl.",
-        "lookAt": "Count the carbons attached to the positive carbon on each card. The count is the rank."
+        "whatHappened": "tert-Butyl goes on top, then isopropyl and ethyl, with methyl last.",
+        "why": "Each carbon bonded to the cationic carbon brings C-H and C-C bonds that lean into the empty p orbital, an effect called hyperconjugation. More neighbouring carbons means more of that help, so 3° beats 2° beats 1° beats methyl.",
+        "lookAt": "Count the carbons attached to the positive carbon on each card. Since each one adds hyperconjugation, the count is the rank."
       },
       "distractors": [
         {
@@ -654,9 +698,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "tbu"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put the cation with three carbon neighbours at the top and work down from there."
+            "whatHappened": "You built this ladder upside down, least stable on top.",
+            "why": "Each comparison holds, but the top slot is for the most stable cation. Three carbon neighbours give tert-butyl the most hyperconjugation, so it belongs there.",
+            "lookAt": "Put the cation with three carbon neighbours at the top and work down."
           }
         },
         {
@@ -669,9 +713,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "me"
           ],
           "explanation": {
-            "whatHappened": "Isopropyl is placed above tert-butyl.",
-            "why": "tert-Butyl has three carbons on the charged carbon and isopropyl has two. One more neighbour is one more set of bonds feeding the empty orbital, so tert-butyl sits higher.",
-            "lookAt": "Count carbon neighbours on those two cards alone: three against two."
+            "whatHappened": "You put isopropyl above tert-butyl.",
+            "why": "tert-Butyl has three carbons on the charged carbon to isopropyl's two. That extra neighbour is one more set of bonds feeding the empty orbital. It lifts tert-butyl above isopropyl.",
+            "lookAt": "Count carbon neighbours on those two cards alone. It is three against two."
           }
         },
         {
@@ -684,9 +728,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "et"
           ],
           "explanation": {
-            "whatHappened": "Methyl is placed above ethyl.",
-            "why": "The methyl cation has no carbon neighbours, so nothing can donate into its empty orbital. Ethyl has one, which is a little help and more than none.",
-            "lookAt": "Compare carbon neighbours on those two: one against none."
+            "whatHappened": "Methyl ended up above ethyl.",
+            "why": "With no carbon neighbours, the methyl cation has nothing to donate into its empty orbital. Ethyl has one. A little help still beats none.",
+            "lookAt": "Count carbon neighbours on only those two cards. Ethyl has one, methyl has zero."
           }
         }
       ],
@@ -694,15 +738,15 @@ export const STAGE_AB_POOLS: UnitPools = {
         "conceptIds": [
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these cations, most stable at the top.",
+        "prompt": "Drag these cations into order, most stable at the top.",
         "brief": "Count the carbons bonded to the charged carbon.",
         "criterion": "carbocation_stability",
         "direction": "descending",
         "notes": {
-          "tbu": "Three carbons on the charged carbon feed its empty p orbital by hyperconjugation. The most help of the four.",
+          "tbu": "Three carbons on the charged carbon feed its empty p orbital by hyperconjugation, the most help any of the four gets.",
           "ipr": "Two carbons on the charged carbon, one rung below tert-butyl.",
-          "et": "One carbon on the charged carbon. Some help, not much.",
-          "me": "No carbon neighbours at all, so nothing feeds the empty orbital."
+          "et": "One carbon on the charged carbon gives only a little help.",
+          "me": "No carbon neighbours, so nothing feeds the empty orbital."
         }
       },
       "trackEnds": {
@@ -723,7 +767,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Count the carbons on the charged carbon: 3° > 2° > 1° > methyl. Each neighbouring carbon donates into the empty p orbital by hyperconjugation.",
+      "explanation": "Count the carbons on the charged carbon, because each one donates into the empty p orbital by hyperconjugation. That gives 3° > 2° > 1° > methyl.",
       "provenance": "scripts/u1_pools_ab.py: substitution counted per charged carbon; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -732,7 +776,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-cat-ladder-allylic",
       "topic": "carbocation_stability_and_rearrangement",
       "difficulty": 1150,
-      "problemPrompt": "Rank these four carbocations by stability, most stable first: three allylic cations of rising substitution and the ethyl cation.",
+      "problemPrompt": "Rank three allylic cations of rising substitution and the ethyl cation by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -759,9 +803,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "et"
       ],
       "solution": {
-        "whatHappened": "3° allylic, then 2° allylic, then the allyl cation, then ethyl.",
-        "why": "The three allylic cations all share the charge over two carbons, so resonance ties among them and substitution breaks the tie. Ethyl has a primary carbon like the allyl cation and no resonance at all, so it is last.",
-        "lookAt": "Pick out the cards with a C=C beside the charge first. Among those, count the carbons on the charged carbon."
+        "whatHappened": "The 3° allylic cation is most stable, followed by the 2° allylic and the allyl cation. Ethyl comes last.",
+        "why": "All three allylic cations share the charge over two carbons, so resonance ties among them and substitution breaks the tie. Ethyl comes last because it has a primary carbon like the allyl cation but no resonance at all.",
+        "lookAt": "Pick out the cards with a C=C beside the charge first, because those share the charge over two carbons. Among them, count the carbons on the charged carbon."
       },
       "distractors": [
         {
@@ -774,9 +818,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "all3"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put the 3° allylic cation at the top and work down from there."
+            "whatHappened": "Every step is right, but you ranked from the bottom up.",
+            "why": "The most stable cation goes on top, and here that is the one with resonance and the most carbons on its charged carbon.",
+            "lookAt": "Start with the 3° allylic cation at the top."
           }
         },
         {
@@ -789,8 +833,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "et"
           ],
           "explanation": {
-            "whatHappened": "The allyl cation is placed above the 2° allylic one.",
-            "why": "Both share the charge between two carbons. The 2° allylic cation also has a methyl on a charged carbon, which adds hyperconjugation on top of the resonance.",
+            "whatHappened": "This order puts the allyl cation over the 2° allylic one.",
+            "why": "Both share the charge between two carbons. The 2° allylic cation also has a methyl on a charged carbon. That adds hyperconjugation on top of the resonance.",
             "lookAt": "Both have resonance, so compare the carbons on the charged carbons."
           }
         },
@@ -804,8 +848,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "all1"
           ],
           "explanation": {
-            "whatHappened": "Ethyl is placed above the allyl cation.",
-            "why": "Both charged carbons are primary, so substitution ties. Only the allyl cation has a pi bond next door to share the charge with its far end, and that resonance puts it higher.",
+            "whatHappened": "You ranked ethyl higher than the allyl cation.",
+            "why": "Both charged carbons are primary, so substitution ties. Only the allyl cation has a pi bond next door to share the charge with its far end. That resonance puts it higher.",
             "lookAt": "Check which of those two has a C=C on the carbon beside the charge."
           }
         }
@@ -814,15 +858,15 @@ export const STAGE_AB_POOLS: UnitPools = {
         "conceptIds": [
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these cations, most stable at the top.",
+        "prompt": "Drag these cations into order, most stable at the top.",
         "brief": "Find the ones with a C=C next to the charge, then count substitution.",
         "criterion": "carbocation_stability",
         "direction": "descending",
         "notes": {
-          "all3": "Resonance shares the charge with the far end, and the charged carbon also carries two methyls.",
-          "all2": "Shared by resonance, and one methyl on the better charged carbon.",
+          "all3": "Resonance shares the charge with the far end. On top of that, the charged carbon carries two methyls.",
+          "all2": "Shared by resonance, with one methyl on the better charged carbon.",
           "all1": "Shared by resonance, but both charged ends are primary.",
-          "et": "No pi bond next door, so one primary carbon holds the whole charge."
+          "et": "With no pi bond next door, one primary carbon holds the whole charge."
         }
       },
       "trackEnds": {
@@ -843,7 +887,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Resonance spreads the charge first; among allylic cations, more substitution on the charged carbons wins. 3° allylic > 2° allylic > 1° allylic > 1° alkyl.",
+      "explanation": "Resonance spreads the charge first. Among the allylic cations, more substitution on the charged carbons ranks higher. That gives 3° allylic > 2° allylic > 1° allylic > 1° alkyl.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier and substitution counted per position; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -852,7 +896,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-cat-ladder-ring",
       "topic": "carbocation_stability_and_rearrangement",
       "difficulty": 1250,
-      "problemPrompt": "Rank these four six-ring carbocations by stability, most stable first: cyclohexa-2,4-dienyl, cyclohex-2-enyl, cyclohexyl and cyclohexylmethyl.",
+      "problemPrompt": "Rank the cyclohexa-2,4-dienyl, cyclohex-2-enyl, cyclohexyl and cyclohexylmethyl carbocations by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -879,9 +923,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "cym"
       ],
       "solution": {
-        "whatHappened": "Cyclohexadienyl, then cyclohexenyl, then cyclohexyl, then cyclohexylmethyl.",
-        "why": "Each conjugated C=C next to the charge adds one more carbon that can hold it: three carbons, then two, then one. Between the two with no resonance, the secondary ring carbon beats the primary CH2.",
-        "lookAt": "Draw every contributor of each card and count the carbons that ever carry the +."
+        "whatHappened": "Cyclohexadienyl comes first, then cyclohexenyl and cyclohexyl, with cyclohexylmethyl at the bottom.",
+        "why": "Each conjugated C=C next to the charge adds one more carbon that can hold it, so the count goes three, then two, then one. Between the two with no resonance, the secondary ring carbon beats the primary CH2 because it has more carbon neighbours.",
+        "lookAt": "Draw every contributor of each card and count the carbons that ever carry the +, since more carbons sharing it means a more stable cation."
       },
       "distractors": [
         {
@@ -894,9 +938,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "diene"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put the cation with two C=C in the ring at the top and work down from there."
+            "whatHappened": "This runs from least stable to most stable. Turn it over so the most stable sits on top.",
+            "why": "Each pair is in the right relation. Flip it so the cation that spreads its charge over the most carbons sits on top.",
+            "lookAt": "Put the cation with two C=C in the ring first."
           }
         },
         {
@@ -909,9 +953,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "cym"
           ],
           "explanation": {
-            "whatHappened": "The one-alkene cation is placed above the two-alkene cation.",
-            "why": "The second C=C, conjugated with the first, pushes the charge one carbon further, so three carbons share it instead of two. More contributors means more stable.",
-            "lookAt": "Push arrows on the two-alkene card until the charge stops moving, and count where it landed."
+            "whatHappened": "The one-alkene cation went above the two-alkene cation.",
+            "why": "The second C=C, conjugated with the first, pushes the charge one carbon further, letting three carbons share it instead of two. More contributors means more stable.",
+            "lookAt": "Push arrows on the two-alkene card until the charge stops moving. Count where it landed."
           }
         },
         {
@@ -924,9 +968,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "cy"
           ],
           "explanation": {
-            "whatHappened": "Cyclohexylmethyl is placed above cyclohexyl.",
-            "why": "Neither has resonance, so substitution decides. The charge in cyclohexyl sits on a ring carbon with two carbon neighbours; in cyclohexylmethyl it sits on a CH2 with one.",
-            "lookAt": "Count carbon neighbours on the charged carbon of those two: two against one."
+            "whatHappened": "Cyclohexylmethyl sits above cyclohexyl here.",
+            "why": "With no resonance in either, substitution decides. In cyclohexyl the charge sits on a ring carbon with two carbon neighbours. In cyclohexylmethyl it sits on a CH2 with one.",
+            "lookAt": "Count carbon neighbours on the charged carbon of those two. It is two against one."
           }
         }
       ],
@@ -934,15 +978,15 @@ export const STAGE_AB_POOLS: UnitPools = {
         "conceptIds": [
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these ring cations, most stable at the top.",
+        "prompt": "Drag these ring cations into order, most stable at the top.",
         "brief": "Count how many carbons share the charge first, then substitution.",
         "criterion": "carbocation_stability",
         "direction": "descending",
         "notes": {
           "diene": "Two pi bonds in a row share the charge over three carbons.",
           "ene": "One pi bond next door shares the charge over two secondary carbons.",
-          "cy": "A secondary carbon and no pi bond, so one carbon holds it all.",
-          "cym": "A primary carbon outside the ring and no pi bond. The least help of the four."
+          "cy": "It is secondary, but with no pi bond next door one carbon holds the whole charge.",
+          "cym": "The charge is on a primary carbon outside the ring with no pi bond beside it. It gets the least help of the four."
         }
       },
       "trackEnds": {
@@ -963,7 +1007,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "More conjugated pi bonds share the charge over more carbons. With no resonance, substitution decides.",
+      "explanation": "More conjugated pi bonds share the charge over more carbons. When there is no resonance at all, substitution decides, so the ring carbon outranks the CH2.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -972,7 +1016,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-cat-middle-methyl",
       "topic": "carbocation_stability_and_rearrangement",
       "difficulty": 1200,
-      "problemPrompt": "Rank three C4 carbocations with one C=C by stability, most stable first: but-3-en-2-yl, 2-methylallyl and but-3-enyl.",
+      "problemPrompt": "Rank three C4 carbocations with one C=C by stability, most stable first. They are but-3-en-2-yl, 2-methylallyl and but-3-enyl.",
       "criterionText": "most stable",
       "items": [
         {
@@ -994,9 +1038,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "homo"
       ],
       "solution": {
-        "whatHappened": "But-3-en-2-yl, then 2-methylallyl, then but-3-enyl.",
+        "whatHappened": "But-3-en-2-yl tops the ladder, 2-methylallyl is second, and but-3-enyl is last.",
         "why": "The two allylic cations share the charge over two carbons, so both beat but-3-enyl, whose C=C is too far away to help. Between the allylic two, only but-3-en-2-yl has its methyl on a carbon that carries the charge.",
-        "lookAt": "Draw both contributors of each card, then count carbons on the charged carbons only."
+        "lookAt": "Draw both contributors of each card first, because a methyl only counts on a carbon that carries the charge."
       },
       "distractors": [
         {
@@ -1008,9 +1052,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "crotyl"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put but-3-en-2-yl at the top and work down from there."
+            "whatHappened": "Your order is right but reversed.",
+            "why": "The ladder wants the most stable cation first. But-3-en-2-yl is allylic and also has its methyl on a carbon that carries the charge.",
+            "lookAt": "Move but-3-en-2-yl to the top."
           }
         },
         {
@@ -1022,8 +1066,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "homo"
           ],
           "explanation": {
-            "whatHappened": "2-Methylallyl is placed above but-3-en-2-yl.",
-            "why": "Both have resonance. The methyl only helps when it sits on a charged carbon: in but-3-en-2-yl it does (C3), in 2-methylallyl it sits on the middle carbon, which never carries the charge.",
+            "whatHappened": "You put 2-methylallyl above but-3-en-2-yl.",
+            "why": "Both have resonance. The methyl only helps when it sits on a charged carbon. In but-3-en-2-yl it does (C3). In 2-methylallyl it sits on the middle carbon. The charge never goes there.",
             "lookAt": "Mark the two charged carbons on each card, then look for the methyl on one of them."
           }
         },
@@ -1036,8 +1080,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "methallyl"
           ],
           "explanation": {
-            "whatHappened": "But-3-enyl is placed above 2-methylallyl.",
-            "why": "Both charged carbons in each are primary, so substitution ties. Only 2-methylallyl has a C=C right next to the charge to share it.",
+            "whatHappened": "But-3-enyl ended up higher than 2-methylallyl.",
+            "why": "Every charged carbon in these two is primary, which ties substitution. Only 2-methylallyl has a C=C right next to the charge to share it.",
             "lookAt": "Check which of those two has its C=C on the carbon beside the charge."
           }
         }
@@ -1046,14 +1090,14 @@ export const STAGE_AB_POOLS: UnitPools = {
         "conceptIds": [
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these C4 cations, most stable at the top.",
+        "prompt": "Drag these C4 cations into order, most stable at the top.",
         "brief": "All three have one C=C. Draw the contributors before you count methyls.",
         "criterion": "carbocation_stability",
         "direction": "descending",
         "notes": {
-          "crotyl": "Resonance shares the charge between C1 and C3, and C3 carries the methyl, so one of the two charged carbons is secondary.",
-          "methallyl": "Resonance shares the charge, but the methyl sits on the middle carbon, which never carries it. Both charged carbons stay primary.",
-          "homo": "The C=C is one carbon too far from the charge, so there is no resonance. A plain primary cation."
+          "crotyl": "Resonance spreads the charge over C1 and C3. Because C3 carries the methyl, one of the two charged carbons is secondary.",
+          "methallyl": "Resonance shares the charge. The methyl, though, is on the middle carbon, a spot the charge never reaches. Both charged carbons stay primary.",
+          "homo": "The C=C is one carbon too far from the charge for resonance. It is a plain primary cation."
         }
       },
       "trackEnds": {
@@ -1074,7 +1118,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "A methyl only helps if it sits on a carbon that carries the charge in some contributor. Draw the contributors before you count.",
+      "explanation": "A methyl helps only on a carbon that carries the charge in some contributor. Draw the contributors before you count.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier and substitution counted per position; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only."
     }),
     {
@@ -1097,17 +1141,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tbu",
               "text": "tert-Butyl",
-              "why": "Three carbon neighbours put tert-butyl at 3°. A 1° allylic cation sits about level with 2°, so tert-butyl stays ahead."
+              "why": "Three carbon neighbours put tert-butyl at 3°. A 1° allylic cation sits about level with 2°. tert-Butyl stays ahead."
             },
             {
               "id": "allyl",
               "text": "The allyl cation",
-              "why": "Resonance helps the allyl cation, and that help is worth about one extra carbon. One primary carbon plus resonance lands near 2°, still below 3°."
+              "why": "Resonance helps the allyl cation, but that help is worth about one extra carbon. One primary carbon plus resonance lands near 2°, still below 3°."
             },
             {
               "id": "tie",
               "text": "They tie",
-              "why": "A tie would need resonance to be worth two extra carbons here. It is worth about one, which puts allyl level with 2° and below 3°."
+              "why": "A tie would need resonance to be worth two extra carbons here, but it is worth about one. That puts allyl level with 2°, still below 3°."
             }
           ]
         }
@@ -1195,8 +1239,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "H+ goes on the CH2 end, which leaves the + on the carbon carrying three carbons. Three alkyl groups donate into the empty orbital, so this cation forms much faster than the primary one.",
-          "lookAt": "Put the H on the CH2 end. The + then sits on the central carbon, with three carbons around it.",
+          "why": "Putting H+ on the CH2 end leaves the + on the carbon that carries three carbons. Three alkyl groups donate into its empty orbital, so this cation forms much faster than the primary one.",
+          "lookAt": "Put the H on the CH2 end, so the + sits on the central carbon with three carbons around it to stabilise it.",
           "start": "C=C(C)C",
           "misses": [
             {
@@ -1209,7 +1253,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "H+ adds to the end of the C=C that leaves the more substituted, more stable cation.",
+      "explanation": "H+ adds to the end of the C=C that leaves the more substituted cation. That cation is more stable, so it forms faster.",
       "provenance": "scripts/u1_pools_ab.py: both protonations built and ranked with the script's cation model (compare). OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1236,22 +1280,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "pull",
               "text": "They pull density away from the carbon",
-              "why": "Alkyl groups are weak donors, not withdrawers. Donation is welcome on an empty orbital and unwelcome on a lone pair."
+              "why": "Alkyl groups are weak donors, not withdrawers. Donation is welcome on an empty orbital but unwelcome on a lone pair."
             },
             {
               "id": "res",
               "text": "They add a resonance contributor",
-              "why": "An alkyl group has no pi bond, so it adds no contributor. Its effect is donation, and donation pushes the wrong way here."
+              "why": "An alkyl group has no pi bond, so it adds no contributor. All it does is donate density. On an anion that pushes the wrong way."
             },
             {
               "id": "push",
               "text": "They push density onto an already full carbon",
-              "why": "The charged carbon already has a lone pair and a negative charge. Donating more density onto it raises its energy."
+              "why": "The charged carbon already holds a lone pair with a negative charge. Donating more density onto it raises its energy."
             }
           ]
         }
       },
-      "explanation": "Alkyl groups donate electron density. That helps an electron-poor cation and hurts an electron-rich anion.",
+      "explanation": "Alkyl groups donate electron density. That helps an electron-poor cation. An anion is already full, so the same push hurts it.",
       "provenance": "scripts/u1_pools_ab.py: neither species has a second charge position; ethyl has one alkyl group, methyl none. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1276,22 +1320,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "res",
               "text": "The triple bond shares the charge",
-              "why": "The lone pair sits in an sp orbital along the axis, at right angles to both pi bonds. It cannot overlap with them, so there is no second contributor."
+              "why": "The lone pair sits in an sp orbital along the axis, at right angles to both pi bonds. With no overlap, there is no second contributor for the charge to spread into."
             },
             {
               "id": "s",
               "text": "More s character holds the lone pair closer",
-              "why": "An sp orbital is half s, and s electrons sit closer to the nucleus. A lone pair held closer is a steadier negative charge."
+              "why": "An sp orbital is half s. Because s electrons sit close to the nucleus, a lone pair in it is held closer in. That steadies the negative charge."
             },
             {
               "id": "h",
               "text": "It carries fewer hydrogens",
-              "why": "Hydrogen count is not the effect. What changes is the orbital the lone pair sits in: sp here, sp3 in ethyl."
+              "why": "The hydrogen count does not matter here. Look at the orbital holding the lone pair instead. It is sp here but sp3 in ethyl."
             }
           ]
         }
       },
-      "explanation": "More s character in the orbital holding the lone pair steadies a carbanion: sp > sp2 > sp3.",
+      "explanation": "The share of s in an orbital is called the s character. It is 50% for sp, about 33% for sp2 and 25% for sp3. More s character in the lone pair's orbital steadies a carbanion. s electrons sit closer to the nucleus. The order is sp > sp2 > sp3.",
       "provenance": "scripts/u1_pools_ab.py: hybridisation read from the bonds at the charged carbon; neither has a second charge position. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1316,12 +1360,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tbu",
               "text": "The tert-butyl anion",
-              "why": "That is the cation trend. Alkyl groups donate density, which helps a carbon short of electrons and hurts one that already holds a lone pair."
+              "why": "That is the cation trend. Alkyl groups donate density. A carbon short of electrons is glad of it, but one that already holds a lone pair is not."
             },
             {
               "id": "tie",
               "text": "They tie, neither has resonance",
-              "why": "Neither has resonance, true, so the alkyl groups decide, and here they hurt. Three of them make tert-butyl the worst of the alkyl anions."
+              "why": "True, neither has resonance. That leaves the alkyl groups to decide, and on an anion they hurt. With three of them, tert-butyl is the worst of the alkyl anions."
             },
             {
               "id": "me",
@@ -1331,7 +1375,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "For a carbanion the alkyl trend flips: methyl > 1° > 2° > 3°.",
+      "explanation": "For a carbanion the alkyl trend flips to methyl > 1° > 2° > 3°. Each alkyl group pushes density onto a carbon that already holds a lone pair.",
       "provenance": "scripts/u1_pools_ab.py: dominance: no resonance in either, fewer alkyl groups on methyl. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1356,7 +1400,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "sec",
               "text": "The one with − on the 2° carbon",
-              "why": "That is the cation answer. For an anion, the methyl on that carbon pushes more density onto the lone pair, so the charge prefers the other end."
+              "why": "You picked the end a cation would prefer. For an anion, the methyl on that carbon pushes more density onto the lone pair. So the charge prefers the other end."
             },
             {
               "id": "pri",
@@ -1366,12 +1410,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "equal",
               "text": "Both count equally",
-              "why": "Both are real, and they are not equal. The methyl makes one end a worse home for a negative charge."
+              "why": "Both are real, but they are not equal. The methyl makes one end a worse home for a negative charge."
             }
           ]
         }
       },
-      "explanation": "For an anion, the better contributor puts the charge on the LESS substituted carbon, the reverse of a cation.",
+      "explanation": "For an anion, the better contributor puts the charge on the LESS substituted carbon. That is the reverse of a cation. Alkyl groups now crowd a lone pair instead of filling an empty orbital.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms the two drawings are one ion; alkyl groups counted at each charge position. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1396,7 +1440,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "vinyl",
               "text": "vinyl anion",
-              "why": "Its lone pair sits in an sp2 orbital, with more s character than sp3, and no alkyl group pushes on it, so it is not the worst."
+              "why": "Its lone pair sits in an sp2 orbital, with more s character than sp3. No alkyl group pushes on it either, so it is not the worst."
             },
             {
               "id": "allyl",
@@ -1406,12 +1450,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tbu",
               "text": "tert-butyl anion",
-              "why": "An sp3 lone pair, no resonance, and three alkyl groups pushing density onto it. Every factor points the wrong way."
+              "why": "Its lone pair is sp3 with nothing to share the charge, while three alkyl groups push density onto it. Every factor points the wrong way."
             }
           ]
         }
       },
-      "explanation": "A carbanion is worst with no resonance, an sp3 lone pair and many alkyl groups. tert-Butyl has all three.",
+      "explanation": "A carbanion is worst with no resonance, an sp3 lone pair and many alkyl groups. Each of those leaves the charge less supported. tert-Butyl has all three.",
       "provenance": "scripts/u1_pools_ab.py: least stable by dominance over charge positions, orbital and alkyl groups. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1436,22 +1480,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tie",
               "text": "They tie, one carbon neighbour each",
-              "why": "Same number of carbon neighbours, yes. The difference is the orbital: the vinyl lone pair is sp2, the ethyl one sp3."
+              "why": "They do have the same number of carbon neighbours, but the orbitals differ. The vinyl lone pair is sp2, the ethyl one sp3."
             },
             {
               "id": "vinyl",
               "text": "The vinyl anion",
-              "why": "Its lone pair sits in an sp2 orbital, a third s character, held closer than ethyl's sp3 pair. The alkyl count ties, so the orbital decides."
+              "why": "Its lone pair sits in an sp2 orbital, a third s character, held closer than ethyl's sp3 pair. With the alkyl count tied, the orbital decides."
             },
             {
               "id": "ethyl",
               "text": "The ethyl anion",
-              "why": "Ethyl's lone pair is sp3, the least s character. Nothing else in its favour here, so it sits below vinyl."
+              "why": "Ethyl's lone pair is sp3, the least s character. Nothing else is in its favour here, so it sits below vinyl."
             }
           ]
         }
       },
-      "explanation": "When nothing else differs, the carbanion whose lone pair has more s character is more stable.",
+      "explanation": "When nothing else differs, more s character wins. That lone pair sits closer to the nucleus, so the carbanion is more stable.",
       "provenance": "scripts/u1_pools_ab.py: dominance: same position count, sp2 against sp3, no alkyl group on vinyl. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1476,22 +1520,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "best",
               "text": "Also the best",
-              "why": "The same three methyls are at work, and they push the other way here. Donation that fills an empty orbital overfills a lone pair."
+              "why": "The same three methyls are at work. Here they push the other way. Donation that fills an empty orbital overfills a lone pair."
             },
             {
               "id": "worst",
               "text": "The worst of the alkyl anions",
-              "why": "Three alkyl groups donate onto the charged carbon. That rescues a cation and burdens an anion, so the ladder turns upside down."
+              "why": "Three alkyl groups donate onto the charged carbon. That rescues a cation but burdens an anion, so the ladder turns upside down."
             },
             {
               "id": "middle",
               "text": "Somewhere in the middle",
-              "why": "Nothing about tert-butyl is middling. It has the most alkyl groups of any alkyl anion, so it sits at one end."
+              "why": "Nothing about tert-butyl is middling. It has the most alkyl groups of any alkyl anion. That puts it at one end."
             }
           ]
         }
       },
-      "explanation": "Same alkyl groups, opposite effect: 3° is the best alkyl cation and the worst alkyl anion.",
+      "explanation": "The same alkyl groups have the opposite effect, because donation fills an empty orbital but crowds a lone pair. 3° is the best alkyl cation and the worst alkyl anion.",
       "provenance": "scripts/u1_pools_ab.py: cation and anion alkyl ladders both derived; tert-butyl tops one and bottoms the other. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1516,22 +1560,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "me",
               "text": "The methyl anion, no alkyl groups",
-              "why": "No alkyl groups is a real advantage, and the allyl anion has none on its charged carbons either: its middle carbon is the pi partner. So resonance decides."
+              "why": "Having no alkyl groups is a real advantage. The allyl anion has none on its charged carbons either (its middle carbon is the pi partner). Resonance has to decide."
             },
             {
               "id": "allyl",
               "text": "The allyl anion",
-              "why": "Its charge is shared between two carbons by resonance, and neither charged carbon carries an alkyl group. Methyl has to hold the whole charge on one carbon."
+              "why": "Resonance spreads its charge over two carbons, neither of which carries an alkyl group. Methyl has to hold the whole charge on one carbon."
             },
             {
               "id": "tie",
               "text": "They tie, both are primary or less",
-              "why": "Counting the vinyl group as an alkyl group misreads it. It is a pi bond that takes up half the charge, which pushes allyl ahead."
+              "why": "Counting the vinyl group as an alkyl group misreads it. It is a pi bond that takes up half the charge. That is what pushes allyl ahead."
             }
           ]
         }
       },
-      "explanation": "A neighbouring C=C is not an alkyl group. It shares a carbanion's charge by resonance.",
+      "explanation": "A neighbouring C=C is not an alkyl group. It helps a carbanion instead of hurting it, because it shares the charge by resonance.",
       "provenance": "scripts/u1_pools_ab.py: dominance: two charge positions against one, no alkyl group on either. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1541,7 +1585,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-ani-ladder-alkyl",
       "topic": "pka_and_acidity",
       "difficulty": 1050,
-      "problemPrompt": "Rank these four carbanions by stability, most stable first: methyl, ethyl, isopropyl and tert-butyl.",
+      "problemPrompt": "Rank the methyl, ethyl, isopropyl and tert-butyl carbanions by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -1568,9 +1612,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "tbu"
       ],
       "solution": {
-        "whatHappened": "Methyl, then ethyl, then isopropyl, then tert-butyl.",
-        "why": "Alkyl groups are weak electron donors. A cation wants that donation; a carbanion already holds a lone pair and a full negative charge, so each alkyl group makes it worse. The order is the cation ladder upside down.",
-        "lookAt": "Count the carbons on the charged carbon of each card. Fewest is most stable."
+        "whatHappened": "Methyl is the most stable here and tert-butyl the least, with ethyl and then isopropyl between them.",
+        "why": "Alkyl groups are weak electron donors. A cation welcomes that donation, but a carbanion already holds a lone pair with a full negative charge, so each alkyl group makes it worse. That turns the cation ladder upside down.",
+        "lookAt": "Count the carbons on the charged carbon of each card. Fewest is most stable, since each one pushes density onto a carbon that is already full."
       },
       "distractors": [
         {
@@ -1584,7 +1628,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "This is the carbocation ladder, tert-butyl first.",
-            "why": "Every step is the right size and in the wrong direction. Alkyl donation helps a cation and hurts a carbanion, so the anion ladder runs the other way.",
+            "why": "Every step is the right size but faces the wrong way. Alkyl donation helps a cation while it hurts a carbanion, so the anion ladder runs the other way.",
             "lookAt": "Put the anion with no carbon neighbours, methyl, in the first position."
           }
         },
@@ -1598,9 +1642,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "tbu"
           ],
           "explanation": {
-            "whatHappened": "Ethyl is placed above methyl.",
-            "why": "Ethyl has one alkyl group donating onto the charged carbon and methyl has none. For an anion, none is better.",
-            "lookAt": "Count carbon neighbours on those two: one against none."
+            "whatHappened": "Ethyl went above methyl.",
+            "why": "Ethyl has one alkyl group donating onto the charged carbon, while methyl has none. For an anion, none is better.",
+            "lookAt": "Look only at those two cards and count carbon neighbours on the charged carbon. Fewer is better for an anion."
           }
         },
         {
@@ -1613,9 +1657,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "ipr"
           ],
           "explanation": {
-            "whatHappened": "tert-Butyl is placed above isopropyl.",
-            "why": "tert-Butyl carries three alkyl groups and isopropyl two. Each one pushes more density onto a full carbon, so tert-butyl sits lowest.",
-            "lookAt": "Count carbon neighbours on those two: three against two."
+            "whatHappened": "This order has tert-butyl over isopropyl.",
+            "why": "tert-Butyl carries three alkyl groups to isopropyl's two. Each one pushes more density onto a full carbon, so tert-butyl sits lowest.",
+            "lookAt": "Count carbon neighbours on those two. It is three against two."
           }
         }
       ],
@@ -1624,15 +1668,15 @@ export const STAGE_AB_POOLS: UnitPools = {
           "carbanion_stability",
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these carbanions, most stable at the top.",
-        "brief": "The cation trend flips: alkyl groups push density onto a carbon that is already full.",
+        "prompt": "Drag these carbanions into order, most stable at the top.",
+        "brief": "The cation trend flips. Alkyl groups push density onto a carbon that is already full.",
         "criterion": "carbanion_stability",
         "direction": "descending",
         "notes": {
-          "me": "No alkyl groups pushing density onto the lone pair. The best of the four.",
+          "me": "No alkyl groups push density onto the lone pair, so this is the best of the four.",
           "et": "One alkyl group donating onto a carbon that already holds a negative charge.",
-          "ipr": "Two alkyl groups, so more unwanted donation.",
-          "tbu": "Three alkyl groups. The best cation of the four is the worst anion."
+          "ipr": "Two alkyl groups mean more unwanted donation.",
+          "tbu": "It has three alkyl groups. The best cation of the four is the worst anion."
         }
       },
       "trackEnds": {
@@ -1653,7 +1697,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "For carbanions the alkyl trend flips: methyl > 1° > 2° > 3°, because alkyl groups donate density onto a carbon that already has a lone pair.",
+      "explanation": "For carbanions the alkyl trend flips to methyl > 1° > 2° > 3°. Alkyl groups push density onto a carbon that already has a lone pair.",
       "provenance": "scripts/u1_pools_ab.py: alkyl groups counted on the charged carbon; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -1662,7 +1706,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-ani-ladder-s",
       "topic": "pka_and_acidity",
       "difficulty": 1150,
-      "problemPrompt": "Rank these four carbanions by stability, most stable first: ethynyl, vinyl, ethyl and tert-butyl.",
+      "problemPrompt": "Rank the ethynyl, vinyl, ethyl and tert-butyl carbanions by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -1689,9 +1733,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "sp3t"
       ],
       "solution": {
-        "whatHappened": "Ethynyl, then vinyl, then ethyl, then tert-butyl.",
-        "why": "An orbital with more s character holds its electrons closer to the nucleus, which steadies a negative charge: sp beats sp2 beats sp3. The two sp3 anions are then split by alkyl groups, and fewer is better.",
-        "lookAt": "Write sp, sp2 or sp3 beside each charged carbon, then count alkyl groups on the two that tie."
+        "whatHappened": "From the top it runs ethynyl, vinyl, ethyl, tert-butyl.",
+        "why": "An orbital with more s character holds its electrons closer to the nucleus, which steadies a negative charge. So sp beats sp2 beats sp3. The two sp3 anions are then split by alkyl groups, where fewer is better.",
+        "lookAt": "Write sp, sp2 or sp3 beside each charged carbon first, because the orbital decides before the alkyl groups do. Then count alkyl groups on the two that tie."
       },
       "distractors": [
         {
@@ -1704,9 +1748,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "sp"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put the sp anion, ethynyl, at the top and work down from there."
+            "whatHappened": "Each neighbouring pair is right, but you flipped the whole list.",
+            "why": "Most stable goes on top. Ethynyl's lone pair sits in an sp orbital, half s, so it is held closest to the nucleus.",
+            "lookAt": "Start with ethynyl, the sp anion, then work down."
           }
         },
         {
@@ -1719,9 +1763,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "sp3t"
           ],
           "explanation": {
-            "whatHappened": "Vinyl is placed above ethynyl.",
+            "whatHappened": "You ranked vinyl above ethynyl.",
             "why": "The ethynyl lone pair sits in an sp orbital, half s character. The vinyl one is sp2, a third s. More s character holds the charge closer to the nucleus.",
-            "lookAt": "Compare the orbital on those two charged carbons: sp against sp2."
+            "lookAt": "Compare the orbital on those two charged carbons. One is sp, the other sp2."
           }
         },
         {
@@ -1734,8 +1778,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "sp3"
           ],
           "explanation": {
-            "whatHappened": "tert-Butyl is placed above ethyl.",
-            "why": "Both lone pairs are sp3, so the orbital ties. tert-Butyl then has three alkyl groups pushing density onto the charge and ethyl has one.",
+            "whatHappened": "tert-Butyl sits higher than ethyl here.",
+            "why": "Both lone pairs are sp3, so the orbital ties. tert-Butyl then has three alkyl groups pushing density onto the charge, ethyl only one.",
             "lookAt": "Those two tie on the orbital, so count alkyl groups."
           }
         }
@@ -1745,15 +1789,15 @@ export const STAGE_AB_POOLS: UnitPools = {
           "carbanion_stability",
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these carbanions, most stable at the top.",
+        "prompt": "Drag these carbanions into order, most stable at the top.",
         "brief": "Name the orbital that holds each lone pair first.",
         "criterion": "carbanion_stability",
         "direction": "descending",
         "notes": {
           "sp": "The lone pair sits in an sp orbital, 50 percent s, held closest to the nucleus.",
-          "sp2": "An sp2 lone pair, 33 percent s. Held less tightly than sp, more than sp3.",
-          "sp3": "An sp3 lone pair, 25 percent s, plus one alkyl group.",
-          "sp3t": "Also sp3, and three alkyl groups instead of one."
+          "sp2": "The lone pair is sp2, 33 percent s. It is held less tightly than sp, more tightly than sp3.",
+          "sp3": "The lone pair is sp3, 25 percent s, on a carbon with one alkyl group.",
+          "sp3t": "The lone pair is also sp3, but this carbon has three alkyl groups instead of one."
         }
       },
       "trackEnds": {
@@ -1774,7 +1818,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "More s character steadies a carbanion: sp > sp2 > sp3. When the orbital ties, fewer alkyl groups wins.",
+      "explanation": "More s character steadies a carbanion, so sp > sp2 > sp3. When the orbital ties, the anion with fewer alkyl groups is more stable.",
       "provenance": "scripts/u1_pools_ab.py: hybridisation read from the bonds at the charged carbon; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -1783,7 +1827,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-ani-ladder-res",
       "topic": "pka_and_acidity",
       "difficulty": 1200,
-      "problemPrompt": "Rank these four carbanions by stability, most stable first: pentadienyl, allyl, methyl and ethyl.",
+      "problemPrompt": "Rank the pentadienyl, allyl, methyl and ethyl carbanions by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -1810,9 +1854,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "et"
       ],
       "solution": {
-        "whatHappened": "Pentadienyl, then allyl, then methyl, then ethyl.",
-        "why": "Resonance helps an anion just as it helps a cation: the charge spread over three carbons beats two, and two beats one. Between the two with no resonance, the alkyl group on ethyl pushes it below methyl.",
-        "lookAt": "Push arrows on each card until the charge stops moving and count the carbons it visited."
+        "whatHappened": "Pentadienyl is on top and allyl second. Of the two with no resonance, methyl comes before ethyl.",
+        "why": "Resonance helps an anion the same way it helps a cation, so a charge spread over three carbons beats two, which beats one. Between the two with no resonance, the alkyl group on ethyl pushes it below methyl.",
+        "lookAt": "Push arrows on each card until the charge stops moving, then count the carbons it visited, since the more carbons share it, the more stable the anion."
       },
       "distractors": [
         {
@@ -1825,9 +1869,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "penta"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put the anion with two conjugated C=C at the top and work down from there."
+            "whatHappened": "You have it in reverse.",
+            "why": "Since the top is for the most stable anion, the one whose charge spreads over three carbons belongs there.",
+            "lookAt": "Put the anion with two conjugated C=C first."
           }
         },
         {
@@ -1840,9 +1884,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "et"
           ],
           "explanation": {
-            "whatHappened": "Methyl is placed above the allyl anion.",
-            "why": "Methyl has no alkyl groups, which is good for an anion, and so does the allyl anion: its middle carbon is the pi partner, not an alkyl group. Only allyl also shares the charge, so it sits higher.",
-            "lookAt": "Draw the second contributor of the allyl anion and see where the charge goes."
+            "whatHappened": "Methyl ended up above the allyl anion.",
+            "why": "Methyl has no alkyl groups, a plus for an anion. Neither does the allyl anion, because its middle carbon is the pi partner, not an alkyl group. Only allyl also shares the charge, so it ranks higher.",
+            "lookAt": "Draw the second contributor of the allyl anion to see where the charge goes."
           }
         },
         {
@@ -1855,8 +1899,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "me"
           ],
           "explanation": {
-            "whatHappened": "Ethyl is placed above methyl.",
-            "why": "Neither has resonance, so alkyl groups decide, and for an anion an alkyl group hurts. Ethyl has one and methyl has none.",
+            "whatHappened": "You put ethyl over methyl.",
+            "why": "With no resonance in either, alkyl groups decide. For an anion each one hurts. Ethyl has one, methyl none.",
             "lookAt": "Count alkyl groups on those two charged carbons."
           }
         }
@@ -1866,15 +1910,15 @@ export const STAGE_AB_POOLS: UnitPools = {
           "carbanion_stability",
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these carbanions, most stable at the top.",
+        "prompt": "Drag these carbanions into order, most stable at the top.",
         "brief": "Count the carbons that share the charge, then the alkyl groups.",
         "criterion": "carbanion_stability",
         "direction": "descending",
         "notes": {
           "penta": "Two pi bonds share the charge over three carbons.",
           "allyl": "One pi bond shares the charge over two carbons.",
-          "me": "No resonance and no alkyl groups.",
-          "et": "No resonance, and one alkyl group pushing density onto the charge."
+          "me": "It has no resonance, but no alkyl groups either.",
+          "et": "It has no resonance, plus one alkyl group pushing density onto the charge."
         }
       },
       "trackEnds": {
@@ -1895,7 +1939,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Resonance stabilises a carbanion: more carbons sharing the charge is better. With no resonance, fewer alkyl groups wins.",
+      "explanation": "Resonance stabilises a carbanion, so the more carbons that share the charge, the better. With no resonance, the anion with fewer alkyl groups comes out ahead.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier, alkyl groups counted per position; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -1904,7 +1948,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-ani-ring",
       "topic": "pka_and_acidity",
       "difficulty": 1150,
-      "problemPrompt": "Rank three six-ring carbanions by stability, most stable first: cyclohex-2-enyl, cyclohexyl and 1-methylcyclohexyl.",
+      "problemPrompt": "Rank three six-ring carbanions by stability, most stable first. They are cyclohex-2-enyl, cyclohexyl and 1-methylcyclohexyl.",
       "criterionText": "most stable",
       "items": [
         {
@@ -1926,9 +1970,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "me"
       ],
       "solution": {
-        "whatHappened": "Cyclohex-2-enyl, then cyclohexyl, then 1-methylcyclohexyl.",
-        "why": "Only cyclohex-2-enyl can share its charge by resonance, so it is first. The other two have none, and for a carbanion each alkyl group on the charged carbon makes it worse, so the tertiary one is last.",
-        "lookAt": "Look for a C=C next to the charge first, then count carbons on the charged carbon: fewer is better."
+        "whatHappened": "Cyclohex-2-enyl is the most stable of the three. Cyclohexyl is next, and 1-methylcyclohexyl is last.",
+        "why": "Only cyclohex-2-enyl can share its charge by resonance, so it comes first. The other two have none, which leaves alkyl groups to decide, and for a carbanion each one on the charged carbon makes it worse. The tertiary one is last.",
+        "lookAt": "Look for a C=C next to the charge first, since resonance helps an anion. Then count carbons on the charged carbon, where fewer is better."
       },
       "distractors": [
         {
@@ -1940,9 +1984,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "ene"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put the cyclohex-2-enyl anion at the top and work down from there."
+            "whatHappened": "Read top to bottom, this goes from least to most stable.",
+            "why": "Turn it over. Cyclohex-2-enyl is the only one that can share its charge by resonance, so it starts the ladder.",
+            "lookAt": "Begin with the cyclohex-2-enyl anion."
           }
         },
         {
@@ -1954,9 +1998,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "cy"
           ],
           "explanation": {
-            "whatHappened": "1-Methylcyclohexyl is placed above cyclohexyl.",
-            "why": "That is the cation trend. A carbanion already holds a lone pair, so the extra alkyl group on the tertiary one pushes in density it does not want.",
-            "lookAt": "Count carbons on the charged carbon of those two: for an anion, fewer wins."
+            "whatHappened": "1-Methylcyclohexyl went above cyclohexyl.",
+            "why": "Tertiary would top a cation ladder. A carbanion already holds a lone pair. The extra alkyl group on the tertiary one pushes in density it does not want.",
+            "lookAt": "Count carbons on the charged carbon of those two. For an anion, the one with fewer is more stable."
           }
         },
         {
@@ -1968,9 +2012,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "me"
           ],
           "explanation": {
-            "whatHappened": "Cyclohexyl is placed above cyclohex-2-enyl.",
-            "why": "Cyclohex-2-enyl shares its charge with the far end of the C=C; cyclohexyl keeps it on one carbon. Resonance outranks substitution here.",
-            "lookAt": "Push the lone pair of the cyclohex-2-enyl anion into the C=C and see where the charge lands."
+            "whatHappened": "This order puts cyclohexyl over cyclohex-2-enyl.",
+            "why": "Cyclohex-2-enyl shares its charge with the far end of the C=C, while cyclohexyl keeps it on one carbon. Resonance outranks substitution here.",
+            "lookAt": "Push the lone pair of the cyclohex-2-enyl anion into the C=C to see where the charge lands."
           }
         }
       ],
@@ -1979,14 +2023,14 @@ export const STAGE_AB_POOLS: UnitPools = {
           "carbanion_stability",
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these ring carbanions, most stable at the top.",
-        "brief": "Resonance first. Then remember the alkyl trend flips for anions.",
+        "prompt": "Drag these ring carbanions into order, most stable at the top.",
+        "brief": "Check resonance first, then the alkyl trend. That trend flips for anions.",
         "criterion": "carbanion_stability",
         "direction": "descending",
         "notes": {
-          "ene": "The C=C next door shares the charge with the far end of the allyl unit. Resonance helps an anion just as it helps a cation.",
-          "cy": "A secondary carbanion with no pi bond nearby, so one carbon holds the whole charge.",
-          "me": "Tertiary is the worst place for a carbanion: three alkyl groups donating onto it, and no resonance."
+          "ene": "The C=C next door shares the charge with the far end of the allyl unit. Resonance helps an anion the same way it helps a cation.",
+          "cy": "It is a secondary carbanion with no pi bond nearby. One carbon holds the whole charge.",
+          "me": "Tertiary is the worst place for a carbanion. Three alkyl groups donate onto it, with no resonance to help."
         }
       },
       "trackEnds": {
@@ -2007,7 +2051,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Resonance helps an anion just as it helps a cation. With no resonance, the more substituted carbanion is the less stable one.",
+      "explanation": "Resonance helps an anion the same way it helps a cation. With no resonance, the more substituted carbanion is less stable. Each alkyl group pushes more density onto the lone pair.",
       "provenance": "scripts/u1_pools_ab.py: charge positions, orbital and alkyl groups counted; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     {
@@ -2103,8 +2147,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Taking an H from C3 leaves a lone pair next to the C=C, so the charge is shared by C3 and C1. The other sp3 carbons give anions with no resonance and more alkyl groups pushing on them.",
-          "lookAt": "Take the H from C3, the allylic carbon, right next to the C=C. The pi bond shares the negative charge.",
+          "why": "Taking an H from C3 leaves a lone pair next to the C=C, which lets C3 share the charge with C1. The other sp3 carbons give anions with no resonance and more alkyl groups pushing on them.",
+          "lookAt": "Take the H from C3, the allylic carbon, right next to the C=C, because the pi bond can then share the negative charge.",
           "start": "C=CCCC",
           "misses": [
             {
@@ -2124,7 +2168,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Resonance makes the allylic C-H the most acidic sp3 C-H in an alkene.",
+      "explanation": "Resonance makes the allylic C-H the most acidic sp3 C-H in an alkene. The anion left behind spreads over two carbons.",
       "provenance": "scripts/u1_pools_ab.py: every sp3 carbanion of pent-1-ene built and ranked with the script's anion model (resonance, then orbital, then alkyl groups); contributors share one InChI. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2145,28 +2189,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the trend alkyl radicals follow.",
+          "prompt": "Alkyl radicals follow one of these trends. Pick it.",
           "correctOptionId": "cation",
           "options": [
             {
               "id": "none",
               "text": "No trend, alkyl radicals all tie",
-              "why": "They do not tie. Each carbon on the radical carbon donates a little into its half-empty orbital, so substitution matters."
+              "why": "They do not tie. Each carbon on the radical carbon donates a little into its half-empty orbital. A little is still enough for substitution to count."
             },
             {
               "id": "anion",
               "text": "The anion trend, methyl best",
-              "why": "A carbanion has a full lone pair, so donation hurts it. A radical is one electron short of an octet, so donation helps, as for a cation."
+              "why": "A carbanion has a full lone pair, so donation hurts it. A radical is one electron short of an octet. Donation helps it the way it helps a cation."
             },
             {
               "id": "cation",
               "text": "The cation trend, 3° best",
-              "why": "The radical carbon is one electron short of an octet, so it welcomes donation from alkyl groups, just as a cation does."
+              "why": "The radical carbon is one electron short of an octet. It welcomes donation from alkyl groups, as a cation does."
             }
           ]
         }
       },
-      "explanation": "Radicals are electron poor, so they follow the cation trend: 3° > 2° > 1° > methyl.",
+      "explanation": "Radicals are electron poor, so they follow the cation trend of 3° > 2° > 1° > methyl.",
       "provenance": "scripts/u1_pools_ab.py: radical, cation and anion alkyl comparisons all derived; radical and cation agree. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2191,22 +2235,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "short",
               "text": "The carbon is one electron short of an octet",
-              "why": "Seven valence electrons leaves the radical carbon electron poor, so donation from neighbouring C-H bonds helps it, as it helps a cation."
+              "why": "With seven valence electrons, the radical carbon is electron poor. Nearby C-H bonds donate to it, as they do to a cation."
             },
             {
               "id": "neg",
               "text": "The radical carbon is negatively charged",
-              "why": "A radical carries no charge. It has one unpaired electron, which leaves it one short of an octet."
+              "why": "A radical carries no charge. It has one unpaired electron, one short of an octet."
             },
             {
               "id": "pull",
               "text": "Alkyl groups pull density away from it",
-              "why": "Alkyl groups donate rather than withdraw, and an electron-poor radical carbon welcomes that donation."
+              "why": "You picked a pull. Alkyl groups donate rather than pull. An electron-poor radical carbon gains from that push."
             }
           ]
         }
       },
-      "explanation": "A radical carbon has seven valence electrons, one short of an octet, so electron donation from alkyl groups stabilises it.",
+      "explanation": "A radical carbon has seven valence electrons, one short of an octet. So alkyl groups that donate make it more stable.",
       "provenance": "scripts/u1_pools_ab.py: radical carbon electron count from RDKit (one radical electron, no charge). OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2231,22 +2275,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "vinyl",
               "text": "vinyl radical",
-              "why": "The odd electron sits on a carbon of the C=C itself, in an orbital that cannot overlap the pi bond, so there is no second contributor."
+              "why": "The odd electron sits on a carbon of the C=C itself, in an orbital that cannot overlap the pi bond. Without that overlap there is no second contributor."
             },
             {
               "id": "propyl",
               "text": "propyl radical",
-              "why": "A primary radical with no pi bond nearby. One carbon holds the odd electron alone."
+              "why": "This is a primary radical with no pi bond nearby. One carbon holds the odd electron alone."
             },
             {
               "id": "allyl",
               "text": "allyl radical",
-              "why": "The C=C next door shares the odd electron between both ends. Resonance makes allylic radicals among the most stable you will meet."
+              "why": "The C=C next door shares the odd electron between both ends. That makes allylic radicals some of the most stable you will see."
             }
           ]
         }
       },
-      "explanation": "An allylic radical is shared between two carbons by resonance, which beats any simple alkyl radical.",
+      "explanation": "Resonance spreads an allylic radical over two carbons. That is why it beats any simple alkyl radical.",
       "provenance": "scripts/u1_pools_ab.py: ranking by charge positions then substitution; positions found through the cation analogue. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2272,22 +2316,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "half",
               "text": "Alkyl groups help a half-filled orbital less",
-              "why": "Right. An empty p orbital gains a lot from alkyl donation, so for a cation substitution keeps up with resonance. A half-filled one gains only a little, so for a radical resonance dominates."
+              "why": "An empty p orbital gains a lot from alkyl donation. That is how substitution keeps up with resonance in a cation. A half-filled one gains only a little, so in a radical resonance dominates."
             },
             {
               "id": "forms",
               "text": "The radical has more resonance forms",
-              "why": "Count them. The allylic radical and the allylic cation each share over the same two end carbons, so both have two contributors. The difference is what alkyl groups are worth."
+              "why": "Count them. The allylic radical shares over the same two end carbons as the allylic cation, so both have two contributors. The difference is what alkyl groups are worth."
             },
             {
               "id": "charge",
               "text": "Resonance only works on charged species",
-              "why": "Resonance spreads an odd electron just as it spreads a charge. That is why the allylic radical is so stable in the first place."
+              "why": "Resonance spreads an odd electron the same way it spreads a charge. That is why the allylic radical is so stable."
             }
           ]
         }
       },
-      "explanation": "Alkyl groups help an empty orbital a lot and a half-filled one only a little. So for cations resonance is worth about one extra carbon, but for radicals resonance dominates and an allylic radical beats a 3° one.",
+      "explanation": "Alkyl groups help an empty orbital a lot, a half-filled one only a little. For cations, resonance is worth about one extra carbon. For radicals, resonance wins, and an allylic radical beats a 3° one.",
       "provenance": "scripts/u1_pools_ab.py: radical model (resonance first) against the cation takeaway scale (max + n - 1); both share over two carbons. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2306,29 +2350,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "As cations these two tie. As radicals, pick the more stable one and the reason.",
-          "brief": "A radical carbon has one electron in its p orbital; a cation's is empty.",
+          "prompt": "As cations these two tie. Pick the more stable radical and the reason.",
+          "brief": "A radical carbon has one electron in its p orbital. A cation's p orbital is empty.",
           "correctOptionId": "allylic",
           "options": [
             {
               "id": "tbu",
-              "text": "tert-Butyl: three carbons beat two",
-              "why": "That is substitution alone. As cations it keeps up with resonance, so they tie. A half-filled orbital gains much less from alkyl groups, so for radicals the resonance side pulls ahead."
+              "text": "tert-Butyl, because three carbons beat two",
+              "why": "That is substitution alone. As cations the two tie, because substitution keeps up with resonance there. A half-filled orbital gains much less from alkyl groups, so for radicals the resonance side pulls ahead."
             },
             {
               "id": "allylic",
-              "text": "But-3-en-2-yl: resonance beats alkyl help here",
-              "why": "Right. Alkyl groups help an empty orbital a lot and a half-filled one only a little. So for the cations substitution keeps up, but for the radicals resonance dominates."
+              "text": "But-3-en-2-yl, since resonance beats alkyl help",
+              "why": "An empty orbital takes a lot of help from alkyl groups, a half-filled one only a little. So for the cations substitution keeps up, but for the radicals resonance dominates."
             },
             {
               "id": "tie",
-              "text": "Neither: they tie, as the cations do",
-              "why": "The cations tie because an empty orbital takes all the alkyl help it can get. A radical's orbital already holds one electron, so alkyl help is worth less and resonance decides."
+              "text": "Neither, because they tie as the cations do",
+              "why": "The cations tie because an empty orbital takes all the alkyl help it can get. A radical's orbital already holds one electron. Alkyl help is worth less there, so resonance gets the final say."
             }
           ]
         }
       },
-      "explanation": "Alkyl groups help an empty orbital a lot and a half-filled one only a little. So a 2° allylic cation ties 3°, but a 2° allylic radical beats it.",
+      "explanation": "The difference is the orbital. Alkyl help matters a lot to an empty one, much less to a half-filled one. So a 2° allylic cation ties 3°, but a 2° allylic radical beats it.",
       "provenance": "scripts/u1_pools_ab.py: cation takeaway scale (max + n - 1): but-3-en-2-yl 2 + 1 = tert-butyl 3; radical model (resonance first) ranks the allylic radical above 3°. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2353,22 +2397,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "ch2",
               "text": "Only on the CH2 carbon",
-              "why": "The CH2 carbon sits next to the ring's pi system, so the odd electron is shared into it. Push one electron at a time and it reaches three ring carbons."
+              "why": "The CH2 carbon sits next to the ring's pi system, so the odd electron spreads into the ring. Push one electron at a time to watch it reach three ring carbons."
             },
             {
               "id": "all",
               "text": "On the CH2 and every ring carbon",
-              "why": "It skips carbons, the same every-other pattern as the allyl system. The ring carbon bonded to the CH2, and the two one step further round, never carry it."
+              "why": "It skips carbons, in the same every-other pattern as the allyl system. The ring carbon bonded to the CH2 carries none of it. Nor do the two ring carbons one step further round."
             },
             {
               "id": "op",
               "text": "On the CH2 and three ring carbons",
-              "why": "Shift one electron at a time into the ring. It lands on the two ring carbons beside the one bonded to CH2, and on the carbon straight across: four carbons in all. Chemists call these ortho and para, names the aromatic unit explains."
+              "why": "Shift one electron at a time into the ring. It lands on the two ring carbons beside the one bonded to CH2, then on the carbon straight across. Count the CH2 too and that is four carbons. Chemists call these ortho and para, names the aromatic unit explains."
             }
           ]
         }
       },
-      "explanation": "A benzylic radical is shared by the CH2 carbon and three ring carbons: the two beside the ring carbon bonded to CH2, and the one straight across. That delocalisation makes it among the most stable radicals.",
+      "explanation": "Benzylic means one bond from a benzene ring, the way allylic means one bond from a C=C. A benzylic radical spreads over the CH2 and three ring carbons. Those are the two beside the ring carbon bonded to CH2, plus the one across. Spread over four carbons, it is one of the most stable radicals.",
       "provenance": "scripts/u1_pools_ab.py: positions from ResonanceMolSupplier on the benzyl cation analogue: CH2, two ortho, para. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2398,17 +2442,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "sec",
               "text": "The one with the dot on the 2° carbon",
-              "why": "Two carbon neighbours feed that half-empty orbital, so this picture is lower in energy. Radicals follow the cation pattern here."
+              "why": "Two carbon neighbours feed that half-filled orbital. That lowers the energy of this drawing. Radicals follow the cation pattern here."
             },
             {
               "id": "equal",
               "text": "Both count equally",
-              "why": "Both are real, and the methyl makes one end the better home for the odd electron."
+              "why": "Both are real. Still, the methyl makes one end the better home for the odd electron."
             }
           ]
         }
       },
-      "explanation": "As for cations, the radical contributor with the odd electron on the more substituted carbon counts for more.",
+      "explanation": "As for cations, the contributor with the odd electron on the more substituted carbon counts for more. More carbons there donate into the half-filled orbital.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms one species through the cation analogue; substitution counted at each position. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2438,17 +2482,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "et",
               "text": "ethyl radical",
-              "why": "One carbon neighbour is a little help, and that is more than methyl gets."
+              "why": "One carbon neighbour is a little help, more than methyl gets."
             },
             {
               "id": "me",
               "text": "methyl radical",
-              "why": "No carbon neighbours and no resonance. Nothing helps the odd electron at all."
+              "why": "Nothing helps the odd electron here. It has no carbon neighbours, nor any C=C to share with."
             }
           ]
         }
       },
-      "explanation": "With no carbon neighbours and no resonance, the methyl radical is the least stable.",
+      "explanation": "The methyl radical has no carbon neighbours and no resonance. Nothing donates to it or shares its odd electron, so it is the least stable.",
       "provenance": "scripts/u1_pools_ab.py: least stable by charge positions then substitution. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2474,12 +2518,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c1",
               "text": "On a carbon of the C=C",
-              "why": "That leaves the odd electron on the alkene carbon itself, in an orbital at right angles to the pi bond, so the pi electrons cannot share it and there is no resonance."
+              "why": "You picked C1. That leaves the odd electron on a C=C carbon itself, at right angles to the pi bond. The pi electrons cannot share it there."
             },
             {
               "id": "c3",
               "text": "On the carbon next to the C=C",
-              "why": "That is the allylic carbon. The radical left behind is shared with the far end of the alkene, so it is the cheapest one to make."
+              "why": "That is the allylic carbon. Because the radical left behind spreads to the far end of the alkene, this H costs the least to remove."
             },
             {
               "id": "c4",
@@ -2489,7 +2533,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The allylic position gives the most stable radical, because the odd electron is shared with the far end of the C=C.",
+      "explanation": "The allylic position gives the most stable radical, because the far end of the C=C shares the odd electron.",
       "provenance": "scripts/u1_pools_ab.py: the three radicals built and ranked by charge positions then substitution. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2499,7 +2543,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-rad-alkyl",
       "topic": "allylic_halogenation",
       "difficulty": 1100,
-      "problemPrompt": "Rank four alkyl radicals by stability, most stable first: tert-butyl, isopropyl, ethyl and methyl.",
+      "problemPrompt": "Rank the tert-butyl, isopropyl, ethyl and methyl radicals by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -2526,9 +2570,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "me"
       ],
       "solution": {
-        "whatHappened": "tert-Butyl, then isopropyl, then ethyl, then methyl.",
-        "why": "A radical carbon is one electron short of an octet, so each alkyl group on it donates a little density and helps. More carbons on the radical carbon, more stable: 3° > 2° > 1° > methyl, the cation trend.",
-        "lookAt": "Count the carbons bonded to each radical carbon: more is better for a radical."
+        "whatHappened": "It runs tert-butyl, isopropyl, ethyl, methyl, the same way the cations ran.",
+        "why": "A radical carbon is one electron short of an octet, so each alkyl group on it helps a little by donating density. The more carbons on the radical carbon, the more stable it is. That gives 3° > 2° > 1° > methyl, the same as the cation trend.",
+        "lookAt": "Count the carbons bonded to each radical carbon. More is better here, since a radical is short of electrons the way a cation is."
       },
       "distractors": [
         {
@@ -2541,9 +2585,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "tbu"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put tert-butyl at the top and work down from there."
+            "whatHappened": "The ranking holds pair by pair, but it starts from the least stable radical.",
+            "why": "Most stable belongs on top. With three carbons donating to its radical carbon, that is tert-butyl.",
+            "lookAt": "Put tert-butyl first."
           }
         },
         {
@@ -2556,7 +2600,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             "me"
           ],
           "explanation": {
-            "whatHappened": "Isopropyl is placed above tert-butyl.",
+            "whatHappened": "Isopropyl ended up above tert-butyl.",
             "why": "Three carbon neighbours beat two. A radical is electron poor, so each extra alkyl group helps it.",
             "lookAt": "Count carbons on the radical carbon of those two."
           }
@@ -2571,7 +2615,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             "me"
           ],
           "explanation": {
-            "whatHappened": "Ethyl is placed above isopropyl.",
+            "whatHappened": "You ranked ethyl higher than isopropyl.",
             "why": "Isopropyl's radical carbon has two carbon neighbours, ethyl's has one. More donation means more stable.",
             "lookAt": "Count carbons on the radical carbon of those two."
           }
@@ -2582,15 +2626,15 @@ export const STAGE_AB_POOLS: UnitPools = {
           "radical_stability",
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these radicals, most stable at the top.",
-        "brief": "No resonance in any of them. Count what is attached to each radical carbon.",
+        "prompt": "Drag these radicals into order, most stable at the top.",
+        "brief": "None of them has resonance, so count the carbons on each radical carbon.",
         "criterion": "radical_stability",
         "direction": "descending",
         "notes": {
           "tbu": "Three carbon neighbours donate into the half-empty orbital. Radicals follow the cation trend, so 3° is first.",
-          "ipr": "Two carbon neighbours: good help, one less than tert-butyl.",
+          "ipr": "It has two carbon neighbours. That is good help but one less than tert-butyl.",
           "et": "One carbon neighbour gives a little hyperconjugation.",
-          "me": "No carbon neighbours at all, so nothing helps the odd electron."
+          "me": "No carbon neighbours, so nothing helps the odd electron."
         }
       },
       "trackEnds": {
@@ -2611,7 +2655,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Alkyl radicals follow the cation trend: 3° > 2° > 1° > methyl, because the radical carbon is electron poor.",
+      "explanation": "Alkyl radicals follow the cation trend, 3° > 2° > 1° > methyl. The radical carbon is electron poor too.",
       "provenance": "scripts/u1_pools_ab.py: ranking by charge positions then substitution, the radical model in the script header; every adjacent pair checked decidable. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only."
     }),
     {
@@ -2635,22 +2679,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tbu",
               "text": "tert-Butyl, it is 3°",
-              "why": "Three carbon neighbours is the best substitution can do, and resonance is worth more for a radical. The benzylic odd electron is spread over four carbons."
+              "why": "Three carbon neighbours is the best substitution can do. For a radical, resonance is worth more. The benzylic odd electron is spread over four carbons."
             },
             {
               "id": "benzyl",
               "text": "Benzyl",
-              "why": "Its odd electron is shared over four carbons through the ring. For radicals, resonance like this outweighs being 3°."
+              "why": "Through the ring, four carbons share its odd electron. For radicals, resonance like this outweighs being 3°."
             },
             {
               "id": "tie",
               "text": "They tie",
-              "why": "They do not. A benzylic C-H is weaker than a tertiary one, which is how we know the benzylic radical sits lower."
+              "why": "They do not. A benzylic C-H is weaker than a tertiary one. That is how we know the benzylic radical sits lower."
             }
           ]
         }
       },
-      "explanation": "For radicals, allylic and benzylic resonance beats substitution: a benzylic radical is more stable than a 3° alkyl one.",
+      "explanation": "For radicals, allylic and benzylic resonance beats substitution, so a benzylic radical is more stable than a 3° alkyl one.",
       "provenance": "scripts/u1_pools_ab.py: radical model: resonance first, then substitution. The radical takeaway names allylic and benzylic as the best. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2660,7 +2704,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-rad-ring",
       "topic": "allylic_halogenation",
       "difficulty": 1150,
-      "problemPrompt": "Rank three six-ring radicals by stability, most stable first: cyclohex-2-enyl, 1-methylcyclohexyl and cyclohexyl.",
+      "problemPrompt": "Rank three six-ring radicals by stability, most stable first. They are cyclohex-2-enyl, 1-methylcyclohexyl and cyclohexyl.",
       "criterionText": "most stable",
       "items": [
         {
@@ -2682,9 +2726,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "cy"
       ],
       "solution": {
-        "whatHappened": "Cyclohex-2-enyl, then 1-methylcyclohexyl, then cyclohexyl.",
+        "whatHappened": "Cyclohex-2-enyl goes first. After it comes 1-methylcyclohexyl, and cyclohexyl is last.",
         "why": "Only cyclohex-2-enyl can share its odd electron by resonance, so it is first. Without resonance, substitution decides, and for a radical more carbons on the radical carbon is better, so tertiary beats secondary.",
-        "lookAt": "Look for a C=C next to the radical carbon first, then count carbons on it."
+        "lookAt": "Look for a C=C next to the radical carbon first, since for radicals resonance outweighs substitution. Then count carbons on it."
       },
       "distractors": [
         {
@@ -2696,9 +2740,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "ene"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put the cyclohex-2-enyl radical at the top and work down from there."
+            "whatHappened": "You started from the bottom of the ladder.",
+            "why": "Swap the ends. For a radical, resonance outweighs substitution, so cyclohex-2-enyl goes on top.",
+            "lookAt": "Begin with the cyclohex-2-enyl radical."
           }
         },
         {
@@ -2710,9 +2754,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "cy"
           ],
           "explanation": {
-            "whatHappened": "1-Methylcyclohexyl is placed above cyclohex-2-enyl.",
-            "why": "Being 3° helps, but resonance helps more: the allylic radical spreads its odd electron over two carbons.",
-            "lookAt": "Push one electron of the C=C toward the radical carbon of cyclohex-2-enyl and see where the odd electron lands."
+            "whatHappened": "You put 1-methylcyclohexyl above cyclohex-2-enyl.",
+            "why": "Being 3° helps, but resonance helps more. The allylic radical spreads its odd electron over two carbons.",
+            "lookAt": "Push one electron of the C=C toward the radical carbon of cyclohex-2-enyl to find where the odd electron lands."
           }
         },
         {
@@ -2724,9 +2768,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "me"
           ],
           "explanation": {
-            "whatHappened": "Cyclohexyl is placed above 1-methylcyclohexyl.",
-            "why": "That is the anion trend. A radical is electron poor, so the extra methyl on the tertiary carbon helps it.",
-            "lookAt": "Count carbons on the radical carbon of those two: for a radical, more wins."
+            "whatHappened": "Cyclohexyl sits above 1-methylcyclohexyl here.",
+            "why": "That is the anion trend. Because a radical is electron poor, the extra methyl on the tertiary carbon helps it.",
+            "lookAt": "Count carbons on the radical carbon of those two. For a radical, the one with more is more stable."
           }
         }
       ],
@@ -2735,14 +2779,14 @@ export const STAGE_AB_POOLS: UnitPools = {
           "radical_stability",
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these ring radicals, most stable at the top.",
+        "prompt": "Drag these ring radicals into order, most stable at the top.",
         "brief": "Look for resonance first, then count carbons on the radical carbon.",
         "criterion": "radical_stability",
         "direction": "descending",
         "notes": {
-          "ene": "Allylic: the C=C next door shares the odd electron with the far end, and resonance counts for more than one extra alkyl group.",
+          "ene": "This one is allylic. The C=C next door shares the odd electron with the far end. For a radical, that resonance counts for more than one extra alkyl group.",
           "me": "Tertiary is the best a plain alkyl radical can do, with no resonance.",
-          "cy": "Secondary with no resonance. It loses to both of the others."
+          "cy": "It is secondary with no resonance. It loses to both of the others."
         }
       },
       "trackEnds": {
@@ -2763,7 +2807,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Allylic resonance outweighs substitution for radicals: a 2° allylic radical beats a 3° alkyl one, which beats a 2° alkyl one.",
+      "explanation": "Allylic resonance outweighs substitution for radicals, because a half-filled orbital gains little from alkyl groups. A 2° allylic radical beats a 3° alkyl one, which beats a 2° alkyl one.",
       "provenance": "scripts/u1_pools_ab.py: radical model: resonance first, then substitution; every adjacent pair checked decidable. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only."
     }),
     {
@@ -2781,7 +2825,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Methylcyclohexane, Br2, light. Draw the major monobromide.",
+          "prompt": "Methylcyclohexane reacts with Br2 and light. Draw the major monobromide.",
           "brief": "Br• takes one H first. Picture the radical each H would leave.",
           "visual": {
             "kind": "scheme",
@@ -2903,8 +2947,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Br• is choosy: it takes the H that leaves the most stable radical. Here that is the tertiary ring carbon carrying the methyl, so Br ends up there.",
-          "lookAt": "Take the H from the carbon with three carbons around it, the tertiary one, then put Br where that H was.",
+          "why": "Br• is choosy and takes the H that leaves the most stable radical. Here that is the tertiary ring carbon carrying the methyl. Br ends up there.",
+          "lookAt": "Take the H from the carbon with three carbons around it, the tertiary one, then put Br where that H was, since that carbon gives the most stable radical.",
           "start": "CC1CCCCC1",
           "misses": [
             {
@@ -2938,7 +2982,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Bromination goes through the most stable radical: tertiary beats secondary beats primary.",
+      "explanation": "Bromination goes through the most stable radical. So 3° beats 2°, which beats 1°.",
       "provenance": "scripts/u1_pools_ab.py: every H abstraction built, the radicals ranked with the script's radical model, Br placed on the winner; name checked with OPSIN. OpenStax Organic Chemistry 10.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2964,22 +3008,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "pri",
               "text": "The one with + on the 1° carbon",
-              "why": "One carbon neighbour helps there. Two methyls help at the other end, so this is the smaller share."
+              "why": "One carbon neighbour helps there. The other end has two methyls helping, so this end takes the smaller share."
             },
             {
               "id": "equal",
               "text": "Both count equally",
-              "why": "Both are real, and one puts the charge where three carbons help it."
+              "why": "Both are real, but only one puts the charge where three carbons help it."
             },
             {
               "id": "ter",
               "text": "The one with + on the 3° carbon",
-              "why": "Three carbon neighbours feed that empty orbital, so this picture is lower in energy and counts for more."
+              "why": "Three carbon neighbours feed that empty orbital. That lowers the energy of this picture, so it counts for more."
             }
           ]
         }
       },
-      "explanation": "For a cation, the better contributor puts the charge on the MORE substituted carbon.",
+      "explanation": "For a cation, the better contributor puts the charge on the MORE substituted carbon. More neighbours there donate into the empty orbital.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms one ion; substitution counted at each charge position. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2998,28 +3042,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Same skeleton, now an anion. Pick the contributor that counts for more.",
+          "prompt": "This is the same skeleton as an anion. Pick the contributor that counts for more.",
           "correctOptionId": "pri",
           "options": [
             {
               "id": "ter",
               "text": "The one with − on the 3° carbon",
-              "why": "That is the cation answer. Two methyls push density onto that end, which hurts a negative charge."
+              "why": "A cation would want this end. Its two methyls push density onto it, more than a negative charge wants."
             },
             {
               "id": "pri",
               "text": "The one with − on the 1° carbon",
-              "why": "No alkyl group donates onto the end carbon, so the negative charge sits there more comfortably."
+              "why": "No alkyl group pushes density onto the end carbon. So the negative charge sits there more easily."
             },
             {
               "id": "equal",
               "text": "Both count equally",
-              "why": "Both are real, and the two methyls make one end a much worse home for a negative charge."
+              "why": "Both are real. The two methyls make one end a much worse home for a negative charge, though."
             }
           ]
         }
       },
-      "explanation": "For an anion, the better contributor puts the charge on the LESS substituted carbon.",
+      "explanation": "For an anion, the better contributor puts the charge on the LESS substituted carbon. Alkyl groups push density onto a lone pair.",
       "provenance": "scripts/u1_pools_ab.py: RDKit confirms one ion; alkyl groups counted at each charge position. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3043,17 +3087,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tbu",
               "text": "tert-butyl, 3°",
-              "why": "Tertiary, but one carbon holds the whole charge. The 3° allylic cation is just as substituted and shares the charge too."
+              "why": "It is tertiary, but one carbon holds the whole charge. The 3° allylic cation is equally substituted and shares the charge too."
             },
             {
               "id": "all2",
               "text": "but-3-en-2-yl, 2° allylic",
-              "why": "It has resonance and a secondary charged carbon. The 3° allylic cation has the same resonance and one more methyl."
+              "why": "It has resonance on a secondary charged carbon. The 3° allylic cation has the same resonance with one more methyl."
             },
             {
               "id": "all3",
               "text": "3° allylic",
-              "why": "It wins on both counts: resonance shares the charge, and the better charged carbon is tertiary."
+              "why": "Nothing beats it on either count. Resonance shares the charge, while the better charged carbon is tertiary."
             },
             {
               "id": "all1",
@@ -3063,7 +3107,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The most stable cation is the one at least as good as every other on both resonance and substitution.",
+      "explanation": "The most stable cation is at least as good as every other one on both resonance and substitution. Then nothing can outscore it.",
       "provenance": "scripts/u1_pools_ab.py: most stable by dominance over charge positions and substitution. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3088,27 +3132,27 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "ipr",
               "text": "isopropyl anion",
-              "why": "Two alkyl groups push on its charge, and nothing shares it."
+              "why": "Two alkyl groups push on its charge while nothing shares it."
             },
             {
               "id": "et",
               "text": "ethyl anion",
-              "why": "The best of the plain alkyl anions here, with one alkyl group. The allyl anion has none and resonance too."
+              "why": "It is the best of the plain alkyl anions here, with one alkyl group. The allyl anion has none, plus resonance."
             },
             {
               "id": "tbu",
               "text": "tert-butyl anion",
-              "why": "Three alkyl groups and no resonance: the worst of the four."
+              "why": "Three alkyl groups push on it with no resonance to help. Of the four, it is the worst."
             },
             {
               "id": "allyl",
               "text": "allyl anion",
-              "why": "Resonance shares the charge over two carbons, and no alkyl group pushes on either one."
+              "why": "Resonance shares the charge over two carbons. No alkyl group pushes on either one."
             }
           ]
         }
       },
-      "explanation": "Resonance stabilises a carbanion and alkyl groups destabilise it. The allyl anion has the first and none of the second.",
+      "explanation": "Resonance stabilises a carbanion while alkyl groups destabilise it. The allyl anion comes first because it has resonance with no alkyl groups on its charged carbons.",
       "provenance": "scripts/u1_pools_ab.py: most stable by dominance over charge positions, orbital and alkyl groups. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3132,7 +3176,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "crotyl",
               "text": "But-3-en-2-yl, the 2° allylic cation",
-              "why": "One of its two charged carbons is secondary. The other cation's methyl sits on the middle carbon, which never carries the charge."
+              "why": "One of its two charged carbons is 2°. The other cation keeps its methyl on the middle carbon, which carries none of the charge."
             },
             {
               "id": "methallyl",
@@ -3142,12 +3186,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tie",
               "text": "They tie, same atoms",
-              "why": "Same formula, but the methyl sits on a different carbon. Only a methyl on a charged carbon helps."
+              "why": "The formula is the same, but the methyl sits on a different carbon. Only a methyl on a charged carbon helps."
             }
           ]
         }
       },
-      "explanation": "Substitution only counts on carbons that carry the charge. Draw the contributors first.",
+      "explanation": "Substitution only counts on carbons that carry the charge, so draw the contributors first.",
       "provenance": "scripts/u1_pools_ab.py: dominance over charge positions and substitution. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3171,7 +3215,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "three",
               "text": "C1, C3 and C5",
-              "why": "Two pushes in, the third C=C can still push again and carry the charge on to C7."
+              "why": "You stopped at three carbons. After two pushes, the third C=C can push once more. That carries the charge on to C7."
             },
             {
               "id": "four",
@@ -3181,12 +3225,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "seven",
               "text": "All seven carbons",
-              "why": "The even-numbered carbons keep four bonds in every contributor, so they never carry the charge."
+              "why": "You picked all seven. The even-numbered carbons keep four bonds in every contributor. So they carry none of the charge."
             }
           ]
         }
       },
-      "explanation": "In a conjugated chain the charge lands on every other carbon, as far as the pi bonds reach.",
+      "explanation": "In a conjugated chain the charge lands on every other carbon, as far as the pi bonds reach. Each C=C passes it two carbons along.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3210,22 +3254,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "allyl",
               "text": "allyl cation",
-              "why": "Its charged carbon sits next to a C=C, so the charge is shared with the far end."
+              "why": "Its charged carbon sits next to a C=C, whose far end shares the charge."
             },
             {
               "id": "homo",
               "text": "but-3-enyl cation",
-              "why": "A CH2 separates the charge from the C=C, so no arrow connects them. One carbon holds the charge."
+              "why": "No arrow can reach across a CH2 from the C=C to the charge. One carbon is left holding all of it."
             },
             {
               "id": "ene",
               "text": "cyclohex-2-enyl cation",
-              "why": "Ring or not, the charged carbon is next to a C=C, so the charge is shared."
+              "why": "Ring or not, the charged carbon is next to a C=C. That lets resonance spread the charge."
             }
           ]
         }
       },
-      "explanation": "Resonance needs the C=C directly next to the charged carbon. One CH2 in between switches it off.",
+      "explanation": "Resonance needs the C=C directly next to the charged carbon. One CH2 in between switches it off, because no arrow can cross a carbon with four bonds.",
       "provenance": "scripts/u1_pools_ab.py: contributors enumerated with ResonanceMolSupplier. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3243,28 +3287,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the effect that steadies BOTH cations and anions.",
+          "prompt": "One effect steadies BOTH cations and anions. Pick it.",
           "correctOptionId": "res",
           "options": [
             {
               "id": "alkyl",
               "text": "More alkyl groups on the charged carbon",
-              "why": "Alkyl groups donate. That helps a cation and hurts an anion, so it is the effect that flips."
+              "why": "Alkyl groups donate. A cation welcomes that while an anion does not. It is the effect that flips."
             },
             {
               "id": "s",
               "text": "More s character at the charged carbon",
-              "why": "That steadies a lone pair, so it helps anions. A cation's empty orbital gains nothing from it."
+              "why": "That steadies a lone pair, a help to anions. A cation's empty orbital gains nothing from it."
             },
             {
               "id": "res",
               "text": "Resonance that spreads the charge",
-              "why": "Spreading a charge over more carbons helps whatever its sign. The allyl cation and the allyl anion both owe their stability to it."
+              "why": "Spreading a charge over more carbons helps whatever its sign. The allyl cation owes its stability to it, as does the allyl anion."
             }
           ]
         }
       },
-      "explanation": "Resonance helps both. Alkyl groups help cations and hurt anions; s character helps anions.",
+      "explanation": "Resonance helps both, since spreading a charge helps whatever its sign. Alkyl groups help cations but hurt anions, and s character helps anions.",
       "provenance": "scripts/u1_pools_ab.py: allyl beats propyl for both charges; isopropyl beats ethyl as a cation and loses as an anion. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3289,22 +3333,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "empty",
               "text": "The charged carbon's p orbital is empty",
-              "why": "Right. Neighbouring C-H and C-C bonds lean into the empty orbital, and an empty orbital takes all the help it can get. That keeps substitution level with resonance on a cation."
+              "why": "Neighbouring C-H and C-C bonds lean into the empty orbital. An empty orbital takes all the help it can get. That keeps substitution level with resonance on a cation."
             },
             {
               "id": "forms",
               "text": "Alkyl groups add a resonance contributor",
-              "why": "An alkyl group has no pi bond, so it adds no contributor. It helps by hyperconjugation and induction."
+              "why": "An alkyl group has no pi bond and adds no contributor. It helps by hyperconjugation and by induction instead."
             },
             {
               "id": "pull",
               "text": "Alkyl groups pull charge away from the carbon",
-              "why": "It is the other way round. Alkyl groups push density in, which is exactly what an electron-poor carbon needs."
+              "why": "It is the other way round. Alkyl groups push density in, exactly what an electron-poor carbon needs."
             }
           ]
         }
       },
-      "explanation": "An empty p orbital gains a lot from alkyl donation, so on a cation substitution keeps up with resonance: a C=C next door is worth about one extra carbon.",
+      "explanation": "An empty p orbital gains a lot from alkyl donation, so on a cation substitution keeps up with resonance. A C=C next door is worth about one extra carbon.",
       "provenance": "scripts/u1_pools_ab.py: cation takeaway scale (max + n - 1): allyl 1 + 1 = isopropyl 2; charge positions from ResonanceMolSupplier. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3314,7 +3358,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-qa-ladder-cation",
       "topic": "carbocation_stability_and_rearrangement",
       "difficulty": 1300,
-      "problemPrompt": "Rank these four carbocations by stability, most stable first: pentadienyl, but-3-en-2-yl, isopropyl and ethyl.",
+      "problemPrompt": "Rank the pentadienyl, but-3-en-2-yl, isopropyl and ethyl carbocations by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -3341,9 +3385,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "et"
       ],
       "solution": {
-        "whatHappened": "Pentadienyl, then but-3-en-2-yl, then isopropyl, then ethyl.",
-        "why": "The pentadienyl cation shares its charge over three carbons and the 2° allylic over two, with the same best substitution. The 2° allylic cation also beats isopropyl: same secondary carbon, plus resonance. Ethyl is primary with nothing else.",
-        "lookAt": "For each card, count the carbons that carry the charge, then the carbons on the best one."
+        "whatHappened": "Pentadienyl ranks highest, followed by but-3-en-2-yl, isopropyl, then ethyl.",
+        "why": "Pentadienyl comes first because it shares its charge over three carbons, the 2° allylic over two, with the same best substitution. The 2° allylic cation beats isopropyl since it has the same secondary carbon plus resonance. Ethyl is primary with no resonance.",
+        "lookAt": "For each card, count the carbons that carry the charge first, because resonance spreads it, then the carbons on the best one."
       },
       "distractors": [
         {
@@ -3356,9 +3400,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "penta"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put the cation with two conjugated C=C at the top and work down from there."
+            "whatHappened": "Every pair is in the right relation, but facing the wrong way.",
+            "why": "The most stable cation goes first. Pentadienyl spreads its charge over three carbons, more than any other card.",
+            "lookAt": "Put the cation with two conjugated C=C at the top."
           }
         },
         {
@@ -3371,8 +3415,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "et"
           ],
           "explanation": {
-            "whatHappened": "Isopropyl is placed above the 2° allylic cation.",
-            "why": "Both have a secondary charged carbon. Only the allylic one also shares the charge with a second carbon, so it sits higher.",
+            "whatHappened": "Isopropyl went above the 2° allylic cation.",
+            "why": "Both have a secondary charged carbon. Only the allylic one can also share the charge with a second carbon, so it sits higher.",
             "lookAt": "Draw the second contributor of the allylic card."
           }
         },
@@ -3386,8 +3430,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "et"
           ],
           "explanation": {
-            "whatHappened": "The 2° allylic cation is placed above pentadienyl.",
-            "why": "Pentadienyl has a second conjugated C=C that carries the charge on to a third carbon, and its middle charged carbon is secondary too.",
+            "whatHappened": "This order has the 2° allylic cation over pentadienyl.",
+            "why": "Pentadienyl has a second conjugated C=C that carries the charge on to a third carbon. Its middle charged carbon is secondary too.",
             "lookAt": "Keep pushing arrows on the pentadienyl card until the charge stops moving."
           }
         }
@@ -3396,15 +3440,15 @@ export const STAGE_AB_POOLS: UnitPools = {
         "conceptIds": [
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these cations, most stable at the top.",
+        "prompt": "Drag these cations into order, most stable at the top.",
         "brief": "Draw every contributor before you rank.",
         "criterion": "carbocation_stability",
         "direction": "descending",
         "notes": {
           "penta": "Three carbons share the charge.",
-          "all2": "Two carbons share it, and one of them is secondary.",
+          "all2": "Two carbons share it, one of them secondary.",
           "ipr": "Secondary, but one carbon holds the whole charge.",
-          "et": "Primary and no resonance."
+          "et": "It is primary, with no resonance."
         }
       },
       "trackEnds": {
@@ -3425,7 +3469,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Draw every contributor, count the carbons sharing the charge, then count substitution.",
+      "explanation": "Draw every contributor and count the carbons that share the charge. Then count substitution, which only matters on carbons that carry it.",
       "provenance": "scripts/u1_pools_ab.py: charge positions from ResonanceMolSupplier; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only."
     }),
     ladder({
@@ -3434,7 +3478,7 @@ export const STAGE_AB_POOLS: UnitPools = {
       "problemId": "u1-u1-qa-ladder-anion",
       "topic": "pka_and_acidity",
       "difficulty": 1250,
-      "problemPrompt": "Rank these four carbanions by stability, most stable first: ethynyl, vinyl, methyl and ethyl.",
+      "problemPrompt": "Rank the ethynyl, vinyl, methyl and ethyl carbanions by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -3461,9 +3505,9 @@ export const STAGE_AB_POOLS: UnitPools = {
         "et"
       ],
       "solution": {
-        "whatHappened": "Ethynyl, then vinyl, then methyl, then ethyl.",
-        "why": "More s character holds the lone pair closer: sp, then sp2, then sp3. Methyl and ethyl are both sp3, and the alkyl group on ethyl pushes more density onto its charge.",
-        "lookAt": "Name each lone pair's orbital, then count alkyl groups on the two sp3 cards."
+        "whatHappened": "Ethynyl leads and vinyl follows. Methyl edges out ethyl for third.",
+        "why": "More s character holds the lone pair closer, so the order is sp, then sp2, then sp3. Methyl and ethyl are both sp3, which leaves the alkyl group on ethyl to push it below methyl.",
+        "lookAt": "Name each lone pair's orbital first, since s character decides before alkyl groups. Then count alkyl groups on the two sp3 cards."
       },
       "distractors": [
         {
@@ -3476,9 +3520,9 @@ export const STAGE_AB_POOLS: UnitPools = {
             "sp"
           ],
           "explanation": {
-            "whatHappened": "This is the right ladder, read from the other end.",
-            "why": "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-            "lookAt": "Put the sp anion, ethynyl, at the top and work down from there."
+            "whatHappened": "This is the ethynyl-first ladder read backwards.",
+            "why": "Ethynyl holds its lone pair in an sp orbital, the most s character of any card. That makes it the most stable, so it leads.",
+            "lookAt": "Start from ethynyl, the sp anion."
           }
         },
         {
@@ -3491,8 +3535,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "et"
           ],
           "explanation": {
-            "whatHappened": "Methyl is placed above vinyl.",
-            "why": "Neither has an alkyl group on its charged carbon, so the orbital decides: vinyl's lone pair is sp2 and methyl's is sp3.",
+            "whatHappened": "You ranked methyl above vinyl.",
+            "why": "With no alkyl group on either charged carbon, the orbital decides. Vinyl's lone pair is sp2, methyl's sp3.",
             "lookAt": "Name the orbital on those two charged carbons."
           }
         },
@@ -3506,8 +3550,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             "me"
           ],
           "explanation": {
-            "whatHappened": "Ethyl is placed above methyl.",
-            "why": "Both lone pairs are sp3. Ethyl carries one alkyl group donating onto the charge and methyl none.",
+            "whatHappened": "Ethyl ended up higher than methyl.",
+            "why": "Both lone pairs are sp3. Ethyl carries one alkyl group donating onto the charge, methyl none.",
             "lookAt": "Those two tie on the orbital, so count alkyl groups."
           }
         }
@@ -3517,15 +3561,15 @@ export const STAGE_AB_POOLS: UnitPools = {
           "carbanion_stability",
           "resonance_delocalisation"
         ],
-        "prompt": "Rank these carbanions, most stable at the top.",
+        "prompt": "Drag these carbanions into order, most stable at the top.",
         "brief": "Orbital first, then alkyl groups.",
         "criterion": "carbanion_stability",
         "direction": "descending",
         "notes": {
-          "sp": "sp lone pair, held closest.",
-          "sp2": "sp2 lone pair.",
-          "me": "sp3 lone pair, and no alkyl groups.",
-          "et": "sp3 lone pair plus an alkyl group pushing on it."
+          "sp": "The lone pair is sp, held closest.",
+          "sp2": "The lone pair is sp2.",
+          "me": "The lone pair is sp3, with no alkyl groups.",
+          "et": "The lone pair is sp3, with an alkyl group pushing on it."
         }
       },
       "trackEnds": {
@@ -3546,7 +3590,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "For a carbanion: more s character first, then fewer alkyl groups.",
+      "explanation": "For a carbanion, look for more s character first. Then look for fewer alkyl groups, since each one pushes density onto the lone pair.",
       "provenance": "scripts/u1_pools_ab.py: hybridisation read from the bonds at the charged carbon; every adjacent pair checked decidable. OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only."
     }),
     {
@@ -3676,8 +3720,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "H+ goes on the ring CH of the C=C, which leaves the + on the carbon carrying the methyl: three carbons around it, a tertiary cation.",
-          "lookAt": "Put the H on the C=C carbon that has an H already. The + lands on the carbon with the methyl.",
+          "why": "When H+ adds to the ring CH of the C=C, the + is left on the carbon carrying the methyl. With three carbons around it, that is a tertiary cation.",
+          "lookAt": "Put the H on the C=C carbon that has an H already, so the + lands on the carbon with the methyl.",
           "start": "CC1=CCCCC1",
           "misses": [
             {
@@ -3690,7 +3734,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Protonation leaves the more substituted cation: here, tertiary beats secondary.",
+      "explanation": "Protonation leaves the more substituted cation, since it is more stable. Here that means 3° over 2°.",
       "provenance": "scripts/u1_pools_ab.py: both protonations built and ranked with the script's cation model (compare). OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3716,12 +3760,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "deep",
               "text": "It sits lower in energy at the end",
-              "why": "That is the thermodynamic product, B here. Depth is stability, and stability wins only when the reaction can reverse."
+              "why": "That is the thermodynamic product, B here. Depth is stability, and stability only decides the outcome when the reaction can reverse."
             },
             {
               "id": "low",
               "text": "It forms over the lower barrier",
-              "why": "Kinetic means fastest, and the fastest product is the one with the lowest transition state to climb. On this diagram that is A."
+              "why": "Kinetic means fastest. The fastest product is the one with the lowest transition state to climb. On this diagram that is A."
             },
             {
               "id": "alkene",
@@ -3749,13 +3793,13 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the conditions that let the thermodynamic product win.",
+          "prompt": "Pick the conditions that let the thermodynamic product take over.",
           "correctOptionId": "warm",
           "options": [
             {
               "id": "cold",
               "text": "Cold, so nothing goes back",
-              "why": "Cold makes the first product permanent, so the fastest route wins. That is the kinetic product, B on this diagram."
+              "why": "Cold makes the first product permanent, so whichever route is fastest decides. That is the kinetic product, B on this diagram."
             },
             {
               "id": "warm",
@@ -3765,12 +3809,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "wait",
               "text": "Any temperature, if you wait long enough",
-              "why": "Waiting does nothing if the products cannot climb back. When it is cold the climb back is too high, so the fast product stays."
+              "why": "Waiting does nothing if the products cannot climb back. In the cold that climb is too high. The fast product stays put."
             }
           ]
         }
       },
-      "explanation": "The thermodynamic product has the lowest G. It wins when the reaction is warm and reversible, so the products can re-sort by stability.",
+      "explanation": "The thermodynamic product has the lowest G. It takes over when the reaction is warm and reversible, because then the products can re-sort by stability.",
       "provenance": "scripts/u1_pools_ab.py: read off the diagram's numbers: B has the lower transition state, A the deeper well. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3794,22 +3838,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "both",
               "text": "A forms faster, B is more stable",
-              "why": "A has the lower hump, so it forms faster. B has the deeper well, so it is the more stable one. Speed and stability are read from different parts of the diagram."
+              "why": "A has the lower hump, which means it forms faster. B has the deeper well, the mark of the more stable product. You read speed from one part of the diagram, stability from another."
             },
             {
               "id": "a_all",
               "text": "A is both faster and more stable",
-              "why": "A is faster, but its well is shallower than B's, so B is the more stable product. One product does not have to win both."
+              "why": "A is faster, but its well is shallower than B's. B is the more stable product. One product does not have to be both."
             },
             {
               "id": "b_all",
               "text": "B is both faster and more stable",
-              "why": "B is more stable, but its hump is taller, so it forms more slowly. Depth says stability, height says speed."
+              "why": "B is more stable, but it forms more slowly because its hump is taller. Depth says stability, height says speed."
             }
           ]
         }
       },
-      "explanation": "Speed is the height of the hump and stability is the depth of the well. They are read separately and can disagree.",
+      "explanation": "Speed is the height of the hump. Stability is the depth of the well. Because they come from different parts of the diagram, they can disagree.",
       "provenance": "scripts/u1_pools_ab.py: both readings taken from the diagram's numbers: A has the lower transition state, B the deeper well. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3827,18 +3871,18 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Warm, both products can return to the cation. Which returns more easily.",
+          "prompt": "When warm, both products can return to the cation. Pick the one that returns more easily.",
           "correctOptionId": "a",
           "options": [
             {
               "id": "b",
               "text": "B, because it is the more stable",
-              "why": "Stable means deep, and a deep well is the hardest to climb out of. B has the longer climb back, so it returns less easily."
+              "why": "Stable means deep, and a deep well is the hardest to climb out of. B has the longer climb back, which is why it returns less easily."
             },
             {
               "id": "a",
               "text": "A, it has the shorter climb out",
-              "why": "Going back means climbing from the well up to the same hump. A starts higher and its hump is lower, so its climb is shorter."
+              "why": "Going back means climbing from the well up to the same hump. A starts higher with a lower hump above it, so its climb is shorter."
             },
             {
               "id": "same",
@@ -3848,8 +3892,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The product with the shorter climb from well to hump goes back more easily, here the kinetic product A.",
-      "conditions": "40 degrees, given time: both products can return to the cation",
+      "explanation": "The product with the shorter climb from well to hump goes back more easily. It has less energy to find. Here that is the kinetic product A.",
+      "conditions": "40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: climb out of each well read from the diagram's numbers: hump minus well, A shorter than B. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3867,29 +3911,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pure A is warmed with the acid still there. Pick what it does over time.",
+          "prompt": "Warm pure A with the acid still there. Pick what it does over time.",
           "correctOptionId": "settle",
           "options": [
             {
               "id": "stay",
               "text": "It stays A, since A formed first",
-              "why": "Forming first does not make a product permanent. Warm, A climbs its short barrier back to the cation."
+              "why": "Forming first does not make a product permanent. Once the flask is warm, A climbs its short barrier back to the cation."
             },
             {
               "id": "settle",
               "text": "It returns and settles toward B",
-              "why": "A has the shorter climb out, so it reverts to the cation, and each pass can fall into the deeper well of B. Over time the mixture favours B."
+              "why": "A has the shorter climb out, so it keeps reverting to the cation. Each pass can fall into the deeper well of B instead, so over time the mixture favours B."
             },
             {
               "id": "break",
               "text": "It breaks down to smaller pieces",
-              "why": "Nothing on the diagram goes past the cation. The only motion shown is between the cation and the two products."
+              "why": "Nothing on the diagram goes past the cation. Every arrow shown links the cation to one of the two products."
             }
           ]
         }
       },
-      "explanation": "Warm and reversible, the kinetic product reverts and the mixture settles toward the thermodynamic product.",
-      "conditions": "40 degrees, given time: both products can return to the cation",
+      "explanation": "When the reaction is warm and reversible, the kinetic product keeps reverting, so the mixture settles toward the thermodynamic product.",
+      "conditions": "40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: A has the shorter climb out and B the deeper well, so equilibration ends at B. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4008,8 +4052,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "At 40 degrees both products can return to the cation, so the mixture settles into the more stable one: the 1,4 product, whose C=C carries four carbons.",
-          "lookAt": "Warm means thermodynamic. Draw both products, then keep the one with more carbons on its C=C.",
+          "why": "At 40 degrees both products can return to the cation. The mixture settles into the more stable one, the 1,4 product, whose C=C carries four carbons.",
+          "lookAt": "Warm means thermodynamic. Draw both products, then keep the one with more carbons on its C=C, since that alkene is the more stable.",
           "start": "C=C(C)C(=C)C",
           "misses": [
             {
@@ -4029,8 +4073,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Warm and reversible gives the thermodynamic product, the one with the more substituted alkene.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "Warm and reversible gives the thermodynamic product. The products re-sort until the more substituted alkene wins.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition (alkene substitution counted); misses are the kinetic and inner products; name checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4056,22 +4100,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "B",
-              "why": "B sits deeper, which is stability, not speed. Speed is set by the height of the hump, and B's is the taller one."
+              "why": "B sits deeper, but depth tells you stability. Speed comes from the height of the hump. B's is the taller one."
             },
             {
               "id": "a",
               "text": "A",
-              "why": "A's hump is lower, so less energy is needed to reach its transition state and more molecules make it over each second."
+              "why": "Less energy gets A to its transition state, because its hump is lower. More molecules make it over each second."
             },
             {
               "id": "same",
               "text": "They form equally fast",
-              "why": "Equal speed would need equal humps. A's transition state sits clearly lower than B's."
+              "why": "Equal speed would need equal humps. A's transition state sits lower than B's."
             }
           ]
         }
       },
-      "explanation": "TS height is speed: the lower hump forms its product faster.",
+      "explanation": "TS height tells you speed, so the lower hump forms its product faster.",
       "provenance": "scripts/u1_pools_ab.py: kinetic product read off the diagram's transition state heights. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4100,7 +4144,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "B",
-              "why": "B's hump is lower, so B forms faster. Stability is the depth of the well at the end, and A's is deeper."
+              "why": "B forms faster because its hump is lower. Stability is the depth of the well at the end, where A's is deeper."
             },
             {
               "id": "same",
@@ -4110,7 +4154,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Product depth is stability: the deeper well is the more stable product.",
+      "explanation": "Product depth is stability, so the deeper well is the more stable product.",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic product read off the diagram's product depths. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4128,29 +4172,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Run this cold, where nothing reverses. Pick the major product.",
+          "prompt": "Run this cold, where nothing reverses. Pick the product you collect.",
           "correctOptionId": "a",
           "options": [
             {
               "id": "b",
               "text": "B, the more stable one",
-              "why": "B is more stable, and stability only gets a vote when products can go back. Cold, they cannot, so the faster route decides."
+              "why": "B is more stable, but stability only gets a vote when products can go back. In the cold they cannot, so the faster route decides."
             },
             {
               "id": "mix",
               "text": "An even mix",
-              "why": "An even mix would need equal humps. A's is lower, and cold locks in whichever forms faster."
+              "why": "An even mix would need equal humps. A's is lower, while cold locks in whichever forms faster."
             },
             {
               "id": "a",
               "text": "A, the faster one",
-              "why": "Cold means each molecule goes over the lower hump and stays there. A's transition state is lower, so A is the major product."
+              "why": "Cold means each molecule goes over the lower hump and stays there. A's transition state is the lower one. That makes A the major product."
             }
           ]
         }
       },
-      "explanation": "Cold and irreversible: the product over the lower hump (kinetic) wins.",
-      "conditions": "minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "When it is cold, nothing goes back. So you collect the product over the lower hump, the kinetic one.",
+      "conditions": "minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic product read off the diagram's transition state heights. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4168,18 +4212,18 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Run this warm, where both products can go back. Pick the major product.",
+          "prompt": "Run this warm, where both products can go back. Pick the product that builds up.",
           "correctOptionId": "a",
           "options": [
             {
               "id": "b",
               "text": "B, the faster one",
-              "why": "B forms first, and warm gives it a way back up its low hump. Once both can reverse, the mixture settles into the deepest well, which is A."
+              "why": "B forms first, but warmth gives it a way back up its low hump. Once both can reverse, the mixture settles into the deepest well. That well is A's."
             },
             {
               "id": "a",
               "text": "A, the more stable one",
-              "why": "Warm lets both products return to the start and choose again. Over time they collect in the deeper well, and that is A."
+              "why": "Heat lets both products return to the start to choose again. Over time they collect in the deeper well, which is A's."
             },
             {
               "id": "mix",
@@ -4189,8 +4233,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Warm and reversible: the product in the deeper well (thermodynamic) wins.",
-      "conditions": "40 degrees, given time: both products can return to the cation",
+      "explanation": "When it is warm and reversible, molecules keep crossing back. Most end up in the deeper well, so the thermodynamic product takes over.",
+      "conditions": "40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic product read off the diagram's product depths. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4214,22 +4258,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "ba",
               "text": "B cold, A warm",
-              "why": "Cold picks the lower hump, and that is A's, not B's."
+              "why": "In the cold the lower hump decides. That hump is A's, not B's."
             },
             {
               "id": "ab",
               "text": "A cold, B warm",
-              "why": "Warm picks the deeper well, and A has that too. Here one product wins on both counts."
+              "why": "Warm conditions pick the deeper well. A has that too. Here one product comes out ahead on both counts."
             },
             {
               "id": "aa",
               "text": "A at both temperatures",
-              "why": "A has the lower hump and the deeper well, so speed and stability agree. Temperature only matters when they disagree."
+              "why": "A has the lower hump as well as the deeper well. Here speed agrees with stability. Temperature only matters when they disagree."
             }
           ]
         }
       },
-      "explanation": "When one product has both the lower TS and the deeper well, it wins at every temperature.",
+      "explanation": "One product here has the lower transition state and the deeper well. Speed and stability both point to it, so it is major at every temperature.",
       "provenance": "scripts/u1_pools_ab.py: kinetic and thermodynamic products both read off the diagram. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4253,7 +4297,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "y",
               "text": "y",
-              "why": "y is the climb from A back up to the top of its hump. That is the barrier for A going BACK, which matters when the flask is warm."
+              "why": "y is the climb from A back up to the top of its hump. That is the barrier for A going BACK. It matters when the flask is warm."
             },
             {
               "id": "z",
@@ -4263,12 +4307,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "x",
               "text": "x",
-              "why": "x runs from the start up to A's transition state. That climb is A's activation energy, and a smaller climb means faster."
+              "why": "x runs from the start up to A's transition state. That climb is A's activation energy. A smaller climb means a faster reaction."
             }
           ]
         }
       },
-      "explanation": "The forward barrier, from the start to the transition state, sets the rate.",
+      "explanation": "The forward barrier, from the start to the transition state, sets the rate. That is the energy a molecule needs before it can react.",
       "provenance": "scripts/u1_pools_ab.py: gap x drawn from the start level to A's transition state. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4292,22 +4336,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "a",
               "text": "A",
-              "why": "A's well is shallow and its hump is low, so the climb back up is short. That is why warming drains A toward the deeper product."
+              "why": "A's well is shallow under a low hump, so the climb back up is short. Warming drains A toward the deeper product."
             },
             {
               "id": "b",
               "text": "B",
-              "why": "B sits in a deep well under a tall hump. The climb back is long, which is why B is the product that piles up."
+              "why": "B sits in a deep well under a tall hump. With that long climb back, B is the product that piles up."
             },
             {
               "id": "none",
               "text": "Neither, products cannot go back",
-              "why": "Warm is exactly when they can. Every step here reverses if the molecule has the energy for the climb back."
+              "why": "Warm is when they can. Every step here reverses if the molecule has the energy for the climb back."
             }
           ]
         }
       },
-      "explanation": "The kinetic product usually has the shorter climb back, so warming drains it toward the thermodynamic product.",
+      "explanation": "The kinetic product often has the shorter climb back. So warming drains it toward the thermodynamic product.",
       "provenance": "scripts/u1_pools_ab.py: reverse barriers (TS minus product) read off the diagram. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4331,22 +4375,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "same",
               "text": "Both pick A",
-              "why": "A wins on depth only. B's hump is the lower one, so B is faster."
+              "why": "A is ahead on depth only. B has the lower hump, so B is faster."
             },
             {
               "id": "ba",
               "text": "Speed picks B, stability picks A",
-              "why": "B has the lower hump, so it forms faster. A has the deeper well, so it is more stable. They point at different products."
+              "why": "B forms faster thanks to its lower hump. A is more stable because its well is deeper. They point at different products."
             },
             {
               "id": "ab",
               "text": "Speed picks A, stability picks B",
-              "why": "Both halves are reversed. Speed is the lower hump, B's; stability is the deeper well, A's."
+              "why": "You have both halves backwards. The lower hump, B's, gives speed. The deeper well, A's, gives stability."
             }
           ]
         }
       },
-      "explanation": "TS height is speed and product depth is stability. They can point at different products.",
+      "explanation": "TS height tells you speed and product depth tells you stability. Since they are read from different places on the diagram, they can point at different products.",
       "provenance": "scripts/u1_pools_ab.py: kinetic and thermodynamic products both read off the diagram. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4370,7 +4414,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "B, it ends lower",
-              "why": "Ending lower is stability. Speed is the height of the hump, and these two humps are the same height."
+              "why": "Ending lower is stability. Speed is the height of the hump. These two humps are the same height."
             },
             {
               "id": "a",
@@ -4380,12 +4424,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "same",
               "text": "About equally fast",
-              "why": "The two transition states sit at the same height, so the two products form at about the same rate."
+              "why": "The two transition states sit at the same height. The two products form at about the same rate."
             }
           ]
         }
       },
-      "explanation": "Equal transition state heights mean equal rates, whatever the wells look like.",
+      "explanation": "Equal transition state heights mean equal rates, whatever the wells look like. The rate depends only on the climb to the transition state.",
       "provenance": "scripts/u1_pools_ab.py: transition state heights on the diagram are equal. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4403,29 +4447,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Warm and reversible, given time. Pick the outcome.",
+          "prompt": "The flask is warm and reversible, given time. Pick the outcome.",
           "correctOptionId": "mix",
           "options": [
             {
               "id": "a",
               "text": "Mostly A, it formed first",
-              "why": "Warm means A can go back. Once both can reverse, only depth matters, and the two wells are the same depth."
+              "why": "Warm means A can go back. Once both can reverse, only depth matters, but the two wells are the same depth."
             },
             {
               "id": "mix",
               "text": "About an even mix",
-              "why": "Given time to reverse, the mixture settles by depth alone, and the two wells are equally deep."
+              "why": "Given time to reverse, the mixture settles by depth alone. These two wells are equally deep."
             },
             {
               "id": "b",
               "text": "Mostly B",
-              "why": "B's hump is taller and its well no deeper, so nothing favours it."
+              "why": "B's hump is taller while its well is no deeper, so nothing favours it."
             }
           ]
         }
       },
-      "explanation": "Under thermodynamic control only the depths matter. Equal depths give an even mix.",
-      "conditions": "40 degrees, given time: both products can return to the cation",
+      "explanation": "Under thermodynamic control only the depths matter, so equal depths give an even mix.",
+      "conditions": "40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: product depths on the diagram are equal. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4449,22 +4493,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "B",
-              "why": "B's path ends well below the start, so B is lower in energy than where the reaction began."
+              "why": "B's path ends well below the start. B is lower in energy than where the reaction began."
             },
             {
               "id": "none",
               "text": "Neither, products always end lower",
-              "why": "A product can end above the start, and the diagram shows one: A's well sits above the start's line."
+              "why": "A product can end above the start, as A does here, with its well above the start's line."
             },
             {
               "id": "a",
               "text": "A",
-              "why": "A's well sits above the starting level. Making A costs energy overall, so warm conditions drain it away."
+              "why": "Making A costs energy, since its well sits above the starting level. Warm conditions drain it away."
             }
           ]
         }
       },
-      "explanation": "Read each product's depth against the start's line, not just against the other product.",
+      "explanation": "Read each product's depth against the start's line, not only against the other product. A product can sit above where it began.",
       "provenance": "scripts/u1_pools_ab.py: product levels compared with the start level on the diagram. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4488,22 +4532,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "ab",
               "text": "From A to B",
-              "why": "That is backwards. Warm gives the deeper well, B, and cold gives the lower hump, A."
+              "why": "That is backwards. Warm gives the deeper well, B. Cold gives the lower hump, A."
             },
             {
               "id": "ba",
               "text": "From B to A",
-              "why": "Warm, the deeper well wins, and that is B. Cold, nothing reverses, so the lower hump wins, and that is A."
+              "why": "When it is warm the deeper well takes over. That is B's. At low temperature nothing reverses. Then the lower hump decides, and that is A's."
             },
             {
               "id": "none",
               "text": "No change, B both times",
-              "why": "B wins only while products can reverse. At minus 80 they cannot, so the lower hump decides, and that is A's."
+              "why": "B is major only while products can reverse. At minus 80 they cannot. The lower hump decides instead, and that hump is A's."
             }
           ]
         }
       },
-      "explanation": "Warm gives the thermodynamic product, cold the kinetic one. When they differ, cooling switches the major product.",
+      "explanation": "Warm gives the thermodynamic product, and cold gives the kinetic one. When those two differ, a cooler flask gives a different major product.",
       "provenance": "scripts/u1_pools_ab.py: kinetic and thermodynamic products both read off the diagram. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4521,7 +4565,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "The diagram is HBr plus buta-1,3-diene. At minus 80 degrees, draw the major product.",
+          "prompt": "The diagram is HBr plus buta-1,3-diene at minus 80 degrees. Draw the major product.",
           "brief": "Read the diagram for a cold flask, then draw that product.",
           "visual": {
             "kind": "structure",
@@ -4715,8 +4759,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "When it is cold, no product can climb back over its hump, so the one over the lower hump wins. That is the 1,2 product: H on C1, Br on C2.",
-          "lookAt": "Cold means the lower hump wins. That is the 1,2 route: Br on C2, right beside the new H, with the C=C left at the end.",
+          "why": "When it is cold, no product can climb back over its hump, so the one over the lower hump is what you keep. Here that is the 1,2 product, with H on C1, Br on C2.",
+          "lookAt": "Cold means the lower hump decides, which is the 1,2 route. It puts Br on C2, right beside the new H, and leaves the C=C at the end.",
           "start": "C=CC=C",
           "misses": [
             {
@@ -4724,13 +4768,13 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C4H7Br/c1-2-3-4-5/h2-3H,4H2,1H3",
               "smiles": "CC=CCBr",
               "name": "the 1,4 product",
-              "says": "That is the deeper well, the stable one. Cold, nothing climbs back, so depth gets no vote: the lower hump decides."
+              "says": "That is the deeper well, the stable one. In the cold nothing climbs back, so depth does not count and the lower hump decides."
             }
           ]
         }
       },
-      "explanation": "Cold and irreversible: the product over the lower transition state (kinetic) wins.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "When it is cold and irreversible, you keep the product over the lower transition state, the kinetic one. It forms first and cannot go back.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic route read off the diagram's transition state heights and checked against diene_addition's kinetic call; name checked with OPSIN. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4762,17 +4806,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "either",
               "text": "Either one, same cation",
-              "why": "They give different cations: C1 gives an allylic one shared over two carbons, C2 a primary one stuck on one carbon."
+              "why": "They give different cations. C1 gives an allylic one shared over two carbons, while C2 gives a primary one stuck on one carbon."
             },
             {
               "id": "c1",
               "text": "C1, an end carbon",
-              "why": "Protonating C1 leaves the charge on C2, right beside the C3=C4 pi bond. That is an allylic cation, shared between C2 and C4."
+              "why": "Protonating C1 leaves the charge on C2, right beside the C3=C4 pi bond. That is an allylic cation, with C4 sharing the charge."
             }
           ]
         }
       },
-      "explanation": "Protonate an END carbon of the diene: that is the move that leaves an allylic cation.",
+      "explanation": "Protonate an END carbon of the diene. That leaves the charge next to the other C=C.",
       "provenance": "scripts/u1_pools_ab.py: both protonations built; the allylic cation from C1 beats the primary one from C2. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4802,17 +4846,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c4",
               "text": "C4",
-              "why": "C4 carries the charge in the second contributor. Bromide there puts H on C1 and Br on C4, with the C=C moved to the middle: the 1,4 product."
+              "why": "C4 carries the charge in the second contributor. Bromide there gives the 1,4 product, with H on C1, Br on C4, the C=C moved to the middle."
             },
             {
               "id": "c3",
               "text": "C3",
-              "why": "C3 keeps four bonds in both contributors, so it never carries the charge and bromide has nothing to bond to there."
+              "why": "You picked C3. It keeps four bonds in both contributors, so it carries none of the charge. Bromide has nothing to bond to there."
             }
           ]
         }
       },
-      "explanation": "Both contributors are needed: C2 gives the 1,2 product and C4 gives the 1,4 product.",
+      "explanation": "You need both contributors, since bromide can bond to either charged carbon. C2 gives the 1,2 product, C4 the 1,4 product.",
       "provenance": "scripts/u1_pools_ab.py: bromide attached at each charged carbon; C4 reproduces the 1,4 product. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4837,22 +4881,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p12",
               "text": "3-bromobut-1-ene",
-              "why": "This is the 1,2 product: H on C1 and Br on C2, right next door. The 1,4 product puts Br on C4 and moves the C=C to the middle."
+              "why": "This is the 1,2 product, with Br on C2 right next to the H on C1. The 1,4 product puts Br on C4 and moves the C=C to the middle."
             },
             {
               "id": "inner",
               "text": "4-bromobut-1-ene",
-              "why": "H on C2 and Br on C1 needs the primary cation with no resonance. Protonation goes to the end carbon instead, the move that makes an allylic cation."
+              "why": "H on C2 and Br on C1 needs the primary cation with no resonance. Protonation goes to the end carbon instead, because that move makes an allylic cation."
             },
             {
               "id": "p14",
               "text": "1-bromobut-2-ene",
-              "why": "H on C1, Br on C4, and the C=C now between C2 and C3. Only the second contributor of the allylic cation explains it."
+              "why": "H is on C1, Br is on C4, with the C=C now in the middle at C2=C3. Only the second contributor of the allylic cation explains it."
             }
           ]
         }
       },
-      "explanation": "1,4 addition: H on C1, the nucleophile on C4, and the double bond moves to C2=C3.",
+      "explanation": "In 1,4 addition, H goes on C1 and the nucleophile on C4. The double bond moves to C2=C3 because that is where the second contributor draws it.",
       "provenance": "scripts/u1_pools_ab.py: 1,2 and 1,4 products built from the allylic cation; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4871,28 +4915,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the product with the more substituted double bond.",
+          "prompt": "Pick the product with the more substituted C=C.",
           "correctOptionId": "p14",
           "options": [
             {
               "id": "p12",
               "text": "3-bromobut-1-ene",
-              "why": "Its C=C is at the end of the chain with one carbon attached, so it is monosubstituted. The 1,4 product has a carbon on each side."
+              "why": "With one carbon attached, its C=C at the end of the chain counts as monosubstituted. The 1,4 product's C=C has a carbon on each side."
             },
             {
               "id": "inner",
               "text": "4-bromobut-1-ene",
-              "why": "It would come from the primary cation, which is not the one that forms. Its C=C is also at the chain end, with one carbon attached."
+              "why": "It would come from the primary cation. That is not the one that forms. Its C=C is also at the chain end, with one carbon attached."
             },
             {
               "id": "p14",
               "text": "1-bromobut-2-ene",
-              "why": "The C=C sits in the middle with a carbon on each end, so it is disubstituted. More substituted means more stable: this is the thermodynamic product."
+              "why": "The C=C sits in the middle with a carbon on each end, which makes it disubstituted. More substituted means more stable. This is the thermodynamic product."
             }
           ]
         }
       },
-      "explanation": "The 1,4 product keeps the C=C in the middle of the chain. More substituted is more stable, so it is the thermodynamic product.",
+      "explanation": "The 1,4 product keeps the C=C in the middle of the chain. More substituted is more stable. The more stable product is called the thermodynamic product.",
       "provenance": "scripts/u1_pools_ab.py: alkene substitution counted on both products; the 1,4 product has the more substituted C=C. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4911,28 +4955,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick why the 1,2 product forms faster, even though it is less stable.",
+          "prompt": "The 1,2 product is less stable but forms faster. Pick the reason.",
           "correctOptionId": "near",
           "options": [
             {
               "id": "near",
               "text": "Bromide starts beside C2, the more charged end",
-              "why": "C2 is the secondary end of the cation, so it carries more of the charge, and the bromide ion sits right next to it after protonation."
+              "why": "C2 is the secondary end of the cation, so it carries more of the charge. The bromide ion also sits right next to it after protonation."
             },
             {
               "id": "c4",
               "text": "C4 holds more of the charge",
-              "why": "C4 is the primary end, so it holds less of the charge than C2. Charge does not favour the 1,4 product."
+              "why": "C4 is the primary end. It holds less of the charge than C2. Charge does not favour the 1,4 product."
             },
             {
               "id": "stable",
               "text": "The 1,2 product is the more stable one",
-              "why": "It is the less stable one: its C=C is monosubstituted. It forms first because it is quicker to reach, not because it is deeper."
+              "why": "It is the less stable one, with a monosubstituted C=C. It forms first because it is quicker to reach."
             }
           ]
         }
       },
-      "explanation": "The 1,2 product is formed faster because the bromide is closest to C2, the end with more charge. Speed, not stability.",
+      "explanation": "The 1,2 product forms faster because the bromide is closest to C2, the end with more charge. This is a question of speed, not stability.",
       "provenance": "scripts/u1_pools_ab.py: C2 is secondary and C4 primary in the cation; the 1,2 product is the monosubstituted, less stable alkene. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5050,8 +5094,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "The diene is C2 to C5 of the chain. H goes on C2, the diene's first carbon, which shares the + between C3 and C5. Br on C5, the diene's fourth carbon, moves the C=C to the middle: C3=C4.",
-          "lookAt": "Count only the diene: chain C2 is its 1, chain C5 its 4. H on the 1, Br on the 4, and the C=C slides into the middle, between the diene's 2 and 3.",
+          "why": "The diene is C2 to C5 of the chain. H goes on C2, the diene's first carbon. The + is then shared by C3 with C5. Br on C5, the diene's fourth carbon, moves the C=C to the middle, at C3=C4.",
+          "lookAt": "Count only the diene, so chain C2 is its 1 and chain C5 is its 4. H goes on the 1, Br goes on the 4, and the C=C slides into the middle, between the diene's 2 and 3.",
           "start": "CC=CC=CC",
           "misses": [
             {
@@ -5059,7 +5103,7 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C6H11Br/c1-3-5-6(7)4-2/h3,5-6H,4H2,1-2H3",
               "smiles": "CC=CC(Br)CC",
               "name": "the 1,2 product",
-              "says": "Br landed on the near end of the allylic cation, right beside the new H. That is 1,2 addition: the diene's carbons 1 and 2."
+              "says": "Br landed on the near end of the allylic cation, right beside the new H. That is 1,2 addition, on the diene's carbons 1 and 2."
             },
             {
               "id": "inner",
@@ -5071,7 +5115,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "1,4 addition: E+ on the diene's first carbon, the nucleophile on its fourth, and the double bond moves into the middle.",
+      "explanation": "In 1,4 addition, E+ goes on the diene's first carbon, the nucleophile on its fourth. The double bond moves into the middle because the nucleophile took the charge at the far end.",
       "conditions": "one equivalent of HBr",
       "provenance": "scripts/u1_pools_ab.py: 1,4 product from diene_addition on hexa-2,4-diene (both ends protonate alike, no losing cation); misses are its 1,2 and inner-protonation products; name checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
@@ -5098,12 +5142,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p12",
               "text": "4-chloro-4-methylpent-2-ene",
-              "why": "This is the 1,2 product, chlorine on the tertiary carbon. Its C=C carries only two carbons, so it is not the more stable one."
+              "why": "Chlorine on the tertiary carbon makes this the 1,2 product. Its C=C carries only two carbons, so it is not the more stable one."
             },
             {
               "id": "loser",
               "text": "3-chloro-2-methylpent-1-ene",
-              "why": "This needs H+ on C4 first, which leaves a weaker cation than H+ on C1. It is a minor product at any temperature."
+              "why": "This needs H+ on C4 first. That cation is weaker than the one from H+ on C1. It is a minor product at any temperature."
             },
             {
               "id": "p14",
@@ -5113,7 +5157,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Call the thermodynamic product by alkene substitution: the product whose C=C carries more carbons.",
+      "explanation": "Call the thermodynamic product by alkene substitution. It is the product whose C=C carries more carbons, since a more substituted alkene is more stable.",
       "provenance": "scripts/u1_pools_ab.py: both products from diene_addition; alkene substitution 2 against 3; names checked with OPSIN. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5137,22 +5181,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p12",
               "text": "3-bromo-3-methylbut-1-ene",
-              "why": "Bromide is captured right beside the new C-H, on the carbon that carries most of the charge. That is the fast, 1,2 product."
+              "why": "Bromide bonds right beside the new C-H, on the carbon that carries most of the charge. That is the fast, 1,2 product."
             },
             {
               "id": "p14",
               "text": "1-bromo-3-methylbut-2-ene",
-              "why": "This one has the more substituted C=C, so it is the stable one. Stability is the thermodynamic call, not the kinetic one."
+              "why": "This one has the more substituted C=C, the stable one. Stability is the thermodynamic call, not the kinetic one."
             },
             {
               "id": "same",
               "text": "Neither, they form at the same rate",
-              "why": "They do not. Bromide reaches the nearby tertiary carbon first, so the 1,2 product forms faster."
+              "why": "They do not. The 1,2 product forms faster, because bromide reaches the nearby tertiary carbon first."
             }
           ]
         }
       },
-      "explanation": "The kinetic product is the 1,2 product: the nucleophile attacks the charged carbon next to the new C-H.",
+      "explanation": "The kinetic product is the 1,2 product. Bromide bonds to the charged carbon next to the new C-H, since it is still sitting beside it.",
       "provenance": "scripts/u1_pools_ab.py: both products from diene_addition; 1,2 carbon tertiary, 1,4 carbon primary; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5177,22 +5221,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c4",
               "text": "C4",
-              "why": "Protonating C4 does give an allylic cation, but its charged carbons are C3, secondary, and C1, primary. C1 gives a better one."
+              "why": "Protonating C4 does give an allylic cation, but its charged carbons are C3 (secondary) with C1 (primary). C1 gives a better one."
             },
             {
               "id": "c1",
               "text": "C1",
-              "why": "Protonating C1 puts the charge on C2, which carries the methyl and is tertiary, shared with C4. That is the best cation on offer."
+              "why": "Protonating C1 gives the best cation on offer. The charge sits on C2, tertiary because it carries the methyl, and C4 shares it."
             },
             {
               "id": "c2",
               "text": "C2",
-              "why": "Adding H+ to an inner carbon leaves the charge on an end carbon with no pi bond beside it, so there is no resonance at all."
+              "why": "You picked an inner carbon. H+ there leaves the charge on an end carbon with no pi bond beside it. No resonance can reach it."
             }
           ]
         }
       },
-      "explanation": "Protonate the end carbon that leaves the best allylic cation.",
+      "explanation": "Protonate the end carbon that leaves the best allylic cation, because the most stable cation forms fastest.",
       "provenance": "scripts/u1_pools_ab.py: every protonation built and the cations ranked by dominance. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5222,17 +5266,17 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "c4",
               "text": "C4",
-              "why": "Protonating C4 gives a charge shared by C3, secondary, and C1, primary. That is close, but still a step worse than protonating C1."
+              "why": "Protonating C4 gives a charge shared by a secondary carbon (C3) and a primary one (C1). That is close, but still a step worse than protonating C1."
             },
             {
               "id": "c1",
               "text": "C1",
-              "why": "Protonating C1 puts the charge on C2 and C4, and both of those are secondary. That is the better allylic cation."
+              "why": "Protonating C1 spreads the charge over C2 and C4, both of them secondary. That makes it the better allylic cation."
             }
           ]
         }
       },
-      "explanation": "Protonate the end carbon that leaves the best allylic cation.",
+      "explanation": "Of the two end carbons, protonate the one whose cation is more substituted. The path to the better cation has the lower barrier.",
       "provenance": "scripts/u1_pools_ab.py: every protonation built and the cations ranked by dominance. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5250,29 +5294,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add HBr at 40 degrees and wait. Pick the major product.",
+          "prompt": "Add HBr at 40 degrees and wait. Pick what ends up major.",
           "correctOptionId": "p14",
           "options": [
             {
               "id": "p12",
               "text": "3-bromo-2,3-dimethylbut-1-ene",
-              "why": "This forms first, and warm gives it a way back to the cation. Given time, the mixture drifts to the more stable alkene."
+              "why": "This forms first, but warmth gives it a way back to the cation. Given time, the mixture drifts to the more stable alkene."
             },
             {
               "id": "inner",
               "text": "4-bromo-2,3-dimethylbut-1-ene",
-              "why": "This needs H+ on an inner carbon, which leaves a primary cation with no resonance. It does not form."
+              "why": "You picked a product that does not form. Getting it needs H+ on an inner carbon. That leaves a 1° cation with no resonance."
             },
             {
               "id": "p14",
               "text": "1-bromo-2,3-dimethylbut-2-ene",
-              "why": "Its C=C carries four carbons, against two in the 1,2 product. Warm and reversible, the most substituted alkene wins."
+              "why": "Its C=C carries four carbons, against two in the 1,2 product. Because the warm reaction can reverse, the mixture ends up in the most substituted alkene."
             }
           ]
         }
       },
-      "explanation": "Warm and reversible: the product with the more substituted alkene.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "Warm and reversible conditions give the product with the more substituted alkene. Products keep re-forming the cation until the most stable one builds up.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5296,12 +5340,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "vinyl",
               "text": "1-bromocyclohexene",
-              "why": "Bromine on a C=C carbon would need a vinyl cation, which has no resonance. The proton goes to an end of the diene instead."
+              "why": "Bromine on a C=C carbon would need a vinyl cation. A vinyl cation has no resonance. The proton goes to an end of the diene instead."
             },
             {
               "id": "one",
               "text": "3-bromocyclohexene",
-              "why": "The ring makes C2 and C4 equivalent, so 1,2 and 1,4 addition give the same compound. One product, whatever the temperature."
+              "why": "Because the ring makes C2 and C4 equivalent, 1,2 and 1,4 addition give the same compound. You get one product whatever the temperature."
             },
             {
               "id": "inner",
@@ -5311,8 +5355,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A symmetric allylic cation gives the same product by 1,2 and 1,4 addition.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "This allylic cation is symmetric, so its two charged ends are the same. 1,2 and 1,4 addition give the same product.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: 1,2 and 1,4 products from diene_addition are the same canonical SMILES; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5330,7 +5374,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add HBr at minus 80 degrees. Pick the major product.",
+          "prompt": "Keep it at minus 80 degrees while HBr adds. Pick the major product.",
           "correctOptionId": "p12",
           "options": [
             {
@@ -5341,18 +5385,18 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p14",
               "text": "4-bromo-2-methylpent-2-ene",
-              "why": "This has the better alkene, so it wins warm. Cold, nothing reverses, and the near carbon captures bromide first."
+              "why": "This has the better alkene, which makes it the warm product. In the cold nothing reverses. The near carbon captures bromide first."
             },
             {
               "id": "loser",
               "text": "3-bromo-2-methylpent-1-ene",
-              "why": "This needs H+ on C4, which gives a weaker cation than H+ on C1."
+              "why": "This needs H+ on C4. That gives a weaker cation than H+ on C1."
             }
           ]
         }
       },
-      "explanation": "Cold: protonate for the best cation, then the nucleophile is captured at the near charged carbon.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "In the cold, protonate for the best cation. The nucleophile then bonds to the near charged carbon, since nothing can reverse afterwards.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5376,23 +5420,23 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p14-worse",
               "text": "The 1,4 product's C=C is less substituted",
-              "why": "Count the carbons on each C=C. The 1,4 product's carries two, and so does the 1,2 product's. Neither is worse."
+              "why": "Count the carbons on each C=C. The 1,4 product's carries two, the same as the 1,2 product's. Neither is worse."
             },
             {
               "id": "same",
               "text": "Both products' C=C carry two carbons",
-              "why": "Right. 1,4 usually wins warm only because its C=C is more substituted. Here both alkenes are disubstituted, so stability gives 1,4 nothing extra."
+              "why": "Warm favours 1,4 only when its C=C is more substituted. Here both alkenes carry two carbons. Stability gives 1,4 nothing extra."
             },
             {
               "id": "cold",
               "text": "Warm locks in the 1,2 product",
-              "why": "Warm does the opposite: products can return to the cation and re-sort by stability. Locking in the fast product is what cold does."
+              "why": "Warm does the opposite, because products can return to the cation to re-sort by stability. Locking in the fast product is what cold does."
             }
           ]
         }
       },
-      "explanation": "Decide the thermodynamic product by alkene substitution. Do not assume 1,4 always wins. Here both alkenes carry two carbons, so neither product is clearly more stable: no clear winner on stability.",
-      "conditions": "40 degrees, given time: both products can return to the cation",
+      "explanation": "Decide the thermodynamic product by alkene substitution, not by the 1,4 label. Here both alkenes carry two carbons. So neither wins on stability.",
+      "conditions": "40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: both products from diene_addition; alkene substitution 2 against 2; names checked with OPSIN. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5410,29 +5454,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Add HBr to penta-1,3-diene at minus 80 degrees. Pick the major product.",
+          "prompt": "Penta-1,3-diene takes HBr at minus 80 degrees. Pick the major product.",
           "correctOptionId": "win",
           "options": [
             {
               "id": "lp14",
               "text": "1-bromopent-2-ene",
-              "why": "This comes from H+ on C4, which gives a cation shared by a secondary and a primary carbon. H+ on C1 gives a better one."
+              "why": "To get this, H+ would have to add to C4. A secondary and a primary carbon would share the cation from that. H+ on C1 gives a better one."
             },
             {
               "id": "lp12",
               "text": "3-bromopent-1-ene",
-              "why": "Also from H+ on C4, the weaker cation. Protonating C1 instead shares the charge between two secondary carbons."
+              "why": "This also comes from H+ on C4, the weaker cation. Protonating C1 instead shares the charge between two secondary carbons."
             },
             {
               "id": "win",
               "text": "4-bromopent-2-ene",
-              "why": "H+ on C1 shares the charge between C2 and C4, and bromide on either one gives this same compound. One product from the best cation."
+              "why": "H+ on C1 spreads the charge over C2 and C4. Bromide on either one gives this same compound. The best cation makes one product."
             }
           ]
         }
       },
-      "explanation": "Protonate to make the best allylic cation first. Here its two ends give the same product.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "Protonate to make the best allylic cation first. Here its two ends give the same product, so there is one answer.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: both protonations built; the best cation's 1,2 and 1,4 products are the same SMILES; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5552,7 +5596,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           },
           "stereo": false,
           "why": "H on C1, then bromide captured at C2, the nearby tertiary carbon. Cold locks in this fast, 1,2 product.",
-          "lookAt": "Cold and irreversible gives the 1,2 (kinetic) product.",
+          "lookAt": "Cold and irreversible gives the 1,2 product, the kinetic one. Bromide grabs the nearer charged carbon first, and nothing goes back.",
           "start": "C=C(C)C(=C)C",
           "misses": [
             {
@@ -5560,20 +5604,20 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C6H11Br/c1-5(2)6(3)4-7/h4H2,1-3H3",
               "smiles": "CC(C)=C(C)CBr",
               "name": "the 1,4 product",
-              "says": "The 1,4 product, with its four-carbon alkene, is the stable one. Cold, nothing reverses, so stability gets no vote."
+              "says": "The 1,4 product, with its four-carbon alkene, is the stable one. But at low temperature nothing reverses, so stability gets no vote."
             },
             {
               "id": "inner",
               "inchi": "InChI=1S/C6H11Br/c1-5(2)6(3)4-7/h6H,1,4H2,2-3H3",
               "smiles": "C=C(C)C(C)CBr",
               "name": "the product of H+ on an inner carbon",
-              "says": "This needs H+ on an inner carbon, which leaves a primary cation with no resonance. Protonation goes to the end instead."
+              "says": "This needs H+ on an inner carbon. The primary cation it leaves has no resonance. Protonation goes to the end instead."
             }
           ]
         }
       },
-      "explanation": "Cold and irreversible gives the 1,2 (kinetic) product.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "Cold and irreversible gives the 1,2 product, the kinetic one. Bromide grabs the nearer charged carbon first, and nothing goes back.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic call from diene_addition; misses are the MCQ's derived options; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5591,7 +5635,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Add HBr at minus 80 degrees. Draw the major product.",
+          "prompt": "At minus 80 degrees, add HBr. Draw the major product.",
           "brief": "Decide where H+ goes, then read the temperature.",
           "visual": {
             "kind": "scheme",
@@ -5692,8 +5736,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "H on C2, then bromide captured on C3, right beside it. Both charged carbons are secondary, so nearness decides: the 1,2 product.",
-          "lookAt": "Cold: the nucleophile is captured at the nearer charged carbon, the 1,2 product.",
+          "why": "H goes on C2, then bromide bonds to C3, right beside it. Both charged carbons are secondary. Nearness decides, which gives the 1,2 product.",
+          "lookAt": "In the cold the nucleophile bonds to the nearer charged carbon, which gives the 1,2 product.",
           "start": "CC=CC=CC",
           "misses": [
             {
@@ -5713,8 +5757,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Cold: the nucleophile is captured at the nearer charged carbon, the 1,2 product.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "In the cold the nucleophile bonds to the nearer charged carbon, which gives the 1,2 product.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic call from diene_addition; misses are the MCQ's derived options; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5833,8 +5877,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Its C=C carries three carbons, against two in the 1,4 product. Warm, the more substituted alkene wins, and here that is the 1,2 product.",
-          "lookAt": "Decide thermo by alkene substitution. Do not assume 1,4 always wins. Here the 1,2 product has the better alkene.",
+          "why": "Its C=C carries three carbons, against two in the 1,4 product. Heat favours the more substituted alkene. Here it belongs to the 1,2 product.",
+          "lookAt": "Decide the thermodynamic product by alkene substitution. Stability is what counts once products can reverse. Here the 1,2 product has the better alkene.",
           "start": "C=CC=C(C)C",
           "misses": [
             {
@@ -5842,20 +5886,20 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C6H11Br/c1-4-5-6(2,3)7/h4-5H,1-3H3",
               "smiles": "CC=CC(C)(C)Br",
               "name": "the 1,4 product",
-              "says": "The 1,4 product often wins warm, but only because it usually has the better alkene. Here its C=C carries two carbons and the 1,2 product's carries three."
+              "says": "Warm conditions often favour the 1,4 product, but only because it usually has the better alkene. Here its C=C carries two carbons and the 1,2 product's carries three."
             },
             {
               "id": "loser",
               "inchi": "InChI=1S/C6H11Br/c1-4-6(7)5(2)3/h4-6H,1H2,2-3H3",
               "smiles": "C=CC(Br)C(C)C",
               "name": "the product of the weaker cation",
-              "says": "This comes from H+ on C4, which makes a weaker cation. H+ on C1 puts the charge on a secondary and a tertiary carbon."
+              "says": "This comes from H+ on C4, the weaker cation. H+ on C1 puts the charge on a secondary and a tertiary carbon."
             }
           ]
         }
       },
-      "explanation": "Decide thermo by alkene substitution. Do not assume 1,4 always wins. Here the 1,2 product has the better alkene.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "Decide the thermodynamic product by alkene substitution. Stability is what counts once products can reverse. Here the 1,2 product has the better alkene.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition; misses are the MCQ's derived options; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -5962,8 +6006,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "H+ goes on C1, which puts the + on the tertiary, allylic C2. Cold, nothing reverses, so Br lands right next to where the H went: the 1,2 product.",
-          "lookAt": "Protonate C1 to get the tertiary allylic cation, then put Br on that same carbon. Cold keeps the 1,2 product.",
+          "why": "H+ on C1 puts the + on the tertiary, allylic C2. In the cold nothing reverses, so Br lands right next to where the H went. That is the 1,2 product.",
+          "lookAt": "Protonate C1 to get the tertiary allylic cation, then put Br on C2, the charged carbon next door. Cold keeps that 1,2 product because nothing can reverse.",
           "start": "C=CC(=C)C",
           "misses": [
             {
@@ -5971,20 +6015,20 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C5H9Br/c1-5(2)3-4-6/h3H,4H2,1-2H3",
               "smiles": "CC(C)=CCBr",
               "name": "the 1,4 product",
-              "says": "That is the product that wins when warm. At minus 80 degrees nothing reverses, so the first-formed product stays."
+              "says": "That is the product you get warm. At minus 80 degrees nothing reverses, so the first-formed product stays."
             },
             {
               "id": "loser0",
               "inchi": "InChI=1S/C5H9Br/c1-4(2)5(3)6/h5H,1H2,2-3H3",
               "smiles": "C=C(C)C(C)Br",
               "name": "the product of the weaker cation",
-              "says": "That comes from H+ on the other end, which gives a cation that is only secondary. The tertiary allylic cation forms faster."
+              "says": "That comes from H+ on the other end. The cation there is only secondary. The tertiary allylic cation forms faster."
             }
           ]
         }
       },
-      "explanation": "Cold gives the kinetic, 1,2 product from the best cation.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "Cold gives the kinetic, 1,2 product from the best cation, since the halide bonds to the nearer charged carbon first.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic call from diene_addition (best cation by dominance); misses are its 1,4 product and the weaker cation's products; name checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6010,12 +6054,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "move",
               "text": "Br adds to C4 first, then moves",
-              "why": "Atoms do not wander here. Br+ adds once, to C1, and the second bromine goes where the charge is."
+              "why": "Atoms do not wander here. Br+ adds once, to C1, after which the second bromine goes where the charge is."
             },
             {
               "id": "shared",
-              "text": "The cation's charge is shared by C2 and C4",
-              "why": "After Br+ adds to C1, the cation is allylic: the charge sits on C2 in one contributor and C4 in the other. Bromide can attack either one."
+              "text": "C2 and C4 share the cation's charge",
+              "why": "After Br+ adds to C1, the cation is allylic. The charge is on C2 in one contributor and on C4 in the other. Bromide can attack either one."
             },
             {
               "id": "sub",
@@ -6025,7 +6069,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The allylic cation after X+ adds to C1 has the charge on C2 and C4, which is why X2 gives 1,2 and 1,4 products. Orgo I drew a bromonium ion; with a diene the bromonium opens to an allylic cation, so both ends are reachable.",
+      "explanation": "The allylic cation after X+ adds to C1 has the charge on C2 and C4. X2 gives 1,2 and 1,4 products. Orgo I drew a bromonium ion. With a diene the bromonium opens to an allylic cation, so both ends are reachable.",
       "provenance": "scripts/u1_pools_ab.py: charge positions of the bromo allylic cation from ResonanceMolSupplier: C2 and C4. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6049,7 +6093,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p12",
               "text": "3,4-dibromobut-1-ene",
-              "why": "Br on C1 and C2, side by side, with the second C=C untouched. That is the 1,2 product."
+              "why": "Br went onto C1 and C2, side by side. That is the 1,2 product. The second C=C stays where it was."
             },
             {
               "id": "tetra",
@@ -6059,12 +6103,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p14",
               "text": "1,4-dibromobut-2-ene",
-              "why": "Br on C1 and C4, and the C=C moved to the middle. Same allylic cation logic as HBr, with bromide caught at the far end."
+              "why": "Br sits on C1 and C4, with the C=C moved to the middle. It follows the same allylic cation logic as HBr, with bromide caught at the far end."
             }
           ]
         }
       },
-      "explanation": "X2 adds 1,2 or 1,4 by the same allylic cation as HX: X on C1, then X on C2 or C4.",
+      "explanation": "X2 adds 1,2 or 1,4 through the same allylic cation as HX. One X goes on C1, which leaves the charge shared by C2 and C4. The other X can land on either.",
       "conditions": "one equivalent of Br2",
       "provenance": "scripts/u1_pools_ab.py: 1,2 and 1,4 dibromides from diene_addition with Br on the first carbon; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
@@ -6089,12 +6133,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p14",
               "text": "1,4-dichlorobut-2-ene",
-              "why": "This is the more stable product, with the internal C=C. Cold, nothing reverses, so the faster route decides."
+              "why": "This is the more stable product, with the internal C=C. In the cold nothing reverses, so the faster route decides."
             },
             {
               "id": "p12",
               "text": "3,4-dichlorobut-1-ene",
-              "why": "Chloride is captured next door to the first Cl, the fast route. Cold locks this 1,2 product in, as it does for HBr."
+              "why": "Chloride bonds next door to the first Cl, the fast route. Cold locks this 1,2 product in, as it does for HBr."
             },
             {
               "id": "tetra",
@@ -6104,8 +6148,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Same temperature rule as HX: cold gives the 1,2 (kinetic) dihalide.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "The temperature rule is the same as for HX, so cold gives the 1,2 (kinetic) dihalide.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6123,7 +6167,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add Br2 at 40 degrees and wait. Pick the major product.",
+          "prompt": "Add Br2 at 40 degrees and wait. Pick the product that ends up major.",
           "correctOptionId": "p14",
           "options": [
             {
@@ -6134,18 +6178,18 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p14",
               "text": "1,4-dibromobut-2-ene",
-              "why": "Its C=C sits inside the chain and carries two carbons; the 1,2 product's carries one. Warm and reversible, the better alkene wins."
+              "why": "Its C=C sits inside the chain and carries two carbons, where the 1,2 product's carries one. When the reaction can reverse, the better alkene builds up."
             },
             {
               "id": "p12",
               "text": "3,4-dibromobut-1-ene",
-              "why": "This forms first, and warm lets it return to the cation. Given time, the mixture drifts to the more stable 1,4 product."
+              "why": "This forms first, but warmth lets it return to the cation. Given time, the mixture drifts to the more stable 1,4 product."
             }
           ]
         }
       },
-      "explanation": "Same temperature rule as HX: warm and reversible gives the dihalide with the more substituted alkene.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "The temperature rule is the same as for HX. Warm and reversible gives the dihalide with the more substituted alkene, because it is the more stable product.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6169,23 +6213,23 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "loser",
               "text": "3,4-dibromo-2-methylbut-1-ene",
-              "why": "This comes from Br+ on C4, which makes the weaker cation. Br+ on C1 puts the charge on the tertiary C2."
+              "why": "Br+ on C4 gives this one, through the weaker cation. Br+ on C1 puts the charge on the tertiary C2."
             },
             {
               "id": "p12",
               "text": "3,4-dibromo-3-methylbut-1-ene",
-              "why": "This is the fast product, with bromide on the tertiary carbon next door. Warm, it can return to the cation and re-sort."
+              "why": "Bromide on the tertiary carbon next door makes this the fast product. When it is warm, it can return to the cation and re-sort."
             },
             {
               "id": "p14",
               "text": "1,4-dibromo-2-methylbut-2-ene",
-              "why": "Its C=C carries three carbons, against one in the 1,2 product. Warm and reversible, the more substituted alkene wins."
+              "why": "Its C=C carries three carbons, against one in the 1,2 product. Given heat and time, the more substituted alkene is what collects."
             }
           ]
         }
       },
-      "explanation": "Br+ goes where it makes the best cation; warm, the dibromide with the better alkene wins.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "Br+ goes where it makes the best cation. In a warm flask the products can reverse, so the dibromide with the better alkene builds up.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6203,29 +6247,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add Cl2 to isoprene at minus 80 degrees. Pick the major product.",
+          "prompt": "Isoprene takes Cl2 at minus 80 degrees. Pick the major product.",
           "correctOptionId": "p12",
           "options": [
             {
               "id": "p12",
               "text": "3,4-dichloro-3-methylbut-1-ene",
-              "why": "Cl+ on C1 makes the tertiary allylic cation, and chloride is captured at C2 right next door. Cold locks in this fast product."
+              "why": "Cl+ on C1 makes the tertiary allylic cation, then chloride bonds at C2 right next door. Cold keeps this fast product, since nothing reverses."
             },
             {
               "id": "p14",
               "text": "1,4-dichloro-2-methylbut-2-ene",
-              "why": "This has the better alkene, so it wins warm. Cold, nothing reverses, and the nearby carbon captures chloride first."
+              "why": "With the better alkene, this is the warm product. In the cold nothing reverses, so the nearby carbon captures chloride first."
             },
             {
               "id": "loser",
               "text": "3,4-dichloro-2-methylbut-1-ene",
-              "why": "This comes from Cl+ on C4, which makes the weaker cation. Cl+ on C1 puts the charge on the tertiary C2."
+              "why": "This one needs Cl+ on C4 first. That cation is the weaker one. Cl+ on C1 puts the charge on the tertiary C2."
             }
           ]
         }
       },
-      "explanation": "Cold: the 1,2 dihalide from the best cation.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "Cold gives the 1,2 dihalide from the best cation. Halide bonds to the near carbon first, and nothing reverses.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6254,18 +6298,18 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p14",
               "text": "1,4-dichloro-2,3-dimethylbut-2-ene",
-              "why": "Its C=C carries four carbons, the most substituted alkene possible. Warm and reversible, it wins."
+              "why": "Its C=C carries four carbons, the most substituted alkene possible. Because the warm reaction can reverse, this is where it ends up."
             },
             {
               "id": "p12",
               "text": "3,4-dichloro-2,3-dimethylbut-1-ene",
-              "why": "This forms first. Its C=C carries only two carbons, so warm conditions drain it toward the 1,4 product."
+              "why": "This forms first. Its C=C carries only two carbons. Warm conditions drain it toward the 1,4 product."
             }
           ]
         }
       },
-      "explanation": "Warm: the dihalide with the most substituted alkene.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "Warm conditions give the dihalide with the most substituted alkene. Products that can reverse settle into the most stable one.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6289,22 +6333,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "same",
               "text": "They are the same compound",
-              "why": "That holds for HBr, where H and Br differ and the ring makes the two ends match. With Br2 a Br sits on C1 already, so the two ends no longer match."
+              "why": "That holds for HBr. H and Br differ, but the ring still makes the two ends match. With Br2, a Br already sits on C1. The two ends no longer match."
             },
             {
               "id": "a",
               "text": "3,4-dibromocyclohexene",
-              "why": "Br on C1 and C2, side by side: that is the 1,2 product."
+              "why": "Br on C1 next to Br on C2 is the 1,2 product."
             },
             {
               "id": "b",
               "text": "3,6-dibromocyclohexene",
-              "why": "Br on C1 and C4, across the ring, with the C=C between C2 and C3. That is the 1,4 product."
+              "why": "This is the 1,4 product. Br sits on C1 across the ring from Br on C4, with the C=C between them at C2=C3."
             }
           ]
         }
       },
-      "explanation": "With X2 the first X marks C1, so the 1,2 and 1,4 dihalides are different compounds even on a symmetric diene.",
+      "explanation": "With X2, the first X marks C1. So the 1,2 and 1,4 dihalides are different compounds, even on a symmetric diene.",
       "conditions": "one equivalent of Br2",
       "provenance": "scripts/u1_pools_ab.py: 1,2 and 1,4 dibromides from diene_addition differ as SMILES; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
@@ -6329,22 +6373,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p12",
               "text": "4,5-dibromopent-2-ene",
-              "why": "Br on C1 and C2, side by side, with the C3=C4 bond untouched. That is the 1,2 product."
+              "why": "This is the 1,2 product. Its two Br atoms sit side by side on C1 and C2, while the C3=C4 bond stays as it was."
             },
             {
               "id": "p14",
               "text": "1,4-dibromopent-2-ene",
-              "why": "Br+ on C1 gives a cation shared by C2 and C4; bromide on C4 moves the C=C to C2=C3. That is the 1,4 product."
+              "why": "Br+ on C1 gives a cation shared by C2 with C4. When bromide bonds to C4, the C=C moves to C2=C3. That makes this the 1,4 product."
             },
             {
               "id": "loser",
               "text": "3,4-dibromopent-1-ene",
-              "why": "This needs Br+ on C4 first, which makes a weaker cation than Br+ on C1."
+              "why": "It needs Br+ on C4 first. That cation is weaker than the one from Br+ on C1."
             }
           ]
         }
       },
-      "explanation": "1,4 addition of X2: X on C1, X on C4, and the C=C moves to the middle.",
+      "explanation": "In 1,4 addition of X2, one X goes on C1, the other on C4. The C=C moves to the middle because that is where the second contributor of the cation puts it.",
       "conditions": "one equivalent of Br2",
       "provenance": "scripts/u1_pools_ab.py: 1,4 dibromide from diene_addition on the best cation; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
@@ -6374,7 +6418,7 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "tetra",
               "text": "1,2,3,4-tetrabromobutane",
-              "why": "The second Br2 saturates whichever C=C the first one left. The 1,2 and 1,4 routes both end here."
+              "why": "The second Br2 adds across whichever C=C the first one left. So the 1,2 route ends here too, the same as the 1,4."
             },
             {
               "id": "p12",
@@ -6384,7 +6428,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Count equivalents: two Br2 saturate both C=C bonds, and both the 1,2 and 1,4 routes reach the same tetrabromide.",
+      "explanation": "Count equivalents. Two Br2 saturate both C=C bonds, so the 1,2 and 1,4 routes reach the same tetrabromide.",
       "conditions": "two equivalents of Br2",
       "provenance": "scripts/u1_pools_ab.py: both dibromides saturated with Br2 give the same canonical tetrabromide; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
@@ -6409,23 +6453,23 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "The 1,4 dichloride has the better C=C",
-              "why": "Often the 1,4 product wins warm because it has the better alkene. Here both ring C=C bonds carry two carbons, so it has no edge."
+              "why": "Warm conditions often favour the 1,4 product because it has the better alkene. Here both ring C=C bonds carry two carbons, so it has no edge."
             },
             {
               "id": "same",
               "text": "Both dichlorides have a disubstituted C=C",
-              "why": "Right. Each ring C=C carries two carbons, so warming has no more stable alkene to drift toward."
+              "why": "Each ring C=C carries two carbons, so warming has no more stable alkene to drift toward."
             },
             {
               "id": "a",
               "text": "Warming locks in the 1,2 dichloride",
-              "why": "Warm lets both dichlorides return to the allylic cation and re-sort. It is cold that locks in the faster product."
+              "why": "Warm lets both dichlorides return to the allylic cation to re-sort. It is cold that locks in the faster product."
             }
           ]
         }
       },
-      "explanation": "Same temperature rule as HX, but here both ring alkenes are disubstituted, so alkene substitution gives no clear winner when it is warm.",
-      "conditions": "one equivalent of Cl2; 40 degrees, given time: both products can return to the cation",
+      "explanation": "The temperature rule is the same as for HX. But here both ring alkenes carry two carbons. So alkene substitution gives no clear winner when it is warm.",
+      "conditions": "one equivalent of Cl2, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: both dichlorides from diene_addition; alkene substitution 2 against 2; names checked with OPSIN. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6443,7 +6487,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Add Br2 at minus 80 degrees. Draw the major product.",
+          "prompt": "Keep Br2 and the diene at minus 80 degrees. Draw the major product.",
           "brief": "Decide where the first Br goes, then read the temperature.",
           "visual": {
             "kind": "scheme",
@@ -6556,8 +6600,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Bromide is captured at C2, the tertiary carbon beside the first Br. Cold locks in this fast, 1,2 product.",
-          "lookAt": "Cold gives the 1,2 dihalide.",
+          "why": "Bromide bonds at C2, the tertiary carbon beside the first Br, and the cold keeps this fast 1,2 product from reversing.",
+          "lookAt": "Cold gives the 1,2 dihalide, since the halide bonds to the charged carbon beside the first X and stays there.",
           "start": "C=C(C)C(=C)C",
           "misses": [
             {
@@ -6565,7 +6609,7 @@ export const STAGE_AB_POOLS: UnitPools = {
               "inchi": "InChI=1S/C6H10Br2/c1-5(3-7)6(2)4-8/h3-4H2,1-2H3",
               "smiles": "CC(CBr)=C(C)CBr",
               "name": "the 1,4 product",
-              "says": "This is the most stable product, with its four-carbon alkene. Cold, nothing reverses, so the fast route decides instead."
+              "says": "This is the most stable product, with its four-carbon alkene. Cold stops anything from reversing, so the fast route decides instead."
             },
             {
               "id": "tetra",
@@ -6577,8 +6621,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Cold gives the 1,2 dihalide.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "Cold gives the 1,2 dihalide, since the halide bonds to the charged carbon beside the first X and stays there.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic call from diene_addition; misses are the MCQ's derived options; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6685,8 +6729,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Br+ adds to C1 and the allylic cation is shared by C2 and C4. Warm and reversible, the 1,4 product wins: its C=C sits in the middle with two carbons on it.",
-          "lookAt": "Put one Br on C1. Warm conditions send the second Br to C4, and the double bond moves to C2=C3.",
+          "why": "Br+ adds to C1 to leave an allylic cation shared by C2 and C4. Warm and reversible favours the 1,4 product, whose C=C sits in the middle with two carbons on it.",
+          "lookAt": "Put one Br on C1. Warm conditions send the second Br to C4, so the double bond moves to C2=C3, where it carries more carbons.",
           "start": "C=CC=C",
           "misses": [
             {
@@ -6706,8 +6750,8 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Br2 adds like HBr: warm and reversible gives the 1,4 dibromide.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "Br2 adds like HBr, so warm and reversible gives the 1,4 dibromide.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition with Br as electrophile and nucleophile; misses are the 1,2 dibromide and the tetrabromide; name checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6732,23 +6776,23 @@ export const STAGE_AB_POOLS: UnitPools = {
           "options": [
             {
               "id": "c1",
-              "text": "H+ on C1: shared by two 2° carbons",
-              "why": "Right. H+ on C1 leaves a + on C2, shared with C4. Both are 2°, so both contributors are well supported. That is the stage A score: resonance, then substitution."
+              "text": "H+ on C1, shared by two 2° carbons",
+              "why": "H+ on C1 leaves a + on C2, shared with C4. Both are 2°, so both contributors are well supported. Score it the stage A way, resonance first, substitution second."
             },
             {
               "id": "c4",
-              "text": "H+ on C4: shared by a 2° and a 1° carbon",
-              "why": "This cation is allylic too, but one of its two charged carbons is only 1°. Same resonance, less substitution, so it ranks lower."
+              "text": "H+ on C4, shared by a 2° and a 1° carbon",
+              "why": "This cation is allylic too, but one of its two charged carbons is only 1°. Same resonance with less substitution puts it lower."
             },
             {
               "id": "tie",
-              "text": "They tie: both are allylic",
-              "why": "Both are allylic, so resonance ties. Then count carbons on the charged carbons: two 2° beat a 2° and a 1°."
+              "text": "They tie because both are allylic",
+              "why": "Both are allylic, so resonance ties. Then count carbons on the charged carbons, where two 2° beat a 2° with a 1°."
             }
           ]
         }
       },
-      "explanation": "Rank the cations before you pick a product: same resonance, so substitution decides. H+ on C1 gives a cation shared by two 2° carbons, the better one.",
+      "explanation": "Rank the cations before you pick a product. Resonance is the same here, so substitution decides. H+ on C1 gives a cation shared by two 2° carbons, the better one.",
       "provenance": "scripts/u1_pools_ab.py: both protonations run by diene_addition; cations ranked by the dominance rule (resonance, then substitution). OpenStax Organic Chemistry 7.9 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6766,29 +6810,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Run this warm and reversible. Pick the major product.",
+          "prompt": "Run this warm and reversible. Pick the product that builds up.",
           "correctOptionId": "b",
           "options": [
             {
               "id": "a",
               "text": "A, the faster one",
-              "why": "A forms first, and warm lets it climb back out. Given time, the products collect in the deeper well."
+              "why": "A forms first, but warmth lets it climb back out. Given time, the products collect in the deeper well."
             },
             {
               "id": "mix",
               "text": "An even mix",
-              "why": "An even mix needs equal wells. B's is deeper."
+              "why": "An even mix would need equal wells. B's is deeper."
             },
             {
               "id": "b",
               "text": "B, the more stable one",
-              "why": "Warm and reversible, the products re-sort by depth, and B sits in the deeper well."
+              "why": "With heat the products can reverse, so they re-sort by depth. B sits in the deeper well."
             }
           ]
         }
       },
-      "explanation": "Warm and reversible: the deeper well wins.",
-      "conditions": "40 degrees, given time: both products can return to the cation",
+      "explanation": "When it is warm and reversible, the deeper well ends up with most of the material. Products keep climbing out of the shallow one.",
+      "conditions": "40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic product read off the diagram's product depths. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6812,22 +6856,22 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p14",
               "text": "The 1,4 product",
-              "why": "The 1,4 product is the more stable one, so it sits in the deeper well, and that is B."
+              "why": "The 1,4 product is the more stable one. It sits in the deeper well, B."
             },
             {
               "id": "p12",
               "text": "The 1,2 product",
-              "why": "A has the lower hump, so it is the kinetic product, and for butadiene and HBr the kinetic product is the 1,2 product."
+              "why": "A has the lower hump, so A is the kinetic product. For butadiene with HBr the kinetic product is the 1,2 product."
             },
             {
               "id": "cant",
               "text": "Either, the diagram cannot say",
-              "why": "It can: the lower hump marks the kinetic product and the deeper well the thermodynamic one, and those are known here."
+              "why": "It can. The lower hump marks the kinetic product, the deeper well the thermodynamic one, and those are known here."
             }
           ]
         }
       },
-      "explanation": "Lower hump means kinetic, which is the 1,2 product; deeper well means thermodynamic, the 1,4 product.",
+      "explanation": "Lower hump means kinetic, which for butadiene is the 1,2 product. Deeper well means thermodynamic, which is the 1,4 product.",
       "provenance": "scripts/u1_pools_ab.py: diagram read off its numbers; kinetic and thermodynamic products of butadiene and HBr from diene_addition. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6845,29 +6889,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add HCl to penta-1,3-diene at 40 degrees. Pick the major product.",
+          "prompt": "Penta-1,3-diene and HCl react at 40 degrees. Pick the major product.",
           "correctOptionId": "win",
           "options": [
             {
               "id": "win",
               "text": "4-chloropent-2-ene",
-              "why": "H+ on C1 makes a cation shared by two secondary carbons, and chloride on either gives this one compound."
+              "why": "H+ on C1 makes a cation shared by two secondary carbons. Chloride on either gives this one compound."
             },
             {
               "id": "lp12",
               "text": "3-chloropent-1-ene",
-              "why": "This needs H+ on C4, which gives the weaker cation, shared by a secondary and a primary carbon."
+              "why": "This needs H+ on C4. The cation from that is weaker, shared by a secondary and a primary carbon."
             },
             {
               "id": "lp14",
               "text": "1-chloropent-2-ene",
-              "why": "Also from H+ on C4, the weaker cation. Mechanism first: protonate for the best cation."
+              "why": "This also comes from H+ on C4, the weaker cation. Start with the mechanism, then protonate for the best cation."
             }
           ]
         }
       },
-      "explanation": "Mechanism first: protonate for the best cation, then read the products off it.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "Start with the mechanism. Protonate for the best cation, then read the products off it, because every product comes from that one cation.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: both protonations built; the best cation gives one product; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6885,13 +6929,13 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add HBr to cyclopenta-1,3-diene at minus 80 degrees. Pick the major product.",
+          "prompt": "Treat cyclopenta-1,3-diene with HBr at minus 80 degrees. Pick the major product.",
           "correctOptionId": "one",
           "options": [
             {
               "id": "vinyl",
               "text": "1-bromocyclopentene",
-              "why": "Bromine on a C=C carbon needs a vinyl cation, which has no resonance. The proton goes to an end of the diene."
+              "why": "Bromine on a C=C carbon needs a vinyl cation. A vinyl cation has no resonance. The proton goes to an end of the diene."
             },
             {
               "id": "inner",
@@ -6901,13 +6945,13 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "3-bromocyclopentene",
-              "why": "The ring makes the two charged carbons equivalent, so 1,2 and 1,4 addition give this same compound."
+              "why": "The ring makes the two charged carbons equivalent, so 1,2 addition gives this same compound as 1,4."
             }
           ]
         }
       },
-      "explanation": "A symmetric allylic cation gives one product, cold or warm.",
-      "conditions": "one equivalent; minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "A symmetric allylic cation gives one product, cold or warm. Both of its charged ends lead to the same compound.",
+      "conditions": "one equivalent, minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: 1,2 and 1,4 products from diene_addition are the same SMILES; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6925,29 +6969,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Add HBr to isoprene at 40 degrees and wait. Pick the major product.",
+          "prompt": "Add HBr to isoprene at 40 degrees and wait. Pick the product that wins.",
           "correctOptionId": "p14",
           "options": [
             {
               "id": "p12",
               "text": "3-bromo-3-methylbut-1-ene",
-              "why": "This is the fast product, with bromide on the tertiary carbon. Warm, it returns to the cation and the mixture re-sorts."
+              "why": "That is the fast product, with bromide on the tertiary carbon. Heat sends it back to the cation to let the mixture re-sort."
             },
             {
               "id": "loser",
               "text": "3-bromo-2-methylbut-1-ene",
-              "why": "This needs H+ on C4, which makes the weaker cation."
+              "why": "You would need H+ on C4 for this. That route goes through the weaker cation."
             },
             {
               "id": "p14",
               "text": "1-bromo-3-methylbut-2-ene",
-              "why": "Its C=C carries three carbons, against one in the 1,2 product. Warm and reversible, it wins."
+              "why": "Its C=C carries three carbons, against one in the 1,2 product. So it is the more stable one, and it builds up when warm."
             }
           ]
         }
       },
-      "explanation": "Warm: protonate for the best cation, then pick the product with the more substituted alkene.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "When it is warm, protonate for the best cation. Then pick the product with the more substituted alkene, which is the more stable one.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -6971,23 +7015,23 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "loser",
               "text": "3-bromo-2-methylpent-1-ene",
-              "why": "This needs H+ on C4, which makes the weaker cation."
+              "why": "Getting here takes H+ on C4, the route through the weaker cation."
             },
             {
               "id": "p14",
               "text": "4-bromo-2-methylpent-2-ene",
-              "why": "Its C=C carries three carbons, against two in the 1,2 product. Warm and reversible, the better alkene wins."
+              "why": "Its C=C carries three carbons, against two in the 1,2 product. Since the warm reaction can reverse, the better alkene collects."
             },
             {
               "id": "p12",
               "text": "4-bromo-4-methylpent-2-ene",
-              "why": "This is the fast product, and it wins cold. Warm, it can return to the cation, and its C=C carries only two carbons."
+              "why": "You would get this one cold, because it forms fastest. Heat would let it return to the cation, and its C=C carries only two carbons."
             }
           ]
         }
       },
-      "explanation": "Warm: the product with the more substituted alkene.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "Warm conditions give the product with the more substituted alkene, which is the more stable one.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -7011,12 +7055,12 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "always14",
               "text": "Always the 1,4 product",
-              "why": "True for butadiene, and wrong for this pair from 4-methylpenta-1,3-diene: here the 1,2 product has the more substituted C=C."
+              "why": "That is true for butadiene but wrong for this pair from 4-methylpenta-1,3-diene. Here the 1,2 product has the more substituted C=C."
             },
             {
               "id": "alkene",
               "text": "The one with the more substituted C=C",
-              "why": "Warm and reversible, the products re-sort by stability, and alkene substitution is how to read stability here. Usually that is 1,4, not always."
+              "why": "Once products can reverse, they re-sort by stability. Read that from alkene substitution. That is often the 1,4 product, but check each time."
             },
             {
               "id": "always12",
@@ -7026,7 +7070,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Decide thermo by alkene substitution. Do not assume 1,4 always wins.",
+      "explanation": "Decide the thermodynamic product by alkene substitution. The more substituted alkene is the more stable one, whichever label it has.",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic calls from diene_addition: 1,4 for butadiene, 1,2 for 4-methylpenta-1,3-diene; names checked with OPSIN. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -7050,23 +7094,23 @@ export const STAGE_AB_POOLS: UnitPools = {
             {
               "id": "p14",
               "text": "1,4-dichloro-2-methylbut-2-ene",
-              "why": "Its C=C carries three carbons, against one in the 1,2 product. Warm and reversible, it wins."
+              "why": "Its C=C carries three carbons, against one in the 1,2 product. Products re-sort when warm, so this one takes over."
             },
             {
               "id": "loser",
               "text": "3,4-dichloro-2-methylbut-1-ene",
-              "why": "This needs Cl+ on C4, which makes the weaker cation."
+              "why": "Cl+ on C4 starts this one, through the weaker cation."
             },
             {
               "id": "p12",
               "text": "3,4-dichloro-3-methylbut-1-ene",
-              "why": "This is the fast product, and it wins cold. Warm, it returns to the cation and the mixture re-sorts."
+              "why": "In the cold you would collect this fast product. With heat it goes back to the cation and the mixture re-sorts."
             }
           ]
         }
       },
-      "explanation": "X2 follows the same rule: warm gives the dihalide with the better alkene.",
-      "conditions": "one equivalent; 40 degrees, given time: both products can return to the cation",
+      "explanation": "X2 follows the same rule, so warm gives the dihalide with the better alkene.",
+      "conditions": "one equivalent, 40 degrees with time, so both products can return to the cation",
       "provenance": "scripts/u1_pools_ab.py: thermodynamic call from diene_addition; names checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only; OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -7084,29 +7128,29 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Run this cold, where nothing reverses. Pick the major product.",
+          "prompt": "Run this cold, where nothing reverses. Pick the product you keep.",
           "correctOptionId": "b",
           "options": [
             {
               "id": "b",
               "text": "B, the faster one",
-              "why": "B's hump is lower, so B forms faster, and cold locks it in."
+              "why": "B forms faster because its hump is lower, and in the cold nothing reverses to undo that."
             },
             {
               "id": "a",
               "text": "A, the more stable one",
-              "why": "A is more stable, and that only matters when products can go back. Cold, they cannot."
+              "why": "A is more stable, but that only matters when products can go back. In the cold they cannot."
             },
             {
               "id": "mix",
               "text": "An even mix",
-              "why": "An even mix needs equal humps. B's is lower."
+              "why": "An even mix would need equal humps, but B's is lower."
             }
           ]
         }
       },
-      "explanation": "Cold and irreversible: the lower hump wins.",
-      "conditions": "minus 80 degrees: nothing reverses, so the faster product is locked in",
+      "explanation": "When it is cold and irreversible, the product over the lower hump is major. Nothing can go back to change it.",
+      "conditions": "minus 80 degrees, so nothing reverses and the faster product is locked in",
       "provenance": "scripts/u1_pools_ab.py: kinetic product read off the diagram's transition state heights. OpenStax Organic Chemistry 14.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -7124,28 +7168,28 @@ export const STAGE_AB_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Mechanism first. Pick the cation HBr makes from isoprene.",
+          "prompt": "Start with the mechanism. Pick the cation HBr makes from isoprene.",
           "correctOptionId": "c1",
           "options": [
             {
               "id": "c4",
               "text": "From H+ on C4",
-              "why": "It is allylic, but its charge is shared by a secondary and a primary carbon. H+ on C1 does better."
+              "why": "It is allylic, but it shares its charge between a secondary carbon and a primary one. H+ on C1 does better."
             },
             {
               "id": "c1",
               "text": "From H+ on C1",
-              "why": "It is allylic, with the charge shared by C2, which is tertiary, and C4. That is the best cation, so it is the one that forms."
+              "why": "It is allylic, with the charge shared by C2 (tertiary) and C4. Being the best cation on offer, it is the one that forms."
             },
             {
               "id": "c2",
               "text": "From H+ on an inner carbon",
-              "why": "The charge lands on an end carbon with no C=C beside it, so the cation is primary with no resonance."
+              "why": "The charge lands on an end carbon with no C=C beside it. The cation is primary with no resonance."
             }
           ]
         }
       },
-      "explanation": "Mechanism first: the proton goes where it leaves the most stable allylic cation.",
+      "explanation": "Start with the mechanism. The proton goes where it leaves the most stable allylic cation. The path to that cation has the lowest barrier.",
       "provenance": "scripts/u1_pools_ab.py: every protonation built and the cations ranked by dominance. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -7275,8 +7319,8 @@ export const STAGE_AB_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "In this ring the 1,2 and 1,4 products are the same molecule, 3-bromocyclohexene, so temperature does not change the answer.",
-          "lookAt": "Draw both products and number them from the C=C: Br sits next to the double bond either way.",
+          "why": "In this ring the 1,2 product is the same molecule as the 1,4, 3-bromocyclohexene, so temperature does not change the answer.",
+          "lookAt": "Draw both products, then number them from the C=C. Br sits next to the double bond either way, so they are one compound.",
           "start": "C1=CCCC=C1",
           "misses": [
             {
@@ -7296,7 +7340,7 @@ export const STAGE_AB_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "When the diene is symmetric in a ring, the 1,2 and 1,4 products can be one compound.",
+      "explanation": "When the diene is symmetric in a ring, the 1,2 and 1,4 products can be one compound. The cation's two charged ends are the same.",
       "conditions": "one equivalent of HBr",
       "provenance": "scripts/u1_pools_ab.py: p12 and p14 from diene_addition are one canonical SMILES; misses are the non-allylic isomer and the doubly added ring; name checked with OPSIN. OpenStax Organic Chemistry 14.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
@@ -7393,6 +7437,65 @@ export const STAGE_AB_VISUALS: Readonly<Record<string, McqVisual>> = {
       ]
     },
     "name": "the allyl cation, numbered"
+  },
+  "u1-allylic-where-c4": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 49.0,
+          "x2": 68.7,
+          "y2": 39.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 39.0,
+          "x2": 51.3,
+          "y2": 49.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 49.0,
+          "x2": 34.0,
+          "y2": 39.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 93.8,
+          "y": 57.5,
+          "t": "1",
+          "size": 10
+        },
+        {
+          "x": 68.6,
+          "y": 36.0,
+          "t": "+",
+          "size": 14
+        },
+        {
+          "x": 58.3,
+          "y": 37.0,
+          "t": "2",
+          "size": 10
+        },
+        {
+          "x": 51.4,
+          "y": 62.0,
+          "t": "3",
+          "size": 10
+        },
+        {
+          "x": 26.2,
+          "y": 38.5,
+          "t": "4",
+          "size": 10
+        }
+      ]
+    },
+    "name": "the but-3-en-2-yl cation, numbered"
   },
   "u1-allylic-moves": {
     "kind": "pair",
@@ -20722,6 +20825,175 @@ export const STAGE_AB_SORT_FIGURES: Readonly<Record<string, Readonly<Record<stri
         ]
       },
       "name": "ethyl"
+    }
+  }
+};
+
+/** The drawing a right answer shows in a lesson's Starter (beats/parts/StarterPart.tsx), keyed by beat id. */
+export const STAGE_AB_SHOWN: Readonly<Record<string, McqVisual>> = {
+  "u1-cat-pentadienyl": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 39.0,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 39.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 39.0,
+            "x2": 77.3,
+            "y2": 49.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 94.6,
+            "y2": 39.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.4,
+            "y": 40.0,
+            "t": "+",
+            "size": 14
+          },
+          {
+            "x": 25.3,
+            "y": 31.0,
+            "t": "1",
+            "size": 10
+          },
+          {
+            "x": 42.7,
+            "y": 62.0,
+            "t": "2",
+            "size": 10
+          },
+          {
+            "x": 60.0,
+            "y": 34.0,
+            "t": "3",
+            "size": 10
+          },
+          {
+            "x": 77.3,
+            "y": 62.0,
+            "t": "4",
+            "size": 10
+          },
+          {
+            "x": 102.4,
+            "y": 38.5,
+            "t": "5",
+            "size": 10
+          }
+        ],
+        "curves": [
+          {
+            "x1": 51.3,
+            "y1": 44.0,
+            "cx": 42.7,
+            "cy": 31.0,
+            "x2": 34.0,
+            "y2": 44.0
+          }
+        ]
+      },
+      "name": "push 1: the + moves to C3"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 39.0,
+            "x2": 77.3,
+            "y2": 49.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 39.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 39.0,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 25.4,
+            "y2": 39.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.4,
+            "y": 38.5,
+            "t": "5",
+            "size": 10
+          },
+          {
+            "x": 77.3,
+            "y": 62.0,
+            "t": "4",
+            "size": 10
+          },
+          {
+            "x": 60.0,
+            "y": 36.0,
+            "t": "+",
+            "size": 14
+          },
+          {
+            "x": 49.6,
+            "y": 37.0,
+            "t": "3",
+            "size": 10
+          },
+          {
+            "x": 42.7,
+            "y": 62.0,
+            "t": "2",
+            "size": 10
+          },
+          {
+            "x": 17.6,
+            "y": 38.5,
+            "t": "1",
+            "size": 10
+          }
+        ],
+        "curves": [
+          {
+            "x1": 86.0,
+            "y1": 44.0,
+            "cx": 77.3,
+            "cy": 31.0,
+            "x2": 68.7,
+            "y2": 44.0
+          }
+        ]
+      },
+      "name": "push 2: the + moves to C5"
     }
   }
 };

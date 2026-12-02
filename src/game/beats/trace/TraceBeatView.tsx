@@ -73,7 +73,7 @@ function strokeLine(outcome: Exclude<StrokeOutcome, "complete">, label: string):
 
 /** What to say about a finished L3 drawing. Specific to the cause, always. */
 function outcomeLine(outcome: TraceOutcome, targetName: string): string {
-  if (outcome.kind === "correct") return `That is ${targetName}, drawn from nothing. Well held.`;
+  if (outcome.kind === "correct") return `That is ${targetName}, drawn from nothing.`;
   switch (outcome.cause) {
     case "trace_incomplete":
       return "Nothing on the canvas yet. Draw one bond and the rest follows.";
@@ -82,7 +82,7 @@ function outcomeLine(outcome: TraceOutcome, targetName: string): string {
     case "structure_molecular_formula_differs":
       return "The atoms do not add up yet. Check the formula against what you have drawn.";
     case "structure_is_an_isomer_of_the_answer":
-      return "Right atoms, joined up differently. The pieces are all there, so this is a connectivity call, not a counting one.";
+      return "Right atoms, joined up differently. The count is correct, so check which atom is bonded to which.";
     case "structure_charge_differs":
       return "The skeleton is right and the charge is not. Look at which atom is carrying it.";
     case "structure_species_count_differs":

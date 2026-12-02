@@ -188,7 +188,7 @@ const KINETIC_VS_THERMO: readonly McqBeat[] = Object.freeze([
     node: "u1-kvt",
     conceptIds: ["kinetic_vs_thermodynamic_control"],
     levels: [0],
-    prompt: "Add HBr to 1,3-butadiene at minus 80 degrees, then pick the major product.",
+    prompt: "Add HBr to 1,3-butadiene at minus 80 degrees. Pick the major product.",
     brief: "Cold means nothing has the energy to go back and choose a second time.",
     diamonds: 5,
     correctOptionId: "one-two",
@@ -196,7 +196,7 @@ const KINETIC_VS_THERMO: readonly McqBeat[] = Object.freeze([
       {
         id: "one-two",
         text: "The 1,2 product",
-        why: "Cold locks in whichever product forms fastest, and bromide is captured at the carbon closest to where the cation is born. That is the 1,2 product, and it is the kinetic one.",
+        why: "Cold locks in whichever product forms fastest. Bromide is caught at the carbon closest to where the cation forms. That is the 1,2 product, the kinetic one.",
       },
       {
         id: "one-four",
@@ -207,7 +207,7 @@ const KINETIC_VS_THERMO: readonly McqBeat[] = Object.freeze([
       {
         id: "even",
         text: "An even mix of both",
-        why: "An even mix would mean the two routes cost the same. They do not: one end of the allylic cation is reached sooner, and at this temperature sooner is the whole story.",
+        why: "You picked an even mix, which would mean the two routes cost the same. They do not. One end of the allylic cation is reached sooner, and at this temperature sooner decides it.",
       },
     ],
   },
@@ -217,7 +217,7 @@ const KINETIC_VS_THERMO: readonly McqBeat[] = Object.freeze([
     node: "u1-kvt",
     conceptIds: ["kinetic_vs_thermodynamic_control"],
     levels: [1],
-    prompt: "Warm that same flask to 40 degrees and leave it, then pick the major product.",
+    prompt: "Warm that same flask to 40 degrees and leave it. Pick the major product.",
     brief: "Warm means the first product can go back to the cation and choose again.",
     diamonds: 5,
     correctOptionId: "one-four",
@@ -225,7 +225,7 @@ const KINETIC_VS_THERMO: readonly McqBeat[] = Object.freeze([
       {
         id: "one-two",
         text: "The 1,2 product",
-        why: "The 1,2 product is still the one that forms first. Warm gives it a way back to the allylic cation, and once a reaction can reverse the more stable product accumulates.",
+        why: "You picked the 1,2 product. It still forms first. Warm gives it a way back to the allylic cation. Once a reaction can reverse, the more stable product builds up.",
         cause: "kinetic_product_under_thermodynamic_control",
       },
       {
@@ -259,7 +259,7 @@ const KINETIC_VS_THERMO: readonly McqBeat[] = Object.freeze([
       {
         id: "stable",
         text: "It is the more stable of the two",
-        why: "Its alkene is the more substituted one, so it sits lower in energy. That is exactly why warming the reaction, which lets both products return to the cation, drifts the mixture toward it.",
+        why: "Its alkene is the more substituted one, so it sits lower in energy. Warming lets both products return to the cation. So the mixture drifts toward this one.",
       },
       {
         id: "first",
@@ -270,7 +270,7 @@ const KINETIC_VS_THERMO: readonly McqBeat[] = Object.freeze([
       {
         id: "only",
         text: "It is the only product that forms",
-        why: "Both form at every temperature. Temperature moves the ratio rather than switching one of them off, which is what makes this pair such a clean test of the idea.",
+        why: "You picked only one product. Both form at every temperature. Temperature moves the ratio but does not switch either one off.",
       },
     ],
   },
@@ -281,7 +281,7 @@ const KINETIC_VS_THERMO: readonly McqBeat[] = Object.freeze([
     conceptIds: ["kinetic_vs_thermodynamic_control"],
     levels: [2],
     prompt: "Treat 2-methylcyclohexanone with LDA at minus 78 degrees, then pick the enolate.",
-    brief: "LDA is bulky, and minus 78 means the first deprotonation is the last one.",
+    brief: "LDA is bulky, and minus 78 means the first deprotonation is the last one. pKa: alpha C-H 20, iPr₂NH 35.",
     diamonds: 8,
     correctOptionId: "less",
     options: [
@@ -304,7 +304,7 @@ const KINETIC_VS_THERMO: readonly McqBeat[] = Object.freeze([
       {
         id: "none",
         text: "No enolate forms",
-        why: "LDA is far more basic than an alpha proton is acidic, so deprotonation is complete rather than borderline. The open question is which alpha proton goes, not whether one does.",
+        why: "LDA's conjugate acid, diisopropylamine, is pKa 35, and the alpha proton is pKa 20. Keq ≈ 10^(35 − 20) = 10^15, so deprotonation is complete rather than borderline. The open question is which alpha proton goes, not whether one does.",
       },
     ],
   },
@@ -670,7 +670,7 @@ const ACETAL_PROTECTION: readonly McqBeat[] = Object.freeze([
       {
         id: "aqueous-base",
         text: "Aqueous NaOH",
-        why: "Hydroxide has no proton to put on an acetal oxygen, so no oxygen can leave and the acetal carbon, with no pi bond, gives it nothing to add to. That is the point: acetals survive base and come off only in aqueous acid.",
+        why: "Hydroxide has no proton to put on an acetal oxygen, so no oxygen can leave and the acetal carbon, with no pi bond, gives it nothing to add to. Acetals survive base and come off only in aqueous acid.",
       },
       {
         id: "aqueous-acid",
@@ -810,24 +810,24 @@ const ALPHA_ACIDITY: readonly McqBeat[] = Object.freeze([
     conceptIds: ["pka_keq_viability"],
     levels: [2],
     prompt: "Pick the base that takes an alpha proton off for good.",
-    brief: "A base deprotonates fully when its own conjugate acid is the far weaker one.",
+    brief: "The alpha C-H is pKa 20. A base deprotonates fully when its own conjugate acid is the far weaker one.",
     diamonds: 8,
     correctOptionId: "lda",
     options: [
       {
         id: "hydroxide",
         text: "Hydroxide, conjugate acid near pKa 16",
-        why: "Water at pKa 16 against an alpha C-H near pKa 20 leaves the equilibrium sitting on the ketone, so you get a trace of enolate and a lot of starting material. Aldol runs on exactly that trace.",
+        why: "Water at pKa 16 against an alpha C-H at pKa 20: Keq ≈ 10^(16 − 20) = 10^-4. That leaves the equilibrium sitting on the ketone, so you get a trace of enolate and a lot of starting material. Aldol runs on exactly that trace.",
       },
       {
         id: "ethoxide",
         text: "Ethoxide, conjugate acid near pKa 16",
-        why: "Ethanol lands in the same place as water, so this is the same equilibrium wearing a different solvent. It is the right call for a Claisen, where the trace is all you need, and the wrong one when you want the enolate quantitatively.",
+        why: "Ethanol at pKa 16 lands in the same place as water, Keq ≈ 10^(16 − 20) = 10^-4, so this is the same equilibrium wearing a different solvent. It is the right call for a Claisen, where the trace is all you need, and the wrong one when you want the enolate quantitatively.",
       },
       {
         id: "lda",
-        text: "LDA, conjugate acid near pKa 36",
-        why: "Sixteen pKa units of headroom, and the equilibrium goes one way and stays there. LDA is also too bulky to add to the carbonyl, which is the other half of why it is the reagent for a clean enolate.",
+        text: "LDA, conjugate acid near pKa 35",
+        why: "Diisopropylamine at pKa 35 against the alpha C-H at 20: Keq ≈ 10^(35 − 20) = 10^15. Fifteen pKa units of headroom, and the equilibrium goes one way and stays there. LDA is also too bulky to add to the carbonyl, which is the other half of why it is the reagent for a clean enolate.",
       },
     ],
   },
@@ -1007,7 +1007,7 @@ const ALLYLIC_HALOGENATION: readonly McqBeat[] = Object.freeze([
     conceptIds: ["resonance_delocalisation"],
     levels: [0, 1, 2],
     prompt: "Treat but-1-ene with NBS and light. Pick where the bromine ends up.",
-    brief: "NBS holds the bromine concentration very low, and that is the whole trick.",
+    brief: "NBS holds the bromine concentration very low.",
     diamonds: 6,
     correctOptionId: "allylic",
     // The correct option sits last here and second on the beat below, which is
@@ -1018,12 +1018,12 @@ const ALLYLIC_HALOGENATION: readonly McqBeat[] = Object.freeze([
       {
         id: "addition",
         text: "Across the double bond, one Br on each carbon",
-        why: "This is what a bottle of Br2 does to an alkene, and it is the exact outcome NBS is chosen to avoid. NBS releases bromine so slowly that the concentration never climbs high enough for the ionic addition, which leaves the slower radical substitution as the reaction that actually runs.",
+        why: "You picked addition across the C=C. That is what a bottle of Br2 does, and NBS is chosen to avoid it. NBS keeps Br2 too dilute for addition. So the radical swap of the allylic H is what runs.",
       },
       {
         id: "ring-only",
         text: "Nothing happens, NBS only brominates rings",
-        why: "Backwards, and it is the commonest slip on this reagent. NBS is not how you brominate a benzene ring. It needs a radical position, allylic here and benzylic later in the course, plus light or an initiator to start the chain. Ring bromination is Br2 with a Lewis acid.",
+        why: "You picked the benzene ring. NBS needs a radical position, allylic here and benzylic later, plus light or an initiator. Ring bromination is Br2 with a Lewis acid.",
       },
       {
         id: "allylic",
@@ -1099,17 +1099,17 @@ const ELECTRON_DEMAND: readonly McqBeat[] = Object.freeze([
       {
         id: "no-reaction",
         text: "Nothing reacts, the groups are swapped",
-        why: "The normal rule is worth keeping, and it is right for almost every Diels-Alder in the course. What it describes is which direction the HOMO and LUMO gap is closed from, not a law about which partner may carry a group. Groups that close the gap the other way give a slower reaction, not no reaction.",
+        why: "You picked no reaction. The normal rule says which way the HOMO to LUMO gap closes. It does not ban groups on either partner. Groups that close the gap the other way give a slower reaction, not none.",
       },
       {
         id: "roles-flip",
         text: "The roles flip: the diene accepts now",
-        why: "Donating groups raise the diene's HOMO and withdrawing groups lower the dienophile's LUMO, closing the same gap from opposite sides. Swap each one onto the other partner and a different gap closes, alkene HOMO to diene LUMO, with the electron-rich alkene donating and the diene accepting. That is inverse demand.",
+        why: "Donors raise the diene's HOMO and withdrawing groups lower the dienophile's LUMO. Swap them and a different gap closes: alkene HOMO to diene LUMO. That is inverse demand.",
       },
       {
         id: "no-s-cis",
         text: "The diene no longer has to reach s-cis",
-        why: "Demand is about orbital energies and s-cis is about shape, so moving a substituent leaves the shape requirement exactly where it was. Both ends of the diene still have to touch the dienophile at the same moment, and a diene locked s-trans still does nothing at all.",
+        why: "You picked a change in shape. Demand is about orbital energies, and s-cis is about shape. Both diene ends still have to reach the dienophile, so a diene locked s-trans still does not react.",
       },
     ],
   },

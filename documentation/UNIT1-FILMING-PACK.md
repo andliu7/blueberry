@@ -42,14 +42,14 @@ Almost every reaction in this unit makes a charged carbon or a radical. Whether 
 
 **Shot 3, on screen:** The 1,2 and 1,4 products named
 
-> Bromide on C2 is the 1,2 product: H and Br on neighbouring carbons. Bromide on C4 is the 1,4 product: H on C1, Br on C4, and the double bond moves to sit between C2 and C3.
+> Bromide on C2 gives the 1,2 product, with H and Br on neighbouring carbons. Bromide on C4 gives the 1,4 product, with H on C1, Br on C4 and the double bond moved to sit between C2 and C3.
 
 **To camera, closing:** Make the allylic cation first, then attack at either charged carbon. Which product wins is the next lesson, and it depends on temperature.
 
 Transcript to store:
 
 ```
-HBr added to a simple alkene gives one product. Added to a conjugated diene it can give two. The reason is the allylic cation from the first lesson. The H+ goes to an END carbon of the diene. That leaves a cation next to the remaining C=C, so it is allylic and the charge can spread. Protonating an inner carbon would leave a cation with nothing to share it with. The charge is shared by two carbons, C2 and C4. The bromide can bond to either one, so one cation gives two products. Bromide on C2 is the 1,2 product: H and Br on neighbouring carbons. Bromide on C4 is the 1,4 product: H on C1, Br on C4, and the double bond moves to sit between C2 and C3. Make the allylic cation first, then attack at either charged carbon. Which product wins is the next lesson, and it depends on temperature.
+HBr added to a simple alkene gives one product. Added to a conjugated diene it can give two. The reason is the allylic cation from the first lesson. The H+ goes to an END carbon of the diene. That leaves a cation next to the remaining C=C, so it is allylic and the charge can spread. Protonating an inner carbon would leave a cation with nothing to share it with. The charge is shared by two carbons, C2 and C4. The bromide can bond to either one, so one cation gives two products. Bromide on C2 gives the 1,2 product, with H and Br on neighbouring carbons. Bromide on C4 gives the 1,4 product, with H on C1, Br on C4 and the double bond moved to sit between C2 and C3. Make the allylic cation first, then attack at either charged carbon. Which product wins is the next lesson, and it depends on temperature.
 ```
 
 ## u1-kvt (3 min)
@@ -68,12 +68,12 @@ HBr added to a simple alkene gives one product. Added to a conjugated diene it c
 
 > The thermodynamic product sits in the deepest well. When the reaction is warm and reversible, products can climb out, go back and re-sort. Given time, most of the material ends up in the deepest well.
 
-**To camera, closing:** Cold and irreversible: the lower hump wins. Warm and reversible: the deeper well wins. Read speed from the hump and stability from the well, and never mix them up.
+**To camera, closing:** When it is cold and irreversible, the lower hump wins. When it is warm and reversible, the deeper well wins. Read speed from the hump and stability from the well, and never mix them up.
 
 Transcript to store:
 
 ```
-A diene plus HBr can give a 1,2 and a 1,4 product from the same cation. Neither is a mistake. Which one you mostly get depends on what you ask of the reaction. Which product forms fastest? Which product is the most stable? These are separate questions and can have different answers. Speed is the height of the hump the reaction must climb. Stability is how deep the finished product sits. The kinetic product has the lowest hump, so it forms first. When the reaction is cold, products cannot climb back out, so whatever forms fastest is what you keep. The thermodynamic product sits in the deepest well. When the reaction is warm and reversible, products can climb out, go back and re-sort. Given time, most of the material ends up in the deepest well. Cold and irreversible: the lower hump wins. Warm and reversible: the deeper well wins. Read speed from the hump and stability from the well, and never mix them up.
+A diene plus HBr can give a 1,2 and a 1,4 product from the same cation. Neither is a mistake. Which one you mostly get depends on what you ask of the reaction. Which product forms fastest? Which product is the most stable? These are separate questions and can have different answers. Speed is the height of the hump the reaction must climb. Stability is how deep the finished product sits. The kinetic product has the lowest hump, so it forms first. When the reaction is cold, products cannot climb back out, so whatever forms fastest is what you keep. The thermodynamic product sits in the deepest well. When the reaction is warm and reversible, products can climb out, go back and re-sort. Given time, most of the material ends up in the deepest well. When it is cold and irreversible, the lower hump wins. When it is warm and reversible, the deeper well wins. Read speed from the hump and stability from the well, and never mix them up.
 ```
 
 ## u1-nbs (2 min)
@@ -92,12 +92,12 @@ A diene plus HBr can give a 1,2 and a 1,4 product from the same cation. Neither 
 
 > Light and ROOR do the same job: they start the chain. Which one a question uses does not change the product.
 
-**To camera, closing:** NBS plus an initiator: find the allylic H, swap it for Br, keep the C=C. Because the radical is shared, the double bond can shift, so check both ends.
+**To camera, closing:** With NBS plus an initiator, find the allylic H, swap it for Br and keep the C=C. Because the radical is shared, the double bond can shift, so check both ends.
 
 Transcript to store:
 
 ```
-Until now Br added across a C=C. Here we want to keep the C=C and swap one allylic H for Br instead. The reagent for that job is NBS. A radical chain breaks the weakest C-H bond first. The allylic C-H is the weakest, because the radical it leaves is spread over two carbons, the same sharing idea as the allylic cation. NBS releases Br2 only a trace at a time. With so little Br2 around, it does not add across the C=C. It only has time to react at the radical, so the allylic H is what gets replaced. Light and ROOR do the same job: they start the chain. Which one a question uses does not change the product. NBS plus an initiator: find the allylic H, swap it for Br, keep the C=C. Because the radical is shared, the double bond can shift, so check both ends.
+Until now Br added across a C=C. Here we want to keep the C=C and swap one allylic H for Br instead. The reagent for that job is NBS. A radical chain breaks the weakest C-H bond first. The allylic C-H is the weakest, because the radical it leaves is spread over two carbons, the same sharing idea as the allylic cation. NBS releases Br2 only a trace at a time. With so little Br2 around, it does not add across the C=C. It only has time to react at the radical, so the allylic H is what gets replaced. Light and ROOR do the same job: they start the chain. Which one a question uses does not change the product. With NBS plus an initiator, find the allylic H, swap it for Br and keep the C=C. Because the radical is shared, the double bond can shift, so check both ends.
 ```
 
 ## u1-da (3 min)

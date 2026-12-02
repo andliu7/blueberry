@@ -19,6 +19,7 @@ import { Suspense, lazy, useRef, useState } from "react";
 
 import { canFail, clearsBeat, type BeatResult, type MasteryLevel } from "./types";
 import type { PoolEntry } from "../content/u1/types";
+import type { StereoPoolEntry } from "../sandbox/stereoWalkSpec";
 import type { PoolResume } from "../resume/lessonSave";
 import { sortFiguresFor } from "./sortFigures";
 import type { BloomLook } from "./BloomVerdictBerry";
@@ -27,6 +28,8 @@ const SortBeatView = lazy(() => import("./sort/SortBeatView").then((m) => ({ def
 const MatchBoardFromSpec = lazy(() => import("./match/MatchBoard").then((m) => ({ default: m.Board })));
 const NmrProductQuestion = lazy(() => import("../tabs/spectra/NmrProductQuestion").then((m) => ({ default: m.NmrProductQuestion })));
 const KeqTypedQuestion = lazy(() => import("../energy/KeqTypedQuestion").then((m) => ({ default: m.KeqTypedQuestion })));
+// The stereocenter walk (30 Nov 2026). Lazy: it carries the stereo core's generated data (about 120 kB).
+const StereoWalkQuestion = lazy(() => import("../sandbox/StereoWalkQuestion").then((m) => ({ default: m.StereoWalkQuestion })));
 const DrawBeatView = lazy(() => import("./draw/DrawBeatView").then((m) => ({ default: m.DrawBeatView })));
 
 /** The first failable rung an item allows, so a miss counts; its first rung otherwise. */
@@ -35,7 +38,7 @@ function poolItemLevel(levels: readonly MasteryLevel[]): MasteryLevel {
 }
 
 export interface PoolItemsStepProps {
-  readonly entries: readonly PoolEntry[];
+  readonly entries: readonly (PoolEntry | StereoPoolEntry)[];
   /**
    * Called once, after the last item's Continue: how many cleared on the first
    * try, of how many, and the ids of the drawings missed on the first try.
@@ -98,6 +101,9 @@ export function PoolItemsStep({ entries, onDone, resume = null, onCommit, bloomL
       ) : null}
       {item.kind === "keqTyped" ? (
         <KeqTypedQuestion key={entry.id} question={item.question} level={poolItemLevel([2])} onResult={keep} onContinue={next} />
+      ) : null}
+      {item.kind === "stereoWalk" ? (
+        <StereoWalkQuestion key={entry.id} question={item.question} explanation={entry.explanation} level={poolItemLevel([2])} onResult={keep} onContinue={next} />
       ) : null}
       {item.kind === "nmrProduct" ? <NmrProductQuestion key={entry.id} question={item.question} level={1} onResult={keep} onContinue={next} /> : null}
     </Suspense>

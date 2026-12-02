@@ -643,7 +643,7 @@ def build() -> dict:
     ex: dict[str, dict] = {}
 
     # STAGE A
-    ex["u1-allylic"] = {"caption": "The allyl cation: one ion, two contributors. Only the electrons move.",
+    ex["u1-allylic"] = {"caption": "The allyl cation is one ion drawn as two contributors. Only the electrons move.",
                         "panels": contributors("C=C[CH2+]", allyl_end)}
     # Owner 2026-10-17: never draw the contested 1° allylic vs 2° pair. This
     # pair is one every source agrees on (u1-cat-3allyl-vs-3): the SAME
@@ -651,7 +651,7 @@ def build() -> dict:
     prenyl, tbu = "C=C[C+](C)C", "C[C+](C)C"
     assert charged_carbon_profile(prenyl) == (3, True), charged_carbon_profile(prenyl)
     assert charged_carbon_profile(tbu) == (3, False), charged_carbon_profile(tbu)
-    ex["u1-rank-cation"] = {"caption": "When substitution ties, resonance breaks the tie: a 3° allylic cation beats a 3° alkyl one.",
+    ex["u1-rank-cation"] = {"caption": "When substitution ties, resonance breaks the tie. A 3° allylic cation beats a 3° alkyl one.",
                             "panels": [focus(mol(prenyl, "3° allylic", hi=("C=C",))), {"kind": "beats"}, focus(mol(tbu, "3° alkyl"))]}
     ex["u1-rank-anion"] = {"caption": "For carbanions the alkyl trend flips.",
                            "panels": [focus(mol("[CH3-]", "Methyl", explicit_h=True)), {"kind": "beats"}, focus(mol("C[C-](C)C", "3° alkyl"))]}
@@ -660,7 +660,7 @@ def build() -> dict:
 
     # STAGE B
     cation = protonated_cation("C=CC=C")
-    ex["u1-12v14"] = {"caption": "H⁺ on C1 of butadiene leaves an allylic cation: the charge is shared by C2 and C4.",
+    ex["u1-12v14"] = {"caption": "H⁺ on C1 of butadiene leaves an allylic cation. The charge is shared by C2 and C4.",
                       "panels": contributors(cation, butadiene_number)}
 
     p12 = add_across("C=CC=C", None, "Br", "1,2")
@@ -671,18 +671,18 @@ def build() -> dict:
                                {"kind": "break"},
                                mol("C=CC=C", "Butadiene"), arrow("HBr", "40 °C"), focus(mol(p14, "1,4 (thermodynamic)", hi=BR_CC))]}
 
-    ex["u1-energy-diagram"] = {"caption": "Lower hump: faster (kinetic). Deeper well: more stable (thermodynamic).",
+    ex["u1-energy-diagram"] = {"caption": "The lower hump is faster (kinetic). The deeper well is more stable (thermodynamic).",
                                "panels": [{"kind": "energy"}]}
 
     end = best_protonation_end("C=C(C)C=C")
     cold = in_pool(add_across("C=C(C)C=C", None, "Br", "1,2", first_end=end))
-    ex["u1-hx-dienes"] = {"caption": "Isoprene: protonate the end that leaves the best cation, then cold gives the 1,2 product.",
+    ex["u1-hx-dienes"] = {"caption": "On isoprene, protonate the end that leaves the best cation. Cold then gives the 1,2 product.",
                           "panels": [mol("C=C(C)C=C", "Isoprene"), arrow("HBr", "−80 °C"), focus(mol(cold, "1,2 product", hi=BR_CC))]}
 
     d12 = add_across("C=CC=C", "Br", "Br", "1,2")
     d14 = in_pool(add_across("C=CC=C", "Br", "Br", "1,4"))
     assert alkene_substitution(Chem.MolFromSmiles(d14)) > alkene_substitution(Chem.MolFromSmiles(d12))
-    ex["u1-x2"] = {"caption": "Br₂ adds 1,2 or 1,4 through the same allylic cation. Warm, the 1,4 dibromide wins.",
+    ex["u1-x2"] = {"caption": "Br₂ adds 1,2 or 1,4 through the same allylic cation. When it is warm the 1,4 dibromide builds up, since its C=C carries more carbons.",
                    "panels": [mol("C=CC=C", "Butadiene"), arrow("Br₂", "40 °C"), focus(mol(d14, "1,4 dibromide", hi=BR_CC))]}
 
     # STAGE C
@@ -694,16 +694,16 @@ def build() -> dict:
     assert len(two) == 2, two
     direct = next(s for s in two if Chem.MolFromSmiles(s).HasSubstructMatch(Chem.MolFromSmarts("C=CC(Br)")))
     shifted = next(s for s in two if s != direct)
-    ex["u1-nbs-practice"] = {"caption": "Hex-1-ene: the radical's two ends differ, so both products form.",
+    ex["u1-nbs-practice"] = {"caption": "In hex-1-ene the radical's two ends differ, and both products form.",
                              "panels": [mol("C=CCCCC", "Hex-1-ene"), arrow("NBS", "hν"), focus(mol(direct, "Br where the H left", hi=BR_CC)),
                                         PLUS, focus(mol(shifted, "Br at the shifted end", hi=BR_CC))]}
 
     # STAGE D
-    ex["u1-mo"] = {"caption": "Butadiene: four p orbitals, four π MOs, four electrons. HOMO ψ2, LUMO ψ3.",
+    ex["u1-mo"] = {"caption": "Butadiene has four p orbitals, four π MOs and four electrons. Its HOMO is ψ2 and its LUMO is ψ3.",
                    "panels": [{"kind": "ladder", **huckel_ladder(4, 4)}]}
     ring = diels_alder("C=CC=C", "C=C")
     assert len(ring) == 1
-    ex["u1-da"] = {"caption": "Two new σ bonds, one ring. The new C=C sits where the diene's single bond was.",
+    ex["u1-da"] = {"caption": "Two new σ bonds close one ring. The new C=C sits where the diene's single bond was.",
                    "panels": [mol("C=CC=C", "Diene"), PLUS, mol("C=C", "Dienophile"), arrow("heat"), focus(mol(ring[0], "Cyclohexene", hi=("C=C",)))]}
     # CHANGED 24 Oct: the bridged norbornene moved to u1-da-stereo, where the bridge is taught (audit 23 Oct).
     dimethyl = diels_alder("C=C(C)C(C)=C", "C=C")
@@ -718,7 +718,7 @@ def build() -> dict:
     assert len(regio) == 2, regio
     para = [s for s in regio if ring_distance(s, "[CH0;R](C)=C", "[CH1;R]C=O") == 3]
     assert len(para) == 1, regio
-    ex["u1-da-predict"] = {"caption": "A 2-substituted diene puts δ− on C1, which joins the dienophile's δ+ CH2: the 1,4 product (para).",
+    ex["u1-da-predict"] = {"caption": "A 2-substituted diene puts δ− on C1. C1 joins the dienophile's δ+ CH2 and gives the 1,4 product (para).",
                            "panels": [mol("C=C(C)C=C", "Isoprene"), PLUS, mol("C=CC=O", "Propenal"), arrow("heat"), focus(mol(in_pool(para[0]), "1,4 (para)", hi=("[CH3][C;R]", "[C;R][CH]=O")))]}
 
     def stereo_product(dienophile: str, want: str) -> str:
@@ -735,10 +735,10 @@ def build() -> dict:
                           "panels": [mol("C=CC=C", "Butadiene"), PLUS, mol("COC(=O)/C=C\\C(=O)OC", "Dimethyl maleate", hi=ESTER, level="C=C"), arrow("heat"), focus(mol(cis, "Cis diester", hi=ESTER))]}
     trans = stereo_product("COC(=O)/C=C/C(=O)OC", "trans")
     assert not is_meso(trans), trans
-    ex["u1-da-3d"] = {"caption": "Fumarate is trans, so the esters land on opposite faces. A chiral product from achiral reagents is racemic.",
+    ex["u1-da-3d"] = {"caption": "Fumarate is trans, and the esters land on opposite faces. A chiral product from achiral reagents is racemic.",
                       "panels": [mol("COC(=O)/C=C/C(=O)OC", "Dimethyl fumarate", hi=ESTER, level="C=C"), arrow("butadiene", "heat"), focus(mol(trans, "Trans, one enantiomer of two", hi=ESTER))]}
 
-    ex["u1-ied"] = {"caption": "An O on the C=C donates its lone pair: an electron-rich alkene, a poor normal-demand dienophile.",
+    ex["u1-ied"] = {"caption": "An O on the C=C donates its lone pair. That makes an electron-rich alkene and a poor normal-demand dienophile.",
                     "panels": [focus(mol("C=COC", "Methyl vinyl ether", hi=("C=CO",)))]}
     for example in ex.values():
         equalize(example["panels"])

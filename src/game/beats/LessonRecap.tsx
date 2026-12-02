@@ -212,7 +212,7 @@ export function LessonRecap({ node, priming, picked, reducedMotion, onDone }: Le
       ) : phase === "map" && built ? (
         // Built: the same green tray a right answer gets.
         <AnswerTray tone="right" title="Map rebuilt!" actionLabel="Continue" onAction={onDone}>
-          <p>That is the lesson in one line.</p>
+          <p>You put every idea back in order.</p>
         </AnswerTray>
       ) : (
         <div className="lesson-end__foot beat-action-bar foot-bleed pb-safe shrink-0 border-t-2 border-bb-border bg-bb-card px-4 pt-3 pb-3 md:px-6">

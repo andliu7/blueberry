@@ -193,7 +193,7 @@ export interface McqBeatViewProps {
 }
 
 const HOW_TO_PICKING = "Pick one, then press Check. You can change your mind as many times as you like first.";
-const HOW_TO_REVEALED = "Read the reason, then press Continue. Nothing here is timed.";
+const HOW_TO_REVEALED = "Read the reason, then press Continue. Take your time.";
 
 /** A small bulb, the Hint key's glyph. Decorative: the key says "Hint" in words. */
 function HintMark() {

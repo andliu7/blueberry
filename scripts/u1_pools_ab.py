@@ -727,6 +727,10 @@ POOLS: dict[str, list[dict]] = {}
 VISUALS: dict[str, dict] = {}
 TILES: dict[str, dict] = {}
 SORT_FIGURES: dict[str, dict] = {}
+# ADDED 30 Nov (lesson parts, critic gap "nothing is shown happening"): the
+# drawing a right answer shows in the Starter, keyed by beat id. Arrows are
+# derived by push_arrows, the same as every other resonance pair.
+SHOWN: dict[str, dict] = {}
 # Drawings for the stage A and B worked examples (node_worked), keyed by name.
 WORKED: dict[str, dict] = {}
 IDS: set[str] = set()
@@ -919,6 +923,17 @@ def unmap(smi: str) -> str:
     return Chem.MolToSmiles(m, canonical=False)
 
 
+def mirrored(fig: dict, width: float = 120.0) -> dict:
+    """The same drawing flipped left to right (every x, nothing else), so a chain written from its far end still reads C1 on the left."""
+    out = json.loads(json.dumps(fig))
+    for group in ("bonds", "labels", "curves", "rings"):
+        for item in out.get(group, []):
+            for key in ("x", "x1", "x2", "cx"):
+                if key in item:
+                    item[key] = r1(width - item[key])
+    return out
+
+
 def same_ion(a: str, b: str) -> bool:
     """True when a and b are two contributors of one species (same atoms, electrons moved)."""
     ma, mb = mol(a), mol(b)
@@ -1084,14 +1099,6 @@ def radical(smi: str) -> str:
     return smi.replace("+]", "]")
 
 
-def rev(first: str) -> tuple[str, str, str]:
-    return (
-        "This is the right ladder, read from the other end.",
-        "Every comparison in it holds; only the direction is wrong. The most stable species goes at the top.",
-        f"Put {first} at the top and work down from there.",
-    )
-
-
 # ---------------------------------------------------------------------------
 # u1-allylic (video): three recognise MCQs so the lesson stands without video
 # ---------------------------------------------------------------------------
@@ -1104,12 +1111,12 @@ def node_allylic() -> None:
     mcq(
         node, "u1-allylic-pick", "Pick the allylic cation.",
         [
-            ("vinyl", "The + sits on a carbon of the C=C", "Here the charge sits ON a carbon of the double bond, not next to it. Its empty orbital points at right angles to the pi bond, so the pi electrons cannot reach it and there is no second contributor."),
-            ("allyl", "The + sits one bond from the C=C", "The charged carbon is bonded to one end of a C=C. The pi electrons can shift toward it, which moves the charge to the far end, so C1 and C3 share it. That neighbouring pi bond is what allylic means."),
-            ("homo", "The + sits two bonds from the C=C", "There is a C=C in the molecule, but one carbon too far away. A CH2 sits between the charge and the pi bond, so no arrow connects them and the charge stays on one carbon."),
+            ("vinyl", "The + sits on a carbon of the C=C", "Here the charge sits ON a carbon of the double bond rather than beside it. Its empty orbital points at right angles to the pi bond. The pi electrons cannot reach it, which rules out a second contributor."),
+            ("allyl", "The + sits one bond from the C=C", "The charged carbon has a C=C right next door. Its pi electrons can slide toward the charge and push the + out to the far end. Now C1 shares it with C3. That neighbouring pi bond is what allylic means."),
+            ("homo", "The + sits two bonds from the C=C", "There is a C=C in the molecule, but it is one carbon too far away. With a CH2 in the way, no arrow can connect the pi bond to the charge. The charge stays put on one carbon."),
         ],
         "allyl",
-        "Allylic means the charged carbon is bonded to a carbon of a C=C. A charge on the double bond carbon itself (vinyl), or one carbon further away, gets no resonance.",
+        "The charged carbon has a single bond to one carbon of a C=C. A charge on a C=C carbon itself (vinyl) gets no resonance. Nor does a charge one carbon further out. In both, no pi pair can reach the empty orbital.",
         prov("contributors enumerated with ResonanceMolSupplier; only the allyl cation has the charge on two carbons", OS_14_2),
         propene_ref(),
         tiles=tile_set(t), brief="Allylic means the charged carbon sits right next to a C=C.", level=0,
@@ -1118,30 +1125,52 @@ def node_allylic() -> None:
     mapped = "[CH2+:1][CH:2]=[CH2:3]"
     where = sorted(mol(mapped).GetAtomWithIdx(i).GetAtomMapNum() for i in positions(unmap(mapped)))
     mcq(
-        node, "u1-allylic-where", "Pick the carbons that share the positive charge in the allyl cation.",
+        node, "u1-allylic-where", "Pick the carbons that share the + charge in the allyl cation.",
         [
-            ("c1", "C1 only", "That is one contributor read as the whole story. Push the C2=C3 pi electrons toward C1 and the charge appears on C3. The real ion is a blend of both pictures."),
-            ("c13", "C1 and C3", "Push the pi bond toward C1: C1 gains a bond and C3 loses one. So the charge sits on C1 in one contributor and on C3 in the other, and the real ion shares it between the two ends."),
-            ("c2", "C2, the middle carbon", "C2 is the carbon the pi bond swings across. It has four bonds in both contributors, so it never carries the charge."),
-            ("all", "All three carbons equally", "Only a carbon that ends up with three bonds in some contributor carries the charge. C2 has four bonds in both pictures, so the charge skips it."),
+            ("c1", "C1 only", "That is only one of the contributors. Push the C2=C3 pi electrons toward C1 to see the charge appear on C3. The real ion is a blend of both pictures."),
+            ("c13", "C1 and C3", "When the pi bond shifts toward C1, C1 gains a bond while C3 loses one. The charge sits on C1 in one contributor, on C3 in the other. The real ion is a blend of the two, with part of the charge at each end."),
+            ("c2", "C2, the middle carbon", "C2 is the carbon the pi bond swings across. It has four bonds in both contributors, so it carries none of the charge."),
+            ("all", "All three carbons equally", "Only a carbon with three bonds in some contributor carries the charge. C2 has four bonds in both pictures, so the charge does not land there."),
         ],
         "c13",
-        "In an allyl system the charge is shared by the two END carbons, C1 and C3. The middle carbon keeps four bonds in every contributor.",
+        "In an allyl system the two END carbons share the charge, which means C1 and C3. The middle carbon keeps four bonds in every contributor, so it carries none of it.",
         prov("charge positions from ResonanceMolSupplier on the allyl cation", OS_14_2),
         {"kind": "structure", "figure": numbered(mapped), "name": "the allyl cation, numbered"},
         level=0, derived="c13" if where == [1, 3] else None,
+    )
+    # ADDED 19 Nov (lesson parts): one more shared-charge question on a second
+    # allylic cation, so the lesson's Practice has four questions the Starter
+    # did not use (scripts/u1_lesson_parts.py refuses fewer). Same skill as
+    # u1-allylic-where, on the cation the lesson's drawing makes.
+    mapped2 = "[CH3:1][CH+:2][CH:3]=[CH2:4]"
+    where2 = sorted(mol(mapped2).GetAtomWithIdx(i).GetAtomMapNum() for i in positions(unmap(mapped2)))
+    # C3 carries no charge in any contributor.
+    four2 = all(c.GetAtomWithIdx(atom_index(mapped2, 3)).GetFormalCharge() == 0 for c in Chem.ResonanceMolSupplier(mol(mapped2)))
+    mcq(
+        node, "u1-allylic-where-c4", "Pick the carbons that share the + charge in this cation.",
+        [
+            ("c2", "C2 only", "That is only one of the contributors. Push the C3=C4 pi electrons toward C2 to see the charge appear on C4. The real ion is a blend of both pictures."),
+            ("c24", "C2 and C4", "When the pi bond shifts toward C2, C2 gains a bond while C4 loses one. The charge sits on C2 in one contributor, on C4 in the other. The real ion is a blend of the two."),
+            ("c3", "C3, the middle carbon", "C3 is the carbon the pi bond swings across. It has four bonds in both contributors, so it carries none of the charge."),
+            ("c12", "C1 and C2", "C1 is a CH3 with four bonds and no pi bond to move. The charge is shared across the C=C, between C2 and C4."),
+        ],
+        "c24",
+        "The two END carbons of the allyl system share the charge, here C2 and C4. C3 keeps four bonds in every contributor, so it carries none of it.",
+        prov("charge positions from ResonanceMolSupplier on the but-3-en-2-yl cation (C2 and C4); C3 is uncharged in every contributor", OS_14_2),
+        {"kind": "structure", "figure": numbered(mapped2), "name": "the but-3-en-2-yl cation, numbered"},
+        level=0, derived="c24" if where2 == [2, 4] and four2 else None,
     )
     a, b = "[CH2+]C=C", "C=C[CH2+]"
     ok = same_ion(a, b) and Chem.MolToSmiles(mol(a)) == Chem.MolToSmiles(mol(b))
     mcq(
         node, "u1-allylic-moves", "These two contributors are one ion. Pick what differs between them.",
         [
-            ("atoms", "A hydrogen has moved along the chain", "Moving an atom makes a different molecule, which is a reaction and not resonance. Every atom here sits in the same place in both drawings."),
-            ("flip", "Which form the ion is in at that moment", "The ion does not flip back and forth. It is one structure at all times, a blend of both drawings, with the charge spread over C1 and C3."),
-            ("electrons", "Only where the electrons are drawn", "Same atoms, same positions, same hydrogens. Only the pi electrons and the charge are drawn in a different place, and that is all resonance ever changes."),
+            ("atoms", "A hydrogen has moved along the chain", "Move an atom and you have a different molecule. That is a reaction, not resonance. Every atom here sits in the same place in both drawings."),
+            ("flip", "Which form the ion is in at that moment", "You picked a flip between forms. The ion does not flip back and forth. It is one structure the whole time, a blend that holds part of the charge on each end carbon."),
+            ("electrons", "Only where the electrons are drawn", "No atom has moved, not even a hydrogen. Resonance only ever redraws electrons. Here that means the pi pair with its charge."),
         ],
         "electrons",
-        "Resonance contributors differ only in where electrons are drawn. Atoms never move, and the real species is one blend of all its contributors.",
+        "Resonance contributors differ only in where electrons are drawn. The atoms stay put, so the real species does not switch between drawings. It is one blend of all of them.",
         prov("RDKit confirms the two drawings are contributors of one ion with identical atoms and hydrogens", OS_14_2),
         {"kind": "pair", "a": named(a, "contributor 1", push_to=b), "b": named(b, "contributor 2")},
         level=0, derived="electrons" if ok else None,
@@ -1160,12 +1189,12 @@ def node_allylic() -> None:
     mcq(
         node, "u1-allylic-plus-carbon", "H+ adds to C1 of buta-1,3-diene. Pick the carbon that carries the +.",
         [
-            ("c1", "C1, the carbon the H joined", "C1 used the C1=C2 pi pair to bond the H+. It now has four bonds, three H and C2, so it carries no charge."),
-            ("c2", "C2, next door to C1", "The C1=C2 pi pair went into the new C-H bond, so C2 is left with three bonds and an empty p orbital: the +. The C3=C4 pi bond beside it can share that + with C4."),
-            ("c3", "C3", "C3 keeps its C3=C4 double bond, so it still has four bonds and no charge. The + sits on the carbon that lost its pi pair."),
+            ("c1", "C1, the carbon the H joined", "C1 used the C1=C2 pi pair to bond the H+. That gives it four bonds (three H plus C2), so it carries no charge."),
+            ("c2", "C2, next door to C1", "The C1=C2 pi pair went into the new C-H bond. C2 is left with three bonds around an empty p orbital. That empty orbital is the +. The C3=C4 pi bond next to it can share that + with C4."),
+            ("c3", "C3", "C3 keeps its C3=C4 double bond, so it still has four bonds. The + goes to the carbon that lost its pi pair. That carbon is C2."),
         ],
         "c2",
-        "H+ bonds to C1 with the C1=C2 pi pair, which leaves C2 with three bonds: the +. The C=C beside C2 makes it an allylic cation.",
+        "H+ bonds to C1 with the C1=C2 pi pair, which leaves C2 with three bonds and the +. A diene is a molecule with two C=C bonds, like buta-1,3-diene. Its other C=C sits right beside C2, so this is an allylic cation.",
         prov("H+ put on C1 of the mapped diene; the charged carbon read off the result, its contributors from ResonanceMolSupplier (C2 and C4), and the cation checked against diene_addition", OS_14_2),
         scheme_visual(unmap(mapped), "buta-1,3-diene, numbered", "H^+", left_kw={"numbers": {atom_index(mapped, k): str(k) for k in (1, 2, 3, 4)}}),
         level=0, derived="c2" if ok else None,
@@ -1182,68 +1211,68 @@ def node_rank_cation() -> None:
     ladder(
         node, "u1-cat-ladder-alkyl",
         [
-            ("tbu", "tert-butyl", TBU_C, "Three carbons on the charged carbon feed its empty p orbital by hyperconjugation. The most help of the four."),
+            ("tbu", "tert-butyl", TBU_C, "Three carbons on the charged carbon feed its empty p orbital by hyperconjugation, the most help any of the four gets."),
             ("ipr", "isopropyl", IPR_C, "Two carbons on the charged carbon, one rung below tert-butyl."),
-            ("et", "ethyl", ETHYL_C, "One carbon on the charged carbon. Some help, not much."),
-            ("me", "methyl", METHYL_C, "No carbon neighbours at all, so nothing feeds the empty orbital."),
+            ("et", "ethyl", ETHYL_C, "One carbon on the charged carbon gives only a little help."),
+            ("me", "methyl", METHYL_C, "No carbon neighbours, so nothing feeds the empty orbital."),
         ],
-        "Rank these cations, most stable at the top.",
+        "Drag these cations into order, most stable at the top.",
         "Count the carbons bonded to the charged carbon.",
         "carbocation_stability", "descending", ("Most stable", "Least stable"),
-        "Rank these four carbocations by stability, most stable first: tert-butyl, isopropyl, ethyl and methyl.",
+        "Rank the tert-butyl, isopropyl, ethyl and methyl carbocations by stability, most stable first.",
         (
-            "tert-Butyl, then isopropyl, then ethyl, then methyl.",
-            "Each carbon bonded to the cationic carbon brings C-H and C-C bonds that lean into the empty p orbital, which is hyperconjugation. More neighbouring carbons means more of that help, so 3° beats 2° beats 1° beats methyl.",
-            "Count the carbons attached to the positive carbon on each card. The count is the rank.",
+            "tert-Butyl goes on top, then isopropyl and ethyl, with methyl last.",
+            "Each carbon bonded to the cationic carbon brings C-H and C-C bonds that lean into the empty p orbital, an effect called hyperconjugation. More neighbouring carbons means more of that help, so 3° beats 2° beats 1° beats methyl.",
+            "Count the carbons attached to the positive carbon on each card. Since each one adds hyperconjugation, the count is the rank.",
         ),
         [
-            ("ranked-least-stable-first", ["me", "et", "ipr", "tbu"], "ordering_is_reversed", rev("the cation with three carbon neighbours")),
+            ("ranked-least-stable-first", ["me", "et", "ipr", "tbu"], "ordering_is_reversed", ("You built this ladder upside down, least stable on top.", "Each comparison holds, but the top slot is for the most stable cation. Three carbon neighbours give tert-butyl the most hyperconjugation, so it belongs there.", "Put the cation with three carbon neighbours at the top and work down.")),
             ("isopropyl-above-tert-butyl", ["ipr", "tbu", "et", "me"], "ordering_one_adjacent_pair_swapped", (
-                "Isopropyl is placed above tert-butyl.",
-                "tert-Butyl has three carbons on the charged carbon and isopropyl has two. One more neighbour is one more set of bonds feeding the empty orbital, so tert-butyl sits higher.",
-                "Count carbon neighbours on those two cards alone: three against two.",
+                "You put isopropyl above tert-butyl.",
+                "tert-Butyl has three carbons on the charged carbon to isopropyl's two. That extra neighbour is one more set of bonds feeding the empty orbital. It lifts tert-butyl above isopropyl.",
+                "Count carbon neighbours on those two cards alone. It is three against two.",
             )),
             ("methyl-above-ethyl", ["tbu", "ipr", "me", "et"], "ordering_one_adjacent_pair_swapped", (
-                "Methyl is placed above ethyl.",
-                "The methyl cation has no carbon neighbours, so nothing can donate into its empty orbital. Ethyl has one, which is a little help and more than none.",
-                "Compare carbon neighbours on those two: one against none.",
+                "Methyl ended up above ethyl.",
+                "With no carbon neighbours, the methyl cation has nothing to donate into its empty orbital. Ethyl has one. A little help still beats none.",
+                "Count carbon neighbours on only those two cards. Ethyl has one, methyl has zero.",
             )),
         ],
-        "Count the carbons on the charged carbon: 3° > 2° > 1° > methyl. Each neighbouring carbon donates into the empty p orbital by hyperconjugation.",
+        "Count the carbons on the charged carbon, because each one donates into the empty p orbital by hyperconjugation. That gives 3° > 2° > 1° > methyl.",
         prov("substitution counted per charged carbon; every adjacent pair checked decidable", OS_7_9),
         "carbocation_stability_and_rearrangement", CONCEPT_RES, 1000,
     )
     ladder(
         node, "u1-cat-ladder-allylic",
         [
-            ("all3", "prenyl", PRENYL_C, "Resonance shares the charge with the far end, and the charged carbon also carries two methyls."),
-            ("all2", "but-3-en-2-yl", CROTYL_C, "Shared by resonance, and one methyl on the better charged carbon."),
+            ("all3", "prenyl", PRENYL_C, "Resonance shares the charge with the far end. On top of that, the charged carbon carries two methyls."),
+            ("all2", "but-3-en-2-yl", CROTYL_C, "Shared by resonance, with one methyl on the better charged carbon."),
             ("all1", "allyl", ALLYL_C, "Shared by resonance, but both charged ends are primary."),
-            ("et", "ethyl", ETHYL_C, "No pi bond next door, so one primary carbon holds the whole charge."),
+            ("et", "ethyl", ETHYL_C, "With no pi bond next door, one primary carbon holds the whole charge."),
         ],
-        "Rank these cations, most stable at the top.",
+        "Drag these cations into order, most stable at the top.",
         "Find the ones with a C=C next to the charge, then count substitution.",
         "carbocation_stability", "descending", ("Most stable", "Least stable"),
-        "Rank these four carbocations by stability, most stable first: three allylic cations of rising substitution and the ethyl cation.",
+        "Rank three allylic cations of rising substitution and the ethyl cation by stability, most stable first.",
         (
-            "3° allylic, then 2° allylic, then the allyl cation, then ethyl.",
-            "The three allylic cations all share the charge over two carbons, so resonance ties among them and substitution breaks the tie. Ethyl has a primary carbon like the allyl cation and no resonance at all, so it is last.",
-            "Pick out the cards with a C=C beside the charge first. Among those, count the carbons on the charged carbon.",
+            "The 3° allylic cation is most stable, followed by the 2° allylic and the allyl cation. Ethyl comes last.",
+            "All three allylic cations share the charge over two carbons, so resonance ties among them and substitution breaks the tie. Ethyl comes last because it has a primary carbon like the allyl cation but no resonance at all.",
+            "Pick out the cards with a C=C beside the charge first, because those share the charge over two carbons. Among them, count the carbons on the charged carbon.",
         ),
         [
-            ("ranked-least-stable-first", ["et", "all1", "all2", "all3"], "ordering_is_reversed", rev("the 3° allylic cation")),
+            ("ranked-least-stable-first", ["et", "all1", "all2", "all3"], "ordering_is_reversed", ("Every step is right, but you ranked from the bottom up.", "The most stable cation goes on top, and here that is the one with resonance and the most carbons on its charged carbon.", "Start with the 3° allylic cation at the top.")),
             ("allyl-above-secondary-allylic", ["all3", "all1", "all2", "et"], "ordering_one_adjacent_pair_swapped", (
-                "The allyl cation is placed above the 2° allylic one.",
-                "Both share the charge between two carbons. The 2° allylic cation also has a methyl on a charged carbon, which adds hyperconjugation on top of the resonance.",
+                "This order puts the allyl cation over the 2° allylic one.",
+                "Both share the charge between two carbons. The 2° allylic cation also has a methyl on a charged carbon. That adds hyperconjugation on top of the resonance.",
                 "Both have resonance, so compare the carbons on the charged carbons.",
             )),
             ("ethyl-above-allyl", ["all3", "all2", "et", "all1"], "ordering_one_adjacent_pair_swapped", (
-                "Ethyl is placed above the allyl cation.",
-                "Both charged carbons are primary, so substitution ties. Only the allyl cation has a pi bond next door to share the charge with its far end, and that resonance puts it higher.",
+                "You ranked ethyl higher than the allyl cation.",
+                "Both charged carbons are primary, so substitution ties. Only the allyl cation has a pi bond next door to share the charge with its far end. That resonance puts it higher.",
                 "Check which of those two has a C=C on the carbon beside the charge.",
             )),
         ],
-        "Resonance spreads the charge first; among allylic cations, more substitution on the charged carbons wins. 3° allylic > 2° allylic > 1° allylic > 1° alkyl.",
+        "Resonance spreads the charge first. Among the allylic cations, more substitution on the charged carbons ranks higher. That gives 3° allylic > 2° allylic > 1° allylic > 1° alkyl.",
         prov("charge positions from ResonanceMolSupplier and substitution counted per position; every adjacent pair checked decidable", OS_7_9, OS_14_2),
         "carbocation_stability_and_rearrangement", CONCEPT_RES, 1150,
     )
@@ -1252,32 +1281,32 @@ def node_rank_cation() -> None:
         [
             ("diene", "cyclohexadienyl", CYHEXADIENYL_C, "Two pi bonds in a row share the charge over three carbons."),
             ("ene", "cyclohexenyl", CYHEXENYL_C, "One pi bond next door shares the charge over two secondary carbons."),
-            ("cy", "cyclohexyl", CYHEXYL_C, "A secondary carbon and no pi bond, so one carbon holds it all."),
-            ("cym", "cyclohexylmethyl", CYHEXMETHYL_C, "A primary carbon outside the ring and no pi bond. The least help of the four."),
+            ("cy", "cyclohexyl", CYHEXYL_C, "It is secondary, but with no pi bond next door one carbon holds the whole charge."),
+            ("cym", "cyclohexylmethyl", CYHEXMETHYL_C, "The charge is on a primary carbon outside the ring with no pi bond beside it. It gets the least help of the four."),
         ],
-        "Rank these ring cations, most stable at the top.",
+        "Drag these ring cations into order, most stable at the top.",
         "Count how many carbons share the charge first, then substitution.",
         "carbocation_stability", "descending", ("Most stable", "Least stable"),
-        "Rank these four six-ring carbocations by stability, most stable first: cyclohexa-2,4-dienyl, cyclohex-2-enyl, cyclohexyl and cyclohexylmethyl.",
+        "Rank the cyclohexa-2,4-dienyl, cyclohex-2-enyl, cyclohexyl and cyclohexylmethyl carbocations by stability, most stable first.",
         (
-            "Cyclohexadienyl, then cyclohexenyl, then cyclohexyl, then cyclohexylmethyl.",
-            "Each conjugated C=C next to the charge adds one more carbon that can hold it: three carbons, then two, then one. Between the two with no resonance, the secondary ring carbon beats the primary CH2.",
-            "Draw every contributor of each card and count the carbons that ever carry the +.",
+            "Cyclohexadienyl comes first, then cyclohexenyl and cyclohexyl, with cyclohexylmethyl at the bottom.",
+            "Each conjugated C=C next to the charge adds one more carbon that can hold it, so the count goes three, then two, then one. Between the two with no resonance, the secondary ring carbon beats the primary CH2 because it has more carbon neighbours.",
+            "Draw every contributor of each card and count the carbons that ever carry the +, since more carbons sharing it means a more stable cation.",
         ),
         [
-            ("ranked-least-stable-first", ["cym", "cy", "ene", "diene"], "ordering_is_reversed", rev("the cation with two C=C in the ring")),
+            ("ranked-least-stable-first", ["cym", "cy", "ene", "diene"], "ordering_is_reversed", ("This runs from least stable to most stable. Turn it over so the most stable sits on top.", "Each pair is in the right relation. Flip it so the cation that spreads its charge over the most carbons sits on top.", "Put the cation with two C=C in the ring first.")),
             ("one-ene-above-diene", ["ene", "diene", "cy", "cym"], "ordering_one_adjacent_pair_swapped", (
-                "The one-alkene cation is placed above the two-alkene cation.",
-                "The second C=C, conjugated with the first, pushes the charge one carbon further, so three carbons share it instead of two. More contributors means more stable.",
-                "Push arrows on the two-alkene card until the charge stops moving, and count where it landed.",
+                "The one-alkene cation went above the two-alkene cation.",
+                "The second C=C, conjugated with the first, pushes the charge one carbon further, letting three carbons share it instead of two. More contributors means more stable.",
+                "Push arrows on the two-alkene card until the charge stops moving. Count where it landed.",
             )),
             ("primary-above-secondary", ["diene", "ene", "cym", "cy"], "ordering_one_adjacent_pair_swapped", (
-                "Cyclohexylmethyl is placed above cyclohexyl.",
-                "Neither has resonance, so substitution decides. The charge in cyclohexyl sits on a ring carbon with two carbon neighbours; in cyclohexylmethyl it sits on a CH2 with one.",
-                "Count carbon neighbours on the charged carbon of those two: two against one.",
+                "Cyclohexylmethyl sits above cyclohexyl here.",
+                "With no resonance in either, substitution decides. In cyclohexyl the charge sits on a ring carbon with two carbon neighbours. In cyclohexylmethyl it sits on a CH2 with one.",
+                "Count carbon neighbours on the charged carbon of those two. It is two against one.",
             )),
         ],
-        "More conjugated pi bonds share the charge over more carbons. With no resonance, substitution decides.",
+        "More conjugated pi bonds share the charge over more carbons. When there is no resonance at all, substitution decides, so the ring carbon outranks the CH2.",
         prov("charge positions from ResonanceMolSupplier; every adjacent pair checked decidable", OS_7_9, OS_14_2),
         "carbocation_stability_and_rearrangement", CONCEPT_RES, 1250,
     )
@@ -1286,15 +1315,15 @@ def node_rank_cation() -> None:
     mcq(
         node, "u1-cat-vinyl", "Pick the most stable cation.",
         [
-            ("vinyl", "The vinyl cation", "A double bond is right there, but the charge sits on one of its own carbons. That empty orbital is at right angles to the pi bond, so the pi electrons cannot reach it and there is no second contributor."),
-            ("ethyl", "The ethyl cation", "One carbon neighbour gives a little hyperconjugation and nothing else. There is no pi bond, so the charge stays on one carbon."),
-            ("allyl", "The allyl cation", "The charged carbon sits next to a C=C, so the pi electrons can shift over and put the charge on C3 as well. Sharing the charge beats leaving it on one primary carbon."),
+            ("vinyl", "The vinyl cation", "You picked the vinyl cation. Its charge sits on a C=C carbon itself. That empty orbital is at right angles to the pi bond. The pi electrons cannot reach it, so there is no second contributor."),
+            ("ethyl", "The ethyl cation", "One carbon neighbour gives a little hyperconjugation. There is no pi bond, so the charge stays on one carbon."),
+            ("allyl", "The allyl cation", "The charged carbon sits next to a C=C. Its pi electrons can shift over and put the charge on C3 as well. Sharing the charge beats leaving it on one 1° carbon."),
         ],
         "allyl",
-        "A C=C helps only when it is NEXT to the charged carbon. A charge on the alkene carbon itself (vinyl) gets no resonance.",
+        "A C=C helps only when it is NEXT to the charged carbon. In the vinyl cation the charge is on a C=C carbon itself. Its empty orbital is at right angles to the pi bond, so there is no resonance.",
         prov("most stable by dominance over charge positions and substitution", OS_7_9, OS_14_2),
         ref(METHYL_C, "for scale: methyl, no help at all"),
-        tiles=tile_set(t), brief="Look for a pi bond the charge can actually share.",
+        tiles=tile_set(t), brief="Look for a pi bond the charge can share.",
         derived=pick(most_stable([s for s, _ in t.values()]), t),
     )
     # OWNER SWAP 2026-10-17 (owner-direction.md): this id used to pair the allyl
@@ -1308,12 +1337,12 @@ def node_rank_cation() -> None:
     mcq(
         node, "u1-cat-allyl-vs-2", "Compare these two cations. Pick the closest statement.",
         [
-            ("crotyl", "The but-3-en-2-yl cation is more stable", "Its best charged carbon is secondary, just like isopropyl's. On top of that, resonance spreads the charge over a second carbon. Same substitution plus resonance wins."),
-            ("ipr", "The isopropyl cation is more stable", "Isopropyl's charged carbon is secondary, but so is the but-3-en-2-yl cation's best one. Isopropyl has no C=C next door, so its one carbon holds the whole charge."),
-            ("tie", "They are about as stable as each other", "Count the substitution first: both have a secondary charged carbon, so that part ties. Then look for resonance. Only the but-3-en-2-yl cation has it, so the tie breaks."),
+            ("crotyl", "The but-3-en-2-yl cation is more stable", "Its best charged carbon is secondary, like isopropyl's. On top of that, resonance spreads the charge over a second carbon. With substitution equal, that extra help decides it."),
+            ("ipr", "The isopropyl cation is more stable", "Isopropyl's charged carbon is secondary, but so is the but-3-en-2-yl cation's best one. Isopropyl has no C=C next door. Its one carbon holds the whole charge."),
+            ("tie", "They are about as stable as each other", "Count the substitution first. Both have a secondary charged carbon, so that part ties. Then look for resonance. Only the but-3-en-2-yl cation has it. That breaks the tie."),
         ],
         "crotyl",
-        "Same substitution, plus resonance: a 2° allylic cation beats a 2° alkyl cation, because resonance spreads the charge over a second carbon.",
+        "A 2° allylic cation beats a 2° alkyl cation. Both have the same substitution. Resonance spreads the allylic charge over a second carbon.",
         prov("compare() dominance: crotyl (2 charge positions, best 2°) over isopropyl (1 position, 2°); takeaway scale 3 against 2", OS_7_9, OS_14_2),
         {"kind": "pair", "a": named(CROTYL_C, "but-3-en-2-yl cation"), "b": named(IPR_C, "isopropyl cation")},
         brief="Count the substitution on each charged carbon, then look for resonance.",
@@ -1324,12 +1353,12 @@ def node_rank_cation() -> None:
     mcq(
         node, "u1-cat-major", "One cation, two contributors. Pick the one that counts for more.",
         [
-            ("equal", "Both count equally", "Both are real, and they are not equal. A contributor that puts the charge where more carbons can help it weighs more."),
-            ("sec", "The one with + on the 2° carbon", "That carbon has two carbon neighbours to donate into its empty orbital, so this picture is lower in energy and counts for more."),
-            ("pri", "The one with + on the 1° carbon", "This contributor puts the charge where fewer carbons help it. It still matters, which is why a nucleophile can attack there, but it is the smaller share."),
+            ("equal", "Both count equally", "Both are real, but they are not equal. A contributor that puts the charge where more carbons can help it weighs more."),
+            ("sec", "The one with + on the 2° carbon", "That carbon has two carbon neighbours to donate into its empty orbital. Their help lowers this picture's energy, which is why it counts for more."),
+            ("pri", "The one with + on the 1° carbon", "This contributor puts the charge where fewer carbons help it. It still matters (it is why a nucleophile can attack there), but it is the smaller share."),
         ],
         "sec",
-        "Contributors are not equal. The one with the charge on the more substituted carbon counts for more.",
+        "Contributors are not equal. The one with the charge on the more substituted carbon counts for more. More carbons there donate into the empty orbital.",
         prov("RDKit confirms the two drawings are one ion; substitution counted at each charge position", OS_14_2),
         {"kind": "pair", "a": named(CROTYL_C, "+ on the 2° carbon", push_to=CROTYL_C_1), "b": named(CROTYL_C_1, "+ on the 1° carbon")},
         derived="sec" if ok else None,
@@ -1339,49 +1368,64 @@ def node_rank_cation() -> None:
     mcq(
         node, "u1-cat-pentadienyl", "Pick the carbons that share the charge in this cation.",
         [
-            ("two", "C1 and C3", "That is one arrow push. The C=C made by that push can push again, which moves the charge on to C5."),
-            ("five", "All five carbons", "C2 and C4 keep four bonds in every contributor, so they never carry the charge. It lands on every other carbon."),
-            ("three", "C1, C3 and C5", "Push the C2=C3 pi bond toward C1 and the charge moves to C3; push C4=C5 toward C3 and it moves to C5. That is three contributors, with the charge on three carbons."),
+            ("two", "C1 and C3", "You picked two carbons, which is one arrow push. The C=C that push made can push again. That carries the charge on to C5."),
+            ("five", "All five carbons", "C2 keeps four bonds in every contributor, as does C4, so neither ever carries the charge. It lands on every other carbon."),
+            ("three", "C1, C3 and C5", "Pushing the C2=C3 pi bond toward C1 moves the charge to C3. Pushing C4=C5 toward C3 then moves it to C5. That makes three contributors, with the charge on three carbons."),
         ],
         "three",
-        "Keep pushing arrows until the charge stops moving. In a conjugated chain it lands on every other carbon.",
+        "Keep pushing arrows until the charge stops moving. Conjugated means each C=C is joined to the next by one single bond. In a conjugated chain the charge lands on every other carbon. The carbons in between keep four bonds in every contributor.",
         prov("charge positions from ResonanceMolSupplier", OS_14_2),
         {"kind": "structure", "figure": numbered(mapped), "name": "a pentadienyl cation, numbered"},
         derived="three" if where == [1, 3, 5] else None,
     )
+    # The two pushes, drawn. The middle contributor is written from C5 so the
+    # derived arrow is the push that carries the + on to C5, and the check
+    # below refuses a drawing whose arrow goes back to C1.
+    mid = "[CH2:5]=[CH:4][CH+:3][CH:2]=[CH2:1]"
+    far = "[CH2+:5][CH:4]=[CH:3][CH:2]=[CH2:1]"
+    onward = push_arrows(mol(unmap(mid)), unmap(far))
+    if not (same_ion(unmap(mapped), unmap(mid)) and same_ion(unmap(mid), unmap(far))):
+        fail("u1-cat-pentadienyl shown: the three drawings are not one ion")
+    if not (len(onward) == 1 and {onward[0][1], onward[0][2]} == {atom_index(mid, 4), atom_index(mid, 5)}):
+        fail("u1-cat-pentadienyl shown: the second push does not start at C4=C5")
+    SHOWN["u1-cat-pentadienyl"] = {
+        "kind": "pair",
+        "a": {"figure": numbered(mapped, push_to=mid), "name": "push 1: the + moves to C3"},
+        "b": {"figure": mirrored(numbered(mid, push_to=far)), "name": "push 2: the + moves to C5"},
+    }
     # CONVERTED 2026-10-17 (U1-P3): was a pick-the-most-stable MCQ with the same
     # id and the same three cations. All three pairs are decidable, so the full
     # order is asked for instead of the top card alone.
     ladder(
         node, "u1-cat-middle-methyl",
         [
-            ("crotyl", "but-3-en-2-yl", CROTYL_C, "Resonance shares the charge between C1 and C3, and C3 carries the methyl, so one of the two charged carbons is secondary."),
-            ("methallyl", "2-methylallyl", METHALLYL_C, "Resonance shares the charge, but the methyl sits on the middle carbon, which never carries it. Both charged carbons stay primary."),
-            ("homo", "but-3-enyl", HOMOALLYL_C, "The C=C is one carbon too far from the charge, so there is no resonance. A plain primary cation."),
+            ("crotyl", "but-3-en-2-yl", CROTYL_C, "Resonance spreads the charge over C1 and C3. Because C3 carries the methyl, one of the two charged carbons is secondary."),
+            ("methallyl", "2-methylallyl", METHALLYL_C, "Resonance shares the charge. The methyl, though, is on the middle carbon, a spot the charge never reaches. Both charged carbons stay primary."),
+            ("homo", "but-3-enyl", HOMOALLYL_C, "The C=C is one carbon too far from the charge for resonance. It is a plain primary cation."),
         ],
-        "Rank these C4 cations, most stable at the top.",
+        "Drag these C4 cations into order, most stable at the top.",
         "All three have one C=C. Draw the contributors before you count methyls.",
         "carbocation_stability", "descending", ("Most stable", "Least stable"),
-        "Rank three C4 carbocations with one C=C by stability, most stable first: but-3-en-2-yl, 2-methylallyl and but-3-enyl.",
+        "Rank three C4 carbocations with one C=C by stability, most stable first. They are but-3-en-2-yl, 2-methylallyl and but-3-enyl.",
         (
-            "But-3-en-2-yl, then 2-methylallyl, then but-3-enyl.",
+            "But-3-en-2-yl tops the ladder, 2-methylallyl is second, and but-3-enyl is last.",
             "The two allylic cations share the charge over two carbons, so both beat but-3-enyl, whose C=C is too far away to help. Between the allylic two, only but-3-en-2-yl has its methyl on a carbon that carries the charge.",
-            "Draw both contributors of each card, then count carbons on the charged carbons only.",
+            "Draw both contributors of each card first, because a methyl only counts on a carbon that carries the charge.",
         ),
         [
-            ("ranked-least-stable-first", ["homo", "methallyl", "crotyl"], "ordering_is_reversed", rev("but-3-en-2-yl")),
+            ("ranked-least-stable-first", ["homo", "methallyl", "crotyl"], "ordering_is_reversed", ("Your order is right but reversed.", "The ladder wants the most stable cation first. But-3-en-2-yl is allylic and also has its methyl on a carbon that carries the charge.", "Move but-3-en-2-yl to the top.")),
             ("methallyl-above-crotyl", ["methallyl", "crotyl", "homo"], "ordering_one_adjacent_pair_swapped", (
-                "2-Methylallyl is placed above but-3-en-2-yl.",
-                "Both have resonance. The methyl only helps when it sits on a charged carbon: in but-3-en-2-yl it does (C3), in 2-methylallyl it sits on the middle carbon, which never carries the charge.",
+                "You put 2-methylallyl above but-3-en-2-yl.",
+                "Both have resonance. The methyl only helps when it sits on a charged carbon. In but-3-en-2-yl it does (C3). In 2-methylallyl it sits on the middle carbon. The charge never goes there.",
                 "Mark the two charged carbons on each card, then look for the methyl on one of them.",
             )),
             ("homo-above-methallyl", ["crotyl", "homo", "methallyl"], "ordering_one_adjacent_pair_swapped", (
-                "But-3-enyl is placed above 2-methylallyl.",
-                "Both charged carbons in each are primary, so substitution ties. Only 2-methylallyl has a C=C right next to the charge to share it.",
+                "But-3-enyl ended up higher than 2-methylallyl.",
+                "Every charged carbon in these two is primary, which ties substitution. Only 2-methylallyl has a C=C right next to the charge to share it.",
                 "Check which of those two has its C=C on the carbon beside the charge.",
             )),
         ],
-        "A methyl only helps if it sits on a carbon that carries the charge in some contributor. Draw the contributors before you count.",
+        "A methyl helps only on a carbon that carries the charge in some contributor. Draw the contributors before you count.",
         prov("charge positions from ResonanceMolSupplier and substitution counted per position; every adjacent pair checked decidable", OS_7_9, OS_14_2),
         "carbocation_stability_and_rearrangement", CONCEPT_RES, 1200,
     )
@@ -1389,12 +1433,12 @@ def node_rank_cation() -> None:
     mcq(
         node, "u1-cat-hyperconj", "tert-Butyl beats ethyl. Pick the reason.",
         [
-            ("res", "tert-Butyl has resonance", "No pi bond sits next to either charged carbon, so neither has a second contributor. The difference here is hyperconjugation alone."),
-            ("hyper", "More C-H bonds feed the empty p orbital", "Each neighbouring carbon brings C-H bonds that can lean into the empty orbital. tert-Butyl has three such carbons and ethyl has one."),
-            ("withdraw", "Methyl groups pull density away", "It is the other way round. Alkyl groups donate into an electron-poor carbon, which is why more of them helps a cation."),
+            ("res", "tert-Butyl has resonance", "You picked resonance. No pi bond sits next to either charged carbon, so neither has a second contributor. The difference here is hyperconjugation alone."),
+            ("hyper", "More C-H bonds feed the empty p orbital", "Each carbon next door brings C-H bonds that lean into the empty orbital. tert-Butyl has three such carbons. Ethyl has one."),
+            ("withdraw", "Methyl groups pull density away", "It is the other way round. Because alkyl groups feed electron density to an electron-poor carbon, each one you add steadies a cation a little more."),
         ],
         "hyper",
-        "Alkyl groups stabilise a carbocation by hyperconjugation: their C-H and C-C bonds donate into the empty p orbital. An empty orbital gains a lot from that donation, which is why substitution counts for so much on a cation.",
+        "Alkyl groups stabilise a carbocation by hyperconjugation, in which their C-H and C-C bonds donate into the empty p orbital. An empty orbital gains a lot from that donation, and substitution counts for a lot on a cation.",
         prov("neither species has a second charge position; substitution 3 against 1", OS_7_9),
         {"kind": "pair", "a": named(TBU_C, "tert-butyl"), "b": named(ETHYL_C, "ethyl")},
         level=0, derived="hyper" if ok else None,
@@ -1402,12 +1446,12 @@ def node_rank_cation() -> None:
     mcq(
         node, "u1-cat-3allyl-vs-3", "Pick the more stable cation.",
         [
-            ("tie", "They tie, both are 3°", "Both charged carbons are tertiary, so substitution ties. Only one also has a C=C next door, and resonance is extra help on top."),
-            ("tbu", "tert-Butyl", "Three methyls is strong help, and the allylic cation has that same substitution plus a second carbon to share the charge."),
-            ("allyl", "The 3° allylic cation", "Same substitution at the charged carbon, plus resonance with the C=C next door. Both effects count, and it wins on the second."),
+            ("tie", "They tie, both are 3°", "Both charged carbons are tertiary, so substitution ties. Only one of them also has a C=C next door to add resonance on top."),
+            ("tbu", "tert-Butyl", "Three methyls is strong help. The allylic cation has that same substitution plus a second carbon to share the charge."),
+            ("allyl", "The 3° allylic cation", "It has the same substitution at the charged carbon, plus resonance with the C=C next door. Substitution ties, so the resonance puts it ahead."),
         ],
         "allyl",
-        "When substitution ties, resonance breaks the tie. A 3° allylic cation beats a 3° alkyl one.",
+        "When substitution ties, resonance breaks the tie, so a 3° allylic cation beats a 3° alkyl one.",
         prov("dominance: equal substitution, more charge positions", OS_7_9),
         {"kind": "pair", "a": named(PRENYL_C, "3° allylic"), "b": named(TBU_C, "tert-butyl, 3°")},
         derived="allyl" if compare(PRENYL_C, TBU_C) == 1 else None,
@@ -1416,9 +1460,9 @@ def node_rank_cation() -> None:
     mcq(
         node, "u1-cat-tbu-vs-allyl", "Pick the more stable cation.",
         [
-            ("tbu", "tert-Butyl", "Three carbon neighbours put tert-butyl at 3°. A 1° allylic cation sits about level with 2°, so tert-butyl stays ahead."),
-            ("allyl", "The allyl cation", "Resonance helps the allyl cation, and that help is worth about one extra carbon. One primary carbon plus resonance lands near 2°, still below 3°."),
-            ("tie", "They tie", "A tie would need resonance to be worth two extra carbons here. It is worth about one, which puts allyl level with 2° and below 3°."),
+            ("tbu", "tert-Butyl", "Three carbon neighbours put tert-butyl at 3°. A 1° allylic cation sits about level with 2°. tert-Butyl stays ahead."),
+            ("allyl", "The allyl cation", "Resonance helps the allyl cation, but that help is worth about one extra carbon. One primary carbon plus resonance lands near 2°, still below 3°."),
+            ("tie", "They tie", "A tie would need resonance to be worth two extra carbons here, but it is worth about one. That puts allyl level with 2°, still below 3°."),
         ],
         "tbu",
         "Resonance is worth about one extra carbon of substitution, so 1° allylic sits near 2° alkyl and below 3° alkyl.",
@@ -1428,15 +1472,15 @@ def node_rank_cation() -> None:
     )
     t = {"ipr": (IPR_C, "isopropyl, 2°"), "allyl": (ALLYL_C, "allyl, 1° allylic"), "et": (ETHYL_C, "ethyl, 1°"), "crotyl": (CROTYL_C, "2° allylic")}
     mcq(
-        node, "u1-cat-count-both", "Count both effects, then pick the most stable cation.",
+        node, "u1-cat-count-both", "Score both effects for each cation. Pick the most stable one.",
         [
-            ("ipr", "isopropyl, 2°", "Secondary is good, and the 2° allylic cation has a secondary charged carbon too, plus resonance on top."),
-            ("allyl", "allyl, 1° allylic", "It has resonance, but both charged carbons are primary. The 2° allylic cation has the same resonance and a methyl as well."),
-            ("et", "ethyl, 1°", "A primary carbon and no resonance, so it is the least helped of the four."),
-            ("crotyl", "2° allylic", "It is the only one that scores on both counts: resonance shares the charge, and the better charged carbon is secondary."),
+            ("ipr", "isopropyl, 2°", "Secondary is good. The 2° allylic cation has a secondary charged carbon too, plus resonance on top."),
+            ("allyl", "allyl, 1° allylic", "It has resonance, but both charged carbons are primary. The 2° allylic cation has the same resonance with a methyl as well."),
+            ("et", "ethyl, 1°", "Its primary carbon gets no resonance help either, so of the four it gets the least."),
+            ("crotyl", "2° allylic", "It is the only one that scores twice. Resonance shares its charge, and its better charged carbon is 2°."),
         ],
         "crotyl",
-        "Score each cation on resonance and on substitution. The one that is at least as good on both and better on one wins.",
+        "Score each cation on resonance, then on substitution. The most stable one is at least as good as the rest on both. It is also better on one.",
         prov("most stable by dominance over charge positions and substitution", OS_7_9, OS_14_2),
         ref(METHYL_C, "for scale: methyl, no help at all"),
         tiles=tile_set(t),
@@ -1473,38 +1517,38 @@ def node_rank_anion() -> None:
     ladder(
         node, "u1-ani-ladder-alkyl",
         [
-            ("me", "methyl", METHYL_A, "No alkyl groups pushing density onto the lone pair. The best of the four."),
+            ("me", "methyl", METHYL_A, "No alkyl groups push density onto the lone pair, so this is the best of the four."),
             ("et", "ethyl", ETHYL_A, "One alkyl group donating onto a carbon that already holds a negative charge."),
-            ("ipr", "isopropyl", IPR_A, "Two alkyl groups, so more unwanted donation."),
-            ("tbu", "tert-butyl", TBU_A, "Three alkyl groups. The best cation of the four is the worst anion."),
+            ("ipr", "isopropyl", IPR_A, "Two alkyl groups mean more unwanted donation."),
+            ("tbu", "tert-butyl", TBU_A, "It has three alkyl groups. The best cation of the four is the worst anion."),
         ],
-        "Rank these carbanions, most stable at the top.",
-        "The cation trend flips: alkyl groups push density onto a carbon that is already full.",
+        "Drag these carbanions into order, most stable at the top.",
+        "The cation trend flips. Alkyl groups push density onto a carbon that is already full.",
         "carbanion_stability", "descending", ("Most stable", "Least stable"),
-        "Rank these four carbanions by stability, most stable first: methyl, ethyl, isopropyl and tert-butyl.",
+        "Rank the methyl, ethyl, isopropyl and tert-butyl carbanions by stability, most stable first.",
         (
-            "Methyl, then ethyl, then isopropyl, then tert-butyl.",
-            "Alkyl groups are weak electron donors. A cation wants that donation; a carbanion already holds a lone pair and a full negative charge, so each alkyl group makes it worse. The order is the cation ladder upside down.",
-            "Count the carbons on the charged carbon of each card. Fewest is most stable.",
+            "Methyl is the most stable here and tert-butyl the least, with ethyl and then isopropyl between them.",
+            "Alkyl groups are weak electron donors. A cation welcomes that donation, but a carbanion already holds a lone pair with a full negative charge, so each alkyl group makes it worse. That turns the cation ladder upside down.",
+            "Count the carbons on the charged carbon of each card. Fewest is most stable, since each one pushes density onto a carbon that is already full.",
         ),
         [
             ("ranked-least-stable-first", ["tbu", "ipr", "et", "me"], "ordering_is_reversed", (
                 "This is the carbocation ladder, tert-butyl first.",
-                "Every step is the right size and in the wrong direction. Alkyl donation helps a cation and hurts a carbanion, so the anion ladder runs the other way.",
+                "Every step is the right size but faces the wrong way. Alkyl donation helps a cation while it hurts a carbanion, so the anion ladder runs the other way.",
                 "Put the anion with no carbon neighbours, methyl, in the first position.",
             )),
             ("ethyl-above-methyl", ["et", "me", "ipr", "tbu"], "ordering_one_adjacent_pair_swapped", (
-                "Ethyl is placed above methyl.",
-                "Ethyl has one alkyl group donating onto the charged carbon and methyl has none. For an anion, none is better.",
-                "Count carbon neighbours on those two: one against none.",
+                "Ethyl went above methyl.",
+                "Ethyl has one alkyl group donating onto the charged carbon, while methyl has none. For an anion, none is better.",
+                "Look only at those two cards and count carbon neighbours on the charged carbon. Fewer is better for an anion.",
             )),
             ("tert-butyl-above-isopropyl", ["me", "et", "tbu", "ipr"], "ordering_one_adjacent_pair_swapped", (
-                "tert-Butyl is placed above isopropyl.",
-                "tert-Butyl carries three alkyl groups and isopropyl two. Each one pushes more density onto a full carbon, so tert-butyl sits lowest.",
-                "Count carbon neighbours on those two: three against two.",
+                "This order has tert-butyl over isopropyl.",
+                "tert-Butyl carries three alkyl groups to isopropyl's two. Each one pushes more density onto a full carbon, so tert-butyl sits lowest.",
+                "Count carbon neighbours on those two. It is three against two.",
             )),
         ],
-        "For carbanions the alkyl trend flips: methyl > 1° > 2° > 3°, because alkyl groups donate density onto a carbon that already has a lone pair.",
+        "For carbanions the alkyl trend flips to methyl > 1° > 2° > 3°. Alkyl groups push density onto a carbon that already has a lone pair.",
         prov("alkyl groups counted on the charged carbon; every adjacent pair checked decidable", OS_7_9),
         "pka_and_acidity", CONCEPT_ANION, 1050,
     )
@@ -1512,33 +1556,33 @@ def node_rank_anion() -> None:
         node, "u1-ani-ladder-s",
         [
             ("sp", "ethynyl", ETHYNYL_A, "The lone pair sits in an sp orbital, 50 percent s, held closest to the nucleus."),
-            ("sp2", "vinyl", VINYL_A, "An sp2 lone pair, 33 percent s. Held less tightly than sp, more than sp3."),
-            ("sp3", "ethyl", ETHYL_A, "An sp3 lone pair, 25 percent s, plus one alkyl group."),
-            ("sp3t", "tert-butyl", TBU_A, "Also sp3, and three alkyl groups instead of one."),
+            ("sp2", "vinyl", VINYL_A, "The lone pair is sp2, 33 percent s. It is held less tightly than sp, more tightly than sp3."),
+            ("sp3", "ethyl", ETHYL_A, "The lone pair is sp3, 25 percent s, on a carbon with one alkyl group."),
+            ("sp3t", "tert-butyl", TBU_A, "The lone pair is also sp3, but this carbon has three alkyl groups instead of one."),
         ],
-        "Rank these carbanions, most stable at the top.",
+        "Drag these carbanions into order, most stable at the top.",
         "Name the orbital that holds each lone pair first.",
         "carbanion_stability", "descending", ("Most stable", "Least stable"),
-        "Rank these four carbanions by stability, most stable first: ethynyl, vinyl, ethyl and tert-butyl.",
+        "Rank the ethynyl, vinyl, ethyl and tert-butyl carbanions by stability, most stable first.",
         (
-            "Ethynyl, then vinyl, then ethyl, then tert-butyl.",
-            "An orbital with more s character holds its electrons closer to the nucleus, which steadies a negative charge: sp beats sp2 beats sp3. The two sp3 anions are then split by alkyl groups, and fewer is better.",
-            "Write sp, sp2 or sp3 beside each charged carbon, then count alkyl groups on the two that tie.",
+            "From the top it runs ethynyl, vinyl, ethyl, tert-butyl.",
+            "An orbital with more s character holds its electrons closer to the nucleus, which steadies a negative charge. So sp beats sp2 beats sp3. The two sp3 anions are then split by alkyl groups, where fewer is better.",
+            "Write sp, sp2 or sp3 beside each charged carbon first, because the orbital decides before the alkyl groups do. Then count alkyl groups on the two that tie.",
         ),
         [
-            ("ranked-least-stable-first", ["sp3t", "sp3", "sp2", "sp"], "ordering_is_reversed", rev("the sp anion, ethynyl,")),
+            ("ranked-least-stable-first", ["sp3t", "sp3", "sp2", "sp"], "ordering_is_reversed", ("Each neighbouring pair is right, but you flipped the whole list.", "Most stable goes on top. Ethynyl's lone pair sits in an sp orbital, half s, so it is held closest to the nucleus.", "Start with ethynyl, the sp anion, then work down.")),
             ("vinyl-above-ethynyl", ["sp2", "sp", "sp3", "sp3t"], "ordering_one_adjacent_pair_swapped", (
-                "Vinyl is placed above ethynyl.",
+                "You ranked vinyl above ethynyl.",
                 "The ethynyl lone pair sits in an sp orbital, half s character. The vinyl one is sp2, a third s. More s character holds the charge closer to the nucleus.",
-                "Compare the orbital on those two charged carbons: sp against sp2.",
+                "Compare the orbital on those two charged carbons. One is sp, the other sp2.",
             )),
             ("tert-butyl-above-ethyl", ["sp", "sp2", "sp3t", "sp3"], "ordering_one_adjacent_pair_swapped", (
-                "tert-Butyl is placed above ethyl.",
-                "Both lone pairs are sp3, so the orbital ties. tert-Butyl then has three alkyl groups pushing density onto the charge and ethyl has one.",
+                "tert-Butyl sits higher than ethyl here.",
+                "Both lone pairs are sp3, so the orbital ties. tert-Butyl then has three alkyl groups pushing density onto the charge, ethyl only one.",
                 "Those two tie on the orbital, so count alkyl groups.",
             )),
         ],
-        "More s character steadies a carbanion: sp > sp2 > sp3. When the orbital ties, fewer alkyl groups wins.",
+        "More s character steadies a carbanion, so sp > sp2 > sp3. When the orbital ties, the anion with fewer alkyl groups is more stable.",
         prov("hybridisation read from the bonds at the charged carbon; every adjacent pair checked decidable", OS_7_9),
         "pka_and_acidity", CONCEPT_ANION, 1150,
     )
@@ -1547,32 +1591,32 @@ def node_rank_anion() -> None:
         [
             ("penta", "pentadienyl", PENTADIENYL_A, "Two pi bonds share the charge over three carbons."),
             ("allyl", "allyl", ALLYL_A, "One pi bond shares the charge over two carbons."),
-            ("me", "methyl", METHYL_A, "No resonance and no alkyl groups."),
-            ("et", "ethyl", ETHYL_A, "No resonance, and one alkyl group pushing density onto the charge."),
+            ("me", "methyl", METHYL_A, "It has no resonance, but no alkyl groups either."),
+            ("et", "ethyl", ETHYL_A, "It has no resonance, plus one alkyl group pushing density onto the charge."),
         ],
-        "Rank these carbanions, most stable at the top.",
+        "Drag these carbanions into order, most stable at the top.",
         "Count the carbons that share the charge, then the alkyl groups.",
         "carbanion_stability", "descending", ("Most stable", "Least stable"),
-        "Rank these four carbanions by stability, most stable first: pentadienyl, allyl, methyl and ethyl.",
+        "Rank the pentadienyl, allyl, methyl and ethyl carbanions by stability, most stable first.",
         (
-            "Pentadienyl, then allyl, then methyl, then ethyl.",
-            "Resonance helps an anion just as it helps a cation: the charge spread over three carbons beats two, and two beats one. Between the two with no resonance, the alkyl group on ethyl pushes it below methyl.",
-            "Push arrows on each card until the charge stops moving and count the carbons it visited.",
+            "Pentadienyl is on top and allyl second. Of the two with no resonance, methyl comes before ethyl.",
+            "Resonance helps an anion the same way it helps a cation, so a charge spread over three carbons beats two, which beats one. Between the two with no resonance, the alkyl group on ethyl pushes it below methyl.",
+            "Push arrows on each card until the charge stops moving, then count the carbons it visited, since the more carbons share it, the more stable the anion.",
         ),
         [
-            ("ranked-least-stable-first", ["et", "me", "allyl", "penta"], "ordering_is_reversed", rev("the anion with two conjugated C=C")),
+            ("ranked-least-stable-first", ["et", "me", "allyl", "penta"], "ordering_is_reversed", ("You have it in reverse.", "Since the top is for the most stable anion, the one whose charge spreads over three carbons belongs there.", "Put the anion with two conjugated C=C first.")),
             ("methyl-above-allyl", ["penta", "me", "allyl", "et"], "ordering_one_adjacent_pair_swapped", (
-                "Methyl is placed above the allyl anion.",
-                "Methyl has no alkyl groups, which is good for an anion, and so does the allyl anion: its middle carbon is the pi partner, not an alkyl group. Only allyl also shares the charge, so it sits higher.",
-                "Draw the second contributor of the allyl anion and see where the charge goes.",
+                "Methyl ended up above the allyl anion.",
+                "Methyl has no alkyl groups, a plus for an anion. Neither does the allyl anion, because its middle carbon is the pi partner, not an alkyl group. Only allyl also shares the charge, so it ranks higher.",
+                "Draw the second contributor of the allyl anion to see where the charge goes.",
             )),
             ("ethyl-above-methyl", ["penta", "allyl", "et", "me"], "ordering_one_adjacent_pair_swapped", (
-                "Ethyl is placed above methyl.",
-                "Neither has resonance, so alkyl groups decide, and for an anion an alkyl group hurts. Ethyl has one and methyl has none.",
+                "You put ethyl over methyl.",
+                "With no resonance in either, alkyl groups decide. For an anion each one hurts. Ethyl has one, methyl none.",
                 "Count alkyl groups on those two charged carbons.",
             )),
         ],
-        "Resonance stabilises a carbanion: more carbons sharing the charge is better. With no resonance, fewer alkyl groups wins.",
+        "Resonance stabilises a carbanion, so the more carbons that share the charge, the better. With no resonance, the anion with fewer alkyl groups comes out ahead.",
         prov("charge positions from ResonanceMolSupplier, alkyl groups counted per position; every adjacent pair checked decidable", OS_7_9),
         "pka_and_acidity", CONCEPT_ANION, 1200,
     )
@@ -1580,12 +1624,12 @@ def node_rank_anion() -> None:
     mcq(
         node, "u1-ani-flip", "Pick the more stable carbanion.",
         [
-            ("tbu", "The tert-butyl anion", "That is the cation trend. Alkyl groups donate density, which helps a carbon short of electrons and hurts one that already holds a lone pair."),
-            ("tie", "They tie, neither has resonance", "Neither has resonance, true, so the alkyl groups decide, and here they hurt. Three of them make tert-butyl the worst of the alkyl anions."),
+            ("tbu", "The tert-butyl anion", "That is the cation trend. Alkyl groups donate density. A carbon short of electrons is glad of it, but one that already holds a lone pair is not."),
+            ("tie", "They tie, neither has resonance", "True, neither has resonance. That leaves the alkyl groups to decide, and on an anion they hurt. With three of them, tert-butyl is the worst of the alkyl anions."),
             ("me", "The methyl anion", "No alkyl groups push density onto its lone pair. For a carbanion, the fewer donors the better."),
         ],
         "me",
-        "For a carbanion the alkyl trend flips: methyl > 1° > 2° > 3°.",
+        "For a carbanion the alkyl trend flips to methyl > 1° > 2° > 3°. Each alkyl group pushes density onto a carbon that already holds a lone pair.",
         prov("dominance: no resonance in either, fewer alkyl groups on methyl", OS_7_9),
         {"kind": "pair", "a": named(TBU_A, "tert-butyl anion"), "b": named(METHYL_A, "methyl anion")},
         derived="me" if compare(METHYL_A, TBU_A) == 1 else None,
@@ -1595,12 +1639,12 @@ def node_rank_anion() -> None:
     mcq(
         node, "u1-ani-why-alkyl", "Alkyl groups destabilise a carbanion. Pick the reason.",
         [
-            ("pull", "They pull density away from the carbon", "Alkyl groups are weak donors, not withdrawers. Donation is welcome on an empty orbital and unwelcome on a lone pair."),
-            ("res", "They add a resonance contributor", "An alkyl group has no pi bond, so it adds no contributor. Its effect is donation, and donation pushes the wrong way here."),
-            ("push", "They push density onto an already full carbon", "The charged carbon already has a lone pair and a negative charge. Donating more density onto it raises its energy."),
+            ("pull", "They pull density away from the carbon", "Alkyl groups are weak donors, not withdrawers. Donation is welcome on an empty orbital but unwelcome on a lone pair."),
+            ("res", "They add a resonance contributor", "An alkyl group has no pi bond, so it adds no contributor. All it does is donate density. On an anion that pushes the wrong way."),
+            ("push", "They push density onto an already full carbon", "The charged carbon already holds a lone pair with a negative charge. Donating more density onto it raises its energy."),
         ],
         "push",
-        "Alkyl groups donate electron density. That helps an electron-poor cation and hurts an electron-rich anion.",
+        "Alkyl groups donate electron density. That helps an electron-poor cation. An anion is already full, so the same push hurts it.",
         prov("neither species has a second charge position; ethyl has one alkyl group, methyl none", OS_7_9),
         {"kind": "pair", "a": named(METHYL_A, "methyl anion"), "b": named(ETHYL_A, "ethyl anion")},
         level=0, derived="push" if ok else None,
@@ -1614,12 +1658,12 @@ def node_rank_anion() -> None:
     mcq(
         node, "u1-ani-major", "One anion, two contributors. Pick the one that counts for more.",
         [
-            ("sec", "The one with − on the 2° carbon", "That is the cation answer. For an anion, the methyl on that carbon pushes more density onto the lone pair, so the charge prefers the other end."),
+            ("sec", "The one with − on the 2° carbon", "You picked the end a cation would prefer. For an anion, the methyl on that carbon pushes more density onto the lone pair. So the charge prefers the other end."),
             ("pri", "The one with − on the 1° carbon", "The end carbon has no alkyl group donating onto it, so a negative charge sits there more comfortably. That picture counts for more."),
-            ("equal", "Both count equally", "Both are real, and they are not equal. The methyl makes one end a worse home for a negative charge."),
+            ("equal", "Both count equally", "Both are real, but they are not equal. The methyl makes one end a worse home for a negative charge."),
         ],
         "pri",
-        "For an anion, the better contributor puts the charge on the LESS substituted carbon, the reverse of a cation.",
+        "For an anion, the better contributor puts the charge on the LESS substituted carbon. That is the reverse of a cation. Alkyl groups now crowd a lone pair instead of filling an empty orbital.",
         prov("RDKit confirms the two drawings are one ion; alkyl groups counted at each charge position", OS_7_9),
         {"kind": "pair", "a": named(CROTYL_A_2, "− on the 2° carbon", push_to=CROTYL_A_1), "b": named(CROTYL_A_1, "− on the 1° carbon")},
         derived="pri" if ok else None,
@@ -1629,12 +1673,12 @@ def node_rank_anion() -> None:
     mcq(
         node, "u1-ani-why-sp", "The ethynyl anion beats the ethyl anion. Pick the reason.",
         [
-            ("res", "The triple bond shares the charge", "The lone pair sits in an sp orbital along the axis, at right angles to both pi bonds. It cannot overlap with them, so there is no second contributor."),
-            ("s", "More s character holds the lone pair closer", "An sp orbital is half s, and s electrons sit closer to the nucleus. A lone pair held closer is a steadier negative charge."),
-            ("h", "It carries fewer hydrogens", "Hydrogen count is not the effect. What changes is the orbital the lone pair sits in: sp here, sp3 in ethyl."),
+            ("res", "The triple bond shares the charge", "The lone pair sits in an sp orbital along the axis, at right angles to both pi bonds. With no overlap, there is no second contributor for the charge to spread into."),
+            ("s", "More s character holds the lone pair closer", "An sp orbital is half s. Because s electrons sit close to the nucleus, a lone pair in it is held closer in. That steadies the negative charge."),
+            ("h", "It carries fewer hydrogens", "The hydrogen count does not matter here. Look at the orbital holding the lone pair instead. It is sp here but sp3 in ethyl."),
         ],
         "s",
-        "More s character in the orbital holding the lone pair steadies a carbanion: sp > sp2 > sp3.",
+        "The share of s in an orbital is called the s character. It is 50% for sp, about 33% for sp2 and 25% for sp3. More s character in the lone pair's orbital steadies a carbanion. s electrons sit closer to the nucleus. The order is sp > sp2 > sp3.",
         prov("hybridisation read from the bonds at the charged carbon; neither has a second charge position", OS_7_9),
         {"kind": "pair", "a": named(ETHYNYL_A, "ethynyl anion"), "b": named(ETHYL_A, "ethyl anion")},
         level=0, derived="s" if ok else None,
@@ -1645,33 +1689,33 @@ def node_rank_anion() -> None:
     ladder(
         node, "u1-ani-ring",
         [
-            ("ene", "cyclohex-2-enyl anion", CYHEXENYL_A, "The C=C next door shares the charge with the far end of the allyl unit. Resonance helps an anion just as it helps a cation."),
-            ("cy", "cyclohexyl anion", CYHEXYL_A, "A secondary carbanion with no pi bond nearby, so one carbon holds the whole charge."),
-            ("me", "1-methylcyclohexyl anion", MECYHEXYL_A, "Tertiary is the worst place for a carbanion: three alkyl groups donating onto it, and no resonance."),
+            ("ene", "cyclohex-2-enyl anion", CYHEXENYL_A, "The C=C next door shares the charge with the far end of the allyl unit. Resonance helps an anion the same way it helps a cation."),
+            ("cy", "cyclohexyl anion", CYHEXYL_A, "It is a secondary carbanion with no pi bond nearby. One carbon holds the whole charge."),
+            ("me", "1-methylcyclohexyl anion", MECYHEXYL_A, "Tertiary is the worst place for a carbanion. Three alkyl groups donate onto it, with no resonance to help."),
         ],
-        "Rank these ring carbanions, most stable at the top.",
-        "Resonance first. Then remember the alkyl trend flips for anions.",
+        "Drag these ring carbanions into order, most stable at the top.",
+        "Check resonance first, then the alkyl trend. That trend flips for anions.",
         "carbanion_stability", "descending", ("Most stable", "Least stable"),
-        "Rank three six-ring carbanions by stability, most stable first: cyclohex-2-enyl, cyclohexyl and 1-methylcyclohexyl.",
+        "Rank three six-ring carbanions by stability, most stable first. They are cyclohex-2-enyl, cyclohexyl and 1-methylcyclohexyl.",
         (
-            "Cyclohex-2-enyl, then cyclohexyl, then 1-methylcyclohexyl.",
-            "Only cyclohex-2-enyl can share its charge by resonance, so it is first. The other two have none, and for a carbanion each alkyl group on the charged carbon makes it worse, so the tertiary one is last.",
-            "Look for a C=C next to the charge first, then count carbons on the charged carbon: fewer is better.",
+            "Cyclohex-2-enyl is the most stable of the three. Cyclohexyl is next, and 1-methylcyclohexyl is last.",
+            "Only cyclohex-2-enyl can share its charge by resonance, so it comes first. The other two have none, which leaves alkyl groups to decide, and for a carbanion each one on the charged carbon makes it worse. The tertiary one is last.",
+            "Look for a C=C next to the charge first, since resonance helps an anion. Then count carbons on the charged carbon, where fewer is better.",
         ),
         [
-            ("ranked-least-stable-first", ["me", "cy", "ene"], "ordering_is_reversed", rev("the cyclohex-2-enyl anion")),
+            ("ranked-least-stable-first", ["me", "cy", "ene"], "ordering_is_reversed", ("Read top to bottom, this goes from least to most stable.", "Turn it over. Cyclohex-2-enyl is the only one that can share its charge by resonance, so it starts the ladder.", "Begin with the cyclohex-2-enyl anion.")),
             ("tertiary-above-secondary", ["ene", "me", "cy"], "ordering_one_adjacent_pair_swapped", (
-                "1-Methylcyclohexyl is placed above cyclohexyl.",
-                "That is the cation trend. A carbanion already holds a lone pair, so the extra alkyl group on the tertiary one pushes in density it does not want.",
-                "Count carbons on the charged carbon of those two: for an anion, fewer wins.",
+                "1-Methylcyclohexyl went above cyclohexyl.",
+                "Tertiary would top a cation ladder. A carbanion already holds a lone pair. The extra alkyl group on the tertiary one pushes in density it does not want.",
+                "Count carbons on the charged carbon of those two. For an anion, the one with fewer is more stable.",
             )),
             ("secondary-above-allylic", ["cy", "ene", "me"], "ordering_one_adjacent_pair_swapped", (
-                "Cyclohexyl is placed above cyclohex-2-enyl.",
-                "Cyclohex-2-enyl shares its charge with the far end of the C=C; cyclohexyl keeps it on one carbon. Resonance outranks substitution here.",
-                "Push the lone pair of the cyclohex-2-enyl anion into the C=C and see where the charge lands.",
+                "This order puts cyclohexyl over cyclohex-2-enyl.",
+                "Cyclohex-2-enyl shares its charge with the far end of the C=C, while cyclohexyl keeps it on one carbon. Resonance outranks substitution here.",
+                "Push the lone pair of the cyclohex-2-enyl anion into the C=C to see where the charge lands.",
             )),
         ],
-        "Resonance helps an anion just as it helps a cation. With no resonance, the more substituted carbanion is the less stable one.",
+        "Resonance helps an anion the same way it helps a cation. With no resonance, the more substituted carbanion is less stable. Each alkyl group pushes more density onto the lone pair.",
         prov("charge positions, orbital and alkyl groups counted; every adjacent pair checked decidable", OS_7_9),
         "pka_and_acidity", CONCEPT_CARBANION, 1150,
     )
@@ -1679,12 +1723,12 @@ def node_rank_anion() -> None:
     mcq(
         node, "u1-ani-least", "Pick the LEAST stable carbanion.",
         [
-            ("vinyl", "vinyl anion", "Its lone pair sits in an sp2 orbital, with more s character than sp3, and no alkyl group pushes on it, so it is not the worst."),
+            ("vinyl", "vinyl anion", "Its lone pair sits in an sp2 orbital, with more s character than sp3. No alkyl group pushes on it either, so it is not the worst."),
             ("allyl", "allyl anion", "Resonance spreads its charge over two carbons. That makes it one of the better carbanions here."),
-            ("tbu", "tert-butyl anion", "An sp3 lone pair, no resonance, and three alkyl groups pushing density onto it. Every factor points the wrong way."),
+            ("tbu", "tert-butyl anion", "Its lone pair is sp3 with nothing to share the charge, while three alkyl groups push density onto it. Every factor points the wrong way."),
         ],
         "tbu",
-        "A carbanion is worst with no resonance, an sp3 lone pair and many alkyl groups. tert-Butyl has all three.",
+        "A carbanion is worst with no resonance, an sp3 lone pair and many alkyl groups. Each of those leaves the charge less supported. tert-Butyl has all three.",
         prov("least stable by dominance over charge positions, orbital and alkyl groups", OS_7_9),
         ref(METHYL_A, "for scale: the methyl anion"), tiles=tile_set(t),
         derived=pick(least_stable([s for s, _ in t.values()]), t),
@@ -1693,12 +1737,12 @@ def node_rank_anion() -> None:
     mcq(
         node, "u1-ani-sp2-sp3", "Pick the more stable carbanion.",
         [
-            ("tie", "They tie, one carbon neighbour each", "Same number of carbon neighbours, yes. The difference is the orbital: the vinyl lone pair is sp2, the ethyl one sp3."),
-            ("vinyl", "The vinyl anion", "Its lone pair sits in an sp2 orbital, a third s character, held closer than ethyl's sp3 pair. The alkyl count ties, so the orbital decides."),
-            ("ethyl", "The ethyl anion", "Ethyl's lone pair is sp3, the least s character. Nothing else in its favour here, so it sits below vinyl."),
+            ("tie", "They tie, one carbon neighbour each", "They do have the same number of carbon neighbours, but the orbitals differ. The vinyl lone pair is sp2, the ethyl one sp3."),
+            ("vinyl", "The vinyl anion", "Its lone pair sits in an sp2 orbital, a third s character, held closer than ethyl's sp3 pair. With the alkyl count tied, the orbital decides."),
+            ("ethyl", "The ethyl anion", "Ethyl's lone pair is sp3, the least s character. Nothing else is in its favour here, so it sits below vinyl."),
         ],
         "vinyl",
-        "When nothing else differs, the carbanion whose lone pair has more s character is more stable.",
+        "When nothing else differs, more s character wins. That lone pair sits closer to the nucleus, so the carbanion is more stable.",
         prov("dominance: same position count, sp2 against sp3, no alkyl group on vinyl", OS_7_9),
         {"kind": "pair", "a": named(VINYL_A, "vinyl anion"), "b": named(ETHYL_A, "ethyl anion")},
         derived="vinyl" if compare(VINYL_A, ETHYL_A) == 1 else None,
@@ -1709,12 +1753,12 @@ def node_rank_anion() -> None:
     mcq(
         node, "u1-ani-vs-cation", "tert-Butyl is the best alkyl cation. Pick where it ranks as an anion.",
         [
-            ("best", "Also the best", "The same three methyls are at work, and they push the other way here. Donation that fills an empty orbital overfills a lone pair."),
-            ("worst", "The worst of the alkyl anions", "Three alkyl groups donate onto the charged carbon. That rescues a cation and burdens an anion, so the ladder turns upside down."),
-            ("middle", "Somewhere in the middle", "Nothing about tert-butyl is middling. It has the most alkyl groups of any alkyl anion, so it sits at one end."),
+            ("best", "Also the best", "The same three methyls are at work. Here they push the other way. Donation that fills an empty orbital overfills a lone pair."),
+            ("worst", "The worst of the alkyl anions", "Three alkyl groups donate onto the charged carbon. That rescues a cation but burdens an anion, so the ladder turns upside down."),
+            ("middle", "Somewhere in the middle", "Nothing about tert-butyl is middling. It has the most alkyl groups of any alkyl anion. That puts it at one end."),
         ],
         "worst",
-        "Same alkyl groups, opposite effect: 3° is the best alkyl cation and the worst alkyl anion.",
+        "The same alkyl groups have the opposite effect, because donation fills an empty orbital but crowds a lone pair. 3° is the best alkyl cation and the worst alkyl anion.",
         prov("cation and anion alkyl ladders both derived; tert-butyl tops one and bottoms the other", OS_7_9),
         {"kind": "pair", "a": named(TBU_C, "tert-butyl cation"), "b": named(TBU_A, "tert-butyl anion")},
         derived="worst" if ok else None,
@@ -1723,12 +1767,12 @@ def node_rank_anion() -> None:
     mcq(
         node, "u1-ani-allyl-vs-methyl", "Pick the more stable carbanion.",
         [
-            ("me", "The methyl anion, no alkyl groups", "No alkyl groups is a real advantage, and the allyl anion has none on its charged carbons either: its middle carbon is the pi partner. So resonance decides."),
-            ("allyl", "The allyl anion", "Its charge is shared between two carbons by resonance, and neither charged carbon carries an alkyl group. Methyl has to hold the whole charge on one carbon."),
-            ("tie", "They tie, both are primary or less", "Counting the vinyl group as an alkyl group misreads it. It is a pi bond that takes up half the charge, which pushes allyl ahead."),
+            ("me", "The methyl anion, no alkyl groups", "Having no alkyl groups is a real advantage. The allyl anion has none on its charged carbons either (its middle carbon is the pi partner). Resonance has to decide."),
+            ("allyl", "The allyl anion", "Resonance spreads its charge over two carbons, neither of which carries an alkyl group. Methyl has to hold the whole charge on one carbon."),
+            ("tie", "They tie, both are primary or less", "Counting the vinyl group as an alkyl group misreads it. It is a pi bond that takes up half the charge. That is what pushes allyl ahead."),
         ],
         "allyl",
-        "A neighbouring C=C is not an alkyl group. It shares a carbanion's charge by resonance.",
+        "A neighbouring C=C is not an alkyl group. It helps a carbanion instead of hurting it, because it shares the charge by resonance.",
         prov("dominance: two charge positions against one, no alkyl group on either", OS_7_9),
         {"kind": "pair", "a": named(METHYL_A, "methyl anion"), "b": named(ALLYL_A, "allyl anion")},
         derived="allyl" if compare(ALLYL_A, METHYL_A) == 1 else None,
@@ -1756,33 +1800,33 @@ def node_rank_radical() -> None:
         node, "u1-rad-alkyl",
         [
             ("tbu", "tert-butyl radical", tbu, "Three carbon neighbours donate into the half-empty orbital. Radicals follow the cation trend, so 3° is first."),
-            ("ipr", "isopropyl radical", ipr, "Two carbon neighbours: good help, one less than tert-butyl."),
+            ("ipr", "isopropyl radical", ipr, "It has two carbon neighbours. That is good help but one less than tert-butyl."),
             ("et", "ethyl radical", et, "One carbon neighbour gives a little hyperconjugation."),
-            ("me", "methyl radical", me, "No carbon neighbours at all, so nothing helps the odd electron."),
+            ("me", "methyl radical", me, "No carbon neighbours, so nothing helps the odd electron."),
         ],
-        "Rank these radicals, most stable at the top.",
-        "No resonance in any of them. Count what is attached to each radical carbon.",
+        "Drag these radicals into order, most stable at the top.",
+        "None of them has resonance, so count the carbons on each radical carbon.",
         "radical_stability", "descending", ("Most stable", "Least stable"),
-        "Rank four alkyl radicals by stability, most stable first: tert-butyl, isopropyl, ethyl and methyl.",
+        "Rank the tert-butyl, isopropyl, ethyl and methyl radicals by stability, most stable first.",
         (
-            "tert-Butyl, then isopropyl, then ethyl, then methyl.",
-            "A radical carbon is one electron short of an octet, so each alkyl group on it donates a little density and helps. More carbons on the radical carbon, more stable: 3° > 2° > 1° > methyl, the cation trend.",
-            "Count the carbons bonded to each radical carbon: more is better for a radical.",
+            "It runs tert-butyl, isopropyl, ethyl, methyl, the same way the cations ran.",
+            "A radical carbon is one electron short of an octet, so each alkyl group on it helps a little by donating density. The more carbons on the radical carbon, the more stable it is. That gives 3° > 2° > 1° > methyl, the same as the cation trend.",
+            "Count the carbons bonded to each radical carbon. More is better here, since a radical is short of electrons the way a cation is.",
         ),
         [
-            ("ranked-least-stable-first", ["me", "et", "ipr", "tbu"], "ordering_is_reversed", rev("tert-butyl")),
+            ("ranked-least-stable-first", ["me", "et", "ipr", "tbu"], "ordering_is_reversed", ("The ranking holds pair by pair, but it starts from the least stable radical.", "Most stable belongs on top. With three carbons donating to its radical carbon, that is tert-butyl.", "Put tert-butyl first.")),
             ("isopropyl-above-tertbutyl", ["ipr", "tbu", "et", "me"], "ordering_one_adjacent_pair_swapped", (
-                "Isopropyl is placed above tert-butyl.",
+                "Isopropyl ended up above tert-butyl.",
                 "Three carbon neighbours beat two. A radical is electron poor, so each extra alkyl group helps it.",
                 "Count carbons on the radical carbon of those two.",
             )),
             ("ethyl-above-isopropyl", ["tbu", "et", "ipr", "me"], "ordering_one_adjacent_pair_swapped", (
-                "Ethyl is placed above isopropyl.",
+                "You ranked ethyl higher than isopropyl.",
                 "Isopropyl's radical carbon has two carbon neighbours, ethyl's has one. More donation means more stable.",
                 "Count carbons on the radical carbon of those two.",
             )),
         ],
-        "Alkyl radicals follow the cation trend: 3° > 2° > 1° > methyl, because the radical carbon is electron poor.",
+        "Alkyl radicals follow the cation trend, 3° > 2° > 1° > methyl. The radical carbon is electron poor too.",
         prov("ranking by charge positions then substitution, the radical model in the script header; every adjacent pair checked decidable", OS_10_5),
         "allylic_halogenation", CONCEPT_RADICAL, 1100,
     )
@@ -1790,12 +1834,12 @@ def node_rank_radical() -> None:
     mcq(
         node, "u1-rad-allyl", "Pick the most stable radical.",
         [
-            ("vinyl", "vinyl radical", "The odd electron sits on a carbon of the C=C itself, in an orbital that cannot overlap the pi bond, so there is no second contributor."),
-            ("propyl", "propyl radical", "A primary radical with no pi bond nearby. One carbon holds the odd electron alone."),
-            ("allyl", "allyl radical", "The C=C next door shares the odd electron between both ends. Resonance makes allylic radicals among the most stable you will meet."),
+            ("vinyl", "vinyl radical", "The odd electron sits on a carbon of the C=C itself, in an orbital that cannot overlap the pi bond. Without that overlap there is no second contributor."),
+            ("propyl", "propyl radical", "This is a primary radical with no pi bond nearby. One carbon holds the odd electron alone."),
+            ("allyl", "allyl radical", "The C=C next door shares the odd electron between both ends. That makes allylic radicals some of the most stable you will see."),
         ],
         "allyl",
-        "An allylic radical is shared between two carbons by resonance, which beats any simple alkyl radical.",
+        "Resonance spreads an allylic radical over two carbons. That is why it beats any simple alkyl radical.",
         prov("ranking by charge positions then substitution; positions found through the cation analogue", OS_10_5),
         propene_ref(), tiles=tile_set(t),
         derived=pick(most_stable([s for s, _ in t.values()]), t),
@@ -1825,12 +1869,12 @@ def node_rank_radical() -> None:
         node, "u1-rad-vs-cation",
         "A 2° allylic radical beats 3°, but a 2° allylic cation only ties 3°. Pick why.",
         [
-            ("half", "Alkyl groups help a half-filled orbital less", "Right. An empty p orbital gains a lot from alkyl donation, so for a cation substitution keeps up with resonance. A half-filled one gains only a little, so for a radical resonance dominates."),
-            ("forms", "The radical has more resonance forms", "Count them. The allylic radical and the allylic cation each share over the same two end carbons, so both have two contributors. The difference is what alkyl groups are worth."),
-            ("charge", "Resonance only works on charged species", "Resonance spreads an odd electron just as it spreads a charge. That is why the allylic radical is so stable in the first place."),
+            ("half", "Alkyl groups help a half-filled orbital less", "An empty p orbital gains a lot from alkyl donation. That is how substitution keeps up with resonance in a cation. A half-filled one gains only a little, so in a radical resonance dominates."),
+            ("forms", "The radical has more resonance forms", "Count them. The allylic radical shares over the same two end carbons as the allylic cation, so both have two contributors. The difference is what alkyl groups are worth."),
+            ("charge", "Resonance only works on charged species", "Resonance spreads an odd electron the same way it spreads a charge. That is why the allylic radical is so stable."),
         ],
         "half",
-        "Alkyl groups help an empty orbital a lot and a half-filled one only a little. So for cations resonance is worth about one extra carbon, but for radicals resonance dominates and an allylic radical beats a 3° one.",
+        "Alkyl groups help an empty orbital a lot, a half-filled one only a little. For cations, resonance is worth about one extra carbon. For radicals, resonance wins, and an allylic radical beats a 3° one.",
         prov("radical model (resonance first) against the cation takeaway scale (max + n - 1); both share over two carbons", OS_7_9, OS_10_5),
         {"kind": "pair", "a": named(cy_ene, "cyclohex-2-enyl radical"), "b": named(me_cy, "1-methylcyclohexyl radical")},
         brief="Both species share over the same two carbons. Ask what an alkyl group gives each one.",
@@ -1858,29 +1902,29 @@ def node_rank_radical() -> None:
     mcq(
         node, "u1-rad-allylic-vs-tbu",
         # CHANGED 4 Nov (checker): "only tie" leaned on the answer; the prompt states the tie plainly.
-        "As cations these two tie. As radicals, pick the more stable one and the reason.",
+        "As cations these two tie. Pick the more stable radical and the reason.",
         [
-            ("tbu", "tert-Butyl: three carbons beat two", "That is substitution alone. As cations it keeps up with resonance, so they tie. A half-filled orbital gains much less from alkyl groups, so for radicals the resonance side pulls ahead."),
-            ("allylic", "But-3-en-2-yl: resonance beats alkyl help here", "Right. Alkyl groups help an empty orbital a lot and a half-filled one only a little. So for the cations substitution keeps up, but for the radicals resonance dominates."),
-            ("tie", "Neither: they tie, as the cations do", "The cations tie because an empty orbital takes all the alkyl help it can get. A radical's orbital already holds one electron, so alkyl help is worth less and resonance decides."),
+            ("tbu", "tert-Butyl, because three carbons beat two", "That is substitution alone. As cations the two tie, because substitution keeps up with resonance there. A half-filled orbital gains much less from alkyl groups, so for radicals the resonance side pulls ahead."),
+            ("allylic", "But-3-en-2-yl, since resonance beats alkyl help", "An empty orbital takes a lot of help from alkyl groups, a half-filled one only a little. So for the cations substitution keeps up, but for the radicals resonance dominates."),
+            ("tie", "Neither, because they tie as the cations do", "The cations tie because an empty orbital takes all the alkyl help it can get. A radical's orbital already holds one electron. Alkyl help is worth less there, so resonance gets the final say."),
         ],
         "allylic",
-        "Alkyl groups help an empty orbital a lot and a half-filled one only a little. So a 2° allylic cation ties 3°, but a 2° allylic radical beats it.",
+        "The difference is the orbital. Alkyl help matters a lot to an empty one, much less to a half-filled one. So a 2° allylic cation ties 3°, but a 2° allylic radical beats it.",
         prov("cation takeaway scale (max + n - 1): but-3-en-2-yl 2 + 1 = tert-butyl 3; radical model (resonance first) ranks the allylic radical above 3°", OS_7_9, OS_10_5),
         {"kind": "pair", "a": named(crotyl_r, "but-3-en-2-yl radical"), "b": named(tbu_r, "tert-butyl radical")},
-        brief="A radical carbon has one electron in its p orbital; a cation's is empty.",
+        brief="A radical carbon has one electron in its p orbital. A cation's p orbital is empty.",
         derived="allylic" if rad_side else None,
         concepts=CONCEPT_RADICAL,
     )
     mcq(
-        node, "u1-rad-trend", "Pick the trend alkyl radicals follow.",
+        node, "u1-rad-trend", "Alkyl radicals follow one of these trends. Pick it.",
         [
-            ("none", "No trend, alkyl radicals all tie", "They do not tie. Each carbon on the radical carbon donates a little into its half-empty orbital, so substitution matters."),
-            ("anion", "The anion trend, methyl best", "A carbanion has a full lone pair, so donation hurts it. A radical is one electron short of an octet, so donation helps, as for a cation."),
-            ("cation", "The cation trend, 3° best", "The radical carbon is one electron short of an octet, so it welcomes donation from alkyl groups, just as a cation does."),
+            ("none", "No trend, alkyl radicals all tie", "They do not tie. Each carbon on the radical carbon donates a little into its half-empty orbital. A little is still enough for substitution to count."),
+            ("anion", "The anion trend, methyl best", "A carbanion has a full lone pair, so donation hurts it. A radical is one electron short of an octet. Donation helps it the way it helps a cation."),
+            ("cation", "The cation trend, 3° best", "The radical carbon is one electron short of an octet. It welcomes donation from alkyl groups, as a cation does."),
         ],
         "cation",
-        "Radicals are electron poor, so they follow the cation trend: 3° > 2° > 1° > methyl.",
+        "Radicals are electron poor, so they follow the cation trend of 3° > 2° > 1° > methyl.",
         prov("radical, cation and anion alkyl comparisons all derived; radical and cation agree", OS_10_5),
         {"kind": "pair", "a": named(tbu, "tert-butyl radical"), "b": named(me, "methyl radical")},
         level=0, derived="cation" if ok else None,
@@ -1889,12 +1933,12 @@ def node_rank_radical() -> None:
     mcq(
         node, "u1-rad-why", "Alkyl groups steady a radical. Pick the reason.",
         [
-            ("short", "The carbon is one electron short of an octet", "Seven valence electrons leaves the radical carbon electron poor, so donation from neighbouring C-H bonds helps it, as it helps a cation."),
-            ("neg", "The radical carbon is negatively charged", "A radical carries no charge. It has one unpaired electron, which leaves it one short of an octet."),
-            ("pull", "Alkyl groups pull density away from it", "Alkyl groups donate rather than withdraw, and an electron-poor radical carbon welcomes that donation."),
+            ("short", "The carbon is one electron short of an octet", "With seven valence electrons, the radical carbon is electron poor. Nearby C-H bonds donate to it, as they do to a cation."),
+            ("neg", "The radical carbon is negatively charged", "A radical carries no charge. It has one unpaired electron, one short of an octet."),
+            ("pull", "Alkyl groups pull density away from it", "You picked a pull. Alkyl groups donate rather than pull. An electron-poor radical carbon gains from that push."),
         ],
         "short",
-        "A radical carbon has seven valence electrons, one short of an octet, so electron donation from alkyl groups stabilises it.",
+        "A radical carbon has seven valence electrons, one short of an octet. So alkyl groups that donate make it more stable.",
         prov("radical carbon electron count from RDKit (one radical electron, no charge)", OS_10_5),
         {"kind": "structure", "figure": figure(tbu), "name": "tert-butyl radical"},
         level=0, derived="short" if mol(tbu).GetAtomWithIdx(1).GetNumRadicalElectrons() == 1 and mol(tbu).GetAtomWithIdx(1).GetFormalCharge() == 0 else None,
@@ -1906,12 +1950,12 @@ def node_rank_radical() -> None:
     mcq(
         node, "u1-rad-benzyl", "Pick where the odd electron of the benzyl radical can sit.",
         [
-            ("ch2", "Only on the CH2 carbon", "The CH2 carbon sits next to the ring's pi system, so the odd electron is shared into it. Push one electron at a time and it reaches three ring carbons."),
-            ("all", "On the CH2 and every ring carbon", "It skips carbons, the same every-other pattern as the allyl system. The ring carbon bonded to the CH2, and the two one step further round, never carry it."),
-            ("op", "On the CH2 and three ring carbons", "Shift one electron at a time into the ring. It lands on the two ring carbons beside the one bonded to CH2, and on the carbon straight across: four carbons in all. Chemists call these ortho and para, names the aromatic unit explains."),
+            ("ch2", "Only on the CH2 carbon", "The CH2 carbon sits next to the ring's pi system, so the odd electron spreads into the ring. Push one electron at a time to watch it reach three ring carbons."),
+            ("all", "On the CH2 and every ring carbon", "It skips carbons, in the same every-other pattern as the allyl system. The ring carbon bonded to the CH2 carries none of it. Nor do the two ring carbons one step further round."),
+            ("op", "On the CH2 and three ring carbons", "Shift one electron at a time into the ring. It lands on the two ring carbons beside the one bonded to CH2, then on the carbon straight across. Count the CH2 too and that is four carbons. Chemists call these ortho and para, names the aromatic unit explains."),
         ],
         "op",
-        "A benzylic radical is shared by the CH2 carbon and three ring carbons: the two beside the ring carbon bonded to CH2, and the one straight across. That delocalisation makes it among the most stable radicals.",
+        "Benzylic means one bond from a benzene ring, the way allylic means one bond from a C=C. A benzylic radical spreads over the CH2 and three ring carbons. Those are the two beside the ring carbon bonded to CH2, plus the one across. Spread over four carbons, it is one of the most stable radicals.",
         prov("positions from ResonanceMolSupplier on the benzyl cation analogue: CH2, two ortho, para", OS_10_5),
         {"kind": "structure", "figure": numbered(mapped, show=False), "name": "benzyl radical"},
         derived="op" if where == [1, 2, 3, 5] else None,
@@ -1924,11 +1968,11 @@ def node_rank_radical() -> None:
         node, "u1-rad-major", "One radical, two contributors. Pick the one that counts for more.",
         [
             ("pri", "The one with the dot on the 1° carbon", "Fewer carbons help the odd electron there. That picture is real, but it is the smaller share."),
-            ("sec", "The one with the dot on the 2° carbon", "Two carbon neighbours feed that half-empty orbital, so this picture is lower in energy. Radicals follow the cation pattern here."),
-            ("equal", "Both count equally", "Both are real, and the methyl makes one end the better home for the odd electron."),
+            ("sec", "The one with the dot on the 2° carbon", "Two carbon neighbours feed that half-filled orbital. That lowers the energy of this drawing. Radicals follow the cation pattern here."),
+            ("equal", "Both count equally", "Both are real. Still, the methyl makes one end the better home for the odd electron."),
         ],
         "sec",
-        "As for cations, the radical contributor with the odd electron on the more substituted carbon counts for more.",
+        "As for cations, the contributor with the odd electron on the more substituted carbon counts for more. More carbons there donate into the half-filled orbital.",
         prov("RDKit confirms one species through the cation analogue; substitution counted at each position", OS_10_5),
         {"kind": "pair", "a": named(a, "dot on the 2° carbon", push_to=b), "b": named(b, "dot on the 1° carbon")},
         derived="sec" if ok else None,
@@ -1939,11 +1983,11 @@ def node_rank_radical() -> None:
         node, "u1-rad-least", "Pick the LEAST stable radical.",
         [
             ("allyl", "allyl radical", "Resonance spreads its odd electron over two carbons, the best of the three."),
-            ("et", "ethyl radical", "One carbon neighbour is a little help, and that is more than methyl gets."),
-            ("me", "methyl radical", "No carbon neighbours and no resonance. Nothing helps the odd electron at all."),
+            ("et", "ethyl radical", "One carbon neighbour is a little help, more than methyl gets."),
+            ("me", "methyl radical", "Nothing helps the odd electron here. It has no carbon neighbours, nor any C=C to share with."),
         ],
         "me",
-        "With no carbon neighbours and no resonance, the methyl radical is the least stable.",
+        "The methyl radical has no carbon neighbours and no resonance. Nothing donates to it or shares its odd electron, so it is the least stable.",
         prov("least stable by charge positions then substitution", OS_10_5),
         ref(tbu, "for scale: tert-butyl radical"), tiles=tile_set(t),
         derived=pick(least_stable([s for s, _ in t.values()]), t),
@@ -1952,12 +1996,12 @@ def node_rank_radical() -> None:
     mcq(
         node, "u1-rad-benzyl-vs-3", "Pick the more stable radical.",
         [
-            ("tbu", "tert-Butyl, it is 3°", "Three carbon neighbours is the best substitution can do, and resonance is worth more for a radical. The benzylic odd electron is spread over four carbons."),
-            ("benzyl", "Benzyl", "Its odd electron is shared over four carbons through the ring. For radicals, resonance like this outweighs being 3°."),
-            ("tie", "They tie", "They do not. A benzylic C-H is weaker than a tertiary one, which is how we know the benzylic radical sits lower."),
+            ("tbu", "tert-Butyl, it is 3°", "Three carbon neighbours is the best substitution can do. For a radical, resonance is worth more. The benzylic odd electron is spread over four carbons."),
+            ("benzyl", "Benzyl", "Through the ring, four carbons share its odd electron. For radicals, resonance like this outweighs being 3°."),
+            ("tie", "They tie", "They do not. A benzylic C-H is weaker than a tertiary one. That is how we know the benzylic radical sits lower."),
         ],
         "benzyl",
-        "For radicals, allylic and benzylic resonance beats substitution: a benzylic radical is more stable than a 3° alkyl one.",
+        "For radicals, allylic and benzylic resonance beats substitution, so a benzylic radical is more stable than a 3° alkyl one.",
         prov("radical model: resonance first, then substitution. The radical takeaway names allylic and benzylic as the best", OS_10_5),
         {"kind": "pair", "a": named(tbu, "tert-butyl radical"), "b": named(benzyl, "benzyl radical")},
         level=2, derived="benzyl" if compare(benzyl, tbu) == 1 else None,
@@ -1975,12 +2019,12 @@ def node_rank_radical() -> None:
     mcq(
         node, "u1-rad-ring-h", "Take one H off cyclohexene to make the best radical. Pick the carbon.",
         [
-            ("c1", "On a carbon of the C=C", "That leaves the odd electron on the alkene carbon itself, in an orbital at right angles to the pi bond, so the pi electrons cannot share it and there is no resonance."),
-            ("c3", "On the carbon next to the C=C", "That is the allylic carbon. The radical left behind is shared with the far end of the alkene, so it is the cheapest one to make."),
+            ("c1", "On a carbon of the C=C", "You picked C1. That leaves the odd electron on a C=C carbon itself, at right angles to the pi bond. The pi electrons cannot share it there."),
+            ("c3", "On the carbon next to the C=C", "That is the allylic carbon. Because the radical left behind spreads to the far end of the alkene, this H costs the least to remove."),
             ("c4", "Two carbons away from the C=C", "That leaves a plain secondary radical. The C=C is too far away to share the odd electron."),
         ],
         "c3",
-        "The allylic position gives the most stable radical, because the odd electron is shared with the far end of the C=C.",
+        "The allylic position gives the most stable radical, because the far end of the C=C shares the odd electron.",
         prov("the three radicals built and ranked by charge positions then substitution", OS_10_5),
         {"kind": "structure", "figure": numbered(ring), "name": "cyclohexene, numbered"}, tiles=t2, brief="Picture the radical each choice leaves behind.",
         derived=pick_c[0] if len(pick_c) == 1 else None,
@@ -1991,33 +2035,33 @@ def node_rank_radical() -> None:
     ladder(
         node, "u1-rad-ring",
         [
-            ("ene", "cyclohex-2-enyl radical", cy_ene, "Allylic: the C=C next door shares the odd electron with the far end, and resonance counts for more than one extra alkyl group."),
+            ("ene", "cyclohex-2-enyl radical", cy_ene, "This one is allylic. The C=C next door shares the odd electron with the far end. For a radical, that resonance counts for more than one extra alkyl group."),
             ("me", "1-methylcyclohexyl radical", me_cy, "Tertiary is the best a plain alkyl radical can do, with no resonance."),
-            ("cy", "cyclohexyl radical", cy, "Secondary with no resonance. It loses to both of the others."),
+            ("cy", "cyclohexyl radical", cy, "It is secondary with no resonance. It loses to both of the others."),
         ],
-        "Rank these ring radicals, most stable at the top.",
+        "Drag these ring radicals into order, most stable at the top.",
         "Look for resonance first, then count carbons on the radical carbon.",
         "radical_stability", "descending", ("Most stable", "Least stable"),
-        "Rank three six-ring radicals by stability, most stable first: cyclohex-2-enyl, 1-methylcyclohexyl and cyclohexyl.",
+        "Rank three six-ring radicals by stability, most stable first. They are cyclohex-2-enyl, 1-methylcyclohexyl and cyclohexyl.",
         (
-            "Cyclohex-2-enyl, then 1-methylcyclohexyl, then cyclohexyl.",
+            "Cyclohex-2-enyl goes first. After it comes 1-methylcyclohexyl, and cyclohexyl is last.",
             "Only cyclohex-2-enyl can share its odd electron by resonance, so it is first. Without resonance, substitution decides, and for a radical more carbons on the radical carbon is better, so tertiary beats secondary.",
-            "Look for a C=C next to the radical carbon first, then count carbons on it.",
+            "Look for a C=C next to the radical carbon first, since for radicals resonance outweighs substitution. Then count carbons on it.",
         ),
         [
-            ("ranked-least-stable-first", ["cy", "me", "ene"], "ordering_is_reversed", rev("the cyclohex-2-enyl radical")),
+            ("ranked-least-stable-first", ["cy", "me", "ene"], "ordering_is_reversed", ("You started from the bottom of the ladder.", "Swap the ends. For a radical, resonance outweighs substitution, so cyclohex-2-enyl goes on top.", "Begin with the cyclohex-2-enyl radical.")),
             ("tertiary-above-allylic", ["me", "ene", "cy"], "ordering_one_adjacent_pair_swapped", (
-                "1-Methylcyclohexyl is placed above cyclohex-2-enyl.",
-                "Being 3° helps, but resonance helps more: the allylic radical spreads its odd electron over two carbons.",
-                "Push one electron of the C=C toward the radical carbon of cyclohex-2-enyl and see where the odd electron lands.",
+                "You put 1-methylcyclohexyl above cyclohex-2-enyl.",
+                "Being 3° helps, but resonance helps more. The allylic radical spreads its odd electron over two carbons.",
+                "Push one electron of the C=C toward the radical carbon of cyclohex-2-enyl to find where the odd electron lands.",
             )),
             ("secondary-above-tertiary", ["ene", "cy", "me"], "ordering_one_adjacent_pair_swapped", (
-                "Cyclohexyl is placed above 1-methylcyclohexyl.",
-                "That is the anion trend. A radical is electron poor, so the extra methyl on the tertiary carbon helps it.",
-                "Count carbons on the radical carbon of those two: for a radical, more wins.",
+                "Cyclohexyl sits above 1-methylcyclohexyl here.",
+                "That is the anion trend. Because a radical is electron poor, the extra methyl on the tertiary carbon helps it.",
+                "Count carbons on the radical carbon of those two. For a radical, the one with more is more stable.",
             )),
         ],
-        "Allylic resonance outweighs substitution for radicals: a 2° allylic radical beats a 3° alkyl one, which beats a 2° alkyl one.",
+        "Allylic resonance outweighs substitution for radicals, because a half-filled orbital gains little from alkyl groups. A 2° allylic radical beats a 3° alkyl one, which beats a 2° alkyl one.",
         prov("radical model: resonance first, then substitution; every adjacent pair checked decidable", OS_10_5),
         "allylic_halogenation", CONCEPT_RADICAL, 1150,
     )
@@ -2042,67 +2086,67 @@ def node_quiz_a() -> None:
         node, "u1-qa-ladder-cation",
         [
             ("penta", "pentadienyl", "[CH2+]C=CC=C", "Three carbons share the charge."),
-            ("all2", "but-3-en-2-yl", CROTYL_C, "Two carbons share it, and one of them is secondary."),
+            ("all2", "but-3-en-2-yl", CROTYL_C, "Two carbons share it, one of them secondary."),
             ("ipr", "isopropyl", IPR_C, "Secondary, but one carbon holds the whole charge."),
-            ("et", "ethyl", ETHYL_C, "Primary and no resonance."),
+            ("et", "ethyl", ETHYL_C, "It is primary, with no resonance."),
         ],
-        "Rank these cations, most stable at the top.",
+        "Drag these cations into order, most stable at the top.",
         "Draw every contributor before you rank.",
         "carbocation_stability", "descending", ("Most stable", "Least stable"),
-        "Rank these four carbocations by stability, most stable first: pentadienyl, but-3-en-2-yl, isopropyl and ethyl.",
+        "Rank the pentadienyl, but-3-en-2-yl, isopropyl and ethyl carbocations by stability, most stable first.",
         (
-            "Pentadienyl, then but-3-en-2-yl, then isopropyl, then ethyl.",
-            "The pentadienyl cation shares its charge over three carbons and the 2° allylic over two, with the same best substitution. The 2° allylic cation also beats isopropyl: same secondary carbon, plus resonance. Ethyl is primary with nothing else.",
-            "For each card, count the carbons that carry the charge, then the carbons on the best one.",
+            "Pentadienyl ranks highest, followed by but-3-en-2-yl, isopropyl, then ethyl.",
+            "Pentadienyl comes first because it shares its charge over three carbons, the 2° allylic over two, with the same best substitution. The 2° allylic cation beats isopropyl since it has the same secondary carbon plus resonance. Ethyl is primary with no resonance.",
+            "For each card, count the carbons that carry the charge first, because resonance spreads it, then the carbons on the best one.",
         ),
         [
-            ("ranked-least-stable-first", ["et", "ipr", "all2", "penta"], "ordering_is_reversed", rev("the cation with two conjugated C=C")),
+            ("ranked-least-stable-first", ["et", "ipr", "all2", "penta"], "ordering_is_reversed", ("Every pair is in the right relation, but facing the wrong way.", "The most stable cation goes first. Pentadienyl spreads its charge over three carbons, more than any other card.", "Put the cation with two conjugated C=C at the top.")),
             ("isopropyl-above-allylic", ["penta", "ipr", "all2", "et"], "ordering_one_adjacent_pair_swapped", (
-                "Isopropyl is placed above the 2° allylic cation.",
-                "Both have a secondary charged carbon. Only the allylic one also shares the charge with a second carbon, so it sits higher.",
+                "Isopropyl went above the 2° allylic cation.",
+                "Both have a secondary charged carbon. Only the allylic one can also share the charge with a second carbon, so it sits higher.",
                 "Draw the second contributor of the allylic card.",
             )),
             ("allylic-above-pentadienyl", ["all2", "penta", "ipr", "et"], "ordering_one_adjacent_pair_swapped", (
-                "The 2° allylic cation is placed above pentadienyl.",
-                "Pentadienyl has a second conjugated C=C that carries the charge on to a third carbon, and its middle charged carbon is secondary too.",
+                "This order has the 2° allylic cation over pentadienyl.",
+                "Pentadienyl has a second conjugated C=C that carries the charge on to a third carbon. Its middle charged carbon is secondary too.",
                 "Keep pushing arrows on the pentadienyl card until the charge stops moving.",
             )),
         ],
-        "Draw every contributor, count the carbons sharing the charge, then count substitution.",
+        "Draw every contributor and count the carbons that share the charge. Then count substitution, which only matters on carbons that carry it.",
         prov("charge positions from ResonanceMolSupplier; every adjacent pair checked decidable", OS_7_9, OS_14_2),
         "carbocation_stability_and_rearrangement", CONCEPT_RES, 1300,
     )
     ladder(
         node, "u1-qa-ladder-anion",
         [
-            ("sp", "ethynyl", ETHYNYL_A, "sp lone pair, held closest."),
-            ("sp2", "vinyl", VINYL_A, "sp2 lone pair."),
-            ("me", "methyl", METHYL_A, "sp3 lone pair, and no alkyl groups."),
-            ("et", "ethyl", ETHYL_A, "sp3 lone pair plus an alkyl group pushing on it."),
+            ("sp", "ethynyl", ETHYNYL_A, "The lone pair is sp, held closest."),
+            ("sp2", "vinyl", VINYL_A, "The lone pair is sp2."),
+            ("me", "methyl", METHYL_A, "The lone pair is sp3, with no alkyl groups."),
+            ("et", "ethyl", ETHYL_A, "The lone pair is sp3, with an alkyl group pushing on it."),
         ],
-        "Rank these carbanions, most stable at the top.",
+        "Drag these carbanions into order, most stable at the top.",
         "Orbital first, then alkyl groups.",
         "carbanion_stability", "descending", ("Most stable", "Least stable"),
-        "Rank these four carbanions by stability, most stable first: ethynyl, vinyl, methyl and ethyl.",
+        "Rank the ethynyl, vinyl, methyl and ethyl carbanions by stability, most stable first.",
         (
-            "Ethynyl, then vinyl, then methyl, then ethyl.",
-            "More s character holds the lone pair closer: sp, then sp2, then sp3. Methyl and ethyl are both sp3, and the alkyl group on ethyl pushes more density onto its charge.",
-            "Name each lone pair's orbital, then count alkyl groups on the two sp3 cards.",
+            "Ethynyl leads and vinyl follows. Methyl edges out ethyl for third.",
+            "More s character holds the lone pair closer, so the order is sp, then sp2, then sp3. Methyl and ethyl are both sp3, which leaves the alkyl group on ethyl to push it below methyl.",
+            "Name each lone pair's orbital first, since s character decides before alkyl groups. Then count alkyl groups on the two sp3 cards.",
         ),
         [
-            ("ranked-least-stable-first", ["et", "me", "sp2", "sp"], "ordering_is_reversed", rev("the sp anion, ethynyl,")),
+            ("ranked-least-stable-first", ["et", "me", "sp2", "sp"], "ordering_is_reversed", ("This is the ethynyl-first ladder read backwards.", "Ethynyl holds its lone pair in an sp orbital, the most s character of any card. That makes it the most stable, so it leads.", "Start from ethynyl, the sp anion.")),
             ("methyl-above-vinyl", ["sp", "me", "sp2", "et"], "ordering_one_adjacent_pair_swapped", (
-                "Methyl is placed above vinyl.",
-                "Neither has an alkyl group on its charged carbon, so the orbital decides: vinyl's lone pair is sp2 and methyl's is sp3.",
+                "You ranked methyl above vinyl.",
+                "With no alkyl group on either charged carbon, the orbital decides. Vinyl's lone pair is sp2, methyl's sp3.",
                 "Name the orbital on those two charged carbons.",
             )),
             ("ethyl-above-methyl", ["sp", "sp2", "et", "me"], "ordering_one_adjacent_pair_swapped", (
-                "Ethyl is placed above methyl.",
-                "Both lone pairs are sp3. Ethyl carries one alkyl group donating onto the charge and methyl none.",
+                "Ethyl ended up higher than methyl.",
+                "Both lone pairs are sp3. Ethyl carries one alkyl group donating onto the charge, methyl none.",
                 "Those two tie on the orbital, so count alkyl groups.",
             )),
         ],
-        "For a carbanion: more s character first, then fewer alkyl groups.",
+        "For a carbanion, look for more s character first. Then look for fewer alkyl groups, since each one pushes density onto the lone pair.",
         prov("hybridisation read from the bonds at the charged carbon; every adjacent pair checked decidable", OS_7_9),
         "pka_and_acidity", CONCEPT_ANION, 1250,
     )
@@ -2112,12 +2156,12 @@ def node_quiz_a() -> None:
     mcq(
         node, "u1-qa-prenyl-cation", "One cation, two contributors. Pick the one that counts for more.",
         [
-            ("pri", "The one with + on the 1° carbon", "One carbon neighbour helps there. Two methyls help at the other end, so this is the smaller share."),
-            ("equal", "Both count equally", "Both are real, and one puts the charge where three carbons help it."),
-            ("ter", "The one with + on the 3° carbon", "Three carbon neighbours feed that empty orbital, so this picture is lower in energy and counts for more."),
+            ("pri", "The one with + on the 1° carbon", "One carbon neighbour helps there. The other end has two methyls helping, so this end takes the smaller share."),
+            ("equal", "Both count equally", "Both are real, but only one puts the charge where three carbons help it."),
+            ("ter", "The one with + on the 3° carbon", "Three carbon neighbours feed that empty orbital. That lowers the energy of this picture, so it counts for more."),
         ],
         "ter",
-        "For a cation, the better contributor puts the charge on the MORE substituted carbon.",
+        "For a cation, the better contributor puts the charge on the MORE substituted carbon. More neighbours there donate into the empty orbital.",
         prov("RDKit confirms one ion; substitution counted at each charge position", OS_14_2),
         {"kind": "pair", "a": named(PRENYL_C_1, "+ on the 1° carbon", push_to=PRENYL_C_3), "b": named(PRENYL_C_3, "+ on the 3° carbon")},
         derived="ter" if ok else None,
@@ -2128,14 +2172,14 @@ def node_quiz_a() -> None:
     alk = sorted(alkyl_on(m, p, pos) for p in pos)
     ok = same_ion(a1, a3) and alk == [0, 2]
     mcq(
-        node, "u1-qa-prenyl-anion", "Same skeleton, now an anion. Pick the contributor that counts for more.",
+        node, "u1-qa-prenyl-anion", "This is the same skeleton as an anion. Pick the contributor that counts for more.",
         [
-            ("ter", "The one with − on the 3° carbon", "That is the cation answer. Two methyls push density onto that end, which hurts a negative charge."),
-            ("pri", "The one with − on the 1° carbon", "No alkyl group donates onto the end carbon, so the negative charge sits there more comfortably."),
-            ("equal", "Both count equally", "Both are real, and the two methyls make one end a much worse home for a negative charge."),
+            ("ter", "The one with − on the 3° carbon", "A cation would want this end. Its two methyls push density onto it, more than a negative charge wants."),
+            ("pri", "The one with − on the 1° carbon", "No alkyl group pushes density onto the end carbon. So the negative charge sits there more easily."),
+            ("equal", "Both count equally", "Both are real. The two methyls make one end a much worse home for a negative charge, though."),
         ],
         "pri",
-        "For an anion, the better contributor puts the charge on the LESS substituted carbon.",
+        "For an anion, the better contributor puts the charge on the LESS substituted carbon. Alkyl groups push density onto a lone pair.",
         prov("RDKit confirms one ion; alkyl groups counted at each charge position", OS_7_9),
         {"kind": "pair", "a": named(a3, "− on the 3° carbon", push_to=a1), "b": named(a1, "− on the 1° carbon")},
         derived="pri" if ok else None,
@@ -2145,13 +2189,13 @@ def node_quiz_a() -> None:
     mcq(
         node, "u1-qa-best-cation", "Pick the most stable cation.",
         [
-            ("tbu", "tert-butyl, 3°", "Tertiary, but one carbon holds the whole charge. The 3° allylic cation is just as substituted and shares the charge too."),
-            ("all2", "but-3-en-2-yl, 2° allylic", "It has resonance and a secondary charged carbon. The 3° allylic cation has the same resonance and one more methyl."),
-            ("all3", "3° allylic", "It wins on both counts: resonance shares the charge, and the better charged carbon is tertiary."),
+            ("tbu", "tert-butyl, 3°", "It is tertiary, but one carbon holds the whole charge. The 3° allylic cation is equally substituted and shares the charge too."),
+            ("all2", "but-3-en-2-yl, 2° allylic", "It has resonance on a secondary charged carbon. The 3° allylic cation has the same resonance with one more methyl."),
+            ("all3", "3° allylic", "Nothing beats it on either count. Resonance shares the charge, while the better charged carbon is tertiary."),
             ("all1", "allyl, 1° allylic", "It has resonance, but both charged carbons are primary."),
         ],
         "all3",
-        "The most stable cation is the one at least as good as every other on both resonance and substitution.",
+        "The most stable cation is at least as good as every other one on both resonance and substitution. Then nothing can outscore it.",
         prov("most stable by dominance over charge positions and substitution", OS_7_9),
         ref(METHYL_C, "for scale: methyl, no help at all"), tiles=tile_set(t),
         derived=pick(most_stable([s for s, _ in t.values()]), t),
@@ -2160,13 +2204,13 @@ def node_quiz_a() -> None:
     mcq(
         node, "u1-qa-best-anion", "Pick the most stable carbanion.",
         [
-            ("ipr", "isopropyl anion", "Two alkyl groups push on its charge, and nothing shares it."),
-            ("et", "ethyl anion", "The best of the plain alkyl anions here, with one alkyl group. The allyl anion has none and resonance too."),
-            ("tbu", "tert-butyl anion", "Three alkyl groups and no resonance: the worst of the four."),
-            ("allyl", "allyl anion", "Resonance shares the charge over two carbons, and no alkyl group pushes on either one."),
+            ("ipr", "isopropyl anion", "Two alkyl groups push on its charge while nothing shares it."),
+            ("et", "ethyl anion", "It is the best of the plain alkyl anions here, with one alkyl group. The allyl anion has none, plus resonance."),
+            ("tbu", "tert-butyl anion", "Three alkyl groups push on it with no resonance to help. Of the four, it is the worst."),
+            ("allyl", "allyl anion", "Resonance shares the charge over two carbons. No alkyl group pushes on either one."),
         ],
         "allyl",
-        "Resonance stabilises a carbanion and alkyl groups destabilise it. The allyl anion has the first and none of the second.",
+        "Resonance stabilises a carbanion while alkyl groups destabilise it. The allyl anion comes first because it has resonance with no alkyl groups on its charged carbons.",
         prov("most stable by dominance over charge positions, orbital and alkyl groups", OS_7_9),
         ref(METHYL_A, "for scale: the methyl anion"), tiles=tile_set(t),
         derived=pick(most_stable([s for s, _ in t.values()]), t),
@@ -2175,12 +2219,12 @@ def node_quiz_a() -> None:
     mcq(
         node, "u1-qa-middle-methyl", "Pick the more stable cation.",
         [
-            ("crotyl", "But-3-en-2-yl, the 2° allylic cation", "One of its two charged carbons is secondary. The other cation's methyl sits on the middle carbon, which never carries the charge."),
+            ("crotyl", "But-3-en-2-yl, the 2° allylic cation", "One of its two charged carbons is 2°. The other cation keeps its methyl on the middle carbon, which carries none of the charge."),
             ("methallyl", "2-methylallyl, it has a methyl", "Its methyl is on C2, the carbon the charge skips. Both of its charged carbons are primary."),
-            ("tie", "They tie, same atoms", "Same formula, but the methyl sits on a different carbon. Only a methyl on a charged carbon helps."),
+            ("tie", "They tie, same atoms", "The formula is the same, but the methyl sits on a different carbon. Only a methyl on a charged carbon helps."),
         ],
         "crotyl",
-        "Substitution only counts on carbons that carry the charge. Draw the contributors first.",
+        "Substitution only counts on carbons that carry the charge, so draw the contributors first.",
         prov("dominance over charge positions and substitution", OS_7_9, OS_14_2),
         {"kind": "pair", "a": named(CROTYL_C, "but-3-en-2-yl"), "b": named(METHALLYL_C, "2-methylallyl")},
         derived="crotyl" if compare(CROTYL_C, METHALLYL_C) == 1 else None,
@@ -2190,12 +2234,12 @@ def node_quiz_a() -> None:
     mcq(
         node, "u1-qa-heptatrienyl", "Pick the carbons that share the charge in this cation.",
         [
-            ("three", "C1, C3 and C5", "Two pushes in, the third C=C can still push again and carry the charge on to C7."),
+            ("three", "C1, C3 and C5", "You stopped at three carbons. After two pushes, the third C=C can push once more. That carries the charge on to C7."),
             ("four", "C1, C3, C5 and C7", "Three conjugated C=C bonds carry the charge to every odd-numbered carbon, all the way to the end."),
-            ("seven", "All seven carbons", "The even-numbered carbons keep four bonds in every contributor, so they never carry the charge."),
+            ("seven", "All seven carbons", "You picked all seven. The even-numbered carbons keep four bonds in every contributor. So they carry none of the charge."),
         ],
         "four",
-        "In a conjugated chain the charge lands on every other carbon, as far as the pi bonds reach.",
+        "In a conjugated chain the charge lands on every other carbon, as far as the pi bonds reach. Each C=C passes it two carbons along.",
         prov("charge positions from ResonanceMolSupplier", OS_14_2),
         {"kind": "structure", "figure": numbered(mapped), "name": "a heptatrienyl cation, numbered"},
         derived="four" if where == [1, 3, 5, 7] else None,
@@ -2205,12 +2249,12 @@ def node_quiz_a() -> None:
     mcq(
         node, "u1-qa-no-resonance", "Pick the cation with NO second resonance contributor.",
         [
-            ("allyl", "allyl cation", "Its charged carbon sits next to a C=C, so the charge is shared with the far end."),
-            ("homo", "but-3-enyl cation", "A CH2 separates the charge from the C=C, so no arrow connects them. One carbon holds the charge."),
-            ("ene", "cyclohex-2-enyl cation", "Ring or not, the charged carbon is next to a C=C, so the charge is shared."),
+            ("allyl", "allyl cation", "Its charged carbon sits next to a C=C, whose far end shares the charge."),
+            ("homo", "but-3-enyl cation", "No arrow can reach across a CH2 from the C=C to the charge. One carbon is left holding all of it."),
+            ("ene", "cyclohex-2-enyl cation", "Ring or not, the charged carbon is next to a C=C. That lets resonance spread the charge."),
         ],
         "homo",
-        "Resonance needs the C=C directly next to the charged carbon. One CH2 in between switches it off.",
+        "Resonance needs the C=C directly next to the charged carbon. One CH2 in between switches it off, because no arrow can cross a carbon with four bonds.",
         prov("contributors enumerated with ResonanceMolSupplier", OS_14_2),
         propene_ref(), tiles=tile_set(t),
         derived=single[0] if len(single) == 1 else None,
@@ -2223,14 +2267,14 @@ def node_quiz_a() -> None:
         and compare(VINYL_A, ETHYL_A) == 1
     )
     mcq(
-        node, "u1-qa-shared-rule", "Pick the effect that steadies BOTH cations and anions.",
+        node, "u1-qa-shared-rule", "One effect steadies BOTH cations and anions. Pick it.",
         [
-            ("alkyl", "More alkyl groups on the charged carbon", "Alkyl groups donate. That helps a cation and hurts an anion, so it is the effect that flips."),
-            ("s", "More s character at the charged carbon", "That steadies a lone pair, so it helps anions. A cation's empty orbital gains nothing from it."),
-            ("res", "Resonance that spreads the charge", "Spreading a charge over more carbons helps whatever its sign. The allyl cation and the allyl anion both owe their stability to it."),
+            ("alkyl", "More alkyl groups on the charged carbon", "Alkyl groups donate. A cation welcomes that while an anion does not. It is the effect that flips."),
+            ("s", "More s character at the charged carbon", "That steadies a lone pair, a help to anions. A cation's empty orbital gains nothing from it."),
+            ("res", "Resonance that spreads the charge", "Spreading a charge over more carbons helps whatever its sign. The allyl cation owes its stability to it, as does the allyl anion."),
         ],
         "res",
-        "Resonance helps both. Alkyl groups help cations and hurt anions; s character helps anions.",
+        "Resonance helps both, since spreading a charge helps whatever its sign. Alkyl groups help cations but hurt anions, and s character helps anions.",
         prov("allyl beats propyl for both charges; isopropyl beats ethyl as a cation and loses as an anion", OS_7_9, OS_14_2),
         {"kind": "pair", "a": named(ALLYL_C, "allyl cation"), "b": named(ALLYL_A, "allyl anion")},
         derived="res" if ok else None,
@@ -2255,12 +2299,12 @@ def node_quiz_a() -> None:
         # the wrong options repeat the prompt's words, the right one does not.
         "Allyl and isopropyl cations rank about level. Pick why alkyl groups count for so much.",
         [
-            ("empty", "The charged carbon's p orbital is empty", "Right. Neighbouring C-H and C-C bonds lean into the empty orbital, and an empty orbital takes all the help it can get. That keeps substitution level with resonance on a cation."),
-            ("forms", "Alkyl groups add a resonance contributor", "An alkyl group has no pi bond, so it adds no contributor. It helps by hyperconjugation and induction."),
-            ("pull", "Alkyl groups pull charge away from the carbon", "It is the other way round. Alkyl groups push density in, which is exactly what an electron-poor carbon needs."),
+            ("empty", "The charged carbon's p orbital is empty", "Neighbouring C-H and C-C bonds lean into the empty orbital. An empty orbital takes all the help it can get. That keeps substitution level with resonance on a cation."),
+            ("forms", "Alkyl groups add a resonance contributor", "An alkyl group has no pi bond and adds no contributor. It helps by hyperconjugation and by induction instead."),
+            ("pull", "Alkyl groups pull charge away from the carbon", "It is the other way round. Alkyl groups push density in, exactly what an electron-poor carbon needs."),
         ],
         "empty",
-        "An empty p orbital gains a lot from alkyl donation, so on a cation substitution keeps up with resonance: a C=C next door is worth about one extra carbon.",
+        "An empty p orbital gains a lot from alkyl donation, so on a cation substitution keeps up with resonance. A C=C next door is worth about one extra carbon.",
         prov("cation takeaway scale (max + n - 1): allyl 1 + 1 = isopropyl 2; charge positions from ResonanceMolSupplier", OS_7_9, OS_14_2),
         {"kind": "pair", "a": named(ALLYL_C, "allyl cation"), "b": named(IPR_C, "isopropyl cation")},
         brief="Allyl has resonance, isopropyl one more carbon. Ask what a neighbouring bond gives the charged carbon.",
@@ -2334,8 +2378,8 @@ MP4 = "C=CC=C(C)C"
 CHD = "C1=CCCC=C1"
 CPD = "C1=CCC=C1"
 
-COLD = "minus 80 degrees: nothing reverses, so the faster product is locked in"
-WARM = "40 degrees, given time: both products can return to the cation"
+COLD = "minus 80 degrees, so nothing reverses and the faster product is locked in"
+WARM = "40 degrees with time, so both products can return to the cation"
 COLD_UNDER = "-80 degrees"
 WARM_UNDER = "40 degrees"
 
@@ -2346,8 +2390,8 @@ def node_kvt() -> None:
     mcq(
         node, "u1-kvt-define-kinetic", "Pick what makes a product the kinetic product.",
         [
-            ("deep", "It sits lower in energy at the end", "That is the thermodynamic product, B here. Depth is stability, and stability wins only when the reaction can reverse."),
-            ("low", "It forms over the lower barrier", "Kinetic means fastest, and the fastest product is the one with the lowest transition state to climb. On this diagram that is A."),
+            ("deep", "It sits lower in energy at the end", "That is the thermodynamic product, B here. Depth is stability, and stability only decides the outcome when the reaction can reverse."),
+            ("low", "It forms over the lower barrier", "Kinetic means fastest. The fastest product is the one with the lowest transition state to climb. On this diagram that is A."),
             ("alkene", "It has the more substituted alkene", "That is how to spot the more stable product of a diene addition, the thermodynamic one. Kinetic is about the barrier, not the product."),
         ],
         "low",
@@ -2358,14 +2402,14 @@ def node_kvt() -> None:
     )
     d = ed(8.4, 0.8, 7.0, 2.6)
     mcq(
-        node, "u1-kvt-define-conditions", "Pick the conditions that let the thermodynamic product win.",
+        node, "u1-kvt-define-conditions", "Pick the conditions that let the thermodynamic product take over.",
         [
-            ("cold", "Cold, so nothing goes back", "Cold makes the first product permanent, so the fastest route wins. That is the kinetic product, B on this diagram."),
+            ("cold", "Cold, so nothing goes back", "Cold makes the first product permanent, so whichever route is fastest decides. That is the kinetic product, B on this diagram."),
             ("warm", "Warm and reversible, given time", "Warm gives both products enough energy to climb back to the start. Given time, the mixture settles into the deepest well, A here."),
-            ("wait", "Any temperature, if you wait long enough", "Waiting does nothing if the products cannot climb back. When it is cold the climb back is too high, so the fast product stays."),
+            ("wait", "Any temperature, if you wait long enough", "Waiting does nothing if the products cannot climb back. In the cold that climb is too high. The fast product stays put."),
         ],
         "warm",
-        "The thermodynamic product has the lowest G. It wins when the reaction is warm and reversible, so the products can re-sort by stability.",
+        "The thermodynamic product has the lowest G. It takes over when the reaction is warm and reversible, because then the products can re-sort by stability.",
         prov("read off the diagram's numbers: B has the lower transition state, A the deeper well", OS_14_3),
         energy("A: deeper well. B: lower hump.", 8.4, 0.8, 7.0, 2.6),
         level=0, concepts=CONCEPT_KVT, derived="warm" if d["thermo"] == "A" and d["kinetic"] == "B" else None,
@@ -2379,35 +2423,35 @@ def node_kvt() -> None:
     mcq(
         node, "u1-kvt-read-both", "Pick the statement this diagram supports.",
         [
-            ("both", "A forms faster, B is more stable", "A has the lower hump, so it forms faster. B has the deeper well, so it is the more stable one. Speed and stability are read from different parts of the diagram."),
-            ("a_all", "A is both faster and more stable", "A is faster, but its well is shallower than B's, so B is the more stable product. One product does not have to win both."),
-            ("b_all", "B is both faster and more stable", "B is more stable, but its hump is taller, so it forms more slowly. Depth says stability, height says speed."),
+            ("both", "A forms faster, B is more stable", "A has the lower hump, which means it forms faster. B has the deeper well, the mark of the more stable product. You read speed from one part of the diagram, stability from another."),
+            ("a_all", "A is both faster and more stable", "A is faster, but its well is shallower than B's. B is the more stable product. One product does not have to be both."),
+            ("b_all", "B is both faster and more stable", "B is more stable, but it forms more slowly because its hump is taller. Depth says stability, height says speed."),
         ],
-        "both", "Speed is the height of the hump and stability is the depth of the well. They are read separately and can disagree.",
+        "both", "Speed is the height of the hump. Stability is the depth of the well. Because they come from different parts of the diagram, they can disagree.",
         prov("both readings taken from the diagram's numbers: A has the lower transition state, B the deeper well", OS_14_3),
         energy("A: lower hump. B: deeper well.", *p),
         level=1, concepts=CONCEPT_KVT, derived="both" if d["kinetic"] == "A" and d["thermo"] == "B" else None,
     )
     mcq(
-        node, "u1-kvt-back-easy", "Warm, both products can return to the cation. Which returns more easily.",
+        node, "u1-kvt-back-easy", "When warm, both products can return to the cation. Pick the one that returns more easily.",
         [
-            ("b", "B, because it is the more stable", "Stable means deep, and a deep well is the hardest to climb out of. B has the longer climb back, so it returns less easily."),
-            ("a", "A, it has the shorter climb out", "Going back means climbing from the well up to the same hump. A starts higher and its hump is lower, so its climb is shorter."),
+            ("b", "B, because it is the more stable", "Stable means deep, and a deep well is the hardest to climb out of. B has the longer climb back, which is why it returns less easily."),
+            ("a", "A, it has the shorter climb out", "Going back means climbing from the well up to the same hump. A starts higher with a lower hump above it, so its climb is shorter."),
             ("same", "Both return equally easily", "They would need equal climbs. Compare the distance from each well up to its own hump."),
         ],
-        "a", "The product with the shorter climb from well to hump goes back more easily, here the kinetic product A.",
+        "a", "The product with the shorter climb from well to hump goes back more easily. It has less energy to find. Here that is the kinetic product A.",
         prov("climb out of each well read from the diagram's numbers: hump minus well, A shorter than B", OS_14_3),
         energy("A: lower hump. B: deeper well.", *p),
         level=2, concepts=CONCEPT_KVT, conditions=WARM, derived="a" if d["back"] == "A" else None,
     )
     mcq(
-        node, "u1-kvt-settle", "Pure A is warmed with the acid still there. Pick what it does over time.",
+        node, "u1-kvt-settle", "Warm pure A with the acid still there. Pick what it does over time.",
         [
-            ("stay", "It stays A, since A formed first", "Forming first does not make a product permanent. Warm, A climbs its short barrier back to the cation."),
-            ("settle", "It returns and settles toward B", "A has the shorter climb out, so it reverts to the cation, and each pass can fall into the deeper well of B. Over time the mixture favours B."),
-            ("break", "It breaks down to smaller pieces", "Nothing on the diagram goes past the cation. The only motion shown is between the cation and the two products."),
+            ("stay", "It stays A, since A formed first", "Forming first does not make a product permanent. Once the flask is warm, A climbs its short barrier back to the cation."),
+            ("settle", "It returns and settles toward B", "A has the shorter climb out, so it keeps reverting to the cation. Each pass can fall into the deeper well of B instead, so over time the mixture favours B."),
+            ("break", "It breaks down to smaller pieces", "Nothing on the diagram goes past the cation. Every arrow shown links the cation to one of the two products."),
         ],
-        "settle", "Warm and reversible, the kinetic product reverts and the mixture settles toward the thermodynamic product.",
+        "settle", "When the reaction is warm and reversible, the kinetic product keeps reverting, so the mixture settles toward the thermodynamic product.",
         prov("A has the shorter climb out and B the deeper well, so equilibration ends at B", OS_14_3),
         energy("A: lower hump. B: deeper well.", *p),
         level=2, concepts=CONCEPT_KVT, conditions=WARM,
@@ -2423,11 +2467,11 @@ def node_energy() -> None:
     mcq(
         node, "u1-ed-faster", "Pick the product that forms faster.",
         [
-            ("b", "B", "B sits deeper, which is stability, not speed. Speed is set by the height of the hump, and B's is the taller one."),
-            ("a", "A", "A's hump is lower, so less energy is needed to reach its transition state and more molecules make it over each second."),
-            ("same", "They form equally fast", "Equal speed would need equal humps. A's transition state sits clearly lower than B's."),
+            ("b", "B", "B sits deeper, but depth tells you stability. Speed comes from the height of the hump. B's is the taller one."),
+            ("a", "A", "Less energy gets A to its transition state, because its hump is lower. More molecules make it over each second."),
+            ("same", "They form equally fast", "Equal speed would need equal humps. A's transition state sits lower than B's."),
         ],
-        "a", "TS height is speed: the lower hump forms its product faster.",
+        "a", "TS height tells you speed, so the lower hump forms its product faster.",
         prov("kinetic product read off the diagram's transition state heights", OS_14_3),
         energy("two products from one start", *p), level=0, derived="a" if ed(*p)["kinetic"] == "A" else None, **k,
     )
@@ -2436,34 +2480,34 @@ def node_energy() -> None:
         node, "u1-ed-stable", "Pick the more stable product.",
         [
             ("a", "A", "A ends in the deeper well. Lower free energy at the end of the path is what stable means."),
-            ("b", "B", "B's hump is lower, so B forms faster. Stability is the depth of the well at the end, and A's is deeper."),
+            ("b", "B", "B forms faster because its hump is lower. Stability is the depth of the well at the end, where A's is deeper."),
             ("same", "Neither, both start in the same place", "A shared start says nothing about where each path ends. Compare the two wells."),
         ],
-        "a", "Product depth is stability: the deeper well is the more stable product.",
+        "a", "Product depth is stability, so the deeper well is the more stable product.",
         prov("thermodynamic product read off the diagram's product depths", OS_14_3),
         energy("two products from one start", *p), level=0, derived="a" if ed(*p)["thermo"] == "A" else None, **k,
     )
     p = (7.2, 2.8, 8.6, 0.8)
     mcq(
-        node, "u1-ed-cold", "Run this cold, where nothing reverses. Pick the major product.",
+        node, "u1-ed-cold", "Run this cold, where nothing reverses. Pick the product you collect.",
         [
-            ("b", "B, the more stable one", "B is more stable, and stability only gets a vote when products can go back. Cold, they cannot, so the faster route decides."),
-            ("mix", "An even mix", "An even mix would need equal humps. A's is lower, and cold locks in whichever forms faster."),
-            ("a", "A, the faster one", "Cold means each molecule goes over the lower hump and stays there. A's transition state is lower, so A is the major product."),
+            ("b", "B, the more stable one", "B is more stable, but stability only gets a vote when products can go back. In the cold they cannot, so the faster route decides."),
+            ("mix", "An even mix", "An even mix would need equal humps. A's is lower, while cold locks in whichever forms faster."),
+            ("a", "A, the faster one", "Cold means each molecule goes over the lower hump and stays there. A's transition state is the lower one. That makes A the major product."),
         ],
-        "a", "Cold and irreversible: the product over the lower hump (kinetic) wins.",
+        "a", "When it is cold, nothing goes back. So you collect the product over the lower hump, the kinetic one.",
         prov("kinetic product read off the diagram's transition state heights", OS_14_3),
         energy("two products from one start", *p), conditions=COLD, derived="a" if ed(*p)["kinetic"] == "A" else None, **k,
     )
     p = (8.4, 0.6, 7.0, 2.6)
     mcq(
-        node, "u1-ed-warm", "Run this warm, where both products can go back. Pick the major product.",
+        node, "u1-ed-warm", "Run this warm, where both products can go back. Pick the product that builds up.",
         [
-            ("b", "B, the faster one", "B forms first, and warm gives it a way back up its low hump. Once both can reverse, the mixture settles into the deepest well, which is A."),
-            ("a", "A, the more stable one", "Warm lets both products return to the start and choose again. Over time they collect in the deeper well, and that is A."),
+            ("b", "B, the faster one", "B forms first, but warmth gives it a way back up its low hump. Once both can reverse, the mixture settles into the deepest well. That well is A's."),
+            ("a", "A, the more stable one", "Heat lets both products return to the start to choose again. Over time they collect in the deeper well, which is A's."),
             ("mix", "An even mix", "An even mix needs equal wells. A's well is deeper, so A collects."),
         ],
-        "a", "Warm and reversible: the product in the deeper well (thermodynamic) wins.",
+        "a", "When it is warm and reversible, molecules keep crossing back. Most end up in the deeper well, so the thermodynamic product takes over.",
         prov("thermodynamic product read off the diagram's product depths", OS_14_3),
         energy("two products from one start", *p), conditions=WARM, derived="a" if ed(*p)["thermo"] == "A" else None, **k,
     )
@@ -2472,11 +2516,11 @@ def node_energy() -> None:
     mcq(
         node, "u1-ed-both", "Pick the major product when warm, and when cold.",
         [
-            ("ba", "B cold, A warm", "Cold picks the lower hump, and that is A's, not B's."),
-            ("ab", "A cold, B warm", "Warm picks the deeper well, and A has that too. Here one product wins on both counts."),
-            ("aa", "A at both temperatures", "A has the lower hump and the deeper well, so speed and stability agree. Temperature only matters when they disagree."),
+            ("ba", "B cold, A warm", "In the cold the lower hump decides. That hump is A's, not B's."),
+            ("ab", "A cold, B warm", "Warm conditions pick the deeper well. A has that too. Here one product comes out ahead on both counts."),
+            ("aa", "A at both temperatures", "A has the lower hump as well as the deeper well. Here speed agrees with stability. Temperature only matters when they disagree."),
         ],
-        "aa", "When one product has both the lower TS and the deeper well, it wins at every temperature.",
+        "aa", "One product here has the lower transition state and the deeper well. Speed and stability both point to it, so it is major at every temperature.",
         prov("kinetic and thermodynamic products both read off the diagram", OS_14_3),
         energy("two products from one start", *p), derived="aa" if d["kinetic"] == d["thermo"] == "A" else None, **k,
     )
@@ -2486,11 +2530,11 @@ def node_energy() -> None:
     mcq(
         node, "u1-ed-gap", "Pick the gap that sets how fast A forms.",
         [
-            ("y", "y", "y is the climb from A back up to the top of its hump. That is the barrier for A going BACK, which matters when the flask is warm."),
+            ("y", "y", "y is the climb from A back up to the top of its hump. That is the barrier for A going BACK. It matters when the flask is warm."),
             ("z", "z", "z is B's climb, from the start up to B's transition state. It sets how fast B forms."),
-            ("x", "x", "x runs from the start up to A's transition state. That climb is A's activation energy, and a smaller climb means faster."),
+            ("x", "x", "x runs from the start up to A's transition state. That climb is A's activation energy. A smaller climb means a faster reaction."),
         ],
-        "x", "The forward barrier, from the start to the transition state, sets the rate.",
+        "x", "The forward barrier, from the start to the transition state, sets the rate. That is the energy a molecule needs before it can react.",
         prov("gap x drawn from the start level to A's transition state", OS_14_3),
         energy("three gaps, x, y and z", *p, gaps=gaps), derived="x" if ok else None, **k,
     )
@@ -2498,11 +2542,11 @@ def node_energy() -> None:
     mcq(
         node, "u1-ed-goes-back", "Warm the flask. Pick the product that climbs back more easily.",
         [
-            ("a", "A", "A's well is shallow and its hump is low, so the climb back up is short. That is why warming drains A toward the deeper product."),
-            ("b", "B", "B sits in a deep well under a tall hump. The climb back is long, which is why B is the product that piles up."),
-            ("none", "Neither, products cannot go back", "Warm is exactly when they can. Every step here reverses if the molecule has the energy for the climb back."),
+            ("a", "A", "A's well is shallow under a low hump, so the climb back up is short. Warming drains A toward the deeper product."),
+            ("b", "B", "B sits in a deep well under a tall hump. With that long climb back, B is the product that piles up."),
+            ("none", "Neither, products cannot go back", "Warm is when they can. Every step here reverses if the molecule has the energy for the climb back."),
         ],
-        "a", "The kinetic product usually has the shorter climb back, so warming drains it toward the thermodynamic product.",
+        "a", "The kinetic product often has the shorter climb back. So warming drains it toward the thermodynamic product.",
         prov("reverse barriers (TS minus product) read off the diagram", OS_14_3),
         energy("two products from one start", *p), derived="a" if ed(*p)["back"] == "A" else None, **k,
     )
@@ -2511,11 +2555,11 @@ def node_energy() -> None:
     mcq(
         node, "u1-ed-disagree", "Pick what speed and stability say on this diagram.",
         [
-            ("same", "Both pick A", "A wins on depth only. B's hump is the lower one, so B is faster."),
-            ("ba", "Speed picks B, stability picks A", "B has the lower hump, so it forms faster. A has the deeper well, so it is more stable. They point at different products."),
-            ("ab", "Speed picks A, stability picks B", "Both halves are reversed. Speed is the lower hump, B's; stability is the deeper well, A's."),
+            ("same", "Both pick A", "A is ahead on depth only. B has the lower hump, so B is faster."),
+            ("ba", "Speed picks B, stability picks A", "B forms faster thanks to its lower hump. A is more stable because its well is deeper. They point at different products."),
+            ("ab", "Speed picks A, stability picks B", "You have both halves backwards. The lower hump, B's, gives speed. The deeper well, A's, gives stability."),
         ],
-        "ba", "TS height is speed and product depth is stability. They can point at different products.",
+        "ba", "TS height tells you speed and product depth tells you stability. Since they are read from different places on the diagram, they can point at different products.",
         prov("kinetic and thermodynamic products both read off the diagram", OS_14_3),
         energy("two products from one start", *p), derived="ba" if d["kinetic"] == "B" and d["thermo"] == "A" else None, **k,
     )
@@ -2523,23 +2567,23 @@ def node_energy() -> None:
     mcq(
         node, "u1-ed-equal-ts", "Pick the product that forms faster.",
         [
-            ("b", "B, it ends lower", "Ending lower is stability. Speed is the height of the hump, and these two humps are the same height."),
+            ("b", "B, it ends lower", "Ending lower is stability. Speed is the height of the hump. These two humps are the same height."),
             ("a", "A", "A's hump is no lower than B's. Equal humps means equal speed."),
-            ("same", "About equally fast", "The two transition states sit at the same height, so the two products form at about the same rate."),
+            ("same", "About equally fast", "The two transition states sit at the same height. The two products form at about the same rate."),
         ],
-        "same", "Equal transition state heights mean equal rates, whatever the wells look like.",
+        "same", "Equal transition state heights mean equal rates, whatever the wells look like. The rate depends only on the climb to the transition state.",
         prov("transition state heights on the diagram are equal", OS_14_3),
         energy("two products from one start", *p), derived="same" if ed(*p)["kinetic"] is None else None, **k,
     )
     p = (7.0, 1.6, 8.4, 1.6)
     mcq(
-        node, "u1-ed-equal-depth", "Warm and reversible, given time. Pick the outcome.",
+        node, "u1-ed-equal-depth", "The flask is warm and reversible, given time. Pick the outcome.",
         [
-            ("a", "Mostly A, it formed first", "Warm means A can go back. Once both can reverse, only depth matters, and the two wells are the same depth."),
-            ("mix", "About an even mix", "Given time to reverse, the mixture settles by depth alone, and the two wells are equally deep."),
-            ("b", "Mostly B", "B's hump is taller and its well no deeper, so nothing favours it."),
+            ("a", "Mostly A, it formed first", "Warm means A can go back. Once both can reverse, only depth matters, but the two wells are the same depth."),
+            ("mix", "About an even mix", "Given time to reverse, the mixture settles by depth alone. These two wells are equally deep."),
+            ("b", "Mostly B", "B's hump is taller while its well is no deeper, so nothing favours it."),
         ],
-        "mix", "Under thermodynamic control only the depths matter. Equal depths give an even mix.",
+        "mix", "Under thermodynamic control only the depths matter, so equal depths give an even mix.",
         prov("product depths on the diagram are equal", OS_14_3),
         energy("two products from one start", *p), conditions=WARM, derived="mix" if ed(*p)["thermo"] is None else None, **k,
     )
@@ -2548,11 +2592,11 @@ def node_energy() -> None:
     mcq(
         node, "u1-ed-uphill", "Pick the product that ends HIGHER than the start.",
         [
-            ("b", "B", "B's path ends well below the start, so B is lower in energy than where the reaction began."),
-            ("none", "Neither, products always end lower", "A product can end above the start, and the diagram shows one: A's well sits above the start's line."),
-            ("a", "A", "A's well sits above the starting level. Making A costs energy overall, so warm conditions drain it away."),
+            ("b", "B", "B's path ends well below the start. B is lower in energy than where the reaction began."),
+            ("none", "Neither, products always end lower", "A product can end above the start, as A does here, with its well above the start's line."),
+            ("a", "A", "Making A costs energy, since its well sits above the starting level. Warm conditions drain it away."),
         ],
-        "a", "Read each product's depth against the start's line, not just against the other product.",
+        "a", "Read each product's depth against the start's line, not only against the other product. A product can sit above where it began.",
         prov("product levels compared with the start level on the diagram", OS_14_3),
         energy("two products from one start", *p), derived="a" if d["above"] == ["A"] else None, **k,
     )
@@ -2561,11 +2605,11 @@ def node_energy() -> None:
     mcq(
         node, "u1-ed-switch", "Cool this flask from 40 to minus 80 degrees. Pick how the major product changes.",
         [
-            ("ab", "From A to B", "That is backwards. Warm gives the deeper well, B, and cold gives the lower hump, A."),
-            ("ba", "From B to A", "Warm, the deeper well wins, and that is B. Cold, nothing reverses, so the lower hump wins, and that is A."),
-            ("none", "No change, B both times", "B wins only while products can reverse. At minus 80 they cannot, so the lower hump decides, and that is A's."),
+            ("ab", "From A to B", "That is backwards. Warm gives the deeper well, B. Cold gives the lower hump, A."),
+            ("ba", "From B to A", "When it is warm the deeper well takes over. That is B's. At low temperature nothing reverses. Then the lower hump decides, and that is A's."),
+            ("none", "No change, B both times", "B is major only while products can reverse. At minus 80 they cannot. The lower hump decides instead, and that hump is A's."),
         ],
-        "ba", "Warm gives the thermodynamic product, cold the kinetic one. When they differ, cooling switches the major product.",
+        "ba", "Warm gives the thermodynamic product, and cold gives the kinetic one. When those two differ, a cooler flask gives a different major product.",
         prov("kinetic and thermodynamic products both read off the diagram", OS_14_3),
         energy("two products from one start", *p), level=2, derived="ba" if d["thermo"] == "B" and d["kinetic"] == "A" else None, **k,
     )
@@ -2580,10 +2624,10 @@ def node_12v14() -> None:
         node, "u1-12v14-protonate", "H+ adds to buta-1,3-diene first. Pick the carbon it adds to.",
         [
             ("c2", "C2, an inner carbon", "Protonating C2 leaves the charge on C1, an end carbon with no pi bond beside it. A primary cation with no resonance is the worst choice."),
-            ("either", "Either one, same cation", "They give different cations: C1 gives an allylic one shared over two carbons, C2 a primary one stuck on one carbon."),
-            ("c1", "C1, an end carbon", "Protonating C1 leaves the charge on C2, right beside the C3=C4 pi bond. That is an allylic cation, shared between C2 and C4."),
+            ("either", "Either one, same cation", "They give different cations. C1 gives an allylic one shared over two carbons, while C2 gives a primary one stuck on one carbon."),
+            ("c1", "C1, an end carbon", "Protonating C1 leaves the charge on C2, right beside the C3=C4 pi bond. That is an allylic cation, with C4 sharing the charge."),
         ],
-        "c1", "Protonate an END carbon of the diene: that is the move that leaves an allylic cation.",
+        "c1", "Protonate an END carbon of the diene. That leaves the charge next to the other C=C.",
         prov("both protonations built; the allylic cation from C1 beats the primary one from C2", OS_14_2),
         {"kind": "structure", "figure": numbered("[CH2:1]=[CH:2][CH:3]=[CH2:4]"), "name": "buta-1,3-diene, numbered"},
         level=0, derived="c1" if ok else None, **k,
@@ -2595,10 +2639,10 @@ def node_12v14() -> None:
         node, "u1-12v14-which-carbon", "Bromide attacks this cation. Pick the carbon that gives the 1,4 product.",
         [
             ("c2", "C2", "Bromide on C2, right beside the new C-H, is the 1,2 product. The 1,4 product puts it on the far end."),
-            ("c4", "C4", "C4 carries the charge in the second contributor. Bromide there puts H on C1 and Br on C4, with the C=C moved to the middle: the 1,4 product."),
-            ("c3", "C3", "C3 keeps four bonds in both contributors, so it never carries the charge and bromide has nothing to bond to there."),
+            ("c4", "C4", "C4 carries the charge in the second contributor. Bromide there gives the 1,4 product, with H on C1, Br on C4, the C=C moved to the middle."),
+            ("c3", "C3", "You picked C3. It keeps four bonds in both contributors, so it carries none of the charge. Bromide has nothing to bond to there."),
         ],
-        "c4", "Both contributors are needed: C2 gives the 1,2 product and C4 gives the 1,4 product.",
+        "c4", "You need both contributors, since bromide can bond to either charged carbon. C2 gives the 1,2 product, C4 the 1,4 product.",
         prov("bromide attached at each charged carbon; C4 reproduces the 1,4 product", OS_14_2),
         {"kind": "pair", "a": {"figure": numbered(c2, push_to=c4), "name": "+ on C2"}, "b": {"figure": numbered(c4), "name": "+ on C4"}},
         level=0, derived="c4" if ok else None, **k,
@@ -2611,11 +2655,11 @@ def node_12v14() -> None:
     mcq(
         node, "u1-12v14-pick-14", "Pick the 1,4 product of HBr and buta-1,3-diene.",
         [
-            ("p12", "3-bromobut-1-ene", "This is the 1,2 product: H on C1 and Br on C2, right next door. The 1,4 product puts Br on C4 and moves the C=C to the middle."),
-            ("inner", "4-bromobut-1-ene", "H on C2 and Br on C1 needs the primary cation with no resonance. Protonation goes to the end carbon instead, the move that makes an allylic cation."),
-            ("p14", "1-bromobut-2-ene", "H on C1, Br on C4, and the C=C now between C2 and C3. Only the second contributor of the allylic cation explains it."),
+            ("p12", "3-bromobut-1-ene", "This is the 1,2 product, with Br on C2 right next to the H on C1. The 1,4 product puts Br on C4 and moves the C=C to the middle."),
+            ("inner", "4-bromobut-1-ene", "H on C2 and Br on C1 needs the primary cation with no resonance. Protonation goes to the end carbon instead, because that move makes an allylic cation."),
+            ("p14", "1-bromobut-2-ene", "H is on C1, Br is on C4, with the C=C now in the middle at C2=C3. Only the second contributor of the allylic cation explains it."),
         ],
-        "p14", "1,4 addition: H on C1, the nucleophile on C4, and the double bond moves to C2=C3.",
+        "p14", "In 1,4 addition, H goes on C1 and the nucleophile on C4. The double bond moves to C2=C3 because that is where the second contributor draws it.",
         prov("1,2 and 1,4 products built from the allylic cation; names checked with OPSIN", OS_14_2),
         scheme_visual(BUTADIENE, "buta-1,3-diene", "HBr"),
         tiles=iupac_tiles(t, "u1-12v14-pick-14"), level=0, derived=pick(r["p14"], t), **k,
@@ -2630,26 +2674,26 @@ def node_12v14() -> None:
         "p14": (r["p14"], "1-bromobut-2-ene"),
     }
     mcq(
-        node, "u1-12v14-more-subst", "Pick the product with the more substituted double bond.",
+        node, "u1-12v14-more-subst", "Pick the product with the more substituted C=C.",
         [
-            ("p12", "3-bromobut-1-ene", "Its C=C is at the end of the chain with one carbon attached, so it is monosubstituted. The 1,4 product has a carbon on each side."),
-            ("inner", "4-bromobut-1-ene", "It would come from the primary cation, which is not the one that forms. Its C=C is also at the chain end, with one carbon attached."),
-            ("p14", "1-bromobut-2-ene", "The C=C sits in the middle with a carbon on each end, so it is disubstituted. More substituted means more stable: this is the thermodynamic product."),
+            ("p12", "3-bromobut-1-ene", "With one carbon attached, its C=C at the end of the chain counts as monosubstituted. The 1,4 product's C=C has a carbon on each side."),
+            ("inner", "4-bromobut-1-ene", "It would come from the primary cation. That is not the one that forms. Its C=C is also at the chain end, with one carbon attached."),
+            ("p14", "1-bromobut-2-ene", "The C=C sits in the middle with a carbon on each end, which makes it disubstituted. More substituted means more stable. This is the thermodynamic product."),
         ],
-        "p14", "The 1,4 product keeps the C=C in the middle of the chain. More substituted is more stable, so it is the thermodynamic product.",
+        "p14", "The 1,4 product keeps the C=C in the middle of the chain. More substituted is more stable. The more stable product is called the thermodynamic product.",
         prov("alkene substitution counted on both products; the 1,4 product has the more substituted C=C", OS_14_2),
         scheme_visual(BUTADIENE, "buta-1,3-diene", "HBr"),
         tiles=iupac_tiles(t, "u1-12v14-more-subst"), level=1, derived=pick(r["thermo"], t), **k,
     )
     ok = r["kinetic"] == r["p12"] and r["thermo"] == r["p14"]
     mcq(
-        node, "u1-12v14-why-fast", "Pick why the 1,2 product forms faster, even though it is less stable.",
+        node, "u1-12v14-why-fast", "The 1,2 product is less stable but forms faster. Pick the reason.",
         [
-            ("near", "Bromide starts beside C2, the more charged end", "C2 is the secondary end of the cation, so it carries more of the charge, and the bromide ion sits right next to it after protonation."),
-            ("c4", "C4 holds more of the charge", "C4 is the primary end, so it holds less of the charge than C2. Charge does not favour the 1,4 product."),
-            ("stable", "The 1,2 product is the more stable one", "It is the less stable one: its C=C is monosubstituted. It forms first because it is quicker to reach, not because it is deeper."),
+            ("near", "Bromide starts beside C2, the more charged end", "C2 is the secondary end of the cation, so it carries more of the charge. The bromide ion also sits right next to it after protonation."),
+            ("c4", "C4 holds more of the charge", "C4 is the primary end. It holds less of the charge than C2. Charge does not favour the 1,4 product."),
+            ("stable", "The 1,2 product is the more stable one", "It is the less stable one, with a monosubstituted C=C. It forms first because it is quicker to reach."),
         ],
-        "near", "The 1,2 product is formed faster because the bromide is closest to C2, the end with more charge. Speed, not stability.",
+        "near", "The 1,2 product forms faster because the bromide is closest to C2, the end with more charge. This is a question of speed, not stability.",
         prov("C2 is secondary and C4 primary in the cation; the 1,2 product is the monosubstituted, less stable alkene", OS_14_2),
         {"kind": "pair", "a": {"figure": numbered(c2, push_to=c4), "name": "+ on C2"}, "b": {"figure": numbered(c4), "name": "+ on C4"}},
         level=2, derived="near" if ok else None, **k,
@@ -2700,7 +2744,7 @@ def produce(
             scheme_visual(diene, diene_name, reagent + ", 1 equiv", WARM_UNDER if warm else COLD_UNDER),
             answer, table[correct][1], whys[correct], explanation, explanation,
             prov(f"{'thermodynamic' if warm else 'kinetic'} call from diene_addition; misses are the MCQ's derived options; names checked with OPSIN", OS_14_2, OS_14_3),
-            conditions=("one equivalent; " + (WARM if warm else COLD)),
+            conditions=("one equivalent, " + (WARM if warm else COLD)),
             misses=[(key, table[key][0], roles.get(key, table[key][1]), whys[key]) for key in table if key != correct],
             keep_place=True,
         )
@@ -2709,7 +2753,7 @@ def produce(
         node, id, prompt, options, correct, explanation,
         prov(f"{'thermodynamic' if warm else 'kinetic'} call from diene_addition; names checked with OPSIN", OS_14_2, OS_14_3),
         scheme_visual(diene, diene_name, reagent + ", 1 equiv", WARM_UNDER if warm else COLD_UNDER),
-        tiles=iupac_tiles(table, id), conditions=("one equivalent; " + (WARM if warm else COLD)), brief=brief, level=level,
+        tiles=iupac_tiles(table, id), conditions=("one equivalent, " + (WARM if warm else COLD)), brief=brief, level=level,
         concepts=CONCEPT_KVT, derived=pick(answer, table),
     )
 
@@ -2732,11 +2776,11 @@ def node_hx() -> None:
     mcq(
         node, "u1-hx-label-thermo", "HCl adds to 2-methylpenta-1,3-diene. Pick the thermodynamic product.",
         [
-            ("p12", n12, "This is the 1,2 product, chlorine on the tertiary carbon. Its C=C carries only two carbons, so it is not the more stable one."),
-            ("loser", "3-chloro-2-methylpent-1-ene", "This needs H+ on C4 first, which leaves a weaker cation than H+ on C1. It is a minor product at any temperature."),
+            ("p12", n12, "Chlorine on the tertiary carbon makes this the 1,2 product. Its C=C carries only two carbons, so it is not the more stable one."),
+            ("loser", "3-chloro-2-methylpent-1-ene", "This needs H+ on C4 first. That cation is weaker than the one from H+ on C1. It is a minor product at any temperature."),
             ("p14", n14, "Its C=C carries three carbons against two in the other product. The more substituted alkene is the more stable product."),
         ],
-        "p14", "Call the thermodynamic product by alkene substitution: the product whose C=C carries more carbons.",
+        "p14", "Call the thermodynamic product by alkene substitution. It is the product whose C=C carries more carbons, since a more substituted alkene is more stable.",
         prov("both products from diene_addition; alkene substitution 2 against 3; names checked with OPSIN", OS_14_3),
         scheme_visual(MP2, "2-methylpenta-1,3-diene", "HCl"),
         tiles={"p12": iupac(r["p12"], n12, "u1-hx-label-thermo p12"), "loser": iupac(r["losers"][0]["p12"], "3-chloro-2-methylpent-1-ene", "u1-hx-label-thermo loser"),
@@ -2753,11 +2797,11 @@ def node_hx() -> None:
     mcq(
         node, "u1-hx-too-close", "HBr adds to hexa-2,4-diene, warm. Pick why 1,4 gets no stability edge.",
         [
-            ("p14-worse", "The 1,4 product's C=C is less substituted", "Count the carbons on each C=C. The 1,4 product's carries two, and so does the 1,2 product's. Neither is worse."),
-            ("same", "Both products' C=C carry two carbons", "Right. 1,4 usually wins warm only because its C=C is more substituted. Here both alkenes are disubstituted, so stability gives 1,4 nothing extra."),
-            ("cold", "Warm locks in the 1,2 product", "Warm does the opposite: products can return to the cation and re-sort by stability. Locking in the fast product is what cold does."),
+            ("p14-worse", "The 1,4 product's C=C is less substituted", "Count the carbons on each C=C. The 1,4 product's carries two, the same as the 1,2 product's. Neither is worse."),
+            ("same", "Both products' C=C carry two carbons", "Warm favours 1,4 only when its C=C is more substituted. Here both alkenes carry two carbons. Stability gives 1,4 nothing extra."),
+            ("cold", "Warm locks in the 1,2 product", "Warm does the opposite, because products can return to the cation to re-sort by stability. Locking in the fast product is what cold does."),
         ],
-        "same", "Decide the thermodynamic product by alkene substitution. Do not assume 1,4 always wins. Here both alkenes carry two carbons, so neither product is clearly more stable: no clear winner on stability.",
+        "same", "Decide the thermodynamic product by alkene substitution, not by the 1,4 label. Here both alkenes carry two carbons. So neither wins on stability.",
         prov("both products from diene_addition; alkene substitution 2 against 2; names checked with OPSIN", OS_14_3),
         scheme_visual(HEXADIENE, "hexa-2,4-diene", "HBr", WARM_UNDER),
         conditions=WARM,
@@ -2768,11 +2812,11 @@ def node_hx() -> None:
     mcq(
         node, "u1-hx-label-kinetic", "HBr adds to isoprene. Pick the kinetic product.",
         [
-            ("p12", n12, "Bromide is captured right beside the new C-H, on the carbon that carries most of the charge. That is the fast, 1,2 product."),
-            ("p14", n14, "This one has the more substituted C=C, so it is the stable one. Stability is the thermodynamic call, not the kinetic one."),
-            ("same", "Neither, they form at the same rate", "They do not. Bromide reaches the nearby tertiary carbon first, so the 1,2 product forms faster."),
+            ("p12", n12, "Bromide bonds right beside the new C-H, on the carbon that carries most of the charge. That is the fast, 1,2 product."),
+            ("p14", n14, "This one has the more substituted C=C, the stable one. Stability is the thermodynamic call, not the kinetic one."),
+            ("same", "Neither, they form at the same rate", "They do not. The 1,2 product forms faster, because bromide reaches the nearby tertiary carbon first."),
         ],
-        "p12", "The kinetic product is the 1,2 product: the nucleophile attacks the charged carbon next to the new C-H.",
+        "p12", "The kinetic product is the 1,2 product. Bromide bonds to the charged carbon next to the new C-H, since it is still sitting beside it.",
         prov("both products from diene_addition; 1,2 carbon tertiary, 1,4 carbon primary; names checked with OPSIN", OS_14_2, OS_14_3),
         scheme_visual(ISOPRENE, "isoprene", "HBr"),
         tiles={"p12": iupac(r["p12"], n12, "u1-hx-label-kinetic p12"), "p14": iupac(r["p14"], n14, "u1-hx-label-kinetic p14"),
@@ -2786,11 +2830,11 @@ def node_hx() -> None:
     mcq(
         node, "u1-hx-isoprene-site", "H+ adds to isoprene first. Pick the carbon it adds to.",
         [
-            ("c4", "C4", "Protonating C4 does give an allylic cation, but its charged carbons are C3, secondary, and C1, primary. C1 gives a better one."),
-            ("c1", "C1", "Protonating C1 puts the charge on C2, which carries the methyl and is tertiary, shared with C4. That is the best cation on offer."),
-            ("c2", "C2", "Adding H+ to an inner carbon leaves the charge on an end carbon with no pi bond beside it, so there is no resonance at all."),
+            ("c4", "C4", "Protonating C4 does give an allylic cation, but its charged carbons are C3 (secondary) with C1 (primary). C1 gives a better one."),
+            ("c1", "C1", "Protonating C1 gives the best cation on offer. The charge sits on C2, tertiary because it carries the methyl, and C4 shares it."),
+            ("c2", "C2", "You picked an inner carbon. H+ there leaves the charge on an end carbon with no pi bond beside it. No resonance can reach it."),
         ],
-        "c1", "Protonate the end carbon that leaves the best allylic cation.",
+        "c1", "Protonate the end carbon that leaves the best allylic cation, because the most stable cation forms fastest.",
         prov("every protonation built and the cations ranked by dominance", OS_14_2),
         {"kind": "structure", "figure": numbered(mapped), "name": "isoprene, numbered"},
         brief="Build the cation each choice makes, then rank the cations.",
@@ -2802,10 +2846,10 @@ def node_hx() -> None:
         node, "u1-hx-pentadiene-site", "H+ adds to penta-1,3-diene first. Pick the carbon it adds to.",
         [
             ("c3", "C3", "C3 is an inner carbon. H+ there leaves a charge with no C=C beside it, so there is no resonance."),
-            ("c4", "C4", "Protonating C4 gives a charge shared by C3, secondary, and C1, primary. That is close, but still a step worse than protonating C1."),
-            ("c1", "C1", "Protonating C1 puts the charge on C2 and C4, and both of those are secondary. That is the better allylic cation."),
+            ("c4", "C4", "Protonating C4 gives a charge shared by a secondary carbon (C3) and a primary one (C1). That is close, but still a step worse than protonating C1."),
+            ("c1", "C1", "Protonating C1 spreads the charge over C2 and C4, both of them secondary. That makes it the better allylic cation."),
         ],
-        "c1", "Protonate the end carbon that leaves the best allylic cation.",
+        "c1", "Of the two end carbons, protonate the one whose cation is more substituted. The path to the better cation has the lower barrier.",
         prov("every protonation built and the cations ranked by dominance", OS_14_2),
         {"kind": "structure", "figure": numbered(mapped), "name": "penta-1,3-diene, numbered"},
         brief="Build the cation each choice makes, then rank the cations.",
@@ -2823,22 +2867,22 @@ def node_hx() -> None:
         node, "u1-hx-dmb-cold", DMB, "2,3-dimethylbuta-1,3-diene", "H", "Br", False,
         "Add HBr at minus 80 degrees. Pick the major product.",
         [
-            ("p14", t["p14"][1], "The 1,4 product, with its four-carbon alkene, is the stable one. Cold, nothing reverses, so stability gets no vote."),
+            ("p14", t["p14"][1], "The 1,4 product, with its four-carbon alkene, is the stable one. But at low temperature nothing reverses, so stability gets no vote."),
             ("p12", t["p12"][1], "H on C1, then bromide captured at C2, the nearby tertiary carbon. Cold locks in this fast, 1,2 product."),
-            ("inner", t["inner"][1], "This needs H+ on an inner carbon, which leaves a primary cation with no resonance. Protonation goes to the end instead."),
+            ("inner", t["inner"][1], "This needs H+ on an inner carbon. The primary cation it leaves has no resonance. Protonation goes to the end instead."),
         ],
-        "p12", "Cold and irreversible gives the 1,2 (kinetic) product.", t,
+        "p12", "Cold and irreversible gives the 1,2 product, the kinetic one. Bromide grabs the nearer charged carbon first, and nothing goes back.", t,
         as_draw=True,
     )
     produce(
         node, "u1-hx-dmb-warm", DMB, "2,3-dimethylbuta-1,3-diene", "H", "Br", True,
-        "Add HBr at 40 degrees and wait. Pick the major product.",
+        "Add HBr at 40 degrees and wait. Pick what ends up major.",
         [
-            ("p12", t["p12"][1], "This forms first, and warm gives it a way back to the cation. Given time, the mixture drifts to the more stable alkene."),
-            ("inner", t["inner"][1], "This needs H+ on an inner carbon, which leaves a primary cation with no resonance. It does not form."),
-            ("p14", t["p14"][1], "Its C=C carries four carbons, against two in the 1,2 product. Warm and reversible, the most substituted alkene wins."),
+            ("p12", t["p12"][1], "This forms first, but warmth gives it a way back to the cation. Given time, the mixture drifts to the more stable alkene."),
+            ("inner", t["inner"][1], "You picked a product that does not form. Getting it needs H+ on an inner carbon. That leaves a 1° cation with no resonance."),
+            ("p14", t["p14"][1], "Its C=C carries four carbons, against two in the 1,2 product. Because the warm reaction can reverse, the mixture ends up in the most substituted alkene."),
         ],
-        "p14", "Warm and reversible: the product with the more substituted alkene.", t,
+        "p14", "Warm and reversible conditions give the product with the more substituted alkene. Products keep re-forming the cation until the most stable one builds up.", t,
     )
     r = diene_addition(HEXADIENE, "H", "Br")
     t = {
@@ -2848,13 +2892,13 @@ def node_hx() -> None:
     }
     produce(
         node, "u1-hx-hexadiene-cold", HEXADIENE, "hexa-2,4-diene", "H", "Br", False,
-        "Add HBr at minus 80 degrees. Pick the major product.",
+        "At minus 80 degrees, add HBr. Pick the major product.",
         [
             ("inner", t["inner"][1], "This needs H+ on an inner carbon of the diene, which leaves a cation with no resonance. Protonation goes to an end carbon instead."),
             ("p14", t["p14"][1], "The 1,4 product forms through the far end of the allylic cation. Cold favours the near end, beside the new C-H."),
-            ("p12", t["p12"][1], "H on C2, then bromide captured on C3, right beside it. Both charged carbons are secondary, so nearness decides: the 1,2 product."),
+            ("p12", t["p12"][1], "H goes on C2, then bromide bonds to C3, right beside it. Both charged carbons are secondary. Nearness decides, which gives the 1,2 product."),
         ],
-        "p12", "Cold: the nucleophile is captured at the nearer charged carbon, the 1,2 product.", t,
+        "p12", "In the cold the nucleophile bonds to the nearer charged carbon, which gives the 1,2 product.", t,
         as_draw=True,
     )
     r = diene_addition(CHD, "H", "Br")
@@ -2867,14 +2911,14 @@ def node_hx() -> None:
     mcq(
         node, "u1-hx-chd", "Add HBr to cyclohexa-1,3-diene at 40 degrees. Pick the major product.",
         [
-            ("vinyl", t["vinyl"][1], "Bromine on a C=C carbon would need a vinyl cation, which has no resonance. The proton goes to an end of the diene instead."),
-            ("one", t["one"][1], "The ring makes C2 and C4 equivalent, so 1,2 and 1,4 addition give the same compound. One product, whatever the temperature."),
+            ("vinyl", t["vinyl"][1], "Bromine on a C=C carbon would need a vinyl cation. A vinyl cation has no resonance. The proton goes to an end of the diene instead."),
+            ("one", t["one"][1], "Because the ring makes C2 and C4 equivalent, 1,2 and 1,4 addition give the same compound. You get one product whatever the temperature."),
             ("inner", t["inner"][1], "Bromine two carbons from the C=C needs a cation with no resonance. The allylic cation puts bromine right beside the C=C."),
         ],
-        "one", "A symmetric allylic cation gives the same product by 1,2 and 1,4 addition.",
+        "one", "This allylic cation is symmetric, so its two charged ends are the same. 1,2 and 1,4 addition give the same product.",
         prov("1,2 and 1,4 products from diene_addition are the same canonical SMILES; names checked with OPSIN", OS_14_2),
         scheme_visual(CHD, "cyclohexa-1,3-diene", "HBr, 1 equiv", WARM_UNDER),
-        tiles=iupac_tiles(t, "u1-hx-chd"), conditions="one equivalent; " + WARM,
+        tiles=iupac_tiles(t, "u1-hx-chd"), conditions="one equivalent, " + WARM,
         derived="one" if ok and pick(r["p12"], t) == "one" else None, **k,
     )
     r = diene_addition(PIPERYLENE, "H", "Br")
@@ -2886,16 +2930,16 @@ def node_hx() -> None:
     }
     ok = r["p12"] == r["p14"]
     mcq(
-        node, "u1-hx-pentadiene", "Add HBr to penta-1,3-diene at minus 80 degrees. Pick the major product.",
+        node, "u1-hx-pentadiene", "Penta-1,3-diene takes HBr at minus 80 degrees. Pick the major product.",
         [
-            ("lp14", t["lp14"][1], "This comes from H+ on C4, which gives a cation shared by a secondary and a primary carbon. H+ on C1 gives a better one."),
-            ("lp12", t["lp12"][1], "Also from H+ on C4, the weaker cation. Protonating C1 instead shares the charge between two secondary carbons."),
-            ("win", t["win"][1], "H+ on C1 shares the charge between C2 and C4, and bromide on either one gives this same compound. One product from the best cation."),
+            ("lp14", t["lp14"][1], "To get this, H+ would have to add to C4. A secondary and a primary carbon would share the cation from that. H+ on C1 gives a better one."),
+            ("lp12", t["lp12"][1], "This also comes from H+ on C4, the weaker cation. Protonating C1 instead shares the charge between two secondary carbons."),
+            ("win", t["win"][1], "H+ on C1 spreads the charge over C2 and C4. Bromide on either one gives this same compound. The best cation makes one product."),
         ],
-        "win", "Protonate to make the best allylic cation first. Here its two ends give the same product.",
+        "win", "Protonate to make the best allylic cation first. Here its two ends give the same product, so there is one answer.",
         prov("both protonations built; the best cation's 1,2 and 1,4 products are the same SMILES; names checked with OPSIN", OS_14_2),
         scheme_visual(PIPERYLENE, "penta-1,3-diene", "HBr, 1 equiv", COLD_UNDER),
-        tiles=iupac_tiles(t, "u1-hx-pentadiene"), conditions="one equivalent; " + COLD,
+        tiles=iupac_tiles(t, "u1-hx-pentadiene"), conditions="one equivalent, " + COLD,
         derived="win" if ok and pick(r["p12"], t) == "win" else None, level=2, **k,
     )
     r = diene_addition(MP4, "H", "Br")
@@ -2908,11 +2952,11 @@ def node_hx() -> None:
         node, "u1-hx-mp4-warm", MP4, "4-methylpenta-1,3-diene", "H", "Br", True,
         "Add HBr at 40 degrees and wait. Pick the major product.",
         [
-            ("p14", t["p14"][1], "The 1,4 product often wins warm, but only because it usually has the better alkene. Here its C=C carries two carbons and the 1,2 product's carries three."),
-            ("loser", t["loser"][1], "This comes from H+ on C4, which makes a weaker cation. H+ on C1 puts the charge on a secondary and a tertiary carbon."),
-            ("p12", t["p12"][1], "Its C=C carries three carbons, against two in the 1,4 product. Warm, the more substituted alkene wins, and here that is the 1,2 product."),
+            ("p14", t["p14"][1], "Warm conditions often favour the 1,4 product, but only because it usually has the better alkene. Here its C=C carries two carbons and the 1,2 product's carries three."),
+            ("loser", t["loser"][1], "This comes from H+ on C4, the weaker cation. H+ on C1 puts the charge on a secondary and a tertiary carbon."),
+            ("p12", t["p12"][1], "Its C=C carries three carbons, against two in the 1,4 product. Heat favours the more substituted alkene. Here it belongs to the 1,2 product."),
         ],
-        "p12", "Decide thermo by alkene substitution. Do not assume 1,4 always wins. Here the 1,2 product has the better alkene.", t, level=2,
+        "p12", "Decide the thermodynamic product by alkene substitution. Stability is what counts once products can reverse. Here the 1,2 product has the better alkene.", t, level=2,
         as_draw=True,
     )
     r = diene_addition(MP2, "H", "Br")
@@ -2923,13 +2967,13 @@ def node_hx() -> None:
     }
     produce(
         node, "u1-hx-mp2-cold", MP2, "2-methylpenta-1,3-diene", "H", "Br", False,
-        "Add HBr at minus 80 degrees. Pick the major product.",
+        "Keep it at minus 80 degrees while HBr adds. Pick the major product.",
         [
             ("p12", t["p12"][1], "H on C1, then bromide captured at C2, the tertiary carbon right beside it. Cold locks in this fast, 1,2 product."),
-            ("p14", t["p14"][1], "This has the better alkene, so it wins warm. Cold, nothing reverses, and the near carbon captures bromide first."),
-            ("loser", t["loser"][1], "This needs H+ on C4, which gives a weaker cation than H+ on C1."),
+            ("p14", t["p14"][1], "This has the better alkene, which makes it the warm product. In the cold nothing reverses. The near carbon captures bromide first."),
+            ("loser", t["loser"][1], "This needs H+ on C4. That gives a weaker cation than H+ on C1."),
         ],
-        "p12", "Cold: protonate for the best cation, then the nucleophile is captured at the near charged carbon.", t,
+        "p12", "In the cold, protonate for the best cation. The nucleophile then bonds to the near charged carbon, since nothing can reverse afterwards.", t,
     )
 
 
@@ -2946,11 +2990,11 @@ def node_x2() -> None:
     mcq(
         node, "u1-x2-pick-14", "Add one equivalent of Br2 to buta-1,3-diene. Pick the 1,4 product.",
         [
-            ("p12", t["p12"][1], "Br on C1 and C2, side by side, with the second C=C untouched. That is the 1,2 product."),
+            ("p12", t["p12"][1], "Br went onto C1 and C2, side by side. That is the 1,2 product. The second C=C stays where it was."),
             ("tetra", t["tetra"][1], "Adding across both C=C bonds takes two equivalents of Br2. With one, each diene picks up one Br2."),
-            ("p14", t["p14"][1], "Br on C1 and C4, and the C=C moved to the middle. Same allylic cation logic as HBr, with bromide caught at the far end."),
+            ("p14", t["p14"][1], "Br sits on C1 and C4, with the C=C moved to the middle. It follows the same allylic cation logic as HBr, with bromide caught at the far end."),
         ],
-        "p14", "X2 adds 1,2 or 1,4 by the same allylic cation as HX: X on C1, then X on C2 or C4.",
+        "p14", "X2 adds 1,2 or 1,4 through the same allylic cation as HX. One X goes on C1, which leaves the charge shared by C2 and C4. The other X can land on either.",
         prov("1,2 and 1,4 dibromides from diene_addition with Br on the first carbon; names checked with OPSIN", OS_14_2),
         scheme_visual(BUTADIENE, "buta-1,3-diene", "Br_2, 1 equiv"),
         tiles=iupac_tiles(t, "u1-x2-pick-14"), conditions="one equivalent of Br2",
@@ -2966,11 +3010,11 @@ def node_x2() -> None:
         node, "u1-x2-cold-cl", BUTADIENE, "buta-1,3-diene", "Cl", "Cl", False,
         "Add Cl2 at minus 80 degrees. Pick the major product.",
         [
-            ("p14", t["p14"][1], "This is the more stable product, with the internal C=C. Cold, nothing reverses, so the faster route decides."),
-            ("p12", t["p12"][1], "Chloride is captured next door to the first Cl, the fast route. Cold locks this 1,2 product in, as it does for HBr."),
+            ("p14", t["p14"][1], "This is the more stable product, with the internal C=C. In the cold nothing reverses, so the faster route decides."),
+            ("p12", t["p12"][1], "Chloride bonds next door to the first Cl, the fast route. Cold locks this 1,2 product in, as it does for HBr."),
             ("tetra", t["tetra"][1], "Two equivalents of Cl2 would saturate both C=C bonds. One equivalent leaves one C=C behind."),
         ],
-        "p12", "Same temperature rule as HX: cold gives the 1,2 (kinetic) dihalide.", t,
+        "p12", "The temperature rule is the same as for HX, so cold gives the 1,2 (kinetic) dihalide.", t,
     )
     t = {
         "tetra": (tetra, "1,2,3,4-tetrabromobutane"),
@@ -2979,13 +3023,13 @@ def node_x2() -> None:
     }
     produce(
         node, "u1-x2-warm-br", BUTADIENE, "buta-1,3-diene", "Br", "Br", True,
-        "Add Br2 at 40 degrees and wait. Pick the major product.",
+        "Add Br2 at 40 degrees and wait. Pick the product that ends up major.",
         [
             ("tetra", t["tetra"][1], "Two equivalents of Br2 would saturate both C=C bonds. One equivalent leaves one C=C behind."),
-            ("p14", t["p14"][1], "Its C=C sits inside the chain and carries two carbons; the 1,2 product's carries one. Warm and reversible, the better alkene wins."),
-            ("p12", t["p12"][1], "This forms first, and warm lets it return to the cation. Given time, the mixture drifts to the more stable 1,4 product."),
+            ("p14", t["p14"][1], "Its C=C sits inside the chain and carries two carbons, where the 1,2 product's carries one. When the reaction can reverse, the better alkene builds up."),
+            ("p12", t["p12"][1], "This forms first, but warmth lets it return to the cation. Given time, the mixture drifts to the more stable 1,4 product."),
         ],
-        "p14", "Same temperature rule as HX: warm and reversible gives the dihalide with the more substituted alkene.", t,
+        "p14", "The temperature rule is the same as for HX. Warm and reversible gives the dihalide with the more substituted alkene, because it is the more stable product.", t,
     )
     r = diene_addition(ISOPRENE, "Br", "Br")
     t = {
@@ -2997,11 +3041,11 @@ def node_x2() -> None:
         node, "u1-x2-isoprene-warm", ISOPRENE, "isoprene", "Br", "Br", True,
         "Add Br2 to isoprene at 40 degrees and wait. Pick the major product.",
         [
-            ("loser", t["loser"][1], "This comes from Br+ on C4, which makes the weaker cation. Br+ on C1 puts the charge on the tertiary C2."),
-            ("p12", t["p12"][1], "This is the fast product, with bromide on the tertiary carbon next door. Warm, it can return to the cation and re-sort."),
-            ("p14", t["p14"][1], "Its C=C carries three carbons, against one in the 1,2 product. Warm and reversible, the more substituted alkene wins."),
+            ("loser", t["loser"][1], "Br+ on C4 gives this one, through the weaker cation. Br+ on C1 puts the charge on the tertiary C2."),
+            ("p12", t["p12"][1], "Bromide on the tertiary carbon next door makes this the fast product. When it is warm, it can return to the cation and re-sort."),
+            ("p14", t["p14"][1], "Its C=C carries three carbons, against one in the 1,2 product. Given heat and time, the more substituted alkene is what collects."),
         ],
-        "p14", "Br+ goes where it makes the best cation; warm, the dibromide with the better alkene wins.", t,
+        "p14", "Br+ goes where it makes the best cation. In a warm flask the products can reverse, so the dibromide with the better alkene builds up.", t,
     )
     r = diene_addition(ISOPRENE, "Cl", "Cl")
     t = {
@@ -3011,13 +3055,13 @@ def node_x2() -> None:
     }
     produce(
         node, "u1-x2-isoprene-cold", ISOPRENE, "isoprene", "Cl", "Cl", False,
-        "Add Cl2 to isoprene at minus 80 degrees. Pick the major product.",
+        "Isoprene takes Cl2 at minus 80 degrees. Pick the major product.",
         [
-            ("p12", t["p12"][1], "Cl+ on C1 makes the tertiary allylic cation, and chloride is captured at C2 right next door. Cold locks in this fast product."),
-            ("p14", t["p14"][1], "This has the better alkene, so it wins warm. Cold, nothing reverses, and the nearby carbon captures chloride first."),
-            ("loser", t["loser"][1], "This comes from Cl+ on C4, which makes the weaker cation. Cl+ on C1 puts the charge on the tertiary C2."),
+            ("p12", t["p12"][1], "Cl+ on C1 makes the tertiary allylic cation, then chloride bonds at C2 right next door. Cold keeps this fast product, since nothing reverses."),
+            ("p14", t["p14"][1], "With the better alkene, this is the warm product. In the cold nothing reverses, so the nearby carbon captures chloride first."),
+            ("loser", t["loser"][1], "This one needs Cl+ on C4 first. That cation is the weaker one. Cl+ on C1 puts the charge on the tertiary C2."),
         ],
-        "p12", "Cold: the 1,2 dihalide from the best cation.", t,
+        "p12", "Cold gives the 1,2 dihalide from the best cation. Halide bonds to the near carbon first, and nothing reverses.", t,
     )
     r = diene_addition(DMB, "Cl", "Cl")
     t = {
@@ -3030,10 +3074,10 @@ def node_x2() -> None:
         "Add Cl2 at 40 degrees and wait. Pick the major product.",
         [
             ("tetra", t["tetra"][1], "Saturating both C=C bonds takes two equivalents of Cl2. One equivalent leaves one C=C behind."),
-            ("p14", t["p14"][1], "Its C=C carries four carbons, the most substituted alkene possible. Warm and reversible, it wins."),
-            ("p12", t["p12"][1], "This forms first. Its C=C carries only two carbons, so warm conditions drain it toward the 1,4 product."),
+            ("p14", t["p14"][1], "Its C=C carries four carbons, the most substituted alkene possible. Because the warm reaction can reverse, this is where it ends up."),
+            ("p12", t["p12"][1], "This forms first. Its C=C carries only two carbons. Warm conditions drain it toward the 1,4 product."),
         ],
-        "p14", "Warm: the dihalide with the most substituted alkene.", t,
+        "p14", "Warm conditions give the dihalide with the most substituted alkene. Products that can reverse settle into the most stable one.", t,
     )
     r = diene_addition(DMB, "Br", "Br")
     t = {
@@ -3043,13 +3087,13 @@ def node_x2() -> None:
     }
     produce(
         node, "u1-x2-dmb-cold", DMB, "2,3-dimethylbuta-1,3-diene", "Br", "Br", False,
-        "Add Br2 at minus 80 degrees. Pick the major product.",
+        "Keep Br2 and the diene at minus 80 degrees. Pick the major product.",
         [
-            ("p14", t["p14"][1], "This is the most stable product, with its four-carbon alkene. Cold, nothing reverses, so the fast route decides instead."),
+            ("p14", t["p14"][1], "This is the most stable product, with its four-carbon alkene. Cold stops anything from reversing, so the fast route decides instead."),
             ("tetra", t["tetra"][1], "Saturating both C=C bonds takes two equivalents of Br2. One equivalent leaves one C=C behind."),
-            ("p12", t["p12"][1], "Bromide is captured at C2, the tertiary carbon beside the first Br. Cold locks in this fast, 1,2 product."),
+            ("p12", t["p12"][1], "Bromide bonds at C2, the tertiary carbon beside the first Br, and the cold keeps this fast 1,2 product from reversing."),
         ],
-        "p12", "Cold gives the 1,2 dihalide.", t,
+        "p12", "Cold gives the 1,2 dihalide, since the halide bonds to the charged carbon beside the first X and stays there.", t,
         as_draw=True,
     )
     r = diene_addition(CHD, "Br", "Br")
@@ -3058,11 +3102,11 @@ def node_x2() -> None:
     mcq(
         node, "u1-x2-chd-14", "Br2 adds to cyclohexa-1,3-diene. Pick the 1,4 product.",
         [
-            ("same", "They are the same compound", "That holds for HBr, where H and Br differ and the ring makes the two ends match. With Br2 a Br sits on C1 already, so the two ends no longer match."),
-            ("a", n12, "Br on C1 and C2, side by side: that is the 1,2 product."),
-            ("b", n14, "Br on C1 and C4, across the ring, with the C=C between C2 and C3. That is the 1,4 product."),
+            ("same", "They are the same compound", "That holds for HBr. H and Br differ, but the ring still makes the two ends match. With Br2, a Br already sits on C1. The two ends no longer match."),
+            ("a", n12, "Br on C1 next to Br on C2 is the 1,2 product."),
+            ("b", n14, "This is the 1,4 product. Br sits on C1 across the ring from Br on C4, with the C=C between them at C2=C3."),
         ],
-        "b", "With X2 the first X marks C1, so the 1,2 and 1,4 dihalides are different compounds even on a symmetric diene.",
+        "b", "With X2, the first X marks C1. So the 1,2 and 1,4 dihalides are different compounds, even on a symmetric diene.",
         prov("1,2 and 1,4 dibromides from diene_addition differ as SMILES; names checked with OPSIN", OS_14_2),
         scheme_visual(CHD, "cyclohexa-1,3-diene", "Br_2, 1 equiv"),
         tiles={"same": word_tile("They are the same compound", "Same", "compound"),
@@ -3080,10 +3124,10 @@ def node_x2() -> None:
         node, "u1-x2-two-equiv", "Add TWO equivalents of Br2 to buta-1,3-diene. Pick the final product.",
         [
             ("p14", t["p14"][1], "This is where the first equivalent can stop. The second Br2 then adds across the C=C that is left."),
-            ("tetra", t["tetra"][1], "The second Br2 saturates whichever C=C the first one left. The 1,2 and 1,4 routes both end here."),
+            ("tetra", t["tetra"][1], "The second Br2 adds across whichever C=C the first one left. So the 1,2 route ends here too, the same as the 1,4."),
             ("p12", t["p12"][1], "One equivalent can stop here, but a second Br2 adds across the remaining C=C."),
         ],
-        "tetra", "Count equivalents: two Br2 saturate both C=C bonds, and both the 1,2 and 1,4 routes reach the same tetrabromide.",
+        "tetra", "Count equivalents. Two Br2 saturate both C=C bonds, so the 1,2 and 1,4 routes reach the same tetrabromide.",
         prov("both dibromides saturated with Br2 give the same canonical tetrabromide; names checked with OPSIN", OS_14_2),
         scheme_visual(BUTADIENE, "buta-1,3-diene", "Br_2, 2 equiv"),
         tiles=iupac_tiles(t, "u1-x2-two-equiv"), conditions="two equivalents of Br2",
@@ -3095,11 +3139,11 @@ def node_x2() -> None:
     mcq(
         node, "u1-x2-why-14", "Br2 gives a 1,4 product as well. Pick the reason.",
         [
-            ("move", "Br adds to C4 first, then moves", "Atoms do not wander here. Br+ adds once, to C1, and the second bromine goes where the charge is."),
-            ("shared", "The cation's charge is shared by C2 and C4", "After Br+ adds to C1, the cation is allylic: the charge sits on C2 in one contributor and C4 in the other. Bromide can attack either one."),
+            ("move", "Br adds to C4 first, then moves", "Atoms do not wander here. Br+ adds once, to C1, after which the second bromine goes where the charge is."),
+            ("shared", "C2 and C4 share the cation's charge", "After Br+ adds to C1, the cation is allylic. The charge is on C2 in one contributor and on C4 in the other. Bromide can attack either one."),
             ("sub", "C4 is the most substituted carbon", "C4 is a CH2 end carbon, the least substituted here. It gets bromide only because it carries the charge in one contributor."),
         ],
-        "shared", "The allylic cation after X+ adds to C1 has the charge on C2 and C4, which is why X2 gives 1,2 and 1,4 products. Orgo I drew a bromonium ion; with a diene the bromonium opens to an allylic cation, so both ends are reachable.",
+        "shared", "The allylic cation after X+ adds to C1 has the charge on C2 and C4. X2 gives 1,2 and 1,4 products. Orgo I drew a bromonium ion. With a diene the bromonium opens to an allylic cation, so both ends are reachable.",
         prov("charge positions of the bromo allylic cation from ResonanceMolSupplier: C2 and C4", OS_14_2),
         {"kind": "pair", "a": {"figure": numbered(c2, push_to=c4), "name": "+ on C2"}, "b": {"figure": numbered(c4), "name": "+ on C4"}},
         level=0, derived="shared" if where == [2, 4] and same_ion(unmap(c2), unmap(c4)) else None, **k,
@@ -3113,11 +3157,11 @@ def node_x2() -> None:
     mcq(
         node, "u1-x2-pentadiene-14", "Br2 adds to penta-1,3-diene. Pick the 1,4 product.",
         [
-            ("p12", t["p12"][1], "Br on C1 and C2, side by side, with the C3=C4 bond untouched. That is the 1,2 product."),
-            ("p14", t["p14"][1], "Br+ on C1 gives a cation shared by C2 and C4; bromide on C4 moves the C=C to C2=C3. That is the 1,4 product."),
-            ("loser", t["loser"][1], "This needs Br+ on C4 first, which makes a weaker cation than Br+ on C1."),
+            ("p12", t["p12"][1], "This is the 1,2 product. Its two Br atoms sit side by side on C1 and C2, while the C3=C4 bond stays as it was."),
+            ("p14", t["p14"][1], "Br+ on C1 gives a cation shared by C2 with C4. When bromide bonds to C4, the C=C moves to C2=C3. That makes this the 1,4 product."),
+            ("loser", t["loser"][1], "It needs Br+ on C4 first. That cation is weaker than the one from Br+ on C1."),
         ],
-        "p14", "1,4 addition of X2: X on C1, X on C4, and the C=C moves to the middle.",
+        "p14", "In 1,4 addition of X2, one X goes on C1, the other on C4. The C=C moves to the middle because that is where the second contributor of the cation puts it.",
         prov("1,4 dibromide from diene_addition on the best cation; names checked with OPSIN", OS_14_2),
         scheme_visual(PIPERYLENE, "penta-1,3-diene", "Br_2, 1 equiv"),
         tiles=iupac_tiles(t, "u1-x2-pentadiene-14"), conditions="one equivalent of Br2",
@@ -3132,14 +3176,14 @@ def node_x2() -> None:
     mcq(
         node, "u1-x2-chd-warm", "Cl2 adds to cyclohexa-1,3-diene at 40 degrees. Pick the true statement.",
         [
-            ("b", "The 1,4 dichloride has the better C=C", "Often the 1,4 product wins warm because it has the better alkene. Here both ring C=C bonds carry two carbons, so it has no edge."),
-            ("same", "Both dichlorides have a disubstituted C=C", "Right. Each ring C=C carries two carbons, so warming has no more stable alkene to drift toward."),
-            ("a", "Warming locks in the 1,2 dichloride", "Warm lets both dichlorides return to the allylic cation and re-sort. It is cold that locks in the faster product."),
+            ("b", "The 1,4 dichloride has the better C=C", "Warm conditions often favour the 1,4 product because it has the better alkene. Here both ring C=C bonds carry two carbons, so it has no edge."),
+            ("same", "Both dichlorides have a disubstituted C=C", "Each ring C=C carries two carbons, so warming has no more stable alkene to drift toward."),
+            ("a", "Warming locks in the 1,2 dichloride", "Warm lets both dichlorides return to the allylic cation to re-sort. It is cold that locks in the faster product."),
         ],
-        "same", "Same temperature rule as HX, but here both ring alkenes are disubstituted, so alkene substitution gives no clear winner when it is warm.",
+        "same", "The temperature rule is the same as for HX. But here both ring alkenes carry two carbons. So alkene substitution gives no clear winner when it is warm.",
         prov("both dichlorides from diene_addition; alkene substitution 2 against 2; names checked with OPSIN", OS_14_3),
         scheme_visual(CHD, "cyclohexa-1,3-diene", "Cl_2, 1 equiv", WARM_UNDER),
-        conditions="one equivalent of Cl2; " + WARM, level=2, derived="same" if r["thermo"] is None and r["alkene_subs"] == (2, 2) else None, **k,
+        conditions="one equivalent of Cl2, " + WARM, level=2, derived="same" if r["thermo"] is None and r["alkene_subs"] == (2, 2) else None, **k,
     )
 
 
@@ -3155,12 +3199,12 @@ def node_quiz_b() -> None:
         node, "u1-qb-space-cations",
         "H+ can add to either end of penta-1,3-diene. Pick the better cation it can make.",
         [
-            ("c1", "H+ on C1: shared by two 2° carbons", "Right. H+ on C1 leaves a + on C2, shared with C4. Both are 2°, so both contributors are well supported. That is the stage A score: resonance, then substitution."),
-            ("c4", "H+ on C4: shared by a 2° and a 1° carbon", "This cation is allylic too, but one of its two charged carbons is only 1°. Same resonance, less substitution, so it ranks lower."),
-            ("tie", "They tie: both are allylic", "Both are allylic, so resonance ties. Then count carbons on the charged carbons: two 2° beat a 2° and a 1°."),
+            ("c1", "H+ on C1, shared by two 2° carbons", "H+ on C1 leaves a + on C2, shared with C4. Both are 2°, so both contributors are well supported. Score it the stage A way, resonance first, substitution second."),
+            ("c4", "H+ on C4, shared by a 2° and a 1° carbon", "This cation is allylic too, but one of its two charged carbons is only 1°. Same resonance with less substitution puts it lower."),
+            ("tie", "They tie because both are allylic", "Both are allylic, so resonance ties. Then count carbons on the charged carbons, where two 2° beat a 2° with a 1°."),
         ],
         "c1",
-        "Rank the cations before you pick a product: same resonance, so substitution decides. H+ on C1 gives a cation shared by two 2° carbons, the better one.",
+        "Rank the cations before you pick a product. Resonance is the same here, so substitution decides. H+ on C1 gives a cation shared by two 2° carbons, the better one.",
         prov("both protonations run by diene_addition; cations ranked by the dominance rule (resonance, then substitution)", OS_7_9, OS_14_2),
         {"kind": "pair", "a": named(rp["cation"], "from H+ on C1"), "b": named(loser, "from H+ on C4")} if loser else None,
         derived="c1" if loser is not None and compare(rp["cation"], loser) == 1 else None,
@@ -3168,13 +3212,13 @@ def node_quiz_b() -> None:
     )
     p = (7.4, 2.4, 8.8, 0.6)
     mcq(
-        node, "u1-qb-diagram-warm", "Run this warm and reversible. Pick the major product.",
+        node, "u1-qb-diagram-warm", "Run this warm and reversible. Pick the product that builds up.",
         [
-            ("a", "A, the faster one", "A forms first, and warm lets it climb back out. Given time, the products collect in the deeper well."),
-            ("mix", "An even mix", "An even mix needs equal wells. B's is deeper."),
-            ("b", "B, the more stable one", "Warm and reversible, the products re-sort by depth, and B sits in the deeper well."),
+            ("a", "A, the faster one", "A forms first, but warmth lets it climb back out. Given time, the products collect in the deeper well."),
+            ("mix", "An even mix", "An even mix would need equal wells. B's is deeper."),
+            ("b", "B, the more stable one", "With heat the products can reverse, so they re-sort by depth. B sits in the deeper well."),
         ],
-        "b", "Warm and reversible: the deeper well wins.",
+        "b", "When it is warm and reversible, the deeper well ends up with most of the material. Products keep climbing out of the shallow one.",
         prov("thermodynamic product read off the diagram's product depths", OS_14_3),
         energy("two products from one start", *p), conditions=WARM, derived="b" if ed(*p)["thermo"] == "B" else None, **k,
     )
@@ -3185,11 +3229,11 @@ def node_quiz_b() -> None:
     mcq(
         node, "u1-qb-diagram-diene", "This diagram is HBr adding to buta-1,3-diene. Pick what A is.",
         [
-            ("p14", "The 1,4 product", "The 1,4 product is the more stable one, so it sits in the deeper well, and that is B."),
-            ("p12", "The 1,2 product", "A has the lower hump, so it is the kinetic product, and for butadiene and HBr the kinetic product is the 1,2 product."),
-            ("cant", "Either, the diagram cannot say", "It can: the lower hump marks the kinetic product and the deeper well the thermodynamic one, and those are known here."),
+            ("p14", "The 1,4 product", "The 1,4 product is the more stable one. It sits in the deeper well, B."),
+            ("p12", "The 1,2 product", "A has the lower hump, so A is the kinetic product. For butadiene with HBr the kinetic product is the 1,2 product."),
+            ("cant", "Either, the diagram cannot say", "It can. The lower hump marks the kinetic product, the deeper well the thermodynamic one, and those are known here."),
         ],
-        "p12", "Lower hump means kinetic, which is the 1,2 product; deeper well means thermodynamic, the 1,4 product.",
+        "p12", "Lower hump means kinetic, which for butadiene is the 1,2 product. Deeper well means thermodynamic, which is the 1,4 product.",
         prov("diagram read off its numbers; kinetic and thermodynamic products of butadiene and HBr from diene_addition", OS_14_3),
         energy("HBr plus buta-1,3-diene", *p), derived="p12" if ok else None, **k,
     )
@@ -3200,16 +3244,16 @@ def node_quiz_b() -> None:
         "lp14": (r["losers"][0]["p14"], "1-chloropent-2-ene"),
     }
     mcq(
-        node, "u1-qb-pentadiene", "Add HCl to penta-1,3-diene at 40 degrees. Pick the major product.",
+        node, "u1-qb-pentadiene", "Penta-1,3-diene and HCl react at 40 degrees. Pick the major product.",
         [
-            ("win", t["win"][1], "H+ on C1 makes a cation shared by two secondary carbons, and chloride on either gives this one compound."),
-            ("lp12", t["lp12"][1], "This needs H+ on C4, which gives the weaker cation, shared by a secondary and a primary carbon."),
-            ("lp14", t["lp14"][1], "Also from H+ on C4, the weaker cation. Mechanism first: protonate for the best cation."),
+            ("win", t["win"][1], "H+ on C1 makes a cation shared by two secondary carbons. Chloride on either gives this one compound."),
+            ("lp12", t["lp12"][1], "This needs H+ on C4. The cation from that is weaker, shared by a secondary and a primary carbon."),
+            ("lp14", t["lp14"][1], "This also comes from H+ on C4, the weaker cation. Start with the mechanism, then protonate for the best cation."),
         ],
-        "win", "Mechanism first: protonate for the best cation, then read the products off it.",
+        "win", "Start with the mechanism. Protonate for the best cation, then read the products off it, because every product comes from that one cation.",
         prov("both protonations built; the best cation gives one product; names checked with OPSIN", OS_14_2),
         scheme_visual(PIPERYLENE, "penta-1,3-diene", "HCl, 1 equiv", WARM_UNDER),
-        tiles=iupac_tiles(t, "u1-qb-pentadiene"), conditions="one equivalent; " + WARM,
+        tiles=iupac_tiles(t, "u1-qb-pentadiene"), conditions="one equivalent, " + WARM,
         derived="win" if r["p12"] == r["p14"] and pick(r["thermo"], t) == "win" else None, **k,
     )
     r = diene_addition(CPD, "H", "Br")
@@ -3219,16 +3263,16 @@ def node_quiz_b() -> None:
         "one": (r["p12"], "3-bromocyclopentene"),
     }
     mcq(
-        node, "u1-qb-cpd", "Add HBr to cyclopenta-1,3-diene at minus 80 degrees. Pick the major product.",
+        node, "u1-qb-cpd", "Treat cyclopenta-1,3-diene with HBr at minus 80 degrees. Pick the major product.",
         [
-            ("vinyl", t["vinyl"][1], "Bromine on a C=C carbon needs a vinyl cation, which has no resonance. The proton goes to an end of the diene."),
+            ("vinyl", t["vinyl"][1], "Bromine on a C=C carbon needs a vinyl cation. A vinyl cation has no resonance. The proton goes to an end of the diene."),
             ("inner", t["inner"][1], "Bromine two carbons from the C=C needs a cation with no resonance. The allylic cation puts it right beside the C=C."),
-            ("one", t["one"][1], "The ring makes the two charged carbons equivalent, so 1,2 and 1,4 addition give this same compound."),
+            ("one", t["one"][1], "The ring makes the two charged carbons equivalent, so 1,2 addition gives this same compound as 1,4."),
         ],
-        "one", "A symmetric allylic cation gives one product, cold or warm.",
+        "one", "A symmetric allylic cation gives one product, cold or warm. Both of its charged ends lead to the same compound.",
         prov("1,2 and 1,4 products from diene_addition are the same SMILES; names checked with OPSIN", OS_14_2),
         scheme_visual(CPD, "cyclopenta-1,3-diene", "HBr, 1 equiv", COLD_UNDER),
-        tiles=iupac_tiles(t, "u1-qb-cpd"), conditions="one equivalent; " + COLD,
+        tiles=iupac_tiles(t, "u1-qb-cpd"), conditions="one equivalent, " + COLD,
         derived="one" if r["p12"] == r["p14"] and pick(r["kinetic"], t) == "one" else None, **k,
     )
     r = diene_addition(ISOPRENE, "H", "Br")
@@ -3239,13 +3283,13 @@ def node_quiz_b() -> None:
     }
     produce(
         node, "u1-qb-isoprene-warm", ISOPRENE, "isoprene", "H", "Br", True,
-        "Add HBr to isoprene at 40 degrees and wait. Pick the major product.",
+        "Add HBr to isoprene at 40 degrees and wait. Pick the product that wins.",
         [
-            ("p12", t["p12"][1], "This is the fast product, with bromide on the tertiary carbon. Warm, it returns to the cation and the mixture re-sorts."),
-            ("loser", t["loser"][1], "This needs H+ on C4, which makes the weaker cation."),
-            ("p14", t["p14"][1], "Its C=C carries three carbons, against one in the 1,2 product. Warm and reversible, it wins."),
+            ("p12", t["p12"][1], "That is the fast product, with bromide on the tertiary carbon. Heat sends it back to the cation to let the mixture re-sort."),
+            ("loser", t["loser"][1], "You would need H+ on C4 for this. That route goes through the weaker cation."),
+            ("p14", t["p14"][1], "Its C=C carries three carbons, against one in the 1,2 product. So it is the more stable one, and it builds up when warm."),
         ],
-        "p14", "Warm: protonate for the best cation, then pick the product with the more substituted alkene.", t,
+        "p14", "When it is warm, protonate for the best cation. Then pick the product with the more substituted alkene, which is the more stable one.", t,
     )
     r = diene_addition(MP2, "H", "Br")
     t = {
@@ -3257,11 +3301,11 @@ def node_quiz_b() -> None:
         node, "u1-qb-mp2-warm", MP2, "2-methylpenta-1,3-diene", "H", "Br", True,
         "Add HBr at 40 degrees and wait. Pick the major product.",
         [
-            ("loser", t["loser"][1], "This needs H+ on C4, which makes the weaker cation."),
-            ("p14", t["p14"][1], "Its C=C carries three carbons, against two in the 1,2 product. Warm and reversible, the better alkene wins."),
-            ("p12", t["p12"][1], "This is the fast product, and it wins cold. Warm, it can return to the cation, and its C=C carries only two carbons."),
+            ("loser", t["loser"][1], "Getting here takes H+ on C4, the route through the weaker cation."),
+            ("p14", t["p14"][1], "Its C=C carries three carbons, against two in the 1,2 product. Since the warm reaction can reverse, the better alkene collects."),
+            ("p12", t["p12"][1], "You would get this one cold, because it forms fastest. Heat would let it return to the cation, and its C=C carries only two carbons."),
         ],
-        "p14", "Warm: the product with the more substituted alkene.", t,
+        "p14", "Warm conditions give the product with the more substituted alkene, which is the more stable one.", t,
     )
     r4 = diene_addition(MP4, "H", "Br")
     rb = diene_addition(BUTADIENE, "H", "Br")
@@ -3270,11 +3314,11 @@ def node_quiz_b() -> None:
     mcq(
         node, "u1-qb-rule", "Pick the rule for the major product when warm and reversible.",
         [
-            ("always14", "Always the 1,4 product", "True for butadiene, and wrong for this pair from 4-methylpenta-1,3-diene: here the 1,2 product has the more substituted C=C."),
-            ("alkene", "The one with the more substituted C=C", "Warm and reversible, the products re-sort by stability, and alkene substitution is how to read stability here. Usually that is 1,4, not always."),
+            ("always14", "Always the 1,4 product", "That is true for butadiene but wrong for this pair from 4-methylpenta-1,3-diene. Here the 1,2 product has the more substituted C=C."),
+            ("alkene", "The one with the more substituted C=C", "Once products can reverse, they re-sort by stability. Read that from alkene substitution. That is often the 1,4 product, but check each time."),
             ("always12", "Always the 1,2 product", "The 1,2 product is the usual kinetic product. Warm conditions ask which is more stable, a different question."),
         ],
-        "alkene", "Decide thermo by alkene substitution. Do not assume 1,4 always wins.",
+        "alkene", "Decide the thermodynamic product by alkene substitution. The more substituted alkene is the more stable one, whichever label it has.",
         prov("thermodynamic calls from diene_addition: 1,4 for butadiene, 1,2 for 4-methylpenta-1,3-diene; names checked with OPSIN", OS_14_3),
         {"kind": "pair", "a": iupac(r4["p12"], n12, "u1-qb-rule a"), "b": iupac(r4["p14"], n14, "u1-qb-rule b")},
         derived="alkene" if ok else None, **k,
@@ -3289,21 +3333,21 @@ def node_quiz_b() -> None:
         node, "u1-qb-isoprene-cl2", ISOPRENE, "isoprene", "Cl", "Cl", True,
         "Add Cl2 to isoprene at 40 degrees and wait. Pick the major product.",
         [
-            ("p14", t["p14"][1], "Its C=C carries three carbons, against one in the 1,2 product. Warm and reversible, it wins."),
-            ("loser", t["loser"][1], "This needs Cl+ on C4, which makes the weaker cation."),
-            ("p12", t["p12"][1], "This is the fast product, and it wins cold. Warm, it returns to the cation and the mixture re-sorts."),
+            ("p14", t["p14"][1], "Its C=C carries three carbons, against one in the 1,2 product. Products re-sort when warm, so this one takes over."),
+            ("loser", t["loser"][1], "Cl+ on C4 starts this one, through the weaker cation."),
+            ("p12", t["p12"][1], "In the cold you would collect this fast product. With heat it goes back to the cation and the mixture re-sorts."),
         ],
-        "p14", "X2 follows the same rule: warm gives the dihalide with the better alkene.", t,
+        "p14", "X2 follows the same rule, so warm gives the dihalide with the better alkene.", t,
     )
     p = (8.6, 0.6, 7.0, 2.6)
     mcq(
-        node, "u1-qb-diagram-cold", "Run this cold, where nothing reverses. Pick the major product.",
+        node, "u1-qb-diagram-cold", "Run this cold, where nothing reverses. Pick the product you keep.",
         [
-            ("b", "B, the faster one", "B's hump is lower, so B forms faster, and cold locks it in."),
-            ("a", "A, the more stable one", "A is more stable, and that only matters when products can go back. Cold, they cannot."),
-            ("mix", "An even mix", "An even mix needs equal humps. B's is lower."),
+            ("b", "B, the faster one", "B forms faster because its hump is lower, and in the cold nothing reverses to undo that."),
+            ("a", "A, the more stable one", "A is more stable, but that only matters when products can go back. In the cold they cannot."),
+            ("mix", "An even mix", "An even mix would need equal humps, but B's is lower."),
         ],
-        "b", "Cold and irreversible: the lower hump wins.",
+        "b", "When it is cold and irreversible, the product over the lower hump is major. Nothing can go back to change it.",
         prov("kinetic product read off the diagram's transition state heights", OS_14_3),
         energy("two products from one start", *p), conditions=COLD, derived="b" if ed(*p)["kinetic"] == "B" else None, **k,
     )
@@ -3317,13 +3361,13 @@ def node_quiz_b() -> None:
     }
     attacked = map_of(mapped, r["attacked"])
     mcq(
-        node, "u1-qb-first-cation", "Mechanism first. Pick the cation HBr makes from isoprene.",
+        node, "u1-qb-first-cation", "Start with the mechanism. Pick the cation HBr makes from isoprene.",
         [
-            ("c4", "From H+ on C4", "It is allylic, but its charge is shared by a secondary and a primary carbon. H+ on C1 does better."),
-            ("c1", "From H+ on C1", "It is allylic, with the charge shared by C2, which is tertiary, and C4. That is the best cation, so it is the one that forms."),
-            ("c2", "From H+ on an inner carbon", "The charge lands on an end carbon with no C=C beside it, so the cation is primary with no resonance."),
+            ("c4", "From H+ on C4", "It is allylic, but it shares its charge between a secondary carbon and a primary one. H+ on C1 does better."),
+            ("c1", "From H+ on C1", "It is allylic, with the charge shared by C2 (tertiary) and C4. Being the best cation on offer, it is the one that forms."),
+            ("c2", "From H+ on an inner carbon", "The charge lands on an end carbon with no C=C beside it. The cation is primary with no resonance."),
         ],
-        "c1", "Mechanism first: the proton goes where it leaves the most stable allylic cation.",
+        "c1", "Start with the mechanism. The proton goes where it leaves the most stable allylic cation. The path to that cation has the lowest barrier.",
         prov("every protonation built and the cations ranked by dominance", OS_14_2),
         {"kind": "structure", "figure": numbered(mapped), "name": "isoprene, numbered"},
         tiles=t2, derived="c1" if attacked == 1 else None, **k,
@@ -3527,16 +3571,16 @@ def node_draws() -> None:
         "The diene is on the board. Count each carbon's bonds once the H is on. Either contributor counts.",
         scheme_visual(BUTADIENE, "buta-1,3-diene, numbered", "H^+", left_kw={"numbers": {0: "1", 1: "2", 2: "3", 3: "4"}}),
         r["cation"], "the but-3-en-2-yl cation, an allylic cation",
-        "H+ goes on the end carbon, so the + lands on C2, right next to the remaining C=C. That pi bond can shift over and share the charge with C4.",
-        "Put the H on C1, then put the + on the carbon next to it. It is allylic, which is why this end gets protonated.",
-        "Protonating the end carbon of a diene gives an allylic cation: the charge is shared by C2 and C4.",
+        "With H+ on the end carbon, the + lands on C2, right next to the remaining C=C. That pi bond can shift over to share the charge with C4.",
+        "Put the H on C1, then put the + on the carbon next to it. This end gets protonated because that cation is allylic.",
+        "Protonating the end carbon of a diene gives an allylic cation, because the + lands next to the other C=C. C2 and C4 share the charge.",
         prov("cation from diene_addition, the end-carbon orientation; contributors from ResonanceMolSupplier share one InChI; misses built from the same diene", OS_14_2),
         concepts=CONCEPT_RES, any_contributor=True, start=BUTADIENE,
         misses=[
             ("inner", inner_cation(BUTADIENE), "the cation from H+ on C2",
-             "That + sits on an end carbon with no C=C beside it, so nothing can share it. The prompt puts the H on C1."),
+             "That + sits on an end carbon with no C=C beside it. Nothing can share it. The prompt puts the H on C1."),
             ("product", r["p12"], "the finished product",
-             "That is after bromide arrives. Stop one step earlier: draw the cation, with its +."),
+             "That is after bromide arrives. Stop one step earlier and draw the cation, with its +."),
         ],
     )
     # u1-12v14: the 1,4 product. CHANGED round 4 (critic): on butadiene the
@@ -3554,14 +3598,14 @@ def node_draws() -> None:
         "The 1 and 4 count the diene's four C=C carbons, not the chain's six.",
         scheme_visual(hexa, "hexa-2,4-diene", "HBr"),
         rh["p14"] if not rh["losers"] else None, "2-bromohex-3-ene",
-        "The diene is C2 to C5 of the chain. H goes on C2, the diene's first carbon, which shares the + between C3 and C5. Br on C5, the diene's fourth carbon, moves the C=C to the middle: C3=C4.",
-        "Count only the diene: chain C2 is its 1, chain C5 its 4. H on the 1, Br on the 4, and the C=C slides into the middle, between the diene's 2 and 3.",
-        "1,4 addition: E+ on the diene's first carbon, the nucleophile on its fourth, and the double bond moves into the middle.",
+        "The diene is C2 to C5 of the chain. H goes on C2, the diene's first carbon. The + is then shared by C3 with C5. Br on C5, the diene's fourth carbon, moves the C=C to the middle, at C3=C4.",
+        "Count only the diene, so chain C2 is its 1 and chain C5 is its 4. H goes on the 1, Br goes on the 4, and the C=C slides into the middle, between the diene's 2 and 3.",
+        "In 1,4 addition, E+ goes on the diene's first carbon, the nucleophile on its fourth. The double bond moves into the middle because the nucleophile took the charge at the far end.",
         prov("1,4 product from diene_addition on hexa-2,4-diene (both ends protonate alike, no losing cation); misses are its 1,2 and inner-protonation products; name checked with OPSIN", OS_14_2),
         conditions="one equivalent of HBr",
         misses=[
             ("p12", rh["p12"], "the 1,2 product",
-             "Br landed on the near end of the allylic cation, right beside the new H. That is 1,2 addition: the diene's carbons 1 and 2."),
+             "Br landed on the near end of the allylic cation, right beside the new H. That is 1,2 addition, on the diene's carbons 1 and 2."),
             ("inner", inner_product(hexa, "H", "Br"), "the product of H+ on an inner carbon",
              "That needs H+ on a middle carbon of the diene, which leaves a cation with no resonance. H+ goes on an end of the diene."),
         ],
@@ -3574,11 +3618,11 @@ def node_draws() -> None:
         "Read the temperature first. It decides which product you draw.",
         scheme_visual(DMB, "2,3-dimethylbuta-1,3-diene", "HBr, 1 equiv", WARM_UNDER),
         r["thermo"], "1-bromo-2,3-dimethylbut-2-ene",
-        "At 40 degrees both products can return to the cation, so the mixture settles into the more stable one: the 1,4 product, whose C=C carries four carbons.",
-        "Warm means thermodynamic. Draw both products, then keep the one with more carbons on its C=C.",
-        "Warm and reversible gives the thermodynamic product, the one with the more substituted alkene.",
+        "At 40 degrees both products can return to the cation. The mixture settles into the more stable one, the 1,4 product, whose C=C carries four carbons.",
+        "Warm means thermodynamic. Draw both products, then keep the one with more carbons on its C=C, since that alkene is the more stable.",
+        "Warm and reversible gives the thermodynamic product. The products re-sort until the more substituted alkene wins.",
         prov("thermodynamic call from diene_addition (alkene substitution counted); misses are the kinetic and inner products; name checked with OPSIN", OS_14_2, OS_14_3),
-        conditions="one equivalent; " + WARM,
+        conditions="one equivalent, " + WARM,
         misses=[
             ("p12", r["kinetic"], "the 1,2 product, the kinetic one",
              "It forms fastest, but at 40 degrees it can ionise again. Given time, the mixture drifts to the more stable alkene."),
@@ -3594,11 +3638,11 @@ def node_draws() -> None:
         "Br2 adds through the same kind of cation as HBr. Read the temperature.",
         scheme_visual(BUTADIENE, "buta-1,3-diene", "Br_2, 1 equiv", WARM_UNDER),
         r["thermo"], "1,4-dibromobut-2-ene",
-        "Br+ adds to C1 and the allylic cation is shared by C2 and C4. Warm and reversible, the 1,4 product wins: its C=C sits in the middle with two carbons on it.",
-        "Put one Br on C1. Warm conditions send the second Br to C4, and the double bond moves to C2=C3.",
-        "Br2 adds like HBr: warm and reversible gives the 1,4 dibromide.",
+        "Br+ adds to C1 to leave an allylic cation shared by C2 and C4. Warm and reversible favours the 1,4 product, whose C=C sits in the middle with two carbons on it.",
+        "Put one Br on C1. Warm conditions send the second Br to C4, so the double bond moves to C2=C3, where it carries more carbons.",
+        "Br2 adds like HBr, so warm and reversible gives the 1,4 dibromide.",
         prov("thermodynamic call from diene_addition with Br as electrophile and nucleophile; misses are the 1,2 dibromide and the tetrabromide; name checked with OPSIN", OS_14_2, OS_14_3),
-        conditions="one equivalent; " + WARM,
+        conditions="one equivalent, " + WARM,
         misses=[
             ("p12", r["p12"], "the 1,2 product",
              "It forms first, and at 40 degrees it can go back to the cation. Given time, the mixture settles into the more stable alkene."),
@@ -3614,17 +3658,17 @@ def node_draws() -> None:
         "Decide where H+ goes first, then read the temperature.",
         scheme_visual(ISOPRENE, "isoprene", "HBr, 1 equiv", COLD_UNDER),
         r["kinetic"], "3-bromo-3-methylbut-1-ene",
-        "H+ goes on C1, which puts the + on the tertiary, allylic C2. Cold, nothing reverses, so Br lands right next to where the H went: the 1,2 product.",
-        "Protonate C1 to get the tertiary allylic cation, then put Br on that same carbon. Cold keeps the 1,2 product.",
-        "Cold gives the kinetic, 1,2 product from the best cation.",
+        "H+ on C1 puts the + on the tertiary, allylic C2. In the cold nothing reverses, so Br lands right next to where the H went. That is the 1,2 product.",
+        "Protonate C1 to get the tertiary allylic cation, then put Br on C2, the charged carbon next door. Cold keeps that 1,2 product because nothing can reverse.",
+        "Cold gives the kinetic, 1,2 product from the best cation, since the halide bonds to the nearer charged carbon first.",
         prov("kinetic call from diene_addition (best cation by dominance); misses are its 1,4 product and the weaker cation's products; name checked with OPSIN", OS_14_2, OS_14_3),
-        conditions="one equivalent; " + COLD,
+        conditions="one equivalent, " + COLD,
         misses=[
             ("p14", r["p14"], "the 1,4 product",
-             "That is the product that wins when warm. At minus 80 degrees nothing reverses, so the first-formed product stays."),
+             "That is the product you get warm. At minus 80 degrees nothing reverses, so the first-formed product stays."),
         ] + [
             (f"loser{i}", lose["p12"], "the product of the weaker cation",
-             "That comes from H+ on the other end, which gives a cation that is only secondary. The tertiary allylic cation forms faster.")
+             "That comes from H+ on the other end. The cation there is only secondary. The tertiary allylic cation forms faster.")
             for i, lose in enumerate(r["losers"])
         ],
     )
@@ -3637,9 +3681,9 @@ def node_draws() -> None:
         "Draw the 1,2 and the 1,4 product. Then look again.",
         scheme_visual(CHD, "cyclohexa-1,3-diene", "HBr, 1 equiv"),
         answer, "3-bromocyclohexene",
-        "In this ring the 1,2 and 1,4 products are the same molecule, 3-bromocyclohexene, so temperature does not change the answer.",
-        "Draw both products and number them from the C=C: Br sits next to the double bond either way.",
-        "When the diene is symmetric in a ring, the 1,2 and 1,4 products can be one compound.",
+        "In this ring the 1,2 product is the same molecule as the 1,4, 3-bromocyclohexene, so temperature does not change the answer.",
+        "Draw both products, then number them from the C=C. Br sits next to the double bond either way, so they are one compound.",
+        "When the diene is symmetric in a ring, the 1,2 and 1,4 products can be one compound. The cation's two charged ends are the same.",
         prov("p12 and p14 from diene_addition are one canonical SMILES; misses are the non-allylic isomer and the doubly added ring; name checked with OPSIN", OS_14_2),
         conditions="one equivalent of HBr",
         misses=[
@@ -3656,18 +3700,18 @@ def node_draws() -> None:
     ok = d["kinetic"] == "A" and d["thermo"] == "B" and r["kinetic"] == r["p12"] and r["thermo"] == r["p14"]
     draw(
         "u1-energy-diagram", "u1-ed-draw-cold",
-        "The diagram is HBr plus buta-1,3-diene. At minus 80 degrees, draw the major product.",
+        "The diagram is HBr plus buta-1,3-diene at minus 80 degrees. Draw the major product.",
         "Read the diagram for a cold flask, then draw that product.",
         energy_visual("the two routes from the allylic cation", *p, names=("1,2", "1,4")),
         r["p12"] if ok else None, "3-bromobut-1-ene",
-        "When it is cold, no product can climb back over its hump, so the one over the lower hump wins. That is the 1,2 product: H on C1, Br on C2.",
-        "Cold means the lower hump wins. That is the 1,2 route: Br on C2, right beside the new H, with the C=C left at the end.",
-        "Cold and irreversible: the product over the lower transition state (kinetic) wins.",
+        "When it is cold, no product can climb back over its hump, so the one over the lower hump is what you keep. Here that is the 1,2 product, with H on C1, Br on C2.",
+        "Cold means the lower hump decides, which is the 1,2 route. It puts Br on C2, right beside the new H, and leaves the C=C at the end.",
+        "When it is cold and irreversible, you keep the product over the lower transition state, the kinetic one. It forms first and cannot go back.",
         prov("kinetic route read off the diagram's transition state heights and checked against diene_addition's kinetic call; name checked with OPSIN", OS_14_3),
-        conditions="one equivalent; " + COLD,
+        conditions="one equivalent, " + COLD,
         misses=[
             ("p14", r["p14"], "the 1,4 product",
-             "That is the deeper well, the stable one. Cold, nothing climbs back, so depth gets no vote: the lower hump decides."),
+             "That is the deeper well, the stable one. In the cold nothing climbs back, so depth does not count and the lower hump decides."),
         ],
     )
 
@@ -3773,9 +3817,9 @@ def node_produce_more() -> None:
         "There are two ways to put the H on. Draw the cation each one leaves, then keep one.",
         struct_visual(alkene, "2-methylpropene"),
         best, "the tert-butyl cation",
-        "H+ goes on the CH2 end, which leaves the + on the carbon carrying three carbons. Three alkyl groups donate into the empty orbital, so this cation forms much faster than the primary one.",
-        "Put the H on the CH2 end. The + then sits on the central carbon, with three carbons around it.",
-        "H+ adds to the end of the C=C that leaves the more substituted, more stable cation.",
+        "Putting H+ on the CH2 end leaves the + on the carbon that carries three carbons. Three alkyl groups donate into its empty orbital, so this cation forms much faster than the primary one.",
+        "Put the H on the CH2 end, so the + sits on the central carbon with three carbons around it to stabilise it.",
+        "H+ adds to the end of the C=C that leaves the more substituted cation. That cation is more stable, so it forms faster.",
         prov("both protonations built and ranked with the script's cation model (compare)", OS_7_9),
         concepts=CONCEPT_RES,
         misses=[(f"c{i}", c, f"the {degree_word(c)} cation",
@@ -3792,9 +3836,9 @@ def node_produce_more() -> None:
         "Two carbons could take the H. Compare the cations they leave.",
         struct_visual(alkene, "1-methylcyclohexene"),
         best, "the 1-methylcyclohexyl cation",
-        "H+ goes on the ring CH of the C=C, which leaves the + on the carbon carrying the methyl: three carbons around it, a tertiary cation.",
-        "Put the H on the C=C carbon that has an H already. The + lands on the carbon with the methyl.",
-        "Protonation leaves the more substituted cation: here, tertiary beats secondary.",
+        "When H+ adds to the ring CH of the C=C, the + is left on the carbon carrying the methyl. With three carbons around it, that is a tertiary cation.",
+        "Put the H on the C=C carbon that has an H already, so the + lands on the carbon with the methyl.",
+        "Protonation leaves the more substituted cation, since it is more stable. Here that means 3° over 2°.",
         prov("both protonations built and ranked with the script's cation model (compare)", OS_7_9),
         concepts=CONCEPT_RES,
         misses=[(f"c{i}", c, f"the {degree_word(c)} cation",
@@ -3811,9 +3855,9 @@ def node_produce_more() -> None:
         "Three sp3 carbons carry H. Draw the anion each one gives, then compare. Either contributor counts.",
         struct_visual(start, "pent-1-ene"),
         best, "the pent-1-en-3-yl anion, an allylic anion",
-        "Taking an H from C3 leaves a lone pair next to the C=C, so the charge is shared by C3 and C1. The other sp3 carbons give anions with no resonance and more alkyl groups pushing on them.",
-        "Take the H from C3, the allylic carbon, right next to the C=C. The pi bond shares the negative charge.",
-        "Resonance makes the allylic C-H the most acidic sp3 C-H in an alkene.",
+        "Taking an H from C3 leaves a lone pair next to the C=C, which lets C3 share the charge with C1. The other sp3 carbons give anions with no resonance and more alkyl groups pushing on them.",
+        "Take the H from C3, the allylic carbon, right next to the C=C, because the pi bond can then share the negative charge.",
+        "Resonance makes the allylic C-H the most acidic sp3 C-H in an alkene. The anion left behind spreads over two carbons.",
         prov("every sp3 carbanion of pent-1-ene built and ranked with the script's anion model (resonance, then orbital, then alkyl groups); contributors share one InChI", OS_7_9),
         concepts=CONCEPT_CARBANION, any_contributor=True,
         misses=[(f"a{i}", a, "an anion with no C=C beside it",
@@ -3828,13 +3872,13 @@ def node_produce_more() -> None:
     product = next((p for r, p in rows if r == best_rad), None) if best_rad is not None else None
     draw(
         "u1-rank-radical", "u1-rad-draw-bromination",
-        "Methylcyclohexane, Br2, light. Draw the major monobromide.",
+        "Methylcyclohexane reacts with Br2 and light. Draw the major monobromide.",
         "Br• takes one H first. Picture the radical each H would leave.",
         scheme_visual(start, "methylcyclohexane", "Br_2", "hν"),
         product, "1-bromo-1-methylcyclohexane",
-        "Br• is choosy: it takes the H that leaves the most stable radical. Here that is the tertiary ring carbon carrying the methyl, so Br ends up there.",
-        "Take the H from the carbon with three carbons around it, the tertiary one, then put Br where that H was.",
-        "Bromination goes through the most stable radical: tertiary beats secondary beats primary.",
+        "Br• is choosy and takes the H that leaves the most stable radical. Here that is the tertiary ring carbon carrying the methyl. Br ends up there.",
+        "Take the H from the carbon with three carbons around it, the tertiary one, then put Br where that H was, since that carbon gives the most stable radical.",
+        "Bromination goes through the most stable radical. So 3° beats 2°, which beats 1°.",
         prov("every H abstraction built, the radicals ranked with the script's radical model, Br placed on the winner; name checked with OPSIN", OS_10_5),
         concepts=CONCEPT_RADICAL,
         misses=[(f"b{i}", p, f"Br on a {degree_word(r)} carbon",
@@ -4027,6 +4071,8 @@ def emit() -> str:
         + ts(SORT_FIGURES)
         + ";\n"
     )
+    out.append("/** The drawing a right answer shows in a lesson's Starter (beats/parts/StarterPart.tsx), keyed by beat id. */")
+    out.append("export const STAGE_AB_SHOWN: Readonly<Record<string, McqVisual>> = " + ts(SHOWN) + ";\n")
     out.append("/** Drawings for the stage A and B worked examples (lessonExplainers.ts), keyed by name. No pool question draws them. */")
     out.append("export const STAGE_AB_WORKED_FIGURES: Readonly<Record<string, NamedFigure>> = " + ts(WORKED) + ";\n")
     return "\n".join(out)

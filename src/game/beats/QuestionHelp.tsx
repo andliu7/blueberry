@@ -39,7 +39,7 @@ export function QuestionHelp({ node, stage = null }: { readonly node: string; re
         <div role="dialog" aria-modal="true" aria-label="Help with this lesson" className="fixed inset-0 z-50 flex items-end justify-center bg-black/40" onClick={() => setOpen(false)}>
           <div className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-bb-card p-4 pb-6" onClick={(e) => e.stopPropagation()}>
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-scale-sm text-bb-muted-foreground">Your question is waiting. Nothing here is scored.</p>
+              <p className="text-scale-sm text-bb-muted-foreground">Your question is waiting. This page is not scored.</p>
               <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="rounded-xl border-2 border-bb-border px-3 py-1 text-scale-sm font-semibold">
                 Back to the question
               </button>

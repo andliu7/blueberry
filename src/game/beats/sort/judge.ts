@@ -154,7 +154,7 @@ export function judgeSort(
       result: { ...base, kind: "correct", cause: "matches_requested_route" },
       tier: null,
       explanation: content.problem.solution,
-      headline: "That is the ladder. Here is why it stands up.",
+      headline: "That is the ladder, and this is why it holds.",
       breakdown,
     };
   }
@@ -197,7 +197,7 @@ export function judgeSort(
       result: { ...base, kind: "invalid", cause: shapeCause(grading.cause) },
       tier: null,
       explanation: null,
-      headline: "Something went wrong reading that board. Nothing was recorded against it.",
+      headline: "Something went wrong reading that board. That try did not count.",
       breakdown,
     };
   }

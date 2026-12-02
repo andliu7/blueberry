@@ -168,8 +168,8 @@ export function gradeMcq(attempt: McqAttempt): McqReveal {
  */
 export function revealHeading(reveal: McqReveal): string {
   if (reveal.matchedAnswer) return "That is it.";
-  if (reveal.firstMeeting) return "Now you have seen it. Nothing was riding on this one.";
-  return "Not yet, and this is a common road.";
+  if (reveal.firstMeeting) return "Now you have seen it. This one did not count.";
+  return "Not yet. This is a common wrong turn.";
 }
 
 /** Beats authored for this node that are allowed at this rung. */

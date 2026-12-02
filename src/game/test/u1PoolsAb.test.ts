@@ -46,7 +46,8 @@ import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures"
 // "Draw it" items, all under their own ids, which changes no size.
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   // 5 since 24 Oct: u1-allylic-plus-carbon, the one tap before the cation drawing (audit 23 Oct, first-timer #5).
-  "u1-allylic": 5,
+  // 6 since 19 Nov: u1-allylic-where-c4, so Practice has enough questions the Starter does not use (lesson parts).
+  "u1-allylic": 6,
   "u1-rank-cation": 13,
   "u1-rank-anion": 13,
   // 12 since 3 Nov: u1-rad-vs-cation, the cation and radical rules side by side (Unit 1 review suggestion 4).

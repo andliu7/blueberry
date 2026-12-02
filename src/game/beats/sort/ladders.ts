@@ -373,9 +373,8 @@ const OXIDATION_LADDER = sortContent({
             "above the primary alcohol.",
           why:
             "The alcohol carbon has one bond to oxygen and the alkane carbon has none, so the " +
-            "alcohol sits one rung higher. It is a small gap and it is a real one: turning an " +
-            "alkane C-H into an alcohol is an oxidation, which is why it takes a reagent and does " +
-            "not simply happen.",
+            "alcohol sits one rung higher. The gap is small but real: turning an alkane C-H " +
+            "into an alcohol is an oxidation, so it takes a reagent.",
           lookAt:
             "Compare those two carbons directly. One carries an O-H and one carries only hydrogens.",
         },

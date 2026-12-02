@@ -15,15 +15,15 @@
  * no donor; u1-rank-radical opens on plain alkyl radicals, with no C=C).
  */
 export const U1_FIRST_STEPS: Readonly<Record<string, string>> = {
-  "u1-rank-cation": "First step: count the carbons bonded to each charged carbon.",
-  "u1-rank-anion": "First step: ask what alkyl groups do to a full lone pair. They push in, and that hurts.",
-  "u1-rank-radical": "First step: look for a C=C next to each radical carbon. With none, count the carbons on the radical carbon, as for cations.",
-  "u1-energy-diagram": "First step: find the lower hump and the deeper well. The hump sets speed, the well sets stability.",
-  "u1-hx-dienes": "First step: put H+ on the end carbon that leaves the more substituted cation.",
-  "u1-x2": "First step: as with HX, put X+ on C1 and find the two carbons that share the charge.",
-  "u1-nbs-practice": "First step: circle every carbon bonded to a C=C carbon. Those are the allylic carbons.",
-  "u1-da-predict": "First step: join the diene's two end carbons to the dienophile's C=C. If the diene carries a donor, find its δ− end before you join.",
-  "u1-da-3d": "First step: draw the flat ring, then decide where each group points.",
+  "u1-rank-cation": "Start by counting the carbons bonded to each charged carbon.",
+  "u1-rank-anion": "Start by asking what alkyl groups do to a full lone pair. They push in, and that hurts.",
+  "u1-rank-radical": "Start by looking for a C=C next to each radical carbon. With none, count the carbons on the radical carbon, as for cations.",
+  "u1-energy-diagram": "Start by finding the lower hump and the deeper well. The hump sets speed, the well sets stability.",
+  "u1-hx-dienes": "Start by putting H+ on the end carbon that leaves the more substituted cation.",
+  "u1-x2": "As with HX, start by putting X+ on C1 and finding the two carbons that share the charge.",
+  "u1-nbs-practice": "Start by circling every carbon bonded to a C=C carbon. Those are the allylic carbons.",
+  "u1-da-predict": "Start by joining the diene's two end carbons to the dienophile's C=C. If the diene carries a donor, find its δ− end before you join.",
+  "u1-da-3d": "Start by drawing the flat ring, then decide where each group points.",
 };
 
 /** The beat with its lesson's first step leading the brief, or the beat unchanged when the lesson has none. */

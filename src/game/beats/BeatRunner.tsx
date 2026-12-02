@@ -104,6 +104,7 @@ import {
   lessonHasDraft,
   lessonMeetBeats,
   lessonPoolItems,
+  lessonStereoItems,
   stepHasDraft,
   stepRecogniseBeats,
   missedMcqIdsFrom,
@@ -124,15 +125,18 @@ import {
 import { browserStorage, clearSave, loadLesson, resumePool, saveLesson, savedCount, type LessonResume, type McqSave, type PoolSave } from "../resume/lessonSave";
 import { ResumePrompt } from "../resume/ResumePrompt";
 import { skipAheadTestId, unitIdForNode, type LessonRating, type Pace } from "./pace";
-import { hrefForLesson, hrefForReview, hrefForTab } from "../app/routes";
+import { hashParam, hrefForLesson, hrefForReview, hrefForTab } from "../app/routes";
 import { guideParam } from "../guide/guideLink";
 import { QuestionHelp } from "./QuestionHelp";
+import { partsFor } from "./parts/plan";
 import "./beat-chrome.css";
 
 // The resolution API lives in template.ts now: one table and one ordering
 // for the plan, the pathway and the tests. Re-exported to keep import paths.
 export { LADDER_FOR_NODE, nodeHasBeat, resolveBeat, type ResolvedBeat } from "./template";
 import type { ResolvedBeat } from "./template";
+import type { PoolEntry } from "../content/u1/types";
+import type { StereoPoolEntry } from "../sandbox/stereoWalkSpec";
 import { plural } from "@/lib/helpers";
 
 /** The match boards authored for one pathway node. None gives an empty list. */
@@ -154,6 +158,8 @@ const McqRunner = lazy(() => import("./mcq/McqRunner").then((m) => ({ default: m
 // StreakScreen reads the progress store, which this file only ever imports
 // dynamically.
 const StreakScreen = lazy(() => import("../lesson/StreakScreen").then((m) => ({ default: m.StreakScreen })));
+// The four-part lesson (parts/PartsLesson.tsx), for a node with a generated parts row.
+const PartsLesson = lazy(() => import("./parts/PartsLesson"));
 const MatchBoard = lazy(() => import("./match/MatchBoard").then((m) => ({ default: m.MatchBoard })));
 const SortBeatView = lazy(() => import("./sort/SortBeatView").then((m) => ({ default: m.SortBeatView })));
 // A Unit 0 chapter's story scene, played after the scene node's guess-first question.
@@ -204,7 +210,25 @@ export interface BeatRunnerProps {
  * should be unreachable from the pathway, which only links nodes that pass
  * nodeHasBeat, but a deep link can still arrive by hand.
  */
-export function BeatRunner({ node, level = 1, onExit, reducedMotion = false, challenge = false, pace: paceProp = 0 }: BeatRunnerProps) {
+export function BeatRunner(props: BeatRunnerProps) {
+  // A LESSON WITH PARTS (documentation/designs/lesson-parts.md): a node with a
+  // generated parts row plays Starter, Learn, Practice and Wrap, in its row's
+  // order, and none of the seven-slot machinery below mounts for it. A
+  // Challenge keeps its own run. A node without a row plays as it always has.
+  // On the dev server only, "?parts=0" plays the lesson as it was, to measure before against after.
+  const asBefore = import.meta.env.DEV && hashParam("parts") === "0";
+  const parts = props.challenge === true || asBefore ? null : partsFor(props.node);
+  if (parts !== null) {
+    return (
+      <Suspense fallback={<p role="status">Loading the lesson.</p>}>
+        <PartsLesson key={props.node} node={props.node} parts={parts} pace={props.pace ?? 0} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit} />
+      </Suspense>
+    );
+  }
+  return <SlotRunner {...props} />;
+}
+
+function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge = false, pace: paceProp = 0 }: BeatRunnerProps) {
   // The pace is read ONCE, when the lesson opens: useState keeps its first
   // value and ignores later props. This lesson's own clear and rating change
   // the journal (and so the parent's pace) before it ends, and the plan must
@@ -663,7 +687,7 @@ export function BeatRunner({ node, level = 1, onExit, reducedMotion = false, cha
   if (plan === null || run === null) {
     return (
       <div className="beat-runner beat-runner--empty" role="status">
-        <p>This lesson is still being written. Nothing here is lost: pick another node and come back.</p>
+        <p>This lesson is still being written. Pick another lesson and come back.</p>
         <Press onClick={onExit}>
           Back to the pathway
         </Press>
@@ -777,10 +801,12 @@ export function BeatRunner({ node, level = 1, onExit, reducedMotion = false, cha
   );
 
   // The pool items each kind of pool step plays, named once so the save can check them.
-  const itemEntries =
-    step?.beat.kind === "poolSort" || step?.beat.kind === "poolMatch" || step?.beat.kind === "draw" || step?.beat.kind === "poolKeq"
-      ? lessonPoolItems(step.beat.node, step.beat.kind === "poolSort" ? "sort" : step.beat.kind === "poolMatch" ? "match" : step.beat.kind === "poolKeq" ? "keqTyped" : "draw")
-      : [];
+  const itemEntries: readonly (PoolEntry | StereoPoolEntry)[] =
+    step?.beat.kind === "poolStereo"
+      ? lessonStereoItems(step.beat.node)
+      : step?.beat.kind === "poolSort" || step?.beat.kind === "poolMatch" || step?.beat.kind === "draw" || step?.beat.kind === "poolKeq"
+        ? lessonPoolItems(step.beat.node, step.beat.kind === "poolSort" ? "sort" : step.beat.kind === "poolMatch" ? "match" : step.beat.kind === "poolKeq" ? "keqTyped" : "draw")
+        : [];
   const drawEntries =
     drawsPending && (step?.beat.kind === "mechanism" || step?.beat.kind === "resonance") ? lessonPoolItems(step.beat.draws ?? "", "draw") : [];
   const recycleEntries = recyclingDraws ? recyclePoolEntriesFor(run.plan, missedPoolIdsOf(run)) : [];
@@ -924,7 +950,7 @@ export function BeatRunner({ node, level = 1, onExit, reducedMotion = false, cha
           />
         ) : null}
 
-        {step?.beat.kind === "poolSort" || step?.beat.kind === "poolMatch" || step?.beat.kind === "draw" || step?.beat.kind === "poolKeq" ? (
+        {step?.beat.kind === "poolSort" || step?.beat.kind === "poolMatch" || step?.beat.kind === "draw" || step?.beat.kind === "poolKeq" || step?.beat.kind === "poolStereo" ? (
           // The node's pool ladders, boards or drawings, one after another (PoolItemsStep.tsx).
           <PoolItemsStep
             key={`${step.beat.kind}:${run.index}`}
@@ -1109,7 +1135,7 @@ function TrainerBeat({
     if (mindBlown) markResonanceSeen(browserStorage());
   }, [mindBlown]);
   if (question === null) {
-    return <p role="status">This mechanism is not authored yet. Pick another node and come back.</p>;
+    return <p role="status">This mechanism is not written yet. Pick another lesson and come back.</p>;
   }
   return (
     <TrainerScreen
@@ -1239,7 +1265,7 @@ function RewardSlot({
           ) : null}
           {outcome === "failed" ? (
             <p className="text-scale-sm text-bb-muted-foreground">
-              This node is still cleared, and Practice is open whenever you want another look.
+              This lesson is still cleared, and Practice is open whenever you want another look.
             </p>
           ) : null}
         </div>
@@ -1316,7 +1342,7 @@ const RATINGS: readonly { readonly rating: LessonRating; readonly label: string 
  * section test as "Skip ahead" when it was easy. The tap, once made, decides
  * which; before that, the pace this lesson was played at does.
  */
-function PaceRow({ node, pace }: { readonly node: string; readonly pace: Pace }) {
+export function PaceRow({ node, pace }: { readonly node: string; readonly pace: Pace }) {
   const [rated, setRated] = useState<LessonRating | null>(null);
   const rate = (rating: LessonRating) => {
     setRated(rating);

@@ -1975,7 +1975,7 @@ def active_section(facts: dict) -> None:
     # --- NBS ---------------------------------------------------------------
     def nbs_misses(alkene: str) -> list:
         vin = vinyl_bromides(alkene)
-        out = [(f"vinyl{i}", v, "a Br on the C=C", "That H sits on a C=C carbon. NBS takes the H whose radical can share its odd electron with the C=C, which is never one on the double bond itself.")
+        out = [(f"vinyl{i}", v, "a Br on the C=C", "That H sits on a C=C carbon. NBS takes the H whose radical can share its odd electron with the C=C. That is never one on the double bond itself.")
                for i, v in enumerate(vin)]
         out += [(f"far{i}", f, "a Br too far from the C=C", "That carbon has no C=C beside it, so the radical left there cannot share its odd electron with the pi bond. NBS takes the H whose radical can.")
                 for i, f in enumerate(non_allylic_bromides(alkene))]
@@ -1985,37 +1985,37 @@ def active_section(facts: dict) -> None:
 
     active_draw(
         "u1-nbs", "u1-cd-nbs-draw-cyclohexene",
-        "Cyclohexene, NBS, light. Draw the product.",
+        "Draw the product of cyclohexene with NBS and light.",
         "Decide which C-H breaks first.",
         _scheme(card_figure(MOL["cyclohexene"]), "cyclohexene", "NBS", "hν, CCl_4"),
         one(nbs["cyclohexene"]["products"]), "3-bromocyclohexene",
-        "Br replaces an H on the carbon next to the C=C. The allylic radical's two ends are equivalent in the ring, so one product forms.",
-        "Br replaces an H on a carbon right beside the C=C, and the C=C stays where it was in the ring.",
-        "NBS swaps an allylic H for Br and leaves the C=C in place.",
-        P_NBS, "resonance_delocalisation", conditions="NBS, light, CCl4; low Br2 so the C=C is not attacked",
+        "Br replaces an H on the carbon next to the C=C. In the ring the allylic radical's two ends are equivalent, so only one product forms.",
+        "Br replaces an H on a carbon right beside the C=C, because that allylic C-H is the weakest. The C=C stays where it was in the ring.",
+        "NBS swaps an allylic H for Br and leaves the C=C in place. It keeps Br2 too dilute to add across the C=C.",
+        P_NBS, "resonance_delocalisation", conditions="NBS, light, CCl4 (low Br2, so the C=C is not attacked)",
         misses=nbs_misses(MOL["cyclohexene"]),
     )
     active_draw(
         "u1-nbs-practice", "u1-cd-nbs-draw-cyclopentene",
-        "Cyclopentene, NBS, light. Draw the product.",
-        "Same reagent as before, in a five-membered ring.",
+        "Draw the product of cyclopentene with NBS and light.",
+        "This is the same reagent as before, in a five-membered ring.",
         _scheme(card_figure(MOL["cyclopentene"]), "cyclopentene", "NBS", "hν, CCl_4"),
         one(nbs["cyclopentene"]["products"]), "3-bromocyclopentene",
         "The allylic radical's two ends are equivalent in the ring, so Br on either one gives 3-bromocyclopentene.",
-        "Put Br on a carbon next to the C=C and keep the double bond where it was.",
-        "NBS brominates the allylic carbon. Symmetric ends give one product.",
+        "Put Br on a carbon next to the C=C and keep the double bond where it was. Either end of the radical gives this same drawing, so there is one answer.",
+        "NBS brominates the allylic carbon. When the radical's two ends are equivalent, both lead to the same compound, so there is one product.",
         P_NBS, "resonance_delocalisation", conditions="NBS, light, CCl4", at=2,
         misses=nbs_misses(MOL["cyclopentene"]),
     )
     active_draw(
         "u1-quiz-c", "u1-cd-qc-draw-isobutylene",
-        "2-Methylpropene, NBS, light. Draw the product.",
+        "Draw the product of 2-methylpropene with NBS and light.",
         "Draw the radical first, then both places the Br could land.",
         _scheme(card_figure(MOL["isobutylene"]), "2-methylpropene", "NBS", "hν, CCl_4"),
         one(nbs["isobutylene"]["products"]), "3-bromo-2-methylprop-1-ene",
         "Both ends of the radical are CH2 groups on the same carbon, so the direct and shifted products are one molecule.",
-        "Br goes on a CH3 carbon, and one C=C stays. Shifting the double bond gives the same drawing.",
-        "Equivalent radical ends give one NBS product.",
+        "Br goes on a CH3 carbon while one C=C stays. Shifting the double bond gives the same drawing because the radical's two ends match.",
+        "Equivalent radical ends give one NBS product. Br on either end makes the same molecule.",
         P_NBS, "resonance_delocalisation", conditions="NBS, light, CCl4", at=2,
         misses=nbs_misses(MOL["isobutylene"]),
     )
@@ -2026,7 +2026,7 @@ def active_section(facts: dict) -> None:
         return {"kind": "pair", "a": {"figure": card_figure(MOL[a]), "name": a_name}, "b": {"figure": card_figure(MOL[b]), "name": b_name}}
 
     NO_ENE = ("The diene's old middle bond becomes a C=C in the new ring. Every Diels-Alder product made from an alkene keeps exactly one.")
-    MOVED_ENE = ("The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond.")
+    MOVED_ENE = ("The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond.")
 
     def da_misses(answer: str | None) -> list:
         if answer is None:
@@ -2038,13 +2038,13 @@ def active_section(facts: dict) -> None:
     acro = one(da["butadiene+acrolein"])
     active_draw(
         "u1-da", "u1-cd-da-draw-acrolein",
-        "Butadiene and propenal, heat. Draw the Diels-Alder product.",
+        "Heat butadiene with propenal. Draw the Diels-Alder product.",
         "Find which carbon of each partner makes a new bond before you draw.",
         pair("butadiene", "buta-1,3-diene", "acrolein", "propenal"),
         acro, "cyclohex-3-ene-1-carbaldehyde",
-        "The diene's ends bond to the two alkene carbons of propenal, closing a six-membered ring. The leftover C=C sits between the old C2 and C3, and the CHO rides along on the ring.",
-        "New bonds at C1 and C4 of the diene, new C=C at C2-C3. Draw the six-membered ring, then put its one C=C across from the carbon that carries the CHO.",
-        "Diels-Alder: two new sigma bonds, one ring, the new C=C where the diene's single bond was.",
+        "The diene's ends bond to the two alkene carbons of propenal, closing a six-membered ring. The leftover C=C sits at the old C2-C3, while the CHO rides along on the ring.",
+        "The new bonds form at C1 and C4 of the diene, so the new C=C ends up at C2-C3. Draw the six-membered ring, then put its one C=C across from the carbon that carries the CHO.",
+        "A Diels-Alder makes two new sigma bonds and one ring. The diene's two C=C go into those sigma bonds. The new C=C goes where the diene's single bond was.",
         P_DA, "diels_alder_geometry", conditions="heat", misses=da_misses(acro),
     )
     # CHANGED 24 Oct (audit 23 Oct, close behind): the Dienes lesson used to draw
@@ -2054,28 +2054,28 @@ def active_section(facts: dict) -> None:
     dmb = one(da["dimethylbutadiene+ethene"])
     active_draw(
         "u1-dienes", "u1-cd-dienes-draw-dmb",
-        "2,3-Dimethylbutadiene and ethene, heat. Draw the product.",
-        "No wedges needed. Find the diene's two end carbons first.",
+        "Heat 2,3-dimethylbutadiene with ethene. Draw the product.",
+        "You do not need wedges. Find the diene's two end carbons first.",
         pair("dimethylbutadiene", "2,3-dimethylbuta-1,3-diene", "ethene", "ethene"),
         dmb, "1,2-dimethylcyclohexene",
         "The diene's two end carbons bond to the two ethene carbons, closing a six-membered ring. The new C=C sits where the diene's single bond was, between the two carbons that carry the methyls.",
-        "New bonds at the diene's C1 and C4. Draw the six-membered ring, then put its one C=C between the two methyl-bearing carbons.",
-        "The diene's ends make the two new sigma bonds, and its middle single bond becomes the ring's C=C.",
+        "The new bonds form at the diene's C1 and C4. Draw the six-membered ring, then put its one C=C between the two methyl-bearing carbons, since those were C2 and C3.",
+        "The diene's ends make the two new sigma bonds, which is why its middle single bond becomes the ring's C=C.",
         P_DA, "diels_alder_geometry", conditions="heat", misses=da_misses(dmb),
     )
     acn = one(da["butadiene+acrylonitrile"])
     active_draw(
         "u1-dienophiles", "u1-cd-phile-draw-acrylonitrile",
-        "Butadiene and acrylonitrile, heat. Draw the product.",
+        "Heat butadiene with acrylonitrile. Draw the product.",
         "Acrylonitrile has two pi systems. Decide which one is the dienophile.",
         pair("butadiene", "buta-1,3-diene", "acrylonitrile", "acrylonitrile"),
         acn, "cyclohex-3-ene-1-carbonitrile",
-        "The C=C of acrylonitrile is the dienophile; the C≡N only pulls electrons out of it. The product is a cyclohexene with CN on the carbon that was the CH of acrylonitrile.",
-        "Only the C=C of acrylonitrile reacts; the C≡N stays a substituent. Close the ring with the C=C.",
-        "The withdrawing group activates the dienophile and ends up as a substituent on the new ring.",
+        "The C=C of acrylonitrile is the dienophile. The C≡N only pulls electrons out of it. The product is a cyclohexene with CN on the carbon that was the CH of acrylonitrile.",
+        "Only the C=C of acrylonitrile reacts, so the C≡N stays a substituent. Close the ring with the C=C.",
+        "The withdrawing group activates the dienophile by lowering its LUMO. It ends up as a substituent on the new ring.",
         P_DA, "ewg_edg_rubric", conditions="heat",
         misses=[("cn-ring", nitrile_as_dienophile(MOL["butadiene"], MOL["acrylonitrile"]), "the ring closed through the C≡N",
-                 "That ring used the C≡N as the dienophile. The nitrile only pulls electrons out of the C=C next to it, which is the bond that reacts.")]
+                 "That ring used the C≡N as the dienophile. The nitrile only pulls electrons out of the C=C next to it. That C=C is the bond that reacts.")]
         + da_misses(acn),
     )
 
@@ -2097,17 +2097,17 @@ def active_section(facts: dict) -> None:
     reg = da["regio"]["isoprene+acrolein"]
     active_draw(
         "u1-da-predict", "u1-cd-pred-draw-para",
-        "Isoprene and propenal, heat. Draw the major product.",
-        "The two can line up two ways. Decide which way wins before you draw.",
+        "Heat isoprene with propenal. Draw the major product.",
+        "The two can line up two ways. Work out which way gives the major product before you draw.",
         pair("isoprene", "isoprene", "acrolein", "propenal"),
         reg["major"] if reg["relation"] == "para" else None, "4-methylcyclohex-3-ene-1-carbaldehyde",
-        "The CH3 on isoprene's C2 donates a little and puts δ− on C1. The C=O of propenal puts δ+ on its CH2 end. Join δ− to δ+ and CH3 and CHO land 1,4 on the ring, the product chemists call para.",
-        "A 2-substituted diene gives the 1,4 product. Draw the cyclohexene, put CH3 on the ring C=C, and CHO three carbons away, across the ring.",
-        "2-Substituted dienes give the 1,4 product on the ring (para): the δ− end of the diene joins the δ+ end of the dienophile.",
+        "The CH3 on isoprene's C2 donates a little and puts δ− on C1. The C=O of propenal puts δ+ on its CH2 end. Joining δ− to δ+ leaves CH3 and CHO 1,4 on the ring, the product chemists call para.",
+        "A 2-substituted diene gives the 1,4 product, because its δ− end is C1. Draw the cyclohexene, put CH3 on the ring C=C, and CHO three carbons away, across the ring.",
+        "A 2-substituted diene gives the 1,4 product on the ring, para. The δ− end of the diene joins the δ+ end of the dienophile.",
         "scripts/u1_pools_cd.py section 3 (resonance picture, delta-minus end to delta-plus end, asserted equal to the Huckel pairing; para read off the product) and section 8; name checked with OPSIN.",
         "ewg_edg_rubric", conditions="heat", at=2,
         misses=[("meta", other_regio("isoprene+acrolein"), other_regio_label("isoprene+acrolein"),
-                 "Right ring, wrong alignment: CH3 and CHO end up 1,3. Line up the diene's most electron-rich end with the dienophile's most electron-poor carbon.")],
+                 "The ring is right but the alignment is wrong. CH3 and CHO end up 1,3. Line up the diene's most electron-rich end with the dienophile's most electron-poor carbon.")],
     )
     target = "CC1=C(C)CC(C=O)CC1"
     pairs = retro(target)
@@ -2124,9 +2124,9 @@ def active_section(facts: dict) -> None:
         "Start from the ring C=C and run the reaction in reverse.",
         {"kind": "structure", "figure": figure(target), "name": "3,4-dimethylcyclohex-3-ene-1-carbaldehyde"},
         diene, "2,3-dimethylbuta-1,3-diene",
-        "The ring C=C was C2-C3 of the diene. The two sigma bonds that formed sit one carbon away from it on each side; cutting them gives back propenal and 2,3-dimethylbutadiene, whose methyls sat on C2 and C3.",
-        "Find the ring C=C. The diene is the four carbons starting one carbon either side of it, with a C=C at each end.",
-        "Retro Diels-Alder: the ring C=C marks the diene's old C2-C3 bond.",
+        "The ring C=C was C2-C3 of the diene. The two sigma bonds that formed sit one carbon away from it on either side. Cutting them gives back propenal and 2,3-dimethylbutadiene, whose methyls sat on C2 and C3.",
+        "Find the ring C=C, because it was the diene's C2-C3. The diene is the four carbons starting one carbon either side of it, with a C=C at each end.",
+        "In a retro Diels-Alder, the ring C=C marks the diene's old C2-C3 bond. That is where the forward reaction put the new pi bond.",
         P_RETRO, "diels_alder_geometry", conditions="heat", at=6,
         misses=[("phile", phile, "the dienophile half",
                  "That is the two-carbon piece that carried the CHO. The question asks for the four-carbon piece.")],
@@ -2134,13 +2134,13 @@ def active_section(facts: dict) -> None:
     dmad = one(da["butadiene+dmad"])
     active_draw(
         "u1-quiz-d", "u1-cd-qd-draw-dmad",
-        "Butadiene and DMAD, heat. Draw the product.",
+        "Heat butadiene with DMAD. Draw the product.",
         "DMAD is an alkyne. Count the pi bonds it has before and after.",
         pair("butadiene", "buta-1,3-diene", "dmad", "DMAD"),
         dmad, "dimethyl cyclohexa-1,4-diene-1,2-dicarboxylate",
-        "The triple bond uses one pi bond to form the ring and keeps the other, so the product has two C=C: one from the diene's old C2-C3 and one carrying both esters.",
-        "An alkyne dienophile leaves a second C=C in the ring. Close the six-membered ring, then put a C=C between the two ester carbons as well as across from them.",
-        "An alkyne dienophile gives a cyclohexa-1,4-diene.",
+        "The triple bond uses one pi bond to form the ring but keeps the other, so the product has two C=C. One sits at the diene's old C2-C3, the other carries both esters.",
+        "An alkyne dienophile leaves a second C=C in the ring, because only one of its two pi bonds reacts. Close the six-membered ring, then put a C=C between the two ester carbons as well as across from them.",
+        "An alkyne dienophile gives a cyclohexa-1,4-diene, since its second pi bond survives across the ring from the new one.",
         P_DA, "diels_alder_geometry", conditions="heat", at=2,
         misses=[("one-ene", one_ene_saturated(dmad, "O") if dmad else None, "the product of an alkene dienophile",
                  "That is what an alkene would give. A triple bond has two pi bonds and spends only one making the ring.")],
@@ -2150,13 +2150,13 @@ def active_section(facts: dict) -> None:
     conj, cumu = conjugated_moves(MOL["penta14diene"])
     active_draw(
         "u1-mo", "u1-cd-mo-draw-conjugated",
-        "Move one C=C of penta-1,4-diene so the pi system is conjugated. Draw it.",
+        "Move one C=C of penta-1,4-diene to make a conjugated pi system. Draw it.",
         "Keep all five carbons in one chain and keep two C=C.",
         {"kind": "structure", "figure": card_figure(MOL["penta14diene"]), "name": "penta-1,4-diene"},
         conj[0] if len(conj) == 1 else None, "penta-1,3-diene",
-        "Conjugated means the two C=C are joined by one single bond, so their four p orbitals line up into one pi system. In penta-1,3-diene they share C2-C3.",
-        "Slide the C4=C5 bond to C3=C4. Now only the C2-C3 single bond separates the two C=C.",
-        "Two C=C joined by exactly one single bond form one conjugated pi system.",
+        "Conjugated means one single bond links the two C=C, so their four p orbitals line up into one pi system. In penta-1,3-diene that link is the C2-C3 bond.",
+        "Slide the C4=C5 bond to C3=C4. Now only the C2-C3 single bond separates the two C=C, which puts them in conjugation.",
+        "Two C=C joined by exactly one single bond form one conjugated pi system. Their p orbitals sit on neighbouring carbons and overlap.",
         "scripts/u1_pools_cd.py section 8 (every one-bond move of a C=C enumerated; conjugated and cumulated results told apart by RDKit); name checked with OPSIN.",
         "resonance_delocalisation", at=2,
         misses=[("start", MOL["penta14diene"], "the starting diene",
@@ -2168,17 +2168,17 @@ def active_section(facts: dict) -> None:
     mvk = da["regio"]["isoprene+mvk"]
     active_draw(
         "u1-exam", "u1-cd-exam-draw-mvk",
-        "Isoprene and methyl vinyl ketone, heat. Draw the major product.",
+        "Heat isoprene with methyl vinyl ketone. Draw the major product.",
         "Two alignments are possible. Pick the major one before you draw.",
         pair("isoprene", "isoprene", "mvk", "methyl vinyl ketone"),
         mvk["major"] if mvk["relation"] == "para" else None, "1-(4-methylcyclohex-3-en-1-yl)ethan-1-one",
-        "Isoprene's methyl on C2 puts δ− on C1, the end next to it. The ketone puts δ+ on the CH2 end of methyl vinyl ketone. Joining δ− to δ+ puts CH3 and the acetyl group 1,4 on the ring: the para product. In orbital terms, the biggest HOMO lobe meets the biggest LUMO lobe.",
-        "A 2-substituted diene gives the 1,4 product: draw the cyclohexene, CH3 on the ring C=C, and the C(=O)CH3 three carbons away, across the ring.",
-        "2-Substituted dienes give the 1,4 product on the ring (para): the δ− end of the diene joins the δ+ end of the dienophile.",
+        "Isoprene's methyl on C2 puts δ− on C1, the end next to it, while the ketone puts δ+ on the CH2 end of methyl vinyl ketone. Joining δ− to δ+ puts CH3 and the acetyl group 1,4 on the ring, the para product. In orbital terms, the biggest HOMO lobe meets the biggest LUMO lobe.",
+        "Because the δ− end of a 2-substituted diene is C1, it gives the 1,4 product. Draw the cyclohexene, CH3 on the ring C=C, and the C(=O)CH3 three carbons away, across the ring.",
+        "The δ− end of the diene joins the δ+ end of the dienophile. That is why 2-substituted dienes give the 1,4 product on the ring (para).",
         "scripts/u1_pools_cd.py section 3 (resonance picture, delta-minus end to delta-plus end, asserted equal to the Huckel pairing; para read off the product) and section 8; name checked with OPSIN.",
         "ewg_edg_rubric", conditions="heat",
         misses=[("meta", other_regio("isoprene+mvk"), other_regio_label("isoprene+mvk"),
-                 "Right ring, wrong alignment: CH3 and the acetyl end up 1,3. Join the diene's δ− end to the dienophile's δ+ CH2.")]
+                 "The ring is right but the alignment is wrong. CH3 and the acetyl end up 1,3. Join the diene's δ− end to the dienophile's δ+ CH2.")]
         + da_misses(mvk["major"]),
     )
 
@@ -2189,13 +2189,13 @@ def active_section(facts: dict) -> None:
     norb = one(da["cyclopentadiene+ethene"])
     active_draw(
         "u1-da-stereo", "u1-cd-st-draw-norbornene",
-        "Cyclopentadiene and ethene, heat. Draw the product.",
-        "No wedges needed. Keep track of every carbon in the five-membered ring.",
+        "Heat cyclopentadiene with ethene. Draw the product.",
+        "You do not need wedges. Keep track of every carbon in the five-membered ring.",
         pair("cyclopentadiene", "cyclopentadiene", "ethene", "ethene"),
         norb, "bicyclo[2.2.1]hept-2-ene",
-        "Cyclopentadiene's ends bond to the two ethene carbons. Its CH2 was between those ends, so it ends up as a one-carbon bridge over the new six-membered ring: a bridged bicycle.",
-        "The CH2 of the five-membered ring becomes a bridge. Draw the new six-membered ring with its C=C, then join the two carbons that made new bonds with that one CH2.",
-        "A cyclic diene gives a bridged product: the ring atoms between the diene's ends become the bridge.",
+        "Cyclopentadiene's ends bond to the two ethene carbons. Its CH2 was between those ends, so it ends up as a one-carbon bridge over the new six-membered ring. The product is a bridged bicycle.",
+        "The CH2 of the five-membered ring becomes a bridge, because it links the two carbons that make new bonds. Draw the new six-membered ring with its C=C, then join those two carbons with that one CH2.",
+        "A cyclic diene gives a bridged product, since the ring atoms between the diene's ends become the bridge.",
         P_DA, "diels_alder_geometry", conditions="heat", at=3,
         misses=[("no-ene", saturated(norb) if norb else None, "a bicycle with no C=C", NO_ENE)],
     )
@@ -2205,43 +2205,43 @@ def active_section(facts: dict) -> None:
     flat_diester = flat(cis[0]) if cis else None
     active_draw(
         "u1-da-stereo", "u1-cd-st-draw-maleate",
-        "Butadiene and dimethyl maleate, heat. Draw the product with wedges.",
+        "Heat butadiene with dimethyl maleate. Draw the product with wedges.",
         "Use the wedge tool on the bond to each ester.",
         pair("butadiene", "buta-1,3-diene", "dimethylmaleate", "dimethyl maleate"),
         cis[0] if len(cis) == 1 else None, "cis-dimethyl cyclohex-4-ene-1,2-dicarboxylate",
-        "The Diels-Alder is one concerted step, so the dienophile's geometry survives. Maleate's esters are cis, so they end up on the same face of the new ring: both wedged, or both dashed.",
-        "Cis stays cis. Draw both esters on wedges, the same face of the ring.",
-        "Groups cis on the dienophile end up cis in the product.",
+        "The Diels-Alder is one concerted step, so the dienophile's geometry survives. Maleate's esters start cis, so they end up on the same face of the new ring, both wedged or both dashed.",
+        "Cis stays cis, because both new bonds form on one face. Draw both esters on wedges, the same face of the ring.",
+        "Groups cis on the dienophile end up cis in the product. Both new bonds form on one face in a single step.",
         "scripts/u1_pools_cd.py section 5 (cis and trans diesters enumerated, faces measured on embedded 3D) and section 8; graded on relative stereo.",
         "diels_alder_geometry", conditions="heat", stereo=True,
         misses=[("trans", trans[0] if trans else None, "the trans diester",
                  "One ester up and one down is what dimethyl fumarate gives. Maleate's esters start on the same side and the one-step reaction keeps them there."),
                 ("flat", flat_diester, "the ring with no wedges",
-                 "Right atoms. This item is about where the esters point, so put a wedge on each ester bond.")],
+                 "The atoms are right. This item is about where the esters point. Put a wedge on each ester bond.")],
     )
     active_draw(
         "u1-da-3d", "u1-cd-3d-draw-fumarate",
-        "Butadiene and dimethyl fumarate, heat. Draw the product with wedges.",
+        "Heat butadiene with dimethyl fumarate. Draw the product with wedges.",
         "Use the wedge and dash tools on the bonds to the esters.",
         pair("butadiene", "buta-1,3-diene", "dimethylfumarate", "dimethyl fumarate"),
         trans[0] if len(trans) == 2 else None, "trans-dimethyl cyclohex-4-ene-1,2-dicarboxylate",
-        "Fumarate's esters are trans, and the concerted reaction keeps them trans: one on a wedge, one on a dash. It forms as a racemic pair, so either mirror image is right.",
-        "Trans stays trans. Put one ester on a wedge and the other on a dash.",
-        "Groups trans on the dienophile end up trans in the product.",
+        "Fumarate's esters are trans, so the concerted reaction keeps them trans, one on a wedge, one on a dash. It forms as a racemic pair, so either mirror image is right.",
+        "Trans stays trans, because the reaction is concerted. Put one ester on a wedge and the other on a dash.",
+        "Groups trans on the dienophile end up trans in the product, because the concerted reaction keeps the dienophile's geometry.",
         "scripts/u1_pools_cd.py section 5 (cis and trans diesters enumerated, faces measured on embedded 3D) and section 8; graded on relative stereo.",
         "diels_alder_geometry", conditions="heat", at=2, stereo=True,
         misses=[("cis", cis[0] if cis else None, "the cis diester",
                  "Both esters on the same face is what dimethyl maleate gives. Fumarate's esters start on opposite sides and stay there."),
                 ("flat", flat_diester, "the ring with no wedges",
-                 "Right atoms. This item is about where the esters point, so put a wedge on one ester bond and a dash on the other.")],
+                 "The atoms are right. This item is about where the esters point, so put a wedge on one ester bond and a dash on the other.")],
     )
 
     # --- Match: diene shapes ---------------------------------------------------
     shape_text = {
-        "locked s-cis": "Locked s-cis: fast",
-        "free, reaches s-cis": "Free: rotates into s-cis",
+        "locked s-cis": "Locked in s-cis and fast",
+        "free, reaches s-cis": "Free to rotate into s-cis",
         "free, s-cis strained": "Free, but s-cis is strained",
-        "locked s-trans": "Locked s-trans: no reaction",
+        "locked s-trans": "Locked in s-trans, no reaction",
     }
     calls = {
         "chd": ("Cyclohexa-1,3-diene", conf["cyclohexa13diene"]["call"]),
@@ -2258,8 +2258,8 @@ def active_section(facts: dict) -> None:
         "mch": "One C=C is in the ring and one sticks out of it. Check whether the bond between them can turn.",
     }
     whys = {
-        "locked s-cis": "The ring holds both C=C on the same side of the central bond, so the diene is always ready.",
-        "free, reaches s-cis": "The central bond rotates, and turning to s-cis costs little strain, so it reacts once it turns.",
+        "locked s-cis": "The ring holds both C=C on the same side of the central bond, so the diene is always ready to react.",
+        "free, reaches s-cis": "The central bond rotates. Turning to s-cis costs little strain, which lets it react once it turns.",
         "free, s-cis strained": "It can rotate, but in s-cis the two inner methyls clash, so it rarely spends time there.",
         "locked s-trans": "The ring holds the two C=C on opposite sides of the central bond. The ends can never reach a dienophile together.",
     }
@@ -2270,10 +2270,10 @@ def active_section(facts: dict) -> None:
         active_match(
             "u1-dienes", "u1-cd-dienes-shape-match",
             "Match each diene to its shape.",
-            "Shape first: check whether the two ends can reach a dienophile at the same time.",
+            "Check the shape first, then whether the two ends can reach a dienophile at the same time.",
             "diels_alder_geometry",
             [(k, name, shape_text[call], whys[call], shape_smiles[k], shape_hints[k]) for k, (name, call) in calls.items()],
-            "Locked s-cis is fastest, free rotation is fine, strained s-cis is slow, and locked s-trans does not react.",
+            "Locked s-cis is fastest, free rotation is fine, strained s-cis is slow and locked s-trans does not react. A diene has to reach s-cis to react.",
             P_CONF,
         )
 
@@ -2292,8 +2292,8 @@ def active_section(facts: dict) -> None:
     # constitution and the four products are all different.
     pair_specs = [
         ("bd_eth", "Product A", "butadiene", "ethene", "Butadiene + ethene",
-         "The ring has one C=C and no groups anywhere, so neither partner brought one: butadiene and ethene.",
-         "This ring carries no groups at all, not even on its C=C. Find the pair where neither partner brings one."),
+         "The ring has one C=C and no groups anywhere. Neither partner brought any, so they were butadiene and ethene.",
+         "This ring carries no groups, not even on its C=C. Find the pair where neither partner brings one."),
         ("bd_ma", "Product B", "butadiene", "maleicanhydride", "Butadiene + maleic anhydride",
          "The anhydride ring is still there, fused to the new ring. Maleic anhydride's C=C became the bond the two rings share.",
          "Two rings share one bond here. Look for the dienophile that brings a ring of its own."),
@@ -2301,8 +2301,8 @@ def active_section(facts: dict) -> None:
          "An acetyl group (a C=O with a methyl) sits on an sp3 ring carbon, where methyl vinyl ketone's C=C was. The bare ring C=C says butadiene.",
          "The group on the ring holds a C=O with a methyl on it, and the ring's C=C is bare. Read both halves."),
         ("dmb_eth", "Product D", "dimethylbutadiene", "ethene", "Dimethylbutadiene + ethene",
-         "The two methyls sit on the new ring's C=C, the diene's old middle carbons, so the diene was 2,3-dimethylbutadiene. Nothing sits on the sp3 carbons, so the dienophile was bare ethene.",
-         "Look at the ring's C=C: it carries two methyls. Those came from the diene, not the dienophile."),
+         "The two methyls sit on the new ring's C=C, the diene's old middle carbons, so the diene was 2,3-dimethylbutadiene. With nothing on the sp3 carbons, the dienophile was bare ethene.",
+         "Look at the ring's C=C. It carries two methyls. They came from the diene, not the dienophile."),
     ]
     made = {}
     for pid, _, diene, phile, _, _, _ in pair_specs:
@@ -2321,7 +2321,7 @@ def active_section(facts: dict) -> None:
             "Find the ring's one C=C first. Then read what sits on the carbons beside it.",
             "ewg_edg_rubric",
             [(pid, label, right, why, made[pid], hint) for pid, label, _, _, right, why, hint in pair_specs],
-            "In every Diels-Alder product the diene's middle carbons become the new ring's C=C, and the dienophile's groups sit on the sp3 carbons across the ring from it.",
+            "In every Diels-Alder product, the diene's middle carbons become the new ring's C=C. Its ends form the new sigma bonds. The dienophile's groups sit on the sp3 carbons across the ring.",
             P_DA,
         )
 

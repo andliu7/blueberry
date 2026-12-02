@@ -158,7 +158,7 @@ export function progressLine(landed: number, total: number): string {
  * of them and a celebration that would fit either is the hollow kind.
  */
 export function completionLine(total: number, misses: number): string {
-  if (misses === 0) return `All ${total} on the first try. That is the whole board read correctly.`;
+  if (misses === 0) return `All ${total} on the first try.`;
   if (misses === 1) return `All ${total} matched, with one card that took a second look.`;
   return `All ${total} matched. ${misses} took a second look, and that is how a board like this usually goes.`;
 }

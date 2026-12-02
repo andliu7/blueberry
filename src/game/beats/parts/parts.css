@@ -1,0 +1,299 @@
+/*
+ * Lessons with parts (PartsLesson.tsx and the four part screens). Game tokens
+ * only, so light and dark follow the rest of the lesson. Outlined cards with a
+ * solid lip, as the preview and the option cards use. No blur, no gradient.
+ */
+
+/* ---- The bar: one lesson bar, with the four part names under it ---- */
+.parts-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+/* The lesson bar is built for a row (flex: 1). In this column it keeps its own height. */
+.parts-bar > .lesson-bar {
+  flex: none;
+}
+.parts-bar__names {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--bb-muted-foreground);
+}
+.parts-bar__names > li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+.parts-bar__names > li[data-state="current"] {
+  font-weight: 900;
+  color: var(--bb-foreground);
+}
+.parts-bar__names > li[data-state="done"] {
+  color: var(--bb-primary-ink);
+}
+.parts-bar__dot {
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.parts-bar__names > li[data-state="current"] .parts-bar__dot,
+.parts-bar__names > li[data-state="done"] .parts-bar__dot {
+  opacity: 1;
+}
+
+/* "From an earlier lesson", under the bar on that one question. */
+.parts-note {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--bb-primary-ink);
+}
+
+/* ---- Shared text ---- */
+.parts-step {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bb-primary-ink);
+}
+.parts-brief {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--bb-foreground);
+}
+
+/* ---- Starter drawings: the picture is the question, so it is drawn large ---- */
+[data-part="starter"] .lesson-preview__body > .scheme .scheme__figure {
+  max-height: clamp(4.5rem, 100dvh - 36rem, 11rem);
+}
+[data-part="starter"] .lesson-preview__body > .scheme .scheme__caption {
+  font-size: 0.8125rem;
+}
+/* The drawing a right answer shows, inside the answer tray. */
+.parts-shown {
+  margin-top: 0.5rem;
+}
+.parts-shown .scheme__figure {
+  max-height: 6.5rem;
+}
+.parts-shown .scheme__caption {
+  font-size: 0.8125rem;
+  color: var(--bb-foreground);
+}
+
+/* ---- Hints: one line each, above the options ---- */
+.parts-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.parts-hints > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--bb-primary) 10%, var(--bb-card));
+  color: var(--bb-foreground);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  animation: parts-rise 260ms ease-out both;
+}
+.parts-hints__tag {
+  flex: none;
+  font-weight: 900;
+  color: var(--bb-primary-ink);
+}
+
+/* ---- The takeaway, the same card in Starter, Learn and Wrap ---- */
+.parts-takeaway {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--bb-primary);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 var(--bb-primary);
+  background: color-mix(in srgb, var(--bb-primary) 8%, var(--bb-card));
+  text-align: left;
+}
+.parts-takeaway__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--bb-foreground);
+}
+.parts-takeaway--small .parts-takeaway__text {
+  font-size: 1rem;
+}
+
+/* ---- Learn: one card per tap ---- */
+.parts-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 16px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  animation: parts-rise 260ms ease-out both;
+}
+.parts-card__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.parts-card__body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.parts-card__figure {
+  display: flex;
+  justify-content: center;
+}
+.parts-count {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+
+/* ---- Wrap and "Not cleared yet" ---- */
+.parts-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 16px;
+  background: var(--bb-card);
+  text-align: center;
+}
+.parts-end__next {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--bb-foreground);
+}
+.parts-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.parts-foot__row {
+  display: flex;
+  gap: 0.6rem;
+}
+.parts-foot__row > * {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.parts-receipt {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The lesson-end stats, as tiles (gauntlet 30 Nov, piece D round 2). */
+.parts-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.5rem 0.25rem;
+  border: 2px solid var(--bb-primary);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--bb-card);
+}
+.parts-tile__label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bb-primary-ink);
+}
+.parts-tile__value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--bb-foreground);
+}
+
+@keyframes parts-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parts-hints > li,
+  .parts-card {
+    animation: none;
+  }
+}
+[data-motion="reduced"] .parts-hints > li,
+[data-motion="reduced"] .parts-card {
+  animation: none;
+}
+
+/* The learning report under the tiles (round 3): how it went, what to look over, what it covered. */
+.parts-report {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--bb-muted);
+  color: var(--bb-foreground);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: left;
+}
+.parts-report__tag {
+  margin: 0.15rem 0 0;
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  font-weight: 800;
+  font-size: 0.9rem;
+}

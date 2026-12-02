@@ -50,7 +50,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Cyclohexene, NBS, light. Draw the product.",
+          "prompt": "Draw the product of cyclohexene with NBS and light.",
           "brief": "Decide which C-H breaks first.",
           "visual": {
             "kind": "scheme",
@@ -162,8 +162,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "Br replaces an H on the carbon next to the C=C. The allylic radical's two ends are equivalent in the ring, so one product forms.",
-          "lookAt": "Br replaces an H on a carbon right beside the C=C, and the C=C stays where it was in the ring.",
+          "why": "Br replaces an H on the carbon next to the C=C. In the ring the allylic radical's two ends are equivalent, so only one product forms.",
+          "lookAt": "Br replaces an H on a carbon right beside the C=C, because that allylic C-H is the weakest. The C=C stays where it was in the ring.",
           "start": "C1=CCCCC1",
           "misses": [
             {
@@ -171,7 +171,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C6H9Br/c7-6-4-2-1-3-5-6/h4H,1-3,5H2",
               "smiles": "BrC1=CCCCC1",
               "name": "a Br on the C=C",
-              "says": "That H sits on a C=C carbon. NBS takes the H whose radical can share its odd electron with the C=C, which is never one on the double bond itself."
+              "says": "That H sits on a C=C carbon. NBS takes the H whose radical can share its odd electron with the C=C. That is never one on the double bond itself."
             },
             {
               "id": "far0",
@@ -190,8 +190,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           ]
         }
       },
-      "explanation": "NBS swaps an allylic H for Br and leaves the C=C in place.",
-      "conditions": "NBS, light, CCl4; low Br2 so the C=C is not attacked",
+      "explanation": "NBS swaps an allylic H for Br and leaves the C=C in place. It keeps Br2 too dilute to add across the C=C.",
+      "conditions": "NBS, light, CCl4 (low Br2, so the C=C is not attacked)",
       "provenance": "scripts/u1_pools_cd.py section 1 (NBS products by allylic class) and section 8; name checked with OPSIN.",
       "placeholder": true
     } },
@@ -211,8 +211,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Cyclopentene, NBS, light. Draw the product.",
-          "brief": "Same reagent as before, in a five-membered ring.",
+          "prompt": "Draw the product of cyclopentene with NBS and light.",
+          "brief": "This is the same reagent as before, in a five-membered ring.",
           "visual": {
             "kind": "scheme",
             "scheme": {
@@ -312,7 +312,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           },
           "stereo": false,
           "why": "The allylic radical's two ends are equivalent in the ring, so Br on either one gives 3-bromocyclopentene.",
-          "lookAt": "Put Br on a carbon next to the C=C and keep the double bond where it was.",
+          "lookAt": "Put Br on a carbon next to the C=C and keep the double bond where it was. Either end of the radical gives this same drawing, so there is one answer.",
           "start": "C1=CCCC1",
           "misses": [
             {
@@ -320,7 +320,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C5H7Br/c6-5-3-1-2-4-5/h3H,1-2,4H2",
               "smiles": "BrC1=CCCC1",
               "name": "a Br on the C=C",
-              "says": "That H sits on a C=C carbon. NBS takes the H whose radical can share its odd electron with the C=C, which is never one on the double bond itself."
+              "says": "That H sits on a C=C carbon. NBS takes the H whose radical can share its odd electron with the C=C. That is never one on the double bond itself."
             },
             {
               "id": "far0",
@@ -339,7 +339,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           ]
         }
       },
-      "explanation": "NBS brominates the allylic carbon. Symmetric ends give one product.",
+      "explanation": "NBS brominates the allylic carbon. When the radical's two ends are equivalent, both lead to the same compound, so there is one product.",
       "conditions": "NBS, light, CCl4",
       "provenance": "scripts/u1_pools_cd.py section 1 (NBS products by allylic class) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -360,7 +360,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "2-Methylpropene, NBS, light. Draw the product.",
+          "prompt": "Draw the product of 2-methylpropene with NBS and light.",
           "brief": "Draw the radical first, then both places the Br could land.",
           "visual": {
             "kind": "scheme",
@@ -437,7 +437,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           },
           "stereo": false,
           "why": "Both ends of the radical are CH2 groups on the same carbon, so the direct and shifted products are one molecule.",
-          "lookAt": "Br goes on a CH3 carbon, and one C=C stays. Shifting the double bond gives the same drawing.",
+          "lookAt": "Br goes on a CH3 carbon while one C=C stays. Shifting the double bond gives the same drawing because the radical's two ends match.",
           "start": "C=C(C)C",
           "misses": [
             {
@@ -445,7 +445,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C4H7Br/c1-4(2)3-5/h3H,1-2H3",
               "smiles": "CC(C)=CBr",
               "name": "a Br on the C=C",
-              "says": "That H sits on a C=C carbon. NBS takes the H whose radical can share its odd electron with the C=C, which is never one on the double bond itself."
+              "says": "That H sits on a C=C carbon. NBS takes the H whose radical can share its odd electron with the C=C. That is never one on the double bond itself."
             },
             {
               "id": "br2",
@@ -457,7 +457,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           ]
         }
       },
-      "explanation": "Equivalent radical ends give one NBS product.",
+      "explanation": "Equivalent radical ends give one NBS product. Br on either end makes the same molecule.",
       "conditions": "NBS, light, CCl4",
       "provenance": "scripts/u1_pools_cd.py section 1 (NBS products by allylic class) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -478,7 +478,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Butadiene and propenal, heat. Draw the Diels-Alder product.",
+          "prompt": "Heat butadiene with propenal. Draw the Diels-Alder product.",
           "brief": "Find which carbon of each partner makes a new bond before you draw.",
           "visual": {
             "kind": "pair",
@@ -613,8 +613,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "The diene's ends bond to the two alkene carbons of propenal, closing a six-membered ring. The leftover C=C sits between the old C2 and C3, and the CHO rides along on the ring.",
-          "lookAt": "New bonds at C1 and C4 of the diene, new C=C at C2-C3. Draw the six-membered ring, then put its one C=C across from the carbon that carries the CHO.",
+          "why": "The diene's ends bond to the two alkene carbons of propenal, closing a six-membered ring. The leftover C=C sits at the old C2-C3, while the CHO rides along on the ring.",
+          "lookAt": "The new bonds form at C1 and C4 of the diene, so the new C=C ends up at C2-C3. Draw the six-membered ring, then put its one C=C across from the carbon that carries the CHO.",
           "start": "C=CC=C.C=CC=O",
           "misses": [
             {
@@ -629,19 +629,19 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C7H10O/c8-6-7-4-2-1-3-5-7/h4,6H,1-3,5H2",
               "smiles": "O=CC1=CCCCC1",
               "name": "a ring with its C=C moved",
-              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond."
+              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond."
             },
             {
               "id": "moved1",
               "inchi": "InChI=1S/C7H10O/c8-6-7-4-2-1-3-5-7/h2,4,6-7H,1,3,5H2",
               "smiles": "O=CC1C=CCCC1",
               "name": "a ring with its C=C moved",
-              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond."
+              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond."
             }
           ]
         }
       },
-      "explanation": "Diels-Alder: two new sigma bonds, one ring, the new C=C where the diene's single bond was.",
+      "explanation": "A Diels-Alder makes two new sigma bonds and one ring. The diene's two C=C go into those sigma bonds. The new C=C goes where the diene's single bond was.",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 3 (Diels-Alder reaction SMARTS) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -662,8 +662,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "2,3-Dimethylbutadiene and ethene, heat. Draw the product.",
-          "brief": "No wedges needed. Find the diene's two end carbons first.",
+          "prompt": "Heat 2,3-dimethylbutadiene with ethene. Draw the product.",
+          "brief": "You do not need wedges. Find the diene's two end carbons first.",
           "visual": {
             "kind": "pair",
             "a": {
@@ -794,7 +794,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           },
           "stereo": false,
           "why": "The diene's two end carbons bond to the two ethene carbons, closing a six-membered ring. The new C=C sits where the diene's single bond was, between the two carbons that carry the methyls.",
-          "lookAt": "New bonds at the diene's C1 and C4. Draw the six-membered ring, then put its one C=C between the two methyl-bearing carbons.",
+          "lookAt": "The new bonds form at the diene's C1 and C4. Draw the six-membered ring, then put its one C=C between the two methyl-bearing carbons, since those were C2 and C3.",
           "start": "C=C.C=C(C)C(=C)C",
           "misses": [
             {
@@ -809,26 +809,26 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C8H14/c1-7-5-3-4-6-8(7)2/h5,8H,3-4,6H2,1-2H3",
               "smiles": "CC1=CCCCC1C",
               "name": "a ring with its C=C moved",
-              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond."
+              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond."
             },
             {
               "id": "moved1",
               "inchi": "InChI=1S/C8H14/c1-7-5-3-4-6-8(7)2/h3,5,7-8H,4,6H2,1-2H3",
               "smiles": "CC1C=CCCC1C",
               "name": "a ring with its C=C moved",
-              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond."
+              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond."
             },
             {
               "id": "moved2",
               "inchi": "InChI=1S/C8H14/c1-7-5-3-4-6-8(7)2/h3-4,7-8H,5-6H2,1-2H3",
               "smiles": "CC1CC=CCC1C",
               "name": "a ring with its C=C moved",
-              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond."
+              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond."
             }
           ]
         }
       },
-      "explanation": "The diene's ends make the two new sigma bonds, and its middle single bond becomes the ring's C=C.",
+      "explanation": "The diene's ends make the two new sigma bonds, which is why its middle single bond becomes the ring's C=C.",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 3 (Diels-Alder reaction SMARTS) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -845,14 +845,14 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           2
         ],
         "prompt": "Match each diene to its shape.",
-        "brief": "Shape first: check whether the two ends can reach a dienophile at the same time.",
+        "brief": "Check the shape first, then whether the two ends can reach a dienophile at the same time.",
         "presentation": "columns",
         "pairs": [
           {
             "id": "chd",
             "left": "Cyclohexa-1,3-diene",
-            "right": "Locked s-cis: fast",
-            "why": "The ring holds both C=C on the same side of the central bond, so the diene is always ready.",
+            "right": "Locked in s-cis and fast",
+            "why": "The ring holds both C=C on the same side of the central bond, so the diene is always ready to react.",
             "leftFigure": {
               "bonds": [
                 {
@@ -900,8 +900,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           {
             "id": "ee",
             "left": "(2E,4E)-Hexa-2,4-diene",
-            "right": "Free: rotates into s-cis",
-            "why": "The central bond rotates, and turning to s-cis costs little strain, so it reacts once it turns.",
+            "right": "Free to rotate into s-cis",
+            "why": "The central bond rotates. Turning to s-cis costs little strain, which lets it react once it turns.",
             "leftFigure": {
               "bonds": [
                 {
@@ -986,7 +986,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           {
             "id": "mch",
             "left": "3-Methylenecyclohexene",
-            "right": "Locked s-trans: no reaction",
+            "right": "Locked in s-trans, no reaction",
             "why": "The ring holds the two C=C on opposite sides of the central bond. The ends can never reach a dienophile together.",
             "leftFigure": {
               "bonds": [
@@ -1040,7 +1040,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           }
         ]
       },
-      "explanation": "Locked s-cis is fastest, free rotation is fine, strained s-cis is slow, and locked s-trans does not react.",
+      "explanation": "Locked s-cis is fastest, free rotation is fine, strained s-cis is slow and locked s-trans does not react. A diene has to reach s-cis to react.",
       "provenance": "scripts/u1_pools_cd.py section 4 (C=C-C=C dihedral, ring-locked or MMFF s-cis strain) and section 8."
     }) },
   ],
@@ -1059,7 +1059,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Butadiene and acrylonitrile, heat. Draw the product.",
+          "prompt": "Heat butadiene with acrylonitrile. Draw the product.",
           "brief": "Acrylonitrile has two pi systems. Decide which one is the dienophile.",
           "visual": {
             "kind": "pair",
@@ -1194,8 +1194,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "The C=C of acrylonitrile is the dienophile; the C≡N only pulls electrons out of it. The product is a cyclohexene with CN on the carbon that was the CH of acrylonitrile.",
-          "lookAt": "Only the C=C of acrylonitrile reacts; the C≡N stays a substituent. Close the ring with the C=C.",
+          "why": "The C=C of acrylonitrile is the dienophile. The C≡N only pulls electrons out of it. The product is a cyclohexene with CN on the carbon that was the CH of acrylonitrile.",
+          "lookAt": "Only the C=C of acrylonitrile reacts, so the C≡N stays a substituent. Close the ring with the C=C.",
           "start": "C=CC#N.C=CC=C",
           "misses": [
             {
@@ -1203,7 +1203,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C7H9N/c1-2-7-5-3-4-6-8-7/h2-4H,1,5-6H2",
               "smiles": "C=CC1=NCC=CC1",
               "name": "the ring closed through the C≡N",
-              "says": "That ring used the C≡N as the dienophile. The nitrile only pulls electrons out of the C=C next to it, which is the bond that reacts."
+              "says": "That ring used the C≡N as the dienophile. The nitrile only pulls electrons out of the C=C next to it. That C=C is the bond that reacts."
             },
             {
               "id": "no-ene",
@@ -1217,19 +1217,19 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C7H9N/c8-6-7-4-2-1-3-5-7/h4H,1-3,5H2",
               "smiles": "N#CC1=CCCCC1",
               "name": "a ring with its C=C moved",
-              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond."
+              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond."
             },
             {
               "id": "moved1",
               "inchi": "InChI=1S/C7H9N/c8-6-7-4-2-1-3-5-7/h2,4,7H,1,3,5H2",
               "smiles": "N#CC1C=CCCC1",
               "name": "a ring with its C=C moved",
-              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond."
+              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond."
             }
           ]
         }
       },
-      "explanation": "The withdrawing group activates the dienophile and ends up as a substituent on the new ring.",
+      "explanation": "The withdrawing group activates the dienophile by lowering its LUMO. It ends up as a substituent on the new ring.",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 3 (Diels-Alder reaction SMARTS) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -1253,7 +1253,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             "id": "bd_eth",
             "left": "Product A",
             "right": "Butadiene + ethene",
-            "why": "The ring has one C=C and no groups anywhere, so neither partner brought one: butadiene and ethene.",
+            "why": "The ring has one C=C and no groups anywhere. Neither partner brought any, so they were butadiene and ethene.",
             "leftFigure": {
               "bonds": [
                 {
@@ -1295,7 +1295,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
                 }
               ]
             },
-            "hint": "This ring carries no groups at all, not even on its C=C. Find the pair where neither partner brings one."
+            "hint": "This ring carries no groups, not even on its C=C. Find the pair where neither partner brings one."
           },
           {
             "id": "bd_ma",
@@ -1482,7 +1482,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             "id": "dmb_eth",
             "left": "Product D",
             "right": "Dimethylbutadiene + ethene",
-            "why": "The two methyls sit on the new ring's C=C, the diene's old middle carbons, so the diene was 2,3-dimethylbutadiene. Nothing sits on the sp3 carbons, so the dienophile was bare ethene.",
+            "why": "The two methyls sit on the new ring's C=C, the diene's old middle carbons, so the diene was 2,3-dimethylbutadiene. With nothing on the sp3 carbons, the dienophile was bare ethene.",
             "leftFigure": {
               "bonds": [
                 {
@@ -1536,11 +1536,11 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
                 }
               ]
             },
-            "hint": "Look at the ring's C=C: it carries two methyls. Those came from the diene, not the dienophile."
+            "hint": "Look at the ring's C=C. It carries two methyls. They came from the diene, not the dienophile."
           }
         ]
       },
-      "explanation": "In every Diels-Alder product the diene's middle carbons become the new ring's C=C, and the dienophile's groups sit on the sp3 carbons across the ring from it.",
+      "explanation": "In every Diels-Alder product, the diene's middle carbons become the new ring's C=C. Its ends form the new sigma bonds. The dienophile's groups sit on the sp3 carbons across the ring.",
       "provenance": "scripts/u1_pools_cd.py section 3 (Diels-Alder reaction SMARTS) and section 8; name checked with OPSIN."
     }) },
   ],
@@ -1559,8 +1559,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Isoprene and propenal, heat. Draw the major product.",
-          "brief": "The two can line up two ways. Decide which way wins before you draw.",
+          "prompt": "Heat isoprene with propenal. Draw the major product.",
+          "brief": "The two can line up two ways. Work out which way gives the major product before you draw.",
           "visual": {
             "kind": "pair",
             "a": {
@@ -1706,8 +1706,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "The CH3 on isoprene's C2 donates a little and puts δ− on C1. The C=O of propenal puts δ+ on its CH2 end. Join δ− to δ+ and CH3 and CHO land 1,4 on the ring, the product chemists call para.",
-          "lookAt": "A 2-substituted diene gives the 1,4 product. Draw the cyclohexene, put CH3 on the ring C=C, and CHO three carbons away, across the ring.",
+          "why": "The CH3 on isoprene's C2 donates a little and puts δ− on C1. The C=O of propenal puts δ+ on its CH2 end. Joining δ− to δ+ leaves CH3 and CHO 1,4 on the ring, the product chemists call para.",
+          "lookAt": "A 2-substituted diene gives the 1,4 product, because its δ− end is C1. Draw the cyclohexene, put CH3 on the ring C=C, and CHO three carbons away, across the ring.",
           "start": "C=CC(=C)C.C=CC=O",
           "misses": [
             {
@@ -1715,12 +1715,12 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C8H12O/c1-7-3-2-4-8(5-7)6-9/h3,6,8H,2,4-5H2,1H3",
               "smiles": "CC1=CCCC(C=O)C1",
               "name": "1,3 on the ring (the meta product)",
-              "says": "Right ring, wrong alignment: CH3 and CHO end up 1,3. Line up the diene's most electron-rich end with the dienophile's most electron-poor carbon."
+              "says": "The ring is right but the alignment is wrong. CH3 and CHO end up 1,3. Line up the diene's most electron-rich end with the dienophile's most electron-poor carbon."
             }
           ]
         }
       },
-      "explanation": "2-Substituted dienes give the 1,4 product on the ring (para): the δ− end of the diene joins the δ+ end of the dienophile.",
+      "explanation": "A 2-substituted diene gives the 1,4 product on the ring, para. The δ− end of the diene joins the δ+ end of the dienophile.",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 3 (resonance picture, delta-minus end to delta-plus end, asserted equal to the Huckel pairing; para read off the product) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -1861,8 +1861,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "The ring C=C was C2-C3 of the diene. The two sigma bonds that formed sit one carbon away from it on each side; cutting them gives back propenal and 2,3-dimethylbutadiene, whose methyls sat on C2 and C3.",
-          "lookAt": "Find the ring C=C. The diene is the four carbons starting one carbon either side of it, with a C=C at each end.",
+          "why": "The ring C=C was C2-C3 of the diene. The two sigma bonds that formed sit one carbon away from it on either side. Cutting them gives back propenal and 2,3-dimethylbutadiene, whose methyls sat on C2 and C3.",
+          "lookAt": "Find the ring C=C, because it was the diene's C2-C3. The diene is the four carbons starting one carbon either side of it, with a C=C at each end.",
           "start": "CC1=C(C)CC(C=O)CC1",
           "misses": [
             {
@@ -1875,7 +1875,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           ]
         }
       },
-      "explanation": "Retro Diels-Alder: the ring C=C marks the diene's old C2-C3 bond.",
+      "explanation": "In a retro Diels-Alder, the ring C=C marks the diene's old C2-C3 bond. That is where the forward reaction put the new pi bond.",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 6 (retro Diels-Alder: one diene and dienophile pair only) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -1896,7 +1896,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Butadiene and DMAD, heat. Draw the product.",
+          "prompt": "Heat butadiene with DMAD. Draw the product.",
           "brief": "DMAD is an alkyne. Count the pi bonds it has before and after.",
           "visual": {
             "kind": "pair",
@@ -2142,8 +2142,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "The triple bond uses one pi bond to form the ring and keeps the other, so the product has two C=C: one from the diene's old C2-C3 and one carrying both esters.",
-          "lookAt": "An alkyne dienophile leaves a second C=C in the ring. Close the six-membered ring, then put a C=C between the two ester carbons as well as across from them.",
+          "why": "The triple bond uses one pi bond to form the ring but keeps the other, so the product has two C=C. One sits at the diene's old C2-C3, the other carries both esters.",
+          "lookAt": "An alkyne dienophile leaves a second C=C in the ring, because only one of its two pi bonds reacts. Close the six-membered ring, then put a C=C between the two ester carbons as well as across from them.",
           "start": "C=CC=C.COC(=O)C#CC(=O)OC",
           "misses": [
             {
@@ -2156,7 +2156,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           ]
         }
       },
-      "explanation": "An alkyne dienophile gives a cyclohexa-1,4-diene.",
+      "explanation": "An alkyne dienophile gives a cyclohexa-1,4-diene, since its second pi bond survives across the ring from the new one.",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 3 (Diels-Alder reaction SMARTS) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -2177,7 +2177,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Move one C=C of penta-1,4-diene so the pi system is conjugated. Draw it.",
+          "prompt": "Move one C=C of penta-1,4-diene to make a conjugated pi system. Draw it.",
           "brief": "Keep all five carbons in one chain and keep two C=C.",
           "visual": {
             "kind": "structure",
@@ -2249,8 +2249,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "Conjugated means the two C=C are joined by one single bond, so their four p orbitals line up into one pi system. In penta-1,3-diene they share C2-C3.",
-          "lookAt": "Slide the C4=C5 bond to C3=C4. Now only the C2-C3 single bond separates the two C=C.",
+          "why": "Conjugated means one single bond links the two C=C, so their four p orbitals line up into one pi system. In penta-1,3-diene that link is the C2-C3 bond.",
+          "lookAt": "Slide the C4=C5 bond to C3=C4. Now only the C2-C3 single bond separates the two C=C, which puts them in conjugation.",
           "start": "C=CCC=C",
           "misses": [
             {
@@ -2263,7 +2263,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           ]
         }
       },
-      "explanation": "Two C=C joined by exactly one single bond form one conjugated pi system.",
+      "explanation": "Two C=C joined by exactly one single bond form one conjugated pi system. Their p orbitals sit on neighbouring carbons and overlap.",
       "provenance": "scripts/u1_pools_cd.py section 8 (every one-bond move of a C=C enumerated; conjugated and cumulated results told apart by RDKit); name checked with OPSIN.",
       "placeholder": true
     } },
@@ -2283,7 +2283,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Isoprene and methyl vinyl ketone, heat. Draw the major product.",
+          "prompt": "Heat isoprene with methyl vinyl ketone. Draw the major product.",
           "brief": "Two alignments are possible. Pick the major one before you draw.",
           "visual": {
             "kind": "pair",
@@ -2442,8 +2442,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "Isoprene's methyl on C2 puts δ− on C1, the end next to it. The ketone puts δ+ on the CH2 end of methyl vinyl ketone. Joining δ− to δ+ puts CH3 and the acetyl group 1,4 on the ring: the para product. In orbital terms, the biggest HOMO lobe meets the biggest LUMO lobe.",
-          "lookAt": "A 2-substituted diene gives the 1,4 product: draw the cyclohexene, CH3 on the ring C=C, and the C(=O)CH3 three carbons away, across the ring.",
+          "why": "Isoprene's methyl on C2 puts δ− on C1, the end next to it, while the ketone puts δ+ on the CH2 end of methyl vinyl ketone. Joining δ− to δ+ puts CH3 and the acetyl group 1,4 on the ring, the para product. In orbital terms, the biggest HOMO lobe meets the biggest LUMO lobe.",
+          "lookAt": "Because the δ− end of a 2-substituted diene is C1, it gives the 1,4 product. Draw the cyclohexene, CH3 on the ring C=C, and the C(=O)CH3 three carbons away, across the ring.",
           "start": "C=CC(=C)C.C=CC(C)=O",
           "misses": [
             {
@@ -2451,7 +2451,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C9H14O/c1-7-4-3-5-9(6-7)8(2)10/h4,9H,3,5-6H2,1-2H3",
               "smiles": "CC(=O)C1CCC=C(C)C1",
               "name": "1,3 on the ring (the meta product)",
-              "says": "Right ring, wrong alignment: CH3 and the acetyl end up 1,3. Join the diene's δ− end to the dienophile's δ+ CH2."
+              "says": "The ring is right but the alignment is wrong. CH3 and the acetyl end up 1,3. Join the diene's δ− end to the dienophile's δ+ CH2."
             },
             {
               "id": "no-ene",
@@ -2465,19 +2465,19 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C9H14O/c1-7-3-5-9(6-4-7)8(2)10/h5,7H,3-4,6H2,1-2H3",
               "smiles": "CC(=O)C1=CCC(C)CC1",
               "name": "a ring with its C=C moved",
-              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond."
+              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond."
             },
             {
               "id": "moved1",
               "inchi": "InChI=1S/C9H14O/c1-7-3-5-9(6-4-7)8(2)10/h3,5,7,9H,4,6H2,1-2H3",
               "smiles": "CC(=O)C1C=CC(C)CC1",
               "name": "a ring with its C=C moved",
-              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that just made a new bond."
+              "says": "The new C=C sits where the diene's single bond was, between its old C2 and C3, not next to a carbon that has made a new bond."
             }
           ]
         }
       },
-      "explanation": "2-Substituted dienes give the 1,4 product on the ring (para): the δ− end of the diene joins the δ+ end of the dienophile.",
+      "explanation": "The δ− end of the diene joins the δ+ end of the dienophile. That is why 2-substituted dienes give the 1,4 product on the ring (para).",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 3 (resonance picture, delta-minus end to delta-plus end, asserted equal to the Huckel pairing; para read off the product) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -2498,8 +2498,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Cyclopentadiene and ethene, heat. Draw the product.",
-          "brief": "No wedges needed. Keep track of every carbon in the five-membered ring.",
+          "prompt": "Heat cyclopentadiene with ethene. Draw the product.",
+          "brief": "You do not need wedges. Keep track of every carbon in the five-membered ring.",
           "visual": {
             "kind": "pair",
             "a": {
@@ -2629,8 +2629,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": false,
-          "why": "Cyclopentadiene's ends bond to the two ethene carbons. Its CH2 was between those ends, so it ends up as a one-carbon bridge over the new six-membered ring: a bridged bicycle.",
-          "lookAt": "The CH2 of the five-membered ring becomes a bridge. Draw the new six-membered ring with its C=C, then join the two carbons that made new bonds with that one CH2.",
+          "why": "Cyclopentadiene's ends bond to the two ethene carbons. Its CH2 was between those ends, so it ends up as a one-carbon bridge over the new six-membered ring. The product is a bridged bicycle.",
+          "lookAt": "The CH2 of the five-membered ring becomes a bridge, because it links the two carbons that make new bonds. Draw the new six-membered ring with its C=C, then join those two carbons with that one CH2.",
           "start": "C1=CCC=C1.C=C",
           "misses": [
             {
@@ -2643,7 +2643,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           ]
         }
       },
-      "explanation": "A cyclic diene gives a bridged product: the ring atoms between the diene's ends become the bridge.",
+      "explanation": "A cyclic diene gives a bridged product, since the ring atoms between the diene's ends become the bridge.",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 3 (Diels-Alder reaction SMARTS) and section 8; name checked with OPSIN.",
       "placeholder": true
@@ -2662,7 +2662,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Butadiene and dimethyl maleate, heat. Draw the product with wedges.",
+          "prompt": "Heat butadiene with dimethyl maleate. Draw the product with wedges.",
           "brief": "Use the wedge tool on the bond to each ester.",
           "visual": {
             "kind": "pair",
@@ -2909,8 +2909,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": true,
-          "why": "The Diels-Alder is one concerted step, so the dienophile's geometry survives. Maleate's esters are cis, so they end up on the same face of the new ring: both wedged, or both dashed.",
-          "lookAt": "Cis stays cis. Draw both esters on wedges, the same face of the ring.",
+          "why": "The Diels-Alder is one concerted step, so the dienophile's geometry survives. Maleate's esters start cis, so they end up on the same face of the new ring, both wedged or both dashed.",
+          "lookAt": "Cis stays cis, because both new bonds form on one face. Draw both esters on wedges, the same face of the ring.",
           "start": "C=CC=C.COC(=O)/C=C\\C(=O)OC",
           "misses": [
             {
@@ -2925,12 +2925,12 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C10H14O4/c1-13-9(11)7-5-3-4-6-8(7)10(12)14-2/h3-4,7-8H,5-6H2,1-2H3",
               "smiles": "COC(=O)C1CC=CCC1C(=O)OC",
               "name": "the ring with no wedges",
-              "says": "Right atoms. This item is about where the esters point, so put a wedge on each ester bond."
+              "says": "The atoms are right. This item is about where the esters point. Put a wedge on each ester bond."
             }
           ]
         }
       },
-      "explanation": "Groups cis on the dienophile end up cis in the product.",
+      "explanation": "Groups cis on the dienophile end up cis in the product. Both new bonds form on one face in a single step.",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 5 (cis and trans diesters enumerated, faces measured on embedded 3D) and section 8; graded on relative stereo.",
       "placeholder": true
@@ -2951,7 +2951,7 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
           "levels": [
             2
           ],
-          "prompt": "Butadiene and dimethyl fumarate, heat. Draw the product with wedges.",
+          "prompt": "Heat butadiene with dimethyl fumarate. Draw the product with wedges.",
           "brief": "Use the wedge and dash tools on the bonds to the esters.",
           "visual": {
             "kind": "pair",
@@ -3198,8 +3198,8 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
             }
           },
           "stereo": true,
-          "why": "Fumarate's esters are trans, and the concerted reaction keeps them trans: one on a wedge, one on a dash. It forms as a racemic pair, so either mirror image is right.",
-          "lookAt": "Trans stays trans. Put one ester on a wedge and the other on a dash.",
+          "why": "Fumarate's esters are trans, so the concerted reaction keeps them trans, one on a wedge, one on a dash. It forms as a racemic pair, so either mirror image is right.",
+          "lookAt": "Trans stays trans, because the reaction is concerted. Put one ester on a wedge and the other on a dash.",
           "start": "C=CC=C.COC(=O)/C=C/C(=O)OC",
           "misses": [
             {
@@ -3214,12 +3214,12 @@ export const STAGE_CD_ACTIVE: Readonly<Record<string, readonly ActiveEntry[]>> =
               "inchi": "InChI=1S/C10H14O4/c1-13-9(11)7-5-3-4-6-8(7)10(12)14-2/h3-4,7-8H,5-6H2,1-2H3",
               "smiles": "COC(=O)C1CC=CCC1C(=O)OC",
               "name": "the ring with no wedges",
-              "says": "Right atoms. This item is about where the esters point, so put a wedge on one ester bond and a dash on the other."
+              "says": "The atoms are right. This item is about where the esters point, so put a wedge on one ester bond and a dash on the other."
             }
           ]
         }
       },
-      "explanation": "Groups trans on the dienophile end up trans in the product.",
+      "explanation": "Groups trans on the dienophile end up trans in the product, because the concerted reaction keeps the dienophile's geometry.",
       "conditions": "heat",
       "provenance": "scripts/u1_pools_cd.py section 5 (cis and trans diesters enumerated, faces measured on embedded 3D) and section 8; graded on relative stereo.",
       "placeholder": true

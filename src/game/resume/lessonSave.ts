@@ -145,7 +145,7 @@ function read(storage: SaveStorage | null, node: string): unknown {
   }
 }
 
-function write(storage: SaveStorage | null, node: string, value: LessonSave | PracticeSave): void {
+function write(storage: SaveStorage | null, node: string, value: LessonSave | PracticeSave | PartsSave): void {
   if (storage === null) return;
   try {
     storage.setItem(saveKey(node), JSON.stringify(value));
@@ -376,4 +376,62 @@ export function loadPractice(storage: SaveStorage | null, node: string, poolIds:
   const known = new Set(poolIds);
   if (!Array.isArray(state.queue) || state.queue.length === 0 || !state.queue.every((id) => known.has(id))) return null;
   return state;
+}
+
+/* ------------------------------------------------------------------ */
+/* Lessons with parts                                                  */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The bookmark of a lesson with parts (documentation/designs/lesson-parts.md):
+ * which part the student is in, whether the Starter is done, and the two marks
+ * that must outlive a leave-and-resume and a "Try again" (a lost flawless
+ * bonus, hints used). It NEVER carries the Practice count: Practice starts
+ * again on a resume, so nothing in localStorage can claim a clear.
+ */
+export type SavedPart = "starter" | "learn" | "practice" | "wrap";
+
+export interface PartsSave {
+  readonly v: 1;
+  readonly kind: "parts";
+  readonly node: string;
+  readonly savedAt: string;
+  readonly part: SavedPart;
+  readonly starterDone: boolean;
+  readonly flawlessLost: boolean;
+  readonly hintsUsed: number;
+}
+
+/**
+ * What a parts lesson reads back. The bookmark is the student's own
+ * localStorage, so every field is read as a claim: `part` is handed on as
+ * found (beats/parts/plan.ts openingStage decides what an unknown one means),
+ * `starterDone` is true only when it is exactly true, and the flawless bonus
+ * counts as lost unless the bookmark says exactly `false`.
+ */
+export interface PartsMark {
+  readonly part: unknown;
+  readonly starterDone: boolean;
+  readonly flawlessLost: boolean;
+  readonly hintsUsed: number;
+}
+
+export function saveParts(storage: SaveStorage | null, node: string, mark: { readonly part: SavedPart; readonly starterDone: boolean; readonly flawlessLost: boolean; readonly hintsUsed: number }, now: Date = new Date()): void {
+  write(storage, node, { v: 1, kind: "parts", node, savedAt: now.toISOString(), part: mark.part, starterDone: mark.starterDone, flawlessLost: mark.flawlessLost, hintsUsed: mark.hintsUsed });
+}
+
+/**
+ * A node's bookmark, read for a lesson with parts, or null when it has none.
+ * A bookmark written before parts existed (kind "lesson" or "practice") has no
+ * `part`: the student was already inside the questions, so it reads as Starter
+ * done and resumes at Practice.
+ */
+export function loadParts(storage: SaveStorage | null, node: string): PartsMark | null {
+  const saved = read(storage, node);
+  if (saved === null || typeof saved !== "object") return null;
+  const raw = saved as { kind?: unknown; part?: unknown; starterDone?: unknown; flawlessLost?: unknown; hintsUsed?: unknown };
+  if (raw.kind === "lesson" || raw.kind === "practice") return { part: undefined, starterDone: true, flawlessLost: false, hintsUsed: 0 };
+  if (raw.kind !== "parts") return null;
+  const hints = typeof raw.hintsUsed === "number" && Number.isFinite(raw.hintsUsed) && raw.hintsUsed > 0 ? Math.floor(raw.hintsUsed) : 0;
+  return { part: raw.part, starterDone: raw.starterDone === true, flawlessLost: raw.flawlessLost !== false || hints > 0, hintsUsed: hints };
 }

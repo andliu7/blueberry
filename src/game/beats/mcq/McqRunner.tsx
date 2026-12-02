@@ -257,11 +257,11 @@ export function McqRunner({
     return (
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4 md:p-6">
         <h2 className="bb-title-face text-scale-xl font-semibold text-bb-foreground">
-          {done ? "That is the set." : "Nothing here yet"}
+          {done ? "Set finished" : "Nothing here yet"}
         </h2>
         <p className="text-scale-sm text-bb-muted-foreground">
           {done
-            ? `You worked through ${plural(progress.total, "question", "questions")} and cleared ${progress.cleared}. Every one of them explained itself on the way past, which is the part that sticks.`
+            ? `You worked through ${plural(progress.total, "question", "questions")} and cleared ${progress.cleared}. Each one came with its explanation.`
             : "This topic has no quick questions written for this rung yet. The pathway will have more here soon."}
         </p>
         <Press className="w-full" onClick={onExit}>

@@ -13,7 +13,7 @@
  */
 import type { McqVisual, NamedFigure } from "../../beats/mcq/mcqFigures";
 import type { PoolEntry, UnitPools } from "./types";
-import { STAGE_AB_OPTION_TILES, STAGE_AB_POOLS, STAGE_AB_SORT_FIGURES, STAGE_AB_VISUALS } from "./stage-ab";
+import { STAGE_AB_OPTION_TILES, STAGE_AB_POOLS, STAGE_AB_SHOWN, STAGE_AB_SORT_FIGURES, STAGE_AB_VISUALS } from "./stage-ab";
 import { STAGE_CD_OPTION_TILES, STAGE_CD_POOLS, STAGE_CD_VISUALS } from "./stage-cd";
 import { STAGE_CD_ACTIVE, type ActiveEntry } from "./stage-cd.active";
 
@@ -76,6 +76,9 @@ function mergeTables<T>(label: string, ...tables: readonly Readonly<Record<strin
 
 /** The question drawing for each pool MCQ, by beat id. Read by beats/mcq/mcqFigures.ts. */
 export const U1_VISUALS: Readonly<Record<string, McqVisual>> = mergeTables("visuals", STAGE_AB_VISUALS, STAGE_CD_VISUALS);
+
+/** The drawing a right answer shows in a lesson's Starter, by beat id. Read by beats/parts/StarterPart.tsx. */
+export const U1_SHOWN: Readonly<Record<string, McqVisual>> = STAGE_AB_SHOWN;
 
 /** Drawn options for each pool MCQ that has them, by beat id. Read by beats/mcq/mcqFigures.ts. */
 export const U1_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, NamedFigure>>>> = mergeTables(

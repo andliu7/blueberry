@@ -307,7 +307,7 @@ describe("L0 is a first meeting and cannot fail", () => {
 
   it("says so on screen rather than showing a silent tick", () => {
     const reveal = gradeMcq({ beat: item, level: 0, chosenId: "phenol", elapsedMs: 500, at: AT });
-    expect(revealHeading(reveal)).toMatch(/Nothing was riding on this one/);
+    expect(revealHeading(reveal)).toMatch(/This one did not count/);
   });
 
   it("does not soften the same pick at L1 or L2", () => {

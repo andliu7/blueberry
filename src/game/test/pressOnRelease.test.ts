@@ -47,6 +47,8 @@ const GAME = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ALLOWED: Readonly<Record<string, number>> = {
   "beats/sort/SortBeatView.tsx": 1, // drag to reorder
   "beats/Model3DView.tsx": 1, // drag to turn the 3-D model
+  "sandbox/SandboxModel3D.tsx": 1, // drag to turn the sandbox's 3-D model (gauntlet 30 Nov)
+  "mascot/transitions/BloomTransition.tsx": 1, // tap anywhere skips a takeover beat (gauntlet 30 Nov)
   "beats/trace/FreehandCanvas.tsx": 1, // drawing
   "beats/trace/GuidedCanvas.tsx": 1, // drawing
   "beats/trace/ScratchpadCanvas.tsx": 1, // drawing
@@ -57,8 +59,10 @@ const ALLOWED: Readonly<Record<string, number>> = {
   "tabs/trainer/engine/StepStrip.tsx": 1, // scrub
   "lesson/RewardMoment.tsx": 1, // tap anywhere skips the animation
   "lesson/StreakScreen.tsx": 1, // tap anywhere skips the animation
+  "mascot/moments/BloomMoment.tsx": 1, // tap anywhere jumps a Bloom moment to its settled frame
   "mastery/RankUpMoment.tsx": 1, // tap anywhere skips the animation
   "render/svg/MoleculeSvg.tsx": 1, // onAtomPointerDown, no caller today
+  "tabs/focus/FocusTab.tsx": 1, // strict mode's "Hold to end": the hold starts on pointer down, release before 2 s cancels (gauntlet 1 Dec)
 };
 
 /** A button inside a skip stage stops the stage's pointer down and does nothing else. */

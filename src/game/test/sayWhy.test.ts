@@ -224,8 +224,8 @@ describe("say why first", () => {
 
     it("never paraphrases the right option: phrases with one meaning fold together first", () => {
       const cases: readonly [string, string][] = [
-        ["u1-ed-cold", "Cold and irreversible: the product over the lower hump (kinetic) wins."],
-        ["u1-ed-warm", "Warm and reversible: the product in the deeper well (thermodynamic) wins."],
+        ["u1-ed-cold", "When it is cold and irreversible, the product over the lower hump (kinetic) wins."],
+        ["u1-ed-warm", "When it is warm and reversible, the product in the deeper well (thermodynamic) wins."],
         ["u1-ani-why-alkyl", "Alkyl groups donate electron density. That helps an electron-poor cation and hurts an electron-rich anion."],
         ["u1-cd-st-cis", "The two new sigma bonds form together, on a single face of the dienophile."],
         ["u1-cd-nbsp-hexene-site", "An allylic carbon is an sp3 carbon bonded to a C=C carbon."],

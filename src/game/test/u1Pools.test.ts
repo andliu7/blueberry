@@ -201,7 +201,8 @@ describe("the unit exam on u1-check", () => {
     // adds a unit exam adds its id here, in the open, for the owner to see.
     // CHANGED 2026-10-23: Unit 4's check became a unit exam (content audit top-25 #15), added here in the open.
     // CHANGED 2026-10-24: Unit 6's check became a unit exam (content audit top-25 #15, commit 38ecbea), added here in the open.
-    expect(withExam).toEqual(["u1", "u2", "u4", "u6"]);
+    // CHANGED 2026-12-02: Unit 13's check became a unit exam (Orgo II units run, 30 Nov; u13 carries an examBlurb), added here in the open.
+    expect(withExam).toEqual(["u1", "u2", "u4", "u6", "u13"]);
     for (const unit of PATHWAY_UNITS) {
       if (withExam.includes(unit.id)) continue;
       expect(practicePool(checkpointNodeId(unit.id)), unit.id).toEqual([]);

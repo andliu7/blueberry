@@ -247,7 +247,7 @@ export function sayWhyBeatFor(missed: PoolEntry, pool: readonly PoolEntry[], eve
         ...option,
         why: option.id === beat.correctOptionId ? "Right. Hold on to that reason for the next question." : `Not this one. The reason is: ${rightText}.`,
       }));
-      return { ...beat, options, id: `${WHY_PAIRED}${paired.id}`, levels: [0], brief: "Before you try that one again: the reason first." };
+      return { ...beat, options, id: `${WHY_PAIRED}${paired.id}`, levels: [0], brief: "Give the reason first, then try that one again." };
     }
   }
   const step = SAY_WHY_STEPS[missed.id];

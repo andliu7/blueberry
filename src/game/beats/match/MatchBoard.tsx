@@ -653,8 +653,7 @@ function AuthoringNotice({
     <div className="rounded-2xl border border-dashed border-bb-border p-4 text-scale-sm text-bb-muted-foreground">
       <p className="font-semibold text-bb-foreground">This board is not ready to play.</p>
       <p className="mt-1">
-        Nothing here is your fault: the beat {beatId} is authored in a way the grader cannot
-        accept, so it is being held back rather than shown wrong.
+        This is a mistake on our side. The beat {beatId} is authored in a way the grader cannot accept, so it is held back rather than shown wrong.
       </p>
       <ul className="mt-2 list-disc pl-5" role="list">
         {problems.map((problem) => (
