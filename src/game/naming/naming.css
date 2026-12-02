@@ -5,6 +5,14 @@
  * the bottom where the thumb is.
  */
 
+/* Full width at every size. .ug-overlay starts at left: 15rem from 48rem up
+   to leave room for the rail, but this page renders without the Shell, so
+   there is no rail and that band showed as an empty strip with the page
+   pushed right (owner, 2026-11-15: "the left side of the page is seemingly
+   cut off"). */
+.ug-overlay.nm-page {
+  left: 0;
+}
 .nm-main {
   padding-bottom: 6.5rem;
 }

@@ -16,48 +16,56 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-allylic:idea:u1-allylic-where",
     "lesson": "u1-allylic",
     "kind": "idea",
-    "front": "In the allyl cation the two end carbons, ____, share the charge.",
+    "front": "The middle carbon of the allyl cation keeps four bonds in every contributor, so only the two ends, ____, ever hold the charge.",
     "back": "C1 and C3",
-    "why": "the charge is shared by the two END carbons, C1 and C3"
+    "why": "the two END carbons share the charge"
+  },
+  {
+    "id": "sec:u1-allylic:idea:u1-allylic-moves",
+    "lesson": "u1-allylic",
+    "kind": "idea",
+    "front": "Contributors differ only in where the electrons are drawn. Atoms never move, so ____",
+    "back": "the real ion is one blend of the drawings, not a switch between them.",
+    "why": "The atoms stay put, so the real species does not switch between drawings"
   },
   {
     "id": "sec:u1-rank-cation:idea:u1-cat-3allyl-vs-3",
     "lesson": "u1-rank-cation",
     "kind": "idea",
-    "front": "When substitution ties, ____: a 3° allylic cation beats a 3° alkyl one.",
+    "front": "When substitution ties, ____, which is why a 3° allylic cation beats a 3° alkyl one.",
     "back": "resonance breaks the tie",
-    "why": "When substitution ties, resonance breaks the tie. A 3° allylic cation beats a 3° alkyl one."
+    "why": "When substitution ties, resonance breaks the tie, so a 3° allylic cation beats a 3° alkyl one."
   },
   {
     "id": "sec:u1-rank-cation:idea:u1-cat-ladder-alkyl",
     "lesson": "u1-rank-cation",
     "kind": "idea",
-    "front": "Count the carbons on the charged carbon: ____",
-    "back": "3° > 2° > 1° > methyl.",
-    "why": "Count the carbons on the charged carbon: 3° > 2° > 1° > methyl."
+    "front": "Count the carbons on the charged carbon, since each one feeds the empty p orbital. The order is ____.",
+    "back": "3° > 2° > 1° > methyl",
+    "why": "each one donates into the empty p orbital by hyperconjugation. That gives 3° > 2° > 1° > methyl."
   },
   {
     "id": "sec:u1-rank-cation:idea:u1-cat-count-both",
     "lesson": "u1-rank-cation",
     "kind": "idea",
-    "front": "Score every cation on both: ____",
-    "back": "resonance and substitution.",
-    "why": "Score each cation on resonance and on substitution."
+    "front": "Score every cation twice, ____. The one that matches the rest on both and beats them on one is the most stable.",
+    "back": "once for resonance and once for substitution",
+    "why": "The most stable one is at least as good as the rest on both. It is also better on one."
   },
   {
     "id": "sec:u1-rank-cation:idea:u1-cat-hyperconj",
     "lesson": "u1-rank-cation",
     "kind": "idea",
-    "front": "Why substitution counts for so much on a cation: ____",
-    "back": "an empty orbital gains a lot from alkyl donation.",
-    "why": "An empty orbital gains a lot from that donation, which is why substitution counts for so much on a cation."
+    "front": "An empty orbital ____, so substitution counts for a lot on a cation.",
+    "back": "gains a lot from alkyl donation",
+    "why": "An empty orbital gains a lot from that donation, and substitution counts for a lot on a cation."
   },
   {
     "id": "sec:u1-rank-cation:slip:u1-cat-vinyl",
     "lesson": "u1-rank-cation",
     "kind": "slip",
     "front": "Spot the slip: Calling a vinyl cation allylic.",
-    "back": "The C=C has to be NEXT to the charged carbon, not carry the charge.",
+    "back": "A vinyl cation's empty orbital sits at right angles to the pi bond. The C=C has to be NEXT to the charged carbon, not carry the charge.",
     "why": "A C=C helps only when it is NEXT to the charged carbon."
   },
   {
@@ -65,30 +73,38 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u1-rank-cation",
     "kind": "slip",
     "front": "Spot the slip: Counting a methyl on a carbon that never carries the charge.",
-    "back": "Draw the contributors first, then count.",
-    "why": "Draw the contributors before you count."
+    "back": "Draw the contributors first, then count. A methyl only helps on a carbon that carries the charge.",
+    "why": "Draw the contributors before you count"
   },
   {
     "id": "sec:u1-rank-anion:idea:u1-ani-flip",
     "lesson": "u1-rank-anion",
     "kind": "idea",
-    "front": "For carbanions ____: methyl > 1° > 2° > 3°.",
+    "front": "For carbanions ____ to methyl > 1° > 2° > 3°, because alkyl groups push density onto a carbon that already holds a lone pair.",
     "back": "the alkyl trend flips",
-    "why": "For a carbanion the alkyl trend flips: methyl > 1° > 2° > 3°."
+    "why": "For a carbanion the alkyl trend flips to methyl > 1° > 2° > 3°. Each alkyl group pushes density onto a carbon that already holds a lone pair."
+  },
+  {
+    "id": "sec:u1-rank-anion:idea:u1-ani-ring",
+    "lesson": "u1-rank-anion",
+    "kind": "idea",
+    "front": "Spreading a charge helps whatever its sign, so ____",
+    "back": "resonance steadies an anion the same way it steadies a cation.",
+    "why": "Resonance helps an anion the same way it helps a cation."
   },
   {
     "id": "sec:u1-rank-anion:idea:u1-ani-why-sp",
     "lesson": "u1-rank-anion",
     "kind": "idea",
-    "front": "More s character in the lone pair's orbital steadies it: ____",
-    "back": "sp > sp2 > sp3.",
-    "why": "More s character in the orbital holding the lone pair steadies a carbanion: sp > sp2 > sp3."
+    "front": "More s character in the lone pair's orbital steadies it, because s electrons sit closer to the nucleus. The order is ____.",
+    "back": "sp > sp2 > sp3",
+    "why": "s electrons sit closer to the nucleus. The order is sp > sp2 > sp3."
   },
   {
     "id": "sec:u1-rank-radical:idea:u1-rad-benzyl-vs-3",
     "lesson": "u1-rank-radical",
     "kind": "idea",
-    "front": "Allylic and benzylic ____: a benzylic radical beats a 3° alkyl one.",
+    "front": "Allylic and benzylic ____ for radicals, which is why a benzylic radical beats a 3° alkyl one.",
     "back": "resonance beats substitution",
     "why": "For radicals, allylic and benzylic resonance beats substitution"
   },
@@ -96,32 +112,48 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-rank-radical:idea:u1-rad-vs-cation",
     "lesson": "u1-rank-radical",
     "kind": "idea",
-    "front": "Why radicals differ from cations: alkyl groups help an empty orbital a lot and ____.",
+    "front": "Radicals differ from cations because alkyl groups help an empty orbital a lot and ____.",
     "back": "a half-filled one only a little",
-    "why": "Alkyl groups help an empty orbital a lot and a half-filled one only a little."
+    "why": "Alkyl groups help an empty orbital a lot, a half-filled one only a little."
   },
   {
     "id": "sec:u1-rank-radical:idea:u1-rad-trend",
     "lesson": "u1-rank-radical",
     "kind": "idea",
-    "front": "Radicals are electron poor, so they follow the cation trend: ____",
-    "back": "3° > 2° > 1° > methyl.",
-    "why": "Radicals are electron poor, so they follow the cation trend: 3° > 2° > 1° > methyl."
+    "front": "Radicals are electron poor, so they follow the cation trend of ____.",
+    "back": "3° > 2° > 1° > methyl",
+    "why": "Radicals are electron poor, so they follow the cation trend of 3° > 2° > 1° > methyl."
   },
   {
     "id": "sec:u1-12v14:idea:u1-12v14-which-carbon",
     "lesson": "u1-12v14",
     "kind": "idea",
-    "front": "The nucleophile can land on ____: C2 gives the 1,2 product, C4 the 1,4 product.",
+    "front": "The nucleophile can land on ____, which is why one cation gives two products. C2 gives the 1,2 product and C4 the 1,4 product.",
     "back": "either charged carbon",
-    "why": "C2 gives the 1,2 product and C4 gives the 1,4 product"
+    "why": "C2 gives the 1,2 product, C4 the 1,4 product"
+  },
+  {
+    "id": "sec:u1-12v14:idea:u1-12v14-protonate",
+    "lesson": "u1-12v14",
+    "kind": "idea",
+    "front": "H⁺ adds to an END carbon of the diene, because ____",
+    "back": "that is the move that leaves an allylic cation.",
+    "why": "Protonate an END carbon of the diene"
+  },
+  {
+    "id": "sec:u1-12v14:idea:u1-12v14-pick-14",
+    "lesson": "u1-12v14",
+    "kind": "idea",
+    "front": "In 1,4 addition the nucleophile takes the charge at the far end, and that pushes the C=C into ____.",
+    "back": "the middle, C2=C3",
+    "why": "The double bond moves to C2=C3"
   },
   {
     "id": "sec:u1-12v14:slip:u1-12v14-protonate",
     "lesson": "u1-12v14",
     "kind": "slip",
     "front": "Spot the slip: Putting H⁺ on a middle carbon.",
-    "back": "Protonate an end carbon, so an allylic cation forms.",
+    "back": "Protonate an end carbon, because only that leaves a cation next to the other C=C.",
     "why": "Protonate an END carbon of the diene"
   },
   {
@@ -130,7 +162,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Butadiene, with HBr, −80 °C: what forms?",
     "back": "1,2 (kinetic)",
-    "why": "It wins when the reaction is warm and reversible",
+    "why": "It takes over when the reaction is warm and reversible",
     "fig": 0,
     "reactants": [
       "C=CC=C"
@@ -143,9 +175,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-kvt:idea:u1-kvt-define-conditions",
     "lesson": "u1-kvt",
     "kind": "idea",
-    "front": "The thermodynamic product is the most stable one. It wins when the reaction is ____.",
+    "front": "The thermodynamic product is the most stable one. It takes over when the reaction is ____, because only then can products go back and re-sort.",
     "back": "warm and reversible",
-    "why": "It wins when the reaction is warm and reversible"
+    "why": "It takes over when the reaction is warm and reversible"
   },
   {
     "id": "sec:u1-kvt:rx1",
@@ -153,7 +185,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Butadiene, with HBr, 40 °C: what forms?",
     "back": "1,4 (thermodynamic)",
-    "why": "It wins when the reaction is warm and reversible",
+    "why": "It takes over when the reaction is warm and reversible",
     "fig": 1,
     "reactants": [
       "C=CC=C"
@@ -174,17 +206,17 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-energy-diagram:idea:u1-ed-disagree",
     "lesson": "u1-energy-diagram",
     "kind": "idea",
-    "front": "On the diagram, ____ and well depth is stability.",
-    "back": "hump height is speed",
-    "why": "TS height is speed and product depth is stability."
+    "front": "On the diagram, ____ and well depth tells you stability, so the two can point at different products.",
+    "back": "hump height tells you speed",
+    "why": "TS height tells you speed and product depth tells you stability."
   },
   {
     "id": "sec:u1-energy-diagram:slip:u1-ed-gap",
     "lesson": "u1-energy-diagram",
     "kind": "slip",
     "front": "Spot the slip: Reading speed off how deep a product's well is.",
-    "back": "The forward barrier, start to transition state, sets the rate.",
-    "why": "The forward barrier, from the start to the transition state, sets the rate."
+    "back": "Well depth only tells you how stable the product is. The rate comes from the forward barrier, start to transition state.",
+    "why": "The forward barrier, from the start to the transition state, sets the rate"
   },
   {
     "id": "sec:u1-hx-dienes:rx0",
@@ -192,7 +224,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Isoprene, with HBr, −80 °C: what forms?",
     "back": "1,2 product",
-    "why": "Isoprene: protonate the end that leaves the best cation, then cold gives the 1,2 product.",
+    "why": "On isoprene, protonate the end that leaves the best cation. Cold then gives the 1,2 product.",
     "fig": 0,
     "reactants": [
       "C=CC(=C)C"
@@ -205,17 +237,25 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-hx-dienes:idea:u1-hx-isoprene-site",
     "lesson": "u1-hx-dienes",
     "kind": "idea",
-    "front": "On a real diene, protonate the end carbon that leaves ____.",
+    "front": "On a real diene, protonate the end carbon that leaves ____, because the most stable cation forms fastest.",
     "back": "the best allylic cation",
-    "why": "Protonate the end carbon that leaves the best allylic cation."
+    "why": "leaves the best allylic cation, because the most stable cation forms fastest."
   },
   {
     "id": "sec:u1-hx-dienes:idea:u1-hx-label-thermo",
     "lesson": "u1-hx-dienes",
     "kind": "idea",
-    "front": "Call the thermodynamic product by alkene substitution: ____",
-    "back": "the product whose C=C carries more carbons.",
-    "why": "Call the thermodynamic product by alkene substitution: the product whose C=C carries more carbons."
+    "front": "Call the thermodynamic product by ____. It is the product whose C=C carries more carbons, since a more substituted alkene is more stable.",
+    "back": "alkene substitution",
+    "why": "Call the thermodynamic product by alkene substitution. It is the product whose C=C carries more carbons, since a more substituted alkene is more stable."
+  },
+  {
+    "id": "sec:u1-hx-dienes:idea:u1-hx-chd",
+    "lesson": "u1-hx-dienes",
+    "kind": "idea",
+    "front": "This allylic cation is symmetric, so ____",
+    "back": "its two charged ends are the same. 1,2 and 1,4 addition give the same product.",
+    "why": "This allylic cation is symmetric, so its two charged ends are the same. 1,2 and 1,4 addition give the same product."
   },
   {
     "id": "sec:u1-x2:rx0",
@@ -223,7 +263,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Butadiene, with Br₂, 40 °C: what forms?",
     "back": "1,4 dibromide",
-    "why": "Br₂ adds 1,2 or 1,4 through the same allylic cation. Warm, the 1,4 dibromide wins.",
+    "why": "Br₂ adds 1,2 or 1,4 through the same allylic cation. When it is warm the 1,4 dibromide builds up, since its C=C carries more carbons.",
     "fig": 0,
     "reactants": [
       "C=CC=C"
@@ -236,25 +276,25 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-x2:idea:u1-x2-pick-14",
     "lesson": "u1-x2",
     "kind": "idea",
-    "front": "Br₂ and Cl₂ add 1,2 or 1,4 through ____ as HX.",
+    "front": "Br₂ and Cl₂ add 1,2 or 1,4 through ____ as HX, because X⁺ on C1 leaves the charge shared by C2 and C4.",
     "back": "the same allylic cation",
-    "why": "X2 adds 1,2 or 1,4 by the same allylic cation as HX"
+    "why": "X2 adds 1,2 or 1,4 through the same allylic cation as HX"
   },
   {
     "id": "sec:u1-x2:idea:u1-x2-cold-cl",
     "lesson": "u1-x2",
     "kind": "idea",
-    "front": "Same temperature rule as HX: ____",
-    "back": "cold gives the 1,2 dihalide.",
-    "why": "Same temperature rule as HX: cold gives the 1,2 (kinetic) dihalide."
+    "front": "The temperature rule is the same as for HX, so cold gives ____.",
+    "back": "the 1,2 dihalide",
+    "why": "The temperature rule is the same as for HX, so cold gives the 1,2 (kinetic) dihalide."
   },
   {
     "id": "sec:u1-x2:idea:u1-x2-two-equiv",
     "lesson": "u1-x2",
     "kind": "idea",
-    "front": "Count equivalents: ____",
-    "back": "two Br₂ saturate both C=C bonds.",
-    "why": "two Br2 saturate both C=C bonds"
+    "front": "Count equivalents, because one Br₂ saturates one C=C. Two Br₂ saturate ____.",
+    "back": "both C=C bonds",
+    "why": "Two Br2 saturate both C=C bonds"
   },
   {
     "id": "sec:u1-nbs:rx0",
@@ -275,7 +315,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-nbs:idea:u1-cd-nbs-why",
     "lesson": "u1-nbs",
     "kind": "idea",
-    "front": "NBS holds Br₂ at a trace. Addition across the C=C needs a lot of Br₂, so ____.",
+    "front": "NBS holds Br₂ at a trace. Adding across the C=C takes a lot of Br₂, so ____.",
     "back": "the C=C survives",
     "why": "NBS holds Br2 at a trace."
   },
@@ -283,16 +323,16 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-nbs:idea:u1-cd-nbs-weakest",
     "lesson": "u1-nbs",
     "kind": "idea",
-    "front": "The allylic C-H breaks first, because ____",
-    "back": "its radical is shared over two carbons.",
-    "why": "The allylic C-H breaks first because the allylic radical is delocalised over two carbons"
+    "front": "The allylic C-H breaks first because the radical it leaves ____.",
+    "back": "spreads over two carbons",
+    "why": "The allylic C-H breaks first because the neighbouring pi bond spreads the radical it leaves over two carbons"
   },
   {
     "id": "sec:u1-nbs:idea:u1-cd-nbs-initiator",
     "lesson": "u1-nbs",
     "kind": "idea",
-    "front": "Light or a peroxide: ____",
-    "back": "either one starts the same chain.",
+    "front": "Light or a peroxide will do, since either one starts ____.",
+    "back": "the same chain",
     "why": "Light and ROOR are interchangeable initiators."
   },
   {
@@ -301,7 +341,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Hex-1-ene, with NBS, hν: what forms?",
     "back": "Br where the H left + Br at the shifted end",
-    "why": "Hex-1-ene: the radical's two ends differ, so both products form.",
+    "why": "In hex-1-ene the radical's two ends differ, and both products form.",
     "fig": 0,
     "reactants": [
       "C=CCCCC"
@@ -315,33 +355,57 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-nbs-practice:idea:u1-cd-nbsp-cyclohexene-count",
     "lesson": "u1-nbs-practice",
     "kind": "idea",
-    "front": "____ of the allylic radical take Br. Two products appear only when those ends differ.",
+    "front": "____ of the allylic radical take Br, so two products appear only when those ends differ.",
     "back": "Both ends",
     "why": "Two products only appear when the radical's two ends differ."
+  },
+  {
+    "id": "sec:u1-nbs-practice:idea:u1-cd-nbsp-mch-sites",
+    "lesson": "u1-nbs-practice",
+    "kind": "idea",
+    "front": "Ring or chain makes no difference. Any sp3 carbon bonded to a C=C carbon is allylic, because ____",
+    "back": "all that counts is the pi bond next door.",
+    "why": "An allylic carbon is any sp3 carbon bonded to a C=C carbon, ring or chain."
   },
   {
     "id": "sec:u1-nbs-practice:slip:u1-cd-nbsp-hexene-shifted",
     "lesson": "u1-nbs-practice",
     "kind": "slip",
     "front": "Spot the slip: Drawing one product and stopping.",
-    "back": "Draw both contributors of the allylic radical first.",
-    "why": "Draw both contributors of the allylic radical."
+    "back": "Draw both contributors of the allylic radical first, because Br can land on either end.",
+    "why": "Draw both contributors of the allylic radical, because Br can land on either end."
   },
   {
     "id": "sec:u1-mo:idea:u1-cd-mo-count",
     "lesson": "u1-mo",
     "kind": "idea",
-    "front": "n p orbitals make ____. Butadiene has four.",
+    "front": "Mixing orbitals never creates or destroys any, so n p orbitals make ____. Butadiene's four p orbitals give four.",
     "back": "n π MOs",
-    "why": "n p orbitals make n pi MOs. Butadiene has four."
+    "why": "So n p orbitals make n pi MOs, and butadiene's four p orbitals give four"
+  },
+  {
+    "id": "sec:u1-mo:idea:u1-cd-mo-hex-homo",
+    "lesson": "u1-mo",
+    "kind": "idea",
+    "front": "ψk has k minus one nodes, so ____",
+    "back": "each step up the ladder adds one node.",
+    "why": "ψk has k minus one nodes."
+  },
+  {
+    "id": "sec:u1-mo:idea:u1-cd-mo-gap",
+    "lesson": "u1-mo",
+    "kind": "idea",
+    "front": "The longer the conjugation, the smaller the HOMO to LUMO gap, so ____",
+    "back": "the absorbed wavelength gets longer.",
+    "why": "Longer conjugation means a smaller HOMO to LUMO gap"
   },
   {
     "id": "sec:u1-mo:slip:u1-cd-mo-isolated",
     "lesson": "u1-mo",
     "kind": "slip",
     "front": "Spot the slip: Counting C=C bonds to guess the longest wavelength.",
-    "back": "Only conjugated C=C count.",
-    "why": "Counting C=C is not enough: they must be conjugated."
+    "back": "Only conjugated C=C count, since an sp3 carbon between two C=C splits them into separate pieces.",
+    "why": "Counting C=C is not enough, since they must be conjugated."
   },
   {
     "id": "sec:u1-da:rx0",
@@ -349,7 +413,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Diene + Dienophile, with heat: what forms?",
     "back": "Cyclohexene",
-    "why": "Two new σ bonds, one ring. The new C=C sits where the diene's single bond was.",
+    "why": "Two new σ bonds close one ring. The new C=C sits where the diene's single bond was.",
     "fig": 0,
     "reactants": [
       "C=CC=C",
@@ -363,25 +427,25 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-da:idea:u1-cd-da-ring",
     "lesson": "u1-da",
     "kind": "idea",
-    "front": "Diene plus an alkene dienophile give ____. An alkyne keeps one extra C=C.",
+    "front": "Diene plus an alkene dienophile give ____. An alkyne keeps one extra C=C because only one of its pi bonds reacts.",
     "back": "a cyclohexene in one step",
-    "why": "diene plus an alkene dienophile give a cyclohexene in one step"
+    "why": "a diene and an alkene dienophile give a cyclohexene in one step"
   },
   {
     "id": "sec:u1-da:idea:u1-cd-da-concerted",
     "lesson": "u1-da",
     "kind": "idea",
-    "front": "It is concerted: ____",
-    "back": "one transition state, no intermediate.",
-    "why": "The Diels-Alder is concerted: one transition state, no intermediate."
+    "front": "It is concerted, with ____, so there is no cation or radical to rank.",
+    "back": "one transition state and no intermediate",
+    "why": "The Diels-Alder is concerted, with one transition state and no intermediate."
   },
   {
     "id": "sec:u1-da:idea:u1-cd-da-orbitals",
     "lesson": "u1-da",
     "kind": "idea",
-    "front": "Filled meets empty: ____",
-    "back": "the diene's HOMO and the dienophile's LUMO, in phase.",
-    "why": "Filled meets empty: the diene's HOMO and the dienophile's LUMO."
+    "front": "The diene's filled HOMO meets ____, in phase, so both ends can bond at once.",
+    "back": "the dienophile's empty LUMO",
+    "why": "A filled orbital meets an empty one, the diene's HOMO and the dienophile's LUMO."
   },
   {
     "id": "sec:u1-dienes:rx0",
@@ -403,25 +467,33 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-dienes:idea:u1-cd-dienes-fastest",
     "lesson": "u1-dienes",
     "kind": "idea",
-    "front": "____: locked s-cis is fastest, free rotation is fine, locked s-trans is out.",
-    "back": "Shape first",
-    "why": "Shape first: locked s-cis is fastest, free rotation is fine, locked s-trans is out."
+    "front": "Check the ____, because the diene must be s-cis to react. Locked s-cis is fastest, free rotation is fine, and locked s-trans is out.",
+    "back": "shape first",
+    "why": "Check the shape first, because the diene must be s-cis to react. Locked s-cis is fastest, free rotation is fine, and locked s-trans is out."
   },
   {
     "id": "sec:u1-dienes:slip:u1-cd-dienes-strans",
     "lesson": "u1-dienes",
     "kind": "slip",
     "front": "Spot the slip: Trying a diene that is locked s-trans.",
-    "back": "No s-cis, no Diels–Alder, whatever its donor groups.",
-    "why": "does not undergo Diels-Alder at all"
+    "back": "A diene that cannot reach s-cis does no Diels-Alder, whatever its donor groups, because its ends never face the dienophile together.",
+    "why": "does not do a Diels-Alder"
   },
   {
     "id": "sec:u1-dienophiles:idea:u1-cd-phile-fastest",
     "lesson": "u1-dienophiles",
     "kind": "idea",
-    "front": "____ (C=O, CN, NO₂) on the dienophile lower its LUMO and speed the reaction.",
+    "front": "____ (C=O, CN, NO₂) on the dienophile lower its LUMO, which brings it closer to the diene's HOMO and speeds the reaction.",
     "back": "Withdrawing groups",
-    "why": "Withdrawing groups (C=O, CN, NO2) on the dienophile lower its LUMO and speed the reaction."
+    "why": "Withdrawing groups (C=O, CN, NO2) on the dienophile lower its LUMO"
+  },
+  {
+    "id": "sec:u1-dienophiles:idea:u1-cd-phile-fastest+",
+    "lesson": "u1-dienophiles",
+    "kind": "idea",
+    "front": "A donor on the dienophile slows it, because ____",
+    "back": "it raises the LUMO away from the diene's HOMO.",
+    "why": "A donor on the dienophile slows it."
   },
   {
     "id": "sec:u1-da-predict:rx0",
@@ -429,7 +501,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Isoprene + Propenal, with heat: what forms?",
     "back": "1,4 (para)",
-    "why": "A 2-substituted diene puts δ− on C1, which joins the dienophile's δ+ CH2: the 1,4 product (para).",
+    "why": "A 2-substituted diene puts δ− on C1. C1 joins the dienophile's δ+ CH2 and gives the 1,4 product (para).",
     "fig": 0,
     "reactants": [
       "C=CC(=C)C",
@@ -443,17 +515,25 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-da-predict:idea:u1-cd-pred-ortho-acrolein",
     "lesson": "u1-da-predict",
     "kind": "idea",
-    "front": "____. A 1-substituted diene gives the 1,2 product on the ring (ortho); a 2-substituted diene gives 1,4 (para).",
+    "front": "____. That is why a 1-substituted diene gives the 1,2 product on the ring (ortho) and a 2-substituted diene gives 1,4 (para).",
     "back": "Join the diene's δ− end to the dienophile's δ+ end",
-    "why": "Join the diene's δ− end to the dienophile's δ+ end. 1-Substituted dienes give the 1,2 product on the ring; 2-substituted dienes give the 1,4 product."
+    "why": "Join the diene's δ− end to the dienophile's δ+ end."
+  },
+  {
+    "id": "sec:u1-da-predict:idea:u1-cd-pred-retro-cn",
+    "lesson": "u1-da-predict",
+    "kind": "idea",
+    "front": "Then find the C=C and cut the two σ bonds across from it, because ____",
+    "back": "those are the bonds the reaction made.",
+    "why": "Find the C=C, then cut the two sigma bonds across from it"
   },
   {
     "id": "sec:u1-da-predict:slip:u1-cd-pred-anhydride",
     "lesson": "u1-da-predict",
     "kind": "slip",
     "front": "Spot the slip: Putting the ring's C=C in the wrong place.",
-    "back": "It always sits at the diene's old C2-C3.",
-    "why": "The ring's one C=C is always across from them, at the diene's old C2-C3."
+    "back": "It always sits at the diene's old C2-C3, since that is the only pi bond the reaction makes.",
+    "why": "The ring's one C=C sits across from them, at the diene's old C2-C3."
   },
   {
     "id": "sec:u1-da-stereo:rx0",
@@ -475,25 +555,41 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-da-stereo:idea:u1-cd-st-cis",
     "lesson": "u1-da-stereo",
     "kind": "idea",
-    "front": "Suprafacial and concerted: ____.",
-    "back": "cis stays cis, trans stays trans",
-    "why": "Suprafacial and concerted: cis stays cis, trans stays trans."
+    "front": "The addition is suprafacial and concerted. So ____.",
+    "back": "cis stays cis and trans stays trans",
+    "why": "The addition is suprafacial and concerted. So cis stays cis and trans stays trans."
+  },
+  {
+    "id": "sec:u1-da-stereo:idea:u1-cd-st-endo",
+    "lesson": "u1-da-stereo",
+    "kind": "idea",
+    "front": "Exo is the more stable adduct, yet ____. Tucked under the diene, the endo approach gets extra orbital overlap, which lowers its barrier.",
+    "back": "endo forms faster",
+    "why": "That extra orbital overlap lowers the barrier. So endo forms faster, though exo is more stable."
+  },
+  {
+    "id": "sec:u1-da-stereo:idea:u1-cd-st-bridged",
+    "lesson": "u1-da-stereo",
+    "kind": "idea",
+    "front": "A cyclic diene gives a bridged bicycle, because ____",
+    "back": "its extra ring atoms link diene C1 to C4. A cyclic dienophile gives a fused one.",
+    "why": "A cyclic diene gives a bridged bicycle, because its extra ring atoms link diene C1 to C4. A cyclic dienophile gives a fused one."
   },
   {
     "id": "sec:u1-da-stereo:slip:u1-cd-st-cis",
     "lesson": "u1-da-stereo",
     "kind": "slip",
     "front": "Spot the slip: Losing the dienophile's cis or trans.",
-    "back": "Cis stays cis, trans stays trans.",
-    "why": "cis stays cis, trans stays trans"
+    "back": "Both new bonds form at once, on one face, so no bond gets a chance to rotate. Cis stays cis and trans stays trans.",
+    "why": "cis stays cis and trans stays trans"
   },
   {
     "id": "sec:u1-da-stereo:slip:u1-cd-st-endo",
     "lesson": "u1-da-stereo",
     "kind": "slip",
     "front": "Spot the slip: Calling exo the major adduct when the reaction is cold.",
-    "back": "Under kinetic control endo forms faster, even though exo is more stable.",
-    "why": "Endo forms faster even though exo is more stable."
+    "back": "Under kinetic control endo forms faster, so it is major even though exo is more stable.",
+    "why": "That extra orbital overlap lowers the barrier. So endo forms faster, though exo is more stable."
   },
   {
     "id": "sec:u1-da-3d:rx0",
@@ -501,7 +597,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Dimethyl fumarate, with butadiene, heat: what forms?",
     "back": "Trans, one enantiomer of two",
-    "why": "Fumarate is trans, so the esters land on opposite faces. A chiral product from achiral reagents is racemic.",
+    "why": "Fumarate is trans, and the esters land on opposite faces. A chiral product from achiral reagents is racemic.",
     "fig": 0,
     "reactants": [
       "COC(=O)/C=C/C(=O)OC"
@@ -514,24 +610,32 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u1-da-3d:idea:u1-cd-3d-fumarate",
     "lesson": "u1-da-3d",
     "kind": "idea",
-    "front": "The dienophile's cis or trans relationship is ____.",
-    "back": "copied onto the ring",
-    "why": "the dienophile's cis or trans relationship is copied onto the ring"
+    "front": "The ring ____, because both new bonds form on one face at once.",
+    "back": "keeps the dienophile's cis or trans relationship",
+    "why": "the ring keeps the dienophile's cis or trans relationship"
+  },
+  {
+    "id": "sec:u1-da-3d:idea:u1-cd-3d-endo-where",
+    "lesson": "u1-da-3d",
+    "kind": "idea",
+    "front": "In a norbornene, exo points toward the CH₂ bridge and endo sits under the C=C bridge, so ____",
+    "back": "each label names one face of the ring.",
+    "why": "In a norbornene, exo is syn to the CH2 bridge, endo is under the C=C bridge."
   },
   {
     "id": "sec:u1-ied:idea:mcq-ied-roles",
     "lesson": "u1-ied",
     "kind": "idea",
-    "front": "Inverse demand swaps the roles: the electron-rich alkene donates and ____.",
+    "front": "Inverse demand swaps the roles. Because the groups have swapped partners, the electron-rich alkene donates and ____.",
     "back": "the diene accepts",
-    "why": "with the electron-rich alkene donating and the diene accepting. That is inverse demand."
+    "why": "alkene HOMO to diene LUMO. That is inverse demand."
   },
   {
     "id": "sec:u1-ied:idea:mcq-ied-roles+",
     "lesson": "u1-ied",
     "kind": "idea",
-    "front": "Donating groups raise the diene's HOMO, and withdrawing groups lower the dienophile's LUMO. Swap each group onto the other partner and a different gap closes: ____",
-    "back": "the alkene's HOMO feeds the diene's LUMO.",
-    "why": "Swap each one onto the other partner and a different gap closes, alkene HOMO to diene LUMO"
+    "front": "Donating groups raise the diene's HOMO, and withdrawing groups lower the dienophile's LUMO. Swap each group onto the other partner and a different gap closes. Now ____.",
+    "back": "the alkene's HOMO feeds the diene's LUMO",
+    "why": "Swap them and a different gap closes: alkene HOMO to diene LUMO"
   }
 ];

@@ -16,33 +16,49 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-basicity:idea:u10-bas-meet",
     "lesson": "u10-basicity",
     "kind": "idea",
-    "front": "Alkyl amine above aryl amine above amide: ____.",
+    "front": "The order is alkyl amine above aryl amine above amide, because ____.",
     "back": "the more the lone pair is spread out, the weaker the base",
-    "why": "Alkyl amine above aryl amine above amide: the more the lone pair is spread out, the weaker the base."
+    "why": "Down the order alkyl amine, aryl amine, amide, the N lone pair is spread out more and more. A spread-out pair is less free to bond to H⁺, so each one is a weaker base than the one before."
   },
   {
     "id": "sec:u10-basicity:idea:u10-bas-weakest",
     "lesson": "u10-basicity",
     "kind": "idea",
-    "front": "A ring on N spreads the lone pair out; ____",
-    "back": "alkyl groups do not.",
-    "why": "A ring on N spreads the lone pair out; alkyl groups do not."
+    "front": "A ring on N ____ and alkyl groups do not, which is why aniline is the weak base of the three.",
+    "back": "spreads the lone pair out",
+    "why": "Aniline is the weak base of the three. Its ring spreads the N lone pair out, which alkyl groups do not do."
   },
   {
     "id": "sec:u10-basicity:idea:u10-bas-amide",
     "lesson": "u10-basicity",
     "kind": "idea",
-    "front": "An amide N's lone pair is shared with the C=O, so ____",
-    "back": "amides are not basic at N.",
-    "why": "An amide N's lone pair is shared with the C=O, so amides are not basic at N."
+    "front": "Amides are not basic at N because ____.",
+    "back": "the C=O shares the N lone pair",
+    "why": "Amides are not basic at N because the C=O shares the N lone pair."
   },
   {
     "id": "sec:u10-basicity:idea:u10-bas-pka",
     "lesson": "u10-basicity",
     "kind": "idea",
-    "front": "R-NH₃⁺ sits near pKa 10: ____",
-    "back": "a stronger amine base has a higher pKa for its conjugate acid.",
-    "why": "A stronger amine base has a higher pKa for its conjugate acid."
+    "front": "R-NH₃⁺ sits near pKa 10. A stronger amine base has ____, because it holds the proton more tightly.",
+    "back": "a higher pKa for its conjugate acid",
+    "why": "A stronger amine base has a higher pKa for its conjugate acid, because it holds the proton more tightly."
+  },
+  {
+    "id": "sec:u10-basicity:idea:u10-bas-two",
+    "lesson": "u10-basicity",
+    "kind": "idea",
+    "front": "With two N in one molecule, the one whose lone pair is not delocalised takes the proton first, because ____",
+    "back": "that pair is free to bond to H⁺.",
+    "why": "Look for the N whose lone pair is not delocalised. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first."
+  },
+  {
+    "id": "sec:u10-basicity:slip:u10-bas-weakest",
+    "lesson": "u10-basicity",
+    "kind": "slip",
+    "front": "Spot the slip: Treating aniline as as basic as cyclohexanamine.",
+    "back": "The ring spreads aniline's lone pair out, so it is the weaker base.",
+    "why": "Aniline is the weak base of the three."
   },
   {
     "id": "sec:u10-direct-alk:rx0",
@@ -63,17 +79,258 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-direct-alk:idea:u10-da-why",
     "lesson": "u10-direct-alk",
     "kind": "idea",
-    "front": "Over alkylation: ____.",
+    "front": "Over alkylation happens because ____.",
     "back": "every amine product is another nucleophile",
-    "why": "Over alkylation: every amine product is another nucleophile."
+    "why": "Over alkylation happens because every amine product is another nucleophile."
+  },
+  {
+    "id": "sec:u10-direct-alk:idea:u10-da-meet",
+    "lesson": "u10-direct-alk",
+    "kind": "idea",
+    "front": "With excess R-X, direct alkylation of NH₃ runs to the quaternary salt, because ____",
+    "back": "each amine it makes is still a nucleophile.",
+    "why": "Every amine the reaction makes is still a nucleophile. With excess R-X, direct alkylation of NH₃ keeps going all the way to the quaternary salt."
+  },
+  {
+    "id": "sec:u10-direct-alk:idea:u10-da-once",
+    "lesson": "u10-direct-alk",
+    "kind": "idea",
+    "front": "Count the N-H, then add one for the lone pair, because ____",
+    "back": "each N-H can be swapped for a carbon and the lone pair takes the last one.",
+    "why": "Count the N-H, then add one for the lone pair, because each N-H can be swapped for a carbon and the lone pair takes the last one."
   },
   {
     "id": "sec:u10-direct-alk:slip:u10-da-why",
     "lesson": "u10-direct-alk",
     "kind": "slip",
     "front": "Spot the slip: Making a primary amine by alkylating NH₃ directly.",
-    "back": "Every product is another nucleophile, so it over alkylates; use Gabriel or azide.",
-    "why": "Over alkylation: every amine product is another nucleophile."
+    "back": "Every product is another nucleophile, so it over alkylates. Use Gabriel or azide.",
+    "why": "Over alkylation happens because every amine product is another nucleophile."
+  },
+  {
+    "id": "sec:u10-hofmann-e:rx0",
+    "lesson": "u10-hofmann-e",
+    "kind": "reaction",
+    "front": "Pentan-2-amine, with excess CH₃I: what forms?",
+    "back": "N,N,N-Trimethylpentan-2-aminium",
+    "why": "The bulky N(CH₃)₃⁺ leaves the end CH₃ as the easiest H to reach. In a Hofmann elimination the less substituted alkene wins.",
+    "fig": 0,
+    "reactants": [
+      "CCCC(C)N"
+    ],
+    "products": [
+      "CCCC(C)[N+](C)(C)C"
+    ]
+  },
+  {
+    "id": "sec:u10-hofmann-e:idea:u10-he-meet",
+    "lesson": "u10-hofmann-e",
+    "kind": "idea",
+    "front": "In a Hofmann elimination ____, because the bulky N(CH₃)₃⁺ leaves the end CH₃ as the easiest H to reach.",
+    "back": "the less substituted alkene wins",
+    "why": "The bulky N(CH₃)₃⁺ leaves the end CH₃ as the easiest H to reach. In a Hofmann elimination the less substituted alkene wins."
+  },
+  {
+    "id": "sec:u10-hofmann-e:rx1",
+    "lesson": "u10-hofmann-e",
+    "kind": "reaction",
+    "front": "N,N,N-Trimethylpentan-2-aminium, with Ag₂O, heat: what forms?",
+    "back": "Pent-1-ene",
+    "why": "The bulky N(CH₃)₃⁺ leaves the end CH₃ as the easiest H to reach. In a Hofmann elimination the less substituted alkene wins.",
+    "fig": 1,
+    "reactants": [
+      "CCCC(C)[N+](C)(C)C"
+    ],
+    "products": [
+      "C=CCCC"
+    ]
+  },
+  {
+    "id": "sec:u10-hofmann-e:idea:u10-he-salt",
+    "lesson": "u10-hofmann-e",
+    "kind": "idea",
+    "front": "Step one turns the N into ____, so that it can leave later as neutral N(CH₃)₃.",
+    "back": "N(CH₃)₃⁺",
+    "why": "Step one turns the N into N(CH₃)₃⁺. It is set up that way so that it can leave later as neutral N(CH₃)₃."
+  },
+  {
+    "id": "sec:u10-hofmann-e:idea:u10-he-mei",
+    "lesson": "u10-hofmann-e",
+    "kind": "idea",
+    "front": "A primary amine takes three CH₃, because ____",
+    "back": "one replaces each of its two N-H and the lone pair takes the third.",
+    "why": "A CH₃ replaces each of its two N-H, and the lone pair takes a third. So a primary amine takes three CH₃ in all."
+  },
+  {
+    "id": "sec:u10-hofmann-e:slip:u10-he-tert",
+    "lesson": "u10-hofmann-e",
+    "kind": "slip",
+    "front": "Spot the slip: Picking the Zaitsev alkene in a Hofmann elimination.",
+    "back": "The less substituted alkene wins, because hydroxide reaches the less hindered H first.",
+    "why": "Hofmann elimination prefers the less substituted alkene."
+  },
+  {
+    "id": "sec:u10-cope:rx0",
+    "lesson": "u10-cope",
+    "kind": "reaction",
+    "front": "N,N-Dimethylcyclohexanamine, with H₂O₂: what forms?",
+    "back": "The N-oxide",
+    "why": "As the C-N bond breaks, the O⁻ takes a β-H. Heating the N-oxide gives an alkene and a hydroxylamine.",
+    "fig": 0,
+    "reactants": [
+      "CN(C)C1CCCCC1"
+    ],
+    "products": [
+      "C[N+](C)([O-])C1CCCCC1"
+    ]
+  },
+  {
+    "id": "sec:u10-cope:idea:u10-co-heat",
+    "lesson": "u10-cope",
+    "kind": "idea",
+    "front": "Heating the N-oxide gives ____, because the O⁻ takes a β-H as the C-N bond breaks.",
+    "back": "an alkene and a hydroxylamine",
+    "why": "As the C-N bond breaks, the O⁻ takes a β-H. Heating the N-oxide gives an alkene and a hydroxylamine."
+  },
+  {
+    "id": "sec:u10-cope:rx1",
+    "lesson": "u10-cope",
+    "kind": "reaction",
+    "front": "The N-oxide, with heat: what forms?",
+    "back": "Cyclohexene",
+    "why": "As the C-N bond breaks, the O⁻ takes a β-H. Heating the N-oxide gives an alkene and a hydroxylamine.",
+    "fig": 1,
+    "reactants": [
+      "C[N+](C)([O-])C1CCCCC1"
+    ],
+    "products": [
+      "C1=CCCCC1"
+    ]
+  },
+  {
+    "id": "sec:u10-cope:idea:u10-co-meet",
+    "lesson": "u10-cope",
+    "kind": "idea",
+    "front": "Step one of a Cope elimination is the N-oxide, because ____",
+    "back": "the O on N is the base that will take the β-H.",
+    "why": "The O on N is the base that will take the β-H later. Step one of a Cope elimination makes the N-oxide for that reason."
+  },
+  {
+    "id": "sec:u10-cope:idea:u10-co-start",
+    "lesson": "u10-cope",
+    "kind": "idea",
+    "front": "Cope starts from a tertiary amine, because ____",
+    "back": "with no N-H the lone pair takes the O cleanly.",
+    "why": "With no N-H, a tertiary amine's lone pair takes the O cleanly. A Cope starts from a tertiary amine."
+  },
+  {
+    "id": "sec:u10-red-amination:rx0",
+    "lesson": "u10-red-amination",
+    "kind": "reaction",
+    "front": "Cyclohexanone, with CH₃NH₂, NaBH₃CN: what forms?",
+    "back": "N-Methylcyclohexanamine",
+    "why": "The amine and ketone make an iminium, and NaBH₃CN delivers H to its carbon, which leaves a new C-N single bond.",
+    "fig": 0,
+    "reactants": [
+      "O=C1CCCCC1"
+    ],
+    "products": [
+      "CNC1CCCCC1"
+    ]
+  },
+  {
+    "id": "sec:u10-red-amination:idea:u10-ra-meet",
+    "lesson": "u10-red-amination",
+    "kind": "idea",
+    "front": "Reductive amination joins a C=O and an N-H, then reduces, so the C=O carbon ends with ____.",
+    "back": "a new C-N single bond",
+    "why": "First the C=O and the N-H join, then the reducing agent works on what they made. The old C=O carbon is left with a new C-N single bond, which is the bond to look for."
+  },
+  {
+    "id": "sec:u10-red-amination:idea:u10-ra-select",
+    "lesson": "u10-red-amination",
+    "kind": "idea",
+    "front": "NaBH₃CN reduces the iminium and ____, which is why the amine and the carbonyl can share one pot.",
+    "back": "leaves the C=O",
+    "why": "NaBH₃CN reduces the iminium but leaves the C=O alone. That means the amine and the carbonyl can go into one pot together."
+  },
+  {
+    "id": "sec:u10-red-amination:idea:u10-ra-class",
+    "lesson": "u10-red-amination",
+    "kind": "idea",
+    "front": "Each reductive amination adds one carbon group to N, so ____",
+    "back": "a secondary amine comes out tertiary.",
+    "why": "Each reductive amination adds one carbon group to N, so a secondary amine comes out tertiary."
+  },
+  {
+    "id": "sec:u10-amide-red:rx0",
+    "lesson": "u10-amide-red",
+    "kind": "reaction",
+    "front": "N-Ethylacetamide, with 1. LiAlH₄, 2. H₂O: what forms?",
+    "back": "N-Ethylethanamine",
+    "why": "LiAlH₄ turns C(=O)N into CH₂N. The acetyl C=O becomes CH₂, so a secondary amide gives a secondary amine.",
+    "fig": 0,
+    "reactants": [
+      "CCNC(C)=O"
+    ],
+    "products": [
+      "CCNCC"
+    ]
+  },
+  {
+    "id": "sec:u10-amide-red:idea:u10-ar-meet",
+    "lesson": "u10-amide-red",
+    "kind": "idea",
+    "front": "An amide loses its O and keeps its N, which is why LiAlH₄ turns ____.",
+    "back": "C(=O)N into CH₂N",
+    "why": "LiAlH₄ takes the O off an amide and leaves the N where it is. C(=O)N becomes CH₂N."
+  },
+  {
+    "id": "sec:u10-amide-red:idea:u10-ar-keep",
+    "lesson": "u10-amide-red",
+    "kind": "idea",
+    "front": "The carbons and the N substitution stay the same. ____, because the O is the one atom that leaves.",
+    "back": "Only the C=O becomes CH₂",
+    "why": "The carbons and the N substitution stay the same. Only the C=O becomes CH₂, because the O is the one atom that leaves."
+  },
+  {
+    "id": "sec:u10-nitrile-red:rx0",
+    "lesson": "u10-nitrile-red",
+    "kind": "reaction",
+    "front": "1-Bromobutane, with 1. NaCN, 2. LiAlH₄, 3. H₂O: what forms?",
+    "back": "Pentan-1-amine",
+    "why": "Cyanide adds one carbon by SN2, and LiAlH₄ turns that C≡N into CH₂NH₂, so four carbons become five.",
+    "fig": 0,
+    "reactants": [
+      "CCCCBr"
+    ],
+    "products": [
+      "CCCCCN"
+    ]
+  },
+  {
+    "id": "sec:u10-nitrile-red:idea:u10-nr-route",
+    "lesson": "u10-nitrile-red",
+    "kind": "idea",
+    "front": "NaCN then LiAlH₄ ____ and ends the chain in CH₂NH₂, because the cyanide carbon becomes the CH₂.",
+    "back": "adds one carbon",
+    "why": "NaCN puts a C≡N on the chain, and LiAlH₄ turns it into CH₂NH₂. That CH₂ was the cyanide carbon, so the chain grows by one."
+  },
+  {
+    "id": "sec:u10-nitrile-red:idea:u10-nr-meet",
+    "lesson": "u10-nitrile-red",
+    "kind": "idea",
+    "front": "R-C≡N with LiAlH₄ gives R-CH₂-NH₂, because ____",
+    "back": "the nitrile carbon takes two hydrides and keeps its N.",
+    "why": "LiAlH₄ gives the nitrile carbon two hydrides. It keeps its N, which is how R-C≡N becomes R-CH₂-NH₂."
+  },
+  {
+    "id": "sec:u10-nitrile-red:idea:u10-nr-class",
+    "lesson": "u10-nitrile-red",
+    "kind": "idea",
+    "front": "Nitrile reduction is a clean primary amine route, because ____",
+    "back": "the N has one carbon and never gains another.",
+    "why": "In nitrile reduction the N starts with one carbon and never gains another, which is how the route gives a clean primary amine."
   },
   {
     "id": "sec:u10-gabriel:rx0",
@@ -81,7 +338,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Phthalimide, with 1. KOH, 2. PhCH₂Br: what forms?",
     "back": "2-Benzylisoindole-1,3-dione",
-    "why": "Gabriel: one clean primary amine.",
+    "why": "A Gabriel synthesis gives one clean primary amine, since the N can be alkylated only once.",
     "fig": 0,
     "reactants": [
       "O=C1NC(=O)c2ccccc21"
@@ -94,9 +351,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-gabriel:idea:u10-gb-class",
     "lesson": "u10-gabriel",
     "kind": "idea",
-    "front": "Gabriel: ____.",
+    "front": "A Gabriel synthesis gives ____, since the N can be alkylated only once.",
     "back": "one clean primary amine",
-    "why": "Gabriel: one clean primary amine."
+    "why": "A Gabriel synthesis gives one clean primary amine, since the N can be alkylated only once."
   },
   {
     "id": "sec:u10-gabriel:rx1",
@@ -104,7 +361,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "2-Benzylisoindole-1,3-dione, with N₂H₄: what forms?",
     "back": "Phenylmethanamine",
-    "why": "Gabriel: one clean primary amine.",
+    "why": "A Gabriel synthesis gives one clean primary amine, since the N can be alkylated only once.",
     "fig": 1,
     "reactants": [
       "O=C1c2ccccc2C(=O)N1Cc1ccccc1"
@@ -112,6 +369,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "products": [
       "NCc1ccccc1"
     ]
+  },
+  {
+    "id": "sec:u10-gabriel:idea:u10-gb-retro",
+    "lesson": "u10-gabriel",
+    "kind": "idea",
+    "front": "Gabriel swaps Br for NH₂ and adds no carbon, so ____",
+    "back": "the bromide has the amine's skeleton.",
+    "why": "Gabriel swaps Br for NH₂ and adds no carbon, which means the bromide has the same skeleton as the amine."
   },
   {
     "id": "sec:u10-gabriel:idea:u10-gb-halide",
@@ -126,254 +391,16 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u10-gabriel",
     "kind": "slip",
     "front": "Spot the slip: Adding a carbon in the Gabriel or azide route.",
-    "back": "Both keep the carbon count; only the nitrile route adds one.",
-    "why": "Gabriel swaps Br for NH₂ and adds no carbon."
+    "back": "Both keep the carbon count, because each adds only N. The nitrile route is the one that adds a carbon.",
+    "why": "Gabriel swaps Br for NH₂ and adds no carbon, which means the bromide has the same skeleton as the amine."
   },
   {
-    "id": "sec:u10-red-amination:rx0",
-    "lesson": "u10-red-amination",
-    "kind": "reaction",
-    "front": "Cyclohexanone, with CH₃NH₂, NaBH₃CN: what forms?",
-    "back": "N-Methylcyclohexanamine",
-    "why": "The amine and ketone make an iminium, and NaBH₃CN delivers H to its carbon: a new C-N single bond.",
-    "fig": 0,
-    "reactants": [
-      "O=C1CCCCC1"
-    ],
-    "products": [
-      "CNC1CCCCC1"
-    ]
-  },
-  {
-    "id": "sec:u10-red-amination:idea:u10-ra-meet",
-    "lesson": "u10-red-amination",
-    "kind": "idea",
-    "front": "Reductive amination: C=O plus N-H, then reduce, gives ____.",
-    "back": "a new C-N single bond",
-    "why": "Reductive amination: C=O plus N-H, then reduce, gives a new C-N single bond."
-  },
-  {
-    "id": "sec:u10-red-amination:idea:u10-ra-select",
-    "lesson": "u10-red-amination",
-    "kind": "idea",
-    "front": "NaBH₃CN reduces the iminium, not the C=O, so ____",
-    "back": "amine and carbonyl can share one pot.",
-    "why": "NaBH₃CN reduces the iminium, not the C=O, so amine and carbonyl can share one pot."
-  },
-  {
-    "id": "sec:u10-hofmann-e:rx0",
-    "lesson": "u10-hofmann-e",
-    "kind": "reaction",
-    "front": "Pentan-2-amine, with excess CH₃I: what forms?",
-    "back": "N,N,N-Trimethylpentan-2-aminium",
-    "why": "Hofmann elimination: the less substituted alkene wins.",
-    "fig": 0,
-    "reactants": [
-      "CCCC(C)N"
-    ],
-    "products": [
-      "CCCC(C)[N+](C)(C)C"
-    ]
-  },
-  {
-    "id": "sec:u10-hofmann-e:idea:u10-he-meet",
-    "lesson": "u10-hofmann-e",
-    "kind": "idea",
-    "front": "Hofmann elimination: ____.",
-    "back": "the less substituted alkene wins",
-    "why": "Hofmann elimination: the less substituted alkene wins."
-  },
-  {
-    "id": "sec:u10-hofmann-e:rx1",
-    "lesson": "u10-hofmann-e",
-    "kind": "reaction",
-    "front": "N,N,N-Trimethylpentan-2-aminium, with Ag₂O, heat: what forms?",
-    "back": "Pent-1-ene",
-    "why": "Hofmann elimination: the less substituted alkene wins.",
-    "fig": 1,
-    "reactants": [
-      "CCCC(C)[N+](C)(C)C"
-    ],
-    "products": [
-      "C=CCCC"
-    ]
-  },
-  {
-    "id": "sec:u10-hofmann-e:slip:u10-he-tert",
-    "lesson": "u10-hofmann-e",
+    "id": "sec:u10-gabriel:slip:u10-gb-class",
+    "lesson": "u10-gabriel",
     "kind": "slip",
-    "front": "Spot the slip: Picking the Zaitsev alkene in a Hofmann elimination.",
-    "back": "The less substituted alkene wins.",
-    "why": "Hofmann elimination prefers the less substituted alkene."
-  },
-  {
-    "id": "sec:u10-cope:rx0",
-    "lesson": "u10-cope",
-    "kind": "reaction",
-    "front": "N,N-Dimethylcyclohexanamine, with H₂O₂: what forms?",
-    "back": "The N-oxide",
-    "why": "Heat the N-oxide: an alkene and a hydroxylamine.",
-    "fig": 0,
-    "reactants": [
-      "CN(C)C1CCCCC1"
-    ],
-    "products": [
-      "C[N+](C)([O-])C1CCCCC1"
-    ]
-  },
-  {
-    "id": "sec:u10-cope:idea:u10-co-heat",
-    "lesson": "u10-cope",
-    "kind": "idea",
-    "front": "Heat the N-oxide: ____.",
-    "back": "an alkene and a hydroxylamine",
-    "why": "Heat the N-oxide: an alkene and a hydroxylamine."
-  },
-  {
-    "id": "sec:u10-cope:rx1",
-    "lesson": "u10-cope",
-    "kind": "reaction",
-    "front": "The N-oxide, with heat: what forms?",
-    "back": "Cyclohexene",
-    "why": "Heat the N-oxide: an alkene and a hydroxylamine.",
-    "fig": 1,
-    "reactants": [
-      "C[N+](C)([O-])C1CCCCC1"
-    ],
-    "products": [
-      "C1=CCCCC1"
-    ]
-  },
-  {
-    "id": "sec:u10-amide-red:rx0",
-    "lesson": "u10-amide-red",
-    "kind": "reaction",
-    "front": "N-Ethylacetamide, with 1. LiAlH₄, 2. H₂O: what forms?",
-    "back": "N-Ethylethanamine",
-    "why": "LiAlH₄ turns C(=O)N into CH₂N: the acetyl C=O becomes CH₂, so a secondary amide gives a secondary amine.",
-    "fig": 0,
-    "reactants": [
-      "CCNC(C)=O"
-    ],
-    "products": [
-      "CCNCC"
-    ]
-  },
-  {
-    "id": "sec:u10-amide-red:idea:u10-ar-meet",
-    "lesson": "u10-amide-red",
-    "kind": "idea",
-    "front": "LiAlH₄ turns ____.",
-    "back": "C(=O)N into CH₂N",
-    "why": "LiAlH₄ turns C(=O)N into CH₂N."
-  },
-  {
-    "id": "sec:u10-amide-red:idea:u10-ar-keep",
-    "lesson": "u10-amide-red",
-    "kind": "idea",
-    "front": "Same carbons, same N substitution; ____",
-    "back": "only the C=O becomes CH₂.",
-    "why": "Same carbons, same N substitution; only the C=O becomes CH₂."
-  },
-  {
-    "id": "sec:u10-hofmann-r:rx0",
-    "lesson": "u10-hofmann-r",
-    "kind": "reaction",
-    "front": "Benzamide, with Br₂, NaOH: what forms?",
-    "back": "Aniline",
-    "why": "The carbonyl carbon is lost and the ring ends bonded straight to N: one carbon shorter.",
-    "fig": 0,
-    "reactants": [
-      "NC(=O)c1ccccc1"
-    ],
-    "products": [
-      "Nc1ccccc1"
-    ]
-  },
-  {
-    "id": "sec:u10-hofmann-r:idea:u10-hr-meet",
-    "lesson": "u10-hofmann-r",
-    "kind": "idea",
-    "front": "Hofmann rearrangement: R-C(=O)NH₂ to R-NH₂, ____.",
-    "back": "one carbon shorter",
-    "why": "R-C(=O)NH₂ to R-NH₂, one carbon shorter."
-  },
-  {
-    "id": "sec:u10-hofmann-r:idea:u10-hr-retro",
-    "lesson": "u10-hofmann-r",
-    "kind": "idea",
-    "front": "Work back: ____",
-    "back": "add one C(=O) between the carbon and the N.",
-    "why": "Work back: add one C(=O) between the carbon and the N."
-  },
-  {
-    "id": "sec:u10-hofmann-r:slip:u10-hr-count",
-    "lesson": "u10-hofmann-r",
-    "kind": "slip",
-    "front": "Spot the slip: Keeping the C=O carbon in a Hofmann rearrangement.",
-    "back": "It is lost: one carbon shorter.",
-    "why": "Hofmann: lose the C=O carbon."
-  },
-  {
-    "id": "sec:u10-curtius:rx0",
-    "lesson": "u10-curtius",
-    "kind": "reaction",
-    "front": "Benzoyl chloride, with NaN₃: what forms?",
-    "back": "Benzoyl azide",
-    "why": "Curtius, like Hofmann: one carbon shorter.",
-    "fig": 0,
-    "reactants": [
-      "O=C(Cl)c1ccccc1"
-    ],
-    "products": [
-      "[N-]=[N+]=NC(=O)c1ccccc1"
-    ]
-  },
-  {
-    "id": "sec:u10-curtius:idea:u10-cu-count",
-    "lesson": "u10-curtius",
-    "kind": "idea",
-    "front": "Curtius, like Hofmann: ____.",
-    "back": "one carbon shorter",
-    "why": "Curtius, like Hofmann: one carbon shorter."
-  },
-  {
-    "id": "sec:u10-curtius:rx1",
-    "lesson": "u10-curtius",
-    "kind": "reaction",
-    "front": "Benzoyl azide, with heat, −N₂: what forms?",
-    "back": "Isocyanatobenzene",
-    "why": "Curtius, like Hofmann: one carbon shorter.",
-    "fig": 1,
-    "reactants": [
-      "[N-]=[N+]=NC(=O)c1ccccc1"
-    ],
-    "products": [
-      "O=C=Nc1ccccc1"
-    ]
-  },
-  {
-    "id": "sec:u10-nitrile-red:rx0",
-    "lesson": "u10-nitrile-red",
-    "kind": "reaction",
-    "front": "1-Bromobutane, with 1. NaCN, 2. LiAlH₄, 3. H₂O: what forms?",
-    "back": "Pentan-1-amine",
-    "why": "Cyanide adds one carbon by SN2, and LiAlH₄ turns that C≡N into CH₂NH₂: four carbons become five.",
-    "fig": 0,
-    "reactants": [
-      "CCCCBr"
-    ],
-    "products": [
-      "CCCCCN"
-    ]
-  },
-  {
-    "id": "sec:u10-nitrile-red:idea:u10-nr-route",
-    "lesson": "u10-nitrile-red",
-    "kind": "idea",
-    "front": "NaCN then LiAlH₄: ____, ending in CH₂NH₂.",
-    "back": "one more carbon",
-    "why": "NaCN then LiAlH₄: one more carbon, ending in CH₂NH₂."
+    "front": "Spot the slip: Expecting a Gabriel synthesis to give a secondary amine.",
+    "back": "The phthalimide N takes one alkyl group only, so it gives a primary amine.",
+    "why": "A Gabriel synthesis gives one clean primary amine, since the N can be alkylated only once."
   },
   {
     "id": "sec:u10-azide:rx0",
@@ -381,7 +408,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-Bromobutane, with NaN₃, SN2: what forms?",
     "back": "1-Azidobutane",
-    "why": "The azide route keeps the carbon count.",
+    "why": "The azide route keeps the carbon count, because azide brings only N.",
     "fig": 0,
     "reactants": [
       "CCCCBr"
@@ -394,9 +421,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-azide:idea:u10-az-count",
     "lesson": "u10-azide",
     "kind": "idea",
-    "front": "The azide route ____.",
+    "front": "The azide route ____, because azide brings only N.",
     "back": "keeps the carbon count",
-    "why": "The azide route keeps the carbon count."
+    "why": "The azide route keeps the carbon count, because azide brings only N."
   },
   {
     "id": "sec:u10-azide:rx1",
@@ -404,7 +431,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-Azidobutane, with 1. LiAlH₄, 2. H₂O: what forms?",
     "back": "Butan-1-amine",
-    "why": "The azide route keeps the carbon count.",
+    "why": "The azide route keeps the carbon count, because azide brings only N.",
     "fig": 1,
     "reactants": [
       "CCCCN=[N+]=[N-]"
@@ -414,12 +441,121 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
+    "id": "sec:u10-azide:idea:u10-az-red",
+    "lesson": "u10-azide",
+    "kind": "idea",
+    "front": "R-N₃ reduces to R-NH₂, because ____",
+    "back": "the N on carbon stays and the other two leave as N₂.",
+    "why": "On reduction the N bonded to carbon stays and the other two leave as N₂. What is left is R-NH₂."
+  },
+  {
+    "id": "sec:u10-azide:idea:u10-az-bn",
+    "lesson": "u10-azide",
+    "kind": "idea",
+    "front": "Azide gives one clean primary amine because the alkyl azide is not a nucleophile, so ____",
+    "back": "it cannot be alkylated again.",
+    "why": "Once formed, the alkyl azide is not a nucleophile, so it cannot be alkylated a second time. The azide route gives one clean primary amine."
+  },
+  {
+    "id": "sec:u10-hofmann-r:rx0",
+    "lesson": "u10-hofmann-r",
+    "kind": "reaction",
+    "front": "Benzamide, with Br₂, NaOH: what forms?",
+    "back": "Aniline",
+    "why": "The carbonyl carbon is lost and the ring ends bonded straight to N, which leaves the amine one carbon shorter.",
+    "fig": 0,
+    "reactants": [
+      "NC(=O)c1ccccc1"
+    ],
+    "products": [
+      "Nc1ccccc1"
+    ]
+  },
+  {
+    "id": "sec:u10-hofmann-r:idea:u10-hr-meet",
+    "lesson": "u10-hofmann-r",
+    "kind": "idea",
+    "front": "A Hofmann rearrangement turns R-C(=O)NH₂ into R-NH₂, ____, because the carbonyl carbon is lost.",
+    "back": "one carbon shorter",
+    "why": "The carbonyl carbon is lost and R ends up bonded to N. R-C(=O)NH₂ becomes R-NH₂, one carbon shorter."
+  },
+  {
+    "id": "sec:u10-hofmann-r:idea:u10-hr-retro",
+    "lesson": "u10-hofmann-r",
+    "kind": "idea",
+    "front": "Work back by adding ____ between the carbon and the N, because that is the carbon the rearrangement removed.",
+    "back": "one C(=O)",
+    "why": "The rearrangement removed one carbon, the C(=O). So to work back, put a C(=O) between the carbon and the N."
+  },
+  {
+    "id": "sec:u10-hofmann-r:slip:u10-hr-count",
+    "lesson": "u10-hofmann-r",
+    "kind": "slip",
+    "front": "Spot the slip: Keeping the C=O carbon in a Hofmann rearrangement.",
+    "back": "It is lost, which leaves the amine one carbon shorter.",
+    "why": "A Hofmann rearrangement loses the C=O carbon, so the amine has one carbon fewer than the amide."
+  },
+  {
+    "id": "sec:u10-curtius:rx0",
+    "lesson": "u10-curtius",
+    "kind": "reaction",
+    "front": "Benzoyl chloride, with NaN₃: what forms?",
+    "back": "Benzoyl azide",
+    "why": "The acyl carbon leaves as CO₂, which is why a Curtius, like a Hofmann, ends one carbon shorter.",
+    "fig": 0,
+    "reactants": [
+      "O=C(Cl)c1ccccc1"
+    ],
+    "products": [
+      "[N-]=[N+]=NC(=O)c1ccccc1"
+    ]
+  },
+  {
+    "id": "sec:u10-curtius:idea:u10-cu-count",
+    "lesson": "u10-curtius",
+    "kind": "idea",
+    "front": "The acyl carbon leaves as CO₂, which is why a Curtius, like a Hofmann, ends ____.",
+    "back": "one carbon shorter",
+    "why": "The acyl carbon leaves as CO₂, which is why a Curtius, like a Hofmann, ends one carbon shorter."
+  },
+  {
+    "id": "sec:u10-curtius:rx1",
+    "lesson": "u10-curtius",
+    "kind": "reaction",
+    "front": "Benzoyl azide, with heat, −N₂: what forms?",
+    "back": "Isocyanatobenzene",
+    "why": "The acyl carbon leaves as CO₂, which is why a Curtius, like a Hofmann, ends one carbon shorter.",
+    "fig": 1,
+    "reactants": [
+      "[N-]=[N+]=NC(=O)c1ccccc1"
+    ],
+    "products": [
+      "O=C=Nc1ccccc1"
+    ]
+  },
+  {
+    "id": "sec:u10-curtius:idea:u10-cu-iso",
+    "lesson": "u10-curtius",
+    "kind": "idea",
+    "front": "The acyl azide becomes an isocyanate because ____",
+    "back": "N₂ leaves on heating and the ring moves from C to N.",
+    "why": "The acyl azide becomes an isocyanate because N₂ leaves on heating and the ring moves from C to N."
+  },
+  {
+    "id": "sec:u10-curtius:idea:u10-cu-water",
+    "lesson": "u10-curtius",
+    "kind": "idea",
+    "front": "Water on R-N=C=O gives R-NH₂ and CO₂, because ____",
+    "back": "the carbon between N and O leaves as the CO₂.",
+    "why": "The carbon between N and O is the one that leaves, as CO₂. Water turns R-N=C=O into R-NH₂ and CO₂."
+  },
+  {
     "id": "sec:u10-nitro-red:rx0",
     "lesson": "u10-nitro-red",
     "kind": "reaction",
     "front": "Nitrobenzene, with Fe, HCl, then base: what forms?",
     "back": "Aniline",
-    "why": "Both O atoms leave and the N gains two H; the ring stays aromatic. A meta director becomes an ortho and para one.",
+    "why": "Both O atoms leave and the N gains two H, while the ring stays aromatic. A meta director becomes an ortho and para one.",
     "fig": 0,
     "reactants": [
       "O=[N+]([O-])c1ccccc1"
@@ -432,9 +568,25 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-nitro-red:idea:u10-no-meet",
     "lesson": "u10-nitro-red",
     "kind": "idea",
-    "front": "Ar-NO₂ to Ar-NH₂: ____.",
-    "back": "the standard way onto an aryl amine",
-    "why": "Ar-NO₂ to Ar-NH₂: the standard way onto an aryl amine."
+    "front": "Nitration puts the N on the ring in the first place, which is why reducing Ar-NO₂ to Ar-NH₂ is ____.",
+    "back": "the standard way to an aryl amine",
+    "why": "Nitration is what puts an N on the ring in the first place. Reducing that Ar-NO₂ to Ar-NH₂ is the standard way to an aryl amine."
+  },
+  {
+    "id": "sec:u10-nitro-red:idea:u10-no-director",
+    "lesson": "u10-nitro-red",
+    "kind": "idea",
+    "front": "One reduction flips a meta director into an ortho/para director, because ____",
+    "back": "NO₂ pulls electrons out of the ring and NH₂ pushes its lone pair in.",
+    "why": "NO₂ pulls electrons out of the ring and NH₂ pushes its lone pair in. So one reduction turns a meta director into an ortho/para director."
+  },
+  {
+    "id": "sec:u10-nitro-red:idea:u10-no-acid",
+    "lesson": "u10-nitro-red",
+    "kind": "idea",
+    "front": "Metal and acid are selective for Ar-NO₂, so ____",
+    "back": "a CO₂H on the same ring comes through unchanged.",
+    "why": "Metal and acid are selective for Ar-NO₂. So a CO₂H on the same ring comes through unchanged."
   },
   {
     "id": "sec:u10-acyl-protect:rx0",
@@ -442,7 +594,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Aniline, with Ac₂O: what forms?",
     "back": "N-Phenylacetamide",
-    "why": "Protection works by sharing the lone pair, not removing it.",
+    "why": "Protection works because the C=O shares the lone pair. It is still on N, so NHAc directs the same way as NH₂.",
     "fig": 0,
     "reactants": [
       "Nc1ccccc1"
@@ -455,9 +607,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-acyl-protect:idea:u10-ap-why",
     "lesson": "u10-acyl-protect",
     "kind": "idea",
-    "front": "Protection works by ____, not removing it.",
-    "back": "sharing the lone pair",
-    "why": "Protection works by sharing the lone pair, not removing it."
+    "front": "Protection works because ____. It is still on N, so NHAc directs the same way as NH₂.",
+    "back": "the C=O shares the lone pair",
+    "why": "Protection works because the C=O shares the lone pair. It is still on N, so NHAc directs the same way as NH₂."
   },
   {
     "id": "sec:u10-acyl-protect:rx1",
@@ -465,7 +617,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "N-Phenylacetamide, with Br₂: what forms?",
     "back": "N-(4-Bromophenyl)acetamide",
-    "why": "Protection works by sharing the lone pair, not removing it.",
+    "why": "Protection works because the C=O shares the lone pair. It is still on N, so NHAc directs the same way as NH₂.",
     "fig": 1,
     "reactants": [
       "CC(=O)Nc1ccccc1"
@@ -475,12 +627,36 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
+    "id": "sec:u10-acyl-protect:idea:u10-ap-over",
+    "lesson": "u10-acyl-protect",
+    "kind": "idea",
+    "front": "Free aniline is too activated to stop at one Br, because ____",
+    "back": "the NH₂ lone pair pushes straight into the ring.",
+    "why": "Free aniline will not stop at one Br. Its NH₂ pushes its lone pair straight into the ring, which leaves the ring too activated to stop."
+  },
+  {
+    "id": "sec:u10-acyl-protect:idea:u10-ap-para",
+    "lesson": "u10-acyl-protect",
+    "kind": "idea",
+    "front": "Protected aniline brominates once, para, because ____",
+    "back": "sharing the lone pair with the C=O calms the ring.",
+    "why": "Sharing the N lone pair with the C=O calms the ring down, so protected aniline brominates once, para."
+  },
+  {
+    "id": "sec:u10-acyl-protect:idea:u10-ap-route",
+    "lesson": "u10-acyl-protect",
+    "kind": "idea",
+    "front": "Protect the N, run the reaction, then take the protecting group off, so ____",
+    "back": "the ring reacts once and the NH₂ comes back at the end.",
+    "why": "Protect the N, run the reaction, then take the protecting group off, so the ring reacts once and the NH₂ comes back at the end."
+  },
+  {
     "id": "sec:u10-acyl-protect:slip:u10-ap-over",
     "lesson": "u10-acyl-protect",
     "kind": "slip",
     "front": "Spot the slip: Expecting free aniline to stop at one bromine.",
-    "back": "It is too activated; protect it as the amide first.",
-    "why": "Free aniline is too activated to stop at one Br."
+    "back": "It is too activated, so protect it as the amide first.",
+    "why": "Free aniline will not stop at one Br. Its NH₂ pushes its lone pair straight into the ring, which leaves the ring too activated to stop."
   },
   {
     "id": "sec:u10-diazonium:rx0",
@@ -488,7 +664,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Aniline, with NaNO₂, HCl, 0 to 5 °C: what forms?",
     "back": "Benzenediazonium",
-    "why": "Cold NaNO₂ and HCl turn the NH₂ into N≡N⁺ on the same ring carbon: the diazonium ion.",
+    "why": "Cold NaNO₂ and HCl turn the NH₂ into N≡N⁺ on the same ring carbon, which is the diazonium ion.",
     "fig": 0,
     "reactants": [
       "Nc1ccccc1"
@@ -501,17 +677,41 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-diazonium:idea:u10-dz-meet",
     "lesson": "u10-diazonium",
     "kind": "idea",
-    "front": "Ar-NH₂ with NaNO₂ and HCl ____ gives Ar-N₂⁺.",
+    "front": "Ar-NH₂ with NaNO₂ and HCl ____ gives Ar-N₂⁺. The cold matters because the salt falls apart when warm.",
     "back": "at 0 to 5 °C",
     "why": "Ar-NH₂ with NaNO₂ and HCl at 0 to 5 °C gives Ar-N₂⁺."
+  },
+  {
+    "id": "sec:u10-diazonium:idea:u10-dz-which",
+    "lesson": "u10-diazonium",
+    "kind": "idea",
+    "front": "Only a primary aryl amine gives a usable diazonium salt, because ____",
+    "back": "reaching N≡N⁺ takes two N-H and an alkyl diazonium ion loses N₂ almost at once.",
+    "why": "Reaching N≡N⁺ takes two N-H, so the amine has to be primary. It also has to sit on an aromatic ring. An alkyl diazonium ion, like the one cyclohexanamine would give, loses N₂ almost at once, while the aryl salt lasts long enough to use."
+  },
+  {
+    "id": "sec:u10-diazonium:idea:u10-dz-leaves",
+    "lesson": "u10-diazonium",
+    "kind": "idea",
+    "front": "Ar-N₂⁺ swaps N₂ for a new group, because ____",
+    "back": "N₂ is so stable that it leaves easily.",
+    "why": "N₂ is so stable that it leaves easily. That lets Ar-N₂⁺ swap it for a new group."
   },
   {
     "id": "sec:u10-diazonium:slip:u10-dz-which",
     "lesson": "u10-diazonium",
     "kind": "slip",
     "front": "Spot the slip: Making a diazonium salt from a secondary aryl amine.",
-    "back": "Only a primary aryl amine gives a usable diazonium salt.",
-    "why": "Only a primary aryl amine gives a usable diazonium salt."
+    "back": "Only a primary aryl amine works, because reaching N≡N⁺ takes two N-H.",
+    "why": "Reaching N≡N⁺ takes two N-H, so the amine has to be primary. It also has to sit on an aromatic ring. An alkyl diazonium ion, like the one cyclohexanamine would give, loses N₂ almost at once, while the aryl salt lasts long enough to use."
+  },
+  {
+    "id": "sec:u10-diazonium:slip:u10-dz-warm",
+    "lesson": "u10-diazonium",
+    "kind": "slip",
+    "front": "Spot the slip: Letting the diazonium salt warm up.",
+    "back": "Warm, in water, it turns into the phenol, so keep it at 0 to 5 °C.",
+    "why": "Keep it cold. A warm diazonium salt in water turns into the phenol, so the salt is kept at 0 to 5 °C."
   },
   {
     "id": "sec:u10-diazo-sub:rx0",
@@ -519,7 +719,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "4-Methylbenzenediazonium, with CuCN: what forms?",
     "back": "Ar-CN",
-    "why": "Cl, Br, CN with copper; I with KI; F with HBF₄ and heat; H with H₃PO₂.",
+    "why": "Copper brings in Cl, Br or CN. KI brings in I, HBF₄ with heat gives F, and H₃PO₂ gives H.",
     "fig": 0,
     "reactants": [
       "Cc1ccc([N+]#N)cc1"
@@ -532,9 +732,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-diazo-sub:idea:u10-ds-match",
     "lesson": "u10-diazo-sub",
     "kind": "idea",
-    "front": "Cl, Br and ____; I with KI; F with HBF₄ and heat; H with H₃PO₂.",
-    "back": "CN come in with copper",
-    "why": "Cl, Br, CN with copper; I with KI; F with HBF₄ and heat; H with H₃PO₂."
+    "front": "____ brings in Cl, Br or CN. KI brings in I, HBF₄ with heat gives F, and H₃PO₂ gives H.",
+    "back": "Copper",
+    "why": "Copper brings in Cl, Br or CN. KI brings in I, HBF₄ with heat gives F, and H₃PO₂ gives H."
   },
   {
     "id": "sec:u10-diazo-sub:rx1",
@@ -542,7 +742,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "4-Methylbenzenediazonium, with KI: what forms?",
     "back": "Ar-I",
-    "why": "Cl, Br, CN with copper; I with KI; F with HBF₄ and heat; H with H₃PO₂.",
+    "why": "Copper brings in Cl, Br or CN. KI brings in I, HBF₄ with heat gives F, and H₃PO₂ gives H.",
     "fig": 1,
     "reactants": [
       "Cc1ccc([N+]#N)cc1"
@@ -555,9 +755,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-diazo-sub:idea:u10-ds-h",
     "lesson": "u10-diazo-sub",
     "kind": "idea",
-    "front": "H₃PO₂ deletes the group: ____",
-    "back": "the NH₂ was only a temporary director.",
-    "why": "H₃PO₂ deletes the group: the NH₂ was only a temporary director."
+    "front": "H₃PO₂ deletes the group, so an NH₂ can be used as ____ and then removed.",
+    "back": "a temporary director",
+    "why": "H₃PO₂ deletes the group outright. That means an NH₂ can do a job as a temporary director and then be taken off."
   },
   {
     "id": "sec:u10-diazo-sub:rx2",
@@ -565,7 +765,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "4-Methylbenzenediazonium, with H₃PO₂: what forms?",
     "back": "Ar-H",
-    "why": "Cl, Br, CN with copper; I with KI; F with HBF₄ and heat; H with H₃PO₂.",
+    "why": "Copper brings in Cl, Br or CN. KI brings in I, HBF₄ with heat gives F, and H₃PO₂ gives H.",
     "fig": 2,
     "reactants": [
       "Cc1ccc([N+]#N)cc1"
@@ -575,12 +775,20 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
+    "id": "sec:u10-diazo-sub:idea:u10-ds-oh",
+    "lesson": "u10-diazo-sub",
+    "kind": "idea",
+    "front": "Warm water on Ar-N₂⁺ gives a phenol, because ____",
+    "back": "once N₂ has left water is the nucleophile on hand.",
+    "why": "Once N₂ has left, water is the nucleophile on hand. Warm water on Ar-N₂⁺ gives a phenol."
+  },
+  {
     "id": "sec:u10-diazo-sub:slip:u10-ds-h",
     "lesson": "u10-diazo-sub",
     "kind": "slip",
     "front": "Spot the slip: Leaving the N on the ring after H₃PO₂.",
-    "back": "H₃PO₂ replaces N₂ with H: the group is deleted.",
-    "why": "H₃PO₂ deletes the group: the NH₂ was only a temporary director."
+    "back": "H₃PO₂ replaces N₂ with H, which deletes the group.",
+    "why": "H₃PO₂ deletes the group outright. That means an NH₂ can do a job as a temporary director and then be taken off."
   },
   {
     "id": "sec:u10-azo:rx0",
@@ -588,7 +796,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Benzenediazonium + Phenol, with mild base: what forms?",
     "back": "4-(Phenyldiazenyl)phenol",
-    "why": "The diazonium ion is the electrophile. Its terminal N bonds to the ring carbon para to OH, and N=N joins two rings: an azo dye.",
+    "why": "The diazonium ion is the electrophile. Its terminal N bonds to the ring carbon para to OH, and N=N joins the two rings into an azo dye.",
     "fig": 0,
     "reactants": [
       "N#[N+]c1ccccc1",
@@ -602,24 +810,178 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u10-azo:idea:u10-az2-meet",
     "lesson": "u10-azo",
     "kind": "idea",
-    "front": "Azo coupling: Ar-N₂⁺ is the electrophile, ____.",
+    "front": "In azo coupling Ar-N₂⁺ is the electrophile. It bonds ____ because para is less crowded than ortho.",
     "back": "para to the activating group",
-    "why": "Azo coupling: Ar-N₂⁺ is the electrophile, para to the activating group."
+    "why": "In azo coupling Ar-N₂⁺ is the electrophile. It bonds para to the activating group because para is less crowded than ortho."
+  },
+  {
+    "id": "sec:u10-azo:idea:u10-az2-partner",
+    "lesson": "u10-azo",
+    "kind": "idea",
+    "front": "The partner needs OH or NR₂ on the ring, because ____",
+    "back": "Ar-N₂⁺ is a weak electrophile and only a strongly activated ring attacks it.",
+    "why": "Ar-N₂⁺ is a weak electrophile, and only a strongly activated ring will attack it. The partner needs OH or NR₂ on its ring."
   },
   {
     "id": "sec:u10-azo:idea:u10-az2-blocked",
     "lesson": "u10-azo",
     "kind": "idea",
-    "front": "Para blocked: ____",
-    "back": "coupling goes ortho.",
-    "why": "Para blocked: coupling goes ortho."
+    "front": "With para taken, ____, since OH directs to both and ortho is the one left.",
+    "back": "coupling goes ortho",
+    "why": "OH directs to both ortho and para. With para taken, ortho is the one left, so that is where coupling goes."
   },
   {
     "id": "sec:u10-azo:slip:u10-az2-partner",
     "lesson": "u10-azo",
     "kind": "slip",
     "front": "Spot the slip: Coupling a diazonium salt onto plain benzene.",
-    "back": "The partner needs OH or NR₂ on the ring.",
-    "why": "The partner needs OH or NR₂ on the ring."
+    "back": "The partner needs OH or NR₂ on the ring, because Ar-N₂⁺ is a weak electrophile.",
+    "why": "Ar-N₂⁺ is a weak electrophile, and only a strongly activated ring will attack it. The partner needs OH or NR₂ on its ring."
+  },
+  {
+    "id": "sec:u10-diazo-route:rx0",
+    "lesson": "u10-diazo-route",
+    "kind": "reaction",
+    "front": "4-Methylaniline, with 1. Ac₂O, 2. Br₂, 3. H₃O⁺, heat: what forms?",
+    "back": "2-Bromo-4-methylaniline",
+    "why": "An ortho/para director cannot put a group meta to itself.",
+    "fig": 0,
+    "reactants": [
+      "Cc1ccc(N)cc1"
+    ],
+    "products": [
+      "Cc1ccc(N)c(Br)c1"
+    ]
+  },
+  {
+    "id": "sec:u10-diazo-route:idea:u10-dr-meet",
+    "lesson": "u10-diazo-route",
+    "kind": "idea",
+    "front": "An ortho/para director ____, so EAS on toluene alone cannot reach a group meta to CH₃.",
+    "back": "cannot put a group meta to itself",
+    "why": "An ortho/para director cannot put a group meta to itself."
+  },
+  {
+    "id": "sec:u10-diazo-route:idea:u10-dr-why",
+    "lesson": "u10-diazo-route",
+    "kind": "idea",
+    "front": "The NH₂ is borrowed: ____",
+    "back": "it is the strongest ortho/para director on the ring, so it places the next group, then leaves as N₂.",
+    "why": "The NH₂ is borrowed. It is the strongest ortho/para director on the ring, so it decides where the next group goes, and it can then leave as N₂."
+  },
+  {
+    "id": "sec:u10-diazo-route:idea:u10-dr-early",
+    "lesson": "u10-diazo-route",
+    "kind": "idea",
+    "front": "The N has to steer the Br in before it leaves, so ____",
+    "back": "diazotise last.",
+    "why": "The borrowed N has to steer the Br in before it leaves."
+  },
+  {
+    "id": "sec:u10-diazo-route:slip:u10-dr-early",
+    "lesson": "u10-diazo-route",
+    "kind": "slip",
+    "front": "Spot the slip: Diazotising the borrowed NH₂ before the new group goes on.",
+    "back": "The N has to steer the group in first, then leave.",
+    "why": "The borrowed N has to steer the Br in before it leaves."
+  },
+  {
+    "id": "sec:u10-retro:rx0",
+    "lesson": "u10-retro",
+    "kind": "reaction",
+    "front": "(Bromomethyl)cyclohexane, with 1. NaCN, 2. LiAlH₄, 3. H₂O: what forms?",
+    "back": "2-Cyclohexylethan-1-amine",
+    "why": "One carbon more than the start means the nitrile route, because C≡N brings its own carbon.",
+    "fig": 0,
+    "reactants": [
+      "BrCC1CCCCC1"
+    ],
+    "products": [
+      "NCCC1CCCCC1"
+    ]
+  },
+  {
+    "id": "sec:u10-retro:idea:u10-re-count",
+    "lesson": "u10-retro",
+    "kind": "idea",
+    "front": "____. One more than the start means the nitrile route, because C≡N brings its own carbon.",
+    "back": "Count the carbons first",
+    "why": "One carbon more than the start means the nitrile route, because C≡N brings its own carbon."
+  },
+  {
+    "id": "sec:u10-retro:rx1",
+    "lesson": "u10-retro",
+    "kind": "reaction",
+    "front": "(2-Bromoethyl)cyclohexane, with 1. phthalimide, KOH, 2. N₂H₄: what forms?",
+    "back": "2-Cyclohexylethan-1-amine",
+    "why": "One carbon more than the start means the nitrile route, because C≡N brings its own carbon.",
+    "fig": 1,
+    "reactants": [
+      "BrCCC1CCCCC1"
+    ],
+    "products": [
+      "NCCC1CCCCC1"
+    ]
+  },
+  {
+    "id": "sec:u10-retro:idea:u10-re-meet",
+    "lesson": "u10-retro",
+    "kind": "idea",
+    "front": "For a clean primary amine from R-X, avoid NH₃, because ____",
+    "back": "every amine it makes reacts again.",
+    "why": "For a clean primary amine from R-X, avoid NH₃."
+  },
+  {
+    "id": "sec:u10-retro:rx2",
+    "lesson": "u10-retro",
+    "kind": "reaction",
+    "front": "3-Cyclohexylpropanamide, with Br₂, NaOH: what forms?",
+    "back": "2-Cyclohexylethan-1-amine",
+    "why": "One carbon more than the start means the nitrile route, because C≡N brings its own carbon.",
+    "fig": 2,
+    "reactants": [
+      "NC(=O)CCC1CCCCC1"
+    ],
+    "products": [
+      "NCCC1CCCCC1"
+    ]
+  },
+  {
+    "id": "sec:u10-retro:rx3",
+    "lesson": "u10-retro",
+    "kind": "reaction",
+    "front": "2-Cyclohexylacetaldehyde, with NH₃, NaBH₃CN: what forms?",
+    "back": "2-Cyclohexylethan-1-amine",
+    "why": "One carbon more than the start means the nitrile route, because C≡N brings its own carbon.",
+    "fig": 3,
+    "reactants": [
+      "O=CCC1CCCCC1"
+    ],
+    "products": [
+      "NCCC1CCCCC1"
+    ]
+  },
+  {
+    "id": "sec:u10-retro:rx4",
+    "lesson": "u10-retro",
+    "kind": "reaction",
+    "front": "2-Cyclohexylacetamide, with 1. LiAlH₄, 2. H₂O: what forms?",
+    "back": "2-Cyclohexylethan-1-amine",
+    "why": "One carbon more than the start means the nitrile route, because C≡N brings its own carbon.",
+    "fig": 4,
+    "reactants": [
+      "NC(=O)CC1CCCCC1"
+    ],
+    "products": [
+      "NCCC1CCCCC1"
+    ]
+  },
+  {
+    "id": "sec:u10-retro:slip:u10-re-class",
+    "lesson": "u10-retro",
+    "kind": "slip",
+    "front": "Spot the slip: Planning a Gabriel or azide route to a secondary amine.",
+    "back": "Both make primary amines only. Use reductive amination or amide reduction.",
+    "why": "Gabriel and azide make primary amines only."
   }
 ];

@@ -408,7 +408,7 @@ function Context({ items }: { readonly items: GuidebookContent["context"] }) {
   if (items.length === 0) return null;
   return (
     <section className="flex flex-col gap-2" aria-label="If you are missing the background">
-      <p className="gb-callout__cap text-scale-xs">New to this? Quick background</p>
+      <p className="gb-callout__cap text-scale-xs">Background, if you are new to this</p>
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
           <li key={item.title} className="text-scale-sm">
@@ -460,8 +460,8 @@ export function Guidebook({ content, onBack, reducedMotion }: GuidebookProps) {
         <figure className="gb-figure">
           <ExplainerFigure />
         </figure>
-        <aside className="gb-callout" aria-label="Key idea">
-          <p className="gb-callout__cap text-scale-xs">{content.keyIdeaDraft ? "Key idea, draft" : "Key idea"}</p>
+        <aside className="gb-callout" aria-label="Main idea">
+          <p className="gb-callout__cap text-scale-xs">{content.keyIdeaDraft ? "Main idea, draft" : "Main idea"}</p>
           <p className="gb-callout__body text-scale-sm">{content.keyIdea}</p>
         </aside>
       </div>

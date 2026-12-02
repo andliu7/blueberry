@@ -108,7 +108,7 @@ export function KeqTypedQuestion({ question: q, level = 2, onResult, onContinue 
           <button type="button" disabled={mText.trim() === "" || eText.trim() === ""} onClick={check2} className={btn}>Check</button>
         </div>
       ) : null}
-      {part < 3 ? <p className="mt-1 text-scale-sm text-bb-muted-foreground">Use your own calculator. None here.</p> : null}
+      {part < 3 ? <p className="mt-1 text-scale-sm text-bb-muted-foreground">Use your own calculator. There is not one built in.</p> : null}
       <p aria-live="polite" className="mt-1 min-h-[1.5rem] text-scale-sm font-semibold">{note}</p>
       {part === 3 ? (
         <AnswerTray tone={missed.current ? "wrong" : "right"} title={missed.current ? "Got there" : "Nice!"} actionLabel="Continue" onAction={onContinue} actionDisabled={onContinue === undefined}>

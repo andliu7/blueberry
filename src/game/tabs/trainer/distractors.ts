@@ -80,7 +80,7 @@ const DISTRACTORS_BY_STEP: Readonly<Record<string, Readonly<Record<string, Train
     "2e bond:b12 -> atom:c1": {
       headline: "That creates extra charges.",
       what: "You collapsed the pi bond onto C1.",
-      why: "That parks both electrons on C1 as a lone pair and a minus, leaves C2 with only three bonds and a new plus, and C3 keeps its plus: three charges where the molecule had one. A contributing structure with more charge than the one you started from is a worse description of the real molecule. Send the pair along the chain into the C2-C3 bond instead and the one plus simply moves.",
+      why: "That parks both electrons on C1 as a lone pair and a minus, leaves C2 with only three bonds and a new plus, and C3 keeps its plus: three charges where the molecule had one. A contributing structure with more charge than the one you started from is a worse description of the real molecule. Send the pair along the chain into the C2-C3 bond instead and the one plus moves.",
       lookAt: "The C2-C3 bond, the one that touches the positive carbon. Push the pair one position along.",
     },
     "2e bond:b12 -> atom:c2": {

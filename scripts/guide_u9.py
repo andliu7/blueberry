@@ -125,7 +125,7 @@ def build() -> dict:
 
     # STAGE A: enols and enolates.
     ex["u9-tautomer"] = {
-        "caption": "An α-H moves to the oxygen and the C=O becomes C=C: same atoms, new places for one H and one π bond.",
+        "caption": "An α-H moves to the oxygen and the C=O becomes C=C. The atoms are the same, and only one H and one π bond have moved.",
         "panels": [named(acetone, "Propan-2-one"), arrow("trace H⁺"), focus(named(enol_at(acetone, alpha_carbons(acetone)[0][0]), "Prop-1-en-2-ol", hi=("C=C[OH]",)))],
     }
     ex["u9-pka"] = {
@@ -145,14 +145,14 @@ def build() -> dict:
     second, _ = mol_panel(Chem.MolToSmiles(forms[1]), charged_on(forms[1]), coords, source=forms[1])
     assert {first["name"], second["name"]} == {"Charge on O", "Charge on C"}
     ex["u9-enolate-res"] = {
-        "caption": "An enolate is one ion drawn two ways: the charge on O or on the α-carbon. Both ends can attack.",
+        "caption": "An enolate is one ion drawn two ways, with the charge on O or on the α-carbon, and both ends can attack.",
         "panels": [focus(first), RES, focus(second)],
     }
     kinetic = enol_at(methylcyclohexanone, kinetic_alpha(methylcyclohexanone), "-")
     thermo = enol_at(methylcyclohexanone, substituted_alpha(methylcyclohexanone), "-")
     assert kinetic != thermo
     ex["u9-kvt-enolate"] = {
-        "caption": "Cold, bulky LDA takes the most reachable H: the kinetic enolate. Warm, reversible ethoxide lets the enolates settle on the more substituted C=C.",
+        "caption": "Cold, bulky LDA takes the most reachable H and gives the kinetic enolate. Warm, reversible ethoxide lets the enolates settle on the more substituted C=C.",
         "panels": [
             named(methylcyclohexanone, "2-Methylcyclohexanone"), arrow("LDA", "−78 °C"), focus(named(kinetic, "6-Methylcyclohex-1-en-1-olate", label="Kinetic", hi=("C=C[O-]",))),
             {"kind": "break"},
@@ -160,12 +160,12 @@ def build() -> dict:
         ],
     }
     ex["u9-halo-acid"] = {
-        "caption": "Acid forms the more substituted enol, toward the CH₂, and it attacks Br₂ once: one bromine, on that carbon.",
+        "caption": "Acid forms the more substituted enol, toward the CH₂, and it attacks Br₂ once, which puts one bromine on that carbon.",
         "panels": [named(butanone, "Butan-2-one"), arrow("Br₂", "acetic acid"), focus(named(on_alpha(butanone, substituted_alpha(butanone), "Br"), "3-Bromobutan-2-one", hi=("[#6]-Br",)))],
     }
     tribromo = only(react("[CH3:1]-[CX3:2]=[OX1:3]>>[C:1](-Br)(-Br)(-Br)-[C:2]=[O:3]", acetone))
     ex["u9-halo-base"] = {
-        "caption": "Under base each Br makes the H left on that carbon more acidic, so the same carbon is hit again and again: CBr₃.",
+        "caption": "Under base each Br makes the H left on that carbon more acidic, so the same carbon is hit again and again until it is CBr₃.",
         "panels": [named(acetone, "Propan-2-one"), arrow("excess Br₂", "NaOH"), focus(named(tribromo, "1,1,1-Tribromopropan-2-one", hi=("C(Br)(Br)Br",)))],
     }
     acetophenone = "CC(=O)c1ccccc1"
@@ -180,19 +180,19 @@ def build() -> dict:
 
     # STAGE B: aldol and Claisen.
     ex["u9-aldol"] = {
-        "caption": "One ethanal's enolate adds to the other's C=O. The new C-C bond joins the α-carbon to the carbonyl carbon: a β-hydroxy aldehyde.",
+        "caption": "One ethanal's enolate adds to the other's C=O. The new C-C bond joins the α-carbon to the carbonyl carbon, which makes a β-hydroxy aldehyde.",
         "panels": [named("CC=O", "Ethanal"), PLUS, named("CC=O", "Ethanal"), arrow("NaOH", "cold"), focus(named(only(react(ALDOL_ADD, "CC=O", "CC=O")), "3-Hydroxybutanal", hi=NEW_CC))],
     }
     ex["u9-mannich"] = {
-        "caption": "Methanal and dimethylamine make an iminium ion, and the ketone's enol attacks its CH₂: a β-amino ketone.",
+        "caption": "Methanal and dimethylamine make an iminium ion, and the ketone's enol attacks its CH₂, which gives a β-amino ketone.",
         "panels": [named(acetone, "Propan-2-one"), arrow("CH₂O, (CH₃)₂NH", "H⁺"), focus(named(on_alpha(acetone, alpha_carbons(acetone)[0][0], "CN(C)C"), "4-(Dimethylamino)butan-2-one", hi=("CN(C)C",)))],
     }
     ex["u9-aldol-cond"] = {
-        "caption": "Heat takes the aldol on: the α-H and the β-OH leave as water and the new C=C sits in conjugation with the C=O.",
+        "caption": "Heat takes the aldol further. The α-H and the β-OH leave as water, and the new C=C sits in conjugation with the C=O.",
         "panels": [named("CCC=O", "Propanal"), PLUS, named("CCC=O", "Propanal"), arrow("NaOH", "heat"), focus(named(only(react(ALDOL_COND.replace("[C;H2,H3:3]", "[CH2:3]"), "CCC=O", "CCC=O")), "2-Methylpent-2-enal", hi=ENONE))],
     }
     ex["u9-knoevenagel"] = {
-        "caption": "The doubly activated CH₂ adds to the aldehyde, then water leaves: an aldol condensation with a stabilised donor.",
+        "caption": "The doubly activated CH₂ adds to the aldehyde, then water leaves. This is an aldol condensation with a stabilised donor.",
         "panels": [
             named("CCOC(=O)CC(=O)OCC", "Diethyl malonate"), PLUS, named("O=Cc1ccccc1", "Benzaldehyde"), arrow("piperidine", "heat"),
             focus(named(only(react(f"{ACTIVE_CH2}.[CX3H1:6]=[OX1]>>[C:1](-[C:2]=[O:3])(-[C:4]=[O:5])=[C:6]", "CCOC(=O)CC(=O)OCC", "O=Cc1ccccc1")), "Diethyl 2-benzylidenepropanedioate", hi=("C=C(C=O)C=O",))),
@@ -206,23 +206,23 @@ def build() -> dict:
     assert Chem.MolFromSmiles(butanone).GetAtomWithIdx(kinetic_alpha(butanone)).GetTotalNumHs() == 3
     directed = only(react(ALDOL_ADD.replace("[C;!H0:3]", "[CH3:3]"), butanone, "CC=O"))
     ex["u9-directed"] = {
-        "caption": "LDA at −78 °C turns all the ketone into its kinetic enolate first, on the CH₃ side. Only then is the aldehyde added: one partner, one product.",
+        "caption": "LDA at −78 °C turns all the ketone into its kinetic enolate first, on the CH₃ side. The aldehyde is added only then, so one partner gives one product.",
         "panels": [named(butanone, "Butan-2-one"), arrow("1. LDA, −78 °C", "2. CH₃CHO, 3. H₂O"), focus(named(directed, "5-Hydroxyhexan-3-one", hi=NEW_CC))],
     }
     dione = "CC(=O)CCC(C)=O"
     ring = only(react("[CH3:1]-[CX3:2](=[OX1:3])-[CH2:4]-[CH2:5]-[CX3:6](=[OX1])-[CH3:8]>>[C:2]1(=[O:3])-[C:1]=[C:6](-[C:8])-[C:5]-[C:4]-1", dione))
     assert ring_size_formed(ring, dione) == 5
     ex["u9-intra"] = {
-        "caption": "A terminal α-carbon reaches the other C=O and closes a five-membered ring; water leaves to give the enone.",
+        "caption": "A terminal α-carbon reaches the other C=O and closes a five-membered ring, then water leaves to give the enone.",
         "panels": [named(dione, "Hexane-2,5-dione"), arrow("base", "heat"), focus(named(ring, "3-Methylcyclopent-2-en-1-one", hi=ENONE))],
     }
     etoac = "CCOC(C)=O"
     ex["u9-claisen"] = {
-        "caption": "One ester's enolate attacks the other's C=O and ethoxide leaves: a β-keto ester.",
+        "caption": "One ester's enolate attacks the other's C=O and ethoxide leaves, which makes a β-keto ester.",
         "panels": [named(etoac, "Ethyl acetate"), PLUS, named(etoac, "Ethyl acetate"), arrow("1. NaOEt", "2. H₃O⁺"), focus(named(only(react(CLAISEN, etoac, etoac)), "Ethyl 3-oxobutanoate", hi=("C(=O)CC(=O)",)))],
     }
     ex["u9-reformatsky"] = {
-        "caption": "Zinc inserts into C-Br to make a zinc enolate, mild enough not to self-condense. Its carbon adds to the ketone: a β-hydroxy ester.",
+        "caption": "Zinc inserts into C-Br to make a zinc enolate, mild enough not to self-condense. Its carbon adds to the ketone and gives a β-hydroxy ester.",
         "panels": [
             named("CCOC(=O)CBr", "Ethyl bromoacetate"), arrow("1. Zn, 2. propan-2-one", "3. H₃O⁺"),
             focus(named(only(react("[CH2:1]-Br.[CX3:4]=[OX1:5]>>[C:4](-[O:5])-[C:1]", "CCOC(=O)CBr", acetone)), "Ethyl 3-hydroxy-3-methylbutanoate", hi=NEW_CC)),
@@ -232,7 +232,7 @@ def build() -> dict:
     dieck = only(react("[CH2:1](-[CX3:2](=[OX1:3])-[OX2:4]-[CH2:10]-[CH3:11])-[CH2:5]-[CH2:6]-[CH2:7]-[CX3:8](=[OX1:9])-O-C-C>>[C:8]1(=[O:9])-[C:1](-[C:2](=[O:3])-[O:4]-[C:10]-[C:11])-[C:5]-[C:6]-[C:7]-1", adipate))
     assert ring_size_formed(dieck, adipate) == 5
     ex["u9-dieckmann"] = {
-        "caption": "A Claisen inside one molecule: one end's α-carbon attacks the other end's ester C=O and closes a five-membered ring.",
+        "caption": "This is a Claisen inside one molecule. One end's α-carbon attacks the other end's ester C=O and closes a five-membered ring.",
         "panels": [named(adipate, "Diethyl hexanedioate"), arrow("1. NaOEt", "2. H₃O⁺"), focus(named(dieck, "Ethyl 2-oxocyclopentane-1-carboxylate", hi=("O=C1CCCC1",)))],
     }
     ex["u9-crossed-claisen"] = {
@@ -240,9 +240,24 @@ def build() -> dict:
         "panels": [named("CCOC(=O)c1ccccc1", "Ethyl benzoate"), PLUS, named(etoac, "Ethyl acetate"), arrow("1. NaOEt", "2. H₃O⁺"), focus(named(only(react(CLAISEN, "CCOC(=O)c1ccccc1", etoac)), "Ethyl 3-oxo-3-phenylpropanoate", hi=("C(=O)CC(=O)",)))],
     }
 
+    # u9-feasible (NEW 30 Nov 2026): three esters, each labelled by its alpha H count, counted by SMARTS.
+    def alpha_h(ester: str) -> int:
+        m = Chem.MolFromSmiles(ester)
+        hits = m.GetSubstructMatches(Chem.MolFromSmarts("[CX4][CX3](=[OX1])[OX2][#6]"))
+        return sum(m.GetAtomWithIdx(h[0]).GetTotalNumHs() for h in hits)
+
+    words = {0: "No α-H", 1: "One α-H", 2: "Two α-H"}
+    trio = [("CCOC(=O)c1ccccc1", "Ethyl benzoate"), ("CCOC(=O)C(C)c1ccccc1", "Ethyl 2-phenylpropanoate"), ("CCOC(=O)Cc1ccccc1", "Ethyl 2-phenylacetate")]
+    counts = [alpha_h(s) for s, _ in trio]
+    assert counts == [0, 1, 2], counts
+    ex["u9-feasible"] = {
+        "caption": "Count the α-H first. None means no enolate, and one means no self-Claisen with NaOEt, so only the ester with two goes.",
+        "panels": [named(s, n, label=words[c]) if c < 2 else focus(named(s, n, label=words[c])) for (s, n), c in zip(trio, counts)],
+    }
+
     # STAGE C: building C-C bonds.
     ex["u9-alkylation"] = {
-        "caption": "LDA makes the enolate fully, and its α-carbon attacks CH₃I in an SN2: a new C-C bond at the α-carbon.",
+        "caption": "LDA makes the enolate fully, and its α-carbon attacks CH₃I in an SN2, which makes a new C-C bond at the α-carbon.",
         "panels": [named(cyclohexanone, "Cyclohexanone"), arrow("1. LDA", "2. CH₃I"), focus(named(on_alpha(cyclohexanone, alpha_carbons(cyclohexanone)[0][0], "C"), "2-Methylcyclohexan-1-one", hi=("[CH3]-[#6]",)))],
     }
     enamine = only(react("[CX3:1](=[OX1])-[C;!H0:3]>>[C:1](-N1CCCC1)=[C:3]", cyclohexanone))
@@ -258,7 +273,7 @@ def build() -> dict:
     malonate = "CCOC(=O)CC(=O)OCC"
     ethylated = only(react(f"{ACTIVE_CH2}>>[C:1](-[C:2]=[O:3])(-[C:4]=[O:5])-C-C", malonate))
     ex["u9-malonic"] = {
-        "caption": "Alkylate the carbon between the two esters, then hydrolyse and lose one CO₂: R-X becomes R-CH₂-CO₂H.",
+        "caption": "Alkylate the carbon between the two esters, then hydrolyse and lose one CO₂. That turns R-X into R-CH₂-CO₂H.",
         "panels": [
             named(malonate, "Diethyl malonate"), arrow("1. NaOEt", "2. CH₃CH₂Br"), focus(named(ethylated, "Diethyl 2-ethylpropanedioate", hi=("[CH2][CH3]",))),
             {"kind": "break"},
@@ -268,7 +283,7 @@ def build() -> dict:
     eaa = "CCOC(=O)CC(C)=O"
     methylated = only(react(f"{ACTIVE_CH2}>>[C:1](-[C:2]=[O:3])(-[C:4]=[O:5])-C", eaa))
     ex["u9-acetoacetic"] = {
-        "caption": "Same three steps on ethyl acetoacetate: alkylate between the carbonyls, hydrolyse, lose CO₂. Out comes a methyl ketone.",
+        "caption": "The same three steps work on ethyl acetoacetate: alkylate between the carbonyls, hydrolyse, lose CO₂. The product is a methyl ketone.",
         "panels": [
             named(eaa, "Ethyl acetoacetate"), arrow("1. NaOEt", "2. CH₃I"), focus(named(methylated, "Ethyl 2-methyl-3-oxobutanoate", hi=("[CH3]-[CH1]",))),
             {"kind": "break"},
@@ -291,7 +306,7 @@ def build() -> dict:
     annulated = only(react("[CH3:1]-[CX3:2](=[OX1:3])-[CH2:4]-[CH2:5]-[CH1:6]-[CX3:7]=[OX1]>>[C:2]1(=[O:3])-[C:1]=[C:7]-[C:6]-[C:5]-[C:4]-1", michael))
     assert ring_size_formed(annulated, michael) == 6
     ex["u9-robinson"] = {
-        "caption": "Michael addition first gives a 1,5-diketone. Then the new chain's methyl attacks the ring C=O and water leaves: a new six-membered ring.",
+        "caption": "Michael addition first gives a 1,5-diketone. Then the new chain's methyl attacks the ring C=O and water leaves, which closes a new six-membered ring.",
         "panels": [
             named(cyclohexanone, "Cyclohexanone"), PLUS, named(mvk, "But-3-en-2-one"), arrow("base", "Michael"), focus(named(michael, "2-(3-Oxobutyl)cyclohexan-1-one")),
             {"kind": "break"},
@@ -301,7 +316,7 @@ def build() -> dict:
     ethyl_on = only(react(f"{ACTIVE_CH2}>>[C:1](-[C:2]=[O:3])(-[C:4]=[O:5])-C-C", eaa))
     target = only(react(KETO_ESTER_TO_KETONE, ethyl_on))
     ex["u9-retro"] = {
-        "caption": "Find the methyl ketone, then the R on its α-carbon: pentan-2-one is CH₃COCH₂ plus an ethyl, so bromoethane goes on acetoacetate.",
+        "caption": "Find the methyl ketone, then the R on its α-carbon. Pentan-2-one is CH₃COCH₂ plus an ethyl, so bromoethane goes on acetoacetate.",
         "panels": [named(eaa, "Ethyl acetoacetate"), PLUS, named("CCBr", "Bromoethane"), arrow("1. NaOEt", "2. H₃O⁺, heat"), focus(named(target, "Pentan-2-one", hi=("[CH2]-[CH2]-[CH3]",)))],
     }
     return ex

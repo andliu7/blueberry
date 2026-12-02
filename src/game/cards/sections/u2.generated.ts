@@ -16,24 +16,32 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-induction:idea:u2t-ind-meet-bond",
     "lesson": "u2-induction",
     "kind": "idea",
-    "front": "Electronegative atoms pull shared electrons toward themselves, and that pull ____. This is induction.",
-    "back": "passes along the sigma bonds",
+    "front": "A more electronegative atom holds the shared pair closer, so the bond is polar. Induction is that pull ____.",
+    "back": "passing along the sigma bonds",
     "why": "Induction is that pull passed along a chain of sigma bonds."
   },
   {
     "id": "sec:u2-induction:idea:u2t-ind-distance",
     "lesson": "u2-induction",
     "kind": "idea",
-    "front": "Induction fades with each bond it passes through, so ____",
-    "back": "the closer the Cl, the stronger the acid.",
+    "front": "Every bond the pull crosses weakens it. So if you move the Cl one carbon closer to the acid group, ____.",
+    "back": "the acid gets stronger",
     "why": "Induction fades with each bond it passes through."
+  },
+  {
+    "id": "sec:u2-induction:idea:u2t-ind-count",
+    "lesson": "u2-induction",
+    "kind": "idea",
+    "front": "Why is trichloroacetic acid the strongest of the chlorinated acetic acids? At the same distance, every extra electronegative atom ____, and it has three Cl.",
+    "back": "adds its own pull",
+    "why": "At the same distance, each extra electronegative atom adds to the pull."
   },
   {
     "id": "sec:u2-induction:idea:u2t-ind-amine",
     "lesson": "u2-induction",
     "kind": "idea",
-    "front": "Induction works on bases too: ____",
-    "back": "a withdrawing atom close to N makes the amine a weaker base.",
+    "front": "Induction works on bases too. A withdrawing atom close to N pulls on the lone pair and makes it less available, so the amine is ____.",
+    "back": "a weaker base",
     "why": "Induction works on bases too."
   },
   {
@@ -41,14 +49,14 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-induction",
     "kind": "slip",
     "front": "Spot the slip: Thinking a far-off Cl helps as much as a near one.",
-    "back": "Count the bonds. The pull fades with each one.",
+    "back": "Count the bonds. The pull fades with every one it crosses.",
     "why": "Induction fades with each bond it passes through."
   },
   {
     "id": "sec:u2-keq-pka:idea:u2t-keq-meet-weaker",
     "lesson": "u2-keq-pka",
     "kind": "idea",
-    "front": "____, and the equilibrium rests on the side of the weaker acid.",
+    "front": "____. Because a weaker acid grips its proton harder, the equilibrium settles on that acid's side.",
     "back": "A higher pKa means a weaker acid",
     "why": "A higher pKa means a weaker acid, and a weaker acid holds its proton more tightly"
   },
@@ -56,8 +64,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-keq-pka:idea:u2t-keq-ethoxide-phenol",
     "lesson": "u2-keq-pka",
     "kind": "idea",
-    "front": "Check the acid formed: ____",
-    "back": "if it is the weaker one, the products win.",
+    "front": "Look at the acid that forms. The proton ends up wherever it is held more tightly, so if that new acid is the weaker one, ____.",
+    "back": "the products win",
     "why": "The acid formed is the weaker one."
   },
   {
@@ -65,7 +73,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-keq-pka",
     "kind": "slip",
     "front": "Spot the slip: Reading the pKa gap the wrong way round.",
-    "back": "A higher pKa is the weaker acid, and the equilibrium rests there.",
+    "back": "A higher pKa is the weaker acid. The equilibrium rests there because the weaker acid holds its proton more tightly.",
     "why": "A higher pKa means a weaker acid"
   },
   {
@@ -75,6 +83,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "A step with a Keq inside the window, 10 to the minus 7 up to 10 to the 7, ____, so some product turns back into reactant.",
     "back": "runs both ways",
     "why": "so the step runs both ways"
+  },
+  {
+    "id": "sec:u2-energy:idea:u2e-first-door",
+    "lesson": "u2-energy",
+    "kind": "idea",
+    "front": "An irreversible step cannot be undone, so once the reaction takes one, there is no way back. It ____.",
+    "back": "follows that path down the energy graph",
+    "why": "the reaction follows that path down the energy graph"
+  },
+  {
+    "id": "sec:u2-energy:idea:u2e-kinetic-cold",
+    "lesson": "u2-energy",
+    "kind": "idea",
+    "front": "Cold steps cannot go back, so ____. Warm the reaction and the steps run backwards too. Now the deeper well wins.",
+    "back": "the product over the lower hump wins",
+    "why": "When the reaction is cold and irreversible, the product over the lower hump (kinetic) wins."
   },
   {
     "id": "sec:u2-resonance:idea:u2t-res-meet-lengths",
@@ -88,25 +112,33 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-resonance:idea:u2t-res-cp-acid",
     "lesson": "u2-resonance",
     "kind": "idea",
-    "front": "Acidity follows the conjugate base: ____",
-    "back": "the more the base spreads its charge, the stronger the acid.",
+    "front": "A proton leaves more easily when the base it leaves behind is steady. So acidity comes down to the conjugate base. The more that base spreads its charge, ____.",
+    "back": "the stronger the acid",
     "why": "Acidity follows the conjugate base."
+  },
+  {
+    "id": "sec:u2-resonance:idea:u2t-res-lengths-cot",
+    "lesson": "u2-resonance",
+    "kind": "idea",
+    "front": "Equal bond lengths are the sign of true delocalisation. Benzene's p orbitals overlap all the way round, so ____. Tub-shaped cyclooctatetraene keeps alternating short and long ones.",
+    "back": "its bonds even out",
+    "why": "Equal bond lengths are the sign of true delocalisation."
   },
   {
     "id": "sec:u2-resonance:slip:u2t-res-meet-lengths",
     "lesson": "u2-resonance",
     "kind": "slip",
     "front": "Spot the slip: Picturing benzene flipping between two drawings.",
-    "back": "It is one blend, with six equal bonds.",
+    "back": "All six bonds are the same length because benzene is one blend the whole time.",
     "why": "The real molecule is one blend"
   },
   {
     "id": "sec:u2-huckel:idea:u2-huckel-meet-gate",
     "lesson": "u2-huckel",
     "kind": "idea",
-    "front": "Run the four tests in order: cyclic, a p orbital on every ring atom, planar, then ____.",
+    "front": "A ring that fails an early test never gets as far as the count, so take the tests in order. Is it cyclic? Does every ring atom have a p orbital? Is it planar? Only then ask whether it holds ____.",
     "back": "4n + 2 π electrons",
-    "why": "The four tests run in order: cyclic, a p orbital on every ring atom, planar, then 4n + 2 pi electrons."
+    "why": "The ring must be cyclic and have a p orbital on every ring atom. It must be planar, and it must hold 4n + 2 pi electrons."
   },
   {
     "id": "sec:u2-huckel:idea:u2-huckel-meet-gate+",
@@ -117,12 +149,20 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "One sp3 carbon breaks the loop, so the ring is nonaromatic."
   },
   {
+    "id": "sec:u2-huckel:idea:u2-huckel-n-cot",
+    "lesson": "u2-huckel",
+    "kind": "idea",
+    "front": "Solve 4n + 2 for n. If you get a fraction, the count fails, so ____",
+    "back": "the ring cannot be aromatic.",
+    "why": "That n is not a whole number, so the count fails."
+  },
+  {
     "id": "sec:u2-huckel:idea:u2-huckel-meet-frost",
     "lesson": "u2-huckel",
     "kind": "idea",
-    "front": "Frost circle: ____",
-    "back": "draw the ring point down in a circle. Each corner is one π level, and corners at the same height are a matched (degenerate) pair.",
-    "why": "each corner is one pi level, and corners at the same height are a matched (degenerate) pair."
+    "front": "For a Frost circle, draw the ring point down in a circle. Each corner is one π level, and corners at the same height are ____.",
+    "back": "a matched (degenerate) pair",
+    "why": "Each corner is one pi level, and corners at the same height are a matched (degenerate) pair."
   },
   {
     "id": "sec:u2-charged:rx0",
@@ -143,24 +183,32 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-charged:idea:u2-chg-meet-anion",
     "lesson": "u2-charged",
     "kind": "idea",
-    "front": "Take H⁺ off cyclopentadiene's CH₂ and that carbon keeps ____: 6 π electrons, aromatic.",
+    "front": "Take H⁺ off cyclopentadiene's CH₂ and that carbon keeps ____. The pair joins the loop. Add it to the 4 electrons from the C=C bonds and you have 6, so n = 1 and the anion is aromatic.",
     "back": "a lone pair in a p orbital",
-    "why": "Remove H+ and that carbon keeps a lone pair in a p orbital: 4 from the C=C bonds plus 2 is 6, n = 1, aromatic."
+    "why": "Remove H+ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic."
+  },
+  {
+    "id": "sec:u2-charged:idea:u2-chg-meet-cation",
+    "lesson": "u2-charged",
+    "kind": "idea",
+    "front": "Tropylium can be aromatic with one carbon's p orbital empty. That orbital counts 0 electrons, but it is still a p orbital, so ____",
+    "back": "the loop stays unbroken.",
+    "why": "An empty p orbital counts 0 electrons but keeps the ring of p orbitals unbroken."
   },
   {
     "id": "sec:u2-charged:idea:u2-chg-acid-pick",
     "lesson": "u2-charged",
     "kind": "idea",
-    "front": "Judge acidity by the conjugate base: ____",
-    "back": "the more stable the base, the stronger the acid.",
-    "why": "Acidity is argued on the conjugate base: the more stable the base, the stronger the acid."
+    "front": "Judge acidity by the conjugate base. The more stable the base, ____. Of the three, only cyclopentadiene gives an aromatic anion, so it is the most acidic.",
+    "back": "the stronger the acid",
+    "why": "Judge an acid by its conjugate base. The more stable the base, the stronger the acid."
   },
   {
     "id": "sec:u2-charged:slip:u2-chg-meet-cation",
     "lesson": "u2-charged",
     "kind": "slip",
     "front": "Spot the slip: Treating a cation's empty p orbital as a gap in the loop.",
-    "back": "It counts 0 electrons but keeps the loop unbroken.",
+    "back": "It counts 0 electrons, but it is still a p orbital, so the loop stays unbroken.",
     "why": "An empty p orbital counts 0 electrons but keeps the ring of p orbitals unbroken."
   },
   {
@@ -168,7 +216,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-charged",
     "kind": "slip",
     "front": "Spot the slip: Thinking n = 0 fails the count.",
-    "back": "Zero is a whole number: 2 π electrons is aromatic.",
+    "back": "Zero is a whole number, so 2 π electrons is aromatic.",
     "why": "2 pi electrons, n = 0, and zero counts as a whole number."
   },
   {
@@ -183,33 +231,57 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-annulene:idea:u2-ann-meet-size",
     "lesson": "u2-annulene",
     "kind": "idea",
-    "front": "An annulene's π count is its ring size: ____",
-    "back": "18 for [18]annulene, so n = 4.",
-    "why": "An annulene alternates C=C all the way round, so its pi count is its ring size: 18 for [18]annulene, n = 4."
+    "front": "Every carbon of an annulene sits in one C=C, so its π count is ____. [18]Annulene has 18, which gives n = 4.",
+    "back": "its ring size",
+    "why": "An annulene alternates C=C all the way round, so its pi count is its ring size. [18]Annulene has 18, which gives n = 4."
   },
   {
     "id": "sec:u2-annulene:slip:u2-ann-cpd-gate",
     "lesson": "u2-annulene",
     "kind": "slip",
     "front": "Spot the slip: Counting π electrons before checking every ring atom.",
-    "back": "Run the gate first: one sp3 CH₂ makes the ring nonaromatic before the count is asked.",
-    "why": "One sp3 CH2 is enough to make the ring nonaromatic, before the count is even asked."
+    "back": "Check every ring atom first. If one is an sp3 CH₂, then the ring is already nonaromatic and there is nothing left to count.",
+    "why": "One sp3 CH2 is enough to make the ring nonaromatic before you ever reach the count."
   },
   {
     "id": "sec:u2-annulene:slip:u2-ann-cot-why",
     "lesson": "u2-annulene",
     "kind": "slip",
     "front": "Spot the slip: Calling cyclooctatetraene antiaromatic.",
-    "back": "It folds into a tub, so it is nonaromatic.",
+    "back": "Flat, it would be antiaromatic. It folds into a tub instead and ends up nonaromatic.",
     "why": "It escapes by folding into a tub, which makes it nonaromatic."
+  },
+  {
+    "id": "sec:u2-nmr:idea:u2-nmr-meet-inner",
+    "lesson": "u2-nmr",
+    "kind": "idea",
+    "front": "The ring current ____ an aromatic ring and shields H inside it, because it adds to the field outside the ring and opposes it inside.",
+    "back": "deshields H outside",
+    "why": "The ring current deshields H outside an aromatic ring and shields H inside it."
+  },
+  {
+    "id": "sec:u2-nmr:idea:u2-nmr-cot",
+    "lesson": "u2-nmr",
+    "kind": "idea",
+    "front": "Cyclooctatetraene's H show up in the vinylic band. Only an aromatic ring has a ring current, so that reading is ____.",
+    "back": "evidence it is a nonaromatic tub",
+    "why": "COT's H appear in the vinylic band, which is evidence it is a nonaromatic tub."
+  },
+  {
+    "id": "sec:u2-nmr:slip:u2-nmr-shielded",
+    "lesson": "u2-nmr",
+    "kind": "slip",
+    "front": "Spot the slip: Expecting the inside H of [18]annulene downfield.",
+    "back": "Inside the ring the current shields them, so they sit below 0 ppm.",
+    "why": "[18]annulene's inner H sit below 0 ppm."
   },
   {
     "id": "sec:u2-hetero:idea:u2-het-meet-contrast",
     "lesson": "u2-hetero",
     "kind": "idea",
-    "front": "Ask one question: ____? Yes, its pair sits out. No, its pair goes in.",
-    "back": "does the N already have a ring double bond",
-    "why": "The rule is one question: does the N already have a ring double bond. Yes (pyridine): it gives 1 and the pair sits out. No (pyrrole): the pair goes in."
+    "front": "Ask whether the N ____. If it does, that bond is using its p orbital and the pair sits out. If it does not, the pair goes in.",
+    "back": "already has a ring double bond",
+    "why": "Ask one thing of the N, whether it already has a ring double bond. In pyridine it does, so it gives 1 and the pair sits out. In pyrrole it does not, so the pair goes in."
   },
   {
     "id": "sec:u2-hetero:idea:u2-het-protonate",
@@ -224,7 +296,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-hetero",
     "kind": "slip",
     "front": "Spot the slip: Counting pyridine's lone pair in the ring.",
-    "back": "Its N is in a C=N bond, so the pair sits in the plane and is not counted.",
+    "back": "Its N is already in a C=N bond, and that bond uses the p orbital. So the pair sits in the plane, outside the count.",
     "why": "Pyridine's N is in a C=N bond, so its pair sits in an sp2 orbital in the plane."
   },
   {
@@ -232,7 +304,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-hetero",
     "kind": "slip",
     "front": "Spot the slip: Counting both of furan's oxygen pairs.",
-    "back": "Only one joins the ring, so furan has 6 π electrons.",
+    "back": "Only one of them joins the ring. With that pair in, furan has 6 π electrons.",
     "why": "Only one of oxygen's pairs joins the ring, so furan has 6 pi electrons."
   },
   {
@@ -240,14 +312,30 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-hetero",
     "kind": "slip",
     "front": "Spot the slip: Protonating the imidazole N whose pair is in the ring.",
-    "back": "The pyridine-like N, with its pair outside the ring, takes the proton.",
+    "back": "Protonate the pyridine-like N. Its pair sits outside the ring, free to take H⁺.",
     "why": "In imidazole that is the pyridine-like N."
+  },
+  {
+    "id": "sec:u2-phenol:idea:u2-phen-meet-why",
+    "lesson": "u2-phenol",
+    "kind": "idea",
+    "front": "Ethanol and phenol are both R-OH. ____ decides how acidic it is.",
+    "back": "What is bonded to the O",
+    "why": "What is bonded to the O decides how acidic it is."
+  },
+  {
+    "id": "sec:u2-phenol:idea:u2-phen-cresol",
+    "lesson": "u2-phenol",
+    "kind": "idea",
+    "front": "Phenols with a donor on the ring are less acidic, because ____",
+    "back": "the donor concentrates the base's charge.",
+    "why": "Phenols with a donor on the ring are less acidic, because the donor concentrates the base's charge."
   },
   {
     "id": "sec:u2-ewg-edg:idea:u2t-ewg-meet-anisole",
     "lesson": "u2-ewg-edg",
     "kind": "idea",
-    "front": "A lone pair next to a ring can ____. That is the pattern of OH, OR and NR2.",
+    "front": "A lone pair next to a ring can ____. Put OH, OR or NR2 on a ring and you get exactly that.",
     "back": "donate into it by resonance",
     "why": "A lone pair next to a ring can donate into it by resonance."
   },
@@ -260,34 +348,10 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "A group on an sp3 carbon cannot reach the pi system, so it works by induction alone."
   },
   {
-    "id": "sec:u2-nmr:idea:u2-nmr-meet-inner",
-    "lesson": "u2-nmr",
-    "kind": "idea",
-    "front": "The ring current ____ an aromatic ring and shields H inside it.",
-    "back": "deshields H outside",
-    "why": "The ring current deshields H outside an aromatic ring and shields H inside it."
-  },
-  {
-    "id": "sec:u2-nmr:idea:u2-nmr-cot",
-    "lesson": "u2-nmr",
-    "kind": "idea",
-    "front": "Cyclooctatetraene's H appear in the vinylic band: ____",
-    "back": "evidence it is a nonaromatic tub.",
-    "why": "COT's H appear in the vinylic band, which is evidence it is a nonaromatic tub."
-  },
-  {
-    "id": "sec:u2-nmr:slip:u2-nmr-shielded",
-    "lesson": "u2-nmr",
-    "kind": "slip",
-    "front": "Spot the slip: Expecting the inside H of [18]annulene downfield.",
-    "back": "Inside the ring the current shields them: below 0 ppm.",
-    "why": "[18]annulene's inner H sit below 0 ppm."
-  },
-  {
     "id": "sec:u2-nomen:idea:u2-nom-res-donor",
     "lesson": "u2-nomen",
     "kind": "idea",
-    "front": "A donor like OCH₃ or OH puts negative charge on the ____ carbons.",
+    "front": "A donor like OCH₃ or OH pushes a lone pair into the ring. Follow the arrows and the negative charge lands on the ____ carbons.",
     "back": "ortho and para",
     "why": "A donor like OCH3 or OH puts negative charge on the ortho and para carbons."
   },
@@ -295,7 +359,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-nomen:idea:u2-nom-res-wd",
     "lesson": "u2-nomen",
     "kind": "idea",
-    "front": "An acceptor like NO₂ makes the ortho and para carbons electron poor. ____ is left as the least poor position.",
+    "front": "An acceptor like NO₂ puts positive charge on the ortho and para carbons and leaves them electron poor. The charge skips the carbons in between. ____ is left as the least poor position.",
     "back": "Meta",
     "why": "An acceptor like NO2 makes the ortho and para carbons electron poor. Meta is left as the least poor position."
   },
@@ -303,7 +367,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-nomen:idea:u2-nom-eas-halogen",
     "lesson": "u2-nomen",
     "kind": "idea",
-    "front": "Halogens are the ____: they slow the ring (deactivating) but still direct ortho and para.",
+    "front": "Halogens are the ____. They slow the ring (deactivating), yet their lone pairs share into the ring, and that still sends attack ortho and para.",
     "back": "exception",
     "why": "Halogens are the exception. They slow the ring down (deactivating) but still direct ortho and para, because their lone pairs share into the ring."
   },
@@ -311,7 +375,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-nomen:idea:u2-nom-rate",
     "lesson": "u2-nomen",
     "kind": "idea",
-    "front": "Donors make the ring react ____ than benzene, acceptors slower: toluene, benzene, nitrobenzene.",
+    "front": "Toluene reacts ____ than benzene, and nitrobenzene slower. The CH₃ on toluene donates electrons and activates the ring, while NO₂ is an acceptor that deactivates it.",
     "back": "faster",
     "why": "Donors activate the ring, so it reacts faster than benzene."
   },
@@ -327,8 +391,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-nomen:idea:u2-nom-why-numbers",
     "lesson": "u2-nomen",
     "kind": "idea",
-    "front": "Use o, m or p only when ____ are on the ring. With three or more, give each group a number.",
-    "back": "two groups",
+    "front": "Each position word compares exactly two groups, so o, m or p only works with two groups on the ring. With three or more, ____.",
+    "back": "give each group a number",
     "why": "Use o, m or p only when two groups are on the ring. With three or more, give each group a number."
   },
   {
@@ -352,7 +416,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-nomen",
     "kind": "slip",
     "front": "Spot the slip: Sending the next group meta after a donor.",
-    "back": "Donors direct to ortho and para. Acceptors direct to meta.",
+    "back": "A donor sends the electrophile ortho and para because that is where its negative charge lands. An acceptor leaves those carbons electron poor, so the electrophile goes meta.",
     "why": "Donors direct electrophilic substitution to ortho and para."
   },
   {
@@ -360,7 +424,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-nomen",
     "kind": "slip",
     "front": "Spot the slip: Calling a halogen a meta director because it deactivates.",
-    "back": "Halogens deactivate but direct ortho and para.",
+    "back": "A halogen's pull slows the ring, but its lone pair still sends the electrophile ortho and para.",
     "why": "Halogens are the exception."
   },
   {
@@ -376,7 +440,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-nomen",
     "kind": "slip",
     "front": "Spot the slip: Mixing up meta and para.",
-    "back": "Count the ring bonds: two is meta, three is para.",
+    "back": "Count the ring bonds between the groups. Two is meta, three is para.",
     "why": "two is meta, three is para"
   },
   {
@@ -384,8 +448,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u2-nomen",
     "kind": "slip",
     "front": "Spot the slip: Using o, m or p on a ring with three groups.",
-    "back": "o, m and p compare exactly two groups. Number the ring instead.",
-    "why": "o, m and p compare exactly two groups."
+    "back": "Three groups is one too many for o, m or p. Number the ring instead.",
+    "why": "An o, m or p name compares exactly two groups."
   },
   {
     "id": "sec:u2-nomen:slip:u2-nom-chlorophenol",
@@ -399,15 +463,15 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u2-nomen-priority:idea:u2t-np-acid",
     "lesson": "u2-nomen-priority",
     "kind": "idea",
-    "front": "Groups are ranked and ____: acid, ester, amide, nitrile, aldehyde, ketone, alcohol, amine.",
+    "front": "Each group has a rank, and ____. The order runs acid, ester, amide, nitrile, aldehyde, ketone, alcohol, amine.",
     "back": "the highest takes the suffix",
-    "why": "Groups are ranked, and the highest takes the suffix."
+    "why": "Rank the groups, and the highest takes the suffix."
   },
   {
     "id": "sec:u2-nomen-priority:idea:u2t-np-locants",
     "lesson": "u2-nomen-priority",
     "kind": "idea",
-    "front": "Go whichever way round the ring gives the lowest set of locants: ____",
+    "front": "Go whichever way round the ring gives the lowest set of locants, so ____",
     "back": "2,4 beats 4,6.",
     "why": "Then go whichever way round gives the lowest set of locants to the rest"
   }

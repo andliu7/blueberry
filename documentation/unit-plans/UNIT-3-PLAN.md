@@ -82,7 +82,7 @@ lists it.
 
 | Stage | Topic | Main line (lesson ids in order) | Side quests | Ends on |
 |---|---|---|---|---|
-| A | Why the ring attacks, and where | u3-arenium (video), u3-directing, u3-activation (new), u3-two-groups (new) | none | u3-quiz-a |
+| A | Why the ring attacks, and where | u3-arenium (video), u3-directing, u3-activation (new), u3-two-groups (new) | u3-hetero-eas (new; pyrrole and pyridine, waits on a generator model) | u3-quiz-a |
 | B | Making the electrophile: five reactions | u3-halo (video), u3-nitration, u3-sulfo, u3-fc-alkyl, u3-fc-acyl | u3-gk (Gattermann-Koch; no pool yet, ASK) | u3-quiz-b |
 | C | Changing a group once it is on (the flips) | u3-nitro-red (video), u3-c-to-ch2, u3-benzylic-ox | u3-benzylic-br (moved), u3-birch (moved) | u3-quiz-c |
 | D | Order of operations | u3-sequencing (video), u3-blocking, u3-seq-flip (new), u3-synthesis (new) | none | u3-quiz-d |
@@ -92,7 +92,7 @@ Why this order:
 - Stage B is the course's own "reaction/reagent table" block (Chad 18.1 and 18.2). Alkylation comes before acylation because acylation's payoff needs alkylation's failure first (23 Oct audit).
 - Stage C collects every reaction that changes a group's directing class. Stage D needs those flips.
 - Blocking sits in D, not B, because blocking is a sequencing tactic. It needs sulfonation (B), which is above it.
-- No spine lesson assumes a side quest. Stage C's side quests assume u1:allylic-halogenation, u0:radical and u2:donor-withdrawer only.
+- No spine lesson assumes a side quest. Stage A's side quest assumes u3:arenium, u3:directing and u2:hetero-rings only. Stage C's side quests assume u1:allylic-halogenation, u0:radical and u2:donor-withdrawer only.
 
 ## Lessons (one block per lesson)
 
@@ -216,6 +216,27 @@ Kind and level are written as `id (mcq L1)`. "new" marks an item to author. Ever
   1. "When two groups disagree, the withdrawer wins because it acts more strongly." Fix: the faster-tier group wins, because it lowers the barrier to its own sites the most.
   2. "Two groups always give a mixture, so no single answer exists." Fix: when both point to the same carbon, or one group clearly outranks the other, one carbon is the major site.
 - Picture: skeletal structure with site markers (any-molecule row), and the match board.
+- Video slot: n/a
+
+### u3-hetero-eas: Where pyrrole and pyridine react (side quest, new, added 9 Nov)
+- Stage / kind / role: A / branch / practice
+- Teaches: u3:hetero-eas (new id)
+- Assumes: u3:arenium, u3:directing, u2:hetero-rings
+- Why it is here: the outline lists "Directing effects on heteroaromatics, argued from where the positive charge sits" under `eas_directing_effects`, and until 9 Nov no lesson or item in the plan or the build covered it. A side quest, because the exam weight is unmeasured. Khan Academy's aromatic unit (read live, 9 Nov) has two heterocycle videos under aromatic stability and none on where a heterocycle reacts.
+- Blocked on: a generator model. `sigma_forms` in `scripts/u3_pools.py` draws arenium forms for a benzene ring only. A scratch run of stock RDKit `ResonanceMolSupplier` on the five sigma complexes (pyrrole attacked at C2 and C3, pyridine at C2, C3 and C4) did not produce the forms that use the N lone pair, so stock RDKit cannot settle the site either. Until `sigma_forms` handles a ring N, this plan states no site and no form count, and nothing below is written as an item.
+- Primer:
+  - Big question: the ring has an N in it. Does the rule you used on benzene still pick the carbon?
+  - Pretest item: new u3-het-pretest (mcq L1), chosen at generation.
+  - Ideas: (1) the method is the one from u3-directing: attack each carbon in turn, draw every form of the cation, compare; (2) ask where the + sits in each form and whether the N helps hold it or is forced to carry it short of an octet; (3) Unit 2 already sorted which N lone pair is in the ring and which is not, and that decides which rings are fast and which are slow. The third idea names no ring as fast or slow here; the generator derives it.
+- Worked example: pyrrole `c1cc[nH]c1` with one electrophile, both sites drawn out side by side. Steps, forms and the winning carbon come from the extended `sigma_forms`. Figure: the two sets of forms in two rows, the + tinted.
+- First step (fade line): "First step: attack one carbon, then draw every place the + can go."
+- Practice (play order), all new, all waiting on the model:
+  - Recognise: u3-het-count (mcq L1), how many forms does attack at this carbon give.
+  - Connect: u3-het-why-site (mcq L2), which form decides it and why; u3-het-pyridine (mcq L2), the same question on pyridine `c1ccncc1`.
+  - Produce: u3-het-draw (draw L3), draw the major product of one substitution on one of the two rings.
+- Why items: u3-het-why-site pairs with u3-het-count.
+- Say-why mix-ups: ASK. They are written after the model runs, from the wrong sites it rules out.
+- Picture: skeletal row with site markers; the two rows of forms.
 - Video slot: n/a
 
 ### u3-quiz-a: Stage A checkpoint
@@ -742,7 +763,7 @@ Cause ids in `code` exist today. Ids marked (new) must be added to `packages/che
 | u3-qd-space-sulfo (new) | Stage B, sulfonation reversibility | u3-quiz-d |
 | u3-qd-space-flip (new) | Stage C, the flips | u3-quiz-d |
 | u3-exam-space-u1-allylic (new) | Unit 1, `radical_stability` (benzylic against allylic radical) | unit exam |
-| u3-exam-space-u2-hetero (new) | Unit 2, heterocycle EAS site, "argued from where the + sits" (outline `eas_directing_effects`). ASK: needs a pyrrole or pyridine model the generator lacks; not derived. | unit exam (ASK) |
+| u3-exam-space-u2-hetero (new) | Unit 2, heterocycle EAS site, "argued from where the + sits" (outline `eas_directing_effects`). Drawn from u3-hetero-eas once that lesson has a pool. ASK: needs the same pyrrole and pyridine model; not derived. | unit exam (ASK) |
 
 ## Difficulty
 
@@ -806,6 +827,9 @@ to the front, which the play orders above already do.
 | Not derivable by RDKit (flagged, needs a cited source) | Ortho:para ratios and "bulky goes para"; chemoselectivity (ester or C-Cl surviving nitro reduction, C-Br surviving Clemmensen); the real 1-chlorobutane product mix; phenol and 4-nitrophenol pKa values | Each is either removed from the item or cited before generation. Never asserted. |
 
 ## Open questions for the owner
+
+Default for every open question in this plan, the list below and the ones inside the lesson blocks, added 9 Nov. Signing off this unit in `CURRICULUM-OVERVIEW.md` approves the stages, lessons and order. It does not answer these. Until Andrew answers one: (1) if the plan writes a proposal beside the question, the builder builds the proposal and lists it in the build report so it can be reversed; (2) if there is no proposal, that part is not built; (3) if the question is a chemical claim RDKit cannot derive, no student sees the claim until a source is cited.
+
 - ASK: plan path. `documentation/unit-plans/UNIT-3-PLAN.md` (this run) or `documentation/UNIT3-PLAN.md` (style guide 8h)?
 - ASK: four stages as above, with blocking moved from after sulfonation into Stage D. Agree?
 - ASK: split `u3-directing` into three lessons (directing, activation, two groups)? It is the heaviest-weighted idea in the unit, and 14 items is the biggest pool on the map.
@@ -814,5 +838,33 @@ to the front, which the play orders above already do.
 - ASK: show "bulky groups favour para" (Chad 18.3), or keep "o/p" only, since the model cannot rank o against p?
 - ASK: add the `res-arenium` resonance trainer, and give the four EAS sequences a resonance step, since the exam demands every arenium form drawn?
 - ASK: add `aromatic_order_of_operations` as a ConceptId, and add `aromatic_substitution` to `oxidation_state_ladder` and `protecting_group_strategy` in `reusedIn`?
-- ASK: heteroaromatic EAS sites (pyrrole, pyridine). The outline lists them under `eas_directing_effects`, but the generator has no model for them. Add one, or leave them out of Unit 3?
+- ASK: heteroaromatic EAS sites (pyrrole, pyridine). The outline lists them under `eas_directing_effects`. The plan now has a side quest for them, u3-hetero-eas in Stage A, but it cannot be written until `sigma_forms` models a ring N. Extend the generator and build the side quest, or strike the line from the outline?
 - ASK: the chemoselectivity examples (ester and C-Cl through nitro reduction, C-Br through Clemmensen). Cite a source, or swap them for alkyl-only rings?
+
+## Standing-rule check, 9 Nov 2026
+
+Checked against the owner's rules of 29 Sep, 29 Oct and 3 Nov. What broke a rule is fixed above
+and listed here.
+
+| Rule | Result |
+|---|---|
+| Naming must pay off on a test | Holds. No naming lesson and no naming item. Names appear only beside a drawn structure. |
+| Context before ortho, meta, para | Holds. Stage A argues every position from the arenium forms before Stage B asks for a product, and the words come in defined from Unit 2. |
+| One part at a time | Holds. Order of operations (Stage D) comes after every reaction (B) and every flip (C) it combines. u3-synthesis is the last lesson. No quiz before quiz D asks for a route. |
+| No "too close to call" answer | Holds. Where the model cannot rank ortho against para, the answer is the pair "ortho and para", never "cannot tell". The open question on "bulky groups favour para" stays open. |
+| Draw structures | Holds. All 97 MCQs have a figure or drawn options. Reagents are written the way the exam writes them (CH₃COCl, AlCl₃). |
+
+## Built against planned, rechecked 13 Nov 2026
+
+Counted from `src/game/demo/pathwayMap.ts` and `src/game/content/u3/pools.ts` on 13 Nov 2026; the map is unchanged since 4 Nov.
+
+- Built and playable: 14 lessons (12 spine, benzylic bromination and Birch as side quests) with
+  98 pool items (9 Nov: 97); the teach and assume chain, explainers and video slots in `content/u23/`; a
+  guide and a section deck.
+- On the map with nothing behind them: u3-gk, u3-ghh, u3-vilsmeier, u3-kolbe, u3-reimer.
+- Planned and not built: four spine lessons (u3-activation, u3-two-groups, u3-seq-flip, u3-synthesis);
+  four stage quizzes; worked examples and say-why mix-ups; a pool for u3-gk; the move of
+  u3-blocking into Stage D.
+- Planned, not built, and blocked: the side quest u3-hetero-eas (directing effects on pyrrole
+  and pyridine). It gives the outline line a lesson, and it waits on a generator model. The
+  build has no item for it.

@@ -354,7 +354,7 @@ export function WorkItOut() {
           </div>
         </div>
       ) : null}
-      <p className="mt-1 text-scale-sm text-bb-muted-foreground">Use your own calculator. None here.</p>
+      <p className="mt-1 text-scale-sm text-bb-muted-foreground">Use your own calculator. There is not one built in.</p>
       <p aria-live="polite" className="mt-1 min-h-[1.5rem] text-scale-sm font-semibold">{note}</p>
       {part === 4 ? (
         <div className="mt-2">

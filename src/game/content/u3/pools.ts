@@ -157,7 +157,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Bromine adds to one ring carbon. Pick where the plus charge spreads.",
+          "prompt": "Find the carbons that share the + bromine leaves when it bonds to a ring carbon.",
           "brief": "Start the + beside the sp3 carbon, then push each C=C toward it.",
           "correctOptionId": "op",
           "options": [
@@ -169,17 +169,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "op",
               "text": "Ortho and para to the new C-Br carbon",
-              "why": "The + moves along the ring's C=C bonds, two carbons at a time, so it lands on the carbons ortho and para to the sp3 carbon. Three carbons share it."
+              "why": "Pushing a C=C toward the + moves the charge two carbons along each time. It visits ortho, then para, then the other ortho."
             },
             {
               "id": "m",
               "text": "Meta to the new C-Br carbon",
-              "why": "Walk the + along a C=C: it jumps two atoms each time, from ortho to para to the other ortho. The meta carbons are never reached."
+              "why": "Every shift moves the + two atoms. It goes ortho, para, then ortho again, skipping the meta carbons every time."
             }
           ]
         }
       },
-      "explanation": "The arenium (sigma complex) cation spreads its + over three carbons: the two ortho to the sp3 carbon and the one para to it.",
+      "explanation": "The arenium (sigma complex) cation spreads its + over three carbons, the two ortho to the sp3 carbon and the one para to it. The + moves along the ring's C=C bonds two carbons at a time, so it never lands on a meta carbon.",
       "provenance": "scripts/u3_pools.py: sigma complex walk on benzene: + on ortho, para carbons. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -203,22 +203,22 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "2 forms",
-              "why": "The + moves twice along the ring, not once: ortho, then para, then the other ortho. That is three positions."
+              "why": "You counted the moves. Two moves, ortho to para to the other ortho, put the + on three carbons."
             },
             {
               "id": "three",
               "text": "3 forms",
-              "why": "The + sits on each of three carbons in turn (ortho, para, ortho to the sp3 carbon), so there are three forms."
+              "why": "The + visits three carbons in turn (ortho, para, ortho to the sp3 carbon). One form per carbon gives three."
             },
             {
               "id": "six",
               "text": "6 forms",
-              "why": "Only five carbons are still sp2, and the walk only ever reaches alternate ones. Six would need the + on every ring carbon, including the sp3 one."
+              "why": "Six would put the + on every ring carbon, the sp3 one included. The charge only reaches every other sp2 carbon."
             }
           ]
         }
       },
-      "explanation": "Three forms: the + walks ortho, para, ortho around the five sp2 carbons. The sp3 carbon never carries it.",
+      "explanation": "There are three forms because the + walks ortho, para, ortho around the five sp2 carbons. The sp3 carbon never carries it.",
       "provenance": "scripts/u3_pools.py: sigma complex walk on benzene: 3 forms, each sanitised by RDKit. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -236,13 +236,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the hybridisation of the ring carbon that just took the Br.",
+          "prompt": "Work out the hybridisation of the ring carbon that took the Br.",
           "correctOptionId": "sp3",
           "options": [
             {
               "id": "sp3",
               "text": "sp3, with an H and a Br on it",
-              "why": "Four sigma bonds (two ring carbons, H, Br) make it sp3. That is why the ring has stopped being aromatic for this step."
+              "why": "Four sigma bonds (two ring carbons, H, Br) make it sp3, which is why the ring has stopped being aromatic for this step."
             },
             {
               "id": "sp",
@@ -252,7 +252,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "sp2",
               "text": "sp2, still part of the ring's pi system",
-              "why": "It was sp2 before the attack. Its p orbital electrons went into the new C-Br bond, so it now has four sigma bonds."
+              "why": "It was sp2 before the attack. Its pi electrons went into the new C-Br bond, which leaves four sigma bonds on it."
             }
           ]
         }
@@ -275,28 +275,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the pi electron count spread over the sigma complex's sp2 carbons.",
+          "prompt": "Count the pi electrons spread over the sigma complex's sp2 carbons.",
           "correctOptionId": "four-five",
           "options": [
             {
               "id": "six-six",
               "text": "6 electrons over 6 carbons",
-              "why": "That is benzene before the attack. Two of the six pi electrons left to make the C-Br bond, and one carbon went sp3."
+              "why": "That is benzene before the attack. Two of the six pi electrons left to make the C-Br bond, which also turned one carbon sp3."
             },
             {
               "id": "four-five",
               "text": "4 electrons over 5 carbons",
-              "why": "Two C=C bonds remain, 4 electrons, spread over the five carbons that are still sp2. Five p orbitals, four electrons: a cation."
+              "why": "Two C=C bonds remain, 4 electrons, spread over the five carbons that are still sp2. Four electrons in five p orbitals make a cation."
             },
             {
               "id": "six-five",
               "text": "6 electrons over 5 carbons",
-              "why": "Six electrons on five carbons would be an anion. The ring gave two electrons to the bromine, so it is short, not over."
+              "why": "Six electrons on five carbons would be an anion. The ring gave two electrons to the bromine, which leaves it one short of neutral."
             }
           ]
         }
       },
-      "explanation": "Four pi electrons over five carbons: one electron short of neutral, which is the + of the sigma complex.",
+      "explanation": "Four pi electrons over five carbons is one electron short of neutral, which is the + of the sigma complex.",
       "provenance": "scripts/u3_pools.py: Kekule sigma complex: 2 ring C=C, 5 sp2 ring carbons. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -314,28 +314,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the step that finishes the substitution.",
+          "prompt": "The sigma complex needs one more step to get its aromatic ring back.",
           "correctOptionId": "sub",
           "options": [
             {
               "id": "sub",
               "text": "Lose H+ from the sp3 carbon",
-              "why": "Losing that H+ puts its bond pair back into the ring: six pi electrons on six sp2 carbons, aromatic again. That is bromobenzene."
+              "why": "Losing that H+ puts its bond pair back into the ring. With six pi electrons on six sp2 carbons the ring is aromatic again, and the product is bromobenzene."
             },
             {
               "id": "add",
               "text": "Add Br- to a + carbon",
-              "why": "An alkene's cation does that. Here it would leave two sp3 ring carbons, a nonaromatic diene, and throw away the ring's stabilisation."
+              "why": "That is what an alkene's cation does. Here it would leave two sp3 ring carbons in a nonaromatic diene, throwing away the ring's stabilisation."
             },
             {
               "id": "lose-br",
               "text": "Lose Br+ from the sp3 carbon",
-              "why": "That just runs the first step backwards and gives benzene again. It happens, but it does not finish the substitution."
+              "why": "That runs the first step backwards, giving benzene again. It can happen, but it gets you no product."
             }
           ]
         }
       },
-      "explanation": "A base takes the H+ off the sp3 carbon and the ring is aromatic again. Adding bromide instead would leave a nonaromatic diene.",
+      "explanation": "A base takes the H+ off the sp3 carbon and the ring is aromatic again. Bromide could add instead, but that leaves a nonaromatic diene, so losing H+ wins because it gets the aromatic stabilisation back.",
       "provenance": "scripts/u3_pools.py: RDKit aromatic flags: bromobenzene aromatic, 5,6-dibromocyclohexa-1,3-diene not. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -353,7 +353,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Compare the two possible products and pick the one benzene gives.",
+          "prompt": "Only one of these two products forms when benzene reacts with Br₂ and FeBr₃.",
           "correctOptionId": "sub",
           "options": [
             {
@@ -364,17 +364,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "sub",
               "text": "Bromobenzene, the substitution product",
-              "why": "Its ring is still aromatic: six sp2 carbons, six pi electrons. Keeping that is worth more than anything an addition offers."
+              "why": "Its ring is still aromatic, with six pi electrons on six sp2 carbons. Addition offers nothing that makes up for losing that."
             },
             {
               "id": "add",
               "text": "The dibromodiene, the addition product",
-              "why": "Two sp3 carbons break the ring's p orbital loop, so it is not aromatic. Alkenes add Br2; benzene does not."
+              "why": "Two sp3 carbons break the ring's loop of p orbitals, so this product has lost aromaticity. An alkene adds Br2 this way. Benzene doesn't, because it would give up too much."
             }
           ]
         }
       },
-      "explanation": "Substitution keeps the aromatic ring; addition would destroy it. That single difference is why EAS is substitution.",
+      "explanation": "Substitution keeps the aromatic ring and addition would destroy it, which is why EAS is substitution.",
       "provenance": "scripts/u3_pools.py: RDKit aromatic flags on both products. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -392,23 +392,23 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the attack on toluene that puts the + on the CH3-bearing carbon.",
+          "prompt": "Attack at one position of toluene lets the + land right on the CH3-bearing carbon.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "none",
               "text": "No attack does that",
-              "why": "Ortho and para attack both reach it. The walk always skips one carbon, so check the distance from the sp3 carbon to the CH3 carbon."
+              "why": "Ortho attack reaches it. So does para. The walk skips a carbon each time, so count from the sp3 carbon to the CH3 carbon."
             },
             {
               "id": "para",
               "text": "Attack para to the CH3",
-              "why": "Para attack puts the + ortho, para, ortho to the new sp3 carbon, and the para one is the ring carbon holding CH3. That form is a tertiary cation."
+              "why": "Para attack spreads the + ortho, para, ortho from the new sp3 carbon. The para spot is the carbon holding CH3, which makes one form a tertiary cation."
             },
             {
               "id": "meta",
               "text": "Attack meta to the CH3",
-              "why": "From a meta sp3 carbon the + lands on the other three alternate carbons, and the CH3-bearing carbon is not one of them."
+              "why": "From a meta sp3 carbon the + visits three other carbons. The one holding CH3 is never among them."
             }
           ]
         }
@@ -442,7 +442,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "4v3",
               "text": "Para 4 forms, meta 3 forms",
-              "why": "Para attack puts the + on the carbon holding OMe, and oxygen's lone pair adds a fourth form where every atom has an octet. Meta attack never reaches that carbon."
+              "why": "Para attack puts the + on the carbon holding OMe. Oxygen's lone pair can share it there, giving a fourth form where every atom has an octet. Meta attack never reaches that carbon."
             },
             {
               "id": "3v3",
@@ -452,7 +452,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Para (and ortho) attack on anisole gives a fourth form with O+ and full octets. Meta gets three. More forms, more stable cation, faster attack.",
+      "explanation": "Para (and ortho) attack on anisole gives a fourth form with O+ and full octets, while meta attack gets only three. More forms make a more stable cation, so attack there is faster.",
       "provenance": "scripts/u3_pools.py: sigma complex walk on anisole: para 4 forms, meta 3. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -472,28 +472,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Treat benzene with Br₂ and FeBr₃, then pick the product.",
+          "prompt": "Name the product when benzene reacts with Br₂ and FeBr₃.",
           "correctOptionId": "sub",
           "options": [
             {
               "id": "add",
               "text": "The dibromodiene",
-              "why": "That is Br2 adding across a C=C, the alkene reaction. Benzene would lose its aromaticity doing it, so it does not."
+              "why": "That is Br2 adding across a C=C, the alkene reaction. Benzene does not do it because it would lose its aromaticity."
             },
             {
               "id": "cyc",
               "text": "Bromocyclohexane",
-              "why": "That needs the ring's three C=C bonds gone. Br2 and FeBr3 add no hydrogen; the ring keeps all of its pi bonds."
+              "why": "That would need all three C=C bonds gone, with hydrogen added. Nothing here supplies hydrogen."
             },
             {
               "id": "sub",
               "text": "Bromobenzene",
-              "why": "One ring H is swapped for Br and the ring stays aromatic. That is substitution, and it is what FeBr3 makes possible."
+              "why": "Br takes the place of one ring H while the ring stays aromatic. FeBr3 is what makes that substitution happen."
             }
           ]
         }
       },
-      "explanation": "Benzene with Br2 and FeBr3 gives bromobenzene: one C-H becomes C-Br and the ring stays aromatic.",
+      "explanation": "Benzene with Br2 and FeBr3 gives bromobenzene. One C-H becomes C-Br and the ring stays aromatic. It substitutes rather than adds because addition would cost the ring its aromaticity.",
       "provenance": "scripts/u3_pools.py: Rule 2: Br on the one unique ring site of benzene. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -511,7 +511,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Treat benzene with Cl₂ and FeCl₃, then pick the product.",
+          "prompt": "Work out what benzene gives when Cl₂ and FeCl₃ replace the bromine reagents.",
           "correctOptionId": "cl",
           "options": [
             {
@@ -527,7 +527,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "br",
               "text": "Bromobenzene",
-              "why": "No bromine is in the flask. The halogen on the ring is the one in the X2, and the Lewis acid is matched to it."
+              "why": "There is no bromine in the flask. The only halogen on offer is chlorine."
             }
           ]
         }
@@ -550,28 +550,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Brominate toluene with Br₂ and FeBr₃. Pick the product that barely forms.",
+          "prompt": "Br₂ and FeBr₃ make very little of one bromotoluene.",
           "correctOptionId": "meta",
           "options": [
             {
               "id": "meta",
               "text": "The meta product",
-              "why": "Meta attack never puts the + on the CH3-bearing carbon, so it gets no help from the methyl. Very little forms."
+              "why": "Meta attack never puts the + on the CH3-bearing carbon. With no help from the methyl, little of it forms."
             },
             {
               "id": "para",
               "text": "The para product",
-              "why": "Para is a main product: its sigma complex has a tertiary cation form beside the CH3."
+              "why": "Para is a main product because its sigma complex has a tertiary cation form beside the CH3."
             },
             {
               "id": "ortho",
               "text": "The ortho product",
-              "why": "CH3 is an o/p director, so ortho attack is one of the two main routes: its sigma complex has a tertiary cation form."
+              "why": "Because CH3 is an o/p director, ortho attack is one of the two main routes. Its sigma complex has a tertiary cation form."
             }
           ]
         }
       },
-      "explanation": "CH3 directs ortho and para. Both of those form; meta is the minor one.",
+      "explanation": "CH3 directs ortho and para, because only those attacks give a tertiary cation form beside the CH3. Both of those products form, and meta is the minor one.",
       "provenance": "scripts/u3_pools.py: Rule 1: CH3 is alkyl, o/p. Rule 2 major sites ortho and para. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -589,13 +589,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Brominate nitrobenzene with Br₂ and FeBr₃, then pick the product.",
+          "prompt": "Show where one Br goes when nitrobenzene reacts with Br₂ and FeBr₃.",
           "correctOptionId": "meta",
           "options": [
             {
               "id": "meta",
               "text": "The meta product",
-              "why": "Meta attack is the only route whose + never sits beside the nitro group. NO2 is a meta director."
+              "why": "Meta attack is the only route whose + never sits beside the nitro group. That is why NO2 directs meta."
             },
             {
               "id": "para",
@@ -605,12 +605,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ortho",
               "text": "The ortho product",
-              "why": "Ortho attack puts one form's + right beside the N+ of the nitro group. Two positive centres next to each other: the worst cation, so it is avoided."
+              "why": "Ortho attack puts one form's + right beside the N+ of the nitro group. Two positive centres side by side make the worst cation, so the ring avoids this route."
             }
           ]
         }
       },
-      "explanation": "NO2 withdraws electrons and directs meta: only meta attack keeps the + away from the carbon bonded to N+.",
+      "explanation": "NO2 withdraws electrons and directs meta, because only meta attack keeps the + away from the carbon bonded to N+.",
       "provenance": "scripts/u3_pools.py: Rule 1: NO2 is a withdrawer (N+). Rule 2 major site meta. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -628,28 +628,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Chlorinate anisole, then pick the product shown that forms.",
+          "prompt": "Chlorinating anisole gives only one of the products shown.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "para",
               "text": "1-Chloro-4-methoxybenzene",
-              "why": "OMe is an o/p director, and para attack gets the oxygen's lone pair form. The ortho product forms too; it is not shown here."
+              "why": "OMe directs o/p because para attack gets a form where oxygen's lone pair shares the +. The ortho product forms too, though it isn't one of the choices."
             },
             {
               "id": "meta",
               "text": "1-Chloro-3-methoxybenzene",
-              "why": "Meta attack never puts the + next to the oxygen, so it misses the lone pair form. Very little forms."
+              "why": "Meta attack never puts the + next to the oxygen. Without the lone pair form, very little meta product forms."
             },
             {
               "id": "ipso",
               "text": "Chlorobenzene",
-              "why": "That swaps the whole OMe group for Cl. EAS replaces a ring H, not a substituent."
+              "why": "That swaps the whole OMe group for Cl. EAS replaces a ring H, leaving the groups already on the ring in place."
             }
           ]
         }
       },
-      "explanation": "OMe is an o/p director: the para (and ortho) product forms. Meta is minor, and the OMe stays put.",
+      "explanation": "OMe is an o/p director, because ortho or para attack lets oxygen's lone pair share the +. So the para (and ortho) product forms, meta stays minor, and the OMe stays put.",
       "provenance": "scripts/u3_pools.py: Rule 1: OMe is a donor, o/p. Rule 2 major sites ortho and para. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -667,7 +667,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Brominate 1,4-dimethylbenzene once. Pick how many products are possible.",
+          "prompt": "Count the different products 1,4-dimethylbenzene can give when it takes one Br.",
           "correctOptionId": "one",
           "options": [
             {
@@ -678,17 +678,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "One product",
-              "why": "All four ring C-H are equivalent by symmetry: each sits ortho to one CH3 and meta to the other. Any of them gives the same compound."
+              "why": "All four ring C-H are equivalent by symmetry, since each sits ortho to one CH3 and meta to the other. Any of them gives the same compound."
             },
             {
               "id": "two",
               "text": "Two products",
-              "why": "Two would need two kinds of ring C-H. Turn the ring over: every C-H looks the same."
+              "why": "Two would need two kinds of ring C-H. Turn the ring over and every C-H looks the same."
             }
           ]
         }
       },
-      "explanation": "1,4-Dimethylbenzene has one kind of ring C-H, so one monobromination product.",
+      "explanation": "Every ring C-H sits ortho to one CH3 and meta to the other. So 1,4-dimethylbenzene has one kind of ring C-H, and bromination there can give only one product.",
       "provenance": "scripts/u3_pools.py: RDKit symmetry classes of the ring C-H: 1; distinct products: 1. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -706,28 +706,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Toluene, Br₂ and FeBr₃ in the dark. Pick where Br goes.",
+          "prompt": "Show where Br₂ and FeBr₃ put the Br on toluene in the dark.",
           "correctOptionId": "ring",
           "options": [
             {
               "id": "side",
               "text": "On the CH3, giving (bromomethyl)benzene",
-              "why": "That is the radical reaction, with NBS and light. FeBr3 in the dark gives no radicals, so the methyl is left alone."
+              "why": "That one needs radicals, as NBS under light provides. FeBr3 in the dark makes none. The methyl survives."
             },
             {
               "id": "none",
               "text": "Nowhere, toluene does not react",
-              "why": "Toluene is more reactive than benzene, because CH3 activates the ring. It brominates readily."
+              "why": "Toluene brominates more readily than benzene, because CH3 activates the ring."
             },
             {
               "id": "ring",
               "text": "On the ring, para (or ortho) to CH3",
-              "why": "FeBr3 makes an electrophile, and electrophiles attack the ring's pi electrons. CH3 sends it ortho and para."
+              "why": "FeBr3 turns Br2 into an electrophile that goes after the ring's pi electrons. CH3 then steers it o/p."
             }
           ]
         }
       },
-      "explanation": "With a Lewis acid the ring is attacked (EAS, o/p to CH3). The benzylic C-H needs radical conditions instead.",
+      "explanation": "A Lewis acid makes an electrophile, so the ring's pi electrons attack it and Br lands o/p to CH3. The benzylic C-H needs radical conditions instead.",
       "provenance": "scripts/u3_pools.py: Rule 2 on toluene with Br; benzylic product built by Rule 4 for the contrast. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -747,7 +747,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Treat benzene with HNO₃ and H₂SO₄, then pick the product.",
+          "prompt": "Benzene stirred in a mix of HNO₃ and H₂SO₄ gives one main product.",
           "correctOptionId": "nitro",
           "options": [
             {
@@ -758,7 +758,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "nitro",
               "text": "Nitrobenzene",
-              "why": "One ring H is replaced by NO2. The nitronium ion NO2+ is the electrophile the acid mixture makes."
+              "why": "NO2 takes the place of one ring H. The acid mixture makes NO2+, and that is the electrophile."
             },
             {
               "id": "aniline",
@@ -768,7 +768,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Nitration puts NO2 on the ring: benzene gives nitrobenzene.",
+      "explanation": "Nitration puts NO2 on the ring, and benzene gives nitrobenzene. The acid mixture makes NO2+, which is the electrophile the ring attacks.",
       "provenance": "scripts/u3_pools.py: Rule 2: NO2 on benzene's unique site. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -786,13 +786,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the electrophile that attacks the ring in nitration.",
+          "prompt": "Name the electrophile that attacks the ring in nitration.",
           "correctOptionId": "no2p",
           "options": [
             {
               "id": "no2m",
               "text": "NO₂⁻, the nitrite ion",
-              "why": "Nitrite carries a negative charge. An anion is a nucleophile, and the ring needs something electron poor to attack."
+              "why": "Nitrite is negatively charged, so it is a nucleophile. The ring needs something electron poor to attack."
             },
             {
               "id": "hno3",
@@ -802,17 +802,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "no3m",
               "text": "NO₃⁻, nitrate",
-              "why": "Nitrate is the anion left behind. It is a spectator, and negative, so it cannot be the electrophile."
+              "why": "Nitrate is the anion left behind, a spectator. A negative ion can't be the electrophile."
             },
             {
               "id": "no2p",
               "text": "NO₂⁺, the nitronium ion",
-              "why": "Linear O=N+=O. It is positive and short of electrons at N, so the ring's pi electrons attack it. Sulfuric acid makes it from nitric acid."
+              "why": "This is the linear ion O=N+=O. It is positive and short of electrons at N, so the ring's pi electrons attack it. Sulfuric acid makes it from nitric acid."
             }
           ]
         }
       },
-      "explanation": "The nitronium ion, NO2+, is the electrophile. It carries the + the ring's pi electrons need to attack.",
+      "explanation": "The nitronium ion, NO2+, is the electrophile. Its nitrogen is positive and short of electrons, so the ring's pi electrons can attack it.",
       "provenance": "scripts/u3_pools.py: RDKit formal charges: NO2+ +1, NO2- -1, HNO3 +0, NO3- -1; NO2+ named as the electrophile by the pathway map's own blurb. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -830,7 +830,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Nitrate methyl benzoate, then pick the major product.",
+          "prompt": "Methyl benzoate nitrates mostly at one position.",
           "correctOptionId": "meta",
           "options": [
             {
@@ -841,17 +841,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ortho",
               "text": "Methyl 2-nitrobenzoate",
-              "why": "Ortho attack puts a + on the carbon bonded to the ester's C=O carbon, which is already electron poor. That form is avoided."
+              "why": "Ortho attack puts a + on the carbon bonded to the ester's C=O carbon. That carbon is already electron poor, so the ring avoids this form."
             },
             {
               "id": "meta",
               "text": "Methyl 3-nitrobenzoate",
-              "why": "The ester's C=O withdraws electrons and directs meta: only meta attack keeps the + off the carbon that carries it."
+              "why": "The ester's C=O withdraws electrons and directs meta, since only meta attack keeps the + off the carbon that carries it."
             }
           ]
         }
       },
-      "explanation": "The ester carbonyl is a withdrawer, so nitration goes meta: methyl 3-nitrobenzoate.",
+      "explanation": "Because the ester carbonyl is a withdrawer, nitration goes meta and gives methyl 3-nitrobenzoate.",
       "provenance": "scripts/u3_pools.py: Rule 1: CO2Me has C=O on X, a withdrawer. Rule 2 major site meta. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -869,28 +869,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Nitrate chlorobenzene. Pick the product that barely forms.",
+          "prompt": "Nitrating chlorobenzene gives isomers, and one of them forms only in small amounts.",
           "correctOptionId": "meta",
           "options": [
             {
               "id": "ortho",
               "text": "The ortho product",
-              "why": "Chlorine is an o/p director: its lone pair gives ortho and para attack an extra form, so ortho forms."
+              "why": "Chlorine is an o/p director. Ortho is a main product because its lone pair gives ortho attack an extra form."
             },
             {
               "id": "meta",
               "text": "The meta product",
-              "why": "Meta attack never puts the + beside the Cl, so the lone pair cannot help. Little meta product forms."
+              "why": "Meta attack never puts the + beside the Cl, where the lone pair could help, which is why little meta product forms."
             },
             {
               "id": "para",
               "text": "The para product",
-              "why": "Para is a main product: Cl's lone pair gives its sigma complex an extra form."
+              "why": "Para is a main product because Cl's lone pair gives its sigma complex an extra form."
             }
           ]
         }
       },
-      "explanation": "Chlorine deactivates the ring but still directs ortho and para. Meta is the minor product.",
+      "explanation": "Chlorine deactivates the ring, yet ortho or para attack still gets an extra form from its lone pair. Meta attack gets none, so meta is the minor product.",
       "provenance": "scripts/u3_pools.py: Rule 1: Cl is a halogen, o/p. Rule 2 major sites ortho and para. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -908,18 +908,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Nitrate nitrobenzene a second time, then pick the product.",
+          "prompt": "Nitrate nitrobenzene a second time and show where the new NO₂ lands.",
           "correctOptionId": "meta",
           "options": [
             {
               "id": "meta",
               "text": "1,3-Dinitrobenzene",
-              "why": "The first NO2 is a meta director, so the second NO2 goes meta to it."
+              "why": "Because the first NO2 is a meta director, the second NO2 goes meta to it."
             },
             {
               "id": "para",
               "text": "1,4-Dinitrobenzene",
-              "why": "Para attack also puts a + next to the N+. A nitro group directs meta, not para."
+              "why": "Para attack also puts a + next to the N+. A nitro group directs meta."
             },
             {
               "id": "ortho",
@@ -929,7 +929,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The first nitro group directs the second one meta: 1,3-dinitrobenzene. It also slows the second nitration down.",
+      "explanation": "The first nitro group directs the second one meta, because ortho or para attack would put a + beside its N+. The product is 1,3-dinitrobenzene, and the first group also slows the second nitration down.",
       "provenance": "scripts/u3_pools.py: Rule 1: NO2 is a withdrawer. Rule 2 major site meta. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -947,23 +947,23 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick why benzene stops at one nitro group under mild conditions.",
+          "prompt": "Explain why benzene stops at one nitro group under mild conditions.",
           "correctOptionId": "slower",
           "options": [
             {
               "id": "used",
-              "text": "The acid is used up after one",
-              "why": "Nothing here says the acid runs out. The product ring is less reactive than benzene, and that is why it stops."
+              "text": "The acid runs out after one",
+              "why": "Nothing here says the acid runs out. The reaction stops because the product ring is less reactive than benzene."
             },
             {
               "id": "slower",
               "text": "Nitrobenzene reacts slower than benzene",
-              "why": "The NO2 just added pulls electron density out of the ring, so a second attack is slower. The reaction stops after one."
+              "why": "The new NO2 pulls electron density out of the ring, so a second attack is slower. The reaction stops after one."
             },
             {
               "id": "faster",
               "text": "Nitrobenzene reacts faster than benzene",
-              "why": "If the product were more reactive, it would be nitrated again and again. That is the alkylation problem, not this one."
+              "why": "If the product were more reactive, it would be nitrated again and again. That is what happens in alkylation."
             }
           ]
         }
@@ -986,13 +986,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Nitrate toluene, then pick the product shown that forms.",
+          "prompt": "Nitrating toluene gives two main products, and one of them is drawn here.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "para",
               "text": "1-Methyl-4-nitrobenzene",
-              "why": "CH3 is an o/p director. Para forms, and so does ortho, which is not shown."
+              "why": "Para forms because CH3 is an o/p director. Ortho forms too, but it isn't drawn here."
             },
             {
               "id": "meta",
@@ -1002,12 +1002,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "benz",
               "text": "Nitrobenzene",
-              "why": "That would mean losing the CH3. EAS replaces a ring H; the methyl stays."
+              "why": "That would mean losing the CH3. EAS swaps out a ring H; the methyl stays."
             }
           ]
         }
       },
-      "explanation": "Toluene nitrates ortho and para to the CH3. The methyl group stays on the ring.",
+      "explanation": "Toluene nitrates ortho and para to the CH3. The methyl group stays on the ring because EAS replaces a ring H.",
       "provenance": "scripts/u3_pools.py: Rule 1: CH3 alkyl, o/p. Rule 2 major sites ortho and para. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1027,7 +1027,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Treat benzene with fuming H₂SO₄ (SO₃), then pick the product.",
+          "prompt": "Fuming H₂SO₄ (SO₃) turns benzene into one of these.",
           "correctOptionId": "bsa",
           "options": [
             {
@@ -1038,17 +1038,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "bsa",
               "text": "Benzenesulfonic acid",
-              "why": "The sulfur bonds to the ring carbon, giving Ar-SO3H. One ring H is replaced."
+              "why": "Sulfur bonds to the ring carbon, giving Ar-SO3H in place of one ring H."
             },
             {
               "id": "phenol",
               "text": "Phenol",
-              "why": "No oxygen goes directly onto the ring here. The new bond is C-S, not C-O."
+              "why": "No oxygen goes directly onto the ring here. The new bond runs from carbon to sulfur."
             }
           ]
         }
       },
-      "explanation": "Sulfonation puts SO3H on the ring, through a new C-S bond: benzenesulfonic acid.",
+      "explanation": "Sulfonation puts SO3H on the ring through a new C-S bond. SO3 is the electrophile, so the ring bonds to its sulfur and all three oxygens stay on S. The product is benzenesulfonic acid.",
       "provenance": "scripts/u3_pools.py: Rule 2: SO3H on benzene's unique site. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1066,28 +1066,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Heat benzenesulfonic acid in dilute aqueous acid. Pick the product.",
+          "prompt": "Name what comes back when you heat benzenesulfonic acid in dilute aqueous acid.",
           "correctOptionId": "bz",
           "options": [
             {
               "id": "bz",
               "text": "Benzene, with its C-H back",
-              "why": "Sulfonation runs backwards in hot dilute acid: H+ goes back onto the ring and SO3 leaves. That reversibility is the whole point of the group."
+              "why": "Sulfonation runs backwards in hot dilute acid. H+ returns to the ring as SO3 leaves, and that reversibility is what makes SO3H useful."
             },
             {
               "id": "phenol",
               "text": "Phenol",
-              "why": "Water does not swap onto the ring here. The C-S bond breaks and the carbon gets an H back."
+              "why": "Water does not swap onto the ring here. The C-S bond breaks, then the carbon gets an H back."
             },
             {
               "id": "same",
               "text": "No change",
-              "why": "The reaction is an equilibrium. Lots of water and heat push it back toward benzene and sulfuric acid."
+              "why": "This is an equilibrium. Plenty of water with heat pushes it back toward benzene plus sulfuric acid."
             }
           ]
         }
       },
-      "explanation": "Desulfonation: hot dilute acid takes the SO3H off and puts H back. Sulfonation is reversible.",
+      "explanation": "Hot dilute acid takes the SO3H off and puts H back. This is desulfonation, and it shows sulfonation is reversible, because lots of water and heat can push the equilibrium back toward benzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS on benzenesulfonic acid. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1105,28 +1105,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick where a second electrophile goes on benzenesulfonic acid.",
+          "prompt": "Show where a second electrophile attacks benzenesulfonic acid.",
           "correctOptionId": "meta",
           "options": [
             {
               "id": "meta",
               "text": "Meta to the SO3H",
-              "why": "Sulfur has two S=O bonds and pulls electrons out of the ring. Like NO2, it directs meta."
+              "why": "With two S=O bonds, sulfur pulls electrons out of the ring. Like NO2, it directs meta."
             },
             {
               "id": "any",
               "text": "Anywhere, it has no effect",
-              "why": "SO3H is a strong withdrawer. It slows the ring down and steers the next group meta."
+              "why": "SO3H is a strong withdrawer. Besides slowing the ring down, it steers the next group meta."
             },
             {
               "id": "op",
               "text": "Ortho and para to the SO3H",
-              "why": "Ortho and para attack put a + on the carbon bonded to sulfur, which carries two S=O. That form is avoided."
+              "why": "Ortho and para attack put a + on the carbon bonded to sulfur, which carries two S=O, so the ring avoids that form."
             }
           ]
         }
       },
-      "explanation": "SO3H is a meta director and a deactivator, the same class as NO2.",
+      "explanation": "SO3H is a meta director and a deactivator, the same class as NO2. Its sulfur carries two S=O bonds, so ortho or para attack would park a + on the carbon bonded to that electron-poor atom.",
       "provenance": "scripts/u3_pools.py: Rule 1: S on X has double bonds to O, a withdrawer. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1144,28 +1144,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Heat 4-methylbenzenesulfonic acid in dilute acid. Pick the product.",
+          "prompt": "Heating 4-methylbenzenesulfonic acid in dilute acid leaves one organic product.",
           "correctOptionId": "tol",
           "options": [
             {
               "id": "tol",
               "text": "Toluene",
-              "why": "Only the C-S bond breaks; the CH3 is untouched. The ring carbon gets its H back."
+              "why": "Only the C-S bond breaks. The CH3 survives while the ring carbon gets its H back."
             },
             {
               "id": "bz",
               "text": "Benzene",
-              "why": "Desulfonation removes only the SO3H group. The methyl is a C-C bond and survives."
+              "why": "Desulfonation removes only the SO3H group. The methyl hangs on by a C-C bond, which survives."
             },
             {
               "id": "cresol",
               "text": "4-Methylphenol",
-              "why": "No OH ends up on the ring. The sulfonic acid leaves as SO3 and an H takes its place."
+              "why": "No OH ends up on the ring. The sulfonic acid leaves as SO3, with an H taking its place."
             }
           ]
         }
       },
-      "explanation": "Hot dilute acid removes the SO3H and leaves toluene.",
+      "explanation": "Hot dilute acid removes the SO3H and leaves toluene. Only the C-S bond breaks, so the methyl stays as it was.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1183,13 +1183,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Sulfonate toluene. Pick the product that barely forms.",
+          "prompt": "Find the isomer that forms least when you sulfonate toluene.",
           "correctOptionId": "meta",
           "options": [
             {
               "id": "ortho",
               "text": "2-Methylbenzenesulfonic acid",
-              "why": "CH3 directs ortho and para, so ortho attack is a main route."
+              "why": "Ortho attack is a main route here. CH3 directs o/p."
             },
             {
               "id": "meta",
@@ -1199,12 +1199,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "para",
               "text": "4-Methylbenzenesulfonic acid",
-              "why": "Para is a main product of an o/p director."
+              "why": "Para is a main product of CH3, an o/p director."
             }
           ]
         }
       },
-      "explanation": "CH3 directs ortho and para; the meta sulfonic acid is the minor product.",
+      "explanation": "CH3 directs ortho and para because only those attacks give a tertiary cation form. Meta attack gets no such help, so the meta sulfonic acid is the minor product.",
       "provenance": "scripts/u3_pools.py: Rule 1: CH3 alkyl, o/p. Rule 2. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1222,28 +1222,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Compare benzene with benzenesulfonic acid. Pick what the ring gained.",
+          "prompt": "Compared with benzene, benzenesulfonic acid has gained a few atoms overall.",
           "correctOptionId": "so3",
           "options": [
             {
               "id": "so3",
               "text": "One SO₃ unit, no H lost overall",
-              "why": "C6H6 becomes C6H6O3S: the ring's H left, but the new group brings its own H on oxygen. Net, SO3 was added."
+              "why": "C6H6 becomes C6H6O3S, because the ring's H left but the new group brings its own H on oxygen. The net change is one SO3."
             },
             {
               "id": "so4",
               "text": "One H₂SO₄ unit",
-              "why": "Sulfuric acid is the solvent and acid. The formula only grows by S and three O."
+              "why": "Sulfuric acid is the solvent here as well as the acid. The formula grows only by S plus three O."
             },
             {
               "id": "so2",
               "text": "One SO₂ unit",
-              "why": "Count the oxygens on sulfur: two S=O and one OH, three in all."
+              "why": "Count the oxygens on sulfur. There are two S=O and one OH, three in all."
             }
           ]
         }
       },
-      "explanation": "Benzene (C6H6) becomes benzenesulfonic acid (C6H6O3S): SO3 added. That is why SO3 is called the electrophile.",
+      "explanation": "Benzene (C6H6) becomes benzenesulfonic acid (C6H6O3S), a gain of SO3. The ring's H leaves but the new group brings its own H on oxygen, so the net change is one SO3, which is why SO3 counts as the electrophile.",
       "provenance": "scripts/u3_pools.py: RDKit formulas C6H6 and C6H6O3S. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1263,13 +1263,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Treat benzene with CH₃COCl and AlCl₃, then pick the product.",
+          "prompt": "Predict what benzene gives with CH₃COCl and AlCl₃.",
           "correctOptionId": "ac",
           "options": [
             {
               "id": "ac",
               "text": "Acetophenone",
-              "why": "The acyl group CH3C=O bonds to the ring through its carbonyl carbon: an aryl ketone."
+              "why": "The acyl group CH3C=O bonds to the ring through its carbonyl carbon. That gives an aryl ketone."
             },
             {
               "id": "et",
@@ -1284,7 +1284,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Friedel-Crafts acylation of benzene with acetyl chloride gives acetophenone, an aryl ketone.",
+      "explanation": "Friedel-Crafts acylation of benzene with acetyl chloride gives acetophenone, an aryl ketone. AlCl3 pulls the Cl off to make the acylium ion, and the ring bonds to its carbonyl carbon, so the C=O ends up right on the ring.",
       "provenance": "scripts/u3_pools.py: Rule 2: acetyl on benzene's unique site. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1302,13 +1302,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the electrophile AlCl₃ makes from acetyl chloride.",
+          "prompt": "AlCl₃ turns acetyl chloride into the electrophile that attacks the ring.",
           "correctOptionId": "acylium",
           "options": [
             {
               "id": "carbanion",
               "text": "An acetyl anion, CH₃C(=O)⁻",
-              "why": "A negative carbon would be a nucleophile. The ring is the nucleophile here; the acyl piece must be electron poor."
+              "why": "A negative carbon would be a nucleophile. The ring is the nucleophile here, so the acyl piece must be electron poor."
             },
             {
               "id": "radical",
@@ -1323,7 +1323,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The acylium ion (C2H3O+, charge +1) is the electrophile. Its resonance form with C triple bond O+ is why it never rearranges.",
+      "explanation": "The acylium ion (C2H3O+, charge +1) is the electrophile, which AlCl3 makes by pulling the Cl off acetyl chloride. Its resonance form with C triple bond O+ is why it never rearranges.",
       "provenance": "scripts/u3_pools.py: RDKit formula C2H3O+ and formal charge +1 of the acylium ion. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1341,22 +1341,22 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick why acylation stops after one acyl group goes on.",
+          "prompt": "Acylation puts on one acyl group and then stops.",
           "correctOptionId": "deact",
           "options": [
             {
               "id": "deact",
-              "text": "The ketone product is deactivated",
-              "why": "The new C=O pulls electron density from the ring, so acetophenone reacts slower than benzene. No second acylation."
+              "text": "The ketone product has a deactivated ring",
+              "why": "The new C=O pulls electron density from the ring, which makes acetophenone react slower than benzene. A second acylation does not happen."
             },
             {
               "id": "steric",
               "text": "There is no room for a second group",
-              "why": "Five ring C-H are still free. Room is not the issue; the ring has become electron poor."
+              "why": "Room is not the issue, since five ring C-H are still free. The ring has become electron poor."
             },
             {
               "id": "act",
-              "text": "The product is activated, so it stops",
+              "text": "The product has an activated ring, so it stops",
               "why": "An activated product would react again, as in alkylation. The ketone does the opposite."
             }
           ]
@@ -1380,13 +1380,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Acylate benzene with propanoyl chloride and AlCl₃. Pick the product.",
+          "prompt": "Work out the product of benzene with propanoyl chloride and AlCl₃.",
           "correctOptionId": "acyl",
           "options": [
             {
               "id": "branched",
               "text": "2-Phenylpropanal",
-              "why": "Same atoms, but the ring sits on the middle carbon and the C=O at the end. Acylation bonds the ring to the C=O carbon itself."
+              "why": "It has the same atoms, but the ring sits on the middle carbon and the C=O at the end. Acylation bonds the ring to the C=O carbon itself."
             },
             {
               "id": "alk",
@@ -1396,12 +1396,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "acyl",
               "text": "1-Phenylpropan-1-one",
-              "why": "The acylium ion cannot rearrange, so the three-carbon chain arrives straight, attached through its C=O carbon."
+              "why": "Because the acylium ion cannot rearrange, the three-carbon chain arrives straight, attached through its C=O carbon."
             }
           ]
         }
       },
-      "explanation": "Acylation delivers the chain unrearranged: 1-phenylpropan-1-one.",
+      "explanation": "The acylium ion cannot rearrange, so acylation delivers the chain as it was and gives 1-phenylpropan-1-one.",
       "provenance": "scripts/u3_pools.py: Rule 2: propanoyl on benzene; the isopropyl contrast built by Rule 4's one-shift cation model. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1419,18 +1419,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Acylate anisole with CH₃COCl and AlCl₃. Pick the product shown that forms.",
+          "prompt": "Acylating anisole with CH₃COCl and AlCl₃ gives one of these as the main product.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "acp",
               "text": "Acetophenone",
-              "why": "That would replace the OMe. EAS replaces a ring H and the OMe stays."
+              "why": "That would replace the OMe. EAS only swaps out a ring H, leaving OMe where it is."
             },
             {
               "id": "para",
               "text": "1-(4-Methoxyphenyl)ethan-1-one",
-              "why": "OMe directs ortho and para; para attack gets the oxygen lone pair form."
+              "why": "OMe directs o/p, because para attack gets the form where oxygen's lone pair holds the +."
             },
             {
               "id": "meta",
@@ -1440,7 +1440,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Anisole acylates ortho and para to OMe; para is shown here.",
+      "explanation": "Anisole acylates ortho and para to OMe, because those attacks get the oxygen lone pair form. The para product is the one shown here.",
       "provenance": "scripts/u3_pools.py: Rule 1: OMe donor. Rule 2 major sites ortho and para. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1458,17 +1458,17 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Try to acylate nitrobenzene with CH₃COCl and AlCl₃. Pick the outcome.",
+          "prompt": "Say what happens if you add CH₃COCl and AlCl₃ to nitrobenzene.",
           "correctOptionId": "none",
           "options": [
             {
               "id": "para",
               "text": "The para ketone",
-              "why": "Nitro does not direct para, and in any case the ring is too deactivated for Friedel-Crafts."
+              "why": "Nitro does not direct para. In any case the ring is too deactivated for Friedel-Crafts."
             },
             {
               "id": "none",
-              "text": "No reaction, nitrobenzene is recovered",
+              "text": "No reaction, nitrobenzene comes back",
               "why": "Friedel-Crafts reactions fail on strongly deactivated rings, so nitrobenzene comes back unchanged."
             },
             {
@@ -1479,7 +1479,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Friedel-Crafts acylation and alkylation fail on rings carrying a strong withdrawer such as NO2.",
+      "explanation": "Friedel-Crafts acylation and alkylation fail on rings carrying a strong withdrawer such as NO2. The nitro group leaves the ring too electron poor to attack the cation at all, so nitrobenzene comes back unchanged.",
       "provenance": "scripts/u3_pools.py: Rule 1: NO2 withdrawer; Friedel-Crafts failure on a withdrawer ring. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on rings with a meta director.",
       "placeholder": true
     },
@@ -1497,29 +1497,427 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Acylate toluene with benzoyl chloride and AlCl₃. Pick the product shown that forms.",
+          "prompt": "Benzoyl chloride and AlCl₃ add a benzoyl group to toluene at one main position.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "bp",
               "text": "Benzophenone",
-              "why": "That would mean losing the methyl. Only a ring H is replaced."
+              "why": "That would mean losing the methyl. EAS replaces only a ring H."
             },
             {
               "id": "para",
               "text": "(4-Methylphenyl)phenylmethanone",
-              "why": "The CH3 ring is the more reactive ring, and CH3 directs para (and ortho). The benzoyl group lands there."
+              "why": "The ring carrying CH3 is the more reactive one. CH3 directs para (and ortho), so the benzoyl group lands there."
             },
             {
               "id": "meta",
               "text": "(3-Methylphenyl)phenylmethanone",
-              "why": "Meta to CH3 is the minor route: no tertiary cation form."
+              "why": "Meta to CH3 is the minor route because it has no tertiary cation form."
             }
           ]
         }
       },
-      "explanation": "Toluene is acylated ortho and para to the CH3; the para ketone is shown.",
+      "explanation": "Acylation goes ortho and para to the CH3, since only those attacks give a tertiary cation form. The para ketone is the one shown.",
       "provenance": "scripts/u3_pools.py: Rule 1: CH3 alkyl, o/p. Rule 2. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+  ],
+  "u3-gk": [
+    {
+      "id": "u3-gk-meet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-gk-meet",
+          "node": "u3-gk",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Benzene meets CO and HCl with AlCl₃ and CuCl. Pick the product.",
+          "correctOptionId": "cho",
+          "options": [
+            {
+              "id": "ac",
+              "text": "Acetophenone",
+              "why": "That needs an acyl chloride with two carbons, CH3COCl. CO brings one carbon."
+            },
+            {
+              "id": "acid",
+              "text": "Benzoic acid",
+              "why": "The new group has C=O and H, not C=O and OH. It is an aldehyde."
+            },
+            {
+              "id": "cho",
+              "text": "Benzaldehyde",
+              "why": "These reagents put a CHO group on the ring in place of one H. That is a formylation."
+            }
+          ]
+        }
+      },
+      "explanation": "Gattermann-Koch formylation puts CHO on the ring. It is the acylation you know, with the smallest acyl group, H-C=O.",
+      "provenance": "scripts/u3_pools.py: Rule 2 with the CHO fragment on benzene. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Gattermann-Koch: CO, HCl, AlCl₃/CuCl put CHO on the ring. Source: COURSE-OUTLINE-ORGO2 names formylation a named extra, and Chad's Prep ch. 18.1 lists the reaction (both as cited in UNIT-3-PLAN, Stage B).",
+      "placeholder": true
+    },
+    {
+      "id": "u3-gk-carbon",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-gk-carbon",
+          "node": "u3-gk",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Count the carbons Gattermann-Koch adds to the ring.",
+          "correctOptionId": "one",
+          "options": [
+            {
+              "id": "none",
+              "text": "No carbons",
+              "why": "The product carries a new CHO group, so one carbon is added."
+            },
+            {
+              "id": "one",
+              "text": "One carbon",
+              "why": "CO brings one carbon, and it ends up as the C of CHO."
+            },
+            {
+              "id": "two",
+              "text": "Two carbons",
+              "why": "Two carbons would be an acetyl group, from CH3COCl. CO has only one."
+            }
+          ]
+        }
+      },
+      "explanation": "Formylation adds one carbon, the C of the CHO. Counting carbons tells you which reagent a route needs.",
+      "provenance": "scripts/u3_pools.py: RDKit carbon count, benzaldehyde minus benzene: 1. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Gattermann-Koch: CO, HCl, AlCl₃/CuCl put CHO on the ring. Source: COURSE-OUTLINE-ORGO2 names formylation a named extra, and Chad's Prep ch. 18.1 lists the reaction (both as cited in UNIT-3-PLAN, Stage B).",
+      "placeholder": true
+    },
+    {
+      "id": "u3-gk-toluene",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-gk-toluene",
+          "node": "u3-gk",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Toluene is formylated with CO, HCl, AlCl₃ and CuCl. Pick a main product.",
+          "correctOptionId": "para",
+          "options": [
+            {
+              "id": "ac",
+              "text": "1-(4-Methylphenyl)ethan-1-one",
+              "why": "That has an acetyl group, two carbons. CO adds one carbon as CHO."
+            },
+            {
+              "id": "para",
+              "text": "4-Methylbenzaldehyde",
+              "why": "CH3 is an o/p director, so the CHO goes para (or ortho) to it."
+            },
+            {
+              "id": "meta",
+              "text": "3-Methylbenzaldehyde",
+              "why": "Meta to CH3 is the minor site. CH3 directs ortho and para."
+            }
+          ]
+        }
+      },
+      "explanation": "The ring's group still decides the position. CH3 is an o/p director, so the CHO lands ortho or para to it.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on toluene with the CHO fragment. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Gattermann-Koch: CO, HCl, AlCl₃/CuCl put CHO on the ring. Source: COURSE-OUTLINE-ORGO2 names formylation a named extra, and Chad's Prep ch. 18.1 lists the reaction (both as cited in UNIT-3-PLAN, Stage B).",
+      "placeholder": true
+    },
+    {
+      "id": "u3-gk-next",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-gk-next",
+          "node": "u3-gk",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Benzaldehyde is nitrated next. Pick the main product.",
+          "correctOptionId": "meta",
+          "options": [
+            {
+              "id": "meta",
+              "text": "3-Nitrobenzaldehyde",
+              "why": "CHO has a C=O on its first carbon, so it is a meta director. The NO2 goes meta."
+            },
+            {
+              "id": "para",
+              "text": "4-Nitrobenzaldehyde",
+              "why": "Para attack would put the + on the carbon holding CHO, beside its electron-poor C=O."
+            },
+            {
+              "id": "ortho",
+              "text": "2-Nitrobenzaldehyde",
+              "why": "Ortho attack has the same bad form as para. CHO sends the next group meta."
+            }
+          ]
+        }
+      },
+      "explanation": "Once CHO is on, the ring has a withdrawer. CHO is a meta director, so the next group goes meta to it.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on benzaldehyde. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    match({
+      "beat": {
+        "kind": "match",
+        "id": "u3-gk-match",
+        "node": "u3-gk",
+        "conceptIds": [
+          "ewg_edg_rubric"
+        ],
+        "levels": [
+          1,
+          2
+        ],
+        "presentation": "columns",
+        "prompt": "Match each set of reagents to the group it puts on benzene.",
+        "brief": "Count the carbons each reagent brings.",
+        "pairs": [
+          {
+            "id": "gk",
+            "left": "CO, HCl, AlCl₃, CuCl",
+            "right": "puts CHO on the ring",
+            "why": "CO brings one carbon, and the ring ends up with CHO, an aldehyde."
+          },
+          {
+            "id": "ac",
+            "left": "CH₃COCl, AlCl₃",
+            "right": "puts COCH₃ on the ring",
+            "why": "The acyl chloride gives an acylium ion with two carbons, so COCH3 goes on."
+          },
+          {
+            "id": "no",
+            "left": "HNO₃, H₂SO₄",
+            "right": "puts NO₂ on the ring",
+            "why": "The acid mixture makes NO2+, so a nitro group goes on."
+          },
+          {
+            "id": "so",
+            "left": "SO₃, H₂SO₄",
+            "right": "puts SO₃H on the ring",
+            "why": "SO3 is the electrophile, so SO3H goes on."
+          }
+        ]
+      },
+      "explanation": "Every reagent set makes one electrophile, and the ring swaps one H for it. CO with HCl gives CHO, the one-carbon acyl group.",
+      "provenance": "scripts/u3_pools.py: Rule 2 on benzene with each fragment, the group read back by substructure. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Gattermann-Koch: CO, HCl, AlCl₃/CuCl put CHO on the ring. Source: COURSE-OUTLINE-ORGO2 names formylation a named extra, and Chad's Prep ch. 18.1 lists the reaction (both as cited in UNIT-3-PLAN, Stage B)."
+    }),
+    {
+      "id": "u3-gk-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-gk-draw",
+          "node": "u3-gk",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Formylate 4-bromotoluene with CO, HCl, AlCl₃, CuCl. Draw the product.",
+          "brief": "Two groups are on the ring. Find the one in the faster tier first.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.3,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 54.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 89.5,
+                  "y2": 27.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 94.7,
+                  "y": 29.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "4-bromotoluene + CO, HCl, AlCl₃, CuCl"
+          },
+          "answer": {
+            "smiles": "Cc1ccc(Br)cc1C=O",
+            "inchi": "InChI=1S/C8H7BrO/c1-6-2-3-8(9)4-7(6)5-10/h2-5H,1H3",
+            "name": "5-bromo-2-methylbenzaldehyde",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 34.8,
+                  "y1": 24.6,
+                  "x2": 51.6,
+                  "y2": 34.3
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 34.3,
+                  "x2": 68.4,
+                  "y2": 24.6
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 24.6,
+                  "x2": 85.2,
+                  "y2": 34.3,
+                  "order": 2
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 34.3,
+                  "x2": 85.2,
+                  "y2": 53.7
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 53.7,
+                  "x2": 96.8,
+                  "y2": 60.4
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 53.7,
+                  "x2": 68.4,
+                  "y2": 63.4,
+                  "order": 2
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 63.4,
+                  "x2": 51.6,
+                  "y2": 53.7
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 53.7,
+                  "x2": 34.8,
+                  "y2": 63.4
+                },
+                {
+                  "x1": 34.8,
+                  "y1": 63.4,
+                  "x2": 23.2,
+                  "y2": 56.7,
+                  "order": 2
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 53.7,
+                  "x2": 51.6,
+                  "y2": 34.3,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 102.0,
+                  "y": 68.4,
+                  "t": "Br",
+                  "size": 13
+                },
+                {
+                  "x": 18.0,
+                  "y": 58.7,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "CH3 is in a faster tier than Br, so it decides. Its para seat is taken, so the CHO goes ortho to the CH3.",
+          "lookAt": "Compare the two groups' tiers, then put one CHO in place of one ring H.",
+          "misses": [
+            {
+              "id": "br",
+              "inchi": "InChI=1S/C8H7BrO/c1-6-2-3-8(9)7(4-6)5-10/h2-5H,1H3",
+              "smiles": "Cc1ccc(Br)c(C=O)c1",
+              "name": "CHO ortho to the Br",
+              "says": "Br is in a slower tier than CH3. The CH3 decides, so the CHO goes ortho to it."
+            },
+            {
+              "id": "acetyl",
+              "inchi": "InChI=1S/C9H9BrO/c1-6-3-4-8(10)5-9(6)7(2)11/h3-5H,1-2H3",
+              "smiles": "CC(=O)c1cc(Br)ccc1C",
+              "name": "the acetyl product",
+              "says": "That group has two carbons. CO adds one, so the new group is CHO."
+            }
+          ]
+        }
+      },
+      "explanation": "The CH3 outranks the Br, so the CHO lands ortho to the CH3, which is meta to the Br. One product forms.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-bromotoluene with the CHO fragment. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Gattermann-Koch: CO, HCl, AlCl₃/CuCl put CHO on the ring. Source: COURSE-OUTLINE-ORGO2 names formylation a named extra, and Chad's Prep ch. 18.1 lists the reaction (both as cited in UNIT-3-PLAN, Stage B).",
       "placeholder": true
     },
   ],
@@ -1538,13 +1936,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Classify the circled OH group for EAS.",
+          "prompt": "Phenol's circled OH changes both where EAS happens and how fast.",
           "correctOptionId": "op-act",
           "options": [
             {
               "id": "m-deact",
               "text": "meta director, deactivating",
-              "why": "Meta directors have a + or a multiple bond to O or N on the first atom. OH has neither; its O has lone pairs to give."
+              "why": "Meta directors have a + or a multiple bond to O or N on the first atom. OH has neither. Its O has lone pairs to give instead."
             },
             {
               "id": "op-act",
@@ -1559,7 +1957,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "OH is an o/p director and a strong activator: oxygen's lone pair stabilises the sigma complex.",
+      "explanation": "OH is an o/p director and a strong activator because oxygen's lone pair stabilises the sigma complex.",
       "provenance": "scripts/u3_pools.py: Rule 1: X is O, class donor. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1577,7 +1975,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Classify the circled NHCOCH₃ group for EAS.",
+          "prompt": "Sort the circled NHCOCH₃ group into one of the three EAS classes.",
           "correctOptionId": "op-act",
           "options": [
             {
@@ -1588,12 +1986,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "op-deact",
               "text": "o/p director, deactivating",
-              "why": "Only halogens sit in that box. The N's lone pair still reaches the ring, so this group activates."
+              "why": "Only halogens sit in that box. This group activates because the N's lone pair still reaches the ring."
             },
             {
               "id": "m-deact",
               "text": "meta director, deactivating",
-              "why": "The C=O is one atom further out. What matters is the first atom on the ring, the N, and it has a lone pair."
+              "why": "The C=O is one atom further out. What decides is the first atom on the ring, the N, which has a lone pair."
             }
           ]
         }
@@ -1616,7 +2014,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Classify the circled ethyl group for EAS.",
+          "prompt": "Put the circled ethyl group in its EAS class.",
           "correctOptionId": "op-act",
           "options": [
             {
@@ -1632,12 +2030,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "op-deact",
               "text": "o/p director, deactivating",
-              "why": "Alkyl groups have no electronegative atom to pull electrons away. They donate, so they activate."
+              "why": "An alkyl group has no electronegative atom to pull electrons away. It donates instead. Donors activate."
             }
           ]
         }
       },
-      "explanation": "Alkyl groups are o/p directors and weak activators.",
+      "explanation": "Alkyl groups are o/p directors and weak activators. Ortho or para attack puts the + on the carbon carrying the alkyl group, which makes a more substituted cation.",
       "provenance": "scripts/u3_pools.py: Rule 1: X is C, class alkyl. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1655,18 +2053,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Classify the circled Br group for EAS.",
+          "prompt": "Classify the circled bromine by where it directs and how it changes the rate.",
           "correctOptionId": "op-deact",
           "options": [
             {
               "id": "op-deact",
               "text": "o/p director, deactivating",
-              "why": "The halogen anomaly: bromine withdraws through the sigma bond (slower than benzene), yet its lone pair still gives o/p attack an extra form."
+              "why": "This is the halogen anomaly. Bromine withdraws through the sigma bond (slower than benzene), yet its lone pair still gives o/p attack an extra form."
             },
             {
               "id": "m-deact",
               "text": "meta director, deactivating",
-              "why": "A meta director has no lone pair to offer the +. Bromine has three, so it still steers o/p."
+              "why": "A meta director has no lone pair to offer the +. Bromine has three, which is why it still steers o/p."
             },
             {
               "id": "op-act",
@@ -1676,7 +2074,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Halogens deactivate the ring but direct o/p: induction sets the rate, the lone pair sets the position.",
+      "explanation": "Halogens deactivate the ring but direct o/p, because induction sets the rate and the lone pair sets the position.",
       "provenance": "scripts/u3_pools.py: Rule 1: X is Br, class halogen. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1700,7 +2098,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "op-act",
               "text": "o/p director, activating",
-              "why": "The first atom, C, has a triple bond to N and no lone pair to give. It pulls electrons out."
+              "why": "The first atom, C, has a triple bond to N with no lone pair to give, so it pulls electrons out."
             },
             {
               "id": "op-deact",
@@ -1715,7 +2113,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A nitrile is a meta director and a deactivator: a multiple bond to N on the first atom.",
+      "explanation": "A nitrile is a meta director and a deactivator, since its first atom has a multiple bond to N.",
       "provenance": "scripts/u3_pools.py: Rule 1: X is C, class withdrawer. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1733,7 +2131,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Classify the circled CF₃ group for EAS.",
+          "prompt": "Decide which EAS class the circled CF₃ group belongs to.",
           "correctOptionId": "m-deact",
           "options": [
             {
@@ -1749,130 +2147,13 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "op-act",
               "text": "o/p director, activating",
-              "why": "It looks like an alkyl group, but three fluorines pull hard through the sigma bonds. It withdraws."
+              "why": "It looks like an alkyl group, yet its three fluorines pull hard through the sigma bonds. That makes CF3 a withdrawer."
             }
           ]
         }
       },
-      "explanation": "CF3 is a meta director and a deactivator, by induction alone.",
+      "explanation": "CF3 is a meta director and a deactivator, by induction alone. Three fluorines make the first carbon strongly electron poor, so ortho or para attack would put the + right next to it.",
       "provenance": "scripts/u3_pools.py: Rule 1: X is C, class withdrawer. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u3-dir-cl-why",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u3-dir-cl-why",
-          "node": "u3-directing",
-          "conceptIds": [
-            "ewg_edg_rubric"
-          ],
-          "levels": [
-            2
-          ],
-          "prompt": "Chlorobenzene reacts slower than benzene. Pick why it still goes o/p.",
-          "correctOptionId": "lonepair",
-          "options": [
-            {
-              "id": "lonepair",
-              "text": "Para attack gets an extra Cl+ form",
-              "why": "Para (and ortho) attack puts the + on the carbon holding Cl, and a Cl lone pair forms a C=Cl+ form with full octets. Meta attack gets no such form."
-            },
-            {
-              "id": "induction",
-              "text": "Cl pulls more weakly at o/p",
-              "why": "Its pull through the sigma bond makes every position slower. Position is set by the lone pair form, not by induction."
-            },
-            {
-              "id": "steric",
-              "text": "Meta is crowded",
-              "why": "Meta is further from Cl than ortho is. Crowding would favour meta if anything."
-            }
-          ]
-        }
-      },
-      "explanation": "Induction makes chlorobenzene slower than benzene; resonance from Cl's lone pair still makes o/p the least bad positions.",
-      "provenance": "scripts/u3_pools.py: sigma complex walk on chlorobenzene: para 4 forms, meta 3. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u3-dir-compete",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u3-dir-compete",
-          "node": "u3-directing",
-          "conceptIds": [
-            "ewg_edg_rubric"
-          ],
-          "levels": [
-            2
-          ],
-          "prompt": "Brominate 4-methylanisole once. Pick the major product.",
-          "correctOptionId": "ome",
-          "options": [
-            {
-              "id": "ome",
-              "text": "Br ortho to the OMe",
-              "why": "Both groups are o/p directors and para is taken. OMe is the stronger activator (a lone pair beats an alkyl), so it decides: Br goes ortho to OMe."
-            },
-            {
-              "id": "me",
-              "text": "Br ortho to the CH3",
-              "why": "CH3 also directs there, but a methyl's help is weaker than oxygen's lone pair. The stronger activator wins."
-            },
-            {
-              "id": "ipso",
-              "text": "Br in place of the CH3",
-              "why": "EAS replaces a ring H. The methyl stays."
-            }
-          ]
-        }
-      },
-      "explanation": "When two groups disagree, the stronger activator decides. OMe beats CH3, so Br goes ortho to the OMe.",
-      "provenance": "scripts/u3_pools.py: Rules 1 and 2: donor tier leads alkyl tier. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups.",
-      "placeholder": true
-    },
-    {
-      "id": "u3-dir-agree",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u3-dir-agree",
-          "node": "u3-directing",
-          "conceptIds": [
-            "ewg_edg_rubric"
-          ],
-          "levels": [
-            1
-          ],
-          "prompt": "Brominate 4-nitrotoluene once. Pick the product.",
-          "correctOptionId": "agree",
-          "options": [
-            {
-              "id": "other",
-              "text": "Br ortho to NO2",
-              "why": "That carbon is meta to CH3 and ortho to NO2: neither group wants it."
-            },
-            {
-              "id": "ipso",
-              "text": "Br in place of the CH3",
-              "why": "EAS swaps a ring H, never the methyl."
-            },
-            {
-              "id": "agree",
-              "text": "Br ortho to CH3, meta to NO2",
-              "why": "Here the two groups agree: ortho to CH3 is also meta to NO2. Both point at the same carbons."
-            }
-          ]
-        }
-      },
-      "explanation": "When the groups agree, the answer is easy: ortho to CH3 is meta to NO2, so Br goes there.",
-      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-nitrotoluene: alkyl leads, its ortho sites are meta to the nitro group. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1889,13 +2170,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Nitrobenzene is attacked meta. Pick the reason from the sigma complex.",
+          "prompt": "Electrophiles attack nitrobenzene meta, and its sigma complex shows why.",
           "correctOptionId": "worst",
           "options": [
             {
               "id": "lonepair",
               "text": "Meta attack gets an extra form from a lone pair",
-              "why": "The N in NO2 has no lone pair to give to the ring, so no attack gets an extra form from it."
+              "why": "With no lone pair on the N of NO2, no attack gets an extra form from it."
             },
             {
               "id": "crowd",
@@ -1910,8 +2191,909 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Meta attack is the only one that keeps the + off the carbon holding the withdrawer. The others are slower still, so meta wins.",
+      "explanation": "Meta attack is the only one that keeps the + off the carbon holding the withdrawer. Ortho and para each have a form with two + charges side by side, so they are slower still, and meta wins.",
       "provenance": "scripts/u3_pools.py: sigma complex walk on nitrobenzene: forms with the + on the NO2 carbon, ortho 1, meta 0, para 1. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-dir-bad-count",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-dir-bad-count",
+          "node": "u3-directing",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "In nitrobenzene's sigma complex, count the forms with the + beside the N+.",
+          "correctOptionId": "1-0-1",
+          "options": [
+            {
+              "id": "1-0-1",
+              "text": "Ortho 1, meta 0, para 1",
+              "why": "Ortho attack has one form with the + on the NO2 carbon, as does para. From a meta sp3 carbon the + never reaches that carbon."
+            },
+            {
+              "id": "1-1-0",
+              "text": "Ortho 1, meta 1, para 0",
+              "why": "Para attack reaches the NO2 carbon, since the carbon straight across the ring is one of the three the + spreads to."
+            },
+            {
+              "id": "0-1-1",
+              "text": "Ortho 0, meta 1, para 1",
+              "why": "Ortho attack reaches the NO2 carbon, because the carbon next door is one of the three the + spreads to."
+            }
+          ]
+        }
+      },
+      "explanation": "Ortho and para attack each have one bad form, with two + charges side by side. Meta attack has none, so the group directs meta, the one position that avoids it.",
+      "provenance": "scripts/u3_pools.py: sigma complex walk on nitrobenzene: 1-0-1. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    match({
+      "beat": {
+        "kind": "match",
+        "id": "u3-dir-match-class",
+        "node": "u3-directing",
+        "conceptIds": [
+          "ewg_edg_rubric"
+        ],
+        "levels": [
+          1,
+          2
+        ],
+        "presentation": "columns",
+        "prompt": "Match each group to how it directs and how it changes the rate.",
+        "brief": "Look at the first atom bonded to the ring.",
+        "pairs": [
+          {
+            "id": "ome",
+            "left": "-OCH₃ on a ring",
+            "right": "o/p, activates by a lone pair",
+            "why": "Oxygen's lone pair joins the sigma complex when the + reaches its carbon. That makes OCH3 an o/p director that speeds the ring up."
+          },
+          {
+            "id": "me",
+            "left": "-CH₃ on a ring",
+            "right": "o/p, activates weakly",
+            "why": "A methyl makes one o/p form a more substituted cation. That is enough to direct o/p. The ring also runs a little faster than benzene."
+          },
+          {
+            "id": "br",
+            "left": "-Br on a ring",
+            "right": "o/p, deactivates",
+            "why": "The lone pair sets o/p, while the pull through the sigma bond makes it slower than benzene."
+          },
+          {
+            "id": "cho",
+            "left": "-CHO on a ring",
+            "right": "meta, deactivates",
+            "why": "The C=O carbon is electron poor, so o/p attack would put a + beside it. That leaves meta, on a slower ring."
+          }
+        ]
+      },
+      "explanation": "Lone pair donors and alkyls direct o/p and activate, because both help the + when it lands on their carbon. Halogens direct o/p but deactivate, since their pull beats their lone pair on rate. Withdrawers direct meta, which keeps the + away from them.",
+      "provenance": "scripts/u3_pools.py: Rule 1 class of each group. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only."
+    }),
+  ],
+  "u3-quiz-a": [
+    ladder({
+      "id": "u3-dir-ladder-rate2",
+      "node": "u3-quiz-a",
+      "problemId": "u3-pool-u3-dir-ladder-rate2",
+      "topic": "eas_directing_effects",
+      "difficulty": 1100,
+      "problemPrompt": "Put N-phenylacetamide, ethylbenzene, bromobenzene, benzaldehyde in order of EAS rate, fastest first.",
+      "criterionText": "fastest",
+      "items": [
+        {
+          "id": "acetanilide",
+          "text": "N-phenylacetamide"
+        },
+        {
+          "id": "ethyl",
+          "text": "ethylbenzene"
+        },
+        {
+          "id": "bromo",
+          "text": "bromobenzene"
+        },
+        {
+          "id": "ald",
+          "text": "benzaldehyde"
+        }
+      ],
+      "order": [
+        "acetanilide",
+        "ethyl",
+        "bromo",
+        "ald"
+      ],
+      "solution": {
+        "whatHappened": "N-Phenylacetamide, ethylbenzene, bromobenzene, benzaldehyde, which is one card per tier from donor down to withdrawer.",
+        "why": "The amide N still has a lone pair for the sigma complex, so it beats the alkyl group. Bromine slows the ring by induction, and the aldehyde's C=O slows it most.",
+        "lookAt": "Check the atom bonded to the ring, because it decides the tier. It has a lone pair, is a plain carbon, is a halogen, or carries a C=O."
+      },
+      "distractors": [
+        {
+          "id": "reversed",
+          "cause": "ordering_is_reversed",
+          "order": [
+            "ald",
+            "bromo",
+            "ethyl",
+            "acetanilide"
+          ],
+          "explanation": {
+            "whatHappened": "The right ladder read from the slow end.",
+            "why": "Each step holds, but the track asks for the fastest first.",
+            "lookAt": "Start with the amide N, which still has a lone pair."
+          }
+        },
+        {
+          "id": "amide-down",
+          "cause": "ordering_one_adjacent_pair_swapped",
+          "order": [
+            "ethyl",
+            "acetanilide",
+            "bromo",
+            "ald"
+          ],
+          "explanation": {
+            "whatHappened": "You put the amide below the alkyl group.",
+            "why": "The amide's C=O shares the N lone pair, but the N still gives the ring more than an alkyl group does.",
+            "lookAt": "Look at the atom bonded to the ring, an N with a lone pair."
+          }
+        }
+      ],
+      "beat": {
+        "conceptIds": [
+          "ewg_edg_rubric"
+        ],
+        "prompt": "Rank these by how fast they brominate, fastest first.",
+        "brief": "Read the first atom on the ring each time.",
+        "criterion": "ring_activation",
+        "direction": "descending",
+        "notes": {
+          "acetanilide": "The N bonded to the ring has a lone pair for the sigma complex, so this is the donor tier.",
+          "ethyl": "An alkyl group makes the ring a little faster than benzene.",
+          "bromo": "A halogen makes the ring slower than benzene, by induction.",
+          "ald": "C=O on the first atom makes a withdrawer, the slowest tier."
+        }
+      },
+      "trackEnds": {
+        "first": "Fastest",
+        "last": "Slowest"
+      },
+      "meanings": [
+        {
+          "id": "reversed",
+          "cause": "order_fully_reversed"
+        },
+        {
+          "id": "amide-down",
+          "cause": "order_adjacent_pair_swapped"
+        }
+      ],
+      "explanation": "The tier of the first atom decides the order (donor, alkyl, halogen, withdrawer), because the more a group feeds the ring, the faster it reacts.",
+      "provenance": "scripts/u3_pools.py: Rule 1 tiers, one card per tier. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the five rate tiers."
+    }),
+    {
+      "id": "u3-qa-space-u1-cation",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qa-space-u1-cation",
+          "node": "u3-quiz-a",
+          "conceptIds": [
+            "resonance_delocalisation",
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Para attack on tert-butylbenzene gives three forms. Pick the best one.",
+          "correctOptionId": "tert",
+          "options": [
+            {
+              "id": "same",
+              "text": "All three forms are equally good",
+              "why": "The forms differ. Only one puts the + where the alkyl group can help it, the way alkyl groups helped cations in Unit 1."
+            },
+            {
+              "id": "tert",
+              "text": "The + on the C that holds the tert-butyl",
+              "why": "That carbon has three carbons bonded to it, so this form is a tertiary cation. Unit 1 ranked tertiary above secondary, because more alkyl groups share the charge."
+            },
+            {
+              "id": "next",
+              "text": "The + on a C beside the new C-Br bond",
+              "why": "Each of those carbons has only two carbons bonded to it, so those forms are secondary cations. The alkyl group is not beside them."
+            }
+          ]
+        }
+      },
+      "explanation": "In para attack the + visits the carbon holding the tert-butyl group. There it is a tertiary cation, the steadiest kind on Unit 1's ladder, so that form counts most and para attack is fast.",
+      "provenance": "scripts/u3_pools.py: sigma complex walk on tert-butylbenzene, para attack: carbon neighbours of each + carbon [2, 2, 3]. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qa-meta-forms",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qa-meta-forms",
+          "node": "u3-quiz-a",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Meta attack on benzaldehyde never puts the + on the CHO carbon. Pick the reason.",
+          "correctOptionId": "reach",
+          "options": [
+            {
+              "id": "pull",
+              "text": "CHO pulls the + away from its carbon",
+              "why": "A group does not move the +. Which carbon was attacked fixes where the + can sit."
+            },
+            {
+              "id": "reach",
+              "text": "The + only lands o and p to the new bond",
+              "why": "From the attacked carbon the + spreads to the two carbons beside it and the one straight across. The CHO carbon is meta to a meta attack, so the + never gets there."
+            },
+            {
+              "id": "lone",
+              "text": "The C=O gives a lone pair to the +",
+              "why": "The C=O pulls electrons, it does not give them. That is why ortho and para attack, which do put the + on the CHO carbon, are worse."
+            }
+          ]
+        }
+      },
+      "explanation": "In any attack the + sits on the carbons ortho and para to the attacked carbon. The group's carbon is meta to a meta attack, so the + never sits beside the C=O. That is why meta is the least bad site for a withdrawer.",
+      "provenance": "scripts/u3_pools.py: sigma complex walk on benzaldehyde, meta attack: + carbons {'para', 'ortho'}, the CHO carbon never among them. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qa-two-groups",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qa-two-groups",
+          "node": "u3-quiz-a",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Nitrate 4-bromoanisole once. Pick the main product.",
+          "correctOptionId": "ome",
+          "options": [
+            {
+              "id": "br",
+              "text": "NO₂ ortho to the Br",
+              "why": "Br does send groups o/p, but it is in a slower tier than OCH3. The group in the faster tier decides."
+            },
+            {
+              "id": "ipso",
+              "text": "NO₂ in place of the Br",
+              "why": "EAS replaces a ring H. The Br stays on the ring."
+            },
+            {
+              "id": "ome",
+              "text": "NO₂ ortho to the OCH₃",
+              "why": "OCH3 gives a lone pair, the fastest tier, and Br sits in the slower halogen tier. So OCH3 decides, and with its para seat taken the NO2 goes ortho to it."
+            }
+          ]
+        }
+      },
+      "explanation": "When two groups disagree, the group in the faster tier wins. OCH3 outranks Br, and its para seat is taken, so the NO2 goes ortho to the OCH3.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-bromoanisole: donor tier leads halogen tier. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qa-why-halogen",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qa-why-halogen",
+          "node": "u3-quiz-a",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Fluorobenzene nitrates slower than benzene, yet at ortho and para. Pick why.",
+          "correctOptionId": "split",
+          "options": [
+            {
+              "id": "swap",
+              "text": "F's lone pair sets the rate, its pull the site",
+              "why": "That is the right two effects on the wrong jobs. A lone pair can only help a +, so it cannot be what slows the ring."
+            },
+            {
+              "id": "fast",
+              "text": "F speeds the ring up, as o/p directors do",
+              "why": "Direction and rate are two questions. F's pull makes the ring slower than benzene, though its lone pair still picks ortho and para."
+            },
+            {
+              "id": "split",
+              "text": "F's pull sets the rate, its lone pair the site",
+              "why": "F pulls through the sigma bond, which slows the whole ring. Its lone pair gives ortho and para attack an extra form with F+, which meta attack never gets."
+            }
+          ]
+        }
+      },
+      "explanation": "Two effects, two jobs. F's pull through the sigma bond slows every position, so the ring is slower than benzene. Its lone pair adds a form only to ortho and para attack, so those are slowed least.",
+      "provenance": "scripts/u3_pools.py: Rule 1 tiers (fluorobenzene 4, benzene 3); sigma walk: para 1 extra form, meta 0. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the five rate tiers.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qa-space-u2-pka",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qa-space-u2-pka",
+          "node": "u3-quiz-a",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "NO₂ makes 4-nitrophenol a stronger acid than phenol (Unit 2). Pick its effect on EAS.",
+          "correctOptionId": "slow",
+          "options": [
+            {
+              "id": "none",
+              "text": "No effect: acidity is about the O-H only",
+              "why": "NO2 changes the density of the whole ring. That is what made the acid stronger, and it changes EAS too."
+            },
+            {
+              "id": "slow",
+              "text": "Slower EAS: it pulls electrons from the ring",
+              "why": "Same pull, two outcomes. Taking electron density away steadies phenoxide's minus charge, and the same loss leaves the ring's + in EAS less steady, so the attack is slower."
+            },
+            {
+              "id": "fast",
+              "text": "Faster EAS: a stronger acid has a richer ring",
+              "why": "A stronger acid has the steadier anion, and NO2 steadies it by pulling density away. A ring with less density reacts more slowly with an electrophile."
+            }
+          ]
+        }
+      },
+      "explanation": "A withdrawer works the same way in both. It pulls electron density out of the ring, which steadies a negative charge (a stronger acid) and makes a positive charge worse (slower EAS).",
+      "provenance": "scripts/u3_pools.py: Rule 1 on nitrobenzene: class withdrawer, tier 5 against benzene 3. The acid order is Unit 2's (u2-phen-ladder, checked against OpenStax 17.2 Table 17.1), stated as stronger or weaker only. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qa-draw-dir",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-qa-draw-dir",
+          "node": "u3-quiz-a",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Brominate 1-phenylpropan-1-one once. Draw the main product.",
+          "brief": "Draw the whole product, ring and chain.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 102.0,
+                  "y1": 28.0,
+                  "x2": 83.3,
+                  "y2": 27.9
+                },
+                {
+                  "x1": 83.3,
+                  "y1": 27.9,
+                  "x2": 74.0,
+                  "y2": 44.1
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 44.1,
+                  "x2": 80.2,
+                  "y2": 55.0,
+                  "order": 2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 44.1,
+                  "x2": 55.3,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 55.3,
+                  "y1": 44.0,
+                  "x2": 45.9,
+                  "y2": 60.1,
+                  "order": 2
+                },
+                {
+                  "x1": 45.9,
+                  "y1": 60.1,
+                  "x2": 27.3,
+                  "y2": 60.1
+                },
+                {
+                  "x1": 27.3,
+                  "y1": 60.1,
+                  "x2": 18.0,
+                  "y2": 43.9,
+                  "order": 2
+                },
+                {
+                  "x1": 18.0,
+                  "y1": 43.9,
+                  "x2": 27.4,
+                  "y2": 27.7
+                },
+                {
+                  "x1": 27.4,
+                  "y1": 27.7,
+                  "x2": 46.0,
+                  "y2": 27.8,
+                  "order": 2
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 27.8,
+                  "x2": 55.3,
+                  "y2": 44.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 83.2,
+                  "y": 65.3,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "1-phenylpropan-1-one + Br₂, FeBr₃"
+          },
+          "answer": {
+            "smiles": "CCC(=O)c1cccc(Br)c1",
+            "inchi": "InChI=1S/C9H9BrO/c1-2-9(11)7-4-3-5-8(10)6-7/h3-6H,2H2,1H3",
+            "name": "1-(3-bromophenyl)propan-1-one",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 102.0,
+                  "y1": 20.1,
+                  "x2": 83.4,
+                  "y2": 20.0
+                },
+                {
+                  "x1": 83.4,
+                  "y1": 20.0,
+                  "x2": 74.0,
+                  "y2": 36.1
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 36.1,
+                  "x2": 80.3,
+                  "y2": 47.1,
+                  "order": 2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 36.1,
+                  "x2": 55.4,
+                  "y2": 36.0
+                },
+                {
+                  "x1": 55.4,
+                  "y1": 36.0,
+                  "x2": 46.1,
+                  "y2": 19.9,
+                  "order": 2
+                },
+                {
+                  "x1": 46.1,
+                  "y1": 19.9,
+                  "x2": 27.5,
+                  "y2": 19.8
+                },
+                {
+                  "x1": 27.5,
+                  "y1": 19.8,
+                  "x2": 18.1,
+                  "y2": 35.9,
+                  "order": 2
+                },
+                {
+                  "x1": 18.1,
+                  "y1": 35.9,
+                  "x2": 27.4,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 27.4,
+                  "y1": 52.1,
+                  "x2": 21.0,
+                  "y2": 63.0
+                },
+                {
+                  "x1": 27.4,
+                  "y1": 52.1,
+                  "x2": 46.0,
+                  "y2": 52.2,
+                  "order": 2
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 52.2,
+                  "x2": 55.4,
+                  "y2": 36.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 83.3,
+                  "y": 57.3,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 18.0,
+                  "y": 73.2,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The C=O on the first carbon makes the group a withdrawer. Ortho or para attack would put the + beside it, so the Br goes meta.",
+          "lookAt": "Look at the first atom bonded to the ring. It carries a C=O.",
+          "misses": [
+            {
+              "id": "para",
+              "inchi": "InChI=1S/C9H9BrO/c1-2-9(11)7-3-5-8(10)6-4-7/h3-6H,2H2,1H3",
+              "smiles": "CCC(=O)c1ccc(Br)cc1",
+              "name": "1-(4-bromophenyl)propan-1-one",
+              "says": "Para is where an o/p director would send it. A C=O on the first carbon makes this a meta director."
+            }
+          ]
+        }
+      },
+      "explanation": "A ketone group is a meta director. Meta attack is the only one that keeps the + off the carbon holding the C=O, so the Br goes meta.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 1-phenylpropan-1-one. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qa-draw-two",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-qa-draw-two",
+          "node": "u3-quiz-a",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Brominate N-(4-methylphenyl)acetamide once. Draw the main product.",
+          "brief": "Draw the whole product.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 60.3,
+                  "x2": 32.0,
+                  "y2": 52.2
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 52.2,
+                  "x2": 32.0,
+                  "y2": 42.0,
+                  "order": 2
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 52.2,
+                  "x2": 40.8,
+                  "y2": 57.3
+                },
+                {
+                  "x1": 51.2,
+                  "y1": 57.2,
+                  "x2": 60.0,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 52.1,
+                  "x2": 74.1,
+                  "y2": 60.1
+                },
+                {
+                  "x1": 74.1,
+                  "y1": 60.1,
+                  "x2": 88.1,
+                  "y2": 52.0,
+                  "order": 2
+                },
+                {
+                  "x1": 88.1,
+                  "y1": 52.0,
+                  "x2": 88.0,
+                  "y2": 35.8
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 35.8,
+                  "x2": 102.0,
+                  "y2": 27.7
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 35.8,
+                  "x2": 74.0,
+                  "y2": 27.8,
+                  "order": 2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 27.8,
+                  "x2": 60.0,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 35.9,
+                  "x2": 60.0,
+                  "y2": 52.1,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 31.9,
+                  "y": 41.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 46.0,
+                  "y": 65.2,
+                  "t": "NH",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "N-(4-methylphenyl)acetamide + Br₂, FeBr₃"
+          },
+          "answer": {
+            "smiles": "CC(=O)Nc1ccc(C)cc1Br",
+            "inchi": "InChI=1S/C9H10BrNO/c1-6-3-4-9(8(10)5-6)11-7(2)12/h3-5H,1-2H3,(H,11,12)",
+            "name": "N-(2-bromo-4-methylphenyl)acetamide",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 102.0,
+                  "y1": 52.1,
+                  "x2": 88.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 44.0,
+                  "x2": 88.0,
+                  "y2": 33.9,
+                  "order": 2
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 44.0,
+                  "x2": 79.2,
+                  "y2": 49.1
+                },
+                {
+                  "x1": 68.8,
+                  "y1": 49.1,
+                  "x2": 60.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 44.0,
+                  "x2": 60.0,
+                  "y2": 27.9
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 27.9,
+                  "x2": 46.0,
+                  "y2": 19.8,
+                  "order": 2
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 19.8,
+                  "x2": 32.0,
+                  "y2": 27.8
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 27.8,
+                  "x2": 18.0,
+                  "y2": 19.7
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 27.8,
+                  "x2": 32.0,
+                  "y2": 44.0,
+                  "order": 2
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 44.0,
+                  "x2": 46.0,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 52.1,
+                  "x2": 46.0,
+                  "y2": 62.3
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 52.1,
+                  "x2": 60.0,
+                  "y2": 44.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 88.0,
+                  "y": 32.9,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 74.0,
+                  "y": 57.1,
+                  "t": "NH",
+                  "size": 13
+                },
+                {
+                  "x": 46.0,
+                  "y": 73.3,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The amide N has a lone pair, the fastest tier, so it beats the CH3. Its para seat is taken, so the Br goes ortho to the N.",
+          "lookAt": "Find the group in the faster tier first.",
+          "misses": [
+            {
+              "id": "me",
+              "inchi": "InChI=1S/C9H10BrNO/c1-6-3-4-8(5-9(6)10)11-7(2)12/h3-5H,1-2H3,(H,11,12)",
+              "smiles": "CC(=O)Nc1ccc(C)c(Br)c1",
+              "name": "Br ortho to the CH3",
+              "says": "CH3 does send Br ortho to itself, but a methyl is in a slower tier than the amide N."
+            }
+          ]
+        }
+      },
+      "explanation": "When two groups disagree, the group in the faster tier decides. The amide N outranks the CH3, so the Br goes ortho to the NHCOCH3.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2: the donor tier leads the alkyl tier. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups.",
+      "placeholder": true
+    },
+  ],
+  "u3-activation": [
+    {
+      "id": "u3-act-pair",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-act-pair",
+          "node": "u3-activation",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Two rings meet Br₂ and FeBr₃. Pick the one that reacts faster.",
+          "correctOptionId": "dma",
+          "options": [
+            {
+              "id": "same",
+              "text": "They react at the same rate",
+              "why": "Their groups sit in different tiers, a lone pair donor and a withdrawer, so one ring is much faster."
+            },
+            {
+              "id": "dma",
+              "text": "The ring with N(CH₃)₂",
+              "why": "Its N bonded to the ring has a lone pair to give the sigma complex. That puts it in the fastest tier."
+            },
+            {
+              "id": "bn",
+              "text": "The ring with CN",
+              "why": "C triple bond N on the first atom pulls electrons out of the ring. That is the slowest tier."
+            }
+          ]
+        }
+      },
+      "explanation": "A group with a lone pair on its first atom feeds the sigma complex, so that ring reacts faster. A withdrawer drains the ring, so its ring is slower than benzene.",
+      "provenance": "scripts/u3_pools.py: Rule 1 tiers: N,N-dimethylaniline tier 1, benzonitrile tier 5. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the five rate tiers.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-act-halo-tier",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-act-halo-tier",
+          "node": "u3-activation",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Compare iodobenzene with plain benzene in EAS. Pick its rate.",
+          "correctOptionId": "slower",
+          "options": [
+            {
+              "id": "faster",
+              "text": "Faster than benzene",
+              "why": "Iodine does direct o/p like an activator, but direction and rate are two questions. Its pull slows the ring."
+            },
+            {
+              "id": "same",
+              "text": "The same as benzene",
+              "why": "A halogen changes the rate. Its pull through the sigma bond leaves the ring poorer than benzene."
+            },
+            {
+              "id": "slower",
+              "text": "Slower than benzene",
+              "why": "Iodine pulls on the ring through the sigma bond. That pull wins on rate, so the ring is slower."
+            }
+          ]
+        }
+      },
+      "explanation": "Halogens sit in the tier below plain benzene. Their pull through the sigma bond slows the ring, even though their lone pair still sends the electrophile o/p.",
+      "provenance": "scripts/u3_pools.py: Rule 1 tiers: iodobenzene tier 4, benzene tier 3. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the five rate tiers.",
       "placeholder": true
     },
     {
@@ -1921,14 +3103,14 @@ export const U3_POOLS: UnitPools = {
         "beat": {
           "kind": "mcq",
           "id": "u3-dir-why-fast",
-          "node": "u3-directing",
+          "node": "u3-activation",
           "conceptIds": [
             "ewg_edg_rubric"
           ],
           "levels": [
             2
           ],
-          "prompt": "Phenol reacts faster than benzene. Pick the reason in the sigma complex.",
+          "prompt": "Explain from its sigma complex why phenol reacts faster than benzene.",
           "correctOptionId": "extra",
           "options": [
             {
@@ -1954,51 +3136,129 @@ export const U3_POOLS: UnitPools = {
       "placeholder": true
     },
     {
-      "id": "u3-dir-bad-count",
+      "id": "u3-dir-cl-why",
       "item": {
         "kind": "mcq",
         "beat": {
           "kind": "mcq",
-          "id": "u3-dir-bad-count",
-          "node": "u3-directing",
+          "id": "u3-dir-cl-why",
+          "node": "u3-activation",
           "conceptIds": [
             "ewg_edg_rubric"
           ],
           "levels": [
             2
           ],
-          "prompt": "In nitrobenzene's sigma complex, count the forms with the + beside the N+.",
-          "correctOptionId": "1-0-1",
+          "prompt": "Chlorobenzene is slower than benzene yet still goes o/p, and one of these explains both.",
+          "correctOptionId": "lonepair",
           "options": [
             {
-              "id": "1-0-1",
-              "text": "Ortho 1, meta 0, para 1",
-              "why": "Ortho and para attack each have one form with the + on the NO2 carbon. From a meta sp3 carbon the + lands on the other three alternate carbons, and the NO2 carbon is not one of them."
+              "id": "lonepair",
+              "text": "Para attack gets an extra Cl+ form",
+              "why": "Para (and ortho) attack puts the + on the carbon holding Cl. A Cl lone pair can then make a C=Cl+ form with full octets, which meta attack never gets."
             },
             {
-              "id": "1-1-0",
-              "text": "Ortho 1, meta 1, para 0",
-              "why": "Para attack reaches the NO2 carbon: the carbon straight across the ring is one of the three the + spreads to."
+              "id": "induction",
+              "text": "Cl pulls more weakly at o/p",
+              "why": "Its pull through the sigma bond makes every position slower. The lone pair form is what sets the position."
             },
             {
-              "id": "0-1-1",
-              "text": "Ortho 0, meta 1, para 1",
-              "why": "Ortho attack reaches the NO2 carbon, because the carbon next door is one of the three the + spreads to."
+              "id": "steric",
+              "text": "Crowding blocks meta",
+              "why": "Meta is further from Cl than ortho is. Crowding would favour meta if anything."
             }
           ]
         }
       },
-      "explanation": "One bad form for ortho, none for meta, one for para. Count the forms and the position that avoids the bad one is the position the group directs to.",
-      "provenance": "scripts/u3_pools.py: sigma complex walk on nitrobenzene: 1-0-1. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
+      "explanation": "Induction makes chlorobenzene slower than benzene. Resonance from Cl's lone pair still makes o/p the least bad positions, because only those attacks put the + on the carbon holding Cl, where a lone pair can share it.",
+      "provenance": "scripts/u3_pools.py: sigma complex walk on chlorobenzene: para 4 forms, meta 3. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-act-slip-halo",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-act-slip-halo",
+          "node": "u3-activation",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "A student says bromobenzene beats benzene because Br directs o/p. Find the slip.",
+          "correctOptionId": "two",
+          "options": [
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Bromobenzene is slower than benzene. Directing o/p does not make a ring fast."
+            },
+            {
+              "id": "two",
+              "text": "Direction and rate are two questions",
+              "why": "Br's lone pair picks o/p. Its pull through the sigma bond sets the rate, and that pull makes the ring slower than benzene."
+            },
+            {
+              "id": "meta",
+              "text": "Br really directs meta",
+              "why": "Br does direct o/p. Its lone pair gives ortho and para attack an extra form. The slip is about rate, not position."
+            }
+          ]
+        }
+      },
+      "explanation": "Direction and speed are two questions. A halogen's lone pair decides where the electrophile goes, while its pull through the sigma bond makes the ring slower than benzene.",
+      "provenance": "scripts/u3_pools.py: Rule 1 on bromobenzene: class halogen, directs op, tier 4 against benzene 3. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the five rate tiers.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-act-slip-both",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-act-slip-both",
+          "node": "u3-activation",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Oxygen pulls on the ring, yet anisole beats benzene in EAS. Explain how.",
+          "correctOptionId": "both",
+          "options": [
+            {
+              "id": "pull",
+              "text": "The pull makes the ring faster",
+              "why": "Pulling electrons away would slow an attack by an electrophile. The speed comes from the lone pair."
+            },
+            {
+              "id": "both",
+              "text": "O pulls and gives at once, and giving wins",
+              "why": "Both act at the same time. O's lone pair feeds the sigma complex by resonance, and for O and N that beats the pull through the sigma bond."
+            },
+            {
+              "id": "only",
+              "text": "O only gives, it never pulls",
+              "why": "Oxygen is more electronegative than carbon, so it does pull through the sigma bond. Its lone pair just wins."
+            }
+          ]
+        }
+      },
+      "explanation": "A group can pull by induction and give by resonance at the same time. For O and N the resonance gift wins, so the ring is faster. For a halogen the pull wins, so the ring is slower.",
+      "provenance": "scripts/u3_pools.py: Rule 1 on anisole: class donor, tier 1 against benzene 3. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the five rate tiers.",
       "placeholder": true
     },
     ladder({
       "id": "u3-dir-ladder-rate",
-      "node": "u3-directing",
+      "node": "u3-activation",
       "problemId": "u3-pool-u3-dir-ladder-rate",
       "topic": "eas_directing_effects",
       "difficulty": 1100,
-      "problemPrompt": "Rank phenol, toluene, benzene, chlorobenzene and nitrobenzene by rate of electrophilic aromatic substitution, fastest first.",
+      "problemPrompt": "Rank the five rings (phenol, toluene, benzene, chlorobenzene, nitrobenzene) by EAS rate, fastest first.",
       "criterionText": "fastest",
       "items": [
         {
@@ -2030,9 +3290,9 @@ export const U3_POOLS: UnitPools = {
         "nitro"
       ],
       "solution": {
-        "whatHappened": "Phenol, toluene, benzene, chlorobenzene, nitrobenzene.",
-        "why": "Each one sits in a different tier: lone pair donor, alkyl, nothing, halogen, withdrawer. The more a group feeds the ring, the faster the attack.",
-        "lookAt": "Look at the first atom on the ring: a lone pair, a plain carbon, a halogen, or a group with a + or a C=O."
+        "whatHappened": "Phenol, toluene, benzene, chlorobenzene, nitrobenzene. There is one ring per tier, so the group alone decides each step.",
+        "why": "Each one sits in a different tier (lone pair donor, alkyl, nothing, halogen, withdrawer). A group that feeds the ring more steadies the sigma complex more, so the attack is faster.",
+        "lookAt": "Look at the first atom on the ring, since that atom sets the tier. It will be a lone pair atom, a plain carbon, a halogen, or a group with a + or a C=O."
       },
       "distractors": [
         {
@@ -2062,9 +3322,9 @@ export const U3_POOLS: UnitPools = {
             "nitro"
           ],
           "explanation": {
-            "whatHappened": "Chlorobenzene is placed above benzene.",
-            "why": "Chlorine directs o/p like an activator, but it slows the ring: its pull through the sigma bond beats its lone pair on rate.",
-            "lookAt": "Compare chlorobenzene with plain benzene: the halogen tier sits below benzene."
+            "whatHappened": "You put chlorobenzene above benzene.",
+            "why": "Chlorine directs o/p like an activator, but it slows the ring because its pull through the sigma bond beats its lone pair on rate.",
+            "lookAt": "Compare chlorobenzene with plain benzene. The halogen tier sits below benzene."
           }
         }
       ],
@@ -2077,11 +3337,11 @@ export const U3_POOLS: UnitPools = {
         "criterion": "ring_activation",
         "direction": "descending",
         "notes": {
-          "phenol": "OH gives a lone pair to the sigma complex: the fastest tier.",
+          "phenol": "OH gives a lone pair to the sigma complex, which puts it in the fastest tier.",
           "toluene": "An alkyl group helps a little, by making one form a more substituted cation.",
-          "benzene": "The reference point: no group helps or hurts.",
+          "benzene": "Benzene is the reference point, with no group to help or hurt.",
           "chloro": "Cl pulls through the sigma bond, so it is slower than benzene, though it still directs o/p.",
-          "nitro": "NO2 pulls hard and puts a + beside any o/p sigma complex: the slowest."
+          "nitro": "NO2 pulls hard and puts a + beside any o/p sigma complex, so it is the slowest."
         }
       },
       "trackEnds": {
@@ -2098,14 +3358,377 @@ export const U3_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Rate follows the tier of the group on the ring: donor, alkyl, none, halogen, withdrawer.",
+      "explanation": "Rate follows the tier of the group on the ring, from donors at the top down to withdrawers at the bottom, because the more a group feeds the ring, the faster the attack.",
       "provenance": "scripts/u3_pools.py: Rule 1 tiers; one card per tier, so the model alone decides each step. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the five rate tiers."
     }),
+    {
+      "id": "u3-act-draw-compete",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-act-draw-compete",
+          "node": "u3-activation",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Benzene and chlorobenzene share one portion of Br₂. Draw the main product.",
+          "brief": "Only the faster ring reacts. Decide which ring that is before you draw.",
+          "visual": {
+            "kind": "pair",
+            "a": {
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ]
+              },
+              "name": "benzene"
+            },
+            "b": {
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "chlorobenzene, with Br₂ and FeBr₃"
+            }
+          },
+          "answer": {
+            "smiles": "Brc1ccccc1",
+            "inchi": "InChI=1S/C6H5Br/c7-6-4-2-1-3-5-6/h1-5H",
+            "name": "bromobenzene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 39.2,
+                  "y1": 61.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 51.3,
+                  "y1": 54.0,
+                  "x2": 51.4,
+                  "y2": 34.0,
+                  "order": 2
+                },
+                {
+                  "x1": 51.4,
+                  "y1": 34.0,
+                  "x2": 68.7,
+                  "y2": 24.0
+                },
+                {
+                  "x1": 68.7,
+                  "y1": 24.0,
+                  "x2": 86.0,
+                  "y2": 34.0,
+                  "order": 2
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 34.0,
+                  "x2": 86.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 54.0,
+                  "x2": 68.6,
+                  "y2": 64.0,
+                  "order": 2
+                },
+                {
+                  "x1": 68.6,
+                  "y1": 64.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 34.0,
+                  "y": 69.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Benzene is faster than chlorobenzene, because Cl's pull through the sigma bond slows its ring. So the Br goes onto benzene.",
+          "lookAt": "Look at the tiers. A halogen ring sits below plain benzene.",
+          "misses": [
+            {
+              "id": "slow",
+              "inchi": "InChI=1S/C6H4BrCl/c7-5-1-3-6(8)4-2-5/h1-4H",
+              "smiles": "Clc1ccc(Br)cc1",
+              "name": "a product of the slower ring",
+              "says": "That is bromine on chlorobenzene. Cl slows its ring, so benzene reacts first."
+            }
+          ]
+        }
+      },
+      "explanation": "When two rings compete for one portion of electrophile, the ring in the faster tier reacts. Plain benzene is one tier above a halogen ring, so bromobenzene forms.",
+      "provenance": "scripts/u3_pools.py: Rule 1 tiers (benzene 3, chlorobenzene 4) and Rule 2 on the faster ring. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the five rate tiers.",
+      "placeholder": true
+    },
+  ],
+  "u3-two-groups": [
+    {
+      "id": "u3-dir-compete",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-dir-compete",
+          "node": "u3-two-groups",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Brominate 4-methylanisole once and name the major product.",
+          "correctOptionId": "ome",
+          "options": [
+            {
+              "id": "ome",
+              "text": "Br ortho to the OMe",
+              "why": "Para is taken for both groups. OMe is the stronger activator (a lone pair beats an alkyl). It sends Br ortho to itself."
+            },
+            {
+              "id": "me",
+              "text": "Br ortho to the CH3",
+              "why": "CH3 does direct there, but a methyl helps less than oxygen's lone pair. The stronger activator decides."
+            },
+            {
+              "id": "ipso",
+              "text": "Br in place of the CH3",
+              "why": "EAS replaces a ring H. The methyl stays where it is."
+            }
+          ]
+        }
+      },
+      "explanation": "When two groups disagree, the stronger activator decides. OMe beats CH3 because a lone pair helps the sigma complex more than an alkyl group does, so Br goes ortho to the OMe.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2: donor tier leads alkyl tier. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-dir-agree",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-dir-agree",
+          "node": "u3-two-groups",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Find where one Br goes on 4-nitrotoluene.",
+          "correctOptionId": "agree",
+          "options": [
+            {
+              "id": "other",
+              "text": "Br ortho to NO2",
+              "why": "Neither group directs to that carbon, because it is meta to CH3 and ortho to NO2."
+            },
+            {
+              "id": "ipso",
+              "text": "Br in place of the CH3",
+              "why": "EAS swaps out a ring H. The methyl stays put."
+            },
+            {
+              "id": "agree",
+              "text": "Br ortho to CH3, meta to NO2",
+              "why": "The two groups agree here, because ortho to CH3 is also meta to NO2. Both point at the same carbons."
+            }
+          ]
+        }
+      },
+      "explanation": "Here the two groups agree. CH3 sends Br ortho to itself, NO2 sends it meta to itself, and those are the same carbons, so Br goes there.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-nitrotoluene: alkyl leads, its ortho sites are meta to the nitro group. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-two-one-site",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-two-one-site",
+          "node": "u3-two-groups",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Nitrate 4-methylbenzonitrile once. Count the major products.",
+          "correctOptionId": "one",
+          "options": [
+            {
+              "id": "two",
+              "text": "Two different products",
+              "why": "Two groups do not always mean two products. Here both point at the same carbons, and the two carbons give the same compound."
+            },
+            {
+              "id": "all",
+              "text": "Some of every isomer, with no main one",
+              "why": "When both groups point at one carbon, that carbon is the main site. One product forms."
+            },
+            {
+              "id": "one",
+              "text": "One product",
+              "why": "CH3 sends NO2 ortho to itself, and those two carbons are mirror images, so they give one product. That carbon is also meta to CN, so both groups agree."
+            }
+          ]
+        }
+      },
+      "explanation": "Two groups do not always give a mixture. When both point at the same carbon, or one group clearly outranks the other, one carbon is the main site and one product forms.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-methylbenzonitrile: 1 distinct major product(s). OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-two-alkyl-halo",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-two-alkyl-halo",
+          "node": "u3-two-groups",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "4-Chlorotoluene meets Br₂ and FeBr₃ once. Pick the main product.",
+          "correctOptionId": "me",
+          "options": [
+            {
+              "id": "ipso",
+              "text": "Br in place of the Cl",
+              "why": "EAS replaces a ring H. The Cl stays on the ring."
+            },
+            {
+              "id": "me",
+              "text": "Br ortho to the CH3",
+              "why": "CH3 is in a faster tier than Cl. A methyl speeds the ring while Cl slows it, so the CH3 decides and Br goes ortho to it."
+            },
+            {
+              "id": "cl",
+              "text": "Br ortho to the Cl",
+              "why": "Cl pulls harder, but pulling slows the ring. The group in the faster tier wins, and that is the CH3."
+            }
+          ]
+        }
+      },
+      "explanation": "When two groups disagree, the group in the faster tier wins, because it lowers the barrier to its own sites the most. An alkyl group outranks a halogen, so Br goes ortho to the CH3.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2: alkyl tier leads halogen tier. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups.",
+      "placeholder": true
+    },
     match({
       "beat": {
         "kind": "match",
-        "id": "u3-dir-match-class",
-        "node": "u3-directing",
+        "id": "u3-two-match",
+        "node": "u3-two-groups",
         "conceptIds": [
           "ewg_edg_rubric"
         ],
@@ -2114,37 +3737,1004 @@ export const U3_POOLS: UnitPools = {
           2
         ],
         "presentation": "columns",
-        "prompt": "Match each group to how it directs and how it changes the rate.",
-        "brief": "Look at the first atom bonded to the ring.",
+        "prompt": "Match each ring to the carbon an electrophile takes.",
+        "brief": "Find the group in the faster tier first.",
         "pairs": [
           {
-            "id": "ome",
-            "left": "-OCH₃ on a ring",
-            "right": "o/p, activates by a lone pair",
-            "why": "Oxygen's lone pair joins the sigma complex when the + reaches its carbon: o/p and fast."
+            "id": "ma",
+            "left": "4-methylanisole",
+            "right": "Meta to the CH₃",
+            "why": "OCH3 gives a lone pair, the fastest tier, so it decides. Its ortho carbons are meta to the CH3.",
+            "leftFigure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 34.4,
+                  "x2": 29.6,
+                  "y2": 27.7
+                },
+                {
+                  "x1": 40.0,
+                  "y1": 27.7,
+                  "x2": 51.6,
+                  "y2": 34.3
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 34.3,
+                  "x2": 68.3,
+                  "y2": 24.6
+                },
+                {
+                  "x1": 68.3,
+                  "y1": 24.6,
+                  "x2": 85.2,
+                  "y2": 34.3,
+                  "order": 2
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 34.3,
+                  "x2": 85.2,
+                  "y2": 53.7
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 53.7,
+                  "x2": 102.0,
+                  "y2": 63.3
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 53.7,
+                  "x2": 68.4,
+                  "y2": 63.4,
+                  "order": 2
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 63.4,
+                  "x2": 51.6,
+                  "y2": 53.7
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 53.7,
+                  "x2": 51.6,
+                  "y2": 34.3,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 34.8,
+                  "y": 29.7,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            }
           },
           {
-            "id": "me",
-            "left": "-CH₃ on a ring",
-            "right": "o/p, activates weakly",
-            "why": "A methyl makes one o/p form a more substituted cation: o/p, a little faster than benzene."
+            "id": "ca",
+            "left": "4-chloroanisole",
+            "right": "Meta to the Cl",
+            "why": "OCH3 is in the fastest tier and Cl in a slow one, so OCH3 decides. Its ortho carbons are meta to the Cl.",
+            "leftFigure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 34.4,
+                  "x2": 29.6,
+                  "y2": 27.7
+                },
+                {
+                  "x1": 40.0,
+                  "y1": 27.7,
+                  "x2": 51.6,
+                  "y2": 34.3
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 34.3,
+                  "x2": 68.3,
+                  "y2": 24.6
+                },
+                {
+                  "x1": 68.3,
+                  "y1": 24.6,
+                  "x2": 85.2,
+                  "y2": 34.3,
+                  "order": 2
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 34.3,
+                  "x2": 85.2,
+                  "y2": 53.7
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 53.7,
+                  "x2": 96.8,
+                  "y2": 60.3
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 53.7,
+                  "x2": 68.4,
+                  "y2": 63.4,
+                  "order": 2
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 63.4,
+                  "x2": 51.6,
+                  "y2": 53.7
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 53.7,
+                  "x2": 51.6,
+                  "y2": 34.3,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 34.8,
+                  "y": 29.7,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 102.0,
+                  "y": 68.3,
+                  "t": "Cl",
+                  "size": 13
+                }
+              ]
+            }
           },
           {
-            "id": "br",
-            "left": "-Br on a ring",
-            "right": "o/p, deactivates",
-            "why": "The lone pair sets o/p; the pull through the sigma bond makes it slower than benzene."
+            "id": "bt",
+            "left": "4-bromotoluene",
+            "right": "Ortho to the CH₃",
+            "why": "CH3 is in the alkyl tier and Br in the slower halogen tier, so the CH3 decides. Its para seat is taken, so the new group goes ortho to it.",
+            "leftFigure": {
+              "bonds": [
+                {
+                  "x1": 25.3,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 54.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 89.5,
+                  "y2": 27.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 94.7,
+                  "y": 29.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
           },
           {
-            "id": "cho",
-            "left": "-CHO on a ring",
-            "right": "meta, deactivates",
-            "why": "The C=O carbon is electron poor; o/p attack would put a + beside it, so meta, and slower."
+            "id": "cb",
+            "left": "4-chlorobenzaldehyde",
+            "right": "Ortho to the Cl",
+            "why": "Both groups slow the ring, but a halogen slows it less than a C=O. So Cl decides, and its ortho carbons are also meta to the CHO.",
+            "leftFigure": {
+              "bonds": [
+                {
+                  "x1": 96.8,
+                  "y1": 56.7,
+                  "x2": 85.2,
+                  "y2": 63.4,
+                  "order": 2
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 63.4,
+                  "x2": 68.4,
+                  "y2": 53.7
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 53.7,
+                  "x2": 51.6,
+                  "y2": 63.4
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 63.4,
+                  "x2": 34.8,
+                  "y2": 53.7,
+                  "order": 2
+                },
+                {
+                  "x1": 34.8,
+                  "y1": 53.7,
+                  "x2": 34.8,
+                  "y2": 34.3
+                },
+                {
+                  "x1": 34.8,
+                  "y1": 34.3,
+                  "x2": 23.2,
+                  "y2": 27.6
+                },
+                {
+                  "x1": 34.8,
+                  "y1": 34.3,
+                  "x2": 51.6,
+                  "y2": 24.6,
+                  "order": 2
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 24.6,
+                  "x2": 68.4,
+                  "y2": 34.3
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 34.3,
+                  "x2": 68.4,
+                  "y2": 53.7,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 102.0,
+                  "y": 58.7,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 18.0,
+                  "y": 29.6,
+                  "t": "Cl",
+                  "size": 13
+                }
+              ]
+            }
           }
         ]
       },
-      "explanation": "Lone pair donors and alkyls direct o/p and activate; halogens direct o/p but deactivate; withdrawers direct meta.",
-      "provenance": "scripts/u3_pools.py: Rule 1 class of each group. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only."
+      "explanation": "With two groups para to each other, the group in the faster tier decides, and its para seat is taken, so the new group goes ortho to that group, which is meta to the other one. Donors beat alkyls, alkyls beat halogens, and halogens beat C=O.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on each ring: the leading tier and its major sites. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the strongest activator decides between competing groups."
+    }),
+    {
+      "id": "u3-two-draw-agree",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-two-draw-agree",
+          "node": "u3-two-groups",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Brominate 4-methylbenzoic acid once. Draw the main product.",
+          "brief": "Ask where each group sends the Br. Here they agree.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 102.0,
+                  "y1": 44.0,
+                  "x2": 83.3,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 83.3,
+                  "y1": 44.0,
+                  "x2": 74.0,
+                  "y2": 60.1
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 60.1,
+                  "x2": 55.4,
+                  "y2": 60.2,
+                  "order": 2
+                },
+                {
+                  "x1": 55.4,
+                  "y1": 60.2,
+                  "x2": 46.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 44.0,
+                  "x2": 27.3,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 27.3,
+                  "y1": 44.0,
+                  "x2": 21.0,
+                  "y2": 55.0,
+                  "order": 2
+                },
+                {
+                  "x1": 27.3,
+                  "y1": 44.0,
+                  "x2": 21.0,
+                  "y2": 33.1
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 44.0,
+                  "x2": 55.3,
+                  "y2": 27.8,
+                  "order": 2
+                },
+                {
+                  "x1": 55.3,
+                  "y1": 27.8,
+                  "x2": 74.0,
+                  "y2": 27.8
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 27.8,
+                  "x2": 83.3,
+                  "y2": 44.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 18.0,
+                  "y": 65.2,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 18.0,
+                  "y": 32.9,
+                  "t": "OH",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "4-methylbenzoic acid + Br₂, FeBr₃"
+          },
+          "answer": {
+            "smiles": "Cc1ccc(C(=O)O)cc1Br",
+            "inchi": "InChI=1S/C8H7BrO2/c1-5-2-3-6(8(10)11)4-7(5)9/h2-4H,1H3,(H,10,11)",
+            "name": "3-bromo-4-methylbenzoic acid",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 102.0,
+                  "y1": 52.1,
+                  "x2": 83.3,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 83.3,
+                  "y1": 52.1,
+                  "x2": 74.0,
+                  "y2": 68.2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 68.2,
+                  "x2": 55.3,
+                  "y2": 68.2,
+                  "order": 2
+                },
+                {
+                  "x1": 55.3,
+                  "y1": 68.2,
+                  "x2": 46.0,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 52.1,
+                  "x2": 27.3,
+                  "y2": 52.0
+                },
+                {
+                  "x1": 27.3,
+                  "y1": 52.0,
+                  "x2": 21.0,
+                  "y2": 41.1,
+                  "order": 2
+                },
+                {
+                  "x1": 27.3,
+                  "y1": 52.0,
+                  "x2": 21.0,
+                  "y2": 63.0
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 52.1,
+                  "x2": 55.4,
+                  "y2": 35.9,
+                  "order": 2
+                },
+                {
+                  "x1": 55.4,
+                  "y1": 35.9,
+                  "x2": 74.0,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 35.9,
+                  "x2": 80.4,
+                  "y2": 25.0
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 35.9,
+                  "x2": 83.3,
+                  "y2": 52.1,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 18.0,
+                  "y": 40.9,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 18.0,
+                  "y": 73.2,
+                  "t": "OH",
+                  "size": 13
+                },
+                {
+                  "x": 83.4,
+                  "y": 24.8,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "CH3 sends Br ortho to itself, and COOH sends it meta to itself. Those are the same two carbons, and they give one product.",
+          "lookAt": "Find the carbons ortho to the CH3, then check where they sit from the COOH.",
+          "misses": [
+            {
+              "id": "acid",
+              "inchi": "InChI=1S/C8H7BrO2/c1-5-2-3-6(8(10)11)7(9)4-5/h2-4H,1H3,(H,10,11)",
+              "smiles": "Cc1ccc(C(=O)O)c(Br)c1",
+              "name": "Br ortho to the COOH",
+              "says": "COOH sends a new group meta to itself, and CH3 sends it ortho to itself. Neither group points at this carbon."
+            }
+          ]
+        }
+      },
+      "explanation": "Both groups point at the carbons ortho to the CH3, which are meta to the COOH. So Br goes there, and one product forms.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 4-methylbenzoic acid: alkyl leads, its ortho sites are meta to COOH. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+  ],
+  "u3-hetero-eas": [
+    {
+      "id": "u3-het-count-c3",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-het-count-c3",
+          "node": "u3-hetero-eas",
+          "conceptIds": [
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "An electrophile attacks pyrrole at C3. Count the forms of the cation.",
+          "brief": "C2 is the carbon next to N, and C3 is the one after it.",
+          "correctOptionId": "2",
+          "options": [
+            {
+              "id": "3",
+              "text": "Three forms",
+              "why": "That is the count for attack at C2, where the + can walk along a C=C first. From C3 the + only reaches C2 and then N."
+            },
+            {
+              "id": "4",
+              "text": "Four forms",
+              "why": "Only one form puts the + on N, and only one carbon can hold it. Draw each form and count them."
+            },
+            {
+              "id": "2",
+              "text": "Two forms",
+              "why": "The + starts on C2. It cannot walk on past N, so one carbon form is all it gets. N's lone pair then gives one more, with the + on N."
+            }
+          ]
+        }
+      },
+      "explanation": "Attack at C3 puts the + on C2. From there it can only move onto N, using N's lone pair. So the cation has two forms.",
+      "provenance": "scripts/u3_pools.py: ring-N walk on pyrrole attacked at C3: 2 forms. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Site rule checked against OpenStax Organic Chemistry 24.9 Heterocyclic Amines (CC BY-NC-SA), read 30 Nov 2026: pyrrole substitutes at C2 because that cation has three resonance forms against two for C3, and pyridine reacts with difficulty and gives the 3-substituted product.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-het-n-form",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-het-n-form",
+          "node": "u3-hetero-eas",
+          "conceptIds": [
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Pyrrole attacked at C2 has one form with the + on N. Pick what makes it good.",
+          "brief": "C2 is the carbon next to N, and C3 is the one after it.",
+          "correctOptionId": "octet",
+          "options": [
+            {
+              "id": "octet",
+              "text": "Every atom has a full octet",
+              "why": "N shares its lone pair with the next carbon and makes C=N+. N then has four bonds and no atom is short of electrons."
+            },
+            {
+              "id": "sextet",
+              "text": "N carries the + with six electrons",
+              "why": "That would be a poor form. Here N gives its lone pair to a new C=N bond, so it keeps eight electrons."
+            },
+            {
+              "id": "neutral",
+              "text": "N has no charge in it",
+              "why": "N does carry the + in this form. It gave a lone pair to make a new bond, which leaves it with four bonds."
+            }
+          ]
+        }
+      },
+      "explanation": "In pyrrole the N has a lone pair it can share. When the + sits beside it, N makes a C=N+ bond, and every atom in that form has an octet.",
+      "provenance": "scripts/u3_pools.py: ring-N walk on pyrrole attacked at C2: 1 N form with an octet. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Site rule checked against OpenStax Organic Chemistry 24.9 Heterocyclic Amines (CC BY-NC-SA), read 30 Nov 2026: pyrrole substitutes at C2 because that cation has three resonance forms against two for C3, and pyridine reacts with difficulty and gives the 3-substituted product.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-het-pyr-bad",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-het-pyr-bad",
+          "node": "u3-hetero-eas",
+          "conceptIds": [
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "An electrophile attacks pyridine at C4. Find the form that hurts.",
+          "brief": "C4 is the carbon across the ring from N.",
+          "correctOptionId": "sextet",
+          "options": [
+            {
+              "id": "sextet",
+              "text": "The + on N, with six electrons",
+              "why": "Pyridine's N is already in a C=N bond and its lone pair points out of the ring. A + on that N leaves it with only six electrons."
+            },
+            {
+              "id": "sp3",
+              "text": "The + on the sp3 carbon",
+              "why": "The sp3 carbon never carries the +, since it has no p orbital to hold it."
+            },
+            {
+              "id": "none",
+              "text": "No form hurts",
+              "why": "One of the three forms puts the + on N short of an octet, and that one is bad."
+            }
+          ]
+        }
+      },
+      "explanation": "Attack at C4 (or C2) walks the + onto N. Pyridine's N has no spare pair to give the ring, so that form leaves N with six electrons, the worst place for the +.",
+      "provenance": "scripts/u3_pools.py: ring-N walk on pyridine attacked at C4: 1 form with a sextet on N. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Site rule checked against OpenStax Organic Chemistry 24.9 Heterocyclic Amines (CC BY-NC-SA), read 30 Nov 2026: pyrrole substitutes at C2 because that cation has three resonance forms against two for C3, and pyridine reacts with difficulty and gives the 3-substituted product.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-het-why-site",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-het-why-site",
+          "node": "u3-hetero-eas",
+          "conceptIds": [
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pyrrole reacts at C2 rather than C3. Pick the reason.",
+          "brief": "C2 is the carbon next to N, and C3 is the one after it.",
+          "correctOptionId": "three",
+          "options": [
+            {
+              "id": "near",
+              "text": "C2 is closer to the N-H",
+              "why": "Distance is not the reason. It is how many places the + can go."
+            },
+            {
+              "id": "sextet",
+              "text": "C3 attack puts the + on N with six electrons",
+              "why": "Pyrrole's N always keeps an octet when it holds the +. Both attacks get one good N form."
+            },
+            {
+              "id": "three",
+              "text": "C2 attack spreads the + over three atoms",
+              "why": "From C2 the + walks to C3, then C5, then onto N. From C3 it only reaches C2 and N. More forms make a steadier cation."
+            }
+          ]
+        }
+      },
+      "explanation": "Attack at C2 gives a cation with three forms, while C3 gives two. More forms make a more stable cation, so attack at C2 is faster, the same comparison you used on benzene.",
+      "provenance": "scripts/u3_pools.py: ring-N walk on pyrrole: C2 3 forms, C3 2. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Site rule checked against OpenStax Organic Chemistry 24.9 Heterocyclic Amines (CC BY-NC-SA), read 30 Nov 2026: pyrrole substitutes at C2 because that cation has three resonance forms against two for C3, and pyridine reacts with difficulty and gives the 3-substituted product.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-het-pyridine",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-het-pyridine",
+          "node": "u3-hetero-eas",
+          "conceptIds": [
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pyridine reacts with an electrophile at C3. Pick the reason.",
+          "brief": "C2 sits next to N, C3 one further, C4 across the ring.",
+          "correctOptionId": "off",
+          "options": [
+            {
+              "id": "more",
+              "text": "C3 attack gives more forms",
+              "why": "Every attack on pyridine gives three forms. What differs is whether one of them puts the + on N."
+            },
+            {
+              "id": "pair",
+              "text": "N's lone pair joins C3's cation",
+              "why": "Pyridine's lone pair sits in the plane, outside the pi system, so it cannot share the +."
+            },
+            {
+              "id": "off",
+              "text": "Only C3 attack keeps the + off N",
+              "why": "Attack at C2 or C4 walks the + onto N, where it has six electrons. From C3 the + only visits carbons."
+            }
+          ]
+        }
+      },
+      "explanation": "The method is the one from benzene: draw each attack's forms and compare. Only C3 attack keeps the + off pyridine's N, so C3 is the least bad site.",
+      "provenance": "scripts/u3_pools.py: ring-N walk on pyridine: forms with a sextet on N at C2 1, C3 0, C4 1. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Site rule checked against OpenStax Organic Chemistry 24.9 Heterocyclic Amines (CC BY-NC-SA), read 30 Nov 2026: pyrrole substitutes at C2 because that cation has three resonance forms against two for C3, and pyridine reacts with difficulty and gives the 3-substituted product.",
+      "placeholder": true
+    },
+    match({
+      "beat": {
+        "kind": "match",
+        "id": "u3-het-match",
+        "node": "u3-hetero-eas",
+        "conceptIds": [
+          "resonance_delocalisation"
+        ],
+        "levels": [
+          1,
+          2
+        ],
+        "presentation": "columns",
+        "prompt": "Match each attack to the forms its cation has.",
+        "brief": "Walk the + along the double bonds, then check N.",
+        "pairs": [
+          {
+            "id": "r2",
+            "left": "Pyrrole, attack at C2",
+            "right": "Three forms, N+ with an octet",
+            "why": "The + walks C3, then C5, then N's lone pair gives a C=N+ form. Three forms, the best site.",
+            "leftFigure": {
+              "bonds": [
+                {
+                  "x1": 58.7,
+                  "y1": 28.2,
+                  "x2": 43.9,
+                  "y2": 41.6
+                },
+                {
+                  "x1": 43.9,
+                  "y1": 41.6,
+                  "x2": 52.1,
+                  "y2": 59.8,
+                  "order": 2
+                },
+                {
+                  "x1": 52.1,
+                  "y1": 59.8,
+                  "x2": 66.1,
+                  "y2": 58.3
+                },
+                {
+                  "x1": 73.2,
+                  "y1": 51.8,
+                  "x2": 76.1,
+                  "y2": 38.1
+                },
+                {
+                  "x1": 76.1,
+                  "y1": 38.1,
+                  "x2": 58.7,
+                  "y2": 28.2,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 72.0,
+                  "y": 62.6,
+                  "t": "NH",
+                  "size": 13
+                }
+              ],
+              "rings": [
+                {
+                  "x": 52.1,
+                  "y": 59.8,
+                  "r": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "r3",
+            "left": "Pyrrole, attack at C3",
+            "right": "Two forms, N+ with an octet",
+            "why": "The + reaches C2, then N's lone pair gives one more form. Only two forms.",
+            "leftFigure": {
+              "bonds": [
+                {
+                  "x1": 58.7,
+                  "y1": 28.2,
+                  "x2": 43.9,
+                  "y2": 41.6
+                },
+                {
+                  "x1": 43.9,
+                  "y1": 41.6,
+                  "x2": 52.1,
+                  "y2": 59.8,
+                  "order": 2
+                },
+                {
+                  "x1": 52.1,
+                  "y1": 59.8,
+                  "x2": 66.1,
+                  "y2": 58.3
+                },
+                {
+                  "x1": 73.2,
+                  "y1": 51.8,
+                  "x2": 76.1,
+                  "y2": 38.1
+                },
+                {
+                  "x1": 76.1,
+                  "y1": 38.1,
+                  "x2": 58.7,
+                  "y2": 28.2,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 72.0,
+                  "y": 62.6,
+                  "t": "NH",
+                  "size": 13
+                }
+              ],
+              "rings": [
+                {
+                  "x": 58.7,
+                  "y": 28.2,
+                  "r": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "p3",
+            "left": "Pyridine, attack at C3",
+            "right": "Three forms, none on N",
+            "why": "The + visits three carbons and never N, which is why C3 is pyridine's site.",
+            "leftFigure": {
+              "bonds": [
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 42.7,
+                  "y2": 48.0,
+                  "order": 2
+                },
+                {
+                  "x1": 47.9,
+                  "y1": 57.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 42.7,
+                  "y": 59.0,
+                  "t": "N",
+                  "size": 13
+                }
+              ],
+              "rings": [
+                {
+                  "x": 60.0,
+                  "y": 24.0,
+                  "r": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "p4",
+            "left": "Pyridine, attack at C4",
+            "right": "Three forms, N+ with six electrons",
+            "why": "One of the three forms parks the + on N with six electrons, a bad form.",
+            "leftFigure": {
+              "bonds": [
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 42.7,
+                  "y2": 48.0,
+                  "order": 2
+                },
+                {
+                  "x1": 47.9,
+                  "y1": 57.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 42.7,
+                  "y": 59.0,
+                  "t": "N",
+                  "size": 13
+                }
+              ],
+              "rings": [
+                {
+                  "x": 77.3,
+                  "y": 34.0,
+                  "r": 7
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "explanation": "Count the forms and check N in each one. Pyrrole's N helps hold the + with an octet, and pyridine's N can only hold it with six electrons. That picks C2 for pyrrole and C3 for pyridine.",
+      "provenance": "scripts/u3_pools.py: ring-N walk on each attack. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Site rule checked against OpenStax Organic Chemistry 24.9 Heterocyclic Amines (CC BY-NC-SA), read 30 Nov 2026: pyrrole substitutes at C2 because that cation has three resonance forms against two for C3, and pyridine reacts with difficulty and gives the 3-substituted product."
     }),
   ],
   "u3-blocking": [
@@ -2162,13 +4752,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "The para spot of toluene holds SO₃H. Brominate it, then pick the product.",
+          "prompt": "With SO₃H on the spot para to toluene's CH₃, show where bromination puts the Br.",
           "correctOptionId": "ok",
           "options": [
             {
               "id": "ok",
               "text": "Br ortho to the CH3",
-              "why": "Para is taken. CH3 sends Br ortho to itself, and that carbon is also meta to SO3H, so both groups agree."
+              "why": "With para taken, CH3 sends Br ortho to itself. That carbon is also meta to SO3H, so both groups agree."
             },
             {
               "id": "meta",
@@ -2178,7 +4768,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ipso",
               "text": "Br in place of the SO₃H",
-              "why": "Swapping out the SO3H is a different reaction. Under Br2 and FeBr3 a ring H is replaced."
+              "why": "Swapping out the SO3H is a different reaction. Br2 with FeBr3 replaces a ring H."
             }
           ]
         }
@@ -2201,28 +4791,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Heat 3-bromo-4-methylbenzenesulfonic acid in dilute acid. Pick the product.",
+          "prompt": "Name what remains after you heat 3-bromo-4-methylbenzenesulfonic acid in dilute acid.",
           "correctOptionId": "o",
           "options": [
             {
               "id": "p",
               "text": "4-Bromotoluene",
-              "why": "Nothing moves around the ring. The Br went on ortho to CH3 and stays there; the para spot is now an H."
+              "why": "Nothing moves around the ring. Br went on ortho to CH3 and stays there; the para spot only gets its H back."
             },
             {
               "id": "keep",
               "text": "No change",
-              "why": "Desulfonation is the reverse of sulfonation, and lots of water and heat drive it."
+              "why": "Desulfonation is sulfonation in reverse, driven by plenty of water with heat."
             },
             {
               "id": "o",
               "text": "2-Bromotoluene",
-              "why": "Hot dilute acid takes off only the SO3H. The Br and CH3 stay where they were: ortho to each other."
+              "why": "Hot dilute acid takes off only the SO3H. Br stays ortho to CH3, right where it went on."
             }
           ]
         }
       },
-      "explanation": "Removing the blocker leaves 2-bromotoluene, the ortho product, with no para isomer to separate.",
+      "explanation": "Removing the blocker leaves 2-bromotoluene, the ortho product. Since SO3H held the para spot during the bromination, there is no para isomer to separate.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS on the step 2 product. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the sulfonic acid goes para (the map's own 'Sulfonate para').",
       "placeholder": true
     },
@@ -2240,28 +4830,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick why SO₃H works as a blocker and NO₂ does not.",
+          "prompt": "Explain why SO₃H makes a good blocking group and NO₂ does not.",
           "correctOptionId": "rev",
           "options": [
             {
               "id": "rev",
-              "text": "SO₃H comes back off; NO₂ does not",
-              "why": "Hot dilute acid removes SO3H and returns the C-H. Nitration has no such reverse step, and reducing NO2 gives NH2, not H."
+              "text": "SO₃H comes back off and NO₂ does not",
+              "why": "Hot dilute acid removes SO3H, giving back the C-H. Nitration has no reverse step; reducing NO2 only turns it into NH2, which stays on the ring."
             },
             {
               "id": "dir",
-              "text": "SO₃H directs o/p; NO₂ directs meta",
-              "why": "Both are meta directors. The difference is that only one of them can be taken back off the ring."
+              "text": "SO₃H directs o/p and NO₂ directs meta",
+              "why": "Both are meta directors, but only one of them can be taken back off the ring."
             },
             {
               "id": "size",
               "text": "SO₃H is smaller",
-              "why": "Size is not the point. A blocker has to leave cleanly at the end, and only SO3H does."
+              "why": "A blocker works because it can leave cleanly at the end, and only SO3H does. Size does not come into it."
             }
           ]
         }
       },
-      "explanation": "A blocking group must come off at the end. Sulfonation is reversible; nitration is not, and reducing NO2 leaves NH2.",
+      "explanation": "A blocking group must come off at the end. SO3H qualifies because sulfonation is reversible. Nitration is not, and reducing NO2 still leaves NH2 on the ring.",
       "provenance": "scripts/u3_pools.py: Rule 4: desulfonation returns benzene; nitro reduction returns aniline, not benzene. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2279,28 +4869,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Sulfonate anisole para, brominate, then desulfonate. Pick the final product.",
+          "prompt": "Sulfonate anisole para and brominate it. Taking the SO₃H off last leaves one product.",
           "correctOptionId": "o",
           "options": [
             {
               "id": "p",
               "text": "4-Bromoanisole",
-              "why": "Para was occupied by SO3H during the bromination, so Br could not go there."
+              "why": "Br could not go para because SO3H occupied that spot during the bromination."
             },
             {
               "id": "m",
               "text": "3-Bromoanisole",
-              "why": "Meta to OMe is the minor site with or without the blocker. OMe directs ortho."
+              "why": "OMe directs ortho. The site meta to it stays minor whether the blocker is there or not."
             },
             {
               "id": "o",
               "text": "2-Bromoanisole",
-              "why": "Blocked para leaves OMe to send Br ortho; removing SO3H at the end gives the pure ortho product."
+              "why": "With para blocked, OMe can only send Br ortho. Taking SO3H off at the end leaves the pure ortho product."
             }
           ]
         }
       },
-      "explanation": "Block para with SO3H, brominate ortho, then remove the SO3H: 2-bromoanisole.",
+      "explanation": "Block para with SO3H, brominate ortho, then remove the SO3H to leave 2-bromoanisole. You need the blocker because OMe would otherwise send Br para as well, and SO3H is the group that comes off cleanly at the end.",
       "provenance": "scripts/u3_pools.py: Rules 2 and 4 run step by step on anisole. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the sulfonic acid goes para (the map's own 'Sulfonate para').",
       "placeholder": true
     },
@@ -2318,7 +4908,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Brominate toluene with no blocker. Pick what you get.",
+          "prompt": "Say what bromination gives when toluene has no blocker on the ring.",
           "correctOptionId": "two",
           "options": [
             {
@@ -2339,7 +4929,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Toluene alone gives ortho and para together. Blocking para is how you get the ortho product cleanly.",
+      "explanation": "Toluene alone gives ortho and para together, because CH3 directs to both. Blocking para is how you get the ortho product cleanly.",
       "provenance": "scripts/u3_pools.py: Rule 2 on toluene: 2 major products. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2357,28 +4947,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the conditions that take the SO₃H blocker off at the end.",
+          "prompt": "The SO₃H blocker comes off at the end under one set of conditions.",
           "correctOptionId": "rev",
           "options": [
             {
               "id": "fuming",
               "text": "Fuming H₂SO₄",
-              "why": "Fuming sulfuric acid is rich in SO3, so it pushes the equilibrium toward MORE sulfonation."
+              "why": "Fuming sulfuric acid is rich in SO3. All that extra SO3 pushes the equilibrium toward more sulfonation."
             },
             {
               "id": "reduce",
               "text": "H₂ and Pd",
-              "why": "Hydrogenation does not cut the C-S bond here. Reversal of sulfonation is done with acid and water."
+              "why": "Hydrogenation does not cut the C-S bond here. Acid with water is what reverses sulfonation."
             },
             {
               "id": "rev",
               "text": "Dilute H₃O⁺ and heat",
-              "why": "Sulfonation is an equilibrium. Plenty of water and heat push it back: H returns to the ring and SO3H leaves."
+              "why": "Sulfonation is an equilibrium. Plenty of water with heat pushes it back, returning H to the ring as SO3H leaves."
             }
           ]
         }
       },
-      "explanation": "Hot dilute acid reverses sulfonation; concentrated SO3 drives it forward. The same equilibrium, pushed two ways.",
+      "explanation": "Hot dilute acid reverses sulfonation and concentrated SO3 drives it forward, because both act on one equilibrium. Lots of water pushes it back toward the C-H, and lots of SO3 pushes it toward the sulfonic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS returns toluene from the blocked ring. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2398,13 +4988,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Reduce 1-methyl-3-nitrobenzene with Sn and HCl, then base. Pick the product.",
+          "prompt": "Name the product of 1-methyl-3-nitrobenzene with Sn and HCl, then base.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "hydroxyl",
               "text": "3-methylphenol",
-              "why": "The nitrogen stays bonded to the ring; it is reduced to NH2, not swapped for OH."
+              "why": "The nitrogen stays bonded to the ring. The reagent reduces it to NH2; nothing here swaps it for OH."
             },
             {
               "id": "keep",
@@ -2414,12 +5004,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "3-methylaniline",
-              "why": "Every NO2 becomes NH2 and nothing else on the ring changes. That is 3-methylaniline."
+              "why": "Right. The NO2 becomes NH2. The methyl has nothing to reduce, so the ring keeps its 1,3 pattern."
             }
           ]
         }
       },
-      "explanation": "Nitro reduction turns each ArNO2 into ArNH2: 1-methyl-3-nitrobenzene gives 3-methylaniline.",
+      "explanation": "Nitro reduction turns each ArNO2 into ArNH2 and changes nothing else on the ring, so 1-methyl-3-nitrobenzene gives 3-methylaniline.",
       "provenance": "scripts/u3_pools.py: Rule 4 nitro reduction SMARTS, every nitro group. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2437,13 +5027,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Reduce 1-methyl-4-nitrobenzene with H₂ and Pd/C. Pick the product.",
+          "prompt": "Identify the product when H₂ and Pd/C act on 1-methyl-4-nitrobenzene.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "hydroxyl",
               "text": "4-methylphenol",
-              "why": "The nitrogen stays bonded to the ring; it is reduced to NH2, not swapped for OH."
+              "why": "The nitrogen stays bonded to the ring. The reagent reduces it to NH2; nothing here swaps it for OH."
             },
             {
               "id": "keep",
@@ -2453,12 +5043,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "4-methylaniline",
-              "why": "Every NO2 becomes NH2 and nothing else on the ring changes. That is 4-methylaniline."
+              "why": "H2 on Pd/C reduces the nitro group to an amine. The CH3 has nothing to reduce, so it stays para."
             }
           ]
         }
       },
-      "explanation": "Nitro reduction turns each ArNO2 into ArNH2: 1-methyl-4-nitrobenzene gives 4-methylaniline.",
+      "explanation": "H2 over Pd/C turns the NO2 into NH2, the same change Sn and HCl make. Nothing else on the ring changes, so the product is 4-methylaniline.",
       "provenance": "scripts/u3_pools.py: Rule 4 nitro reduction SMARTS, every nitro group. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2476,13 +5066,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Reduce 1,3-dinitrobenzene with excess Sn and HCl, then base. Pick the product.",
+          "prompt": "Predict what you isolate from 1,3-dinitrobenzene after excess Sn and HCl, then base.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "hydroxyl",
               "text": "3-nitroaniline",
-              "why": "Excess reducing agent takes every nitro group down, not just one."
+              "why": "Excess reducing agent reaches every nitro group. None is left as NO2."
             },
             {
               "id": "keep",
@@ -2492,12 +5082,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "Benzene-1,3-diamine",
-              "why": "Every NO2 becomes NH2 and nothing else on the ring changes. That is benzene-1,3-diamine."
+              "why": "Both nitro groups get reduced because the reagent is in excess. Each one ends up as NH2."
             }
           ]
         }
       },
-      "explanation": "Nitro reduction turns each ArNO2 into ArNH2: 1,3-dinitrobenzene gives benzene-1,3-diamine.",
+      "explanation": "With excess reducing agent both nitro groups become NH2, so 1,3-dinitrobenzene gives benzene-1,3-diamine. Less reagent can stop at 3-nitroaniline, which is why the excess matters.",
       "provenance": "scripts/u3_pools.py: Rule 4 nitro reduction SMARTS, every nitro group. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2515,13 +5105,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Reduce 4-nitrobenzoic acid with Sn and HCl, then NaOH, then H₃O⁺ workup. Pick the product.",
+          "prompt": "4-Nitrobenzoic acid goes through Sn and HCl, then NaOH, then H₃O⁺.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "hydroxyl",
               "text": "4-hydroxybenzoic acid",
-              "why": "The nitrogen stays bonded to the ring; it is reduced to NH2, not swapped for OH."
+              "why": "The nitrogen stays bonded to the ring. The reagent reduces it to NH2; nothing here swaps it for OH."
             },
             {
               "id": "keep",
@@ -2531,12 +5121,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "4-aminobenzoic acid",
-              "why": "Every NO2 becomes NH2 and nothing else on the ring changes. That is 4-aminobenzoic acid."
+              "why": "The nitro group is now NH2. COOH survives Sn and HCl. The acid workup then returns it to neutral COOH."
             }
           ]
         }
       },
-      "explanation": "Nitro reduction turns each ArNO2 into ArNH2: 4-nitrobenzoic acid gives 4-aminobenzoic acid.",
+      "explanation": "Sn and HCl turn the NO2 into NH2 and leave the COOH alone. NaOH would leave the acid as its carboxylate, so the last H3O+ step gives back neutral 4-aminobenzoic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 nitro reduction SMARTS, every nitro group. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2554,7 +5144,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Compare NO₂ with the NH₂ it becomes. Pick what changes for EAS.",
+          "prompt": "Decide what reducing NO₂ to NH₂ does to the ring in EAS.",
           "correctOptionId": "flip",
           "options": [
             {
@@ -2565,17 +5155,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "same",
               "text": "Nothing, both are nitrogen groups",
-              "why": "Same element, opposite behaviour. What matters is whether the N bonded to the ring carries a + or a lone pair."
+              "why": "It is the same element with the opposite behaviour, because the directing effect depends on whether the N bonded to the ring carries a + or a lone pair."
             },
             {
               "id": "weaker",
-              "text": "It stays meta, just weaker",
-              "why": "NH2 has a lone pair, so ortho or para attack gains an extra form. That makes it o/p."
+              "text": "It stays meta but gets weaker",
+              "why": "NH2 has a lone pair. Ortho or para attack gets an extra form from it, so the group directs o/p."
             }
           ]
         }
       },
-      "explanation": "Reducing NO2 to NH2 flips the ring from a meta deactivator to an o/p activator. That flip is a sequencing tool.",
+      "explanation": "Reducing NO2 to NH2 flips the ring from a meta deactivator to an o/p activator. The N on the ring goes from carrying a + to carrying a lone pair, so it stops pulling and starts giving. That is why the place of the reduction in a synthesis decides where the next group goes.",
       "provenance": "scripts/u3_pools.py: Rule 1 on both: NO2 withdrawer (N+), NH2 donor. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2593,28 +5183,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Compare nitrobenzene with aniline. Pick what the reduction did.",
+          "prompt": "Compare the formulas of nitrobenzene and aniline to see what the reduction did.",
           "correctOptionId": "lose2o",
           "options": [
             {
               "id": "add2o",
               "text": "Added 2 O",
-              "why": "Oxygens leave, they are not added. Adding O would be oxidation."
+              "why": "The oxygens leave in this reaction. Adding O would be oxidation."
             },
             {
               "id": "same",
-              "text": "Only moved electrons, no atoms",
-              "why": "Count the atoms: two O are gone and two H are new."
+              "text": "Moved electrons but not atoms",
+              "why": "Count the atoms. Two O are gone, two H are new."
             },
             {
               "id": "lose2o",
               "text": "Took away 2 O and added 2 H",
-              "why": "C6H5NO2 becomes C6H7N: both oxygens leave and nitrogen gains two H. Losing O and gaining H is reduction."
+              "why": "C6H5NO2 becomes C6H7N, so both oxygens leave and nitrogen gains two H. Losing O and gaining H is reduction."
             }
           ]
         }
       },
-      "explanation": "Nitrobenzene (C6H5NO2) to aniline (C6H7N): oxygen out, hydrogen in, a reduction.",
+      "explanation": "Going from nitrobenzene (C6H5NO2) to aniline (C6H7N) takes oxygen out and puts hydrogen in, which is a reduction.",
       "provenance": "scripts/u3_pools.py: RDKit formulas C6H5NO2 and C6H7N. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2634,13 +5224,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Reduce acetophenone with Zn(Hg) and HCl. Pick the product.",
+          "prompt": "Reduce acetophenone with Zn(Hg) and HCl and predict the product.",
           "correctOptionId": "ch2",
           "options": [
             {
               "id": "keep",
               "text": "Acetophenone",
-              "why": "The reagent is chosen to reduce the ketone. Leaving it unchanged ignores it."
+              "why": "Zn(Hg) in HCl is there to reduce the ketone. Something has to change."
             },
             {
               "id": "ch2",
@@ -2655,7 +5245,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Clemmensen (or Wolff-Kishner) turns the aryl ketone's C=O into CH2: acetophenone gives ethylbenzene.",
+      "explanation": "Clemmensen (or Wolff-Kishner) turns the aryl ketone's C=O into CH2 and leaves the chain as it is, so acetophenone gives ethylbenzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 carbonyl-to-CH2 SMARTS. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2673,7 +5263,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Reduce 1-phenylbutan-1-one with Zn(Hg) and HCl. Pick the product.",
+          "prompt": "Zn(Hg) and HCl turn 1-phenylbutan-1-one into one of these.",
           "correctOptionId": "ch2",
           "options": [
             {
@@ -2689,12 +5279,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "keep",
               "text": "1-phenylbutan-1-one",
-              "why": "The reagent is chosen to reduce the ketone. Leaving it unchanged ignores it."
+              "why": "Zn(Hg) in HCl is there to reduce the ketone. Something has to change."
             }
           ]
         }
       },
-      "explanation": "Clemmensen (or Wolff-Kishner) turns the aryl ketone's C=O into CH2: 1-phenylbutan-1-one gives butylbenzene.",
+      "explanation": "Zn(Hg) in HCl removes the ketone's oxygen completely, so its C=O becomes CH2. The four-carbon chain keeps its shape, which makes the product butylbenzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 carbonyl-to-CH2 SMARTS. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2712,7 +5302,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Reduce 1-(4-methoxyphenyl)ethan-1-one with Zn(Hg) and HCl. Pick the product.",
+          "prompt": "Choose what Zn(Hg) and HCl make from 1-(4-methoxyphenyl)ethan-1-one.",
           "correctOptionId": "ch2",
           "options": [
             {
@@ -2728,12 +5318,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "keep",
               "text": "1-(4-methoxyphenyl)ethan-1-one",
-              "why": "The reagent is chosen to reduce the ketone. Leaving it unchanged ignores it."
+              "why": "Zn(Hg) in HCl is there to reduce the ketone. Something has to change."
             }
           ]
         }
       },
-      "explanation": "Clemmensen (or Wolff-Kishner) turns the aryl ketone's C=O into CH2: 1-(4-methoxyphenyl)ethan-1-one gives 1-ethyl-4-methoxybenzene.",
+      "explanation": "Only the ketone's C=O changes, and it becomes CH2. The OMe has no C=O to reduce, so it stays, which gives 1-ethyl-4-methoxybenzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 carbonyl-to-CH2 SMARTS. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2751,18 +5341,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "You want propylbenzene from benzene. Pick the route that gives it.",
+          "prompt": "Only one of these routes turns benzene into propylbenzene.",
           "correctOptionId": "acylred",
           "options": [
             {
               "id": "acylred",
               "text": "Propanoyl chloride/AlCl₃, then Zn(Hg)/HCl",
-              "why": "The acylium ion cannot rearrange, so the straight chain goes on; reducing C=O to CH2 leaves propylbenzene."
+              "why": "The acylium ion cannot rearrange, so the straight chain goes on. Reducing C=O to CH2 then leaves propylbenzene."
             },
             {
               "id": "alk",
               "text": "1-Chloropropane and AlCl₃",
-              "why": "The primary cation shifts a hydride to become secondary, so the main product is isopropylbenzene, not propylbenzene."
+              "why": "The primary cation shifts a hydride to become secondary before the ring attacks. So isopropylbenzene is the main product."
             },
             {
               "id": "both",
@@ -2772,7 +5362,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Acylate then reduce: the acyl group goes on straight and C=O becomes CH2. Direct alkylation gives mainly isopropylbenzene.",
+      "explanation": "Acylate first and then reduce. The acyl group goes on straight and C=O becomes CH2, because an acylium ion cannot rearrange. Direct alkylation gives mainly isopropylbenzene, since its primary cation shifts to secondary first.",
       "provenance": "scripts/u3_pools.py: Rule 4: the acylation route built step by step; the one-shift cation model on 1-chloropropane gives isopropyl. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2790,7 +5380,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Compare acetophenone with ethylbenzene. Pick what the reduction did to the ring.",
+          "prompt": "Compare the ring in EAS before and after reducing acetophenone to ethylbenzene.",
           "correctOptionId": "flip",
           "options": [
             {
@@ -2801,7 +5391,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "flip",
               "text": "Meta deactivator became o/p activator",
-              "why": "The C=O on the first carbon withdrew electrons and directed meta. Once it is CH2, the group is a plain alkyl: o/p and activating."
+              "why": "The C=O on the first carbon withdrew electrons and directed meta. Once it is CH2, the group is a plain alkyl, which is o/p and activating."
             },
             {
               "id": "same",
@@ -2811,7 +5401,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Reducing the ketone flips the director: acyl (meta, deactivating) becomes alkyl (o/p, activating). Order matters in a synthesis.",
+      "explanation": "Reducing the ketone flips the director from acyl (meta, deactivating) to alkyl (o/p, activating), because the first carbon loses its C=O and becomes a plain alkyl carbon. That is why the order of steps matters in a synthesis.",
       "provenance": "scripts/u3_pools.py: Rule 1 on both structures. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2829,28 +5419,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Compare acetophenone with ethylbenzene. Pick what changed.",
+          "prompt": "Acetophenone and ethylbenzene differ by a few atoms.",
           "correctOptionId": "o-h2",
           "options": [
             {
               "id": "o-h2",
               "text": "O removed, 2 H added",
-              "why": "C8H8O becomes C8H10: the carbonyl O is gone and the carbon carries two H. A reduction."
+              "why": "From C8H8O to C8H10 the carbonyl O is gone and that carbon now holds two H. Taking O out and putting H in is a reduction."
             },
             {
               "id": "c-lost",
-              "text": "A carbon was lost",
+              "text": "The chain lost a carbon",
               "why": "Both have eight carbons. The chain keeps its length; only C=O became CH2."
             },
             {
               "id": "ring",
-              "text": "The ring was reduced",
-              "why": "The ring is untouched and still aromatic. Only the side chain's C=O changed."
+              "text": "The ring itself got reduced",
+              "why": "The ring keeps all its pi bonds and stays aromatic. Only the side chain's C=O changed."
             }
           ]
         }
       },
-      "explanation": "C8H8O to C8H10: C=O became CH2. The carbon skeleton is the same.",
+      "explanation": "From C8H8O to C8H10 the formula loses one O and gains two H, which is a reduction. C=O became CH2, while the carbon skeleton stayed the same.",
       "provenance": "scripts/u3_pools.py: RDKit formulas C8H8O and C8H10. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2868,28 +5458,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Treat 1-phenylpropan-1-one with H₂NNH₂ and KOH, heat. Pick the final product.",
+          "prompt": "Name the final product of heating 1-phenylpropan-1-one with H₂NNH₂ and KOH.",
           "correctOptionId": "ch2",
           "options": [
             {
               "id": "alc",
               "text": "1-Phenylpropan-1-ol",
-              "why": "No hydride reagent is present, and the oxygen leaves entirely."
+              "why": "No hydride reagent is present. The oxygen leaves entirely."
             },
             {
               "id": "ch2",
               "text": "Propylbenzene",
-              "why": "Wolff-Kishner also ends at CH2: the hydrazone forms, then base and heat drive off N2."
+              "why": "Wolff-Kishner also ends at CH2. The hydrazone forms first; then hot base drives off N2."
             },
             {
               "id": "hydrazone",
               "text": "1-Phenylpropan-1-one hydrazone",
-              "why": "The hydrazone is the intermediate. Strong base and heat take it on to the CH2 and N2 gas."
+              "why": "The hydrazone is only the intermediate. Strong base with heat carries it on to the CH2, releasing N2 gas."
             }
           ]
         }
       },
-      "explanation": "Wolff-Kishner and Clemmensen give the same CH2 product; one runs in base, the other in acid.",
+      "explanation": "Wolff-Kishner and Clemmensen give the same CH2 product, since both remove the carbonyl oxygen completely. One runs in base and the other in acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 carbonyl-to-CH2 SMARTS (the same skeleton edit for both named reductions). OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2909,7 +5499,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the order that makes the target from benzene.",
+          "prompt": "Benzene becomes 1-bromo-3-nitrobenzene in two steps, run in one of these orders.",
           "correctOptionId": "nb",
           "options": [
             {
@@ -2920,17 +5510,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "nb",
               "text": "Nitrate, then brominate",
-              "why": "NO2 goes on first and directs the bromine meta. That is the target."
+              "why": "NO2 goes on first, so it steers the bromine meta. The target has them meta, so this order works."
             },
             {
               "id": "bn",
               "text": "Brominate, then nitrate",
-              "why": "Br goes on first and directs the nitro group ortho and para, so the meta product barely forms."
+              "why": "Br goes on first and sends the nitro group o/p. The meta product barely forms."
             }
           ]
         }
       },
-      "explanation": "Put the group that directs where you need on first. For 1-bromo-3-nitrobenzene: nitrate, then brominate.",
+      "explanation": "Put the group that directs where you need on first. NO2 is a meta director, so nitrating first sends the bromine meta, which is where 1-bromo-3-nitrobenzene has it.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step; one option reaches the target. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2948,18 +5538,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the order that makes the target from benzene.",
+          "prompt": "Starting from benzene, plan the order that gives 1-bromo-4-nitrobenzene.",
           "correctOptionId": "bn",
           "options": [
             {
               "id": "either",
               "text": "Either order works",
-              "why": "The first group decides where the second lands. Here the o/p director has to go first."
+              "why": "Whatever is on the ring first decides where the next group lands. For a para target, the o/p director goes on first."
             },
             {
               "id": "bn",
               "text": "Brominate, then nitrate",
-              "why": "Br directs o/p, so nitration then gives the para product (with ortho beside it)."
+              "why": "Br directs o/p. Nitration then gives the para product (with ortho beside it)."
             },
             {
               "id": "nb",
@@ -2969,7 +5559,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Put the group that directs where you need on first. For 1-bromo-4-nitrobenzene: brominate, then nitrate.",
+      "explanation": "Br is an o/p director, so it has to go on first. Nitration then lands para to it (with ortho beside it), whereas NO2 first would send the Br meta.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step; one option reaches the target. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2987,13 +5577,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the order that makes the target from benzene.",
+          "prompt": "Plan a three-step order from benzene to 3-bromoaniline.",
           "correctOptionId": "nbr",
           "options": [
             {
               "id": "nbr",
               "text": "Nitrate, brominate, then reduce",
-              "why": "NO2 steers Br meta; reducing NO2 to NH2 last gives 3-bromoaniline."
+              "why": "NO2 steers Br meta, and reducing NO2 to NH2 last gives 3-bromoaniline."
             },
             {
               "id": "nrb",
@@ -3003,91 +5593,13 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "bnr",
               "text": "Brominate, nitrate, then reduce",
-              "why": "Br first sends the nitro group o/p, so the final amine is not meta to Br."
+              "why": "Br first sends the nitro group o/p. The final amine then cannot be meta to Br."
             }
           ]
         }
       },
-      "explanation": "Put the group that directs where you need on first. For 3-bromoaniline: nitrate, brominate, then reduce.",
+      "explanation": "NO2 is the meta director you need, so nitrate first and brominate while it is still NO2. Reduce NO2 to NH2 last, because NH2 is an o/p director and would have sent the Br ortho and para.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step; one option reaches the target. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u3-seq-pnba",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u3-seq-pnba",
-          "node": "u3-sequencing",
-          "conceptIds": [
-            "ewg_edg_rubric"
-          ],
-          "levels": [
-            1
-          ],
-          "prompt": "Pick the order that makes the target from toluene.",
-          "correctOptionId": "no",
-          "options": [
-            {
-              "id": "either",
-              "text": "Either order works",
-              "why": "The CH3 is an o/p director and the COOH is a meta director. Which one is on the ring during nitration decides it."
-            },
-            {
-              "id": "no",
-              "text": "Nitrate, then KMnO₄",
-              "why": "CH3 sends the nitro group para (and ortho); KMnO4 then turns CH3 into COOH."
-            },
-            {
-              "id": "on",
-              "text": "KMnO₄, then nitrate",
-              "why": "Oxidising first makes COOH, a meta director, so nitration would go meta."
-            }
-          ]
-        }
-      },
-      "explanation": "Nitrate while the group on the ring points where you need it. For 4-nitrobenzoic acid: nitrate, then KMnO₄.",
-      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step (benzylic oxidation interleaved from u3-benzylic-ox). OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u3-seq-mnba",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u3-seq-mnba",
-          "node": "u3-sequencing",
-          "conceptIds": [
-            "ewg_edg_rubric"
-          ],
-          "levels": [
-            2
-          ],
-          "prompt": "Pick the order that makes the target from toluene.",
-          "correctOptionId": "on",
-          "options": [
-            {
-              "id": "either",
-              "text": "Either order works",
-              "why": "Oxidation flips the CH3 (o/p) into COOH (meta). The order decides the pattern."
-            },
-            {
-              "id": "on",
-              "text": "KMnO₄, then nitrate",
-              "why": "COOH first, a meta director: nitration then goes meta to it."
-            },
-            {
-              "id": "no",
-              "text": "Nitrate, then KMnO₄",
-              "why": "CH3 first sends NO2 ortho and para, so the acid would end up o/p, not meta."
-            }
-          ]
-        }
-      },
-      "explanation": "Nitrate while the group on the ring points where you need it. For 3-nitrobenzoic acid: KMnO₄, then nitrate.",
-      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step (benzylic oxidation interleaved from u3-benzylic-ox). OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -3104,7 +5616,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Make 1-(3-nitrophenyl)ethan-1-one from benzene. Pick the order.",
+          "prompt": "Choose the order of steps that makes 1-(3-nitrophenyl)ethan-1-one from benzene.",
           "correctOptionId": "an",
           "options": [
             {
@@ -3120,13 +5632,960 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "an",
               "text": "Acylate, then nitrate",
-              "why": "The acetyl group goes on while the ring is still reactive, and it directs the nitro group meta."
+              "why": "The acetyl group goes on while the ring is still reactive. It then directs the nitro group meta."
             }
           ]
         }
       },
-      "explanation": "Do the Friedel-Crafts step before any strong withdrawer goes on. Acylate, then nitrate.",
+      "explanation": "Acylate first and nitrate second, because Friedel-Crafts fails once NO2 is on the ring. Do the Friedel-Crafts step before any strong withdrawer goes on.",
       "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 with the Friedel-Crafts failure rule. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on a ring carrying a withdrawer.",
+      "placeholder": true
+    },
+  ],
+  "u3-seq-flip": [
+    {
+      "id": "u3-seq-pnba",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-seq-pnba",
+          "node": "u3-seq-flip",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Order the steps that turn toluene into 4-nitrobenzoic acid.",
+          "correctOptionId": "no",
+          "options": [
+            {
+              "id": "either",
+              "text": "Either order works",
+              "why": "CH3 directs o/p while COOH directs meta. Whichever is on the ring during nitration decides the pattern."
+            },
+            {
+              "id": "no",
+              "text": "Nitrate, then KMnO₄",
+              "why": "CH3 sends the nitro group para (and ortho), then KMnO4 turns CH3 into COOH."
+            },
+            {
+              "id": "on",
+              "text": "KMnO₄, then nitrate",
+              "why": "Oxidising first makes COOH, a meta director. Nitration would then go meta."
+            }
+          ]
+        }
+      },
+      "explanation": "Nitrate while the group on the ring points where you need it. CH3 sends NO2 para, so nitrate first, then let KMnO4 turn the CH3 into COOH.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step (benzylic oxidation interleaved from u3-benzylic-ox). OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-seq-mnba",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-seq-mnba",
+          "node": "u3-seq-flip",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Toluene has to end up as 3-nitrobenzoic acid, using the same two steps.",
+          "correctOptionId": "on",
+          "options": [
+            {
+              "id": "either",
+              "text": "Either order works",
+              "why": "Oxidation flips the CH3 (o/p) into COOH (meta). The order decides the pattern."
+            },
+            {
+              "id": "on",
+              "text": "KMnO₄, then nitrate",
+              "why": "COOH goes on first and is a meta director, so nitration then goes meta to it."
+            },
+            {
+              "id": "no",
+              "text": "Nitrate, then KMnO₄",
+              "why": "If CH3 is still there, it sends NO2 o/p. The acid would end up ortho or para to the nitro group."
+            }
+          ]
+        }
+      },
+      "explanation": "This time you want meta, so oxidise first. KMnO4 turns CH3 into COOH, a meta director, and nitration then goes meta to it.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step (benzylic oxidation interleaved from u3-benzylic-ox). OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-flip-which",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-flip-which",
+          "node": "u3-seq-flip",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "One of these steps turns an o/p director into a meta director. Pick it.",
+          "correctOptionId": "kmno4",
+          "options": [
+            {
+              "id": "sn",
+              "text": "Sn, HCl on nitrobenzene",
+              "why": "This one flips the other way. NO2 sends groups meta, and the NH2 it becomes has a lone pair, so it sends them o/p."
+            },
+            {
+              "id": "zn",
+              "text": "Zn(Hg), HCl on acetophenone",
+              "why": "This also flips the other way. The ketone sends groups meta, and the ethyl group left behind is an o/p alkyl."
+            },
+            {
+              "id": "kmno4",
+              "text": "KMnO₄ on toluene",
+              "why": "CH3 is an alkyl group, an o/p director. KMnO4 makes it COOH, whose first carbon carries a C=O, so it now sends groups meta."
+            }
+          ]
+        }
+      },
+      "explanation": "Oxidation and reduction change the first atom on the ring, and with it the class. KMnO4 turns o/p CH3 into meta COOH. The two reductions turn meta groups into o/p ones.",
+      "provenance": "scripts/u3_pools.py: Rule 1 on each structure before and after its Rule 4 edit. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-flip-slip-fixed",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-flip-slip-fixed",
+          "node": "u3-seq-flip",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Acetophenone was reduced to ethylbenzene. Brominate it once and pick a main product.",
+          "correctOptionId": "para",
+          "options": [
+            {
+              "id": "para",
+              "text": "Br para to the ethyl group",
+              "why": "Once the C=O is gone, the group is a plain alkyl, an o/p director. Para is one of its main sites."
+            },
+            {
+              "id": "meta",
+              "text": "Br meta to the ethyl group",
+              "why": "Meta was the ketone's site. The class is not fixed: the first carbon lost its C=O, so the group now sends Br o/p."
+            },
+            {
+              "id": "ketone",
+              "text": "3-Bromoacetophenone",
+              "why": "That keeps the C=O, which the reduction already removed. Start from ethylbenzene."
+            }
+          ]
+        }
+      },
+      "explanation": "A group's class is not fixed once it is on the ring. Reduction removed the C=O, so the first carbon is now a plain alkyl carbon and the next group goes o/p.",
+      "provenance": "scripts/u3_pools.py: Rule 4 (C=O to CH2) then Rules 1 and 2 on ethylbenzene. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-flip-slip-oxfirst",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-flip-slip-oxfirst",
+          "node": "u3-seq-flip",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Toluene has to become 4-bromobenzoic acid. Pick the order.",
+          "correctOptionId": "bo",
+          "options": [
+            {
+              "id": "bo",
+              "text": "Brominate, then KMnO₄",
+              "why": "CH3 sends Br para while it is still CH3. Then KMnO4 turns it into the COOH the target needs."
+            },
+            {
+              "id": "ob",
+              "text": "KMnO₄, then brominate",
+              "why": "The target does carry COOH, but COOH sends Br meta. Oxidise last, after CH3 has done the steering."
+            },
+            {
+              "id": "either",
+              "text": "Either order works",
+              "why": "The group on the ring during bromination decides where Br goes. CH3 and COOH point to different carbons."
+            }
+          ]
+        }
+      },
+      "explanation": "Direct while the group still points the right way. CH3 sends Br para, so brominate first, then oxidise CH3 to COOH. Oxidising first would send the Br meta.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-flip-draw-mcba",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-flip-draw-mcba",
+          "node": "u3-seq-flip",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Toluene: (1) KMnO₄, heat, (2) Br₂, FeBr₃. Draw the product.",
+          "brief": "Ask what the group is when the Br goes on.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 34.0,
+                  "y1": 64.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 51.3,
+                  "y1": 54.0,
+                  "x2": 51.4,
+                  "y2": 34.0,
+                  "order": 2
+                },
+                {
+                  "x1": 51.4,
+                  "y1": 34.0,
+                  "x2": 68.7,
+                  "y2": 24.0
+                },
+                {
+                  "x1": 68.7,
+                  "y1": 24.0,
+                  "x2": 86.0,
+                  "y2": 34.0,
+                  "order": 2
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 34.0,
+                  "x2": 86.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 54.0,
+                  "x2": 68.6,
+                  "y2": 64.0,
+                  "order": 2
+                },
+                {
+                  "x1": 68.6,
+                  "y1": 64.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                }
+              ]
+            },
+            "name": "toluene: 1) KMnO₄, heat 2) Br₂, FeBr₃"
+          },
+          "answer": {
+            "smiles": "O=C(O)c1cccc(Br)c1",
+            "inchi": "InChI=1S/C7H5BrO2/c8-6-3-1-2-5(4-6)7(9)10/h1-4H,(H,9,10)",
+            "name": "3-bromobenzoic acid",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 29.3,
+                  "y1": 40.8,
+                  "x2": 35.9,
+                  "y2": 52.3,
+                  "order": 2
+                },
+                {
+                  "x1": 35.9,
+                  "y1": 52.3,
+                  "x2": 29.3,
+                  "y2": 63.8
+                },
+                {
+                  "x1": 35.9,
+                  "y1": 52.3,
+                  "x2": 55.2,
+                  "y2": 52.3
+                },
+                {
+                  "x1": 55.2,
+                  "y1": 52.3,
+                  "x2": 64.8,
+                  "y2": 69.0,
+                  "order": 2
+                },
+                {
+                  "x1": 64.8,
+                  "y1": 69.0,
+                  "x2": 84.0,
+                  "y2": 69.0
+                },
+                {
+                  "x1": 84.0,
+                  "y1": 69.0,
+                  "x2": 93.7,
+                  "y2": 52.3,
+                  "order": 2
+                },
+                {
+                  "x1": 93.7,
+                  "y1": 52.3,
+                  "x2": 84.1,
+                  "y2": 35.7
+                },
+                {
+                  "x1": 84.1,
+                  "y1": 35.7,
+                  "x2": 90.7,
+                  "y2": 24.2
+                },
+                {
+                  "x1": 84.1,
+                  "y1": 35.7,
+                  "x2": 64.8,
+                  "y2": 35.6,
+                  "order": 2
+                },
+                {
+                  "x1": 64.8,
+                  "y1": 35.6,
+                  "x2": 55.2,
+                  "y2": 52.3
+                }
+              ],
+              "labels": [
+                {
+                  "x": 26.3,
+                  "y": 40.6,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 26.3,
+                  "y": 74.0,
+                  "t": "OH",
+                  "size": 13
+                },
+                {
+                  "x": 93.7,
+                  "y": 24.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "KMnO4 turns CH3 into COOH first. COOH is a meta director, so the Br goes meta to it.",
+          "lookAt": "Check the group on the ring at step 2. It is COOH by then.",
+          "misses": [
+            {
+              "id": "para",
+              "inchi": "InChI=1S/C7H5BrO2/c8-6-3-1-5(2-4-6)7(9)10/h1-4H,(H,9,10)",
+              "smiles": "O=C(O)c1ccc(Br)cc1",
+              "name": "4-bromobenzoic acid",
+              "says": "That is the product of the other order. Here KMnO4 runs first, so the Br meets COOH, not CH3."
+            }
+          ]
+        }
+      },
+      "explanation": "The oxidation comes first, so the bromine meets COOH, a meta director, and goes meta. Brominating first would have given the para acid instead.",
+      "provenance": "scripts/u3_pools.py: Rule 4 (benzylic oxidation) then Rules 1 and 2 on benzoic acid. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    match({
+      "beat": {
+        "kind": "match",
+        "id": "u3-exam-match-flip",
+        "node": "u3-seq-flip",
+        "conceptIds": [
+          "ewg_edg_rubric"
+        ],
+        "levels": [
+          1,
+          2
+        ],
+        "presentation": "columns",
+        "prompt": "Match each step to how it changes the group's directing effect.",
+        "brief": "Classify the group before and after.",
+        "pairs": [
+          {
+            "id": "no2",
+            "left": "Nitrobenzene + Sn, HCl",
+            "right": "meta to o/p, by a lone pair",
+            "why": "N+ with two N-O bonds becomes NH2, which has a lone pair to give."
+          },
+          {
+            "id": "ket",
+            "left": "Acetophenone + Zn(Hg), HCl",
+            "right": "meta to o/p, now an alkyl",
+            "why": "C=O becomes CH2. What is left is a plain alkyl group."
+          },
+          {
+            "id": "ox",
+            "left": "Toluene + KMnO₄",
+            "right": "o/p to meta",
+            "why": "CH3 becomes COOH. Now the first carbon off the ring carries a C=O."
+          }
+        ]
+      },
+      "explanation": "Each of these three steps flips a director, because each one changes the first atom on the ring between a withdrawer and a donor or alkyl. That lets you reach patterns no single group gives.",
+      "provenance": "scripts/u3_pools.py: Rule 1 on each structure before and after its Rule 4 edit. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only."
+    }),
+  ],
+  "u3-synthesis": [
+    {
+      "id": "u3-syn-butyl",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-syn-butyl",
+          "node": "u3-synthesis",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Benzene has to become butylbenzene. Pick the first step of the route.",
+          "correctOptionId": "acyl",
+          "options": [
+            {
+              "id": "acyl",
+              "text": "CH₃CH₂CH₂COCl, AlCl₃",
+              "why": "The acylium ion cannot shift, so the four carbons go on straight. Zn(Hg) and HCl then turn the C=O into CH2."
+            },
+            {
+              "id": "alkyl",
+              "text": "CH₃CH₂CH₂CH₂Cl, AlCl₃",
+              "why": "Its primary cation shifts to secondary before the ring bonds, so the chain arrives branched, not straight."
+            },
+            {
+              "id": "zn",
+              "text": "Zn(Hg), HCl",
+              "why": "There is no C=O on benzene to reduce yet. The chain has to go on first."
+            }
+          ]
+        }
+      },
+      "explanation": "A straight chain needs acylate, then reduce. The acyl group cannot rearrange on the way in, and the C=O is then taken down to CH2. Direct alkylation gives the branched chain.",
+      "provenance": "scripts/u3_pools.py: routes through Rule 4: acylate then C=O to CH2 gives butylbenzene; direct alkylation gives CCC(C)c1ccccc1. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-syn-exam-rule",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-syn-exam-rule",
+          "node": "u3-synthesis",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "On the exam, a synthesis asks for one thing at each step. Pick it.",
+          "correctOptionId": "reagents",
+          "options": [
+            {
+              "id": "arrows",
+              "text": "The full curved arrow mechanism",
+              "why": "Mechanisms have their own exam questions. A synthesis wants the reagents and the product of each step."
+            },
+            {
+              "id": "final",
+              "text": "Only the final product",
+              "why": "The grader needs every step, so a wrong turn shows up where it happens."
+            },
+            {
+              "id": "reagents",
+              "text": "The reagents and the product",
+              "why": "Each step needs what you add and what it makes. That is how the grader follows your route."
+            }
+          ]
+        }
+      },
+      "explanation": "A synthesis answer lists the reagents and the product of each step. It does not need the mechanism, and it does need every step, not only the end.",
+      "provenance": "scripts/u3_pools.py: an authored exam convention, not chemistry. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the course exam's synthesis questions ask for the reagents and product of each step, with no mechanism (COURSE-OUTLINE-ORGO2 section 6).",
+      "placeholder": true
+    },
+    {
+      "id": "u3-syn-propylaniline",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-syn-propylaniline",
+          "node": "u3-synthesis",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Benzene has to become 4-propylaniline. Pick the route.",
+          "correctOptionId": "rn",
+          "options": [
+            {
+              "id": "alk",
+              "text": "CH₃CH₂CH₂Cl and AlCl₃, nitrate, reduce NO₂",
+              "why": "The primary cation shifts, so the ring gets an isopropyl group, not a propyl chain."
+            },
+            {
+              "id": "rn",
+              "text": "Acylate, reduce C=O, nitrate, reduce NO₂",
+              "why": "The C=O becomes CH2 before nitration, so an o/p alkyl group steers the NO2 para. Reducing NO2 last gives the amine."
+            },
+            {
+              "id": "nr",
+              "text": "Acylate, nitrate, reduce C=O, reduce NO₂",
+              "why": "Nitrating while the ketone is on sends the NO2 meta, so the amine ends up meta to the chain."
+            }
+          ]
+        }
+      },
+      "explanation": "Put the chain on by acylation, then take the C=O down to CH2 before nitrating. The alkyl group then sends NO2 para, and reducing NO2 last gives 4-propylaniline.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step, Friedel-Crafts with one shift. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-syn-why-reduce-first",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-syn-why-reduce-first",
+          "node": "u3-synthesis",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "On the way to 4-propylaniline, the C=O is reduced before nitrating. Explain why.",
+          "correctOptionId": "class",
+          "options": [
+            {
+              "id": "twice",
+              "text": "It stops a second chain going on",
+              "why": "Acylation already stops at one. The order is about where the NO2 lands."
+            },
+            {
+              "id": "class",
+              "text": "The ketone would send NO₂ meta",
+              "why": "A C=O on the first carbon makes a meta director. Once it is CH2, the chain is an o/p alkyl, and para is one of its sites."
+            },
+            {
+              "id": "needs",
+              "text": "Nitration needs a plain alkyl ring to work",
+              "why": "Nitration also runs on rings with a C=O, as with methyl benzoate. The reason is where the NO2 lands."
+            }
+          ]
+        }
+      },
+      "explanation": "Reduce first because the class changes with the first atom. The ketone is a meta director, and the CH2 chain left after reduction is an o/p director, which puts the NO2 para.",
+      "provenance": "scripts/u3_pools.py: Rule 1: 1-phenylpropan-1-one withdrawer (m), propylbenzene alkyl (op). OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-syn-isomer",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-syn-isomer",
+          "node": "u3-synthesis",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Both orders give C6H4ClNO2. Pick the one that makes 1-chloro-4-nitrobenzene.",
+          "correctOptionId": "cn",
+          "options": [
+            {
+              "id": "either",
+              "text": "Either order works",
+              "why": "The formula matches either way, but the isomer does not. The first group decides o, m or p."
+            },
+            {
+              "id": "cn",
+              "text": "Chlorinate, then nitrate",
+              "why": "Cl goes on first and sends the NO2 o/p, so para is one of the main products."
+            },
+            {
+              "id": "nc",
+              "text": "Nitrate, then chlorinate",
+              "why": "That reaches the same formula, but NO2 sends the Cl meta. It makes the 1,3 isomer, a different compound."
+            }
+          ]
+        }
+      },
+      "explanation": "Matching the formula is not enough, because the isomer must match too. The first group decides where the second lands, so the o/p director Cl goes on first for the para target.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 1 and 2; both products C6H4ClNO2 by RDKit. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-syn-draw-acylbromo",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-syn-draw-acylbromo",
+          "node": "u3-synthesis",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Benzene: (1) CH₃COCl, AlCl₃, (2) Br₂, FeBr₃. Draw the product.",
+          "brief": "The first group decides where the second one lands.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 42.7,
+                  "y1": 54.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0,
+                  "order": 2
+                }
+              ]
+            },
+            "name": "benzene: 1) CH₃COCl, AlCl₃ 2) Br₂, FeBr₃"
+          },
+          "answer": {
+            "smiles": "CC(=O)c1cccc(Br)c1",
+            "inchi": "InChI=1S/C8H7BrO/c1-6(10)7-3-2-4-8(9)5-7/h2-5H,1H3",
+            "name": "1-(3-bromophenyl)ethan-1-one",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 26.3,
+                  "y1": 69.0,
+                  "x2": 35.9,
+                  "y2": 52.3
+                },
+                {
+                  "x1": 35.9,
+                  "y1": 52.3,
+                  "x2": 29.3,
+                  "y2": 40.8,
+                  "order": 2
+                },
+                {
+                  "x1": 35.9,
+                  "y1": 52.3,
+                  "x2": 55.2,
+                  "y2": 52.3
+                },
+                {
+                  "x1": 55.2,
+                  "y1": 52.3,
+                  "x2": 64.8,
+                  "y2": 69.0,
+                  "order": 2
+                },
+                {
+                  "x1": 64.8,
+                  "y1": 69.0,
+                  "x2": 84.0,
+                  "y2": 69.0
+                },
+                {
+                  "x1": 84.0,
+                  "y1": 69.0,
+                  "x2": 93.7,
+                  "y2": 52.3,
+                  "order": 2
+                },
+                {
+                  "x1": 93.7,
+                  "y1": 52.3,
+                  "x2": 84.1,
+                  "y2": 35.7
+                },
+                {
+                  "x1": 84.1,
+                  "y1": 35.7,
+                  "x2": 90.7,
+                  "y2": 24.2
+                },
+                {
+                  "x1": 84.1,
+                  "y1": 35.7,
+                  "x2": 64.8,
+                  "y2": 35.6,
+                  "order": 2
+                },
+                {
+                  "x1": 64.8,
+                  "y1": 35.6,
+                  "x2": 55.2,
+                  "y2": 52.3
+                }
+              ],
+              "labels": [
+                {
+                  "x": 26.3,
+                  "y": 40.6,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 93.7,
+                  "y": 24.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The acetyl group goes on first, and its C=O makes it a meta director, so the Br lands meta to it.",
+          "lookAt": "Look at which group is on the ring when Br₂ arrives.",
+          "misses": [
+            {
+              "id": "para",
+              "inchi": "InChI=1S/C8H7BrO/c1-6(10)7-2-4-8(9)5-3-7/h2-5H,1H3",
+              "smiles": "CC(=O)c1ccc(Br)cc1",
+              "name": "1-(4-bromophenyl)ethan-1-one",
+              "says": "That is the other order's product. Here the ketone is on first, and it sends the Br meta."
+            }
+          ]
+        }
+      },
+      "explanation": "Acylation comes first, so the bromine meets a meta director and goes meta. The other order gives the para isomer, which has the same formula but is a different compound.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2, step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-syn-draw-pentyl",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-syn-draw-pentyl",
+          "node": "u3-synthesis",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Benzene: (1) CH₃(CH₂)₃COCl, AlCl₃, (2) Zn(Hg), HCl. Draw the product.",
+          "brief": "Follow the five carbons through both steps.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 42.7,
+                  "y1": 54.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0,
+                  "order": 2
+                }
+              ]
+            },
+            "name": "benzene: 1) CH₃(CH₂)₃COCl, AlCl₃ 2) Zn(Hg), HCl"
+          },
+          "answer": {
+            "smiles": "CCCCCc1ccccc1",
+            "inchi": "InChI=1S/C11H16/c1-2-3-5-8-11-9-6-4-7-10-11/h4,6-7,9-10H,2-3,5,8H2,1H3",
+            "name": "pentylbenzene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 26.0,
+                  "x2": 32.0,
+                  "y2": 25.9
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 25.9,
+                  "x2": 39.0,
+                  "y2": 38.0
+                },
+                {
+                  "x1": 39.0,
+                  "y1": 38.0,
+                  "x2": 53.0,
+                  "y2": 38.0
+                },
+                {
+                  "x1": 53.0,
+                  "y1": 38.0,
+                  "x2": 60.0,
+                  "y2": 50.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 50.0,
+                  "x2": 74.0,
+                  "y2": 50.0
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 50.0,
+                  "x2": 81.1,
+                  "y2": 62.1,
+                  "order": 2
+                },
+                {
+                  "x1": 81.1,
+                  "y1": 62.1,
+                  "x2": 95.0,
+                  "y2": 62.0
+                },
+                {
+                  "x1": 95.0,
+                  "y1": 62.0,
+                  "x2": 102.0,
+                  "y2": 49.9,
+                  "order": 2
+                },
+                {
+                  "x1": 102.0,
+                  "y1": 49.9,
+                  "x2": 95.0,
+                  "y2": 37.8
+                },
+                {
+                  "x1": 95.0,
+                  "y1": 37.8,
+                  "x2": 81.0,
+                  "y2": 37.9,
+                  "order": 2
+                },
+                {
+                  "x1": 81.0,
+                  "y1": 37.9,
+                  "x2": 74.0,
+                  "y2": 50.0
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The acylium ion cannot shift, so the five-carbon chain goes on straight. Zn(Hg) and HCl then turn its C=O into CH2.",
+          "lookAt": "Keep the chain straight, and check that no C=O is left.",
+          "misses": [
+            {
+              "id": "branched",
+              "inchi": "InChI=1S/C11H16/c1-3-7-10(2)11-8-5-4-6-9-11/h4-6,8-10H,3,7H2,1-2H3",
+              "smiles": "CCCC(C)c1ccccc1",
+              "name": "the branched chain",
+              "says": "That chain is branched. It is what direct alkylation gives, since its cation shifts. Acylation keeps the chain straight."
+            },
+            {
+              "id": "ketone",
+              "inchi": "InChI=1S/C11H14O/c1-2-3-9-11(12)10-7-5-4-6-8-10/h4-8H,2-3,9H2,1H3",
+              "smiles": "CCCCC(=O)c1ccccc1",
+              "name": "the ketone after step 1",
+              "says": "That is the product of step 1. Zn(Hg) and HCl still have to turn the C=O into CH2."
+            }
+          ]
+        }
+      },
+      "explanation": "Acylate, then reduce. The acyl group goes on unrearranged and stops at one, and Clemmensen takes the C=O down to CH2, which leaves a straight pentyl chain.",
+      "provenance": "scripts/u3_pools.py: Rule 4: acylation, then C=O to CH2; the branched miss is Friedel-Crafts alkylation with one shift. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
   ],
@@ -3145,7 +6604,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Treat benzene with 2-chloro-2-methylpropane and AlCl₃. Pick the main product.",
+          "prompt": "Find the main product when 2-chloro-2-methylpropane and AlCl₃ alkylate benzene.",
           "correctOptionId": "t",
           "options": [
             {
@@ -3156,7 +6615,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "Benzene",
-              "why": "Benzene reacts with this cation readily; AlCl3 pulls off the chloride to make it."
+              "why": "AlCl3 pulls off the chloride to make the cation. Benzene attacks it readily."
             },
             {
               "id": "t",
@@ -3166,7 +6625,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The cation from 2-chloro-2-methylpropane ends up tertiary (shift: none), and the ring bonds to that carbon.",
+      "explanation": "The tert-butyl cation is already tertiary, so it ends up tertiary with no shift. Nothing more substituted is one shift away, and the ring bonds to that carbon.",
       "provenance": "scripts/u3_pools.py: Rule 4 one-shift cation model: none shift, tertiary cation. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3184,7 +6643,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Treat benzene with 1-chloropropane and AlCl₃. Pick the main product.",
+          "prompt": "Benzene picks up a three-carbon group from 1-chloropropane and AlCl₃.",
           "correctOptionId": "iso",
           "options": [
             {
@@ -3200,12 +6659,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "Benzene",
-              "why": "AlCl3 does activate 1-chloropropane. The trouble is what the cation does next, not whether it forms."
+              "why": "AlCl3 does activate 1-chloropropane. The trouble is what the cation does after it forms."
             }
           ]
         }
       },
-      "explanation": "The cation from 1-chloropropane ends up secondary (shift: hydride), and the ring bonds to that carbon.",
+      "explanation": "The cation from 1-chloropropane ends up secondary after a hydride shift, and the ring bonds to that carbon. It shifts because a secondary cation is more stable than a primary one, and the shift comes before the cation bonds.",
       "provenance": "scripts/u3_pools.py: Rule 4 one-shift cation model: hydride shift, secondary cation. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3223,28 +6682,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Treat benzene with 1-chloro-2-methylpropane and AlCl₃. Pick the main product.",
+          "prompt": "Predict the main product of benzene, 1-chloro-2-methylpropane and AlCl₃.",
           "correctOptionId": "t",
           "options": [
             {
               "id": "t",
               "text": "Tert-butylbenzene",
-              "why": "The primary cation's neighbour carries an H; a hydride shift makes a tertiary cation, and the ring bonds there."
+              "why": "The primary cation's neighbour carries an H. A hydride shift makes a tertiary cation, which is where the ring bonds."
             },
             {
               "id": "iso",
               "text": "Isobutylbenzene",
-              "why": "That keeps the primary carbon. A tertiary cation is one hydride shift away, so it shifts."
+              "why": "That keeps the primary carbon. With a tertiary cation one hydride shift away, the cation shifts."
             },
             {
               "id": "sec",
               "text": "Butan-2-ylbenzene",
-              "why": "A methyl shift would give this secondary cation, but a hydride shift gives a tertiary one, and the more substituted cation wins."
+              "why": "A methyl shift would give this secondary cation. A hydride shift gives a tertiary one instead, which wins because it is more substituted."
             }
           ]
         }
       },
-      "explanation": "The cation from 1-chloro-2-methylpropane ends up tertiary (shift: hydride), and the ring bonds to that carbon.",
+      "explanation": "Its neighbour carries an H, so the primary cation from 1-chloro-2-methylpropane ends up tertiary after a hydride shift. The ring then bonds to that more substituted carbon.",
       "provenance": "scripts/u3_pools.py: Rule 4 one-shift cation model: hydride shift, tertiary cation. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3262,13 +6721,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Treat benzene with 1-chloro-2,2-dimethylpropane and AlCl₃. Pick the main product.",
+          "prompt": "Say what mostly forms from benzene, 1-chloro-2,2-dimethylpropane and AlCl₃.",
           "correctOptionId": "tam",
           "options": [
             {
               "id": "tam",
               "text": "(2-methylbutan-2-yl)benzene",
-              "why": "The neighbouring carbon has no H, so a methyl shifts instead. The cation becomes tertiary and the ring bonds there."
+              "why": "The neighbouring carbon has no H, so a methyl shifts instead. That makes the cation tertiary, which is where the ring bonds."
             },
             {
               "id": "neo",
@@ -3278,12 +6737,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "t",
               "text": "Tert-butylbenzene",
-              "why": "That loses a carbon. A shift moves a group; it never removes one."
+              "why": "That product has lost a carbon, which a shift cannot do, because a shift moves a group and never removes one."
             }
           ]
         }
       },
-      "explanation": "The cation from 1-chloro-2,2-dimethylpropane ends up tertiary (shift: methyl), and the ring bonds to that carbon.",
+      "explanation": "With no H on the next carbon, a methyl moves instead. The cation from 1-chloro-2,2-dimethylpropane still ends up tertiary after a methyl shift, so that is where the ring bonds.",
       "provenance": "scripts/u3_pools.py: Rule 4 one-shift cation model: methyl shift, tertiary cation. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3301,28 +6760,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Alkylate benzene with CH₃Cl and AlCl₃. Pick the problem you hit.",
+          "prompt": "Methylating benzene with CH₃Cl and AlCl₃ runs into a problem.",
           "correctOptionId": "poly",
           "options": [
             {
               "id": "meta",
               "text": "The second group goes meta",
-              "why": "CH3 is an o/p director. Extra methyls go ortho and para, which only adds to the mixture."
+              "why": "CH3 is an o/p director, so extra methyls go o/p. The mixture only grows."
             },
             {
               "id": "poly",
               "text": "The product alkylates again",
-              "why": "Toluene is more reactive than benzene, because CH3 activates the ring. It competes for the electrophile and picks up more methyl groups."
+              "why": "Toluene is more reactive than benzene, because CH3 activates the ring. It competes for the electrophile, picking up more methyl groups."
             },
             {
               "id": "stop",
               "text": "It stops cleanly at one group",
-              "why": "That is acylation, where the product is deactivated. An alkyl product is activated."
+              "why": "That is acylation, where the ketone product deactivates the ring. An alkyl group activates it instead."
             }
           ]
         }
       },
-      "explanation": "Each alkyl group activates the ring, so the product outcompetes benzene: polyalkylation. Acylation does not have this problem.",
+      "explanation": "Because each alkyl group activates the ring, the product outcompetes benzene. This is polyalkylation, and acylation does not have the problem.",
       "provenance": "scripts/u3_pools.py: Rule 1: the alkyl product is in a faster tier than benzene. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3340,18 +6799,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Try to alkylate nitrobenzene with 2-chloropropane and AlCl₃. Pick the outcome.",
+          "prompt": "Nitrobenzene goes into a flask with 2-chloropropane and AlCl₃.",
           "correctOptionId": "none",
           "options": [
             {
               "id": "para",
               "text": "The para product",
-              "why": "NO2 does not direct para, and the ring does not react anyway."
+              "why": "NO2 does not direct para. Besides, this ring does not react at all."
             },
             {
               "id": "none",
-              "text": "No reaction, nitrobenzene is recovered",
-              "why": "A nitro group makes the ring too electron poor for a Friedel-Crafts electrophile. Nothing happens."
+              "text": "No reaction, nitrobenzene comes back",
+              "why": "A nitro group makes the ring too electron poor for a Friedel-Crafts electrophile, so no reaction takes place."
             },
             {
               "id": "meta",
@@ -3361,7 +6820,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Friedel-Crafts fails on rings carrying a strong withdrawer such as NO2.",
+      "explanation": "Friedel-Crafts fails on rings carrying a strong withdrawer such as NO2. The nitro group leaves the ring too electron poor to attack a Friedel-Crafts electrophile, so you get nitrobenzene back.",
       "provenance": "scripts/u3_pools.py: Rule 1 withdrawer; Friedel-Crafts failure rule. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on a ring carrying a withdrawer.",
       "placeholder": true
     },
@@ -3379,13 +6838,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Treat benzene with 2-chloropropane and AlCl₃. Pick the main monoalkyl product.",
+          "prompt": "Identify the main monoalkyl product from benzene with 2-chloropropane and AlCl₃.",
           "correctOptionId": "iso",
           "options": [
             {
               "id": "iso",
               "text": "Isopropylbenzene",
-              "why": "The secondary cation forms at the middle carbon and has no better cation one shift away. It bonds as is."
+              "why": "The secondary cation forms at the middle carbon and has no better cation one shift away, so it bonds to the ring as it is."
             },
             {
               "id": "n",
@@ -3395,12 +6854,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "di",
               "text": "1,4-Diisopropylbenzene",
-              "why": "Some of that does form, since isopropylbenzene is activated. The main monoalkyl product is isopropylbenzene."
+              "why": "Some of that does form, since the isopropyl group activates the ring. The main monoalkyl product is isopropylbenzene."
             }
           ]
         }
       },
-      "explanation": "A secondary cation with no better neighbour bonds as is: isopropylbenzene.",
+      "explanation": "The secondary cation from 2-chloropropane has no more substituted carbon one shift away, so it bonds as it is and gives isopropylbenzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 one-shift cation model: no shift. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3420,28 +6879,28 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Treat toluene with NBS and light. Pick the product.",
+          "prompt": "Predict what NBS and light do to toluene.",
           "correctOptionId": "bn",
           "options": [
             {
               "id": "none",
               "text": "Toluene",
-              "why": "Toluene has three benzylic H, so the reaction runs."
+              "why": "Toluene has three benzylic H, which is why the reaction runs."
             },
             {
               "id": "bn",
               "text": "(bromomethyl)benzene",
-              "why": "The benzylic C-H breaks, because the radical it leaves is stabilised by the ring. Br goes on the CH3 carbon."
+              "why": "The benzylic C-H breaks, because the ring stabilises the radical it leaves. Br goes on the CH3 carbon."
             },
             {
               "id": "ring",
               "text": "1-bromo-4-methylbenzene",
-              "why": "Ring bromination needs a Lewis acid and gives an electrophile. NBS and light make radicals, which take the benzylic H."
+              "why": "Ring bromination needs a Lewis acid to make an electrophile. NBS with light makes radicals, which take the benzylic H."
             }
           ]
         }
       },
-      "explanation": "NBS and light brominate the benzylic carbon: the sp3 carbon bonded to the ring, whose radical the ring stabilises.",
+      "explanation": "NBS and light brominate the benzylic carbon, the sp3 carbon bonded to the ring, whose radical the ring stabilises. Toluene has only one such carbon, so Br goes on the CH3.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic bromination on the one benzylic carbon. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3459,18 +6918,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Treat ethylbenzene with NBS and light. Pick the product.",
+          "prompt": "With NBS and light, ethylbenzene takes one Br on a particular carbon.",
           "correctOptionId": "alpha",
           "options": [
             {
               "id": "ring",
               "text": "1-bromo-4-ethylbenzene",
-              "why": "Radical conditions leave the ring C-H alone; the benzylic C-H is far weaker."
+              "why": "Radical conditions leave the ring C-H alone because the benzylic C-H is far weaker."
             },
             {
               "id": "alpha",
               "text": "(1-bromoethyl)benzene",
-              "why": "Only the CH2 next to the ring is benzylic. Its radical is stabilised by the ring, so Br goes there."
+              "why": "Only the CH2 next to the ring is benzylic. Br goes there because the ring stabilises its radical."
             },
             {
               "id": "beta",
@@ -3480,7 +6939,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "NBS and light brominate the benzylic carbon: the sp3 carbon bonded to the ring, whose radical the ring stabilises.",
+      "explanation": "Only the CH2 next to the ring is benzylic, so its radical is the one the ring stabilises. Br goes there, giving (1-bromoethyl)benzene.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic bromination on the one benzylic carbon. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3498,7 +6957,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Treat isopropylbenzene with NBS and light. Pick the product.",
+          "prompt": "Identify the product of isopropylbenzene with NBS and light.",
           "correctOptionId": "tert",
           "options": [
             {
@@ -3509,7 +6968,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "tert",
               "text": "(2-bromopropan-2-yl)benzene",
-              "why": "The one benzylic H sits on a carbon that becomes a tertiary benzylic radical: the best radical on offer."
+              "why": "The one benzylic H sits on a carbon that becomes a tertiary benzylic radical, the best radical on offer."
             },
             {
               "id": "prim",
@@ -3519,7 +6978,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "NBS and light brominate the benzylic carbon: the sp3 carbon bonded to the ring, whose radical the ring stabilises.",
+      "explanation": "The single benzylic H sits on a carbon that becomes a tertiary benzylic radical, the best radical on offer, so Br replaces that H.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic bromination on the one benzylic carbon. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3537,7 +6996,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Treat propylbenzene with NBS and light. Pick the product.",
+          "prompt": "Mark the carbon of propylbenzene that takes the Br from NBS and light.",
           "correctOptionId": "alpha",
           "options": [
             {
@@ -3548,17 +7007,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "gamma",
               "text": "(3-bromopropyl)benzene",
-              "why": "The end CH3 is primary and far from the ring: the worst radical in the chain."
+              "why": "Being primary and far from the ring, the end CH3 gives the worst radical in the chain."
             },
             {
               "id": "alpha",
               "text": "(1-bromopropyl)benzene",
-              "why": "The CH2 bonded to the ring is the benzylic one. Br goes there."
+              "why": "Br goes on the CH2 bonded to the ring, because that is the benzylic carbon."
             }
           ]
         }
       },
-      "explanation": "NBS and light brominate the benzylic carbon: the sp3 carbon bonded to the ring, whose radical the ring stabilises.",
+      "explanation": "Br goes on the CH2 bonded to the ring, because benzylic resonance helps that radical more than one extra alkyl group helps the carbon next door.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic bromination on the one benzylic carbon. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3576,13 +7035,13 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Treat tert-butylbenzene with NBS and light. Pick the outcome.",
+          "prompt": "Shine light on tert-butylbenzene with NBS.",
           "correctOptionId": "none",
           "options": [
             {
               "id": "ring",
               "text": "Br on the ring, para",
-              "why": "Radical conditions do not attack the ring; that needs Br2 and a Lewis acid."
+              "why": "Radical conditions do not attack the ring. That needs Br2 and a Lewis acid."
             },
             {
               "id": "none",
@@ -3597,7 +7056,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "No benzylic H, no benzylic bromination.",
+      "explanation": "The carbon bonded to the ring carries three CH3 groups and no H, so the radical has nothing to take. With no benzylic H there is no benzylic bromination.",
       "provenance": "scripts/u3_pools.py: benzylic H count 0. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3626,7 +7085,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "2",
-              "why": "Only the CH2 bonded to the ring is benzylic, and it carries two H."
+              "why": "Only the CH2 bonded to the ring is benzylic. It carries two H."
             },
             {
               "id": "three",
@@ -3636,7 +7095,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Two benzylic H, both on the CH2 bonded to the ring.",
+      "explanation": "Ethylbenzene has two benzylic H, both on the CH2 bonded to the ring. The CH3 sits one carbon further out, so its H are not benzylic.",
       "provenance": "scripts/u3_pools.py: benzylic H count from RDKit: 2. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3656,7 +7115,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Heat toluene with KMnO₄, then acidify. Pick the product.",
+          "prompt": "Toluene heated with KMnO₄, then acidified, gives one product.",
           "correctOptionId": "acid",
           "options": [
             {
@@ -3667,17 +7126,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "ald",
               "text": "Benzaldehyde",
-              "why": "Hot KMnO4 does not stop at the aldehyde; it goes on to the acid."
+              "why": "Hot KMnO4 does not stop at the aldehyde. It goes on to the acid."
             },
             {
               "id": "phenol",
               "text": "Phenol",
-              "why": "The ring is not touched, and no O goes onto it. The CH3 carbon becomes COOH."
+              "why": "Nothing touches the ring. No O goes onto it; the CH3 carbon becomes COOH."
             }
           ]
         }
       },
-      "explanation": "Every side chain with a benzylic H is cut back to COOH; a side chain with no benzylic H survives.",
+      "explanation": "Hot KMnO4 attacks the benzylic C-H and keeps going until that carbon is COOH, so toluene's CH3 becomes the COOH of benzoic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3695,18 +7154,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Heat ethylbenzene with KMnO₄, then acidify. Pick the product.",
+          "prompt": "Work out how much of ethylbenzene's chain survives hot KMnO₄, then acid.",
           "correctOptionId": "acid",
           "options": [
             {
               "id": "acid",
               "text": "Benzoic acid",
-              "why": "The whole chain is cut back to one carbon: the benzylic carbon becomes COOH and the rest leaves."
+              "why": "The whole chain is cut back to one carbon. The benzylic carbon becomes COOH and the rest leaves."
             },
             {
               "id": "long",
               "text": "2-phenylacetic acid",
-              "why": "The benzylic carbon is the one that is attacked, so it becomes COOH. The chain does not survive beyond it."
+              "why": "KMnO4 attacks the benzylic carbon, turning it into COOH. Nothing beyond it survives."
             },
             {
               "id": "ket",
@@ -3716,7 +7175,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Every side chain with a benzylic H is cut back to COOH; a side chain with no benzylic H survives.",
+      "explanation": "Every side chain with a benzylic H is cut back to COOH, while a side chain with no benzylic H survives. Ethylbenzene's CH2 is benzylic, so the chain shrinks to one carbon and you get benzoic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3734,7 +7193,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Heat 1,4-dimethylbenzene with KMnO₄, then acidify. Pick the product.",
+          "prompt": "Predict the product of heating 1,4-dimethylbenzene with KMnO₄, then acid.",
           "correctOptionId": "di",
           "options": [
             {
@@ -3745,17 +7204,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "1,4-dimethylbenzene",
-              "why": "Each methyl has three benzylic H, so it is oxidised."
+              "why": "Each methyl has three benzylic H. KMnO4 oxidises both."
             },
             {
               "id": "di",
               "text": "Terephthalic acid",
-              "why": "Both CH3 groups have benzylic H, so both become COOH."
+              "why": "Each CH3 carries benzylic H, so KMnO4 turns both into COOH."
             }
           ]
         }
       },
-      "explanation": "Every side chain with a benzylic H is cut back to COOH; a side chain with no benzylic H survives.",
+      "explanation": "Each CH3 carries benzylic H, so each one becomes COOH. Two methyls give two acids, terephthalic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3773,7 +7232,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Heat 1-tert-butyl-4-methylbenzene with KMnO₄, then acidify. Pick the product.",
+          "prompt": "Work out what 1-tert-butyl-4-methylbenzene becomes with hot KMnO₄, then acid.",
           "correctOptionId": "one",
           "options": [
             {
@@ -3784,17 +7243,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "both",
               "text": "Terephthalic acid",
-              "why": "The tert-butyl group has no benzylic H, so KMnO4 cannot start on it."
+              "why": "KMnO4 cannot start on the tert-butyl group because it has no benzylic H."
             },
             {
               "id": "none",
               "text": "1-tert-butyl-4-methylbenzene",
-              "why": "The CH3 still has three benzylic H, so that side reacts."
+              "why": "With three benzylic H still on the CH3, that side reacts."
             }
           ]
         }
       },
-      "explanation": "Every side chain with a benzylic H is cut back to COOH; a side chain with no benzylic H survives.",
+      "explanation": "The CH3 has benzylic H, so it becomes COOH. The tert-butyl carbon bonded to the ring has none, so that group survives and the product is 4-tert-butylbenzoic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3812,18 +7271,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Heat tert-butylbenzene with KMnO₄. Pick the outcome.",
+          "prompt": "Say what hot KMnO₄ does to tert-butylbenzene.",
           "correctOptionId": "none",
           "options": [
             {
               "id": "ring",
-              "text": "The ring is oxidised",
-              "why": "The aromatic ring resists KMnO4; only benzylic C-H bonds are attacked."
+              "text": "KMnO₄ oxidises the ring",
+              "why": "KMnO4 attacks only benzylic C-H bonds. The aromatic ring resists it."
             },
             {
               "id": "none",
               "text": "No oxidation",
-              "why": "The carbon bonded to the ring has no H, so KMnO4 has nowhere to start."
+              "why": "KMnO4 has nowhere to start, because the carbon bonded to the ring has no H."
             },
             {
               "id": "acid",
@@ -3833,7 +7292,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "No benzylic H, no reaction. tert-Butyl groups survive KMnO4.",
+      "explanation": "A tert-butyl group survives KMnO4 because it has no benzylic H.",
       "provenance": "scripts/u3_pools.py: benzylic H count 0. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3851,7 +7310,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Compare toluene with benzoic acid. Pick what oxidation did to the ring.",
+          "prompt": "Once toluene's CH₃ has become COOH, the ring goes into its next EAS.",
           "correctOptionId": "flip",
           "options": [
             {
@@ -3867,12 +7326,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "more",
               "text": "It made the ring more activated",
-              "why": "The carbonyl withdraws electrons, so the ring becomes slower, not faster."
+              "why": "The carbonyl pulls electrons out of the ring. A poorer ring reacts slower."
             }
           ]
         }
       },
-      "explanation": "Oxidising CH3 to COOH flips o/p to meta. Use it to reach meta patterns that an alkyl group cannot give.",
+      "explanation": "Oxidising CH3 to COOH flips o/p to meta. COOH has a C=O on its first carbon, so it withdraws where CH3 donated. Use the oxidation to reach meta patterns that an alkyl group cannot give.",
       "provenance": "scripts/u3_pools.py: Rule 1 on both structures. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3892,18 +7351,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Treat benzene with Na, NH₃(l) and EtOH. Pick the product.",
+          "prompt": "Name the product of a Birch reduction of benzene (Na, NH₃(l), EtOH).",
           "correctOptionId": "14",
           "options": [
             {
               "id": "14",
               "text": "Cyclohexa-1,4-diene",
-              "why": "Two para carbons pick up H and the two C=C left are not conjugated."
+              "why": "Two para carbons pick up H, which leaves two C=C that are not conjugated."
             },
             {
               "id": "13",
               "text": "Cyclohexa-1,3-diene",
-              "why": "The Birch product's two C=C are separated by sp3 carbons on both sides, not next to each other."
+              "why": "In the Birch product an sp3 carbon sits on each side between the two C=C. They are not next to each other."
             },
             {
               "id": "hex",
@@ -3913,7 +7372,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene.",
+      "explanation": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene. Only two H go on, so two C=C remain, with an sp3 carbon on each side between them.",
       "provenance": "scripts/u3_pools.py: Rule 4 Birch placement. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3931,18 +7390,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Treat anisole with Na, NH₃(l) and EtOH. Pick the product.",
+          "prompt": "Choose the diene anisole gives under Birch conditions (Na, NH₃(l), EtOH).",
           "correctOptionId": "on",
           "options": [
             {
               "id": "13",
               "text": "1-methoxycyclohexa-1,3-diene",
-              "why": "Birch dienes are 1,4, not conjugated."
+              "why": "A Birch diene is 1,4. Its two C=C have sp3 carbons between them, so they are not conjugated."
             },
             {
               "id": "on",
               "text": "1-methoxycyclohexa-1,4-diene",
-              "why": "OMe is a donor, so its carbon stays on a C=C. The sp3 carbons are ortho and meta to it."
+              "why": "OMe is a donor, and a donor's carbon stays on a C=C. The sp3 carbons are ortho and meta to it."
             },
             {
               "id": "off",
@@ -3952,7 +7411,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene.",
+      "explanation": "OMe is a donor, so its carbon stays on a C=C. The two sp3 carbons land ortho and meta to it, which gives 1-methoxycyclohexa-1,4-diene.",
       "provenance": "scripts/u3_pools.py: Rule 4 Birch placement. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Birch regiochemistry: a donor's ring carbon stays on a C=C, a withdrawer's goes sp3.",
       "placeholder": true
     },
@@ -3970,7 +7429,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Treat benzoic acid with Na, NH₃(l) and EtOH. Pick the product.",
+          "prompt": "Predict what benzoic acid gives with Na, NH₃(l) and EtOH.",
           "correctOptionId": "sp3",
           "options": [
             {
@@ -3981,7 +7440,7 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "full",
               "text": "Cyclohexanecarboxylic acid",
-              "why": "Birch adds two H, not six."
+              "why": "Birch adds only two H, and this product has gained six."
             },
             {
               "id": "sp3",
@@ -3991,7 +7450,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene.",
+      "explanation": "COOH is a withdrawer, so its carbon is the one that picks up H and goes sp3. The two C=C sit away from it, as in cyclohexa-2,5-diene-1-carboxylic acid.",
       "provenance": "scripts/u3_pools.py: Rule 4 Birch placement. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Birch regiochemistry: a donor's ring carbon stays on a C=C, a withdrawer's goes sp3.",
       "placeholder": true
     },
@@ -4009,7 +7468,7 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Treat toluene with Na, NH₃(l) and EtOH. Pick the product.",
+          "prompt": "Toluene goes through a Birch reduction with Na, NH₃(l) and EtOH.",
           "correctOptionId": "on",
           "options": [
             {
@@ -4020,17 +7479,17 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "13",
               "text": "1-methylcyclohexa-1,3-diene",
-              "why": "The Birch diene is 1,4: the two C=C are not conjugated."
+              "why": "The Birch diene is 1,4, with two C=C that are not conjugated."
             },
             {
               "id": "on",
               "text": "1-methylcyclohexa-1,4-diene",
-              "why": "An alkyl group behaves like a donor: its carbon stays on a C=C."
+              "why": "An alkyl group behaves like a donor, and a donor's carbon stays on a C=C."
             }
           ]
         }
       },
-      "explanation": "Birch reduction adds H to two para carbons and leaves a nonconjugated 1,4-diene.",
+      "explanation": "An alkyl group behaves like a donor here, so the CH3 carbon stays on a C=C. That gives 1-methylcyclohexa-1,4-diene.",
       "provenance": "scripts/u3_pools.py: Rule 4 Birch placement. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Birch regiochemistry: a donor's ring carbon stays on a C=C, a withdrawer's goes sp3.",
       "placeholder": true
     },
@@ -4048,18 +7507,18 @@ export const U3_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Look at cyclohexa-1,4-diene. Pick what it is.",
+          "prompt": "Describe the pi system of cyclohexa-1,4-diene.",
           "correctOptionId": "no",
           "options": [
             {
               "id": "arom",
               "text": "Still aromatic",
-              "why": "Two sp3 carbons break the ring's p orbital loop. The aromaticity is gone."
+              "why": "Two sp3 carbons break the ring's loop of p orbitals. With the loop broken, aromaticity is gone."
             },
             {
               "id": "no",
               "text": "Not aromatic, and the C=C are not conjugated",
-              "why": "Two sp3 carbons sit between the C=C bonds, so the pi bonds never share a p orbital system."
+              "why": "Two sp3 carbons sit between the C=C bonds, which keeps the pi bonds from sharing a p orbital system."
             },
             {
               "id": "conj",
@@ -4069,7 +7528,7 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The Birch product has isolated C=C bonds and no aromaticity.",
+      "explanation": "The Birch product has isolated C=C bonds and no aromaticity. Two sp3 carbons break the ring's p orbital loop, so the pi bonds cannot share one system.",
       "provenance": "scripts/u3_pools.py: RDKit conjugation and aromatic flags on cyclohexa-1,4-diene. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4093,12 +7552,12 @@ export const U3_POOLS: UnitPools = {
             {
               "id": "four",
               "text": "4",
-              "why": "Four sp3 carbons would leave only one C=C. Birch keeps two."
+              "why": "Four sp3 carbons would leave only one C=C, whereas Birch keeps two."
             },
             {
               "id": "six",
               "text": "6",
-              "why": "That is cyclohexane, which needs full hydrogenation."
+              "why": "That is cyclohexane, which takes full hydrogenation. Birch stops at a diene."
             },
             {
               "id": "two",
@@ -4108,8 +7567,1789 @@ export const U3_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Two sp3 carbons, para to each other, between the two C=C.",
+      "explanation": "The product has two sp3 carbons, para to each other, between the two C=C. They are the two carbons that each picked up an H, which is why there are two and not more.",
       "provenance": "scripts/u3_pools.py: RDKit hybridisation count: 2. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+  ],
+  "u3-quiz-b": [
+    {
+      "id": "u3-qb-reagent",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qb-reagent",
+          "node": "u3-quiz-b",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Bromobenzene becomes 4-bromobenzenesulfonic acid. Pick the reagent.",
+          "correctOptionId": "so3",
+          "options": [
+            {
+              "id": "acid",
+              "text": "H₃O⁺, heat",
+              "why": "Hot dilute acid takes an SO3H off a ring. It cannot put one on."
+            },
+            {
+              "id": "so3",
+              "text": "SO₃, H₂SO₄",
+              "why": "SO3 is the electrophile that puts SO3H on. Br directs o/p, so the SO3H can land para to it."
+            },
+            {
+              "id": "no2",
+              "text": "HNO₃, H₂SO₄",
+              "why": "That makes NO2+, which would put a nitro group on, not SO3H."
+            },
+            {
+              "id": "br",
+              "text": "Br₂, FeBr₃",
+              "why": "That adds a second Br. The new group in the product is SO3H."
+            }
+          ]
+        }
+      },
+      "explanation": "Read what changed: an SO3H appeared para to the Br. SO3 in H2SO4 is the reagent that adds SO3H, and Br, an o/p director, lets it go para.",
+      "provenance": "scripts/u3_pools.py: Rule 2 run for each reagent's electrophile on bromobenzene; only SO3H reaches the product. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qb-start",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qb-start",
+          "node": "u3-quiz-b",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "CH₃CH₂COCl and AlCl₃ gave 1-(4-ethylphenyl)propan-1-one. Pick the start.",
+          "correctOptionId": "eb",
+          "options": [
+            {
+              "id": "pp",
+              "text": "1-Phenylpropan-1-one",
+              "why": "This ring already carries a C=O, a withdrawer, and Friedel-Crafts fails on it."
+            },
+            {
+              "id": "eb",
+              "text": "Ethylbenzene",
+              "why": "The ethyl group sends the acyl group o/p, so the para product forms. The ethyl stays, and the new chain is the propanoyl group."
+            },
+            {
+              "id": "pb",
+              "text": "Propylbenzene",
+              "why": "That ring would keep a propyl group in the product. The product has an ethyl group on the ring."
+            },
+            {
+              "id": "bz",
+              "text": "Benzene",
+              "why": "Benzene gives 1-phenylpropan-1-one, with nothing else on the ring. Acylation stops at one."
+            }
+          ]
+        }
+      },
+      "explanation": "Take the new acyl group off the product and see what ring is left. That is ethylbenzene, whose o/p director puts the acyl group para.",
+      "provenance": "scripts/u3_pools.py: Rule 2 with the propanoyl electrophile on each start, with the Friedel-Crafts failure rule. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on a ring carrying a withdrawer.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qb-why-acyl",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qb-why-acyl",
+          "node": "u3-quiz-b",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "On benzene, CH₃Cl with AlCl₃ adds more than once, but CH₃COCl adds once. Pick why.",
+          "correctOptionId": "deact",
+          "options": [
+            {
+              "id": "shift",
+              "text": "The acyl group shifts and blocks the ring",
+              "why": "Acylium ions do not shift, and nothing is blocked. The C=O pulls on the ring, which makes a second acylation slow."
+            },
+            {
+              "id": "deact",
+              "text": "A methyl speeds the ring; a ketone slows it",
+              "why": "After one step the ring carries a new group. A methyl activates, so toluene reacts faster than benzene and keeps going. An acetyl C=O deactivates, so the ketone waits."
+            },
+            {
+              "id": "used",
+              "text": "The acyl chloride runs out sooner",
+              "why": "Both reagents can be used in the same amounts. What differs is what the first group does to the ring."
+            }
+          ]
+        }
+      },
+      "explanation": "The first group decides. A methyl is an activator, so the product reacts faster than benzene and picks up more groups. An acyl C=O is a withdrawer, so the ketone is slower and acylation stops at one.",
+      "provenance": "scripts/u3_pools.py: Rule 1: toluene alkyl, acetophenone withdrawer. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qb-sulfo-back",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qb-sulfo-back",
+          "node": "u3-quiz-b",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Heating 4-ethylbenzenesulfonic acid in dilute acid gives ethylbenzene. Pick why.",
+          "correctOptionId": "eq",
+          "options": [
+            {
+              "id": "nuc",
+              "text": "Water swaps the SO₃H for OH",
+              "why": "That would give a phenol. The product has H where SO3H was, which is sulfonation run in reverse."
+            },
+            {
+              "id": "et",
+              "text": "The ethyl group pushes the SO₃H off",
+              "why": "The ethyl group stays put and plays no part. Water and heat are what take the SO3H off."
+            },
+            {
+              "id": "eq",
+              "text": "Sulfonation is reversible; water drives it back",
+              "why": "Sulfonation is an equilibrium, and water is a product of the reverse step. Plenty of water with heat pushes it back, so H returns where SO3H was."
+            }
+          ]
+        }
+      },
+      "explanation": "Sulfonation is an equilibrium. Plenty of water with heat pushes it backwards, so the SO3H comes off and H goes back on the ring.",
+      "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS returns ethylbenzene. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qb-space-u1-shift",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qb-space-u1-shift",
+          "node": "u3-quiz-b",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Benzene meets 2-chloro-3-methylbutane and AlCl₃. Pick the main product.",
+          "correctOptionId": "shift",
+          "options": [
+            {
+              "id": "shift",
+              "text": "(2-Methylbutan-2-yl)benzene",
+              "why": "The secondary cation takes a hydride from the next carbon and becomes tertiary, the same shift as in SN1 and E1. The ring bonds to that carbon."
+            },
+            {
+              "id": "none",
+              "text": "(3-Methylbutan-2-yl)benzene",
+              "why": "That keeps the first, secondary cation. A hydride shift from next door makes it tertiary before the ring can bond."
+            },
+            {
+              "id": "prim",
+              "text": "(3-Methylbutyl)benzene",
+              "why": "No shift makes a primary cation. A cation moves to a more substituted carbon, never a less substituted one."
+            }
+          ]
+        }
+      },
+      "explanation": "AlCl3 makes the same cation SN1 makes, and it shifts the same way. The secondary cation takes a hydride and becomes tertiary, so the ring bonds to the tertiary carbon.",
+      "provenance": "scripts/u3_pools.py: Rule 4: Friedel-Crafts with at most one 1,2 shift; the model made a hydride shift to a tertiary cation. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qb-space-directing",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qb-space-directing",
+          "node": "u3-quiz-b",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Nitrate 1-ethyl-4-nitrobenzene once more. Pick the main product.",
+          "correctOptionId": "et",
+          "options": [
+            {
+              "id": "none",
+              "text": "No reaction",
+              "why": "One NO2 slows the ring, but the ethyl group still activates it. Nitration goes on."
+            },
+            {
+              "id": "et",
+              "text": "NO₂ ortho to the ethyl group",
+              "why": "The ethyl group is in a faster tier than NO2, so it decides, and its para seat is taken. Its ortho carbons are also meta to the NO2, so both groups agree."
+            },
+            {
+              "id": "no2",
+              "text": "NO₂ ortho to the first NO₂",
+              "why": "Neither group points there. That carbon is meta to the ethyl group and ortho to the NO2."
+            }
+          ]
+        }
+      },
+      "explanation": "The ethyl group is in a faster tier than the NO2, so it decides where the new NO2 goes. Its ortho carbons are also meta to the first NO2, so both groups agree.",
+      "provenance": "scripts/u3_pools.py: Rules 1 and 2 on 1-ethyl-4-nitrobenzene: alkyl leads, its ortho sites are meta to the nitro group. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qb-fc-fails",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qb-fc-fails",
+          "node": "u3-quiz-b",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Only one of these rings gives no product with CH₃COCl and AlCl₃.",
+          "correctOptionId": "mb",
+          "options": [
+            {
+              "id": "an",
+              "text": "Anisole",
+              "why": "OCH3 speeds the ring up, so acylation goes well."
+            },
+            {
+              "id": "tol",
+              "text": "Toluene",
+              "why": "CH3 speeds the ring up, so acylation goes well."
+            },
+            {
+              "id": "mb",
+              "text": "Methyl benzoate",
+              "why": "The ester C=O on the first carbon makes a withdrawer, and Friedel-Crafts fails on a ring with a withdrawer."
+            },
+            {
+              "id": "cl",
+              "text": "Chlorobenzene",
+              "why": "Cl slows the ring, but not enough to stop Friedel-Crafts. Chlorobenzene is acylated at ortho and para."
+            }
+          ]
+        }
+      },
+      "explanation": "Friedel-Crafts fails on a ring carrying a withdrawer, such as an ester's C=O. A halogen slows the ring, but it still reacts.",
+      "provenance": "scripts/u3_pools.py: Rule 1 class of each ring's group, with the Friedel-Crafts failure rule. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on a ring carrying a withdrawer.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qb-draw-acyl",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-qb-draw-acyl",
+          "node": "u3-quiz-b",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Benzene: (CH₃)₂CHCOCl, AlCl₃. Draw the product.",
+          "brief": "Draw the whole product.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 42.7,
+                  "y1": 54.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0,
+                  "order": 2
+                }
+              ]
+            },
+            "name": "benzene + (CH₃)₂CHCOCl, AlCl₃"
+          },
+          "answer": {
+            "smiles": "CC(C)C(=O)c1ccccc1",
+            "inchi": "InChI=1S/C10H12O/c1-8(2)10(11)9-6-4-3-5-7-9/h3-8H,1-2H3",
+            "name": "2-methyl-1-phenylpropan-1-one",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 52.1,
+                  "x2": 36.7,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 36.7,
+                  "y1": 52.1,
+                  "x2": 46.0,
+                  "y2": 68.2
+                },
+                {
+                  "x1": 36.7,
+                  "y1": 52.1,
+                  "x2": 46.0,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 35.9,
+                  "x2": 39.7,
+                  "y2": 25.0,
+                  "order": 2
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 35.9,
+                  "x2": 64.7,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 64.7,
+                  "y1": 35.9,
+                  "x2": 74.0,
+                  "y2": 19.8,
+                  "order": 2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 19.8,
+                  "x2": 92.7,
+                  "y2": 19.8
+                },
+                {
+                  "x1": 92.7,
+                  "y1": 19.8,
+                  "x2": 102.0,
+                  "y2": 36.0,
+                  "order": 2
+                },
+                {
+                  "x1": 102.0,
+                  "y1": 36.0,
+                  "x2": 92.7,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 92.7,
+                  "y1": 52.1,
+                  "x2": 74.0,
+                  "y2": 52.1,
+                  "order": 2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 52.1,
+                  "x2": 64.7,
+                  "y2": 35.9
+                }
+              ],
+              "labels": [
+                {
+                  "x": 36.7,
+                  "y": 24.8,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "AlCl3 makes the acylium ion, which bonds to the ring through its C=O carbon. It does not rearrange, so the branch stays where it was.",
+          "lookAt": "Keep the C=O, and bond the ring to the C=O carbon.",
+          "misses": [
+            {
+              "id": "tbu",
+              "inchi": "InChI=1S/C10H14/c1-10(2,3)9-7-5-4-6-8-9/h4-8H,1-3H3",
+              "smiles": "CC(C)(C)c1ccccc1",
+              "name": "tert-butylbenzene",
+              "says": "That drops the C=O and shifts the chain, as an alkylation would. An acylium ion keeps its C=O and does not shift."
+            },
+            {
+              "id": "straight",
+              "inchi": "InChI=1S/C10H12O/c1-2-6-10(11)9-7-4-3-5-8-9/h3-5,7-8H,2,6H2,1H3",
+              "smiles": "CCCC(=O)c1ccccc1",
+              "name": "1-phenylbutan-1-one",
+              "says": "That chain is straight. The acyl chloride's chain is branched, and it stays branched."
+            }
+          ]
+        }
+      },
+      "explanation": "Acylation puts the acyl group on unchanged: the ring bonds to the C=O carbon, the chain keeps its shape, and it stops at one.",
+      "provenance": "scripts/u3_pools.py: Rule 2 with the 2-methylpropanoyl electrophile on benzene. OpenStax Organic Chemistry 16.3 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+  ],
+  "u3-quiz-c": [
+    {
+      "id": "u3-qc-which-flip",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qc-which-flip",
+          "node": "u3-quiz-c",
+          "conceptIds": [
+            "ewg_edg_rubric",
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Ethylbenzene is heated with KMnO₄, then acidified. Pick where the next group goes.",
+          "correctOptionId": "meta",
+          "options": [
+            {
+              "id": "meta",
+              "text": "Meta to the group now on the ring",
+              "why": "KMnO4 cuts the chain back to COOH. A C=O on the first carbon makes a meta director."
+            },
+            {
+              "id": "op",
+              "text": "Ortho or para, it is still an alkyl",
+              "why": "The alkyl chain is gone. KMnO4 leaves COOH, whose first carbon carries a C=O."
+            },
+            {
+              "id": "none",
+              "text": "Nowhere, KMnO₄ took the group off",
+              "why": "The ring keeps one carbon of the chain, as COOH. The ring can still react, more slowly."
+            }
+          ]
+        }
+      },
+      "explanation": "KMnO4 turns the side chain into COOH, which flips the group from an o/p alkyl into a meta director. The next electrophile goes meta.",
+      "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation, then Rule 1: alkyl becomes withdrawer. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qc-tbu",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qc-tbu",
+          "node": "u3-quiz-c",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Heat 1-tert-butyl-3-ethylbenzene with KMnO₄, then acidify. Pick the product.",
+          "correctOptionId": "ok",
+          "options": [
+            {
+              "id": "ok",
+              "text": "3-tert-Butylbenzoic acid",
+              "why": "The ethyl carbon bonded to the ring has H, so the whole chain becomes COOH. The tert-butyl carbon bonded to the ring has no H, so it stays."
+            },
+            {
+              "id": "di",
+              "text": "Benzene-1,3-dicarboxylic acid",
+              "why": "That needs H on both carbons bonded to the ring. The tert-butyl carbon has none."
+            },
+            {
+              "id": "long",
+              "text": "2-(3-tert-Butylphenyl)acetic acid",
+              "why": "KMnO4 cuts the chain right back to the carbon bonded to the ring. Only that carbon is left, as COOH."
+            }
+          ]
+        }
+      },
+      "explanation": "KMnO4 needs an H on the benzylic carbon, the carbon bonded to the ring. The ethyl group has one and becomes COOH. The tert-butyl group has none and survives.",
+      "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation on 1-tert-butyl-3-ethylbenzene. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qc-space-fc",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qc-space-fc",
+          "node": "u3-quiz-c",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Toluene: (1) CH₃COCl, AlCl₃ (2) Zn(Hg), HCl. Pick a main product.",
+          "correctOptionId": "p",
+          "options": [
+            {
+              "id": "m",
+              "text": "1-Ethyl-3-methylbenzene",
+              "why": "CH3 is an o/p director, so the acetyl group never went meta. Reduction does not move it."
+            },
+            {
+              "id": "k",
+              "text": "1-(4-Methylphenyl)ethan-1-one",
+              "why": "That is the product of step 1. Zn(Hg) and HCl still turn the C=O into CH2."
+            },
+            {
+              "id": "p",
+              "text": "1-Ethyl-4-methylbenzene",
+              "why": "CH3 sends the acetyl group para (and ortho). Zn(Hg) and HCl then turn its C=O into CH2, leaving an ethyl group."
+            }
+          ]
+        }
+      },
+      "explanation": "CH3 sends the acetyl group ortho or para. Zn(Hg) and HCl then turn that C=O into CH2, which leaves an ethyl group where the acyl group went on.",
+      "provenance": "scripts/u3_pools.py: Rule 2 with the acetyl electrophile on toluene, then Rule 4 C=O to CH2. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qc-why-two-steps",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qc-why-two-steps",
+          "node": "u3-quiz-c",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Isobutylbenzene is made by acylation, then Zn(Hg) and HCl, not one alkylation. Pick why.",
+          "correctOptionId": "shift",
+          "options": [
+            {
+              "id": "shift",
+              "text": "The isobutyl cation shifts to tert-butyl",
+              "why": "1-Chloro-2-methylpropane gives a primary cation that takes a hydride and becomes tertiary, so alkylation gives tert-butylbenzene. The acylium ion does not shift."
+            },
+            {
+              "id": "fail",
+              "text": "Benzene does not react with alkyl halides",
+              "why": "It does, with AlCl3. The trouble is which carbon ends up bonded to the ring."
+            },
+            {
+              "id": "steer",
+              "text": "The C=O is needed to steer a later group",
+              "why": "Nothing else goes on in this route. The C=O is there only so the chain goes on unshifted, then it is removed."
+            }
+          ]
+        }
+      },
+      "explanation": "Acylate, then reduce, whenever the chain's cation would rearrange. The acylium ion goes on unchanged, and Zn(Hg) with HCl then takes the C=O down to CH2.",
+      "provenance": "scripts/u3_pools.py: Rule 4: acylation then C=O to CH2 gives the target; Friedel-Crafts alkylation with one shift gives CC(C)(C)c1ccccc1. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qc-reagent",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qc-reagent",
+          "node": "u3-quiz-c",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "1-(4-tert-Butylphenyl)ethan-1-one becomes 1-tert-butyl-4-ethylbenzene. Pick the reagent.",
+          "correctOptionId": "zn",
+          "options": [
+            {
+              "id": "zn",
+              "text": "Zn(Hg), HCl",
+              "why": "Clemmensen reduction turns the ketone's C=O into CH2, so the acetyl group becomes an ethyl group."
+            },
+            {
+              "id": "kmno4",
+              "text": "KMnO₄, heat, then H₃O⁺",
+              "why": "KMnO4 oxidises. It needs a benzylic H, and neither group here has one, so nothing changes."
+            },
+            {
+              "id": "no2",
+              "text": "HNO₃, H₂SO₄",
+              "why": "That puts a nitro group on the ring. The change here is C=O to CH2."
+            }
+          ]
+        }
+      },
+      "explanation": "Read what changed: the C=O became CH2 and nothing else moved. Zn(Hg) and HCl do exactly that.",
+      "provenance": "scripts/u3_pools.py: Rule 4 run for each reagent on the start; only C=O to CH2 reaches the product. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qc-space-directing",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qc-space-directing",
+          "node": "u3-quiz-c",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "4-Methylanisole: (1) KMnO₄, heat; H₃O⁺ (2) HNO₃, H₂SO₄. Pick the product.",
+          "correctOptionId": "ok",
+          "options": [
+            {
+              "id": "ok",
+              "text": "4-Methoxy-3-nitrobenzoic acid",
+              "why": "Step 1 turns CH3 into COOH. Then OCH3, in the fastest tier, sends NO2 ortho to itself, and those carbons are meta to COOH, so both agree."
+            },
+            {
+              "id": "acid",
+              "text": "4-Methoxy-2-nitrobenzoic acid",
+              "why": "That NO2 is ortho to COOH and meta to OCH3. Neither group sends it there."
+            },
+            {
+              "id": "skip",
+              "text": "1-Methoxy-4-methyl-2-nitrobenzene",
+              "why": "That skips step 1. KMnO4 has already turned the CH3 into COOH."
+            }
+          ]
+        }
+      },
+      "explanation": "Step 1 flips the CH3 into COOH, a meta director. In step 2 the OCH3 leads, being in the fastest tier, and its ortho carbons are also meta to the COOH, so both groups agree.",
+      "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation, then Rules 1 and 2 on 4-methoxybenzoic acid: donor leads, its ortho sites are meta to COOH. OpenStax Organic Chemistry 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qc-draw-flip",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-qc-draw-flip",
+          "node": "u3-quiz-c",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "1-(4-Methylphenyl)propan-1-one: H₂NNH₂, KOH, heat. Draw the product.",
+          "brief": "Draw the whole product.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 35.7,
+                  "x2": 32.0,
+                  "y2": 43.8
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 43.8,
+                  "x2": 46.0,
+                  "y2": 35.8
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 35.8,
+                  "x2": 46.1,
+                  "y2": 25.6,
+                  "order": 2
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 35.8,
+                  "x2": 60.0,
+                  "y2": 43.9
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 43.9,
+                  "x2": 74.1,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 74.1,
+                  "y1": 35.9,
+                  "x2": 88.1,
+                  "y2": 44.1,
+                  "order": 2
+                },
+                {
+                  "x1": 88.1,
+                  "y1": 44.1,
+                  "x2": 88.0,
+                  "y2": 60.2
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 60.2,
+                  "x2": 102.0,
+                  "y2": 68.4
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 60.2,
+                  "x2": 74.0,
+                  "y2": 68.3,
+                  "order": 2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 68.3,
+                  "x2": 60.0,
+                  "y2": 60.1
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 60.1,
+                  "x2": 60.0,
+                  "y2": 43.9,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 46.1,
+                  "y": 24.6,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "+ H₂NNH₂, KOH, heat"
+          },
+          "answer": {
+            "smiles": "CCCc1ccc(C)cc1",
+            "inchi": "InChI=1S/C10H14/c1-3-4-10-7-5-9(2)6-8-10/h5-8H,3-4H2,1-2H3",
+            "name": "1-methyl-4-propylbenzene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 60.3,
+                  "x2": 32.0,
+                  "y2": 52.2
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 52.2,
+                  "x2": 46.0,
+                  "y2": 60.2
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 60.2,
+                  "x2": 60.0,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 52.1,
+                  "x2": 74.1,
+                  "y2": 60.1
+                },
+                {
+                  "x1": 74.1,
+                  "y1": 60.1,
+                  "x2": 88.1,
+                  "y2": 52.0,
+                  "order": 2
+                },
+                {
+                  "x1": 88.1,
+                  "y1": 52.0,
+                  "x2": 88.0,
+                  "y2": 35.8
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 35.8,
+                  "x2": 102.0,
+                  "y2": 27.7
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 35.8,
+                  "x2": 74.0,
+                  "y2": 27.8,
+                  "order": 2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 27.8,
+                  "x2": 60.0,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 35.9,
+                  "x2": 60.0,
+                  "y2": 52.1,
+                  "order": 2
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Wolff-Kishner takes the C=O all the way down to CH2. The chain keeps all three carbons, and the CH3 on the ring does not change.",
+          "lookAt": "Find the C=O and make it CH2. Nothing else moves.",
+          "misses": [
+            {
+              "id": "ol",
+              "inchi": "InChI=1S/C10H14O/c1-3-10(11)9-6-4-8(2)5-7-9/h4-7,10-11H,3H2,1-2H3",
+              "smiles": "CCC(O)c1ccc(C)cc1",
+              "name": "1-(4-methylphenyl)propan-1-ol",
+              "says": "That stops at the alcohol. Wolff-Kishner takes the C=O all the way to CH2."
+            },
+            {
+              "id": "k",
+              "inchi": "InChI=1S/C10H12O/c1-3-10(11)9-6-4-8(2)5-7-9/h4-7H,3H2,1-2H3",
+              "smiles": "CCC(=O)c1ccc(C)cc1",
+              "name": "the ketone, unchanged",
+              "says": "The C=O has to go. Hydrazine and KOH with heat turn it into CH2."
+            }
+          ]
+        }
+      },
+      "explanation": "Wolff-Kishner turns the ketone's C=O into CH2, so the meta-directing acyl group becomes a propyl group, an o/p director.",
+      "provenance": "scripts/u3_pools.py: Rule 4 C=O to CH2 on 1-(4-methylphenyl)propan-1-one. OpenStax Organic Chemistry 16.10 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qc-draw-ox",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-qc-draw-ox",
+          "node": "u3-quiz-c",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "1-Ethyl-3-methylbenzene: KMnO₄, heat, then H₃O⁺. Draw the product.",
+          "brief": "Draw the whole product.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 53.8,
+                  "x2": 34.8,
+                  "y2": 63.4
+                },
+                {
+                  "x1": 34.8,
+                  "y1": 63.4,
+                  "x2": 51.6,
+                  "y2": 53.7
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 53.7,
+                  "x2": 51.5,
+                  "y2": 34.3,
+                  "order": 2
+                },
+                {
+                  "x1": 51.5,
+                  "y1": 34.3,
+                  "x2": 68.3,
+                  "y2": 24.6
+                },
+                {
+                  "x1": 68.3,
+                  "y1": 24.6,
+                  "x2": 85.1,
+                  "y2": 34.2,
+                  "order": 2
+                },
+                {
+                  "x1": 85.1,
+                  "y1": 34.2,
+                  "x2": 85.2,
+                  "y2": 53.6
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 53.6,
+                  "x2": 102.0,
+                  "y2": 63.2
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 53.6,
+                  "x2": 68.4,
+                  "y2": 63.3,
+                  "order": 2
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 63.3,
+                  "x2": 51.6,
+                  "y2": 53.7
+                }
+              ]
+            },
+            "name": "+ KMnO₄, heat; H₃O⁺"
+          },
+          "answer": {
+            "smiles": "O=C(O)c1cccc(C(=O)O)c1",
+            "inchi": "InChI=1S/C8H6O4/c9-7(10)5-2-1-3-6(4-5)8(11)12/h1-4H,(H,9,10)(H,11,12)",
+            "name": "benzene-1,3-dicarboxylic acid",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 32.0,
+                  "y1": 25.7,
+                  "x2": 32.0,
+                  "y2": 35.9,
+                  "order": 2
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 35.9,
+                  "x2": 23.2,
+                  "y2": 41.0
+                },
+                {
+                  "x1": 32.0,
+                  "y1": 35.9,
+                  "x2": 46.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 44.0,
+                  "x2": 46.0,
+                  "y2": 60.2
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 60.2,
+                  "x2": 60.0,
+                  "y2": 68.3,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 68.3,
+                  "x2": 74.0,
+                  "y2": 60.2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 60.2,
+                  "x2": 74.0,
+                  "y2": 44.0,
+                  "order": 2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 44.0,
+                  "x2": 88.0,
+                  "y2": 36.0
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 36.0,
+                  "x2": 88.0,
+                  "y2": 25.8,
+                  "order": 2
+                },
+                {
+                  "x1": 88.0,
+                  "y1": 36.0,
+                  "x2": 96.8,
+                  "y2": 41.0
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 44.0,
+                  "x2": 60.0,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 35.9,
+                  "x2": 46.0,
+                  "y2": 44.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 32.0,
+                  "y": 24.7,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 18.0,
+                  "y": 49.0,
+                  "t": "OH",
+                  "size": 13
+                },
+                {
+                  "x": 88.0,
+                  "y": 24.8,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 102.0,
+                  "y": 49.0,
+                  "t": "OH",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Both carbons bonded to the ring have H, so both chains become COOH. The ethyl group loses its end carbon.",
+          "lookAt": "Check each carbon bonded to the ring for an H.",
+          "misses": [
+            {
+              "id": "me",
+              "inchi": "InChI=1S/C8H8O2/c1-6-3-2-4-7(5-6)8(9)10/h2-5H,1H3,(H,9,10)",
+              "smiles": "Cc1cccc(C(=O)O)c1",
+              "name": "3-methylbenzoic acid",
+              "says": "The CH3 also has benzylic H, so it becomes COOH too."
+            },
+            {
+              "id": "et",
+              "inchi": "InChI=1S/C9H10O2/c1-2-7-4-3-5-8(6-7)9(10)11/h3-6H,2H2,1H3,(H,10,11)",
+              "smiles": "CCc1cccc(C(=O)O)c1",
+              "name": "3-ethylbenzoic acid",
+              "says": "The ethyl group's ring carbon has H as well. It is cut back to COOH."
+            }
+          ]
+        }
+      },
+      "explanation": "KMnO4 turns every side chain with a benzylic H into COOH, whatever its length. Here both chains qualify, so the product has two COOH groups.",
+      "provenance": "scripts/u3_pools.py: Rule 4 benzylic oxidation on 1-ethyl-3-methylbenzene. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+  ],
+  "u3-quiz-d": [
+    {
+      "id": "u3-qd-order",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qd-order",
+          "node": "u3-quiz-d",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Benzene has to become 1-(4-bromophenyl)ethan-1-one. Pick the order.",
+          "correctOptionId": "ba",
+          "options": [
+            {
+              "id": "ba",
+              "text": "Brominate, then acylate",
+              "why": "Br is an o/p director, and a halogen does not stop Friedel-Crafts. So the acetyl group goes on para to the Br (with ortho beside it)."
+            },
+            {
+              "id": "ab",
+              "text": "Acylate, then brominate",
+              "why": "The acetyl group is a meta director, so Br would go meta. That gives the 1,3 isomer."
+            },
+            {
+              "id": "either",
+              "text": "Either order works",
+              "why": "The first group decides where the second goes, and these two point to different carbons."
+            }
+          ]
+        }
+      },
+      "explanation": "For a para target, put the o/p director on first. Br slows the ring, but Friedel-Crafts still works on it, so brominate, then acylate.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step, with the Friedel-Crafts failure rule. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on a ring carrying a withdrawer.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qd-block",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qd-block",
+          "node": "u3-quiz-d",
+          "conceptIds": [
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Ethylbenzene has to become pure 1-bromo-2-ethylbenzene. Pick the route.",
+          "correctOptionId": "blk",
+          "options": [
+            {
+              "id": "direct",
+              "text": "Brominate only, with Br₂ and FeBr₃",
+              "why": "The ethyl group sends Br ortho and para, so you get both and must separate them."
+            },
+            {
+              "id": "no2",
+              "text": "Nitrate, brominate, then reduce the NO₂",
+              "why": "NO2 can hold the para seat, but it never comes off. Reducing it leaves NH2 on the ring."
+            },
+            {
+              "id": "blk",
+              "text": "Sulfonate, brominate, then H₃O⁺ and heat",
+              "why": "SO3H takes the para seat, the ethyl group sends Br ortho, and hot dilute acid takes the SO3H back off."
+            }
+          ]
+        }
+      },
+      "explanation": "A blocker has to come off at the end, and SO3H is the one that does. Block para with SO3H, brominate ortho, then remove the SO3H.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step; only the blocking route gives the target alone. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the sulfonic acid goes para (the map's own 'Sulfonate para').",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qd-flip-why",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qd-flip-why",
+          "node": "u3-quiz-d",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Toluene to 3-chlorobenzoic acid: KMnO₄ goes before Cl₂. Pick the reason.",
+          "correctOptionId": "steer",
+          "options": [
+            {
+              "id": "steer",
+              "text": "COOH, not CH₃, has to steer the Cl",
+              "why": "The target has Cl meta to the acid. COOH is a meta director, so oxidise first and let the COOH steer."
+            },
+            {
+              "id": "fail",
+              "text": "Cl₂ and FeCl₃ do not react with toluene",
+              "why": "They do, but CH3 sends the Cl ortho and para. The target has it meta."
+            },
+            {
+              "id": "ring",
+              "text": "KMnO₄ only works on a ring with one group",
+              "why": "KMnO4 needs a benzylic H, not a bare ring. Chlorinating first would still oxidise, just to the para acid."
+            }
+          ]
+        }
+      },
+      "explanation": "Use the flip on purpose. KMnO4 turns CH3 into COOH, a meta director, so oxidise first and the Cl then goes meta.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qd-space-sulfo",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qd-space-sulfo",
+          "node": "u3-quiz-d",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Heat 3-nitrobenzenesulfonic acid in dilute aqueous acid. Pick the product.",
+          "correctOptionId": "nb",
+          "options": [
+            {
+              "id": "nb",
+              "text": "Nitrobenzene",
+              "why": "Sulfonation is an equilibrium, and plenty of water with heat runs it backwards. The SO3H comes off and the NO2 stays."
+            },
+            {
+              "id": "ph",
+              "text": "3-Nitrophenol",
+              "why": "Water does not swap SO3H for OH. The reverse of sulfonation puts H back on the ring."
+            },
+            {
+              "id": "keep",
+              "text": "No change",
+              "why": "SO3H is the one EAS group that comes back off. Hot dilute acid does it."
+            }
+          ]
+        }
+      },
+      "explanation": "Hot dilute acid reverses sulfonation, so the SO3H leaves and H returns. Nothing else on the ring changes.",
+      "provenance": "scripts/u3_pools.py: Rule 4 desulfonation SMARTS on 3-nitrobenzenesulfonic acid. OpenStax Organic Chemistry 16.2 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qd-start",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qd-start",
+          "node": "u3-quiz-d",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(1) Cl₂, FeCl₃ (2) KMnO₄, heat; H₃O⁺ gave 4-chlorobenzoic acid. Pick the start.",
+          "correctOptionId": "tol",
+          "options": [
+            {
+              "id": "acid",
+              "text": "Benzoic acid",
+              "why": "COOH would send the Cl meta, giving 3-chlorobenzoic acid."
+            },
+            {
+              "id": "cl",
+              "text": "Chlorobenzene",
+              "why": "That ring has no carbon chain for KMnO4 to turn into COOH."
+            },
+            {
+              "id": "tbu",
+              "text": "tert-Butylbenzene",
+              "why": "The tert-butyl carbon bonded to the ring has no H, so KMnO4 leaves it alone. No COOH forms."
+            },
+            {
+              "id": "tol",
+              "text": "Toluene",
+              "why": "CH3 sends the Cl para (and ortho) while it is still CH3. KMnO4 then turns the CH3 into COOH."
+            }
+          ]
+        }
+      },
+      "explanation": "Work backwards. The COOH came from KMnO4, so the start had a chain with a benzylic H. The Cl is para to it, so that chain was an o/p director when the Cl went on: toluene.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step on each start. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qd-space-flip",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qd-space-flip",
+          "node": "u3-quiz-d",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "1-Phenylpropan-1-one: (1) H₂NNH₂, KOH, heat (2) HNO₃, H₂SO₄. Pick a main product.",
+          "correctOptionId": "p",
+          "options": [
+            {
+              "id": "p",
+              "text": "1-Nitro-4-propylbenzene",
+              "why": "Step 1 turns the C=O into CH2, so the group is a propyl, an o/p director. NO2 then goes para (and ortho)."
+            },
+            {
+              "id": "m",
+              "text": "1-Nitro-3-propylbenzene",
+              "why": "Meta was the ketone's site. By step 2 the C=O is gone and the propyl group sends NO2 o/p."
+            },
+            {
+              "id": "k",
+              "text": "1-(3-Nitrophenyl)propan-1-one",
+              "why": "That keeps the C=O, as if step 1 never ran. Step 1 turns the C=O into CH2 before the nitration."
+            }
+          ]
+        }
+      },
+      "explanation": "The reduction comes first, so the nitro group meets a propyl group, an o/p director. The class changed with the first carbon.",
+      "provenance": "scripts/u3_pools.py: Rule 4 C=O to CH2, then Rules 1 and 2 on propylbenzene. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qd-syn-1",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u3-qd-syn-1",
+          "node": "u3-quiz-d",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Toluene has to become 4-tert-butylbenzoic acid. Pick the route.",
+          "correctOptionId": "tb",
+          "options": [
+            {
+              "id": "nb",
+              "text": "CH₃(CH₂)₃Cl, AlCl₃, then KMnO₄",
+              "why": "That cation shifts to a secondary one, and its carbon bonded to the ring keeps an H. KMnO4 would turn both chains into COOH."
+            },
+            {
+              "id": "tb",
+              "text": "(CH₃)₃CCl, AlCl₃, then KMnO₄",
+              "why": "Alkylate while the ring still reacts. The tert-butyl cation cannot shift, and KMnO4 then turns CH3 into COOH and leaves the tert-butyl group alone."
+            },
+            {
+              "id": "ox",
+              "text": "KMnO₄, then (CH₃)₃CCl, AlCl₃",
+              "why": "Oxidising first puts COOH on the ring, a withdrawer, and Friedel-Crafts fails on it."
+            }
+          ]
+        }
+      },
+      "explanation": "Do the Friedel-Crafts step while the ring still reacts, with a cation that cannot shift. Then KMnO4 turns the CH3 into COOH and leaves the tert-butyl group, which has no benzylic H.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step, Friedel-Crafts with one shift and the failure rule. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: Friedel-Crafts fails on a ring carrying a withdrawer.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qd-syn-2",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-qd-syn-2",
+          "node": "u3-quiz-d",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Ethylbenzene: (1) KMnO₄, heat; H₃O⁺ (2) HNO₃, H₂SO₄ (3) H₂, Pd/C. Draw it.",
+          "brief": "Draw the product of step 3.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.4,
+                  "y1": 54.1,
+                  "x2": 42.7,
+                  "y2": 64.1
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 64.1,
+                  "x2": 60.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 54.0,
+                  "x2": 77.4,
+                  "y2": 63.9,
+                  "order": 2
+                },
+                {
+                  "x1": 77.4,
+                  "y1": 63.9,
+                  "x2": 94.6,
+                  "y2": 53.9
+                },
+                {
+                  "x1": 94.6,
+                  "y1": 53.9,
+                  "x2": 94.6,
+                  "y2": 33.9,
+                  "order": 2
+                },
+                {
+                  "x1": 94.6,
+                  "y1": 33.9,
+                  "x2": 77.2,
+                  "y2": 23.9
+                },
+                {
+                  "x1": 77.2,
+                  "y1": 23.9,
+                  "x2": 59.9,
+                  "y2": 34.0,
+                  "order": 2
+                },
+                {
+                  "x1": 59.9,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 54.0
+                }
+              ]
+            },
+            "name": "1) KMnO₄; H₃O⁺ 2) HNO₃, H₂SO₄ 3) H₂, Pd/C"
+          },
+          "answer": {
+            "smiles": "Nc1cccc(C(=O)O)c1",
+            "inchi": "InChI=1S/C7H7NO2/c8-6-3-1-2-5(4-6)7(9)10/h1-4H,8H2,(H,9,10)",
+            "name": "3-aminobenzoic acid",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 90.7,
+                  "y1": 24.2,
+                  "x2": 84.1,
+                  "y2": 35.7
+                },
+                {
+                  "x1": 84.1,
+                  "y1": 35.7,
+                  "x2": 93.7,
+                  "y2": 52.3
+                },
+                {
+                  "x1": 93.7,
+                  "y1": 52.3,
+                  "x2": 84.0,
+                  "y2": 69.0,
+                  "order": 2
+                },
+                {
+                  "x1": 84.0,
+                  "y1": 69.0,
+                  "x2": 64.8,
+                  "y2": 69.0
+                },
+                {
+                  "x1": 64.8,
+                  "y1": 69.0,
+                  "x2": 55.2,
+                  "y2": 52.3,
+                  "order": 2
+                },
+                {
+                  "x1": 55.2,
+                  "y1": 52.3,
+                  "x2": 35.9,
+                  "y2": 52.3
+                },
+                {
+                  "x1": 35.9,
+                  "y1": 52.3,
+                  "x2": 29.3,
+                  "y2": 40.8,
+                  "order": 2
+                },
+                {
+                  "x1": 35.9,
+                  "y1": 52.3,
+                  "x2": 29.3,
+                  "y2": 63.8
+                },
+                {
+                  "x1": 55.2,
+                  "y1": 52.3,
+                  "x2": 64.8,
+                  "y2": 35.6
+                },
+                {
+                  "x1": 64.8,
+                  "y1": 35.6,
+                  "x2": 84.1,
+                  "y2": 35.7,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 93.7,
+                  "y": 24.0,
+                  "t": "NH_2",
+                  "size": 13
+                },
+                {
+                  "x": 26.3,
+                  "y": 40.6,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 26.3,
+                  "y": 74.0,
+                  "t": "OH",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "KMnO4 makes COOH, a meta director, so the NO2 goes meta to it. H2 and Pd/C then turn the NO2 into NH2.",
+          "lookAt": "Name the group on the ring before each step.",
+          "misses": [
+            {
+              "id": "para",
+              "inchi": "InChI=1S/C7H7NO2/c8-6-3-1-5(2-4-6)7(9)10/h1-4H,8H2,(H,9,10)",
+              "smiles": "Nc1ccc(C(=O)O)cc1",
+              "name": "4-aminobenzoic acid",
+              "says": "That is what nitrating first would give. Here KMnO4 runs first, so the COOH steers the NO2 meta."
+            },
+            {
+              "id": "no2",
+              "inchi": "InChI=1S/C7H5NO4/c9-7(10)5-2-1-3-6(4-5)8(11)12/h1-4H,(H,9,10)",
+              "smiles": "O=C(O)c1cccc([N+](=O)[O-])c1",
+              "name": "3-nitrobenzoic acid",
+              "says": "That stops after step 2. H2 and Pd/C turn the NO2 into NH2."
+            }
+          ]
+        }
+      },
+      "explanation": "Oxidise, nitrate, reduce. The COOH from step 1 steers the NO2 meta, and step 3 turns the NO2 into NH2, which gives 3-aminobenzoic acid.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u3-qd-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u3-qd-draw",
+          "node": "u3-quiz-d",
+          "conceptIds": [
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Anisole: (1) SO₃, H₂SO₄ (2) HNO₃, H₂SO₄ (3) H₃O⁺, heat. Draw the product.",
+          "brief": "Draw the product of step 3.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.4,
+                  "y1": 54.1,
+                  "x2": 37.5,
+                  "y2": 61.1
+                },
+                {
+                  "x1": 47.9,
+                  "y1": 61.0,
+                  "x2": 60.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 54.0,
+                  "x2": 77.4,
+                  "y2": 63.9,
+                  "order": 2
+                },
+                {
+                  "x1": 77.4,
+                  "y1": 63.9,
+                  "x2": 94.6,
+                  "y2": 53.9
+                },
+                {
+                  "x1": 94.6,
+                  "y1": 53.9,
+                  "x2": 94.6,
+                  "y2": 33.9,
+                  "order": 2
+                },
+                {
+                  "x1": 94.6,
+                  "y1": 33.9,
+                  "x2": 77.2,
+                  "y2": 23.9
+                },
+                {
+                  "x1": 77.2,
+                  "y1": 23.9,
+                  "x2": 59.9,
+                  "y2": 34.0,
+                  "order": 2
+                },
+                {
+                  "x1": 59.9,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 54.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 42.7,
+                  "y": 69.1,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "1) SO₃, H₂SO₄ 2) HNO₃, H₂SO₄ 3) H₃O⁺, heat"
+          },
+          "answer": {
+            "smiles": "COc1ccccc1[N+](=O)[O-]",
+            "inchi": "InChI=1S/C7H7NO3/c1-11-7-5-3-2-4-6(7)8(9)10/h2-5H,1H3",
+            "name": "1-methoxy-2-nitrobenzene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 31.1,
+                  "y1": 31.4,
+                  "x2": 39.6,
+                  "y2": 31.4
+                },
+                {
+                  "x1": 48.6,
+                  "y1": 36.7,
+                  "x2": 52.8,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 52.8,
+                  "y1": 44.0,
+                  "x2": 45.5,
+                  "y2": 56.5,
+                  "order": 2
+                },
+                {
+                  "x1": 45.5,
+                  "y1": 56.5,
+                  "x2": 52.7,
+                  "y2": 69.0
+                },
+                {
+                  "x1": 52.7,
+                  "y1": 69.0,
+                  "x2": 67.1,
+                  "y2": 69.0,
+                  "order": 2
+                },
+                {
+                  "x1": 67.1,
+                  "y1": 69.0,
+                  "x2": 74.4,
+                  "y2": 56.5
+                },
+                {
+                  "x1": 74.4,
+                  "y1": 56.5,
+                  "x2": 67.2,
+                  "y2": 44.0,
+                  "order": 2
+                },
+                {
+                  "x1": 67.2,
+                  "y1": 44.0,
+                  "x2": 71.4,
+                  "y2": 36.7
+                },
+                {
+                  "x1": 67.2,
+                  "y1": 44.0,
+                  "x2": 52.8,
+                  "y2": 44.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 45.6,
+                  "y": 36.5,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 69.9,
+                  "y": 36.5,
+                  "t": "NO_2",
+                  "size": 13,
+                  "anchor": "start"
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "SO3H takes the para seat, so OCH3 can only send the NO2 ortho. Hot dilute acid then takes the SO3H off.",
+          "lookAt": "Ask which seat SO3H holds during step 2.",
+          "misses": [
+            {
+              "id": "para",
+              "inchi": "InChI=1S/C7H7NO3/c1-11-7-4-2-6(3-5-7)8(9)10/h2-5H,1H3",
+              "smiles": "COc1ccc([N+](=O)[O-])cc1",
+              "name": "1-methoxy-4-nitrobenzene",
+              "says": "Para was blocked by SO3H during the nitration, so the NO2 could not go there."
+            },
+            {
+              "id": "kept",
+              "inchi": "InChI=1S/C7H7NO6S/c1-14-7-3-2-5(15(11,12)13)4-6(7)8(9)10/h2-4H,1H3,(H,11,12,13)",
+              "smiles": "COc1ccc(S(=O)(=O)O)cc1[N+](=O)[O-]",
+              "name": "the sulfonic acid after step 2",
+              "says": "That is the product of step 2. Hot dilute acid in step 3 takes the SO3H off."
+            }
+          ]
+        }
+      },
+      "explanation": "Sulfonate para, nitrate ortho, then remove the SO3H. The blocker leaves the pure ortho product.",
+      "provenance": "scripts/u3_pools.py: routes run through Rules 2 and 4 step by step. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the sulfonic acid goes para (the map's own 'Sulfonate para').",
       "placeholder": true
     },
   ],
@@ -4118,107 +9358,6 @@ export const U3_POOLS: UnitPools = {
 /** Ladders and boards drafted for the checkpoint. Nothing plays them yet: see the header. */
 export const U3_UNWIRED: UnitPools = {
   "u3-exam": [
-    ladder({
-      "id": "u3-dir-ladder-rate2",
-      "node": "u3-exam",
-      "problemId": "u3-pool-u3-dir-ladder-rate2",
-      "topic": "eas_directing_effects",
-      "difficulty": 1100,
-      "problemPrompt": "Rank N-phenylacetamide, ethylbenzene, bromobenzene and benzaldehyde by rate of electrophilic aromatic substitution, fastest first.",
-      "criterionText": "fastest",
-      "items": [
-        {
-          "id": "acetanilide",
-          "text": "N-phenylacetamide"
-        },
-        {
-          "id": "ethyl",
-          "text": "ethylbenzene"
-        },
-        {
-          "id": "bromo",
-          "text": "bromobenzene"
-        },
-        {
-          "id": "ald",
-          "text": "benzaldehyde"
-        }
-      ],
-      "order": [
-        "acetanilide",
-        "ethyl",
-        "bromo",
-        "ald"
-      ],
-      "solution": {
-        "whatHappened": "N-Phenylacetamide, ethylbenzene, bromobenzene, benzaldehyde.",
-        "why": "Lone pair donor, alkyl, halogen, withdrawer: one card in each tier.",
-        "lookAt": "Check whether the atom bonded to the ring has a lone pair, is a plain carbon, is a halogen, or carries a C=O."
-      },
-      "distractors": [
-        {
-          "id": "reversed",
-          "cause": "ordering_is_reversed",
-          "order": [
-            "ald",
-            "bromo",
-            "ethyl",
-            "acetanilide"
-          ],
-          "explanation": {
-            "whatHappened": "The right ladder read from the slow end.",
-            "why": "Each step holds, but the track wants the fastest first.",
-            "lookAt": "Start with the amide N, which still has a lone pair."
-          }
-        },
-        {
-          "id": "amide-down",
-          "cause": "ordering_one_adjacent_pair_swapped",
-          "order": [
-            "ethyl",
-            "acetanilide",
-            "bromo",
-            "ald"
-          ],
-          "explanation": {
-            "whatHappened": "The amide is placed below the alkyl group.",
-            "why": "The amide's C=O shares the N lone pair, but the N still gives the ring more than an alkyl group does.",
-            "lookAt": "Look at the atom bonded to the ring: N with a lone pair."
-          }
-        }
-      ],
-      "beat": {
-        "conceptIds": [
-          "ewg_edg_rubric"
-        ],
-        "prompt": "Rank these by how fast they brominate, fastest first.",
-        "brief": "Read the first atom on the ring each time.",
-        "criterion": "ring_activation",
-        "direction": "descending",
-        "notes": {
-          "acetanilide": "The N bonded to the ring has a lone pair for the sigma complex: the donor tier.",
-          "ethyl": "An alkyl group: a little faster than benzene.",
-          "bromo": "A halogen: slower than benzene, by induction.",
-          "ald": "C=O on the first atom: a withdrawer, the slowest tier."
-        }
-      },
-      "trackEnds": {
-        "first": "Fastest",
-        "last": "Slowest"
-      },
-      "meanings": [
-        {
-          "id": "reversed",
-          "cause": "order_fully_reversed"
-        },
-        {
-          "id": "amide-down",
-          "cause": "order_adjacent_pair_swapped"
-        }
-      ],
-      "explanation": "The tier of the first atom decides: donor, alkyl, halogen, withdrawer.",
-      "provenance": "scripts/u3_pools.py: Rule 1 tiers, one card per tier. OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the five rate tiers."
-    }),
     match({
       "beat": {
         "kind": "match",
@@ -4233,13 +9372,13 @@ export const U3_UNWIRED: UnitPools = {
         ],
         "presentation": "columns",
         "prompt": "Match each reagent to what it does to toluene.",
-        "brief": "Ring, side chain, or the whole ring system: each reagent hits one.",
+        "brief": "Each reagent hits one thing, the ring, the side chain or the whole ring system.",
         "pairs": [
           {
             "id": "fe",
             "left": "Br₂, FeBr₃",
             "right": "Br on the ring",
-            "why": "A Lewis acid makes an electrophile, and electrophiles attack the ring's pi electrons."
+            "why": "A Lewis acid makes an electrophile, which attacks the ring's pi electrons."
           },
           {
             "id": "nbs",
@@ -4251,57 +9390,18 @@ export const U3_UNWIRED: UnitPools = {
             "id": "kmno4",
             "left": "KMnO₄, heat",
             "right": "CH₃ becomes COOH",
-            "why": "The benzylic carbon is oxidised all the way to the acid."
+            "why": "KMnO4 oxidises the benzylic carbon all the way to the acid."
           },
           {
             "id": "birch",
             "left": "Na, NH₃(l), EtOH",
             "right": "the ring loses aromaticity",
-            "why": "Birch adds H to two para ring carbons, leaving a 1,4-diene."
+            "why": "Birch adds H to two para ring carbons, which leaves a 1,4-diene."
           }
         ]
       },
-      "explanation": "Same toluene, four reagents, four different sites: the reagent picks the site.",
+      "explanation": "Toluene reacts at a different site with each of the four reagents, so it is the reagent that picks the site. An electrophile goes for the ring. Radicals and KMnO4 go for the benzylic carbon, while Birch reduces the ring itself.",
       "provenance": "scripts/u3_pools.py: each product built by Rules 2 and 4 on toluene, then described from the structure. OpenStax Organic Chemistry 16.9 (CC BY-NC-SA), read as a check only."
-    }),
-    match({
-      "beat": {
-        "kind": "match",
-        "id": "u3-exam-match-flip",
-        "node": "u3-exam",
-        "conceptIds": [
-          "ewg_edg_rubric"
-        ],
-        "levels": [
-          1,
-          2
-        ],
-        "presentation": "columns",
-        "prompt": "Match each step to how it changes the group's directing effect.",
-        "brief": "Classify the group before and after.",
-        "pairs": [
-          {
-            "id": "no2",
-            "left": "Nitrobenzene + Sn, HCl",
-            "right": "meta to o/p, by a lone pair",
-            "why": "N+ with two N-O bonds becomes NH2, which has a lone pair to give."
-          },
-          {
-            "id": "ket",
-            "left": "Acetophenone + Zn(Hg), HCl",
-            "right": "meta to o/p, now an alkyl",
-            "why": "C=O becomes CH2, so the group is a plain alkyl."
-          },
-          {
-            "id": "ox",
-            "left": "Toluene + KMnO₄",
-            "right": "o/p to meta",
-            "why": "CH3 becomes COOH, which has C=O on the first carbon."
-          }
-        ]
-      },
-      "explanation": "Three steps that flip a director: use them to reach patterns no single group gives.",
-      "provenance": "scripts/u3_pools.py: Rule 1 on each structure before and after its Rule 4 edit. OpenStax Organic Chemistry 16.11 (CC BY-NC-SA), read as a check only."
     }),
   ],
 };
@@ -5111,57 +10211,58 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 60.0,
-          "y1": 32.2,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 31.2,
+          "x": 80.5,
+          "y": 49.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -5446,80 +10547,80 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 69.7,
-          "y1": 19.0,
-          "x2": 69.7,
-          "y2": 24.1
+          "x1": 102.0,
+          "y1": 60.2,
+          "x2": 89.3,
+          "y2": 60.2
         },
         {
-          "x1": 64.4,
-          "y1": 33.1,
-          "x2": 60.0,
-          "y2": 35.7
+          "x1": 80.3,
+          "y1": 55.0,
+          "x2": 74.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 35.7,
-          "x2": 55.6,
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 80.4,
           "y2": 33.1,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 35.7,
-          "x2": 60.0,
-          "y2": 46.8
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 55.3,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 46.8,
-          "x2": 50.3,
-          "y2": 52.3,
+          "x1": 55.3,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 27.8,
           "order": 2
         },
         {
-          "x1": 50.3,
-          "y1": 52.3,
-          "x2": 50.3,
-          "y2": 63.4
+          "x1": 46.0,
+          "y1": 27.8,
+          "x2": 27.4,
+          "y2": 27.8
         },
         {
-          "x1": 50.3,
-          "y1": 63.4,
-          "x2": 59.9,
-          "y2": 69.0,
+          "x1": 27.4,
+          "y1": 27.8,
+          "x2": 18.0,
+          "y2": 43.9,
           "order": 2
         },
         {
-          "x1": 59.9,
-          "y1": 69.0,
-          "x2": 69.6,
-          "y2": 63.5
+          "x1": 18.0,
+          "y1": 43.9,
+          "x2": 27.3,
+          "y2": 60.1
         },
         {
-          "x1": 69.6,
-          "y1": 63.5,
-          "x2": 69.6,
-          "y2": 52.3,
+          "x1": 27.3,
+          "y1": 60.1,
+          "x2": 46.0,
+          "y2": 60.1,
           "order": 2
         },
         {
-          "x1": 69.6,
-          "y1": 52.3,
-          "x2": 60.0,
-          "y2": 46.8
+          "x1": 46.0,
+          "y1": 60.1,
+          "x2": 55.3,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 69.6,
-          "y": 35.1,
+          "x": 83.3,
+          "y": 65.2,
           "t": "O",
           "size": 13
         },
         {
-          "x": 50.4,
-          "y": 35.1,
+          "x": 83.4,
+          "y": 32.9,
           "t": "O",
           "size": 13
         }
@@ -5593,57 +10694,58 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 60.0,
-          "y1": 32.2,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 31.2,
+          "x": 80.5,
+          "y": 49.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -5654,57 +10756,58 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 60.0,
-          "y1": 32.2,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 31.2,
+          "x": 80.5,
+          "y": 49.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -5815,55 +10918,55 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 50.0,
-          "y1": 50.8,
+          "x1": 46.0,
+          "y1": 44.0,
           "x2": 60.0,
-          "y2": 45.1
+          "y2": 44.1
         },
         {
           "x1": 60.0,
-          "y1": 45.1,
-          "x2": 75.1,
-          "y2": 54.0,
+          "y1": 44.1,
+          "x2": 69.9,
+          "y2": 61.5,
           "order": 2
         },
         {
-          "x1": 75.1,
-          "y1": 54.0,
-          "x2": 90.3,
-          "y2": 45.3
+          "x1": 69.9,
+          "y1": 61.5,
+          "x2": 89.9,
+          "y2": 61.6
         },
         {
-          "x1": 90.3,
-          "y1": 45.3,
-          "x2": 90.4,
-          "y2": 27.8,
+          "x1": 89.9,
+          "y1": 61.6,
+          "x2": 100.0,
+          "y2": 44.4,
           "order": 2
         },
         {
-          "x1": 90.4,
-          "y1": 27.8,
-          "x2": 75.3,
-          "y2": 19.0
+          "x1": 100.0,
+          "y1": 44.4,
+          "x2": 90.1,
+          "y2": 27.0
         },
         {
-          "x1": 75.3,
-          "y1": 19.0,
-          "x2": 60.1,
-          "y2": 27.6,
+          "x1": 90.1,
+          "y1": 27.0,
+          "x2": 70.1,
+          "y2": 26.9,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 27.6,
+          "x1": 70.1,
+          "y1": 26.9,
           "x2": 60.0,
-          "y2": 45.1
+          "y2": 44.1
         }
       ],
       "labels": [
         {
-          "x": 49.3,
-          "y": 58.8,
+          "x": 44.5,
+          "y": 49.0,
           "t": "HO_3S",
           "size": 13,
           "anchor": "end"
@@ -5877,55 +10980,55 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 50.0,
-          "y1": 50.8,
+          "x1": 46.0,
+          "y1": 44.0,
           "x2": 60.0,
-          "y2": 45.1
+          "y2": 44.1
         },
         {
           "x1": 60.0,
-          "y1": 45.1,
-          "x2": 75.1,
-          "y2": 54.0,
+          "y1": 44.1,
+          "x2": 69.9,
+          "y2": 61.5,
           "order": 2
         },
         {
-          "x1": 75.1,
-          "y1": 54.0,
-          "x2": 90.3,
-          "y2": 45.3
+          "x1": 69.9,
+          "y1": 61.5,
+          "x2": 89.9,
+          "y2": 61.6
         },
         {
-          "x1": 90.3,
-          "y1": 45.3,
-          "x2": 90.4,
-          "y2": 27.8,
+          "x1": 89.9,
+          "y1": 61.6,
+          "x2": 100.0,
+          "y2": 44.4,
           "order": 2
         },
         {
-          "x1": 90.4,
-          "y1": 27.8,
-          "x2": 75.3,
-          "y2": 19.0
+          "x1": 100.0,
+          "y1": 44.4,
+          "x2": 90.1,
+          "y2": 27.0
         },
         {
-          "x1": 75.3,
-          "y1": 19.0,
-          "x2": 60.1,
-          "y2": 27.6,
+          "x1": 90.1,
+          "y1": 27.0,
+          "x2": 70.1,
+          "y2": 26.9,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 27.6,
+          "x1": 70.1,
+          "y1": 26.9,
           "x2": 60.0,
-          "y2": 45.1
+          "y2": 44.1
         }
       ],
       "labels": [
         {
-          "x": 49.3,
-          "y": 58.8,
+          "x": 44.5,
+          "y": 49.0,
           "t": "HO_3S",
           "size": 13,
           "anchor": "end"
@@ -6107,55 +11210,55 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 50.0,
-            "y1": 50.8,
+            "x1": 46.0,
+            "y1": 44.0,
             "x2": 60.0,
-            "y2": 45.1
+            "y2": 44.1
           },
           {
             "x1": 60.0,
-            "y1": 45.1,
-            "x2": 75.1,
-            "y2": 54.0,
+            "y1": 44.1,
+            "x2": 69.9,
+            "y2": 61.5,
             "order": 2
           },
           {
-            "x1": 75.1,
-            "y1": 54.0,
-            "x2": 90.3,
-            "y2": 45.3
+            "x1": 69.9,
+            "y1": 61.5,
+            "x2": 89.9,
+            "y2": 61.6
           },
           {
-            "x1": 90.3,
-            "y1": 45.3,
-            "x2": 90.4,
-            "y2": 27.8,
+            "x1": 89.9,
+            "y1": 61.6,
+            "x2": 100.0,
+            "y2": 44.4,
             "order": 2
           },
           {
-            "x1": 90.4,
-            "y1": 27.8,
-            "x2": 75.3,
-            "y2": 19.0
+            "x1": 100.0,
+            "y1": 44.4,
+            "x2": 90.1,
+            "y2": 27.0
           },
           {
-            "x1": 75.3,
-            "y1": 19.0,
-            "x2": 60.1,
-            "y2": 27.6,
+            "x1": 90.1,
+            "y1": 27.0,
+            "x2": 70.1,
+            "y2": 26.9,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 27.6,
+            "x1": 70.1,
+            "y1": 26.9,
             "x2": 60.0,
-            "y2": 45.1
+            "y2": 44.1
           }
         ],
         "labels": [
           {
-            "x": 49.3,
-            "y": 58.8,
+            "x": 44.5,
+            "y": 49.0,
             "t": "HO_3S",
             "size": 13,
             "anchor": "end"
@@ -6252,68 +11355,68 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 31.1,
-          "y1": 44.0,
-          "x2": 45.5,
-          "y2": 35.7
-        },
-        {
-          "x1": 45.5,
-          "y1": 35.7,
-          "x2": 45.5,
-          "y2": 25.0,
-          "order": 2
-        },
-        {
-          "x1": 45.5,
-          "y1": 35.7,
-          "x2": 60.0,
+          "x1": 95.0,
+          "y1": 26.7,
+          "x2": 85.0,
           "y2": 44.0
         },
         {
-          "x1": 60.0,
+          "x1": 85.0,
           "y1": 44.0,
-          "x2": 60.0,
-          "y2": 60.7,
+          "x2": 92.0,
+          "y2": 56.1,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 60.7,
-          "x2": 74.5,
-          "y2": 69.0
-        },
-        {
-          "x1": 74.5,
-          "y1": 69.0,
-          "x2": 88.9,
-          "y2": 60.6,
-          "order": 2
-        },
-        {
-          "x1": 88.9,
-          "y1": 60.6,
-          "x2": 88.9,
+          "x1": 85.0,
+          "y1": 44.0,
+          "x2": 65.0,
           "y2": 44.0
         },
         {
-          "x1": 88.9,
+          "x1": 65.0,
           "y1": 44.0,
-          "x2": 74.4,
-          "y2": 35.7,
+          "x2": 55.0,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 74.4,
-          "y1": 35.7,
-          "x2": 60.0,
+          "x1": 55.0,
+          "y1": 26.7,
+          "x2": 35.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 35.0,
+          "y1": 26.7,
+          "x2": 25.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 25.0,
+          "y1": 44.0,
+          "x2": 35.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 35.0,
+          "y1": 61.3,
+          "x2": 55.0,
+          "y2": 61.3,
+          "order": 2
+        },
+        {
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 65.0,
           "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 45.5,
-          "y": 24.0,
+          "x": 95.0,
+          "y": 66.3,
           "t": "O",
           "size": 13
         }
@@ -6440,57 +11543,58 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 60.0,
-          "y1": 32.2,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 31.2,
+          "x": 80.5,
+          "y": 49.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -6548,6 +11652,242 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       ]
     },
     "name": "toluene + PhCOCl, AlCl₃"
+  },
+  "u3-gk-meet": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 77.3,
+          "y2": 34.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 77.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0,
+          "order": 2
+        }
+      ]
+    },
+    "name": "benzene + CO, HCl, AlCl₃, CuCl"
+  },
+  "u3-gk-carbon": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 89.5,
+          "y1": 31.1,
+          "x2": 77.4,
+          "y2": 24.1,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 24.1,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 42.7,
+          "y1": 24.0,
+          "x2": 25.4,
+          "y2": 34.0
+        },
+        {
+          "x1": 25.4,
+          "y1": 34.0,
+          "x2": 25.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 25.3,
+          "y1": 54.0,
+          "x2": 42.6,
+          "y2": 64.0
+        },
+        {
+          "x1": 42.6,
+          "y1": 64.0,
+          "x2": 60.0,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.7,
+          "y": 39.1,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "benzaldehyde"
+  },
+  "u3-gk-toluene": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.0,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 51.4,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 24.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 24.0,
+          "x2": 86.0,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 86.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 54.0,
+          "x2": 68.6,
+          "y2": 64.0,
+          "order": 2
+        },
+        {
+          "x1": 68.6,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "toluene + CO, HCl, AlCl₃, CuCl"
+  },
+  "u3-gk-next": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 89.5,
+          "y1": 31.1,
+          "x2": 77.4,
+          "y2": 24.1,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 24.1,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 42.7,
+          "y1": 24.0,
+          "x2": 25.4,
+          "y2": 34.0
+        },
+        {
+          "x1": 25.4,
+          "y1": 34.0,
+          "x2": 25.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 25.3,
+          "y1": 54.0,
+          "x2": 42.6,
+          "y2": 64.0
+        },
+        {
+          "x1": 42.6,
+          "y1": 64.0,
+          "x2": 60.0,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.7,
+          "y": 39.1,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "benzaldehyde + HNO₃, H₂SO₄"
   },
   "u3-dir-phenol": {
     "kind": "structure",
@@ -6924,100 +12264,380 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 50.7,
-          "y1": 63.8,
-          "x2": 45.0,
-          "y2": 53.9
+          "x1": 38.7,
+          "y1": 56.7,
+          "x2": 38.6,
+          "y2": 42.8
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 39.3,
-          "y2": 63.8
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 26.5,
+          "y2": 49.8
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 35.1,
-          "y2": 48.2
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 31.6,
+          "y2": 30.7
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 58.6,
+          "y2": 42.7
         },
         {
-          "x1": 60.0,
-          "y1": 45.2,
-          "x2": 75.1,
-          "y2": 53.8,
+          "x1": 58.6,
+          "y1": 42.7,
+          "x2": 68.7,
+          "y2": 60.0,
           "order": 2
         },
         {
-          "x1": 75.1,
-          "y1": 53.8,
-          "x2": 90.1,
-          "y2": 45.0
+          "x1": 68.7,
+          "y1": 60.0,
+          "x2": 88.7,
+          "y2": 59.9
         },
         {
-          "x1": 90.1,
-          "y1": 45.0,
-          "x2": 90.1,
-          "y2": 27.6,
+          "x1": 88.7,
+          "y1": 59.9,
+          "x2": 98.6,
+          "y2": 42.5,
           "order": 2
         },
         {
-          "x1": 90.1,
-          "y1": 27.6,
-          "x2": 75.0,
-          "y2": 19.0
+          "x1": 98.6,
+          "y1": 42.5,
+          "x2": 88.6,
+          "y2": 25.3
         },
         {
-          "x1": 75.0,
-          "y1": 19.0,
-          "x2": 59.9,
-          "y2": 27.8,
+          "x1": 88.6,
+          "y1": 25.3,
+          "x2": 68.6,
+          "y2": 25.3,
           "order": 2
         },
         {
-          "x1": 59.9,
-          "y1": 27.8,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 68.6,
+          "y1": 25.3,
+          "x2": 58.6,
+          "y2": 42.7
         }
       ],
       "labels": [
         {
-          "x": 53.7,
-          "y": 73.9,
+          "x": 38.7,
+          "y": 67.7,
           "t": "F",
           "size": 13
         },
         {
-          "x": 36.3,
-          "y": 74.0,
+          "x": 21.4,
+          "y": 57.8,
           "t": "F",
           "size": 13
         },
         {
-          "x": 29.9,
-          "y": 50.3,
+          "x": 28.6,
+          "y": 30.5,
           "t": "F",
           "size": 13
         }
       ],
       "rings": [
         {
-          "x": 45.0,
-          "y": 53.9,
+          "x": 38.6,
+          "y": 42.8,
           "r": 7
         }
       ]
     },
     "name": "(trifluoromethyl)benzene"
   },
-  "u3-dir-cl-why": {
+  "u3-dir-why-nitro": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
+          "order": 2
+        },
+        {
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
+        },
+        {
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
+          "order": 2
+        },
+        {
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
+        },
+        {
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
+          "order": 2
+        },
+        {
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 80.5,
+          "y": 49.0,
+          "t": "NO_2",
+          "size": 13,
+          "anchor": "start"
+        }
+      ],
+      "rings": [
+        {
+          "x": 65.0,
+          "y": 44.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "nitrobenzene"
+  },
+  "u3-dir-bad-count": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
+          "order": 2
+        },
+        {
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
+        },
+        {
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
+          "order": 2
+        },
+        {
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
+        },
+        {
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
+          "order": 2
+        },
+        {
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 80.5,
+          "y": 49.0,
+          "t": "NO_2",
+          "size": 13,
+          "anchor": "start"
+        }
+      ],
+      "rings": [
+        {
+          "x": 65.0,
+          "y": 44.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "nitrobenzene"
+  },
+  "u3-act-pair": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 32.0,
+            "y2": 38.8
+          },
+          {
+            "x1": 32.0,
+            "y1": 49.1,
+            "x2": 25.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 41.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
+          },
+          {
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1,
+            "order": 2
+          },
+          {
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
+          },
+          {
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7,
+            "order": 2
+          },
+          {
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 35.0,
+            "y": 49.0,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N,N-dimethylaniline"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.4,
+            "y1": 65.9,
+            "x2": 42.6,
+            "y2": 58.9,
+            "order": 3
+          },
+          {
+            "x1": 42.6,
+            "y1": 58.9,
+            "x2": 60.0,
+            "y2": 49.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.1,
+            "x2": 77.3,
+            "y2": 59.2,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.2,
+            "x2": 94.6,
+            "y2": 49.3
+          },
+          {
+            "x1": 94.6,
+            "y1": 49.3,
+            "x2": 94.8,
+            "y2": 29.3,
+            "order": 2
+          },
+          {
+            "x1": 94.8,
+            "y1": 29.3,
+            "x2": 77.5,
+            "y2": 19.2
+          },
+          {
+            "x1": 77.5,
+            "y1": 19.2,
+            "x2": 60.1,
+            "y2": 29.1,
+            "order": 2
+          },
+          {
+            "x1": 60.1,
+            "y1": 29.1,
+            "x2": 60.0,
+            "y2": 49.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.2,
+            "y": 73.8,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzonitrile"
+    }
+  },
+  "u3-act-halo-tier": {
     "kind": "structure",
     "figure": {
       "bonds": [
@@ -7071,221 +12691,12 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
         {
           "x": 34.0,
           "y": 69.0,
-          "t": "Cl",
+          "t": "I",
           "size": 13
         }
       ]
     },
-    "name": "chlorobenzene"
-  },
-  "u3-dir-compete": {
-    "kind": "structure",
-    "figure": {
-      "bonds": [
-        {
-          "x1": 69.7,
-          "y1": 69.0,
-          "x2": 65.2,
-          "y2": 66.5
-        },
-        {
-          "x1": 60.0,
-          "y1": 57.5,
-          "x2": 60.0,
-          "y2": 52.3
-        },
-        {
-          "x1": 60.0,
-          "y1": 52.3,
-          "x2": 50.4,
-          "y2": 46.8
-        },
-        {
-          "x1": 50.4,
-          "y1": 46.8,
-          "x2": 50.3,
-          "y2": 35.7,
-          "order": 2
-        },
-        {
-          "x1": 50.3,
-          "y1": 35.7,
-          "x2": 60.0,
-          "y2": 30.1
-        },
-        {
-          "x1": 60.0,
-          "y1": 30.1,
-          "x2": 59.9,
-          "y2": 19.0
-        },
-        {
-          "x1": 60.0,
-          "y1": 30.1,
-          "x2": 69.6,
-          "y2": 35.7,
-          "order": 2
-        },
-        {
-          "x1": 69.6,
-          "y1": 35.7,
-          "x2": 69.6,
-          "y2": 46.8
-        },
-        {
-          "x1": 69.6,
-          "y1": 46.8,
-          "x2": 60.0,
-          "y2": 52.3,
-          "order": 2
-        }
-      ],
-      "labels": [
-        {
-          "x": 60.0,
-          "y": 68.5,
-          "t": "O",
-          "size": 13
-        }
-      ]
-    },
-    "name": "4-methylanisole + Br₂, FeBr₃"
-  },
-  "u3-dir-agree": {
-    "kind": "structure",
-    "figure": {
-      "bonds": [
-        {
-          "x1": 23.9,
-          "y1": 19.0,
-          "x2": 38.3,
-          "y2": 27.3
-        },
-        {
-          "x1": 38.3,
-          "y1": 27.3,
-          "x2": 52.8,
-          "y2": 19.0
-        },
-        {
-          "x1": 52.8,
-          "y1": 19.0,
-          "x2": 67.2,
-          "y2": 27.3,
-          "order": 2
-        },
-        {
-          "x1": 67.2,
-          "y1": 27.3,
-          "x2": 67.2,
-          "y2": 44.0
-        },
-        {
-          "x1": 67.2,
-          "y1": 44.0,
-          "x2": 76.5,
-          "y2": 49.3
-        },
-        {
-          "x1": 67.2,
-          "y1": 44.0,
-          "x2": 52.8,
-          "y2": 52.3,
-          "order": 2
-        },
-        {
-          "x1": 52.8,
-          "y1": 52.3,
-          "x2": 38.3,
-          "y2": 44.0
-        },
-        {
-          "x1": 38.3,
-          "y1": 44.0,
-          "x2": 38.3,
-          "y2": 27.3,
-          "order": 2
-        }
-      ],
-      "labels": [
-        {
-          "x": 77.2,
-          "y": 57.3,
-          "t": "NO_2",
-          "size": 13,
-          "anchor": "start"
-        }
-      ]
-    },
-    "name": "4-nitrotoluene + Br₂, FeBr₃"
-  },
-  "u3-dir-why-nitro": {
-    "kind": "structure",
-    "figure": {
-      "bonds": [
-        {
-          "x1": 60.0,
-          "y1": 32.2,
-          "x2": 60.0,
-          "y2": 40.4
-        },
-        {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
-          "order": 2
-        },
-        {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
-        },
-        {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
-          "order": 2
-        },
-        {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
-        },
-        {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
-          "order": 2
-        },
-        {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
-        }
-      ],
-      "labels": [
-        {
-          "x": 60.0,
-          "y": 31.2,
-          "t": "NO_2",
-          "size": 13
-        }
-      ],
-      "rings": [
-        {
-          "x": 60.0,
-          "y": 40.4,
-          "r": 7
-        }
-      ]
-    },
-    "name": "nitrobenzene"
+    "name": "iodobenzene"
   },
   "u3-dir-why-fast": {
     "kind": "structure",
@@ -7348,73 +12759,751 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     },
     "name": "phenol"
   },
-  "u3-dir-bad-count": {
+  "u3-dir-cl-why": {
     "kind": "structure",
     "figure": {
       "bonds": [
         {
-          "x1": 60.0,
-          "y1": 32.2,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 39.2,
+          "y1": 61.0,
+          "x2": 51.3,
+          "y2": 54.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 51.4,
+          "y2": 34.0,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 24.0
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 68.7,
+          "y1": 24.0,
+          "x2": 86.0,
+          "y2": 34.0,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 86.0,
+          "y2": 54.0
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 86.0,
+          "y1": 54.0,
+          "x2": 68.6,
+          "y2": 64.0,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 68.6,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 31.2,
-          "t": "NO_2",
+          "x": 34.0,
+          "y": 69.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "chlorobenzene"
+  },
+  "u3-act-slip-halo": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 39.2,
+          "y1": 61.0,
+          "x2": 51.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 51.4,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 24.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 24.0,
+          "x2": 86.0,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 86.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 54.0,
+          "x2": 68.6,
+          "y2": 64.0,
+          "order": 2
+        },
+        {
+          "x1": 68.6,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.0,
+          "y": 69.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "bromobenzene"
+  },
+  "u3-act-slip-both": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 54.1,
+          "x2": 37.5,
+          "y2": 61.1
+        },
+        {
+          "x1": 47.9,
+          "y1": 61.0,
+          "x2": 60.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 77.4,
+          "y2": 63.9,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 63.9,
+          "x2": 94.6,
+          "y2": 53.9
+        },
+        {
+          "x1": 94.6,
+          "y1": 53.9,
+          "x2": 94.6,
+          "y2": 33.9,
+          "order": 2
+        },
+        {
+          "x1": 94.6,
+          "y1": 33.9,
+          "x2": 77.2,
+          "y2": 23.9
+        },
+        {
+          "x1": 77.2,
+          "y1": 23.9,
+          "x2": 59.9,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 54.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 69.1,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "anisole"
+  },
+  "u3-dir-compete": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 34.4,
+          "x2": 29.6,
+          "y2": 27.7
+        },
+        {
+          "x1": 40.0,
+          "y1": 27.7,
+          "x2": 51.6,
+          "y2": 34.3
+        },
+        {
+          "x1": 51.6,
+          "y1": 34.3,
+          "x2": 68.3,
+          "y2": 24.6
+        },
+        {
+          "x1": 68.3,
+          "y1": 24.6,
+          "x2": 85.2,
+          "y2": 34.3,
+          "order": 2
+        },
+        {
+          "x1": 85.2,
+          "y1": 34.3,
+          "x2": 85.2,
+          "y2": 53.7
+        },
+        {
+          "x1": 85.2,
+          "y1": 53.7,
+          "x2": 102.0,
+          "y2": 63.3
+        },
+        {
+          "x1": 85.2,
+          "y1": 53.7,
+          "x2": 68.4,
+          "y2": 63.4,
+          "order": 2
+        },
+        {
+          "x1": 68.4,
+          "y1": 63.4,
+          "x2": 51.6,
+          "y2": 53.7
+        },
+        {
+          "x1": 51.6,
+          "y1": 53.7,
+          "x2": 51.6,
+          "y2": 34.3,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.8,
+          "y": 29.7,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "4-methylanisole + Br₂, FeBr₃"
+  },
+  "u3-dir-agree": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 44.0,
+          "x2": 83.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 83.3,
+          "y1": 44.0,
+          "x2": 74.0,
+          "y2": 60.1
+        },
+        {
+          "x1": 74.0,
+          "y1": 60.1,
+          "x2": 55.4,
+          "y2": 60.2,
+          "order": 2
+        },
+        {
+          "x1": 55.4,
+          "y1": 60.2,
+          "x2": 46.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 33.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 55.3,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 55.3,
+          "y1": 27.8,
+          "x2": 74.0,
+          "y2": 27.8
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 83.3,
+          "y2": 44.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 31.8,
+          "y": 49.0,
+          "t": "O_2N",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "4-nitrotoluene + Br₂, FeBr₃"
+  },
+  "u3-two-one-site": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 68.6,
+          "x2": 34.8,
+          "y2": 58.8
+        },
+        {
+          "x1": 34.8,
+          "y1": 58.8,
+          "x2": 51.7,
+          "y2": 68.4
+        },
+        {
+          "x1": 51.7,
+          "y1": 68.4,
+          "x2": 68.5,
+          "y2": 58.5,
+          "order": 2
+        },
+        {
+          "x1": 68.5,
+          "y1": 58.5,
+          "x2": 68.4,
+          "y2": 39.1
+        },
+        {
+          "x1": 68.4,
+          "y1": 39.1,
+          "x2": 85.2,
+          "y2": 29.2
+        },
+        {
+          "x1": 85.2,
+          "y1": 29.2,
+          "x2": 96.8,
+          "y2": 22.4,
+          "order": 3
+        },
+        {
+          "x1": 68.4,
+          "y1": 39.1,
+          "x2": 51.5,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 51.5,
+          "y1": 29.5,
+          "x2": 34.7,
+          "y2": 39.3
+        },
+        {
+          "x1": 34.7,
+          "y1": 39.3,
+          "x2": 34.8,
+          "y2": 58.8,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 102.0,
+          "y": 24.4,
+          "t": "N",
+          "size": 13
+        }
+      ]
+    },
+    "name": "4-methylbenzonitrile + HNO₃, H₂SO₄"
+  },
+  "u3-two-alkyl-halo": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.3,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 77.3,
+          "y2": 34.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 89.5,
+          "y2": 27.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 77.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.7,
+          "y": 29.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "4-chlorotoluene + Br₂, FeBr₃"
+  },
+  "u3-het-count-c3": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 58.7,
+          "y1": 28.2,
+          "x2": 43.9,
+          "y2": 41.6
+        },
+        {
+          "x1": 43.9,
+          "y1": 41.6,
+          "x2": 52.1,
+          "y2": 59.8,
+          "order": 2
+        },
+        {
+          "x1": 52.1,
+          "y1": 59.8,
+          "x2": 66.1,
+          "y2": 58.3
+        },
+        {
+          "x1": 73.2,
+          "y1": 51.8,
+          "x2": 76.1,
+          "y2": 38.1
+        },
+        {
+          "x1": 76.1,
+          "y1": 38.1,
+          "x2": 58.7,
+          "y2": 28.2,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 72.0,
+          "y": 62.6,
+          "t": "NH",
           "size": 13
         }
       ],
       "rings": [
         {
-          "x": 60.0,
-          "y": 40.4,
+          "x": 58.7,
+          "y": 28.2,
           "r": 7
         }
       ]
     },
-    "name": "nitrobenzene"
+    "name": "pyrrole, attack at C3"
+  },
+  "u3-het-n-form": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 58.7,
+          "y1": 28.2,
+          "x2": 43.9,
+          "y2": 41.6
+        },
+        {
+          "x1": 43.9,
+          "y1": 41.6,
+          "x2": 52.1,
+          "y2": 59.8,
+          "order": 2
+        },
+        {
+          "x1": 52.1,
+          "y1": 59.8,
+          "x2": 66.1,
+          "y2": 58.3
+        },
+        {
+          "x1": 73.2,
+          "y1": 51.8,
+          "x2": 76.1,
+          "y2": 38.1
+        },
+        {
+          "x1": 76.1,
+          "y1": 38.1,
+          "x2": 58.7,
+          "y2": 28.2,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 72.0,
+          "y": 62.6,
+          "t": "NH",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 52.1,
+          "y": 59.8,
+          "r": 7
+        }
+      ]
+    },
+    "name": "pyrrole, attack at C2"
+  },
+  "u3-het-pyr-bad": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 48.0,
+          "order": 2
+        },
+        {
+          "x1": 47.9,
+          "y1": 57.0,
+          "x2": 60.0,
+          "y2": 64.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 77.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 77.3,
+          "y2": 34.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 59.0,
+          "t": "N",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 77.3,
+          "y": 34.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "pyridine, attack at C4"
+  },
+  "u3-het-why-site": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 58.7,
+          "y1": 28.2,
+          "x2": 43.9,
+          "y2": 41.6
+        },
+        {
+          "x1": 43.9,
+          "y1": 41.6,
+          "x2": 52.1,
+          "y2": 59.8,
+          "order": 2
+        },
+        {
+          "x1": 52.1,
+          "y1": 59.8,
+          "x2": 66.1,
+          "y2": 58.3
+        },
+        {
+          "x1": 73.2,
+          "y1": 51.8,
+          "x2": 76.1,
+          "y2": 38.1
+        },
+        {
+          "x1": 76.1,
+          "y1": 38.1,
+          "x2": 58.7,
+          "y2": 28.2,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 72.0,
+          "y": 62.6,
+          "t": "NH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "pyrrole"
+  },
+  "u3-het-pyridine": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 48.0,
+          "order": 2
+        },
+        {
+          "x1": 47.9,
+          "y1": 57.0,
+          "x2": 60.0,
+          "y2": 64.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 77.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 77.3,
+          "y2": 34.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 59.0,
+          "t": "N",
+          "size": 13
+        }
+      ]
+    },
+    "name": "pyridine"
   },
   "u3-blk-step2": {
     "kind": "structure",
@@ -7570,55 +13659,55 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 50.0,
-            "y1": 50.8,
+            "x1": 46.0,
+            "y1": 44.0,
             "x2": 60.0,
-            "y2": 45.1
+            "y2": 44.1
           },
           {
             "x1": 60.0,
-            "y1": 45.1,
-            "x2": 75.1,
-            "y2": 54.0,
+            "y1": 44.1,
+            "x2": 69.9,
+            "y2": 61.5,
             "order": 2
           },
           {
-            "x1": 75.1,
-            "y1": 54.0,
-            "x2": 90.3,
-            "y2": 45.3
+            "x1": 69.9,
+            "y1": 61.5,
+            "x2": 89.9,
+            "y2": 61.6
           },
           {
-            "x1": 90.3,
-            "y1": 45.3,
-            "x2": 90.4,
-            "y2": 27.8,
+            "x1": 89.9,
+            "y1": 61.6,
+            "x2": 100.0,
+            "y2": 44.4,
             "order": 2
           },
           {
-            "x1": 90.4,
-            "y1": 27.8,
-            "x2": 75.3,
-            "y2": 19.0
+            "x1": 100.0,
+            "y1": 44.4,
+            "x2": 90.1,
+            "y2": 27.0
           },
           {
-            "x1": 75.3,
-            "y1": 19.0,
-            "x2": 60.1,
-            "y2": 27.6,
+            "x1": 90.1,
+            "y1": 27.0,
+            "x2": 70.1,
+            "y2": 26.9,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 27.6,
+            "x1": 70.1,
+            "y1": 26.9,
             "x2": 60.0,
-            "y2": 45.1
+            "y2": 44.1
           }
         ],
         "labels": [
           {
-            "x": 49.3,
-            "y": 58.8,
+            "x": 44.5,
+            "y": 49.0,
             "t": "HO_3S",
             "size": 13,
             "anchor": "end"
@@ -7631,57 +13720,58 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 32.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -7881,61 +13971,61 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 70.8,
+          "x1": 93.7,
           "y1": 19.0,
-          "x2": 70.8,
-          "y2": 31.5
+          "x2": 84.1,
+          "y2": 35.7
         },
         {
-          "x1": 70.8,
-          "y1": 31.5,
-          "x2": 81.7,
-          "y2": 37.8
+          "x1": 84.1,
+          "y1": 35.7,
+          "x2": 93.7,
+          "y2": 52.3
         },
         {
-          "x1": 81.7,
-          "y1": 37.8,
-          "x2": 81.7,
-          "y2": 50.3,
+          "x1": 93.7,
+          "y1": 52.3,
+          "x2": 84.0,
+          "y2": 69.0,
           "order": 2
         },
         {
-          "x1": 81.7,
-          "y1": 50.3,
-          "x2": 70.8,
-          "y2": 56.5
+          "x1": 84.0,
+          "y1": 69.0,
+          "x2": 64.8,
+          "y2": 69.0
         },
         {
-          "x1": 70.8,
-          "y1": 56.5,
-          "x2": 60.0,
-          "y2": 50.3,
+          "x1": 64.8,
+          "y1": 69.0,
+          "x2": 55.2,
+          "y2": 52.3,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 50.3,
-          "x2": 54.4,
-          "y2": 53.5
+          "x1": 55.2,
+          "y1": 52.3,
+          "x2": 41.9,
+          "y2": 52.3
         },
         {
-          "x1": 60.0,
-          "y1": 50.3,
-          "x2": 60.0,
-          "y2": 37.7
+          "x1": 55.2,
+          "y1": 52.3,
+          "x2": 64.8,
+          "y2": 35.6
         },
         {
-          "x1": 60.0,
-          "y1": 37.7,
-          "x2": 70.8,
-          "y2": 31.5,
+          "x1": 64.8,
+          "y1": 35.6,
+          "x2": 84.1,
+          "y2": 35.7,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 53.7,
-          "y": 61.5,
+          "x": 40.4,
+          "y": 57.3,
           "t": "O_2N",
           "size": 13,
           "anchor": "end"
@@ -7949,64 +14039,64 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 23.9,
-          "y1": 19.0,
-          "x2": 38.3,
-          "y2": 27.3
-        },
-        {
-          "x1": 38.3,
-          "y1": 27.3,
-          "x2": 52.8,
-          "y2": 19.0
-        },
-        {
-          "x1": 52.8,
-          "y1": 19.0,
-          "x2": 67.2,
-          "y2": 27.3,
-          "order": 2
-        },
-        {
-          "x1": 67.2,
-          "y1": 27.3,
-          "x2": 67.2,
+          "x1": 102.0,
+          "y1": 44.0,
+          "x2": 83.3,
           "y2": 44.0
         },
         {
-          "x1": 67.2,
+          "x1": 83.3,
           "y1": 44.0,
-          "x2": 76.5,
-          "y2": 49.3
+          "x2": 74.0,
+          "y2": 60.1
         },
         {
-          "x1": 67.2,
-          "y1": 44.0,
-          "x2": 52.8,
-          "y2": 52.3,
+          "x1": 74.0,
+          "y1": 60.1,
+          "x2": 55.4,
+          "y2": 60.2,
           "order": 2
         },
         {
-          "x1": 52.8,
-          "y1": 52.3,
-          "x2": 38.3,
+          "x1": 55.4,
+          "y1": 60.2,
+          "x2": 46.0,
           "y2": 44.0
         },
         {
-          "x1": 38.3,
+          "x1": 46.0,
           "y1": 44.0,
-          "x2": 38.3,
-          "y2": 27.3,
+          "x2": 33.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 55.3,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 55.3,
+          "y1": 27.8,
+          "x2": 74.0,
+          "y2": 27.8
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 83.3,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 77.2,
-          "y": 57.3,
-          "t": "NO_2",
+          "x": 31.8,
+          "y": 49.0,
+          "t": "O_2N",
           "size": 13,
-          "anchor": "start"
+          "anchor": "end"
         }
       ]
     },
@@ -8017,70 +14107,71 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 55.6,
-          "y1": 54.9,
+          "x1": 37.2,
+          "y1": 38.9,
+          "x2": 46.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 60.2
+        },
+        {
+          "x1": 46.0,
+          "y1": 60.2,
           "x2": 60.0,
-          "y2": 52.3
-        },
-        {
-          "x1": 60.0,
-          "y1": 52.3,
-          "x2": 69.6,
-          "y2": 57.9
-        },
-        {
-          "x1": 69.6,
-          "y1": 57.9,
-          "x2": 79.2,
-          "y2": 52.4,
+          "y2": 68.3,
           "order": 2
         },
         {
-          "x1": 79.2,
-          "y1": 52.4,
-          "x2": 79.2,
-          "y2": 41.2
+          "x1": 60.0,
+          "y1": 68.3,
+          "x2": 74.0,
+          "y2": 60.2
         },
         {
-          "x1": 79.2,
-          "y1": 41.2,
-          "x2": 69.6,
-          "y2": 35.7,
+          "x1": 74.0,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 69.6,
-          "y1": 35.7,
-          "x2": 69.6,
-          "y2": 30.6
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 82.8,
+          "y2": 38.9
         },
         {
-          "x1": 69.6,
-          "y1": 35.7,
+          "x1": 74.0,
+          "y1": 44.0,
           "x2": 60.0,
-          "y2": 41.2
+          "y2": 35.9
         },
         {
           "x1": 60.0,
-          "y1": 41.2,
-          "x2": 60.0,
-          "y2": 52.3,
+          "y1": 35.9,
+          "x2": 46.0,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 54.9,
-          "y": 62.9,
+          "x": 36.5,
+          "y": 40.9,
           "t": "O_2N",
           "size": 13,
           "anchor": "end"
         },
         {
-          "x": 69.6,
-          "y": 29.6,
+          "x": 83.5,
+          "y": 41.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -8091,86 +14182,86 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 32.7,
-          "y1": 53.2,
-          "x2": 38.3,
-          "y2": 56.5,
+          "x1": 21.0,
+          "y1": 34.6,
+          "x2": 26.4,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 38.3,
-          "y1": 56.5,
-          "x2": 38.3,
-          "y2": 63.0
+          "x1": 26.4,
+          "y1": 44.0,
+          "x2": 21.0,
+          "y2": 53.3
         },
         {
-          "x1": 38.3,
-          "y1": 56.5,
-          "x2": 49.2,
-          "y2": 50.2
+          "x1": 26.4,
+          "y1": 44.0,
+          "x2": 43.2,
+          "y2": 44.0
         },
         {
-          "x1": 49.2,
-          "y1": 50.2,
-          "x2": 49.2,
-          "y2": 37.7
+          "x1": 43.2,
+          "y1": 44.0,
+          "x2": 51.6,
+          "y2": 29.4
         },
         {
-          "x1": 49.2,
-          "y1": 37.7,
-          "x2": 60.0,
-          "y2": 31.5,
+          "x1": 51.6,
+          "y1": 29.4,
+          "x2": 68.4,
+          "y2": 29.5,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 31.5,
-          "x2": 70.8,
-          "y2": 37.8
+          "x1": 68.4,
+          "y1": 29.5,
+          "x2": 76.8,
+          "y2": 44.0
         },
         {
-          "x1": 70.8,
-          "y1": 37.8,
-          "x2": 76.5,
-          "y2": 34.5
+          "x1": 76.8,
+          "y1": 44.0,
+          "x2": 87.6,
+          "y2": 44.0
         },
         {
-          "x1": 70.8,
-          "y1": 37.8,
-          "x2": 70.8,
-          "y2": 50.3,
+          "x1": 76.8,
+          "y1": 44.0,
+          "x2": 68.4,
+          "y2": 58.6,
           "order": 2
         },
         {
-          "x1": 70.8,
-          "y1": 50.3,
-          "x2": 60.0,
-          "y2": 56.5
+          "x1": 68.4,
+          "y1": 58.6,
+          "x2": 51.6,
+          "y2": 58.5
         },
         {
-          "x1": 60.0,
-          "y1": 56.5,
-          "x2": 49.2,
-          "y2": 50.2,
+          "x1": 51.6,
+          "y1": 58.5,
+          "x2": 43.2,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 27.5,
-          "y": 55.2,
+          "x": 18.0,
+          "y": 34.4,
           "t": "O",
           "size": 13
         },
         {
-          "x": 38.3,
-          "y": 74.0,
+          "x": 18.0,
+          "y": 63.5,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 77.2,
-          "y": 36.5,
+          "x": 89.1,
+          "y": 49.0,
           "t": "NO_2",
           "size": 13,
           "anchor": "start"
@@ -8185,57 +14276,58 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 32.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -8308,57 +14400,58 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 32.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -8430,68 +14523,68 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 31.1,
-          "y1": 44.0,
-          "x2": 45.5,
-          "y2": 35.7
-        },
-        {
-          "x1": 45.5,
-          "y1": 35.7,
-          "x2": 45.5,
-          "y2": 25.0,
-          "order": 2
-        },
-        {
-          "x1": 45.5,
-          "y1": 35.7,
-          "x2": 60.0,
+          "x1": 95.0,
+          "y1": 26.7,
+          "x2": 85.0,
           "y2": 44.0
         },
         {
-          "x1": 60.0,
+          "x1": 85.0,
           "y1": 44.0,
-          "x2": 60.0,
-          "y2": 60.7,
+          "x2": 92.0,
+          "y2": 56.1,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 60.7,
-          "x2": 74.5,
-          "y2": 69.0
-        },
-        {
-          "x1": 74.5,
-          "y1": 69.0,
-          "x2": 88.9,
-          "y2": 60.6,
-          "order": 2
-        },
-        {
-          "x1": 88.9,
-          "y1": 60.6,
-          "x2": 88.9,
+          "x1": 85.0,
+          "y1": 44.0,
+          "x2": 65.0,
           "y2": 44.0
         },
         {
-          "x1": 88.9,
+          "x1": 65.0,
           "y1": 44.0,
-          "x2": 74.4,
-          "y2": 35.7,
+          "x2": 55.0,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 74.4,
-          "y1": 35.7,
-          "x2": 60.0,
+          "x1": 55.0,
+          "y1": 26.7,
+          "x2": 35.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 35.0,
+          "y1": 26.7,
+          "x2": 25.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 25.0,
+          "y1": 44.0,
+          "x2": 35.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 35.0,
+          "y1": 61.3,
+          "x2": 55.0,
+          "y2": 61.3,
+          "order": 2
+        },
+        {
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 65.0,
           "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 45.5,
-          "y": 24.0,
+          "x": 95.0,
+          "y": 66.3,
           "t": "O",
           "size": 13
         }
@@ -8504,80 +14597,80 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 18.0,
-          "y1": 43.8,
-          "x2": 32.0,
-          "y2": 35.8
-        },
-        {
-          "x1": 32.0,
-          "y1": 35.8,
-          "x2": 46.0,
-          "y2": 43.9
-        },
-        {
-          "x1": 46.0,
-          "y1": 43.9,
-          "x2": 60.0,
-          "y2": 35.9
-        },
-        {
-          "x1": 60.0,
-          "y1": 35.9,
-          "x2": 60.1,
-          "y2": 25.7,
-          "order": 2
-        },
-        {
-          "x1": 60.0,
-          "y1": 35.9,
-          "x2": 74.0,
-          "y2": 44.0
-        },
-        {
-          "x1": 74.0,
-          "y1": 44.0,
-          "x2": 88.0,
-          "y2": 36.0,
-          "order": 2
-        },
-        {
-          "x1": 88.0,
-          "y1": 36.0,
-          "x2": 102.0,
-          "y2": 44.1
-        },
-        {
           "x1": 102.0,
-          "y1": 44.1,
-          "x2": 101.9,
-          "y2": 60.3,
+          "y1": 22.2,
+          "x2": 93.6,
+          "y2": 36.7
+        },
+        {
+          "x1": 93.6,
+          "y1": 36.7,
+          "x2": 76.8,
+          "y2": 36.7
+        },
+        {
+          "x1": 76.8,
+          "y1": 36.7,
+          "x2": 68.3,
+          "y2": 51.2
+        },
+        {
+          "x1": 68.3,
+          "y1": 51.2,
+          "x2": 73.7,
+          "y2": 60.5,
           "order": 2
         },
         {
-          "x1": 101.9,
-          "y1": 60.3,
-          "x2": 87.9,
-          "y2": 68.3
+          "x1": 68.3,
+          "y1": 51.2,
+          "x2": 51.6,
+          "y2": 51.1
         },
         {
-          "x1": 87.9,
-          "y1": 68.3,
-          "x2": 73.9,
-          "y2": 60.2,
+          "x1": 51.6,
+          "y1": 51.1,
+          "x2": 43.1,
+          "y2": 65.6,
           "order": 2
         },
         {
-          "x1": 73.9,
-          "y1": 60.2,
-          "x2": 74.0,
-          "y2": 44.0
+          "x1": 43.1,
+          "y1": 65.6,
+          "x2": 26.3,
+          "y2": 65.6
+        },
+        {
+          "x1": 26.3,
+          "y1": 65.6,
+          "x2": 18.0,
+          "y2": 51.0,
+          "order": 2
+        },
+        {
+          "x1": 18.0,
+          "y1": 51.0,
+          "x2": 26.4,
+          "y2": 36.5
+        },
+        {
+          "x1": 26.4,
+          "y1": 36.5,
+          "x2": 43.2,
+          "y2": 36.6,
+          "order": 2
+        },
+        {
+          "x1": 43.2,
+          "y1": 36.6,
+          "x2": 51.6,
+          "y2": 51.1
         }
       ],
       "labels": [
         {
-          "x": 60.1,
-          "y": 24.7,
+          "x": 76.7,
+          "y": 70.8,
           "t": "O",
           "size": 13
         }
@@ -8590,86 +14683,86 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 18.0,
-          "y1": 27.9,
-          "x2": 26.8,
-          "y2": 22.8
+          "x1": 102.0,
+          "y1": 29.4,
+          "x2": 96.6,
+          "y2": 38.8
         },
         {
-          "x1": 37.2,
-          "y1": 22.8,
-          "x2": 46.0,
-          "y2": 27.9
-        },
-        {
-          "x1": 46.0,
-          "y1": 27.9,
-          "x2": 60.0,
-          "y2": 19.8
-        },
-        {
-          "x1": 60.0,
-          "y1": 19.8,
-          "x2": 74.0,
-          "y2": 27.8,
-          "order": 2
-        },
-        {
-          "x1": 74.0,
-          "y1": 27.8,
-          "x2": 74.0,
+          "x1": 87.6,
+          "y1": 44.0,
+          "x2": 76.8,
           "y2": 44.0
         },
         {
-          "x1": 74.0,
+          "x1": 76.8,
           "y1": 44.0,
-          "x2": 88.0,
-          "y2": 52.1
+          "x2": 68.4,
+          "y2": 58.5
         },
         {
-          "x1": 88.0,
-          "y1": 52.1,
-          "x2": 88.0,
-          "y2": 68.2
-        },
-        {
-          "x1": 88.0,
-          "y1": 52.1,
-          "x2": 96.8,
-          "y2": 47.0,
+          "x1": 68.4,
+          "y1": 58.5,
+          "x2": 51.6,
+          "y2": 58.6,
           "order": 2
         },
         {
-          "x1": 74.0,
-          "y1": 44.0,
-          "x2": 60.0,
-          "y2": 52.1,
-          "order": 2
-        },
-        {
-          "x1": 60.0,
-          "y1": 52.1,
-          "x2": 46.0,
+          "x1": 51.6,
+          "y1": 58.6,
+          "x2": 43.2,
           "y2": 44.0
         },
         {
-          "x1": 46.0,
+          "x1": 43.2,
           "y1": 44.0,
-          "x2": 46.0,
-          "y2": 27.9,
+          "x2": 26.4,
+          "y2": 44.0
+        },
+        {
+          "x1": 26.4,
+          "y1": 44.0,
+          "x2": 18.0,
+          "y2": 29.5
+        },
+        {
+          "x1": 26.4,
+          "y1": 44.0,
+          "x2": 21.0,
+          "y2": 53.4,
+          "order": 2
+        },
+        {
+          "x1": 43.2,
+          "y1": 44.0,
+          "x2": 51.6,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 51.6,
+          "y1": 29.5,
+          "x2": 68.4,
+          "y2": 29.4
+        },
+        {
+          "x1": 68.4,
+          "y1": 29.4,
+          "x2": 76.8,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 32.0,
-          "y": 24.8,
+          "x": 93.6,
+          "y": 49.0,
           "t": "O",
           "size": 13
         },
         {
-          "x": 102.0,
-          "y": 49.0,
+          "x": 18.0,
+          "y": 63.6,
           "t": "O",
           "size": 13
         }
@@ -8748,68 +14841,68 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 25.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -8882,68 +14975,68 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 25.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -9015,74 +15108,74 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 24.0,
-          "y1": 35.5,
-          "x2": 38.4,
-          "y2": 43.9
+          "x1": 102.0,
+          "y1": 28.0,
+          "x2": 83.3,
+          "y2": 27.9
         },
         {
-          "x1": 38.4,
-          "y1": 43.9,
-          "x2": 52.8,
-          "y2": 35.6
-        },
-        {
-          "x1": 52.8,
-          "y1": 35.6,
-          "x2": 52.9,
-          "y2": 25.0,
-          "order": 2
-        },
-        {
-          "x1": 52.8,
-          "y1": 35.6,
-          "x2": 67.2,
-          "y2": 44.0
-        },
-        {
-          "x1": 67.2,
-          "y1": 44.0,
-          "x2": 81.6,
-          "y2": 35.7,
-          "order": 2
-        },
-        {
-          "x1": 81.6,
-          "y1": 35.7,
-          "x2": 96.0,
+          "x1": 83.3,
+          "y1": 27.9,
+          "x2": 74.0,
           "y2": 44.1
         },
         {
-          "x1": 96.0,
+          "x1": 74.0,
           "y1": 44.1,
-          "x2": 95.9,
-          "y2": 60.7,
+          "x2": 80.2,
+          "y2": 55.0,
           "order": 2
         },
         {
-          "x1": 95.9,
-          "y1": 60.7,
-          "x2": 81.5,
-          "y2": 69.0
+          "x1": 74.0,
+          "y1": 44.1,
+          "x2": 55.3,
+          "y2": 44.0
         },
         {
-          "x1": 81.5,
-          "y1": 69.0,
-          "x2": 67.1,
-          "y2": 60.6,
+          "x1": 55.3,
+          "y1": 44.0,
+          "x2": 45.9,
+          "y2": 60.1,
           "order": 2
         },
         {
-          "x1": 67.1,
-          "y1": 60.6,
-          "x2": 67.2,
+          "x1": 45.9,
+          "y1": 60.1,
+          "x2": 27.3,
+          "y2": 60.1
+        },
+        {
+          "x1": 27.3,
+          "y1": 60.1,
+          "x2": 18.0,
+          "y2": 43.9,
+          "order": 2
+        },
+        {
+          "x1": 18.0,
+          "y1": 43.9,
+          "x2": 27.4,
+          "y2": 27.7
+        },
+        {
+          "x1": 27.4,
+          "y1": 27.7,
+          "x2": 46.0,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 46.0,
+          "y1": 27.8,
+          "x2": 55.3,
           "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 52.9,
-          "y": 24.0,
+          "x": 83.2,
+          "y": 65.3,
           "t": "O",
           "size": 13
         }
@@ -9095,67 +15188,67 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 70.8,
-          "y1": 25.0,
-          "x2": 70.8,
-          "y2": 31.5
+          "x1": 90.7,
+          "y1": 24.2,
+          "x2": 84.1,
+          "y2": 35.7
         },
         {
-          "x1": 70.8,
-          "y1": 31.5,
-          "x2": 81.7,
-          "y2": 37.8
+          "x1": 84.1,
+          "y1": 35.7,
+          "x2": 93.7,
+          "y2": 52.3
         },
         {
-          "x1": 81.7,
-          "y1": 37.8,
-          "x2": 81.7,
-          "y2": 50.3,
+          "x1": 93.7,
+          "y1": 52.3,
+          "x2": 84.0,
+          "y2": 69.0,
           "order": 2
         },
         {
-          "x1": 81.7,
-          "y1": 50.3,
-          "x2": 70.8,
-          "y2": 56.5
+          "x1": 84.0,
+          "y1": 69.0,
+          "x2": 64.8,
+          "y2": 69.0
         },
         {
-          "x1": 70.8,
-          "y1": 56.5,
-          "x2": 60.0,
-          "y2": 50.3,
+          "x1": 64.8,
+          "y1": 69.0,
+          "x2": 55.2,
+          "y2": 52.3,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 50.3,
-          "x2": 54.4,
-          "y2": 53.5
+          "x1": 55.2,
+          "y1": 52.3,
+          "x2": 41.9,
+          "y2": 52.3
         },
         {
-          "x1": 60.0,
-          "y1": 50.3,
-          "x2": 60.0,
-          "y2": 37.7
+          "x1": 55.2,
+          "y1": 52.3,
+          "x2": 64.8,
+          "y2": 35.6
         },
         {
-          "x1": 60.0,
-          "y1": 37.7,
-          "x2": 70.8,
-          "y2": 31.5,
+          "x1": 64.8,
+          "y1": 35.6,
+          "x2": 84.1,
+          "y2": 35.7,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 70.8,
+          "x": 93.7,
           "y": 24.0,
           "t": "Br",
           "size": 13
         },
         {
-          "x": 53.7,
-          "y": 61.5,
+          "x": 40.4,
+          "y": 57.3,
           "t": "O_2N",
           "size": 13,
           "anchor": "end"
@@ -9169,70 +15262,70 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 29.1,
-          "y1": 22.0,
-          "x2": 38.3,
-          "y2": 27.3
-        },
-        {
-          "x1": 38.3,
-          "y1": 27.3,
-          "x2": 52.8,
-          "y2": 19.0
-        },
-        {
-          "x1": 52.8,
-          "y1": 19.0,
-          "x2": 67.2,
-          "y2": 27.3,
-          "order": 2
-        },
-        {
-          "x1": 67.2,
-          "y1": 27.3,
-          "x2": 67.2,
+          "x1": 96.0,
+          "y1": 44.0,
+          "x2": 83.3,
           "y2": 44.0
         },
         {
-          "x1": 67.2,
+          "x1": 83.3,
           "y1": 44.0,
-          "x2": 76.5,
-          "y2": 49.3
+          "x2": 74.0,
+          "y2": 60.1
         },
         {
-          "x1": 67.2,
-          "y1": 44.0,
-          "x2": 52.8,
-          "y2": 52.3,
+          "x1": 74.0,
+          "y1": 60.1,
+          "x2": 55.4,
+          "y2": 60.2,
           "order": 2
         },
         {
-          "x1": 52.8,
-          "y1": 52.3,
-          "x2": 38.3,
+          "x1": 55.4,
+          "y1": 60.2,
+          "x2": 46.0,
           "y2": 44.0
         },
         {
-          "x1": 38.3,
+          "x1": 46.0,
           "y1": 44.0,
-          "x2": 38.3,
-          "y2": 27.3,
+          "x2": 33.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 55.3,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 55.3,
+          "y1": 27.8,
+          "x2": 74.0,
+          "y2": 27.8
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 83.3,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 23.9,
-          "y": 24.0,
+          "x": 102.0,
+          "y": 49.0,
           "t": "Br",
           "size": 13
         },
         {
-          "x": 77.2,
-          "y": 57.3,
-          "t": "NO_2",
+          "x": 31.8,
+          "y": 49.0,
+          "t": "O_2N",
           "size": 13,
-          "anchor": "start"
+          "anchor": "end"
         }
       ]
     },
@@ -9243,67 +15336,67 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 43.5,
-          "y1": 66.0,
-          "x2": 52.8,
-          "y2": 60.7
+          "x1": 30.6,
+          "y1": 27.0,
+          "x2": 42.7,
+          "y2": 34.0
         },
         {
-          "x1": 52.8,
-          "y1": 60.7,
-          "x2": 67.2,
-          "y2": 69.0
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 54.0
         },
         {
-          "x1": 67.2,
-          "y1": 69.0,
-          "x2": 81.6,
-          "y2": 60.7,
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0,
           "order": 2
         },
         {
-          "x1": 81.6,
-          "y1": 60.7,
-          "x2": 81.7,
-          "y2": 44.0
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 77.3,
+          "y2": 54.0
         },
         {
-          "x1": 81.7,
-          "y1": 44.0,
-          "x2": 67.2,
-          "y2": 35.7,
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 77.3,
+          "y2": 34.0,
           "order": 2
         },
         {
-          "x1": 67.2,
-          "y1": 35.7,
-          "x2": 67.2,
-          "y2": 25.0
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 89.4,
+          "y2": 27.0
         },
         {
-          "x1": 67.2,
-          "y1": 35.7,
-          "x2": 52.8,
-          "y2": 44.0
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0
         },
         {
-          "x1": 52.8,
-          "y1": 44.0,
-          "x2": 52.8,
-          "y2": 60.7,
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 42.7,
+          "y2": 34.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 38.3,
-          "y": 74.0,
+          "x": 25.4,
+          "y": 29.0,
           "t": "NH_2",
           "size": 13
         },
         {
-          "x": 67.2,
-          "y": 24.0,
+          "x": 94.6,
+          "y": 29.0,
           "t": "Br",
           "size": 13
         }
@@ -9316,86 +15409,86 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 32.7,
-          "y1": 53.2,
-          "x2": 38.3,
-          "y2": 56.5,
+          "x1": 21.0,
+          "y1": 34.6,
+          "x2": 26.4,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 38.3,
-          "y1": 56.5,
-          "x2": 38.3,
-          "y2": 63.0
+          "x1": 26.4,
+          "y1": 44.0,
+          "x2": 21.0,
+          "y2": 53.3
         },
         {
-          "x1": 38.3,
-          "y1": 56.5,
-          "x2": 49.2,
-          "y2": 50.2
+          "x1": 26.4,
+          "y1": 44.0,
+          "x2": 43.2,
+          "y2": 44.0
         },
         {
-          "x1": 49.2,
-          "y1": 50.2,
-          "x2": 49.2,
-          "y2": 37.7
+          "x1": 43.2,
+          "y1": 44.0,
+          "x2": 51.6,
+          "y2": 29.4
         },
         {
-          "x1": 49.2,
-          "y1": 37.7,
-          "x2": 60.0,
-          "y2": 31.5,
+          "x1": 51.6,
+          "y1": 29.4,
+          "x2": 68.4,
+          "y2": 29.5,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 31.5,
-          "x2": 70.8,
-          "y2": 37.8
+          "x1": 68.4,
+          "y1": 29.5,
+          "x2": 76.8,
+          "y2": 44.0
         },
         {
-          "x1": 70.8,
-          "y1": 37.8,
-          "x2": 76.5,
-          "y2": 34.5
+          "x1": 76.8,
+          "y1": 44.0,
+          "x2": 87.6,
+          "y2": 44.0
         },
         {
-          "x1": 70.8,
-          "y1": 37.8,
-          "x2": 70.8,
-          "y2": 50.3,
+          "x1": 76.8,
+          "y1": 44.0,
+          "x2": 68.4,
+          "y2": 58.6,
           "order": 2
         },
         {
-          "x1": 70.8,
-          "y1": 50.3,
-          "x2": 60.0,
-          "y2": 56.5
+          "x1": 68.4,
+          "y1": 58.6,
+          "x2": 51.6,
+          "y2": 58.5
         },
         {
-          "x1": 60.0,
-          "y1": 56.5,
-          "x2": 49.2,
-          "y2": 50.2,
+          "x1": 51.6,
+          "y1": 58.5,
+          "x2": 43.2,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 27.5,
-          "y": 55.2,
+          "x": 18.0,
+          "y": 34.4,
           "t": "O",
           "size": 13
         },
         {
-          "x": 38.3,
-          "y": 74.0,
+          "x": 18.0,
+          "y": 63.5,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 77.2,
-          "y": 36.5,
+          "x": 89.1,
+          "y": 49.0,
           "t": "NO_2",
           "size": 13,
           "anchor": "start"
@@ -9409,88 +15502,89 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 45.9,
-          "y1": 55.3,
-          "x2": 50.4,
-          "y2": 57.9,
+          "x1": 32.0,
+          "y1": 25.7,
+          "x2": 32.0,
+          "y2": 35.9,
           "order": 2
         },
         {
-          "x1": 50.4,
-          "y1": 57.9,
-          "x2": 50.4,
-          "y2": 63.0
+          "x1": 32.0,
+          "y1": 35.9,
+          "x2": 23.2,
+          "y2": 41.0
         },
         {
-          "x1": 50.4,
-          "y1": 57.9,
+          "x1": 32.0,
+          "y1": 35.9,
+          "x2": 46.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 60.2
+        },
+        {
+          "x1": 46.0,
+          "y1": 60.2,
           "x2": 60.0,
-          "y2": 52.3
+          "y2": 68.3,
+          "order": 2
         },
         {
           "x1": 60.0,
-          "y1": 52.3,
-          "x2": 69.6,
-          "y2": 57.9
+          "y1": 68.3,
+          "x2": 74.0,
+          "y2": 60.2
         },
         {
-          "x1": 69.6,
-          "y1": 57.9,
-          "x2": 79.2,
-          "y2": 52.4,
+          "x1": 74.0,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 79.2,
-          "y1": 52.4,
-          "x2": 79.2,
-          "y2": 41.2
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 82.8,
+          "y2": 38.9
         },
         {
-          "x1": 79.2,
-          "y1": 41.2,
-          "x2": 69.6,
-          "y2": 35.7,
-          "order": 2
-        },
-        {
-          "x1": 69.6,
-          "y1": 35.7,
-          "x2": 69.6,
-          "y2": 30.6
-        },
-        {
-          "x1": 69.6,
-          "y1": 35.7,
+          "x1": 74.0,
+          "y1": 44.0,
           "x2": 60.0,
-          "y2": 41.2
+          "y2": 35.9
         },
         {
           "x1": 60.0,
-          "y1": 41.2,
-          "x2": 60.0,
-          "y2": 52.3,
+          "y1": 35.9,
+          "x2": 46.0,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 40.7,
-          "y": 57.3,
+          "x": 32.0,
+          "y": 24.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 50.3,
-          "y": 74.0,
+          "x": 18.0,
+          "y": 49.0,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 69.6,
-          "y": 29.6,
+          "x": 83.5,
+          "y": 41.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -9501,80 +15595,80 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 79.3,
-          "y1": 19.0,
-          "x2": 69.6,
-          "y2": 24.6
+          "x1": 102.0,
+          "y1": 44.1,
+          "x2": 88.0,
+          "y2": 36.0
         },
         {
-          "x1": 69.6,
-          "y1": 24.6,
-          "x2": 65.2,
-          "y2": 22.0,
+          "x1": 88.0,
+          "y1": 36.0,
+          "x2": 88.0,
+          "y2": 25.8,
           "order": 2
         },
         {
-          "x1": 69.6,
-          "y1": 24.6,
-          "x2": 69.6,
-          "y2": 35.7
+          "x1": 88.0,
+          "y1": 36.0,
+          "x2": 74.0,
+          "y2": 44.1
         },
         {
-          "x1": 69.6,
-          "y1": 35.7,
-          "x2": 79.2,
-          "y2": 41.3
+          "x1": 74.0,
+          "y1": 44.1,
+          "x2": 74.0,
+          "y2": 60.2
         },
         {
-          "x1": 79.2,
-          "y1": 41.3,
-          "x2": 79.2,
-          "y2": 52.4,
-          "order": 2
-        },
-        {
-          "x1": 79.2,
-          "y1": 52.4,
-          "x2": 69.6,
-          "y2": 57.9
-        },
-        {
-          "x1": 69.6,
-          "y1": 57.9,
+          "x1": 74.0,
+          "y1": 60.2,
           "x2": 60.0,
-          "y2": 52.3,
+          "y2": 68.3,
           "order": 2
         },
         {
           "x1": 60.0,
-          "y1": 52.3,
-          "x2": 55.5,
-          "y2": 54.9
+          "y1": 68.3,
+          "x2": 46.0,
+          "y2": 60.2
         },
         {
-          "x1": 60.0,
-          "y1": 52.3,
+          "x1": 46.0,
+          "y1": 60.2,
+          "x2": 46.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 37.2,
+          "y2": 38.9
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
           "x2": 60.0,
-          "y2": 41.2
+          "y2": 35.9
         },
         {
           "x1": 60.0,
-          "y1": 41.2,
-          "x2": 69.6,
-          "y2": 35.7,
+          "y1": 35.9,
+          "x2": 74.0,
+          "y2": 44.1,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 24.0,
+          "x": 88.0,
+          "y": 24.8,
           "t": "O",
           "size": 13
         },
         {
-          "x": 54.8,
-          "y": 62.9,
+          "x": 36.5,
+          "y": 40.9,
           "t": "O_2N",
           "size": 13,
           "anchor": "end"
@@ -9582,6 +15676,651 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       ]
     },
     "name": "target: 1-(3-nitrophenyl)ethan-1-one"
+  },
+  "u3-flip-which": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.0,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 51.4,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 24.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 24.0,
+          "x2": 86.0,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 86.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 54.0,
+          "x2": 68.6,
+          "y2": 64.0,
+          "order": 2
+        },
+        {
+          "x1": 68.6,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "toluene"
+  },
+  "u3-flip-slip-fixed": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 54.1,
+          "x2": 42.7,
+          "y2": 64.1
+        },
+        {
+          "x1": 42.7,
+          "y1": 64.1,
+          "x2": 60.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 77.4,
+          "y2": 63.9,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 63.9,
+          "x2": 94.6,
+          "y2": 53.9
+        },
+        {
+          "x1": 94.6,
+          "y1": 53.9,
+          "x2": 94.6,
+          "y2": 33.9,
+          "order": 2
+        },
+        {
+          "x1": 94.6,
+          "y1": 33.9,
+          "x2": 77.2,
+          "y2": 23.9
+        },
+        {
+          "x1": 77.2,
+          "y1": 23.9,
+          "x2": 59.9,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "ethylbenzene + Br₂, FeBr₃"
+  },
+  "u3-flip-slip-oxfirst": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 21.0,
+          "y1": 55.0,
+          "x2": 27.3,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 27.3,
+          "y1": 44.0,
+          "x2": 21.0,
+          "y2": 33.1
+        },
+        {
+          "x1": 27.3,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 55.4,
+          "y2": 60.2
+        },
+        {
+          "x1": 55.4,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 60.1,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 60.1,
+          "x2": 83.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 83.3,
+          "y1": 44.0,
+          "x2": 96.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 83.3,
+          "y1": 44.0,
+          "x2": 74.0,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 55.3,
+          "y2": 27.8
+        },
+        {
+          "x1": 55.3,
+          "y1": 27.8,
+          "x2": 46.0,
+          "y2": 44.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 65.2,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 18.0,
+          "y": 32.9,
+          "t": "OH",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 49.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "target: 4-bromobenzoic acid"
+  },
+  "u3-syn-butyl": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 22.3,
+          "x2": 26.4,
+          "y2": 36.8
+        },
+        {
+          "x1": 26.4,
+          "y1": 36.8,
+          "x2": 43.2,
+          "y2": 36.7
+        },
+        {
+          "x1": 43.2,
+          "y1": 36.7,
+          "x2": 51.7,
+          "y2": 51.2
+        },
+        {
+          "x1": 51.7,
+          "y1": 51.2,
+          "x2": 68.4,
+          "y2": 51.2
+        },
+        {
+          "x1": 68.4,
+          "y1": 51.2,
+          "x2": 76.9,
+          "y2": 65.7,
+          "order": 2
+        },
+        {
+          "x1": 76.9,
+          "y1": 65.7,
+          "x2": 93.7,
+          "y2": 65.6
+        },
+        {
+          "x1": 93.7,
+          "y1": 65.6,
+          "x2": 102.0,
+          "y2": 51.1,
+          "order": 2
+        },
+        {
+          "x1": 102.0,
+          "y1": 51.1,
+          "x2": 93.6,
+          "y2": 36.6
+        },
+        {
+          "x1": 93.6,
+          "y1": 36.6,
+          "x2": 76.8,
+          "y2": 36.6,
+          "order": 2
+        },
+        {
+          "x1": 76.8,
+          "y1": 36.6,
+          "x2": 68.4,
+          "y2": 51.2
+        }
+      ]
+    },
+    "name": "target: butylbenzene"
+  },
+  "u3-syn-exam-rule": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 22.3,
+          "x2": 26.4,
+          "y2": 36.8
+        },
+        {
+          "x1": 26.4,
+          "y1": 36.8,
+          "x2": 43.2,
+          "y2": 36.7
+        },
+        {
+          "x1": 43.2,
+          "y1": 36.7,
+          "x2": 51.7,
+          "y2": 51.2
+        },
+        {
+          "x1": 51.7,
+          "y1": 51.2,
+          "x2": 68.4,
+          "y2": 51.2
+        },
+        {
+          "x1": 68.4,
+          "y1": 51.2,
+          "x2": 76.9,
+          "y2": 65.7,
+          "order": 2
+        },
+        {
+          "x1": 76.9,
+          "y1": 65.7,
+          "x2": 93.7,
+          "y2": 65.6
+        },
+        {
+          "x1": 93.7,
+          "y1": 65.6,
+          "x2": 102.0,
+          "y2": 51.1,
+          "order": 2
+        },
+        {
+          "x1": 102.0,
+          "y1": 51.1,
+          "x2": 93.6,
+          "y2": 36.6
+        },
+        {
+          "x1": 93.6,
+          "y1": 36.6,
+          "x2": 76.8,
+          "y2": 36.6,
+          "order": 2
+        },
+        {
+          "x1": 76.8,
+          "y1": 36.6,
+          "x2": 68.4,
+          "y2": 51.2
+        }
+      ]
+    },
+    "name": "target: butylbenzene"
+  },
+  "u3-syn-propylaniline": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 60.3,
+          "x2": 32.0,
+          "y2": 52.2
+        },
+        {
+          "x1": 32.0,
+          "y1": 52.2,
+          "x2": 46.0,
+          "y2": 60.2
+        },
+        {
+          "x1": 46.0,
+          "y1": 60.2,
+          "x2": 60.0,
+          "y2": 52.1
+        },
+        {
+          "x1": 60.0,
+          "y1": 52.1,
+          "x2": 74.1,
+          "y2": 60.1
+        },
+        {
+          "x1": 74.1,
+          "y1": 60.1,
+          "x2": 88.1,
+          "y2": 52.0,
+          "order": 2
+        },
+        {
+          "x1": 88.1,
+          "y1": 52.0,
+          "x2": 88.0,
+          "y2": 35.8
+        },
+        {
+          "x1": 88.0,
+          "y1": 35.8,
+          "x2": 96.8,
+          "y2": 30.7
+        },
+        {
+          "x1": 88.0,
+          "y1": 35.8,
+          "x2": 74.0,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 60.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 35.9,
+          "x2": 60.0,
+          "y2": 52.1,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 102.0,
+          "y": 32.7,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "target: 4-propylaniline"
+  },
+  "u3-syn-why-reduce-first": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 28.0,
+            "x2": 83.3,
+            "y2": 27.9
+          },
+          {
+            "x1": 83.3,
+            "y1": 27.9,
+            "x2": 74.0,
+            "y2": 44.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 80.2,
+            "y2": 55.0,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 55.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 45.9,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 45.9,
+            "y1": 60.1,
+            "x2": 27.3,
+            "y2": 60.1
+          },
+          {
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 18.0,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.4,
+            "y2": 27.7
+          },
+          {
+            "x1": 27.4,
+            "y1": 27.7,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 83.2,
+            "y": 65.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-phenylpropan-1-one"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 63.5,
+            "x2": 34.8,
+            "y2": 53.8
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 51.6,
+            "y2": 63.4
+          },
+          {
+            "x1": 51.6,
+            "y1": 63.4,
+            "x2": 68.4,
+            "y2": 53.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 53.6,
+            "x2": 85.2,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 53.5
+          },
+          {
+            "x1": 102.0,
+            "y1": 53.5,
+            "x2": 101.9,
+            "y2": 34.1,
+            "order": 2
+          },
+          {
+            "x1": 101.9,
+            "y1": 34.1,
+            "x2": 85.1,
+            "y2": 24.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 24.5,
+            "x2": 68.3,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 34.2,
+            "x2": 68.4,
+            "y2": 53.6
+          }
+        ]
+      },
+      "name": "propylbenzene"
+    }
+  },
+  "u3-syn-isomer": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 96.0,
+          "y1": 44.0,
+          "x2": 83.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 83.3,
+          "y1": 44.0,
+          "x2": 74.0,
+          "y2": 60.1
+        },
+        {
+          "x1": 74.0,
+          "y1": 60.1,
+          "x2": 55.4,
+          "y2": 60.2,
+          "order": 2
+        },
+        {
+          "x1": 55.4,
+          "y1": 60.2,
+          "x2": 46.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 33.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 55.3,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 55.3,
+          "y1": 27.8,
+          "x2": 74.0,
+          "y2": 27.8
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 83.3,
+          "y2": 44.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 102.0,
+          "y": 49.0,
+          "t": "Cl",
+          "size": 13
+        },
+        {
+          "x": 31.8,
+          "y": 49.0,
+          "t": "O_2N",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "target: 1-chloro-4-nitrobenzene"
   },
   "u3-alk-meet": {
     "kind": "structure",
@@ -9849,57 +16588,58 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 60.0,
-          "y1": 32.2,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 31.2,
+          "x": 80.5,
+          "y": 49.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -10056,61 +16796,61 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 47.6,
-          "y1": 68.9,
-          "x2": 60.0,
-          "y2": 61.8
+          "x1": 25.1,
+          "y1": 26.6,
+          "x2": 35.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 61.8,
-          "x2": 72.3,
-          "y2": 69.0
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 25.0,
+          "y2": 61.3
         },
         {
-          "x1": 60.0,
-          "y1": 61.8,
-          "x2": 60.0,
-          "y2": 47.6
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 40.4,
+          "x1": 55.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 26.2
+          "x1": 65.0,
+          "y1": 61.3,
+          "x2": 85.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 26.2,
-          "x2": 60.1,
-          "y2": 19.0,
+          "x1": 85.0,
+          "y1": 61.4,
+          "x2": 95.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 19.0,
-          "x2": 47.7,
-          "y2": 26.1
+          "x1": 95.0,
+          "y1": 44.1,
+          "x2": 85.1,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 26.1,
-          "x2": 47.6,
-          "y2": 40.4,
+          "x1": 85.1,
+          "y1": 26.7,
+          "x2": 65.1,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 40.4,
-          "x2": 60.0,
-          "y2": 47.6
+          "x1": 65.1,
+          "y1": 26.7,
+          "x2": 55.0,
+          "y2": 44.0
         }
       ]
     },
@@ -10186,67 +16926,67 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 53.7,
-          "y1": 68.9,
-          "x2": 45.0,
-          "y2": 53.9
+          "x1": 38.7,
+          "y1": 62.7,
+          "x2": 38.6,
+          "y2": 42.8
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 36.3,
-          "y2": 69.0
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 21.4,
+          "y2": 52.8
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 29.9,
-          "y2": 45.3
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 28.6,
+          "y2": 25.5
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 58.6,
+          "y2": 42.7
         },
         {
-          "x1": 60.0,
-          "y1": 45.2,
-          "x2": 75.1,
-          "y2": 53.8,
+          "x1": 58.6,
+          "y1": 42.7,
+          "x2": 68.7,
+          "y2": 60.0,
           "order": 2
         },
         {
-          "x1": 75.1,
-          "y1": 53.8,
-          "x2": 90.1,
-          "y2": 45.0
+          "x1": 68.7,
+          "y1": 60.0,
+          "x2": 88.7,
+          "y2": 59.9
         },
         {
-          "x1": 90.1,
-          "y1": 45.0,
-          "x2": 90.1,
-          "y2": 27.6,
+          "x1": 88.7,
+          "y1": 59.9,
+          "x2": 98.6,
+          "y2": 42.5,
           "order": 2
         },
         {
-          "x1": 90.1,
-          "y1": 27.6,
-          "x2": 75.0,
-          "y2": 19.0
+          "x1": 98.6,
+          "y1": 42.5,
+          "x2": 88.6,
+          "y2": 25.3
         },
         {
-          "x1": 75.0,
-          "y1": 19.0,
-          "x2": 59.9,
-          "y2": 27.8,
+          "x1": 88.6,
+          "y1": 25.3,
+          "x2": 68.6,
+          "y2": 25.3,
           "order": 2
         },
         {
-          "x1": 59.9,
-          "y1": 27.8,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 68.6,
+          "y1": 25.3,
+          "x2": 58.6,
+          "y2": 42.7
         }
       ]
     },
@@ -10564,67 +17304,67 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 53.7,
-          "y1": 68.9,
-          "x2": 45.0,
-          "y2": 53.9
+          "x1": 38.7,
+          "y1": 62.7,
+          "x2": 38.6,
+          "y2": 42.8
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 36.3,
-          "y2": 69.0
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 21.4,
+          "y2": 52.8
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 29.9,
-          "y2": 45.3
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 28.6,
+          "y2": 25.5
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 58.6,
+          "y2": 42.7
         },
         {
-          "x1": 60.0,
-          "y1": 45.2,
-          "x2": 75.1,
-          "y2": 53.8,
+          "x1": 58.6,
+          "y1": 42.7,
+          "x2": 68.7,
+          "y2": 60.0,
           "order": 2
         },
         {
-          "x1": 75.1,
-          "y1": 53.8,
-          "x2": 90.1,
-          "y2": 45.0
+          "x1": 68.7,
+          "y1": 60.0,
+          "x2": 88.7,
+          "y2": 59.9
         },
         {
-          "x1": 90.1,
-          "y1": 45.0,
-          "x2": 90.1,
-          "y2": 27.6,
+          "x1": 88.7,
+          "y1": 59.9,
+          "x2": 98.6,
+          "y2": 42.5,
           "order": 2
         },
         {
-          "x1": 90.1,
-          "y1": 27.6,
-          "x2": 75.0,
-          "y2": 19.0
+          "x1": 98.6,
+          "y1": 42.5,
+          "x2": 88.6,
+          "y2": 25.3
         },
         {
-          "x1": 75.0,
-          "y1": 19.0,
-          "x2": 59.9,
-          "y2": 27.8,
+          "x1": 88.6,
+          "y1": 25.3,
+          "x2": 68.6,
+          "y2": 25.3,
           "order": 2
         },
         {
-          "x1": 59.9,
-          "y1": 27.8,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 68.6,
+          "y1": 25.3,
+          "x2": 58.6,
+          "y2": 42.7
         }
       ]
     },
@@ -10688,74 +17428,74 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       "figure": {
         "bonds": [
           {
-            "x1": 52.8,
-            "y1": 22.0,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 67.1,
-            "y2": 22.0
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -10883,74 +17623,74 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 52.8,
-          "y1": 22.0,
-          "x2": 60.0,
-          "y2": 26.2,
+          "x1": 92.0,
+          "y1": 31.8,
+          "x2": 85.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 26.2,
-          "x2": 67.1,
-          "y2": 22.0
+          "x1": 85.0,
+          "y1": 44.0,
+          "x2": 92.0,
+          "y2": 56.1
         },
         {
-          "x1": 60.0,
-          "y1": 26.2,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 85.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 47.6,
-          "y": 24.1,
+          "x": 94.9,
+          "y": 31.6,
           "t": "O",
           "size": 13
         },
         {
-          "x": 72.3,
-          "y": 24.0,
+          "x": 95.0,
+          "y": 66.3,
           "t": "OH",
           "size": 13
         }
@@ -11102,6 +17842,2281 @@ export const U3_VISUALS: Readonly<Record<string, McqVisual>> = {
       ]
     },
     "name": "cyclohexa-1,4-diene"
+  },
+  "u3-qa-space-u1-cation": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 38.7,
+          "y1": 62.7,
+          "x2": 38.6,
+          "y2": 42.8
+        },
+        {
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 21.4,
+          "y2": 52.8
+        },
+        {
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 28.6,
+          "y2": 25.5
+        },
+        {
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 58.6,
+          "y2": 42.7
+        },
+        {
+          "x1": 58.6,
+          "y1": 42.7,
+          "x2": 68.7,
+          "y2": 60.0,
+          "order": 2
+        },
+        {
+          "x1": 68.7,
+          "y1": 60.0,
+          "x2": 88.7,
+          "y2": 59.9
+        },
+        {
+          "x1": 88.7,
+          "y1": 59.9,
+          "x2": 98.6,
+          "y2": 42.5,
+          "order": 2
+        },
+        {
+          "x1": 98.6,
+          "y1": 42.5,
+          "x2": 88.6,
+          "y2": 25.3
+        },
+        {
+          "x1": 88.6,
+          "y1": 25.3,
+          "x2": 68.6,
+          "y2": 25.3,
+          "order": 2
+        },
+        {
+          "x1": 68.6,
+          "y1": 25.3,
+          "x2": 58.6,
+          "y2": 42.7
+        }
+      ],
+      "rings": [
+        {
+          "x": 58.6,
+          "y": 42.7,
+          "r": 7
+        }
+      ]
+    },
+    "name": "tert-butylbenzene, para attack"
+  },
+  "u3-qa-meta-forms": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 89.5,
+          "y1": 31.1,
+          "x2": 77.4,
+          "y2": 24.1,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 24.1,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 42.7,
+          "y1": 24.0,
+          "x2": 25.4,
+          "y2": 34.0
+        },
+        {
+          "x1": 25.4,
+          "y1": 34.0,
+          "x2": 25.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 25.3,
+          "y1": 54.0,
+          "x2": 42.6,
+          "y2": 64.0
+        },
+        {
+          "x1": 42.6,
+          "y1": 64.0,
+          "x2": 60.0,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.7,
+          "y": 39.1,
+          "t": "O",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 60.0,
+          "y": 34.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "benzaldehyde, meta attack"
+  },
+  "u3-qa-two-groups": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 34.4,
+          "x2": 29.6,
+          "y2": 27.7
+        },
+        {
+          "x1": 40.0,
+          "y1": 27.7,
+          "x2": 51.6,
+          "y2": 34.3
+        },
+        {
+          "x1": 51.6,
+          "y1": 34.3,
+          "x2": 68.3,
+          "y2": 24.6
+        },
+        {
+          "x1": 68.3,
+          "y1": 24.6,
+          "x2": 85.2,
+          "y2": 34.3,
+          "order": 2
+        },
+        {
+          "x1": 85.2,
+          "y1": 34.3,
+          "x2": 85.2,
+          "y2": 53.7
+        },
+        {
+          "x1": 85.2,
+          "y1": 53.7,
+          "x2": 96.8,
+          "y2": 60.3
+        },
+        {
+          "x1": 85.2,
+          "y1": 53.7,
+          "x2": 68.4,
+          "y2": 63.4,
+          "order": 2
+        },
+        {
+          "x1": 68.4,
+          "y1": 63.4,
+          "x2": 51.6,
+          "y2": 53.7
+        },
+        {
+          "x1": 51.6,
+          "y1": 53.7,
+          "x2": 51.6,
+          "y2": 34.3,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.8,
+          "y": 29.7,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 68.3,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "4-bromoanisole + HNO₃, H₂SO₄"
+  },
+  "u3-qa-why-halogen": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 39.2,
+          "y1": 61.0,
+          "x2": 51.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 51.4,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 24.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 24.0,
+          "x2": 86.0,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 86.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 54.0,
+          "x2": 68.6,
+          "y2": 64.0,
+          "order": 2
+        },
+        {
+          "x1": 68.6,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.0,
+          "y": 69.0,
+          "t": "F",
+          "size": 13
+        }
+      ]
+    },
+    "name": "fluorobenzene + HNO₃, H₂SO₄"
+  },
+  "u3-qa-space-u2-pka": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 96.0,
+            "y1": 44.0,
+            "x2": 83.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 60.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 55.4,
+            "y2": 60.2,
+            "order": 2
+          },
+          {
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 33.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 27.8
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 83.3,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 49.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "4-nitrophenol, stronger acid"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.2,
+            "y1": 61.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 69.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "phenol, weaker acid"
+    }
+  },
+  "u3-qb-reagent": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.2,
+            "y1": 61.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 69.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "bromobenzene"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 77.6,
+            "y1": 37.2,
+            "x2": 67.6,
+            "y2": 42.9
+          },
+          {
+            "x1": 67.6,
+            "y1": 42.9,
+            "x2": 52.5,
+            "y2": 34.0
+          },
+          {
+            "x1": 52.5,
+            "y1": 34.0,
+            "x2": 37.3,
+            "y2": 42.7,
+            "order": 2
+          },
+          {
+            "x1": 37.3,
+            "y1": 42.7,
+            "x2": 37.2,
+            "y2": 60.2
+          },
+          {
+            "x1": 37.2,
+            "y1": 60.2,
+            "x2": 27.2,
+            "y2": 65.8
+          },
+          {
+            "x1": 37.2,
+            "y1": 60.2,
+            "x2": 52.3,
+            "y2": 69.0,
+            "order": 2
+          },
+          {
+            "x1": 52.3,
+            "y1": 69.0,
+            "x2": 67.5,
+            "y2": 60.3
+          },
+          {
+            "x1": 67.5,
+            "y1": 60.3,
+            "x2": 67.6,
+            "y2": 42.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 78.3,
+            "y": 39.2,
+            "t": "SO_3H",
+            "size": 13,
+            "anchor": "start"
+          },
+          {
+            "x": 22.0,
+            "y": 73.8,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "product"
+    }
+  },
+  "u3-qb-start": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 97.2,
+          "y1": 69.0,
+          "x2": 84.8,
+          "y2": 61.9
+        },
+        {
+          "x1": 84.8,
+          "y1": 61.9,
+          "x2": 84.8,
+          "y2": 47.6
+        },
+        {
+          "x1": 84.8,
+          "y1": 47.6,
+          "x2": 91.9,
+          "y2": 43.4,
+          "order": 2
+        },
+        {
+          "x1": 84.8,
+          "y1": 47.6,
+          "x2": 72.4,
+          "y2": 40.4
+        },
+        {
+          "x1": 72.4,
+          "y1": 40.4,
+          "x2": 72.4,
+          "y2": 26.1
+        },
+        {
+          "x1": 72.4,
+          "y1": 26.1,
+          "x2": 60.0,
+          "y2": 19.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 19.0,
+          "x2": 47.6,
+          "y2": 26.2
+        },
+        {
+          "x1": 47.6,
+          "y1": 26.2,
+          "x2": 35.2,
+          "y2": 19.0
+        },
+        {
+          "x1": 35.2,
+          "y1": 19.0,
+          "x2": 22.8,
+          "y2": 26.2
+        },
+        {
+          "x1": 47.6,
+          "y1": 26.2,
+          "x2": 47.6,
+          "y2": 40.5,
+          "order": 2
+        },
+        {
+          "x1": 47.6,
+          "y1": 40.5,
+          "x2": 60.0,
+          "y2": 47.6
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.6,
+          "x2": 72.4,
+          "y2": 40.4,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 97.1,
+          "y": 45.4,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "made with CH₃CH₂COCl, AlCl₃"
+  },
+  "u3-qb-why-acyl": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.0,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "after one methyl"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1,
+            "order": 2
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 26.7,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 95.0,
+            "y": 66.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "after one acetyl"
+    }
+  },
+  "u3-qb-space-u1-shift": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 42.6,
+          "y1": 63.9,
+          "x2": 60.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 72.1,
+          "y2": 61.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 42.8,
+          "y2": 23.9
+        }
+      ],
+      "labels": [
+        {
+          "x": 77.2,
+          "y": 69.1,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "benzene + this, AlCl₃"
+  },
+  "u3-qb-fc-fails": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 42.7,
+          "y1": 29.1,
+          "x2": 60.0,
+          "y2": 39.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 72.1,
+          "y2": 32.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 60.1,
+          "y2": 53.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 77.3,
+          "y": 34.0,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 60.1,
+          "y": 64.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "CH₃COCl + AlCl₃"
+  },
+  "u3-qb-sulfo-back": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 59.4,
+            "x2": 87.9,
+            "y2": 67.4
+          },
+          {
+            "x1": 87.9,
+            "y1": 67.4,
+            "x2": 73.9,
+            "y2": 59.2
+          },
+          {
+            "x1": 73.9,
+            "y1": 59.2,
+            "x2": 59.8,
+            "y2": 67.2
+          },
+          {
+            "x1": 59.8,
+            "y1": 67.2,
+            "x2": 45.9,
+            "y2": 59.0,
+            "order": 2
+          },
+          {
+            "x1": 45.9,
+            "y1": 59.0,
+            "x2": 46.0,
+            "y2": 42.8
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 37.2,
+            "y2": 37.6
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 60.1,
+            "y2": 34.8,
+            "order": 2
+          },
+          {
+            "x1": 60.1,
+            "y1": 34.8,
+            "x2": 74.0,
+            "y2": 43.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 43.0,
+            "x2": 73.9,
+            "y2": 59.2,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.5,
+            "y": 39.6,
+            "t": "HO_3S",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "4-ethylbenzenesulfonic acid"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 54.1,
+            "x2": 42.7,
+            "y2": 64.1
+          },
+          {
+            "x1": 42.7,
+            "y1": 64.1,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 77.4,
+            "y2": 63.9,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 63.9,
+            "x2": 94.6,
+            "y2": 53.9
+          },
+          {
+            "x1": 94.6,
+            "y1": 53.9,
+            "x2": 94.6,
+            "y2": 33.9,
+            "order": 2
+          },
+          {
+            "x1": 94.6,
+            "y1": 33.9,
+            "x2": 77.2,
+            "y2": 23.9
+          },
+          {
+            "x1": 77.2,
+            "y1": 23.9,
+            "x2": 59.9,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "after H₃O⁺, heat"
+    }
+  },
+  "u3-qb-space-directing": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 29.4,
+          "x2": 93.6,
+          "y2": 44.0
+        },
+        {
+          "x1": 93.6,
+          "y1": 44.0,
+          "x2": 76.8,
+          "y2": 44.0
+        },
+        {
+          "x1": 76.8,
+          "y1": 44.0,
+          "x2": 68.4,
+          "y2": 58.5
+        },
+        {
+          "x1": 68.4,
+          "y1": 58.5,
+          "x2": 51.6,
+          "y2": 58.6,
+          "order": 2
+        },
+        {
+          "x1": 51.6,
+          "y1": 58.6,
+          "x2": 43.2,
+          "y2": 44.0
+        },
+        {
+          "x1": 43.2,
+          "y1": 44.0,
+          "x2": 32.4,
+          "y2": 44.0
+        },
+        {
+          "x1": 43.2,
+          "y1": 44.0,
+          "x2": 51.6,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 51.6,
+          "y1": 29.5,
+          "x2": 68.4,
+          "y2": 29.4
+        },
+        {
+          "x1": 68.4,
+          "y1": 29.4,
+          "x2": 76.8,
+          "y2": 44.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 30.9,
+          "y": 49.0,
+          "t": "O_2N",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "1-ethyl-4-nitrobenzene + HNO₃, H₂SO₄"
+  },
+  "u3-qc-which-flip": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 54.1,
+          "x2": 42.7,
+          "y2": 64.1
+        },
+        {
+          "x1": 42.7,
+          "y1": 64.1,
+          "x2": 60.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 77.4,
+          "y2": 63.9,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 63.9,
+          "x2": 94.6,
+          "y2": 53.9
+        },
+        {
+          "x1": 94.6,
+          "y1": 53.9,
+          "x2": 94.6,
+          "y2": 33.9,
+          "order": 2
+        },
+        {
+          "x1": 94.6,
+          "y1": 33.9,
+          "x2": 77.2,
+          "y2": 23.9
+        },
+        {
+          "x1": 77.2,
+          "y1": 23.9,
+          "x2": 59.9,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "ethylbenzene: KMnO₄, heat; H₃O⁺"
+  },
+  "u3-qc-tbu": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 21.7,
+          "x2": 84.8,
+          "y2": 21.6
+        },
+        {
+          "x1": 84.8,
+          "y1": 21.6,
+          "x2": 76.1,
+          "y2": 36.5
+        },
+        {
+          "x1": 76.1,
+          "y1": 36.5,
+          "x2": 84.6,
+          "y2": 51.5
+        },
+        {
+          "x1": 84.6,
+          "y1": 51.5,
+          "x2": 76.0,
+          "y2": 66.4,
+          "order": 2
+        },
+        {
+          "x1": 76.0,
+          "y1": 66.4,
+          "x2": 58.7,
+          "y2": 66.3
+        },
+        {
+          "x1": 58.7,
+          "y1": 66.3,
+          "x2": 50.2,
+          "y2": 51.4,
+          "order": 2
+        },
+        {
+          "x1": 50.2,
+          "y1": 51.4,
+          "x2": 32.9,
+          "y2": 51.3
+        },
+        {
+          "x1": 32.9,
+          "y1": 51.3,
+          "x2": 33.0,
+          "y2": 34.1
+        },
+        {
+          "x1": 32.9,
+          "y1": 51.3,
+          "x2": 18.0,
+          "y2": 42.6
+        },
+        {
+          "x1": 32.9,
+          "y1": 51.3,
+          "x2": 24.2,
+          "y2": 66.2
+        },
+        {
+          "x1": 50.2,
+          "y1": 51.4,
+          "x2": 58.8,
+          "y2": 36.5
+        },
+        {
+          "x1": 58.8,
+          "y1": 36.5,
+          "x2": 76.1,
+          "y2": 36.5,
+          "order": 2
+        }
+      ]
+    },
+    "name": "+ KMnO₄, heat; H₃O⁺"
+  },
+  "u3-qc-space-fc": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.0,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 51.4,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 24.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 24.0,
+          "x2": 86.0,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 86.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 54.0,
+          "x2": 68.6,
+          "y2": 64.0,
+          "order": 2
+        },
+        {
+          "x1": 68.6,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "toluene: 1) CH₃COCl, AlCl₃ 2) Zn(Hg), HCl"
+  },
+  "u3-qc-why-two-steps": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 63.5,
+            "x2": 34.8,
+            "y2": 53.8
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 34.7,
+            "y2": 34.4
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 51.6,
+            "y2": 63.4
+          },
+          {
+            "x1": 51.6,
+            "y1": 63.4,
+            "x2": 68.4,
+            "y2": 53.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 53.6,
+            "x2": 85.2,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 53.5
+          },
+          {
+            "x1": 102.0,
+            "y1": 53.5,
+            "x2": 101.9,
+            "y2": 34.1,
+            "order": 2
+          },
+          {
+            "x1": 101.9,
+            "y1": 34.1,
+            "x2": 85.1,
+            "y2": 24.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 24.5,
+            "x2": 68.3,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 34.2,
+            "x2": 68.4,
+            "y2": 53.6
+          }
+        ]
+      },
+      "name": "target: isobutylbenzene"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 38.7,
+            "y1": 62.7,
+            "x2": 38.6,
+            "y2": 42.8
+          },
+          {
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 21.4,
+            "y2": 52.8
+          },
+          {
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 28.6,
+            "y2": 25.5
+          },
+          {
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 58.6,
+            "y2": 42.7
+          },
+          {
+            "x1": 58.6,
+            "y1": 42.7,
+            "x2": 68.7,
+            "y2": 60.0,
+            "order": 2
+          },
+          {
+            "x1": 68.7,
+            "y1": 60.0,
+            "x2": 88.7,
+            "y2": 59.9
+          },
+          {
+            "x1": 88.7,
+            "y1": 59.9,
+            "x2": 98.6,
+            "y2": 42.5,
+            "order": 2
+          },
+          {
+            "x1": 98.6,
+            "y1": 42.5,
+            "x2": 88.6,
+            "y2": 25.3
+          },
+          {
+            "x1": 88.6,
+            "y1": 25.3,
+            "x2": 68.6,
+            "y2": 25.3,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 25.3,
+            "x2": 58.6,
+            "y2": 42.7
+          }
+        ]
+      },
+      "name": "what one alkylation gives"
+    }
+  },
+  "u3-qc-reagent": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 31.4,
+            "x2": 94.2,
+            "y2": 45.0
+          },
+          {
+            "x1": 94.2,
+            "y1": 45.0,
+            "x2": 99.0,
+            "y2": 53.4,
+            "order": 2
+          },
+          {
+            "x1": 94.2,
+            "y1": 45.0,
+            "x2": 78.5,
+            "y2": 45.0
+          },
+          {
+            "x1": 78.5,
+            "y1": 45.0,
+            "x2": 70.7,
+            "y2": 58.6
+          },
+          {
+            "x1": 70.7,
+            "y1": 58.6,
+            "x2": 55.0,
+            "y2": 58.6,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 58.6,
+            "x2": 47.2,
+            "y2": 45.0
+          },
+          {
+            "x1": 47.2,
+            "y1": 45.0,
+            "x2": 31.6,
+            "y2": 45.0
+          },
+          {
+            "x1": 31.6,
+            "y1": 45.0,
+            "x2": 31.5,
+            "y2": 29.4
+          },
+          {
+            "x1": 31.6,
+            "y1": 45.0,
+            "x2": 18.0,
+            "y2": 37.2
+          },
+          {
+            "x1": 31.6,
+            "y1": 45.0,
+            "x2": 23.7,
+            "y2": 58.6
+          },
+          {
+            "x1": 47.2,
+            "y1": 45.0,
+            "x2": 55.0,
+            "y2": 31.5,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 31.5,
+            "x2": 70.7,
+            "y2": 31.5
+          },
+          {
+            "x1": 70.7,
+            "y1": 31.5,
+            "x2": 78.5,
+            "y2": 45.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 63.5,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(4-tert-butylphenyl)ethan-1-one"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 59.0,
+            "x2": 32.0,
+            "y2": 67.1
+          },
+          {
+            "x1": 32.0,
+            "y1": 67.1,
+            "x2": 46.0,
+            "y2": 59.1
+          },
+          {
+            "x1": 46.0,
+            "y1": 59.1,
+            "x2": 60.0,
+            "y2": 67.2
+          },
+          {
+            "x1": 60.0,
+            "y1": 67.2,
+            "x2": 74.0,
+            "y2": 59.1,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 59.1,
+            "x2": 74.0,
+            "y2": 42.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 42.9,
+            "x2": 88.0,
+            "y2": 34.8
+          },
+          {
+            "x1": 88.0,
+            "y1": 34.8,
+            "x2": 79.9,
+            "y2": 20.8
+          },
+          {
+            "x1": 88.0,
+            "y1": 34.8,
+            "x2": 96.1,
+            "y2": 20.9
+          },
+          {
+            "x1": 88.0,
+            "y1": 34.8,
+            "x2": 102.0,
+            "y2": 42.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 42.9,
+            "x2": 60.0,
+            "y2": 34.8,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.8,
+            "x2": 46.0,
+            "y2": 42.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.9,
+            "x2": 46.0,
+            "y2": 59.1,
+            "order": 2
+          }
+        ]
+      },
+      "name": "product"
+    }
+  },
+  "u3-qc-space-directing": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 34.4,
+          "x2": 29.6,
+          "y2": 27.7
+        },
+        {
+          "x1": 40.0,
+          "y1": 27.7,
+          "x2": 51.6,
+          "y2": 34.3
+        },
+        {
+          "x1": 51.6,
+          "y1": 34.3,
+          "x2": 68.3,
+          "y2": 24.6
+        },
+        {
+          "x1": 68.3,
+          "y1": 24.6,
+          "x2": 85.2,
+          "y2": 34.3,
+          "order": 2
+        },
+        {
+          "x1": 85.2,
+          "y1": 34.3,
+          "x2": 85.2,
+          "y2": 53.7
+        },
+        {
+          "x1": 85.2,
+          "y1": 53.7,
+          "x2": 102.0,
+          "y2": 63.3
+        },
+        {
+          "x1": 85.2,
+          "y1": 53.7,
+          "x2": 68.4,
+          "y2": 63.4,
+          "order": 2
+        },
+        {
+          "x1": 68.4,
+          "y1": 63.4,
+          "x2": 51.6,
+          "y2": 53.7
+        },
+        {
+          "x1": 51.6,
+          "y1": 53.7,
+          "x2": 51.6,
+          "y2": 34.3,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.8,
+          "y": 29.7,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "4-methylanisole: 1) KMnO₄ 2) HNO₃, H₂SO₄"
+  },
+  "u3-qd-order": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 27.9,
+          "x2": 27.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 27.3,
+          "y1": 44.0,
+          "x2": 21.0,
+          "y2": 55.0,
+          "order": 2
+        },
+        {
+          "x1": 27.3,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 55.4,
+          "y2": 60.2
+        },
+        {
+          "x1": 55.4,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 60.1,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 60.1,
+          "x2": 83.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 83.3,
+          "y1": 44.0,
+          "x2": 96.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 83.3,
+          "y1": 44.0,
+          "x2": 74.0,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 55.3,
+          "y2": 27.8
+        },
+        {
+          "x1": 55.3,
+          "y1": 27.8,
+          "x2": 46.0,
+          "y2": 44.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 65.2,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 49.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "target: 1-(4-bromophenyl)ethan-1-one"
+  },
+  "u3-qd-block": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 93.6,
+          "y1": 69.0,
+          "x2": 84.0,
+          "y2": 52.3
+        },
+        {
+          "x1": 84.0,
+          "y1": 52.3,
+          "x2": 64.8,
+          "y2": 52.3
+        },
+        {
+          "x1": 64.8,
+          "y1": 52.3,
+          "x2": 55.2,
+          "y2": 68.9,
+          "order": 2
+        },
+        {
+          "x1": 55.2,
+          "y1": 68.9,
+          "x2": 36.0,
+          "y2": 68.9
+        },
+        {
+          "x1": 36.0,
+          "y1": 68.9,
+          "x2": 26.4,
+          "y2": 52.2,
+          "order": 2
+        },
+        {
+          "x1": 26.4,
+          "y1": 52.2,
+          "x2": 36.0,
+          "y2": 35.6
+        },
+        {
+          "x1": 36.0,
+          "y1": 35.6,
+          "x2": 55.2,
+          "y2": 35.6,
+          "order": 2
+        },
+        {
+          "x1": 55.2,
+          "y1": 35.6,
+          "x2": 61.9,
+          "y2": 24.2
+        },
+        {
+          "x1": 55.2,
+          "y1": 35.6,
+          "x2": 64.8,
+          "y2": 52.3
+        }
+      ],
+      "labels": [
+        {
+          "x": 64.9,
+          "y": 24.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "target: pure 1-bromo-2-ethylbenzene"
+  },
+  "u3-qd-flip-why": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 29.3,
+          "y1": 40.8,
+          "x2": 35.9,
+          "y2": 52.3,
+          "order": 2
+        },
+        {
+          "x1": 35.9,
+          "y1": 52.3,
+          "x2": 29.3,
+          "y2": 63.8
+        },
+        {
+          "x1": 35.9,
+          "y1": 52.3,
+          "x2": 55.2,
+          "y2": 52.3
+        },
+        {
+          "x1": 55.2,
+          "y1": 52.3,
+          "x2": 64.8,
+          "y2": 69.0,
+          "order": 2
+        },
+        {
+          "x1": 64.8,
+          "y1": 69.0,
+          "x2": 84.0,
+          "y2": 69.0
+        },
+        {
+          "x1": 84.0,
+          "y1": 69.0,
+          "x2": 93.7,
+          "y2": 52.3,
+          "order": 2
+        },
+        {
+          "x1": 93.7,
+          "y1": 52.3,
+          "x2": 84.1,
+          "y2": 35.7
+        },
+        {
+          "x1": 84.1,
+          "y1": 35.7,
+          "x2": 90.7,
+          "y2": 24.2
+        },
+        {
+          "x1": 84.1,
+          "y1": 35.7,
+          "x2": 64.8,
+          "y2": 35.6,
+          "order": 2
+        },
+        {
+          "x1": 64.8,
+          "y1": 35.6,
+          "x2": 55.2,
+          "y2": 52.3
+        }
+      ],
+      "labels": [
+        {
+          "x": 26.3,
+          "y": 40.6,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 26.3,
+          "y": 74.0,
+          "t": "OH",
+          "size": 13
+        },
+        {
+          "x": 93.7,
+          "y": 24.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "target: 3-chlorobenzoic acid"
+  },
+  "u3-qd-space-sulfo": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 37.2,
+          "y1": 38.9,
+          "x2": 46.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 60.2
+        },
+        {
+          "x1": 46.0,
+          "y1": 60.2,
+          "x2": 59.9,
+          "y2": 68.3,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 68.3,
+          "x2": 73.9,
+          "y2": 60.2
+        },
+        {
+          "x1": 73.9,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 44.1,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 44.1,
+          "x2": 82.8,
+          "y2": 39.0
+        },
+        {
+          "x1": 74.0,
+          "y1": 44.1,
+          "x2": 60.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 35.9,
+          "x2": 46.0,
+          "y2": 44.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 36.5,
+          "y": 40.9,
+          "t": "O_2N",
+          "size": 13,
+          "anchor": "end"
+        },
+        {
+          "x": 83.5,
+          "y": 41.0,
+          "t": "SO_3H",
+          "size": 13,
+          "anchor": "start"
+        }
+      ]
+    },
+    "name": "+ H₃O⁺, heat"
+  },
+  "u3-qd-start": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 21.0,
+          "y1": 55.0,
+          "x2": 27.3,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 27.3,
+          "y1": 44.0,
+          "x2": 21.0,
+          "y2": 33.1
+        },
+        {
+          "x1": 27.3,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 55.4,
+          "y2": 60.2
+        },
+        {
+          "x1": 55.4,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 60.1,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 60.1,
+          "x2": 83.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 83.3,
+          "y1": 44.0,
+          "x2": 96.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 83.3,
+          "y1": 44.0,
+          "x2": 74.0,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 55.3,
+          "y2": 27.8
+        },
+        {
+          "x1": 55.3,
+          "y1": 27.8,
+          "x2": 46.0,
+          "y2": 44.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 65.2,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 18.0,
+          "y": 32.9,
+          "t": "OH",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 49.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "product"
+  },
+  "u3-qd-space-flip": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 28.0,
+          "x2": 83.3,
+          "y2": 27.9
+        },
+        {
+          "x1": 83.3,
+          "y1": 27.9,
+          "x2": 74.0,
+          "y2": 44.1
+        },
+        {
+          "x1": 74.0,
+          "y1": 44.1,
+          "x2": 80.2,
+          "y2": 55.0,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 44.1,
+          "x2": 55.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 55.3,
+          "y1": 44.0,
+          "x2": 45.9,
+          "y2": 60.1,
+          "order": 2
+        },
+        {
+          "x1": 45.9,
+          "y1": 60.1,
+          "x2": 27.3,
+          "y2": 60.1
+        },
+        {
+          "x1": 27.3,
+          "y1": 60.1,
+          "x2": 18.0,
+          "y2": 43.9,
+          "order": 2
+        },
+        {
+          "x1": 18.0,
+          "y1": 43.9,
+          "x2": 27.4,
+          "y2": 27.7
+        },
+        {
+          "x1": 27.4,
+          "y1": 27.7,
+          "x2": 46.0,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 46.0,
+          "y1": 27.8,
+          "x2": 55.3,
+          "y2": 44.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 83.2,
+          "y": 65.3,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "1) H₂NNH₂, KOH 2) HNO₃, H₂SO₄"
+  },
+  "u3-qd-syn-1": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 31.5,
+          "y1": 29.4,
+          "x2": 31.6,
+          "y2": 45.0
+        },
+        {
+          "x1": 31.6,
+          "y1": 45.0,
+          "x2": 18.0,
+          "y2": 37.2
+        },
+        {
+          "x1": 31.6,
+          "y1": 45.0,
+          "x2": 23.7,
+          "y2": 58.6
+        },
+        {
+          "x1": 31.6,
+          "y1": 45.0,
+          "x2": 47.2,
+          "y2": 45.0
+        },
+        {
+          "x1": 47.2,
+          "y1": 45.0,
+          "x2": 55.0,
+          "y2": 58.6
+        },
+        {
+          "x1": 55.0,
+          "y1": 58.6,
+          "x2": 70.7,
+          "y2": 58.6,
+          "order": 2
+        },
+        {
+          "x1": 70.7,
+          "y1": 58.6,
+          "x2": 78.5,
+          "y2": 45.0
+        },
+        {
+          "x1": 78.5,
+          "y1": 45.0,
+          "x2": 94.2,
+          "y2": 45.0
+        },
+        {
+          "x1": 94.2,
+          "y1": 45.0,
+          "x2": 99.0,
+          "y2": 53.4,
+          "order": 2
+        },
+        {
+          "x1": 94.2,
+          "y1": 45.0,
+          "x2": 99.0,
+          "y2": 36.6
+        },
+        {
+          "x1": 78.5,
+          "y1": 45.0,
+          "x2": 70.7,
+          "y2": 31.5,
+          "order": 2
+        },
+        {
+          "x1": 70.7,
+          "y1": 31.5,
+          "x2": 55.0,
+          "y2": 31.5
+        },
+        {
+          "x1": 55.0,
+          "y1": 31.5,
+          "x2": 47.2,
+          "y2": 45.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 102.0,
+          "y": 63.5,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 36.4,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "target: 4-tert-butylbenzoic acid"
   }
 };
 
@@ -11562,61 +20577,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 38.3,
-            "y1": 69.0,
-            "x2": 52.8,
-            "y2": 60.7
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
           },
           {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 81.6,
-            "y2": 60.7,
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 81.7,
-            "y2": 44.0
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 67.2,
-            "y2": 25.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 52.8,
-            "y2": 44.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
           },
           {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 60.7,
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 67.2,
-            "y": 24.0,
+            "x": 94.6,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -11696,67 +20711,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 50.8,
-            "y1": 49.3,
-            "x2": 60.0,
-            "y2": 44.0
+            "x1": 42.0,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 44.0,
-            "x2": 74.4,
-            "y2": 52.4,
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 52.4,
-            "x2": 88.9,
-            "y2": 44.0
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 84.0,
+            "y2": 69.0
           },
           {
-            "x1": 88.9,
-            "y1": 44.0,
-            "x2": 88.9,
-            "y2": 27.4,
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 93.7,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 88.9,
-            "y1": 27.4,
-            "x2": 74.4,
-            "y2": 19.0
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 74.4,
-            "y1": 19.0,
-            "x2": 60.0,
-            "y2": 27.3,
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 64.8,
+            "y2": 35.7,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 27.3,
-            "x2": 50.8,
-            "y2": 22.0
+            "x1": 64.8,
+            "y1": 35.7,
+            "x2": 58.2,
+            "y2": 24.2
           },
           {
-            "x1": 60.0,
-            "y1": 27.3,
-            "x2": 60.0,
-            "y2": 44.0
+            "x1": 64.8,
+            "y1": 35.7,
+            "x2": 55.2,
+            "y2": 52.3
           }
         ],
         "labels": [
           {
-            "x": 50.1,
+            "x": 40.5,
             "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
           },
           {
-            "x": 45.6,
+            "x": 55.2,
             "y": 24.0,
             "t": "Br",
             "size": 13
@@ -11769,67 +20784,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 54.4,
-            "y1": 53.5,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 41.9,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 70.8,
-            "y2": 56.5,
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 81.7,
-            "y2": 50.3
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 84.0,
+            "y2": 69.0
           },
           {
-            "x1": 81.7,
-            "y1": 50.3,
-            "x2": 81.7,
-            "y2": 37.8,
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 93.7,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 31.5
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 25.0
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 90.7,
+            "y2": 24.2
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 60.0,
-            "y2": 37.7,
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 64.8,
+            "y2": 35.6,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 52.3
           }
         ],
         "labels": [
           {
-            "x": 53.7,
-            "y": 61.5,
+            "x": 40.4,
+            "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
           },
           {
-            "x": 70.8,
+            "x": 93.7,
             "y": 24.0,
             "t": "Br",
             "size": 13
@@ -11842,68 +20857,68 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 76.5,
-            "y1": 49.3,
-            "x2": 67.2,
+            "x1": 33.3,
+            "y1": 44.0,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 67.2,
-            "y2": 27.3
+            "x2": 55.4,
+            "y2": 60.2
           },
           {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 83.3,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 29.1,
-            "y2": 22.0
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 96.0,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 38.3,
-            "y2": 44.0,
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 27.8
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 67.2,
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 46.0,
             "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 57.3,
-            "t": "NO_2",
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           },
           {
-            "x": 23.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 49.0,
             "t": "Br",
             "size": 13
           }
@@ -11917,73 +20932,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 69.0,
-            "x2": 65.2,
-            "y2": 66.5
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 29.6,
+            "y2": 27.7
           },
           {
-            "x1": 60.0,
-            "y1": 57.5,
-            "x2": 60.0,
-            "y2": 52.3
+            "x1": 40.0,
+            "y1": 27.7,
+            "x2": 51.6,
+            "y2": 34.3
           },
           {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 50.4,
-            "y2": 46.8
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
           },
           {
-            "x1": 50.4,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 35.7,
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 30.1
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 59.9,
-            "y2": 25.0
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 96.8,
+            "y2": 60.3
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 69.6,
-            "y2": 35.7,
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 46.8
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
           },
           {
-            "x1": 69.6,
-            "y1": 46.8,
-            "x2": 60.0,
-            "y2": 52.3,
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 68.5,
+            "x": 34.8,
+            "y": 29.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 59.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 68.3,
             "t": "Cl",
             "size": 13
           }
@@ -12201,61 +21216,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 67.2,
-            "y1": 22.0,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "Br",
             "size": 13
           }
@@ -12321,57 +21336,58 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 32.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -12503,92 +21519,92 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 79.3,
-            "y1": 19.0,
-            "x2": 79.3,
-            "y2": 24.1
-          },
-          {
-            "x1": 74.1,
-            "y1": 33.1,
-            "x2": 69.6,
-            "y2": 35.7
-          },
-          {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 65.2,
-            "y2": 33.1,
-            "order": 2
-          },
-          {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 46.8
-          },
-          {
-            "x1": 69.6,
-            "y1": 46.8,
-            "x2": 79.2,
-            "y2": 52.3,
-            "order": 2
+            "x1": 92.5,
+            "y1": 19.1,
+            "x2": 88.2,
+            "y2": 26.4
           },
           {
             "x1": 79.2,
-            "y1": 52.3,
-            "x2": 79.2,
-            "y2": 63.5
+            "y1": 31.6,
+            "x2": 70.8,
+            "y2": 31.5
           },
           {
-            "x1": 79.2,
-            "y1": 63.5,
-            "x2": 69.6,
+            "x1": 70.8,
+            "y1": 31.5,
+            "x2": 66.6,
+            "y2": 24.2,
+            "order": 2
+          },
+          {
+            "x1": 70.8,
+            "y1": 31.5,
+            "x2": 63.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 63.6,
+            "y1": 44.0,
+            "x2": 70.8,
+            "y2": 56.5,
+            "order": 2
+          },
+          {
+            "x1": 70.8,
+            "y1": 56.5,
+            "x2": 63.5,
+            "y2": 69.0
+          },
+          {
+            "x1": 63.5,
+            "y1": 69.0,
+            "x2": 49.1,
             "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 69.6,
+            "x1": 49.1,
             "y1": 69.0,
-            "x2": 59.9,
-            "y2": 63.4
+            "x2": 41.9,
+            "y2": 56.5
           },
           {
-            "x1": 59.9,
-            "y1": 63.4,
-            "x2": 60.0,
-            "y2": 52.3,
+            "x1": 41.9,
+            "y1": 56.5,
+            "x2": 49.1,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 55.5,
-            "y2": 49.7
+            "x1": 49.1,
+            "y1": 44.0,
+            "x2": 44.9,
+            "y2": 36.7
           },
           {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 69.6,
-            "y2": 46.8
+            "x1": 49.1,
+            "y1": 44.0,
+            "x2": 63.6,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 79.3,
-            "y": 35.1,
+            "x": 85.2,
+            "y": 36.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 60.0,
-            "y": 35.1,
+            "x": 63.6,
+            "y": 24.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 54.9,
-            "y": 51.7,
+            "x": 46.5,
+            "y": 36.5,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
@@ -12601,92 +21617,92 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 75.8,
-            "y1": 19.0,
-            "x2": 75.8,
-            "y2": 22.1
+            "x1": 96.1,
+            "y1": 19.1,
+            "x2": 91.9,
+            "y2": 26.4
           },
           {
-            "x1": 70.6,
-            "y1": 31.1,
-            "x2": 67.9,
-            "y2": 32.6
+            "x1": 82.9,
+            "y1": 31.5,
+            "x2": 74.5,
+            "y2": 31.5
           },
           {
-            "x1": 67.9,
-            "y1": 32.6,
-            "x2": 65.2,
-            "y2": 31.1,
+            "x1": 74.5,
+            "y1": 31.5,
+            "x2": 70.3,
+            "y2": 24.2,
             "order": 2
           },
           {
-            "x1": 67.9,
-            "y1": 32.6,
-            "x2": 67.9,
-            "y2": 41.7
+            "x1": 74.5,
+            "y1": 31.5,
+            "x2": 67.2,
+            "y2": 44.0
           },
           {
-            "x1": 67.9,
-            "y1": 41.7,
-            "x2": 75.7,
-            "y2": 46.3
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 74.4,
+            "y2": 56.5
           },
           {
-            "x1": 75.7,
-            "y1": 46.3,
-            "x2": 75.7,
-            "y2": 55.4,
+            "x1": 74.4,
+            "y1": 56.5,
+            "x2": 67.2,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 75.7,
-            "y1": 55.4,
-            "x2": 67.8,
-            "y2": 59.9
+            "x1": 67.2,
+            "y1": 69.0,
+            "x2": 52.7,
+            "y2": 69.0
           },
           {
-            "x1": 67.8,
-            "y1": 59.9,
-            "x2": 60.0,
-            "y2": 55.4,
+            "x1": 52.7,
+            "y1": 69.0,
+            "x2": 45.5,
+            "y2": 56.5,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 55.4,
-            "x2": 57.3,
-            "y2": 56.9
+            "x1": 45.5,
+            "y1": 56.5,
+            "x2": 37.1,
+            "y2": 56.4
           },
           {
-            "x1": 60.0,
-            "y1": 55.4,
-            "x2": 60.0,
-            "y2": 46.3
+            "x1": 45.5,
+            "y1": 56.5,
+            "x2": 52.8,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 46.3,
-            "x2": 67.9,
-            "y2": 41.7,
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 67.2,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 75.8,
-            "y": 33.1,
+            "x": 88.9,
+            "y": 36.5,
             "t": "O",
             "size": 13
           },
           {
-            "x": 60.0,
-            "y": 33.1,
+            "x": 67.3,
+            "y": 24.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 56.6,
-            "y": 64.9,
+            "x": 35.6,
+            "y": 61.4,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
@@ -12699,95 +21715,95 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 88.9,
-            "y1": 69.0,
-            "x2": 84.5,
-            "y2": 66.4
+            "x1": 18.0,
+            "y1": 31.9,
+            "x2": 26.0,
+            "y2": 31.9
           },
           {
-            "x1": 79.3,
-            "y1": 57.4,
-            "x2": 79.3,
-            "y2": 52.3
+            "x1": 35.0,
+            "y1": 37.1,
+            "x2": 39.0,
+            "y2": 44.0
           },
           {
-            "x1": 79.3,
-            "y1": 52.3,
-            "x2": 83.7,
-            "y2": 49.8,
+            "x1": 39.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 51.0,
             "order": 2
           },
           {
-            "x1": 79.3,
-            "y1": 52.3,
-            "x2": 69.6,
-            "y2": 46.8
+            "x1": 39.0,
+            "y1": 44.0,
+            "x2": 53.0,
+            "y2": 44.0
           },
           {
-            "x1": 69.6,
-            "y1": 46.8,
-            "x2": 69.6,
-            "y2": 35.7
-          },
-          {
-            "x1": 69.6,
-            "y1": 35.7,
+            "x1": 53.0,
+            "y1": 44.0,
             "x2": 60.0,
-            "y2": 30.1,
-            "order": 2
+            "y2": 56.1
           },
           {
             "x1": 60.0,
-            "y1": 30.1,
-            "x2": 50.4,
-            "y2": 35.7
-          },
-          {
-            "x1": 50.4,
-            "y1": 35.7,
-            "x2": 45.9,
-            "y2": 33.1
-          },
-          {
-            "x1": 50.4,
-            "y1": 35.7,
-            "x2": 50.4,
-            "y2": 46.8,
+            "y1": 56.1,
+            "x2": 74.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 50.4,
-            "y1": 46.8,
+            "x1": 74.0,
+            "y1": 56.1,
+            "x2": 81.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 81.0,
+            "y1": 44.0,
+            "x2": 89.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 81.0,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 31.9,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 31.9,
             "x2": 60.0,
-            "y2": 52.3
+            "y2": 31.9
           },
           {
             "x1": 60.0,
-            "y1": 52.3,
-            "x2": 69.6,
-            "y2": 46.8,
+            "y1": 31.9,
+            "x2": 53.0,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 79.3,
-            "y": 68.4,
+            "x": 32.0,
+            "y": 36.9,
             "t": "O",
             "size": 13
           },
           {
-            "x": 88.9,
-            "y": 51.8,
+            "x": 32.0,
+            "y": 61.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 45.2,
-            "y": 35.1,
-            "t": "O_2N",
+            "x": 90.5,
+            "y": 49.0,
+            "t": "NO_2",
             "size": 13,
-            "anchor": "end"
+            "anchor": "start"
           }
         ]
       },
@@ -12799,67 +21815,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 50.8,
-            "y1": 49.3,
-            "x2": 60.0,
-            "y2": 44.0
+            "x1": 42.0,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 44.0,
-            "x2": 74.4,
-            "y2": 52.4,
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 52.4,
-            "x2": 88.9,
-            "y2": 44.0
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 84.0,
+            "y2": 69.0
           },
           {
-            "x1": 88.9,
-            "y1": 44.0,
-            "x2": 88.9,
-            "y2": 27.4,
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 93.7,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 88.9,
-            "y1": 27.4,
-            "x2": 74.4,
-            "y2": 19.0
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 74.4,
-            "y1": 19.0,
-            "x2": 60.0,
-            "y2": 27.3,
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 64.8,
+            "y2": 35.7,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 27.3,
-            "x2": 50.8,
-            "y2": 22.0
+            "x1": 64.8,
+            "y1": 35.7,
+            "x2": 58.2,
+            "y2": 24.2
           },
           {
-            "x1": 60.0,
-            "y1": 27.3,
-            "x2": 60.0,
-            "y2": 44.0
+            "x1": 64.8,
+            "y1": 35.7,
+            "x2": 55.2,
+            "y2": 52.3
           }
         ],
         "labels": [
           {
-            "x": 50.1,
+            "x": 40.5,
             "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
           },
           {
-            "x": 45.6,
+            "x": 55.2,
             "y": 24.0,
             "t": "Cl",
             "size": 13
@@ -12872,67 +21888,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 54.4,
-            "y1": 53.5,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 41.9,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 70.8,
-            "y2": 56.5,
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 81.7,
-            "y2": 50.3
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 84.0,
+            "y2": 69.0
           },
           {
-            "x1": 81.7,
-            "y1": 50.3,
-            "x2": 81.7,
-            "y2": 37.8,
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 93.7,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 31.5
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 25.0
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 90.7,
+            "y2": 24.2
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 60.0,
-            "y2": 37.7,
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 64.8,
+            "y2": 35.6,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 52.3
           }
         ],
         "labels": [
           {
-            "x": 53.7,
-            "y": 61.5,
+            "x": 40.4,
+            "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
           },
           {
-            "x": 70.8,
+            "x": 93.7,
             "y": 24.0,
             "t": "Cl",
             "size": 13
@@ -12945,68 +21961,68 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 76.5,
-            "y1": 49.3,
-            "x2": 67.2,
+            "x1": 33.3,
+            "y1": 44.0,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 67.2,
-            "y2": 27.3
+            "x2": 55.4,
+            "y2": 60.2
           },
           {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 83.3,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 29.1,
-            "y2": 22.0
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 96.0,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 38.3,
-            "y2": 44.0,
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 27.8
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 67.2,
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 46.0,
             "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 57.3,
-            "t": "NO_2",
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           },
           {
-            "x": 23.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 49.0,
             "t": "Cl",
             "size": 13
           }
@@ -13020,68 +22036,68 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 65.6,
-            "y1": 53.5,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 48.6,
+            "y1": 51.3,
+            "x2": 52.8,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 49.2,
-            "y2": 56.5,
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 45.5,
+            "y2": 31.5,
             "order": 2
           },
           {
-            "x1": 49.2,
-            "y1": 56.5,
-            "x2": 38.4,
-            "y2": 50.3
+            "x1": 45.5,
+            "y1": 31.5,
+            "x2": 52.8,
+            "y2": 19.0
           },
           {
-            "x1": 38.4,
-            "y1": 50.3,
-            "x2": 38.3,
-            "y2": 37.8,
+            "x1": 52.8,
+            "y1": 19.0,
+            "x2": 67.2,
+            "y2": 19.0,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 37.8,
-            "x2": 49.2,
+            "x1": 67.2,
+            "y1": 19.0,
+            "x2": 74.4,
             "y2": 31.5
           },
           {
-            "x1": 49.2,
+            "x1": 74.4,
             "y1": 31.5,
-            "x2": 60.0,
-            "y2": 37.8,
+            "x2": 67.2,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 37.8,
-            "x2": 65.6,
-            "y2": 34.5
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 71.4,
+            "y2": 51.3
           },
           {
-            "x1": 60.0,
-            "y1": 37.8,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 52.8,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 66.3,
+            "x": 50.1,
             "y": 61.5,
-            "t": "NO_2",
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           },
           {
-            "x": 66.3,
-            "y": 36.5,
+            "x": 69.9,
+            "y": 61.5,
             "t": "NO_2",
             "size": 13,
             "anchor": "start"
@@ -13094,70 +22110,71 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 55.6,
-            "y1": 54.9,
+            "x1": 37.2,
+            "y1": 38.9,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.2,
             "x2": 60.0,
-            "y2": 52.3
-          },
-          {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 69.6,
-            "y2": 57.9
-          },
-          {
-            "x1": 69.6,
-            "y1": 57.9,
-            "x2": 79.2,
-            "y2": 52.4,
+            "y2": 68.3,
             "order": 2
           },
           {
-            "x1": 79.2,
-            "y1": 52.4,
-            "x2": 79.2,
-            "y2": 41.2
+            "x1": 60.0,
+            "y1": 68.3,
+            "x2": 74.0,
+            "y2": 60.2
           },
           {
-            "x1": 79.2,
-            "y1": 41.2,
-            "x2": 69.6,
-            "y2": 35.7,
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 30.6
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 82.8,
+            "y2": 38.9
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
+            "x1": 74.0,
+            "y1": 44.0,
             "x2": 60.0,
-            "y2": 41.2
+            "y2": 35.9
           },
           {
             "x1": 60.0,
-            "y1": 41.2,
-            "x2": 60.0,
-            "y2": 52.3,
+            "y1": 35.9,
+            "x2": 46.0,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 54.9,
-            "y": 62.9,
+            "x": 36.5,
+            "y": 40.9,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
           },
           {
-            "x": 69.6,
-            "y": 29.6,
+            "x": 83.5,
+            "y": 41.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -13167,68 +22184,68 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 43.5,
-            "y1": 53.5,
-            "x2": 49.2,
-            "y2": 50.2
+            "x1": 32.4,
+            "y1": 44.0,
+            "x2": 43.2,
+            "y2": 44.0
           },
           {
-            "x1": 49.2,
-            "y1": 50.2,
-            "x2": 49.2,
-            "y2": 37.7
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.4
           },
           {
-            "x1": 49.2,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 31.5,
+            "x1": 51.6,
+            "y1": 29.4,
+            "x2": 68.4,
+            "y2": 29.5,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 37.8
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 76.8,
+            "y2": 44.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 76.5,
-            "y2": 34.5
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 87.6,
+            "y2": 44.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 50.3,
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 56.5
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 51.6,
+            "y2": 58.5
           },
           {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2,
+            "x1": 51.6,
+            "y1": 58.5,
+            "x2": 43.2,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 42.8,
-            "y": 61.5,
+            "x": 30.9,
+            "y": 49.0,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
           },
           {
-            "x": 77.2,
-            "y": 36.5,
+            "x": 89.1,
+            "y": 49.0,
             "t": "NO_2",
             "size": 13,
             "anchor": "start"
@@ -13243,61 +22260,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 70.8,
+            "x1": 93.7,
             "y1": 19.0,
-            "x2": 70.8,
-            "y2": 31.5
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 81.7,
-            "y2": 37.8
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 93.7,
+            "y2": 52.3
           },
           {
-            "x1": 81.7,
-            "y1": 37.8,
-            "x2": 81.7,
-            "y2": 50.3,
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.0,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 50.3,
-            "x2": 70.8,
-            "y2": 56.5
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 64.8,
+            "y2": 69.0
           },
           {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 60.0,
-            "y2": 50.3,
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 55.2,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 54.4,
-            "y2": 53.5
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 41.9,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 37.7
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 35.6
           },
           {
-            "x1": 60.0,
-            "y1": 37.7,
-            "x2": 70.8,
-            "y2": 31.5,
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 84.1,
+            "y2": 35.7,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 53.7,
-            "y": 61.5,
+            "x": 40.4,
+            "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
@@ -13310,64 +22327,64 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 23.9,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
-          },
-          {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 67.2,
-            "y2": 27.3,
-            "order": 2
-          },
-          {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 67.2,
+            "x1": 102.0,
+            "y1": 44.0,
+            "x2": 83.3,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 83.3,
             "y1": 44.0,
-            "x2": 76.5,
-            "y2": 49.3
+            "x2": 74.0,
+            "y2": 60.1
           },
           {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3,
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 55.4,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 38.3,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 38.3,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 38.3,
-            "y2": 27.3,
+            "x2": 33.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 27.8
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 83.3,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 57.3,
-            "t": "NO_2",
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           }
         ]
       },
@@ -13377,57 +22394,58 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 32.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -13439,55 +22457,55 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 50.0,
-            "y1": 50.8,
+            "x1": 46.0,
+            "y1": 44.0,
             "x2": 60.0,
-            "y2": 45.1
+            "y2": 44.1
           },
           {
             "x1": 60.0,
-            "y1": 45.1,
-            "x2": 75.1,
-            "y2": 54.0,
+            "y1": 44.1,
+            "x2": 69.9,
+            "y2": 61.5,
             "order": 2
           },
           {
-            "x1": 75.1,
-            "y1": 54.0,
-            "x2": 90.3,
-            "y2": 45.3
+            "x1": 69.9,
+            "y1": 61.5,
+            "x2": 89.9,
+            "y2": 61.6
           },
           {
-            "x1": 90.3,
-            "y1": 45.3,
-            "x2": 90.4,
-            "y2": 27.8,
+            "x1": 89.9,
+            "y1": 61.6,
+            "x2": 100.0,
+            "y2": 44.4,
             "order": 2
           },
           {
-            "x1": 90.4,
-            "y1": 27.8,
-            "x2": 75.3,
-            "y2": 19.0
+            "x1": 100.0,
+            "y1": 44.4,
+            "x2": 90.1,
+            "y2": 27.0
           },
           {
-            "x1": 75.3,
-            "y1": 19.0,
-            "x2": 60.1,
-            "y2": 27.6,
+            "x1": 90.1,
+            "y1": 27.0,
+            "x2": 70.1,
+            "y2": 26.9,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 27.6,
+            "x1": 70.1,
+            "y1": 26.9,
             "x2": 60.0,
-            "y2": 45.1
+            "y2": 44.1
           }
         ],
         "labels": [
           {
-            "x": 49.3,
-            "y": 58.8,
+            "x": 44.5,
+            "y": 49.0,
             "t": "HO_3S",
             "size": 13,
             "anchor": "end"
@@ -13728,55 +22746,55 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 50.0,
-            "y1": 50.8,
+            "x1": 46.0,
+            "y1": 44.0,
             "x2": 60.0,
-            "y2": 45.1
+            "y2": 44.1
           },
           {
             "x1": 60.0,
-            "y1": 45.1,
-            "x2": 75.1,
-            "y2": 54.0,
+            "y1": 44.1,
+            "x2": 69.9,
+            "y2": 61.5,
             "order": 2
           },
           {
-            "x1": 75.1,
-            "y1": 54.0,
-            "x2": 90.3,
-            "y2": 45.3
+            "x1": 69.9,
+            "y1": 61.5,
+            "x2": 89.9,
+            "y2": 61.6
           },
           {
-            "x1": 90.3,
-            "y1": 45.3,
-            "x2": 90.4,
-            "y2": 27.8,
+            "x1": 89.9,
+            "y1": 61.6,
+            "x2": 100.0,
+            "y2": 44.4,
             "order": 2
           },
           {
-            "x1": 90.4,
-            "y1": 27.8,
-            "x2": 75.3,
-            "y2": 19.0
+            "x1": 100.0,
+            "y1": 44.4,
+            "x2": 90.1,
+            "y2": 27.0
           },
           {
-            "x1": 75.3,
-            "y1": 19.0,
-            "x2": 60.1,
-            "y2": 27.6,
+            "x1": 90.1,
+            "y1": 27.0,
+            "x2": 70.1,
+            "y2": 26.9,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 27.6,
+            "x1": 70.1,
+            "y1": 26.9,
             "x2": 60.0,
-            "y2": 45.1
+            "y2": 44.1
           }
         ],
         "labels": [
           {
-            "x": 49.3,
-            "y": 58.8,
+            "x": 44.5,
+            "y": 49.0,
             "t": "HO_3S",
             "size": 13,
             "anchor": "end"
@@ -13957,61 +22975,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 74.3,
+            "x1": 59.8,
             "y1": 69.0,
-            "x2": 74.4,
-            "y2": 52.3
+            "x2": 69.0,
+            "y2": 53.2
           },
           {
-            "x1": 74.4,
-            "y1": 52.3,
-            "x2": 88.9,
-            "y2": 44.1,
+            "x1": 69.0,
+            "y1": 53.2,
+            "x2": 87.3,
+            "y2": 53.4,
             "order": 2
           },
           {
-            "x1": 88.9,
-            "y1": 44.1,
-            "x2": 89.0,
-            "y2": 27.4
+            "x1": 87.3,
+            "y1": 53.4,
+            "x2": 96.5,
+            "y2": 37.6
           },
           {
-            "x1": 89.0,
-            "y1": 27.4,
-            "x2": 74.6,
-            "y2": 19.0,
+            "x1": 96.5,
+            "y1": 37.6,
+            "x2": 87.5,
+            "y2": 21.7,
             "order": 2
           },
           {
-            "x1": 74.6,
-            "y1": 19.0,
-            "x2": 60.1,
-            "y2": 27.2
+            "x1": 87.5,
+            "y1": 21.7,
+            "x2": 69.2,
+            "y2": 21.6
           },
           {
-            "x1": 60.1,
-            "y1": 27.2,
+            "x1": 69.2,
+            "y1": 21.6,
             "x2": 60.0,
-            "y2": 43.9,
+            "y2": 37.4,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 43.9,
-            "x2": 50.7,
-            "y2": 49.2
+            "y1": 37.4,
+            "x2": 47.7,
+            "y2": 37.3
           },
           {
             "x1": 60.0,
-            "y1": 43.9,
-            "x2": 74.4,
-            "y2": 52.3
+            "y1": 37.4,
+            "x2": 69.0,
+            "y2": 53.2
           }
         ],
         "labels": [
           {
-            "x": 50.0,
-            "y": 57.1,
+            "x": 46.2,
+            "y": 42.3,
             "t": "HO_3S",
             "size": 13,
             "anchor": "end"
@@ -14024,64 +23042,64 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 22.1,
-            "y1": 54.2,
-            "x2": 37.2,
-            "y2": 45.3
-          },
-          {
-            "x1": 37.2,
-            "y1": 45.3,
-            "x2": 37.1,
-            "y2": 27.8
-          },
-          {
-            "x1": 37.1,
-            "y1": 27.8,
-            "x2": 52.2,
-            "y2": 19.0,
-            "order": 2
-          },
-          {
-            "x1": 52.2,
+            "x1": 96.1,
             "y1": 19.0,
-            "x2": 67.4,
-            "y2": 27.6
+            "x2": 87.2,
+            "y2": 34.8
           },
           {
-            "x1": 67.4,
-            "y1": 27.6,
-            "x2": 67.5,
-            "y2": 45.1,
+            "x1": 87.2,
+            "y1": 34.8,
+            "x2": 96.3,
+            "y2": 50.5
+          },
+          {
+            "x1": 96.3,
+            "y1": 50.5,
+            "x2": 87.4,
+            "y2": 66.3,
             "order": 2
           },
           {
-            "x1": 67.5,
-            "y1": 45.1,
-            "x2": 77.5,
+            "x1": 87.4,
+            "y1": 66.3,
+            "x2": 69.2,
+            "y2": 66.4
+          },
+          {
+            "x1": 69.2,
+            "y1": 66.4,
+            "x2": 60.0,
+            "y2": 50.7,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 50.7,
+            "x2": 47.8,
             "y2": 50.8
           },
           {
-            "x1": 67.5,
-            "y1": 45.1,
-            "x2": 52.4,
-            "y2": 54.0
+            "x1": 60.0,
+            "y1": 50.7,
+            "x2": 69.0,
+            "y2": 34.9
           },
           {
-            "x1": 52.4,
-            "y1": 54.0,
-            "x2": 37.2,
-            "y2": 45.3,
+            "x1": 69.0,
+            "y1": 34.9,
+            "x2": 87.2,
+            "y2": 34.8,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 78.2,
-            "y": 58.8,
-            "t": "SO_3H",
+            "x": 46.3,
+            "y": 55.8,
+            "t": "HO_3S",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           }
         ]
       },
@@ -14160,68 +23178,68 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 25.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -14378,74 +23396,74 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 24.0,
-            "y1": 35.5,
-            "x2": 38.4,
-            "y2": 43.9
+            "x1": 102.0,
+            "y1": 28.0,
+            "x2": 83.3,
+            "y2": 27.9
           },
           {
-            "x1": 38.4,
-            "y1": 43.9,
-            "x2": 52.8,
-            "y2": 35.6
-          },
-          {
-            "x1": 52.8,
-            "y1": 35.6,
-            "x2": 52.9,
-            "y2": 25.0,
-            "order": 2
-          },
-          {
-            "x1": 52.8,
-            "y1": 35.6,
-            "x2": 67.2,
-            "y2": 44.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 81.6,
-            "y2": 35.7,
-            "order": 2
-          },
-          {
-            "x1": 81.6,
-            "y1": 35.7,
-            "x2": 96.0,
+            "x1": 83.3,
+            "y1": 27.9,
+            "x2": 74.0,
             "y2": 44.1
           },
           {
-            "x1": 96.0,
+            "x1": 74.0,
             "y1": 44.1,
-            "x2": 95.9,
-            "y2": 60.7,
+            "x2": 80.2,
+            "y2": 55.0,
             "order": 2
           },
           {
-            "x1": 95.9,
-            "y1": 60.7,
-            "x2": 81.5,
-            "y2": 69.0
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 55.3,
+            "y2": 44.0
           },
           {
-            "x1": 81.5,
-            "y1": 69.0,
-            "x2": 67.1,
-            "y2": 60.6,
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 45.9,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 67.1,
-            "y1": 60.6,
-            "x2": 67.2,
+            "x1": 45.9,
+            "y1": 60.1,
+            "x2": 27.3,
+            "y2": 60.1
+          },
+          {
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 18.0,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.4,
+            "y2": 27.7
+          },
+          {
+            "x1": 27.4,
+            "y1": 27.7,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 55.3,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 52.9,
-            "y": 24.0,
+            "x": 83.2,
+            "y": 65.3,
             "t": "O",
             "size": 13
           }
@@ -14457,74 +23475,74 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 50.4,
-            "y1": 30.1,
-            "x2": 60.0,
-            "y2": 35.7
+            "x1": 83.4,
+            "y1": 27.9,
+            "x2": 74.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 30.1
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 83.3,
+            "y2": 60.2
           },
           {
-            "x1": 69.6,
-            "y1": 30.1,
-            "x2": 69.7,
-            "y2": 25.0,
+            "x1": 83.3,
+            "y1": 60.2,
+            "x2": 96.0,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 52.3,
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 52.3,
-            "x2": 50.3,
-            "y2": 63.4
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
           },
           {
-            "x1": 50.3,
-            "y1": 63.4,
-            "x2": 59.9,
-            "y2": 69.0,
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 69.6,
-            "y2": 63.5
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
           },
           {
-            "x1": 69.6,
-            "y1": 63.5,
-            "x2": 69.6,
-            "y2": 52.3,
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 52.3,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 69.7,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 65.2,
             "t": "O",
             "size": 13
           }
@@ -14536,61 +23554,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 60.0,
-            "y2": 61.8
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 35.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 61.8,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 61.8,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4,
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0,
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4,
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ]
       },
@@ -14602,33 +23620,743 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 27.9,
-            "x2": 26.8,
-            "y2": 22.8
+            "x1": 102.0,
+            "y1": 29.4,
+            "x2": 96.6,
+            "y2": 38.8
           },
           {
-            "x1": 37.2,
-            "y1": 22.8,
-            "x2": 46.0,
-            "y2": 27.9
+            "x1": 87.6,
+            "y1": 44.0,
+            "x2": 76.8,
+            "y2": 44.0
           },
           {
-            "x1": 46.0,
-            "y1": 27.9,
-            "x2": 60.0,
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 68.4,
+            "y1": 58.5,
+            "x2": 51.6,
+            "y2": 58.6,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 58.6,
+            "x2": 43.2,
+            "y2": 44.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 26.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 18.0,
+            "y2": 29.5
+          },
+          {
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 53.4,
+            "order": 2
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 29.5,
+            "x2": 68.4,
+            "y2": 29.4
+          },
+          {
+            "x1": 68.4,
+            "y1": 29.4,
+            "x2": 76.8,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 93.6,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 63.6,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(4-methoxyphenyl)ethan-1-one"
+    },
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 19.8,
+            "x2": 89.3,
             "y2": 19.8
           },
           {
-            "x1": 60.0,
-            "y1": 19.8,
+            "x1": 80.3,
+            "y1": 25.0,
             "x2": 74.0,
-            "y2": 27.8,
+            "y2": 35.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 35.9,
+            "x2": 83.3,
+            "y2": 52.1
+          },
+          {
+            "x1": 83.3,
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 68.2,
             "order": 2
           },
           {
             "x1": 74.0,
-            "y1": 27.8,
+            "y1": 68.2,
+            "x2": 55.3,
+            "y2": 68.2
+          },
+          {
+            "x1": 55.3,
+            "y1": 68.2,
+            "x2": 46.0,
+            "y2": 52.1,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 27.3,
+            "y2": 52.0
+          },
+          {
+            "x1": 27.3,
+            "y1": 52.0,
+            "x2": 18.0,
+            "y2": 68.2
+          },
+          {
+            "x1": 27.3,
+            "y1": 52.0,
+            "x2": 21.0,
+            "y2": 41.1,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 55.3,
+            "y2": 35.9
+          },
+          {
+            "x1": 55.3,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 35.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 83.3,
+            "y": 24.8,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 40.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(3-methoxyphenyl)ethan-1-one"
+    },
+    "acp": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1,
+            "order": 2
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 26.7,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 95.0,
+            "y": 66.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "acetophenone"
+    }
+  },
+  "u3-acyl-fails": {
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 44.1,
+            "x2": 88.0,
+            "y2": 36.0
+          },
+          {
+            "x1": 88.0,
+            "y1": 36.0,
+            "x2": 88.0,
+            "y2": 25.8,
+            "order": 2
+          },
+          {
+            "x1": 88.0,
+            "y1": 36.0,
+            "x2": 74.0,
+            "y2": 44.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 74.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 60.0,
+            "y2": 68.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 68.3,
+            "x2": 46.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.2,
+            "x2": 46.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 37.2,
+            "y2": 38.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 60.0,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 44.1,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 88.0,
+            "y": 24.8,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 36.5,
+            "y": 40.9,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "1-(3-nitrophenyl)ethan-1-one"
+    },
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 58.5,
+            "x2": 26.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 34.6,
+            "order": 2
+          },
+          {
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 43.2,
+            "y2": 44.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.4
+          },
+          {
+            "x1": 51.6,
+            "y1": 29.4,
+            "x2": 68.4,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 76.8,
+            "y2": 44.0
+          },
+          {
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 87.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.6,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 51.6,
+            "y2": 58.5
+          },
+          {
+            "x1": 51.6,
+            "y1": 58.5,
+            "x2": 43.2,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 34.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 89.1,
+            "y": 49.0,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "1-(4-nitrophenyl)ethan-1-one"
+    },
+    "none": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
+          },
+          {
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
+            "order": 2
+          },
+          {
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.5,
+            "y": 49.0,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "nitrobenzene"
+    }
+  },
+  "u3-acyl-benzoyl": {
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 56.2,
+            "x2": 32.0,
+            "y2": 56.2
+          },
+          {
+            "x1": 32.0,
+            "y1": 56.2,
+            "x2": 39.0,
+            "y2": 68.3
+          },
+          {
+            "x1": 39.0,
+            "y1": 68.3,
+            "x2": 53.0,
+            "y2": 68.3,
+            "order": 2
+          },
+          {
+            "x1": 53.0,
+            "y1": 68.3,
+            "x2": 60.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 56.1,
+            "x2": 74.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 56.1,
+            "x2": 78.1,
+            "y2": 63.0,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 56.1,
+            "x2": 81.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 81.0,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 31.9,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 31.9,
+            "x2": 81.0,
+            "y2": 19.7
+          },
+          {
+            "x1": 81.0,
+            "y1": 19.7,
+            "x2": 95.0,
+            "y2": 19.7,
+            "order": 2
+          },
+          {
+            "x1": 95.0,
+            "y1": 19.7,
+            "x2": 102.0,
+            "y2": 31.8
+          },
+          {
+            "x1": 102.0,
+            "y1": 31.8,
+            "x2": 95.0,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 56.1,
+            "x2": 53.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 53.0,
+            "y1": 44.0,
+            "x2": 39.0,
+            "y2": 44.1
+          },
+          {
+            "x1": 39.0,
+            "y1": 44.1,
+            "x2": 32.0,
+            "y2": 56.2,
+            "order": 2
+          },
+          {
+            "x1": 95.0,
+            "y1": 43.9,
+            "x2": 81.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 81.1,
+            "y": 73.2,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(4-methylphenyl)(phenyl)methanone"
+    },
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 56.0,
+            "x2": 32.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 32.0,
+            "y1": 56.1,
+            "x2": 39.0,
+            "y2": 68.2
+          },
+          {
+            "x1": 39.0,
+            "y1": 68.2,
+            "x2": 53.0,
+            "y2": 68.2,
+            "order": 2
+          },
+          {
+            "x1": 53.0,
+            "y1": 68.2,
+            "x2": 60.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 56.1,
+            "x2": 53.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 53.0,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 60.0,
+            "y1": 31.9,
+            "x2": 56.0,
+            "y2": 25.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 31.9,
+            "x2": 74.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 31.9,
+            "x2": 81.0,
+            "y2": 44.1,
+            "order": 2
+          },
+          {
+            "x1": 81.0,
+            "y1": 44.1,
+            "x2": 95.0,
+            "y2": 44.1
+          },
+          {
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 102.0,
+            "y2": 32.0,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 32.0,
+            "x2": 95.0,
+            "y2": 19.9
+          },
+          {
+            "x1": 95.0,
+            "y1": 19.9,
+            "x2": 81.0,
+            "y2": 19.8,
+            "order": 2
+          },
+          {
+            "x1": 53.0,
+            "y1": 44.0,
+            "x2": 39.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 39.0,
+            "y1": 44.0,
+            "x2": 32.0,
+            "y2": 56.1,
+            "order": 2
+          },
+          {
+            "x1": 81.0,
+            "y1": 19.8,
+            "x2": 74.0,
+            "y2": 31.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 53.1,
+            "y": 24.8,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(3-methylphenyl)(phenyl)methanone"
+    },
+    "bp": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 60.0,
+            "y1": 62.3,
+            "x2": 60.0,
+            "y2": 52.1,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 52.1,
             "x2": 74.0,
             "y2": 44.0
           },
@@ -14636,26 +24364,33 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "x1": 74.0,
             "y1": 44.0,
             "x2": 88.0,
-            "y2": 52.1
-          },
-          {
-            "x1": 88.0,
-            "y1": 52.1,
-            "x2": 88.0,
-            "y2": 68.2
-          },
-          {
-            "x1": 88.0,
-            "y1": 52.1,
-            "x2": 96.8,
-            "y2": 47.0,
+            "y2": 52.1,
             "order": 2
           },
           {
-            "x1": 74.0,
+            "x1": 88.0,
+            "y1": 52.1,
+            "x2": 102.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 102.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 52.1,
+            "x2": 102.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 27.8,
+            "x2": 88.0,
+            "y2": 19.7
+          },
+          {
+            "x1": 88.0,
+            "y1": 19.7,
+            "x2": 74.0,
+            "y2": 27.8,
             "order": 2
           },
           {
@@ -14670,766 +24405,50 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "x2": 46.0,
             "y2": 27.9,
             "order": 2
-          }
-        ],
-        "labels": [
-          {
-            "x": 32.0,
-            "y": 24.8,
-            "t": "O",
-            "size": 13
           },
           {
-            "x": 102.0,
-            "y": 49.0,
-            "t": "O",
-            "size": 13
-          }
-        ]
-      },
-      "name": "1-(4-methoxyphenyl)ethan-1-one"
-    },
-    "meta": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 79.3,
-            "y1": 19.0,
-            "x2": 74.8,
-            "y2": 21.6
+            "x1": 46.0,
+            "y1": 27.9,
+            "x2": 32.0,
+            "y2": 19.8
           },
           {
-            "x1": 69.6,
-            "y1": 30.6,
-            "x2": 69.6,
-            "y2": 35.7
-          },
-          {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 79.2,
-            "y2": 41.2
-          },
-          {
-            "x1": 79.2,
-            "y1": 41.2,
-            "x2": 79.2,
-            "y2": 52.3,
+            "x1": 32.0,
+            "y1": 19.8,
+            "x2": 18.0,
+            "y2": 27.9,
             "order": 2
           },
           {
-            "x1": 79.2,
-            "y1": 52.3,
-            "x2": 69.6,
-            "y2": 57.9
-          },
-          {
-            "x1": 69.6,
-            "y1": 57.9,
-            "x2": 60.0,
-            "y2": 52.3,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 50.4,
-            "y2": 57.9
-          },
-          {
-            "x1": 50.4,
-            "y1": 57.9,
-            "x2": 50.3,
-            "y2": 69.0
-          },
-          {
-            "x1": 50.4,
-            "y1": 57.9,
-            "x2": 45.9,
-            "y2": 55.3,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 60.0,
-            "y2": 41.2
-          },
-          {
-            "x1": 60.0,
-            "y1": 41.2,
-            "x2": 69.6,
-            "y2": 35.7,
-            "order": 2
-          }
-        ],
-        "labels": [
-          {
-            "x": 69.6,
-            "y": 29.6,
-            "t": "O",
-            "size": 13
-          },
-          {
-            "x": 40.7,
-            "y": 57.3,
-            "t": "O",
-            "size": 13
-          }
-        ]
-      },
-      "name": "1-(3-methoxyphenyl)ethan-1-one"
-    },
-    "acp": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 25.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 18.0,
+            "y1": 27.9,
+            "x2": 18.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 18.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 32.0,
+            "y2": 52.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 74.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
-            "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
-            "order": 2
-          },
-          {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 32.0,
+            "y1": 52.1,
+            "x2": 46.0,
             "y2": 44.0
-          }
-        ],
-        "labels": [
-          {
-            "x": 45.5,
-            "y": 24.0,
-            "t": "O",
-            "size": 13
-          }
-        ]
-      },
-      "name": "acetophenone"
-    }
-  },
-  "u3-acyl-fails": {
-    "meta": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 79.3,
-            "y1": 19.0,
-            "x2": 69.6,
-            "y2": 24.6
-          },
-          {
-            "x1": 69.6,
-            "y1": 24.6,
-            "x2": 65.2,
-            "y2": 22.0,
-            "order": 2
-          },
-          {
-            "x1": 69.6,
-            "y1": 24.6,
-            "x2": 69.6,
-            "y2": 35.7
-          },
-          {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 79.2,
-            "y2": 41.3
-          },
-          {
-            "x1": 79.2,
-            "y1": 41.3,
-            "x2": 79.2,
-            "y2": 52.4,
-            "order": 2
-          },
-          {
-            "x1": 79.2,
-            "y1": 52.4,
-            "x2": 69.6,
-            "y2": 57.9
-          },
-          {
-            "x1": 69.6,
-            "y1": 57.9,
-            "x2": 60.0,
-            "y2": 52.3,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 55.5,
-            "y2": 54.9
-          },
-          {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 60.0,
-            "y2": 41.2
-          },
-          {
-            "x1": 60.0,
-            "y1": 41.2,
-            "x2": 69.6,
-            "y2": 35.7,
-            "order": 2
           }
         ],
         "labels": [
           {
             "x": 60.0,
-            "y": 24.0,
-            "t": "O",
-            "size": 13
-          },
-          {
-            "x": 54.8,
-            "y": 62.9,
-            "t": "O_2N",
-            "size": 13,
-            "anchor": "end"
-          }
-        ]
-      },
-      "name": "1-(3-nitrophenyl)ethan-1-one"
-    },
-    "para": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 38.3,
-            "y1": 69.0,
-            "x2": 38.3,
-            "y2": 56.5
-          },
-          {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 32.7,
-            "y2": 53.2,
-            "order": 2
-          },
-          {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2
-          },
-          {
-            "x1": 49.2,
-            "y1": 50.2,
-            "x2": 49.2,
-            "y2": 37.7
-          },
-          {
-            "x1": 49.2,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 31.5,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 37.8
-          },
-          {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 76.5,
-            "y2": 34.5
-          },
-          {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 50.3,
-            "order": 2
-          },
-          {
-            "x1": 70.8,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 56.5
-          },
-          {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2,
-            "order": 2
-          }
-        ],
-        "labels": [
-          {
-            "x": 27.5,
-            "y": 55.2,
-            "t": "O",
-            "size": 13
-          },
-          {
-            "x": 77.2,
-            "y": 36.5,
-            "t": "NO_2",
-            "size": 13,
-            "anchor": "start"
-          }
-        ]
-      },
-      "name": "1-(4-nitrophenyl)ethan-1-one"
-    },
-    "none": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 60.0,
-            "y1": 32.2,
-            "x2": 60.0,
-            "y2": 40.4
-          },
-          {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
-          },
-          {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
-          },
-          {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
-          }
-        ],
-        "labels": [
-          {
-            "x": 60.0,
-            "y": 31.2,
-            "t": "NO_2",
-            "size": 13
-          }
-        ]
-      },
-      "name": "nitrobenzene"
-    }
-  },
-  "u3-acyl-benzoyl": {
-    "para": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 67.3,
-            "y1": 69.0,
-            "x2": 67.3,
-            "y2": 60.7
-          },
-          {
-            "x1": 67.3,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 56.5
-          },
-          {
-            "x1": 74.5,
-            "y1": 56.5,
-            "x2": 74.5,
-            "y2": 48.1,
-            "order": 2
-          },
-          {
-            "x1": 74.5,
-            "y1": 48.1,
-            "x2": 67.2,
-            "y2": 44.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.6
-          },
-          {
-            "x1": 67.2,
-            "y1": 35.6,
-            "x2": 69.2,
-            "y2": 34.5,
-            "order": 2
-          },
-          {
-            "x1": 67.2,
-            "y1": 35.6,
-            "x2": 60.0,
-            "y2": 31.5
-          },
-          {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 52.8,
-            "y2": 35.7,
-            "order": 2
-          },
-          {
-            "x1": 52.8,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 31.5
-          },
-          {
-            "x1": 45.5,
-            "y1": 31.5,
-            "x2": 45.5,
-            "y2": 23.2,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 23.2,
-            "x2": 52.7,
-            "y2": 19.0
-          },
-          {
-            "x1": 52.7,
-            "y1": 19.0,
-            "x2": 60.0,
-            "y2": 23.2,
-            "order": 2
-          },
-          {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 60.0,
-            "y2": 48.2,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 48.2,
-            "x2": 60.0,
-            "y2": 56.5
-          },
-          {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 67.3,
-            "y2": 60.7,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 23.2,
-            "x2": 60.0,
-            "y2": 31.5
-          }
-        ],
-        "labels": [
-          {
-            "x": 74.4,
-            "y": 36.5,
-            "t": "O",
-            "size": 13
-          }
-        ]
-      },
-      "name": "(4-methylphenyl)(phenyl)methanone"
-    },
-    "meta": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 38.3,
-            "y1": 69.0,
-            "x2": 47.0,
-            "y2": 64.0
-          },
-          {
-            "x1": 47.0,
-            "y1": 64.0,
-            "x2": 55.6,
-            "y2": 69.0
-          },
-          {
-            "x1": 55.6,
-            "y1": 69.0,
-            "x2": 64.3,
-            "y2": 64.0,
-            "order": 2
-          },
-          {
-            "x1": 64.3,
-            "y1": 64.0,
-            "x2": 64.3,
-            "y2": 54.0
-          },
-          {
-            "x1": 64.3,
-            "y1": 54.0,
-            "x2": 55.7,
-            "y2": 49.0,
-            "order": 2
-          },
-          {
-            "x1": 55.7,
-            "y1": 49.0,
-            "x2": 55.7,
-            "y2": 39.0
-          },
-          {
-            "x1": 55.7,
-            "y1": 39.0,
-            "x2": 52.2,
-            "y2": 37.0,
-            "order": 2
-          },
-          {
-            "x1": 55.7,
-            "y1": 39.0,
-            "x2": 64.4,
-            "y2": 34.0
-          },
-          {
-            "x1": 64.4,
-            "y1": 34.0,
-            "x2": 73.0,
-            "y2": 39.0,
-            "order": 2
-          },
-          {
-            "x1": 73.0,
-            "y1": 39.0,
-            "x2": 81.7,
-            "y2": 34.0
-          },
-          {
-            "x1": 81.7,
-            "y1": 34.0,
-            "x2": 81.7,
-            "y2": 24.0,
-            "order": 2
-          },
-          {
-            "x1": 81.7,
-            "y1": 24.0,
-            "x2": 73.1,
-            "y2": 19.0
-          },
-          {
-            "x1": 73.1,
-            "y1": 19.0,
-            "x2": 64.4,
-            "y2": 24.0,
-            "order": 2
-          },
-          {
-            "x1": 55.7,
-            "y1": 49.0,
-            "x2": 47.0,
-            "y2": 54.0
-          },
-          {
-            "x1": 47.0,
-            "y1": 54.0,
-            "x2": 47.0,
-            "y2": 64.0,
-            "order": 2
-          },
-          {
-            "x1": 64.4,
-            "y1": 24.0,
-            "x2": 64.4,
-            "y2": 34.0
-          }
-        ],
-        "labels": [
-          {
-            "x": 47.0,
-            "y": 39.0,
-            "t": "O",
-            "size": 13
-          }
-        ]
-      },
-      "name": "(3-methylphenyl)(phenyl)methanone"
-    },
-    "bp": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 72.1,
-            "y1": 37.0,
-            "x2": 68.7,
-            "y2": 39.0,
-            "order": 2
-          },
-          {
-            "x1": 68.7,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 34.0
-          },
-          {
-            "x1": 60.0,
-            "y1": 34.0,
-            "x2": 60.0,
-            "y2": 24.0,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 24.0,
-            "x2": 51.3,
-            "y2": 19.0
-          },
-          {
-            "x1": 51.3,
-            "y1": 19.0,
-            "x2": 42.7,
-            "y2": 24.0,
-            "order": 2
-          },
-          {
-            "x1": 42.7,
-            "y1": 24.0,
-            "x2": 42.7,
-            "y2": 34.0
-          },
-          {
-            "x1": 42.7,
-            "y1": 34.0,
-            "x2": 51.3,
-            "y2": 39.0,
-            "order": 2
-          },
-          {
-            "x1": 68.7,
-            "y1": 39.0,
-            "x2": 68.7,
-            "y2": 49.0
-          },
-          {
-            "x1": 68.7,
-            "y1": 49.0,
-            "x2": 60.0,
-            "y2": 54.0,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 54.0,
-            "x2": 60.0,
-            "y2": 64.0
-          },
-          {
-            "x1": 60.0,
-            "y1": 64.0,
-            "x2": 68.7,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 68.7,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 64.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 64.0,
-            "x2": 77.3,
-            "y2": 54.0,
-            "order": 2
-          },
-          {
-            "x1": 51.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 34.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 54.0,
-            "x2": 68.7,
-            "y2": 49.0
-          }
-        ],
-        "labels": [
-          {
-            "x": 77.3,
-            "y": 39.0,
+            "y": 73.3,
             "t": "O",
             "size": 13
           }
@@ -15438,84 +24457,774 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "name": "benzophenone"
     }
   },
-  "u3-dir-compete": {
-    "ome": {
+  "u3-gk-meet": {
+    "cho": {
       "figure": {
         "bonds": [
           {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 70.0,
-            "y2": 66.5
-          },
-          {
-            "x1": 64.8,
-            "y1": 57.5,
-            "x2": 64.8,
-            "y2": 52.3
-          },
-          {
-            "x1": 64.8,
-            "y1": 52.3,
-            "x2": 74.4,
-            "y2": 46.8
-          },
-          {
-            "x1": 74.4,
-            "y1": 46.8,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 64.8,
-            "y2": 30.1
+            "x1": 77.4,
+            "y1": 24.1,
+            "x2": 60.0,
+            "y2": 34.0
           },
           {
-            "x1": 64.8,
-            "y1": 30.1,
-            "x2": 64.7,
-            "y2": 19.0
-          },
-          {
-            "x1": 64.8,
-            "y1": 30.1,
-            "x2": 55.1,
-            "y2": 35.7,
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
             "order": 2
           },
           {
-            "x1": 55.1,
-            "y1": 35.7,
-            "x2": 55.2,
-            "y2": 46.8
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
           },
           {
-            "x1": 55.2,
-            "y1": 46.8,
-            "x2": 50.7,
-            "y2": 49.4
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
           },
           {
-            "x1": 55.2,
-            "y1": 46.8,
-            "x2": 64.8,
-            "y2": 52.3,
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 39.1,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzaldehyde"
+    },
+    "ac": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1,
+            "order": 2
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 26.7,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 95.0,
+            "y": 66.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "acetophenone"
+    },
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
+          },
+          {
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
+            "order": 2
+          },
+          {
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.9,
+            "y": 31.6,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 95.0,
+            "y": 66.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzoic acid"
+    }
+  },
+  "u3-gk-toluene": {
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 24.9,
+            "x2": 85.2,
+            "y2": 34.4
+          },
+          {
+            "x1": 85.2,
+            "y1": 34.4,
+            "x2": 85.1,
+            "y2": 53.8
+          },
+          {
+            "x1": 85.1,
+            "y1": 53.8,
+            "x2": 68.2,
+            "y2": 63.4,
+            "order": 2
+          },
+          {
+            "x1": 68.2,
+            "y1": 63.4,
+            "x2": 51.5,
+            "y2": 53.6
+          },
+          {
+            "x1": 51.5,
+            "y1": 53.6,
+            "x2": 34.7,
+            "y2": 63.1
+          },
+          {
+            "x1": 34.7,
+            "y1": 63.1,
+            "x2": 23.2,
+            "y2": 56.4,
+            "order": 2
+          },
+          {
+            "x1": 51.5,
+            "y1": 53.6,
+            "x2": 51.6,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 34.2,
+            "x2": 68.5,
+            "y2": 24.6
+          },
+          {
+            "x1": 68.5,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.4,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 64.8,
-            "y": 68.5,
+            "x": 18.0,
+            "y": 58.4,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-methylbenzaldehyde"
+    },
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 63.5,
+            "x2": 85.2,
+            "y2": 53.7
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 85.4,
+            "y2": 34.3
+          },
+          {
+            "x1": 85.4,
+            "y1": 34.3,
+            "x2": 68.6,
+            "y2": 24.5,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 24.5,
+            "x2": 51.7,
+            "y2": 34.1
+          },
+          {
+            "x1": 51.7,
+            "y1": 34.1,
+            "x2": 51.6,
+            "y2": 53.5,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.5,
+            "x2": 34.8,
+            "y2": 63.1
+          },
+          {
+            "x1": 34.8,
+            "y1": 63.1,
+            "x2": 23.2,
+            "y2": 56.3,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.5,
+            "x2": 68.4,
+            "y2": 63.3
+          },
+          {
+            "x1": 68.4,
+            "y1": 63.3,
+            "x2": 85.2,
+            "y2": 53.7,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 58.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylbenzaldehyde"
+    },
+    "ac": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 27.9,
+            "x2": 27.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 55.0,
+            "order": 2
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.4,
+            "y2": 60.2
+          },
+          {
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 83.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 102.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 27.8
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 46.0,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 65.2,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(4-methylphenyl)ethan-1-one"
+    }
+  },
+  "u3-gk-next": {
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 96.0,
+            "y1": 19.7,
+            "x2": 83.3,
+            "y2": 19.7,
+            "order": 2
+          },
+          {
+            "x1": 83.3,
+            "y1": 19.7,
+            "x2": 74.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 35.9,
+            "x2": 83.4,
+            "y2": 52.0
+          },
+          {
+            "x1": 83.4,
+            "y1": 52.0,
+            "x2": 74.1,
+            "y2": 68.2,
+            "order": 2
+          },
+          {
+            "x1": 74.1,
+            "y1": 68.2,
+            "x2": 55.4,
+            "y2": 68.3
+          },
+          {
+            "x1": 55.4,
+            "y1": 68.3,
+            "x2": 46.0,
+            "y2": 52.1,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 33.4,
+            "y2": 52.1
+          },
+          {
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 55.3,
+            "y2": 35.9
+          },
+          {
+            "x1": 55.3,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 35.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 24.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 45.5,
-            "y": 57.4,
+            "x": 31.9,
+            "y": 57.2,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "3-nitrobenzaldehyde"
+    },
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 99.0,
+            "y1": 34.7,
+            "x2": 93.6,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 76.8,
+            "y2": 44.0
+          },
+          {
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 29.5
+          },
+          {
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 51.6,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 29.5,
+            "x2": 43.2,
+            "y2": 44.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 32.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 58.6,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 58.6,
+            "x2": 68.4,
+            "y2": 58.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 76.8,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 34.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 30.9,
+            "y": 49.0,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "4-nitrobenzaldehyde"
+    },
+    "ortho": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 82.9,
+            "y1": 31.4,
+            "x2": 74.4,
+            "y2": 31.5,
+            "order": 2
+          },
+          {
+            "x1": 74.4,
+            "y1": 31.5,
+            "x2": 67.2,
+            "y2": 44.0
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 74.5,
+            "y2": 56.5,
+            "order": 2
+          },
+          {
+            "x1": 74.5,
+            "y1": 56.5,
+            "x2": 67.3,
+            "y2": 69.0
+          },
+          {
+            "x1": 67.3,
+            "y1": 69.0,
+            "x2": 52.9,
+            "y2": 69.0,
+            "order": 2
+          },
+          {
+            "x1": 52.9,
+            "y1": 69.0,
+            "x2": 45.6,
+            "y2": 56.5
+          },
+          {
+            "x1": 45.6,
+            "y1": 56.5,
+            "x2": 52.8,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 48.6,
+            "y2": 36.7
+          },
+          {
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 67.2,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 88.9,
+            "y": 36.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 50.1,
+            "y": 36.5,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "2-nitrobenzaldehyde"
+    }
+  },
+  "u3-dir-compete": {
+    "ome": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 68.3,
+            "x2": 24.3,
+            "y2": 57.3
+          },
+          {
+            "x1": 33.3,
+            "y1": 52.1,
+            "x2": 46.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 55.3,
+            "y2": 68.2
+          },
+          {
+            "x1": 55.3,
+            "y1": 68.2,
+            "x2": 74.0,
+            "y2": 68.2,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 68.2,
+            "x2": 83.3,
+            "y2": 52.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 52.0,
+            "x2": 102.0,
+            "y2": 51.9
+          },
+          {
+            "x1": 83.3,
+            "y1": 52.0,
+            "x2": 74.0,
+            "y2": 35.8,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 35.8,
+            "x2": 55.3,
+            "y2": 35.9
+          },
+          {
+            "x1": 55.3,
+            "y1": 35.9,
+            "x2": 48.9,
+            "y2": 24.9
+          },
+          {
+            "x1": 55.3,
+            "y1": 35.9,
+            "x2": 46.0,
+            "y2": 52.1,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 27.3,
+            "y": 57.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 45.9,
+            "y": 24.7,
             "t": "Br",
             "size": 13
           }
@@ -15611,73 +25320,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 69.0,
-            "x2": 65.2,
-            "y2": 66.5
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 29.6,
+            "y2": 27.7
           },
           {
-            "x1": 60.0,
-            "y1": 57.5,
-            "x2": 60.0,
-            "y2": 52.3
+            "x1": 40.0,
+            "y1": 27.7,
+            "x2": 51.6,
+            "y2": 34.3
           },
           {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 50.4,
-            "y2": 46.8
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
           },
           {
-            "x1": 50.4,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 35.7,
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 30.1
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 59.9,
-            "y2": 25.0
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 96.8,
+            "y2": 60.3
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 69.6,
-            "y2": 35.7,
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 46.8
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
           },
           {
-            "x1": 69.6,
-            "y1": 46.8,
-            "x2": 60.0,
-            "y2": 52.3,
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 68.5,
+            "x": 34.8,
+            "y": 29.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 59.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 68.3,
             "t": "Br",
             "size": 13
           }
@@ -15691,74 +25400,74 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 87.1,
-            "y1": 31.5,
-            "x2": 76.2,
-            "y2": 37.8
+            "x1": 102.0,
+            "y1": 52.1,
+            "x2": 83.3,
+            "y2": 52.1
           },
           {
-            "x1": 76.2,
-            "y1": 37.8,
-            "x2": 76.2,
-            "y2": 50.3
+            "x1": 83.3,
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 68.2
           },
           {
-            "x1": 76.2,
-            "y1": 50.3,
-            "x2": 65.4,
-            "y2": 56.5,
+            "x1": 74.0,
+            "y1": 68.2,
+            "x2": 55.3,
+            "y2": 68.2,
             "order": 2
           },
           {
-            "x1": 65.4,
-            "y1": 56.5,
-            "x2": 54.6,
-            "y2": 50.3
+            "x1": 55.3,
+            "y1": 68.2,
+            "x2": 46.0,
+            "y2": 52.1
           },
           {
-            "x1": 54.6,
-            "y1": 50.3,
-            "x2": 48.9,
-            "y2": 53.5
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 33.3,
+            "y2": 52.0
           },
           {
-            "x1": 54.6,
-            "y1": 50.3,
-            "x2": 54.6,
-            "y2": 37.7,
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 55.4,
+            "y2": 35.9,
             "order": 2
           },
           {
-            "x1": 54.6,
-            "y1": 37.7,
-            "x2": 65.4,
-            "y2": 31.5
+            "x1": 55.4,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 35.9
           },
           {
-            "x1": 65.4,
-            "y1": 31.5,
-            "x2": 65.4,
+            "x1": 74.0,
+            "y1": 35.9,
+            "x2": 80.4,
             "y2": 25.0
           },
           {
-            "x1": 65.4,
-            "y1": 31.5,
-            "x2": 76.2,
-            "y2": 37.8,
+            "x1": 74.0,
+            "y1": 35.9,
+            "x2": 83.3,
+            "y2": 52.1,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 48.2,
-            "y": 61.5,
+            "x": 31.8,
+            "y": 57.0,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
           },
           {
-            "x": 65.4,
-            "y": 24.0,
+            "x": 83.4,
+            "y": 24.8,
             "t": "Br",
             "size": 13
           }
@@ -15770,74 +25479,74 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 23.9,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.4
+            "x1": 102.0,
+            "y1": 35.9,
+            "x2": 83.3,
+            "y2": 35.9
           },
           {
-            "x1": 38.3,
-            "y1": 27.4,
-            "x2": 38.4,
-            "y2": 44.0
+            "x1": 83.3,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 19.7
           },
           {
-            "x1": 38.4,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.4,
+            "x1": 74.0,
+            "y1": 19.7,
+            "x2": 55.3,
+            "y2": 19.8,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 52.4,
-            "x2": 67.2,
-            "y2": 44.0
+            "x1": 55.3,
+            "y1": 19.8,
+            "x2": 46.0,
+            "y2": 35.9
           },
           {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 76.5,
-            "y2": 49.3
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 33.3,
+            "y2": 35.9
           },
           {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 27.3,
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 55.4,
+            "y2": 52.1,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 76.4,
-            "y2": 22.0
+            "x1": 55.4,
+            "y1": 52.1,
+            "x2": 49.0,
+            "y2": 63.1
           },
           {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0
+            "x1": 55.4,
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 52.1
           },
           {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.4,
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 83.3,
+            "y2": 35.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 57.3,
-            "t": "NO_2",
+            "x": 31.8,
+            "y": 40.9,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           },
           {
-            "x": 81.6,
-            "y": 24.0,
+            "x": 46.0,
+            "y": 73.3,
             "t": "Br",
             "size": 13
           }
@@ -15849,74 +25558,298 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 76.5,
-            "y1": 49.3,
-            "x2": 67.2,
+            "x1": 33.3,
+            "y1": 44.0,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 67.2,
-            "y2": 27.3
+            "x2": 55.4,
+            "y2": 60.2
           },
           {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 83.3,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 29.1,
-            "y2": 22.0
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 96.0,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 38.3,
-            "y2": 44.0,
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 27.8
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 67.2,
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 46.0,
             "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 57.3,
-            "t": "NO_2",
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           },
           {
-            "x": 23.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 49.0,
             "t": "Br",
             "size": 13
           }
         ]
       },
       "name": "1-bromo-4-nitrobenzene"
+    }
+  },
+  "u3-two-alkyl-halo": {
+    "me": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 30.6,
+            "y2": 61.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 89.4,
+            "y2": 61.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.4,
+            "y": 69.0,
+            "t": "Cl",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 69.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-bromo-4-chloro-1-methylbenzene"
+    },
+    "cl": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.3,
+            "y1": 63.9,
+            "x2": 42.7,
+            "y2": 53.9
+          },
+          {
+            "x1": 42.7,
+            "y1": 53.9,
+            "x2": 42.7,
+            "y2": 33.9
+          },
+          {
+            "x1": 42.7,
+            "y1": 33.9,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 89.4,
+            "y2": 61.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 53.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 29.0,
+            "t": "Cl",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 69.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-2-chloro-5-methylbenzene"
+    },
+    "ipso": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.3,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 29.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-4-methylbenzene"
     }
   },
   "u3-blk-step2": {
@@ -16003,74 +25936,74 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 23.8,
-            "y1": 68.8,
-            "x2": 38.3,
-            "y2": 60.6
+            "x1": 22.6,
+            "y1": 19.0,
+            "x2": 37.6,
+            "y2": 27.8
           },
           {
-            "x1": 38.3,
-            "y1": 60.6,
-            "x2": 52.7,
-            "y2": 69.0
+            "x1": 37.6,
+            "y1": 27.8,
+            "x2": 37.5,
+            "y2": 45.1
           },
           {
-            "x1": 52.7,
-            "y1": 69.0,
-            "x2": 67.1,
-            "y2": 60.8,
+            "x1": 37.5,
+            "y1": 45.1,
+            "x2": 52.4,
+            "y2": 53.9,
             "order": 2
           },
           {
-            "x1": 67.1,
-            "y1": 60.8,
-            "x2": 67.2,
-            "y2": 44.1
+            "x1": 52.4,
+            "y1": 53.9,
+            "x2": 67.5,
+            "y2": 45.3
           },
           {
-            "x1": 67.2,
-            "y1": 44.1,
-            "x2": 76.5,
-            "y2": 38.8
+            "x1": 67.5,
+            "y1": 45.3,
+            "x2": 77.3,
+            "y2": 51.0
           },
           {
-            "x1": 67.2,
-            "y1": 44.1,
-            "x2": 52.9,
-            "y2": 35.7,
+            "x1": 67.5,
+            "y1": 45.3,
+            "x2": 67.6,
+            "y2": 28.0,
             "order": 2
           },
           {
-            "x1": 52.9,
-            "y1": 35.7,
-            "x2": 52.9,
-            "y2": 25.0
+            "x1": 67.6,
+            "y1": 28.0,
+            "x2": 77.4,
+            "y2": 22.4
           },
           {
-            "x1": 52.9,
-            "y1": 35.7,
-            "x2": 38.4,
-            "y2": 43.9
+            "x1": 67.6,
+            "y1": 28.0,
+            "x2": 52.6,
+            "y2": 19.2
           },
           {
-            "x1": 38.4,
-            "y1": 43.9,
-            "x2": 38.3,
-            "y2": 60.6,
+            "x1": 52.6,
+            "y1": 19.2,
+            "x2": 37.6,
+            "y2": 27.8,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 40.9,
+            "x": 77.9,
+            "y": 59.0,
             "t": "SO_3H",
             "size": 13,
             "anchor": "start"
           },
           {
-            "x": 53.0,
-            "y": 24.0,
+            "x": 82.7,
+            "y": 24.4,
             "t": "Br",
             "size": 13
           }
@@ -16363,73 +26296,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 78.6,
-            "y1": 19.0,
-            "x2": 71.4,
-            "y2": 23.1
-          },
-          {
-            "x1": 66.2,
-            "y1": 32.1,
-            "x2": 66.2,
-            "y2": 40.4
-          },
-          {
-            "x1": 66.2,
-            "y1": 40.4,
-            "x2": 78.5,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 78.5,
-            "y1": 47.6,
-            "x2": 78.5,
-            "y2": 61.9
-          },
-          {
-            "x1": 78.5,
-            "y1": 61.9,
-            "x2": 66.1,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 66.1,
+            "x1": 93.6,
             "y1": 69.0,
-            "x2": 53.7,
-            "y2": 61.8
+            "x2": 87.0,
+            "y2": 57.5
           },
           {
-            "x1": 53.7,
-            "y1": 61.8,
-            "x2": 53.8,
-            "y2": 47.5,
+            "x1": 78.0,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 52.3
+          },
+          {
+            "x1": 64.8,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 68.9,
             "order": 2
           },
           {
-            "x1": 53.8,
-            "y1": 47.5,
-            "x2": 46.6,
-            "y2": 43.4
+            "x1": 55.2,
+            "y1": 68.9,
+            "x2": 36.0,
+            "y2": 68.9
           },
           {
-            "x1": 53.8,
-            "y1": 47.5,
-            "x2": 66.2,
-            "y2": 40.4
+            "x1": 36.0,
+            "y1": 68.9,
+            "x2": 26.4,
+            "y2": 52.2,
+            "order": 2
+          },
+          {
+            "x1": 26.4,
+            "y1": 52.2,
+            "x2": 36.0,
+            "y2": 35.6
+          },
+          {
+            "x1": 36.0,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 35.6,
+            "order": 2
+          },
+          {
+            "x1": 55.2,
+            "y1": 35.6,
+            "x2": 61.9,
+            "y2": 24.2
+          },
+          {
+            "x1": 55.2,
+            "y1": 35.6,
+            "x2": 64.8,
+            "y2": 52.3
           }
         ],
         "labels": [
           {
-            "x": 66.2,
-            "y": 31.1,
+            "x": 84.0,
+            "y": 57.3,
             "t": "O",
             "size": 13
           },
           {
-            "x": 41.4,
-            "y": 45.4,
+            "x": 64.9,
+            "y": 24.0,
             "t": "Br",
             "size": 13
           }
@@ -16441,73 +26374,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 69.0,
-            "x2": 65.2,
-            "y2": 66.5
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 29.6,
+            "y2": 27.7
           },
           {
-            "x1": 60.0,
-            "y1": 57.5,
-            "x2": 60.0,
-            "y2": 52.3
+            "x1": 40.0,
+            "y1": 27.7,
+            "x2": 51.6,
+            "y2": 34.3
           },
           {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 50.4,
-            "y2": 46.8
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
           },
           {
-            "x1": 50.4,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 35.7,
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 30.1
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 59.9,
-            "y2": 25.0
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 96.8,
+            "y2": 60.3
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 69.6,
-            "y2": 35.7,
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 46.8
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
           },
           {
-            "x1": 69.6,
-            "y1": 46.8,
-            "x2": 60.0,
-            "y2": 52.3,
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 68.5,
+            "x": 34.8,
+            "y": 29.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 59.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 68.3,
             "t": "Br",
             "size": 13
           }
@@ -16599,61 +26532,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 38.3,
-            "y1": 69.0,
-            "x2": 52.8,
-            "y2": 60.7
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
           },
           {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 81.6,
-            "y2": 60.7,
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 81.7,
-            "y2": 44.0
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 67.2,
-            "y2": 25.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 52.8,
-            "y2": 44.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
           },
           {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 60.7,
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 67.2,
-            "y": 24.0,
+            "x": 94.6,
+            "y": 29.0,
             "t": "NH_2",
             "size": 13
           }
@@ -16665,61 +26598,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 38.3,
-            "y1": 69.0,
-            "x2": 52.8,
-            "y2": 60.7
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
           },
           {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 81.6,
-            "y2": 60.7,
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 81.7,
-            "y2": 44.0
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 67.2,
-            "y2": 25.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 52.8,
-            "y2": 44.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
           },
           {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 60.7,
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 67.2,
-            "y": 24.0,
+            "x": 94.6,
+            "y": 29.0,
             "t": "OH",
             "size": 13
           }
@@ -16731,61 +26664,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 70.8,
+            "x1": 93.7,
             "y1": 19.0,
-            "x2": 70.8,
-            "y2": 31.5
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 81.7,
-            "y2": 37.8
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 93.7,
+            "y2": 52.3
           },
           {
-            "x1": 81.7,
-            "y1": 37.8,
-            "x2": 81.7,
-            "y2": 50.3,
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.0,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 50.3,
-            "x2": 70.8,
-            "y2": 56.5
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 64.8,
+            "y2": 69.0
           },
           {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 60.0,
-            "y2": 50.3,
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 55.2,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 54.4,
-            "y2": 53.5
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 41.9,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 37.7
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 35.6
           },
           {
-            "x1": 60.0,
-            "y1": 37.7,
-            "x2": 70.8,
-            "y2": 31.5,
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 84.1,
+            "y2": 35.7,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 53.7,
-            "y": 61.5,
+            "x": 40.4,
+            "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
@@ -16932,64 +26865,64 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 23.9,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
-          },
-          {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 67.2,
-            "y2": 27.3,
-            "order": 2
-          },
-          {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 67.2,
+            "x1": 102.0,
+            "y1": 44.0,
+            "x2": 83.3,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 83.3,
             "y1": 44.0,
-            "x2": 76.5,
-            "y2": 49.3
+            "x2": 74.0,
+            "y2": 60.1
           },
           {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3,
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 55.4,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 38.3,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 38.3,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 38.3,
-            "y2": 27.3,
+            "x2": 33.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 27.8
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 83.3,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 57.3,
-            "t": "NO_2",
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           }
         ]
       },
@@ -17001,67 +26934,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 43.5,
-            "y1": 66.0,
-            "x2": 52.8,
-            "y2": 60.7
+            "x1": 30.6,
+            "y1": 27.0,
+            "x2": 42.7,
+            "y2": 34.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
           },
           {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 81.6,
-            "y2": 60.7,
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 81.7,
-            "y2": 44.0
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 67.2,
-            "y2": 25.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 52.8,
-            "y2": 44.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
           },
           {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 60.7,
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.3,
-            "y": 74.0,
+            "x": 25.4,
+            "y": 29.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 67.2,
-            "y": 24.0,
+            "x": 94.6,
+            "y": 29.0,
             "t": "NH_2",
             "size": 13
           }
@@ -17073,67 +27006,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 70.8,
-            "y1": 25.0,
-            "x2": 70.8,
-            "y2": 31.5
+            "x1": 90.7,
+            "y1": 24.2,
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 81.7,
-            "y2": 37.8
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 93.7,
+            "y2": 52.3
           },
           {
-            "x1": 81.7,
-            "y1": 37.8,
-            "x2": 81.7,
-            "y2": 50.3,
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.0,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 50.3,
-            "x2": 70.8,
-            "y2": 56.5
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 64.8,
+            "y2": 69.0
           },
           {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 60.0,
-            "y2": 50.3,
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 55.2,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 54.4,
-            "y2": 53.5
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 41.9,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 37.7
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 35.6
           },
           {
-            "x1": 60.0,
-            "y1": 37.7,
-            "x2": 70.8,
-            "y2": 31.5,
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 84.1,
+            "y2": 35.7,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 70.8,
+            "x": 93.7,
             "y": 24.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 53.7,
-            "y": 61.5,
+            "x": 40.4,
+            "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
@@ -17146,70 +27079,71 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 55.6,
-            "y1": 54.9,
+            "x1": 37.2,
+            "y1": 38.9,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.2,
             "x2": 60.0,
-            "y2": 52.3
-          },
-          {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 69.6,
-            "y2": 57.9
-          },
-          {
-            "x1": 69.6,
-            "y1": 57.9,
-            "x2": 79.2,
-            "y2": 52.4,
+            "y2": 68.3,
             "order": 2
           },
           {
-            "x1": 79.2,
-            "y1": 52.4,
-            "x2": 79.2,
-            "y2": 41.2
+            "x1": 60.0,
+            "y1": 68.3,
+            "x2": 74.0,
+            "y2": 60.2
           },
           {
-            "x1": 79.2,
-            "y1": 41.2,
-            "x2": 69.6,
-            "y2": 35.7,
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 30.6
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 82.8,
+            "y2": 38.9
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
+            "x1": 74.0,
+            "y1": 44.0,
             "x2": 60.0,
-            "y2": 41.2
+            "y2": 35.9
           },
           {
             "x1": 60.0,
-            "y1": 41.2,
-            "x2": 60.0,
-            "y2": 52.3,
+            "y1": 35.9,
+            "x2": 46.0,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 54.9,
-            "y": 62.9,
+            "x": 36.5,
+            "y": 40.9,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
           },
           {
-            "x": 69.6,
-            "y": 29.6,
+            "x": 83.5,
+            "y": 41.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -17221,86 +27155,86 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 29.1,
-            "y1": 22.0,
-            "x2": 38.3,
-            "y2": 27.3
-          },
-          {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 67.2,
-            "y2": 27.3,
-            "order": 2
-          },
-          {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 67.2,
+            "x1": 96.0,
+            "y1": 44.0,
+            "x2": 83.3,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 83.3,
             "y1": 44.0,
-            "x2": 81.7,
-            "y2": 52.3
+            "x2": 74.0,
+            "y2": 60.1
           },
           {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 90.9,
-            "y2": 47.0,
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 55.4,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 81.7,
-            "y2": 63.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3,
-            "order": 2
-          },
-          {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 38.3,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 38.3,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 38.3,
-            "y2": 27.3,
+            "x2": 27.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 55.0,
+            "order": 2
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 33.1
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 27.8
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 83.3,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 23.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 49.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 96.1,
-            "y": 49.0,
+            "x": 18.0,
+            "y": 65.2,
             "t": "O",
             "size": 13
           },
           {
-            "x": 81.7,
-            "y": 74.0,
+            "x": 18.0,
+            "y": 32.9,
             "t": "OH",
             "size": 13
           }
@@ -17312,86 +27246,86 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 90.9,
-            "y1": 47.0,
-            "x2": 81.7,
-            "y2": 52.3,
-            "order": 2
-          },
-          {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 81.7,
-            "y2": 63.0
-          },
-          {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 67.2,
-            "y2": 44.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 27.3
-          },
-          {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0,
-            "order": 2
-          },
-          {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
-          },
-          {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 29.1,
-            "y2": 22.0
-          },
-          {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 38.3,
+            "x1": 21.0,
+            "y1": 55.0,
+            "x2": 27.3,
             "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 38.3,
+            "x1": 27.3,
             "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3
+            "x2": 21.0,
+            "y2": 33.1
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 67.2,
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.4,
+            "y2": 60.2
+          },
+          {
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 83.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 96.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 27.8
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 46.0,
             "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 96.1,
-            "y": 49.0,
+            "x": 18.0,
+            "y": 65.2,
             "t": "O",
             "size": 13
           },
           {
-            "x": 81.7,
-            "y": 74.0,
+            "x": 18.0,
+            "y": 32.9,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 23.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 49.0,
             "t": "OH",
             "size": 13
           }
@@ -17403,86 +27337,86 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 32.7,
-            "y1": 53.2,
-            "x2": 38.3,
-            "y2": 56.5,
+            "x1": 21.0,
+            "y1": 34.6,
+            "x2": 26.4,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 38.3,
-            "y2": 63.0
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 53.3
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 43.2,
+            "y2": 44.0
           },
           {
-            "x1": 49.2,
-            "y1": 50.2,
-            "x2": 49.2,
-            "y2": 37.7
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.4
           },
           {
-            "x1": 49.2,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 31.5,
+            "x1": 51.6,
+            "y1": 29.4,
+            "x2": 68.4,
+            "y2": 29.5,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 37.8
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 76.8,
+            "y2": 44.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 76.5,
-            "y2": 34.5
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 87.6,
+            "y2": 44.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 50.3,
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 56.5
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 51.6,
+            "y2": 58.5
           },
           {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2,
+            "x1": 51.6,
+            "y1": 58.5,
+            "x2": 43.2,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 27.5,
-            "y": 55.2,
+            "x": 18.0,
+            "y": 34.4,
             "t": "O",
             "size": 13
           },
           {
-            "x": 38.3,
-            "y": 74.0,
+            "x": 18.0,
+            "y": 63.5,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 77.2,
-            "y": 36.5,
+            "x": 89.1,
+            "y": 49.0,
             "t": "NO_2",
             "size": 13,
             "anchor": "start"
@@ -17555,67 +27489,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 25.0
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
-            "order": 2
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -17627,68 +27561,68 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 25.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -17703,66 +27637,66 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 52.2,
-            "x2": 32.0,
-            "y2": 60.3
+            "y1": 22.3,
+            "x2": 26.4,
+            "y2": 36.8
           },
           {
-            "x1": 32.0,
-            "y1": 60.3,
-            "x2": 46.0,
-            "y2": 52.1
+            "x1": 26.4,
+            "y1": 36.8,
+            "x2": 43.2,
+            "y2": 36.7
           },
           {
-            "x1": 46.0,
-            "y1": 52.1,
-            "x2": 60.0,
-            "y2": 60.2
+            "x1": 43.2,
+            "y1": 36.7,
+            "x2": 51.7,
+            "y2": 51.2
           },
           {
-            "x1": 60.0,
-            "y1": 60.2,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 51.7,
+            "y1": 51.2,
+            "x2": 68.4,
+            "y2": 51.2
           },
           {
-            "x1": 74.0,
-            "y1": 52.0,
-            "x2": 88.0,
-            "y2": 60.1,
+            "x1": 68.4,
+            "y1": 51.2,
+            "x2": 76.9,
+            "y2": 65.7,
             "order": 2
           },
           {
-            "x1": 88.0,
-            "y1": 60.1,
+            "x1": 76.9,
+            "y1": 65.7,
+            "x2": 93.7,
+            "y2": 65.6
+          },
+          {
+            "x1": 93.7,
+            "y1": 65.6,
             "x2": 102.0,
-            "y2": 51.9
+            "y2": 51.1,
+            "order": 2
           },
           {
             "x1": 102.0,
-            "y1": 51.9,
-            "x2": 101.9,
-            "y2": 35.8,
+            "y1": 51.1,
+            "x2": 93.6,
+            "y2": 36.6
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.6,
+            "x2": 76.8,
+            "y2": 36.6,
             "order": 2
           },
           {
-            "x1": 101.9,
-            "y1": 35.8,
-            "x2": 87.9,
-            "y2": 27.7
-          },
-          {
-            "x1": 87.9,
-            "y1": 27.7,
-            "x2": 73.9,
-            "y2": 35.9,
-            "order": 2
-          },
-          {
-            "x1": 73.9,
-            "y1": 35.9,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 76.8,
+            "y1": 36.6,
+            "x2": 68.4,
+            "y2": 51.2
           }
         ]
       },
@@ -17772,79 +27706,79 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 43.8,
-            "x2": 32.0,
-            "y2": 35.8
-          },
-          {
-            "x1": 32.0,
-            "y1": 35.8,
-            "x2": 46.0,
-            "y2": 43.9
-          },
-          {
-            "x1": 46.0,
-            "y1": 43.9,
-            "x2": 60.0,
-            "y2": 35.9
-          },
-          {
-            "x1": 60.0,
-            "y1": 35.9,
-            "x2": 60.1,
-            "y2": 25.7
-          },
-          {
-            "x1": 60.0,
-            "y1": 35.9,
-            "x2": 74.0,
-            "y2": 44.0
-          },
-          {
-            "x1": 74.0,
-            "y1": 44.0,
-            "x2": 88.0,
-            "y2": 36.0,
-            "order": 2
-          },
-          {
-            "x1": 88.0,
-            "y1": 36.0,
-            "x2": 102.0,
-            "y2": 44.1
-          },
-          {
             "x1": 102.0,
-            "y1": 44.1,
-            "x2": 101.9,
-            "y2": 60.3,
+            "y1": 22.2,
+            "x2": 93.6,
+            "y2": 36.7
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.7,
+            "x2": 76.8,
+            "y2": 36.7
+          },
+          {
+            "x1": 76.8,
+            "y1": 36.7,
+            "x2": 68.3,
+            "y2": 51.2
+          },
+          {
+            "x1": 68.3,
+            "y1": 51.2,
+            "x2": 73.7,
+            "y2": 60.5
+          },
+          {
+            "x1": 68.3,
+            "y1": 51.2,
+            "x2": 51.6,
+            "y2": 51.1
+          },
+          {
+            "x1": 51.6,
+            "y1": 51.1,
+            "x2": 43.1,
+            "y2": 65.6,
             "order": 2
           },
           {
-            "x1": 101.9,
-            "y1": 60.3,
-            "x2": 87.9,
-            "y2": 68.3
+            "x1": 43.1,
+            "y1": 65.6,
+            "x2": 26.3,
+            "y2": 65.6
           },
           {
-            "x1": 87.9,
-            "y1": 68.3,
-            "x2": 73.9,
-            "y2": 60.2,
+            "x1": 26.3,
+            "y1": 65.6,
+            "x2": 18.0,
+            "y2": 51.0,
             "order": 2
           },
           {
-            "x1": 73.9,
-            "y1": 60.2,
-            "x2": 74.0,
-            "y2": 44.0
+            "x1": 18.0,
+            "y1": 51.0,
+            "x2": 26.4,
+            "y2": 36.5
+          },
+          {
+            "x1": 26.4,
+            "y1": 36.5,
+            "x2": 43.2,
+            "y2": 36.6,
+            "order": 2
+          },
+          {
+            "x1": 43.2,
+            "y1": 36.6,
+            "x2": 51.6,
+            "y2": 51.1
           }
         ],
         "labels": [
           {
-            "x": 60.1,
-            "y": 24.7,
+            "x": 76.7,
+            "y": 70.8,
             "t": "OH",
             "size": 13
           }
@@ -17856,80 +27790,80 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 43.8,
-            "x2": 32.0,
-            "y2": 35.8
-          },
-          {
-            "x1": 32.0,
-            "y1": 35.8,
-            "x2": 46.0,
-            "y2": 43.9
-          },
-          {
-            "x1": 46.0,
-            "y1": 43.9,
-            "x2": 60.0,
-            "y2": 35.9
-          },
-          {
-            "x1": 60.0,
-            "y1": 35.9,
-            "x2": 60.1,
-            "y2": 25.7,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 35.9,
-            "x2": 74.0,
-            "y2": 44.0
-          },
-          {
-            "x1": 74.0,
-            "y1": 44.0,
-            "x2": 88.0,
-            "y2": 36.0,
-            "order": 2
-          },
-          {
-            "x1": 88.0,
-            "y1": 36.0,
-            "x2": 102.0,
-            "y2": 44.1
-          },
-          {
             "x1": 102.0,
-            "y1": 44.1,
-            "x2": 101.9,
-            "y2": 60.3,
+            "y1": 22.2,
+            "x2": 93.6,
+            "y2": 36.7
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.7,
+            "x2": 76.8,
+            "y2": 36.7
+          },
+          {
+            "x1": 76.8,
+            "y1": 36.7,
+            "x2": 68.3,
+            "y2": 51.2
+          },
+          {
+            "x1": 68.3,
+            "y1": 51.2,
+            "x2": 73.7,
+            "y2": 60.5,
             "order": 2
           },
           {
-            "x1": 101.9,
-            "y1": 60.3,
-            "x2": 87.9,
-            "y2": 68.3
+            "x1": 68.3,
+            "y1": 51.2,
+            "x2": 51.6,
+            "y2": 51.1
           },
           {
-            "x1": 87.9,
-            "y1": 68.3,
-            "x2": 73.9,
-            "y2": 60.2,
+            "x1": 51.6,
+            "y1": 51.1,
+            "x2": 43.1,
+            "y2": 65.6,
             "order": 2
           },
           {
-            "x1": 73.9,
-            "y1": 60.2,
-            "x2": 74.0,
-            "y2": 44.0
+            "x1": 43.1,
+            "y1": 65.6,
+            "x2": 26.3,
+            "y2": 65.6
+          },
+          {
+            "x1": 26.3,
+            "y1": 65.6,
+            "x2": 18.0,
+            "y2": 51.0,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 51.0,
+            "x2": 26.4,
+            "y2": 36.5
+          },
+          {
+            "x1": 26.4,
+            "y1": 36.5,
+            "x2": 43.2,
+            "y2": 36.6,
+            "order": 2
+          },
+          {
+            "x1": 43.2,
+            "y1": 36.6,
+            "x2": 51.6,
+            "y2": 51.1
           }
         ],
         "labels": [
           {
-            "x": 60.1,
-            "y": 24.7,
+            "x": 76.7,
+            "y": 70.8,
             "t": "O",
             "size": 13
           }
@@ -17943,73 +27877,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 96.1,
-            "y1": 19.0,
-            "x2": 96.1,
-            "y2": 35.7
-          },
-          {
-            "x1": 96.1,
-            "y1": 35.7,
-            "x2": 81.7,
+            "x1": 102.0,
+            "y1": 29.5,
+            "x2": 93.6,
             "y2": 44.0
           },
           {
-            "x1": 81.7,
+            "x1": 93.6,
             "y1": 44.0,
-            "x2": 81.6,
-            "y2": 60.7
+            "x2": 76.8,
+            "y2": 44.0
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0,
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 51.6,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 52.8,
-            "y2": 60.7
+            "x1": 51.6,
+            "y1": 58.6,
+            "x2": 43.2,
+            "y2": 44.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 43.5,
-            "y2": 66.0
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 32.4,
+            "y2": 44.0
           },
           {
-            "x1": 33.1,
-            "y1": 66.0,
-            "x2": 23.9,
-            "y2": 60.6
+            "x1": 23.4,
+            "y1": 38.8,
+            "x2": 18.0,
+            "y2": 29.4
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 52.8,
-            "y2": 44.0,
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.5,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7
+            "x1": 51.6,
+            "y1": 29.5,
+            "x2": 68.4,
+            "y2": 29.5
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 81.7,
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 76.8,
             "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.3,
-            "y": 74.0,
+            "x": 26.4,
+            "y": 49.0,
             "t": "O",
             "size": 13
           }
@@ -18022,84 +27956,84 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 60.1,
-            "x2": 26.8,
-            "y2": 65.2
+            "y1": 29.4,
+            "x2": 23.4,
+            "y2": 38.8
           },
           {
-            "x1": 37.2,
-            "y1": 65.2,
-            "x2": 46.0,
-            "y2": 60.1
-          },
-          {
-            "x1": 46.0,
-            "y1": 60.1,
-            "x2": 60.0,
-            "y2": 68.2
-          },
-          {
-            "x1": 60.0,
-            "y1": 68.2,
-            "x2": 74.0,
-            "y2": 60.2,
-            "order": 2
-          },
-          {
-            "x1": 74.0,
-            "y1": 60.2,
-            "x2": 74.0,
+            "x1": 32.4,
+            "y1": 44.0,
+            "x2": 43.2,
             "y2": 44.0
           },
           {
-            "x1": 74.0,
+            "x1": 43.2,
             "y1": 44.0,
-            "x2": 88.0,
-            "y2": 35.9
+            "x2": 51.6,
+            "y2": 58.5
           },
           {
-            "x1": 88.0,
-            "y1": 35.9,
-            "x2": 88.0,
-            "y2": 19.8
-          },
-          {
-            "x1": 88.0,
-            "y1": 35.9,
-            "x2": 96.8,
-            "y2": 41.0
-          },
-          {
-            "x1": 74.0,
-            "y1": 44.0,
-            "x2": 60.0,
-            "y2": 35.9,
+            "x1": 51.6,
+            "y1": 58.5,
+            "x2": 68.4,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 35.9,
-            "x2": 46.0,
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 76.8,
             "y2": 44.0
           },
           {
-            "x1": 46.0,
+            "x1": 76.8,
             "y1": 44.0,
-            "x2": 46.0,
-            "y2": 60.1,
+            "x2": 93.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 102.0,
+            "y2": 29.5
+          },
+          {
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 99.0,
+            "y2": 53.4
+          },
+          {
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 51.6,
+            "y2": 29.4
+          },
+          {
+            "x1": 51.6,
+            "y1": 29.4,
+            "x2": 43.2,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 32.0,
-            "y": 73.2,
+            "x": 26.4,
+            "y": 49.0,
             "t": "O",
             "size": 13
           },
           {
             "x": 102.0,
-            "y": 49.0,
+            "y": 63.6,
             "t": "OH",
             "size": 13
           }
@@ -18111,86 +28045,86 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 27.9,
-            "x2": 26.8,
-            "y2": 22.8
+            "x1": 102.0,
+            "y1": 29.4,
+            "x2": 96.6,
+            "y2": 38.8
           },
           {
-            "x1": 37.2,
-            "y1": 22.8,
-            "x2": 46.0,
-            "y2": 27.9
-          },
-          {
-            "x1": 46.0,
-            "y1": 27.9,
-            "x2": 60.0,
-            "y2": 19.8
-          },
-          {
-            "x1": 60.0,
-            "y1": 19.8,
-            "x2": 74.0,
-            "y2": 27.8,
-            "order": 2
-          },
-          {
-            "x1": 74.0,
-            "y1": 27.8,
-            "x2": 74.0,
+            "x1": 87.6,
+            "y1": 44.0,
+            "x2": 76.8,
             "y2": 44.0
           },
           {
-            "x1": 74.0,
+            "x1": 76.8,
             "y1": 44.0,
-            "x2": 88.0,
-            "y2": 52.1
+            "x2": 68.4,
+            "y2": 58.5
           },
           {
-            "x1": 88.0,
-            "y1": 52.1,
-            "x2": 88.0,
-            "y2": 68.2
-          },
-          {
-            "x1": 88.0,
-            "y1": 52.1,
-            "x2": 96.8,
-            "y2": 47.0,
+            "x1": 68.4,
+            "y1": 58.5,
+            "x2": 51.6,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 74.0,
-            "y1": 44.0,
-            "x2": 60.0,
-            "y2": 52.1,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 52.1,
-            "x2": 46.0,
+            "x1": 51.6,
+            "y1": 58.6,
+            "x2": 43.2,
             "y2": 44.0
           },
           {
-            "x1": 46.0,
+            "x1": 43.2,
             "y1": 44.0,
-            "x2": 46.0,
-            "y2": 27.9,
+            "x2": 26.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 18.0,
+            "y2": 29.5
+          },
+          {
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 53.4,
+            "order": 2
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 29.5,
+            "x2": 68.4,
+            "y2": 29.4
+          },
+          {
+            "x1": 68.4,
+            "y1": 29.4,
+            "x2": 76.8,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 32.0,
-            "y": 24.8,
+            "x": 93.6,
+            "y": 49.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 102.0,
-            "y": 49.0,
+            "x": 18.0,
+            "y": 63.6,
             "t": "O",
             "size": 13
           }
@@ -18268,74 +28202,74 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 29.0,
-            "y1": 40.5,
-            "x2": 41.4,
-            "y2": 47.6
+            "x1": 102.0,
+            "y1": 27.8,
+            "x2": 83.3,
+            "y2": 27.8
           },
           {
-            "x1": 41.4,
-            "y1": 47.6,
-            "x2": 53.8,
-            "y2": 40.4
+            "x1": 83.3,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 44.0
           },
           {
-            "x1": 53.8,
-            "y1": 40.4,
-            "x2": 53.8,
-            "y2": 32.1,
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 80.3,
+            "y2": 55.0,
             "order": 2
           },
           {
-            "x1": 53.8,
-            "y1": 40.4,
-            "x2": 66.2,
-            "y2": 47.6
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
           },
           {
-            "x1": 66.2,
-            "y1": 47.6,
-            "x2": 66.2,
-            "y2": 61.9,
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 66.2,
-            "y1": 61.9,
-            "x2": 78.6,
-            "y2": 69.0
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.3,
+            "y2": 27.9
           },
           {
-            "x1": 78.6,
-            "y1": 69.0,
-            "x2": 91.0,
-            "y2": 61.8,
+            "x1": 27.3,
+            "y1": 27.9,
+            "x2": 18.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 91.0,
-            "y1": 61.8,
-            "x2": 90.9,
-            "y2": 47.5
+            "x1": 18.0,
+            "y1": 44.0,
+            "x2": 27.3,
+            "y2": 60.2
           },
           {
-            "x1": 90.9,
-            "y1": 47.5,
-            "x2": 78.6,
-            "y2": 40.4,
+            "x1": 27.3,
+            "y1": 60.2,
+            "x2": 46.0,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 78.6,
-            "y1": 40.4,
-            "x2": 66.2,
-            "y2": 47.6
+            "x1": 46.0,
+            "y1": 60.2,
+            "x2": 55.3,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 49.3,
-            "y": 31.1,
+            "x": 78.8,
+            "y": 65.1,
             "t": "NNH_2",
             "size": 13,
             "anchor": "start"
@@ -18348,73 +28282,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 19.0,
-            "x2": 69.6,
-            "y2": 30.1
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 83.3,
+            "y2": 60.2
           },
           {
-            "x1": 69.6,
-            "y1": 30.1,
-            "x2": 60.0,
-            "y2": 35.7
+            "x1": 83.3,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 55.6,
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 80.4,
             "y2": 33.1
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 52.3,
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 52.3,
-            "x2": 50.3,
-            "y2": 63.4
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
           },
           {
-            "x1": 50.3,
-            "y1": 63.4,
-            "x2": 59.9,
-            "y2": 69.0,
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 69.6,
-            "y2": 63.5
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
           },
           {
-            "x1": 69.6,
-            "y1": 63.5,
-            "x2": 69.6,
-            "y2": 52.3,
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 52.3,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 50.4,
-            "y": 35.1,
+            "x": 83.4,
+            "y": 32.9,
             "t": "OH",
             "size": 13
           }
@@ -18423,72 +28357,303 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "name": "1-phenylpropan-1-ol"
     }
   },
+  "u3-flip-slip-fixed": {
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 34.8,
+            "y2": 24.7
+          },
+          {
+            "x1": 34.8,
+            "y1": 24.7,
+            "x2": 51.6,
+            "y2": 34.3
+          },
+          {
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
+          },
+          {
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 96.8,
+            "y2": 60.3
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 68.3,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-4-ethylbenzene"
+    },
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 53.8,
+            "x2": 34.8,
+            "y2": 63.4
+          },
+          {
+            "x1": 34.8,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.5,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 51.5,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
+          },
+          {
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.1,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 34.2,
+            "x2": 85.2,
+            "y2": 53.6
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.6,
+            "x2": 96.8,
+            "y2": 60.2
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.6,
+            "x2": 68.4,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 63.3,
+            "x2": 51.6,
+            "y2": 53.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 68.2,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-3-ethylbenzene"
+    },
+    "ketone": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 26.3,
+            "y1": 69.0,
+            "x2": 35.9,
+            "y2": 52.3
+          },
+          {
+            "x1": 35.9,
+            "y1": 52.3,
+            "x2": 29.3,
+            "y2": 40.8,
+            "order": 2
+          },
+          {
+            "x1": 35.9,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 52.3
+          },
+          {
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 69.0,
+            "order": 2
+          },
+          {
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 84.0,
+            "y2": 69.0
+          },
+          {
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 93.7,
+            "y2": 52.3,
+            "order": 2
+          },
+          {
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.1,
+            "y2": 35.7
+          },
+          {
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 90.7,
+            "y2": 24.2
+          },
+          {
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 64.8,
+            "y2": 35.6,
+            "order": 2
+          },
+          {
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 52.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.3,
+            "y": 40.6,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 93.7,
+            "y": 24.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(3-bromophenyl)ethan-1-one"
+    }
+  },
   "u3-alk-meet": {
     "t": {
       "figure": {
         "bonds": [
           {
-            "x1": 53.7,
-            "y1": 68.9,
-            "x2": 45.0,
-            "y2": 53.9
+            "x1": 38.7,
+            "y1": 62.7,
+            "x2": 38.6,
+            "y2": 42.8
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 36.3,
-            "y2": 69.0
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 21.4,
+            "y2": 52.8
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 29.9,
-            "y2": 45.3
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 28.6,
+            "y2": 25.5
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 58.6,
+            "y2": 42.7
           },
           {
-            "x1": 60.0,
-            "y1": 45.2,
-            "x2": 75.1,
-            "y2": 53.8,
+            "x1": 58.6,
+            "y1": 42.7,
+            "x2": 68.7,
+            "y2": 60.0,
             "order": 2
           },
           {
-            "x1": 75.1,
-            "y1": 53.8,
-            "x2": 90.1,
-            "y2": 45.0
+            "x1": 68.7,
+            "y1": 60.0,
+            "x2": 88.7,
+            "y2": 59.9
           },
           {
-            "x1": 90.1,
-            "y1": 45.0,
-            "x2": 90.1,
-            "y2": 27.6,
+            "x1": 88.7,
+            "y1": 59.9,
+            "x2": 98.6,
+            "y2": 42.5,
             "order": 2
           },
           {
-            "x1": 90.1,
-            "y1": 27.6,
-            "x2": 75.0,
-            "y2": 19.0
+            "x1": 98.6,
+            "y1": 42.5,
+            "x2": 88.6,
+            "y2": 25.3
           },
           {
-            "x1": 75.0,
-            "y1": 19.0,
-            "x2": 59.9,
-            "y2": 27.8,
+            "x1": 88.6,
+            "y1": 25.3,
+            "x2": 68.6,
+            "y2": 25.3,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 27.8,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 68.6,
+            "y1": 25.3,
+            "x2": 58.6,
+            "y2": 42.7
           }
         ]
       },
@@ -18616,61 +28781,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 60.0,
-            "y2": 61.8
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 35.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 61.8,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 61.8,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4,
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0,
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4,
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ]
       },
@@ -18792,67 +28957,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 53.7,
-            "y1": 68.9,
-            "x2": 45.0,
-            "y2": 53.9
+            "x1": 38.7,
+            "y1": 62.7,
+            "x2": 38.6,
+            "y2": 42.8
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 36.3,
-            "y2": 69.0
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 21.4,
+            "y2": 52.8
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 29.9,
-            "y2": 45.3
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 28.6,
+            "y2": 25.5
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 58.6,
+            "y2": 42.7
           },
           {
-            "x1": 60.0,
-            "y1": 45.2,
-            "x2": 75.1,
-            "y2": 53.8,
+            "x1": 58.6,
+            "y1": 42.7,
+            "x2": 68.7,
+            "y2": 60.0,
             "order": 2
           },
           {
-            "x1": 75.1,
-            "y1": 53.8,
-            "x2": 90.1,
-            "y2": 45.0
+            "x1": 68.7,
+            "y1": 60.0,
+            "x2": 88.7,
+            "y2": 59.9
           },
           {
-            "x1": 90.1,
-            "y1": 45.0,
-            "x2": 90.1,
-            "y2": 27.6,
+            "x1": 88.7,
+            "y1": 59.9,
+            "x2": 98.6,
+            "y2": 42.5,
             "order": 2
           },
           {
-            "x1": 90.1,
-            "y1": 27.6,
-            "x2": 75.0,
-            "y2": 19.0
+            "x1": 98.6,
+            "y1": 42.5,
+            "x2": 88.6,
+            "y2": 25.3
           },
           {
-            "x1": 75.0,
-            "y1": 19.0,
-            "x2": 59.9,
-            "y2": 27.8,
+            "x1": 88.6,
+            "y1": 25.3,
+            "x2": 68.6,
+            "y2": 25.3,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 27.8,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 68.6,
+            "y1": 25.3,
+            "x2": 58.6,
+            "y2": 42.7
           }
         ]
       },
@@ -18932,67 +29097,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 19.0,
-            "x2": 69.6,
-            "y2": 30.1
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 83.3,
+            "y2": 60.2
           },
           {
-            "x1": 69.6,
-            "y1": 30.1,
-            "x2": 60.0,
-            "y2": 35.7
+            "x1": 83.3,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 50.4,
-            "y2": 30.1
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 83.4,
+            "y2": 27.9
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 52.3,
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 52.3,
-            "x2": 50.3,
-            "y2": 63.4
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
           },
           {
-            "x1": 50.3,
-            "y1": 63.4,
-            "x2": 59.9,
-            "y2": 69.0,
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 69.6,
-            "y2": 63.5
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
           },
           {
-            "x1": 69.6,
-            "y1": 63.5,
-            "x2": 69.6,
-            "y2": 52.3,
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 52.3,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
           }
         ]
       },
@@ -19004,73 +29169,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 22.3,
-            "y1": 54.0,
-            "x2": 37.4,
-            "y2": 45.3
+            "x1": 18.0,
+            "y1": 26.8,
+            "x2": 36.7,
+            "y2": 26.7
           },
           {
-            "x1": 37.4,
-            "y1": 45.3,
-            "x2": 52.5,
-            "y2": 53.9
+            "x1": 36.7,
+            "y1": 26.7,
+            "x2": 46.0,
+            "y2": 42.8
           },
           {
-            "x1": 52.5,
-            "y1": 53.9,
-            "x2": 61.2,
-            "y2": 68.9
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 46.1,
+            "y2": 61.5
           },
           {
-            "x1": 52.5,
-            "y1": 53.9,
-            "x2": 43.8,
-            "y2": 69.0
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 29.9,
+            "y2": 52.2
           },
           {
-            "x1": 52.5,
-            "y1": 53.9,
-            "x2": 67.5,
-            "y2": 45.1
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 64.7,
+            "y2": 42.8
           },
           {
-            "x1": 67.5,
-            "y1": 45.1,
-            "x2": 82.6,
-            "y2": 53.8,
+            "x1": 64.7,
+            "y1": 42.8,
+            "x2": 74.1,
+            "y2": 58.9,
             "order": 2
           },
           {
-            "x1": 82.6,
-            "y1": 53.8,
-            "x2": 97.7,
-            "y2": 45.0
+            "x1": 74.1,
+            "y1": 58.9,
+            "x2": 92.7,
+            "y2": 58.8
           },
           {
-            "x1": 97.7,
-            "y1": 45.0,
-            "x2": 97.6,
-            "y2": 27.6,
+            "x1": 92.7,
+            "y1": 58.8,
+            "x2": 102.0,
+            "y2": 42.6,
             "order": 2
           },
           {
-            "x1": 97.6,
-            "y1": 27.6,
-            "x2": 82.5,
-            "y2": 19.0
+            "x1": 102.0,
+            "y1": 42.6,
+            "x2": 92.6,
+            "y2": 26.5
           },
           {
-            "x1": 82.5,
-            "y1": 19.0,
-            "x2": 67.5,
-            "y2": 27.8,
+            "x1": 92.6,
+            "y1": 26.5,
+            "x2": 74.0,
+            "y2": 26.6,
             "order": 2
           },
           {
-            "x1": 67.5,
-            "y1": 27.8,
-            "x2": 67.5,
-            "y2": 45.1
+            "x1": 74.0,
+            "y1": 26.6,
+            "x2": 64.7,
+            "y2": 42.8
           }
         ]
       },
@@ -19156,67 +29321,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 53.7,
-            "y1": 68.9,
-            "x2": 45.0,
-            "y2": 53.9
+            "x1": 38.7,
+            "y1": 62.7,
+            "x2": 38.6,
+            "y2": 42.8
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 36.3,
-            "y2": 69.0
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 21.4,
+            "y2": 52.8
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 29.9,
-            "y2": 45.3
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 28.6,
+            "y2": 25.5
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 58.6,
+            "y2": 42.7
           },
           {
-            "x1": 60.0,
-            "y1": 45.2,
-            "x2": 75.1,
-            "y2": 53.8,
+            "x1": 58.6,
+            "y1": 42.7,
+            "x2": 68.7,
+            "y2": 60.0,
             "order": 2
           },
           {
-            "x1": 75.1,
-            "y1": 53.8,
-            "x2": 90.1,
-            "y2": 45.0
+            "x1": 68.7,
+            "y1": 60.0,
+            "x2": 88.7,
+            "y2": 59.9
           },
           {
-            "x1": 90.1,
-            "y1": 45.0,
-            "x2": 90.1,
-            "y2": 27.6,
+            "x1": 88.7,
+            "y1": 59.9,
+            "x2": 98.6,
+            "y2": 42.5,
             "order": 2
           },
           {
-            "x1": 90.1,
-            "y1": 27.6,
-            "x2": 75.0,
-            "y2": 19.0
+            "x1": 98.6,
+            "y1": 42.5,
+            "x2": 88.6,
+            "y2": 25.3
           },
           {
-            "x1": 75.0,
-            "y1": 19.0,
-            "x2": 59.9,
-            "y2": 27.8,
+            "x1": 88.6,
+            "y1": 25.3,
+            "x2": 68.6,
+            "y2": 25.3,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 27.8,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 68.6,
+            "y1": 25.3,
+            "x2": 58.6,
+            "y2": 42.7
           }
         ]
       },
@@ -19228,73 +29393,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 79.3,
-            "y1": 19.0,
-            "x2": 69.6,
-            "y2": 24.6
+            "x1": 102.0,
+            "y1": 44.1,
+            "x2": 88.0,
+            "y2": 36.0
           },
           {
-            "x1": 69.6,
-            "y1": 24.6,
+            "x1": 88.0,
+            "y1": 36.0,
+            "x2": 88.0,
+            "y2": 19.8
+          },
+          {
+            "x1": 88.0,
+            "y1": 36.0,
+            "x2": 74.0,
+            "y2": 44.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 74.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.2,
             "x2": 60.0,
-            "y2": 19.0
-          },
-          {
-            "x1": 69.6,
-            "y1": 24.6,
-            "x2": 69.6,
-            "y2": 35.7
-          },
-          {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 79.2,
-            "y2": 41.3
-          },
-          {
-            "x1": 79.2,
-            "y1": 41.3,
-            "x2": 79.2,
-            "y2": 52.4,
-            "order": 2
-          },
-          {
-            "x1": 79.2,
-            "y1": 52.4,
-            "x2": 69.6,
-            "y2": 57.9
-          },
-          {
-            "x1": 69.6,
-            "y1": 57.9,
-            "x2": 60.0,
-            "y2": 52.3,
+            "y2": 68.3,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 52.3,
-            "x2": 55.5,
-            "y2": 54.9
+            "y1": 68.3,
+            "x2": 46.0,
+            "y2": 60.2
           },
           {
-            "x1": 60.0,
-            "y1": 52.3,
+            "x1": 46.0,
+            "y1": 60.2,
+            "x2": 46.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 37.2,
+            "y2": 38.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
             "x2": 60.0,
-            "y2": 41.2
+            "y2": 35.9
           },
           {
             "x1": 60.0,
-            "y1": 41.2,
-            "x2": 69.6,
-            "y2": 35.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 44.1,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 54.8,
-            "y": 62.9,
+            "x": 36.5,
+            "y": 40.9,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
@@ -19307,73 +29472,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 27.5,
-            "y1": 50.2,
-            "x2": 38.3,
-            "y2": 56.5
+            "x1": 18.0,
+            "y1": 29.4,
+            "x2": 26.4,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 38.3,
-            "y2": 69.0
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 18.0,
+            "y2": 58.5
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 43.2,
+            "y2": 44.0
           },
           {
-            "x1": 49.2,
-            "y1": 50.2,
-            "x2": 49.2,
-            "y2": 37.7
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.4
           },
           {
-            "x1": 49.2,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 31.5,
+            "x1": 51.6,
+            "y1": 29.4,
+            "x2": 68.4,
+            "y2": 29.5,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 37.8
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 76.8,
+            "y2": 44.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 76.5,
-            "y2": 34.5
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 87.6,
+            "y2": 44.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 50.3,
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 56.5
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 51.6,
+            "y2": 58.5
           },
           {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2,
+            "x1": 51.6,
+            "y1": 58.5,
+            "x2": 43.2,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 36.5,
+            "x": 89.1,
+            "y": 49.0,
             "t": "NO_2",
             "size": 13,
             "anchor": "start"
@@ -19386,57 +29551,58 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 32.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -19448,61 +29614,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 60.0,
-            "y2": 61.8
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 35.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 61.8,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 61.8,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4,
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0,
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4,
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ]
       },
@@ -19576,78 +29742,78 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 27.5,
-            "y1": 50.2,
-            "x2": 38.3,
-            "y2": 56.5
+            "x1": 18.0,
+            "y1": 29.4,
+            "x2": 26.4,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 38.3,
-            "y2": 69.0
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 18.0,
+            "y2": 58.5
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 43.2,
+            "y2": 44.0
           },
           {
-            "x1": 49.2,
-            "y1": 50.2,
-            "x2": 49.2,
-            "y2": 37.7
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.4
           },
           {
-            "x1": 49.2,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 31.5,
+            "x1": 51.6,
+            "y1": 29.4,
+            "x2": 68.4,
+            "y2": 29.5,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 37.8
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 76.8,
+            "y2": 44.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 81.7,
-            "y2": 31.5
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 93.6,
+            "y2": 44.0
           },
           {
-            "x1": 81.7,
-            "y1": 31.5,
-            "x2": 81.7,
-            "y2": 19.0
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 102.0,
+            "y2": 29.5
           },
           {
-            "x1": 81.7,
-            "y1": 31.5,
-            "x2": 92.5,
-            "y2": 37.8
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 102.0,
+            "y2": 58.6
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 50.3,
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 56.5
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 51.6,
+            "y2": 58.5
           },
           {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2,
+            "x1": 51.6,
+            "y1": 58.5,
+            "x2": 43.2,
+            "y2": 44.0,
             "order": 2
           }
         ]
@@ -19660,61 +29826,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 67.2,
-            "y1": 22.0,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "Br",
             "size": 13
           }
@@ -19846,67 +30012,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 25.0
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
-            "order": 2
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "Br",
             "size": 13
           }
@@ -19990,67 +30156,67 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 69.0,
-            "x2": 60.0,
-            "y2": 63.5
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 34.8,
+            "y2": 24.7
           },
           {
-            "x1": 60.0,
-            "y1": 63.5,
-            "x2": 60.0,
-            "y2": 52.3
+            "x1": 34.8,
+            "y1": 24.7,
+            "x2": 51.6,
+            "y2": 34.3
           },
           {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 50.4,
-            "y2": 46.8
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
           },
           {
-            "x1": 50.4,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 35.7,
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 30.1
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 59.9,
-            "y2": 25.0
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 96.8,
+            "y2": 60.3
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 69.6,
-            "y2": 35.7,
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 46.8
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
           },
           {
-            "x1": 69.6,
-            "y1": 46.8,
-            "x2": 60.0,
-            "y2": 52.3,
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 59.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 68.3,
             "t": "Br",
             "size": 13
           }
@@ -20064,73 +30230,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 36.3,
-            "y1": 69.0,
-            "x2": 45.0,
-            "y2": 53.9
+            "x1": 21.4,
+            "y1": 52.8,
+            "x2": 38.6,
+            "y2": 42.8
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 29.9,
-            "y2": 45.3
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 28.6,
+            "y2": 25.5
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 50.7,
-            "y2": 63.8
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 38.7,
+            "y2": 56.7
           },
           {
-            "x1": 45.0,
-            "y1": 53.9,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 58.6,
+            "y2": 42.7
           },
           {
-            "x1": 60.0,
-            "y1": 45.2,
-            "x2": 75.1,
-            "y2": 53.8,
+            "x1": 58.6,
+            "y1": 42.7,
+            "x2": 68.7,
+            "y2": 60.0,
             "order": 2
           },
           {
-            "x1": 75.1,
-            "y1": 53.8,
-            "x2": 90.1,
-            "y2": 45.0
+            "x1": 68.7,
+            "y1": 60.0,
+            "x2": 88.7,
+            "y2": 59.9
           },
           {
-            "x1": 90.1,
-            "y1": 45.0,
-            "x2": 90.1,
-            "y2": 27.6,
+            "x1": 88.7,
+            "y1": 59.9,
+            "x2": 98.6,
+            "y2": 42.5,
             "order": 2
           },
           {
-            "x1": 90.1,
-            "y1": 27.6,
-            "x2": 75.0,
-            "y2": 19.0
+            "x1": 98.6,
+            "y1": 42.5,
+            "x2": 88.6,
+            "y2": 25.3
           },
           {
-            "x1": 75.0,
-            "y1": 19.0,
-            "x2": 59.9,
-            "y2": 27.8,
+            "x1": 88.6,
+            "y1": 25.3,
+            "x2": 68.6,
+            "y2": 25.3,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 27.8,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 68.6,
+            "y1": 25.3,
+            "x2": 58.6,
+            "y2": 42.7
           }
         ],
         "labels": [
           {
-            "x": 53.7,
-            "y": 73.9,
+            "x": 38.7,
+            "y": 67.7,
             "t": "Br",
             "size": 13
           }
@@ -20142,73 +30308,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 52.9,
-            "y1": 19.0,
-            "x2": 52.8,
-            "y2": 35.6
-          },
-          {
-            "x1": 52.8,
-            "y1": 35.6,
-            "x2": 38.4,
-            "y2": 43.9
-          },
-          {
-            "x1": 38.4,
-            "y1": 43.9,
-            "x2": 29.2,
-            "y2": 38.5
-          },
-          {
-            "x1": 52.8,
-            "y1": 35.6,
-            "x2": 67.2,
-            "y2": 44.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 81.6,
-            "y2": 35.7,
-            "order": 2
-          },
-          {
-            "x1": 81.6,
-            "y1": 35.7,
-            "x2": 96.0,
+            "x1": 83.2,
+            "y1": 60.3,
+            "x2": 74.0,
             "y2": 44.1
           },
           {
-            "x1": 96.0,
+            "x1": 74.0,
             "y1": 44.1,
-            "x2": 95.9,
-            "y2": 60.7,
+            "x2": 83.3,
+            "y2": 27.9
+          },
+          {
+            "x1": 83.3,
+            "y1": 27.9,
+            "x2": 96.0,
+            "y2": 28.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 55.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 45.9,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 95.9,
-            "y1": 60.7,
-            "x2": 81.5,
-            "y2": 69.0
+            "x1": 45.9,
+            "y1": 60.1,
+            "x2": 27.3,
+            "y2": 60.1
           },
           {
-            "x1": 81.5,
-            "y1": 69.0,
-            "x2": 67.1,
-            "y2": 60.6,
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 18.0,
+            "y2": 43.9,
             "order": 2
           },
           {
-            "x1": 67.1,
-            "y1": 60.6,
-            "x2": 67.2,
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.4,
+            "y2": 27.7
+          },
+          {
+            "x1": 27.4,
+            "y1": 27.7,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 55.3,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 24.0,
-            "y": 40.5,
+            "x": 102.0,
+            "y": 33.0,
             "t": "Br",
             "size": 13
           }
@@ -20220,61 +30386,61 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 60.0,
-            "y2": 61.8
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 35.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 61.8,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 61.8,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4,
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0,
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4,
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ]
       },
@@ -20286,73 +30452,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 19.0,
-            "x2": 69.6,
-            "y2": 30.1
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 83.3,
+            "y2": 60.2
           },
           {
-            "x1": 69.6,
-            "y1": 30.1,
-            "x2": 60.0,
-            "y2": 35.7
+            "x1": 83.3,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 55.6,
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 80.4,
             "y2": 33.1
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 52.3,
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 52.3,
-            "x2": 50.3,
-            "y2": 63.4
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
           },
           {
-            "x1": 50.3,
-            "y1": 63.4,
-            "x2": 59.9,
-            "y2": 69.0,
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 69.6,
-            "y2": 63.5
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
           },
           {
-            "x1": 69.6,
-            "y1": 63.5,
-            "x2": 69.6,
-            "y2": 52.3,
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 52.3,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 50.4,
-            "y": 35.1,
+            "x": 83.4,
+            "y": 32.9,
             "t": "Br",
             "size": 13
           }
@@ -20442,73 +30608,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 23.2,
-            "y1": 55.2,
-            "x2": 32.0,
-            "y2": 60.3
+            "x1": 21.0,
+            "y1": 27.5,
+            "x2": 26.4,
+            "y2": 36.8
           },
           {
-            "x1": 32.0,
-            "y1": 60.3,
-            "x2": 46.0,
-            "y2": 52.1
+            "x1": 26.4,
+            "y1": 36.8,
+            "x2": 43.2,
+            "y2": 36.7
           },
           {
-            "x1": 46.0,
-            "y1": 52.1,
-            "x2": 60.0,
-            "y2": 60.2
+            "x1": 43.2,
+            "y1": 36.7,
+            "x2": 51.7,
+            "y2": 51.2
           },
           {
-            "x1": 60.0,
-            "y1": 60.2,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 51.7,
+            "y1": 51.2,
+            "x2": 68.4,
+            "y2": 51.2
           },
           {
-            "x1": 74.0,
-            "y1": 52.0,
-            "x2": 88.0,
-            "y2": 60.1,
+            "x1": 68.4,
+            "y1": 51.2,
+            "x2": 76.9,
+            "y2": 65.7,
             "order": 2
           },
           {
-            "x1": 88.0,
-            "y1": 60.1,
+            "x1": 76.9,
+            "y1": 65.7,
+            "x2": 93.7,
+            "y2": 65.6
+          },
+          {
+            "x1": 93.7,
+            "y1": 65.6,
             "x2": 102.0,
-            "y2": 51.9
+            "y2": 51.1,
+            "order": 2
           },
           {
             "x1": 102.0,
-            "y1": 51.9,
-            "x2": 101.9,
-            "y2": 35.8,
+            "y1": 51.1,
+            "x2": 93.6,
+            "y2": 36.6
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.6,
+            "x2": 76.8,
+            "y2": 36.6,
             "order": 2
           },
           {
-            "x1": 101.9,
-            "y1": 35.8,
-            "x2": 87.9,
-            "y2": 27.7
-          },
-          {
-            "x1": 87.9,
-            "y1": 27.7,
-            "x2": 73.9,
-            "y2": 35.9,
-            "order": 2
-          },
-          {
-            "x1": 73.9,
-            "y1": 35.9,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 76.8,
+            "y1": 36.6,
+            "x2": 68.4,
+            "y2": 51.2
           }
         ],
         "labels": [
           {
             "x": 18.0,
-            "y": 57.2,
+            "y": 27.3,
             "t": "Br",
             "size": 13
           }
@@ -20522,74 +30688,74 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 52.8,
-            "y1": 22.0,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 67.1,
-            "y2": 22.0
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -20601,62 +30767,62 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 67.2,
-            "y1": 22.0,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
-          },
-          {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "O",
             "size": 13
           }
@@ -20730,74 +30896,74 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 52.8,
-            "y1": 22.0,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 67.1,
-            "y2": 22.0
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -20894,68 +31060,68 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 25.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -20969,105 +31135,105 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 32.7,
-            "y1": 53.2,
-            "x2": 38.3,
-            "y2": 56.5,
+            "x1": 21.0,
+            "y1": 34.6,
+            "x2": 26.4,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 38.3,
-            "y2": 63.0
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 53.3
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 43.2,
+            "y2": 44.0
           },
           {
-            "x1": 49.2,
-            "y1": 50.2,
-            "x2": 49.2,
-            "y2": 37.7
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.4
           },
           {
-            "x1": 49.2,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 31.5,
+            "x1": 51.6,
+            "y1": 29.4,
+            "x2": 68.4,
+            "y2": 29.5,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 37.8
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 76.8,
+            "y2": 44.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 81.7,
-            "y2": 31.5
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 93.6,
+            "y2": 44.0
           },
           {
-            "x1": 81.7,
-            "y1": 31.5,
-            "x2": 81.7,
-            "y2": 25.0,
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 99.0,
+            "y2": 34.7,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 31.5,
-            "x2": 87.3,
-            "y2": 34.8
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 99.0,
+            "y2": 53.4
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 50.3,
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 56.5
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 51.6,
+            "y2": 58.5
           },
           {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2,
+            "x1": 51.6,
+            "y1": 58.5,
+            "x2": 43.2,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 27.5,
-            "y": 55.2,
+            "x": 18.0,
+            "y": 34.4,
             "t": "O",
             "size": 13
           },
           {
-            "x": 38.3,
-            "y": 74.0,
+            "x": 18.0,
+            "y": 63.5,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 81.7,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 34.5,
             "t": "O",
             "size": 13
           },
           {
-            "x": 92.5,
-            "y": 42.8,
+            "x": 102.0,
+            "y": 63.6,
             "t": "OH",
             "size": 13
           }
@@ -21079,80 +31245,80 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 23.9,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
-          },
-          {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 67.2,
-            "y2": 27.3,
-            "order": 2
-          },
-          {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 67.2,
+            "x1": 102.0,
+            "y1": 44.0,
+            "x2": 83.3,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 83.3,
             "y1": 44.0,
-            "x2": 81.7,
-            "y2": 52.3
+            "x2": 74.0,
+            "y2": 60.1
           },
           {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 90.9,
-            "y2": 47.0,
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 55.4,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 81.7,
-            "y2": 63.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3,
-            "order": 2
-          },
-          {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 38.3,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 38.3,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 38.3,
-            "y2": 27.3,
+            "x2": 27.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 55.0,
+            "order": 2
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 33.1
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 27.8
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 83.3,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 96.1,
-            "y": 49.0,
+            "x": 18.0,
+            "y": 65.2,
             "t": "O",
             "size": 13
           },
           {
-            "x": 81.7,
-            "y": 74.0,
+            "x": 18.0,
+            "y": 32.9,
             "t": "OH",
             "size": 13
           }
@@ -21224,98 +31390,98 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 76.0,
-            "y1": 69.0,
-            "x2": 82.4,
-            "y2": 57.8
-          },
-          {
-            "x1": 82.4,
-            "y1": 57.8,
-            "x2": 88.9,
-            "y2": 69.0
-          },
-          {
-            "x1": 82.4,
-            "y1": 57.8,
-            "x2": 93.6,
-            "y2": 51.3
-          },
-          {
-            "x1": 82.4,
-            "y1": 57.8,
-            "x2": 71.2,
-            "y2": 51.3
-          },
-          {
-            "x1": 71.2,
-            "y1": 51.3,
-            "x2": 71.2,
-            "y2": 38.4
-          },
-          {
-            "x1": 71.2,
-            "y1": 38.4,
-            "x2": 60.0,
-            "y2": 31.9,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 31.9,
-            "x2": 48.8,
-            "y2": 38.4
-          },
-          {
-            "x1": 48.8,
-            "y1": 38.4,
-            "x2": 37.6,
-            "y2": 31.9
-          },
-          {
-            "x1": 37.6,
-            "y1": 31.9,
-            "x2": 37.6,
-            "y2": 25.0,
-            "order": 2
-          },
-          {
-            "x1": 37.6,
-            "y1": 31.9,
+            "x1": 31.5,
+            "y1": 29.4,
             "x2": 31.6,
-            "y2": 35.4
+            "y2": 45.0
           },
           {
-            "x1": 48.8,
-            "y1": 38.4,
-            "x2": 48.8,
-            "y2": 51.3,
+            "x1": 31.6,
+            "y1": 45.0,
+            "x2": 18.0,
+            "y2": 37.2
+          },
+          {
+            "x1": 31.6,
+            "y1": 45.0,
+            "x2": 23.7,
+            "y2": 58.6
+          },
+          {
+            "x1": 31.6,
+            "y1": 45.0,
+            "x2": 47.2,
+            "y2": 45.0
+          },
+          {
+            "x1": 47.2,
+            "y1": 45.0,
+            "x2": 55.0,
+            "y2": 58.6
+          },
+          {
+            "x1": 55.0,
+            "y1": 58.6,
+            "x2": 70.7,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 48.8,
-            "y1": 51.3,
-            "x2": 60.0,
-            "y2": 57.8
+            "x1": 70.7,
+            "y1": 58.6,
+            "x2": 78.5,
+            "y2": 45.0
           },
           {
-            "x1": 60.0,
-            "y1": 57.8,
-            "x2": 71.2,
-            "y2": 51.3,
+            "x1": 78.5,
+            "y1": 45.0,
+            "x2": 94.2,
+            "y2": 45.0
+          },
+          {
+            "x1": 94.2,
+            "y1": 45.0,
+            "x2": 99.0,
+            "y2": 53.4,
+            "order": 2
+          },
+          {
+            "x1": 94.2,
+            "y1": 45.0,
+            "x2": 99.0,
+            "y2": 36.6
+          },
+          {
+            "x1": 78.5,
+            "y1": 45.0,
+            "x2": 70.7,
+            "y2": 31.5,
+            "order": 2
+          },
+          {
+            "x1": 70.7,
+            "y1": 31.5,
+            "x2": 55.0,
+            "y2": 31.5
+          },
+          {
+            "x1": 55.0,
+            "y1": 31.5,
+            "x2": 47.2,
+            "y2": 45.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 37.6,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 63.5,
             "t": "O",
             "size": 13
           },
           {
-            "x": 26.4,
-            "y": 43.4,
+            "x": 102.0,
+            "y": 36.4,
             "t": "OH",
             "size": 13
           }
@@ -21327,105 +31493,105 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 32.7,
-            "y1": 53.2,
-            "x2": 38.3,
-            "y2": 56.5,
+            "x1": 21.0,
+            "y1": 34.6,
+            "x2": 26.4,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 38.3,
-            "y2": 63.0
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 53.3
           },
           {
-            "x1": 38.3,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2
+            "x1": 26.4,
+            "y1": 44.0,
+            "x2": 43.2,
+            "y2": 44.0
           },
           {
-            "x1": 49.2,
-            "y1": 50.2,
-            "x2": 49.2,
-            "y2": 37.7
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.4
           },
           {
-            "x1": 49.2,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 31.5,
+            "x1": 51.6,
+            "y1": 29.4,
+            "x2": 68.4,
+            "y2": 29.5,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 37.8
+            "x1": 68.4,
+            "y1": 29.5,
+            "x2": 76.8,
+            "y2": 44.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 81.7,
-            "y2": 31.5
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 93.6,
+            "y2": 44.0
           },
           {
-            "x1": 81.7,
-            "y1": 31.5,
-            "x2": 81.7,
-            "y2": 25.0,
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 99.0,
+            "y2": 34.7,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 31.5,
-            "x2": 87.3,
-            "y2": 34.8
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 99.0,
+            "y2": 53.4
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 50.3,
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 56.5
+            "x1": 68.4,
+            "y1": 58.6,
+            "x2": 51.6,
+            "y2": 58.5
           },
           {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 50.2,
+            "x1": 51.6,
+            "y1": 58.5,
+            "x2": 43.2,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 27.5,
-            "y": 55.2,
+            "x": 18.0,
+            "y": 34.4,
             "t": "O",
             "size": 13
           },
           {
-            "x": 38.3,
-            "y": 74.0,
+            "x": 18.0,
+            "y": 63.5,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 81.7,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 34.5,
             "t": "O",
             "size": 13
           },
           {
-            "x": 92.5,
-            "y": 42.8,
+            "x": 102.0,
+            "y": 63.6,
             "t": "OH",
             "size": 13
           }
@@ -21847,73 +32013,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 52.8,
-            "y1": 22.0,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 67.1,
-            "y2": 22.0
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8,
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -21925,73 +32091,73 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 52.8,
-            "y1": 22.0,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 67.1,
-            "y2": 22.0
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9,
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -22003,71 +32169,71 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 52.8,
-            "y1": 22.0,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 67.1,
-            "y2": 22.0
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -22230,11 +32396,3102 @@ export const U3_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       },
       "name": "1-methylcyclohexa-1,3-diene"
     }
+  },
+  "u3-qa-two-groups": {
+    "ome": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 92.5,
+            "y1": 19.1,
+            "x2": 88.2,
+            "y2": 26.4
+          },
+          {
+            "x1": 79.2,
+            "y1": 31.6,
+            "x2": 70.8,
+            "y2": 31.5
+          },
+          {
+            "x1": 70.8,
+            "y1": 31.5,
+            "x2": 63.6,
+            "y2": 19.0
+          },
+          {
+            "x1": 63.6,
+            "y1": 19.0,
+            "x2": 49.2,
+            "y2": 19.0,
+            "order": 2
+          },
+          {
+            "x1": 49.2,
+            "y1": 19.0,
+            "x2": 42.0,
+            "y2": 31.5
+          },
+          {
+            "x1": 42.0,
+            "y1": 31.5,
+            "x2": 33.5,
+            "y2": 31.5
+          },
+          {
+            "x1": 42.0,
+            "y1": 31.5,
+            "x2": 49.1,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 49.1,
+            "y1": 44.0,
+            "x2": 63.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 63.6,
+            "y1": 44.0,
+            "x2": 67.8,
+            "y2": 51.3
+          },
+          {
+            "x1": 63.6,
+            "y1": 44.0,
+            "x2": 70.8,
+            "y2": 31.5,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 85.2,
+            "y": 36.6,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 27.5,
+            "y": 36.4,
+            "t": "Br",
+            "size": 13
+          },
+          {
+            "x": 66.3,
+            "y": 61.5,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "4-bromo-1-methoxy-2-nitrobenzene"
+    },
+    "br": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 26.8,
+            "y2": 38.9
+          },
+          {
+            "x1": 37.2,
+            "y1": 38.9,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 60.1
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 60.0,
+            "y2": 68.2,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 68.2,
+            "x2": 74.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 82.8,
+            "y2": 65.2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 82.8,
+            "y2": 38.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 60.0,
+            "y1": 35.9,
+            "x2": 46.0,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 32.0,
+            "y": 40.9,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 88.0,
+            "y": 73.2,
+            "t": "Br",
+            "size": 13
+          },
+          {
+            "x": 83.5,
+            "y": 40.9,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "1-bromo-4-methoxy-2-nitrobenzene"
+    },
+    "ipso": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 29.4,
+            "x2": 96.6,
+            "y2": 38.8
+          },
+          {
+            "x1": 87.6,
+            "y1": 44.0,
+            "x2": 76.8,
+            "y2": 44.0
+          },
+          {
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 68.4,
+            "y1": 58.5,
+            "x2": 51.6,
+            "y2": 58.6,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 58.6,
+            "x2": 43.2,
+            "y2": 44.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 32.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 29.5,
+            "x2": 68.4,
+            "y2": 29.4
+          },
+          {
+            "x1": 68.4,
+            "y1": 29.4,
+            "x2": 76.8,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 93.6,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 30.9,
+            "y": 49.0,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "1-methoxy-4-nitrobenzene"
+    }
+  },
+  "u3-qb-start": {
+    "eb": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 54.1,
+            "x2": 42.7,
+            "y2": 64.1
+          },
+          {
+            "x1": 42.7,
+            "y1": 64.1,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 77.4,
+            "y2": 63.9,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 63.9,
+            "x2": 94.6,
+            "y2": 53.9
+          },
+          {
+            "x1": 94.6,
+            "y1": 53.9,
+            "x2": 94.6,
+            "y2": 33.9,
+            "order": 2
+          },
+          {
+            "x1": 94.6,
+            "y1": 33.9,
+            "x2": 77.2,
+            "y2": 23.9
+          },
+          {
+            "x1": 77.2,
+            "y1": 23.9,
+            "x2": 59.9,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "ethylbenzene"
+    },
+    "pb": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 63.5,
+            "x2": 34.8,
+            "y2": 53.8
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 51.6,
+            "y2": 63.4
+          },
+          {
+            "x1": 51.6,
+            "y1": 63.4,
+            "x2": 68.4,
+            "y2": 53.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 53.6,
+            "x2": 85.2,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 53.5
+          },
+          {
+            "x1": 102.0,
+            "y1": 53.5,
+            "x2": 101.9,
+            "y2": 34.1,
+            "order": 2
+          },
+          {
+            "x1": 101.9,
+            "y1": 34.1,
+            "x2": 85.1,
+            "y2": 24.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 24.5,
+            "x2": 68.3,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 34.2,
+            "x2": 68.4,
+            "y2": 53.6
+          }
+        ]
+      },
+      "name": "propylbenzene"
+    },
+    "bz": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0,
+            "order": 2
+          }
+        ]
+      },
+      "name": "benzene"
+    },
+    "pp": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 28.0,
+            "x2": 83.3,
+            "y2": 27.9
+          },
+          {
+            "x1": 83.3,
+            "y1": 27.9,
+            "x2": 74.0,
+            "y2": 44.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 80.2,
+            "y2": 55.0,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 55.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 45.9,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 45.9,
+            "y1": 60.1,
+            "x2": 27.3,
+            "y2": 60.1
+          },
+          {
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 18.0,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.4,
+            "y2": 27.7
+          },
+          {
+            "x1": 27.4,
+            "y1": 27.7,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 83.2,
+            "y": 65.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-phenylpropan-1-one"
+    }
+  },
+  "u3-qb-space-u1-shift": {
+    "shift": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 26.8,
+            "x2": 36.7,
+            "y2": 26.7
+          },
+          {
+            "x1": 36.7,
+            "y1": 26.7,
+            "x2": 46.0,
+            "y2": 42.8
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 46.1,
+            "y2": 61.5
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 29.9,
+            "y2": 52.2
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 64.7,
+            "y2": 42.8
+          },
+          {
+            "x1": 64.7,
+            "y1": 42.8,
+            "x2": 74.1,
+            "y2": 58.9,
+            "order": 2
+          },
+          {
+            "x1": 74.1,
+            "y1": 58.9,
+            "x2": 92.7,
+            "y2": 58.8
+          },
+          {
+            "x1": 92.7,
+            "y1": 58.8,
+            "x2": 102.0,
+            "y2": 42.6,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 42.6,
+            "x2": 92.6,
+            "y2": 26.5
+          },
+          {
+            "x1": 92.6,
+            "y1": 26.5,
+            "x2": 74.0,
+            "y2": 26.6,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 26.6,
+            "x2": 64.7,
+            "y2": 42.8
+          }
+        ]
+      },
+      "name": "(2-methylbutan-2-yl)benzene"
+    },
+    "none": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 52.1,
+            "x2": 36.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 36.7,
+            "y1": 52.1,
+            "x2": 46.0,
+            "y2": 68.2
+          },
+          {
+            "x1": 36.7,
+            "y1": 52.1,
+            "x2": 46.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 36.7,
+            "y2": 19.8
+          },
+          {
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
+          },
+          {
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 19.8,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 19.8,
+            "x2": 92.7,
+            "y2": 19.8
+          },
+          {
+            "x1": 92.7,
+            "y1": 19.8,
+            "x2": 102.0,
+            "y2": 36.0,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 36.0,
+            "x2": 92.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 52.1,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 64.7,
+            "y2": 35.9
+          }
+        ]
+      },
+      "name": "(3-methylbutan-2-yl)benzene"
+    },
+    "prim": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 22.3,
+            "x2": 93.6,
+            "y2": 36.8
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.8,
+            "x2": 101.9,
+            "y2": 51.4
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.8,
+            "x2": 76.8,
+            "y2": 36.7
+          },
+          {
+            "x1": 76.8,
+            "y1": 36.7,
+            "x2": 68.3,
+            "y2": 51.3
+          },
+          {
+            "x1": 68.3,
+            "y1": 51.3,
+            "x2": 51.6,
+            "y2": 51.2
+          },
+          {
+            "x1": 51.6,
+            "y1": 51.2,
+            "x2": 43.1,
+            "y2": 65.7,
+            "order": 2
+          },
+          {
+            "x1": 43.1,
+            "y1": 65.7,
+            "x2": 26.3,
+            "y2": 65.6
+          },
+          {
+            "x1": 26.3,
+            "y1": 65.6,
+            "x2": 18.0,
+            "y2": 51.1,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 51.1,
+            "x2": 26.4,
+            "y2": 36.6
+          },
+          {
+            "x1": 26.4,
+            "y1": 36.6,
+            "x2": 43.2,
+            "y2": 36.6,
+            "order": 2
+          },
+          {
+            "x1": 43.2,
+            "y1": 36.6,
+            "x2": 51.6,
+            "y2": 51.2
+          }
+        ]
+      },
+      "name": "(3-methylbutyl)benzene"
+    }
+  },
+  "u3-qb-fc-fails": {
+    "mb": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 89.3,
+            "y2": 60.2
+          },
+          {
+            "x1": 80.3,
+            "y1": 55.0,
+            "x2": 74.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 80.4,
+            "y2": 33.1,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
+          },
+          {
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
+          },
+          {
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 83.3,
+            "y": 65.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 83.4,
+            "y": 32.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "methyl benzoate"
+    },
+    "cl": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.2,
+            "y1": 61.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 69.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "chlorobenzene"
+    },
+    "an": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 54.1,
+            "x2": 37.5,
+            "y2": 61.1
+          },
+          {
+            "x1": 47.9,
+            "y1": 61.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 77.4,
+            "y2": 63.9,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 63.9,
+            "x2": 94.6,
+            "y2": 53.9
+          },
+          {
+            "x1": 94.6,
+            "y1": 53.9,
+            "x2": 94.6,
+            "y2": 33.9,
+            "order": 2
+          },
+          {
+            "x1": 94.6,
+            "y1": 33.9,
+            "x2": 77.2,
+            "y2": 23.9
+          },
+          {
+            "x1": 77.2,
+            "y1": 23.9,
+            "x2": 59.9,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 69.1,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "anisole"
+    },
+    "tol": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.0,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "toluene"
+    }
+  },
+  "u3-qb-space-directing": {
+    "et": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 88.0,
+            "y2": 68.3
+          },
+          {
+            "x1": 88.0,
+            "y1": 68.3,
+            "x2": 74.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 60.0,
+            "y2": 68.2
+          },
+          {
+            "x1": 60.0,
+            "y1": 68.2,
+            "x2": 46.0,
+            "y2": 60.2,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.2,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 37.2,
+            "y2": 38.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 35.9,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 82.8,
+            "y2": 38.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 60.2,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.5,
+            "y": 40.9,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 83.5,
+            "y": 40.9,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "1-ethyl-2,4-dinitrobenzene"
+    },
+    "no2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 24.0,
+            "y1": 19.0,
+            "x2": 31.2,
+            "y2": 31.5
+          },
+          {
+            "x1": 31.2,
+            "y1": 31.5,
+            "x2": 45.6,
+            "y2": 31.5
+          },
+          {
+            "x1": 45.6,
+            "y1": 31.5,
+            "x2": 52.8,
+            "y2": 19.1
+          },
+          {
+            "x1": 52.8,
+            "y1": 19.1,
+            "x2": 67.2,
+            "y2": 19.1,
+            "order": 2
+          },
+          {
+            "x1": 67.2,
+            "y1": 19.1,
+            "x2": 74.4,
+            "y2": 31.6
+          },
+          {
+            "x1": 74.4,
+            "y1": 31.6,
+            "x2": 82.8,
+            "y2": 31.6
+          },
+          {
+            "x1": 74.4,
+            "y1": 31.6,
+            "x2": 67.2,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 71.3,
+            "y2": 51.3
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 52.7,
+            "y2": 44.0
+          },
+          {
+            "x1": 52.7,
+            "y1": 44.0,
+            "x2": 45.6,
+            "y2": 31.5,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 84.3,
+            "y": 36.6,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          },
+          {
+            "x": 69.8,
+            "y": 61.5,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "4-ethyl-1,2-dinitrobenzene"
+    },
+    "none": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 29.4,
+            "x2": 93.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 93.6,
+            "y1": 44.0,
+            "x2": 76.8,
+            "y2": 44.0
+          },
+          {
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 68.4,
+            "y1": 58.5,
+            "x2": 51.6,
+            "y2": 58.6,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 58.6,
+            "x2": 43.2,
+            "y2": 44.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 32.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 29.5,
+            "x2": 68.4,
+            "y2": 29.4
+          },
+          {
+            "x1": 68.4,
+            "y1": 29.4,
+            "x2": 76.8,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 30.9,
+            "y": 49.0,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "No reaction"
+    }
+  },
+  "u3-qc-tbu": {
+    "ok": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 80.0,
+            "y1": 22.0,
+            "x2": 88.0,
+            "y2": 36.0
+          },
+          {
+            "x1": 88.0,
+            "y1": 36.0,
+            "x2": 96.1,
+            "y2": 22.0
+          },
+          {
+            "x1": 88.0,
+            "y1": 36.0,
+            "x2": 102.0,
+            "y2": 44.1
+          },
+          {
+            "x1": 88.0,
+            "y1": 36.0,
+            "x2": 74.0,
+            "y2": 44.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 74.0,
+            "y2": 60.2,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 60.0,
+            "y2": 68.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 68.3,
+            "x2": 46.0,
+            "y2": 60.2,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.2,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 32.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 32.0,
+            "y1": 35.9,
+            "x2": 32.0,
+            "y2": 25.7,
+            "order": 2
+          },
+          {
+            "x1": 32.0,
+            "y1": 35.9,
+            "x2": 23.2,
+            "y2": 41.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 35.9,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 44.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 32.0,
+            "y": 24.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 48.9,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-tert-butylbenzoic acid"
+    },
+    "di": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 32.0,
+            "y1": 25.7,
+            "x2": 32.0,
+            "y2": 35.9,
+            "order": 2
+          },
+          {
+            "x1": 32.0,
+            "y1": 35.9,
+            "x2": 23.2,
+            "y2": 41.0
+          },
+          {
+            "x1": 32.0,
+            "y1": 35.9,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.2,
+            "x2": 60.0,
+            "y2": 68.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 68.3,
+            "x2": 74.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 88.0,
+            "y2": 36.0
+          },
+          {
+            "x1": 88.0,
+            "y1": 36.0,
+            "x2": 88.0,
+            "y2": 25.8,
+            "order": 2
+          },
+          {
+            "x1": 88.0,
+            "y1": 36.0,
+            "x2": 96.8,
+            "y2": 41.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 60.0,
+            "y1": 35.9,
+            "x2": 46.0,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 32.0,
+            "y": 24.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 49.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 88.0,
+            "y": 24.8,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 49.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzene-1,3-dicarboxylic acid"
+    },
+    "long": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 33.7,
+            "y1": 41.9,
+            "x2": 33.6,
+            "y2": 56.3
+          },
+          {
+            "x1": 33.6,
+            "y1": 56.3,
+            "x2": 21.1,
+            "y2": 49.1
+          },
+          {
+            "x1": 33.6,
+            "y1": 56.3,
+            "x2": 26.4,
+            "y2": 68.8
+          },
+          {
+            "x1": 33.6,
+            "y1": 56.3,
+            "x2": 48.1,
+            "y2": 56.4
+          },
+          {
+            "x1": 48.1,
+            "y1": 56.4,
+            "x2": 55.3,
+            "y2": 68.9,
+            "order": 2
+          },
+          {
+            "x1": 55.3,
+            "y1": 68.9,
+            "x2": 69.8,
+            "y2": 69.0
+          },
+          {
+            "x1": 69.8,
+            "y1": 69.0,
+            "x2": 77.0,
+            "y2": 56.5,
+            "order": 2
+          },
+          {
+            "x1": 77.0,
+            "y1": 56.5,
+            "x2": 69.8,
+            "y2": 43.9
+          },
+          {
+            "x1": 69.8,
+            "y1": 43.9,
+            "x2": 77.1,
+            "y2": 31.4
+          },
+          {
+            "x1": 77.1,
+            "y1": 31.4,
+            "x2": 91.6,
+            "y2": 31.5
+          },
+          {
+            "x1": 91.6,
+            "y1": 31.5,
+            "x2": 95.8,
+            "y2": 38.8,
+            "order": 2
+          },
+          {
+            "x1": 91.6,
+            "y1": 31.5,
+            "x2": 95.8,
+            "y2": 24.2
+          },
+          {
+            "x1": 69.8,
+            "y1": 43.9,
+            "x2": 55.4,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 55.4,
+            "y1": 43.9,
+            "x2": 48.1,
+            "y2": 56.4
+          }
+        ],
+        "labels": [
+          {
+            "x": 98.8,
+            "y": 49.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 98.9,
+            "y": 24.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-(3-tert-butylphenyl)acetic acid"
+    }
+  },
+  "u3-qc-space-fc": {
+    "p": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 34.8,
+            "y2": 24.7
+          },
+          {
+            "x1": 34.8,
+            "y1": 24.7,
+            "x2": 51.6,
+            "y2": 34.3
+          },
+          {
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
+          },
+          {
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 102.0,
+            "y2": 63.3
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
+            "order": 2
+          }
+        ]
+      },
+      "name": "1-ethyl-4-methylbenzene"
+    },
+    "m": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 53.8,
+            "x2": 34.8,
+            "y2": 63.4
+          },
+          {
+            "x1": 34.8,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.5,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 51.5,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
+          },
+          {
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.1,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 34.2,
+            "x2": 85.2,
+            "y2": 53.6
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.6,
+            "x2": 102.0,
+            "y2": 63.2
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.6,
+            "x2": 68.4,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 63.3,
+            "x2": 51.6,
+            "y2": 53.7
+          }
+        ]
+      },
+      "name": "1-ethyl-3-methylbenzene"
+    },
+    "k": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 27.9,
+            "x2": 27.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 21.0,
+            "y2": 55.0,
+            "order": 2
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.4,
+            "y2": 60.2
+          },
+          {
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 83.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 102.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 27.8
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 46.0,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 65.2,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(4-methylphenyl)ethan-1-one"
+    }
+  },
+  "u3-qc-space-directing": {
+    "ok": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 93.2,
+            "y2": 65.3
+          },
+          {
+            "x1": 82.8,
+            "y1": 65.3,
+            "x2": 74.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 60.0,
+            "y2": 68.2
+          },
+          {
+            "x1": 60.0,
+            "y1": 68.2,
+            "x2": 46.0,
+            "y2": 60.2,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.2,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 32.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 32.0,
+            "y1": 35.9,
+            "x2": 32.0,
+            "y2": 25.7,
+            "order": 2
+          },
+          {
+            "x1": 32.0,
+            "y1": 35.9,
+            "x2": 23.2,
+            "y2": 41.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 35.9,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 82.8,
+            "y2": 38.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 60.2,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 88.0,
+            "y": 73.3,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 32.0,
+            "y": 24.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 49.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 83.5,
+            "y": 40.9,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "4-methoxy-3-nitrobenzoic acid"
+    },
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 24.0,
+            "y1": 19.0,
+            "x2": 28.2,
+            "y2": 26.3
+          },
+          {
+            "x1": 37.2,
+            "y1": 31.5,
+            "x2": 45.6,
+            "y2": 31.5
+          },
+          {
+            "x1": 45.6,
+            "y1": 31.5,
+            "x2": 52.8,
+            "y2": 19.1
+          },
+          {
+            "x1": 52.8,
+            "y1": 19.1,
+            "x2": 67.2,
+            "y2": 19.1,
+            "order": 2
+          },
+          {
+            "x1": 67.2,
+            "y1": 19.1,
+            "x2": 74.4,
+            "y2": 31.6
+          },
+          {
+            "x1": 74.4,
+            "y1": 31.6,
+            "x2": 88.8,
+            "y2": 31.6
+          },
+          {
+            "x1": 88.8,
+            "y1": 31.6,
+            "x2": 93.0,
+            "y2": 38.9,
+            "order": 2
+          },
+          {
+            "x1": 88.8,
+            "y1": 31.6,
+            "x2": 93.0,
+            "y2": 24.3
+          },
+          {
+            "x1": 74.4,
+            "y1": 31.6,
+            "x2": 67.2,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 71.3,
+            "y2": 51.3
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 52.7,
+            "y2": 44.0
+          },
+          {
+            "x1": 52.7,
+            "y1": 44.0,
+            "x2": 45.6,
+            "y2": 31.5,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 31.2,
+            "y": 36.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 96.0,
+            "y": 49.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 96.0,
+            "y": 24.1,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 69.8,
+            "y": 61.5,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "4-methoxy-2-nitrobenzoic acid"
+    },
+    "skip": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 92.5,
+            "y1": 19.1,
+            "x2": 88.2,
+            "y2": 26.4
+          },
+          {
+            "x1": 79.2,
+            "y1": 31.6,
+            "x2": 70.8,
+            "y2": 31.5
+          },
+          {
+            "x1": 70.8,
+            "y1": 31.5,
+            "x2": 63.6,
+            "y2": 19.0
+          },
+          {
+            "x1": 63.6,
+            "y1": 19.0,
+            "x2": 49.2,
+            "y2": 19.0,
+            "order": 2
+          },
+          {
+            "x1": 49.2,
+            "y1": 19.0,
+            "x2": 42.0,
+            "y2": 31.5
+          },
+          {
+            "x1": 42.0,
+            "y1": 31.5,
+            "x2": 27.5,
+            "y2": 31.4
+          },
+          {
+            "x1": 42.0,
+            "y1": 31.5,
+            "x2": 49.1,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 49.1,
+            "y1": 44.0,
+            "x2": 63.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 63.6,
+            "y1": 44.0,
+            "x2": 67.8,
+            "y2": 51.3
+          },
+          {
+            "x1": 63.6,
+            "y1": 44.0,
+            "x2": 70.8,
+            "y2": 31.5,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 85.2,
+            "y": 36.6,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 66.3,
+            "y": 61.5,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "1-methoxy-4-methyl-2-nitrobenzene"
+    }
+  },
+  "u3-qd-space-sulfo": {
+    "nb": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
+          },
+          {
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
+            "order": 2
+          },
+          {
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.5,
+            "y": 49.0,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "nitrobenzene"
+    },
+    "ph": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 41.9,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 52.3
+          },
+          {
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 69.0,
+            "order": 2
+          },
+          {
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 84.0,
+            "y2": 69.0
+          },
+          {
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 93.7,
+            "y2": 52.3,
+            "order": 2
+          },
+          {
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.1,
+            "y2": 35.7
+          },
+          {
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 90.7,
+            "y2": 24.2
+          },
+          {
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 64.8,
+            "y2": 35.6,
+            "order": 2
+          },
+          {
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 52.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.4,
+            "y": 57.3,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 93.7,
+            "y": 24.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-nitrophenol"
+    },
+    "keep": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 37.2,
+            "y1": 38.9,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.2,
+            "x2": 59.9,
+            "y2": 68.3,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 68.3,
+            "x2": 73.9,
+            "y2": 60.2
+          },
+          {
+            "x1": 73.9,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.1,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 82.8,
+            "y2": 39.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 60.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 60.0,
+            "y1": 35.9,
+            "x2": 46.0,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.5,
+            "y": 40.9,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 83.5,
+            "y": 41.0,
+            "t": "SO_3H",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "No change"
+    }
+  },
+  "u3-qd-start": {
+    "tol": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.0,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "toluene"
+    },
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
+          },
+          {
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
+            "order": 2
+          },
+          {
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.9,
+            "y": 31.6,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 95.0,
+            "y": 66.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzoic acid"
+    },
+    "cl": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.2,
+            "y1": 61.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 69.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "chlorobenzene"
+    },
+    "tbu": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 38.7,
+            "y1": 62.7,
+            "x2": 38.6,
+            "y2": 42.8
+          },
+          {
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 21.4,
+            "y2": 52.8
+          },
+          {
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 28.6,
+            "y2": 25.5
+          },
+          {
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 58.6,
+            "y2": 42.7
+          },
+          {
+            "x1": 58.6,
+            "y1": 42.7,
+            "x2": 68.7,
+            "y2": 60.0,
+            "order": 2
+          },
+          {
+            "x1": 68.7,
+            "y1": 60.0,
+            "x2": 88.7,
+            "y2": 59.9
+          },
+          {
+            "x1": 88.7,
+            "y1": 59.9,
+            "x2": 98.6,
+            "y2": 42.5,
+            "order": 2
+          },
+          {
+            "x1": 98.6,
+            "y1": 42.5,
+            "x2": 88.6,
+            "y2": 25.3
+          },
+          {
+            "x1": 88.6,
+            "y1": 25.3,
+            "x2": 68.6,
+            "y2": 25.3,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 25.3,
+            "x2": 58.6,
+            "y2": 42.7
+          }
+        ]
+      },
+      "name": "tert-butylbenzene"
+    }
+  },
+  "u3-qd-space-flip": {
+    "p": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 31.8,
+            "x2": 88.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 88.0,
+            "y1": 31.9,
+            "x2": 81.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 81.0,
+            "y1": 44.0,
+            "x2": 67.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 67.0,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 56.1,
+            "x2": 46.0,
+            "y2": 56.1,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 56.1,
+            "x2": 39.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 39.0,
+            "y1": 44.0,
+            "x2": 31.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 39.0,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 31.9,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 31.9,
+            "x2": 60.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 60.0,
+            "y1": 31.9,
+            "x2": 67.0,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 29.5,
+            "y": 49.0,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "1-nitro-4-propylbenzene"
+    },
+    "m": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 96.1,
+            "y1": 19.0,
+            "x2": 88.9,
+            "y2": 31.5
+          },
+          {
+            "x1": 88.9,
+            "y1": 31.5,
+            "x2": 74.5,
+            "y2": 31.5
+          },
+          {
+            "x1": 74.5,
+            "y1": 31.5,
+            "x2": 67.2,
+            "y2": 44.0
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 74.4,
+            "y2": 56.5
+          },
+          {
+            "x1": 74.4,
+            "y1": 56.5,
+            "x2": 67.2,
+            "y2": 69.0,
+            "order": 2
+          },
+          {
+            "x1": 67.2,
+            "y1": 69.0,
+            "x2": 52.8,
+            "y2": 69.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 69.0,
+            "x2": 45.5,
+            "y2": 56.5,
+            "order": 2
+          },
+          {
+            "x1": 45.5,
+            "y1": 56.5,
+            "x2": 37.1,
+            "y2": 56.5
+          },
+          {
+            "x1": 45.5,
+            "y1": 56.5,
+            "x2": 52.8,
+            "y2": 44.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 67.2,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 35.6,
+            "y": 61.5,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "1-nitro-3-propylbenzene"
+    },
+    "k": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 96.1,
+            "y1": 19.1,
+            "x2": 88.9,
+            "y2": 31.5
+          },
+          {
+            "x1": 88.9,
+            "y1": 31.5,
+            "x2": 74.5,
+            "y2": 31.5
+          },
+          {
+            "x1": 74.5,
+            "y1": 31.5,
+            "x2": 70.3,
+            "y2": 24.2,
+            "order": 2
+          },
+          {
+            "x1": 74.5,
+            "y1": 31.5,
+            "x2": 67.2,
+            "y2": 44.0
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 74.4,
+            "y2": 56.5
+          },
+          {
+            "x1": 74.4,
+            "y1": 56.5,
+            "x2": 67.2,
+            "y2": 69.0,
+            "order": 2
+          },
+          {
+            "x1": 67.2,
+            "y1": 69.0,
+            "x2": 52.7,
+            "y2": 69.0
+          },
+          {
+            "x1": 52.7,
+            "y1": 69.0,
+            "x2": 45.5,
+            "y2": 56.5,
+            "order": 2
+          },
+          {
+            "x1": 45.5,
+            "y1": 56.5,
+            "x2": 37.1,
+            "y2": 56.4
+          },
+          {
+            "x1": 45.5,
+            "y1": 56.5,
+            "x2": 52.8,
+            "y2": 44.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 67.2,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 67.3,
+            "y": 24.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 35.6,
+            "y": 61.4,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "1-(3-nitrophenyl)propan-1-one"
+    }
   }
 };
 
 /** A drawing for every sort card, keyed by beat id then item id. */
 export const U3_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, NamedFigure>>>> = {
+  "u3-dir-ladder-rate2": {
+    "acetanilide": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 63.5,
+            "x2": 34.8,
+            "y2": 53.8
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 34.7,
+            "y2": 40.4,
+            "order": 2
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 46.4,
+            "y2": 60.4
+          },
+          {
+            "x1": 56.8,
+            "y1": 60.4,
+            "x2": 68.4,
+            "y2": 53.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 53.6,
+            "x2": 85.2,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 53.5
+          },
+          {
+            "x1": 102.0,
+            "y1": 53.5,
+            "x2": 101.9,
+            "y2": 34.1,
+            "order": 2
+          },
+          {
+            "x1": 101.9,
+            "y1": 34.1,
+            "x2": 85.1,
+            "y2": 24.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 24.5,
+            "x2": 68.3,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 34.2,
+            "x2": 68.4,
+            "y2": 53.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.7,
+            "y": 39.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 51.6,
+            "y": 68.4,
+            "t": "NH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-phenylacetamide"
+    },
+    "ethyl": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 54.1,
+            "x2": 42.7,
+            "y2": 64.1
+          },
+          {
+            "x1": 42.7,
+            "y1": 64.1,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 77.4,
+            "y2": 63.9,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 63.9,
+            "x2": 94.6,
+            "y2": 53.9
+          },
+          {
+            "x1": 94.6,
+            "y1": 53.9,
+            "x2": 94.6,
+            "y2": 33.9,
+            "order": 2
+          },
+          {
+            "x1": 94.6,
+            "y1": 33.9,
+            "x2": 77.2,
+            "y2": 23.9
+          },
+          {
+            "x1": 77.2,
+            "y1": 23.9,
+            "x2": 59.9,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "ethylbenzene"
+    },
+    "bromo": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.2,
+            "y1": 61.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 69.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "bromobenzene"
+    },
+    "ald": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 39.1,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzaldehyde"
+    }
+  },
   "u3-dir-ladder-rate": {
     "phenol": {
       "figure": {
@@ -22458,333 +35715,62 @@ export const U3_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 32.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
       "name": "nitrobenzene"
-    }
-  },
-  "u3-dir-ladder-rate2": {
-    "acetanilide": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 18.0,
-            "y1": 63.5,
-            "x2": 34.8,
-            "y2": 53.8
-          },
-          {
-            "x1": 34.8,
-            "y1": 53.8,
-            "x2": 34.7,
-            "y2": 40.4,
-            "order": 2
-          },
-          {
-            "x1": 34.8,
-            "y1": 53.8,
-            "x2": 46.4,
-            "y2": 60.4
-          },
-          {
-            "x1": 56.8,
-            "y1": 60.4,
-            "x2": 68.4,
-            "y2": 53.6
-          },
-          {
-            "x1": 68.4,
-            "y1": 53.6,
-            "x2": 85.2,
-            "y2": 63.3,
-            "order": 2
-          },
-          {
-            "x1": 85.2,
-            "y1": 63.3,
-            "x2": 102.0,
-            "y2": 53.5
-          },
-          {
-            "x1": 102.0,
-            "y1": 53.5,
-            "x2": 101.9,
-            "y2": 34.1,
-            "order": 2
-          },
-          {
-            "x1": 101.9,
-            "y1": 34.1,
-            "x2": 85.1,
-            "y2": 24.5
-          },
-          {
-            "x1": 85.1,
-            "y1": 24.5,
-            "x2": 68.3,
-            "y2": 34.2,
-            "order": 2
-          },
-          {
-            "x1": 68.3,
-            "y1": 34.2,
-            "x2": 68.4,
-            "y2": 53.6
-          }
-        ],
-        "labels": [
-          {
-            "x": 34.7,
-            "y": 39.4,
-            "t": "O",
-            "size": 13
-          },
-          {
-            "x": 51.6,
-            "y": 68.4,
-            "t": "NH",
-            "size": 13
-          }
-        ]
-      },
-      "name": "N-phenylacetamide"
-    },
-    "ethyl": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 25.4,
-            "y1": 54.1,
-            "x2": 42.7,
-            "y2": 64.1
-          },
-          {
-            "x1": 42.7,
-            "y1": 64.1,
-            "x2": 60.0,
-            "y2": 54.0
-          },
-          {
-            "x1": 60.0,
-            "y1": 54.0,
-            "x2": 77.4,
-            "y2": 63.9,
-            "order": 2
-          },
-          {
-            "x1": 77.4,
-            "y1": 63.9,
-            "x2": 94.6,
-            "y2": 53.9
-          },
-          {
-            "x1": 94.6,
-            "y1": 53.9,
-            "x2": 94.6,
-            "y2": 33.9,
-            "order": 2
-          },
-          {
-            "x1": 94.6,
-            "y1": 33.9,
-            "x2": 77.2,
-            "y2": 23.9
-          },
-          {
-            "x1": 77.2,
-            "y1": 23.9,
-            "x2": 59.9,
-            "y2": 34.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 34.0,
-            "x2": 60.0,
-            "y2": 54.0
-          }
-        ]
-      },
-      "name": "ethylbenzene"
-    },
-    "bromo": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 39.2,
-            "y1": 61.0,
-            "x2": 51.3,
-            "y2": 54.0
-          },
-          {
-            "x1": 51.3,
-            "y1": 54.0,
-            "x2": 51.4,
-            "y2": 34.0,
-            "order": 2
-          },
-          {
-            "x1": 51.4,
-            "y1": 34.0,
-            "x2": 68.7,
-            "y2": 24.0
-          },
-          {
-            "x1": 68.7,
-            "y1": 24.0,
-            "x2": 86.0,
-            "y2": 34.0,
-            "order": 2
-          },
-          {
-            "x1": 86.0,
-            "y1": 34.0,
-            "x2": 86.0,
-            "y2": 54.0
-          },
-          {
-            "x1": 86.0,
-            "y1": 54.0,
-            "x2": 68.6,
-            "y2": 64.0,
-            "order": 2
-          },
-          {
-            "x1": 68.6,
-            "y1": 64.0,
-            "x2": 51.3,
-            "y2": 54.0
-          }
-        ],
-        "labels": [
-          {
-            "x": 34.0,
-            "y": 69.0,
-            "t": "Br",
-            "size": 13
-          }
-        ]
-      },
-      "name": "bromobenzene"
-    },
-    "ald": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 67.2,
-            "y1": 22.0,
-            "x2": 60.0,
-            "y2": 26.1,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 26.1,
-            "x2": 60.0,
-            "y2": 40.4
-          },
-          {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
-          }
-        ],
-        "labels": [
-          {
-            "x": 72.4,
-            "y": 24.0,
-            "t": "O",
-            "size": 13
-          }
-        ]
-      },
-      "name": "benzaldehyde"
     }
   }
 };

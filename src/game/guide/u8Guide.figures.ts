@@ -11,6 +11,616 @@
 import type { GuideExample } from "./types";
 
 export const U8_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
+  "u8-acidity": {
+    "caption": "NaHCO₃ takes the acid's proton, because carbonic acid is the weaker acid. Butanoate is a salt, so it moves into the water. Butan-1-ol keeps its proton and stays in the ether.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CCCC(=O)O",
+        "figure": {
+          "w": 105.4,
+          "h": 62.8,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.5,
+              "x2": 28.8,
+              "y2": 37.5
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.5,
+              "x2": 49.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 49.4,
+              "x2": 70.3,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 70.3,
+              "y2": 22.4,
+              "order": 2
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 83.3,
+              "y2": 44.9
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.3,
+              "y": 18.4,
+              "t": "O"
+            },
+            {
+              "x": 91.1,
+              "y": 54.4,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "Butanoic acid"
+      },
+      {
+        "kind": "arrow",
+        "over": "NaHCO₃(aq)"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCCC(=O)[O-]",
+        "figure": {
+          "w": 103.7,
+          "h": 62.8,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.5,
+              "x2": 28.8,
+              "y2": 37.5
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.5,
+              "x2": 49.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 49.4,
+              "x2": 70.3,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 70.3,
+              "y2": 22.4,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 83.3,
+              "y2": 44.9,
+              "hi": true
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.3,
+              "y": 18.4,
+              "t": "O",
+              "hi": true
+            },
+            {
+              "x": 91.1,
+              "y": 54.4,
+              "t": "O^−",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Butanoate",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCCCO",
+        "figure": {
+          "w": 105.4,
+          "h": 62.8,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 34.7,
+              "x2": 28.8,
+              "y2": 22.7
+            },
+            {
+              "x1": 28.8,
+              "y1": 22.7,
+              "x2": 49.6,
+              "y2": 34.7
+            },
+            {
+              "x1": 49.6,
+              "y1": 34.7,
+              "x2": 70.4,
+              "y2": 22.7
+            },
+            {
+              "x1": 70.4,
+              "y1": 22.7,
+              "x2": 83.3,
+              "y2": 30.2
+            }
+          ],
+          "labels": [
+            {
+              "x": 91.1,
+              "y": 39.8,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "Butan-1-ol"
+      },
+      {
+        "kind": "arrow",
+        "over": "NaHCO₃(aq)"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCCCO",
+        "figure": {
+          "w": 105.4,
+          "h": 62.8,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 34.7,
+              "x2": 28.8,
+              "y2": 22.7
+            },
+            {
+              "x1": 28.8,
+              "y1": 22.7,
+              "x2": 49.6,
+              "y2": 34.7
+            },
+            {
+              "x1": 49.6,
+              "y1": 34.7,
+              "x2": 70.4,
+              "y2": 22.7
+            },
+            {
+              "x1": 70.4,
+              "y1": 22.7,
+              "x2": 83.3,
+              "y2": 30.2
+            }
+          ],
+          "labels": [
+            {
+              "x": 91.1,
+              "y": 39.8,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "Butan-1-ol: stays in ether",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u8-naming": {
+    "caption": "Two words make an ester. Methyl is the group on the O. 3-Methylbutanoate is the acid part, four carbons counted from the C=O carbon with a methyl on C3.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "COC(=O)CC(C)C",
+        "figure": {
+          "w": 79.9,
+          "h": 112.1,
+          "bonds": [
+            {
+              "x1": 70.2,
+              "y1": 8.0,
+              "x2": 70.3,
+              "y2": 23.0,
+              "hi": true
+            },
+            {
+              "x1": 62.5,
+              "y1": 36.5,
+              "x2": 49.5,
+              "y2": 44.0,
+              "hi": true
+            },
+            {
+              "x1": 49.5,
+              "y1": 44.0,
+              "x2": 36.5,
+              "y2": 36.6,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 49.5,
+              "y1": 44.0,
+              "x2": 49.6,
+              "y2": 68.0
+            },
+            {
+              "x1": 49.6,
+              "y1": 68.0,
+              "x2": 28.8,
+              "y2": 80.1
+            },
+            {
+              "x1": 28.8,
+              "y1": 80.1,
+              "x2": 28.9,
+              "y2": 104.1
+            },
+            {
+              "x1": 28.8,
+              "y1": 80.1,
+              "x2": 8.0,
+              "y2": 68.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.3,
+              "y": 37.0,
+              "t": "O",
+              "hi": true
+            },
+            {
+              "x": 28.7,
+              "y": 37.1,
+              "t": "O",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Methyl 3-methylbutanoate",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u8-synthesis": {
+    "caption": "Count carbons: six become eight. CO₂ on the Grignard adds one, SOCl₂ climbs to the acyl chloride, and the cuprate adds the methyl and stops at the ketone.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "BrC1CCCCC1",
+        "figure": {
+          "w": 84.6,
+          "h": 105.4,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 69.5,
+              "x2": 35.0,
+              "y2": 62.0
+            },
+            {
+              "x1": 35.0,
+              "y1": 62.0,
+              "x2": 35.1,
+              "y2": 38.0
+            },
+            {
+              "x1": 35.1,
+              "y1": 38.0,
+              "x2": 55.8,
+              "y2": 26.0
+            },
+            {
+              "x1": 55.8,
+              "y1": 26.0,
+              "x2": 76.6,
+              "y2": 38.0
+            },
+            {
+              "x1": 76.6,
+              "y1": 38.0,
+              "x2": 76.6,
+              "y2": 62.0
+            },
+            {
+              "x1": 76.6,
+              "y1": 62.0,
+              "x2": 55.8,
+              "y2": 74.0
+            },
+            {
+              "x1": 55.8,
+              "y1": 74.0,
+              "x2": 35.0,
+              "y2": 62.0
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 79.0,
+              "t": "Br"
+            }
+          ]
+        },
+        "name": "Bromocyclohexane"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. Mg, ether",
+        "under": "2. CO₂ 3. H₃O⁺"
+      },
+      {
+        "kind": "mol",
+        "smiles": "O=C(O)C1CCCCC1",
+        "figure": {
+          "w": 65.4,
+          "h": 105.4,
+          "bonds": [
+            {
+              "x1": 17.4,
+              "y1": 18.0,
+              "x2": 30.4,
+              "y2": 25.4,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 30.4,
+              "y1": 25.4,
+              "x2": 43.4,
+              "y2": 17.9,
+              "hi": true
+            },
+            {
+              "x1": 30.4,
+              "y1": 25.4,
+              "x2": 30.5,
+              "y2": 49.4
+            },
+            {
+              "x1": 30.5,
+              "y1": 49.4,
+              "x2": 51.3,
+              "y2": 61.4
+            },
+            {
+              "x1": 51.3,
+              "y1": 61.4,
+              "x2": 51.3,
+              "y2": 85.4
+            },
+            {
+              "x1": 51.3,
+              "y1": 85.4,
+              "x2": 30.6,
+              "y2": 97.4
+            },
+            {
+              "x1": 30.6,
+              "y1": 97.4,
+              "x2": 9.8,
+              "y2": 85.5
+            },
+            {
+              "x1": 9.8,
+              "y1": 85.5,
+              "x2": 9.7,
+              "y2": 61.5
+            },
+            {
+              "x1": 9.7,
+              "y1": 61.5,
+              "x2": 30.5,
+              "y2": 49.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 18.5,
+              "t": "O",
+              "hi": true
+            },
+            {
+              "x": 51.2,
+              "y": 18.4,
+              "t": "OH",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Cyclohexanecarboxylic acid",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "O=C(O)C1CCCCC1",
+        "figure": {
+          "w": 65.4,
+          "h": 105.4,
+          "bonds": [
+            {
+              "x1": 17.4,
+              "y1": 18.0,
+              "x2": 30.4,
+              "y2": 25.4,
+              "order": 2
+            },
+            {
+              "x1": 30.4,
+              "y1": 25.4,
+              "x2": 43.4,
+              "y2": 17.9
+            },
+            {
+              "x1": 30.4,
+              "y1": 25.4,
+              "x2": 30.5,
+              "y2": 49.4
+            },
+            {
+              "x1": 30.5,
+              "y1": 49.4,
+              "x2": 51.3,
+              "y2": 61.4
+            },
+            {
+              "x1": 51.3,
+              "y1": 61.4,
+              "x2": 51.3,
+              "y2": 85.4
+            },
+            {
+              "x1": 51.3,
+              "y1": 85.4,
+              "x2": 30.6,
+              "y2": 97.4
+            },
+            {
+              "x1": 30.6,
+              "y1": 97.4,
+              "x2": 9.8,
+              "y2": 85.5
+            },
+            {
+              "x1": 9.8,
+              "y1": 85.5,
+              "x2": 9.7,
+              "y2": 61.5
+            },
+            {
+              "x1": 9.7,
+              "y1": 61.5,
+              "x2": 30.5,
+              "y2": 49.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 18.5,
+              "t": "O"
+            },
+            {
+              "x": 51.2,
+              "y": 18.4,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "Cyclohexanecarboxylic acid"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. SOCl₂",
+        "under": "2. (CH₃)₂CuLi"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CC(=O)C1CCCCC1",
+        "figure": {
+          "w": 99.2,
+          "h": 105.4,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 55.4,
+              "x2": 28.8,
+              "y2": 43.4,
+              "hi": true
+            },
+            {
+              "x1": 28.8,
+              "y1": 43.4,
+              "x2": 28.8,
+              "y2": 28.4,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 28.8,
+              "y1": 43.4,
+              "x2": 49.6,
+              "y2": 55.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 55.4,
+              "x2": 49.6,
+              "y2": 79.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 79.4,
+              "x2": 70.4,
+              "y2": 91.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 91.4,
+              "x2": 91.2,
+              "y2": 79.4
+            },
+            {
+              "x1": 91.2,
+              "y1": 79.4,
+              "x2": 91.1,
+              "y2": 55.4
+            },
+            {
+              "x1": 91.1,
+              "y1": 55.4,
+              "x2": 70.3,
+              "y2": 43.4
+            },
+            {
+              "x1": 70.3,
+              "y1": 43.4,
+              "x2": 49.6,
+              "y2": 55.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 28.8,
+              "y": 24.4,
+              "t": "O",
+              "hi": true
+            }
+          ]
+        },
+        "name": "1-Cyclohexylethan-1-one",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
   "u8-ladder": {
     "caption": "Acyl chloride to ester is a step down the ladder, so ethanol alone does it. Uphill would need an activating reagent.",
     "panels": [

@@ -6,10 +6,11 @@
  * and a provenance on every entry), the easy MCQ authoring rules run
  * unchanged, the exact size of every node, the drawing invariants, and that
  * every node with a pool can actually reach it (a lesson plays its MCQs, and
- * its ladder or board on their own steps). Since the 23 Oct audit (top-25
- * #14) the activation ladder plays in u4-snar and the route board in
- * u4-benzyne; the halogen ladder left in U4_UNWIRED is pinned well formed
- * and, honestly, unplayed. The checkpoint plays every spine lesson (#15).
+ * its ladder or board on their own steps). Since 30 Nov (UNIT-4-PLAN) the
+ * activation ladder plays in u4-activation, the route board in u4-route and
+ * the regio board in u4-bz-regio; the halogen ladder and the two held CF3
+ * items left in U4_UNWIRED are pinned well formed and, honestly, unplayed.
+ * The checkpoint still plays the three first spine lessons (#15).
  *
  * WHAT IS NOT. The chemistry. scripts/u4_pools.py derives it (an acceptor
  * test, ring path relations, a Meisenheimer resonance walk, aryne edits and
@@ -28,34 +29,59 @@ import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
 import { U4_OPTION_TILES, U4_POOLS, U4_SORT_FIGURES, U4_UNWIRED, U4_VISUALS } from "../content/u4";
-import { checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
+import { checkpointNodeId, pathwayNode, PATHWAY_UNITS } from "../demo/pathwayMap";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
 
-/** Six lessons of MCQs: the three SNAr spine nodes and the three benzyne side quests. */
-// u4-snar and u4-benzyne each gained one entry on 23 Oct: the ladder and the board audit top-25 #14 wires in.
+/**
+ * Twelve lessons since 30 Nov 2026 (UNIT-4-PLAN): the six built before, now with the plan's moves (activation
+ * items out of u4-snar and u4-meisenheimer, regio items and the route board out of u4-benzyne) and the plan's
+ * new items that keep each of them at six or more, plus the six new lessons.
+ */
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
-  "u4-snar": 9,
+  "u4-snar": 7,
   "u4-meisenheimer": 7,
+  "u4-activation": 10,
   "u4-lg-order": 6,
-  "u4-benzyne": 8,
+  "u4-benzyne": 6,
   "u4-isotope": 6,
+  "u4-bz-regio": 8,
   "u4-dow": 6,
+  "u4-route": 6,
+  "u4-predict": 7,
+  "u4-synthesis": 6,
+  "u4-mechanism": 6,
+};
+
+/**
+ * The three section quizzes, 30 Nov 2026 (UNIT-4-PLAN, "u4-quiz-a/b/c"): drafts in Unit 1's quiz shape, each a
+ * map node with role "quiz" whose own pool plays as one in-a-row run. Sizes and spaced items as the plan lists them.
+ */
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u4-quiz-a": 8, "u4-quiz-b": 8, "u4-quiz-c": 9 };
+const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
+  "u4-quiz-a": ["u4-qa-space-u2-phenol", "u4-qa-space-u3-eas"],
+  "u4-quiz-b": ["u4-qb-space-activation", "u4-qb-space-lg"],
+  "u4-quiz-c": ["u4-qc-space-bz", "u4-qc-space-meis"],
 };
 
 /**
  * Nodes whose map link is a trainer surface rather than their own lesson beat (audit 23 Oct, top-25 #6):
- * u4-meisenheimer pushes the one ring-to-oxygen step, and the full seq-snar is u4-lg-order's capstone only.
+ * u4-meisenheimer pushes the one ring-to-oxygen step, and the full seq-snar is u4-mechanism's capstone
+ * (moved from u4-lg-order on 30 Nov, UNIT-4-PLAN).
  */
 const TRAINER_LINKED: Readonly<Record<string, { readonly kind: string; readonly id: string }>> = {
   "u4-meisenheimer": { kind: "resonance", id: "res-meisenheimer" },
-  "u4-lg-order": { kind: "sequence", id: "seq-snar" },
+  "u4-mechanism": { kind: "sequence", id: "seq-snar" },
 };
 
-/** The one non-MCQ entry each lesson carries, and the plan step that plays it (top-25 #14). */
+/** The one ladder or board a lesson carries, and the plan step that plays it (top-25 #14; moved 30 Nov). */
 const WIRED: Readonly<Record<string, { readonly id: string; readonly kind: "sort" | "match"; readonly step: string }>> = {
-  "u4-snar": { id: "u4-act-ladder", kind: "sort", step: "poolSort" },
-  "u4-benzyne": { id: "u4-exam-match-route", kind: "match", step: "poolMatch" },
+  "u4-activation": { id: "u4-act-ladder", kind: "sort", step: "poolSort" },
+  "u4-bz-regio": { id: "u4-reg-match", kind: "match", step: "poolMatch" },
+  "u4-route": { id: "u4-exam-match-route", kind: "match", step: "poolMatch" },
 };
+
+/** Lessons whose produce step is a drawing (30 Nov): a "draw" step, or drawn inside the trainer step. */
+const DRAWN: ReadonlySet<string> = new Set(["u4-activation", "u4-bz-regio", "u4-route", "u4-predict", "u4-synthesis"]);
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
 
@@ -78,7 +104,7 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
-    case "draw": // pool kind added by U1-P3 (2026-10-17); no unit pool here writes one yet
+    case "draw": // pool kind added by U1-P3 (2026-10-17); Unit 4 writes five since 30 Nov
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
 }
@@ -86,6 +112,7 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
 function conceptIdsOf(entry: PoolEntry): readonly string[] {
   if (entry.item.kind === "mcq") return entry.item.beat.conceptIds;
   if (entry.item.kind === "sort") return entry.item.content.beat.conceptIds;
+  if (entry.item.kind === "draw") return entry.item.beat.conceptIds;
   return [];
 }
 
@@ -106,9 +133,10 @@ function everyFigure(): readonly { readonly where: string; readonly figure: Figu
 describe("u4 draft pools", () => {
   it("covers exactly the authored Unit 4 nodes, at the authored sizes", () => {
     const sizes = Object.fromEntries(Object.entries(U4_POOLS).map(([node, pool]) => [node, pool.length]));
-    expect(sizes).toEqual(EXPECTED_SIZES);
+    expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
     expect(Object.keys(U4_UNWIRED)).toEqual(["u4-exam"]);
-    expect(U4_UNWIRED["u4-exam"]?.length).toBe(1);
+    // The halogen ladder, the two CF3 items held until a rate source is cited, and the 3,5-dinitro item held until a source settles nitro displacement (30 Nov).
+    expect(U4_UNWIRED["u4-exam"]?.map((entry) => entry.id).sort()).toEqual(["u4-act-cf3", "u4-act-dinitro-meta", "u4-lg-ladder", "u4-route-cf3"]);
   });
 
   it("marks every entry as a placeholder", () => {
@@ -141,11 +169,15 @@ describe("u4 draft pools", () => {
     expect(mcqAuthoringViolations(mcqs)).toEqual([]);
   });
 
-  it("keeps every lesson node to MCQs plus at most its one wired ladder or board, with at least one graded question", () => {
+  it("keeps every lesson node to MCQs plus at most its one wired ladder or board and one drawing, with at least one graded question", () => {
     for (const node of LESSON_NODES) {
       const pool = U4_POOLS[node] ?? [];
       const wired = WIRED[node];
-      for (const entry of pool) expect(entry.item.kind, entry.id).toBe(entry.id === wired?.id ? wired.kind : "mcq");
+      for (const entry of pool) {
+        const allowed = entry.id === wired?.id ? wired.kind : entry.item.kind === "draw" && DRAWN.has(node) ? "draw" : "mcq";
+        expect(entry.item.kind, entry.id).toBe(allowed);
+      }
+      expect(pool.filter((entry) => entry.item.kind === "draw").length, node).toBe(DRAWN.has(node) ? 1 : 0);
       if (wired !== undefined) expect(pool.some((entry) => entry.id === wired.id), `${node} lost ${wired.id}`).toBe(true);
       const graded = pool.filter((entry) => entry.item.kind === "mcq" && entry.item.beat.levels.some((level) => level > 0));
       expect(graded.length, node).toBeGreaterThan(0);
@@ -193,6 +225,7 @@ describe("u4 pools are reachable", () => {
         ...lessonMcqBeats(node).map((beat) => beat.id),
         ...lessonPoolItems(node, "sort").map((entry) => entry.id),
         ...lessonPoolItems(node, "match").map((entry) => entry.id),
+        ...lessonPoolItems(node, "draw").map((entry) => entry.id),
       ]);
       for (const entry of lessonPool(node)) expect(ids.has(entry.id), `${node} drops ${entry.id}`).toBe(true);
       expect(lessonPool(node).length, node).toBe(EXPECTED_SIZES[node]);
@@ -200,6 +233,7 @@ describe("u4 pools are reachable", () => {
       expect(kinds.includes("mcq") || kinds.includes("meet"), `${node} plan ${kinds.join(",")}`).toBe(true);
       const wired = WIRED[node];
       if (wired !== undefined) expect(kinds, `${node} plan ${kinds.join(",")}`).toContain(wired.step);
+      if (DRAWN.has(node)) expect(kinds, `${node} plan ${kinds.join(",")}`).toContain("draw");
     }
   });
 
@@ -233,6 +267,46 @@ describe("u4 pools are reachable", () => {
       [...LESSON_NODES.flatMap((node) => [...lessonPool(node), ...practicePool(node)]), ...practicePool(checkpointNodeId("u4"))].map((entry) => entry.id),
     );
     for (const entry of U4_UNWIRED["u4-exam"] ?? []) expect(played.has(entry.id), entry.id).toBe(false);
+  });
+});
+
+describe("u4 section quizzes", () => {
+  const order = Object.keys(QUIZ_SIZES);
+
+  it("close each section on the map, in the plan's order, as quiz nodes on the main line", () => {
+    const line = (PATHWAY_UNITS.find((unit) => unit.id === "u4")?.nodes ?? []).filter((node) => node.kind === "spine").map((node) => node.id);
+    expect(line).toEqual([
+      "u4-snar", "u4-meisenheimer", "u4-activation", "u4-lg-order", "u4-quiz-a",
+      "u4-benzyne", "u4-bz-regio", "u4-route", "u4-quiz-b",
+      "u4-predict", "u4-synthesis", "u4-mechanism", "u4-quiz-c",
+    ]);
+    for (const id of order) {
+      expect(pathwayNode(id)?.role, id).toBe("quiz");
+      expect(pathwayNode(id)?.playable, id).toEqual({ kind: "beat", id });
+    }
+    // The plan's side quests hang where their content is taught.
+    expect(pathwayNode("u4-isotope")?.after).toEqual(["u4-benzyne"]);
+    expect(pathwayNode("u4-dow")?.after).toEqual(["u4-bz-regio"]);
+  });
+
+  it("play their own pool as one run, every item at level 2 or 3, with the plan's spaced items", () => {
+    for (const id of order) {
+      const run = practicePool(id).map((entry) => entry.id);
+      expect([...run].sort(), id).toEqual((U4_POOLS[id] ?? []).map((entry) => entry.id).sort());
+      expect(planLesson(id)?.steps.map((step) => step.beat.kind), id).toEqual(["practice"]);
+      for (const spaced of QUIZ_SPACED[id] ?? []) expect(run, id).toContain(spaced);
+      for (const entry of U4_POOLS[id] ?? []) {
+        const levels = entry.item.kind === "mcq" || entry.item.kind === "draw" ? entry.item.beat.levels : [2];
+        expect(Math.min(...levels), entry.id).toBeGreaterThanOrEqual(2);
+      }
+      // Production plays last.
+      expect((U4_POOLS[id] ?? []).at(-1)?.item.kind === "draw" || id === "u4-quiz-c", id).toBe(true);
+    }
+  });
+
+  it("keep the held CF3 items out of every quiz", () => {
+    const quizIds = new Set(order.flatMap((id) => practicePool(id).map((entry) => entry.id)));
+    for (const held of ["u4-act-cf3", "u4-route-cf3", "u4-lg-ladder"]) expect(quizIds.has(held), held).toBe(false);
   });
 });
 

@@ -105,7 +105,7 @@ export function MasteryCard({ economy, reviewHref = hrefForReview(), className =
           the one moment the floor is doing visible work. ECONOMY.md: "Taking
           back an earned rank is the most demoralizing thing this system could
           do." So the copy says the opposite plainly and moves on. */}
-      {model.held ? <p className="rank-card__held">Yours to keep. A rank never comes back off once you have it.</p> : null}
+      {model.held ? <p className="rank-card__held">A rank is yours to keep once you have it.</p> : null}
 
       <div className="flex flex-col gap-1.5">
         {/*

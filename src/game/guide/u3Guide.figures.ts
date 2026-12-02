@@ -12,7 +12,7 @@ import type { GuideExample } from "./types";
 
 export const U3_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
   "u3-arenium": {
-    "caption": "Losing that H⁺ puts its bond pair back into the ring: six pi electrons on six sp² carbons, aromatic again. That is bromobenzene.",
+    "caption": "Losing that H⁺ puts its bond pair back into the ring. With six pi electrons on six sp² carbons the ring is aromatic again, and the product is bromobenzene.",
     "panels": [
       {
         "kind": "mol",
@@ -305,7 +305,7 @@ export const U3_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u3-halo": {
-    "caption": "CH₃ directs ortho and para, so both of those form. NO₂ is a meta director.",
+    "caption": "CH₃ directs ortho and para, so both of those form. NO₂ directs meta, because only meta attack keeps the + off the carbon bonded to N⁺.",
     "panels": [
       {
         "kind": "mol",
@@ -725,7 +725,7 @@ export const U3_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u3-benzylic-br": {
-    "caption": "Only the CH₂ next to the ring is benzylic. Its radical is stabilised by the ring, so Br goes there.",
+    "caption": "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilises its radical.",
     "panels": [
       {
         "kind": "mol",
@@ -1297,7 +1297,7 @@ export const U3_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u3-sulfo": {
-    "caption": "Sulfonation puts SO₃H on the ring. Hot dilute acid takes the SO₃H off and puts H back.",
+    "caption": "Sulfonation puts SO₃H on the ring. Because the reaction is reversible, hot dilute acid takes the SO₃H off and puts H back.",
     "panels": [
       {
         "kind": "mol",
@@ -2208,7 +2208,7 @@ export const U3_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u3-directing": {
-    "caption": "When two groups disagree, the stronger activator decides. OMe beats CH₃, so Br goes ortho to the OMe.",
+    "caption": "When two groups disagree, the stronger activator decides. OMe beats CH₃ because a lone pair helps the sigma complex more than an alkyl group does, so Br goes ortho to the OMe.",
     "panels": [
       {
         "kind": "mol",
@@ -3181,7 +3181,7 @@ export const U3_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u3-blocking": {
-    "caption": "With para blocked, CH₃ sends Br ortho; removing SO₃H at the end gives the pure ortho product.",
+    "caption": "With para blocked, CH₃ sends Br ortho, and removing SO₃H at the end gives the pure ortho product.",
     "panels": [
       {
         "kind": "mol",
@@ -4511,7 +4511,7 @@ export const U3_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u3-sequencing": {
-    "caption": "Put the group that directs where you need on first: nitrate then brominate for the meta product, brominate then nitrate for the para one.",
+    "caption": "Put the group that directs where you need on first. That means nitrate then brominate for the meta product, and brominate then nitrate for the para one.",
     "panels": [
       {
         "kind": "mol",
@@ -4838,6 +4838,1647 @@ export const U3_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
           ]
         },
         "name": "1-Bromo-4-nitrobenzene",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u3-activation": {
+    "caption": "When two rings compete for one portion of electrophile, the ring in the faster tier reacts. Plain benzene is one tier above a halogen ring, so bromobenzene forms.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "c1ccccc1",
+        "figure": {
+          "w": 57.6,
+          "h": 69.4,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 46.7,
+              "x2": 8.0,
+              "y2": 22.7
+            },
+            {
+              "x1": 8.0,
+              "y1": 22.7,
+              "x2": 28.8,
+              "y2": 10.7,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 28.8,
+              "y1": 10.7,
+              "x2": 49.6,
+              "y2": 22.7
+            },
+            {
+              "x1": 49.6,
+              "y1": 22.7,
+              "x2": 49.6,
+              "y2": 46.7,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 49.6,
+              "y1": 46.7,
+              "x2": 28.8,
+              "y2": 58.7
+            },
+            {
+              "x1": 28.8,
+              "y1": 58.7,
+              "x2": 8.0,
+              "y2": 46.7,
+              "order": 2,
+              "inner": 1
+            }
+          ]
+        },
+        "name": "Benzene"
+      },
+      {
+        "kind": "plus"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Clc1ccccc1",
+        "figure": {
+          "w": 84.6,
+          "h": 69.4,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 51.5,
+              "x2": 35.0,
+              "y2": 44.0
+            },
+            {
+              "x1": 35.0,
+              "y1": 44.0,
+              "x2": 35.1,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 35.1,
+              "y1": 20.0,
+              "x2": 55.8,
+              "y2": 8.0
+            },
+            {
+              "x1": 55.8,
+              "y1": 8.0,
+              "x2": 76.6,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 76.6,
+              "y1": 20.0,
+              "x2": 76.6,
+              "y2": 44.0
+            },
+            {
+              "x1": 76.6,
+              "y1": 44.0,
+              "x2": 55.8,
+              "y2": 56.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 55.8,
+              "y1": 56.0,
+              "x2": 35.0,
+              "y2": 44.0
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 61.0,
+              "t": "Cl"
+            }
+          ]
+        },
+        "name": "Chlorobenzene"
+      },
+      {
+        "kind": "arrow",
+        "over": "Br₂",
+        "under": "FeBr₃"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Brc1ccccc1",
+        "figure": {
+          "w": 84.6,
+          "h": 69.4,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 51.5,
+              "x2": 35.0,
+              "y2": 44.0
+            },
+            {
+              "x1": 35.0,
+              "y1": 44.0,
+              "x2": 35.1,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 35.1,
+              "y1": 20.0,
+              "x2": 55.8,
+              "y2": 8.0
+            },
+            {
+              "x1": 55.8,
+              "y1": 8.0,
+              "x2": 76.6,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 76.6,
+              "y1": 20.0,
+              "x2": 76.6,
+              "y2": 44.0
+            },
+            {
+              "x1": 76.6,
+              "y1": 44.0,
+              "x2": 55.8,
+              "y2": 56.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 55.8,
+              "y1": 56.0,
+              "x2": 35.0,
+              "y2": 44.0
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 61.0,
+              "t": "Br",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Bromobenzene",
+        "focus": true
+      },
+      {
+        "kind": "plus"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Clc1ccccc1",
+        "figure": {
+          "w": 84.6,
+          "h": 69.4,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 51.5,
+              "x2": 35.0,
+              "y2": 44.0
+            },
+            {
+              "x1": 35.0,
+              "y1": 44.0,
+              "x2": 35.1,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 35.1,
+              "y1": 20.0,
+              "x2": 55.8,
+              "y2": 8.0
+            },
+            {
+              "x1": 55.8,
+              "y1": 8.0,
+              "x2": 76.6,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 76.6,
+              "y1": 20.0,
+              "x2": 76.6,
+              "y2": 44.0
+            },
+            {
+              "x1": 76.6,
+              "y1": 44.0,
+              "x2": 55.8,
+              "y2": 56.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 55.8,
+              "y1": 56.0,
+              "x2": 35.0,
+              "y2": 44.0
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 61.0,
+              "t": "Cl"
+            }
+          ]
+        },
+        "name": "Chlorobenzene"
+      }
+    ],
+    "placeholder": true
+  },
+  "u3-two-groups": {
+    "caption": "When two groups disagree, the group in the faster tier wins, because it lowers the barrier to its own sites the most. When they agree, the new group goes where both point.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccc(Cl)cc1",
+        "figure": {
+          "w": 105.4,
+          "h": 93.4,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 73.3,
+              "x2": 28.8,
+              "y2": 61.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 61.4,
+              "x2": 28.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 25.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 49.6,
+              "y1": 25.4,
+              "x2": 70.4,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 83.4,
+              "y2": 29.9
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 70.4,
+              "y2": 61.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 70.4,
+              "y1": 61.4,
+              "x2": 49.6,
+              "y2": 73.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 73.4,
+              "x2": 28.8,
+              "y2": 61.4,
+              "order": 2,
+              "inner": 1
+            }
+          ],
+          "labels": [
+            {
+              "x": 91.2,
+              "y": 30.4,
+              "t": "Cl"
+            }
+          ]
+        },
+        "name": "1-Chloro-4-methylbenzene"
+      },
+      {
+        "kind": "arrow",
+        "over": "Br₂",
+        "under": "FeBr₃"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccc(Cl)cc1Br",
+        "figure": {
+          "w": 111.6,
+          "h": 122.8,
+          "bonds": [
+            {
+              "x1": 97.3,
+              "y1": 34.6,
+              "x2": 76.6,
+              "y2": 46.6
+            },
+            {
+              "x1": 76.6,
+              "y1": 46.6,
+              "x2": 55.8,
+              "y2": 34.6
+            },
+            {
+              "x1": 55.8,
+              "y1": 34.6,
+              "x2": 35.0,
+              "y2": 46.6,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 35.0,
+              "y1": 46.6,
+              "x2": 35.0,
+              "y2": 70.6
+            },
+            {
+              "x1": 35.0,
+              "y1": 70.6,
+              "x2": 22.0,
+              "y2": 78.2
+            },
+            {
+              "x1": 35.0,
+              "y1": 70.6,
+              "x2": 55.8,
+              "y2": 82.6,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 55.8,
+              "y1": 82.6,
+              "x2": 76.6,
+              "y2": 70.6
+            },
+            {
+              "x1": 76.6,
+              "y1": 70.6,
+              "x2": 89.6,
+              "y2": 78.1
+            },
+            {
+              "x1": 76.6,
+              "y1": 70.6,
+              "x2": 76.6,
+              "y2": 46.6,
+              "order": 2,
+              "inner": -1
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 87.7,
+              "t": "Cl"
+            },
+            {
+              "x": 97.4,
+              "y": 87.6,
+              "t": "Br",
+              "hi": true
+            }
+          ]
+        },
+        "name": "2-Bromo-4-chloro-1-methylbenzene",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccc(C(=O)O)cc1",
+        "figure": {
+          "w": 121.6,
+          "h": 93.4,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 8.0,
+              "x2": 28.8,
+              "y2": 20.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 20.0,
+              "x2": 49.6,
+              "y2": 8.0
+            },
+            {
+              "x1": 49.6,
+              "y1": 8.0,
+              "x2": 70.4,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 70.4,
+              "y1": 20.0,
+              "x2": 70.4,
+              "y2": 44.0
+            },
+            {
+              "x1": 70.4,
+              "y1": 44.0,
+              "x2": 91.2,
+              "y2": 56.0
+            },
+            {
+              "x1": 91.2,
+              "y1": 56.0,
+              "x2": 104.2,
+              "y2": 48.5,
+              "order": 2
+            },
+            {
+              "x1": 91.2,
+              "y1": 56.0,
+              "x2": 91.2,
+              "y2": 71.0
+            },
+            {
+              "x1": 70.4,
+              "y1": 44.0,
+              "x2": 49.6,
+              "y2": 56.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 49.6,
+              "y1": 56.0,
+              "x2": 28.8,
+              "y2": 44.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 44.0,
+              "x2": 28.8,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            }
+          ],
+          "labels": [
+            {
+              "x": 111.9,
+              "y": 49.0,
+              "t": "O"
+            },
+            {
+              "x": 91.2,
+              "y": 85.0,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "4-Methylbenzoic acid"
+      },
+      {
+        "kind": "arrow",
+        "over": "Br₂",
+        "under": "FeBr₃"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccc(C(=O)O)cc1Br",
+        "figure": {
+          "w": 121.6,
+          "h": 122.8,
+          "bonds": [
+            {
+              "x1": 113.6,
+              "y1": 37.4,
+              "x2": 92.8,
+              "y2": 49.4
+            },
+            {
+              "x1": 92.8,
+              "y1": 49.4,
+              "x2": 92.8,
+              "y2": 73.4
+            },
+            {
+              "x1": 92.8,
+              "y1": 73.4,
+              "x2": 72.0,
+              "y2": 85.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 72.0,
+              "y1": 85.4,
+              "x2": 51.2,
+              "y2": 73.4
+            },
+            {
+              "x1": 51.2,
+              "y1": 73.4,
+              "x2": 30.4,
+              "y2": 85.4
+            },
+            {
+              "x1": 30.4,
+              "y1": 85.4,
+              "x2": 17.4,
+              "y2": 77.9,
+              "order": 2
+            },
+            {
+              "x1": 30.4,
+              "y1": 85.4,
+              "x2": 30.4,
+              "y2": 100.4
+            },
+            {
+              "x1": 51.2,
+              "y1": 73.4,
+              "x2": 51.2,
+              "y2": 49.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 51.2,
+              "y1": 49.4,
+              "x2": 72.0,
+              "y2": 37.4
+            },
+            {
+              "x1": 72.0,
+              "y1": 37.4,
+              "x2": 72.0,
+              "y2": 22.4
+            },
+            {
+              "x1": 72.0,
+              "y1": 37.4,
+              "x2": 92.8,
+              "y2": 49.4,
+              "order": 2,
+              "inner": 1
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 78.4,
+              "t": "O"
+            },
+            {
+              "x": 30.4,
+              "y": 114.4,
+              "t": "OH"
+            },
+            {
+              "x": 72.0,
+              "y": 18.4,
+              "t": "Br",
+              "hi": true
+            }
+          ]
+        },
+        "name": "3-Bromo-4-methylbenzoic acid",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u3-hetero-eas": {
+    "caption": "Attack at C2 gives a cation with three forms, while C3 gives two. Pyridine reacts at C3, the one attack that keeps the + off its N.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "c1cc[nH]c1",
+        "figure": {
+          "w": 56.0,
+          "h": 90.4,
+          "bonds": [
+            {
+              "x1": 25.8,
+              "y1": 24.8,
+              "x2": 8.0,
+              "y2": 41.0
+            },
+            {
+              "x1": 8.0,
+              "y1": 41.0,
+              "x2": 17.9,
+              "y2": 62.8,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 17.9,
+              "y1": 62.8,
+              "x2": 32.8,
+              "y2": 61.2
+            },
+            {
+              "x1": 43.6,
+              "y1": 51.4,
+              "x2": 46.6,
+              "y2": 36.7
+            },
+            {
+              "x1": 46.6,
+              "y1": 36.7,
+              "x2": 25.8,
+              "y2": 24.8,
+              "order": 2,
+              "inner": -1
+            }
+          ],
+          "labels": [
+            {
+              "x": 41.7,
+              "y": 65.2,
+              "t": "NH"
+            }
+          ]
+        },
+        "name": "Pyrrole"
+      },
+      {
+        "kind": "arrow",
+        "over": "Br⁺",
+        "under": "at C2"
+      },
+      {
+        "kind": "mol",
+        "smiles": "BrC1[CH+]C=CN1",
+        "figure": {
+          "w": 81.0,
+          "h": 90.4,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 64.0,
+              "x2": 35.0,
+              "y2": 56.5
+            },
+            {
+              "x1": 35.0,
+              "y1": 56.5,
+              "x2": 37.6,
+              "y2": 32.6
+            },
+            {
+              "x1": 37.6,
+              "y1": 32.6,
+              "x2": 61.1,
+              "y2": 27.7
+            },
+            {
+              "x1": 61.1,
+              "y1": 27.7,
+              "x2": 73.0,
+              "y2": 48.5,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 73.0,
+              "y1": 48.5,
+              "x2": 63.0,
+              "y2": 59.6
+            },
+            {
+              "x1": 48.7,
+              "y1": 62.6,
+              "x2": 35.0,
+              "y2": 56.5
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 73.5,
+              "t": "Br"
+            },
+            {
+              "x": 57.0,
+              "y": 71.3,
+              "t": "NH"
+            }
+          ],
+          "halos": [
+            {
+              "x": 37.6,
+              "y": 32.6
+            }
+          ],
+          "signs": [
+            {
+              "x": 26.4,
+              "y": 22.6,
+              "t": "+"
+            }
+          ]
+        },
+        "name": "Cation, three forms"
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "c1ccncc1",
+        "figure": {
+          "w": 59.2,
+          "h": 90.4,
+          "bonds": [
+            {
+              "x1": 51.2,
+              "y1": 33.2,
+              "x2": 30.4,
+              "y2": 21.2,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 30.4,
+              "y1": 21.2,
+              "x2": 9.6,
+              "y2": 33.2
+            },
+            {
+              "x1": 9.6,
+              "y1": 33.2,
+              "x2": 9.6,
+              "y2": 48.2,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 17.4,
+              "y1": 61.7,
+              "x2": 30.4,
+              "y2": 69.2
+            },
+            {
+              "x1": 30.4,
+              "y1": 69.2,
+              "x2": 51.2,
+              "y2": 57.2,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 51.2,
+              "y1": 57.2,
+              "x2": 51.2,
+              "y2": 33.2
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 62.2,
+              "t": "N"
+            }
+          ]
+        },
+        "name": "Pyridine"
+      },
+      {
+        "kind": "arrow",
+        "over": "Br⁺",
+        "under": "at C3"
+      },
+      {
+        "kind": "mol",
+        "smiles": "BrC1C=NC=C[CH+]1",
+        "figure": {
+          "w": 84.6,
+          "h": 90.4,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 56.9,
+              "x2": 35.0,
+              "y2": 49.4
+            },
+            {
+              "x1": 35.0,
+              "y1": 49.4,
+              "x2": 35.1,
+              "y2": 25.4
+            },
+            {
+              "x1": 35.1,
+              "y1": 25.4,
+              "x2": 48.0,
+              "y2": 17.9,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 63.6,
+              "y1": 17.9,
+              "x2": 76.6,
+              "y2": 25.4
+            },
+            {
+              "x1": 76.6,
+              "y1": 25.4,
+              "x2": 76.6,
+              "y2": 49.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 76.6,
+              "y1": 49.4,
+              "x2": 55.8,
+              "y2": 61.4
+            },
+            {
+              "x1": 55.8,
+              "y1": 61.4,
+              "x2": 35.0,
+              "y2": 49.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 66.4,
+              "t": "Br"
+            },
+            {
+              "x": 55.8,
+              "y": 18.4,
+              "t": "N"
+            }
+          ],
+          "halos": [
+            {
+              "x": 55.8,
+              "y": 61.4
+            }
+          ],
+          "signs": [
+            {
+              "x": 55.8,
+              "y": 76.4,
+              "t": "+"
+            }
+          ]
+        },
+        "name": "Cation, + never on N"
+      }
+    ],
+    "placeholder": true
+  },
+  "u3-gk": {
+    "caption": "The ring's group still decides the position. CH₃ is an o/p director, so the CHO lands ortho or para to it.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccccc1",
+        "figure": {
+          "w": 78.4,
+          "h": 64.0,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 56.0,
+              "x2": 28.8,
+              "y2": 44.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 44.0,
+              "x2": 28.8,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 28.8,
+              "y1": 20.0,
+              "x2": 49.6,
+              "y2": 8.0
+            },
+            {
+              "x1": 49.6,
+              "y1": 8.0,
+              "x2": 70.4,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 70.4,
+              "y1": 20.0,
+              "x2": 70.4,
+              "y2": 44.0
+            },
+            {
+              "x1": 70.4,
+              "y1": 44.0,
+              "x2": 49.6,
+              "y2": 56.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 49.6,
+              "y1": 56.0,
+              "x2": 28.8,
+              "y2": 44.0
+            }
+          ]
+        },
+        "name": "Toluene"
+      },
+      {
+        "kind": "arrow",
+        "over": "CO, HCl",
+        "under": "AlCl₃, CuCl"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccccc1C=O",
+        "figure": {
+          "w": 80.0,
+          "h": 93.4,
+          "bonds": [
+            {
+              "x1": 70.3,
+              "y1": 85.4,
+              "x2": 49.6,
+              "y2": 73.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 73.4,
+              "x2": 28.8,
+              "y2": 85.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 28.8,
+              "y1": 85.4,
+              "x2": 8.0,
+              "y2": 73.4
+            },
+            {
+              "x1": 8.0,
+              "y1": 73.4,
+              "x2": 8.0,
+              "y2": 49.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 8.0,
+              "y1": 49.4,
+              "x2": 28.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 49.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 49.6,
+              "y1": 49.4,
+              "x2": 70.4,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 70.4,
+              "y2": 22.4,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 49.6,
+              "y1": 49.4,
+              "x2": 49.6,
+              "y2": 73.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.4,
+              "y": 18.4,
+              "t": "O",
+              "hi": true
+            }
+          ]
+        },
+        "name": "2-Methylbenzaldehyde",
+        "focus": true
+      },
+      {
+        "kind": "plus"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccc(C=O)cc1",
+        "figure": {
+          "w": 121.8,
+          "h": 93.4,
+          "bonds": [
+            {
+              "x1": 113.8,
+              "y1": 23.0,
+              "x2": 92.9,
+              "y2": 34.8
+            },
+            {
+              "x1": 92.9,
+              "y1": 34.8,
+              "x2": 92.8,
+              "y2": 58.8
+            },
+            {
+              "x1": 92.8,
+              "y1": 58.8,
+              "x2": 71.9,
+              "y2": 70.7,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 71.9,
+              "y1": 70.7,
+              "x2": 51.2,
+              "y2": 58.6
+            },
+            {
+              "x1": 51.2,
+              "y1": 58.6,
+              "x2": 30.3,
+              "y2": 70.4
+            },
+            {
+              "x1": 30.3,
+              "y1": 70.4,
+              "x2": 17.4,
+              "y2": 62.8,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 51.2,
+              "y1": 58.6,
+              "x2": 51.3,
+              "y2": 34.6,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 51.3,
+              "y1": 34.6,
+              "x2": 72.2,
+              "y2": 22.7
+            },
+            {
+              "x1": 72.2,
+              "y1": 22.7,
+              "x2": 92.9,
+              "y2": 34.8,
+              "order": 2,
+              "inner": 1
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 63.3,
+              "t": "O",
+              "hi": true
+            }
+          ]
+        },
+        "name": "4-Methylbenzaldehyde",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u3-seq-flip": {
+    "caption": "The oxidation comes first, so the bromine meets COOH, a meta director, and goes meta. Brominating first would have given the para acid instead.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccccc1",
+        "figure": {
+          "w": 78.4,
+          "h": 64.0,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 56.0,
+              "x2": 28.8,
+              "y2": 44.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 44.0,
+              "x2": 28.8,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 28.8,
+              "y1": 20.0,
+              "x2": 49.6,
+              "y2": 8.0
+            },
+            {
+              "x1": 49.6,
+              "y1": 8.0,
+              "x2": 70.4,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 70.4,
+              "y1": 20.0,
+              "x2": 70.4,
+              "y2": 44.0
+            },
+            {
+              "x1": 70.4,
+              "y1": 44.0,
+              "x2": 49.6,
+              "y2": 56.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 49.6,
+              "y1": 56.0,
+              "x2": 28.8,
+              "y2": 44.0
+            }
+          ]
+        },
+        "name": "Toluene"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. KMnO₄, heat",
+        "under": "2. Br₂, FeBr₃"
+      },
+      {
+        "kind": "mol",
+        "smiles": "O=C(O)c1cccc(Br)c1",
+        "figure": {
+          "w": 100.8,
+          "h": 122.8,
+          "bonds": [
+            {
+              "x1": 17.4,
+              "y1": 77.9,
+              "x2": 30.4,
+              "y2": 85.4,
+              "order": 2
+            },
+            {
+              "x1": 30.4,
+              "y1": 85.4,
+              "x2": 30.4,
+              "y2": 100.4
+            },
+            {
+              "x1": 30.4,
+              "y1": 85.4,
+              "x2": 51.2,
+              "y2": 73.4
+            },
+            {
+              "x1": 51.2,
+              "y1": 73.4,
+              "x2": 72.0,
+              "y2": 85.4,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 72.0,
+              "y1": 85.4,
+              "x2": 92.8,
+              "y2": 73.4
+            },
+            {
+              "x1": 92.8,
+              "y1": 73.4,
+              "x2": 92.8,
+              "y2": 49.4,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 92.8,
+              "y1": 49.4,
+              "x2": 72.0,
+              "y2": 37.4
+            },
+            {
+              "x1": 72.0,
+              "y1": 37.4,
+              "x2": 72.0,
+              "y2": 22.4
+            },
+            {
+              "x1": 72.0,
+              "y1": 37.4,
+              "x2": 51.2,
+              "y2": 49.4,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 51.2,
+              "y1": 49.4,
+              "x2": 51.2,
+              "y2": 73.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 78.4,
+              "t": "O"
+            },
+            {
+              "x": 30.4,
+              "y": 114.4,
+              "t": "OH"
+            },
+            {
+              "x": 72.0,
+              "y": 18.4,
+              "t": "Br",
+              "hi": true
+            }
+          ]
+        },
+        "name": "3-Bromobenzoic acid",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccccc1",
+        "figure": {
+          "w": 78.4,
+          "h": 64.0,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 56.0,
+              "x2": 28.8,
+              "y2": 44.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 44.0,
+              "x2": 28.8,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 28.8,
+              "y1": 20.0,
+              "x2": 49.6,
+              "y2": 8.0
+            },
+            {
+              "x1": 49.6,
+              "y1": 8.0,
+              "x2": 70.4,
+              "y2": 20.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 70.4,
+              "y1": 20.0,
+              "x2": 70.4,
+              "y2": 44.0
+            },
+            {
+              "x1": 70.4,
+              "y1": 44.0,
+              "x2": 49.6,
+              "y2": 56.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 49.6,
+              "y1": 56.0,
+              "x2": 28.8,
+              "y2": 44.0
+            }
+          ]
+        },
+        "name": "Toluene"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. Br₂, FeBr₃",
+        "under": "2. KMnO₄, heat"
+      },
+      {
+        "kind": "mol",
+        "smiles": "O=C(O)c1ccc(Br)cc1",
+        "figure": {
+          "w": 127.8,
+          "h": 122.8,
+          "bonds": [
+            {
+              "x1": 110.4,
+              "y1": 65.8,
+              "x2": 97.4,
+              "y2": 73.3,
+              "order": 2
+            },
+            {
+              "x1": 97.4,
+              "y1": 73.3,
+              "x2": 97.4,
+              "y2": 88.3
+            },
+            {
+              "x1": 97.4,
+              "y1": 73.3,
+              "x2": 76.6,
+              "y2": 61.3
+            },
+            {
+              "x1": 76.6,
+              "y1": 61.3,
+              "x2": 76.6,
+              "y2": 37.3
+            },
+            {
+              "x1": 76.6,
+              "y1": 37.3,
+              "x2": 55.8,
+              "y2": 25.4,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 55.8,
+              "y1": 25.4,
+              "x2": 35.0,
+              "y2": 37.4
+            },
+            {
+              "x1": 35.0,
+              "y1": 37.4,
+              "x2": 22.0,
+              "y2": 29.9
+            },
+            {
+              "x1": 35.0,
+              "y1": 37.4,
+              "x2": 35.1,
+              "y2": 61.4,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 35.1,
+              "y1": 61.4,
+              "x2": 55.8,
+              "y2": 73.4
+            },
+            {
+              "x1": 55.8,
+              "y1": 73.4,
+              "x2": 76.6,
+              "y2": 61.3,
+              "order": 2,
+              "inner": -1
+            }
+          ],
+          "labels": [
+            {
+              "x": 118.2,
+              "y": 66.4,
+              "t": "O"
+            },
+            {
+              "x": 97.4,
+              "y": 102.4,
+              "t": "OH"
+            },
+            {
+              "x": 14.2,
+              "y": 30.4,
+              "t": "Br",
+              "hi": true
+            }
+          ]
+        },
+        "name": "4-Bromobenzoic acid",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u3-synthesis": {
+    "caption": "A straight chain needs acylate, then reduce. The acyl group cannot rearrange on the way in, and the C=O is then taken down to CH₂.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "c1ccccc1",
+        "figure": {
+          "w": 57.6,
+          "h": 64.0,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 44.0,
+              "x2": 8.0,
+              "y2": 20.0
+            },
+            {
+              "x1": 8.0,
+              "y1": 20.0,
+              "x2": 28.8,
+              "y2": 8.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 28.8,
+              "y1": 8.0,
+              "x2": 49.6,
+              "y2": 20.0
+            },
+            {
+              "x1": 49.6,
+              "y1": 20.0,
+              "x2": 49.6,
+              "y2": 44.0,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 49.6,
+              "y1": 44.0,
+              "x2": 28.8,
+              "y2": 56.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 56.0,
+              "x2": 8.0,
+              "y2": 44.0,
+              "order": 2,
+              "inner": 1
+            }
+          ]
+        },
+        "name": "Benzene"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. CH₃CH₂CH₂COCl, AlCl₃",
+        "under": "2. Zn(Hg), HCl"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCCCc1ccccc1",
+        "figure": {
+          "w": 140.7,
+          "h": 64.3,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 44.4,
+              "x2": 28.8,
+              "y2": 56.3,
+              "hi": true
+            },
+            {
+              "x1": 28.8,
+              "y1": 56.3,
+              "x2": 49.6,
+              "y2": 44.2,
+              "hi": true
+            },
+            {
+              "x1": 49.6,
+              "y1": 44.2,
+              "x2": 70.4,
+              "y2": 56.1,
+              "hi": true
+            },
+            {
+              "x1": 70.4,
+              "y1": 56.1,
+              "x2": 91.1,
+              "y2": 44.1,
+              "hi": true
+            },
+            {
+              "x1": 91.1,
+              "y1": 44.1,
+              "x2": 112.0,
+              "y2": 56.0,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 112.0,
+              "y1": 56.0,
+              "x2": 132.7,
+              "y2": 43.9
+            },
+            {
+              "x1": 132.7,
+              "y1": 43.9,
+              "x2": 132.6,
+              "y2": 19.9,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 132.6,
+              "y1": 19.9,
+              "x2": 111.8,
+              "y2": 8.0
+            },
+            {
+              "x1": 111.8,
+              "y1": 8.0,
+              "x2": 91.1,
+              "y2": 20.1,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 91.1,
+              "y1": 20.1,
+              "x2": 91.1,
+              "y2": 44.1,
+              "hi": true
+            }
+          ]
+        },
+        "name": "Butylbenzene",
         "focus": true
       }
     ],

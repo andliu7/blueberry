@@ -48,6 +48,32 @@ def build() -> dict:
     acetyl_cl = "CC(=O)Cl"
     ethanol = "CCO"
 
+    # NEW 1 Dec (UNIT-8-PLAN): the acidity, naming and route lessons, each the plan's worked example.
+    butanoic = "CCCC(=O)O"
+    ex["u8-acidity"] = {
+        "caption": "NaHCO₃ takes the acid's proton, because carbonic acid is the weaker acid. Butanoate is a salt, so it moves into the water. Butan-1-ol keeps its proton and stays in the ether.",
+        "panels": [
+            named(butanoic, "Butanoic acid"), arrow("NaHCO₃(aq)"), focus(named(only(react(f"{ACID}>>[C:1](=[O:2])[O-]", butanoic)), "Butanoate", hi=("C(=O)[O-]",))),
+            {"kind": "break"},
+            named("CCCCO", "Butan-1-ol"), arrow("NaHCO₃(aq)"), focus(named("CCCCO", "Butan-1-ol", note="stays in ether")),
+        ],
+    }
+    ex["u8-naming"] = {
+        "caption": "Two words make an ester. Methyl is the group on the O. 3-Methylbutanoate is the acid part, four carbons counted from the C=O carbon with a methyl on C3.",
+        "panels": [focus(named("COC(=O)CC(C)C", "Methyl 3-methylbutanoate", hi=("[CH3]-O-C(=O)",)))],
+    }
+    bromide = "BrC1CCCCC1"
+    cyc_acid = only(react("[CX4:1]-Br>>[C:1]-C(=O)O", bromide))
+    cyc_cl = substitute(cyc_acid, ACID, "Cl")
+    ex["u8-synthesis"] = {
+        "caption": "Count carbons: six become eight. CO₂ on the Grignard adds one, SOCl₂ climbs to the acyl chloride, and the cuprate adds the methyl and stops at the ketone.",
+        "panels": [
+            named(bromide, "Bromocyclohexane"), arrow("1. Mg, ether", "2. CO₂ 3. H₃O⁺"), focus(named(cyc_acid, "Cyclohexanecarboxylic acid", hi=("C(=O)O",))),
+            {"kind": "break"},
+            named(cyc_acid, "Cyclohexanecarboxylic acid"), arrow("1. SOCl₂", "2. (CH₃)₂CuLi"), focus(named(substitute(cyc_cl, ACYL_CL, "C"), "1-Cyclohexylethan-1-one", hi=("C(=O)[CH3]",))),
+        ],
+    }
+
     # STAGE A: the ladder and the mechanism.
     ethyl_acetate = substitute(acetyl_cl, ACYL_CL, "[O:3]-[#6:4]", ethanol)
     ex["u8-ladder"] = {

@@ -59,34 +59,34 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick how many degrees of unsaturation a benzene ring holds.",
+          "prompt": "Count the degrees of unsaturation in one benzene ring.",
           "brief": "A ring and a pi bond each remove two H from the saturated formula.",
           "correctOptionId": "4",
           "options": [
             {
               "id": "3",
               "text": "Three",
-              "why": "That counts the three C=C bonds and forgets the ring. Closing a ring costs two H, the same as a pi bond."
+              "why": "You counted the three C=C bonds but left out the ring. Closing a ring costs two H, the same as a pi bond."
             },
             {
               "id": "1",
               "text": "One",
-              "why": "One ring is one degree, but each of the three C=C bonds adds one more."
+              "why": "The ring is one degree. Each of the three C=C bonds adds one more on top."
             },
             {
               "id": "6",
               "text": "Six",
-              "why": "Six carbons is not six degrees. Count rings plus pi bonds: one ring, three C=C."
+              "why": "Six is the carbon count. Degrees come from rings plus pi bonds, however many carbons there are."
             },
             {
               "id": "4",
               "text": "Four",
-              "why": "One ring plus three C=C bonds. That is why four or more degrees in a formula hints at a benzene ring."
+              "why": "One ring plus three C=C bonds makes four. That is why a formula with four or more degrees hints at a benzene ring."
             }
           ]
         }
       },
-      "explanation": "Each ring and each pi bond is one degree of unsaturation. Benzene has one ring and three C=C, so four.",
+      "explanation": "Each ring and each pi bond is one degree of unsaturation, because each one costs the molecule two H. Benzene has one ring and three C=C, so four.",
       "provenance": "scripts/u6_pools.py: rule 1, rings plus pi bonds on the Kekule form, checked against the formula count. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -104,33 +104,33 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A compound is C₆H₁₀. Pick its degrees of unsaturation.",
+          "prompt": "For C₆H₁₀, count the degrees of unsaturation.",
           "correctOptionId": "2",
           "options": [
             {
               "id": "5",
               "text": "Five",
-              "why": "That halves the ten H. Compare with the saturated count, 14 H, instead."
+              "why": "That halves the ten H in the formula. Start from the saturated count, 14 H, then halve the gap instead."
             },
             {
               "id": "2",
               "text": "Two",
-              "why": "Saturated six-carbon is C₆H₁₄. Ten H is four short, and each degree removes two H."
+              "why": "Six carbons saturate at C₆H₁₄. That leaves four H missing, which is two degrees at two H apiece."
             },
             {
               "id": "4",
               "text": "Four",
-              "why": "Four is the H shortfall, not the degrees. Each ring or pi bond removes two H, so halve it."
+              "why": "Four is the number of missing H, not the degrees. Each ring or pi bond accounts for two of them."
             },
             {
               "id": "1",
               "text": "One",
-              "why": "One degree would be C₆H₁₂. Ten H is two H fewer again, so one more degree."
+              "why": "One degree would be C₆H₁₂. Two more H are gone here, and that takes a second degree."
             }
           ]
         }
       },
-      "explanation": "Compare with the saturated alkane, CₙH₂ₙ₊₂: every two H missing is one ring or one pi bond.",
+      "explanation": "Start from the saturated alkane, CₙH₂ₙ₊₂. Count every two missing H as one ring or one pi bond, since closing a ring or adding a pi bond costs two H.",
       "provenance": "scripts/u6_pools.py: rule 1, formula count, with cyclohexene as the structure check. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -148,28 +148,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A compound is C₄H₉Br. Pick its degrees of unsaturation.",
+          "prompt": "C₄H₉Br is a bromoalkane. Count its degrees of unsaturation.",
           "correctOptionId": "0",
           "options": [
             {
               "id": "0",
               "text": "Zero",
-              "why": "Count Br as an H: that makes C₄H₁₀, the saturated alkane. No rings, no pi bonds."
+              "why": "Treat the Br as an H. C₄H₉Br then reads as C₄H₁₀, the saturated alkane, with no ring or pi bond to count."
             },
             {
               "id": "1",
               "text": "One",
-              "why": "Leaving Br out leaves nine H against the alkane's ten, which does not even give a whole number. A halogen takes an H's place, so count C₄H₉Br as C₄H₁₀: zero."
+              "why": "Leaving the Br out gives nine H against ten, half a degree, which can't be right. A halogen sits where an H would, so C₄H₉Br counts as C₄H₁₀."
             },
             {
               "id": "2",
               "text": "Two",
-              "why": "Br is not a site of unsaturation. It takes an H's place, so the count is the alkane's."
+              "why": "A Br makes one bond, in a spot an H would otherwise fill. It can't add a ring or a pi bond, so the count stays at the alkane's."
             }
           ]
         }
       },
-      "explanation": "Halogens count as hydrogens. C₄H₉Br counts like C₄H₁₀, which is saturated.",
+      "explanation": "A halogen makes one bond where an H would have been, so count it as an H. C₄H₉Br then counts like C₄H₁₀, the saturated alkane.",
       "provenance": "scripts/u6_pools.py: rule 1, halogen counted as H, with 1-bromobutane as the structure check. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -187,28 +187,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "A compound is C₅H₅N. Pick its degrees of unsaturation.",
+          "prompt": "Count the degrees of unsaturation in C₅H₅N, nitrogen included.",
           "correctOptionId": "4",
           "options": [
             {
               "id": "3",
               "text": "Three",
-              "why": "That treats N like a halogen and subtracts it. Nitrogen adds one H to the saturated count instead."
+              "why": "That subtracts the N as if it were a halogen. Nitrogen goes the other way, raising the saturated count by one H."
             },
             {
               "id": "5",
               "text": "Five",
-              "why": "One too many. With the N counted, the saturated compound has 13 H. Five H is eight short, so four degrees, not five."
+              "why": "One too many. With the N counted, the saturated compound has 13 H, eight more than the formula. That is four degrees, not five."
             },
             {
               "id": "4",
               "text": "Four",
-              "why": "Each N raises the saturated count by one: C₅ with one N saturates at 13 H. Five H is eight short, four degrees."
+              "why": "With one N, five carbons saturate at 13 H, one more than usual. Five H is eight short of that, and eight missing H make four degrees."
             }
           ]
         }
       },
-      "explanation": "Add one H to the saturated count for each nitrogen. Oxygen changes nothing.",
+      "explanation": "A nitrogen makes three bonds, one more than it needs to sit in a chain, so each N adds one H to the saturated count. C₅ with one N saturates at 13 H, while oxygen changes nothing.",
       "provenance": "scripts/u6_pools.py: rule 1, N adds one to the saturated H count, with pyridine as the structure check. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -226,28 +226,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the structure that fits C₃H₆O.",
+          "prompt": "Choose the structure with the formula C₃H₆O.",
           "correctOptionId": "one",
           "options": [
             {
               "id": "al",
               "text": "Prop-2-enal",
-              "why": "This is C₃H₄O: a C=C and a C=O, two degrees. Two H too few."
+              "why": "Prop-2-enal is C₃H₄O. Its C=C and C=O make two degrees, so it has two H too few."
             },
             {
               "id": "one",
               "text": "Propan-2-one",
-              "why": "C₃H₆O, one degree, spent on the C=O. Oxygen does not change the count."
+              "why": "Propan-2-one is C₃H₆O with one degree, spent on the C=O. The oxygen itself does not change the count."
             },
             {
               "id": "ol",
               "text": "Propan-1-ol",
-              "why": "This is C₃H₈O: no rings or pi bonds, so zero degrees. Two H too many."
+              "why": "Propan-1-ol is C₃H₈O. With no ring or pi bond it has zero degrees, two H more than C₃H₆O."
             }
           ]
         }
       },
-      "explanation": "C₃H₆O has one degree of unsaturation: one ring or one pi bond, here a C=O.",
+      "explanation": "C₃H₆O has one degree of unsaturation, which means one ring or one pi bond. Here that is a C=O.",
       "provenance": "scripts/u6_pools.py: RDKit formula of each option compared with C3H6O. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -265,28 +265,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "C₆H₁₂ has one degree of unsaturation. Pick the structure it cannot be.",
+          "prompt": "C₆H₁₂ has one degree of unsaturation. Choose the structure that doesn't fit.",
           "correctOptionId": "ene",
           "options": [
             {
               "id": "ane",
               "text": "Cyclohexane",
-              "why": "One ring, one degree: this fits. A ring and a pi bond cost the same two H."
+              "why": "One ring is one degree, so this fits. A ring costs the same two H as a pi bond."
             },
             {
               "id": "hex",
               "text": "Hex-1-ene",
-              "why": "One C=C, one degree: this fits too. The formula alone cannot tell a ring from a pi bond."
+              "why": "One C=C is one degree, so hex-1-ene fits as well. A formula can't tell a ring from a pi bond."
             },
             {
               "id": "ene",
               "text": "Cyclohexene",
-              "why": "A ring and a C=C is two degrees, C₆H₁₀. Too few H for C₆H₁₂."
+              "why": "Cyclohexene spends two degrees, one on the ring, one on the C=C. That makes it C₆H₁₀, two H short of C₆H₁₂."
             }
           ]
         }
       },
-      "explanation": "One degree is one ring OR one pi bond. Cyclohexane and hex-1-ene share the formula; spectra tell them apart.",
+      "explanation": "One degree can be a ring or a pi bond. Cyclohexane and hex-1-ene share the formula, so it takes a spectrum to tell them apart.",
       "provenance": "scripts/u6_pools.py: RDKit formula of each option compared with C6H12. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -304,29 +304,29 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the structure that fits C₈H₁₀.",
+          "prompt": "Of these three, one has the formula C₈H₁₀.",
           "brief": "Four or more degrees is a hint to look for a benzene ring.",
           "correctOptionId": "eb",
           "options": [
             {
               "id": "oct",
               "text": "Cyclooctane",
-              "why": "One ring, one degree: C₈H₁₆. Far too many H."
+              "why": "Cyclooctane's ring is its only degree. That makes it C₈H₁₆, far too many H."
             },
             {
               "id": "eb",
               "text": "Ethylbenzene",
-              "why": "C₈H₁₀ has four degrees, and a benzene ring holds exactly four."
+              "why": "C₈H₁₀ has four degrees. A benzene ring accounts for all four on its own."
             },
             {
               "id": "yne",
               "text": "Oct-1-yne",
-              "why": "A triple bond is two degrees, so this is C₈H₁₄. Four H too many."
+              "why": "A triple bond counts as two degrees, leaving oct-1-yne at C₈H₁₄. That is four H too many."
             }
           ]
         }
       },
-      "explanation": "C₈H₁₀ is 4 degrees. Four or more is the cue to look for a benzene ring first.",
+      "explanation": "C₈H₁₀ has 4 degrees. One ring and three pi bonds use exactly four, which is why four or more is the cue to look for a benzene ring first.",
       "provenance": "scripts/u6_pools.py: RDKit formula of each option compared with C8H10. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -344,28 +344,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A compound is C₄H₈O₂. Pick its degrees of unsaturation.",
+          "prompt": "Count the degrees of unsaturation in C₄H₈O₂.",
           "correctOptionId": "1",
           "options": [
             {
               "id": "3",
               "text": "Three",
-              "why": "Oxygen atoms add nothing. Only C, H, N and halogens enter the count."
+              "why": "The two O add nothing here. An O makes two bonds, so it slots into a chain without changing how many H the carbons hold."
             },
             {
               "id": "1",
               "text": "One",
-              "why": "Ignore the O atoms: C₄H₈ is two H short of C₄H₁₀, so one ring or one pi bond, often a C=O."
+              "why": "Set the oxygens aside, and C₄H₈ is two H short of C₄H₁₀. That is one ring or one pi bond, often a C=O."
             },
             {
               "id": "0",
               "text": "Zero",
-              "why": "Eight H is two short of the saturated ten. Something, a ring or a pi bond, is there."
+              "why": "Eight H is two short of the saturated ten. Two missing H means a ring or a pi bond somewhere."
             }
           ]
         }
       },
-      "explanation": "Oxygen does not enter the count. C₄H₈O₂ has one degree, which an ester spends on its C=O.",
+      "explanation": "Oxygen does not enter the count, because it makes two bonds and leaves the H count of the carbons alone. C₄H₈O₂ has one degree, which an ester spends on its C=O.",
       "provenance": "scripts/u6_pools.py: rule 1, oxygen ignored, with ethyl acetate as the structure check. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -385,8 +385,8 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick how many ¹H NMR signals butan-2-one gives.",
-          "brief": "Equivalent H give one signal. Different surroundings give different signals.",
+          "prompt": "Count the ¹H NMR signals of butan-2-one.",
+          "brief": "Equivalent H give one signal, and H in different surroundings give different signals.",
           "correctOptionId": "3",
           "options": [
             {
@@ -397,17 +397,17 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "2",
               "text": "Two",
-              "why": "The two CH₃ groups are not alike: one sits on the C=O, the other on the CH₂."
+              "why": "That lumps the two CH₃ groups together. One sits on the C=O, the other on the CH₂, so they differ."
             },
             {
               "id": "3",
               "text": "Three",
-              "why": "The CH₃ on C=O, the CH₂, and the far CH₃: three different neighbourhoods, three signals."
+              "why": "Each H-bearing group sits in its own surroundings. The CH₃ on the C=O is not like the CH₃ at the far end, so three signals."
             }
           ]
         }
       },
-      "explanation": "One signal per set of equivalent H. Ask whether a symmetry operation swaps two groups; if not, they differ.",
+      "explanation": "Each set of equivalent H gives one signal. Look for a mirror or a rotation that swaps two groups; if none does, their surroundings differ, so they give separate signals.",
       "provenance": "scripts/u6_pools.py: rule 2, H classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -425,18 +425,18 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many ¹H NMR signals pentan-3-one gives.",
+          "prompt": "Pentan-3-one has four carbons that carry H. Count its ¹H signals.",
           "correctOptionId": "2",
           "options": [
             {
               "id": "5",
               "text": "Five",
-              "why": "Five is the carbon count. Only H-bearing environments give ¹H signals, and the halves match."
+              "why": "Five is the carbon count, but the C=O carbon has no H. The two halves also mirror each other."
             },
             {
               "id": "2",
               "text": "Two",
-              "why": "A mirror through the C=O swaps the two ethyl groups, so both CH₂ match and both CH₃ match."
+              "why": "A mirror through the C=O swaps the two ethyl groups. Both CH₂ groups match, as do both CH₃ groups."
             },
             {
               "id": "4",
@@ -446,7 +446,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Symmetry cuts the signal count: pentan-3-one's two ethyl groups are one environment.",
+      "explanation": "Symmetry cuts the signal count. A mirror through the C=O swaps pentan-3-one's two ethyl groups, so they count as one environment.",
       "provenance": "scripts/u6_pools.py: rule 2, H classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -464,18 +464,18 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many ¹H NMR signals 1,4-dimethylbenzene gives.",
+          "prompt": "Count the ¹H NMR signals of 1,4-dimethylbenzene.",
           "correctOptionId": "2",
           "options": [
             {
               "id": "2",
               "text": "Two",
-              "why": "Both CH₃ groups match, and all four ring H match, because the ring is symmetric end to end and side to side."
+              "why": "The ring is symmetric end to end as well as side to side. That makes the two CH₃ groups one set, the four ring H another."
             },
             {
               "id": "3",
               "text": "Three",
-              "why": "The ring H are all alike here: each sits between a CH₃-bearing carbon and another ring CH."
+              "why": "The ring H are all alike here. Each one sits between a CH₃-bearing carbon on one side, a ring CH on the other."
             },
             {
               "id": "4",
@@ -485,7 +485,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Para substitution with two identical groups gives the most symmetric ring: one ring H signal.",
+      "explanation": "Para substitution with two identical groups gives the most symmetric ring, which is why all four ring H share one signal.",
       "provenance": "scripts/u6_pools.py: rule 2, H classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -503,28 +503,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the compound whose ¹H NMR shows one signal.",
+          "prompt": "Choose the alkane whose ¹H NMR spectrum is one signal.",
           "correctOptionId": "neo",
           "options": [
             {
               "id": "iso",
               "text": "2-Methylpropane",
-              "why": "Three CH₃ groups match, but the CH is different: two signals."
+              "why": "The three CH₃ groups match each other, but the lone CH stands apart. That makes two signals."
             },
             {
               "id": "neo",
               "text": "2,2-Dimethylpropane",
-              "why": "Four CH₃ groups on one central carbon, all alike: one signal."
+              "why": "All four CH₃ groups hang off one central carbon with no H. Symmetry swaps them, so every H gives the same signal."
             },
             {
               "id": "but",
               "text": "Butane",
-              "why": "The CH₃ ends and the CH₂ middle differ: two signals."
+              "why": "Butane's CH₃ ends sit in different surroundings from its middle CH₂ groups. That makes two signals."
             }
           ]
         }
       },
-      "explanation": "Only a molecule whose every H is swapped into every other by symmetry gives one signal.",
+      "explanation": "One signal means every H sits in the same surroundings, which happens only when symmetry can swap any H into any other.",
       "provenance": "scripts/u6_pools.py: rule 2, H classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -542,28 +542,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the integration ratio of ethoxyethane's two signals.",
+          "prompt": "Ethoxyethane gives two ¹H signals. Choose their integration ratio.",
           "correctOptionId": "r",
           "options": [
             {
               "id": "e",
               "text": "1 : 1",
-              "why": "1 : 1 would need the same number of H in each set. Here the two CH₃ groups hold six H and the two CH₂ groups hold four."
+              "why": "1 : 1 would need equal H in each set. Six H on the CH₃ groups against four on the CH₂ groups isn't equal."
             },
             {
               "id": "t",
               "text": "3 : 1",
-              "why": "That compares one CH₃ with one CH₂ H. Count every H in each set."
+              "why": "That compares one CH₃ with one CH₂. Integration counts every H in a set, both ethyl groups included."
             },
             {
               "id": "r",
               "text": "3 : 2",
-              "why": "Two CH₃ groups give six H, two CH₂ groups give four. Six to four is 3 : 2."
+              "why": "Two CH₃ groups hold six H between them, the two CH₂ groups hold four. Six to four reduces to 3 : 2."
             }
           ]
         }
       },
-      "explanation": "Integration is proportional to the number of H in each set, so count all of them and reduce.",
+      "explanation": "Integration is proportional to the number of H in each set, so every H counts. Add up each set before you reduce the ratio.",
       "provenance": "scripts/u6_pools.py: rule 3, H per class from RDKit canonical ranks, reduced. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -581,13 +581,13 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the integration ratio of 2-methoxy-2-methylpropane.",
+          "prompt": "For 2-methoxy-2-methylpropane, choose the ratio of its two ¹H signals.",
           "correctOptionId": "r",
           "options": [
             {
               "id": "r",
               "text": "3 : 1",
-              "why": "Nine H on the three matching CH₃ groups, three on the OCH₃. Nine to three is 3 : 1."
+              "why": "Nine H sit on the three matching CH₃ groups, three on the OCH₃. Nine to three is 3 : 1."
             },
             {
               "id": "e",
@@ -597,13 +597,55 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "f",
               "text": "4 : 1",
-              "why": "That counts four CH₃ groups against one. Three CH₃ match each other; the OCH₃ is the fourth."
+              "why": "That counts four CH₃ against one. The OCH₃ is itself one of the four, so it is three against one."
             }
           ]
         }
       },
-      "explanation": "A tert-butyl group is nine equivalent H, a large singlet that is easy to spot.",
+      "explanation": "A tert-butyl group holds nine equivalent H. Each CH₃ hangs off a central carbon with no H, so all nine show as one large singlet that is easy to spot.",
       "provenance": "scripts/u6_pools.py: rule 3, H per class from RDKit canonical ranks, reduced. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+  ],
+  "u6-split": [
+    {
+      "id": "u6-split-meet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-split-meet",
+          "node": "u6-split",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "A ¹H signal split into three lines has a name. Choose it.",
+          "brief": "Splitting means one signal shows as several close lines.",
+          "correctOptionId": "t",
+          "options": [
+            {
+              "id": "d",
+              "text": "Doublet",
+              "why": "A doublet has two lines, which takes one H next door."
+            },
+            {
+              "id": "t",
+              "text": "Triplet",
+              "why": "Three lines make a triplet. By the n + 1 rule, two H on the carbons next door give three lines."
+            },
+            {
+              "id": "q",
+              "text": "Quartet",
+              "why": "A quartet has four lines, which takes three H next door."
+            }
+          ]
+        }
+      },
+      "explanation": "A signal next to n H on neighbouring carbons splits into n + 1 lines. The line heights follow Pascal's triangle, so a triplet stands 1 : 2 : 1.",
+      "provenance": "scripts/u6_pools.py: rule 3's SPLIT table, line heights from Pascal's triangle (math.comb). Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
       "placeholder": true
     },
     {
@@ -613,37 +655,76 @@ export const U6_POOLS: UnitPools = {
         "beat": {
           "kind": "mcq",
           "id": "u6-hnmr-triplet",
-          "node": "u6-hnmr",
+          "node": "u6-split",
           "conceptIds": [
             "spectroscopy_nmr"
           ],
           "levels": [
             1
           ],
-          "prompt": "Pick the splitting of the circled CH₃ in chloroethane.",
+          "prompt": "Choose the splitting of the circled CH₃ in chloroethane.",
           "brief": "Count the H on the neighbouring carbons, then add one.",
           "correctOptionId": "3",
           "options": [
             {
               "id": "3",
               "text": "Triplet",
-              "why": "Two H on the CH₂Cl next door: two plus one, three lines."
+              "why": "The CH₂Cl next door carries two H. Two plus one gives three lines."
             },
             {
               "id": "4",
               "text": "Quartet",
-              "why": "That counts the CH₃'s own three H. H in the same set do not split each other; count the H on the carbon next door."
+              "why": "A common mix-up is counting the CH₃'s own three H. H in one set don't split each other, so count the H next door."
             },
             {
               "id": "2",
               "text": "Doublet",
-              "why": "That counts one neighbour H. The CH₂Cl next door carries two."
+              "why": "That counts one neighbour H, but the CH₂Cl next door carries two."
             }
           ]
         }
       },
-      "explanation": "A signal splits into n + 1 lines, n being the H on neighbouring carbons. An ethyl CH₃ sees the two H of its CH₂: a triplet.",
+      "explanation": "A signal splits into n + 1 lines, n being the H on neighbouring carbons. An ethyl CH₃ sees the two H of its CH₂, which makes it a triplet.",
       "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-split-why-own",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-split-why-own",
+          "node": "u6-split",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Chloroethane's CH₃ is a triplet, not a quartet. Choose the reason.",
+          "correctOptionId": "nbr",
+          "options": [
+            {
+              "id": "own",
+              "text": "Its own three H split it",
+              "why": "A common mix-up. H in one set never split each other, so the CH₃'s own three H add nothing to n."
+            },
+            {
+              "id": "cl",
+              "text": "The Cl adds a line",
+              "why": "Cl carries no H, so it adds nothing to n."
+            },
+            {
+              "id": "nbr",
+              "text": "It counts the two H on the CH₂ next door",
+              "why": "n is the H on the neighbouring carbon. The CH₂ carries two, and two plus one gives three lines."
+            }
+          ]
+        }
+      },
+      "explanation": "Count only the H on the neighbouring carbons, never the H of the set itself. Chloroethane's CH₃ sees the CH₂'s two H, so it is a triplet.",
+      "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons, own set left out. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
       "placeholder": true
     },
     {
@@ -653,14 +734,14 @@ export const U6_POOLS: UnitPools = {
         "beat": {
           "kind": "mcq",
           "id": "u6-hnmr-quartet",
-          "node": "u6-hnmr",
+          "node": "u6-split",
           "conceptIds": [
             "spectroscopy_nmr"
           ],
           "levels": [
             1
           ],
-          "prompt": "Pick the splitting of the circled CH₂ in chloroethane.",
+          "prompt": "For chloroethane's circled CH₂, choose the splitting.",
           "correctOptionId": "4",
           "options": [
             {
@@ -671,95 +752,17 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "4",
               "text": "Quartet",
-              "why": "Three H on the CH₃ next door: three plus one, four lines. The Cl carries no H."
+              "why": "Three H on the neighbouring CH₃ give four lines. The Cl on the other side has no H to add."
             },
             {
               "id": "3",
               "text": "Triplet",
-              "why": "That counts the CH₂'s own two H. Its neighbour is the CH₃, which has three."
+              "why": "Those are the CH₂'s own two H. The neighbour that counts is the CH₃, with three."
             }
           ]
         }
       },
       "explanation": "An ethyl CH₂ sees the three H of its CH₃, so it is a quartet. A 3H triplet beside a 2H quartet is an ethyl group.",
-      "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
-      "placeholder": true
-    },
-    {
-      "id": "u6-hnmr-septet",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u6-hnmr-septet",
-          "node": "u6-hnmr",
-          "conceptIds": [
-            "spectroscopy_nmr"
-          ],
-          "levels": [
-            2
-          ],
-          "prompt": "Pick the splitting of the circled CH in 2-chloropropane.",
-          "correctOptionId": "7",
-          "options": [
-            {
-              "id": "7",
-              "text": "Septet",
-              "why": "Six H on the two CH₃ neighbours: six plus one, a septet."
-            },
-            {
-              "id": "2",
-              "text": "Doublet",
-              "why": "That is the CH₃ signal, split by the one CH. The CH itself sees six H."
-            },
-            {
-              "id": "4",
-              "text": "Quartet",
-              "why": "That counts one CH₃. Both CH₃ groups are bonded to the CH, six H in all."
-            }
-          ]
-        }
-      },
-      "explanation": "A signal splits into n + 1 lines, n being the H on neighbouring carbons. An isopropyl CH is a septet.",
-      "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
-      "placeholder": true
-    },
-    {
-      "id": "u6-hnmr-sextet",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u6-hnmr-sextet",
-          "node": "u6-hnmr",
-          "conceptIds": [
-            "spectroscopy_nmr"
-          ],
-          "levels": [
-            2
-          ],
-          "prompt": "Pick the splitting of the circled CH₂ in 1-chloropropane.",
-          "correctOptionId": "6",
-          "options": [
-            {
-              "id": "3",
-              "text": "Triplet",
-              "why": "That counts only the CH₂Cl side. The CH₃ next door adds three more H."
-            },
-            {
-              "id": "6",
-              "text": "Sextet",
-              "why": "Three H on the CH₃ and two on the CH₂Cl: five neighbours, six lines."
-            },
-            {
-              "id": "4",
-              "text": "Quartet",
-              "why": "That counts only the CH₃ side. The CH₂Cl on the other side adds two more H."
-            }
-          ]
-        }
-      },
-      "explanation": "Neighbours on both sides add up under the n + 1 rule when the couplings are similar.",
       "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
       "placeholder": true
     },
@@ -770,14 +773,14 @@ export const U6_POOLS: UnitPools = {
         "beat": {
           "kind": "mcq",
           "id": "u6-hnmr-singlet",
-          "node": "u6-hnmr",
+          "node": "u6-split",
           "conceptIds": [
             "spectroscopy_nmr"
           ],
           "levels": [
             1
           ],
-          "prompt": "Pick the splitting of the circled CH₃ in ethyl acetate.",
+          "prompt": "In ethyl acetate, choose how the circled CH₃ splits.",
           "correctOptionId": "1",
           "options": [
             {
@@ -793,7 +796,7 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "1",
               "text": "Singlet",
-              "why": "Its only neighbour is the C=O carbon, which has no H. Zero neighbours, one line."
+              "why": "Its only neighbour is the C=O carbon, with no H on it. Zero neighbours leaves the signal as one line."
             }
           ]
         }
@@ -802,11 +805,128 @@ export const U6_POOLS: UnitPools = {
       "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
       "placeholder": true
     },
+    {
+      "id": "u6-split-why-o",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-split-why-o",
+          "node": "u6-split",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Ethyl acetate's circled CH₃ is a singlet. Choose the reason.",
+          "correctOptionId": "co",
+          "options": [
+            {
+              "id": "co",
+              "text": "Its only neighbour, the C=O carbon, has no H",
+              "why": "The C=O carbon carries no H, so n is zero and the signal stays one line."
+            },
+            {
+              "id": "o",
+              "text": "The ester O pulls its H away",
+              "why": "A common mix-up. An O nearby changes where a signal sits, not how it splits. Splitting counts H next door."
+            },
+            {
+              "id": "all",
+              "text": "Every CH₃ gives a singlet",
+              "why": "The ethyl CH₃ in this same molecule is a triplet. What decides is the H on the carbon next door."
+            }
+          ]
+        }
+      },
+      "explanation": "A group splits only from H on the carbons bonded to it. An O or a C=O carbon carries no H, so groups on either side of one do not split each other.",
+      "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-hnmr-septet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-hnmr-septet",
+          "node": "u6-split",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Choose the splitting of the circled CH in 2-chloropropane.",
+          "correctOptionId": "7",
+          "options": [
+            {
+              "id": "7",
+              "text": "Septet",
+              "why": "Its two CH₃ neighbours carry six H between them. Six plus one is seven lines, a septet."
+            },
+            {
+              "id": "2",
+              "text": "Doublet",
+              "why": "That is the CH₃ signal, split by the one CH. The CH itself sees six H."
+            },
+            {
+              "id": "4",
+              "text": "Quartet",
+              "why": "That counts one CH₃. The CH has a CH₃ on each side, six H in all."
+            }
+          ]
+        }
+      },
+      "explanation": "A signal splits into n + 1 lines, n being the H on neighbouring carbons. An isopropyl CH has two CH₃ next door, six H, which makes it a septet.",
+      "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-hnmr-sextet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-hnmr-sextet",
+          "node": "u6-split",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "In 1-chloropropane, the circled CH₂ splits into one of these patterns.",
+          "correctOptionId": "6",
+          "options": [
+            {
+              "id": "3",
+              "text": "Triplet",
+              "why": "That stops at the CH₂Cl side. The CH₃ next door brings three more H."
+            },
+            {
+              "id": "6",
+              "text": "Sextet",
+              "why": "It has neighbours on both sides, three H on the CH₃ plus two on the CH₂Cl. Five neighbours give six lines."
+            },
+            {
+              "id": "4",
+              "text": "Quartet",
+              "why": "That counts only the CH₃ side. The CH₂Cl on the other side adds two more H."
+            }
+          ]
+        }
+      },
+      "explanation": "Neighbours on both sides add up under the n + 1 rule when the couplings are similar, so the middle CH₂ counts five H and shows six lines.",
+      "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
     match({
       "beat": {
         "kind": "match",
         "id": "u6-exam-match-split",
-        "node": "u6-hnmr",
+        "node": "u6-split",
         "conceptIds": [
           "spectroscopy_nmr"
         ],
@@ -822,37 +942,139 @@ export const U6_POOLS: UnitPools = {
             "id": "sept",
             "left": "CH of 2-chloropropane",
             "right": "septet",
-            "why": "Six H on the two CH₃ neighbours: seven lines."
+            "why": "Six H on the two CH₃ neighbours give seven lines."
           },
           {
             "id": "dbl",
             "left": "CH₃ of 2-chloropropane",
             "right": "doublet",
-            "why": "One H on the CH next door: two lines."
+            "why": "One H on the CH next door gives two lines."
           },
           {
             "id": "trip",
             "left": "CH₃ of chloroethane",
             "right": "triplet",
-            "why": "Two H on the CH₂Cl next door: three lines."
+            "why": "Two H on the CH₂Cl next door give three lines."
           },
           {
             "id": "quart",
             "left": "CH₂ of chloroethane",
             "right": "quartet",
-            "why": "Three H on the CH₃ next door: four lines."
+            "why": "Three H on the CH₃ next door give four lines."
           },
           {
             "id": "sing",
             "left": "OCH₃ of 2-methoxy-2-methylpropane",
             "right": "singlet",
-            "why": "Across an O from a carbon with no H: no neighbours, one line."
+            "why": "It sits across an O from a carbon with no H. With no neighbours it stays one line."
           }
         ]
       },
-      "explanation": "The n + 1 rule: n H on neighbouring carbons split a signal into n + 1 lines.",
+      "explanation": "Under the n + 1 rule, n H on neighbouring carbons split a signal into n + 1 lines. A set never splits itself, so leave its own H out of n.",
       "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal."
     }),
+    {
+      "id": "u6-split-draw-tbubr",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-split-draw-tbubr",
+          "node": "u6-split",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₄H₉Br shows one ¹H signal, a 9 H singlet. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 28.0,
+                  "t": "C_4H_9Br",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 46.0,
+                  "t": "one ¹H signal",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 64.0,
+                  "t": "9 H, singlet",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the data"
+          },
+          "answer": {
+            "smiles": "CC(C)(C)Br",
+            "inchi": "InChI=1S/C4H9Br/c1-4(2,3)5/h1-3H3",
+            "name": "2-bromo-2-methylpropane",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 50.1,
+                  "y1": 30.3,
+                  "x2": 60.0,
+                  "y2": 47.7
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 77.3,
+                  "y2": 57.7
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 42.7,
+                  "y2": 57.6
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 67.1,
+                  "y2": 35.5
+                }
+              ],
+              "labels": [
+                {
+                  "x": 70.1,
+                  "y": 35.4,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Three CH₃ groups on one carbon make all nine H one set. The carbon they share carries Br and no H, so the signal is a singlet.",
+          "lookAt": "Count the sets first. One signal of 9 H means three matching CH₃ groups with no H on the carbon between them.",
+          "misses": [
+            {
+              "id": "u6-split-draw-tbubr-miss-1",
+              "inchi": "InChI=1S/C4H9Br/c1-4(2)3-5/h4H,3H2,1-2H3",
+              "smiles": "CC(C)CBr",
+              "name": "1-bromo-2-methylpropane",
+              "says": "Its CH₂Br and CH sit apart from the CH₃ groups, so it gives three signals."
+            }
+          ],
+          "brief": "Nine H in one set need a lot of symmetry, with no H next door."
+        }
+      },
+      "explanation": "2-Bromo-2-methylpropane is the only C₄H₉Br with one ¹H signal. Its three CH₃ groups sit on a carbon with no H, so nothing splits them.",
+      "provenance": "scripts/u6_pools.py: rule 10 over all four C4H9Br isomers: H classes (a lower bound for the one with a stereocentre) and rule 3 splitting. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
   ],
   "u6-cnmr": [
     {
@@ -869,8 +1091,8 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick how many ¹³C NMR signals pentan-3-one gives.",
-          "brief": "Count the carbon environments. Carbons with no H still give a signal.",
+          "prompt": "Count the ¹³C NMR signals of pentan-3-one.",
+          "brief": "Count the carbon environments, including carbons with no H, because they still give a signal.",
           "correctOptionId": "3",
           "options": [
             {
@@ -881,7 +1103,7 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "3",
               "text": "Three",
-              "why": "The C=O carbon, the two matching CH₂ carbons, the two matching CH₃ carbons: three."
+              "why": "The C=O carbon gives one signal. The mirror pairs up the CH₂ carbons for a second, the CH₃ carbons for a third."
             },
             {
               "id": "5",
@@ -891,7 +1113,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "One ¹³C signal per carbon environment, quaternary and C=O carbons included.",
+      "explanation": "¹³C NMR reads the carbons themselves, so each carbon environment gives one signal. That includes quaternary carbons as well as the C=O.",
       "provenance": "scripts/u6_pools.py: rule 2, carbon classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -909,7 +1131,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many ¹³C NMR signals 1,4-dimethylbenzene gives.",
+          "prompt": "In ¹³C NMR, count the signals of 1,4-dimethylbenzene.",
           "correctOptionId": "3",
           "options": [
             {
@@ -925,12 +1147,12 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "3",
               "text": "Three",
-              "why": "The CH₃ carbons, the two ring carbons that hold CH₃, and the four ring CH: three environments."
+              "why": "The two CH₃ carbons match, as do the two ring carbons holding them. The four ring CH make the third set."
             }
           ]
         }
       },
-      "explanation": "Ring carbons bearing a substituent have no H, yet they still give a ¹³C signal.",
+      "explanation": "A mirror swaps the two halves of the ring, so the eight carbons fall into three sets. The ring carbons bearing CH₃ have no H, yet they still give a ¹³C signal.",
       "provenance": "scripts/u6_pools.py: rule 2, carbon classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -948,28 +1170,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick how many ¹³C NMR signals methylbenzene gives.",
+          "prompt": "Count the ¹³C NMR signals of methylbenzene.",
           "correctOptionId": "5",
           "options": [
             {
               "id": "4",
               "text": "Four",
-              "why": "The ring carbon bonded to CH₃ has no H, and it still gives its own ¹³C signal."
+              "why": "Check the ring carbon holding the CH₃. It has no H, yet it gives its own ¹³C signal."
             },
             {
               "id": "5",
               "text": "Five",
-              "why": "CH₃, the ring carbon holding it, then the ortho, meta and para ring carbons: five."
+              "why": "The CH₃ gives one signal, the ring carbon holding it a second. The mirror pairs ortho with ortho, meta with meta, leaving para on its own. That makes five."
             },
             {
               "id": "7",
               "text": "Seven",
-              "why": "Seven carbons, but the mirror through CH₃ and the para carbon pairs ortho with ortho and meta with meta."
+              "why": "Seven carbons, but a mirror runs through the CH₃ and the para carbon. It makes the two ortho carbons one signal, the two meta another."
             }
           ]
         }
       },
-      "explanation": "A monosubstituted benzene gives four ring carbon signals: ipso, ortho, meta, para.",
+      "explanation": "A mirror through the substituent pairs the two ortho carbons with each other, the two meta carbons likewise. So a monosubstituted benzene gives four ring signals, one per position from ipso round to para.",
       "provenance": "scripts/u6_pools.py: rule 2, carbon classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -987,28 +1209,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the dimethylbenzene that gives three ¹³C signals.",
+          "prompt": "Choose the dimethylbenzene that gives three ¹³C signals.",
           "correctOptionId": "p",
           "options": [
             {
               "id": "o",
               "text": "1,2-Dimethylbenzene",
-              "why": "Ortho has a single mirror: four signals."
+              "why": "Ortho has a single mirror, which leaves four signals."
             },
             {
               "id": "m",
               "text": "1,3-Dimethylbenzene",
-              "why": "Meta has a single mirror through C2 and C5: five signals."
+              "why": "Meta's single mirror runs through C2 and C5, so five signals remain."
             },
             {
               "id": "p",
               "text": "1,4-Dimethylbenzene",
-              "why": "Para is the most symmetric: CH₃, C-CH₃ and CH, three signals."
+              "why": "Para is the most symmetric isomer. Its carbons fall into only three sets, CH₃, C-CH₃ and ring CH."
             }
           ]
         }
       },
-      "explanation": "Isomers with one formula can differ in ¹³C signal count. Symmetry is what tells them apart.",
+      "explanation": "Isomers with one formula can differ in ¹³C signal count, because symmetry decides how many carbon environments each one has.",
       "provenance": "scripts/u6_pools.py: rule 2, carbon classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1026,7 +1248,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many ¹³C NMR signals 2,2-dimethylpropane gives.",
+          "prompt": "Count the ¹³C NMR signals of 2,2-dimethylpropane.",
           "correctOptionId": "2",
           "options": [
             {
@@ -1037,17 +1259,17 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "5",
               "text": "Five",
-              "why": "Five carbons, but the four CH₃ groups are swapped into one another by symmetry."
+              "why": "Five carbons, but symmetry swaps the four CH₃ groups into one another."
             },
             {
               "id": "2",
               "text": "Two",
-              "why": "Four matching CH₃ carbons and the central carbon: two signals."
+              "why": "The four matching CH₃ carbons give one signal. The central carbon gives the other."
             }
           ]
         }
       },
-      "explanation": "¹H and ¹³C counts can differ: a quaternary carbon shows only in ¹³C.",
+      "explanation": "¹H and ¹³C counts can differ, because a quaternary carbon shows only in ¹³C.",
       "provenance": "scripts/u6_pools.py: rule 2, carbon classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1065,28 +1287,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "In DEPT-135, pick how the circled carbon's signal appears.",
+          "prompt": "In DEPT-135, choose how butan-2-one's circled carbon shows up.",
           "correctOptionId": "down",
           "options": [
             {
               "id": "down",
               "text": "Points down",
-              "why": "The circled carbon is a CH₂. DEPT-135 turns CH₂ signals upside down."
+              "why": "The circled carbon is a CH₂, and DEPT-135 turns CH₂ signals upside down."
             },
             {
               "id": "up",
               "text": "Points up",
-              "why": "Up is for CH and CH₃. This carbon carries two H."
+              "why": "A CH or a CH₃ would point up. This carbon carries two H."
             },
             {
               "id": "gone",
               "text": "Absent",
-              "why": "Only carbons with no H vanish in DEPT. This one has two."
+              "why": "Only carbons with no H vanish in DEPT. This one has two H."
             }
           ]
         }
       },
-      "explanation": "DEPT-135 sorts carbons by H count: CH and CH₃ up, CH₂ down, no-H carbons gone.",
+      "explanation": "DEPT-135 sorts carbons by H count. CH and CH₃ point up, CH₂ points down, and carbons with no H disappear, so a peak pointing down always means a CH₂.",
       "provenance": "scripts/u6_pools.py: rule 4, H count on the circled carbon. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: DEPT-90 shows CH only; DEPT-135 shows CH and CH3 up, CH2 down, and no quaternary C (the experiment's definition).",
       "placeholder": true
     },
@@ -1104,7 +1326,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the compound that shows a peak in DEPT-90.",
+          "prompt": "One of these alcohols shows a peak in DEPT-90.",
           "correctOptionId": "ipa",
           "options": [
             {
@@ -1115,17 +1337,17 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "et",
               "text": "Ethanol",
-              "why": "A CH₃ and a CH₂, no CH. DEPT-90 shows nothing."
+              "why": "Ethanol has a CH₃ plus a CH₂ but no CH, so DEPT-90 shows nothing."
             },
             {
               "id": "tba",
               "text": "2-Methylpropan-2-ol",
-              "why": "CH₃ carbons and a carbon with no H. Neither appears in DEPT-90."
+              "why": "Its carbons are CH₃ groups plus one carbon with no H. DEPT-90 shows neither kind."
             }
           ]
         }
       },
-      "explanation": "DEPT-90 shows CH carbons only, so it picks out every C bonded to exactly one H.",
+      "explanation": "DEPT-90 shows a carbon only if it carries exactly one H. CH₃ and CH₂ carbons vanish along with carbons that have none, so any peak left belongs to a carbon with exactly one H, here the middle carbon of propan-2-ol.",
       "provenance": "scripts/u6_pools.py: rule 4, H count on each carbon. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: DEPT-90 shows CH only; DEPT-135 shows CH and CH3 up, CH2 down, and no quaternary C (the experiment's definition).",
       "placeholder": true
     },
@@ -1143,18 +1365,18 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many of tert-butylbenzene's ¹³C signals vanish in DEPT-135.",
+          "prompt": "In the DEPT-135 of tert-butylbenzene, count the ¹³C signals that vanish.",
           "correctOptionId": "2",
           "options": [
             {
               "id": "0",
               "text": "Zero",
-              "why": "Carbons with no H give no DEPT signal, and this molecule has two kinds."
+              "why": "Carbons with no H give no DEPT signal. This molecule has two kinds of them."
             },
             {
               "id": "2",
               "text": "Two",
-              "why": "The central C of the tert-butyl group and the ring carbon it is bonded to: both have no H."
+              "why": "Two carbons carry no H, the central C of the tert-butyl group plus the ring carbon it sits on. Both vanish."
             },
             {
               "id": "1",
@@ -1164,7 +1386,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Compare the full ¹³C spectrum with DEPT-135: whatever disappears is a carbon with no H.",
+      "explanation": "DEPT shows only carbons that carry H, so lay it beside the full ¹³C spectrum. Whatever disappears is a carbon with no H.",
       "provenance": "scripts/u6_pools.py: rule 4, carbon classes with no H. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: DEPT-90 shows CH only; DEPT-135 shows CH and CH3 up, CH2 down, and no quaternary C (the experiment's definition).",
       "placeholder": true
     },
@@ -1184,14 +1406,14 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the m/z of butan-2-one's molecular ion.",
-          "brief": "Mass with the most common isotope of each element.",
+          "prompt": "For butan-2-one, choose the m/z of the molecular ion.",
+          "brief": "Use the mass of the most common isotope of each element.",
           "correctOptionId": "m",
           "options": [
             {
               "id": "m",
               "text": "m/z 72",
-              "why": "C₄H₈O with the most common isotopes, ¹²C, ¹H and ¹⁶O, weighs 72."
+              "why": "Take the commonest isotope of each element. On that count C₄H₈O weighs 72."
             },
             {
               "id": "m1",
@@ -1206,7 +1428,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The molecular ion is the intact molecule with one electron removed, so its m/z is the molecular mass.",
+      "explanation": "The molecular ion is the intact molecule with one electron removed, which is why its m/z is the molecular mass.",
       "provenance": "scripts/u6_pools.py: rule 5, lightest-isotope peak of the computed cluster, checked against RDKit's monoisotopic mass. Textbook check still owed: OpenStax Organic Chemistry ch. 12 (mass spectrometry) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1224,28 +1446,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the molecular ion pattern of 1-bromopropane.",
+          "prompt": "Choose the molecular ion pattern of 1-bromopropane.",
           "correctOptionId": "eq",
           "options": [
             {
               "id": "third",
               "text": "M+2 about a third of M",
-              "why": "That is chlorine's pattern, from ³⁵Cl and ³⁷Cl at about three to one."
+              "why": "Chlorine gives that pattern. Its ³⁵Cl outnumbers ³⁷Cl about three to one."
             },
             {
               "id": "none",
               "text": "M+2 small or missing",
-              "why": "Bromine has two common isotopes two mass units apart, so M+2 is large."
+              "why": "Bromine has two common isotopes two mass units apart, which makes M+2 large."
             },
             {
               "id": "eq",
               "text": "M and M+2 nearly equal",
-              "why": "⁷⁹Br and ⁸¹Br are near half and half, so M+2 is 97 percent of M."
+              "why": "Bromine is close to half ⁷⁹Br, half ⁸¹Br. That puts M+2 at 97 percent of M."
             }
           ]
         }
       },
-      "explanation": "One Br gives two molecular ion peaks two units apart, nearly the same height.",
+      "explanation": "One Br gives two molecular ion peaks two units apart at nearly the same height, because ⁷⁹Br is about as common as ⁸¹Br.",
       "provenance": "scripts/u6_pools.py: rule 5, isotope cluster from RDKit abundances. Textbook check still owed: OpenStax Organic Chemistry ch. 12 (mass spectrometry) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1263,28 +1485,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the molecular ion pattern of chloroethane.",
+          "prompt": "For chloroethane, choose the molecular ion pattern.",
           "correctOptionId": "third",
           "options": [
             {
               "id": "none",
               "text": "M+2 small or missing",
-              "why": "Chlorine has a common heavy isotope two units up, so M+2 is clear."
+              "why": "Chlorine has a common heavy isotope two units up. That gives a clear M+2."
             },
             {
               "id": "third",
               "text": "M+2 about a third of M",
-              "why": "³⁵Cl is about three quarters of chlorine and ³⁷Cl a quarter, so M+2 is 32 percent of M."
+              "why": "About three quarters of chlorine is ³⁵Cl, the rest ³⁷Cl. So M+2 comes out at 32 percent of M."
             },
             {
               "id": "eq",
               "text": "M and M+2 nearly equal",
-              "why": "That is bromine's pattern. Chlorine's heavy isotope is the minor one."
+              "why": "That is bromine's pattern, whereas chlorine's heavy isotope is the minor one."
             }
           ]
         }
       },
-      "explanation": "One Cl gives an M+2 peak about a third the height of M.",
+      "explanation": "One Cl gives an M+2 peak about a third the height of M, since ³⁵Cl is about three quarters of chlorine and ³⁷Cl a quarter.",
       "provenance": "scripts/u6_pools.py: rule 5, isotope cluster from RDKit abundances. Textbook check still owed: OpenStax Organic Chemistry ch. 12 (mass spectrometry) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1302,7 +1524,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the compound whose M and M+2 peaks are nearly equal.",
+          "prompt": "One of these gives M and M+2 peaks of nearly equal height.",
           "correctOptionId": "br",
           "options": [
             {
@@ -1318,17 +1540,17 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "f",
               "text": "Fluorobenzene",
-              "why": "Fluorine has one natural isotope, ¹⁹F, so it adds no M+2 peak."
+              "why": "Fluorine exists only as ¹⁹F. With no heavier isotope it gives no M+2."
             },
             {
               "id": "br",
               "text": "Bromobenzene",
-              "why": "Bromine's two isotopes, 79 and 81, are near half and half."
+              "why": "Bromine is nearly half ⁷⁹Br, half ⁸¹Br, so its two peaks match in height."
             }
           ]
         }
       },
-      "explanation": "An M+2 nearly as tall as M is the signature of one bromine.",
+      "explanation": "An M+2 nearly as tall as M points to one bromine, since bromine's two isotopes are close to equally common.",
       "provenance": "scripts/u6_pools.py: rule 5, isotope cluster from RDKit abundances. Textbook check still owed: OpenStax Organic Chemistry ch. 12 (mass spectrometry) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1346,28 +1568,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the compound whose molecular ion has an odd m/z.",
+          "prompt": "One of these compounds has its molecular ion at an odd m/z.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "bu",
               "text": "Butane",
-              "why": "No N: m/z 58, even, like every hydrocarbon."
+              "why": "Butane has no N, so its m/z of 58 is even, like every hydrocarbon's."
             },
             {
               "id": "amine",
               "text": "Propan-1-amine",
-              "why": "One N makes the mass odd: m/z 59. Odd molecular ion, odd number of N."
+              "why": "One N makes the mass odd, m/z 59. An odd molecular ion means an odd number of N."
             },
             {
               "id": "ol",
               "text": "Propan-1-ol",
-              "why": "No N: m/z 60, even. Oxygen keeps the mass even."
+              "why": "With no N, its m/z of 60 is even. Oxygen doesn't change that."
             }
           ]
         }
       },
-      "explanation": "The nitrogen rule: an odd molecular ion means an odd number of nitrogens.",
+      "explanation": "The nitrogen rule says an odd molecular ion means an odd number of nitrogens. Nitrogen's own mass, 14, is even, but each N brings one extra H to the formula, so one N tips the total to odd.",
       "provenance": "scripts/u6_pools.py: rule 5, nominal masses computed; the nitrogen rule is read off them. Textbook check still owed: OpenStax Organic Chemistry ch. 12 (mass spectrometry) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1385,23 +1607,23 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the compound with the tallest M+1 peak compared with M.",
+          "prompt": "Choose the compound with the tallest M+1 peak compared with M.",
           "correctOptionId": "dec",
           "options": [
             {
               "id": "hex",
               "text": "Hexane",
-              "why": "Six carbons: M+1 is 7 percent of M, less than decane's."
+              "why": "Six carbons put M+1 at 7 percent of M, short of decane's."
             },
             {
               "id": "but",
               "text": "Butane",
-              "why": "Four carbons: M+1 is only 4 percent of M."
+              "why": "With only four carbons, butane has the fewest chances at a ¹³C. Its M+1 is 4 percent of M."
             },
             {
               "id": "dec",
               "text": "Decane",
-              "why": "Ten carbons, ten chances to hold a ¹³C: M+1 is 11 percent of M."
+              "why": "Ten carbons are ten chances to hold a ¹³C, so M+1 is 11 percent of M."
             }
           ]
         }
@@ -1424,13 +1646,13 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the two tallest molecular ion peaks of bromomethane.",
+          "prompt": "Bromomethane shows two tall molecular ion peaks. Choose their m/z values.",
           "correctOptionId": "r",
           "options": [
             {
               "id": "one",
               "text": "m/z 94 and 95",
-              "why": "M+1 from ¹³C is small with one carbon. The partner peak is ⁸¹Br, at 96."
+              "why": "With one carbon, M+1 from ¹³C is tiny. The tall partner comes from ⁸¹Br, two units up at 96."
             },
             {
               "id": "hi",
@@ -1440,12 +1662,12 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "r",
               "text": "m/z 94 and 96",
-              "why": "CH₃⁷⁹Br and CH₃⁸¹Br, two units apart and nearly equal."
+              "why": "One peak is CH₃⁷⁹Br, the other CH₃⁸¹Br. They sit two units apart at nearly equal height."
             }
           ]
         }
       },
-      "explanation": "A bromine compound shows its molecular ion twice, two mass units apart.",
+      "explanation": "A bromine compound shows its molecular ion twice, two mass units apart, because some molecules carry ⁷⁹Br while the rest carry ⁸¹Br.",
       "provenance": "scripts/u6_pools.py: rule 5, isotope cluster from RDKit abundances. Textbook check still owed: OpenStax Organic Chemistry ch. 12 (mass spectrometry) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1463,7 +1685,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the molecular ion cluster of dichloromethane.",
+          "prompt": "Choose the molecular ion cluster of dichloromethane.",
           "correctOptionId": "cl2",
           "options": [
             {
@@ -1479,12 +1701,12 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "cl2",
               "text": "M 100, M+2 64, M+4 10",
-              "why": "Two Cl: each can be 35 or 37, so M, M+2 and M+4 appear, falling off as more ³⁷Cl is needed."
+              "why": "Each Cl can be 35 or 37, so a molecule holds zero, one or two ³⁷Cl. That gives M, M+2 then M+4, shrinking as the heavy count rises."
             }
           ]
         }
       },
-      "explanation": "Each extra Cl or Br adds a peak two units higher. Their heights follow the isotope abundances.",
+      "explanation": "Each extra Cl or Br adds a peak two units higher, since one more atom can be the heavy isotope. Their heights follow the isotope abundances.",
       "provenance": "scripts/u6_pools.py: rule 5, isotope clusters of CH2Cl2, CH3Cl and CH2Br2 from RDKit abundances. Textbook check still owed: OpenStax Organic Chemistry ch. 12 (mass spectrometry) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1504,14 +1726,14 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "In COSY, pick the signal the circled CH₃ shows a cross peak with.",
+          "prompt": "Choose the signal that shares a COSY cross peak with the circled CH₃, if any.",
           "brief": "COSY shows which H are on neighbouring carbons.",
           "correctOptionId": "mid",
           "options": [
             {
               "id": "mid",
               "text": "The middle CH₂",
-              "why": "Its H sit on the carbon bonded to the CH₃ carbon: H-C-C-H, three bonds."
+              "why": "Its H sit on the carbon bonded to the CH₃ carbon, which puts them three bonds away (H-C-C-H)."
             },
             {
               "id": "cl",
@@ -1521,7 +1743,7 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "No other signal",
-              "why": "The CH₃ is split by the middle CH₂, and whatever splits a signal shows in COSY."
+              "why": "The middle CH₂ splits this CH₃ into a triplet. Any H that splits a signal shows up with it in COSY."
             }
           ]
         }
@@ -1544,7 +1766,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "In ethyl acetate's COSY, pick the signal with no cross peak.",
+          "prompt": "In ethyl acetate's COSY, choose the signal with no cross peak.",
           "correctOptionId": "ac",
           "options": [
             {
@@ -1565,7 +1787,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A singlet in ¹H has no partner in COSY.",
+      "explanation": "A singlet in ¹H has no partner in COSY, because nothing couples to it.",
       "provenance": "scripts/u6_pools.py: rule 6, H classes on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: COSY links H on bonded carbons (H-C-C-H, three bonds).",
       "placeholder": true
     },
@@ -1583,28 +1805,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick how many COSY cross-peak pairs 1-chloropropane shows.",
+          "prompt": "Count the COSY cross-peak pairs in 1-chloropropane.",
           "correctOptionId": "2",
           "options": [
             {
               "id": "2",
               "text": "Two",
-              "why": "CH₃ with the middle CH₂, and the middle CH₂ with the CH₂Cl. The two ends are too far apart."
+              "why": "The pairs are CH₃ with the middle CH₂, and the middle CH₂ with the CH₂Cl. The two ends are too far apart."
             },
             {
               "id": "3",
               "text": "Three",
-              "why": "That pairs the CH₃ with the CH₂Cl. They are four bonds apart, not neighbours."
+              "why": "That pairs the CH₃ with the CH₂Cl. Their H sit four bonds apart, too far for COSY."
             },
             {
               "id": "1",
               "text": "One",
-              "why": "The middle CH₂ couples to both ends, so it makes two pairs."
+              "why": "The middle CH₂ couples to both ends, which makes two pairs."
             }
           ]
         }
       },
-      "explanation": "Walk the chain: each bond between two H-bearing carbons gives one COSY pair.",
+      "explanation": "Walk the chain and count one COSY pair for each bond between two H-bearing carbons, because COSY only links H on neighbouring carbons.",
       "provenance": "scripts/u6_pools.py: rule 6, distinct pairs of H classes on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: COSY links H on bonded carbons (H-C-C-H, three bonds).",
       "placeholder": true
     },
@@ -1622,28 +1844,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many HSQC cross peaks butan-2-one shows.",
+          "prompt": "In the HSQC of butan-2-one, count the cross peaks.",
           "correctOptionId": "3",
           "options": [
             {
               "id": "3",
               "text": "Three",
-              "why": "Each H-bearing carbon environment, two CH₃ and one CH₂, gives one HSQC peak."
+              "why": "Three carbon environments carry H, the two different CH₃ groups plus the CH₂. Each gives one HSQC peak."
             },
             {
               "id": "4",
               "text": "Four",
-              "why": "The C=O carbon has no H, so it cannot show in HSQC."
+              "why": "The C=O carbon cannot show in HSQC, because it has no H."
             },
             {
               "id": "2",
               "text": "Two",
-              "why": "The two CH₃ groups differ, so they give separate HSQC peaks."
+              "why": "The two CH₃ groups differ. One sits on the C=O, the other on the CH₂, and each gets its own HSQC peak."
             }
           ]
         }
       },
-      "explanation": "HSQC links each H to the carbon it sits on, so carbons without H are missing.",
+      "explanation": "HSQC links each H to the carbon it sits on, which is why carbons without H are missing.",
       "provenance": "scripts/u6_pools.py: rule 6, carbon classes bearing H. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: HSQC links each H to the carbon it sits on (one bond).",
       "placeholder": true
     },
@@ -1661,28 +1883,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "In butan-2-one's HSQC, pick the carbon with no cross peak.",
+          "prompt": "Butan-2-one has one carbon with no HSQC cross peak.",
           "correctOptionId": "co",
           "options": [
             {
               "id": "me",
               "text": "The CH₃ on the C=O",
-              "why": "Three H sit on this carbon, so it shows a cross peak."
+              "why": "This carbon shows a cross peak because three H sit on it."
             },
             {
               "id": "co",
               "text": "The C=O carbon",
-              "why": "It carries no H, and HSQC only links H to the carbon they sit on."
+              "why": "It carries no H. HSQC only links an H to the carbon it sits on."
             },
             {
               "id": "ch2",
               "text": "The CH₂ carbon",
-              "why": "Two H sit on this carbon, so it shows a cross peak."
+              "why": "This carbon carries two H, which gives it a cross peak."
             }
           ]
         }
       },
-      "explanation": "A carbon with no H is invisible in HSQC; HMBC is how it gets assigned.",
+      "explanation": "A carbon with no H is invisible in HSQC, so HMBC has to place it instead.",
       "provenance": "scripts/u6_pools.py: rule 6, H count on each carbon. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: HSQC links each H to the carbon it sits on (one bond).",
       "placeholder": true
     },
@@ -1700,13 +1922,13 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "The circled CH₃'s H: pick the carbon they show no HMBC peak to.",
+          "prompt": "In HMBC, the H of the circled CH₃ show no cross peak to one carbon.",
           "correctOptionId": "far",
           "options": [
             {
               "id": "ch2",
               "text": "The CH₂ carbon",
-              "why": "Three bonds from these H, H-C-C-C, so HMBC shows it."
+              "why": "It is three bonds from these H (H-C-C-C), which is inside HMBC's reach."
             },
             {
               "id": "far",
@@ -1716,7 +1938,7 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "co",
               "text": "The C=O carbon",
-              "why": "Two bonds from these H, so HMBC links them. This is how a C=O gets placed."
+              "why": "It is two bonds from these H, close enough for HMBC to link them. HMBC is how a C=O gets placed."
             }
           ]
         }
@@ -1741,29 +1963,29 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the compound with the longest-wavelength UV absorption.",
-          "brief": "Longer conjugation, smaller gap, longer wavelength.",
+          "prompt": "Choose the compound that absorbs UV at the longest wavelength.",
+          "brief": "A longer conjugated system has a smaller gap, so it absorbs at a longer wavelength.",
           "correctOptionId": "tri",
           "options": [
             {
               "id": "ene",
               "text": "Ethene",
-              "why": "One C=C, the largest gap here, so the shortest wavelength."
+              "why": "One C=C alone has the largest gap here, so it absorbs at the shortest wavelength."
             },
             {
               "id": "tri",
               "text": "Hexa-1,3,5-triene",
-              "why": "Three conjugated C=C: the smallest HOMO-LUMO gap of the three, so the longest wavelength."
+              "why": "Three conjugated C=C give the smallest HOMO-LUMO gap of the three, so it absorbs at the longest wavelength."
             },
             {
               "id": "di",
               "text": "Buta-1,3-diene",
-              "why": "Two conjugated C=C. One more conjugated pi bond would shrink the gap further."
+              "why": "Two conjugated C=C. A third conjugated pi bond would shrink the gap further."
             }
           ]
         }
       },
-      "explanation": "Each pi bond added to a conjugated system narrows the HOMO-LUMO gap and moves the absorption to longer wavelength.",
+      "explanation": "Each pi bond added to a conjugated system narrows the HOMO-LUMO gap. Less energy then lifts an electron across it, so the absorption moves to longer wavelength.",
       "provenance": "scripts/u6_pools.py: rule 7, pi bonds in the largest conjugated system. Textbook check still owed: OpenStax Organic Chemistry ch. 14 (conjugated compounds and ultraviolet spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: more pi bonds in one conjugated system narrows the HOMO-LUMO gap, so lambda max is longer (the Unit 1 MO trend).",
       "placeholder": true
     },
@@ -1781,28 +2003,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the conjugated diene.",
+          "prompt": "Of these three, one is a conjugated diene.",
           "correctOptionId": "13",
           "options": [
             {
               "id": "15",
               "text": "Hexa-1,5-diene",
-              "why": "Two CH₂ groups separate the C=C. Isolated, not conjugated."
+              "why": "Two CH₂ groups separate the C=C bonds, which leaves them isolated."
             },
             {
               "id": "13",
               "text": "Penta-1,3-diene",
-              "why": "The two C=C are joined by one single bond, so their p orbitals overlap in one system."
+              "why": "One single bond links the two C=C, so their p orbitals overlap in one system."
             },
             {
               "id": "14",
               "text": "Penta-1,4-diene",
-              "why": "A CH₂ sits between the two C=C. Its sp³ carbon breaks the overlap: two isolated alkenes."
+              "why": "A CH₂ sits between the two C=C. Its sp³ carbon breaks the overlap, which leaves two isolated alkenes."
             }
           ]
         }
       },
-      "explanation": "Conjugated pi bonds alternate with single bonds. One sp³ carbon in between isolates them.",
+      "explanation": "Conjugated pi bonds alternate with single bonds. One sp³ carbon in between isolates them, because it has no p orbital to carry the overlap across.",
       "provenance": "scripts/u6_pools.py: rule 7, RDKit conjugation flags on the single bonds. Textbook check still owed: OpenStax Organic Chemistry ch. 14 (conjugated compounds and ultraviolet spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1820,28 +2042,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the ring compound that absorbs at the longest UV wavelength.",
+          "prompt": "Of these three rings, choose the one that absorbs at the longest UV wavelength.",
           "correctOptionId": "13",
           "options": [
             {
               "id": "14",
               "text": "Cyclohexa-1,4-diene",
-              "why": "Two C=C, but CH₂ groups separate them. Each absorbs like a lone alkene."
+              "why": "It has two C=C, but CH₂ groups separate them, so each absorbs like a lone alkene."
             },
             {
               "id": "ene",
               "text": "Cyclohexene",
-              "why": "One C=C, nothing to conjugate with."
+              "why": "It has one C=C and nothing for it to conjugate with."
             },
             {
               "id": "13",
               "text": "Cyclohexa-1,3-diene",
-              "why": "Its two C=C are conjugated, one system of four p orbitals."
+              "why": "Its two C=C share one conjugated system of four p orbitals."
             }
           ]
         }
       },
-      "explanation": "Counting C=C is not enough. Only pi bonds in one conjugated system lengthen the wavelength.",
+      "explanation": "Counting C=C is not enough. Only pi bonds in one conjugated system shrink the HOMO-LUMO gap, so only they lengthen the wavelength.",
       "provenance": "scripts/u6_pools.py: rule 7, pi bonds in the largest conjugated system. Textbook check still owed: OpenStax Organic Chemistry ch. 14 (conjugated compounds and ultraviolet spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: more pi bonds in one conjugated system narrows the HOMO-LUMO gap, so lambda max is longer (the Unit 1 MO trend).",
       "placeholder": true
     },
@@ -1859,28 +2081,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the compound whose C=C and C=O are conjugated.",
+          "prompt": "Choose the compound whose C=C shares a conjugated system with its C=O.",
           "correctOptionId": "conj",
           "options": [
             {
               "id": "conj",
               "text": "But-3-en-2-one",
-              "why": "The C=C and C=O are joined by one single bond: one conjugated system."
+              "why": "Only one single bond lies between the C=C and the C=O, which joins the two into one conjugated system."
             },
             {
               "id": "one",
               "text": "Pent-4-en-2-one",
-              "why": "A CH₂ separates the C=C from the C=O, so they are isolated."
+              "why": "A CH₂ separates the C=C from the C=O. That sp³ carbon isolates them."
             },
             {
               "id": "two",
               "text": "Hex-5-en-2-one",
-              "why": "Two CH₂ groups separate them. Not conjugated."
+              "why": "Two CH₂ groups separate the C=C from the C=O, which is too far for them to conjugate."
             }
           ]
         }
       },
-      "explanation": "A C=O conjugates like a C=C does, when only one single bond separates it from the next pi bond.",
+      "explanation": "A C=O's pi bond is made from p orbitals too, so it conjugates like a C=C does when only one single bond separates it from the next pi bond. Put an sp³ carbon in between and the overlap breaks.",
       "provenance": "scripts/u6_pools.py: rule 7, RDKit conjugation flags on the single bonds. Textbook check still owed: OpenStax Organic Chemistry ch. 14 (conjugated compounds and ultraviolet spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1898,18 +2120,18 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many π bonds share one conjugated system in octa-1,3,7-triene.",
+          "prompt": "Count the π bonds in one conjugated system of octa-1,3,7-triene.",
           "correctOptionId": "2",
           "options": [
             {
               "id": "1",
               "text": "One",
-              "why": "C1=C2 and C3=C4 are separated by one single bond, so they do conjugate."
+              "why": "C1=C2 and C3=C4 do conjugate, because only one single bond separates them."
             },
             {
               "id": "2",
               "text": "Two",
-              "why": "C1=C2 and C3=C4 are conjugated. The C7=C8 bond sits past two CH₂ groups, on its own."
+              "why": "C1=C2 conjugates with C3=C4. The C7=C8 bond sits past two CH₂ groups, on its own."
             },
             {
               "id": "3",
@@ -1919,7 +2141,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Count only the pi bonds you can reach through alternating single bonds.",
+      "explanation": "Count only the pi bonds you can reach through alternating single bonds, since an sp³ carbon breaks the chain of overlap.",
       "provenance": "scripts/u6_pools.py: rule 7, pi bonds in the largest conjugated system. Textbook check still owed: OpenStax Organic Chemistry ch. 14 (conjugated compounds and ultraviolet spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1937,13 +2159,13 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the compound that is not conjugated.",
+          "prompt": "Two of these molecules have conjugated pi bonds. Choose the one that doesn't.",
           "correctOptionId": "14",
           "options": [
             {
               "id": "enone",
               "text": "But-3-en-2-one",
-              "why": "C=C, single bond, C=O: conjugated through the carbonyl."
+              "why": "Its C=C and C=O are one single bond apart, which lets them conjugate through the carbonyl."
             },
             {
               "id": "14",
@@ -1953,12 +2175,12 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "13",
               "text": "Buta-1,3-diene",
-              "why": "C=C, single bond, C=C: the textbook conjugated diene."
+              "why": "Two C=C with one single bond between them make the textbook conjugated diene."
             }
           ]
         }
       },
-      "explanation": "Look between the pi bonds: a single bond alone conjugates, an sp³ carbon isolates.",
+      "explanation": "Look between the pi bonds. A single bond alone lets them conjugate, while an sp³ carbon isolates them because it has no p orbital.",
       "provenance": "scripts/u6_pools.py: rule 7, RDKit conjugation flags on the single bonds. Textbook check still owed: OpenStax Organic Chemistry ch. 14 (conjugated compounds and ultraviolet spectroscopy) (CC BY-NC-SA), not read in this run.",
       "placeholder": true
     },
@@ -1978,19 +2200,19 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Butan-2-one shows a strong, sharp band at 1715 cm⁻¹. Pick the bond behind it.",
+          "prompt": "Butan-2-one shows a strong, sharp band at 1715 cm⁻¹. Choose the bond behind it.",
           "brief": "Each kind of bond absorbs in its own range of the IR spectrum.",
           "correctOptionId": "co",
           "options": [
             {
               "id": "oh",
               "text": "O-H",
-              "why": "An alcohol O-H sits much higher, 3400 to 3650 cm⁻¹, and butan-2-one has no O-H."
+              "why": "An alcohol O-H sits much higher, 3400 to 3650 cm⁻¹. Butan-2-one has no O-H anyway."
             },
             {
               "id": "cn",
               "text": "C≡N",
-              "why": "A nitrile's C≡N is near 2250 cm⁻¹, and butan-2-one has no nitrogen."
+              "why": "A nitrile's C≡N shows near 2250 cm⁻¹, nowhere near 1715. Butan-2-one has no nitrogen either."
             },
             {
               "id": "co",
@@ -2000,7 +2222,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Each bond stretches in its own range. A strong, sharp band from 1670 to 1780 cm⁻¹ is a C=O.",
+      "explanation": "Each kind of bond has its own range because its stiffness and the masses of its atoms set where it absorbs. Stiffer bonds and lighter atoms absorb higher. A strong, sharp band from 1670 to 1780 cm⁻¹ is a C=O.",
       "provenance": "scripts/u6_pools.py: carbonyl band, butan-2-one's groups by RDKit substructure match. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2018,13 +2240,13 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A strong band at 1715 cm⁻¹ and no O-H band. Pick the compound.",
+          "prompt": "A strong band at 1715 cm⁻¹ with an empty O-H region fits one compound.",
           "correctOptionId": "one",
           "options": [
             {
               "id": "ol",
               "text": "Pentan-1-ol",
-              "why": "An alcohol shows its O-H at 3400 to 3650 cm⁻¹ and has no C=O to give 1715."
+              "why": "An alcohol would show its O-H at 3400 to 3650 cm⁻¹. It has no C=O to give 1715."
             },
             {
               "id": "acid",
@@ -2034,12 +2256,12 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "Pentan-3-one",
-              "why": "A C=O and nothing else: the 1715 band with an empty O-H region."
+              "why": "A ketone has a C=O but no O-H. You get the 1715 band over an empty O-H region."
             }
           ]
         }
       },
-      "explanation": "Read the carbonyl range and the O-H range together: a C=O with no O-H is a ketone, an aldehyde or an ester.",
+      "explanation": "Read the carbonyl range and the O-H range together, because a C=O alone could belong to a ketone, an aldehyde, an ester or an acid. An empty O-H region rules out the acid.",
       "provenance": "scripts/u6_pools.py: each option's groups by RDKit substructure match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2057,23 +2279,23 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A band at 3400 to 3650 cm⁻¹ and none from 1670 to 1780. Pick the compound.",
+          "prompt": "With a band at 3400 to 3650 cm⁻¹ and nothing from 1670 to 1780, choose the compound.",
           "correctOptionId": "ol",
           "options": [
             {
               "id": "ol",
               "text": "Butan-1-ol",
-              "why": "The O-H gives the band at 3400 to 3650, and with no C=O the carbonyl range is empty."
+              "why": "The O-H gives the band at 3400 to 3650. With no C=O, the carbonyl range stays empty."
             },
             {
               "id": "al",
               "text": "Butanal",
-              "why": "An aldehyde's C=O would fill the 1670 to 1780 range, and it has no O-H."
+              "why": "An aldehyde's C=O would fill the 1670 to 1780 range. It also lacks an O-H."
             },
             {
               "id": "ether",
               "text": "Ethoxyethane",
-              "why": "An ether has C-O bonds but no O-H, so nothing appears at 3400 to 3650."
+              "why": "An ether has C-O bonds but no O-H. Without an O-H nothing appears at 3400 to 3650."
             }
           ]
         }
@@ -2096,7 +2318,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "An intense band near 2250 cm⁻¹. Pick the compound.",
+          "prompt": "An intense band near 2250 cm⁻¹ comes from one compound here.",
           "correctOptionId": "cn",
           "options": [
             {
@@ -2112,12 +2334,12 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "Pentan-2-one",
-              "why": "A ketone's C=O sits at 1715 cm⁻¹, not near 2250."
+              "why": "A ketone's C=O band is down at 1715 cm⁻¹."
             }
           ]
         }
       },
-      "explanation": "An intense band near 2250 cm⁻¹ is the C≡N of a nitrile.",
+      "explanation": "An intense band near 2250 cm⁻¹ is the C≡N of a nitrile, since 2000 to 2500 is where triple bonds absorb.",
       "provenance": "scripts/u6_pools.py: each option's groups by RDKit substructure match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2135,13 +2357,13 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "A very broad band from 2500 to 3300 cm⁻¹, and one near 1710. Pick the compound.",
+          "prompt": "A very broad band from 2500 to 3300 cm⁻¹ and another near 1710 fit one compound.",
           "correctOptionId": "acid",
           "options": [
             {
               "id": "ester",
               "text": "Ethyl acetate",
-              "why": "An ester has the C=O but no O-H, so nothing broad appears from 2500 to 3300."
+              "why": "An ester has the C=O but no O-H, which leaves nothing broad from 2500 to 3300."
             },
             {
               "id": "acid",
@@ -2151,12 +2373,12 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "ol",
               "text": "Butan-1-ol",
-              "why": "An alcohol's O-H sits at 3400 to 3650 cm⁻¹, and it has no C=O for the 1710 band."
+              "why": "An alcohol's O-H sits higher, at 3400 to 3650 cm⁻¹. There is no C=O for the 1710 band either."
             }
           ]
         }
       },
-      "explanation": "Only a carboxylic acid has both: an O-H band so broad it runs down to 2500 cm⁻¹, and a C=O near 1710.",
+      "explanation": "Acid molecules pair up, held by two strong hydrogen bonds, and that spreads the O-H stretch so far it runs down to 2500 cm⁻¹. Add the C=O near 1710 and you have the one compound here with both bands. The alcohol has no C=O, and the ester has no O-H.",
       "provenance": "scripts/u6_pools.py: each option's groups by RDKit substructure match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2174,28 +2396,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Cyclohexanol is oxidised to cyclohexanone. Pick the IR change that shows it.",
+          "prompt": "Oxidising cyclohexanol gives cyclohexanone. Choose the IR change that shows it.",
           "correctOptionId": "fwd",
           "options": [
             {
               "id": "fwd",
               "text": "O-H band gone, a band at 1715 appears",
-              "why": "The O-H at 3400 to 3650 cm⁻¹ leaves with the alcohol, and the new C=O shows at 1715."
+              "why": "The O-H at 3400 to 3650 cm⁻¹ leaves with the alcohol. In its place a C=O band appears at 1715."
             },
             {
               "id": "back",
               "text": "1715 band gone, an O-H band appears",
-              "why": "That is the reverse, a ketone reduced to an alcohol."
+              "why": "That is the reverse, what you would see when a ketone gets reduced to an alcohol."
             },
             {
               "id": "cn",
               "text": "A band near 2250 appears",
-              "why": "2250 cm⁻¹ is a C≡N. Oxidation adds no nitrogen."
+              "why": "2250 cm⁻¹ is a C≡N, and oxidation adds no nitrogen."
             }
           ]
         }
       },
-      "explanation": "IR follows a reaction by the groups it makes and breaks: oxidising an alcohol to a ketone trades the O-H band for a C=O band.",
+      "explanation": "IR follows a reaction by the groups it makes and breaks, so oxidising an alcohol to a ketone trades the O-H band for a C=O band.",
       "provenance": "scripts/u6_pools.py: starting material and product groups by RDKit substructure match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2213,7 +2435,7 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Every C-H band sits just below 3000 cm⁻¹, none above. Pick the compound.",
+          "prompt": "Every C-H band sits below 3000 cm⁻¹. Choose the hydrocarbon.",
           "correctOptionId": "ane",
           "options": [
             {
@@ -2224,17 +2446,17 @@ export const U6_POOLS: UnitPools = {
             {
               "id": "ane",
               "text": "Hexane",
-              "why": "Only sp³ C-H, and those stretch just below 3000, from 2850 to 2960 cm⁻¹."
+              "why": "Hexane has only sp³ C-H. Those stretch below 3000, from 2850 to 2960 cm⁻¹."
             },
             {
               "id": "ene",
               "text": "Hex-1-ene",
-              "why": "Its =C-H bonds stretch just above 3000, from 3020 to 3100 cm⁻¹."
+              "why": "Its =C-H bonds stretch above the line, from 3020 to 3100 cm⁻¹."
             }
           ]
         }
       },
-      "explanation": "Read the 3000 line: sp³ C-H just below it, alkene and aromatic C-H just above, a terminal alkyne C-H sharp at 3300.",
+      "explanation": "Read the 3000 line. An sp³ C-H sits below it. Alkene and aromatic C-H sit above, because more s character makes a shorter, stiffer bond; a terminal alkyne C-H, with more s character still, is sharp at 3300.",
       "provenance": "scripts/u6_pools.py: each option's C-H by RDKit hybridisation match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2252,18 +2474,18 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Below 1500 cm⁻¹ the spectrum is crowded with bands. Pick what that region is for.",
+          "prompt": "Below 1500 cm⁻¹ the spectrum fills with crowded bands. Choose what that region is for.",
           "correctOptionId": "fp",
           "options": [
             {
               "id": "fp",
               "text": "Matching a known compound's spectrum",
-              "why": "The pattern below 1500 is unique to each compound, so it is called the fingerprint region: you match it, you do not read it band by band."
+              "why": "The pattern below 1500 is unique to each compound, which is why people call it the fingerprint region. You match the whole pattern against a known spectrum instead of reading it band by band."
             },
             {
               "id": "grp",
               "text": "Reading which groups are present",
-              "why": "Groups are read above 1500: O-H, N-H and C-H from 2500 to 4000, triple bonds from 2000 to 2500, C=O and C=C from 1500 to 2000."
+              "why": "You read groups above 1500. Single bonds to H sit from 2500 to 4000, triple bonds from 2000 to 2500, double bonds such as C=O from 1500 to 2000."
             },
             {
               "id": "co",
@@ -2273,7 +2495,7 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Read the 1500 line: above it each band names a bond, below it is the fingerprint region, matched as a whole pattern.",
+      "explanation": "Read the 1500 line. Above it each band names a bond. Below it lies the fingerprint region, where so many bands crowd together that you match it as a whole pattern.",
       "provenance": "scripts/u6_pools.py: region boundaries quoted from OpenStax 12.7; no molecule, so nothing for RDKit to match. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2291,28 +2513,28 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Two sharp bands between 3300 and 3500 cm⁻¹. Pick the compound.",
+          "prompt": "Two sharp bands between 3300 and 3500 cm⁻¹ point to one of these compounds.",
           "correctOptionId": "pri",
           "options": [
             {
               "id": "pri",
               "text": "Butan-1-amine",
-              "why": "An NH₂ has two N-H bonds stretching in step and out of step: two bands."
+              "why": "An NH₂ has two N-H bonds that stretch in step and out of step, which gives two bands."
             },
             {
               "id": "sec",
               "text": "N-Ethylethanamine",
-              "why": "A secondary amine has one N-H, so it gives one band there."
+              "why": "One N-H in a secondary amine means one band."
             },
             {
               "id": "ter",
               "text": "N,N-Dimethylethanamine",
-              "why": "A tertiary amine has no N-H at all, so nothing appears there."
+              "why": "With no N-H at all, a tertiary amine shows nothing there."
             }
           ]
         }
       },
-      "explanation": "Count the N-H bands: two for a primary amine, one for a secondary, none for a tertiary. N-H is sharper than a broad O-H.",
+      "explanation": "Count the N-H bands. A primary amine shows two, since its two N-H bonds stretch in step and out of step; a secondary shows one, a tertiary none. N-H bands are also sharper than a broad O-H.",
       "provenance": "scripts/u6_pools.py: N-H count on each option's nitrogen by RDKit substructure match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2330,13 +2552,13 @@ export const U6_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the compound whose C=O band sits lowest.",
+          "prompt": "Of these, choose the compound whose C=O band sits at the lowest wavenumber.",
           "correctOptionId": "conj",
           "options": [
             {
               "id": "conj",
               "text": "Acetophenone",
-              "why": "The ring conjugates with the C=O and lowers it to about 1690 cm⁻¹."
+              "why": "The ring conjugates with the C=O, giving it some single-bond character. That lowers the band to about 1690 cm⁻¹."
             },
             {
               "id": "one",
@@ -2351,7 +2573,3259 @@ export const U6_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Read C=O shifts from the 1715 ketone: conjugation, or an amide's N, lowers it toward 1690; an ester's O raises it toward 1735.",
+      "explanation": "Read C=O shifts from the 1715 ketone. Conjugation, or an amide's N, shares electrons with the C=O by resonance. That gives the C=O some single-bond character, so the weaker bond absorbs lower, toward 1690. An ester's extra O pulls electron density through the sigma bond instead. The C=O gets shorter and stiffer, and its band climbs toward 1735.",
+      "provenance": "scripts/u6_pools.py: each option's carbonyl kind by RDKit substructure match, read against the cited C=O bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+  ],
+  "u6-shift": [
+    {
+      "id": "u6-shift-meet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-shift-meet",
+          "node": "u6-shift",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "On a ¹H spectrum, downfield is one direction. Choose it.",
+          "brief": "Chemical shift, in ppm, says where along the spectrum a signal sits.",
+          "correctOptionId": "left",
+          "options": [
+            {
+              "id": "left",
+              "text": "To the left, at larger ppm",
+              "why": "Downfield means left, toward larger ppm. H there have less electron density around them, which is called deshielded."
+            },
+            {
+              "id": "right",
+              "text": "To the right, at smaller ppm",
+              "why": "That is upfield. H there keep more electron density around them, which shields them."
+            },
+            {
+              "id": "more",
+              "text": "Toward more shielded H",
+              "why": "A common mix-up. Downfield H are deshielded, with less electron density around them."
+            }
+          ]
+        }
+      },
+      "explanation": "The ppm scale grows to the left. Downfield, deshielded and further left all mean the same thing: less electron density around the H.",
+      "provenance": "scripts/u6_pools.py: definition of the ppm scale; downfield equals deshielded, COURSE-OUTLINE-ORGO2.md section 3 (spectroscopy_nmr). Textbook check still owed: OpenStax Organic Chemistry ch. 13 (chemical shifts in 1H NMR) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-shift-clpr",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-shift-clpr",
+          "node": "u6-shift",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "In 1-chloropropane, choose the H that sit furthest downfield.",
+          "correctOptionId": "cl",
+          "options": [
+            {
+              "id": "cl",
+              "text": "The H on the CH₂ bonded to Cl",
+              "why": "Their carbon carries Cl, which puts them in the 2.2 to 4 ppm range, left of every other H here."
+            },
+            {
+              "id": "mid",
+              "text": "The H on the middle CH₂",
+              "why": "Only carbons surround this CH₂, so it sits with plain alkane H, 0.9 to 1.8 ppm."
+            },
+            {
+              "id": "me",
+              "text": "The H on the CH₃",
+              "why": "These are plain alkane H, 0.9 to 1.8 ppm, at the right of the spectrum."
+            }
+          ]
+        }
+      },
+      "explanation": "An electronegative atom on a carbon pulls electron density away from that carbon's H. Less density means less shielding, so those H sit further left.",
+      "provenance": "scripts/u6_pools.py: rule 8: environments by RDKit, ranges from the cited table, order checked by the predictor. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (chemical shifts in 1H NMR) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-shift-why-ewg",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-shift-why-ewg",
+          "node": "u6-shift",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Choose why 1-chloropropane's CH₂Cl H sit furthest left.",
+          "correctOptionId": "pull",
+          "options": [
+            {
+              "id": "pull",
+              "text": "Cl pulls electron density away from them",
+              "why": "Cl is electronegative. It draws density off the CH₂, so those H are deshielded and sit downfield. This pull through bonds is called induction."
+            },
+            {
+              "id": "nbr",
+              "text": "They have the most H next door",
+              "why": "A common mix-up. H next door set the splitting, not the shift. The shift reads what sits on the carbon."
+            },
+            {
+              "id": "own",
+              "text": "Cl's own H show up there",
+              "why": "Cl carries no H, so it gives no ¹H signal of its own."
+            }
+          ]
+        }
+      },
+      "explanation": "Shift reads an H's surroundings. An electronegative neighbour such as Cl, O or N pulls density away, which deshields the H and moves it left.",
+      "provenance": "scripts/u6_pools.py: rule 8: the CH2Cl's environment by RDKit; the reason is the cited table's own entry for H on a C bonded to a halogen. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (chemical shifts in 1H NMR) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-shift-aromatic",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-shift-aromatic",
+          "node": "u6-shift",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "In ethylbenzene, choose the H that sit furthest downfield.",
+          "correctOptionId": "ring",
+          "options": [
+            {
+              "id": "ch2",
+              "text": "The H on the CH₂",
+              "why": "A CH₂ on a ring sits at 2 to 2.7 ppm, well right of the ring H."
+            },
+            {
+              "id": "ch3",
+              "text": "The H on the CH₃",
+              "why": "These are plain alkane H, 0.9 to 1.8 ppm, the furthest right."
+            },
+            {
+              "id": "ring",
+              "text": "The H on the ring",
+              "why": "Ring H sit at 6.5 to 8 ppm. The ring's circulating pi electrons deshield them."
+            }
+          ]
+        }
+      },
+      "explanation": "H on a benzene ring sit far downfield, because the ring's circulating pi electrons deshield them. No sp³ C-H comes close.",
+      "provenance": "scripts/u6_pools.py: rule 8: environments by RDKit, ranges from the cited table, order checked by the predictor. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (chemical shifts in 1H NMR) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-shift-ester-o",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-shift-ester-o",
+          "node": "u6-shift",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Methyl acetate has two CH₃ singlets. Choose the one further downfield.",
+          "correctOptionId": "och3",
+          "options": [
+            {
+              "id": "och3",
+              "text": "The CH₃ on the O",
+              "why": "It sits on a carbon bonded to an ester O, 3.7 to 4.3 ppm."
+            },
+            {
+              "id": "ch3",
+              "text": "The CH₃ on the C=O",
+              "why": "A CH₃ beside a C=O sits at 2 to 2.7 ppm, right of the OCH₃."
+            },
+            {
+              "id": "same",
+              "text": "Neither, they give one signal",
+              "why": "A common mix-up. The two CH₃ groups sit on different atoms, O and C=O, so they are two signals in different places."
+            }
+          ]
+        }
+      },
+      "explanation": "When splitting cannot help, shift can. An O on the carbon itself pulls harder than a C=O one bond further away, so the OCH₃ sits left of the CH₃ on the C=O.",
+      "provenance": "scripts/u6_pools.py: rule 8: environments by RDKit, ranges from the cited table, order checked by the predictor. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (chemical shifts in 1H NMR) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-shift-aldehyde",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-shift-aldehyde",
+          "node": "u6-shift",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "In butanal, choose the H that sit furthest downfield.",
+          "correctOptionId": "cho",
+          "options": [
+            {
+              "id": "cho",
+              "text": "The H on the C=O carbon",
+              "why": "An aldehyde H sits at 9 to 10 ppm, where few other signals land."
+            },
+            {
+              "id": "ch2",
+              "text": "The H on the CH₂ next to the C=O",
+              "why": "A CH₂ beside a C=O sits at 2 to 2.7 ppm, far right of the aldehyde H."
+            },
+            {
+              "id": "ch3",
+              "text": "The H on the CH₃",
+              "why": "These are plain alkane H, 0.9 to 1.8 ppm."
+            }
+          ]
+        }
+      },
+      "explanation": "The aldehyde H sits on the C=O carbon itself. The O pulls density away and the C=O's pi electrons deshield it further, so it lands far left.",
+      "provenance": "scripts/u6_pools.py: rule 8: environments by RDKit, ranges from the cited table, order checked by the predictor. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (chemical shifts in 1H NMR) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-shift-draw-ester",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-shift-draw-ester",
+          "node": "u6-shift",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "A C₄H₈O₂ ester: 3 H singlet, 3 H triplet, 2 H quartet at 3.7 to 4.3 ppm. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 23.5,
+                  "t": "C_4H_8O_2",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 38.5,
+                  "t": "3 H, singlet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 53.5,
+                  "t": "3 H, triplet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 68.5,
+                  "t": "2 H, quartet",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the ¹H signals"
+          },
+          "answer": {
+            "smiles": "CCOC(C)=O",
+            "inchi": "InChI=1S/C4H8O2/c1-3-6-4(2)5/h3H2,1-2H3",
+            "name": "ethyl acetate",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.4,
+                  "y1": 59.1,
+                  "x2": 42.7,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 49.0,
+                  "x2": 54.8,
+                  "y2": 56.0
+                },
+                {
+                  "x1": 65.2,
+                  "y1": 56.0,
+                  "x2": 77.3,
+                  "y2": 48.9
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 48.9,
+                  "x2": 94.6,
+                  "y2": 58.9
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 48.9,
+                  "x2": 77.3,
+                  "y2": 34.9,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 64.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 77.3,
+                  "y": 33.9,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The 2 H quartet at 3.7 to 4.3 ppm is a CH₂ on the ester O, so the ethyl sits on the O. The CH₃ singlet then sits on the C=O: ethyl acetate.",
+          "lookAt": "Splitting gives a lone CH₃ and an ethyl either way. Ask what the quartet's carbon is bonded to, an O or a C=O.",
+          "misses": [
+            {
+              "id": "u6-shift-draw-ester-miss-1",
+              "inchi": "InChI=1S/C4H8O2/c1-3-4(5)6-2/h3H2,1-2H3",
+              "smiles": "CCC(=O)OC",
+              "name": "methyl propanoate",
+              "says": "Same three signals, but its quartet is a CH₂ on the C=O, at 2 to 2.7 ppm."
+            }
+          ],
+          "brief": "The quartet's shift says what its carbon is bonded to."
+        }
+      },
+      "explanation": "Two C₄H₈O₂ esters share the singlet, triplet and quartet. Only shift separates them: an OCH₂ sits further left than a CH₂ on a C=O.",
+      "provenance": "scripts/u6_pools.py: rule 10 over the four C4H8O2 esters: rule 3 splitting, then rule 8 for the quartet's cited range. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (chemical shifts in 1H NMR) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+  ],
+  "u6-topicity": [
+    {
+      "id": "u6-top-meet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-top-meet",
+          "node": "u6-topicity",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Swap either H of dichloromethane for D and you get one compound. Choose the term.",
+          "brief": "D is deuterium, a heavy H. Swapping it in marks one H at a time.",
+          "correctOptionId": "homo",
+          "options": [
+            {
+              "id": "enan",
+              "text": "Enantiotopic",
+              "why": "Swapping each H in turn gives two mirror-image compounds. Such H are called enantiotopic."
+            },
+            {
+              "id": "dia",
+              "text": "Diastereotopic",
+              "why": "Swapping each H in turn gives two diastereomers, stereoisomers that are not mirror images. Such H are called diastereotopic."
+            },
+            {
+              "id": "homo",
+              "text": "Homotopic",
+              "why": "Both swaps give the same CHDCl₂, so the two H are homotopic, fully interchangeable."
+            }
+          ]
+        }
+      },
+      "explanation": "Test a pair of H by swapping each for D, one at a time. The same compound both times means homotopic H, which always share one signal.",
+      "provenance": "scripts/u6_pools.py: rule 9, D replacement on an RDKit 3-D embedding. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (proton equivalence) (CC BY-NC-SA), not read in this run. Rests on an authored convention: D replacement names H pairs: the same compound, homotopic; mirror images, enantiotopic, one signal in an ordinary solvent; diastereomers, diastereotopic, can give two signals (Chad's Prep 15.4 as the Unit 6 plan cites it; OpenStax Organic Chemistry 13.7 still to be read against it).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-top-homo",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-top-homo",
+          "node": "u6-topicity",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Choose the term for the two H on propane's circled CH₂.",
+          "correctOptionId": "homo",
+          "options": [
+            {
+              "id": "homo",
+              "text": "Homotopic",
+              "why": "Either swap gives the same CH₃CHDCH₃, which has no stereocentre. The two H are homotopic."
+            },
+            {
+              "id": "enan",
+              "text": "Enantiotopic",
+              "why": "Swapping each H in turn gives two mirror-image compounds. Such H are called enantiotopic."
+            },
+            {
+              "id": "dia",
+              "text": "Diastereotopic",
+              "why": "Swapping each H in turn gives two diastereomers, stereoisomers that are not mirror images. Such H are called diastereotopic."
+            }
+          ]
+        }
+      },
+      "explanation": "A CH₂ between two identical groups gives the same compound whichever H you swap, so its H are homotopic.",
+      "provenance": "scripts/u6_pools.py: rule 9, D replacement on an RDKit 3-D embedding. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (proton equivalence) (CC BY-NC-SA), not read in this run. Rests on an authored convention: D replacement names H pairs: the same compound, homotopic; mirror images, enantiotopic, one signal in an ordinary solvent; diastereomers, diastereotopic, can give two signals (Chad's Prep 15.4 as the Unit 6 plan cites it; OpenStax Organic Chemistry 13.7 still to be read against it).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-top-enantio",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-top-enantio",
+          "node": "u6-topicity",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Choose the term for the two H on bromoethane's circled CH₂.",
+          "correctOptionId": "enan",
+          "options": [
+            {
+              "id": "enan",
+              "text": "Enantiotopic",
+              "why": "Each swap makes CH₃CHDBr with a new stereocentre, one swap giving the mirror image of the other. The H are enantiotopic."
+            },
+            {
+              "id": "homo",
+              "text": "Homotopic",
+              "why": "Swapping either H gives the same compound. Homotopic H are interchangeable, so they always give one signal."
+            },
+            {
+              "id": "dia",
+              "text": "Diastereotopic",
+              "why": "Swapping each H in turn gives two diastereomers, stereoisomers that are not mirror images. Such H are called diastereotopic."
+            }
+          ]
+        }
+      },
+      "explanation": "When the two swaps give mirror images, the H are enantiotopic. That happens on a CH₂ whose other two groups differ, with no stereocentre elsewhere.",
+      "provenance": "scripts/u6_pools.py: rule 9, D replacement on an RDKit 3-D embedding. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (proton equivalence) (CC BY-NC-SA), not read in this run. Rests on an authored convention: D replacement names H pairs: the same compound, homotopic; mirror images, enantiotopic, one signal in an ordinary solvent; diastereomers, diastereotopic, can give two signals (Chad's Prep 15.4 as the Unit 6 plan cites it; OpenStax Organic Chemistry 13.7 still to be read against it).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-top-signals",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-top-signals",
+          "node": "u6-topicity",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Bromoethane's CH₂ H are enantiotopic. Choose how many ¹H signals they give.",
+          "correctOptionId": "one",
+          "options": [
+            {
+              "id": "one",
+              "text": "One signal",
+              "why": "Mirror-image surroundings are identical to the spectrometer in an ordinary solvent, so the two H share one signal."
+            },
+            {
+              "id": "two",
+              "text": "Two signals",
+              "why": "A common mix-up. Only diastereotopic H can split into two signals. Enantiotopic H give one."
+            },
+            {
+              "id": "split",
+              "text": "It depends on the splitting",
+              "why": "Splitting comes from H next door. It does not change how many signals a set gives."
+            }
+          ]
+        }
+      },
+      "explanation": "Enantiotopic H share one signal in an ordinary solvent, because their surroundings are mirror images. Only diastereotopic H can give two.",
+      "provenance": "scripts/u6_pools.py: rule 9 names the pair; one signal per enantiotopic pair is the cited convention. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (proton equivalence) (CC BY-NC-SA), not read in this run. Rests on an authored convention: D replacement names H pairs: the same compound, homotopic; mirror images, enantiotopic, one signal in an ordinary solvent; diastereomers, diastereotopic, can give two signals (Chad's Prep 15.4 as the Unit 6 plan cites it; OpenStax Organic Chemistry 13.7 still to be read against it).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-top-why",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-top-why",
+          "node": "u6-topicity",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "The two H on 2-chlorobutane's circled CH₂ can give two signals. Choose why.",
+          "correctOptionId": "dia",
+          "options": [
+            {
+              "id": "carbon",
+              "text": "They sit on different carbons",
+              "why": "Both sit on the same CH₂. Only their places in space differ."
+            },
+            {
+              "id": "dia",
+              "text": "The stereocentre next door makes them differ",
+              "why": "Swap each for D and you get two diastereomers. Diastereomers differ in shape, so these H sit in different surroundings."
+            },
+            {
+              "id": "cl",
+              "text": "The Cl splits them apart",
+              "why": "Cl carries no H, so it splits nothing. What differs is where each H sits in space."
+            }
+          ]
+        }
+      },
+      "explanation": "Next to a stereocentre, the two H of a CH₂ never trade places by any symmetry. They are diastereotopic, and their signals can differ.",
+      "provenance": "scripts/u6_pools.py: rule 9 on both enantiomers of 2-chlorobutane, D replacement on an RDKit 3-D embedding. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (proton equivalence) (CC BY-NC-SA), not read in this run. Rests on an authored convention: D replacement names H pairs: the same compound, homotopic; mirror images, enantiotopic, one signal in an ordinary solvent; diastereomers, diastereotopic, can give two signals (Chad's Prep 15.4 as the Unit 6 plan cites it; OpenStax Organic Chemistry 13.7 still to be read against it).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-top-dia",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-top-dia",
+          "node": "u6-topicity",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Choose the term for the two H on butan-2-ol's circled CH₂.",
+          "correctOptionId": "dia",
+          "options": [
+            {
+              "id": "enan",
+              "text": "Enantiotopic",
+              "why": "Swapping each H in turn gives two mirror-image compounds. Such H are called enantiotopic."
+            },
+            {
+              "id": "dia",
+              "text": "Diastereotopic",
+              "why": "The CH beside them is a stereocentre, so the two swaps give diastereomers. The H are diastereotopic."
+            },
+            {
+              "id": "homo",
+              "text": "Homotopic",
+              "why": "Swapping either H gives the same compound. Homotopic H are interchangeable, so they always give one signal."
+            }
+          ]
+        }
+      },
+      "explanation": "A CH₂ next to a stereocentre holds diastereotopic H. Their surroundings differ, so they can give two signals.",
+      "provenance": "scripts/u6_pools.py: rule 9 on both enantiomers of butan-2-ol, D replacement on an RDKit 3-D embedding. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (proton equivalence) (CC BY-NC-SA), not read in this run. Rests on an authored convention: D replacement names H pairs: the same compound, homotopic; mirror images, enantiotopic, one signal in an ordinary solvent; diastereomers, diastereotopic, can give two signals (Chad's Prep 15.4 as the Unit 6 plan cites it; OpenStax Organic Chemistry 13.7 still to be read against it).",
+      "placeholder": true
+    },
+  ],
+  "u6-pieces": [
+    {
+      "id": "u6-pc-meet-ethyl",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-pc-meet-ethyl",
+          "node": "u6-pieces",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "A 3 H triplet and a 2 H quartet. Choose the piece they make.",
+          "brief": "A piece is a group, such as an ethyl, that you can read straight off the spectrum.",
+          "correctOptionId": "et",
+          "options": [
+            {
+              "id": "et",
+              "text": "Ethyl",
+              "why": "The CH₃ sees the CH₂'s two H, a triplet. The CH₂ sees three, a quartet. They split each other, so they are one ethyl."
+            },
+            {
+              "id": "ipr",
+              "text": "Isopropyl",
+              "why": "An isopropyl gives a 6 H doublet, 1 H septet."
+            },
+            {
+              "id": "tbu",
+              "text": "tert-Butyl",
+              "why": "A tert-butyl gives a 9 H singlet."
+            }
+          ]
+        }
+      },
+      "explanation": "Signals that split each other belong to one piece. A 3 H triplet and a 2 H quartet are the two halves of an ethyl group.",
+      "provenance": "scripts/u6_pools.py: rule 11, the ethyl read off chloroethane with rules 2 and 3. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: a piece's splitting is read off a probe molecule where it hangs off an atom with no H (rule 11).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-pc-isopropyl",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-pc-isopropyl",
+          "node": "u6-pieces",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A 6 H doublet and a 1 H septet. Choose the piece.",
+          "correctOptionId": "ipr",
+          "options": [
+            {
+              "id": "et",
+              "text": "Ethyl",
+              "why": "An ethyl gives a 3 H triplet, 2 H quartet."
+            },
+            {
+              "id": "ipr",
+              "text": "Isopropyl",
+              "why": "Two matching CH₃ groups give 6 H, each split by the one CH into a doublet. The CH sees six H, a septet."
+            },
+            {
+              "id": "pr",
+              "text": "Propyl",
+              "why": "A propyl gives a 3 H triplet, 2 H sextet, 2 H triplet."
+            }
+          ]
+        }
+      },
+      "explanation": "A 6 H doublet with a 1 H septet is an isopropyl group: two CH₃ on one CH.",
+      "provenance": "scripts/u6_pools.py: rule 11, the isopropyl read off 2-chloropropane with rules 2 and 3. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: a piece's splitting is read off a probe molecule where it hangs off an atom with no H (rule 11).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-pc-why-sum",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-pc-why-sum",
+          "node": "u6-pieces",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Butan-2-one's ¹H gives an ethyl and a CH₃. Choose why you still check the formula.",
+          "correctOptionId": "noh",
+          "options": [
+            {
+              "id": "all",
+              "text": "Every atom gives a ¹H signal",
+              "why": "Only H on carbon give signals here. The C=O carbon and the O give none."
+            },
+            {
+              "id": "noh",
+              "text": "A C=O has no H, so only the formula shows it",
+              "why": "The pieces hold 3 C and 8 H. The formula, C₄H₈O, has one more C and an O: the C=O."
+            },
+            {
+              "id": "exact",
+              "text": "Integration gives exact H counts",
+              "why": "A common mix-up. Integration is a ratio. Only the formula fixes the real number of H."
+            }
+          ]
+        }
+      },
+      "explanation": "Atoms with no H, such as a C=O, an O or a carbon with four carbons on it, give no ¹H signal. Add the pieces up and compare with the formula to find them.",
+      "provenance": "scripts/u6_pools.py: rules 2 and 3 on butan-2-one, atoms counted against its RDKit formula. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-pc-tbu",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-pc-tbu",
+          "node": "u6-pieces",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "One tall 9 H singlet. Choose the piece.",
+          "correctOptionId": "tbu",
+          "options": [
+            {
+              "id": "bu",
+              "text": "Butyl",
+              "why": "A butyl gives a 3 H triplet, 2 H quintet, 2 H sextet, 2 H triplet."
+            },
+            {
+              "id": "tbu",
+              "text": "tert-Butyl",
+              "why": "Three CH₃ groups on one carbon with no H make nine matching H with nothing next door to split them."
+            },
+            {
+              "id": "ipr",
+              "text": "Isopropyl",
+              "why": "An isopropyl gives a 6 H doublet, 1 H septet."
+            }
+          ]
+        }
+      },
+      "explanation": "A 9 H singlet is a tert-butyl group: three CH₃ on a carbon that carries no H.",
+      "provenance": "scripts/u6_pools.py: rule 11, the tert-butyl read off 2-chloro-2-methylpropane with rules 2 and 3. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: a piece's splitting is read off a probe molecule where it hangs off an atom with no H (rule 11).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-pc-para",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-pc-para",
+          "node": "u6-pieces",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "The four ring H show as two 2 H doublets. Choose the ring.",
+          "correctOptionId": "para",
+          "options": [
+            {
+              "id": "ortho",
+              "text": "1-Chloro-2-methylbenzene",
+              "why": "No symmetry here, so its four ring H are four separate signals."
+            },
+            {
+              "id": "meta",
+              "text": "1-Chloro-3-methylbenzene",
+              "why": "Its four ring H sit in four different places, so four signals."
+            },
+            {
+              "id": "para",
+              "text": "1-Chloro-4-methylbenzene",
+              "why": "Symmetry pairs the four ring H into two sets of two, and each H has one ring H next door: two doublets."
+            }
+          ]
+        }
+      },
+      "explanation": "Two 2 H doublets among four ring H mean two groups opposite each other on the ring. That symmetry makes two sets of two H, each H with one neighbour.",
+      "provenance": "scripts/u6_pools.py: rules 2 and 3 on the ring carbons of each isomer, first order. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+    match({
+      "beat": {
+        "kind": "match",
+        "id": "u6-pc-match",
+        "node": "u6-pieces",
+        "conceptIds": [
+          "structure_determination"
+        ],
+        "levels": [
+          1,
+          2
+        ],
+        "presentation": "columns",
+        "prompt": "Match each pattern to the piece it comes from.",
+        "brief": "Read the H count and the splitting together.",
+        "pairs": [
+          {
+            "id": "et",
+            "left": "3 H triplet and 2 H quartet",
+            "right": "Ethyl",
+            "why": "Each half splits the other: the CH₃ sees two H, the CH₂ sees three."
+          },
+          {
+            "id": "ipr",
+            "left": "6 H doublet and 1 H septet",
+            "right": "Isopropyl",
+            "why": "Two CH₃ on one CH: the CH₃ groups see one H, the CH sees six."
+          },
+          {
+            "id": "tbu",
+            "left": "9 H singlet",
+            "right": "tert-Butyl",
+            "why": "Three CH₃ on a carbon with no H: nine matching H, nothing to split them."
+          },
+          {
+            "id": "me",
+            "left": "3 H singlet",
+            "right": "CH₃ with no H next door",
+            "why": "A CH₃ on an O, a C=O or a ring carbon with no H has nothing next door to split it."
+          }
+        ]
+      },
+      "explanation": "Each common piece has its own pattern. An ethyl is a triplet and a quartet, an isopropyl a doublet and a septet, a tert-butyl one 9 H singlet.",
+      "provenance": "scripts/u6_pools.py: rule 11, each piece read off its probe molecule with rules 2 and 3. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: a piece's splitting is read off a probe molecule where it hangs off an atom with no H (rule 11)."
+    }),
+    {
+      "id": "u6-pc-draw-ether",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-pc-draw-ether",
+          "node": "u6-pieces",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₄H₁₀O, no O-H band. ¹H: a 6 H triplet and a 4 H quartet. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 23.5,
+                  "t": "C_4H_{10}O",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 38.5,
+                  "t": "no O-H band",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 53.5,
+                  "t": "6 H, triplet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 68.5,
+                  "t": "4 H, quartet",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the data"
+          },
+          "answer": {
+            "smiles": "CCOCC",
+            "inchi": "InChI=1S/C4H10O/c1-3-5-4-2/h3-4H2,1-2H3",
+            "name": "ethoxyethane",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.4,
+                  "y1": 49.0,
+                  "x2": 42.7,
+                  "y2": 39.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 39.0,
+                  "x2": 54.8,
+                  "y2": 46.0
+                },
+                {
+                  "x1": 65.2,
+                  "y1": 46.0,
+                  "x2": 77.3,
+                  "y2": 39.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 39.0,
+                  "x2": 94.6,
+                  "y2": 49.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 54.0,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "A 6 H triplet and a 4 H quartet are two matching ethyls. Two ethyls hold four C and ten H, so the O joins them: ethoxyethane.",
+          "lookAt": "No O-H band means an ether. Read the triplet and quartet as ethyls, then count how many the H allow.",
+          "misses": [
+            {
+              "id": "u6-pc-draw-ether-miss-1",
+              "inchi": "InChI=1S/C4H10O/c1-3-4-5-2/h3-4H2,1-2H3",
+              "smiles": "CCCOC",
+              "name": "1-methoxypropane",
+              "says": "Its ¹H shows 3 H singlet, 3 H triplet, 2 H sextet, 2 H triplet, not just an ethyl."
+            },
+            {
+              "id": "u6-pc-draw-ether-miss-2",
+              "inchi": "InChI=1S/C4H10O/c1-4(2)5-3/h4H,1-3H3",
+              "smiles": "COC(C)C",
+              "name": "2-methoxypropane",
+              "says": "Its ¹H shows 6 H doublet, 3 H singlet, 1 H septet."
+            }
+          ],
+          "brief": "Scale the pieces up: the counts are double one ethyl's."
+        }
+      },
+      "explanation": "Ethoxyethane is the one C₄H₁₀O with no O-H and only an ethyl pattern. Both ethyls hang off the O, which has no H, so they match.",
+      "provenance": "scripts/u6_pools.py: rule 10 over all seven C4H10O isomers: the cited alcohol O-H band, then rules 2 and 3. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+  ],
+  "u6-isomers": [
+    {
+      "id": "u6-iso-meet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-iso-meet",
+          "node": "u6-isomers",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "These two share the formula C₂H₆O. Choose the word for them.",
+          "correctOptionId": "iso",
+          "options": [
+            {
+              "id": "res",
+              "text": "Resonance forms",
+              "why": "Resonance forms keep every atom in place and move only electrons. Here the atoms are joined differently."
+            },
+            {
+              "id": "iso",
+              "text": "Constitutional isomers",
+              "why": "Isomers share a formula. Constitutional isomers join the atoms in a different order, so their spectra differ."
+            },
+            {
+              "id": "same",
+              "text": "The same compound",
+              "why": "One has an O-H and the other doesn't, so they are different compounds."
+            }
+          ]
+        }
+      },
+      "explanation": "One formula can fit several structures. Telling them apart is what the spectra are for.",
+      "provenance": "scripts/u6_pools.py: RDKit formulas equal, canonical SMILES different. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-iso-c3h8o",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-iso-c3h8o",
+          "node": "u6-isomers",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "C₃H₈O shows no O-H band and three ¹H signals. Choose the isomer.",
+          "correctOptionId": "ether",
+          "options": [
+            {
+              "id": "ol2",
+              "text": "Propan-2-ol",
+              "why": "It has an O-H band, and symmetry leaves it two C-H signals."
+            },
+            {
+              "id": "ether",
+              "text": "Methoxyethane",
+              "why": "No O-H, so an ether. Its CH₃O, CH₂ and CH₃ sit in three different places: three signals."
+            },
+            {
+              "id": "ol1",
+              "text": "Propan-1-ol",
+              "why": "It has three C-H signals too, but its O-H gives a band at 3400 to 3650 cm⁻¹."
+            }
+          ]
+        }
+      },
+      "explanation": "Read IR first. No O-H band rules out both alcohols at once, and the signal count only has to confirm what is left.",
+      "provenance": "scripts/u6_pools.py: each isomer's O-H by RDKit substructure match; C-H signal counts by rule 2. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-iso-xylene",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-iso-xylene",
+          "node": "u6-isomers",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "This C₈H₁₀ isomer gives six ¹³C signals. Choose it.",
+          "correctOptionId": "eb",
+          "options": [
+            {
+              "id": "o",
+              "text": "1,2-Dimethylbenzene",
+              "why": "A mirror pairs its carbons, leaving four signals."
+            },
+            {
+              "id": "m",
+              "text": "1,3-Dimethylbenzene",
+              "why": "A mirror through the ring pairs carbons, leaving five signals."
+            },
+            {
+              "id": "p",
+              "text": "1,4-Dimethylbenzene",
+              "why": "The most symmetric of the four, with three signals."
+            },
+            {
+              "id": "eb",
+              "text": "Ethylbenzene",
+              "why": "Four ring signals, ipso round to para, plus the CH₂ and the CH₃: six."
+            }
+          ]
+        }
+      },
+      "explanation": "Isomers of one formula can give very different ¹³C counts, because symmetry decides how many carbon environments each has.",
+      "provenance": "scripts/u6_pools.py: rule 2 carbon classes for each C8H10 arene. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-iso-c5h10o",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-iso-c5h10o",
+          "node": "u6-isomers",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "A C₅H₁₀O ketone shows a 6 H doublet, a 3 H singlet and a 1 H septet.",
+          "correctOptionId": "mb",
+          "options": [
+            {
+              "id": "mb",
+              "text": "3-Methylbutan-2-one",
+              "why": "The doublet and septet are an isopropyl, the singlet a CH₃ on the C=O."
+            },
+            {
+              "id": "p2",
+              "text": "Pentan-2-one",
+              "why": "Its ¹H shows 3 H singlet, 3 H triplet, 2 H sextet, 2 H triplet."
+            },
+            {
+              "id": "p3",
+              "text": "Pentan-3-one",
+              "why": "Its two ethyls match, so it shows only 6 H triplet, 4 H quartet."
+            }
+          ]
+        }
+      },
+      "explanation": "Turn the signals into pieces: a 6 H doublet with a 1 H septet is an isopropyl, a 3 H singlet a CH₃ with no H next door. Only one C₅H₁₀O ketone is built from those.",
+      "provenance": "scripts/u6_pools.py: rules 2 and 3 on each C5H10O ketone. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-iso-ester",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-iso-ester",
+          "node": "u6-isomers",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "This C₄H₈O₂ ester's 3 H singlet sits at 3.7 to 4.3 ppm. Choose it.",
+          "correctOptionId": "mp",
+          "options": [
+            {
+              "id": "pf",
+              "text": "Propyl formate",
+              "why": "Its ¹H shows 3 H triplet, 2 H sextet, 2 H triplet, 1 H singlet, a different pattern."
+            },
+            {
+              "id": "mp",
+              "text": "Methyl propanoate",
+              "why": "Its CH₃ singlet sits on the ester O, which puts it in that range."
+            },
+            {
+              "id": "ea",
+              "text": "Ethyl acetate",
+              "why": "Same singlet, triplet and quartet, but its singlet is a CH₃ on the C=O, at 2 to 2.7 ppm."
+            }
+          ]
+        }
+      },
+      "explanation": "When two isomers share a splitting pattern, shift settles it. A CH₃ on an ester O sits further left than a CH₃ on a C=O.",
+      "provenance": "scripts/u6_pools.py: rules 2 and 3 for the pattern, rule 8 for the singlet's cited range. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-iso-why",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-iso-why",
+          "node": "u6-isomers",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Ethyl acetate and methyl propanoate split the same way. Choose why.",
+          "correctOptionId": "same",
+          "options": [
+            {
+              "id": "same",
+              "text": "Each is a lone CH₃ plus an ethyl",
+              "why": "Both hold a CH₃ with no H next door, a singlet, and an ethyl, a triplet and a quartet. Only where the signals sit differs."
+            },
+            {
+              "id": "formula",
+              "text": "Their formulas differ",
+              "why": "Both are C₄H₈O₂. Same formula, different structure."
+            },
+            {
+              "id": "esters",
+              "text": "Esters never split",
+              "why": "Esters split like anything else. The ethyl in each gives a triplet and a quartet."
+            }
+          ]
+        }
+      },
+      "explanation": "Same signal count and same splitting do not make the same compound. Check where the signals sit before you decide.",
+      "provenance": "scripts/u6_pools.py: rules 2 and 3 on both esters, RDKit formulas. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-iso-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-iso-draw",
+          "node": "u6-isomers",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₃H₈O with a broad band at 3400 to 3650. C-H: 6 H doublet, 1 H septet. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 23.5,
+                  "t": "C_3H_8O",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 38.5,
+                  "t": "O-H band",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 53.5,
+                  "t": "6 H, doublet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 68.5,
+                  "t": "1 H, septet",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the data"
+          },
+          "answer": {
+            "smiles": "CC(C)O",
+            "inchi": "InChI=1S/C3H8O/c1-3(2)4/h3-4H,1-2H3",
+            "name": "propan-2-ol",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 77.3,
+                  "y1": 59.0,
+                  "x2": 60.0,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 49.0,
+                  "x2": 42.7,
+                  "y2": 58.9
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 49.0,
+                  "x2": 60.1,
+                  "y2": 35.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 60.1,
+                  "y": 34.0,
+                  "t": "OH",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The O-H band makes it an alcohol. A 6 H doublet with a 1 H septet is an isopropyl, so the OH sits on the middle carbon: propan-2-ol.",
+          "lookAt": "Read the IR band as an alcohol, then turn the doublet and septet into a piece.",
+          "misses": [
+            {
+              "id": "u6-iso-draw-miss-1",
+              "inchi": "InChI=1S/C3H8O/c1-2-3-4/h4H,2-3H2,1H3",
+              "smiles": "CCCO",
+              "name": "propan-1-ol",
+              "says": "An alcohol too, but its C-H signals are 3 H triplet, 2 H sextet, 2 H triplet."
+            }
+          ],
+          "brief": "IR names the family first, then the splitting names the piece."
+        }
+      },
+      "explanation": "Propan-2-ol is the one C₃H₈O alcohol whose C-H signals are an isopropyl. Propan-1-ol's chain gives a triplet, a sextet and a triplet instead.",
+      "provenance": "scripts/u6_pools.py: rule 10 over all three C3H8O isomers: the cited O-H band, then rules 2 and 3 (O-H not counted in the splitting). Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+  ],
+  "u6-solve": [
+    {
+      "id": "u6-solve-first",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-solve-first",
+          "node": "u6-solve",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A structure problem gives a formula and three spectra. Choose your first step.",
+          "correctOptionId": "dou",
+          "options": [
+            {
+              "id": "big",
+              "text": "Assign the biggest ¹H signal",
+              "why": "A common mix-up. Integration means nothing until you scale it to the formula's H."
+            },
+            {
+              "id": "shift",
+              "text": "Read the chemical shifts",
+              "why": "Shift ranges overlap, so shift comes last, only when count, integration and splitting tie."
+            },
+            {
+              "id": "dou",
+              "text": "Work out the degrees of unsaturation",
+              "why": "The formula comes first. One number rules out whole families before you read a single peak."
+            }
+          ]
+        }
+      },
+      "explanation": "Start from the formula. Degrees of unsaturation first, then the spectra for groups, then pieces, then a check against the formula, then splitting to join the pieces, and shift last.",
+      "provenance": "scripts/u6_pools.py: the procedure is the course outline's. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: the instructor's ordered procedure, documentation/COURSE-OUTLINE-ORGO2.md section 3 (structure_determination): degrees of unsaturation first; scan IR, 13C and 1H for groups; integrations to fragments; re-check the formula; multiplicities to assemble; shift last and only if needed.",
+      "placeholder": true
+    },
+    match({
+      "beat": {
+        "kind": "match",
+        "id": "u6-solve-order",
+        "node": "u6-solve",
+        "conceptIds": [
+          "structure_determination"
+        ],
+        "levels": [
+          1,
+          2
+        ],
+        "presentation": "columns",
+        "prompt": "Match each step of a structure problem to its place.",
+        "brief": "Formula first, shift last.",
+        "pairs": [
+          {
+            "id": "dou",
+            "left": "Degrees of unsaturation",
+            "right": "First",
+            "why": "The formula's degrees rule out whole families before any peak."
+          },
+          {
+            "id": "scan",
+            "left": "Scan IR, ¹³C and ¹H for groups",
+            "right": "Second",
+            "why": "IR and the counts name the groups present."
+          },
+          {
+            "id": "pieces",
+            "left": "Turn integrations into pieces",
+            "right": "Third",
+            "why": "Scaled integrations turn signals into pieces."
+          },
+          {
+            "id": "check",
+            "left": "Check pieces against the formula",
+            "right": "Fourth",
+            "why": "The pieces must add up to the formula; what is missing has no H."
+          },
+          {
+            "id": "join",
+            "left": "Join pieces by their splitting",
+            "right": "Fifth",
+            "why": "Splitting shows which pieces sit next to each other."
+          },
+          {
+            "id": "shift",
+            "left": "Use shift last, if needed",
+            "right": "Sixth",
+            "why": "Shift ranges overlap, so shift only breaks a tie."
+          }
+        ]
+      },
+      "explanation": "Work from the formula out: degrees, groups, pieces, a check against the formula, splitting to join the pieces, and shift only if two structures still fit.",
+      "provenance": "scripts/u6_pools.py: the six steps in the course outline's order. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: the instructor's ordered procedure, documentation/COURSE-OUTLINE-ORGO2.md section 3 (structure_determination): degrees of unsaturation first; scan IR, 13C and 1H for groups; integrations to fragments; re-check the formula; multiplicities to assemble; shift last and only if needed."
+    }),
+    {
+      "id": "u6-solve-scaffold",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-solve-scaffold",
+          "node": "u6-solve",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₆H₁₄O, no O-H band, ¹H as shown. Choose its pieces.",
+          "correctOptionId": "tbe",
+          "options": [
+            {
+              "id": "ipr",
+              "text": "Two isopropyls and an O",
+              "why": "Two isopropyls would give 6 H doublet, 1 H septet. There is no doublet here."
+            },
+            {
+              "id": "bu",
+              "text": "Butyl, ethyl and an O",
+              "why": "A butyl would give 3 H triplet, 2 H quintet, 2 H sextet, 2 H triplet. There is no 9 H singlet in that."
+            },
+            {
+              "id": "tbe",
+              "text": "tert-Butyl, ethyl and an O",
+              "why": "The 9 H singlet is a tert-butyl, the triplet and quartet an ethyl. With the O they make C₆H₁₄O."
+            }
+          ]
+        }
+      },
+      "explanation": "Turn each signal set into a piece, then add the pieces and compare with the formula. Whatever is left over, here the O, carries no H.",
+      "provenance": "scripts/u6_pools.py: rule 11 pieces against rules 2 and 3 on the target, carbons checked against the RDKit formula. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: a piece's splitting is read off a probe molecule where it hangs off an atom with no H (rule 11).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-solve-why-dou",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-solve-why-dou",
+          "node": "u6-solve",
+          "conceptIds": [
+            "degrees_of_unsaturation",
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₄H₁₀O has zero degrees of unsaturation. Choose what that rules out.",
+          "correctOptionId": "co",
+          "options": [
+            {
+              "id": "oh",
+              "text": "Any O-H group",
+              "why": "An O-H costs no degree, so an alcohol still fits."
+            },
+            {
+              "id": "ch3",
+              "text": "Any CH₃ group",
+              "why": "CH₃ groups cost no degree either."
+            },
+            {
+              "id": "co",
+              "text": "Any C=O or ring",
+              "why": "Each would need one degree. With none, the O must be an alcohol or an ether."
+            }
+          ]
+        }
+      },
+      "explanation": "Degrees first, because one number rules out whole families. Zero means no ring and no pi bond, so the O can only be an alcohol or an ether.",
+      "provenance": "scripts/u6_pools.py: rule 1 on C4H10O. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run. Rests on an authored convention: the instructor's ordered procedure, documentation/COURSE-OUTLINE-ORGO2.md section 3 (structure_determination): degrees of unsaturation first; scan IR, 13C and 1H for groups; integrations to fragments; re-check the formula; multiplicities to assemble; shift last and only if needed.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-solve-tbuoh",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-solve-tbuoh",
+          "node": "u6-solve",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₄H₁₀O with a broad band at 3400 to 3650. One C-H signal, 9 H singlet. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 28.0,
+                  "t": "C_4H_{10}O",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 46.0,
+                  "t": "O-H band",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 64.0,
+                  "t": "9 H, singlet",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the data"
+          },
+          "answer": {
+            "smiles": "CC(C)(C)O",
+            "inchi": "InChI=1S/C4H10O/c1-4(2,3)5/h5H,1-3H3",
+            "name": "2-methylpropan-2-ol",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 50.1,
+                  "y1": 30.3,
+                  "x2": 60.0,
+                  "y2": 47.7
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 77.3,
+                  "y2": 57.7
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 42.7,
+                  "y2": 57.6
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 67.1,
+                  "y2": 35.5
+                }
+              ],
+              "labels": [
+                {
+                  "x": 70.1,
+                  "y": 35.4,
+                  "t": "OH",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Zero degrees and an O-H band make it an alcohol. A 9 H singlet is a tert-butyl, and the OH takes the last bond: 2-methylpropan-2-ol.",
+          "lookAt": "The 9 H singlet is one piece. Find the alcohol whose C-H all sit in it.",
+          "misses": [
+            {
+              "id": "u6-solve-tbuoh-miss-1",
+              "inchi": "InChI=1S/C4H10O/c1-4(2)3-5/h4-5H,3H2,1-2H3",
+              "smiles": "CC(C)CO",
+              "name": "2-methylpropan-1-ol",
+              "says": "An alcohol, but its C-H give three signals."
+            }
+          ],
+          "brief": "Degrees first, then the IR band, then the piece."
+        }
+      },
+      "explanation": "2-Methylpropan-2-ol is the only C₄H₁₀O alcohol whose C-H give one signal. Its three CH₃ groups sit on the carbon that carries the OH.",
+      "provenance": "scripts/u6_pools.py: rule 10 over all seven C4H10O isomers: the cited O-H band, then rules 2 and 3 (a lower bound for the one with a stereocentre). Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-solve-cumene",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-solve-cumene",
+          "node": "u6-solve",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₉H₁₂: 5 H at 6.5 to 8 ppm, a 1 H septet, a 6 H doublet. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 23.5,
+                  "t": "C_9H_{12}",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 38.5,
+                  "t": "5 ring H",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 53.5,
+                  "t": "1 H, septet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 68.5,
+                  "t": "6 H, doublet",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the data"
+          },
+          "answer": {
+            "smiles": "CC(C)c1ccccc1",
+            "inchi": "InChI=1S/C9H12/c1-8(2)9-6-4-3-5-7-9/h3-8H,1-2H3",
+            "name": "propan-2-ylbenzene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.1,
+                  "y1": 26.6,
+                  "x2": 35.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 35.0,
+                  "y1": 44.0,
+                  "x2": 25.0,
+                  "y2": 61.3
+                },
+                {
+                  "x1": 35.0,
+                  "y1": 44.0,
+                  "x2": 55.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 55.0,
+                  "y1": 44.0,
+                  "x2": 65.0,
+                  "y2": 61.3,
+                  "order": 2
+                },
+                {
+                  "x1": 65.0,
+                  "y1": 61.3,
+                  "x2": 85.0,
+                  "y2": 61.4
+                },
+                {
+                  "x1": 85.0,
+                  "y1": 61.4,
+                  "x2": 95.0,
+                  "y2": 44.1,
+                  "order": 2
+                },
+                {
+                  "x1": 95.0,
+                  "y1": 44.1,
+                  "x2": 85.1,
+                  "y2": 26.7
+                },
+                {
+                  "x1": 85.1,
+                  "y1": 26.7,
+                  "x2": 65.1,
+                  "y2": 26.7,
+                  "order": 2
+                },
+                {
+                  "x1": 65.1,
+                  "y1": 26.7,
+                  "x2": 55.0,
+                  "y2": 44.0
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Four degrees and five H at 6.5 to 8 ppm make a benzene ring with one group. The septet and doublet are an isopropyl, and C₆H₅ plus C₃H₇ is C₉H₁₂.",
+          "lookAt": "Five ring H means one group on the ring. Turn the septet and doublet into that group.",
+          "misses": [
+            {
+              "id": "u6-solve-cumene-miss-1",
+              "inchi": "InChI=1S/C9H12/c1-2-6-9-7-4-3-5-8-9/h3-5,7-8H,2,6H2,1H3",
+              "smiles": "CCCc1ccccc1",
+              "name": "propylbenzene",
+              "says": "Five ring H too, but its chain gives 3 H triplet, 2 H sextet, 2 H triplet."
+            }
+          ],
+          "brief": "Four degrees of unsaturation point to a benzene ring."
+        }
+      },
+      "explanation": "Isopropylbenzene is the one C₉H₁₂ arene with five ring H and an isopropyl. The other seven have fewer ring H or a different chain.",
+      "provenance": "scripts/u6_pools.py: rule 10 over all eight benzene isomers of C9H12: ring H counted by RDKit, rules 2 and 3 on the chain, the ring range from the cited table. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+  ],
+  "u6-rxn-spectra": [
+    {
+      "id": "u6-rx-meet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-rx-meet",
+          "node": "u6-rxn-spectra",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "A reaction turns C₃H₈O into C₃H₆O. Choose what changed.",
+          "correctOptionId": "h2",
+          "options": [
+            {
+              "id": "o",
+              "text": "An O was gained",
+              "why": "Both formulas hold one O. The change is in the H."
+            },
+            {
+              "id": "none",
+              "text": "Nothing changed",
+              "why": "C₃H₈O and C₃H₆O differ by two H, so something did change."
+            },
+            {
+              "id": "h2",
+              "text": "Two H were lost",
+              "why": "Same C, same O, two H fewer. Losing two H adds one degree of unsaturation, often a new C=O."
+            }
+          ]
+        }
+      },
+      "explanation": "Compare the two formulas before any spectrum. What was added or lost says what kind of reaction ran: two H lost is an oxidation.",
+      "provenance": "scripts/u6_pools.py: RDKit formulas of propan-2-ol and its oxidation product, the product from scripts/u5_pools.py rule O. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-rx-ir-change",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-rx-ir-change",
+          "node": "u6-rxn-spectra",
+          "conceptIds": [
+            "spectroscopy_ir",
+            "structure_determination"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Hydroboration-oxidation turns but-1-ene into an alcohol. Choose the new IR band.",
+          "correctOptionId": "oh",
+          "options": [
+            {
+              "id": "cn",
+              "text": "An intense band near 2250 cm⁻¹",
+              "why": "That is a C≡N, and no nitrogen is added."
+            },
+            {
+              "id": "oh",
+              "text": "A broad band at 3400 to 3650 cm⁻¹",
+              "why": "The new O-H stretches there. But-1-ene had nothing in that range."
+            },
+            {
+              "id": "co",
+              "text": "A strong band near 1715 cm⁻¹",
+              "why": "That is a C=O. Hydroboration adds an H and an OH, not a C=O."
+            }
+          ]
+        }
+      },
+      "explanation": "A new group brings its band with it. Whichever carbon takes the OH, the product is an alcohol, so an O-H band appears at 3400 to 3650 cm⁻¹.",
+      "provenance": "scripts/u6_pools.py: the gained band is the same for either alcohol hydroboration could give, so no regiochemistry is assumed. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-rx-why-oh",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-rx-why-oh",
+          "node": "u6-rxn-spectra",
+          "conceptIds": [
+            "spectroscopy_ir",
+            "structure_determination"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "An alcohol is oxidised and its band at 3400 to 3650 cm⁻¹ goes. Choose why.",
+          "correctOptionId": "oh",
+          "options": [
+            {
+              "id": "co",
+              "text": "The new C=O covers it up",
+              "why": "A C=O absorbs at 1670 to 1780, far from 3400. It cannot cover the O-H range."
+            },
+            {
+              "id": "ch",
+              "text": "Oxidation removes every C-H",
+              "why": "The C-H bands stay, below 3000. Oxidation removes one H from the O and one from the C-O carbon."
+            },
+            {
+              "id": "oh",
+              "text": "Only an O-H bond absorbs there",
+              "why": "Of the groups here, only the O-H stretches at 3400 to 3650. Once the O-H is gone, so is its band."
+            }
+          ]
+        }
+      },
+      "explanation": "A lost band is proof a group reacted. The O-H is the only bond here that absorbs at 3400 to 3650, so its band vanishing means the O-H is gone.",
+      "provenance": "scripts/u6_pools.py: starting alcohol and product groups by RDKit substructure match; the product from scripts/u5_pools.py rule O. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-rx-draw-ketone",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-rx-draw-ketone",
+          "node": "u6-rxn-spectra",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Jones oxidation turns cyclohexanol into C₆H₁₀O, with a strong band at 1715. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 39.2,
+                  "y1": 61.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 51.3,
+                  "y1": 54.0,
+                  "x2": 51.4,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 51.4,
+                  "y1": 34.0,
+                  "x2": 68.7,
+                  "y2": 24.0
+                },
+                {
+                  "x1": 68.7,
+                  "y1": 24.0,
+                  "x2": 86.0,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 34.0,
+                  "x2": 86.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 54.0,
+                  "x2": 68.6,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 68.6,
+                  "y1": 64.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 34.0,
+                  "y": 69.0,
+                  "t": "OH",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "cyclohexanol + Jones (CrO₃, H₂SO₄, water)"
+          },
+          "answer": {
+            "smiles": "O=C1CCCCC1",
+            "inchi": "InChI=1S/C6H10O/c7-6-4-2-1-3-5-6/h1-5H2",
+            "name": "cyclohexanone",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 39.2,
+                  "y1": 27.0,
+                  "x2": 51.3,
+                  "y2": 34.0,
+                  "order": 2
+                },
+                {
+                  "x1": 51.3,
+                  "y1": 34.0,
+                  "x2": 51.4,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 51.4,
+                  "y1": 54.0,
+                  "x2": 68.7,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 68.7,
+                  "y1": 64.0,
+                  "x2": 86.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 54.0,
+                  "x2": 86.0,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 34.0,
+                  "x2": 68.6,
+                  "y2": 24.0
+                },
+                {
+                  "x1": 68.6,
+                  "y1": 24.0,
+                  "x2": 51.3,
+                  "y2": 34.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 34.0,
+                  "y": 29.0,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Jones takes a secondary alcohol one level up, to the ketone. Cyclohexanone's C=O gives the band at 1715, and its mirror leaves four ¹³C signals.",
+          "lookAt": "Two H are lost and a C=O band appears. Put the C=O where the OH was.",
+          "misses": [
+            {
+              "id": "u6-rx-draw-ketone-miss-1",
+              "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2",
+              "smiles": "OC1CCCCC1",
+              "name": "cyclohexanol",
+              "says": "That is the starting alcohol. It still has its O-H band and no C=O."
+            }
+          ],
+          "brief": "Four ¹³C signals: the ring keeps a mirror through one carbon."
+        }
+      },
+      "explanation": "Cyclohexanol and cyclohexanone both give four ¹³C signals, so the count alone cannot show the change. The IR can: the O-H band goes and a C=O band appears.",
+      "provenance": "scripts/u6_pools.py: the product from scripts/u5_pools.py rule O (Jones, strong); its C=O band and the 13C count by rules 4 and the cited table. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+  ],
+  "u6-quiz-a": [
+    {
+      "id": "u6-qa-dou-halo",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qa-dou-halo",
+          "node": "u6-quiz-a",
+          "conceptIds": [
+            "degrees_of_unsaturation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Count the degrees of unsaturation in C₇H₇Cl.",
+          "correctOptionId": "4",
+          "options": [
+            {
+              "id": "3",
+              "text": "Three",
+              "why": "That leaves the Cl out. A halogen takes the place of an H, so count it as one."
+            },
+            {
+              "id": "5",
+              "text": "Five",
+              "why": "That counts the Cl as a missing H. It fills a bond the way an H does, so it is not missing."
+            },
+            {
+              "id": "4",
+              "text": "Four",
+              "why": "Count Cl as an H. C₇H₈ is eight H short of C₇H₁₆, which is four rings or pi bonds."
+            }
+          ]
+        }
+      },
+      "explanation": "Count each halogen as an H, then compare with the saturated CₙH₂ₙ₊₂. Four degrees is the number a benzene ring needs: one ring and three C=C.",
+      "provenance": "scripts/u6_pools.py: rule 1, formula count checked against rings plus pi bonds. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qa-ir-ester",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qa-ir-ester",
+          "node": "u6-quiz-a",
+          "conceptIds": [
+            "spectroscopy_ir"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "A strong band at 1735 cm⁻¹ and no O-H band. Choose the compound.",
+          "correctOptionId": "ester",
+          "options": [
+            {
+              "id": "acid",
+              "text": "Butanoic acid",
+              "why": "An acid has a C=O too, but also a very broad O-H from 2500 to 3300 cm⁻¹."
+            },
+            {
+              "id": "one",
+              "text": "Pentan-2-one",
+              "why": "A plain ketone's C=O sits at 1715 cm⁻¹. It has no O-H either, so the band position decides."
+            },
+            {
+              "id": "ester",
+              "text": "Methyl butanoate",
+              "why": "An ester's C=O sits at 1735 cm⁻¹, above a ketone's, and an ester has no O-H."
+            }
+          ]
+        }
+      },
+      "explanation": "Read the C=O band against the 1715 ketone. An ester's extra O pulls density through the sigma bond and raises it to 1735. With no O-H band, the acid is out.",
+      "provenance": "scripts/u6_pools.py: each option's groups and carbonyl kind by RDKit substructure match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qa-cnmr-count",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qa-cnmr-count",
+          "node": "u6-quiz-a",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Count the ¹³C NMR signals of 1,3,5-trimethylbenzene.",
+          "correctOptionId": "3",
+          "options": [
+            {
+              "id": "9",
+              "text": "Nine",
+              "why": "A common mix-up. That counts every carbon. Carbons a rotation swaps give one signal."
+            },
+            {
+              "id": "6",
+              "text": "Six",
+              "why": "That splits the ring into six. Its three ring CH are swapped by the same rotation, so they share one signal."
+            },
+            {
+              "id": "3",
+              "text": "Three",
+              "why": "The ring's symmetry makes the three CH₃ one set, the three ring CH one set and the three ring C with a CH₃ one set."
+            }
+          ]
+        }
+      },
+      "explanation": "Find the symmetry first. Every carbon a mirror or a rotation swaps shares one signal, so nine carbons can give only three.",
+      "provenance": "scripts/u6_pools.py: rule 2, carbon classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qa-space-u1-conj",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qa-space-u1-conj",
+          "node": "u6-quiz-a",
+          "conceptIds": [
+            "spectroscopy_ir",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Cyclohex-2-en-1-one's C=O band sits below cyclohexanone's. Choose why.",
+          "correctOptionId": "res",
+          "options": [
+            {
+              "id": "res",
+              "text": "Resonance gives its C=O single-bond character",
+              "why": "The C=C shares its pi electrons with the C=O. A contributor with a C-O single bond weakens the C=O, so it absorbs lower, near 1690."
+            },
+            {
+              "id": "stiff",
+              "text": "The C=C makes the ring stiffer",
+              "why": "A stiffer C=O would absorb higher, not lower. The change is in the C=O bond itself."
+            },
+            {
+              "id": "o",
+              "text": "Its O pulls harder",
+              "why": "Both have the same C=O O. What differs is the C=C beside it, which shares pi electrons with the C=O."
+            }
+          ]
+        }
+      },
+      "explanation": "This is Unit 1's resonance in a new place. A C=O conjugated with a C=C shares its pi electrons, so it has some single-bond character and absorbs lower, near 1690 instead of 1715.",
+      "provenance": "scripts/u6_pools.py: each carbonyl kind by RDKit substructure match, read against the cited C=O bands; conjugation by RDKit's flags (rule 7). Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qa-dept",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qa-dept",
+          "node": "u6-quiz-a",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "In the DEPT-135 of butan-1-ol, count the signals that point down.",
+          "correctOptionId": "3",
+          "options": [
+            {
+              "id": "3",
+              "text": "Three",
+              "why": "Three of its carbons are CH₂, each in its own place, and DEPT-135 turns every CH₂ down."
+            },
+            {
+              "id": "4",
+              "text": "Four",
+              "why": "The CH₃ is a carbon with three H, so it points up."
+            },
+            {
+              "id": "1",
+              "text": "One",
+              "why": "Only the CH₂ on the O is special for shift. For DEPT, every CH₂ points down."
+            }
+          ]
+        }
+      },
+      "explanation": "DEPT-135 reads H counts: CH and CH₃ up, CH₂ down, carbons with no H gone. Count the CH₂ sets to count the signals pointing down.",
+      "provenance": "scripts/u6_pools.py: rule 4, H count on each carbon class. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: DEPT-90 shows CH only; DEPT-135 shows CH and CH3 up, CH2 down, and no quaternary C (the experiment's definition).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qa-three-way",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qa-three-way",
+          "node": "u6-quiz-a",
+          "conceptIds": [
+            "spectroscopy_ir",
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₅H₁₀O: an O-H band, no C=O band, three ¹³C signals. Choose it.",
+          "correctOptionId": "cp",
+          "options": [
+            {
+              "id": "cp",
+              "text": "Cyclopentanol",
+              "why": "The O-H band and the empty C=O range make it an alcohol. A mirror through the C-OH pairs the ring carbons, leaving three signals."
+            },
+            {
+              "id": "cb",
+              "text": "Cyclobutylmethanol",
+              "why": "An alcohol with no C=O too, but it gives four ¹³C signals."
+            },
+            {
+              "id": "one",
+              "text": "Pentan-3-one",
+              "why": "Three ¹³C signals, but it has a C=O band at 1715 and no O-H."
+            }
+          ]
+        }
+      },
+      "explanation": "Read each spectrum for what it rules out. One degree of unsaturation with no C=O means a ring. IR names the alcohol, and the ¹³C count picks the ring.",
+      "provenance": "scripts/u6_pools.py: each option's groups by RDKit substructure match, read against the cited bands; carbon classes by rule 2. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qa-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-qa-draw",
+          "node": "u6-quiz-a",
+          "conceptIds": [
+            "spectroscopy_nmr",
+            "spectroscopy_ir"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₄H₁₀O with an O-H band and two ¹³C signals. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 28.0,
+                  "t": "C_4H_{10}O",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 46.0,
+                  "t": "O-H band",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 64.0,
+                  "t": "two ¹³C signals",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the data"
+          },
+          "answer": {
+            "smiles": "CC(C)(C)O",
+            "inchi": "InChI=1S/C4H10O/c1-4(2,3)5/h5H,1-3H3",
+            "name": "2-methylpropan-2-ol",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 50.1,
+                  "y1": 30.3,
+                  "x2": 60.0,
+                  "y2": 47.7
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 77.3,
+                  "y2": 57.7
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 42.7,
+                  "y2": 57.6
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 67.1,
+                  "y2": 35.5
+                }
+              ],
+              "labels": [
+                {
+                  "x": 70.1,
+                  "y": 35.4,
+                  "t": "OH",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The O-H band makes it an alcohol. Two ¹³C signals for four carbons means three matching CH₃ groups on one carbon, which carries the OH.",
+          "lookAt": "Find the alcohol whose carbons fall into just two sets.",
+          "misses": [
+            {
+              "id": "u6-qa-draw-miss-1",
+              "inchi": "InChI=1S/C4H10O/c1-4(2)3-5/h4-5H,3H2,1-2H3",
+              "smiles": "CC(C)CO",
+              "name": "2-methylpropan-1-ol",
+              "says": "An alcohol, but its carbons fall into three sets."
+            }
+          ]
+        }
+      },
+      "explanation": "2-Methylpropan-2-ol is the only C₄H₁₀O alcohol with two ¹³C signals: its three CH₃ are one set, the carbon with the OH the other.",
+      "provenance": "scripts/u6_pools.py: rule 10 over all seven C4H10O isomers: the cited O-H band, then carbon classes (a lower bound for the one with a stereocentre). Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+  ],
+  "u6-quiz-b": [
+    {
+      "id": "u6-qb-split",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qb-split",
+          "node": "u6-quiz-b",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "In 1-chlorobutane, choose the splitting of the circled CH₂.",
+          "correctOptionId": "5",
+          "options": [
+            {
+              "id": "6",
+              "text": "Sextet",
+              "why": "That would take five H next door. Its own two H never count."
+            },
+            {
+              "id": "5",
+              "text": "Quintet",
+              "why": "It has a CH₂ on each side, four H next door in all, and four plus one gives five lines."
+            },
+            {
+              "id": "3",
+              "text": "Triplet",
+              "why": "That counts one neighbour only. The circled CH₂ has a CH₂ on both sides."
+            }
+          ]
+        }
+      },
+      "explanation": "Add the H on every neighbouring carbon, then add one. Two CH₂ neighbours give four H, so the signal is a quintet.",
+      "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qb-count",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qb-count",
+          "node": "u6-quiz-b",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Count the ¹H NMR signals of methyl 2-methylpropanoate.",
+          "correctOptionId": "3",
+          "options": [
+            {
+              "id": "2",
+              "text": "Two",
+              "why": "The OCH₃ and the CH₃ groups on the CH sit on different atoms, so they cannot share a signal."
+            },
+            {
+              "id": "3",
+              "text": "Three",
+              "why": "The two CH₃ on the CH match, so they are one set. With the CH and the OCH₃, that makes three."
+            },
+            {
+              "id": "4",
+              "text": "Four",
+              "why": "That counts the two CH₃ on the CH apart. Swapping them changes nothing, so they share a signal."
+            }
+          ]
+        }
+      },
+      "explanation": "Group the H by symmetry. H that a swap of identical groups exchanges share one signal.",
+      "provenance": "scripts/u6_pools.py: rule 2, H classes from RDKit canonical ranks with ties unbroken. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qb-space-dou",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qb-space-dou",
+          "node": "u6-quiz-b",
+          "conceptIds": [
+            "degrees_of_unsaturation",
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₈H₁₀: four degrees, and 4 H at 6.5 to 8 ppm. Choose what they point to.",
+          "correctOptionId": "ring2",
+          "options": [
+            {
+              "id": "ring1",
+              "text": "A benzene ring with one group on it",
+              "why": "One group leaves five ring H, as in ethylbenzene, not four."
+            },
+            {
+              "id": "yne",
+              "text": "Two C≡C triple bonds",
+              "why": "Two triple bonds also make four degrees, but an alkyne H sits at 1.7 to 3.1 ppm."
+            },
+            {
+              "id": "ring2",
+              "text": "A benzene ring with two groups on it",
+              "why": "A benzene ring uses all four degrees. Two groups on it leave four ring H, which sit in that range."
+            }
+          ]
+        }
+      },
+      "explanation": "Work the degrees first: four means a benzene ring is likely. Then the H in the ring range say how many places on the ring still carry an H.",
+      "provenance": "scripts/u6_pools.py: rule 1 for the degrees; ring H counted by RDKit; ranges read from the cited table. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qb-shift",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qb-shift",
+          "node": "u6-quiz-b",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "In 2-bromopropane, choose the signal that sits further downfield.",
+          "correctOptionId": "ch",
+          "options": [
+            {
+              "id": "ch",
+              "text": "The CH that carries the Br",
+              "why": "Br sits on its carbon, which puts it at 2.2 to 4 ppm."
+            },
+            {
+              "id": "me",
+              "text": "The two CH₃ groups",
+              "why": "Only carbons surround them, so they sit with plain alkane H, 0.9 to 1.8 ppm."
+            },
+            {
+              "id": "same",
+              "text": "Neither, they share one signal",
+              "why": "The CH and the CH₃ groups sit on different carbons, so they are two signals."
+            }
+          ]
+        }
+      },
+      "explanation": "An electronegative atom on a carbon deshields that carbon's H. Br pulls density from the CH, so its signal sits left of the CH₃ groups.",
+      "provenance": "scripts/u6_pools.py: rule 8: environments by RDKit, ranges from the cited table, order checked by the predictor. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (chemical shifts in 1H NMR) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qb-ratio",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qb-ratio",
+          "node": "u6-quiz-b",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "1-Chloro-2,2-dimethylpropane gives two ¹H signals. Choose their ratio.",
+          "correctOptionId": "92",
+          "options": [
+            {
+              "id": "32",
+              "text": "3 : 2",
+              "why": "That counts groups, not H. Each CH₃ holds three H, and all three CH₃ are one set."
+            },
+            {
+              "id": "91",
+              "text": "9 : 1",
+              "why": "The CH₂Cl carries two H, not one."
+            },
+            {
+              "id": "92",
+              "text": "9 : 2",
+              "why": "The three CH₃ groups are one set of nine H. The CH₂Cl holds two."
+            }
+          ]
+        }
+      },
+      "explanation": "Integration counts the H in each set. Three matching CH₃ make nine, the CH₂ two, so the areas stand 9 to 2.",
+      "provenance": "scripts/u6_pools.py: rule 3, H per class, reduced. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qb-space-u2-ring",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qb-space-u2-ring",
+          "node": "u6-quiz-b",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Benzene's H sit at 6.5 to 8 ppm, cyclohexane's at 0.9 to 1.8 ppm. Choose why.",
+          "correctOptionId": "ring",
+          "options": [
+            {
+              "id": "split",
+              "text": "Benzene's H split each other",
+              "why": "All six are one set, so they do not split each other. Splitting never moves a signal anyway."
+            },
+            {
+              "id": "ring",
+              "text": "The ring's pi electrons circulate",
+              "why": "In the magnet, benzene's pi electrons circulate around the ring. That ring current deshields the H outside it."
+            },
+            {
+              "id": "fewer",
+              "text": "Benzene has fewer H",
+              "why": "How many H a molecule has sets the integration, not where a signal sits."
+            }
+          ]
+        }
+      },
+      "explanation": "This is Unit 2's ring current. The circulating pi electrons of an aromatic ring deshield the H on its rim, so ring H sit far left of any plain C-H.",
+      "provenance": "scripts/u6_pools.py: rule 8: both environments by RDKit, ranges from the cited table; the ring current is Unit 2's u2-nmr reading. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (chemical shifts in 1H NMR) (CC BY-NC-SA), not read in this run. Rests on an authored convention: ¹H shift ranges from the Spectra tab's cited range table (scripts/gen_spectra.py H1_TABLE: Pavia, Lampman, Kriz and Vyvyan, Introduction to Spectroscopy, 5th ed., Cengage 2015, chapter 3 and Appendix 3), read by the script, not retyped; only the order is graded, and the additive predictor must agree by 1.0 ppm or more.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qb-space-cnmr",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qb-space-cnmr",
+          "node": "u6-quiz-b",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Acetone gives one ¹H signal. Count its ¹³C signals.",
+          "correctOptionId": "2",
+          "options": [
+            {
+              "id": "2",
+              "text": "Two",
+              "why": "The two CH₃ are one set, and the C=O carbon is the second. It has no H, so only ¹³C sees it."
+            },
+            {
+              "id": "1",
+              "text": "One",
+              "why": "That matches the ¹H count, but the C=O carbon gives a ¹³C signal of its own."
+            },
+            {
+              "id": "3",
+              "text": "Three",
+              "why": "The two CH₃ carbons are swapped by a mirror, so they share one signal."
+            }
+          ]
+        }
+      },
+      "explanation": "¹H and ¹³C counts can differ. A carbon with no H, such as a C=O carbon, shows in ¹³C and never in ¹H.",
+      "provenance": "scripts/u6_pools.py: rule 2, H and carbon classes from RDKit canonical ranks. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qb-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-qb-draw",
+          "node": "u6-quiz-b",
+          "conceptIds": [
+            "spectroscopy_nmr"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₃H₆Br₂: a 4 H triplet and a 2 H quintet. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 28.0,
+                  "t": "C_3H_6Br_2",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 46.0,
+                  "t": "4 H, triplet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 64.0,
+                  "t": "2 H, quintet",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the ¹H signals"
+          },
+          "answer": {
+            "smiles": "BrCCCBr",
+            "inchi": "InChI=1S/C3H6Br2/c4-2-1-3-5/h1-3H2",
+            "name": "1,3-dibromopropane",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 30.6,
+                  "y1": 46.0,
+                  "x2": 42.7,
+                  "y2": 39.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 39.0,
+                  "x2": 60.0,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 49.0,
+                  "x2": 77.3,
+                  "y2": 39.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 39.0,
+                  "x2": 89.4,
+                  "y2": 46.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 25.4,
+                  "y": 54.0,
+                  "t": "Br",
+                  "size": 13
+                },
+                {
+                  "x": 94.6,
+                  "y": 54.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Four matching H mean two matching CH₂ groups. Each sees two H next door, a triplet, and the 2 H between them sees four, a quintet: BrCH₂CH₂CH₂Br.",
+          "lookAt": "Put the two Br where they make the end CH₂ groups match.",
+          "misses": [
+            {
+              "id": "u6-qb-draw-miss-1",
+              "inchi": "InChI=1S/C3H6Br2/c1-3(2,4)5/h1-2H3",
+              "smiles": "CC(C)(Br)Br",
+              "name": "2,2-dibromopropane",
+              "says": "Its two CH₃ match and nothing splits them: one 6 H singlet."
+            }
+          ]
+        }
+      },
+      "explanation": "1,3-Dibromopropane is the only C₃H₆Br₂ with two signals in a 4 to 2 ratio. Symmetry pairs its end CH₂ groups.",
+      "provenance": "scripts/u6_pools.py: rule 10 over all four C3H6Br2 isomers: H classes (a lower bound for the one with a stereocentre) and rule 3 splitting. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+  ],
+  "u6-quiz-c": [
+    {
+      "id": "u6-qc-dou-first",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qc-dou-first",
+          "node": "u6-quiz-c",
+          "conceptIds": [
+            "degrees_of_unsaturation",
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₈H₈O has five degrees and a C=O band at 1690. Choose what holds the five.",
+          "correctOptionId": "ring",
+          "options": [
+            {
+              "id": "ring",
+              "text": "A benzene ring and a C=O",
+              "why": "The C=O takes one degree. A benzene ring takes the other four: one ring and three C=C."
+            },
+            {
+              "id": "co2",
+              "text": "Two C=O and three rings",
+              "why": "One O allows one C=O at most."
+            },
+            {
+              "id": "rings",
+              "text": "Five rings, no pi bond",
+              "why": "The band at 1690 is a C=O, a pi bond, so at least one degree is a pi bond."
+            }
+          ]
+        }
+      },
+      "explanation": "Degrees first. Five degrees with one C=O leaves four, the number a benzene ring needs. A C=O band as low as 1690 also fits a C=O conjugated with a ring.",
+      "provenance": "scripts/u6_pools.py: rule 1 for the degrees; the C=O and its conjugated band by RDKit substructure match, read against the cited bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qc-pieces",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qc-pieces",
+          "node": "u6-quiz-c",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₅H₁₂O, no O-H band, ¹H as shown. Choose its pieces.",
+          "correctOptionId": "tbm",
+          "options": [
+            {
+              "id": "bum",
+              "text": "Butyl, CH₃ and an O",
+              "why": "A butyl gives 3 H triplet, 2 H quintet, 2 H sextet, 2 H triplet, with no 9 H singlet."
+            },
+            {
+              "id": "tbm",
+              "text": "tert-Butyl, CH₃ and an O",
+              "why": "The 9 H singlet is a tert-butyl and the 3 H singlet a CH₃ with no H next door. With the O they make C₅H₁₂O."
+            },
+            {
+              "id": "ipe",
+              "text": "Isopropyl, ethyl and an O",
+              "why": "An isopropyl gives 6 H doublet, 1 H septet. There is no doublet here."
+            }
+          ]
+        }
+      },
+      "explanation": "Turn each signal into a piece, add the pieces up and compare with the formula. The O is what is left over, and it joins the two pieces.",
+      "provenance": "scripts/u6_pools.py: rule 11 pieces against rules 2 and 3 on the target, carbons checked against the RDKit formula. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: a piece's splitting is read off a probe molecule where it hangs off an atom with no H (rule 11).",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qc-space-ir",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qc-space-ir",
+          "node": "u6-quiz-c",
+          "conceptIds": [
+            "spectroscopy_ir",
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Butanoic acid and ethyl acetate share a formula. Choose the band that marks the acid.",
+          "correctOptionId": "broad",
+          "options": [
+            {
+              "id": "1735",
+              "text": "A strong band at 1735 cm⁻¹",
+              "why": "That is the ester's C=O. The acid's C=O sits near 1710, so the O-H is the clearer sign."
+            },
+            {
+              "id": "3400",
+              "text": "A band at 3400 to 3650 cm⁻¹",
+              "why": "That is where an alcohol's O-H sits. An acid's O-H runs lower and much broader."
+            },
+            {
+              "id": "broad",
+              "text": "A very broad band, 2500 to 3300 cm⁻¹",
+              "why": "Only the acid has an O-H, and an acid's O-H band is very broad, running from 2500 to 3300."
+            }
+          ]
+        }
+      },
+      "explanation": "When two isomers differ by a group, IR settles it fast. Only the acid has an O-H, so only it shows the very broad band.",
+      "provenance": "scripts/u6_pools.py: each isomer's groups by RDKit substructure match, read against the cited bands; formulas by RDKit. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qc-iso",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qc-iso",
+          "node": "u6-quiz-c",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₄H₁₀O, no O-H band: 6 H doublet, 3 H singlet, 1 H septet. Choose it.",
+          "correctOptionId": "mp",
+          "options": [
+            {
+              "id": "mp",
+              "text": "2-Methoxypropane",
+              "why": "The doublet and septet are an isopropyl, the singlet a CH₃ on the O."
+            },
+            {
+              "id": "ee",
+              "text": "Ethoxyethane",
+              "why": "Its two ethyls match, so it shows only 6 H triplet, 4 H quartet."
+            },
+            {
+              "id": "mpr",
+              "text": "1-Methoxypropane",
+              "why": "Its ¹H shows 3 H singlet, 3 H triplet, 2 H sextet, 2 H triplet."
+            }
+          ]
+        }
+      },
+      "explanation": "No O-H band makes it an ether. Then the pieces: an isopropyl and a CH₃ with no H next door, joined through the O.",
+      "provenance": "scripts/u6_pools.py: rules 2 and 3 on each C4H10O ether, with the cited alcohol O-H band. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qc-space-split",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qc-space-split",
+          "node": "u6-quiz-c",
+          "conceptIds": [
+            "spectroscopy_nmr",
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "In 1-methoxypropane, the circled CH₂ on the O is a triplet. Choose why.",
+          "correctOptionId": "nbr",
+          "options": [
+            {
+              "id": "own",
+              "text": "Its own two H split it",
+              "why": "H in one set never split each other. Only the neighbours' H count."
+            },
+            {
+              "id": "nbr",
+              "text": "The CH₂ next door has two H",
+              "why": "Its only carbon neighbour is a CH₂. Two H next door give three lines."
+            },
+            {
+              "id": "och3",
+              "text": "The OCH₃'s three H split it",
+              "why": "A common mix-up. The O between them carries no H, and splitting does not reach across it."
+            }
+          ]
+        }
+      },
+      "explanation": "Count only the H on neighbouring carbons. An O carries no H, so groups on either side of it do not split each other.",
+      "provenance": "scripts/u6_pools.py: rule 3, n counted on bonded carbons, nothing across the O. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: first-order splitting by the n + 1 rule, all couplings taken equal.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qc-draw-aryl",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-qc-draw-aryl",
+          "node": "u6-quiz-c",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₉H₁₀O: a C=O band at 1690, 5 ring H, a 2 H quartet, a 3 H triplet. Draw it.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 16.0,
+                  "t": "C_9H_{10}O",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 31.0,
+                  "t": "C=O band 1690",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 46.0,
+                  "t": "5 ring H",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 61.0,
+                  "t": "2 H, quartet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 76.0,
+                  "t": "3 H, triplet",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the data"
+          },
+          "answer": {
+            "smiles": "CCC(=O)c1ccccc1",
+            "inchi": "InChI=1S/C9H10O/c1-2-9(10)8-6-4-3-5-7-8/h3-7H,2H2,1H3",
+            "name": "1-phenylpropan-1-one",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 102.0,
+                  "y1": 28.0,
+                  "x2": 83.3,
+                  "y2": 27.9
+                },
+                {
+                  "x1": 83.3,
+                  "y1": 27.9,
+                  "x2": 74.0,
+                  "y2": 44.1
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 44.1,
+                  "x2": 80.2,
+                  "y2": 55.0,
+                  "order": 2
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 44.1,
+                  "x2": 55.3,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 55.3,
+                  "y1": 44.0,
+                  "x2": 45.9,
+                  "y2": 60.1,
+                  "order": 2
+                },
+                {
+                  "x1": 45.9,
+                  "y1": 60.1,
+                  "x2": 27.3,
+                  "y2": 60.1
+                },
+                {
+                  "x1": 27.3,
+                  "y1": 60.1,
+                  "x2": 18.0,
+                  "y2": 43.9,
+                  "order": 2
+                },
+                {
+                  "x1": 18.0,
+                  "y1": 43.9,
+                  "x2": 27.4,
+                  "y2": 27.7
+                },
+                {
+                  "x1": 27.4,
+                  "y1": 27.7,
+                  "x2": 46.0,
+                  "y2": 27.8,
+                  "order": 2
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 27.8,
+                  "x2": 55.3,
+                  "y2": 44.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 83.2,
+                  "y": 65.3,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Five degrees are a benzene ring and a C=O. Five ring H leave one group, the quartet and triplet are an ethyl, and the band at 1690 puts the C=O on the ring.",
+          "lookAt": "Five ring H means one group. Build it from an ethyl and the C=O.",
+          "misses": [
+            {
+              "id": "u6-qc-draw-aryl-miss-1",
+              "inchi": "InChI=1S/C9H10O/c1-8(10)7-9-5-3-2-4-6-9/h2-6H,7H2,1H3",
+              "smiles": "CC(=O)Cc1ccccc1",
+              "name": "1-phenylpropan-2-one",
+              "says": "Five ring H and a C=O too, but its chain gives 3 H singlet, 2 H singlet."
+            }
+          ]
+        }
+      },
+      "explanation": "1-Phenylpropan-1-one is the one benzene C₉H₁₀O with a C=O, five ring H and an ethyl. The C=O between the ring and the ethyl keeps them from splitting each other.",
+      "provenance": "scripts/u6_pools.py: rule 10 over all nineteen benzene isomers of C9H10O with one C=O: ring H counted by RDKit, rules 2 and 3 on the chain (no chain CH, since the data show no 1 H signal); the conjugated C=O band cited from OpenStax 19.14. Textbook check still owed: OpenStax Organic Chemistry ch. 13 (uses of 1H NMR spectroscopy) (CC BY-NC-SA), not read in this run. Rests on an authored convention: IR band positions quoted from OpenStax Organic Chemistry sections 12.7, 12.8, 19.14, 20.8 and 21.10 (CC BY-NC-SA), read 23 and 24 Oct 2026; signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qc-space-u5-ox",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-qc-space-u5-ox",
+          "node": "u6-quiz-c",
+          "conceptIds": [
+            "spectroscopy_ir",
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Oxidising propan-1-ol gave a very broad band, 2500 to 3300. Choose the reagent.",
+          "correctOptionId": "jones",
+          "options": [
+            {
+              "id": "jones",
+              "text": "Jones (CrO₃, H₂SO₄, water)",
+              "why": "Jones takes a 1° alcohol all the way to the acid, and the acid's O-H gives the very broad band."
+            },
+            {
+              "id": "pcc",
+              "text": "PCC",
+              "why": "PCC stops at propanal. It has no O-H, and its CHO H shows at 9 to 10 ppm instead."
+            },
+            {
+              "id": "none",
+              "text": "Neither, it did not react",
+              "why": "The very broad band is new. The alcohol's O-H sat higher, at 3400 to 3650."
+            }
+          ]
+        }
+      },
+      "explanation": "This is Unit 5's oxidation read by its spectrum. PCC stops a 1° alcohol at the aldehyde, Jones goes on to the acid, and the acid's very broad O-H band shows which ran.",
+      "provenance": "scripts/u6_pools.py: both products from scripts/u5_pools.py rule O, their groups by RDKit substructure match, read against the cited bands; the CHO H range from the Spectra tab's cited table (Pavia). Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+    {
+      "id": "u6-qc-draw-butanol",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u6-qc-draw-butanol",
+          "node": "u6-quiz-c",
+          "conceptIds": [
+            "structure_determination"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "C₄H₁₀O, O-H band. C-H: 3 H triplet, 2 H triplet, 2 H quintet, 2 H sextet.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [],
+              "labels": [
+                {
+                  "x": 60.0,
+                  "y": 16.0,
+                  "t": "C_4H_{10}O, O-H",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 31.0,
+                  "t": "3 H, triplet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 46.0,
+                  "t": "2 H, triplet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 61.0,
+                  "t": "2 H, quintet",
+                  "size": 11
+                },
+                {
+                  "x": 60.0,
+                  "y": 76.0,
+                  "t": "2 H, sextet",
+                  "size": 11
+                }
+              ]
+            },
+            "name": "the data"
+          },
+          "answer": {
+            "smiles": "CCCCO",
+            "inchi": "InChI=1S/C4H10O/c1-2-3-4-5/h5H,2-4H2,1H3",
+            "name": "butan-1-ol",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.4,
+                  "y1": 49.0,
+                  "x2": 42.7,
+                  "y2": 39.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 39.0,
+                  "x2": 60.0,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 49.0,
+                  "x2": 77.3,
+                  "y2": 39.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 39.0,
+                  "x2": 89.4,
+                  "y2": 46.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 94.6,
+                  "y": 54.0,
+                  "t": "OH",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The O-H band makes it an alcohol. Zero degrees, no 1 H signal and three CH₂ sets mean a straight chain, with the OH on the end CH₂: butan-1-ol.",
+          "lookAt": "Each CH₂ in a chain sees the H on both sides. Count them to place each one.",
+          "misses": [
+            {
+              "id": "u6-qc-draw-butanol-miss-1",
+              "inchi": "InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3",
+              "smiles": "CCC(C)O",
+              "name": "butan-2-ol",
+              "says": "An alcohol too, but its CH gives a 1 H signal, and the data show none."
+            }
+          ]
+        }
+      },
+      "explanation": "Butan-1-ol is the only C₄H₁₀O alcohol whose C-H give these four signals. Butan-2-ol and 2-methylpropan-1-ol each have a CH, which gives a 1 H signal.",
+      "provenance": "scripts/u6_pools.py: rule 10 over all seven C4H10O isomers: the cited O-H band, no chain CH (the data show no 1 H signal), then rules 2 and 3 (O-H not counted). Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
+      "placeholder": true
+    },
+  ],
+  "u6-check": [
+    {
+      "id": "u6-ex-space-u1-conj",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u6-ex-space-u1-conj",
+          "node": "u6-check",
+          "conceptIds": [
+            "spectroscopy_ir",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Choose the compound whose C=O band sits at the lowest wavenumber.",
+          "correctOptionId": "conj",
+          "options": [
+            {
+              "id": "ester",
+              "text": "Methyl 3-methylbutanoate",
+              "why": "An ester's C=O sits higher than a ketone's, at 1735."
+            },
+            {
+              "id": "conj",
+              "text": "4-Methylpent-3-en-2-one",
+              "why": "Its C=C conjugates with the C=O. Resonance gives the C=O some single-bond character, so it absorbs lower, near 1690."
+            },
+            {
+              "id": "one",
+              "text": "4-Methylpentan-2-one",
+              "why": "A plain ketone, the 1715 reference point. Nothing conjugates with its C=O."
+            }
+          ]
+        }
+      },
+      "explanation": "Resonance from Unit 1 explains the shift. A C=C beside the C=O shares its pi electrons, the C=O gains single-bond character, and a weaker bond absorbs lower.",
       "provenance": "scripts/u6_pools.py: each option's carbonyl kind by RDKit substructure match, read against the cited C=O bands. Band positions from OpenStax Organic Chemistry ch. 12, 19, 20 and 21 (sections 12.7, 12.8, 19.14, 20.8 and 21.10, CC BY-NC-SA), read 23 and 24 Oct 2026. Signed off by the owner 24 Oct 2026.",
       "placeholder": true
     },
@@ -2381,39 +5855,71 @@ export const U6_UNWIRED: UnitPools = {
             "id": "c2h6",
             "left": "C₂H₆",
             "right": "zero",
-            "why": "Saturated: C₂ allows six H."
+            "why": "C₂ allows six H, which makes this saturated."
           },
           {
             "id": "c2h4",
             "left": "C₂H₄",
             "right": "one",
-            "why": "Two H short of saturated: one pi bond."
+            "why": "Two H short of saturated, which is one pi bond."
           },
           {
             "id": "c2h2",
             "left": "C₂H₂",
             "right": "two",
-            "why": "Four H short: a triple bond is two pi bonds."
+            "why": "Four H short, because a triple bond is two pi bonds."
           },
           {
             "id": "c6h8",
             "left": "C₆H₈",
             "right": "three",
-            "why": "Six H short of C₆H₁₄: three rings or pi bonds."
+            "why": "Six H short of C₆H₁₄, which is three rings or pi bonds."
           },
           {
             "id": "c6h6",
             "left": "C₆H₆",
             "right": "four",
-            "why": "Eight H short: a ring and three C=C."
+            "why": "Eight H short, the cost of a ring and three C=C."
           }
         ]
       },
-      "explanation": "Every two H missing from the saturated formula is one ring or one pi bond.",
+      "explanation": "Every two H missing from the saturated formula is one ring or one pi bond, because each ring or pi bond costs the molecule two H.",
       "provenance": "scripts/u6_pools.py: rule 1, formula count checked against rings plus pi bonds. Textbook check still owed: OpenStax Organic Chemistry ch. 7 (degree of unsaturation) (CC BY-NC-SA), not read in this run."
     }),
   ],
 };
+
+/** The unit exam's sources, in lists beats/practice/pools.ts interleaves (UNIT-6-PLAN; see u6_pools.py). */
+export const U6_EXAM_SOURCES: readonly (readonly string[])[] = [
+  [
+    "u6-dou-halogen",
+    "u6-dou-not-c6h12",
+    "u6-cnmr-dept135",
+    "u6-ir-acid",
+    "u6-ir-carbonyl"
+  ],
+  [
+    "u6-hnmr-symmetry",
+    "u6-hnmr-ratio-mtbe",
+    "u6-hnmr-septet",
+    "u6-split-why-own",
+    "u6-shift-clpr",
+    "u6-shift-ester-o"
+  ],
+  [
+    "u6-pc-isopropyl",
+    "u6-iso-c5h10o",
+    "u6-iso-ester",
+    "u6-solve-scaffold",
+    "u6-solve-why-dou",
+    "u6-solve-cumene"
+  ],
+  [
+    "u6-rx-ir-change",
+    "u6-qc-space-u5-ox",
+    "u6-ex-space-u1-conj"
+  ]
+];
 
 /** The drawing beside each MCQ, keyed by beat id. */
 export const U6_VISUALS: Readonly<Record<string, McqVisual>> = {
@@ -3314,67 +6820,67 @@ export const U6_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 53.7,
-          "y1": 68.9,
-          "x2": 45.0,
-          "y2": 53.9
+          "x1": 38.7,
+          "y1": 62.7,
+          "x2": 38.6,
+          "y2": 42.8
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 36.3,
-          "y2": 69.0
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 21.4,
+          "y2": 52.8
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 29.9,
-          "y2": 45.3
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 28.6,
+          "y2": 25.5
         },
         {
-          "x1": 45.0,
-          "y1": 53.9,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 38.6,
+          "y1": 42.8,
+          "x2": 58.6,
+          "y2": 42.7
         },
         {
-          "x1": 60.0,
-          "y1": 45.2,
-          "x2": 75.1,
-          "y2": 53.8,
+          "x1": 58.6,
+          "y1": 42.7,
+          "x2": 68.7,
+          "y2": 60.0,
           "order": 2
         },
         {
-          "x1": 75.1,
-          "y1": 53.8,
-          "x2": 90.1,
-          "y2": 45.0
+          "x1": 68.7,
+          "y1": 60.0,
+          "x2": 88.7,
+          "y2": 59.9
         },
         {
-          "x1": 90.1,
-          "y1": 45.0,
-          "x2": 90.1,
-          "y2": 27.6,
+          "x1": 88.7,
+          "y1": 59.9,
+          "x2": 98.6,
+          "y2": 42.5,
           "order": 2
         },
         {
-          "x1": 90.1,
-          "y1": 27.6,
-          "x2": 75.0,
-          "y2": 19.0
+          "x1": 98.6,
+          "y1": 42.5,
+          "x2": 88.6,
+          "y2": 25.3
         },
         {
-          "x1": 75.0,
-          "y1": 19.0,
-          "x2": 59.9,
-          "y2": 27.8,
+          "x1": 88.6,
+          "y1": 25.3,
+          "x2": 68.6,
+          "y2": 25.3,
           "order": 2
         },
         {
-          "x1": 59.9,
-          "y1": 27.8,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 68.6,
+          "y1": 25.3,
+          "x2": 58.6,
+          "y2": 42.7
         }
       ]
     },
@@ -3908,47 +7414,47 @@ export const U6_VISUALS: Readonly<Record<string, McqVisual>> = {
       "bonds": [
         {
           "x1": 102.0,
-          "y1": 40.6,
-          "x2": 90.0,
-          "y2": 47.5,
+          "y1": 63.9,
+          "x2": 86.7,
+          "y2": 63.9,
           "order": 2
         },
         {
-          "x1": 90.0,
-          "y1": 47.5,
-          "x2": 78.0,
-          "y2": 40.5
+          "x1": 86.7,
+          "y1": 63.9,
+          "x2": 79.1,
+          "y2": 50.6
         },
         {
-          "x1": 78.0,
-          "y1": 40.5,
-          "x2": 66.0,
-          "y2": 47.5,
+          "x1": 79.1,
+          "y1": 50.6,
+          "x2": 63.8,
+          "y2": 50.6,
           "order": 2
         },
         {
-          "x1": 66.0,
-          "y1": 47.5,
-          "x2": 54.0,
-          "y2": 40.5
+          "x1": 63.8,
+          "y1": 50.6,
+          "x2": 56.2,
+          "y2": 37.4
         },
         {
-          "x1": 54.0,
-          "y1": 40.5,
-          "x2": 42.0,
-          "y2": 47.5
+          "x1": 56.2,
+          "y1": 37.4,
+          "x2": 40.9,
+          "y2": 37.4
         },
         {
-          "x1": 42.0,
-          "y1": 47.5,
-          "x2": 30.0,
-          "y2": 40.5
+          "x1": 40.9,
+          "y1": 37.4,
+          "x2": 33.3,
+          "y2": 24.1
         },
         {
-          "x1": 30.0,
-          "y1": 40.5,
+          "x1": 33.3,
+          "y1": 24.1,
           "x2": 18.0,
-          "y2": 47.4,
+          "y2": 24.1,
           "order": 2
         }
       ]
@@ -4248,6 +7754,2071 @@ export const U6_VISUALS: Readonly<Record<string, McqVisual>> = {
       ]
     },
     "name": "the IR band"
+  },
+  "u6-split-meet": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 42.0,
+          "y1": 72.0,
+          "x2": 78.0,
+          "y2": 72.0
+        },
+        {
+          "x1": 50.0,
+          "y1": 72.0,
+          "x2": 50.0,
+          "y2": 46.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 72.0,
+          "x2": 60.0,
+          "y2": 20.0
+        },
+        {
+          "x1": 70.0,
+          "y1": 72.0,
+          "x2": 70.0,
+          "y2": 46.0
+        }
+      ]
+    },
+    "name": "one ¹H signal"
+  },
+  "u6-split-why-own": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 39.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 47.9,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 54.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 77.3,
+          "y": 49.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "chloroethane, CH₃ circled"
+  },
+  "u6-split-why-o": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 58.9,
+          "x2": 77.3,
+          "y2": 48.9
+        },
+        {
+          "x1": 77.3,
+          "y1": 48.9,
+          "x2": 77.3,
+          "y2": 34.9,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 48.9,
+          "x2": 65.2,
+          "y2": 56.0
+        },
+        {
+          "x1": 54.8,
+          "y1": 56.0,
+          "x2": 42.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 49.0,
+          "x2": 25.4,
+          "y2": 59.1
+        }
+      ],
+      "labels": [
+        {
+          "x": 77.3,
+          "y": 33.9,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 60.0,
+          "y": 64.0,
+          "t": "O",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 94.6,
+          "y": 58.9,
+          "r": 7
+        }
+      ]
+    },
+    "name": "ethyl acetate, acetyl CH₃ circled"
+  },
+  "u6-shift-meet": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 48.0,
+          "t": "downfield",
+          "size": 16
+        }
+      ]
+    },
+    "name": "on a ¹H spectrum"
+  },
+  "u6-shift-clpr": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 39.0,
+          "x2": 68.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 51.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 39.0,
+          "x2": 39.2,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.0,
+          "y": 54.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "1-chloropropane"
+  },
+  "u6-shift-why-ewg": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 39.0,
+          "x2": 68.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 51.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 39.0,
+          "x2": 39.2,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.0,
+          "y": 54.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 51.3,
+          "y": 39.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "1-chloropropane, CH₂Cl circled"
+  },
+  "u6-shift-aromatic": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 54.1,
+          "x2": 42.7,
+          "y2": 64.1
+        },
+        {
+          "x1": 42.7,
+          "y1": 64.1,
+          "x2": 60.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 77.4,
+          "y2": 63.9,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 63.9,
+          "x2": 94.6,
+          "y2": 53.9
+        },
+        {
+          "x1": 94.6,
+          "y1": 53.9,
+          "x2": 94.6,
+          "y2": 33.9,
+          "order": 2
+        },
+        {
+          "x1": 94.6,
+          "y1": 33.9,
+          "x2": 77.2,
+          "y2": 23.9
+        },
+        {
+          "x1": 77.2,
+          "y1": 23.9,
+          "x2": 59.9,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "ethylbenzene"
+  },
+  "u6-shift-ester-o": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 80.0,
+          "y1": 26.6,
+          "x2": 73.0,
+          "y2": 38.8
+        },
+        {
+          "x1": 64.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.1,
+          "y2": 61.4
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 43.0,
+          "y2": 31.9,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 70.0,
+          "y": 49.0,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 40.0,
+          "y": 31.7,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "methyl acetate"
+  },
+  "u6-shift-aldehyde": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 39.0,
+          "x2": 42.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 39.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 77.3,
+          "y2": 49.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 89.4,
+          "y2": 42.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.6,
+          "y": 44.0,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "butanal"
+  },
+  "u6-top-meet": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 47.9,
+          "y1": 45.9,
+          "x2": 60.0,
+          "y2": 39.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 72.1,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 53.9,
+          "t": "Cl",
+          "size": 13
+        },
+        {
+          "x": 77.3,
+          "y": 54.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "dichloromethane"
+  },
+  "u6-top-homo": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 42.7,
+          "y1": 48.9,
+          "x2": 60.0,
+          "y2": 39.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 77.3,
+          "y2": 49.0
+        }
+      ],
+      "rings": [
+        {
+          "x": 60.0,
+          "y": 39.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "propane, CH₂ circled"
+  },
+  "u6-top-enantio": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 39.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 47.9,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 54.0,
+          "t": "Br",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 60.0,
+          "y": 39.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "bromoethane, CH₂ circled"
+  },
+  "u6-top-signals": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 39.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 47.9,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 54.0,
+          "t": "Br",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 60.0,
+          "y": 39.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "bromoethane, CH₂ circled"
+  },
+  "u6-top-why": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 58.9,
+          "x2": 68.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 68.6,
+          "y2": 35.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 51.3,
+          "y2": 59.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 59.0,
+          "x2": 34.0,
+          "y2": 49.1
+        }
+      ],
+      "labels": [
+        {
+          "x": 68.6,
+          "y": 34.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 51.3,
+          "y": 59.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "2-chlorobutane, CH₂ circled"
+  },
+  "u6-top-dia": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 58.9,
+          "x2": 68.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 68.6,
+          "y2": 35.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 51.3,
+          "y2": 59.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 59.0,
+          "x2": 34.0,
+          "y2": 49.1
+        }
+      ],
+      "labels": [
+        {
+          "x": 68.6,
+          "y": 34.0,
+          "t": "OH",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 51.3,
+          "y": 59.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "butan-2-ol, CH₂ circled"
+  },
+  "u6-pc-meet-ethyl": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 37.0,
+          "t": "3 H, triplet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 55.0,
+          "t": "2 H, quartet",
+          "size": 11
+        }
+      ]
+    },
+    "name": "two ¹H signals"
+  },
+  "u6-pc-isopropyl": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 37.0,
+          "t": "6 H, doublet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 55.0,
+          "t": "1 H, septet",
+          "size": 11
+        }
+      ]
+    },
+    "name": "two ¹H signals"
+  },
+  "u6-pc-why-sum": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 80.0,
+          "y1": 26.6,
+          "x2": 70.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.1,
+          "y2": 61.4
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 43.0,
+          "y2": 31.9,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 40.0,
+          "y": 31.7,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "butan-2-one"
+  },
+  "u6-pc-tbu": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 46.0,
+          "t": "9 H, singlet",
+          "size": 13
+        }
+      ]
+    },
+    "name": "one ¹H signal"
+  },
+  "u6-pc-para": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 28.0,
+          "t": "ring H:",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 46.0,
+          "t": "2 H, doublet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 64.0,
+          "t": "2 H, doublet",
+          "size": 11
+        }
+      ]
+    },
+    "name": "the ring's ¹H signals"
+  },
+  "u6-iso-meet": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 39.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 39.0,
+            "x2": 47.9,
+            "y2": 46.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 54.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "ethanol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.7,
+            "y1": 48.9,
+            "x2": 54.8,
+            "y2": 41.9
+          },
+          {
+            "x1": 65.2,
+            "y1": 42.0,
+            "x2": 77.3,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 44.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "methoxymethane"
+    }
+  },
+  "u6-iso-c3h8o": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 48.0,
+          "t": "no O-H band",
+          "size": 16
+        }
+      ]
+    },
+    "name": "the IR spectrum"
+  },
+  "u6-iso-xylene": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 48.0,
+          "t": "six ¹³C signals",
+          "size": 11
+        }
+      ]
+    },
+    "name": "the ¹³C spectrum"
+  },
+  "u6-iso-c5h10o": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 28.0,
+          "t": "6 H, doublet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 46.0,
+          "t": "3 H, singlet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 64.0,
+          "t": "1 H, septet",
+          "size": 11
+        }
+      ]
+    },
+    "name": "the ¹H signals"
+  },
+  "u6-iso-ester": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 28.0,
+          "t": "3 H, singlet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 46.0,
+          "t": "2 H, quartet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 64.0,
+          "t": "3 H, triplet",
+          "size": 11
+        }
+      ]
+    },
+    "name": "the ¹H signals"
+  },
+  "u6-iso-why": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 54.8,
+            "y2": 56.0
+          },
+          {
+            "x1": 65.2,
+            "y1": 56.0,
+            "x2": 77.3,
+            "y2": 48.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 94.6,
+            "y2": 58.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 77.3,
+            "y2": 34.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 64.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "ethyl acetate"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 35.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 72.1,
+            "y2": 56.0
+          },
+          {
+            "x1": 82.5,
+            "y1": 56.0,
+            "x2": 94.6,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 77.3,
+            "y": 64.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "methyl propanoate"
+    }
+  },
+  "u6-solve-first": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 48.0,
+          "t": "step one",
+          "size": 16
+        }
+      ]
+    },
+    "name": "a structure problem"
+  },
+  "u6-solve-scaffold": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 23.5,
+          "t": "C_6H_{14}O",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 38.5,
+          "t": "9 H, singlet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 53.5,
+          "t": "2 H, quartet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 68.5,
+          "t": "3 H, triplet",
+          "size": 11
+        }
+      ]
+    },
+    "name": "the data"
+  },
+  "u6-solve-why-dou": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 50.0,
+          "t": "C_4H_{10}O",
+          "size": 20
+        }
+      ]
+    },
+    "name": "formula only"
+  },
+  "u6-rx-meet": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 50.0,
+            "t": "C_3H_8O",
+            "size": 20
+          }
+        ]
+      },
+      "name": "C₃H₈O"
+    },
+    "b": {
+      "figure": {
+        "bonds": [],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 50.0,
+            "t": "C_3H_6O",
+            "size": 20
+          }
+        ]
+      },
+      "name": "C₃H₆O"
+    }
+  },
+  "u6-rx-ir-change": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 39.0,
+          "x2": 68.7,
+          "y2": 49.0,
+          "order": 2
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 51.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 39.0,
+          "x2": 34.0,
+          "y2": 49.0
+        }
+      ]
+    },
+    "name": "but-1-ene, the start"
+  },
+  "u6-rx-why-oh": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 89.4,
+            "y2": 46.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 54.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "butan-1-ol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 39.0,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 39.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 39.0,
+            "x2": 77.3,
+            "y2": 49.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 89.4,
+            "y2": 42.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 44.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "butanal"
+    }
+  },
+  "u6-qa-dou-halo": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 50.0,
+          "t": "C_7H_7Cl",
+          "size": 20
+        }
+      ]
+    },
+    "name": "formula only"
+  },
+  "u6-qa-ir-ester": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 48.0,
+          "t": "1735 cm⁻¹",
+          "size": 16
+        }
+      ]
+    },
+    "name": "the IR band"
+  },
+  "u6-qa-cnmr-count": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 31.1,
+          "y1": 19.0,
+          "x2": 45.6,
+          "y2": 27.3
+        },
+        {
+          "x1": 45.6,
+          "y1": 27.3,
+          "x2": 60.0,
+          "y2": 19.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 19.0,
+          "x2": 74.4,
+          "y2": 27.4
+        },
+        {
+          "x1": 74.4,
+          "y1": 27.4,
+          "x2": 88.9,
+          "y2": 19.0
+        },
+        {
+          "x1": 74.4,
+          "y1": 27.4,
+          "x2": 74.4,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 74.4,
+          "y1": 44.0,
+          "x2": 60.0,
+          "y2": 52.3
+        },
+        {
+          "x1": 60.0,
+          "y1": 52.3,
+          "x2": 60.0,
+          "y2": 69.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 52.3,
+          "x2": 45.6,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 45.6,
+          "y1": 44.0,
+          "x2": 45.6,
+          "y2": 27.3
+        }
+      ]
+    },
+    "name": "1,3,5-trimethylbenzene"
+  },
+  "u6-qa-space-u1-conj": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.2,
+            "y1": 27.0,
+            "x2": 51.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.3,
+            "y1": 34.0,
+            "x2": 51.4,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 54.0,
+            "x2": 68.7,
+            "y2": 64.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 64.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 86.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 68.6,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 24.0,
+            "x2": 51.3,
+            "y2": 34.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 29.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclohex-2-en-1-one"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.2,
+            "y1": 27.0,
+            "x2": 51.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.3,
+            "y1": 34.0,
+            "x2": 51.4,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 54.0,
+            "x2": 68.7,
+            "y2": 64.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 64.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 86.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 68.6,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.6,
+            "y1": 24.0,
+            "x2": 51.3,
+            "y2": 34.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 29.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclohexanone"
+    }
+  },
+  "u6-qa-dept": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 39.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 39.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 89.4,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.6,
+          "y": 54.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "butan-1-ol"
+  },
+  "u6-qa-three-way": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 23.5,
+          "t": "C_5H_{10}O",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 38.5,
+          "t": "O-H band",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 53.5,
+          "t": "no C=O band",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 68.5,
+          "t": "3 ¹³C signals",
+          "size": 11
+        }
+      ]
+    },
+    "name": "the data"
+  },
+  "u6-qb-split": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 39.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 39.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 89.4,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.6,
+          "y": 54.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 60.0,
+          "y": 49.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "1-chlorobutane, a CH₂ circled"
+  },
+  "u6-qb-count": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 90.0,
+          "y1": 26.7,
+          "x2": 76.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 67.0,
+          "y1": 31.9,
+          "x2": 60.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 44.0,
+          "x2": 67.0,
+          "y2": 56.1,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 40.0,
+          "y1": 44.0,
+          "x2": 30.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 40.0,
+          "y1": 44.0,
+          "x2": 30.0,
+          "y2": 26.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 70.0,
+          "y": 31.7,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 70.0,
+          "y": 66.3,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "methyl 2-methylpropanoate"
+  },
+  "u6-qb-space-dou": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 37.0,
+          "t": "C_8H_{10}",
+          "size": 13
+        },
+        {
+          "x": 60.0,
+          "y": 55.0,
+          "t": "4 ring-range H",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the data"
+  },
+  "u6-qb-shift": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 59.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 58.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 60.1,
+          "y2": 35.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 60.1,
+          "y": 34.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-bromopropane"
+  },
+  "u6-qb-ratio": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 58.6,
+          "y1": 30.3,
+          "x2": 68.7,
+          "y2": 47.7
+        },
+        {
+          "x1": 68.7,
+          "y1": 47.7,
+          "x2": 78.6,
+          "y2": 30.3
+        },
+        {
+          "x1": 68.7,
+          "y1": 47.7,
+          "x2": 86.0,
+          "y2": 57.6
+        },
+        {
+          "x1": 68.7,
+          "y1": 47.7,
+          "x2": 51.3,
+          "y2": 57.7
+        },
+        {
+          "x1": 51.3,
+          "y1": 57.7,
+          "x2": 39.2,
+          "y2": 50.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.0,
+          "y": 52.7,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "1-chloro-2,2-dimethylpropane"
+  },
+  "u6-qb-space-u2-ring": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0,
+            "order": 2
+          }
+        ]
+      },
+      "name": "benzene"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "cyclohexane"
+    }
+  },
+  "u6-qb-space-cnmr": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 59.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 58.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 60.1,
+          "y2": 35.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 60.1,
+          "y": 34.0,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "propan-2-one"
+  },
+  "u6-qc-dou-first": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 50.0,
+          "t": "C_8H_8O",
+          "size": 20
+        }
+      ]
+    },
+    "name": "formula only"
+  },
+  "u6-qc-pieces": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 23.5,
+          "t": "C_5H_{12}O",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 38.5,
+          "t": "no O-H band",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 53.5,
+          "t": "9 H, singlet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 68.5,
+          "t": "3 H, singlet",
+          "size": 11
+        }
+      ]
+    },
+    "name": "the data"
+  },
+  "u6-qc-space-ir": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 48.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 77.3,
+            "y2": 34.9,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 89.4,
+            "y2": 55.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 63.9,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "butanoic acid"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 54.8,
+            "y2": 56.0
+          },
+          {
+            "x1": 65.2,
+            "y1": 56.0,
+            "x2": 77.3,
+            "y2": 48.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 94.6,
+            "y2": 58.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 77.3,
+            "y2": 34.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 64.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "ethyl acetate"
+    }
+  },
+  "u6-qc-iso": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 28.0,
+          "t": "6 H, doublet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 46.0,
+          "t": "3 H, singlet",
+          "size": 11
+        },
+        {
+          "x": 60.0,
+          "y": 64.0,
+          "t": "1 H, septet",
+          "size": 11
+        }
+      ]
+    },
+    "name": "the ¹H signals"
+  },
+  "u6-qc-space-split": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 37.5,
+          "y2": 42.0
+        },
+        {
+          "x1": 47.9,
+          "y1": 42.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 94.6,
+          "y2": 49.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 44.0,
+          "t": "O",
+          "size": 13
+        }
+      ],
+      "rings": [
+        {
+          "x": 60.0,
+          "y": 49.0,
+          "r": 7
+        }
+      ]
+    },
+    "name": "1-methoxypropane, OCH₂ circled"
+  },
+  "u6-qc-space-u5-ox": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 39.0,
+          "x2": 68.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 51.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 39.0,
+          "x2": 39.2,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.0,
+          "y": 54.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "propan-1-ol, the start"
+  },
+  "u6-ex-space-u1-conj": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 48.0,
+          "t": "lowest C=O",
+          "size": 16
+        }
+      ]
+    },
+    "name": "the IR band"
   }
 };
 
@@ -4449,35 +10020,35 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9,
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 18.0,
-            "y2": 48.8
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
           }
         ]
       },
@@ -4547,47 +10118,47 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 37.1,
-            "x2": 30.0,
-            "y2": 44.0,
+            "x1": 102.0,
+            "y1": 24.1,
+            "x2": 86.7,
+            "y2": 24.1,
             "order": 3
           },
           {
-            "x1": 30.0,
-            "y1": 44.0,
-            "x2": 42.0,
-            "y2": 50.9
+            "x1": 86.7,
+            "y1": 24.1,
+            "x2": 71.4,
+            "y2": 24.1
           },
           {
-            "x1": 42.0,
-            "y1": 50.9,
-            "x2": 54.0,
-            "y2": 44.0
+            "x1": 71.4,
+            "y1": 24.1,
+            "x2": 63.8,
+            "y2": 37.4
           },
           {
-            "x1": 54.0,
-            "y1": 44.0,
-            "x2": 66.0,
-            "y2": 50.9
+            "x1": 63.8,
+            "y1": 37.4,
+            "x2": 48.5,
+            "y2": 37.4
           },
           {
-            "x1": 66.0,
-            "y1": 50.9,
-            "x2": 78.0,
-            "y2": 44.0
+            "x1": 48.5,
+            "y1": 37.4,
+            "x2": 40.9,
+            "y2": 50.6
           },
           {
-            "x1": 78.0,
-            "y1": 44.0,
-            "x2": 90.0,
-            "y2": 50.9
+            "x1": 40.9,
+            "y1": 50.6,
+            "x2": 25.6,
+            "y2": 50.6
           },
           {
-            "x1": 90.0,
-            "y1": 50.9,
-            "x2": 102.0,
-            "y2": 43.9
+            "x1": 25.6,
+            "y1": 50.6,
+            "x2": 18.0,
+            "y2": 63.9
           }
         ]
       },
@@ -4597,52 +10168,52 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 85.0,
-            "y1": 47.2,
-            "x2": 75.4,
-            "y2": 64.0
+            "x1": 70.1,
+            "y1": 68.1,
+            "x2": 50.1,
+            "y2": 68.2
           },
           {
-            "x1": 75.4,
-            "y1": 64.0,
-            "x2": 56.8,
-            "y2": 69.0
+            "x1": 50.1,
+            "y1": 68.2,
+            "x2": 35.9,
+            "y2": 54.1
           },
           {
-            "x1": 56.8,
-            "y1": 69.0,
-            "x2": 40.0,
-            "y2": 59.4
+            "x1": 35.9,
+            "y1": 54.1,
+            "x2": 35.8,
+            "y2": 34.1
           },
           {
-            "x1": 40.0,
-            "y1": 59.4,
-            "x2": 35.0,
-            "y2": 40.8
+            "x1": 35.8,
+            "y1": 34.1,
+            "x2": 49.9,
+            "y2": 19.9
           },
           {
-            "x1": 35.0,
-            "y1": 40.8,
-            "x2": 44.6,
-            "y2": 24.1
+            "x1": 49.9,
+            "y1": 19.9,
+            "x2": 69.9,
+            "y2": 19.8
           },
           {
-            "x1": 44.6,
-            "y1": 24.1,
-            "x2": 63.2,
-            "y2": 19.0
+            "x1": 69.9,
+            "y1": 19.8,
+            "x2": 84.1,
+            "y2": 33.9
           },
           {
-            "x1": 63.2,
-            "y1": 19.0,
-            "x2": 80.0,
-            "y2": 28.6
+            "x1": 84.1,
+            "y1": 33.9,
+            "x2": 84.2,
+            "y2": 53.9
           },
           {
-            "x1": 80.0,
-            "y1": 28.6,
-            "x2": 85.0,
-            "y2": 47.2
+            "x1": 84.2,
+            "y1": 53.9,
+            "x2": 70.1,
+            "y2": 68.1
           }
         ]
       },
@@ -4853,54 +10424,54 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 38.3,
-            "y1": 69.0,
-            "x2": 52.8,
-            "y2": 60.7
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
           },
           {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 81.6,
-            "y2": 60.7,
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 81.7,
-            "y2": 44.0
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 67.2,
-            "y2": 19.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 94.6,
+            "y2": 24.0
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 52.8,
-            "y2": 44.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
           },
           {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 60.7,
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
             "order": 2
           }
         ]
@@ -5350,57 +10921,57 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         "bonds": [
           {
             "x1": 102.0,
-            "y1": 41.3,
-            "x2": 92.7,
-            "y2": 46.7
+            "y1": 64.8,
+            "x2": 90.0,
+            "y2": 64.8
           },
           {
-            "x1": 92.7,
-            "y1": 46.7,
-            "x2": 83.3,
-            "y2": 41.3
+            "x1": 90.0,
+            "y1": 64.8,
+            "x2": 84.0,
+            "y2": 54.4
           },
           {
-            "x1": 83.3,
-            "y1": 41.3,
-            "x2": 74.0,
-            "y2": 46.7
+            "x1": 84.0,
+            "y1": 54.4,
+            "x2": 72.0,
+            "y2": 54.4
           },
           {
-            "x1": 74.0,
-            "y1": 46.7,
-            "x2": 64.7,
-            "y2": 41.3
+            "x1": 72.0,
+            "y1": 54.4,
+            "x2": 66.0,
+            "y2": 44.0
           },
           {
-            "x1": 64.7,
-            "y1": 41.3,
-            "x2": 55.3,
-            "y2": 46.7
+            "x1": 66.0,
+            "y1": 44.0,
+            "x2": 54.0,
+            "y2": 44.0
           },
           {
-            "x1": 55.3,
-            "y1": 46.7,
-            "x2": 46.0,
-            "y2": 41.3
+            "x1": 54.0,
+            "y1": 44.0,
+            "x2": 48.0,
+            "y2": 33.6
           },
           {
-            "x1": 46.0,
-            "y1": 41.3,
-            "x2": 36.7,
-            "y2": 46.7
+            "x1": 48.0,
+            "y1": 33.6,
+            "x2": 36.0,
+            "y2": 33.6
           },
           {
-            "x1": 36.7,
-            "y1": 46.7,
-            "x2": 27.3,
-            "y2": 41.3
+            "x1": 36.0,
+            "y1": 33.6,
+            "x2": 30.0,
+            "y2": 23.2
           },
           {
-            "x1": 27.3,
-            "y1": 41.3,
+            "x1": 30.0,
+            "y1": 23.2,
             "x2": 18.0,
-            "y2": 46.7
+            "y2": 23.2
           }
         ]
       },
@@ -5410,34 +10981,34 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 18.0,
-            "y2": 48.8
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
           }
         ]
       },
@@ -5474,36 +11045,36 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9,
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 18.0,
-            "y2": 48.8,
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6,
             "order": 2
           }
         ]
@@ -5623,35 +11194,35 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9,
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 18.0,
-            "y2": 48.8,
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6,
             "order": 2
           }
         ]
@@ -5800,36 +11371,36 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0,
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 47.9,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 42.7,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           }
@@ -6003,36 +11574,36 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0,
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 47.9,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 42.7,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           }
@@ -6092,40 +11663,40 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.2,
-            "y2": 45.8
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           }
@@ -6589,34 +12160,34 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 18.0,
-            "y2": 48.8
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
           }
         ]
       },
@@ -6626,35 +12197,35 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9,
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 18.0,
-            "y2": 48.8
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
           }
         ]
       },
@@ -6664,35 +12235,35 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 34.3,
-            "x2": 34.8,
-            "y2": 44.0,
+            "x1": 100.0,
+            "y1": 26.6,
+            "x2": 80.0,
+            "y2": 26.7,
             "order": 3
           },
           {
-            "x1": 34.8,
-            "y1": 44.0,
-            "x2": 51.6,
-            "y2": 53.7
+            "x1": 80.0,
+            "y1": 26.7,
+            "x2": 60.0,
+            "y2": 26.7
           },
           {
-            "x1": 51.6,
-            "y1": 53.7,
-            "x2": 68.4,
+            "x1": 60.0,
+            "y1": 26.7,
+            "x2": 50.0,
             "y2": 44.0
           },
           {
-            "x1": 68.4,
+            "x1": 50.0,
             "y1": 44.0,
-            "x2": 85.2,
-            "y2": 53.7
+            "x2": 30.0,
+            "y2": 44.0
           },
           {
-            "x1": 85.2,
-            "y1": 53.7,
-            "x2": 102.0,
-            "y2": 43.9
+            "x1": 30.0,
+            "y1": 44.0,
+            "x2": 20.0,
+            "y2": 61.4
           }
         ]
       },
@@ -6782,34 +12353,34 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
-            "x2": 65.2,
-            "y2": 42.0
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 33.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 40.0
+          },
+          {
+            "x1": 65.2,
+            "y1": 31.0,
+            "x2": 77.4,
+            "y2": 24.1
           },
           {
             "x1": 54.8,
-            "y1": 42.0,
+            "y1": 31.0,
             "x2": 42.7,
-            "y2": 48.9
+            "y2": 24.0
           }
         ],
         "labels": [
           {
             "x": 60.0,
-            "y": 44.0,
+            "y": 39.0,
             "t": "N",
             "size": 13
           }
@@ -6823,68 +12394,68 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 25.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -6896,35 +12467,35 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 47.9,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 42.7,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           }
@@ -6983,6 +12554,1437 @@ export const U6_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ]
       },
       "name": "ethyl acetate"
+    }
+  },
+  "u6-pc-para": {
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.3,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 29.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-chloro-4-methylbenzene"
+    },
+    "ortho": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.0,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 39.2,
+            "y2": 27.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 29.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-chloro-2-methylbenzene"
+    },
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 29.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-chloro-3-methylbenzene"
+    }
+  },
+  "u6-iso-c3h8o": {
+    "ether": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 86.0,
+            "y1": 49.0,
+            "x2": 68.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 39.0,
+            "x2": 56.5,
+            "y2": 46.0
+          },
+          {
+            "x1": 46.1,
+            "y1": 46.0,
+            "x2": 34.0,
+            "y2": 39.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 51.3,
+            "y": 54.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "methoxyethane"
+    },
+    "ol1": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 86.0,
+            "y1": 39.0,
+            "x2": 68.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 49.0,
+            "x2": 51.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 39.0,
+            "x2": 39.2,
+            "y2": 46.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 54.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "propan-1-ol"
+    },
+    "ol2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 58.9
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.1,
+            "y2": 35.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.1,
+            "y": 34.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "propan-2-ol"
+    }
+  },
+  "u6-iso-xylene": {
+    "eb": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 54.1,
+            "x2": 42.7,
+            "y2": 64.1
+          },
+          {
+            "x1": 42.7,
+            "y1": 64.1,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 77.4,
+            "y2": 63.9,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 63.9,
+            "x2": 94.6,
+            "y2": 53.9
+          },
+          {
+            "x1": 94.6,
+            "y1": 53.9,
+            "x2": 94.6,
+            "y2": 33.9,
+            "order": 2
+          },
+          {
+            "x1": 94.6,
+            "y1": 33.9,
+            "x2": 77.2,
+            "y2": 23.9
+          },
+          {
+            "x1": 77.2,
+            "y1": 23.9,
+            "x2": 59.9,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "ethylbenzene"
+    },
+    "o": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.0,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 34.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "1,2-dimethylbenzene"
+    },
+    "m": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 94.6,
+            "y2": 24.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ]
+      },
+      "name": "1,3-dimethylbenzene"
+    },
+    "p": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.3,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 94.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0,
+            "order": 2
+          }
+        ]
+      },
+      "name": "1,4-dimethylbenzene"
+    }
+  },
+  "u6-iso-c5h10o": {
+    "mb": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylbutan-2-one"
+    },
+    "p2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 48.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 94.6,
+            "y2": 58.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 77.3,
+            "y2": 34.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentan-2-one"
+    },
+    "p3": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 59.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 35.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentan-3-one"
+    }
+  },
+  "u6-iso-ester": {
+    "mp": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 35.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 72.1,
+            "y2": 56.0
+          },
+          {
+            "x1": 82.5,
+            "y1": 56.0,
+            "x2": 94.6,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 77.3,
+            "y": 64.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "methyl propanoate"
+    },
+    "ea": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 54.8,
+            "y2": 56.0
+          },
+          {
+            "x1": 65.2,
+            "y1": 56.0,
+            "x2": 77.3,
+            "y2": 48.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 94.6,
+            "y2": 58.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 77.3,
+            "y2": 34.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 64.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "ethyl acetate"
+    },
+    "pf": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 20.0,
+            "y1": 26.6,
+            "x2": 40.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 64.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 73.0,
+            "y1": 49.2,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 94.0,
+            "y2": 61.3,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 70.0,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 100.0,
+            "y": 66.4,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "propyl formate"
+    }
+  },
+  "u6-qa-ir-ester": {
+    "ester": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 20.0,
+            "y1": 26.6,
+            "x2": 40.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.9,
+            "order": 2
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 86.0,
+            "y1": 61.3,
+            "x2": 100.0,
+            "y2": 61.4
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 80.0,
+            "y": 66.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "methyl butanoate"
+    },
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 48.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 77.3,
+            "y2": 34.9,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 89.4,
+            "y2": 55.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 63.9,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "butanoic acid"
+    },
+    "one": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 48.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 94.6,
+            "y2": 58.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 77.3,
+            "y2": 34.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentan-2-one"
+    }
+  },
+  "u6-qa-three-way": {
+    "cp": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 40.7,
+            "y1": 58.0,
+            "x2": 52.8,
+            "y2": 51.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 51.0,
+            "x2": 71.1,
+            "y2": 59.2
+          },
+          {
+            "x1": 71.1,
+            "y1": 59.2,
+            "x2": 84.5,
+            "y2": 44.3
+          },
+          {
+            "x1": 84.5,
+            "y1": 44.3,
+            "x2": 74.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 74.5,
+            "y1": 27.0,
+            "x2": 54.9,
+            "y2": 31.1
+          },
+          {
+            "x1": 54.9,
+            "y1": 31.1,
+            "x2": 52.8,
+            "y2": 51.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 35.5,
+            "y": 66.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclopentanol"
+    },
+    "cb": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 35.6,
+            "y1": 51.7,
+            "x2": 47.8,
+            "y2": 58.7
+          },
+          {
+            "x1": 47.8,
+            "y1": 58.7,
+            "x2": 65.1,
+            "y2": 48.6
+          },
+          {
+            "x1": 65.1,
+            "y1": 48.6,
+            "x2": 84.4,
+            "y2": 53.8
+          },
+          {
+            "x1": 84.4,
+            "y1": 53.8,
+            "x2": 89.6,
+            "y2": 34.5
+          },
+          {
+            "x1": 89.6,
+            "y1": 34.5,
+            "x2": 70.2,
+            "y2": 29.3
+          },
+          {
+            "x1": 70.2,
+            "y1": 29.3,
+            "x2": 65.1,
+            "y2": 48.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 30.4,
+            "y": 53.7,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclobutylmethanol"
+    },
+    "one": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 59.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 35.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentan-3-one"
+    }
+  },
+  "u6-qc-iso": {
+    "mp": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 54.8,
+            "y2": 57.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 48.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 59.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-methoxypropane"
+    },
+    "ee": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 39.0,
+            "x2": 54.8,
+            "y2": 46.0
+          },
+          {
+            "x1": 65.2,
+            "y1": 46.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 94.6,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 54.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "ethoxyethane"
+    },
+    "mpr": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 47.9,
+            "y2": 42.0
+          },
+          {
+            "x1": 37.5,
+            "y1": 42.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 44.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-methoxypropane"
+    }
+  },
+  "u6-ex-space-u1-conj": {
+    "conj": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 58.9,
+            "x2": 42.7,
+            "y2": 48.9
+          },
+          {
+            "x1": 42.7,
+            "y1": 48.9,
+            "x2": 42.7,
+            "y2": 34.9,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 48.9,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 49.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 77.4,
+            "y2": 29.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 94.6,
+            "y2": 59.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-methylpent-3-en-2-one"
+    },
+    "one": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 58.9,
+            "x2": 42.7,
+            "y2": 48.9
+          },
+          {
+            "x1": 42.7,
+            "y1": 48.9,
+            "x2": 42.7,
+            "y2": 34.9,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 48.9,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 49.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 94.6,
+            "y2": 59.1
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 77.4,
+            "y2": 29.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-methylpentan-2-one"
+    },
+    "ester": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 48.7,
+            "x2": 90.4,
+            "y2": 55.5
+          },
+          {
+            "x1": 80.0,
+            "y1": 55.5,
+            "x2": 68.4,
+            "y2": 48.8
+          },
+          {
+            "x1": 68.4,
+            "y1": 48.8,
+            "x2": 68.4,
+            "y2": 35.4,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 48.8,
+            "x2": 51.6,
+            "y2": 58.5
+          },
+          {
+            "x1": 51.6,
+            "y1": 58.5,
+            "x2": 34.8,
+            "y2": 48.9
+          },
+          {
+            "x1": 34.8,
+            "y1": 48.9,
+            "x2": 18.0,
+            "y2": 58.6
+          },
+          {
+            "x1": 34.8,
+            "y1": 48.9,
+            "x2": 34.7,
+            "y2": 29.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 85.2,
+            "y": 63.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 68.4,
+            "y": 34.4,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "methyl 3-methylbutanoate"
     }
   }
 };

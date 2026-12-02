@@ -166,6 +166,46 @@ function match(spec: { readonly beat: MatchBeat; readonly explanation: string; r
 export const U2_POOLS: UnitPools = {
   "u2-huckel": [
     {
+      "id": "u2-huckel-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-huckel-worked",
+          "node": "u2-huckel",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Styrene has a C=C outside its ring. Run the four tests on the ring.",
+          "brief": "First step: walk round the ring and find any atom with no p orbital. One sp3 atom ends the test.",
+          "correctOptionId": "aromatic",
+          "options": [
+            {
+              "id": "aromatic",
+              "text": "Aromatic",
+              "why": "Every ring carbon sits in a ring C=C, so the loop is whole and flat. The ring holds 6 pi electrons, n = 1."
+            },
+            {
+              "id": "antiaromatic",
+              "text": "Antiaromatic",
+              "why": "Counting the outside C=C too gives 8, a 4n number. That C=C is not a ring atom, so it does not count."
+            },
+            {
+              "id": "nonaromatic",
+              "text": "Nonaromatic",
+              "why": "Nonaromatic needs a failed test. No ring atom is sp3, and the ring is flat, so every test is passed."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Walk round the ring first. Every ring carbon is in a ring C=C, so each has a p orbital. The ring is cyclic and flat. Now count only the ring: 6 pi electrons. The vinyl C=C sits outside the ring and is left out. That fits 4n + 2 with n = 1, so the ring is aromatic.",
+      "provenance": "scripts/u2_pools.py: Huckel counter on the ring atoms only; the vinyl C=C is outside the ring scope. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
       "id": "u2-huckel-meet-gate",
       "item": {
         "kind": "mcq",
@@ -179,29 +219,29 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzene passes all four tests. Pick the one cyclohexa-1,3-diene fails.",
+          "prompt": "Benzene passes all four tests, and cyclohexa-1,3-diene fails one. Spot it.",
           "brief": "Cyclic, a p orbital on every ring atom, flat, then 4n + 2 pi electrons. Watch the circled carbons.",
           "correctOptionId": "porb",
           "options": [
             {
               "id": "cyclic",
               "text": "Being cyclic",
-              "why": "Both are rings, so both pass the first test. The difference is further down the checklist."
+              "why": "Being rings, both pass the first test. The difference is further down the checklist."
             },
             {
               "id": "porb",
               "text": "A p orbital on every ring atom",
-              "why": "The two circled CH2 carbons are sp3. They have no p orbital, so the pi system breaks there and the ring stops before planarity or counting even matter."
+              "why": "The two circled CH2 carbons are sp3. With no p orbital on them, the pi system breaks there. The ring stops before planarity or counting even matter."
             },
             {
               "id": "pibond",
               "text": "Having pi bonds at all",
-              "why": "It has two C=C bonds, so it does have pi electrons. The trouble is they cannot run all the way round the ring."
+              "why": "It does have pi electrons, in its two C=C bonds. The trouble is they cannot run all the way round the ring."
             }
           ]
         }
       },
-      "explanation": "The four tests run in order: cyclic, a p orbital on every ring atom, planar, then 4n + 2 pi electrons. One sp3 carbon breaks the loop, so the ring is nonaromatic.",
+      "explanation": "Run the four tests in order. The ring must be cyclic and have a p orbital on every ring atom. It must be planar, and it must hold 4n + 2 pi electrons. One sp3 carbon breaks the loop, so the ring is nonaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: the two CH2 carbons offer no p orbital, first failed gate. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -226,17 +266,17 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "four",
               "text": "4 pi electrons",
-              "why": "That counts only two of the three C=C bonds. Every ring carbon sits in one pi bond, and each pi bond holds 2."
+              "why": "That counts only two of the three C=C bonds. Every ring carbon sits in one pi bond, with 2 electrons in each pi bond."
             },
             {
               "id": "six",
               "text": "6 pi electrons",
-              "why": "Three C=C bonds, 2 electrons each, gives 6. Each ring carbon gives 1, so the count is also the number of carbons."
+              "why": "Three C=C bonds, 2 electrons each, gives 6. With 1 from each ring carbon, the count also equals the number of carbons."
             },
             {
               "id": "twelve",
               "text": "12 pi electrons",
-              "why": "That counts the C-H bonds too. Only electrons in p orbitals count, and the C-H bonds are sigma bonds."
+              "why": "Twelve counts the C-H bonds too, but those are sigma bonds, and only electrons in p orbitals count."
             }
           ]
         }
@@ -259,30 +299,69 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzene's Frost circle: the hexagon point down, one level per corner. Pick its filling.",
+          "prompt": "Benzene's Frost circle is a hexagon point down, one level per corner. Pick its filling.",
           "brief": "Corners at the same height are a matched (degenerate) pair. Fill its 6 pi electrons from the bottom.",
           "correctOptionId": "b",
           "options": [
             {
               "id": "a",
               "text": "Filling A",
-              "why": "This holds 4 electrons. Count again: benzene has 6 pi electrons."
+              "why": "This holds 4 electrons, but benzene has 6 pi electrons."
             },
             {
               "id": "b",
               "text": "Filling B",
-              "why": "6 pi electrons, filled from the bottom, one per level across a matched pair before any pairing. Then every occupied level is full, a closed shell: aromatic."
+              "why": "The 6 pi electrons fill from the bottom, one per level across a matched pair before any pairing. Then every occupied level is full. That closed shell is what makes the ring aromatic."
             },
             {
               "id": "c",
               "text": "Filling C",
-              "why": "This holds 8 electrons. Count again: benzene has 6 pi electrons."
+              "why": "This holds 8 electrons, but benzene has 6 pi electrons."
             }
           ]
         }
       },
-      "explanation": "Worked example. Draw the ring point down inside a circle; each corner is one pi level, and corners at the same height are a matched (degenerate) pair. Benzene's six levels run 1 low, 2 matched, 2 matched, 1 high. Its 6 pi electrons fill the bottom level and the first pair: every filled level is full, a closed shell, so benzene is aromatic.",
+      "explanation": "Worked example. Draw the ring point down inside a circle. Each corner is one pi level, and corners at the same height are a matched (degenerate) pair. Benzene's six levels run 1 low, 2 matched, 2 matched, 1 high. Its 6 pi electrons fill the bottom level and the first pair. Every filled level is full, a closed shell, so benzene is aromatic.",
       "provenance": "scripts/u2_pools.py: Frost circle levels alpha + 2 beta cos(2 pi j / 6), filled with the counter's 6 electrons. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-huckel-slip-alt",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-huckel-slip-alt",
+          "node": "u2-huckel",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says COT alternates C=C and C-C, so it is aromatic. Find the slip.",
+          "correctOptionId": "tests",
+          "options": [
+            {
+              "id": "count",
+              "text": "COT has too few C=C bonds to alternate",
+              "why": "COT alternates all the way round, with four C=C bonds. Alternation is not what it lacks."
+            },
+            {
+              "id": "tests",
+              "text": "Alternation is only part of the tests",
+              "why": "Alternating bonds give each carbon a p orbital. The ring must also lie flat and hold 4n + 2 pi electrons. COT folds into a tub and has 8."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "COT is nonaromatic. Alternating bonds alone never decide aromaticity."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Alternating single and double bonds is not enough. A ring is aromatic only if it also has a p orbital on every atom, lies flat and holds 4n + 2 pi electrons.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: COT has a p orbital on every carbon, 8 pi, and fails the flat test (planarity authored). OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
       "placeholder": true
     },
     {
@@ -310,17 +389,17 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "aromatic",
               "text": "Aromatic",
-              "why": "Passing the first three tests only opens the gate. The count decides, and 4 pi electrons is 4n, not 4n + 2."
+              "why": "Passing the first three tests only opens the gate. The count decides. Here 4 pi electrons is 4n, not 4n + 2."
             },
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "Nonaromatic is for a ring that fails the gate: an sp3 atom or a bent ring. This one passes all three, so the count gets a say."
+              "why": "Nonaromatic is for a ring that fails the gate, with an sp3 atom or a bent ring. This one passes all three, so the count gets its say."
             }
           ]
         }
       },
-      "explanation": "Cyclobutadiene passes the gate and has 4 pi electrons (n = 0.5, not a whole number). A flat ring with 4n pi electrons is antiaromatic.",
+      "explanation": "Cyclobutadiene passes the gate and has 4 pi electrons, so n = 0.5, not a whole number. A flat ring with 4n pi electrons is antiaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: 4 pi, planar authored; Frost circle leaves a half-filled pair. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cyclobutadiene (scripts/u2_pools_report.md).",
       "placeholder": true
     },
@@ -344,22 +423,22 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "six",
               "text": "6 pi electrons",
-              "why": "That counts one ring as if it stood alone. The fused system shares two carbons, so count every carbon once."
+              "why": "That counts one ring as if it stood alone. The fused system shares two carbons. Count every carbon once."
             },
             {
               "id": "twelve",
               "text": "12 pi electrons",
-              "why": "That counts the two shared carbons twice, once for each ring. Each carbon has one p orbital, so it gives 1 electron, once."
+              "why": "Twelve is 6 plus 6, which counts the two shared carbons twice. With one p orbital, each carbon gives 1 electron, once."
             },
             {
               "id": "ten",
               "text": "10 pi electrons",
-              "why": "Ten carbons, five C=C bonds, 10 electrons. That is 4n + 2 with n = 2, so the fused system is aromatic."
+              "why": "Count the carbons. Ten of them, in five C=C bonds, give 10 electrons, which fits 4n + 2 with n = 2. The fused system is aromatic."
             }
           ]
         }
       },
-      "explanation": "Naphthalene has 10 pi electrons over its ten carbons. That gives n = 2, a whole number, so it is aromatic.",
+      "explanation": "Naphthalene has 10 pi electrons over its ten carbons. Take 2 off and divide by 4 to get n = 2. A whole number passes, so naphthalene is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter over the whole fused system. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -377,29 +456,29 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclooctatetraene has 8 pi electrons. Find n in 4n + 2.",
+          "prompt": "Cyclooctatetraene has 8 pi electrons. Work out n in 4n + 2.",
           "brief": "Take 2 off the count and divide by 4. A whole number passes.",
           "correctOptionId": "frac",
           "options": [
             {
               "id": "two",
               "text": "n = 2",
-              "why": "That is n in 4n, the antiaromatic test: 4 times 2 is 8. The question asks for n in 4n + 2, and 4 times 2 plus 2 is 10, not 8."
+              "why": "n = 2 works for 4n, the antiaromatic test, because 4 times 2 is 8. The question asks for n in 4n + 2, where 4 times 2 plus 2 is 10."
             },
             {
               "id": "frac",
               "text": "n = 1.5",
-              "why": "Take 2 off and divide by 4: n = 1.5. A non whole n means 8 does not fit 4n + 2, so this ring cannot be aromatic."
+              "why": "Take 2 off and divide by 4 to get n = 1.5. A non whole n means 8 does not fit 4n + 2. This ring cannot be aromatic."
             },
             {
               "id": "eight",
               "text": "n = 8",
-              "why": "That is the electron count, not n. n is what you get after taking 2 off and dividing by 4."
+              "why": "Eight is the electron count. To get n, take 2 off and divide by 4."
             }
           ]
         }
       },
-      "explanation": "n = (8 - 2) / 4 = 1.5. A non whole n is the tell: the count fails. COT also bends into a tub, so it ends up nonaromatic, not antiaromatic.",
+      "explanation": "n = (8 - 2) / 4 = 1.5. That n is not a whole number, so the count fails. COT also bends into a tub, so it ends up nonaromatic instead of antiaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: 8 pi, n not a whole number; planarity authored (tub). OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
       "placeholder": true
     },
@@ -417,30 +496,69 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Fill the Frost circle for cyclobutadiene. Pick the right filling.",
+          "prompt": "Fill the Frost circle for cyclobutadiene.",
           "brief": "Count its pi electrons, then fill from the bottom. Matched levels take one each first.",
           "correctOptionId": "b",
           "options": [
             {
               "id": "a",
               "text": "Filling A",
-              "why": "Two electrons are paired in one level of a matched pair while its twin sits empty. Matched levels take one electron each first."
+              "why": "This fills one level of a matched pair with two electrons and leaves its twin empty. Matched levels take one electron each first."
             },
             {
               "id": "b",
               "text": "Filling B",
-              "why": "4 pi electrons, filled from the bottom, one per level across a matched pair before any pairing. Then a matched pair is left half full: antiaromatic."
+              "why": "The 4 pi electrons fill from the bottom, one per level across a matched pair before any pairing. Then a matched pair is left half full, which is the antiaromatic case."
             },
             {
               "id": "c",
               "text": "Filling C",
-              "why": "This holds 6 electrons. Count again: cyclobutadiene has 4 pi electrons."
+              "why": "This holds 6 electrons, but cyclobutadiene has 4 pi electrons."
             }
           ]
         }
       },
-      "explanation": "Four pi electrons: two in the bottom level, then one in each level of the matched pair. A half full matched pair is the Frost picture of antiaromatic, so it agrees with the count.",
+      "explanation": "The four pi electrons go two in the bottom level, then one in each level of the matched pair. A half full matched pair is the Frost picture of antiaromatic, so it agrees with the count.",
       "provenance": "scripts/u2_pools.py: Frost circle levels alpha + 2 beta cos(2 pi j / 4), filled with the counter's 4 electrons. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cyclobutadiene (scripts/u2_pools_report.md).",
+      "placeholder": true
+    },
+    {
+      "id": "u2-huckel-slip-two-way",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-huckel-slip-two-way",
+          "node": "u2-huckel",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says cyclohexa-1,3-diene is not aromatic, so it is antiaromatic. Find the slip.",
+          "correctOptionId": "non",
+          "options": [
+            {
+              "id": "ar",
+              "text": "It is really aromatic",
+              "why": "It has sp3 carbons, so it cannot be aromatic. The slip is in the class the student picked instead."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Antiaromatic needs a flat ring with a p orbital on every atom and 4n pi electrons. This ring never gets that far."
+            },
+            {
+              "id": "non",
+              "text": "It fails a test, so it is nonaromatic",
+              "why": "Its two CH2 carbons are sp3, with no p orbital. A ring that fails the tests before the count is nonaromatic, not antiaromatic."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. There are three classes, not two. Antiaromatic needs a flat ring with a p orbital on every atom and a 4n count. A ring that fails before the count is nonaromatic.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: cyclohexa-1,3-diene fails the p orbital test at its two CH2 carbons. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -464,27 +582,27 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "eighteen",
               "text": "18 pi electrons, n = 4",
-              "why": "That counts each ring as a benzene, 6 apiece, so the four shared carbons are counted twice. Each carbon has one p orbital and gives 1, once."
+              "why": "Eighteen treats each ring as its own benzene, 6 apiece, which counts the four shared carbons twice. Each carbon has one p orbital and gives 1, once."
             },
             {
               "id": "fourteen",
               "text": "14 pi electrons, n = 3",
-              "why": "Fourteen carbons, each in one C=C, each giving 1: 14. Take 2 off and divide by 4: n = 3, a whole number, so the fused system is aromatic."
+              "why": "Fourteen carbons, each in one C=C, each giving 1, makes 14. Take 2 off and divide by 4 to get n = 3, a whole number. The fused system is aromatic."
             },
             {
               "id": "ten",
               "text": "10 pi electrons, n = 2",
-              "why": "That is naphthalene, two rings. Anthracene adds a third ring and four more carbons."
+              "why": "Ten is naphthalene's count, for two rings. Anthracene adds a third ring with four more carbons."
             },
             {
               "id": "twelve",
               "text": "12 pi electrons, n = 2.5",
-              "why": "That misses one C=C bond. Count every carbon once; each sits in one C=C."
+              "why": "Twelve is one C=C bond short. Each carbon sits in one C=C, so every carbon counts once."
             }
           ]
         }
       },
-      "explanation": "Anthracene has 14 pi electrons over its fourteen carbons, n = 3, so the whole fused system is aromatic, like naphthalene.",
+      "explanation": "Anthracene's fourteen carbons give 14 pi electrons, and n = 3 is a whole number, so the whole fused system is aromatic, like naphthalene.",
       "provenance": "scripts/u2_pools.py: Huckel counter over the whole fused system. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -509,22 +627,22 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "aromatic",
               "text": "Aromatic",
-              "why": "Every carbon has a p orbital and the rings are flat, so the gate passes. But the count is 8, which is 4n, not 4n + 2."
+              "why": "With a p orbital on every carbon and flat rings, the gate passes. But the count is 8, which is 4n, not 4n + 2."
             },
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "Nonaromatic needs a failed gate: an sp3 atom or a bent ring. Every pentalene carbon is sp2, and the question takes it as flat."
+              "why": "Nonaromatic needs a failed gate, which is an sp3 atom or a bent ring. Every pentalene carbon is sp2. The question also takes it as flat."
             },
             {
               "id": "antiaromatic",
               "text": "Antiaromatic",
-              "why": "Eight carbons, four C=C bonds, 8 pi electrons round the outside. Flat, cyclic, a p orbital everywhere and a 4n count: antiaromatic."
+              "why": "Eight carbons in four C=C bonds put 8 pi electrons round the outside. It is flat and cyclic with a p orbital everywhere. With a 4n count on top, it is antiaromatic."
             }
           ]
         }
       },
-      "explanation": "Count a fused system round the whole outside, as for naphthalene. Pentalene has 8 pi electrons, 4n, on a flat system: antiaromatic.",
+      "explanation": "Count a fused system round the whole outside, as for naphthalene. Pentalene has 8 pi electrons, which is 4n, on a flat system, so it is antiaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter over the whole fused system; planarity authored (taken as flat). OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on pentalene (scripts/u2_pools_report.md).",
       "placeholder": true
     },
@@ -547,30 +665,30 @@ export const U2_POOLS: UnitPools = {
           {
             "id": "sp3",
             "left": "A ring with an sp3 CH2",
-            "right": "Fails: p orbital on every atom",
-            "why": "An sp3 carbon has no p orbital, so the loop has a gap. Nothing after this test matters."
+            "right": "Fails the p orbital test",
+            "why": "An sp3 carbon has no p orbital to offer. The loop has a gap there. Nothing after this test matters."
           },
           {
             "id": "tub",
             "left": "An 8 ring folded into a tub",
-            "right": "Fails: flat ring",
+            "right": "Fails the flat ring test",
             "why": "Every carbon is sp2, but the bent ring keeps the p orbitals from lining up all the way round."
           },
           {
             "id": "four",
             "left": "Flat 4 ring, 4 pi electrons",
-            "right": "Fails: the 4n + 2 count",
+            "right": "Fails the 4n + 2 count",
             "why": "It passes the gate, then the count lands on 4, which is 4n."
           },
           {
             "id": "six",
             "left": "Flat 6 ring, 6 pi electrons",
             "right": "Passes all four tests",
-            "why": "Cyclic, all sp2, flat, and 6 fits 4n + 2 with n = 1."
+            "why": "Every carbon is sp2 and the closed ring lies flat. Its 6 pi electrons fit 4n + 2 with n = 1."
           }
         ]
       },
-      "explanation": "The tests run in order: cyclic, a p orbital on every ring atom, flat, then 4n + 2. The first test a ring fails is its verdict.",
+      "explanation": "Check cyclic first, then a p orbital on every ring atom, then flat, then 4n + 2. The first test a ring fails is its verdict, because a later test cannot rescue it.",
       "provenance": "scripts/u2_pools.py: Huckel counter: first failed gate for cyclohexa-1,3-diene and COT, the count for cyclobutadiene and benzene; planarity authored for COT. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cyclobutadiene (scripts/u2_pools_report.md); planarity authored for cot."
     }),
     {
@@ -697,11 +815,11 @@ export const U2_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Three C=C bonds round a flat six ring: every carbon sp2, 6 pi electrons, n = 1.",
-          "lookAt": "Each ring carbon needs to sit in a C=C bond. Alternate single and double bonds all the way round."
+          "why": "Three C=C bonds round a flat six ring make every carbon sp2, with 6 pi electrons and n = 1.",
+          "lookAt": "Each ring carbon needs to sit in a C=C bond. Alternate single and double bonds all the way round, so that every carbon has a p orbital."
         }
       },
-      "explanation": "Benzene is the six carbon ring that passes every test: cyclic, all sp2, flat, and 6 pi electrons.",
+      "explanation": "Benzene is the six carbon ring that passes every test. It forms a closed, flat ring, every carbon is sp2, and its 6 pi electrons give n = 1, so the count passes too.",
       "provenance": "scripts/u2_pools.py: Huckel counter: benzene aromatic; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -733,17 +851,17 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "eighteen",
               "text": "18 pi electrons",
-              "why": "Eighteen carbons, each in one C=C bond, each giving 1: 18. That fits 4n + 2 with n = 4."
+              "why": "Eighteen carbons each sit in one C=C bond and give 1 electron apiece. That makes 18, which fits 4n + 2 with n = 4."
             },
             {
               "id": "thirtysix",
               "text": "36 pi electrons",
-              "why": "That gives each carbon 2. A C=C carbon gives 1; its partner gives the other."
+              "why": "That gives each carbon 2, but a C=C carbon gives only 1, with its partner giving the other."
             }
           ]
         }
       },
-      "explanation": "Worked example. An annulene alternates C=C all the way round, so its pi count is its ring size: 18 for [18]annulene, n = 4.",
+      "explanation": "Worked example. An annulene alternates C=C all the way round, so its pi count is its ring size. [18]Annulene has 18, which gives n = 4.",
       "provenance": "scripts/u2_pools.py: Huckel counter: 1 electron per ring pi bond atom. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -761,29 +879,29 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Suppose cyclooctatetraene stayed flat. Pick what its 8 pi electrons would make it.",
+          "prompt": "Suppose cyclooctatetraene stayed flat. Classify it with its 8 pi electrons.",
           "brief": "Run the count as if the ring were flat. A 4n count on a flat ring is the bad case.",
           "correctOptionId": "antiaromatic",
           "options": [
             {
               "id": "antiaromatic",
               "text": "Antiaromatic",
-              "why": "Flat, cyclic, a p orbital everywhere, and 8 is 4n (n = 1.5 in 4n + 2 is not whole). That is the antiaromatic case, which a ring avoids if it can."
+              "why": "The ring would be flat and cyclic with a p orbital everywhere, and 8 is 4n (n = 1.5 in 4n + 2 is not whole). A flat ring with a 4n count is antiaromatic. A ring avoids that if it can."
             },
             {
               "id": "aromatic",
               "text": "Aromatic",
-              "why": "Aromatic needs 4n + 2: 2, 6, 10, 14. Eight is not on that list."
+              "why": "Aromatic needs a 4n + 2 count, which means 2, 6, 10 or 14. Eight is not on that list."
             },
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "Nonaromatic needs a failed gate. A flat ring with a p orbital on every carbon passes the gate, so the count decides."
+              "why": "Nonaromatic needs a failed gate. A flat ring with a p orbital on every carbon passes the gate. From there the count decides."
             }
           ]
         }
       },
-      "explanation": "Worked example. Flat, COT would be antiaromatic, which costs energy. So it does not stay flat: it folds into a tub. Keep that in mind for the next questions.",
+      "explanation": "Worked example. If it were flat, COT would be antiaromatic, which costs energy. So it does not stay flat. It folds into a tub.",
       "provenance": "scripts/u2_pools.py: Huckel counter: 8 pi is 4n, the class if flat; the tub is authored. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
       "placeholder": true
     },
@@ -807,29 +925,29 @@ export const U2_POOLS: UnitPools = {
             "id": "six",
             "left": "Flat 6 ring, 6 pi electrons",
             "right": "Aromatic, n = 1",
-            "why": "Flat, every carbon sp2, 6 pi electrons: 4n + 2 with n = 1."
+            "why": "It is flat, every carbon is sp2, and 6 pi electrons is 4n + 2 with n = 1."
           },
           {
             "id": "four",
             "left": "Flat 4 ring, 4 pi electrons",
             "right": "Antiaromatic",
-            "why": "A flat square with 4 pi electrons: 4n and flat, so antiaromatic."
+            "why": "It is a flat square with 4 pi electrons, a 4n count. Flat plus 4n is antiaromatic."
           },
           {
             "id": "eight",
             "left": "8 ring, 8 pi, folds to a tub",
             "right": "Nonaromatic, not flat",
-            "why": "It folds into a tub, so it fails the planarity test before the count matters."
+            "why": "Folded into a tub, it fails the planarity test before the count matters."
           },
           {
             "id": "eighteen",
             "left": "Flat 18 ring, 18 pi electrons",
             "right": "Aromatic, n = 4",
-            "why": "Big enough to stay flat, and 18 is 4n + 2 with n = 4."
+            "why": "The ring is big enough to stay flat, and 18 is 4n + 2 with n = 4."
           }
         ]
       },
-      "explanation": "Gate first (an sp3 atom or a bent ring means nonaromatic), then the count: 4n + 2 aromatic, 4n antiaromatic.",
+      "explanation": "Run the gate first. An sp3 atom or a bent ring means nonaromatic. Only a ring that passed the gate has a count worth reading, so count after that. 4n + 2 is aromatic while 4n is antiaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter for each card's ring (benzene, cyclobutadiene, COT, [18]annulene); planarity authored for COT. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cyclobutadiene (scripts/u2_pools_report.md); planarity authored for cot."
     }),
     {
@@ -846,34 +964,34 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Find the lettered atom that breaks cyclopenta-1,3-diene's p orbital loop.",
+          "prompt": "One lettered atom breaks cyclopenta-1,3-diene's p orbital loop. Point to it.",
           "brief": "Go round the ring one atom at a time. For each, ask whether it has a p orbital.",
           "correctOptionId": "c",
           "options": [
             {
               "id": "a",
               "text": "Atom a, lower right",
-              "why": "This carbon sits in a C=C bond, so it is sp2 with a p orbital. The loop runs through it."
+              "why": "Sitting in a C=C bond, this carbon is sp2 with a p orbital. The loop runs through it."
             },
             {
               "id": "b",
               "text": "Atom b, top",
-              "why": "This carbon sits in a C=C bond, so it is sp2 with a p orbital. The loop runs through it."
+              "why": "Sitting in a C=C bond, this carbon is sp2 with a p orbital. The loop runs through it."
             },
             {
               "id": "c",
               "text": "Atom c, left",
-              "why": "This is the CH2. It is sp3, with four single bonds and no p orbital, so the loop has a gap here and the ring is nonaromatic."
+              "why": "This is the CH2. It is sp3, with four single bonds and no p orbital. The loop has a gap here, so the ring is nonaromatic."
             },
             {
               "id": "d",
               "text": "Atom d, upper right",
-              "why": "This carbon sits in a C=C bond, so it is sp2 with a p orbital. The loop runs through it."
+              "why": "Sitting in a C=C bond, this carbon is sp2 with a p orbital. The loop runs through it."
             }
           ]
         }
       },
-      "explanation": "Run the gate atom by atom: every ring atom needs a p orbital. One sp3 CH2 is enough to make the ring nonaromatic, before the count is even asked.",
+      "explanation": "Every ring atom needs a p orbital, so go round the ring atom by atom. One sp3 CH2 is enough to make the ring nonaromatic before you ever reach the count.",
       "provenance": "scripts/u2_pools.py: Huckel counter: the atom with no p orbital is the first failed gate. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -906,8 +1024,8 @@ export const U2_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "Cyclopropenyl, then cyclopent-2-enyl, then cyclopentadienyl.",
-        "why": "The ring class decides. Two pi electrons in a three ring is aromatic, a ring with sp3 carbons gets no ring effect, and four pi electrons in a flat ring is antiaromatic.",
-        "lookAt": "Count each ring's pi electrons, then check every ring atom has a p orbital."
+        "why": "Whether a ring helps, does nothing or hurts comes down to its class. Two pi electrons in a three ring is aromatic, a ring with sp3 carbons gets no ring effect, and four pi electrons in a flat ring is antiaromatic.",
+        "lookAt": "Check every ring atom for a p orbital before you count, because a ring with an sp3 carbon gets no ring effect whatever its count."
       },
       "distractors": [
         {
@@ -933,9 +1051,9 @@ export const U2_POOLS: UnitPools = {
             "cp"
           ],
           "explanation": {
-            "whatHappened": "The cyclopropenyl cation is placed below the cyclopentenyl cation.",
+            "whatHappened": "Here the cyclopropenyl cation sits below the cyclopentenyl cation.",
             "why": "A three ring looks strained, but its two pi electrons make it aromatic, which outweighs the strain here.",
-            "lookAt": "Count the pi electrons in the three ring: 2, and n = 0."
+            "lookAt": "Count the pi electrons in the three ring. There are 2, so n = 0."
           }
         }
       ],
@@ -944,13 +1062,13 @@ export const U2_POOLS: UnitPools = {
           "aromaticity"
         ],
         "prompt": "Rank these cations, most stable first.",
-        "brief": "Classify each ring: aromatic beats nonaromatic, and nonaromatic beats antiaromatic.",
+        "brief": "Classify each ring. Aromatic beats nonaromatic, and nonaromatic beats antiaromatic.",
         "criterion": "carbocation_stability",
         "direction": "descending",
         "notes": {
-          "c3": "Three p orbitals, 2 pi electrons, n = 0. n = 0 is a whole number, so this tiny ring is aromatic.",
-          "c5ene": "Allylic, but the ring has sp3 CH2 carbons, so it is nonaromatic: no ring bonus either way.",
-          "cp": "Five p orbitals, 4 pi electrons, flat: antiaromatic, which makes it worse than an ordinary cation."
+          "c3": "Three p orbitals hold 2 pi electrons, which gives n = 0. Zero counts as a whole number. This tiny ring is aromatic.",
+          "c5ene": "The cation is allylic, but the sp3 CH2 carbons in the ring make it nonaromatic. The ring neither helps nor hurts.",
+          "cp": "Five p orbitals, 4 pi electrons and a flat ring make it antiaromatic, which is worse than an ordinary cation."
         }
       },
       "trackEnds": {
@@ -967,7 +1085,7 @@ export const U2_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Ring class decides cation stability here: aromatic, then nonaromatic, then antiaromatic.",
+      "explanation": "Ring class decides cation stability here, because the ring can help, do nothing or hurt. Aromatic is most stable, then nonaromatic, then antiaromatic.",
       "provenance": "scripts/u2_pools.py: ranked by the counter's class only (aromatic > nonaromatic > antiaromatic), no numbers typed. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cp_cation (scripts/u2_pools_report.md)."
     }),
     {
@@ -984,29 +1102,29 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Classify cyclooctatetraene as it really sits, a tub.",
+          "prompt": "Classify cyclooctatetraene in its real shape, a tub.",
           "brief": "A flat octagon needs 135 degree angles. Its sp2 carbons want 120.",
           "correctOptionId": "nonaromatic",
           "options": [
             {
               "id": "antiaromatic",
               "text": "Antiaromatic",
-              "why": "Flat, 8 pi electrons would make it antiaromatic. That is exactly why it does not stay flat: it folds into a tub and escapes."
+              "why": "If it were flat, 8 pi electrons would make it antiaromatic. It does not stay flat. It folds into a tub and escapes."
             },
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "The tub breaks the side by side overlap of the p orbitals, so the ring fails the planarity test. Failing the gate means nonaromatic. (tub: a flat octagon needs 135 degree angles, so the ring folds.)"
+              "why": "By breaking the side by side overlap of the p orbitals, the tub fails the planarity test. Failing the gate means nonaromatic. The ring folds because a flat octagon needs 135 degree angles."
             },
             {
               "id": "aromatic",
               "text": "Aromatic",
-              "why": "Eight pi electrons is 4n, so it could never be aromatic, flat or bent."
+              "why": "Eight pi electrons is 4n. It could never be aromatic, flat or bent."
             }
           ]
         }
       },
-      "explanation": "COT would be antiaromatic if flat, so it bends into a tub. Its C=C bonds then act like separate alkenes: nonaromatic.",
+      "explanation": "COT would be antiaromatic if flat, so it bends into a tub. Its C=C bonds then act like separate alkenes, and the ring is nonaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: 8 pi; planarity authored (tub) decides nonaromatic over antiaromatic. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
       "placeholder": true
     },
@@ -1024,29 +1142,68 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "[10]Annulene has 10 pi electrons. Pick the test it fails.",
+          "prompt": "[10]Annulene has 10 pi electrons and still fails a test. Name the test.",
           "correctOptionId": "flat",
           "options": [
             {
               "id": "count",
               "text": "The 4n + 2 count",
-              "why": "Ten fits: n = 2, a whole number. The count is fine, so the trouble is earlier in the checklist."
+              "why": "Ten fits, with n = 2, a whole number. The count is fine. The trouble is earlier in the checklist."
             },
             {
               "id": "porb",
               "text": "A p orbital on every carbon",
-              "why": "Every carbon sits in a C=C, so every carbon has a p orbital."
+              "why": "Because every carbon sits in a C=C, every carbon has a p orbital."
             },
             {
               "id": "flat",
               "text": "Being flat",
-              "why": "Flat, two H atoms inside the ring would sit on top of each other. The ring twists to avoid that clash, and a twisted ring fails the planarity test. (inner H clash: flat [10]annulene puts two inside H atoms on top of each other, so it twists.)"
+              "why": "If the ring were flat, two H atoms inside it would sit on top of each other. The ring twists to avoid that clash. A twisted ring fails the planarity test."
             }
           ]
         }
       },
       "explanation": "[10]Annulene has the right count but cannot lie flat because of its inner H atoms, so it is nonaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: 10 pi, n = 2; planarity authored (inner H clash) decides nonaromatic. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on ann10 (scripts/u2_pools_report.md); planarity authored for ann10.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-ann-slip-count",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-ann-slip-count",
+          "node": "u2-annulene",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says [10]annulene has 10 pi electrons, so it is aromatic. Find the slip.",
+          "correctOptionId": "flat",
+          "options": [
+            {
+              "id": "count",
+              "text": "10 is not a 4n + 2 count",
+              "why": "Ten does fit 4n + 2, with n = 2. The count is not the problem."
+            },
+            {
+              "id": "flat",
+              "text": "It cannot lie flat",
+              "why": "The count fits, but flat [10]annulene puts two inside H on top of each other, so the ring twists. A twisted ring fails the flat test and is nonaromatic."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "The count is only the last test. A ring must lie flat before the count can make it aromatic."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. A 4n + 2 count is not enough on its own. The ring must also lie flat, and [10]annulene twists because of its inner H.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: 10 pi fits 4n + 2; the ring fails the flat test (planarity authored, inner H clash). OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on ann10 (scripts/u2_pools_report.md); planarity authored for ann10.",
       "placeholder": true
     },
     {
@@ -1074,7 +1231,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "Unlike [10]annulene, this ring is large enough to hold its inner H atoms without a clash, so it stays flat."
+              "why": "Unlike [10]annulene, this ring is large enough to hold its inner H atoms without a clash. It stays flat."
             },
             {
               "id": "aromatic",
@@ -1084,7 +1241,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "[18]Annulene is flat with 18 pi electrons, n = 4: aromatic.",
+      "explanation": "[18]Annulene is big enough to lie flat, and its 18 pi electrons give n = 4, so it is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter; planarity authored; Frost circle closed shell. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1102,7 +1259,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the antiaromatic ring.",
+          "prompt": "One of these rings is antiaromatic. Tap it.",
           "correctOptionId": "cbd",
           "options": [
             {
@@ -1113,17 +1270,17 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "cot",
               "text": "Cyclooctatetraene",
-              "why": "It has a 4n count, but it bends into a tub, so it is nonaromatic instead."
+              "why": "It has a 4n count, but bending into a tub makes it nonaromatic instead."
             },
             {
               "id": "cbd",
               "text": "Cyclobutadiene",
-              "why": "Four pi electrons in a ring that cannot bend its way out: a square is flat. 4n and flat is antiaromatic."
+              "why": "A square is flat. Its four pi electrons sit in a ring that cannot bend its way out. 4n and flat is antiaromatic."
             }
           ]
         }
       },
-      "explanation": "Antiaromatic needs a 4n count AND a flat ring. COT has the count but bends; only cyclobutadiene has both.",
+      "explanation": "Antiaromatic needs a 4n count and a flat ring. COT has the count but bends, so it escapes. Only cyclobutadiene has both.",
       "provenance": "scripts/u2_pools.py: Huckel counter over three rings; planarity authored for COT. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cyclobutadiene (scripts/u2_pools_report.md); planarity authored for cot.",
       "placeholder": true
     },
@@ -1141,28 +1298,28 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Find n in 4n + 2 for [18]annulene's pi electrons.",
+          "prompt": "Count [18]annulene's pi electrons, then work out n in 4n + 2.",
           "correctOptionId": "n4",
           "options": [
             {
               "id": "n4",
               "text": "n = 4",
-              "why": "Take 2 off 18 and divide by 4: n = 4. A whole number, so the count passes."
+              "why": "Take 2 off 18 and divide by 4 to get n = 4, a whole number. The count passes."
             },
             {
               "id": "n45",
               "text": "n = 4.5",
-              "why": "That divides 18 by 4 without taking the 2 off first. The 2 belongs to the lowest pi level, which holds a pair on its own."
+              "why": "You get 4.5 by dividing 18 by 4 without taking the 2 off first. The 2 belongs to the lowest pi level, which holds a pair on its own."
             },
             {
               "id": "n18",
               "text": "n = 18",
-              "why": "That is the electron count itself. n is the number that makes 4n + 2 equal the count."
+              "why": "Eighteen is the electron count itself. n is the number that makes 4n + 2 equal the count."
             }
           ]
         }
       },
-      "explanation": "18 pi electrons gives n = 4. A whole n means the count passes the 4n + 2 test.",
+      "explanation": "18 pi electrons gives n = 4. Because n is a whole number, the count passes the 4n + 2 test.",
       "provenance": "scripts/u2_pools.py: Huckel counter: n = (pi - 2) / 4. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1180,29 +1337,68 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclooctatetraene is not antiaromatic. Pick why.",
+          "prompt": "Cyclooctatetraene is not antiaromatic. Give the reason.",
           "correctOptionId": "tub",
           "options": [
             {
               "id": "tub",
               "text": "It folds into a tub, so the p orbitals misalign",
-              "why": "Bent, the p orbitals no longer overlap all the way round. With no continuous pi system there is nothing to be antiaromatic about."
+              "why": "In the bent ring the p orbitals no longer overlap all the way round. With no continuous pi system there is nothing to be antiaromatic about."
             },
             {
               "id": "count",
               "text": "Its 8 pi electrons fit 4n + 2",
-              "why": "Take 2 off 8 and divide by 4: n = 1.5, not a whole number. Eight is 4n."
+              "why": "Take 2 off 8 and divide by 4 to get n = 1.5, which is not a whole number. Eight is 4n."
             },
             {
               "id": "sp3",
               "text": "One of its carbons is sp3",
-              "why": "Every carbon in COT sits in a C=C bond, so all eight are sp2 with a p orbital."
+              "why": "Every carbon in COT sits in a C=C bond. All eight are sp2 with a p orbital."
             }
           ]
         }
       },
       "explanation": "COT has a 4n count, which would be antiaromatic if flat. It escapes by folding into a tub, which makes it nonaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: no sp3 atom, 8 pi; the gate fails on the authored planarity. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-ann-slip-cot",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-ann-slip-cot",
+          "node": "u2-annulene",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says cyclooctatetraene stays flat and is antiaromatic. Find the slip.",
+          "correctOptionId": "tub",
+          "options": [
+            {
+              "id": "tub",
+              "text": "It folds into a tub",
+              "why": "Flat, its 8 pi electrons would make it antiaromatic, which costs energy. So it folds, and its C=C bonds act as separate alkenes. It is nonaromatic."
+            },
+            {
+              "id": "aromatic",
+              "text": "It is aromatic",
+              "why": "Eight is a 4n count, never a 4n + 2 one. COT cannot be aromatic."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "A flat 4n ring costs energy, and a ring that can bend out of it does. COT bends."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. A ring escapes antiaromaticity if it can. COT folds into a tub, its p orbitals stop overlapping round the ring, and it is nonaromatic.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: 8 pi is antiaromatic if flat; COT fails the flat test (planarity authored). OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
       "placeholder": true
     },
     {
@@ -1226,22 +1422,22 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "eight",
               "text": "8 pi electrons",
-              "why": "That misses one C=C bond. Count every carbon on the outside once; each sits in one C=C."
+              "why": "That misses one C=C bond. Every carbon on the outside sits in exactly one C=C. Give each of them one electron."
             },
             {
               "id": "twelve",
               "text": "12 pi electrons",
-              "why": "That counts the two shared carbons twice, once for each ring. Each carbon has one p orbital, so it gives 1 electron, once."
+              "why": "That counts the two shared carbons twice, once for each ring. A carbon has one p orbital. It gives 1 electron, once."
             },
             {
               "id": "ten",
               "text": "10 pi electrons",
-              "why": "Ten carbons, five C=C bonds, 10 electrons. That is 4n + 2 with n = 2, so the five and seven rings share one aromatic pi system."
+              "why": "Ten carbons in five C=C bonds give 10 electrons, and 10 fits 4n + 2 with n = 2. The five and seven rings share one aromatic pi system."
             }
           ]
         }
       },
-      "explanation": "Azulene has 10 pi electrons across both rings, n = 2, so it is aromatic like naphthalene.",
+      "explanation": "Count azulene the way you count naphthalene, across both rings. Its 10 pi electrons give n = 2, a whole number, so it is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter over the whole fused system. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1259,7 +1455,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the ring whose n is not a whole number.",
+          "prompt": "In one of these rings, n comes out as a fraction. Choose that ring.",
           "correctOptionId": "cbd",
           "options": [
             {
@@ -1270,7 +1466,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "cbd",
               "text": "Cyclobutadiene",
-              "why": "Four pi electrons gives n = 0.5. Not a whole number, so the count fails."
+              "why": "Four pi electrons gives n = 0.5. A half is not a whole number, so the count fails."
             },
             {
               "id": "benzene",
@@ -1280,7 +1476,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A non whole n is the tell that a count fails 4n + 2. Cyclobutadiene's 4 pi electrons give n = 0.5.",
+      "explanation": "Cyclobutadiene's 4 pi electrons give n = 0.5. That is not a whole number, so the count fails 4n + 2.",
       "provenance": "scripts/u2_pools.py: Huckel counter: n for each ring. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cyclobutadiene (scripts/u2_pools_report.md).",
       "placeholder": true
     },
@@ -1305,17 +1501,17 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "eight_anti",
               "text": "8 pi electrons, antiaromatic",
-              "why": "That leaves out the lone pair on the charged carbon. It sits in a p orbital and is counted, as in the cyclopentadienyl anion."
+              "why": "That leaves out the lone pair on the charged carbon. It sits in a p orbital, so it counts, as it does in the cyclopentadienyl anion."
             },
             {
               "id": "nine_non",
               "text": "9 pi electrons, nonaromatic",
-              "why": "That gives the charged carbon 1, like a C=C carbon. It holds a whole lone pair, so it gives 2."
+              "why": "That gives the charged carbon 1, like a C=C carbon. Holding a whole lone pair, it gives 2."
             },
             {
               "id": "ten_aro",
               "text": "10 pi electrons, aromatic",
-              "why": "Four C=C bonds give 8 and the charged carbon's lone pair, in its p orbital, gives 2: 10, n = 2. Ring size does not decide; the count does."
+              "why": "Four C=C bonds give 8 and the charged carbon's lone pair, in its p orbital, gives 2. Together they come to 10, n = 2. The count decides here, not the ring size."
             },
             {
               "id": "ten_anti",
@@ -1325,12 +1521,52 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Nine p orbitals, 10 pi electrons, n = 2: aromatic. The same rule as benzene and the cyclopentadienyl anion, in a bigger ring.",
+      "explanation": "Nine p orbitals hold 10 pi electrons, and n = 2 is a whole number, so the ring is aromatic. It is the same rule as benzene and the cyclopentadienyl anion, in a bigger ring.",
       "provenance": "scripts/u2_pools.py: Huckel counter per atom: the carbanion carbon gives 2; planarity authored (taken as flat); Frost circle agrees. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
   ],
   "u2-hetero": [
+    {
+      "id": "u2-het-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-het-worked",
+          "node": "u2-hetero",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Oxazole has an O and an N in its ring. Count its pi electrons.",
+          "brief": "First step: for each N, O or S, ask whether it already has a ring double bond.",
+          "correctOptionId": "six",
+          "options": [
+            {
+              "id": "seven",
+              "text": "7 pi electrons",
+              "why": "That gives the N 2. The N is in a ring C=N, so it gives 1 and its pair stays in the plane."
+            },
+            {
+              "id": "eight",
+              "text": "8 pi electrons",
+              "why": "That counts both of the O's pairs. Only one sits in a p orbital. The other lies in the ring plane."
+            },
+            {
+              "id": "six",
+              "text": "6 pi electrons",
+              "why": "O gives 2 from one pair and each of the three carbons and the N gives 1. That is 6, n = 1."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. The N is in a ring C=N, so it gives 1 and its pair sits in the plane, as in pyridine. The O has no ring double bond, so one pair goes into the p orbital and gives 2, as in furan. Count round: O 2, then 1 for each carbon and the N, 6 in all, n = 1. The ring is aromatic, and the N's free pair makes it the basic site.",
+      "provenance": "scripts/u2_pools.py: Huckel counter per atom: O 2 (p), N 1 (pair sp2), each carbon 1. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
     {
       "id": "u2-het-meet-pyridine",
       "item": {
@@ -1352,25 +1588,70 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "eight",
               "text": "8 pi electrons",
-              "why": "That adds the N lone pair too. The N already gives 1 through its C=N bond, so its pair stays out."
+              "why": "That adds the N lone pair too. The N already gives 1 through its C=N bond. Its pair stays out."
             },
             {
               "id": "five",
               "text": "5 pi electrons",
-              "why": "That leaves out the N. It is in a C=N bond, so it gives 1, the same as each carbon."
+              "why": "Five leaves out the N. Sitting in a C=N bond, it gives 1, the same as each carbon."
             },
             {
               "id": "six",
               "text": "6 pi electrons",
-              "why": "Five carbons and one N, each giving 1: 6, n = 1. The same count as benzene."
+              "why": "Five carbons and one N, each giving 1, makes 6, so n = 1. Benzene has the same count."
             }
           ]
         }
       },
-      "explanation": "Worked example. An atom in a ring double bond gives 1, whatever its element. Pyridine has 6 pi electrons and is aromatic, like benzene.",
+      "explanation": "Worked example. An atom in a ring double bond gives 1, whatever its element. Its p orbital already belongs to that pi bond. Pyridine has 6 pi electrons and is aromatic, like benzene.",
       "provenance": "scripts/u2_pools.py: Huckel counter: N in a ring pi bond gives 1. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
+    match({
+      "beat": {
+        "kind": "match",
+        "id": "u2-het-match",
+        "node": "u2-hetero",
+        "conceptIds": [
+          "aromaticity"
+        ],
+        "levels": [
+          1,
+          2
+        ],
+        "presentation": "columns",
+        "prompt": "Match each heteroatom to where its lone pair sits.",
+        "brief": "Find each N or O on its ring first, and look at the bonds it already has.",
+        "pairs": [
+          {
+            "id": "pyridine",
+            "left": "Pyridine N",
+            "right": "sp2 orbital, in the ring plane",
+            "why": "With the N in a C=N bond, the pair points out, in the plane."
+          },
+          {
+            "id": "pyrrole",
+            "left": "Pyrrole N",
+            "right": "p orbital, in the pi system",
+            "why": "The N has no ring double bond. The pair fills the p orbital and counts in the ring."
+          },
+          {
+            "id": "furan",
+            "left": "Furan O",
+            "right": "One pair in p, one in the plane",
+            "why": "Only one of O's two pairs fits the p orbital. The other lies in the plane."
+          },
+          {
+            "id": "pyrrolidine",
+            "left": "Pyrrolidine N",
+            "right": "sp3, no pi system to join",
+            "why": "With no pi bonds in the ring, the N is a plain sp3 amine."
+          }
+        ]
+      },
+      "explanation": "An atom already in a ring pi bond keeps its pair in the plane, because its p orbital is taken. An atom without one puts one pair into the ring.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: orbital recorded for every ring heteroatom pair. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only."
+    }),
     {
       "id": "u2-het-meet-contrast",
       "item": {
@@ -1397,7 +1678,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "pyrrole",
               "text": "Pyrrole's N",
-              "why": "Pyrrole's N has an H and no ring double bond. Its pair sits in the p orbital and joins: 4 plus 2 is 6."
+              "why": "Pyrrole's N has an H and no ring double bond. Its pair sits in the p orbital and joins, so 4 plus 2 is 6."
             },
             {
               "id": "both",
@@ -1407,92 +1688,8 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Worked example. The rule is one question: does the N already have a ring double bond. Yes (pyridine): it gives 1 and the pair sits out. No (pyrrole): the pair goes in.",
+      "explanation": "Worked example. Ask one thing of the N, whether it already has a ring double bond. In pyridine it does, so it gives 1 and the pair sits out. In pyrrole it does not, so the pair goes in.",
       "provenance": "scripts/u2_pools.py: Huckel counter: where each N keeps its pair. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    match({
-      "beat": {
-        "kind": "match",
-        "id": "u2-het-match",
-        "node": "u2-hetero",
-        "conceptIds": [
-          "aromaticity"
-        ],
-        "levels": [
-          1,
-          2
-        ],
-        "presentation": "columns",
-        "prompt": "Match each heteroatom to where its lone pair sits.",
-        "brief": "Find each N or O on its ring first, and look at the bonds it already has.",
-        "pairs": [
-          {
-            "id": "pyridine",
-            "left": "Pyridine N",
-            "right": "sp2 orbital, in the ring plane",
-            "why": "The N is in a C=N bond, so the pair points out, in the plane."
-          },
-          {
-            "id": "pyrrole",
-            "left": "Pyrrole N",
-            "right": "p orbital, in the pi system",
-            "why": "No ring double bond on N, so the pair fills the p orbital and is counted."
-          },
-          {
-            "id": "furan",
-            "left": "Furan O",
-            "right": "One pair in p, one in the plane",
-            "why": "Only one of O's two pairs fits the p orbital. The other lies in the plane."
-          },
-          {
-            "id": "pyrrolidine",
-            "left": "Pyrrolidine N",
-            "right": "sp3, no pi system to join",
-            "why": "The ring has no pi bonds, so the N is a plain sp3 amine."
-          }
-        ]
-      },
-      "explanation": "Lone pair bookkeeping: an atom already in a ring pi bond keeps its pair in the plane; an atom without one puts one pair into the ring.",
-      "provenance": "scripts/u2_pools.py: Huckel counter: orbital recorded for every ring heteroatom pair. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only."
-    }),
-    {
-      "id": "u2-het-pyridine-pair",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u2-het-pyridine-pair",
-          "node": "u2-hetero",
-          "conceptIds": [
-            "aromaticity"
-          ],
-          "levels": [
-            1
-          ],
-          "prompt": "Pick where pyridine's nitrogen keeps its lone pair.",
-          "correctOptionId": "sp2",
-          "options": [
-            {
-              "id": "p",
-              "text": "In a p orbital, part of the pi system",
-              "why": "The N already sits in a ring C=N bond, so its p orbital is used by that pi bond. The pair has to go somewhere else."
-            },
-            {
-              "id": "sp2",
-              "text": "In an sp2 orbital, in the ring plane",
-              "why": "The N gives 1 electron to the ring through its C=N pi bond, like a carbon. The pair sits in an sp2 orbital pointing out from the ring, in the plane, and is not counted."
-            },
-            {
-              "id": "sp3",
-              "text": "In an sp3 orbital",
-              "why": "The N is part of a flat ring with a C=N bond, so it is sp2, not sp3."
-            }
-          ]
-        }
-      },
-      "explanation": "Pyridine's N is in a C=N bond, so its pair sits in an sp2 orbital in the plane. The ring has 6 pi electrons, like benzene.",
-      "provenance": "scripts/u2_pools.py: Huckel counter: N in a ring pi bond gives 1 and keeps its pair in an sp2 orbital. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1648,12 +1845,51 @@ export const U2_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "The pair that grabbed H+ was never in the pi system, so the ring keeps 6 pi electrons and stays aromatic.",
-          "lookAt": "Add one H to the N and give the N a plus charge. The ring bonds do not move."
+          "why": "The pair that grabbed H+ was never in the pi system. The ring keeps 6 pi electrons and stays aromatic.",
+          "lookAt": "Add one H to the N and give the N a plus charge. The pair that takes H+ was never part of the ring bonds, so they do not move."
         }
       },
-      "explanation": "Pyridine's lone pair is in an sp2 orbital in the ring plane. Using it for H+ leaves the 6 pi electrons alone: pyridinium is aromatic.",
+      "explanation": "Pyridine's lone pair is in an sp2 orbital in the ring plane. Using it for H+ leaves the 6 pi electrons alone, so pyridinium is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: pyridinium aromatic, its N pair in the plane; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-het-pyridine-pair",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-het-pyridine-pair",
+          "node": "u2-hetero",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Say where pyridine's nitrogen keeps its lone pair.",
+          "correctOptionId": "sp2",
+          "options": [
+            {
+              "id": "p",
+              "text": "In a p orbital, part of the pi system",
+              "why": "The N already sits in a ring C=N bond, and that pi bond already uses its p orbital. The pair has to go somewhere else."
+            },
+            {
+              "id": "sp2",
+              "text": "In an sp2 orbital, in the ring plane",
+              "why": "The N gives 1 electron to the ring through its C=N pi bond, like a carbon. The pair sits in an sp2 orbital pointing out from the ring, in the plane, and is not counted."
+            },
+            {
+              "id": "sp3",
+              "text": "In an sp3 orbital",
+              "why": "The N is part of a flat ring with a C=N bond. That makes it sp2, not sp3."
+            }
+          ]
+        }
+      },
+      "explanation": "Pyridine's N is in a C=N bond, so its pair sits in an sp2 orbital in the plane. The ring has 6 pi electrons, like benzene.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: N in a ring pi bond gives 1 and keeps its pair in an sp2 orbital. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1670,13 +1906,13 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick where pyrrole's nitrogen keeps its lone pair.",
+          "prompt": "Say where pyrrole's nitrogen keeps its lone pair.",
           "correctOptionId": "p",
           "options": [
             {
               "id": "sp2",
               "text": "In an sp2 orbital, in the ring plane",
-              "why": "That is pyridine's N, which has a C=N bond. Pyrrole's N has an H instead and no ring double bond."
+              "why": "You are describing pyridine's N, the one with a C=N bond. Pyrrole's N has an H instead and no ring double bond."
             },
             {
               "id": "sp3",
@@ -1686,12 +1922,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "In a p orbital, part of the pi system",
-              "why": "The N has no ring double bond, so its pair sits in the p orbital and joins the ring: 4 from the two C=C bonds plus 2 from N is 6."
+              "why": "With no ring double bond, the N keeps its pair in the p orbital, where it joins the ring. 4 from the two C=C bonds plus 2 from N is 6."
             }
           ]
         }
       },
-      "explanation": "Pyrrole's N lone pair is in the p orbital and is counted, giving 6 pi electrons. That is why pyrrole is aromatic.",
+      "explanation": "Pyrrole's N lone pair sits in the p orbital and counts toward the total, so the ring has 6 pi electrons and pyrrole is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: N with a pair and no ring pi bond gives 2. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1715,23 +1951,62 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "four",
               "text": "4 pi electrons",
-              "why": "That counts the two C=C bonds and leaves out the N lone pair, which sits in a p orbital and is part of the ring."
+              "why": "That counts the two C=C bonds but leaves out the N lone pair, which sits in a p orbital as part of the ring."
             },
             {
               "id": "six",
               "text": "6 pi electrons",
-              "why": "Two C=C bonds give 4, and the N lone pair in its p orbital gives 2: 6, n = 1."
+              "why": "Two C=C bonds give 4, and the N lone pair in its p orbital gives 2. Four plus 2 is 6, so n = 1."
             },
             {
               "id": "eight",
               "text": "8 pi electrons",
-              "why": "That counts the N-H bond as well. Only the lone pair joins; the N-H bond is a sigma bond in the plane."
+              "why": "Eight adds in the N-H bond. It is a sigma bond in the plane. Only the lone pair joins."
             }
           ]
         }
       },
-      "explanation": "Pyrrole has 6 pi electrons: four from carbon, two from the N lone pair. That gives n = 1, so it is aromatic.",
+      "explanation": "Pyrrole has 6 pi electrons, four from carbon and two from the N lone pair. With n = 1 the count passes, and pyrrole is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter per atom. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-het-slip-every",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-het-slip-every",
+          "node": "u2-hetero",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student gives pyridine 8 pi electrons, counting the N's lone pair. Find the slip.",
+          "correctOptionId": "plane",
+          "options": [
+            {
+              "id": "plane",
+              "text": "That pair sits in the ring plane",
+              "why": "The N's p orbital is already in the C=N bond, so its pair sits in an sp2 orbital in the plane. Pyridine has 6."
+            },
+            {
+              "id": "five",
+              "text": "The N gives nothing at all",
+              "why": "The N is in a ring C=N bond, so it gives 1, like each carbon. Only its pair stays out."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Eight would be a 4n count. Pyridine is aromatic with 6."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Only a pair in a p orbital counts. A pair that lies in the ring plane is not part of the pi system.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: pyridine's N pair is sp2, in the plane, and not counted. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1748,7 +2023,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Furan's oxygen has two lone pairs. Pick how many join the pi system.",
+          "prompt": "Furan's oxygen has two lone pairs. Count the ones that join the pi system.",
           "correctOptionId": "one",
           "options": [
             {
@@ -1759,12 +2034,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "both",
               "text": "Both pairs",
-              "why": "An atom has only one p orbital facing the pi system. Two pairs would need two, and the count would be 8."
+              "why": "An atom has only one p orbital facing the pi system. Two pairs would need two. The count would then be 8."
             },
             {
               "id": "one",
-              "text": "One pair; the other sits in the plane",
-              "why": "One pair fills the O's p orbital and joins the ring, giving 6. The second pair sits in an sp2 orbital in the ring plane and is not counted."
+              "text": "One pair, and the other sits in the plane",
+              "why": "One pair fills the O's p orbital, joining the ring to make 6. The second pair sits in an sp2 orbital in the ring plane and is not counted."
             }
           ]
         }
@@ -1793,22 +2068,22 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "eight",
               "text": "8 pi electrons",
-              "why": "That counts both S lone pairs. Only one fits the p orbital that faces the ring; the other sits in the plane."
+              "why": "That counts both S lone pairs. Only one fits the p orbital that faces the ring. The other sits in the plane."
             },
             {
               "id": "six",
               "text": "6 pi electrons",
-              "why": "Two C=C bonds give 4, and one S pair gives 2: 6. That is n = 1, so thiophene is aromatic."
+              "why": "Two C=C bonds give 4 and one S pair gives 2, which makes 6, so n = 1. Thiophene is aromatic."
             },
             {
               "id": "four",
               "text": "4 pi electrons",
-              "why": "That leaves the S out. With no pair from S the loop would have a gap. One S pair fills it."
+              "why": "Four leaves the S out. With no pair from S the loop would have a gap. One S pair fills it."
             }
           ]
         }
       },
-      "explanation": "Thiophene counts like furan: 6 pi electrons, n = 1, aromatic.",
+      "explanation": "Thiophene counts like furan. One S pair joins the two C=C bonds for 6 pi electrons. That gives n = 1, so the ring is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: S with no ring pi bond gives exactly one pair. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1826,13 +2101,13 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the imidazole nitrogen whose lone pair is part of the pi system.",
+          "prompt": "Of imidazole's two nitrogens, choose the one whose lone pair is part of the pi system.",
           "correctOptionId": "nh",
           "options": [
             {
               "id": "n",
               "text": "The circled N, with no H",
-              "why": "This N is in a C=N bond. Like pyridine's N, it gives 1 electron through that bond and keeps its pair in the plane."
+              "why": "This N is in a C=N bond. Like pyridine's N, it gives 1 electron through that bond while its pair stays in the plane."
             },
             {
               "id": "nh",
@@ -1842,12 +2117,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "both",
               "text": "Both nitrogens",
-              "why": "Both pairs in would make 8. The ring has 6: one N is pyrrole-like, the other pyridine-like."
+              "why": "Both pairs in would make 8. The ring has 6, because one N is pyrrole-like and the other pyridine-like."
             }
           ]
         }
       },
-      "explanation": "Imidazole has one pyrrole-like N (pair in the ring) and one pyridine-like N (pair in the plane). Total: 6 pi electrons.",
+      "explanation": "Imidazole has one pyrrole-like N (pair in the ring) and one pyridine-like N (pair in the plane), for 6 pi electrons in all.",
       "provenance": "scripts/u2_pools.py: Huckel counter per atom. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1865,33 +2140,33 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Find the lettered imidazole atom that picks up a proton.",
+          "prompt": "Point to the lettered imidazole atom that picks up a proton.",
           "correctOptionId": "n",
           "options": [
             {
               "id": "nh",
               "text": "Atom a, lower left",
-              "why": "This N carries the H. Its pair is in the pi system, and using it for a proton would break the aromatic loop."
+              "why": "This N carries the H. Its pair is in the pi system. Using it for a proton would break the aromatic loop."
             },
             {
               "id": "n",
               "text": "Atom b, right",
-              "why": "This N has no H. Its pair sits in the plane, outside the pi system, so it can take a proton and the ring stays aromatic."
+              "why": "This N has no H. Its pair sits in the plane, outside the pi system. It can take a proton while the ring stays aromatic."
             },
             {
               "id": "c",
               "text": "Atom c, bottom",
-              "why": "A ring carbon. It has no lone pair to give a proton."
+              "why": "This is a ring carbon. It has no lone pair to give a proton."
             },
             {
               "id": "c2",
               "text": "Atom d, upper left",
-              "why": "A ring carbon. It has no lone pair to give a proton."
+              "why": "This is a ring carbon. It has no lone pair to give a proton."
             }
           ]
         }
       },
-      "explanation": "A lone pair outside the pi system is free to grab a proton. In imidazole that is the pyridine-like N.",
+      "explanation": "Protonating a pair that sits outside the pi system leaves the ring aromatic, so that is the pair free to grab a proton. In imidazole that is the pyridine-like N.",
       "provenance": "scripts/u2_pools.py: Huckel counter: the N whose pair is sp2, in the plane, is the base. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1909,7 +2184,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Same N, same ring size. Pick the aromatic one.",
+          "prompt": "Same N, same ring size. Choose the ring that is aromatic.",
           "correctOptionId": "pyrrole",
           "options": [
             {
@@ -1920,18 +2195,57 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "pyrrolidine",
               "text": "Pyrrolidine",
-              "why": "No pi bonds at all. Every ring carbon is sp3."
+              "why": "It has no pi bonds. Every ring carbon is sp3."
             },
             {
               "id": "pyrrole",
               "text": "Pyrrole",
-              "why": "Every ring atom offers a p orbital, the N pair included: 6 pi electrons."
+              "why": "Every ring atom offers a p orbital, the N pair included, which gives 6 pi electrons."
             }
           ]
         }
       },
-      "explanation": "Matched pairs: the same heteroatom in the same ring, but saturation decides. One sp3 carbon breaks aromaticity.",
+      "explanation": "These rings have the same heteroatom and the same size, so saturation decides. One sp3 carbon breaks aromaticity.",
       "provenance": "scripts/u2_pools.py: Huckel counter on each ring. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-het-slip-nh",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-het-slip-nh",
+          "node": "u2-hetero",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says pyrrole's N-H makes it a stronger base than pyridine. Find the slip.",
+          "correctOptionId": "sextet",
+          "options": [
+            {
+              "id": "same",
+              "text": "They are about as basic",
+              "why": "They are far apart. Pyridine's pair is free to take H+, while pyrrole's belongs to the ring."
+            },
+            {
+              "id": "sextet",
+              "text": "Pyrrole's pair is in the aromatic six",
+              "why": "Giving that pair to H+ would break pyrrole's aromatic six, so pyrrole is a very weak base. Pyridine's pair sits outside the ring, and it is the base."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "The H on pyrrole's N is not what decides. Where the lone pair sits decides."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Ask where the N's lone pair sits. Pyrrole's pair is part of the aromatic six, so it is a very weak base. Pyridine's pair is outside the pi system and free to take H+.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: pyrrole's N pair is in a p orbital and counted, pyridine's is sp2 and not; basicity follows. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1948,7 +2262,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Furan is aromatic and 2,3-dihydrofuran is not. Pick what breaks it.",
+          "prompt": "Furan is aromatic and 2,3-dihydrofuran is not. Spot what breaks it.",
           "correctOptionId": "sp3",
           "options": [
             {
@@ -1964,12 +2278,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "count",
               "text": "The pi count is 4n",
-              "why": "The count never gets asked: the ring fails the p orbital test first."
+              "why": "The count never gets asked, because the ring fails the p orbital test first."
             }
           ]
         }
       },
-      "explanation": "Same heteroatom, different saturation. Adding two H atoms across one C=C makes two sp3 carbons, and the ring is no longer aromatic.",
+      "explanation": "The heteroatom is the same and the saturation differs. Adding two H atoms across one C=C makes two sp3 carbons, so the ring is no longer aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: first failed gate is the p orbital test. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1987,13 +2301,13 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A proton lands on each nitrogen. Pick the ring that stays aromatic.",
+          "prompt": "A proton lands on each nitrogen. Choose the ring that stays aromatic.",
           "correctOptionId": "pyH",
           "options": [
             {
               "id": "pyrH",
               "text": "Protonated pyrrole",
-              "why": "Pyrrole's N pair was part of the ring. Used for the proton, the N gets four single bonds and turns sp3, with no p orbital, so the loop has a gap."
+              "why": "Pyrrole's N pair was part of the ring. Used for the proton, the N gets four single bonds and turns sp3. With no p orbital there, the loop has a gap."
             },
             {
               "id": "pyH",
@@ -2003,7 +2317,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "pyrdH",
               "text": "Protonated pyrrolidine",
-              "why": "Pyrrolidine had no pi bonds to begin with. Every ring carbon is sp3, before and after."
+              "why": "Pyrrolidine had no pi bonds to begin with. Every ring carbon was sp3 before the proton arrived, and still is."
             }
           ]
         }
@@ -2033,32 +2347,72 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "a",
               "text": "Atom a, lower right",
-              "why": "This carbon is in a C=C bond, so it has a p orbital that joins the loop."
+              "why": "In a C=C bond, this carbon has a p orbital that joins the loop."
             },
             {
               "id": "b",
               "text": "Atom b, upper right",
-              "why": "This is the CH2 opposite N. It is sp3 with no p orbital, so the loop stops here, whatever the N does."
+              "why": "This is the CH2 opposite N. It is sp3 with no p orbital. The loop stops here, whatever the N does."
             },
             {
               "id": "c",
               "text": "Atom c, lower left",
-              "why": "This is the N-H. Its pair can sit in a p orbital, as in pyrrole, so it does not break the loop. The trouble is elsewhere."
+              "why": "This is the N-H. Its pair can sit in a p orbital, as in pyrrole, so the loop stays whole. The trouble is elsewhere."
             },
             {
               "id": "d",
               "text": "Atom d, upper left",
-              "why": "This carbon is in a C=C bond, so it has a p orbital that joins the loop."
+              "why": "In a C=C bond, this carbon has a p orbital that joins the loop."
             }
           ]
         }
       },
-      "explanation": "One sp3 ring carbon is enough to make a ring nonaromatic, whatever the heteroatom does.",
+      "explanation": "One sp3 ring carbon is enough to make a ring nonaromatic, whatever the heteroatom does, because that carbon has no p orbital.",
       "provenance": "scripts/u2_pools.py: Huckel counter: first failed gate. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
   ],
   "u2-charged": [
+    {
+      "id": "u2-chg-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-chg-worked",
+          "node": "u2-charged",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Two electrons are added to cyclooctatetraene. Count the dianion's pi electrons.",
+          "brief": "First step: decide what each charged carbon holds, a lone pair (counts 2) or an empty p orbital (counts 0).",
+          "correctOptionId": "ten",
+          "options": [
+            {
+              "id": "eight",
+              "text": "8 pi electrons",
+              "why": "Eight is neutral COT's count from its four C=C bonds. The two added pairs count too."
+            },
+            {
+              "id": "ten",
+              "text": "10 pi electrons",
+              "why": "Each charged carbon holds a lone pair in a p orbital, worth 2. Three C=C give 6, so the total is 10, n = 2."
+            },
+            {
+              "id": "six",
+              "text": "6 pi electrons",
+              "why": "That counts the three C=C bonds and leaves out both charged carbons. Each holds a pair, worth 2."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Neutral COT is a tub. Add two electrons and each charged carbon keeps a lone pair in a p orbital, so each counts 2. Three C=C give 6, and 6 + 2 + 2 = 10, which fits 4n + 2 with n = 2. A 4n + 2 ring gains by lying flat, so the dianion flattens and is aromatic.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: two carbanion pairs count 2 each, 10 pi; planarity of the dianion authored as the plan states, RDKit agrees on the aromatic flag. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
+      "placeholder": true
+    },
     {
       "id": "u2-chg-meet-anion",
       "item": {
@@ -2073,7 +2427,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Take H+ off cyclopentadiene's CH2. Pick what that carbon now gives the ring.",
+          "prompt": "Take H+ off cyclopentadiene's CH2. Count what that carbon now gives the ring.",
           "brief": "A negative ring carbon holds a lone pair. Ask where that pair sits.",
           "correctOptionId": "pair",
           "options": [
@@ -2085,58 +2439,18 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "Nothing, it stays sp3",
-              "why": "Before, the CH2 was sp3 and broke the loop. Losing H+ leaves a lone pair on that carbon, and the pair needs a p orbital to join."
+              "why": "Before, the CH2 was sp3 and broke the loop. Losing H+ leaves a lone pair on that carbon. To join, the pair needs a p orbital."
             },
             {
               "id": "one",
               "text": "1 electron, like a C=C carbon",
-              "why": "That carbon has no ring double bond. What it has is a whole lone pair, so it gives 2, not 1."
+              "why": "That carbon has no ring double bond. It holds a whole lone pair, so it gives 2, not 1."
             }
           ]
         }
       },
-      "explanation": "Worked example. Cyclopentadiene fails the gate at its CH2. Remove H+ and that carbon keeps a lone pair in a p orbital: 4 from the C=C bonds plus 2 is 6, n = 1, aromatic.",
+      "explanation": "Worked example. Cyclopentadiene fails the gate at its CH2. Remove H+ and that carbon keeps a lone pair in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1 and the anion is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter per atom: the carbanion carbon gives 2. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u2-chg-meet-cation",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u2-chg-meet-cation",
-          "node": "u2-charged",
-          "conceptIds": [
-            "aromaticity"
-          ],
-          "levels": [
-            0
-          ],
-          "prompt": "The cation's plus carbon has an empty p orbital. Pick what it gives the ring.",
-          "brief": "A positive ring carbon is sp2 with an empty p orbital.",
-          "correctOptionId": "none",
-          "options": [
-            {
-              "id": "one",
-              "text": "1 electron, like a C=C carbon",
-              "why": "That carbon has no ring double bond. Its p orbital is there but empty, so it adds an orbital and no electrons."
-            },
-            {
-              "id": "pair",
-              "text": "2 electrons",
-              "why": "Two would be a lone pair, which is the anion. A cation has lost electrons from that carbon."
-            },
-            {
-              "id": "none",
-              "text": "0 electrons, but it closes the loop",
-              "why": "An empty p orbital still overlaps with its neighbours, so the loop is complete. The three C=C bonds give all 6 pi electrons."
-            }
-          ]
-        }
-      },
-      "explanation": "Worked example. An empty p orbital counts 0 electrons but keeps the ring of p orbitals unbroken. Three C=C bonds give 6, n = 1, so this cation is aromatic.",
-      "provenance": "scripts/u2_pools.py: Huckel counter per atom: the carbocation carbon gives 0. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     ladder({
@@ -2145,7 +2459,7 @@ export const U2_POOLS: UnitPools = {
       "problemId": "u2-u2-chg-ladder-anion",
       "topic": "aromaticity",
       "difficulty": 1100,
-      "problemPrompt": "Rank the cyclopentadienyl, cyclohexadienyl and cyclopropenyl anions by stability, most stable first.",
+      "problemPrompt": "Rank the cyclopentadienyl anion, the cyclohexadienyl anion and the cyclopropenyl anion by stability, most stable first.",
       "criterionText": "most stable",
       "items": [
         {
@@ -2169,7 +2483,7 @@ export const U2_POOLS: UnitPools = {
       "solution": {
         "whatHappened": "Cyclopentadienyl, then cyclohexadienyl, then cyclopropenyl.",
         "why": "Aromatic beats nonaromatic, and nonaromatic beats antiaromatic. The six pi five ring is aromatic, the six ring has an sp3 carbon, and the four pi triangle is antiaromatic.",
-        "lookAt": "Check each ring for an sp3 carbon, then count the pi electrons."
+        "lookAt": "Look for an sp3 carbon first. If a ring has one, then it is nonaromatic and its count does not matter."
       },
       "distractors": [
         {
@@ -2195,9 +2509,9 @@ export const U2_POOLS: UnitPools = {
             "c6"
           ],
           "explanation": {
-            "whatHappened": "The cyclopropenyl anion is placed above the cyclohexadienyl anion.",
+            "whatHappened": "The cyclopropenyl anion has ended up above the cyclohexadienyl anion.",
             "why": "Its loop is complete, but with 4 pi electrons that loop makes it antiaromatic, which is worse than having no ring effect at all.",
-            "lookAt": "Count the cyclopropenyl anion's pi electrons: 4, which is 4n."
+            "lookAt": "Count the cyclopropenyl anion's pi electrons. There are 4, which is 4n."
           }
         }
       ],
@@ -2207,13 +2521,13 @@ export const U2_POOLS: UnitPools = {
           "carbanion_stability"
         ],
         "prompt": "Rank these carbanions, most stable first.",
-        "brief": "Classify each ring first: aromatic, nonaromatic, antiaromatic.",
+        "brief": "Classify each ring first as aromatic, nonaromatic or antiaromatic.",
         "criterion": "carbanion_stability",
         "direction": "descending",
         "notes": {
-          "cp": "6 pi electrons in a flat five ring: aromatic, the most stable of the three.",
-          "c6": "The charge spreads over three carbons, but the sp3 CH2 breaks the ring: nonaromatic, no ring bonus.",
-          "c3": "4 pi electrons in a flat triangle: antiaromatic, the least stable."
+          "cp": "6 pi electrons in a flat five ring make it aromatic, the most stable of the three.",
+          "c6": "The charge spreads over three carbons, but the sp3 CH2 breaks the ring. Being nonaromatic, the ring gives no extra help.",
+          "c3": "4 pi electrons in a flat triangle make it antiaromatic, the least stable."
         }
       },
       "trackEnds": {
@@ -2230,47 +2544,47 @@ export const U2_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Ring class ranks these anions: aromatic, then nonaromatic, then antiaromatic.",
+      "explanation": "Ring class ranks these anions. Aromatic is most stable, then nonaromatic, then antiaromatic. That is because the ring steadies the first, does nothing for the second and makes the third worse.",
       "provenance": "scripts/u2_pools.py: ranked by the counter's class only, no numbers typed. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on c3_anion (scripts/u2_pools_report.md)."
     }),
     {
-      "id": "u2-chg-cp-anion",
+      "id": "u2-chg-meet-cation",
       "item": {
         "kind": "mcq",
         "beat": {
           "kind": "mcq",
-          "id": "u2-chg-cp-anion",
+          "id": "u2-chg-meet-cation",
           "node": "u2-charged",
           "conceptIds": [
             "aromaticity"
           ],
           "levels": [
-            1
+            0
           ],
-          "prompt": "Classify the cyclopentadienyl anion.",
-          "brief": "Decide first what the charged carbon's lone pair is doing.",
-          "correctOptionId": "aromatic",
+          "prompt": "The cation's plus carbon has an empty p orbital. Count what it gives the ring.",
+          "brief": "A positive ring carbon is sp2 with an empty p orbital.",
+          "correctOptionId": "none",
           "options": [
             {
-              "id": "antiaromatic",
-              "text": "Antiaromatic",
-              "why": "That would be 4 pi electrons. The lone pair on the charged carbon counts too."
+              "id": "one",
+              "text": "1 electron, like a C=C carbon",
+              "why": "That carbon has no ring double bond, so its p orbital is there but empty. It adds an orbital and no electrons."
             },
             {
-              "id": "aromatic",
-              "text": "Aromatic",
-              "why": "The charged carbon's lone pair sits in a p orbital: 4 from the C=C bonds plus 2 is 6, n = 1."
+              "id": "pair",
+              "text": "2 electrons",
+              "why": "Two would be a lone pair, which is the anion. A cation has lost electrons from that carbon."
             },
             {
-              "id": "nonaromatic",
-              "text": "Nonaromatic",
-              "why": "Removing H+ turned the sp3 CH2 into a carbon with a lone pair in a p orbital, so the loop is complete."
+              "id": "none",
+              "text": "0 electrons, but it closes the loop",
+              "why": "An empty p orbital still overlaps with its neighbours. The loop is complete. The three C=C bonds give all 6 pi electrons."
             }
           ]
         }
       },
-      "explanation": "The anion's lone pair joins the ring: 6 pi electrons, aromatic.",
-      "provenance": "scripts/u2_pools.py: Huckel counter; Frost circle agrees. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
+      "explanation": "Worked example. An empty p orbital counts 0 electrons but keeps the ring of p orbitals unbroken. Three C=C bonds give 6, which fits with n = 1. This cation is aromatic.",
+      "provenance": "scripts/u2_pools.py: Huckel counter per atom: the carbocation carbon gives 0. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     ladder({
@@ -2302,8 +2616,8 @@ export const U2_POOLS: UnitPools = {
       ],
       "solution": {
         "whatHappened": "Cyclopentadiene, then cyclohexadiene, then cyclopropene.",
-        "why": "Acidity follows conjugate base stability. The bases are aromatic, nonaromatic and antiaromatic, in that order.",
-        "lookAt": "Draw each conjugate base and run the four tests on it."
+        "why": "Acidity follows conjugate base stability. The first base is aromatic, the second nonaromatic and the third antiaromatic, so the acids rank the same way.",
+        "lookAt": "Draw each conjugate base and run the four tests on it, because the steadier the base, the stronger the acid."
       },
       "distractors": [
         {
@@ -2329,8 +2643,8 @@ export const U2_POOLS: UnitPools = {
             "cpe"
           ],
           "explanation": {
-            "whatHappened": "Cyclohexadiene is placed above cyclopentadiene.",
-            "why": "Neither acid is aromatic as drawn, so judging the acids themselves cannot separate them. The bases differ: only cyclopentadiene's is aromatic.",
+            "whatHappened": "In this order cyclohexadiene comes before cyclopentadiene.",
+            "why": "Neither acid is aromatic as drawn, so judging the acids themselves cannot separate them. Their bases differ, and only cyclopentadiene's is aromatic.",
             "lookAt": "Remove the proton and classify each anion."
           }
         }
@@ -2346,8 +2660,8 @@ export const U2_POOLS: UnitPools = {
         "direction": "descending",
         "notes": {
           "cpd": "Its conjugate base has 6 pi electrons and is aromatic, so it is the strongest acid here.",
-          "chd": "Its conjugate base keeps an sp3 CH2, so it is nonaromatic: no bonus, no penalty.",
-          "cpe": "Its conjugate base has 4 pi electrons in a flat triangle, antiaromatic, so it is the weakest acid."
+          "chd": "Its conjugate base keeps an sp3 CH2, which makes it nonaromatic. The ring neither helps nor hurts.",
+          "cpe": "Its conjugate base has 4 pi electrons in a flat triangle, antiaromatic. That makes it the weakest acid."
         }
       },
       "trackEnds": {
@@ -2364,16 +2678,16 @@ export const U2_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Argue acidity on the conjugate base: aromatic base, strong acid; antiaromatic base, weak acid.",
+      "explanation": "A stable base makes the proton easy to lose, so argue acidity from the conjugate base. An aromatic base means a strong acid, and an antiaromatic base means a weak acid.",
       "provenance": "scripts/u2_pools.py: ranked by the counter's class of each conjugate base, no pKa typed. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on c3_anion (scripts/u2_pools_report.md)."
     }),
     {
-      "id": "u2-chg-cp-cation",
+      "id": "u2-chg-cp-anion",
       "item": {
         "kind": "mcq",
         "beat": {
           "kind": "mcq",
-          "id": "u2-chg-cp-cation",
+          "id": "u2-chg-cp-anion",
           "node": "u2-charged",
           "conceptIds": [
             "aromaticity"
@@ -2381,35 +2695,30 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Count the cyclopentadienyl cation's pi electrons, then find n in 4n + 2.",
-          "brief": "Go atom by atom: what each ring atom puts in, then n from the total.",
-          "correctOptionId": "four",
+          "prompt": "Classify the cyclopentadienyl anion.",
+          "brief": "Decide first what the charged carbon's lone pair is doing.",
+          "correctOptionId": "aromatic",
           "options": [
             {
-              "id": "five",
-              "text": "5 pi electrons, n = 0.75",
-              "why": "That gives the charged carbon 1, like a C=C carbon. Its p orbital is empty, so it gives 0."
+              "id": "antiaromatic",
+              "text": "Antiaromatic",
+              "why": "That would be 4 pi electrons. The lone pair on the charged carbon counts too."
             },
             {
-              "id": "fourone",
-              "text": "4 pi electrons, n = 1",
-              "why": "The count is right, and 4 is 4n with n = 1, the antiaromatic test. The question asks for n in 4n + 2: take 2 off first, then divide by 4."
+              "id": "aromatic",
+              "text": "Aromatic",
+              "why": "The charged carbon's lone pair sits in a p orbital. 4 from the C=C bonds plus 2 is 6, so n = 1."
             },
             {
-              "id": "four",
-              "text": "4 pi electrons, n = 0.5",
-              "why": "Two C=C bonds give 4 and the empty p orbital gives 0. Take 2 off and divide by 4: n = 0.5, not whole, so it is not aromatic. 4 is 4n (n = 1), so if the ring stays flat it is antiaromatic."
-            },
-            {
-              "id": "six",
-              "text": "6 pi electrons, n = 1",
-              "why": "That gives the charged carbon a lone pair. That is the anion; the cation's p orbital is empty."
+              "id": "nonaromatic",
+              "text": "Nonaromatic",
+              "why": "Removing H+ turned the sp3 CH2 into a carbon with a lone pair in a p orbital. Now the loop is complete."
             }
           ]
         }
       },
-      "explanation": "The cation has 4 pi electrons. 4n + 2 gives n = 0.5, so it is not aromatic; 4 is 4n, so the flat ring is antiaromatic.",
-      "provenance": "scripts/u2_pools.py: Huckel counter: empty p counts 0; n = (pi - 2) / 4. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cp_cation (scripts/u2_pools_report.md).",
+      "explanation": "The anion's lone pair joins the ring, which gives 6 pi electrons, so it is aromatic.",
+      "provenance": "scripts/u2_pools.py: Huckel counter; Frost circle agrees. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -2532,21 +2841,21 @@ export const U2_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "The old CH2 carbon keeps a lone pair in a p orbital: five p orbitals, 6 pi electrons, n = 1. Aromatic.",
-          "lookAt": "Only the proton leaves; its bonding pair stays on carbon as a lone pair, so the charge is minus."
+          "why": "The old CH2 carbon keeps a lone pair in a p orbital. Now the ring has five p orbitals and 6 pi electrons, n = 1, and it is aromatic.",
+          "lookAt": "Only the proton leaves. Its bonding pair stays on carbon as a lone pair, so the charge is minus."
         }
       },
-      "explanation": "Losing H+ turns the sp3 CH2 into a carbon with a lone pair in a p orbital. Five atoms, 6 pi electrons: the cyclopentadienyl anion is aromatic.",
+      "explanation": "Losing H+ turns the sp3 CH2 into a carbon with a lone pair in a p orbital, which closes the loop. With five atoms and 6 pi electrons, the cyclopentadienyl anion is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: cyclopentadienyl anion aromatic; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
-      "id": "u2-chg-tropylium",
+      "id": "u2-chg-cp-cation",
       "item": {
         "kind": "mcq",
         "beat": {
           "kind": "mcq",
-          "id": "u2-chg-tropylium",
+          "id": "u2-chg-cp-cation",
           "node": "u2-charged",
           "conceptIds": [
             "aromaticity"
@@ -2554,29 +2863,35 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Count the cycloheptatrienyl cation's pi electrons.",
-          "correctOptionId": "six",
+          "prompt": "Count the cyclopentadienyl cation's pi electrons, then find n in 4n + 2.",
+          "brief": "Go atom by atom. Add up what each ring atom puts in, then get n from the total.",
+          "correctOptionId": "four",
           "options": [
             {
-              "id": "seven",
-              "text": "7 pi electrons",
-              "why": "That gives the charged carbon 1, like a C=C carbon. Its p orbital is empty, so it gives 0."
+              "id": "five",
+              "text": "5 pi electrons, n = 0.75",
+              "why": "That gives the charged carbon 1, like a C=C carbon. With its p orbital empty, it gives 0."
             },
             {
-              "id": "eight",
-              "text": "8 pi electrons",
-              "why": "That gives the charged carbon a lone pair. That is the anion. The cation's p orbital is empty."
+              "id": "fourone",
+              "text": "4 pi electrons, n = 1",
+              "why": "The count is right. But 4 is 4n with n = 1, the antiaromatic test. For n in 4n + 2, take 2 off first, then divide by 4."
+            },
+            {
+              "id": "four",
+              "text": "4 pi electrons, n = 0.5",
+              "why": "Two C=C bonds give 4 and the empty p orbital gives 0. Take 2 off and divide by 4 to get n = 0.5, which is not whole, so it is not aromatic. 4 is 4n (n = 1), so if the ring stays flat it is antiaromatic."
             },
             {
               "id": "six",
-              "text": "6 pi electrons",
-              "why": "Three C=C bonds give 6, and the empty p orbital gives 0 but closes the loop. That is n = 1, so it is aromatic."
+              "text": "6 pi electrons, n = 1",
+              "why": "A lone pair on the charged carbon would make this the anion. The cation's p orbital is empty."
             }
           ]
         }
       },
-      "explanation": "Tropylium has 6 pi electrons over seven p orbitals: aromatic, and unusually stable for a cation.",
-      "provenance": "scripts/u2_pools.py: Huckel counter per atom: the cationic carbon gives 0. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
+      "explanation": "The cation has 4 pi electrons. 4n + 2 gives n = 0.5, so it is not aromatic. 4 is 4n, so the flat ring is antiaromatic.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: empty p counts 0; n = (pi - 2) / 4. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cp_cation (scripts/u2_pools_report.md).",
       "placeholder": true
     },
     {
@@ -2719,12 +3034,90 @@ export const U2_POOLS: UnitPools = {
             }
           },
           "stereo": false,
-          "why": "Seven p orbitals, one of them empty: 6 pi electrons, n = 1. The tropylium cation is aromatic.",
+          "why": "Seven p orbitals, one of them empty, hold 6 pi electrons, so n = 1. The tropylium cation is aromatic.",
           "lookAt": "Hydride leaves with its pair, so that carbon keeps only three bonds and carries the plus charge."
         }
       },
-      "explanation": "Removing hydride leaves the old CH2 carbon with an empty p orbital. Seven atoms, 6 pi electrons: tropylium is aromatic.",
+      "explanation": "Removing hydride leaves the old CH2 carbon with an empty p orbital, which still closes the loop. With seven atoms and 6 pi electrons, tropylium is aromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter: tropylium aromatic; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-chg-tropylium",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-chg-tropylium",
+          "node": "u2-charged",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Count the cycloheptatrienyl cation's pi electrons.",
+          "correctOptionId": "six",
+          "options": [
+            {
+              "id": "seven",
+              "text": "7 pi electrons",
+              "why": "Seven counts 1 for the charged carbon, as if it sat in a C=C. Its p orbital is empty. It gives 0."
+            },
+            {
+              "id": "eight",
+              "text": "8 pi electrons",
+              "why": "Eight puts a lone pair on the charged carbon. Only the anion has one. The cation's p orbital is empty."
+            },
+            {
+              "id": "six",
+              "text": "6 pi electrons",
+              "why": "Three C=C bonds give 6, and the empty p orbital gives 0 but closes the loop. Six gives n = 1, a whole number, and tropylium is aromatic."
+            }
+          ]
+        }
+      },
+      "explanation": "Tropylium has 6 pi electrons over seven p orbitals, so it is aromatic and unusually stable for a cation.",
+      "provenance": "scripts/u2_pools.py: Huckel counter per atom: the cationic carbon gives 0. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-chg-slip-empty",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-chg-slip-empty",
+          "node": "u2-charged",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student counts tropylium's charged carbon as 2 pi electrons. Find the slip.",
+          "correctOptionId": "zero",
+          "options": [
+            {
+              "id": "one",
+              "text": "It counts 1, like a C=C carbon",
+              "why": "The charged carbon is in no C=C bond, and its p orbital holds no electrons, so it gives none."
+            },
+            {
+              "id": "zero",
+              "text": "An empty p orbital counts 0",
+              "why": "The charged carbon has an empty p orbital. It keeps the loop whole and adds nothing, so the count is 6, n = 1."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "With 2 there, the count would be 8, a 4n number. Tropylium holds 6."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Only a lone pair counts 2. A positive carbon has an empty p orbital, which counts 0 but still keeps the ring of p orbitals unbroken.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: the cation carbon's p orbital is empty and counts 0. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -2752,17 +3145,17 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "antiaromatic",
               "text": "Antiaromatic",
-              "why": "Three C=C bonds plus the lone pair: 8 pi electrons, 4n, in a flat ring."
+              "why": "Three C=C bonds plus the lone pair give 8 pi electrons, which is 4n, in a flat ring."
             },
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "Taken as flat, every atom offers a p orbital. The count decides, not the gate."
+              "why": "Taken as flat, every atom offers a p orbital. The gate passes. The count decides."
             }
           ]
         }
       },
-      "explanation": "With 8 pi electrons the flat anion is antiaromatic. The real anion may distort to escape it, like COT.",
+      "explanation": "With 8 pi electrons the flat anion is antiaromatic. The real anion may distort to escape it, like COT, because being antiaromatic costs energy.",
       "provenance": "scripts/u2_pools.py: Huckel counter; Frost circle agrees. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on c7_anion (scripts/u2_pools_report.md).",
       "placeholder": true
     },
@@ -2781,33 +3174,33 @@ export const U2_POOLS: UnitPools = {
             1
           ],
           "prompt": "Count the cyclopropenyl cation's pi electrons, then find n in 4n + 2.",
-          "brief": "Go atom by atom: what each of the three ring atoms puts in, then n from the total.",
+          "brief": "Go atom by atom. Add up what each of the three ring atoms puts in, then get n from the total.",
           "correctOptionId": "two",
           "options": [
             {
               "id": "twohalf",
               "text": "2 pi electrons, n = 0.5",
-              "why": "The count is right, but that is 2 divided by 4, n in 4n. The question asks for n in 4n + 2: take 2 off first, then divide by 4."
+              "why": "The count is right, but that is 2 divided by 4, n in 4n. The question asks for n in 4n + 2, so take 2 off first, then divide by 4."
             },
             {
               "id": "two",
               "text": "2 pi electrons, n = 0",
-              "why": "One C=C gives 2, and the empty p orbital gives 0. Take 2 off and divide by 4: n = 0. Zero is a whole number, so the ring is aromatic."
+              "why": "One C=C gives 2, and the empty p orbital gives 0. Take 2 off and divide by 4 to get n = 0. Zero is a whole number, so the ring is aromatic."
             },
             {
               "id": "three",
               "text": "3 pi electrons, n = 0.25",
-              "why": "That gives the charged carbon 1, like a C=C carbon. Its p orbital is empty, so it gives 0."
+              "why": "The charged carbon is not in a C=C. It does not give 1. Its p orbital is empty and gives 0."
             },
             {
               "id": "four",
               "text": "4 pi electrons, n = 0.5",
-              "why": "That counts the charged carbon as if it had a pair. That is the anion; the cation's p orbital is empty."
+              "why": "Four counts a pair on the charged carbon. The anion has that pair. The cation's p orbital is empty."
             }
           ]
         }
       },
-      "explanation": "The smallest aromatic ring: 2 pi electrons, n = 0, and zero counts as a whole number.",
+      "explanation": "This is the smallest aromatic ring, with 2 pi electrons, n = 0, and zero counts as a whole number. So 2 fits 4n + 2.",
       "provenance": "scripts/u2_pools.py: Huckel counter: empty p counts 0; n = (pi - 2) / 4. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2831,22 +3224,22 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "aromatic",
               "text": "Aromatic",
-              "why": "That is the cation. The anion adds two more electrons."
+              "why": "The cation is the aromatic one. The anion adds two more electrons."
             },
             {
               "id": "nonaromatic",
               "text": "Nonaromatic",
-              "why": "The charged carbon's pair sits in a p orbital, so the loop is complete."
+              "why": "Because the charged carbon's pair sits in a p orbital, the loop is complete."
             },
             {
               "id": "antiaromatic",
               "text": "Antiaromatic",
-              "why": "One C=C plus a lone pair in a p orbital: 4 pi electrons, 4n, in a flat triangle."
+              "why": "One C=C plus a lone pair in a p orbital gives 4 pi electrons, which is 4n, in a flat triangle."
             }
           ]
         }
       },
-      "explanation": "The anion has 4 pi electrons: antiaromatic.",
+      "explanation": "The anion has 4 pi electrons, a 4n count in a flat triangle, so it is antiaromatic.",
       "provenance": "scripts/u2_pools.py: Huckel counter; Frost circle agrees. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on c3_anion (scripts/u2_pools_report.md).",
       "placeholder": true
     },
@@ -2864,29 +3257,29 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Fill the Frost circle for the cyclopentadienyl cation. Pick the right filling.",
+          "prompt": "Fill the Frost circle for the cyclopentadienyl cation.",
           "brief": "Count its pi electrons first. Then fill from the bottom, one per matched level before pairing.",
           "correctOptionId": "a",
           "options": [
             {
               "id": "a",
               "text": "Filling A",
-              "why": "4 pi electrons, filled from the bottom, one per level across a matched pair before any pairing. Then a matched pair is left half full: antiaromatic."
+              "why": "The 4 pi electrons fill from the bottom, one per level across a matched pair before any pairing. Then a matched pair is left half full, which is the antiaromatic case."
             },
             {
               "id": "b",
               "text": "Filling B",
-              "why": "This holds 6 electrons. Count again: the cyclopentadienyl cation has 4 pi electrons."
+              "why": "This holds 6 electrons, but the cyclopentadienyl cation has 4 pi electrons."
             },
             {
               "id": "c",
               "text": "Filling C",
-              "why": "Two electrons are paired in one level of a matched pair while its twin sits empty. Matched levels take one electron each first."
+              "why": "This fills one level of a matched pair with two electrons and leaves its twin empty. Matched levels take one electron each first."
             }
           ]
         }
       },
-      "explanation": "Four pi electrons: two in the bottom level, then one in each level of the matched pair above. Half full is the Frost picture of antiaromatic.",
+      "explanation": "The four pi electrons go two in the bottom level, then one in each level of the matched pair above. Half full is the Frost picture of antiaromatic, so the drawing agrees with the 4n count.",
       "provenance": "scripts/u2_pools.py: Frost circle levels alpha + 2 beta cos(2 pi j / 5), filled with the counter's 4 electrons. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cp_cation (scripts/u2_pools_report.md).",
       "placeholder": true
     },
@@ -2904,29 +3297,29 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Fill the Frost circle for tropylium. Pick the right filling.",
+          "prompt": "Fill the Frost circle for tropylium.",
           "brief": "Count its pi electrons first, atom by atom. Then fill from the bottom.",
           "correctOptionId": "c",
           "options": [
             {
               "id": "a",
               "text": "Filling A",
-              "why": "This holds 4 electrons. Count again: tropylium has 6 pi electrons."
+              "why": "This holds 4 electrons, but tropylium has 6 pi electrons."
             },
             {
               "id": "b",
               "text": "Filling B",
-              "why": "This holds 8 electrons. Count again: tropylium has 6 pi electrons."
+              "why": "This holds 8 electrons, but tropylium has 6 pi electrons."
             },
             {
               "id": "c",
               "text": "Filling C",
-              "why": "6 pi electrons, filled from the bottom, one per level across a matched pair before any pairing. Then every occupied level is full, a closed shell: aromatic."
+              "why": "The 6 pi electrons fill from the bottom, one per level across a matched pair before any pairing. Then every occupied level is full. That closed shell is what makes the ring aromatic."
             }
           ]
         }
       },
-      "explanation": "Six pi electrons fill the bottom level and the first matched pair exactly. Every occupied level is full, a closed shell: aromatic.",
+      "explanation": "Six pi electrons fill the bottom level and the first matched pair with none left over. Every occupied level is full, a closed shell, so tropylium is aromatic.",
       "provenance": "scripts/u2_pools.py: Frost circle levels alpha + 2 beta cos(2 pi j / 7), filled with the counter's 6 electrons. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2951,12 +3344,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "chd",
               "text": "Cyclohexa-1,3-diene",
-              "why": "Its anion spreads the charge over three carbons, but the ring still has an sp3 CH2. Nonaromatic: no ring bonus."
+              "why": "Its anion spreads the charge over three carbons, but the ring still has an sp3 CH2. It is nonaromatic, so the ring gives no extra help."
             },
             {
               "id": "cht",
               "text": "Cyclohepta-1,3,5-triene",
-              "why": "Its anion has 8 pi electrons in the ring, 4n. Taken as flat that is antiaromatic, which makes the base worse, not better."
+              "why": "Its anion has 8 pi electrons in the ring, 4n. Taken as flat that is antiaromatic, which makes the base worse."
             },
             {
               "id": "cpd",
@@ -2966,8 +3359,47 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Acidity is argued on the conjugate base: the more stable the base, the stronger the acid. Only cyclopentadiene gives an aromatic anion.",
+      "explanation": "Judge an acid by its conjugate base. The more stable the base, the stronger the acid. Only cyclopentadiene gives an aromatic anion, so it is the most acidic of the three.",
       "provenance": "scripts/u2_pools.py: counter class of each conjugate base, ranked aromatic > nonaromatic > antiaromatic; no pKa typed. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on c7_anion (scripts/u2_pools_report.md).",
+      "placeholder": true
+    },
+    {
+      "id": "u2-chg-slip-charge",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-chg-slip-charge",
+          "node": "u2-charged",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says a charge always makes a ring less stable. Find the slip.",
+          "correctOptionId": "aromatic",
+          "options": [
+            {
+              "id": "never",
+              "text": "Charged rings are never aromatic",
+              "why": "Charged rings can be aromatic. The cyclopentadienyl anion and tropylium both pass every test."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Losing H+ turns nonaromatic cyclopentadiene into an anion with 6 pi electrons. That anion is aromatic."
+            },
+            {
+              "id": "aromatic",
+              "text": "A charge can complete 4n + 2",
+              "why": "Taking H+ off the CH2 leaves a lone pair in a p orbital. The anion holds 6 pi electrons and is aromatic, which is why cyclopentadiene gives up that H so easily."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. A charge that completes a 4n + 2 count makes the ring aromatic. The cyclopentadienyl anion is far steadier than an anion with no ring to share its charge.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: cyclopentadiene nonaromatic at its CH2, the anion aromatic. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -2985,7 +3417,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclopentadiene is unusually acidic for a hydrocarbon. Pick why.",
+          "prompt": "Cyclopentadiene is unusually acidic for a hydrocarbon. Give the reason.",
           "correctOptionId": "aro",
           "options": [
             {
@@ -3001,7 +3433,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "anti",
               "text": "Its conjugate base is antiaromatic",
-              "why": "An antiaromatic base would be unstable, which would make the acid weaker, not stronger."
+              "why": "An antiaromatic base would be unstable, which would make the acid weaker."
             }
           ]
         }
@@ -3031,27 +3463,68 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "c5ene",
               "text": "3-bromocyclopent-1-ene",
-              "why": "Losing bromide leaves an allylic cation, but the ring keeps two sp3 CH2 carbons: nonaromatic, no ring bonus either way."
+              "why": "Losing bromide leaves an allylic cation, but the ring keeps two sp3 CH2 carbons. It is nonaromatic, so the ring neither helps nor hurts."
             },
             {
               "id": "c7",
               "text": "7-bromocyclohepta-1,3,5-triene",
-              "why": "Losing bromide leaves tropylium: 6 pi electrons on seven p orbitals, aromatic. The most stable cation forms most easily."
+              "why": "Losing bromide leaves tropylium, which has 6 pi electrons on seven p orbitals and is aromatic. The most stable cation forms most easily."
             },
             {
               "id": "c5",
               "text": "5-bromocyclopenta-1,3-diene",
-              "why": "Losing bromide leaves the cyclopentadienyl cation: 4 pi electrons in a flat ring, antiaromatic. That cation is the hardest to form."
+              "why": "Losing bromide leaves the cyclopentadienyl cation, which has 4 pi electrons in a flat ring and is antiaromatic. That cation is the hardest to form."
             }
           ]
         }
       },
-      "explanation": "Judge each bromide by the cation it leaves, as acidity is judged by the base: aromatic beats nonaromatic, and nonaromatic beats antiaromatic. Only the seven ring leaves an aromatic cation, tropylium.",
+      "explanation": "Judge each bromide by the cation it leaves, the same way you judge an acid by its base. Aromatic beats nonaromatic, and nonaromatic beats antiaromatic. Only the seven ring leaves an aromatic cation, tropylium.",
       "provenance": "scripts/u2_pools.py: counter class of the cation each bromide leaves (built with RDKit), ranked aromatic > nonaromatic > antiaromatic; no rate typed. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cp_cation (scripts/u2_pools_report.md).",
       "placeholder": true
     },
   ],
   "u2-nmr": [
+    {
+      "id": "u2-nmr-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nmr-worked",
+          "node": "u2-nmr",
+          "conceptIds": [
+            "spectroscopy_nmr",
+            "aromaticity"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Read p-xylene's 1H NMR from its structure. Pick what the spectrum shows.",
+          "brief": "First step: classify the ring first. Only an aromatic ring has a ring current.",
+          "correctOptionId": "down",
+          "options": [
+            {
+              "id": "three",
+              "text": "Three signals",
+              "why": "The two CH3 groups are the same by symmetry, as are the four ring H. That makes two kinds of H."
+            },
+            {
+              "id": "up",
+              "text": "Two signals, ring H below 0 ppm",
+              "why": "Below 0 ppm is for H held inside a large aromatic ring. These ring H point out."
+            },
+            {
+              "id": "down",
+              "text": "Two signals, ring H at 6.5 to 8 ppm",
+              "why": "Four ring H are one kind and six CH3 H the other. The ring H sit outside an aromatic ring, about 6.5 to 8 ppm."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Classify the ring first: it is aromatic, so it has a ring current. Its four H sit outside the ring, where the current deshields them, about 6.5 to 8 ppm. The CH3 H are on carbons bonded to the ring, not on it, so they are not in that band. By symmetry there are 2 kinds of H, so 2 signals.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: ring aromatic; RDKit symmetry classes of the H-bearing carbons: 2; band from the NMR teaching table. OpenStax Organic Chemistry 15.7 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
     {
       "id": "u2-nmr-meet-downfield",
       "item": {
@@ -3067,19 +3540,19 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the H that shows up furthest downfield.",
+          "prompt": "Point to the H that shows up furthest downfield.",
           "brief": "A ring current deshields the H around the outside of an aromatic ring.",
           "correctOptionId": "bz",
           "options": [
             {
               "id": "ene",
               "text": "The C=C H of cyclohexene",
-              "why": "Vinylic H sit about 4.5 to 6.5 ppm. Downfield, but not as far as an aromatic ring pushes its H."
+              "why": "Vinylic H sit about 4.5 to 6.5 ppm, downfield, but not as far as an aromatic ring pushes its H."
             },
             {
               "id": "bz",
               "text": "An H on benzene",
-              "why": "The ring current of an aromatic ring deshields the H around its edge: about 6.5 to 8 ppm."
+              "why": "The ring current of an aromatic ring deshields the H around its edge, to about 6.5 to 8 ppm."
             },
             {
               "id": "ane",
@@ -3108,30 +3581,70 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick where the H inside [18]annulene's ring show up.",
+          "prompt": "Place the H inside [18]annulene's ring on the spectrum.",
           "brief": "Inside the ring, the ring current works against the magnet's field.",
           "correctOptionId": "in",
           "options": [
             {
               "id": "vin",
               "text": "About 4.5 to 6.5 ppm",
-              "why": "That is where H on an ordinary C=C sit. Inside an aromatic ring the ring current pushes the other way."
+              "why": "H on an ordinary C=C sit there. Inside an aromatic ring the ring current pushes the other way."
             },
             {
               "id": "in",
               "text": "Below 0 ppm, the far upfield end",
-              "why": "Inside the ring the induced field opposes the applied one, so those H are shielded, below 0 ppm. (6 of the 18 H point into the ring (one per three carbons in the flat D6h ring); 12 point out.)"
+              "why": "Inside the ring the induced field opposes the applied one, so it shields those H and pushes them below 0 ppm. Six of the 18 H point into the ring, one for every three carbons, and 12 point out."
             },
             {
               "id": "aro",
               "text": "About 6.5 to 8 ppm",
-              "why": "That is the outside H. Inside the loop the ring current shields instead of deshields."
+              "why": "The outside H sit there. Inside the loop the ring current shields instead of deshields."
             }
           ]
         }
       },
-      "explanation": "The ring current deshields H outside an aromatic ring and shields H inside it. [18]Annulene's inner H land below 0 ppm, a sign the ring is aromatic.",
+      "explanation": "The ring current deshields H outside an aromatic ring and shields H inside it. [18]Annulene's inner H land below 0 ppm. Only an aromatic ring has a ring current, so that reading is a sign the ring is aromatic.",
       "provenance": "scripts/u2_pools.py: NMR teaching table; inner H list authored. OpenStax Organic Chemistry 15.7 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-nmr-slip-near",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nmr-slip-near",
+          "node": "u2-nmr",
+          "conceptIds": [
+            "spectroscopy_nmr",
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says every H on an aromatic ring is shifted downfield. Find the slip.",
+          "correctOptionId": "inside",
+          "options": [
+            {
+              "id": "inside",
+              "text": "H inside the ring are shielded",
+              "why": "Inside the loop the induced field opposes the magnet. [18]Annulene's inner H land below 0 ppm, the far upfield end."
+            },
+            {
+              "id": "benz",
+              "text": "Only benzene has a ring current",
+              "why": "Any aromatic ring has one. [18]Annulene is aromatic too."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "It holds only for H outside the ring. H held inside a large aromatic ring go the other way."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. The ring current deshields H outside an aromatic ring and shields H inside it. Which side of the loop an H sits on decides.",
+      "provenance": "scripts/u2_pools.py: NMR teaching table: [18]annulene inner H classified with the Huckel counter and the authored inner list. OpenStax Organic Chemistry 15.7 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -3149,13 +3662,13 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the most shielded H.",
+          "prompt": "Tap the most shielded H.",
           "correctOptionId": "inner",
           "options": [
             {
               "id": "bz",
               "text": "An H on benzene",
-              "why": "Outside the ring the ring current deshields, so benzene's H are downfield."
+              "why": "Outside the ring the ring current deshields. Benzene's H come out downfield."
             },
             {
               "id": "ane",
@@ -3165,7 +3678,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "inner",
               "text": "An inner H of [18]annulene",
-              "why": "Inside an aromatic ring the ring current shields: below 0 ppm, the far upfield end, further upfield than any alkyl H."
+              "why": "Inside an aromatic ring the ring current shields. These H sit below 0 ppm, the far upfield end, further upfield than any alkyl H."
             }
           ]
         }
@@ -3189,18 +3702,18 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick where cyclooctatetraene's H show up.",
+          "prompt": "Place cyclooctatetraene's H on the spectrum.",
           "correctOptionId": "vin",
           "options": [
             {
               "id": "aro",
               "text": "About 6.5 to 8 ppm",
-              "why": "That band needs a ring current, and only an aromatic ring has one. COT is a nonaromatic tub."
+              "why": "That band needs a ring current, which only an aromatic ring has. COT is a nonaromatic tub."
             },
             {
               "id": "vin",
               "text": "About 4.5 to 6.5 ppm",
-              "why": "The tub has no ring current, so its H behave like H on four ordinary C=C bonds: vinylic."
+              "why": "The tub has no ring current. Its H behave like the vinylic H on four ordinary C=C bonds."
             },
             {
               "id": "alk",
@@ -3212,6 +3725,46 @@ export const U2_POOLS: UnitPools = {
       },
       "explanation": "NMR can tell aromatic from not. COT's H appear in the vinylic band, which is evidence it is a nonaromatic tub.",
       "provenance": "scripts/u2_pools.py: NMR teaching table; the counter's nonaromatic verdict (planarity authored) puts COT's H in the vinylic row. OpenStax Organic Chemistry 15.7 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-nmr-slip-cc",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nmr-slip-cc",
+          "node": "u2-nmr",
+          "conceptIds": [
+            "spectroscopy_nmr",
+            "aromaticity"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says any ring with C=C bonds has a ring current. Find the slip.",
+          "correctOptionId": "aromatic",
+          "options": [
+            {
+              "id": "all",
+              "text": "Every ring has one",
+              "why": "A ring of single bonds has no pi electrons to circulate. Even C=C bonds are not enough on their own."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "COT has four C=C bonds and no ring current. Its H read as ordinary vinylic H, about 4.5 to 6.5 ppm."
+            },
+            {
+              "id": "aromatic",
+              "text": "Only an aromatic ring has one",
+              "why": "COT's tub is nonaromatic, so its H are ordinary vinylic H, about 4.5 to 6.5 ppm."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. A ring current needs a flat loop of shared pi electrons, which means an aromatic ring. Classify the ring before you read its H.",
+      "provenance": "scripts/u2_pools.py: NMR teaching table: COT's H classified vinylic because the counter calls the tub nonaromatic. OpenStax Organic Chemistry 15.7 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
       "placeholder": true
     },
     {
@@ -3229,7 +3782,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the ring whose spectrum shows H both above 6.5 ppm and below 0 ppm.",
+          "prompt": "One spectrum shows H both above 6.5 ppm and below 0 ppm. Choose its ring.",
           "correctOptionId": "ann18",
           "options": [
             {
@@ -3245,17 +3798,17 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "ane",
               "text": "Cyclohexane",
-              "why": "No pi bonds, no ring current: alkyl H, about 0.9 to 1.5 ppm."
+              "why": "With no pi bonds, it has no ring current. These are alkyl H, about 0.9 to 1.5 ppm."
             },
             {
               "id": "ann18",
               "text": "[18]Annulene",
-              "why": "Its outer H are deshielded, about 6.5 to 8 ppm, and its inner H are shielded, below 0 ppm, the far upfield end. Both ends need a ring current and H inside the ring."
+              "why": "The ring current deshields its outer H, about 6.5 to 8 ppm, and shields its inner H, below 0 ppm, the far upfield end. Both ends need a ring current and H inside the ring."
             }
           ]
         }
       },
-      "explanation": "One ring current does both: it deshields the H outside an aromatic ring and shields the H inside. [18]Annulene has H in both places.",
+      "explanation": "One ring current does both. It deshields the H outside an aromatic ring and shields the H inside. [18]Annulene has H in both places, so its spectrum shows both ends.",
       "provenance": "scripts/u2_pools.py: NMR teaching table; inner H list authored. OpenStax Organic Chemistry 15.7 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
       "placeholder": true
     },
@@ -3274,7 +3827,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the ring whose C=C H show up in the aromatic band, 6.5 to 8 ppm.",
+          "prompt": "Find the ring whose C=C H show up in the aromatic band, 6.5 to 8 ppm.",
           "correctOptionId": "thi",
           "options": [
             {
@@ -3285,12 +3838,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "thi",
               "text": "Thiophene",
-              "why": "Thiophene is aromatic: 6 pi electrons, one S pair included. Its ring current pushes its H to about 6.5 to 8 ppm."
+              "why": "Thiophene is aromatic, with 6 pi electrons, one S pair included. Its ring current pushes its H to about 6.5 to 8 ppm."
             },
             {
               "id": "cot",
               "text": "Cyclooctatetraene",
-              "why": "A nonaromatic tub: no ring current, so its H stay in the vinylic band."
+              "why": "As a nonaromatic tub with no ring current, it keeps its H in the vinylic band."
             },
             {
               "id": "chd",
@@ -3300,7 +3853,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Classify the ring first, then read the band. Only an aromatic ring has a ring current, and only its H reach the aromatic band. Thiophene is aromatic; the other three are not.",
+      "explanation": "Classify the ring first, then read the band. Only an aromatic ring has a ring current, and only its H reach the aromatic band. Thiophene is aromatic and the other three are not, so only thiophene's H reach the aromatic band.",
       "provenance": "scripts/u2_pools.py: NMR teaching table, environments classified with the Huckel counter. OpenStax Organic Chemistry 15.7 (CC BY-NC-SA), read as a check only. planarity authored for cot.",
       "placeholder": true
     },
@@ -3319,39 +3872,79 @@ export const U2_POOLS: UnitPools = {
         ],
         "presentation": "columns",
         "prompt": "Match each kind of H to where it shows up.",
-        "brief": "Outside an aromatic ring is deshielded, inside is shielded.",
+        "brief": "Outside an aromatic ring the current deshields H. Inside, it shields them.",
         "pairs": [
           {
             "id": "edge",
             "left": "H on an aromatic ring's edge",
             "right": "about 6.5 to 8 ppm",
-            "why": "The ring current adds to the field outside the ring, so these H are deshielded."
+            "why": "The ring current adds to the field outside the ring, and that deshields these H."
           },
           {
             "id": "vinyl",
             "left": "H on an ordinary C=C",
             "right": "about 4.5 to 6.5 ppm",
-            "why": "No ring current, so a plain C=C H sits upfield of an aromatic H."
+            "why": "Without a ring current, a plain C=C H sits upfield of an aromatic H."
           },
           {
             "id": "alkyl",
             "left": "H on an sp3 carbon",
             "right": "about 0.9 to 1.5 ppm",
-            "why": "No pi bond nearby: plain alkyl H are far upfield."
+            "why": "With no pi bond nearby, plain alkyl H are far upfield."
           },
           {
             "id": "inside",
             "left": "H inside an aromatic ring",
             "right": "below 0 ppm, the far upfield end",
-            "why": "Inside the loop the induced field opposes the magnet, so these H are shielded the most."
+            "why": "Inside the loop the induced field opposes the magnet, so these H get the strongest shielding of all."
           }
         ]
       },
-      "explanation": "Ring current: it deshields H outside an aromatic ring and shields H inside it. Ordinary C=C and alkyl H fall in between.",
+      "explanation": "The ring current deshields H outside an aromatic ring and shields H inside it. Ordinary C=C and alkyl H feel no ring current at all, so they fall in between.",
       "provenance": "scripts/u2_pools.py: NMR teaching table, each environment classified with the Huckel counter (benzene, cyclohexene, cyclohexane, [18]annulene inner H). OpenStax Organic Chemistry 15.7 (CC BY-NC-SA), read as a check only."
     }),
   ],
   "u2-nomen": [
+    {
+      "id": "u2-nom-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nom-worked",
+          "node": "u2-nomen",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Name this compound.",
+          "brief": "First step: find the group that gives the parent name. Its carbon is C1.",
+          "correctOptionId": "three",
+          "options": [
+            {
+              "id": "hyd",
+              "text": "1-Ethyl-3-hydroxybenzene",
+              "why": "OH outranks an alkyl group, so OH names the parent, phenol. It does not become a prefix."
+            },
+            {
+              "id": "three",
+              "text": "3-Ethylphenol",
+              "why": "OH sets the parent, phenol, and its carbon is C1. Counting the short way round reaches the ethyl at C3."
+            },
+            {
+              "id": "five",
+              "text": "5-Ethylphenol",
+              "why": "That counts the long way round. Take the lower number, 3."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. The OH makes phenol the parent name, so its carbon is C1. Number round to reach the ethyl by the lowest locant, 3. With only two groups, m-ethylphenol names the same compound.",
+      "provenance": "scripts/u2_pools.py: name checked by OPSIN; lowest locant from both directions round the ring. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
     {
       "id": "u2-nom-res-donor",
       "item": {
@@ -3364,15 +3957,15 @@ export const U2_POOLS: UnitPools = {
             "iupac_nomenclature"
           ],
           "levels": [
-            1
+            0
           ],
-          "prompt": "Anisole's O lone pair spreads into the ring. Where does the negative charge land.",
+          "prompt": "Anisole's O lone pair spreads into the ring. Show where the negative charge lands.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "m",
               "text": "Meta only",
-              "why": "Meta is two bonds from the OCH3 carbon. The charge moves in steps of one double bond, so it skips the meta carbons."
+              "why": "Meta is two bonds from the OCH3 carbon. Because the charge moves in steps of one double bond, it skips the meta carbons."
             },
             {
               "id": "all",
@@ -3403,15 +3996,15 @@ export const U2_POOLS: UnitPools = {
             "iupac_nomenclature"
           ],
           "levels": [
-            1
+            0
           ],
-          "prompt": "Nitro pulls electrons out of the ring. Which carbons turn electron poor.",
+          "prompt": "Nitro pulls electrons out of the ring. Choose the carbons left electron poor.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "m",
               "text": "Meta",
-              "why": "Meta is two bonds from the nitro carbon, so the positive charge skips it. Meta is the least electron poor carbon."
+              "why": "Meta is two bonds from the nitro carbon. The positive charge skips it. Meta is the least electron poor carbon."
             },
             {
               "id": "op",
@@ -3421,12 +4014,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "all",
               "text": "All five carbons",
-              "why": "The charge alternates round the ring. It never lands on meta, so meta stays out."
+              "why": "The charge alternates round the ring. It never lands on meta."
             }
           ]
         }
       },
-      "explanation": "An acceptor like NO2 makes the ortho and para carbons electron poor. Meta is left as the least poor position.",
+      "explanation": "An acceptor like NO2 makes the ortho and para carbons electron poor. Meta is left as the least poor position. The positive charge skips meta, so meta keeps more of its electrons.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3444,18 +4037,18 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "CH3 donates electrons. Nitrating toluene puts NO2 mainly where.",
+          "prompt": "CH3 donates electrons. Say where nitrating toluene mainly puts NO2.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "eq",
               "text": "An equal mix of o, m and p",
-              "why": "A donor steers the attack. The ortho and para carbons are richer in electrons, so they win."
+              "why": "A donor steers the attack. The ortho and para carbons are the richest in electrons. They win."
             },
             {
               "id": "m",
               "text": "Meta (3-nitrotoluene)",
-              "why": "Meta is the carbon the donor does not enrich. It is the minor product."
+              "why": "The donor leaves meta without extra electron density. That makes it the minor product."
             },
             {
               "id": "op",
@@ -3465,7 +4058,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Donors direct electrophilic substitution to ortho and para. The products are named 2- or o-nitrotoluene and 4- or p-nitrotoluene.",
+      "explanation": "Donors direct electrophilic substitution to ortho and para. You would name the products 2- or o-nitrotoluene and 4- or p-nitrotoluene. Ortho and para get the attack because the donor puts its negative charge there. The same donor also makes toluene nitrate faster than benzene.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3483,18 +4076,18 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "NO2 pulls electrons. Brominating nitrobenzene gives mainly which product.",
+          "prompt": "NO2 pulls electrons. Pick the main product of brominating nitrobenzene.",
           "correctOptionId": "m",
           "options": [
             {
               "id": "o",
               "text": "1-Bromo-2-nitrobenzene",
-              "why": "Ortho is one of the electron poor carbons, so the electrophile avoids it."
+              "why": "Ortho is one of the electron poor carbons. The electrophile avoids it."
             },
             {
               "id": "p",
               "text": "1-Bromo-4-nitrobenzene",
-              "why": "Para is one of the electron poor carbons, so the electrophile avoids it."
+              "why": "Para is electron poor as well. The electrophile avoids it too."
             },
             {
               "id": "m",
@@ -3504,7 +4097,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Acceptors direct electrophilic substitution to meta. The product is 1-bromo-3-nitrobenzene, m-bromonitrobenzene.",
+      "explanation": "Acceptors direct electrophilic substitution to meta. The product is 1-bromo-3-nitrobenzene, m-bromonitrobenzene. Meta wins because it is the least electron poor carbon.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3522,13 +4115,13 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cl pulls electrons but has lone pairs. Nitrating chlorobenzene puts NO2 where.",
+          "prompt": "Cl pulls electrons but has lone pairs. Say where nitrating chlorobenzene puts NO2.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "m",
               "text": "Meta",
-              "why": "Cl does have lone pairs to share with the ring. They put charge on ortho and para, so meta is not where it steers."
+              "why": "Cl does have lone pairs to share with the ring. They put charge on ortho and para. Meta is not where it steers."
             },
             {
               "id": "none",
@@ -3544,45 +4137,6 @@ export const U2_POOLS: UnitPools = {
         }
       },
       "explanation": "Halogens are the exception. They slow the ring down (deactivating) but still direct ortho and para, because their lone pairs share into the ring.",
-      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u2-nom-rate",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u2-nom-rate",
-          "node": "u2-nomen",
-          "conceptIds": [
-            "iupac_nomenclature"
-          ],
-          "levels": [
-            1
-          ],
-          "prompt": "NO2+ attacks a ring. Pick the ring that nitrates fastest.",
-          "correctOptionId": "tol",
-          "options": [
-            {
-              "id": "nb",
-              "text": "Nitrobenzene",
-              "why": "NO2 pulls electrons out, so this ring is the poorest at attacking. It nitrates slowest."
-            },
-            {
-              "id": "bz",
-              "text": "Benzene",
-              "why": "Benzene is the baseline. A donor on the ring makes it react faster than this."
-            },
-            {
-              "id": "tol",
-              "text": "Toluene",
-              "why": "CH3 donates electrons, so the ring is richer than benzene and nitrates fastest."
-            }
-          ]
-        }
-      },
-      "explanation": "Donors activate the ring, so it reacts faster than benzene. Acceptors deactivate it, so it reacts slower. Fastest to slowest here: toluene, benzene, nitrobenzene.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3607,7 +4161,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "cl",
               "text": "Chlorobenzene",
-              "why": "No group on the ring to take the negative charge, so it does not react."
+              "why": "With no group to take the negative charge, the ring does not react."
             },
             {
               "id": "p",
@@ -3617,12 +4171,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "m",
               "text": "1-Chloro-3-nitrobenzene",
-              "why": "NO2 is meta to Cl. The negative charge skips the meta carbon, so NO2 cannot help."
+              "why": "Here NO2 sits meta to Cl. The negative charge skips the meta carbon, so NO2 cannot help from there."
             }
           ]
         }
       },
-      "explanation": "In nucleophilic aromatic substitution an acceptor must be ortho or para to the leaving group. Meta does not help.",
+      "explanation": "In nucleophilic aromatic substitution an acceptor must be ortho or para to the leaving group. Meta does not help, because the negative charge skips the meta carbon.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3640,7 +4194,7 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "This name is 4-chloro-2-nitrotoluene. Why numbers and not o, m or p.",
+          "prompt": "This is 4-chloro-2-nitrotoluene. Pick the reason its name uses numbers, not o, m or p.",
           "correctOptionId": "three",
           "options": [
             {
@@ -3656,7 +4210,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "three",
               "text": "Three groups are on the ring",
-              "why": "o, m and p compare exactly two groups. With three or more, number the ring."
+              "why": "An o, m or p name compares exactly two groups. With three or more, number the ring."
             }
           ]
         }
@@ -3666,12 +4220,12 @@ export const U2_POOLS: UnitPools = {
       "placeholder": true
     },
     {
-      "id": "u2-nom-xylene",
+      "id": "u2-nom-slip-opm",
       "item": {
         "kind": "mcq",
         "beat": {
           "kind": "mcq",
-          "id": "u2-nom-xylene",
+          "id": "u2-nom-slip-opm",
           "node": "u2-nomen",
           "conceptIds": [
             "iupac_nomenclature"
@@ -3679,29 +4233,29 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Name this dimethylbenzene.",
-          "correctOptionId": "o",
+          "prompt": "A student says o, m and p can place three groups on a ring. Find the slip.",
+          "correctOptionId": "pair",
           "options": [
             {
-              "id": "m",
-              "text": "m-Xylene",
-              "why": "Meta means one carbon between the two groups (1,3). These two methyls are on neighbouring carbons."
+              "id": "halo",
+              "text": "Halogens never take o, m or p",
+              "why": "Halogens take o, m or p in a two group name, like p-dibromobenzene. The number of groups decides."
             },
             {
-              "id": "o",
-              "text": "o-Xylene",
-              "why": "The two methyls sit on neighbouring ring carbons, 1,2. That is ortho."
+              "id": "pair",
+              "text": "They name a pair of groups only",
+              "why": "Ortho, meta and para describe two groups. With three, number the ring: this is 2,4,6-tribromotoluene."
             },
             {
-              "id": "p",
-              "text": "p-Xylene",
-              "why": "Para means straight across the ring, 1,4. These methyls are next to each other."
+              "id": "none",
+              "text": "There is no slip",
+              "why": "With three groups there is no single pair to describe, so o, m and p cannot do the job."
             }
           ]
         }
       },
-      "explanation": "Ortho is 1,2 (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring).",
-      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "explanation": "A common mix-up. Ortho, meta and para name the relation between two groups. With three or more groups, give each a number.",
+      "provenance": "scripts/u2_pools.py: RDKit ring path: o/m/p is defined only for exactly two groups; name checked by OPSIN. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -3724,7 +4278,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "o",
               "text": "ortho",
-              "why": "Ortho is 1,2. Count the ring bonds between the two groups: there are two, not one."
+              "why": "Ortho is 1,2. Count the ring bonds between the two groups. There are two here. Ortho has one."
             },
             {
               "id": "p",
@@ -3734,12 +4288,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "m",
               "text": "meta",
-              "why": "Two ring bonds apart, with one carbon between them: 1,3, meta."
+              "why": "The groups are two ring bonds apart, with one carbon between them. That is 1,3, meta."
             }
           ]
         }
       },
-      "explanation": "Count the ring bonds between the two groups: one is ortho, two is meta, three is para.",
+      "explanation": "Count the ring bonds between the two groups. One is ortho, two is meta, three is para.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3802,7 +4356,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "Benzoic acid",
-              "why": "A COOH group on benzene: benzoic acid."
+              "why": "A COOH group on benzene makes benzoic acid."
             },
             {
               "id": "ald",
@@ -3817,7 +4371,826 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "COOH on benzene is benzoic acid. Read what sits on the carbonyl carbon: H, CH3 or OH.",
+      "explanation": "COOH on benzene is benzoic acid. Read what sits on the carbonyl carbon. It will be H, CH3 or OH.",
+      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-nom-benzoic-subs",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nom-benzoic-subs",
+          "node": "u2-nomen",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pick 3-bromo-4-methylbenzoic acid.",
+          "brief": "Start at the COOH carbon, C1, and count round to each group.",
+          "correctOptionId": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Br para to COOH",
+              "why": "This ring swaps the two groups. The CH3 sits meta to COOH and the Br para, which is 4-bromo-3-methyl."
+            },
+            {
+              "id": "b",
+              "text": "The Br meta and the CH3 para to COOH",
+              "why": "COOH carbon is C1. Br is two bonds round at C3 and CH3 is straight across at C4."
+            },
+            {
+              "id": "c",
+              "text": "The Br next to COOH",
+              "why": "Here the Br sits right beside the COOH carbon, at C2. The name puts it at C3, with one carbon between."
+            }
+          ]
+        }
+      },
+      "explanation": "The principal group (COOH) takes C1. Read each number as a count of ring bonds from that carbon: 3 is meta, 4 is para.",
+      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-nom-nitroaniline",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nom-nitroaniline",
+          "node": "u2-nomen",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pick 3-nitroaniline. Nitro is only a prefix.",
+          "correctOptionId": "b",
+          "options": [
+            {
+              "id": "c",
+              "text": "NO2 next to the NH2",
+              "why": "Next door to the NH2 carbon is C2, which is 2-nitroaniline."
+            },
+            {
+              "id": "b",
+              "text": "NO2 meta to the NH2",
+              "why": "Aniline's NH2 carbon is C1. Two ring bonds round is C3, one carbon between, which is meta."
+            },
+            {
+              "id": "a",
+              "text": "NO2 across from the NH2",
+              "why": "Straight across the ring from the NH2 carbon is C4, which is 4-nitroaniline."
+            }
+          ]
+        }
+      },
+      "explanation": "Aniline is benzene with NH2. The amine outranks nitro, so it is the parent and its carbon is C1. Nitro is a numbered prefix, and C3 is meta.",
+      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-nom-chlorotoluene",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nom-chlorotoluene",
+          "node": "u2-nomen",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pick 2-chlorotoluene.",
+          "correctOptionId": "t2",
+          "options": [
+            {
+              "id": "t4",
+              "text": "Cl across from the CH3",
+              "why": "C4 is straight across from the methyl carbon. That ring is 4-chlorotoluene."
+            },
+            {
+              "id": "t2",
+              "text": "Cl next to the CH3",
+              "why": "Toluene's CH3 carbon is C1. The neighbouring carbon is C2, which is ortho."
+            },
+            {
+              "id": "t3",
+              "text": "Cl one carbon away from the CH3",
+              "why": "C3 has one carbon between it and the CH3 carbon. That ring is 3-chlorotoluene."
+            }
+          ]
+        }
+      },
+      "explanation": "With toluene as the parent, the CH3 carbon is C1, so C2 is the carbon right next to it.",
+      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-nom-alphabetical",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nom-alphabetical",
+          "node": "u2-nomen",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pick 1-ethyl-3-methylbenzene. Neither group is a parent name.",
+          "correctOptionId": "a",
+          "options": [
+            {
+              "id": "b",
+              "text": "The two groups next door",
+              "why": "Next door is 1,2. This ring is 1-ethyl-2-methylbenzene."
+            },
+            {
+              "id": "c",
+              "text": "The two groups straight across",
+              "why": "Straight across is 1,4. This ring is 1-ethyl-4-methylbenzene."
+            },
+            {
+              "id": "a",
+              "text": "One carbon between the groups",
+              "why": "Ethyl comes first alphabetically, so it takes C1. Methyl at C3 has one carbon between, which is meta."
+            }
+          ]
+        }
+      },
+      "explanation": "With no parent group, alphabetical order gives the first prefix C1. Then count ring bonds to the other group: 3 means one carbon between.",
+      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-nom-slip-alpha",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nom-slip-alpha",
+          "node": "u2-nomen",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student gives chloro C1 in 3-chlorophenol, since C comes first. Find the slip.",
+          "correctOptionId": "parent",
+          "options": [
+            {
+              "id": "parent",
+              "text": "The parent group's carbon is C1",
+              "why": "OH makes the parent, phenol, so its carbon is C1. Alphabetical order only breaks ties among prefixes."
+            },
+            {
+              "id": "low",
+              "text": "Cl should still get the lower number",
+              "why": "The OH carbon is C1 whatever the alphabet says. Cl then takes the lowest number left, 3."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Alphabetical order never picks C1 when a group names the parent."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. The group that names the parent (phenol, benzoic acid, aniline) is C1. Alphabetical order only breaks ties among the prefixes.",
+      "provenance": "scripts/u2_pools.py: name checked by OPSIN; the OH carbon is C1 of a phenol. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-nom-draw-name",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u2-nom-draw-name",
+          "node": "u2-nomen",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Draw 3-bromobenzoic acid.",
+          "brief": "COOH sets the parent, so its carbon is C1. Count two ring bonds round for C3.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 34.9,
+                  "y1": 58.5,
+                  "x2": 34.9,
+                  "y2": 29.5
+                },
+                {
+                  "x1": 34.9,
+                  "y1": 29.5,
+                  "x2": 60.0,
+                  "y2": 15.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 15.0,
+                  "x2": 85.1,
+                  "y2": 29.5
+                },
+                {
+                  "x1": 85.1,
+                  "y1": 29.5,
+                  "x2": 85.1,
+                  "y2": 58.5,
+                  "order": 2
+                },
+                {
+                  "x1": 85.1,
+                  "y1": 58.5,
+                  "x2": 60.0,
+                  "y2": 73.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 73.0,
+                  "x2": 34.9,
+                  "y2": 58.5,
+                  "order": 2
+                }
+              ]
+            },
+            "name": "benzene, the parent ring",
+            "large": true
+          },
+          "answer": {
+            "smiles": "O=C(O)c1cccc(Br)c1",
+            "inchi": "InChI=1S/C7H5BrO2/c8-6-3-1-2-5(4-6)7(9)10/h1-4H,(H,9,10)",
+            "name": "3-bromobenzoic acid",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 40.1,
+                  "y1": 54.2,
+                  "x2": 47.4,
+                  "y2": 58.5,
+                  "order": 2
+                },
+                {
+                  "x1": 47.4,
+                  "y1": 58.5,
+                  "x2": 47.4,
+                  "y2": 67.0
+                },
+                {
+                  "x1": 47.4,
+                  "y1": 58.5,
+                  "x2": 60.0,
+                  "y2": 51.3
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 51.3,
+                  "x2": 72.5,
+                  "y2": 58.5,
+                  "order": 2
+                },
+                {
+                  "x1": 72.5,
+                  "y1": 58.5,
+                  "x2": 85.1,
+                  "y2": 51.3
+                },
+                {
+                  "x1": 85.1,
+                  "y1": 51.3,
+                  "x2": 85.1,
+                  "y2": 36.8,
+                  "order": 2
+                },
+                {
+                  "x1": 85.1,
+                  "y1": 36.8,
+                  "x2": 72.6,
+                  "y2": 29.5
+                },
+                {
+                  "x1": 72.6,
+                  "y1": 29.5,
+                  "x2": 72.6,
+                  "y2": 21.0
+                },
+                {
+                  "x1": 72.6,
+                  "y1": 29.5,
+                  "x2": 60.0,
+                  "y2": 36.7,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 36.7,
+                  "x2": 60.0,
+                  "y2": 51.3
+                }
+              ],
+              "labels": [
+                {
+                  "x": 34.9,
+                  "y": 56.2,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 47.4,
+                  "y": 78.0,
+                  "t": "OH",
+                  "size": 13
+                },
+                {
+                  "x": 72.6,
+                  "y": 20.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "COOH on the ring makes benzoic acid, and its carbon is C1. Br goes on C3, with one carbon between them.",
+          "lookAt": "Put the COOH on one ring carbon. Skip the next carbon and put the Br on the one after."
+        }
+      },
+      "explanation": "Name to structure: the parent name places one group at C1, and each number counts ring bonds from there. 3 is meta to the COOH.",
+      "provenance": "scripts/u2_pools.py: name checked by OPSIN; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+  ],
+  "u2-quiz-b": [
+    {
+      "id": "u2-qb-classify",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qb-classify",
+          "node": "u2-quiz-b",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "These three rings are one of each class. Pick the antiaromatic one.",
+          "brief": "Gate first: any atom with no p orbital. Then count the pi electrons.",
+          "correctOptionId": "az",
+          "options": [
+            {
+              "id": "isox",
+              "text": "Isoxazole",
+              "why": "Every ring atom has a p orbital and the O gives one pair, so the ring holds 6 pi electrons, n = 1. That is the aromatic one."
+            },
+            {
+              "id": "pyr",
+              "text": "4H-Pyran",
+              "why": "The CH2 across from the O is sp3, with no p orbital. The loop is broken at the first test, so this ring is nonaromatic."
+            },
+            {
+              "id": "az",
+              "text": "1H-Azirine",
+              "why": "Flat, a p orbital on every atom, and the N's pair joins the C=C: 4 pi electrons. That is 4n, so it is antiaromatic."
+            }
+          ]
+        }
+      },
+      "explanation": "Run the four tests in order. 4H-pyran stops at the first one: its sp3 CH2 has no p orbital, so it is nonaromatic. Isoxazole and 1H-azirine pass the gate; isoxazole counts 6 (4n + 2, aromatic) and azirine counts 4 (4n, antiaromatic).",
+      "provenance": "scripts/u2_pools.py: Huckel counter class of each ring; names checked by OPSIN. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on azirine (scripts/u2_pools_report.md).",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qb-pair",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qb-pair",
+          "node": "u2-quiz-b",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Thiazole has lone pairs on S and on N. Pick what goes into its pi count.",
+          "brief": "For each N, O or S, ask whether it already has a ring double bond.",
+          "correctOptionId": "one_s",
+          "options": [
+            {
+              "id": "n",
+              "text": "The N's pair only",
+              "why": "The N is in a ring C=N, so it gives 1 from that bond. Its pair lies in the ring plane, outside the pi system."
+            },
+            {
+              "id": "both_s",
+              "text": "Both of the S's pairs",
+              "why": "Only one S pair can sit in the p orbital. The other lies in the ring plane, as in thiophene."
+            },
+            {
+              "id": "one_s",
+              "text": "One of the S's pairs",
+              "why": "S has no ring double bond, so one pair fills its p orbital and gives 2. With 1 from each carbon and the N that makes 6, n = 1."
+            }
+          ]
+        }
+      },
+      "explanation": "Ask each heteroatom one question: does it already have a ring double bond. The N does, so its pair stays in the plane. The S does not, so one of its pairs joins the ring.",
+      "provenance": "scripts/u2_pools.py: Huckel counter per atom: S p+sp2, N sp2. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qb-sn1",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qb-sn1",
+          "node": "u2-quiz-b",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Each bromide can lose Br⁻ to leave a ring cation. Pick the one that ionises most easily.",
+          "brief": "Take Br off each ring and classify the cation that is left.",
+          "correctOptionId": "c3ene",
+          "options": [
+            {
+              "id": "c3",
+              "text": "Bromocyclopropane",
+              "why": "Its cation keeps two sp3 CH2 carbons, so the ring is nonaromatic and gives no help."
+            },
+            {
+              "id": "c5",
+              "text": "5-Bromocyclopenta-1,3-diene",
+              "why": "Its cation has 4 pi electrons in a flat ring. That is 4n, antiaromatic, the hardest cation to make."
+            },
+            {
+              "id": "c3ene",
+              "text": "3-Bromocyclopropene",
+              "why": "Its cation has 2 pi electrons on three p orbitals, 4n + 2 with n = 0. An aromatic cation is the steadiest, so this bromide ionises fastest."
+            }
+          ]
+        }
+      },
+      "explanation": "Judge a bromide by the cation it leaves, as an acid by its base. An SN1 step is fastest when that cation is steadiest: aromatic beats nonaromatic, nonaromatic beats antiaromatic.",
+      "provenance": "scripts/u2_pools.py: each cation built from its bromide with RDKit (Br off, + on its carbon), ranked by the counter's class; no rate typed. OpenStax Organic Chemistry 15.4 (CC BY-NC-SA), read as a check only. NEEDS OWNER RULING: RDKit disagrees with the counter on cp_cation (scripts/u2_pools_report.md).",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qb-n",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qb-n",
+          "node": "u2-quiz-b",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Count phenanthrene's pi electrons over all three rings. Give n.",
+          "brief": "n must come out a whole number for an aromatic count.",
+          "correctOptionId": "n3",
+          "options": [
+            {
+              "id": "n2",
+              "text": "n = 2",
+              "why": "That is 10 pi electrons, naphthalene's count. Phenanthrene has a third ring and two more C=C."
+            },
+            {
+              "id": "n3",
+              "text": "n = 3",
+              "why": "Seven C=C bonds give 14 pi electrons. 14 = 4(3) + 2, so n is the whole number 3 and the system is aromatic."
+            },
+            {
+              "id": "n35",
+              "text": "n = 3.5",
+              "why": "That counts 16, one C=C too many. Count the double bonds in the drawing: there are seven."
+            }
+          ]
+        }
+      },
+      "explanation": "Count every pi electron in the fused system: seven C=C, 14 electrons. Set 14 = 4n + 2 and n = 3, a whole number, so phenanthrene is aromatic.",
+      "provenance": "scripts/u2_pools.py: Huckel counter over the fused system: 14 pi, n = 3. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qb-base",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qb-base",
+          "node": "u2-quiz-b",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pyrazole takes H+ at one atom. Pick the basic one.",
+          "brief": "Find each N's pair: in the ring's pi system, or in the plane.",
+          "correctOptionId": "n",
+          "options": [
+            {
+              "id": "nh",
+              "text": "The N that carries the H",
+              "why": "This N's pair is in a p orbital and is part of the aromatic six. Using it on H+ would break the ring's sextet."
+            },
+            {
+              "id": "c",
+              "text": "A ring carbon",
+              "why": "No ring carbon here has a lone pair to give, so none is a base."
+            },
+            {
+              "id": "n",
+              "text": "The N in the ring C=N",
+              "why": "This N is in a ring C=N, so its pair sits in the ring plane, outside the pi system. It is free to take H+."
+            }
+          ]
+        }
+      },
+      "explanation": "The basic N is the one whose pair is not needed for the aromatic six. Pyrazole's C=N nitrogen keeps its pair in the plane, like pyridine's, so that N takes the proton.",
+      "provenance": "scripts/u2_pools.py: Huckel counter: N-H pair p, C=N pair sp2. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qb-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u2-qb-draw",
+          "node": "u2-quiz-b",
+          "conceptIds": [
+            "aromaticity"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Thiazole takes one H+. Draw the ion it makes.",
+          "brief": "Put the H+ on the atom whose lone pair is free, then give that atom its charge.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 34.3,
+                  "y1": 40.2,
+                  "x2": 47.4,
+                  "y2": 69.4,
+                  "order": 2
+                },
+                {
+                  "x1": 47.4,
+                  "y1": 69.4,
+                  "x2": 73.3,
+                  "y2": 66.5
+                },
+                {
+                  "x1": 80.5,
+                  "y1": 60.0,
+                  "x2": 85.7,
+                  "y2": 34.5
+                },
+                {
+                  "x1": 85.7,
+                  "y1": 34.5,
+                  "x2": 63.1,
+                  "y2": 21.6,
+                  "order": 2
+                },
+                {
+                  "x1": 53.5,
+                  "y1": 22.7,
+                  "x2": 34.3,
+                  "y2": 40.2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 79.2,
+                  "y": 70.8,
+                  "t": "S",
+                  "size": 13
+                },
+                {
+                  "x": 89.2,
+                  "y": 70.7,
+                  "t": ":",
+                  "size": 13
+                },
+                {
+                  "x": 79.1,
+                  "y": 77.8,
+                  "t": "··",
+                  "size": 13
+                },
+                {
+                  "x": 57.9,
+                  "y": 23.6,
+                  "t": "N",
+                  "size": 13
+                },
+                {
+                  "x": 56.8,
+                  "y": 10.7,
+                  "t": "··",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "thiazole, lone pairs drawn",
+            "large": true
+          },
+          "answer": {
+            "smiles": "c1csc[nH+]1",
+            "inchi": "InChI=1S/C3H3NS/c1-2-5-3-4-1/h1-3H/p+1",
+            "name": "thiazolium ion",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 78.5,
+                  "y1": 51.3,
+                  "x2": 71.4,
+                  "y2": 73.0,
+                  "order": 2
+                },
+                {
+                  "x1": 71.4,
+                  "y1": 73.0,
+                  "x2": 54.6,
+                  "y2": 73.0
+                },
+                {
+                  "x1": 46.7,
+                  "y1": 67.3,
+                  "x2": 41.5,
+                  "y2": 51.3
+                },
+                {
+                  "x1": 41.5,
+                  "y1": 51.3,
+                  "x2": 55.1,
+                  "y2": 41.4,
+                  "order": 2
+                },
+                {
+                  "x1": 64.9,
+                  "y1": 41.4,
+                  "x2": 78.5,
+                  "y2": 51.3
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 31.8,
+                  "x2": 60.0,
+                  "y2": 21.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 48.6,
+                  "y": 78.0,
+                  "t": "S",
+                  "size": 13
+                },
+                {
+                  "x": 60.0,
+                  "y": 42.8,
+                  "t": "N",
+                  "size": 13
+                },
+                {
+                  "x": 70.0,
+                  "y": 42.3,
+                  "t": "+",
+                  "size": 15
+                },
+                {
+                  "x": 60.0,
+                  "y": 20.0,
+                  "t": "H",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The N's pair sat in the ring plane, so it takes the H+ and the N gains a plus. The ring keeps its six pi electrons and stays aromatic.",
+          "lookAt": "The N is in a ring C=N. Draw N-H on it with a plus, and leave the S and the ring bonds as they were."
+        }
+      },
+      "explanation": "Thiazole's N is basic for the same reason as pyridine's: its pair is outside the pi system. Protonating it costs the ring nothing.",
+      "provenance": "scripts/u2_pools.py: product built with RDKit by protonating the N whose pair the counter puts in the plane; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+  ],
+};
+
+/** Naming entries moved out of u2-nomen (30 Nov 2026) for the guide and the section deck. Never played. */
+export const U2_NOMEN_CARDS: UnitPools = {
+  "u2-nomen": [
+    {
+      "id": "u2-nom-rate",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nom-rate",
+          "node": "u2-nomen",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "NO2+ attacks a ring. Pick the ring that nitrates fastest.",
+          "correctOptionId": "tol",
+          "options": [
+            {
+              "id": "nb",
+              "text": "Nitrobenzene",
+              "why": "NO2 pulls electrons out, leaving this ring the poorest at attacking. It nitrates slowest."
+            },
+            {
+              "id": "bz",
+              "text": "Benzene",
+              "why": "Benzene is the baseline. A donor on the ring makes it react faster than this."
+            },
+            {
+              "id": "tol",
+              "text": "Toluene",
+              "why": "CH3 donates electrons. The ring is richer than benzene and nitrates fastest."
+            }
+          ]
+        }
+      },
+      "explanation": "Donors activate the ring, so it reacts faster than benzene. Acceptors deactivate it, so it reacts slower. Here the order from fastest to slowest is toluene, benzene, nitrobenzene.",
+      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-nom-xylene",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-nom-xylene",
+          "node": "u2-nomen",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Name this dimethylbenzene.",
+          "correctOptionId": "o",
+          "options": [
+            {
+              "id": "m",
+              "text": "m-Xylene",
+              "why": "Meta means one carbon between the two groups (1,3). These two methyls are on neighbouring carbons."
+            },
+            {
+              "id": "o",
+              "text": "o-Xylene",
+              "why": "The two methyls sit on neighbouring ring carbons. Neighbours are 1,2, ortho."
+            },
+            {
+              "id": "p",
+              "text": "p-Xylene",
+              "why": "Para means straight across the ring, 1,4. These methyls are next to each other."
+            }
+          ]
+        }
+      },
+      "explanation": "Ortho is 1,2 (next door), meta is 1,3 (one carbon between), para is 1,4 (across the ring).",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3835,23 +5208,23 @@ export const U2_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzyl is C6H5CH2. Pick benzyl chloride.",
+          "prompt": "Benzyl is C6H5CH2. Find benzyl chloride.",
           "correctOptionId": "bn",
           "options": [
             {
               "id": "cb",
               "text": "Chlorobenzene",
-              "why": "Cl sits straight on the ring here, with no CH2 in between. That is not benzyl."
+              "why": "Cl sits straight on the ring here. Benzyl needs a CH2 in between."
             },
             {
               "id": "ct",
               "text": "2-Chlorotoluene",
-              "why": "Cl is on the ring and the CH3 is a separate group. Benzyl has Cl on the CH2."
+              "why": "Cl is on the ring, with the CH3 as a separate group. Benzyl has Cl on the CH2."
             },
             {
               "id": "bn",
               "text": "Benzyl chloride",
-              "why": "The ring carries a CH2, and the Cl is on that CH2. Ring plus CH2 is benzyl."
+              "why": "The ring carries a CH2 with the Cl on it. Ring plus CH2 is benzyl."
             }
           ]
         }
@@ -3880,7 +5253,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "pe",
               "text": "2-Phenylethanol",
-              "why": "Phenyl is the ring as a branch. Two CH2 carbons carry the OH, so ethanol is the parent."
+              "why": "Phenyl is the ring as a branch, with two CH2 carbons leading to the OH. That makes ethanol the parent."
             },
             {
               "id": "bo",
@@ -3896,45 +5269,6 @@ export const U2_POOLS: UnitPools = {
         }
       },
       "explanation": "When the chain is the parent, the ring is a phenyl branch. Number the chain from the OH end.",
-      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u2-nom-benzoic-subs",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u2-nom-benzoic-subs",
-          "node": "u2-nomen",
-          "conceptIds": [
-            "iupac_nomenclature"
-          ],
-          "levels": [
-            1
-          ],
-          "prompt": "Name this compound. COOH sets the parent.",
-          "correctOptionId": "b",
-          "options": [
-            {
-              "id": "a",
-              "text": "4-Bromo-3-methylbenzoic acid",
-              "why": "The groups are swapped. The Br is the one meta to COOH, the CH3 the one para."
-            },
-            {
-              "id": "b",
-              "text": "3-Bromo-4-methylbenzoic acid",
-              "why": "COOH carbon is C1. Br is two bonds round at C3, CH3 is straight across at C4."
-            },
-            {
-              "id": "c",
-              "text": "2-Bromo-4-methylbenzoic acid",
-              "why": "That name puts the Br right next to the COOH carbon. In the drawing one carbon sits between them."
-            }
-          ]
-        }
-      },
-      "explanation": "The principal group (COOH) takes C1. Then number the short way round to give the lowest locants, and list prefixes alphabetically.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3958,7 +5292,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "2,4-Dinitrophenol",
-              "why": "OH is C1. One NO2 is next door at C2 and the other is straight across at C4."
+              "why": "OH is C1. Count from there and one NO2 is next door at C2, the other straight across at C4."
             },
             {
               "id": "a",
@@ -3973,46 +5307,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Phenol's OH carbon is C1. Number toward the nearest group to get the lowest locants: 2,4.",
-      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u2-nom-nitroaniline",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u2-nom-nitroaniline",
-          "node": "u2-nomen",
-          "conceptIds": [
-            "iupac_nomenclature"
-          ],
-          "levels": [
-            1
-          ],
-          "prompt": "Name this compound. Nitro is only a prefix.",
-          "correctOptionId": "a",
-          "options": [
-            {
-              "id": "c",
-              "text": "4-Aminonitrobenzene",
-              "why": "NH2 outranks NO2, so the amine sets the parent. Nitro is always just a prefix."
-            },
-            {
-              "id": "b",
-              "text": "3-Nitroaniline",
-              "why": "The groups are straight across the ring, 1,4. Meta would be 1,3."
-            },
-            {
-              "id": "a",
-              "text": "4-Nitroaniline",
-              "why": "NH2 makes the parent, aniline, and its carbon is C1. NO2 is straight across at C4."
-            }
-          ]
-        }
-      },
-      "explanation": "Aniline is benzene with NH2. The amine outranks nitro, so it is the parent and nitro is a numbered prefix.",
+      "explanation": "Phenol's OH carbon is C1. Number toward the nearest group to get the lowest locants, 2,4.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4041,7 +5336,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "ph",
               "text": "Phenol",
-              "why": "Phenol is OH on the ring. This O carries a CH3, not an H."
+              "why": "Phenol is OH on the ring. This O carries a CH3 where phenol has an H."
             },
             {
               "id": "an",
@@ -4090,7 +5385,7 @@ export const U2_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Read what sits on the carbonyl carbon: H is benzaldehyde, CH3 is acetophenone, OH is benzoic acid.",
+      "explanation": "Read what sits on the carbonyl carbon. H is benzaldehyde, CH3 is acetophenone, OH is benzoic acid.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4114,7 +5409,7 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "c3",
               "text": "3-Chlorophenol",
-              "why": "The OH carbon is C1. Count round to the Cl: it is three ring bonds away, so C4."
+              "why": "The OH carbon is C1. Count round to the Cl. It is three ring bonds away, at C4."
             },
             {
               "id": "c2",
@@ -4124,51 +5419,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "c4",
               "text": "4-Chlorophenol",
-              "why": "Phenol's OH carbon is C1, and the Cl sits straight across the ring at C4: para."
+              "why": "Phenol's OH carbon is C1. The Cl sits straight across the ring at C4, which is para."
             }
           ]
         }
       },
       "explanation": "When the parent is phenol, the OH carbon is C1 and the other group gets the lowest number from there.",
-      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u2-nom-chlorotoluene",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u2-nom-chlorotoluene",
-          "node": "u2-nomen",
-          "conceptIds": [
-            "iupac_nomenclature"
-          ],
-          "levels": [
-            1
-          ],
-          "prompt": "Name this compound.",
-          "correctOptionId": "t2",
-          "options": [
-            {
-              "id": "t4",
-              "text": "4-Chlorotoluene",
-              "why": "C4 is straight across from the methyl carbon. This Cl is next door."
-            },
-            {
-              "id": "t2",
-              "text": "2-Chlorotoluene",
-              "why": "Toluene's CH3 carbon is C1, and the Cl is on the neighbouring carbon, C2: ortho."
-            },
-            {
-              "id": "t3",
-              "text": "3-Chlorotoluene",
-              "why": "C3 has one carbon between it and the CH3 carbon. This Cl is right next to it."
-            }
-          ]
-        }
-      },
-      "explanation": "With toluene as the parent, the CH3 carbon is C1.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -4202,51 +5458,12 @@ export const U2_POOLS: UnitPools = {
             {
               "id": "245",
               "text": "2,4,5-Tribromotoluene",
-              "why": "Both carbons beside the CH3 carbon hold Br here, so the numbers are 2 and 6, not 2 and 5."
+              "why": "Both carbons beside the CH3 carbon hold Br here. That makes the numbers 2 and 6, where this name says 2 and 5."
             }
           ]
         }
       },
-      "explanation": "Toluene is the parent, so the CH3 carbon is C1. Then number the way that gives the lowest locants: 2,4,6.",
-      "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u2-nom-alphabetical",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u2-nom-alphabetical",
-          "node": "u2-nomen",
-          "conceptIds": [
-            "iupac_nomenclature"
-          ],
-          "levels": [
-            1
-          ],
-          "prompt": "Name this compound. Neither group is a parent name.",
-          "correctOptionId": "a",
-          "options": [
-            {
-              "id": "b",
-              "text": "2-Ethyl-1-methylbenzene",
-              "why": "The locants are right but the order is not. Alphabetical order gives ethyl the lower number."
-            },
-            {
-              "id": "c",
-              "text": "1-Ethyl-3-methylbenzene",
-              "why": "That puts the groups meta. The drawing has them next door."
-            },
-            {
-              "id": "a",
-              "text": "1-Ethyl-2-methylbenzene",
-              "why": "Lowest locants are 1,2 either way. Ethyl comes before methyl alphabetically, so ethyl is C1."
-            }
-          ]
-        }
-      },
-      "explanation": "Take the lowest locants. If they tie, the group that comes first alphabetically gets the lower number.",
+      "explanation": "Toluene is the parent, so the CH3 carbon is C1. Then number the way that gives the lowest locants, 2,4,6.",
       "provenance": "scripts/u2_pools.py: names checked by OPSIN round trip; o/m/p from ring path distance; charge sites from ring distance. OpenStax Organic Chemistry 15.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -9879,98 +11096,47 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 91.4,
+          "x1": 34.9,
+          "y1": 58.5,
+          "x2": 34.9,
+          "y2": 29.5
+        },
+        {
+          "x1": 34.9,
           "y1": 29.5,
-          "x2": 78.8,
-          "y2": 36.8
+          "x2": 60.0,
+          "y2": 15.0,
+          "order": 2
         },
         {
-          "x1": 78.8,
-          "y1": 36.8,
-          "x2": 78.8,
-          "y2": 51.3
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 85.1,
+          "y2": 29.5
         },
         {
-          "x1": 78.8,
-          "y1": 51.3,
-          "x2": 66.3,
+          "x1": 85.1,
+          "y1": 29.5,
+          "x2": 85.1,
           "y2": 58.5,
           "order": 2
         },
         {
-          "x1": 66.3,
+          "x1": 85.1,
           "y1": 58.5,
-          "x2": 53.7,
-          "y2": 51.3
+          "x2": 60.0,
+          "y2": 73.0
         },
         {
-          "x1": 53.7,
-          "y1": 51.3,
-          "x2": 41.1,
-          "y2": 58.5
-        },
-        {
-          "x1": 41.1,
-          "y1": 58.5,
-          "x2": 33.8,
-          "y2": 54.2,
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 34.9,
+          "y2": 58.5,
           "order": 2
-        },
-        {
-          "x1": 41.1,
-          "y1": 58.5,
-          "x2": 41.1,
-          "y2": 67.0
-        },
-        {
-          "x1": 53.7,
-          "y1": 51.3,
-          "x2": 53.7,
-          "y2": 36.7,
-          "order": 2
-        },
-        {
-          "x1": 53.7,
-          "y1": 36.7,
-          "x2": 66.3,
-          "y2": 29.5
-        },
-        {
-          "x1": 66.3,
-          "y1": 29.5,
-          "x2": 66.3,
-          "y2": 21.0
-        },
-        {
-          "x1": 66.3,
-          "y1": 29.5,
-          "x2": 78.8,
-          "y2": 36.8,
-          "order": 2
-        }
-      ],
-      "labels": [
-        {
-          "x": 28.6,
-          "y": 56.2,
-          "t": "O",
-          "size": 13
-        },
-        {
-          "x": 41.1,
-          "y": 78.0,
-          "t": "OH",
-          "size": 13
-        },
-        {
-          "x": 66.3,
-          "y": 20.0,
-          "t": "Br",
-          "size": 13
         }
       ]
     },
-    "name": "a bromomethylbenzoic acid"
+    "name": "benzene, the parent ring"
   },
   "u2-nom-dinitrophenol": {
     "kind": "structure",
@@ -10137,111 +11303,47 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 23.3,
-          "y1": 18.0,
+          "x1": 34.9,
+          "y1": 58.5,
           "x2": 34.9,
-          "y2": 24.7
+          "y2": 29.5
         },
         {
           "x1": 34.9,
-          "y1": 24.7,
-          "x2": 51.6,
-          "y2": 15.0
-        },
-        {
-          "x1": 51.6,
-          "y1": 15.0,
-          "x2": 68.4,
-          "y2": 24.7,
+          "y1": 29.5,
+          "x2": 60.0,
+          "y2": 15.0,
           "order": 2
         },
         {
-          "x1": 68.4,
-          "y1": 24.7,
-          "x2": 68.4,
-          "y2": 44.0
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 85.1,
+          "y2": 29.5
         },
         {
-          "x1": 68.4,
-          "y1": 44.0,
-          "x2": 79.9,
-          "y2": 50.7
-        },
-        {
-          "x1": 90.3,
-          "y1": 50.7,
-          "x2": 96.7,
-          "y2": 47.0,
+          "x1": 85.1,
+          "y1": 29.5,
+          "x2": 85.1,
+          "y2": 58.5,
           "order": 2
         },
         {
           "x1": 85.1,
-          "y1": 59.7,
-          "x2": 85.2,
-          "y2": 67.0
+          "y1": 58.5,
+          "x2": 60.0,
+          "y2": 73.0
         },
         {
-          "x1": 68.4,
-          "y1": 44.0,
-          "x2": 51.6,
-          "y2": 53.7,
-          "order": 2
-        },
-        {
-          "x1": 51.6,
-          "y1": 53.7,
+          "x1": 60.0,
+          "y1": 73.0,
           "x2": 34.9,
-          "y2": 44.0
-        },
-        {
-          "x1": 34.9,
-          "y1": 44.0,
-          "x2": 34.9,
-          "y2": 24.7,
+          "y2": 58.5,
           "order": 2
-        }
-      ],
-      "labels": [
-        {
-          "x": 22.6,
-          "y": 20.0,
-          "t": "H_2N",
-          "size": 13,
-          "anchor": "end"
-        },
-        {
-          "x": 85.1,
-          "y": 58.7,
-          "t": "N",
-          "size": 13
-        },
-        {
-          "x": 95.1,
-          "y": 58.2,
-          "t": "+",
-          "size": 15
-        },
-        {
-          "x": 101.9,
-          "y": 49.0,
-          "t": "O",
-          "size": 13
-        },
-        {
-          "x": 85.2,
-          "y": 78.0,
-          "t": "O",
-          "size": 13
-        },
-        {
-          "x": 95.2,
-          "y": 77.5,
-          "t": "−",
-          "size": 15
         }
       ]
     },
-    "name": "a nitro amine on benzene"
+    "name": "benzene, the parent ring"
   },
   "u2-nom-anisole": {
     "kind": "structure",
@@ -10457,67 +11559,47 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 22.3,
-          "y1": 73.0,
-          "x2": 47.4,
-          "y2": 58.5
-        },
-        {
-          "x1": 47.4,
+          "x1": 34.9,
           "y1": 58.5,
-          "x2": 72.5,
-          "y2": 73.0,
-          "order": 2
+          "x2": 34.9,
+          "y2": 29.5
         },
         {
-          "x1": 72.5,
-          "y1": 73.0,
-          "x2": 97.6,
-          "y2": 58.5
-        },
-        {
-          "x1": 97.6,
-          "y1": 58.5,
-          "x2": 97.7,
-          "y2": 29.5,
-          "order": 2
-        },
-        {
-          "x1": 97.7,
+          "x1": 34.9,
           "y1": 29.5,
-          "x2": 72.6,
-          "y2": 15.0
+          "x2": 60.0,
+          "y2": 15.0,
+          "order": 2
         },
         {
-          "x1": 72.6,
+          "x1": 60.0,
           "y1": 15.0,
-          "x2": 47.5,
-          "y2": 29.5,
+          "x2": 85.1,
+          "y2": 29.5
+        },
+        {
+          "x1": 85.1,
+          "y1": 29.5,
+          "x2": 85.1,
+          "y2": 58.5,
           "order": 2
         },
         {
-          "x1": 47.5,
-          "y1": 29.5,
-          "x2": 27.6,
-          "y2": 18.0
+          "x1": 85.1,
+          "y1": 58.5,
+          "x2": 60.0,
+          "y2": 73.0
         },
         {
-          "x1": 47.5,
-          "y1": 29.5,
-          "x2": 47.4,
-          "y2": 58.5
-        }
-      ],
-      "labels": [
-        {
-          "x": 22.4,
-          "y": 20.0,
-          "t": "Cl",
-          "size": 13
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 34.9,
+          "y2": 58.5,
+          "order": 2
         }
       ]
     },
-    "name": "a chlorotoluene"
+    "name": "benzene, the parent ring"
   },
   "u2-nom-tribromo": {
     "kind": "structure",
@@ -10615,6 +11697,1643 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
+          "x1": 34.9,
+          "y1": 58.5,
+          "x2": 34.9,
+          "y2": 29.5
+        },
+        {
+          "x1": 34.9,
+          "y1": 29.5,
+          "x2": 60.0,
+          "y2": 15.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 85.1,
+          "y2": 29.5
+        },
+        {
+          "x1": 85.1,
+          "y1": 29.5,
+          "x2": 85.1,
+          "y2": 58.5,
+          "order": 2
+        },
+        {
+          "x1": 85.1,
+          "y1": 58.5,
+          "x2": 60.0,
+          "y2": 73.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 34.9,
+          "y2": 58.5,
+          "order": 2
+        }
+      ]
+    },
+    "name": "benzene, the parent ring"
+  },
+  "u2-huckel-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 12.0,
+          "y1": 58.0,
+          "x2": 36.0,
+          "y2": 71.8,
+          "order": 2
+        },
+        {
+          "x1": 36.0,
+          "y1": 71.8,
+          "x2": 60.0,
+          "y2": 57.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 57.9,
+          "x2": 84.0,
+          "y2": 71.6,
+          "order": 2
+        },
+        {
+          "x1": 84.0,
+          "y1": 71.6,
+          "x2": 108.0,
+          "y2": 57.7
+        },
+        {
+          "x1": 108.0,
+          "y1": 57.7,
+          "x2": 107.9,
+          "y2": 30.0,
+          "order": 2
+        },
+        {
+          "x1": 107.9,
+          "y1": 30.0,
+          "x2": 83.9,
+          "y2": 16.2
+        },
+        {
+          "x1": 83.9,
+          "y1": 16.2,
+          "x2": 59.9,
+          "y2": 30.1,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 30.1,
+          "x2": 60.0,
+          "y2": 57.9
+        }
+      ]
+    },
+    "name": "styrene",
+    "large": true
+  },
+  "u2-huckel-slip-alt": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 89.0,
+          "y1": 47.7,
+          "x2": 77.9,
+          "y2": 67.1,
+          "order": 2
+        },
+        {
+          "x1": 77.9,
+          "y1": 67.1,
+          "x2": 56.3,
+          "y2": 73.0
+        },
+        {
+          "x1": 56.3,
+          "y1": 73.0,
+          "x2": 36.9,
+          "y2": 61.9,
+          "order": 2
+        },
+        {
+          "x1": 36.9,
+          "y1": 61.9,
+          "x2": 31.0,
+          "y2": 40.3
+        },
+        {
+          "x1": 31.0,
+          "y1": 40.3,
+          "x2": 42.1,
+          "y2": 20.9,
+          "order": 2
+        },
+        {
+          "x1": 42.1,
+          "y1": 20.9,
+          "x2": 63.7,
+          "y2": 15.0
+        },
+        {
+          "x1": 63.7,
+          "y1": 15.0,
+          "x2": 83.1,
+          "y2": 26.1,
+          "order": 2
+        },
+        {
+          "x1": 83.1,
+          "y1": 26.1,
+          "x2": 89.0,
+          "y2": 47.7
+        }
+      ]
+    },
+    "name": "cyclooctatetraene",
+    "large": true
+  },
+  "u2-huckel-slip-two-way": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.9,
+          "y1": 58.5,
+          "x2": 34.9,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 34.9,
+          "y1": 29.5,
+          "x2": 60.0,
+          "y2": 15.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 85.1,
+          "y2": 29.5
+        },
+        {
+          "x1": 85.1,
+          "y1": 29.5,
+          "x2": 85.1,
+          "y2": 58.5
+        },
+        {
+          "x1": 85.1,
+          "y1": 58.5,
+          "x2": 60.0,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 34.9,
+          "y2": 58.5
+        }
+      ],
+      "rings": [
+        {
+          "x": 60.0,
+          "y": 15.0,
+          "r": 8.5
+        },
+        {
+          "x": 85.1,
+          "y": 29.5,
+          "r": 8.5
+        }
+      ]
+    },
+    "name": "cyclohexa-1,3-diene",
+    "large": true
+  },
+  "u2-chg-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 80.5,
+          "y2": 23.5
+        },
+        {
+          "x1": 80.5,
+          "y1": 23.5,
+          "x2": 89.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 89.0,
+          "y1": 44.0,
+          "x2": 80.5,
+          "y2": 64.5
+        },
+        {
+          "x1": 80.5,
+          "y1": 64.5,
+          "x2": 60.0,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 39.5,
+          "y2": 64.5
+        },
+        {
+          "x1": 39.5,
+          "y1": 64.5,
+          "x2": 31.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 31.0,
+          "y1": 44.0,
+          "x2": 39.5,
+          "y2": 23.5
+        },
+        {
+          "x1": 39.5,
+          "y1": 23.5,
+          "x2": 60.0,
+          "y2": 15.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 64.2,
+          "y": 12.7,
+          "t": "−",
+          "size": 15
+        },
+        {
+          "x": 55.8,
+          "y": 13.1,
+          "t": "··",
+          "size": 14
+        },
+        {
+          "x": 37.6,
+          "y": 20.2,
+          "t": "−",
+          "size": 15
+        },
+        {
+          "x": 31.7,
+          "y": 26.5,
+          "t": "··",
+          "size": 14
+        }
+      ]
+    },
+    "name": "cyclooctatetraene dianion",
+    "large": true
+  },
+  "u2-chg-slip-empty": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 36.1,
+          "y2": 26.5
+        },
+        {
+          "x1": 36.1,
+          "y1": 26.5,
+          "x2": 30.3,
+          "y2": 52.3,
+          "order": 2
+        },
+        {
+          "x1": 30.3,
+          "y1": 52.3,
+          "x2": 46.8,
+          "y2": 73.0
+        },
+        {
+          "x1": 46.8,
+          "y1": 73.0,
+          "x2": 73.2,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 73.2,
+          "y1": 73.0,
+          "x2": 89.7,
+          "y2": 52.3
+        },
+        {
+          "x1": 89.7,
+          "y1": 52.3,
+          "x2": 83.9,
+          "y2": 26.5,
+          "order": 2
+        },
+        {
+          "x1": 83.9,
+          "y1": 26.5,
+          "x2": 60.0,
+          "y2": 15.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 64.2,
+          "y": 12.7,
+          "t": "+",
+          "size": 15
+        }
+      ]
+    },
+    "name": "tropylium cation",
+    "large": true
+  },
+  "u2-chg-slip-charge": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 79.2,
+            "y1": 65.8,
+            "x2": 47.4,
+            "y2": 69.4,
+            "order": 2
+          },
+          {
+            "x1": 47.4,
+            "y1": 69.4,
+            "x2": 34.3,
+            "y2": 40.2
+          },
+          {
+            "x1": 34.3,
+            "y1": 40.2,
+            "x2": 57.9,
+            "y2": 18.6
+          },
+          {
+            "x1": 57.9,
+            "y1": 18.6,
+            "x2": 85.7,
+            "y2": 34.5,
+            "order": 2
+          },
+          {
+            "x1": 85.7,
+            "y1": 34.5,
+            "x2": 79.2,
+            "y2": 65.8
+          }
+        ]
+      },
+      "name": "cyclopentadiene"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 60.0,
+            "y1": 19.4,
+            "x2": 85.9,
+            "y2": 38.2
+          },
+          {
+            "x1": 85.9,
+            "y1": 38.2,
+            "x2": 76.0,
+            "y2": 68.6,
+            "order": 2
+          },
+          {
+            "x1": 76.0,
+            "y1": 68.6,
+            "x2": 44.0,
+            "y2": 68.6
+          },
+          {
+            "x1": 44.0,
+            "y1": 68.6,
+            "x2": 34.1,
+            "y2": 38.2,
+            "order": 2
+          },
+          {
+            "x1": 34.1,
+            "y1": 38.2,
+            "x2": 60.0,
+            "y2": 19.4
+          }
+        ],
+        "labels": [
+          {
+            "x": 64.2,
+            "y": 17.1,
+            "t": "−",
+            "size": 15
+          },
+          {
+            "x": 55.8,
+            "y": 17.5,
+            "t": "··",
+            "size": 14
+          }
+        ]
+      },
+      "name": "cyclopentadienyl anion"
+    },
+    "large": true
+  },
+  "u2-ann-slip-count": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 49.6,
+          "y1": 6.0,
+          "x2": 70.4,
+          "y2": 6.0,
+          "order": 2
+        },
+        {
+          "x1": 70.4,
+          "y1": 6.0,
+          "x2": 80.8,
+          "y2": 24.0
+        },
+        {
+          "x1": 80.8,
+          "y1": 24.0,
+          "x2": 70.4,
+          "y2": 42.0,
+          "order": 2
+        },
+        {
+          "x1": 70.4,
+          "y1": 42.0,
+          "x2": 80.8,
+          "y2": 60.0
+        },
+        {
+          "x1": 80.8,
+          "y1": 60.0,
+          "x2": 70.4,
+          "y2": 78.0,
+          "order": 2
+        },
+        {
+          "x1": 70.4,
+          "y1": 78.0,
+          "x2": 49.6,
+          "y2": 78.0
+        },
+        {
+          "x1": 49.6,
+          "y1": 78.0,
+          "x2": 39.2,
+          "y2": 60.0,
+          "order": 2
+        },
+        {
+          "x1": 39.2,
+          "y1": 60.0,
+          "x2": 49.6,
+          "y2": 42.0
+        },
+        {
+          "x1": 49.6,
+          "y1": 42.0,
+          "x2": 39.2,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 39.2,
+          "y1": 24.0,
+          "x2": 49.6,
+          "y2": 6.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 65.0,
+          "y": 45.5,
+          "t": "H",
+          "size": 10
+        },
+        {
+          "x": 55.0,
+          "y": 45.5,
+          "t": "H",
+          "size": 10
+        }
+      ]
+    },
+    "name": "[10]annulene",
+    "large": true
+  },
+  "u2-ann-slip-cot": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 89.0,
+          "y1": 47.7,
+          "x2": 77.9,
+          "y2": 67.1,
+          "order": 2
+        },
+        {
+          "x1": 77.9,
+          "y1": 67.1,
+          "x2": 56.3,
+          "y2": 73.0
+        },
+        {
+          "x1": 56.3,
+          "y1": 73.0,
+          "x2": 36.9,
+          "y2": 61.9,
+          "order": 2
+        },
+        {
+          "x1": 36.9,
+          "y1": 61.9,
+          "x2": 31.0,
+          "y2": 40.3
+        },
+        {
+          "x1": 31.0,
+          "y1": 40.3,
+          "x2": 42.1,
+          "y2": 20.9,
+          "order": 2
+        },
+        {
+          "x1": 42.1,
+          "y1": 20.9,
+          "x2": 63.7,
+          "y2": 15.0
+        },
+        {
+          "x1": 63.7,
+          "y1": 15.0,
+          "x2": 83.1,
+          "y2": 26.1,
+          "order": 2
+        },
+        {
+          "x1": 83.1,
+          "y1": 26.1,
+          "x2": 89.0,
+          "y2": 47.7
+        }
+      ]
+    },
+    "name": "cyclooctatetraene",
+    "large": true
+  },
+  "u2-het-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.3,
+          "y1": 40.2,
+          "x2": 47.4,
+          "y2": 69.4,
+          "order": 2
+        },
+        {
+          "x1": 47.4,
+          "y1": 69.4,
+          "x2": 73.3,
+          "y2": 66.5
+        },
+        {
+          "x1": 80.5,
+          "y1": 60.0,
+          "x2": 85.7,
+          "y2": 34.5
+        },
+        {
+          "x1": 85.7,
+          "y1": 34.5,
+          "x2": 63.1,
+          "y2": 21.6,
+          "order": 2
+        },
+        {
+          "x1": 53.5,
+          "y1": 22.7,
+          "x2": 34.3,
+          "y2": 40.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 79.2,
+          "y": 70.8,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 89.2,
+          "y": 70.7,
+          "t": ":",
+          "size": 13
+        },
+        {
+          "x": 79.1,
+          "y": 77.8,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 57.9,
+          "y": 23.6,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 56.8,
+          "y": 10.7,
+          "t": "··",
+          "size": 13
+        }
+      ]
+    },
+    "name": "oxazole, lone pairs drawn",
+    "large": true
+  },
+  "u2-het-slip-every": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 85.1,
+          "y1": 29.5,
+          "x2": 60.0,
+          "y2": 15.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 34.9,
+          "y2": 29.5
+        },
+        {
+          "x1": 34.9,
+          "y1": 29.5,
+          "x2": 34.9,
+          "y2": 52.5,
+          "order": 2
+        },
+        {
+          "x1": 40.1,
+          "y1": 61.5,
+          "x2": 60.0,
+          "y2": 73.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 85.1,
+          "y2": 58.5,
+          "order": 2
+        },
+        {
+          "x1": 85.1,
+          "y1": 58.5,
+          "x2": 85.1,
+          "y2": 29.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.9,
+          "y": 63.5,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 26.2,
+          "y": 67.5,
+          "t": ":",
+          "size": 13
+        }
+      ]
+    },
+    "name": "pyridine, lone pair drawn",
+    "large": true
+  },
+  "u2-het-slip-nh": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 99.2,
+            "y1": 44.5,
+            "x2": 77.8,
+            "y2": 68.3,
+            "order": 2
+          },
+          {
+            "x1": 77.8,
+            "y1": 68.3,
+            "x2": 54.0,
+            "y2": 57.7
+          },
+          {
+            "x1": 49.2,
+            "y1": 49.3,
+            "x2": 51.9,
+            "y2": 23.4
+          },
+          {
+            "x1": 51.9,
+            "y1": 23.4,
+            "x2": 83.2,
+            "y2": 16.8,
+            "order": 2
+          },
+          {
+            "x1": 83.2,
+            "y1": 16.8,
+            "x2": 99.2,
+            "y2": 44.5
+          },
+          {
+            "x1": 43.3,
+            "y1": 58.2,
+            "x2": 26.0,
+            "y2": 68.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 48.5,
+            "y": 60.2,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 49.1,
+            "y": 67.2,
+            "t": "··",
+            "size": 13
+          },
+          {
+            "x": 20.8,
+            "y": 76.2,
+            "t": "H",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pyrrole"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 85.1,
+            "y1": 29.5,
+            "x2": 60.0,
+            "y2": 15.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 15.0,
+            "x2": 34.9,
+            "y2": 29.5
+          },
+          {
+            "x1": 34.9,
+            "y1": 29.5,
+            "x2": 34.9,
+            "y2": 52.5,
+            "order": 2
+          },
+          {
+            "x1": 40.1,
+            "y1": 61.5,
+            "x2": 60.0,
+            "y2": 73.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 73.0,
+            "x2": 85.1,
+            "y2": 58.5,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 58.5,
+            "x2": 85.1,
+            "y2": 29.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.9,
+            "y": 63.5,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 26.2,
+            "y": 67.5,
+            "t": ":",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pyridine"
+    },
+    "large": true
+  },
+  "u2-nmr-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 12.0,
+          "y1": 71.7,
+          "x2": 36.0,
+          "y2": 57.8
+        },
+        {
+          "x1": 36.0,
+          "y1": 57.8,
+          "x2": 36.0,
+          "y2": 30.1
+        },
+        {
+          "x1": 36.0,
+          "y1": 30.1,
+          "x2": 60.0,
+          "y2": 16.3,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 16.3,
+          "x2": 84.0,
+          "y2": 30.2
+        },
+        {
+          "x1": 84.0,
+          "y1": 30.2,
+          "x2": 108.0,
+          "y2": 16.3
+        },
+        {
+          "x1": 84.0,
+          "y1": 30.2,
+          "x2": 84.0,
+          "y2": 57.9,
+          "order": 2
+        },
+        {
+          "x1": 84.0,
+          "y1": 57.9,
+          "x2": 60.0,
+          "y2": 71.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 71.7,
+          "x2": 36.0,
+          "y2": 57.8,
+          "order": 2
+        }
+      ]
+    },
+    "name": "p-xylene",
+    "large": true
+  },
+  "u2-nmr-slip-near": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 35.1,
+          "y1": 13.2,
+          "x2": 47.6,
+          "y2": 6.0,
+          "order": 2
+        },
+        {
+          "x1": 47.6,
+          "y1": 6.0,
+          "x2": 60.1,
+          "y2": 13.2
+        },
+        {
+          "x1": 60.1,
+          "y1": 13.2,
+          "x2": 72.5,
+          "y2": 6.0,
+          "order": 2
+        },
+        {
+          "x1": 72.5,
+          "y1": 6.0,
+          "x2": 85.0,
+          "y2": 13.3
+        },
+        {
+          "x1": 85.0,
+          "y1": 13.3,
+          "x2": 85.0,
+          "y2": 27.7,
+          "order": 2
+        },
+        {
+          "x1": 85.0,
+          "y1": 27.7,
+          "x2": 97.4,
+          "y2": 34.9
+        },
+        {
+          "x1": 97.4,
+          "y1": 34.9,
+          "x2": 97.4,
+          "y2": 49.3,
+          "order": 2
+        },
+        {
+          "x1": 97.4,
+          "y1": 49.3,
+          "x2": 84.9,
+          "y2": 56.4
+        },
+        {
+          "x1": 84.9,
+          "y1": 56.4,
+          "x2": 84.9,
+          "y2": 70.8,
+          "order": 2
+        },
+        {
+          "x1": 84.9,
+          "y1": 70.8,
+          "x2": 72.4,
+          "y2": 78.0
+        },
+        {
+          "x1": 72.4,
+          "y1": 78.0,
+          "x2": 59.9,
+          "y2": 70.8,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 70.8,
+          "x2": 47.5,
+          "y2": 78.0
+        },
+        {
+          "x1": 47.5,
+          "y1": 78.0,
+          "x2": 35.0,
+          "y2": 70.7,
+          "order": 2
+        },
+        {
+          "x1": 35.0,
+          "y1": 70.7,
+          "x2": 35.0,
+          "y2": 56.3
+        },
+        {
+          "x1": 35.0,
+          "y1": 56.3,
+          "x2": 22.6,
+          "y2": 49.1,
+          "order": 2
+        },
+        {
+          "x1": 22.6,
+          "y1": 49.1,
+          "x2": 22.6,
+          "y2": 34.7
+        },
+        {
+          "x1": 22.6,
+          "y1": 34.7,
+          "x2": 35.1,
+          "y2": 27.6,
+          "order": 2
+        },
+        {
+          "x1": 35.1,
+          "y1": 27.6,
+          "x2": 35.1,
+          "y2": 13.2
+        },
+        {
+          "x1": 60.1,
+          "y1": 14.4,
+          "x2": 60.0,
+          "y2": 17.5
+        },
+        {
+          "x1": 84.0,
+          "y1": 28.2,
+          "x2": 81.2,
+          "y2": 29.8
+        },
+        {
+          "x1": 83.9,
+          "y1": 55.9,
+          "x2": 81.2,
+          "y2": 54.3
+        },
+        {
+          "x1": 59.9,
+          "y1": 69.6,
+          "x2": 60.0,
+          "y2": 66.5
+        },
+        {
+          "x1": 36.0,
+          "y1": 55.8,
+          "x2": 38.8,
+          "y2": 54.2
+        },
+        {
+          "x1": 36.1,
+          "y1": 28.1,
+          "x2": 38.8,
+          "y2": 29.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 23.9,
+          "t": "H",
+          "size": 10
+        },
+        {
+          "x": 78.7,
+          "y": 34.7,
+          "t": "H",
+          "size": 10
+        },
+        {
+          "x": 78.7,
+          "y": 56.3,
+          "t": "H",
+          "size": 10
+        },
+        {
+          "x": 60.0,
+          "y": 67.1,
+          "t": "H",
+          "size": 10
+        },
+        {
+          "x": 41.3,
+          "y": 56.3,
+          "t": "H",
+          "size": 10
+        },
+        {
+          "x": 41.3,
+          "y": 34.7,
+          "t": "H",
+          "size": 10
+        }
+      ],
+      "rings": [
+        {
+          "x": 60.0,
+          "y": 20.4,
+          "r": 6
+        },
+        {
+          "x": 78.7,
+          "y": 31.2,
+          "r": 6
+        },
+        {
+          "x": 78.7,
+          "y": 52.8,
+          "r": 6
+        },
+        {
+          "x": 60.0,
+          "y": 63.6,
+          "r": 6
+        },
+        {
+          "x": 41.3,
+          "y": 52.8,
+          "r": 6
+        },
+        {
+          "x": 41.3,
+          "y": 31.2,
+          "r": 6
+        }
+      ]
+    },
+    "name": "[18]annulene, inner H marked",
+    "large": true
+  },
+  "u2-nmr-slip-cc": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 89.0,
+          "y1": 47.7,
+          "x2": 77.9,
+          "y2": 67.1,
+          "order": 2
+        },
+        {
+          "x1": 77.9,
+          "y1": 67.1,
+          "x2": 56.3,
+          "y2": 73.0
+        },
+        {
+          "x1": 56.3,
+          "y1": 73.0,
+          "x2": 36.9,
+          "y2": 61.9,
+          "order": 2
+        },
+        {
+          "x1": 36.9,
+          "y1": 61.9,
+          "x2": 31.0,
+          "y2": 40.3
+        },
+        {
+          "x1": 31.0,
+          "y1": 40.3,
+          "x2": 42.1,
+          "y2": 20.9,
+          "order": 2
+        },
+        {
+          "x1": 42.1,
+          "y1": 20.9,
+          "x2": 63.7,
+          "y2": 15.0
+        },
+        {
+          "x1": 63.7,
+          "y1": 15.0,
+          "x2": 83.1,
+          "y2": 26.1,
+          "order": 2
+        },
+        {
+          "x1": 83.1,
+          "y1": 26.1,
+          "x2": 89.0,
+          "y2": 47.7
+        }
+      ]
+    },
+    "name": "cyclooctatetraene",
+    "large": true
+  },
+  "u2-nom-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 12.0,
+          "y1": 55.2,
+          "x2": 31.2,
+          "y2": 66.2
+        },
+        {
+          "x1": 31.2,
+          "y1": 66.2,
+          "x2": 50.4,
+          "y2": 55.1
+        },
+        {
+          "x1": 50.4,
+          "y1": 55.1,
+          "x2": 50.3,
+          "y2": 32.9,
+          "order": 2
+        },
+        {
+          "x1": 50.3,
+          "y1": 32.9,
+          "x2": 69.5,
+          "y2": 21.8
+        },
+        {
+          "x1": 69.5,
+          "y1": 21.8,
+          "x2": 88.7,
+          "y2": 32.8,
+          "order": 2
+        },
+        {
+          "x1": 88.7,
+          "y1": 32.8,
+          "x2": 88.8,
+          "y2": 54.9
+        },
+        {
+          "x1": 88.8,
+          "y1": 54.9,
+          "x2": 102.8,
+          "y2": 63.0
+        },
+        {
+          "x1": 88.8,
+          "y1": 54.9,
+          "x2": 69.6,
+          "y2": 66.1,
+          "order": 2
+        },
+        {
+          "x1": 69.6,
+          "y1": 66.1,
+          "x2": 50.4,
+          "y2": 55.1
+        }
+      ],
+      "labels": [
+        {
+          "x": 103.5,
+          "y": 71.0,
+          "t": "OH",
+          "size": 13,
+          "anchor": "start"
+        }
+      ]
+    },
+    "name": "an ethyl phenol"
+  },
+  "u2-nom-slip-opm": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 93.5,
+          "y1": 34.4,
+          "x2": 76.7,
+          "y2": 44.0
+        },
+        {
+          "x1": 76.7,
+          "y1": 44.0,
+          "x2": 76.7,
+          "y2": 63.3,
+          "order": 2
+        },
+        {
+          "x1": 76.7,
+          "y1": 63.3,
+          "x2": 88.3,
+          "y2": 70.0
+        },
+        {
+          "x1": 76.7,
+          "y1": 63.3,
+          "x2": 60.0,
+          "y2": 73.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 43.3,
+          "y2": 63.3,
+          "order": 2
+        },
+        {
+          "x1": 43.3,
+          "y1": 63.3,
+          "x2": 31.7,
+          "y2": 70.0
+        },
+        {
+          "x1": 43.3,
+          "y1": 63.3,
+          "x2": 43.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 43.3,
+          "y1": 44.0,
+          "x2": 60.0,
+          "y2": 34.3,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.3,
+          "x2": 60.0,
+          "y2": 21.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.3,
+          "x2": 76.7,
+          "y2": 44.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 93.5,
+          "y": 78.0,
+          "t": "Br",
+          "size": 13
+        },
+        {
+          "x": 26.5,
+          "y": 77.9,
+          "t": "Br",
+          "size": 13
+        },
+        {
+          "x": 60.0,
+          "y": 20.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2,4,6-tribromotoluene"
+  },
+  "u2-nom-slip-alpha": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 40.1,
+          "y1": 70.0,
+          "x2": 51.6,
+          "y2": 63.3
+        },
+        {
+          "x1": 51.6,
+          "y1": 63.3,
+          "x2": 68.4,
+          "y2": 73.0
+        },
+        {
+          "x1": 68.4,
+          "y1": 73.0,
+          "x2": 85.1,
+          "y2": 63.3,
+          "order": 2
+        },
+        {
+          "x1": 85.1,
+          "y1": 63.3,
+          "x2": 85.1,
+          "y2": 44.0
+        },
+        {
+          "x1": 85.1,
+          "y1": 44.0,
+          "x2": 68.4,
+          "y2": 34.3,
+          "order": 2
+        },
+        {
+          "x1": 68.4,
+          "y1": 34.3,
+          "x2": 68.4,
+          "y2": 21.0
+        },
+        {
+          "x1": 68.4,
+          "y1": 34.3,
+          "x2": 51.6,
+          "y2": 44.0
+        },
+        {
+          "x1": 51.6,
+          "y1": 44.0,
+          "x2": 51.6,
+          "y2": 63.3,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 39.4,
+          "y": 78.0,
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
+        },
+        {
+          "x": 68.4,
+          "y": 20.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "3-chlorophenol"
+  },
+  "u2-qb-classify": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 30.0,
+          "t": "aromatic",
+          "size": 13
+        },
+        {
+          "x": 60.0,
+          "y": 52.0,
+          "t": "antiaromatic",
+          "size": 13
+        },
+        {
+          "x": 60.0,
+          "y": 74.0,
+          "t": "nonaromatic",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the three classes"
+  },
+  "u2-qb-pair": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.3,
+          "y1": 40.2,
+          "x2": 47.4,
+          "y2": 69.4,
+          "order": 2
+        },
+        {
+          "x1": 47.4,
+          "y1": 69.4,
+          "x2": 73.3,
+          "y2": 66.5
+        },
+        {
+          "x1": 80.5,
+          "y1": 60.0,
+          "x2": 85.7,
+          "y2": 34.5
+        },
+        {
+          "x1": 85.7,
+          "y1": 34.5,
+          "x2": 63.1,
+          "y2": 21.6,
+          "order": 2
+        },
+        {
+          "x1": 53.5,
+          "y1": 22.7,
+          "x2": 34.3,
+          "y2": 40.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 79.2,
+          "y": 70.8,
+          "t": "S",
+          "size": 13
+        },
+        {
+          "x": 89.2,
+          "y": 70.7,
+          "t": ":",
+          "size": 13
+        },
+        {
+          "x": 79.1,
+          "y": 77.8,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 57.9,
+          "y": 23.6,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 56.8,
+          "y": 10.7,
+          "t": "··",
+          "size": 13
+        }
+      ]
+    },
+    "name": "thiazole, lone pairs drawn",
+    "large": true
+  },
+  "u2-qb-sn1": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 40.0,
+          "y1": 42.0,
+          "x2": 74.0,
+          "y2": 42.0,
+          "arrow": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 22.0,
+          "y": 47.0,
+          "t": "C-Br",
+          "size": 15
+        },
+        {
+          "x": 57.0,
+          "y": 33.0,
+          "t": "lose Br−",
+          "size": 10
+        },
+        {
+          "x": 92.0,
+          "y": 47.0,
+          "t": "C",
+          "size": 15
+        },
+        {
+          "x": 101.0,
+          "y": 39.0,
+          "t": "+",
+          "size": 14
+        },
+        {
+          "x": 22.0,
+          "y": 70.0,
+          "t": "bromide",
+          "size": 10
+        },
+        {
+          "x": 94.0,
+          "y": 70.0,
+          "t": "cation",
+          "size": 10
+        }
+      ]
+    },
+    "name": "judge the bromide by the cation it leaves"
+  },
+  "u2-qb-n": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 95.9,
+          "y1": 23.3,
+          "x2": 81.6,
+          "y2": 15.0,
+          "order": 2
+        },
+        {
           "x1": 81.6,
           "y1": 15.0,
           "x2": 67.2,
@@ -10624,13 +13343,20 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
           "x1": 67.2,
           "y1": 23.3,
           "x2": 67.2,
-          "y2": 39.8
+          "y2": 39.8,
+          "order": 2
         },
         {
           "x1": 67.2,
           "y1": 39.8,
           "x2": 81.5,
-          "y2": 48.2,
+          "y2": 48.2
+        },
+        {
+          "x1": 81.5,
+          "y1": 48.2,
+          "x2": 95.9,
+          "y2": 39.9,
           "order": 2
         },
         {
@@ -10649,21 +13375,53 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
         {
           "x1": 67.1,
           "y1": 73.0,
-          "x2": 52.7,
+          "x2": 52.8,
           "y2": 64.7
         },
         {
-          "x1": 52.7,
+          "x1": 52.8,
           "y1": 64.7,
+          "x2": 38.4,
+          "y2": 72.9,
+          "order": 2
+        },
+        {
+          "x1": 38.4,
+          "y1": 72.9,
+          "x2": 24.1,
+          "y2": 64.6
+        },
+        {
+          "x1": 24.1,
+          "y1": 64.6,
+          "x2": 24.1,
+          "y2": 48.0,
+          "order": 2
+        },
+        {
+          "x1": 24.1,
+          "y1": 48.0,
+          "x2": 38.5,
+          "y2": 39.8
+        },
+        {
+          "x1": 38.5,
+          "y1": 39.8,
           "x2": 52.8,
           "y2": 48.1,
           "order": 2
         },
         {
+          "x1": 95.9,
+          "y1": 39.9,
+          "x2": 95.9,
+          "y2": 23.3
+        },
+        {
           "x1": 52.8,
           "y1": 48.1,
-          "x2": 38.4,
-          "y2": 39.8
+          "x2": 52.8,
+          "y2": 64.7
         },
         {
           "x1": 52.8,
@@ -10673,7 +13431,87 @@ export const U2_VISUALS: Readonly<Record<string, McqVisual>> = {
         }
       ]
     },
-    "name": "an ethylmethylbenzene"
+    "name": "phenanthrene",
+    "large": true
+  },
+  "u2-qb-base": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 83.2,
+          "y1": 16.8,
+          "x2": 51.9,
+          "y2": 23.4,
+          "order": 2
+        },
+        {
+          "x1": 51.9,
+          "y1": 23.4,
+          "x2": 49.2,
+          "y2": 49.3
+        },
+        {
+          "x1": 54.0,
+          "y1": 57.7,
+          "x2": 72.3,
+          "y2": 65.8
+        },
+        {
+          "x1": 81.8,
+          "y1": 63.8,
+          "x2": 99.2,
+          "y2": 44.5,
+          "order": 2
+        },
+        {
+          "x1": 99.2,
+          "y1": 44.5,
+          "x2": 83.2,
+          "y2": 16.8
+        },
+        {
+          "x1": 43.3,
+          "y1": 58.2,
+          "x2": 26.0,
+          "y2": 68.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 48.5,
+          "y": 60.2,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 49.1,
+          "y": 67.2,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 77.8,
+          "y": 73.3,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 79.8,
+          "y": 80.1,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 20.8,
+          "y": 76.2,
+          "t": "H",
+          "size": 13
+        }
+      ]
+    },
+    "name": "pyrazole, lone pairs drawn",
+    "large": true
   }
 };
 
@@ -15517,6 +18355,1312 @@ export const U2_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       },
       "name": "2-chlorotoluene"
     }
+  },
+  "u2-nom-benzoic-subs": {
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 66.3,
+            "y1": 15.0,
+            "x2": 66.3,
+            "y2": 29.5
+          },
+          {
+            "x1": 66.3,
+            "y1": 29.5,
+            "x2": 53.7,
+            "y2": 36.7
+          },
+          {
+            "x1": 53.7,
+            "y1": 36.7,
+            "x2": 53.7,
+            "y2": 51.3,
+            "order": 2
+          },
+          {
+            "x1": 53.7,
+            "y1": 51.3,
+            "x2": 41.1,
+            "y2": 58.5
+          },
+          {
+            "x1": 41.1,
+            "y1": 58.5,
+            "x2": 33.8,
+            "y2": 54.2,
+            "order": 2
+          },
+          {
+            "x1": 41.1,
+            "y1": 58.5,
+            "x2": 41.1,
+            "y2": 67.0
+          },
+          {
+            "x1": 53.7,
+            "y1": 51.3,
+            "x2": 66.3,
+            "y2": 58.5
+          },
+          {
+            "x1": 66.3,
+            "y1": 58.5,
+            "x2": 78.8,
+            "y2": 51.3,
+            "order": 2
+          },
+          {
+            "x1": 78.8,
+            "y1": 51.3,
+            "x2": 78.8,
+            "y2": 36.8
+          },
+          {
+            "x1": 78.8,
+            "y1": 36.8,
+            "x2": 86.2,
+            "y2": 32.5
+          },
+          {
+            "x1": 78.8,
+            "y1": 36.8,
+            "x2": 66.3,
+            "y2": 29.5,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 28.6,
+            "y": 56.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 41.1,
+            "y": 78.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 91.4,
+            "y": 34.5,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-bromo-3-methylbenzoic acid"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 91.4,
+            "y1": 29.5,
+            "x2": 78.8,
+            "y2": 36.8
+          },
+          {
+            "x1": 78.8,
+            "y1": 36.8,
+            "x2": 78.8,
+            "y2": 51.3
+          },
+          {
+            "x1": 78.8,
+            "y1": 51.3,
+            "x2": 66.3,
+            "y2": 58.5,
+            "order": 2
+          },
+          {
+            "x1": 66.3,
+            "y1": 58.5,
+            "x2": 53.7,
+            "y2": 51.3
+          },
+          {
+            "x1": 53.7,
+            "y1": 51.3,
+            "x2": 41.1,
+            "y2": 58.5
+          },
+          {
+            "x1": 41.1,
+            "y1": 58.5,
+            "x2": 33.8,
+            "y2": 54.2,
+            "order": 2
+          },
+          {
+            "x1": 41.1,
+            "y1": 58.5,
+            "x2": 41.1,
+            "y2": 67.0
+          },
+          {
+            "x1": 53.7,
+            "y1": 51.3,
+            "x2": 53.7,
+            "y2": 36.7,
+            "order": 2
+          },
+          {
+            "x1": 53.7,
+            "y1": 36.7,
+            "x2": 66.3,
+            "y2": 29.5
+          },
+          {
+            "x1": 66.3,
+            "y1": 29.5,
+            "x2": 66.3,
+            "y2": 21.0
+          },
+          {
+            "x1": 66.3,
+            "y1": 29.5,
+            "x2": 78.8,
+            "y2": 36.8,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 28.6,
+            "y": 56.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 41.1,
+            "y": 78.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 66.3,
+            "y": 20.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-bromo-4-methylbenzoic acid"
+    },
+    "c": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.1,
+            "y1": 15.1,
+            "x2": 34.9,
+            "y2": 24.7
+          },
+          {
+            "x1": 34.9,
+            "y1": 24.7,
+            "x2": 34.9,
+            "y2": 44.0
+          },
+          {
+            "x1": 34.9,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 53.7,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 44.0,
+            "x2": 85.1,
+            "y2": 53.7
+          },
+          {
+            "x1": 85.1,
+            "y1": 53.7,
+            "x2": 96.7,
+            "y2": 47.0,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 53.7,
+            "x2": 85.1,
+            "y2": 67.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 24.7,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 24.7,
+            "x2": 79.9,
+            "y2": 18.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 24.7,
+            "x2": 51.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 51.6,
+            "y1": 15.0,
+            "x2": 34.9,
+            "y2": 24.7,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 101.9,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 85.1,
+            "y": 78.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 85.1,
+            "y": 20.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-bromo-4-methylbenzoic acid"
+    }
+  },
+  "u2-nom-nitroaniline": {
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.3,
+            "y1": 18.0,
+            "x2": 34.9,
+            "y2": 24.7
+          },
+          {
+            "x1": 34.9,
+            "y1": 24.7,
+            "x2": 51.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 51.6,
+            "y1": 15.0,
+            "x2": 68.4,
+            "y2": 24.7,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 24.7,
+            "x2": 68.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 44.0,
+            "x2": 79.9,
+            "y2": 50.7
+          },
+          {
+            "x1": 90.3,
+            "y1": 50.7,
+            "x2": 96.7,
+            "y2": 47.0,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 59.7,
+            "x2": 85.2,
+            "y2": 67.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 53.7,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 34.9,
+            "y2": 44.0
+          },
+          {
+            "x1": 34.9,
+            "y1": 44.0,
+            "x2": 34.9,
+            "y2": 24.7,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 22.6,
+            "y": 20.0,
+            "t": "H_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 85.1,
+            "y": 58.7,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 95.1,
+            "y": 58.2,
+            "t": "+",
+            "size": 15
+          },
+          {
+            "x": 101.9,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 85.2,
+            "y": 78.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 95.2,
+            "y": 77.5,
+            "t": "−",
+            "size": 15
+          }
+        ]
+      },
+      "name": "4-nitroaniline"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 72.6,
+            "y1": 21.0,
+            "x2": 72.6,
+            "y2": 29.5
+          },
+          {
+            "x1": 72.6,
+            "y1": 29.5,
+            "x2": 85.1,
+            "y2": 36.8
+          },
+          {
+            "x1": 85.1,
+            "y1": 36.8,
+            "x2": 85.1,
+            "y2": 51.3,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 51.3,
+            "x2": 72.5,
+            "y2": 58.5
+          },
+          {
+            "x1": 72.5,
+            "y1": 58.5,
+            "x2": 60.0,
+            "y2": 51.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 51.3,
+            "x2": 52.6,
+            "y2": 55.5
+          },
+          {
+            "x1": 42.2,
+            "y1": 55.5,
+            "x2": 40.1,
+            "y2": 54.2,
+            "order": 2
+          },
+          {
+            "x1": 47.4,
+            "y1": 64.5,
+            "x2": 47.4,
+            "y2": 67.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 51.3,
+            "x2": 60.0,
+            "y2": 36.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 36.7,
+            "x2": 72.6,
+            "y2": 29.5,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 72.6,
+            "y": 20.0,
+            "t": "NH_2",
+            "size": 13
+          },
+          {
+            "x": 47.4,
+            "y": 63.5,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 57.4,
+            "y": 63.0,
+            "t": "+",
+            "size": 15
+          },
+          {
+            "x": 34.9,
+            "y": 56.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 47.4,
+            "y": 78.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 57.4,
+            "y": 77.5,
+            "t": "−",
+            "size": 15
+          }
+        ]
+      },
+      "name": "3-nitroaniline"
+    },
+    "c": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 48.5,
+            "y1": 18.0,
+            "x2": 60.0,
+            "y2": 24.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.7,
+            "x2": 76.8,
+            "y2": 15.0,
+            "order": 2
+          },
+          {
+            "x1": 76.8,
+            "y1": 15.0,
+            "x2": 93.5,
+            "y2": 24.7
+          },
+          {
+            "x1": 93.5,
+            "y1": 24.7,
+            "x2": 93.5,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 93.5,
+            "y1": 44.0,
+            "x2": 76.7,
+            "y2": 53.7
+          },
+          {
+            "x1": 76.7,
+            "y1": 53.7,
+            "x2": 60.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 48.4,
+            "y2": 50.7
+          },
+          {
+            "x1": 38.0,
+            "y1": 50.7,
+            "x2": 31.7,
+            "y2": 47.0,
+            "order": 2
+          },
+          {
+            "x1": 43.2,
+            "y1": 59.7,
+            "x2": 43.2,
+            "y2": 67.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 24.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 47.8,
+            "y": 20.0,
+            "t": "H_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 43.2,
+            "y": 58.7,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 53.2,
+            "y": 58.2,
+            "t": "+",
+            "size": 15
+          },
+          {
+            "x": 26.5,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 43.2,
+            "y": 78.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 53.2,
+            "y": 77.5,
+            "t": "−",
+            "size": 15
+          }
+        ]
+      },
+      "name": "2-nitroaniline"
+    }
+  },
+  "u2-nom-chlorotoluene": {
+    "t2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 22.3,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 97.6,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.6,
+            "y1": 58.5,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 27.6,
+            "y2": 18.0
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 22.4,
+            "y": 20.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-chlorotoluene"
+    },
+    "t3": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.9,
+            "y1": 73.0,
+            "x2": 51.6,
+            "y2": 63.3
+          },
+          {
+            "x1": 51.6,
+            "y1": 63.3,
+            "x2": 68.4,
+            "y2": 73.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 73.0,
+            "x2": 85.1,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 63.3,
+            "x2": 85.1,
+            "y2": 44.0
+          },
+          {
+            "x1": 85.1,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 34.3,
+            "x2": 68.4,
+            "y2": 21.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 34.3,
+            "x2": 51.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 51.6,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 63.3,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 68.4,
+            "y": 20.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-chlorotoluene"
+    },
+    "t4": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 12.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8
+          },
+          {
+            "x1": 36.0,
+            "y1": 57.8,
+            "x2": 36.0,
+            "y2": 30.1
+          },
+          {
+            "x1": 36.0,
+            "y1": 30.1,
+            "x2": 60.0,
+            "y2": 16.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 16.3,
+            "x2": 84.0,
+            "y2": 30.2
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 102.8,
+            "y2": 19.3
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 84.0,
+            "y2": 57.9,
+            "order": 2
+          },
+          {
+            "x1": 84.0,
+            "y1": 57.9,
+            "x2": 60.0,
+            "y2": 71.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 108.0,
+            "y": 21.3,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-chlorotoluene"
+    }
+  },
+  "u2-nom-alphabetical": {
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 12.0,
+            "y1": 55.2,
+            "x2": 31.2,
+            "y2": 66.2
+          },
+          {
+            "x1": 31.2,
+            "y1": 66.2,
+            "x2": 50.4,
+            "y2": 55.1
+          },
+          {
+            "x1": 50.4,
+            "y1": 55.1,
+            "x2": 50.3,
+            "y2": 32.9,
+            "order": 2
+          },
+          {
+            "x1": 50.3,
+            "y1": 32.9,
+            "x2": 69.5,
+            "y2": 21.8
+          },
+          {
+            "x1": 69.5,
+            "y1": 21.8,
+            "x2": 88.7,
+            "y2": 32.8,
+            "order": 2
+          },
+          {
+            "x1": 88.7,
+            "y1": 32.8,
+            "x2": 88.8,
+            "y2": 54.9
+          },
+          {
+            "x1": 88.8,
+            "y1": 54.9,
+            "x2": 108.0,
+            "y2": 66.0
+          },
+          {
+            "x1": 88.8,
+            "y1": 54.9,
+            "x2": 69.6,
+            "y2": 66.1,
+            "order": 2
+          },
+          {
+            "x1": 69.6,
+            "y1": 66.1,
+            "x2": 50.4,
+            "y2": 55.1
+          }
+        ]
+      },
+      "name": "1-ethyl-3-methylbenzene"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 81.6,
+            "y1": 15.0,
+            "x2": 67.2,
+            "y2": 23.3
+          },
+          {
+            "x1": 67.2,
+            "y1": 23.3,
+            "x2": 67.2,
+            "y2": 39.8
+          },
+          {
+            "x1": 67.2,
+            "y1": 39.8,
+            "x2": 81.5,
+            "y2": 48.2,
+            "order": 2
+          },
+          {
+            "x1": 81.5,
+            "y1": 48.2,
+            "x2": 81.5,
+            "y2": 64.7
+          },
+          {
+            "x1": 81.5,
+            "y1": 64.7,
+            "x2": 67.1,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 67.1,
+            "y1": 73.0,
+            "x2": 52.7,
+            "y2": 64.7
+          },
+          {
+            "x1": 52.7,
+            "y1": 64.7,
+            "x2": 52.8,
+            "y2": 48.1,
+            "order": 2
+          },
+          {
+            "x1": 52.8,
+            "y1": 48.1,
+            "x2": 38.4,
+            "y2": 39.8
+          },
+          {
+            "x1": 52.8,
+            "y1": 48.1,
+            "x2": 67.2,
+            "y2": 39.8
+          }
+        ]
+      },
+      "name": "1-ethyl-2-methylbenzene"
+    },
+    "c": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 71.2,
+            "y1": 73.0,
+            "x2": 60.0,
+            "y2": 66.6
+          },
+          {
+            "x1": 60.0,
+            "y1": 66.6,
+            "x2": 60.0,
+            "y2": 53.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 53.7,
+            "x2": 48.8,
+            "y2": 47.3
+          },
+          {
+            "x1": 48.8,
+            "y1": 47.3,
+            "x2": 48.8,
+            "y2": 34.4,
+            "order": 2
+          },
+          {
+            "x1": 48.8,
+            "y1": 34.4,
+            "x2": 59.9,
+            "y2": 27.9
+          },
+          {
+            "x1": 59.9,
+            "y1": 27.9,
+            "x2": 59.9,
+            "y2": 15.0
+          },
+          {
+            "x1": 59.9,
+            "y1": 27.9,
+            "x2": 71.1,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 71.1,
+            "y1": 34.3,
+            "x2": 71.2,
+            "y2": 47.2
+          },
+          {
+            "x1": 71.2,
+            "y1": 47.2,
+            "x2": 60.0,
+            "y2": 53.7,
+            "order": 2
+          }
+        ]
+      },
+      "name": "1-ethyl-4-methylbenzene"
+    }
+  },
+  "u2-qb-classify": {
+    "az": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 38.8,
+            "y1": 57.4,
+            "x2": 65.7,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 65.7,
+            "y1": 73.0,
+            "x2": 65.7,
+            "y2": 47.9
+          },
+          {
+            "x1": 60.5,
+            "y1": 44.9,
+            "x2": 38.8,
+            "y2": 57.4
+          },
+          {
+            "x1": 68.7,
+            "y1": 36.7,
+            "x2": 78.2,
+            "y2": 20.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 65.7,
+            "y": 46.9,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 81.2,
+            "y": 20.0,
+            "t": "H",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1H-azirine"
+    },
+    "isox": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 57.9,
+            "y1": 18.6,
+            "x2": 85.7,
+            "y2": 34.5,
+            "order": 2
+          },
+          {
+            "x1": 85.7,
+            "y1": 34.5,
+            "x2": 80.5,
+            "y2": 60.0
+          },
+          {
+            "x1": 73.3,
+            "y1": 66.5,
+            "x2": 53.4,
+            "y2": 68.7
+          },
+          {
+            "x1": 45.0,
+            "y1": 63.9,
+            "x2": 34.3,
+            "y2": 40.2,
+            "order": 2
+          },
+          {
+            "x1": 34.3,
+            "y1": 40.2,
+            "x2": 57.9,
+            "y2": 18.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 79.2,
+            "y": 70.8,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 47.4,
+            "y": 74.4,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "isoxazole"
+    },
+    "pyr": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 60.0,
+            "y1": 15.0,
+            "x2": 34.9,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 34.9,
+            "y1": 29.5,
+            "x2": 34.9,
+            "y2": 52.5
+          },
+          {
+            "x1": 40.1,
+            "y1": 61.5,
+            "x2": 60.0,
+            "y2": 73.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 73.0,
+            "x2": 85.1,
+            "y2": 58.5,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 58.5,
+            "x2": 85.1,
+            "y2": 29.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 29.5,
+            "x2": 60.0,
+            "y2": 15.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.9,
+            "y": 63.5,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4H-pyran"
+    }
+  },
+  "u2-qb-sn1": {
+    "c3ene": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 36.1,
+            "y1": 44.2,
+            "x2": 62.1,
+            "y2": 44.1
+          },
+          {
+            "x1": 62.1,
+            "y1": 44.1,
+            "x2": 89.9,
+            "y2": 60.0
+          },
+          {
+            "x1": 89.9,
+            "y1": 60.0,
+            "x2": 89.8,
+            "y2": 28.0,
+            "order": 2
+          },
+          {
+            "x1": 89.8,
+            "y1": 28.0,
+            "x2": 62.1,
+            "y2": 44.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 30.1,
+            "y": 49.2,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-bromocycloprop-1-ene"
+    },
+    "c3": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 36.1,
+            "y1": 44.2,
+            "x2": 62.1,
+            "y2": 44.1
+          },
+          {
+            "x1": 62.1,
+            "y1": 44.1,
+            "x2": 89.9,
+            "y2": 60.0
+          },
+          {
+            "x1": 89.9,
+            "y1": 60.0,
+            "x2": 89.8,
+            "y2": 28.0
+          },
+          {
+            "x1": 89.8,
+            "y1": 28.0,
+            "x2": 62.1,
+            "y2": 44.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 30.1,
+            "y": 49.2,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "bromocyclopropane"
+    },
+    "c5": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 26.0,
+            "y1": 68.2,
+            "x2": 48.5,
+            "y2": 55.2
+          },
+          {
+            "x1": 48.5,
+            "y1": 55.2,
+            "x2": 77.8,
+            "y2": 68.3
+          },
+          {
+            "x1": 77.8,
+            "y1": 68.3,
+            "x2": 99.2,
+            "y2": 44.5,
+            "order": 2
+          },
+          {
+            "x1": 99.2,
+            "y1": 44.5,
+            "x2": 83.2,
+            "y2": 16.8
+          },
+          {
+            "x1": 83.2,
+            "y1": 16.8,
+            "x2": 51.9,
+            "y2": 23.4,
+            "order": 2
+          },
+          {
+            "x1": 51.9,
+            "y1": 23.4,
+            "x2": 48.5,
+            "y2": 55.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 20.8,
+            "y": 76.2,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "5-bromocyclopenta-1,3-diene"
+    }
   }
 };
 
@@ -16218,7 +20362,7 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
     "n": 1.5,
     "verdict": "nonaromatic",
     "planar": false,
-    "planarReason": "tub: a flat octagon needs 135 degree angles, so the ring folds",
+    "planarReason": "a tub, because a flat octagon needs 135 degree angles and the ring folds",
     "frostLevelsBottomUp": [
       2,
       2,
@@ -19760,10 +23904,1375 @@ export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = {
       0,
       0
     ]
+  },
+  "styrene": {
+    "smiles": "C=CC1=CC=CC=C1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 12.0,
+          "y1": 58.0,
+          "x2": 36.0,
+          "y2": 71.8,
+          "order": 2
+        },
+        {
+          "x1": 36.0,
+          "y1": 71.8,
+          "x2": 60.0,
+          "y2": 57.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 57.9,
+          "x2": 84.0,
+          "y2": 71.6,
+          "order": 2
+        },
+        {
+          "x1": 84.0,
+          "y1": 71.6,
+          "x2": 108.0,
+          "y2": 57.7
+        },
+        {
+          "x1": 108.0,
+          "y1": 57.7,
+          "x2": 107.9,
+          "y2": 30.0,
+          "order": 2
+        },
+        {
+          "x1": 107.9,
+          "y1": 30.0,
+          "x2": 83.9,
+          "y2": 16.2
+        },
+        {
+          "x1": 83.9,
+          "y1": 16.2,
+          "x2": 59.9,
+          "y2": 30.1,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 30.1,
+          "x2": 60.0,
+          "y2": 57.9
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 2,
+        "x": 60.0,
+        "y": 57.9,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 3,
+        "x": 84.0,
+        "y": 71.6,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 4,
+        "x": 108.0,
+        "y": 57.7,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 5,
+        "x": 107.9,
+        "y": 30.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 6,
+        "x": 83.9,
+        "y": 16.2,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 7,
+        "x": 59.9,
+        "y": 30.1,
+        "element": "C",
+        "pi": 1
+      }
+    ],
+    "pi": 6,
+    "n": 1.0,
+    "verdict": "aromatic",
+    "planar": true,
+    "planarReason": "flat hexagon; the vinyl group sits outside the ring",
+    "frostLevelsBottomUp": [
+      2,
+      2,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "cot_dianion": {
+    "smiles": "[CH-]1C=CC=CC=C[CH-]1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 80.5,
+          "y2": 23.5
+        },
+        {
+          "x1": 80.5,
+          "y1": 23.5,
+          "x2": 89.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 89.0,
+          "y1": 44.0,
+          "x2": 80.5,
+          "y2": 64.5
+        },
+        {
+          "x1": 80.5,
+          "y1": 64.5,
+          "x2": 60.0,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 39.5,
+          "y2": 64.5
+        },
+        {
+          "x1": 39.5,
+          "y1": 64.5,
+          "x2": 31.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 31.0,
+          "y1": 44.0,
+          "x2": 39.5,
+          "y2": 23.5
+        },
+        {
+          "x1": 39.5,
+          "y1": 23.5,
+          "x2": 60.0,
+          "y2": 15.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 64.2,
+          "y": 12.7,
+          "t": "−",
+          "size": 15
+        },
+        {
+          "x": 55.8,
+          "y": 13.1,
+          "t": "··",
+          "size": 14
+        },
+        {
+          "x": 37.6,
+          "y": 20.2,
+          "t": "−",
+          "size": 15
+        },
+        {
+          "x": 31.7,
+          "y": 26.5,
+          "t": "··",
+          "size": 14
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 0,
+        "x": 60.0,
+        "y": 15.0,
+        "element": "C",
+        "pi": 2,
+        "orbital": "p"
+      },
+      {
+        "index": 1,
+        "x": 80.5,
+        "y": 23.5,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 2,
+        "x": 89.0,
+        "y": 44.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 3,
+        "x": 80.5,
+        "y": 64.5,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 4,
+        "x": 60.0,
+        "y": 73.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 5,
+        "x": 39.5,
+        "y": 64.5,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 6,
+        "x": 31.0,
+        "y": 44.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 7,
+        "x": 39.5,
+        "y": 23.5,
+        "element": "C",
+        "pi": 2,
+        "orbital": "p"
+      }
+    ],
+    "pi": 10,
+    "n": 2.0,
+    "verdict": "aromatic",
+    "planar": true,
+    "planarReason": "authored, as the plan states: a 4n + 2 ring gains by lying flat, so the dianion flattens",
+    "frostLevelsBottomUp": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "oxazole": {
+    "smiles": "C1=COC=N1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.3,
+          "y1": 40.2,
+          "x2": 47.4,
+          "y2": 69.4,
+          "order": 2
+        },
+        {
+          "x1": 47.4,
+          "y1": 69.4,
+          "x2": 73.3,
+          "y2": 66.5
+        },
+        {
+          "x1": 80.5,
+          "y1": 60.0,
+          "x2": 85.7,
+          "y2": 34.5
+        },
+        {
+          "x1": 85.7,
+          "y1": 34.5,
+          "x2": 63.1,
+          "y2": 21.6,
+          "order": 2
+        },
+        {
+          "x1": 53.5,
+          "y1": 22.7,
+          "x2": 34.3,
+          "y2": 40.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 79.2,
+          "y": 70.8,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 89.2,
+          "y": 70.7,
+          "t": ":",
+          "size": 13
+        },
+        {
+          "x": 79.1,
+          "y": 77.8,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 57.9,
+          "y": 23.6,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 56.8,
+          "y": 10.7,
+          "t": "··",
+          "size": 13
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 0,
+        "x": 34.3,
+        "y": 40.2,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 1,
+        "x": 47.4,
+        "y": 69.4,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 2,
+        "x": 79.2,
+        "y": 65.8,
+        "element": "O",
+        "pi": 2,
+        "orbital": "p+sp2"
+      },
+      {
+        "index": 3,
+        "x": 85.7,
+        "y": 34.5,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 4,
+        "x": 57.9,
+        "y": 18.6,
+        "element": "N",
+        "pi": 1,
+        "orbital": "sp2"
+      }
+    ],
+    "pi": 6,
+    "n": 1.0,
+    "verdict": "aromatic",
+    "planar": true,
+    "planarReason": "flat pentagon",
+    "frostLevelsBottomUp": [
+      2,
+      2,
+      2,
+      0,
+      0
+    ]
+  },
+  "pxylene": {
+    "smiles": "CC1=CC=C(C)C=C1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 12.0,
+          "y1": 71.7,
+          "x2": 36.0,
+          "y2": 57.8
+        },
+        {
+          "x1": 36.0,
+          "y1": 57.8,
+          "x2": 36.0,
+          "y2": 30.1
+        },
+        {
+          "x1": 36.0,
+          "y1": 30.1,
+          "x2": 60.0,
+          "y2": 16.3,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 16.3,
+          "x2": 84.0,
+          "y2": 30.2
+        },
+        {
+          "x1": 84.0,
+          "y1": 30.2,
+          "x2": 108.0,
+          "y2": 16.3
+        },
+        {
+          "x1": 84.0,
+          "y1": 30.2,
+          "x2": 84.0,
+          "y2": 57.9,
+          "order": 2
+        },
+        {
+          "x1": 84.0,
+          "y1": 57.9,
+          "x2": 60.0,
+          "y2": 71.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 71.7,
+          "x2": 36.0,
+          "y2": 57.8,
+          "order": 2
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 1,
+        "x": 36.0,
+        "y": 57.8,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 2,
+        "x": 36.0,
+        "y": 30.1,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 3,
+        "x": 60.0,
+        "y": 16.3,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 4,
+        "x": 84.0,
+        "y": 30.2,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 6,
+        "x": 84.0,
+        "y": 57.9,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 7,
+        "x": 60.0,
+        "y": 71.7,
+        "element": "C",
+        "pi": 1
+      }
+    ],
+    "pi": 6,
+    "n": 1.0,
+    "verdict": "aromatic",
+    "planar": true,
+    "planarReason": "flat hexagon",
+    "frostLevelsBottomUp": [
+      2,
+      2,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "azirine": {
+    "smiles": "C1=CN1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 38.8,
+          "y1": 57.4,
+          "x2": 65.7,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 65.7,
+          "y1": 73.0,
+          "x2": 65.7,
+          "y2": 47.9
+        },
+        {
+          "x1": 60.5,
+          "y1": 44.9,
+          "x2": 38.8,
+          "y2": 57.4
+        },
+        {
+          "x1": 68.7,
+          "y1": 36.7,
+          "x2": 78.2,
+          "y2": 20.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 65.7,
+          "y": 46.9,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 75.3,
+          "y": 48.5,
+          "t": ":",
+          "size": 13
+        },
+        {
+          "x": 81.2,
+          "y": 20.0,
+          "t": "H",
+          "size": 13
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 0,
+        "x": 38.8,
+        "y": 57.4,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 1,
+        "x": 65.7,
+        "y": 73.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 2,
+        "x": 65.7,
+        "y": 41.9,
+        "element": "N",
+        "pi": 2,
+        "orbital": "p"
+      }
+    ],
+    "pi": 4,
+    "n": 0.5,
+    "verdict": "antiaromatic",
+    "planar": true,
+    "planarReason": "a triangle is always flat",
+    "frostLevelsBottomUp": [
+      2,
+      1,
+      1
+    ]
+  },
+  "isoxazole": {
+    "smiles": "C1=CON=C1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 57.9,
+          "y1": 18.6,
+          "x2": 85.7,
+          "y2": 34.5,
+          "order": 2
+        },
+        {
+          "x1": 85.7,
+          "y1": 34.5,
+          "x2": 80.5,
+          "y2": 60.0
+        },
+        {
+          "x1": 73.3,
+          "y1": 66.5,
+          "x2": 53.4,
+          "y2": 68.7
+        },
+        {
+          "x1": 45.0,
+          "y1": 63.9,
+          "x2": 34.3,
+          "y2": 40.2,
+          "order": 2
+        },
+        {
+          "x1": 34.3,
+          "y1": 40.2,
+          "x2": 57.9,
+          "y2": 18.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 79.2,
+          "y": 70.8,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 89.2,
+          "y": 70.7,
+          "t": ":",
+          "size": 13
+        },
+        {
+          "x": 79.1,
+          "y": 77.8,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 47.4,
+          "y": 74.4,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 42.5,
+          "y": 80.0,
+          "t": "··",
+          "size": 13
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 0,
+        "x": 57.9,
+        "y": 18.6,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 1,
+        "x": 85.7,
+        "y": 34.5,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 2,
+        "x": 79.2,
+        "y": 65.8,
+        "element": "O",
+        "pi": 2,
+        "orbital": "p+sp2"
+      },
+      {
+        "index": 3,
+        "x": 47.4,
+        "y": 69.4,
+        "element": "N",
+        "pi": 1,
+        "orbital": "sp2"
+      },
+      {
+        "index": 4,
+        "x": 34.3,
+        "y": 40.2,
+        "element": "C",
+        "pi": 1
+      }
+    ],
+    "pi": 6,
+    "n": 1.0,
+    "verdict": "aromatic",
+    "planar": true,
+    "planarReason": "flat pentagon",
+    "frostLevelsBottomUp": [
+      2,
+      2,
+      2,
+      0,
+      0
+    ]
+  },
+  "pyran4h": {
+    "smiles": "C1=COC=CC1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 34.9,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 34.9,
+          "y1": 29.5,
+          "x2": 34.9,
+          "y2": 52.5
+        },
+        {
+          "x1": 40.1,
+          "y1": 61.5,
+          "x2": 60.0,
+          "y2": 73.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 85.1,
+          "y2": 58.5,
+          "order": 2
+        },
+        {
+          "x1": 85.1,
+          "y1": 58.5,
+          "x2": 85.1,
+          "y2": 29.5
+        },
+        {
+          "x1": 85.1,
+          "y1": 29.5,
+          "x2": 60.0,
+          "y2": 15.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.9,
+          "y": 63.5,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 31.9,
+          "y": 70.0,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 25.1,
+          "y": 60.2,
+          "t": ":",
+          "size": 13
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 0,
+        "x": 60.0,
+        "y": 15.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 1,
+        "x": 34.9,
+        "y": 29.5,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 2,
+        "x": 34.9,
+        "y": 58.5,
+        "element": "O",
+        "pi": null,
+        "orbital": "p, conjugated, loop broken"
+      },
+      {
+        "index": 3,
+        "x": 60.0,
+        "y": 73.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 4,
+        "x": 85.1,
+        "y": 58.5,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 5,
+        "x": 85.1,
+        "y": 29.5,
+        "element": "C",
+        "pi": null
+      }
+    ],
+    "pi": null,
+    "n": null,
+    "verdict": "nonaromatic",
+    "planar": true,
+    "planarReason": "fails on the sp3 CH2 first",
+    "frostLevelsBottomUp": null
+  },
+  "phenanthrene": {
+    "smiles": "C1=CC=C2C(=C1)C=CC1=CC=CC=C21",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 95.9,
+          "y1": 23.3,
+          "x2": 81.6,
+          "y2": 15.0,
+          "order": 2
+        },
+        {
+          "x1": 81.6,
+          "y1": 15.0,
+          "x2": 67.2,
+          "y2": 23.3
+        },
+        {
+          "x1": 67.2,
+          "y1": 23.3,
+          "x2": 67.2,
+          "y2": 39.8,
+          "order": 2
+        },
+        {
+          "x1": 67.2,
+          "y1": 39.8,
+          "x2": 81.5,
+          "y2": 48.2
+        },
+        {
+          "x1": 81.5,
+          "y1": 48.2,
+          "x2": 95.9,
+          "y2": 39.9,
+          "order": 2
+        },
+        {
+          "x1": 81.5,
+          "y1": 48.2,
+          "x2": 81.5,
+          "y2": 64.7
+        },
+        {
+          "x1": 81.5,
+          "y1": 64.7,
+          "x2": 67.1,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 67.1,
+          "y1": 73.0,
+          "x2": 52.8,
+          "y2": 64.7
+        },
+        {
+          "x1": 52.8,
+          "y1": 64.7,
+          "x2": 38.4,
+          "y2": 72.9,
+          "order": 2
+        },
+        {
+          "x1": 38.4,
+          "y1": 72.9,
+          "x2": 24.1,
+          "y2": 64.6
+        },
+        {
+          "x1": 24.1,
+          "y1": 64.6,
+          "x2": 24.1,
+          "y2": 48.0,
+          "order": 2
+        },
+        {
+          "x1": 24.1,
+          "y1": 48.0,
+          "x2": 38.5,
+          "y2": 39.8
+        },
+        {
+          "x1": 38.5,
+          "y1": 39.8,
+          "x2": 52.8,
+          "y2": 48.1,
+          "order": 2
+        },
+        {
+          "x1": 95.9,
+          "y1": 39.9,
+          "x2": 95.9,
+          "y2": 23.3
+        },
+        {
+          "x1": 52.8,
+          "y1": 48.1,
+          "x2": 52.8,
+          "y2": 64.7
+        },
+        {
+          "x1": 52.8,
+          "y1": 48.1,
+          "x2": 67.2,
+          "y2": 39.8
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 0,
+        "x": 95.9,
+        "y": 23.3,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 1,
+        "x": 81.6,
+        "y": 15.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 2,
+        "x": 67.2,
+        "y": 23.3,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 3,
+        "x": 67.2,
+        "y": 39.8,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 4,
+        "x": 81.5,
+        "y": 48.2,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 5,
+        "x": 95.9,
+        "y": 39.9,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 6,
+        "x": 81.5,
+        "y": 64.7,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 7,
+        "x": 67.1,
+        "y": 73.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 8,
+        "x": 52.8,
+        "y": 64.7,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 9,
+        "x": 38.4,
+        "y": 72.9,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 10,
+        "x": 24.1,
+        "y": 64.6,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 11,
+        "x": 24.1,
+        "y": 48.0,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 12,
+        "x": 38.5,
+        "y": 39.8,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 13,
+        "x": 52.8,
+        "y": 48.1,
+        "element": "C",
+        "pi": 1
+      }
+    ],
+    "pi": 14,
+    "n": 3.0,
+    "verdict": "aromatic",
+    "planar": true,
+    "planarReason": "flat fused rings",
+    "frostLevelsBottomUp": null
+  },
+  "thiazole": {
+    "smiles": "C1=CSC=N1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.3,
+          "y1": 40.2,
+          "x2": 47.4,
+          "y2": 69.4,
+          "order": 2
+        },
+        {
+          "x1": 47.4,
+          "y1": 69.4,
+          "x2": 73.3,
+          "y2": 66.5
+        },
+        {
+          "x1": 80.5,
+          "y1": 60.0,
+          "x2": 85.7,
+          "y2": 34.5
+        },
+        {
+          "x1": 85.7,
+          "y1": 34.5,
+          "x2": 63.1,
+          "y2": 21.6,
+          "order": 2
+        },
+        {
+          "x1": 53.5,
+          "y1": 22.7,
+          "x2": 34.3,
+          "y2": 40.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 79.2,
+          "y": 70.8,
+          "t": "S",
+          "size": 13
+        },
+        {
+          "x": 89.2,
+          "y": 70.7,
+          "t": ":",
+          "size": 13
+        },
+        {
+          "x": 79.1,
+          "y": 77.8,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 57.9,
+          "y": 23.6,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 56.8,
+          "y": 10.7,
+          "t": "··",
+          "size": 13
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 0,
+        "x": 34.3,
+        "y": 40.2,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 1,
+        "x": 47.4,
+        "y": 69.4,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 2,
+        "x": 79.2,
+        "y": 65.8,
+        "element": "S",
+        "pi": 2,
+        "orbital": "p+sp2"
+      },
+      {
+        "index": 3,
+        "x": 85.7,
+        "y": 34.5,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 4,
+        "x": 57.9,
+        "y": 18.6,
+        "element": "N",
+        "pi": 1,
+        "orbital": "sp2"
+      }
+    ],
+    "pi": 6,
+    "n": 1.0,
+    "verdict": "aromatic",
+    "planar": true,
+    "planarReason": "flat pentagon",
+    "frostLevelsBottomUp": [
+      2,
+      2,
+      2,
+      0,
+      0
+    ]
+  },
+  "pyrazole": {
+    "smiles": "C1=CNN=C1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 83.2,
+          "y1": 16.8,
+          "x2": 51.9,
+          "y2": 23.4,
+          "order": 2
+        },
+        {
+          "x1": 51.9,
+          "y1": 23.4,
+          "x2": 49.2,
+          "y2": 49.3
+        },
+        {
+          "x1": 54.0,
+          "y1": 57.7,
+          "x2": 72.3,
+          "y2": 65.8
+        },
+        {
+          "x1": 81.8,
+          "y1": 63.8,
+          "x2": 99.2,
+          "y2": 44.5,
+          "order": 2
+        },
+        {
+          "x1": 99.2,
+          "y1": 44.5,
+          "x2": 83.2,
+          "y2": 16.8
+        },
+        {
+          "x1": 43.3,
+          "y1": 58.2,
+          "x2": 26.0,
+          "y2": 68.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 48.5,
+          "y": 60.2,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 49.1,
+          "y": 67.2,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 77.8,
+          "y": 73.3,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 79.8,
+          "y": 80.1,
+          "t": "··",
+          "size": 13
+        },
+        {
+          "x": 20.8,
+          "y": 76.2,
+          "t": "H",
+          "size": 13
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 0,
+        "x": 83.2,
+        "y": 16.8,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 1,
+        "x": 51.9,
+        "y": 23.4,
+        "element": "C",
+        "pi": 1
+      },
+      {
+        "index": 2,
+        "x": 48.5,
+        "y": 55.2,
+        "element": "N",
+        "pi": 2,
+        "orbital": "p"
+      },
+      {
+        "index": 3,
+        "x": 77.8,
+        "y": 68.3,
+        "element": "N",
+        "pi": 1,
+        "orbital": "sp2"
+      },
+      {
+        "index": 4,
+        "x": 99.2,
+        "y": 44.5,
+        "element": "C",
+        "pi": 1
+      }
+    ],
+    "pi": 6,
+    "n": 1.0,
+    "verdict": "aromatic",
+    "planar": true,
+    "planarReason": "flat pentagon",
+    "frostLevelsBottomUp": [
+      2,
+      2,
+      2,
+      0,
+      0
+    ]
+  },
+  "c3_sat_cation": {
+    "smiles": "[CH+]1CC1",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 60.0,
+          "y1": 30.1,
+          "x2": 44.0,
+          "y2": 57.9
+        },
+        {
+          "x1": 44.0,
+          "y1": 57.9,
+          "x2": 76.0,
+          "y2": 57.9
+        },
+        {
+          "x1": 76.0,
+          "y1": 57.9,
+          "x2": 60.0,
+          "y2": 30.1
+        }
+      ],
+      "labels": [
+        {
+          "x": 64.2,
+          "y": 27.8,
+          "t": "+",
+          "size": 15
+        }
+      ]
+    },
+    "atoms": [
+      {
+        "index": 0,
+        "x": 60.0,
+        "y": 30.1,
+        "element": "C",
+        "pi": 0,
+        "orbital": "empty p"
+      },
+      {
+        "index": 1,
+        "x": 44.0,
+        "y": 57.9,
+        "element": "C",
+        "pi": null
+      },
+      {
+        "index": 2,
+        "x": 76.0,
+        "y": 57.9,
+        "element": "C",
+        "pi": null
+      }
+    ],
+    "pi": null,
+    "n": null,
+    "verdict": "nonaromatic",
+    "planar": true,
+    "planarReason": "a triangle is always flat; it fails on the sp3 CH2 groups first",
+    "frostLevelsBottomUp": null
   }
 };
 
-/** Fourteen entries set aside for the Unit 2 exam, two or three from each lesson and run, never the u2-nomen branch. */
+/** Twelve entries set aside for the Unit 2 exam, three from each ring lesson, never naming and never the u2-nmr side quest. */
 export const U2_EXAM_IDS: readonly string[] = Object.freeze([
   "u2-huckel-n-cot",
   "u2-huckel-cbd",
@@ -19776,7 +25285,11 @@ export const U2_EXAM_IDS: readonly string[] = Object.freeze([
   "u2-ann-tell",
   "u2-het-pyrrole-pair",
   "u2-het-imid-base",
-  "u2-het-protonate",
+  "u2-het-protonate"
+]);
+
+/** The two u2-nmr items the unit exam asks when the student's syllabus covers that side quest (30 Nov 2026). */
+export const U2_EXAM_NMR_IDS: readonly string[] = Object.freeze([
   "u2-nmr-cot",
   "u2-nmr-shielded"
 ]);

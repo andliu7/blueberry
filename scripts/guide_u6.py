@@ -73,6 +73,7 @@ def build() -> dict:
 
     two_butanone, three_pentanone, chloro = "CCC(C)=O", "CCC(=O)CC", "CC(C)Cl"
     ch = carbon(chloro, "[CH1]Cl")
+    # 30 Nov 2026: the septet panel moved to u6-split with the splitting items.
     ex["u6-hnmr"] = {
         "caption": "Butan-2-one has three sets of H. Pentan-3-one's two ethyl groups are one environment, so it has two.",
         "panels": [
@@ -80,9 +81,88 @@ def build() -> dict:
             BREAK,
             focus(named(three_pentanone, "Pentan-3-one", count(u6.h_signals(three_pentanone), "signal", "signals"))),
             BREAK,
+            focus(named("COC(C)(C)C", "2-Methoxy-2-methylpropane", f"ratio {u6.ratio('COC(C)(C)C')}", hi=("[CH3]O",))),
+        ],
+    }
+
+    # STAGES B AND C, added 30 Nov 2026 with the seven new lessons.
+    chloroethane_ = "CCCl"
+    acetate = "CC(=O)OCC"
+    ex["u6-split"] = {
+        "caption": "Count the H on the carbons next door, never the set's own, then add one. A C=O carbon with no H leaves its neighbour a singlet.",
+        "panels": [
+            focus(named(chloroethane_, "Chloroethane", f"CH₃ is a {u6.split(chloroethane_, 0).lower()}", hi=("[CH3]",))),
+            BREAK,
             focus(named(chloro, "2-Chloropropane", f"CH is a {u6.split(chloro, ch).lower()}", hi=("[CH1]Cl",))),
             BREAK,
-            focus(named("COC(C)(C)C", "2-Methoxy-2-methylpropane", f"ratio {u6.ratio('COC(C)(C)C')}", hi=("[CH3]O",))),
+            focus(named(acetate, "Ethyl acetate", f"acetyl CH₃ is a {u6.split(acetate, 0).lower()}", hi=("[CH3]C=O",))),
+        ],
+    }
+
+    cp, ma, bal = "CCCCl", "COC(C)=O", "CCCC=O"
+    ex["u6-shift"] = {
+        "caption": "An electronegative atom on the carbon pulls its H left. Ranges come from the Spectra tab's cited chart.",
+        "panels": [
+            focus(named(cp, "1-Chloropropane", f"CH₂Cl at {u6.rng(cp, 2)}", hi=("[CH2]Cl",))),
+            BREAK,
+            focus(named(ma, "Methyl acetate", f"OCH₃ at {u6.rng(ma, 0)}", hi=("[CH3]O",))),
+            BREAK,
+            focus(named(bal, "Butanal", f"CHO at {u6.rng(bal, 3)}", hi=("[CH1]=O",))),
+        ],
+    }
+
+    top_rows = [("CCC", 1, "Propane", "[CH2]"), ("CCBr", 1, "Bromoethane", "[CH2]Br"), ("CC[C@@H](C)Cl", 1, "2-Chlorobutane", "[CH2]")]
+    panels = []
+    for smiles, c, name, smarts in top_rows:
+        flat = Chem.MolToSmiles(Chem.MolFromSmiles(smiles), isomericSmiles=False)
+        t = u6.topicity(smiles, c)
+        assert t is not None
+        panels += [focus(named(canon(flat), name, f"CH₂ H {t}", hi=(smarts,))), BREAK]
+    ex["u6-topicity"] = {
+        "caption": "Swap each H of the CH₂ for D. Same compound: homotopic. Mirror images: enantiotopic. Diastereomers: diastereotopic, and the H can differ.",
+        "panels": panels[:-1],
+    }
+
+    piece_rows = [("CCCl", "Chloroethane", "Ethyl"), ("CC(C)Cl", "2-Chloropropane", "Isopropyl"), ("CC(C)(C)Cl", "2-Chloro-2-methylpropane", "tert-Butyl")]
+    panels = []
+    for smiles, name, piece in piece_rows:
+        assert u6.PIECES[piece][0] == smiles
+        panels += [focus(named(canon(smiles), name, u6.pattern_text(u6.piece(piece)))), BREAK]
+    ex["u6-pieces"] = {
+        "caption": "Each common piece has its own pattern: an ethyl, an isopropyl, a tert-butyl.",
+        "panels": panels[:-1],
+    }
+
+    iso_rows = [("CCCO", "Propan-1-ol"), ("CC(C)O", "Propan-2-ol"), ("CCOC", "Methoxyethane")]
+    assert len({u6.formula(s) for s, _ in iso_rows}) == 1
+    panels = []
+    for smiles, name in iso_rows:
+        band = "O-H band" if u6.has_oh(smiles) else "no O-H band"
+        panels += [focus(named(canon(smiles), name, f"{band}, {count(u6.h_signals(smiles), 'C-H signal', 'C-H signals')}")), BREAK]
+    ex["u6-isomers"] = {
+        "caption": "Three C₃H₈O isomers. IR splits the alcohols from the ether, then the signal count picks the alcohol.",
+        "panels": panels[:-1],
+    }
+
+    tbuoh, cumene = "CC(C)(C)O", "CC(C)c1ccccc1"
+    ex["u6-solve"] = {
+        "caption": "Degrees first, then IR, then pieces. Zero degrees and an O-H make an alcohol; four degrees and five ring H make a benzene ring with one group.",
+        "panels": [
+            focus(named(tbuoh, "2-Methylpropan-2-ol", f"{count(u6.dou(tbuoh), 'degree', 'degrees')}, {u6.pattern_text(u6.pattern(tbuoh))}")),
+            BREAK,
+            focus(named(cumene, "Propan-2-ylbenzene", f"{count(u6.dou(cumene), 'degree', 'degrees')}, {u6.ring_h(cumene)} ring H")),
+        ],
+    }
+
+    start = "OC1CCCCC1"
+    product = u6.u5_oxidize(start, strong=True)
+    assert product == canon("O=C1CCCCC1"), product
+    ex["u6-rxn-spectra"] = {
+        "caption": "Jones turns cyclohexanol into cyclohexanone. Both give four ¹³C signals, so the IR shows the change: the O-H band goes, a C=O band appears.",
+        "panels": [
+            focus(named(start, "Cyclohexanol", f"O-H band, {count(u6.c_signals(start), '¹³C signal', '¹³C signals')}")),
+            BREAK,
+            focus(named(product, "Cyclohexanone", f"C=O near {u6.co_band(product)} cm⁻¹, {count(u6.c_signals(product), '¹³C signal', '¹³C signals')}", hi=("C=O",))),
         ],
     }
 

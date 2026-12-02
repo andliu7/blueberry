@@ -129,7 +129,9 @@ What breaks the 3 Nov template, and how this plan fixes it:
       `u10-nitrile-red`). The overlap is real (**ASK**, open questions).
     - Malonic and acetoacetic ester syntheses, Claisen and Dieckmann are Unit 9. This unit hands
       them `u8:beta-pattern`, `u8:tetrahedral` and `u8:base-ester-match`.
-    - Carboxylic acid naming (Chad 20.1): spaced items only (**ASK**, as Unit 7 asked).
+    - Acid and derivative naming (Chad 20.1): the naming reference and flashcards carry the
+      rules. No gated lesson teaches ester or amide names. The plan proposes a short one,
+      **u8-naming**, held for the owner (see its block and the open questions).
 - Exam slots fed (outline section 6, Act 2; `nucleophilic_acyl_substitution` about 33 of 100
   points):
   - **Prediction**: "reaction web fill reagent, multistep synthesis, predict product" are this
@@ -207,7 +209,7 @@ What breaks the 3 Nov template, and how this plan fixes it:
 
 | Chad's Prep | Blueberry |
 |---|---|
-| 20.1 naming | spaced items only (**ASK**) |
+| 20.1 naming | naming reference and flashcards; a proposed short lesson, u8-naming, with one quiz item, both held for the owner |
 | 20.2 reactivity order, interconversion summary | u8-ladder; **NEW** u8-syn-web (the F15 web) |
 | 20.3 three mechanisms: anionic, neutral (acyl halide, anhydride), acid-catalysed | u8-tetrahedral (anionic), u8-acylcl-all (neutral), u8-fischer (acid-catalysed) |
 | 20.4 Grignard and Gilman on derivatives | u8-organomet, u8-gilman |
@@ -273,6 +275,10 @@ Changes to the map, all waiting on the owner's yes:
   - u8-synthesis, "Reductions, organometallics and routes" (title moved).
 - **Two NEW spine nodes**, u8-acidity and u8-synthesis. Both move the spine count pinned in
   `reactions.test.ts` and `pathwayUnitShape.test.ts` (**ASK**).
+- **A proposed third node, u8-naming**, fourth in Stage A, after u8-ladder. It is not in the
+  table above and not in any count in this plan, because it is held: nothing is built until the
+  owner picks one of the three options in the open questions. With it, Stage A has four spine
+  lessons and the spine 19.
 - **Spine count**: 16 becomes 18, which keeps every stage within three to seven spine lessons
   (A 3, B 4, C 3, D 3, E 5).
 - **Side-quest anchors.** u8-steglich moves from after fischer to after acylcl-all, because DCC
@@ -500,6 +506,66 @@ the run brief asks.
   2. "Heat will push any conversion up the ladder." Fix: uphill needs an activating reagent;
      heat speeds both directions but does not change which side is favoured.
 - Picture: 8e "Rankings: a sort ladder" and "Resonance" (amide contributors).
+- Video slot: n/a.
+
+### u8-naming: Reading an acid derivative's name (NEW, proposed, held for the owner)
+- Stage / kind / role: A / spine / practice. **NEW** node, no trainer, six items, after
+  u8-ladder, where the learner has just met every family. It exists for one reason: name to
+  structure is 6 points on every Act 2 exam (outline D9, form F5), the outline's own list of
+  what that slot tests includes "ester alkyl first, amide N locants", and nothing gated teaches
+  either. The naming reference at `#/app/naming` and the flashcards state both rules, but a
+  learner can finish the unit without opening them.
+- **Held.** This block is option 1 of the naming question in the open questions. It is not built
+  on the usual default. If the owner picks option 3, delete this block and u8-qb-space-name.
+- Teaches: u8:derivative-names
+- Assumes: u2:priority (which group takes the ending), u8:derivative-classes
+- Primer:
+  - Big question: "Ethyl propanoate and propyl ethanoate use the same two word roots. Are they
+    the same ester?"
+  - Pretest: **NEW u8-nm-ester**.
+  - Ideas:
+    1. An acid ends in -oic acid. Its C=O carbon is C1 and the name carries no number for it.
+    2. An ester's name is two words. The first is the alkyl group on the O. The second is the
+       acid part, with -oate in place of -oic acid.
+    3. An amide ends in -amide. A group on the nitrogen takes the locant N, not a number, and
+       two groups on the same N are written N,N.
+- Worked example (**NEW**):
+  - Problem: draw methyl 3-methylbutanoate.
+  - Steps:
+    1. Two words, the second ending in -oate: an ester.
+    2. "methyl" is the group on the O.
+    3. "3-methylbutanoate" is the acid part: four carbons counted from the C=O carbon, with a
+       methyl on C3.
+    4. The molecule is `COC(=O)CC(C)C`.
+  - Check, 9 Nov: OPSIN reads the name as that SMILES (RDKit canonical form). No stereocentre.
+  - Pool check: the name is not in the Unit 8 pool.
+  - Figure: the skeletal structure, the O-methyl in one colour and the acid part numbered.
+- First step (fade line): "First step: count the words. Two words means an ester, and the first
+  word is the group on the O."
+- Practice, in play order (all **NEW**; every item gives a name and asks for a drawn structure):
+  - **u8-nm-ester** mcq L0 (also the pretest): propyl ethanoate. Key `CCCOC(C)=O`. The main
+    distractor is ethyl propanoate `CCOC(=O)CC`, the two words swapped.
+  - **u8-nm-why-first** mcq L1: "which word of an ester's name is the group on the O, and which
+    came from the acid." Pairs with u8-nm-ester.
+  - **u8-nm-acid** mcq L1: 3-methylbutanoic acid. Key `CC(C)CC(=O)O`. The distractor counts from
+    the wrong end.
+  - **u8-nm-amide** mcq L1: N-methylpropanamide. Key `CCC(=O)NC`. The distractor is butanamide
+    `CCCC(N)=O`, the methyl counted into the chain.
+  - **u8-nm-nn** mcq L2: N-ethyl-N-methylbutanamide. Key `CCCC(=O)N(C)CC`.
+  - **u8-nm-draw** draw L3, last: ethyl 2-methylpropanoate. Key `CCOC(=O)C(C)C`.
+  - Every key and named distractor was read from its name by OPSIN on 9 Nov and canonicalised by
+    RDKit. None has a stereocentre. Of the eight names only ethyl propanoate and butanamide
+    appear in the Unit 8 pool, as option names.
+- Why items: u8-nm-why-first pairs with u8-nm-ester.
+- Say-why mix-ups:
+  1. "The first word of an ester's name is the acid." Fix: the first word is the alkyl group on
+     the O; the acid part is the word ending in -oate.
+  2. "A methyl on the nitrogen makes the chain one carbon longer." Fix: the chain is the acid
+     part only. A group on N is a prefix with the locant N.
+- Not in this lesson, left to the naming reference and the flashcards: acyl chloride, anhydride
+  and nitrile names, -carboxylic acid on a ring, common names. No quiz or exam item in this plan
+  grades them.
+- Picture: 8e skeletal from RDKit for every option; text for the rule.
 - Video slot: n/a.
 
 ### u8-to-acylcl: Climbing to the top: acid to acyl chloride
@@ -1511,9 +1577,11 @@ the guide is owed in round 2.
 | u8-qa-space-u7-co2 (NEW) | Unit 7 `u7:carbonation` in a Stage A setting: C₆H₅MgBr, CO₂, then H₃O⁺ gives benzoic acid `OC(=O)c1ccccc1` (derived); then pick the wash that pulls it into water | u8-quiz-a |
 | u8-qa-space-u2-keq (NEW) | Unit 2, `pka_keq_viability` (cross-cutting, this unit in `reusedIn`): which side acetic acid plus ethoxide favours (acetate and ethanol; 5 against 16), worded as an order with no arithmetic | u8-quiz-a and exam |
 | u8-qb-space-ladder (NEW) | Stage A in Stage B: acetic acid with ethanamine gives a salt; acetyl chloride with ethanamine gives N-ethylacetamide. Pick why they differ | u8-quiz-b and exam |
+| u8-qb-space-name (NEW, **held**) | `u8:derivative-names` from u8-naming, Stage A in Stage B: pick N,N-diethylpropanamide's structure from its name (the 6-point name to structure slot, D9). Key `CCC(=O)N(CC)CC`, read from the name by OPSIN on 9 Nov; not in the pool | u8-quiz-b, and only if u8-naming is built (**ASK**, naming). Without the lesson the item does not exist |
 | u8-qb-space-u5-socl2 (NEW) | Unit 5 `u5:pbr3-socl2`: SOCl₂ on butan-1-ol gives 1-chlorobutane `CCCCCl`; on butanoic acid, butanoyl chloride `CCCC(=O)Cl` (both derived). Same reagent, same job | u8-quiz-b |
 | u8-qc-space-acl (NEW) | Stage B in Stage C: two routes from benzoic acid to ethyl benzoate (SOCl₂ then ethanol, one-way; Fischer, equilibrium). Pick which needs excess ethanol | u8-quiz-c |
 | u8-qc-space-acid (NEW) | Stage A in Stage C: why the product of saponification in excess NaOH is drawn as the carboxylate (pH far above 5) | u8-quiz-c |
+| `u6-nmr-prod-fischer` (built; *moved here 9 Nov*) | Unit 6 `u6:product-by-spectrum` on Fischer esterification, product picked from its ¹H peak table. Held out of u6-rxn-spectra because Unit 6 comes before Unit 8 | u8-quiz-c |
 | u8-qd-space-sapon (NEW) | Stage C in Stage D: phenyl acetate `CC(=O)Oc1ccccc1` with excess NaOH. Derived: acetate and phenol, then phenol (10) deprotonated by excess hydroxide (water 15.7), so phenoxide. Pick the two anions | u8-quiz-d |
 | u8-qd-space-u3-ox (NEW) | Unit 3 `u3:benzylic-ox`: toluene with hot KMnO₄ and bromobenzene via Mg/CO₂ both give benzoic acid (both derived). Pick which adds a carbon | u8-quiz-d and exam |
 | u8-qe-space-u7-hydride (NEW) | Unit 7 `u7:nabh4-lah` with Stage E: methyl 4-formylbenzoate with NaBH₄ gives methyl 4-(hydroxymethyl)benzoate `COC(=O)c1ccc(CO)cc1`; with LiAlH₄, 1,4-benzenedimethanol `OCc1ccc(CO)cc1` (both derived) | u8-quiz-e and exam |
@@ -1531,6 +1599,7 @@ counted. The authored ladder sort in u8-ladder is counted.
 | u8-acidity (NEW) | 1 | 3 (1 moved) | 3 | 1 | u8-acd-bicarb, u8-acd-grignard, u8-acd-draw |
 | u8-tetrahedral | 1 | 5 | 2 NEW | 1 NEW | u8-tet-why-ketone, u8-tet-order, u8-tet-draw |
 | u8-ladder | 1 | 7 (+2 NEW) | 3 (+1 NEW, board retagged) | 1 NEW | u8-lad-why-amide, u8-lad-match, u8-lad-draw |
+| u8-naming (NEW, held) | 1 | 3 | 1 | 1 | u8-nm-nn, u8-nm-draw |
 | u8-to-acylcl | 1 | 5 (+1 NEW) | 2 (+1 NEW why) | 1 NEW | u8-acl-next, u8-acl-why-activate, u8-acl-draw |
 | u8-hvz (side) | 1 | 3 | 3 (+1 NEW why) | 0 | u8-hvz-amino, u8-hvz-stereo |
 | u8-acylcl-all | 1 | 4 (+1 NEW why) | 2 (board retagged) | 1 NEW | u8-all-two, u8-all-match, u8-all-draw |
@@ -1557,7 +1626,8 @@ counted. The authored ladder sort in u8-ladder is counted.
 
 Every lesson holds at least two levels, and every spine lesson now has L2 and L3. No MCQ is L3;
 every drawing and typed synthesis is L3. There is no arithmetic: pKa values are compared, never
-subtracted. There is no naming beyond the names the options already use.
+subtracted. Naming is graded in one place only, u8-naming and its one quiz item, and both are
+held. Everywhere else a name is a caption beside a drawn structure.
 - **ASK**: does the drawing tool take charged species (u8-acd-draw, a carboxylate)? If not, the
   item falls back to "pick the drawn structure" at L2.
 - **ASK**: u8-synthesis has no L1 item. That holds 8g (at least two levels) but makes a steep
@@ -1565,7 +1635,9 @@ subtracted. There is no naming beyond the names the options already use.
 
 ## Checkpoints and test-outs
 - Stage quizzes: every item L2 or L3, no hint, NEW ids. Species not given here are fixed in round
-  2 and checked against the pools before use.
+  2 and checked against the pools before use. Every species a quiz item names is drawn beside
+  its name, so no item below turns on reading a name. The one item that does, u8-qb-space-name,
+  is held behind the lesson that teaches it.
   - **u8-quiz-a, 6 items:**
     - u8-qa-rank (sort L2): benzoyl chloride, benzoic anhydride, methyl benzoate, benzamide by
       reactivity (new family, ladder convention).
@@ -1585,6 +1657,8 @@ subtracted. There is no naming beyond the names the options already use.
     - u8-qb-draw (L3 FB): propanoic acid, SOCl₂, then excess ethanamine. Derived:
       N-ethylpropanamide `CCNC(=O)CC`.
     - Spaced: u8-qb-space-ladder and u8-qb-space-u5-socl2.
+    - Held: u8-qb-space-name (name to structure). It joins the quiz as a seventh item only if
+      the lesson u8-naming is built above it.
   - **u8-quiz-c, 6 items:**
     - u8-qc-arrows (L2, F12): in saponification, pick the one step that takes a one-way arrow.
     - u8-qc-mech-order (sort L2, the mechanism slot): order the Fischer steps with every proton
@@ -1679,6 +1753,9 @@ Weinreb amide at the ketone; that NaBH₄ leaves esters; that cyanide eliminates
 carbon; that diazomethane methylates only the acid O-H; the Kolbe radical join; Le Chatelier.
 
 ## Open questions for the owner
+
+Default for every open question in this plan, the list below and the ones inside the lesson blocks, added 9 Nov. Signing off this unit in `CURRICULUM-OVERVIEW.md` approves the stages, lessons and order. It does not answer these. Until Andrew answers one: (1) if the plan writes a proposal beside the question, the builder builds the proposal and lists it in the build report so it can be reversed; (2) if there is no proposal, that part is not built; (3) if the question is a chemical claim RDKit cannot derive, no student sees the claim until a source is cited. One exception: the naming question in this list has no default, and nothing in it is built until he picks an option.
+
 - ASK: Open the unit on a **NEW** acidity lesson, then tetrahedral, then the ladder, in five
   stages? This moves `SECTION_ENDS` to five sections: "The acid and the ladder", "Up the ladder
   and down", "Esters by equilibrium", "Amides, nitriles and CO₂", "Reductions, organometallics
@@ -1711,10 +1788,23 @@ carbon; that diazomethane methylates only the acid O-H; the Kolbe radical join; 
   - Le Chatelier on Fischer and transesterification.
 
   Keep each as a stated convention, or drop the items that rest on one?
-- ASK: Two why items point forward (u8-hvz-why-alpha to Unit 9's enol, u8-tre-why-match to Unit
-  9's Claisen base). Keep the forward reference, or word them without it?
-- ASK: Carboxylic acid and derivative naming (Chad 20.1) is part of the 6-point naming slot
-  (D9). Spaced items only, or a short side quest here? (Unit 7 asks the same.)
+- Two why items pointed forward (u8-hvz-why-alpha to Unit 9's enol, u8-tre-why-match to Unit
+  9's Claisen base). *Settled 9 Nov by the one-part-at-a-time rule*: both are worded without the
+  forward reference, and Unit 9 makes the link.
+- ASK: Acid and derivative naming (Chad 20.1). The same question as Unit 7, and like it this
+  one has **no default**: nothing in it is built until the owner picks.
+  - The 29 Oct rule says the guide and flashcards carry the naming rules, and a naming question
+    must pay off on a later test. Name to structure is 6 points on every Act 2 exam (D9, F5),
+    and the outline lists "ester alkyl first, amide N locants" among what it tests.
+  - The 29 Sep rule says a question may only combine skills the learner has cleared alone. The
+    earlier draft of this plan said the quizzes would space in name to structure items, with no
+    gated lesson behind them.
+  - Option 1, the proposal: one short gated lesson, **u8-naming**, six items, fourth in Stage A
+    (block above). The quiz item u8-qb-space-name plays only after it.
+  - Option 2: extend `u2-nomen-priority` with these six items and Unit 7's six. That puts esters
+    and amides in Unit 2, six units before they are used.
+  - Option 3: no graded naming item in this unit. Naming stays in the reference and flashcards.
+  - One answer can cover Units 7 and 8.
 - ASK: Where does the NEW u0:keto-enol primer live? Shared with the other plans' u0 proposals.
 - ASK: Add `nucleophilic_acyl_substitution` to the `reusedIn` of
   `conjugate_base_stability_argument` and of `ewg_edg_rubric`?
@@ -1724,3 +1814,27 @@ carbon; that diazomethane methylates only the acid O-H; the Kolbe radical join; 
   picture), and a 3-D model of the decarboxylation ring: worth building, or text and 2-D only?
 - ASK: Exam size. u8-ex-space-u6-ir would make 21 items; swap it in for u8-ex-space-u5-ox?
 - ASK: u8-synthesis has no L1 item. Add one, or keep it as the unit's hard lesson?
+
+## Standing-rule check, 9 Nov 2026
+
+Checked against the owner's rules of 29 Sep, 29 Oct and 3 Nov. What broke a rule is fixed above
+and listed here.
+
+| Rule | Result |
+|---|---|
+| Naming must pay off on a test | **Open, owner decision**, the same one as Unit 7. Ester and amide naming pays off (6 points, Act 2). The guide and flashcards carry the rules. Whether the game also grades it is the naming question in the open questions. |
+| Context before ortho, meta, para | Holds. No item turns on a ring position. |
+| One part at a time | **Holds, with one part held.** The 9 Nov draft broke it: it promised name to structure items in the quizzes and no gated lesson taught ester or amide names. Now the one such item, u8-qb-space-name, is held and plays only if the lesson u8-naming is built before it. Every other quiz item draws the species it names. Two why items leaned on Unit 9; they are reworded. Routes (u8-synthesis) come last, and every quiz route uses steps from its own stage or an earlier one. The Fischer product-from-spectrum question held back from Unit 6 arrives in u8-quiz-c as a spaced item. |
+| No "too close to call" answer | Holds. Fischer and transesterification say "about equal" in the explanation only, which is where the 3 Nov ruling puts it. |
+| Draw structures | Holds in the plan. `u8-lad-match` shows condensed formulas today and the plan already redraws it. All 151 MCQs have a figure or drawn options. |
+
+## Built against planned, rechecked 13 Nov 2026
+
+Counted from `src/game/demo/pathwayMap.ts` and `src/game/content/u8/pools.ts` on 13 Nov 2026; the map is unchanged since 4 Nov.
+
+- Built and playable: 24 lessons (16 spine, 8 side quests) with 148 pool items (9 Nov: 146), a guide and a
+  section deck.
+- Proposed and held for the owner: a third lesson, u8-naming (six items), and its quiz item.
+- Planned and not built: two lessons (u8-acidity, u8-synthesis); five stage quizzes with chests;
+  the new stage order (acid and ladder first, decarboxylation moved up); the lesson chain; the
+  redrawn ladder board; the new items listed in each lesson block.

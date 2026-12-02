@@ -31,7 +31,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { hashParam, hrefForLesson, hrefForTab } from "../../app/routes";
+import { hashParam, hrefForLesson, hrefForSandbox, hrefForTab } from "../../app/routes";
 import { navigate } from "../../app/useHashRoute";
 import { progress } from "../../app/progress";
 import type { MechanismBeat, ResonanceBeat } from "../../beats/types";
@@ -235,6 +235,25 @@ export function TrainerTab({ reducedMotion }: TrainerTabProps) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4 p-4 pb-10 md:p-6">
       <h1 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">Train</h1>
+      {/* The sandbox (gauntlet 30 Nov). The owner's 15 Nov plan swaps it into Train's bar slot; until that swap is approved it is reached from here. */}
+      <a
+        href={hrefForSandbox()}
+        className="flex items-center gap-3 rounded-2xl border-2 border-bb-border/50 bg-bb-card p-3 text-bb-foreground no-underline shadow-[0_3px_0_rgb(111_127_174/0.45)] hover:bg-bb-muted focus-visible:outline-3 focus-visible:outline-bb-ring"
+      >
+        <span className="grid h-11 w-11 place-items-center rounded-xl bg-bb-primary text-bb-primary-foreground" aria-hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <circle cx="12" cy="12" r="3" />
+            <circle cx="5" cy="6" r="2" />
+            <circle cx="19" cy="6" r="2" />
+            <circle cx="12" cy="20" r="2" />
+            <path d="M10 10.5 6.5 7.3M14 10.5l3.5-3.2M12 15v3" />
+          </svg>
+        </span>
+        <span className="flex flex-col">
+          <span className="font-bold">Sandbox</span>
+          <span className="text-scale-sm text-bb-muted-foreground">Build a molecule, turn it in 3-D, find its stereocenters.</span>
+        </span>
+      </a>
       <ProblemBrowser onPick={openPlayable} />
     </div>
   );

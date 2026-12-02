@@ -112,7 +112,9 @@ What breaks the 3 Nov template, and how this plan fixes it:
   - Taught in other units:
     - Reductive amination is `u10-red-amination`.
     - Carbonation's acid product and the derivative ladder are Unit 8.
-    - Carbonyl naming is `u2-nomen-priority` plus spaced items (see the open questions).
+    - Carbonyl naming: `u2-nomen-priority` teaches which group takes the ending, on rings only.
+      Nothing gated teaches -al, -one or oxo on a chain. The plan proposes a short lesson,
+      **u7-naming**, held for the owner (see its block and the open questions).
 - Exam slots fed (outline section 6, Act 2):
   - **Prediction**: the three addition topics are about 34 points together, across mechanism,
     predict product, fill reagent, multistep synthesis and explain why. This is the largest share.
@@ -183,7 +185,7 @@ What breaks the 3 Nov template, and how this plan fixes it:
 |---|---|
 | 19.3 (addition, aldehyde beats ketone, hydration in acid and base) | u7-mechanism and u7-hydration |
 | 19.4a (hemiacetal, acetal by equivalents, hydrolysis) | u7-acetal |
-| 19.4a (glucose hemiacetals) | Unit 13 |
+| 19.4a (glucose hemiacetals) | Unit 13, u13-hemiacetal (`UNIT-13-PLAN.md`) |
 | 19.4b | u7-protect |
 | 19.5 (imines, enamines, both hydrolyses) | u7-imine and u7-enamine |
 | 19.5 (Wolff-Kishner) | u7-to-ch2 |
@@ -197,8 +199,10 @@ What breaks the 3 Nov template, and how this plan fixes it:
 
 What is not taught here, and why:
 - **19.1 naming.** The owner rule is nomenclature only where it pays off on a test. Carbonyl
-  naming does pay off (6 points, Act 2, every semester), but `u2-nomen-priority` already teaches
-  suffix priority. This plan adds spaced naming items rather than a lesson (**ASK**).
+  naming does pay off (6 points, Act 2, every semester). `u2-nomen-priority` teaches suffix
+  priority on rings, and it does not teach -al, -one or oxo. A quiz item that grades those needs
+  a lesson first, so the plan proposes **u7-naming** and holds both the lesson and the quiz item
+  until the owner picks (**ASK**, open questions).
 - **19.2 synthesis of aldehydes and ketones.** The routes belong to Units 3 and 5 (PCC,
   Friedel-Crafts acylation) and Orgo I (alkyne hydration, ozonolysis). They enter here as spaced
   items only.
@@ -241,6 +245,10 @@ Changes to the map, all waiting on the owner's yes:
   - u7-synthesis, "Wittig, enones and routes".
 - **Two NEW spine nodes**, u7-faces and u7-synthesis. Both move the spine count pinned in
   `reactions.test.ts` (**ASK**).
+- **A proposed third node, u7-naming**, second in Stage A, between u7-mechanism and u7-grignard.
+  It is not in the table above and not in any count in this plan, because it is held: nothing is
+  built until the owner picks one of the three options in the open questions. With it, Stage A
+  has five spine lessons and the spine 14.
 - **u7-bisulfite** has no pool and no outline weight (the outline does not name it). The proposal
   is to *drop* it, or keep it `mentionOnly` (**ASK**).
 - **Side-quest anchors.** u7-cyanohydrin gains `after: ["u7-hydration"]`, because cyanide addition
@@ -323,6 +331,68 @@ Dependency checks (the 3a rules for `test/u7LessonPath.test.ts`, NEW):
   - the δ+/δ− ends of propanone's C=O;
   - one arrow from the nucleophile to C and one from the π bond to O, ending on the alkoxide;
   - H3O⁺ as a second, separate step.
+
+### u7-naming: Reading a carbonyl name (NEW, proposed, held for the owner)
+- Stage / kind / role: A / spine / practice. **NEW** node, no trainer, six items. It exists for
+  one reason: u7-quiz-a grades a name to structure item (the 6-point Act 2 slot, outline D9 and
+  form F5), and until 9 Nov nothing gated taught the rules that item needs. The naming reference
+  at `#/app/naming` and the flashcards state them, but a learner can reach the quiz without
+  opening either. Outline D9 puts carbonyl naming here: "immediately before any carbonyl
+  reaction".
+- **Held.** This block is option 1 of the naming question in the open questions. It is not built
+  on the usual default. If the owner picks option 3, delete this block and u7-qa-space-name.
+- Teaches: u7:al-one-oxo
+- Assumes: u2:priority (which group takes the ending), u7:carbonyl-polarity
+- Primer:
+  - Big question: "The exam gives you a name and asks for the molecule. Which part of the name
+    do you read first?"
+  - Pretest: **NEW u7-nm-al**.
+  - Ideas:
+    1. Read the ending first. -al is an aldehyde, -one is a ketone.
+    2. An aldehyde carbon is the end of its chain, so it is C1 and the name carries no number
+       for it. A ketone can sit anywhere, so its number is written.
+    3. Number the chain from the end that gives the group in the ending the lowest number. The
+       other groups take what is left.
+    4. Only one group gets the ending. An aldehyde outranks a ketone (Unit 2's table), so in a
+       molecule with both, the ketone is written "oxo" in front.
+- Worked example (**NEW**):
+  - Problem: draw 3-oxobutanal.
+  - Steps:
+    1. The ending is -al: an aldehyde, and its carbon is C1.
+    2. "butan" is four carbons.
+    3. "3-oxo" is a C=O on C3 that lost the ending to the aldehyde.
+    4. The molecule is `CC(=O)CC=O`.
+  - Check, 9 Nov: OPSIN reads the name as that SMILES (RDKit canonical form). No stereocentre.
+  - Pool check: the name is not in the Unit 7 pool.
+  - Figure: the skeletal structure with C1 to C4 numbered.
+- First step (fade line): "First step: read the ending. It tells you the group at the top of the
+  table, and where to start counting."
+- Practice, in play order (all **NEW**; every item gives a name and asks for a drawn structure,
+  the direction the exam asks and the one outline section 8 recommends for grading):
+  - **u7-nm-al** mcq L0 (also the pretest): pentanal. Pick the structure. Key `CCCCC=O`.
+  - **u7-nm-one** mcq L1: pentan-2-one against pentan-3-one, both drawn. Keys `CCCC(C)=O` and
+    `CCC(=O)CC`.
+  - **u7-nm-why-number** mcq L1: "why does pentanal carry no number and pentan-2-one carry one."
+    Pairs with u7-nm-one.
+  - **u7-nm-branch** mcq L1: 4-methylpentan-2-one. Key `CC(=O)CC(C)C`. The distractor numbers
+    from the wrong end.
+  - **u7-nm-oxo** mcq L2: 5-oxohexanal. Key `CC(=O)CCCC=O`. The distractors are drawn by the
+    generator from the named mistakes: the two groups swapped, and the chain one carbon short.
+  - **u7-nm-draw** draw L3, last: 2-methylpentan-3-one. Key `CCC(=O)C(C)C`.
+  - All six keys were read from the names by OPSIN on 9 Nov and canonicalised by RDKit. None has
+    a stereocentre. None of the six structures is a SMILES literal in the Unit 7 pool; pentanal,
+    pentan-2-one and pentan-3-one do appear there as option names, which is the point of the
+    lesson.
+- Why items: u7-nm-why-number pairs with u7-nm-one.
+- Say-why mix-ups:
+  1. "A ketone is always written -one." Fix: only the highest group gets the ending. Beside an
+     aldehyde or an acid, the ketone is "oxo".
+  2. "Number from the end that gives the methyl the low number." Fix: the group in the ending
+     gets the lowest number first.
+- Not in this lesson, left to the naming reference and the flashcards: -carbaldehyde on a ring,
+  E and Z inside a name, common names. No quiz or exam item in this plan grades them.
+- Picture: 8e skeletal from RDKit for every option; text for the rule.
+- Video slot: n/a.
 
 ### u7-grignard: Grignard, organolithium and acetylide addition
 - Stage / kind / role: A / spine / practice (*reordered* from seventh to second; plays
@@ -1264,7 +1334,8 @@ reaches CH₂" (NaBH4) and "always adds one atom" (BV ring).
 |---|---|---|
 | u7-qa-space-u2-keq (NEW) | Unit 2 Stage A, `pka_keq_viability`: why a Grignard addition never runs backwards. Alkoxide (alcohol 16) against carbanion (alkane 50), from the ladder, worded as an order with no arithmetic | u7-quiz-a and exam |
 | u7-qa-space-u5-ox (NEW) | Unit 5, `oxidation_state_ladder`: pentan-1-ol, PCC, then CH3MgBr, then H3O⁺. Derived: pentanal `CCCCC=O`, then hexan-2-ol `CCCCC(C)O` | u7-quiz-a |
-| u7-qa-space-name (NEW) | Unit 2 `u2-nomen-priority` applied to a carbonyl: pick 4-oxopentanal's structure from its name (the 6-point name to structure slot, D9) | u7-quiz-a (**ASK**, naming) |
+| `u6-nmr-prod-ketone-reduction`, `u6-nmr-prod-aryl-ketone-reduction` (built; *moved here 9 Nov*) | Unit 6 `u6:product-by-spectrum` on a reaction this stage teaches: NaBH4 on a ketone, product picked from its ¹H peak table. Held out of u6-rxn-spectra because Unit 6 comes before the hydride lesson | u7-quiz-a |
+| u7-qa-space-name (NEW, **held**) | `u7:al-one-oxo` from u7-naming, with Unit 2's suffix table: pick 4-oxohexanal's structure from its name (the 6-point name to structure slot, D9). Key `CCC(=O)CCC=O`, read from the name by OPSIN on 9 Nov. *Changed 9 Nov* from 4-oxopentanal, which the built item u7-pro-which already draws | u7-quiz-a, and only if u7-naming is built (**ASK**, naming). Without the lesson the item is pulled and the quiz has seven items |
 | u7-qb-space-grg (NEW) | Stage A Grignard inside a Stage B protection: 5-bromopentan-2-one `CC(=O)CCCBr`, with diol and H⁺, then Mg, CO2, then H3O⁺. Derived: 2-(3-bromopropyl)-2-methyl-1,3-dioxolane, then 5-oxohexanoic acid `CC(=O)CCCC(=O)O` | u7-quiz-b and exam |
 | u7-qb-space-faces (NEW) | Stage A faces in a new setting: propanal and HCN (Stage B cyanohydrin), how many stereoisomers | u7-quiz-b |
 | u7-qc-space-acetal (NEW) | Stage B in Stage C: which survives NaBH4 and which falls apart in H3O⁺, of an acetal and an imine in one molecule (claims to derive; species fixed in round 2) | u7-quiz-c |
@@ -1284,6 +1355,7 @@ counted.
 | u7-mechanism | 1 | 4 (+1 NEW why) | 3 (+1 NEW why) | 1 NEW | u7-mech-reactive, u7-mech-racemic, u7-mech-draw |
 | u7-grignard | 1 | 5 (+1 NEW) | 4 (+1 NEW why, board retagged) | 1 NEW | u7-grg-proton, u7-grg-retro, u7-grg-draw |
 | u7-hydride | 1 | 2 | 4 (+1 NEW why; ladder tagged) | 1 NEW | u7-hdr-nabh4-ester, u7-hdr-racemic, u7-hdr-draw |
+| u7-naming (NEW, held) | 1 | 3 | 1 | 1 | u7-nm-oxo, u7-nm-draw |
 | u7-faces (NEW) | 1 | 2 | 3 | 1 | u7-fa-product, u7-fa-reverse, u7-fa-draw |
 | u7-mpv (side) | 1 | 3 | 2 | 0 | u7-mpv-enal |
 | u7-cannizzaro (side) | 1 | 4 (+1 NEW why) | 2 | 0 | u7-can-crossed |
@@ -1305,22 +1377,27 @@ counted.
 
 Every lesson holds at least two levels, and every spine lesson now has L2 and L3. No MCQ is L3;
 every drawing and typed synthesis is L3. There is no arithmetic: pKa values are compared, never
-subtracted. There is no naming beyond the names the options already use.
+subtracted. Naming is graded in one place only, u7-naming and its one quiz item, and both are
+held. Everywhere else a name is a caption beside a drawn structure.
 - **ASK**: does the drawing tool grade wedges? u7-fa-draw turns on one. If it does not, the item
   falls back to "pick the drawn structure" at L2, and u7-faces' L3 is dropped.
 - **ASK**: do E/Z go ungraded on the imine and enamine drawings?
 
 ## Checkpoints and test-outs
 - Stage quizzes: every item L2 or L3, no hint, NEW ids. Species are fixed in round 2 and checked
-  against the pool before use.
+  against the pool before use. Every species a quiz item names is drawn beside its name, so no
+  item below turns on reading a name. The one item that does, u7-qa-space-name, is held behind
+  the lesson that teaches it.
   - **u7-quiz-a, 7 items:**
     - u7-qa-alcohol-class (L2): pick the carbonyl and Grignard pair for a named 2° alcohol.
     - u7-qa-chemo (L2): NaBH4 or LiAlH4 on a keto ester.
     - u7-qa-face (L2): name the face from a 3-D view.
     - u7-qa-why-oneway (L2): why a hydride addition does not reverse.
     - u7-qa-draw (L3 FB): draw a Grignard product with its stereocentre as both enantiomers.
-    - Spaced: u7-qa-space-u2-keq and u7-qa-space-u5-ox. u7-qa-space-name is held pending the
-      naming ASK.
+    - Spaced: u7-qa-space-u2-keq and u7-qa-space-u5-ox.
+    - Held: u7-qa-space-name (name to structure, the exam's direction). It joins the quiz as an
+      eighth item only if the lesson u7-naming is built above it. No quiz in this unit grades a
+      name the learner has not been taught to read in a gated lesson.
   - **u7-quiz-b, 7 items:**
     - u7-qb-hydrate-rank (sort L2): rank by hydrate at equilibrium (convention-flagged).
     - u7-qb-acetal-stoich (L2).
@@ -1417,6 +1494,9 @@ thioacetal with Raney Ni, oxime, Jones, HWE, BV) were checked by a third script,
 SMILES named above. Pool collisions for those eight are still owed in round 2.
 
 ## Open questions for the owner
+
+Default for every open question in this plan, the list below and the ones inside the lesson blocks, added 9 Nov. Signing off this unit in `CURRICULUM-OVERVIEW.md` approves the stages, lessons and order. It does not answer these. Until Andrew answers one: (1) if the plan writes a proposal beside the question, the builder builds the proposal and lists it in the build report so it can be reversed; (2) if there is no proposal, that part is not built; (3) if the question is a chemical claim RDKit cannot derive, no student sees the claim until a source is cited. One exception: the naming question in this list has no default, and nothing in it is built until he picks an option.
+
 - ASK: Open the unit on carbon and hydride nucleophiles (Stage A), with hydrates and acetals second?
   This moves `SECTION_ENDS` to four sections: "Grignards, hydrides and faces", "Hydrates and
   acetals", "Imines, enamines and CH₂", "Wittig, enones and routes".
@@ -1426,8 +1506,23 @@ SMILES named above. Pool collisions for those eight are still owed in round 2.
 - ASK: Move u7-to-ch2 into Stage C, beside the imine, because the hydrazone is an imine?
 - ASK: Re-hang the side quests: cyanohydrin after hydration, ald-to-acid after imine, BV after
   12v14?
-- ASK: Carbonyl naming is worth 6 points on every Act 2 exam (D9). Is it enough to space it in from
-  `u2-nomen-priority` (u7-qa-space-name), or should it be a short side quest here?
+- ASK: Carbonyl naming. Two of the owner's rules pull against each other here, so this one is
+  his to settle and has **no default**: nothing in it is built until he picks.
+  - The 29 Oct rule says the guide and flashcards carry the naming rules, and a naming question
+    must pay off on a later test. This one does: name to structure is 6 points on every Act 2
+    exam (D9, F5).
+  - The 29 Sep rule says a question may only combine skills the learner has cleared alone. The
+    earlier draft of this plan put a name to structure item in u7-quiz-a with no gated lesson
+    behind it. `u2-nomen-priority` teaches which group takes the ending, on rings. It does not
+    teach -al, -one or oxo.
+  - Option 1, the proposal: one short gated lesson, **u7-naming**, six items, second in Stage A
+    (block above). The quiz item u7-qa-space-name plays only after it.
+  - Option 2: extend `u2-nomen-priority` with the same six items. This puts chain aldehydes and
+    ketones in Unit 2, five units before they are used, and adds back to a naming lesson the
+    owner cut on 9 Nov.
+  - Option 3: pull u7-qa-space-name. Naming stays in the reference and flashcards only, and the
+    game never grades the 6-point slot.
+  - Unit 8 asks the same question about ester and amide names. One answer can cover both.
 - ASK: Enamine regiochemistry (u7-enm-kvt). The course labels the less substituted enamine
   "kinetic, major". Standard texts give strain, not rate, as the reason, and RDKit cannot decide
   it. Ship it with the course's label, reword it, or drop it?
@@ -1450,8 +1545,9 @@ SMILES named above. Pool collisions for those eight are still owed in round 2.
   - formaldehyde oxidised in the crossed Cannizzaro.
 
   Keep each as a stated convention, or drop the items that rest on one?
-- ASK: Two why items point forward (Cannizzaro "the α-H lets base do other chemistry", derivative
-  tests "an ester has a leaving group"). Keep the forward reference, or word them without it?
+- Two why items pointed forward (Cannizzaro "the α-H lets base do other chemistry", derivative
+  tests "an ester has a leaving group"). *Settled 9 Nov by the one-part-at-a-time rule*: both are
+  worded without the forward reference. Unit 8 and Unit 9 make the link when they get there.
 - ASK: Where do the NEW u0 primers live (u0:polar-bond, u0:chirality, u0:ez)? This is shared with
   the other plans' proposals.
 - ASK: `protecting_group_strategy` `introducedIn`: here (the outline) or Unit 5 (the Unit 5 plan's
@@ -1459,3 +1555,29 @@ SMILES named above. Pool collisions for those eight are still owed in round 2.
 - ASK: Add `carbonyl_chemistry` to `ewg_edg_rubric`'s `reusedIn` (the hydrate equilibria use it)?
 - ASK: A hydration energy diagram with no numbers (u7-hydration picture): acceptable, or text only?
 - ASK: Exam size. u7-ex-space-u6-ir would be a 21st item; swap it for u7-der-semi?
+
+## Standing-rule check, 9 Nov 2026
+
+Checked against the owner's rules of 29 Sep, 29 Oct and 3 Nov. What broke a rule is fixed above
+and listed here.
+
+| Rule | Result |
+|---|---|
+| Naming must pay off on a test | **Open, owner decision.** Carbonyl naming pays off (6 points, Act 2). The guide and flashcards carry the rules. Whether the game also grades it is the naming question in the open questions. |
+| Context before ortho, meta, para | Holds. Aryl groups are drawn; no item turns on a ring position. |
+| One part at a time | **Holds, with one part held.** The 9 Nov draft broke it: u7-quiz-a graded a name to structure item and no gated lesson taught -al, -one or oxo. Now the item is held and plays only if the lesson u7-naming is built before it, so no state of the plan grades an untaught skill. Two why items leaned on Unit 8 and Unit 9 ideas; they are reworded. u7-protect follows the Grignard and hydride lessons it protects against, and u7-synthesis is the last lesson. The two NaBH4 product-from-spectrum questions held back from Unit 6 arrive in u7-quiz-a as spaced items. |
+| No "too close to call" answer | Holds. The Baeyer-Villiger order shows 2° and aryl as level, and the generator refuses any item that turns on that pair. |
+| Draw structures | Holds. All 117 MCQs have a figure or drawn options. |
+
+## Built against planned, rechecked 13 Nov 2026
+
+Counted from `src/game/demo/pathwayMap.ts` and `src/game/content/u7/pools.ts` on 13 Nov 2026; the map is unchanged since 4 Nov.
+
+- Built and playable: 19 lessons (11 spine, 8 side quests) with 119 pool items (9 Nov: 117), a guide and a
+  section deck. u7-bisulfite is on the map with nothing behind it.
+- Proposed and held for the owner: a third lesson, u7-naming (six items), and its quiz item.
+- Planned and not built: two lessons (u7-faces for Re and Si, u7-synthesis); four stage quizzes
+  with chests; the new stage order (carbon and hydride first); the lesson chain (links, primers,
+  worked examples, say-why mix-ups); the new items listed in each lesson block.
+- Every outline skill for the three addition topics has a lesson or an item. The cyclic imine is
+  built already as `u7-imn-ring`.

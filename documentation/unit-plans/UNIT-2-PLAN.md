@@ -239,6 +239,10 @@ Levels: L0 meet, L1 one rule, L2 combine or subtle, L3 produce. **FB** marks a f
   CH2, both ortho and the para carbon across five resonance forms). Figure: all forms with curved
   arrows from RDKit bond orders. Not in the pool (pool uses benzene, the cyclopentadienyl anion,
   phenoxide, COT). It previews why ortho and para matter before any naming, as the owner asked.
+  *Added 9 Nov*: this is the first place the words ortho, meta and para appear, so the figure
+  labels the ring once (ortho: the carbon next door; meta: one further; para: straight across)
+  and the lesson's first card says the same in one line. The words are tools here; naming with
+  them waits for u2-nomen.
 - First step: "First step: find the charge or lone pair next to the ring's pi bonds, and push
   the nearest pi pair toward it."
 - Practice: u2t-res-meet-lengths mcq L0, u2t-res-meet-cp mcq L0, u2t-res-cp-acid mcq L1,
@@ -518,17 +522,28 @@ withdrawers on rings with no acid to anchor the rubric to.
   (4) meta-ethylphenol is the same compound with two groups, so o/m/p is allowed. Not in the pool.
   Name to be checked by OPSIN round-trip, as `u2_energy_figures.py` already does.
 - First step: "First step: find the group that gives the parent name; its carbon is C1."
-- Practice: today 23 items all L1. Proposal: the seven context items first and *retagged*:
-  u2-nom-res-donor L0, u2-nom-res-wd L0, u2-nom-eas-donor L1, u2-nom-eas-wd L1, u2-nom-eas-halogen
-  L1, u2-nom-rate L1, u2-nom-snar L1; then naming: u2-nom-why-numbers L1, u2-nom-xylene L1,
-  u2-nom-meta L1, u2-nom-phenol L1, u2-nom-benzoic L1, u2-nom-anisole L1, u2-nom-benzaldehyde L1,
-  u2-nom-benzyl L1, u2-nom-phenyl L1, u2-nom-chlorophenol L1; then the L2 ones (*retagged*,
-  two rules at once): u2-nom-benzoic-subs L2, u2-nom-dinitrophenol L2, u2-nom-nitroaniline L2,
-  u2-nom-chlorotoluene L2, u2-nom-tribromo L2, u2-nom-alphabetical L2. **NEW u2-nom-draw-name**
-  draw L3 last (name to structure, the Act 2 exam form). **ASK**: 24 items is too long; the
-  owner's ROI rule suggests cutting to about 14 (proposal: drop u2-nom-benzyl or u2-nom-phenyl,
-  keep one; drop u2-nom-tribromo; fold u2-nom-rate into u2-nom-eas-donor). Nothing is cut without
-  his yes.
+- Practice: today 23 items, all L1 and nearly all "Name this compound". *Changed 9 Nov* to meet
+  the 29 Oct rule (a naming question must pay off on a later test; the guide and flashcards carry
+  the rules). The lesson keeps 14 of the 23 and gains one drawing:
+  - Context first, six items: u2-nom-res-donor L0, u2-nom-res-wd L0, u2-nom-eas-donor L1 (takes
+    over u2-nom-rate's ring-speed question), u2-nom-eas-wd L1, u2-nom-eas-halogen L1,
+    u2-nom-snar L1.
+  - Then naming, four items at L1: u2-nom-why-numbers (why numbers in some names and o, m, p in
+    others), u2-nom-meta, u2-nom-phenol, u2-nom-benzoic.
+  - Then four at L2, two rules at once: u2-nom-benzoic-subs, u2-nom-nitroaniline,
+    u2-nom-chlorotoluene, u2-nom-alphabetical. These four flip to name to structure (the name is
+    given, the options are drawn rings), because that is the direction the Act 2 exam asks and
+    the one outline section 8 recommends.
+  - **NEW u2-nom-draw-name** draw L3 last (name to structure).
+  - *Moved out of the lesson* into the Unit 2 guide and the section deck as flashcards, nine
+    items: u2-nom-rate (folded into u2-nom-eas-donor), u2-nom-xylene, u2-nom-anisole,
+    u2-nom-benzaldehyde, u2-nom-benzyl, u2-nom-phenyl, u2-nom-chlorophenol, u2-nom-dinitrophenol,
+    u2-nom-tribromo. The flashcards carry the parent names with each structure drawn, as examples
+    in priority order the way he listed them on 29 Oct (benzoic acid, acetophenone, phenol...);
+    the order itself comes from the suffix table in u2-nomen-priority, not from this plan.
+  - u2-nom-benzyl's prompt today types the group as a formula ("Benzyl is C6H5CH2"). On its
+    flashcard the group is drawn.
+  - The generator is not touched until the owner says yes to this list.
 - Why items: u2-nom-why-numbers (L1) pairs with u2-nom-chlorotoluene (kept).
 - Say-why mix-ups:
   1. "Ortho, meta and para work for any number of groups." Fix: they name a pair of groups only;
@@ -632,7 +647,7 @@ Counts after the retags and moves above (existing + NEW).
 | u2-nmr (side) | 2 | 2 | 3 | 0 | u2-nmr-both-ends, u2-nmr-thiophene |
 | u2-phenol (NEW) | 2 | 3 (+2 NEW why) | 3 | 1 | u2-phen-ome-meta, u2-phen-ladder, u2t-ewg-nitrophenol |
 | u2-ewg-edg | 2 | 2 (+1 NEW why) | 4 | 0 | u2t-ewg-eas, u2t-ewg-halogen, u2-ewg-rank |
-| u2-nomen | 2 | 15 | 6 | 1 NEW | the six L2 naming items |
+| u2-nomen | 2 | 8 | 4 | 1 NEW | the four L2 naming items |
 | u2-nomen-priority | 1 | 4 (+1 NEW why) | 2 | 1 NEW | u2t-np-ketone, u2t-np-alpha |
 
 Every lesson now holds at least two levels. No MCQ is L3; every drawing is L2 or L3. No arithmetic
@@ -651,7 +666,7 @@ typed; **ASK** above).
     `c1cscn1`: which pair is counted), u2-qb-base (L2, which N of a ring is basic), u2-qb-draw
     (L3, draw the conjugate acid of a ring base), spaced u2-qb-space-keq, u2-qb-space-ind.
   - u2-quiz-c, 8 items: u2-qc-phen-rank (sort L2), u2-qc-ewg-why (L2), u2-qc-halogen (L2),
-    u2-qc-name (L2, structure to name), u2-qc-priority (L2), u2-qc-draw (L3, name to structure),
+    u2-qc-name (L2, name to structure, *changed 9 Nov* to the exam's direction), u2-qc-priority (L2), u2-qc-draw (L3, name to structure),
     spaced u2-qc-space-aromatic, u2-qc-space-pyrrole.
   - All SMILES for quiz items are to be checked in round 2 before the generators run; the three
     named here parse in RDKit (`scratchpad/units/u2/check_plan_smiles.py` covers the worked
@@ -689,6 +704,9 @@ planarity calls; RDKit's benzyl cation forms put + on the CH2, both ortho and th
 only; para CN and para CHO reach the substituent heteroatom, meta ones do not.
 
 ## Open questions for the owner
+
+Default for every open question in this plan, the list below and the ones inside the lesson blocks, added 9 Nov. Signing off this unit in `CURRICULUM-OVERVIEW.md` approves the stages, lessons and order. It does not answer these. Until Andrew answers one: (1) if the plan writes a proposal beside the question, the builder builds the proposal and lists it in the build report so it can be reversed; (2) if there is no proposal, that part is not built; (3) if the question is a chemical claim RDKit cannot derive, no student sees the claim until a source is cited.
+
 - ASK: Change Unit 2's nodes from `gate` to `spine`/`branch` so it plays as a lesson unit with
   stages? This moves the inventory pin in `reactions.test.ts` (100 spine) and ends the
   "checkpoint unit" draw. It also bears on the open STATUS item "Unit 2's first lesson shows
@@ -699,8 +717,9 @@ only; para CN and para CHO reach the substituent heteroatom, meta ones do not.
 - ASK: Add the NEW phenol lesson (u2-phenol) to open Stage C? It is the outline's EWG/EDG teaching
   site and Unit 3's directing effects lean on it.
 - ASK: u2-nmr becomes a side quest (spectroscopy is Unit 6; the exam still draws two of its items).
-- ASK: Cut u2-nomen from 23 to about 14 items (proposal in its block). Nothing is cut without
-  your yes.
+- ASK: u2-nomen goes from 23 items to 14 plus one drawing (list in its block, changed 9 Nov under
+  your 29 Oct naming rule). Nine items move to the guide and the flashcards, and the four L2 items
+  flip to name to structure. Yes, or name the items you want back.
 - ASK: Is a typed Keq exponent (u2e-calc-*) L2 or L3? And should the six calc items be their own
   short lesson?
 - ASK: [14]annulene as the annulene worked example needs a planarity ruling (commonly taught
@@ -717,3 +736,29 @@ only; para CN and para CHO reach the substituent heteroatom, meta ones do not.
   methoxyphenols, nitrophenols, cresol, cyclopentadiene, p-xylene shifts) are recalled
   literature values flagged **verify**. Round 2 checks each against a cited table before any item
   uses it; the taught output is always an order, never a number.
+
+## Standing-rule check, 9 Nov 2026
+
+Checked against the owner's rules of 29 Sep, 29 Oct and 3 Nov. What broke a rule is fixed above
+and listed here.
+
+| Rule | Result |
+|---|---|
+| Naming must pay off on a test | **Fixed.** u2-nomen was 23 items, 16 of them "Name this compound". It keeps 14, the L2 items and the quiz item ask name to structure, and nine items move to the guide and flashcards. No item names cyclooctatetraene or tells fused-ring drawings apart: `u2-huckel-anthracene`, `u2-huckel-naph` and `u2-ann-cot` ask for an electron count or a class, with the ring drawn. |
+| Context before ortho, meta, para | **Fixed.** Stage order already put what a group does before what it is called. The words themselves first appear in u2-resonance, which now labels the ring once. u2-nom-why-numbers stays as the "why numbers here and o, m, p there" item. |
+| One part at a time | Holds. No item joins two skills before each has its own lesson. The phenol rubric (u2-phenol) comes after induction, ring resonance and Keq. |
+| No "too close to call" answer | Holds. No option says the rule cannot decide. u2-phen-ome-meta is dropped, not softened, if the cited pKa table does not separate the three. |
+| Draw structures | One break in the built pool: u2-nom-benzyl types a formula in its prompt. It leaves the lesson (above). Every other MCQ has a figure or drawn options. |
+
+## Built against planned, rechecked 13 Nov 2026
+
+Counted from `src/game/demo/pathwayMap.ts` and the three pool files on 13 Nov 2026; the map is unchanged since 4 Nov.
+
+- Built and playable: 12 lessons, all drawn as `gate` nodes; 128 lesson-pool entries in u2 and
+  u2tools by a count of the files on 13 Nov (123 on 9 Nov) (the 4 Nov inventory above counted 128 with the ladders
+  and boards), plus the u2energy set; a guide and a section deck.
+- Planned and not built: the u2-phenol lesson; three stages with quizzes and chests; a worked
+  example and two say-why mix-ups for each of the 13 lessons; about 30 new items; the 20-item
+  exam drawn from every stage (today 14 items from five lessons); the u2-nomen cut.
+- Built and changed by this plan: u2-nmr leaves the main line; six match boards are retagged;
+  three drawings move to the end of their lessons.

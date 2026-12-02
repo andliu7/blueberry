@@ -151,9 +151,37 @@ describe("the pathway map is a truthful ledger", () => {
   // brief kept Unit 2 as gates, so the owner's pin stands at 100 until the owner decides otherwise.
   // CHANGED 2026-10-23, 100 to 102: the learner audit's top-25 #13 (documentation/CONTENT-AUDIT-OCT-23.md)
   // moved u3-fc-alkyl and u3-benzylic-ox from side quests onto the Unit 3 main line. Total unchanged.
-  it("carries the full inventory: 214 nodes, 102 of them spine", () => {
+  // CHANGED 2026-11-30, 214 to 227 nodes: Unit 6 gained seven lessons (six main line, one side quest) and its five
+  // gates became main line (UNIT-6-PLAN, owner questions 1 and 3); Unit 4 gained six main-line lessons the same day
+  // (UNIT-4-PLAN). u4-benzyne stays a side quest until the reorder pass promotes it, so 119 spine, not 120.
+  // CHANGED 2026-11-30 (later), 227 to 233 nodes: Unit 6's three stage quizzes (main line) and mass spectrometry
+  // moved to a side quest (UNIT-6-PLAN, owner question 2, the plan's proposal), plus Unit 4's three stage quizzes.
+  // Spine 119 to 125: Unit 6 +3 quizzes -1 (mass spectrometry), the rest from the Unit 4 run the same day.
+  // CHANGED 2026-11-30 (Unit 3 run), 233 to 234 nodes, spine 125 to 129 (UNIT-3-PLAN): four main-line lessons
+  // (u3-activation, u3-two-groups, u3-seq-flip, u3-synthesis) and one side quest (u3-hetero-eas) added; four empty
+  // side quests removed (u3-ghh, u3-vilsmeier, u3-kolbe and u3-reimer, which live in Unit 11 as u11-kolbe and u11-reimer).
+  // CHANGED 2026-11-30 (Unit 2 run), 234 to 235 nodes, spine 129 to 141 (UNIT-2-PLAN, the plan's proposals): Unit 2's
+  // eleven playable gates became main-line lessons, u2-nmr a side quest, and the NEW u2-phenol joined the main line.
+  // CHANGED 2026-11-30 (Unit 2 stage quizzes), 235 to 238 nodes, spine 141 to 144: u2-quiz-a, -b and -c close its sections.
+  // CHANGED 2026-11-30 (Unit 3 stage quizzes), 238 to 242 nodes, spine 144 to 148: u3-quiz-a to -d close its sections.
+  // CHANGED 2026-11-30 (Unit 7: u7-naming, u7-faces, u7-synthesis), 242 to 245 nodes, spine 148 to 151.
+  // CHANGED 2026-11-30 (Unit 7 stage quizzes), 245 to 249 nodes, spine 151 to 155: u7-quiz-a to -d close its sections.
+  // CHANGED 2026-11-30 (Unit 5: u5-synthesis, UNIT-5-PLAN), 249 to 250 nodes, spine 155 to 156.
+  // CHANGED 2026-11-30 (Unit 9: NEW u9-feasible, UNIT-9-PLAN), 250 to 251 nodes, spine 156 to 157.
+  // CHANGED 2026-11-30 (Unit 9 section quizzes, UNIT-9-PLAN), 251 to 256 nodes, spine 157 to 164: u9-quiz-a to -e close
+  // its sections, and u9-stork and u9-directed join the main line (the plan's proposal, 20 to 23 Unit 9 lessons).
+  // CHANGED 2026-11-30 (Unit 5 section quizzes, UNIT-5-PLAN), 256 to 260 nodes, spine 164 to 170: u5-quiz-a to -d close
+  // its sections, and u5-alkoxymerc and u5-cleavage join the main line (the plan's proposal).
+  // CHANGED 2026-12-01 (Unit 8: NEW u8-acidity, u8-naming, u8-synthesis, UNIT-8-PLAN), 260 to 263 nodes, spine 170 to 173.
+  // CHANGED 2026-12-01 (Unit 8 section quizzes, UNIT-8-PLAN), 263 to 268 nodes, spine 173 to 178: u8-quiz-a to -e close its sections.
+  // CHANGED 2026-12-01 (Unit 10: NEW u10-diazo-route, u10-retro, UNIT-10-PLAN), plus 2 nodes, spine plus 2. Pinned at the
+  // true count read that day, which also holds rows another unit's run added at the same time.
+  // CHANGED 2026-12-01 (Unit 13 section quizzes, UNIT-13-PLAN): u13-quiz-a to -c, 3 nodes, all spine, are inside the 275 and 191.
+  // CHANGED 2026-12-01 (Unit 10 section quizzes, UNIT-10-PLAN), 275 to 279 nodes, spine 191 to 200: u10-quiz-a to -d close
+  // its sections, and u10-direct-alk, u10-hofmann-e, u10-gabriel, u10-azide and u10-hofmann-r join the main line (the plan's proposal).
+  it("carries the full inventory: 279 nodes, 200 of them spine", () => {
     const score = coverage();
-    expect(score.total).toBe(214);
-    expect(score.spineTotal).toBe(102);
+    expect(score.total).toBe(279);
+    expect(score.spineTotal).toBe(200);
   });
 });

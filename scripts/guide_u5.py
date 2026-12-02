@@ -50,7 +50,7 @@ def build() -> dict:
     m3 = S["3mb2ol"]
     hbr = canon(u5.sn1(m3, *oh(m3), "Br"))
     ex["u5-roh-rx"] = {
-        "caption": "PBr₃ never makes a cation: bromide attacks from behind, so R becomes S. HBr goes through a cation, which shifts once to become tertiary.",
+        "caption": "PBr₃ never makes a cation. Bromide attacks from behind, so R becomes S. HBr goes through a cation, which shifts once to become tertiary.",
         "panels": [
             named(r2, "(R)-Butan-2-ol"), arrow("PBr₃"), focus(named(inverted, "(S)-2-Bromobutane", hi=("Br",))),
             BREAK,
@@ -67,7 +67,7 @@ def build() -> dict:
     c, o = u5.tosylate_atoms(ots)
     nitrile = canon(u5.sn2_3d(ots, c, o, "C#N"))
     ex["u5-tosylate"] = {
-        "caption": "Only the O-H bond reacts, so the tosylate keeps R. Cyanide then attacks from behind: SN2 with inversion.",
+        "caption": "Only the O-H bond reacts, so the tosylate keeps R. Cyanide then attacks from behind, which is SN2 with inversion.",
         "panels": [
             named(r2, "(R)-Butan-2-ol"), arrow("TsCl", "pyridine"),
             focus(named(ots, "(R)-Butan-2-yl 4-methylbenzenesulfonate", label="(R)-Butan-2-yl tosylate", hi=("[CX4]O[SX4]",))),
@@ -116,7 +116,7 @@ def build() -> dict:
     bromo = "CCCCBr"
     sulfide = "CCSCC"
     ex["u5-thiols"] = {
-        "caption": "HS⁻ is a strong nucleophile: Br out, SH in. One equivalent of oxidant adds one S=O.",
+        "caption": "HS⁻ is a strong nucleophile, so Br leaves and SH takes its place. One equivalent of oxidant adds one S=O.",
         "panels": [
             named(bromo, "1-Bromobutane"), arrow("NaSH"), focus(named(canon(u5.swap(bromo, 3, 4, "S")), "Butane-1-thiol", hi=("[SH]",))),
             BREAK,
@@ -158,7 +158,7 @@ def build() -> dict:
     tbui, meoh = sorted(u5.ether_cleave(mtbe, "I", excess=False), key=lambda x: len(x), reverse=True)
     assert canon(meoh) == canon("CO"), meoh
     ex["u5-cleavage"] = {
-        "caption": "Iodide attacks the CH₃ carbon, so the O stays on the ring. A tertiary carbon cleaves by cation: SN1.",
+        "caption": "Iodide attacks the CH₃ carbon, so the O stays on the ring. A tertiary carbon cleaves by cation, which is SN1.",
         "panels": [
             named(anisole, "Methoxybenzene"), arrow("HI", "excess, heat"),
             focus(named(canon(phenol), "Phenol", hi=("[OH]",))), PLUS, focus(named(canon(mei), "Iodomethane", hi=("I",))),
@@ -172,7 +172,7 @@ def build() -> dict:
     tbs = canon(u5.o_alkylate(bu, u5.TBS))
     assert canon(u5.silyl_off(tbs)) == canon(bu)
     ex["u5-protecting"] = {
-        "caption": "The alcohol's O bonds to silicon: the OH is masked. Fluoride attacks silicon and the alcohol comes back unchanged.",
+        "caption": "The alcohol's O bonds to silicon, which masks the OH. Fluoride attacks silicon and the alcohol comes back unchanged.",
         "panels": [
             named(bu, "Butan-1-ol"), arrow("TBSCl", "imidazole"), focus(named(tbs, "tert-Butyl(butoxy)dimethylsilane", label="TBS ether", hi=("O[Si]",))),
             BREAK,
@@ -224,7 +224,7 @@ def build() -> dict:
     assert u5.describe_set([z_syn]) == "meso"
     cis_diol = only(u5.add_across(S["cyhexene"], "syn"))
     ex["u5-syn-diol"] = {
-        "caption": "OsO₄ adds both oxygens from one face. On a cis alkene that gives meso; on a ring, both OH on the same face.",
+        "caption": "OsO₄ adds both oxygens from one face. On a cis alkene that gives meso, and on a ring it puts both OH on the same face.",
         "panels": [
             named(canon(S["zbut"]), "(Z)-But-2-ene"), arrow("1. OsO₄", "2. NMO"),
             focus(named(canon(z_syn), "(2R,3S)-Butane-2,3-diol", label="meso-Butane-2,3-diol", hi=("[OH]",))),
@@ -238,7 +238,7 @@ def build() -> dict:
     ethanal = set(u5.diol_cleave(butanediol))
     assert ethanal == {canon("CC=O")}, ethanal
     ex["u5-diol-cleave"] = {
-        "caption": "HIO₄ cuts the C-C bond between the two OH carbons. In a ring the chain opens: C1, with its methyl, becomes a ketone and C2 an aldehyde.",
+        "caption": "HIO₄ cuts the C-C bond between the two OH carbons. In a ring the chain opens, and C1, with its methyl, becomes a ketone while C2 becomes an aldehyde.",
         "panels": [
             named(butanediol, "Butane-2,3-diol"), arrow("HIO₄"), focus(named(canon("CC=O"), "Ethanal", "two of them", hi=("C=O",))),
             BREAK,
@@ -252,7 +252,7 @@ def build() -> dict:
     assert u5.describe_set(z_anti) == "enantiomers"
     rr, ss = sorted(z_anti, key=lambda x: u5.cip_name(x, "butane-2,3-diol", ("2", "3")) != "(2R,3R)-butane-2,3-diol")
     ex["u5-anti-diol"] = {
-        "caption": "Epoxide then acid adds the two OH anti. A trans alkene gives meso; a cis alkene gives the pair of enantiomers.",
+        "caption": "Epoxide then acid adds the two OH anti. A trans alkene gives meso, and a cis alkene gives the pair of enantiomers.",
         "panels": [
             named(canon(S["ebut"]), "(E)-But-2-ene"), arrow("1. mCPBA", "2. H₃O⁺"),
             focus(named(only(e_anti), "(2R,3S)-Butane-2,3-diol", label="meso-Butane-2,3-diol", hi=("[OH]",))),
@@ -260,6 +260,24 @@ def build() -> dict:
             named(canon(S["zbut"]), "(Z)-But-2-ene"), arrow("1. mCPBA", "2. H₃O⁺"),
             focus(named(rr, "(2R,3R)-Butane-2,3-diol", label="(2R,3R)", hi=("[OH]",))), PLUS,
             focus(named(ss, "(2S,3S)-Butane-2,3-diol", label="(2S,3S)", hi=("[OH]",))),
+        ],
+    }
+
+    # u5-synthesis (30 Nov 2026): the lesson's worked route, run through scripts/u5_pools_nov30.run_route.
+    import u5_pools_nov30 as nov30
+    nov30._bind(u5)
+    cpol = "OC1CCCC1"
+    cpe = only(nov30.run_route(cpol, ["H2SO4"]))
+    cpo = only(nov30.run_route(cpol, ["H2SO4", "mCPBA"]))
+    route = nov30.run_route(cpol, ["H2SO4", "mCPBA", "H3O+"])
+    assert route == u5.add_across("C1=CCCC1", "anti") and u5.describe_set(route) == "enantiomers", route
+    ex["u5-synthesis"] = {
+        "caption": "Work back from the target. Two OH on opposite faces come from opening an epoxide, the epoxide from an alkene, and the alkene from the alcohol. Then run it forward.",
+        "panels": [
+            named(canon(cpol), "Cyclopentanol"), arrow("H₂SO₄", "heat"), named(canon(cpe), "Cyclopentene"),
+            BREAK,
+            arrow("mCPBA"), named(u5.flat(cpo), "6-Oxabicyclo[3.1.0]hexane", label="Cyclopentene oxide"), arrow("H₃O⁺"),
+            focus(named(route[0], u5.cip_name(route[0], "cyclopentane-1,2-diol"), label="trans-Cyclopentane-1,2-diol", hi=("[OH]",))),
         ],
     }
     assert not u5.FAILURES, u5.FAILURES

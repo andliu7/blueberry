@@ -23,8 +23,12 @@ describe("Unit 2 previews", () => {
   it("covers every Unit 2 gate and every Unit 3 lesson that plays, all drafts", () => {
     const want = [
       "u2-induction", "u2-keq-pka", "u2-energy", "u2-resonance", "u2-huckel", "u2-charged", "u2-annulene", "u2-hetero", "u2-ewg-edg", "u2-nmr",
+      // 30 Nov 2026 (UNIT-2-PLAN): the NEW phenol lesson.
+      "u2-phenol",
       "u3-arenium", "u3-directing", "u3-halo", "u3-nitration", "u3-sulfo", "u3-fc-alkyl", "u3-fc-acyl", "u3-blocking", "u3-nitro-red",
       "u3-c-to-ch2", "u3-benzylic-ox", "u3-sequencing", "u3-benzylic-br", "u3-birch",
+      // 30 Nov 2026 (UNIT-3-PLAN): the six lessons added that day.
+      "u3-activation", "u3-two-groups", "u3-hetero-eas", "u3-gk", "u3-seq-flip", "u3-synthesis",
     ];
     expect([...NODES].sort()).toEqual([...want].sort());
     for (const node of NODES) {

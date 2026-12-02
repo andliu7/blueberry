@@ -404,8 +404,9 @@ the "RDKit derivations" table says which were checked on 4 Nov.
       only Br has an o/p acceptor, so Br goes, not F. This answers "F always leaves first".
     - **NEW** u4-lg-why-sn2 (mcq L2, confronting): "You chose the iodide because I- is the best
       leaving group. Why is that the SN2 answer, not the SNAr one?"
-  - Order: u4-lg-ladder (sort L2), wiring is an ASK. It stays unwired until the owner rules on the
-    Cl-above-Br gap.
+  - Order: u4-lg-ladder (sort L2). It stays unwired. *Changed 9 Nov*: if it is wired, it is wired
+    as a three-rung ladder with F above the rest, so the learner is never graded on Cl against Br
+    (the owner's 3 Nov ruling: a call the rule cannot make is not an answer).
   - Produce: **NEW** u4-lg-draw (draw L3): 4-bromo-2-fluoro-1-nitrobenzene
     `Brc1ccc([N+](=O)[O-])c(F)c1` with one equivalent of NaOCH3. Both halogens are activated, so F is
     swapped, giving `COc1cc(Br)ccc1[N+](=O)[O-]` (checked).
@@ -929,6 +930,9 @@ quizzes and Challenge. Failing one sends the learner back one question.
 | Not derivable by RDKit (flagged; needs a cited source or stays out) | The F > Cl > Br > I rates (a convention, Gasteiger proxy; the Cl-vs-Br step is the audit's doubt); real CF3 reactivity; benzyne product ratios (4-bromoanisole, mostly meta in the literature); the weak in-plane aryne bond; pKa of NH3, aryl C-H and the nitrophenols; o:p ratio in chlorobenzene nitration; nitroarenes with NaNH2 | Each is removed from the item, or cited before generation. Never asserted. |
 
 ## Open questions for the owner
+
+Default for every open question in this plan, the list below and the ones inside the lesson blocks, added 9 Nov. Signing off this unit in `CURRICULUM-OVERVIEW.md` approves the stages, lessons and order. It does not answer these. Until Andrew answers one: (1) if the plan writes a proposal beside the question, the builder builds the proposal and lists it in the build report so it can be reversed; (2) if there is no proposal, that part is not built; (3) if the question is a chemical claim RDKit cannot derive, no student sees the claim until a source is cited.
+
 - ASK: plan path. Is it `documentation/unit-plans/UNIT-4-PLAN.md` (this run) or
   `documentation/UNIT4-PLAN.md` (style guide 8h)?
 - ASK: three stages (SNAr, benzyne, use it), or a two-stage option? The outline gives NAS no
@@ -944,8 +948,9 @@ quizzes and Challenge. Failing one sends the learner back one question.
 - ASK: move `seq-snar` from the end of u4-lg-order to a new u4-mechanism lesson at the end of
   Stage C? This gives u4-lg-order a Challenge and puts the 10-point mechanism slot where the unit
   ends.
-- ASK: wire `u4-lg-ladder`? It grades Cl above Br on a Gasteiger gap the audit doubts. The options
-  are to keep it unwired, cite a rate table, or make it a three-rung ladder (F above the rest).
+- ASK: wire `u4-lg-ladder`? It grades Cl above Br on a Gasteiger gap the audit doubts. Default
+  since 9 Nov: a three-rung ladder (F above the rest), which asks for no call between Cl and Br.
+  The four-rung version comes back only with a cited rate table. Yes, or leave it unwired?
 - ASK: multi-product draw. u4-bz-draw-tbu, u4-reg-draw and u4-qb-draw need a two-structure answer.
   Is that a set grader, two boxes, or "draw the cine product" only?
 - ASK: an anion with an sp3 ring carbon in the draw editor (u4-meisenheimer's draw). Until then the
@@ -962,3 +967,27 @@ quizzes and Challenge. Failing one sends the learner back one question.
   also proposed `u0:retrosynthesis`, which Unit 4 reuses. Write them once, in Unit 0's primer table?
 - ASK: one qualitative energy diagram for u4-lg-order, with the first hump tallest. RDKit cannot
   derive barrier heights.
+
+## Standing-rule check, 9 Nov 2026
+
+Checked against the owner's rules of 29 Sep, 29 Oct and 3 Nov. What broke a rule is fixed above
+and listed here.
+
+| Rule | Result |
+|---|---|
+| Naming must pay off on a test | Holds. No naming item. |
+| Context before ortho, meta, para | Holds. u4-meisenheimer shows where the charge lands before u4-activation asks where the acceptor must sit. |
+| One part at a time | Holds. Stage C (predict, plan, full mechanism) comes after SNAr and benzyne are each cleared, and its routes use Unit 3 steps only. |
+| No "too close to call" answer | **Fixed.** `u4-lg-ladder` graded Cl strictly above Br on a gap the audit doubts. The plan's default is now three rungs, F above the rest. |
+| Draw structures | Holds. All 40 MCQs have a figure or drawn options. |
+
+## Built against planned, rechecked 13 Nov 2026
+
+Counted from `src/game/demo/pathwayMap.ts` and `src/game/content/u4/pools.ts` on 13 Nov 2026; the map is unchanged since 4 Nov.
+
+- Built and playable: 6 lessons (u4-snar, u4-meisenheimer, u4-lg-order on the spine; u4-benzyne,
+  u4-isotope, u4-dow as side quests) with 41 pool items (9 Nov: 40), a guide and a section deck.
+- Planned and not built: six lessons (u4-activation, u4-bz-regio, u4-route, u4-predict,
+  u4-synthesis, u4-mechanism); three stage quizzes; the lesson chain (teach and assume links,
+  primers, worked examples, say-why mix-ups); u4-benzyne promoted to the spine.
+- Depends on a lesson that does not exist: one spaced item and one callback use u2-phenol.

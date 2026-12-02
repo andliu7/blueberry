@@ -152,7 +152,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "eth",
               "text": "Ethanol",
-              "why": "Right. Its O carries an H: an O-H on a carbon makes an alcohol."
+              "why": "Its O carries an H. An O-H on a carbon is what makes an alcohol."
             },
             {
               "id": "ether",
@@ -162,12 +162,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "ethane",
               "text": "Ethane",
-              "why": "Ethane is only carbon and hydrogen. There is no O at all."
+              "why": "Ethane holds nothing but C-H and C-C bonds. It has no O."
             }
           ]
         }
       },
-      "explanation": "An alcohol is an O-H on an sp3 carbon. Ethanol, CH₃CH₂OH, has one; dimethyl ether's O has no H.",
+      "explanation": "An alcohol is an O-H on an sp3 carbon. Ethanol, CH₃CH₂OH, has one. Dimethyl ether is not an alcohol, because its O sits between two carbons with no H on it.",
       "provenance": "scripts/u0_pools.py: O-H found by SMARTS on each OPSIN structure. OpenStax Organic Chemistry 3.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -204,9 +204,9 @@ export const U0_POOLS: UnitPools = {
         "ch4"
       ],
       "solution": {
-        "whatHappened": "Formic acid (3), then formaldehyde (2), then methanol (1), then methane (0).",
-        "why": "Each line between the carbon and an O is one bond; a double line is two.",
-        "lookAt": "Count the lines from the carbon to each O."
+        "whatHappened": "The order is formic acid (3), then formaldehyde (2), then methanol (1), then methane (0).",
+        "why": "Each line between the carbon and an O is one bond, so a double line counts as two.",
+        "lookAt": "Count the lines from the carbon to each O, since every line is one bond."
       },
       "distractors": [
         {
@@ -219,8 +219,8 @@ export const U0_POOLS: UnitPools = {
             "fa"
           ],
           "explanation": {
-            "whatHappened": "The right ladder, read from the other end.",
-            "why": "Every step holds, but the order is upside down, so flip it.",
+            "whatHappened": "This is the right ladder, read from the other end.",
+            "why": "Every step holds, but the order is upside down. Flip it.",
             "lookAt": "Put formic acid first."
           }
         },
@@ -234,8 +234,8 @@ export const U0_POOLS: UnitPools = {
             "ch4"
           ],
           "explanation": {
-            "whatHappened": "The top two are swapped.",
-            "why": "Formic acid has a C=O and a C-OH, three bonds to O; formaldehyde has only its C=O.",
+            "whatHappened": "You have the top two the wrong way round.",
+            "why": "Formic acid has a C=O and a C-OH, three bonds to O. Formaldehyde has only its C=O.",
             "lookAt": "Count the lines to O on the top two again."
           }
         }
@@ -249,10 +249,10 @@ export const U0_POOLS: UnitPools = {
         "criterion": "oxidation_level",
         "direction": "descending",
         "notes": {
-          "fa": "Three bonds to O: a C=O and a C-OH.",
-          "fm": "Two bonds to O, as one C=O double bond.",
-          "me": "One bond to O: a single C-O.",
-          "ch4": "No O at all: four C-H bonds."
+          "fa": "Formic acid's carbon has three bonds to O, two in its C=O plus one in its C-OH.",
+          "fm": "Formaldehyde's carbon has two bonds to O, both in its C=O.",
+          "me": "Methanol's carbon has one bond to O, a single C-O.",
+          "ch4": "Methane has no O, only four C-H bonds."
         }
       },
       "trackEnds": {
@@ -269,7 +269,7 @@ export const U0_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Bonds from carbon to O count up: methane 0, methanol 1, formaldehyde 2, formic acid 3. Orgo II calls this the oxidation level.",
+      "explanation": "Count the bonds from carbon to O. They go up one at a time, so methane sits at 0, methanol 1, formaldehyde 2 and formic acid 3. Orgo II calls this the oxidation level.",
       "provenance": "scripts/u0_pools.py: bonds from C to O summed by RDKit bond order on each OPSIN structure. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA), read as a check only."
     }),
     match({
@@ -292,7 +292,7 @@ export const U0_POOLS: UnitPools = {
             "id": "ane",
             "left": "Ethane",
             "right": "C₂H₆",
-            "why": "Two carbons joined by a single bond: six H.",
+            "why": "Two carbons joined by a single bond hold six H.",
             "leftFigure": {
               "bonds": [
                 {
@@ -394,7 +394,7 @@ export const U0_POOLS: UnitPools = {
             "id": "ene",
             "left": "Ethene",
             "right": "C₂H₄",
-            "why": "A double bond: each carbon has room for two H, four in all.",
+            "why": "A double bond leaves each carbon room for two H, four in all.",
             "leftFigure": {
               "bonds": [
                 {
@@ -473,7 +473,7 @@ export const U0_POOLS: UnitPools = {
             "id": "yne",
             "left": "Ethyne",
             "right": "C₂H₂",
-            "why": "A triple bond: one H on each carbon, two in all.",
+            "why": "A triple bond leaves room for one H on each carbon, two in all.",
             "leftFigure": {
               "bonds": [
                 {
@@ -528,7 +528,7 @@ export const U0_POOLS: UnitPools = {
             "id": "ol",
             "left": "Ethanol",
             "right": "C₂H₆O",
-            "why": "Ethane's carbons plus an O: six H, one of them on the O.",
+            "why": "This is ethane's two carbons plus an O. Of its six H, one sits on the O.",
             "leftFigure": {
               "bonds": [
                 {
@@ -640,7 +640,7 @@ export const U0_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "A molecular formula counts every atom. More bonds between two carbons leaves room for fewer H.",
+      "explanation": "A molecular formula counts every atom. More bonds between two carbons leaves room for fewer H, because each carbon still makes only four bonds.",
       "provenance": "scripts/u0_pools.py: formulas by RDKit CalcMolFormula on the OPSIN structures. OpenStax Organic Chemistry 1.1 (CC BY-NC-SA), read as a check only."
     }),
     {
@@ -704,7 +704,7 @@ export const U0_POOLS: UnitPools = {
           },
           "stereo": false,
           "why": "Ethanol is two carbons with an OH on the end, CH₃CH₂OH.",
-          "lookAt": "Count the carbons, then check the O carries an H.",
+          "lookAt": "Count the carbons, then check the O carries an H, since an O between two carbons would make an ether instead.",
           "misses": [
             {
               "id": "ethane",
@@ -716,18 +716,18 @@ export const U0_POOLS: UnitPools = {
               "id": "methanol",
               "inchi": "InChI=1S/CH4O/c1-2/h2H,1H3",
               "name": "methanol",
-              "says": "One carbon short. Ethanol has two carbons."
+              "says": "This one is a carbon short. Ethanol has two carbons."
             },
             {
               "id": "ether",
               "inchi": "InChI=1S/C2H6O/c1-3-2/h1-2H3",
               "name": "dimethyl ether",
-              "says": "Same atoms, but the O sits between the carbons. Ethanol keeps its O-H."
+              "says": "The atoms are the same, but the O sits between the carbons. Ethanol keeps its O-H."
             }
           ]
         }
       },
-      "explanation": "Ethanol is CH₃CH₂OH: two carbons, and an O-H on the end.",
+      "explanation": "Ethanol is CH₃CH₂OH, two carbons with an O-H on the end. That O-H is what makes it an alcohol.",
       "provenance": "scripts/u0_pools.py: answer and misses from OPSIN names, InChI by RDKit; the answer must match C2H6O and CH3CH2OH by SMARTS. OpenStax Organic Chemistry 3.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -747,14 +747,14 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Four H atoms on one N. Pick the formal charge on that N.",
-          "brief": "Count the electrons N owns: one per bond, two per lone pair.",
+          "prompt": "This N has four H atoms on it. Pick its formal charge.",
+          "brief": "Count the electrons N owns. It owns one per bond and two per lone pair.",
           "correctOptionId": "p",
           "options": [
             {
               "id": "z",
               "text": "0",
-              "why": "Neutral N has three bonds and a lone pair. This N has four bonds and no pair."
+              "why": "Neutral N has three bonds plus a lone pair. This N has four bonds and no pair left."
             },
             {
               "id": "m",
@@ -764,7 +764,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "+1",
-              "why": "Right. N brings 5 valence electrons but owns only 4 here: one for each bond."
+              "why": "N brings 5 valence electrons but owns only 4 here, one for each bond."
             }
           ]
         }
@@ -787,7 +787,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "One bond and three lone pairs on O. Pick its formal charge.",
+          "prompt": "This O has one bond and three lone pairs. Pick its formal charge.",
           "correctOptionId": "m",
           "options": [
             {
@@ -803,12 +803,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "m",
               "text": "−1",
-              "why": "Right. O brings 6 and owns 7: three lone pairs plus one from its bond."
+              "why": "O brings 6 and owns 7, three lone pairs plus one from its bond."
             }
           ]
         }
       },
-      "explanation": "O in hydroxide has one bond and three lone pairs. It owns 7 electrons against the 6 it brought, so it is minus 1.",
+      "explanation": "O in hydroxide has one bond and three lone pairs. It owns 7 electrons, one more than the 6 it brought, so it is minus 1.",
       "provenance": "scripts/u0_pools.py: hydroxide made by removing H+ from water; formal charge from RDKit. OpenStax Organic Chemistry 2.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -826,7 +826,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Three bonds and one lone pair on O. Pick its formal charge.",
+          "prompt": "This O has three bonds and one lone pair. Pick its formal charge.",
           "correctOptionId": "p",
           "options": [
             {
@@ -842,12 +842,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "p",
               "text": "+1",
-              "why": "Right. O brings 6 and owns 5: two in its lone pair plus one from each of three bonds."
+              "why": "O brings 6 and owns 5, two in its lone pair plus one from each of three bonds."
             }
           ]
         }
       },
-      "explanation": "O in hydronium, H₃O⁺, has three bonds and one lone pair. It owns 5 electrons against the 6 it brought, so it is +1.",
+      "explanation": "O in hydronium, H₃O⁺, has three bonds and one lone pair. It brought 6 electrons but owns only 5, which leaves it at +1.",
       "provenance": "scripts/u0_pools.py: hydronium made by adding H+ to water; formal charge and lone pairs from RDKit. OpenStax Organic Chemistry 2.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -865,7 +865,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many lone pairs sit on the O in water.",
+          "prompt": "Count the lone pairs on the O in water.",
           "correctOptionId": "two",
           "options": [
             {
@@ -881,12 +881,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "Two",
-              "why": "Right. Two bonds use 2 of O's 6 valence electrons; the other 4 make two pairs."
+              "why": "Two bonds use 2 of O's 6 valence electrons. The other 4 make two pairs."
             }
           ]
         }
       },
-      "explanation": "Neutral O makes two bonds and keeps two lone pairs. That is water.",
+      "explanation": "Neutral O makes two bonds and keeps two lone pairs, as it does in water, because two bonds use 2 of its 6 valence electrons and the other 4 pair up.",
       "provenance": "scripts/u0_pools.py: lone pairs counted from valence electrons, charge and bonds in RDKit. OpenStax Organic Chemistry 1.12 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -904,7 +904,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many lone pairs sit on the N in ammonia.",
+          "prompt": "Count the lone pairs on the N in ammonia.",
           "correctOptionId": "one",
           "options": [
             {
@@ -920,12 +920,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "One",
-              "why": "Right. Three bonds use 3 of N's 5 valence electrons; the last 2 are one pair."
+              "why": "Three bonds use 3 of N's 5 valence electrons, which leaves the last 2 as one pair."
             }
           ]
         }
       },
-      "explanation": "Neutral N makes three bonds and keeps one lone pair. That pair is what makes ammonia a base.",
+      "explanation": "Neutral N makes three bonds and keeps one lone pair, since three bonds use 3 of its 5 valence electrons. That pair is what makes ammonia a base.",
       "provenance": "scripts/u0_pools.py: lone pairs counted in RDKit. OpenStax Organic Chemistry 1.12 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -943,13 +943,13 @@ export const U0_POOLS: UnitPools = {
         ],
         "presentation": "columns",
         "prompt": "Match each carbon to its hybridisation.",
-        "brief": "Count the groups around carbon: four, three or two.",
+        "brief": "Count the groups around carbon. There will be four, three or two.",
         "pairs": [
           {
             "id": "ane",
             "left": "Carbon in ethane",
             "right": "sp³",
-            "why": "Four single bonds: four sp3 orbitals.",
+            "why": "Four single bonds use four sp3 orbitals.",
             "leftFigure": {
               "bonds": [
                 {
@@ -965,7 +965,7 @@ export const U0_POOLS: UnitPools = {
             "id": "ene",
             "left": "Carbon in ethene",
             "right": "sp²",
-            "why": "One double bond: three sp2 orbitals plus a p for the pi bond.",
+            "why": "A carbon with one double bond uses three sp2 orbitals and keeps a p orbital for the pi bond.",
             "leftFigure": {
               "bonds": [
                 {
@@ -982,7 +982,7 @@ export const U0_POOLS: UnitPools = {
             "id": "yne",
             "left": "Carbon in ethyne",
             "right": "sp",
-            "why": "One triple bond: two sp orbitals plus two p for two pi bonds.",
+            "why": "A carbon with one triple bond uses two sp orbitals and keeps two p orbitals for the two pi bonds.",
             "leftFigure": {
               "bonds": [
                 {
@@ -997,7 +997,7 @@ export const U0_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "Single bonds only: sp3. One double bond: sp2. A triple bond: sp.",
+      "explanation": "Only single bonds means sp3. One double bond means sp2, and a triple bond means sp, because each pi bond needs one p orbital left unhybridised.",
       "provenance": "scripts/u0_pools.py: hybridisation from RDKit Atom.GetHybridization. OpenStax Organic Chemistry 1.8 to 1.10 (CC BY-NC-SA), read as a check only."
     }),
   ],
@@ -1016,7 +1016,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many resonance contributors acetate has.",
+          "prompt": "Count the resonance contributors acetate has.",
           "correctOptionId": "two",
           "options": [
             {
@@ -1027,17 +1027,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "three",
               "text": "Three",
-              "why": "Three is carbonate, which has three O atoms around its carbon."
+              "why": "Three is carbonate. It has three O atoms around its carbon."
             },
             {
               "id": "two",
               "text": "Two",
-              "why": "Right. The minus can sit on either O, with the C=O on the other."
+              "why": "The minus can sit on either O, with the C=O on the other."
             }
           ]
         }
       },
-      "explanation": "Acetate has two contributors: the minus on one O or on the other. The real ion is a blend of both.",
+      "explanation": "Acetate has two contributors, with the minus on one O or on the other. Since only electrons move between them, the real ion is a blend of both.",
       "provenance": "scripts/u0_pools.py: contributors counted with Chem.ResonanceMolSupplier. OpenStax Organic Chemistry 2.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1055,7 +1055,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick where the negative charge lives in real acetate.",
+          "prompt": "Find where the negative charge lives in real acetate.",
           "correctOptionId": "both_o",
           "options": [
             {
@@ -1066,7 +1066,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "both_o",
               "text": "Shared by both O atoms",
-              "why": "Right. Each contributor puts it on a different O, so the real ion splits it."
+              "why": "Each contributor puts it on a different O, so the real ion splits it between them."
             },
             {
               "id": "one_o",
@@ -1076,7 +1076,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The charge is shared by both O atoms. That spreading is why acetate is a stable base.",
+      "explanation": "Both O atoms share the charge, which is why acetate is a stable base.",
       "provenance": "scripts/u0_pools.py: every contributor's charged atoms collected from ResonanceMolSupplier. OpenStax Organic Chemistry 2.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1094,13 +1094,13 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the ion whose charge is spread by resonance.",
+          "prompt": "Choose the ion whose charge is spread by resonance.",
           "correctOptionId": "acetate",
           "options": [
             {
               "id": "acetate",
               "text": "Acetate",
-              "why": "Right. Its minus O sits next to a C=O, so the pair can move."
+              "why": "Its minus O sits next to a C=O, so the pair can move."
             },
             {
               "id": "ethoxide",
@@ -1110,12 +1110,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "methoxide",
               "text": "Methoxide",
-              "why": "Methoxide has no pi bond at all. The charge stays on its O."
+              "why": "Methoxide has no pi bond. The charge stays on its O."
             }
           ]
         }
       },
-      "explanation": "Resonance needs a pi bond next to the charge. Acetate has one; ethoxide and methoxide do not.",
+      "explanation": "Resonance needs a pi bond next to the charge. Acetate has one, so its charge spreads. Ethoxide and methoxide do not.",
       "provenance": "scripts/u0_pools.py: contributors counted with ResonanceMolSupplier for each ion. OpenStax Organic Chemistry 2.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1144,7 +1144,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "electrons",
               "text": "Only electrons",
-              "why": "Right. The atoms and the skeleton stay put; pairs and pi bonds shift."
+              "why": "The skeleton stays put. Only lone pairs and pi bonds shift."
             },
             {
               "id": "atoms",
@@ -1154,7 +1154,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Contributors have the same atoms joined the same way. Only electrons move: lone pairs and pi bonds.",
+      "explanation": "Contributors have the same atoms joined the same way, so only electrons move, and the ones that move are lone pairs and pi bonds.",
       "provenance": "scripts/u0_pools.py: the two acetate contributors compared bond by bond: same connections, different bond orders. OpenStax Organic Chemistry 2.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1178,7 +1178,7 @@ export const U0_POOLS: UnitPools = {
             "id": "eto",
             "left": "Ethoxide",
             "right": "One contributor",
-            "why": "No pi bond next to the O: one structure only.",
+            "why": "With no pi bond next to the O, there is only one structure.",
             "leftFigure": {
               "bonds": [
                 {
@@ -1214,7 +1214,7 @@ export const U0_POOLS: UnitPools = {
             "id": "ac",
             "left": "Acetate",
             "right": "Two contributors",
-            "why": "Two O atoms on the carbon: the minus can sit on either.",
+            "why": "The carbon has two O atoms, so the minus can sit on either.",
             "leftFigure": {
               "bonds": [
                 {
@@ -1263,7 +1263,7 @@ export const U0_POOLS: UnitPools = {
             "id": "co3",
             "left": "Carbonate",
             "right": "Three contributors",
-            "why": "Three O atoms on the carbon: the C=O can be any of them.",
+            "why": "The carbon has three O atoms, any of which can hold the C=O.",
             "leftFigure": {
               "bonds": [
                 {
@@ -1322,7 +1322,7 @@ export const U0_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "Count the places the charge can go. Each place is one contributor.",
+      "explanation": "Count the places the charge can go, because each place is one contributor.",
       "provenance": "scripts/u0_pools.py: contributors counted with ResonanceMolSupplier. OpenStax Organic Chemistry 2.5 (CC BY-NC-SA), read as a check only."
     }),
   ],
@@ -1341,18 +1341,18 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the conjugate base of acetic acid, CH₃COOH.",
+          "prompt": "Name the conjugate base of acetic acid, CH₃COOH.",
           "correctOptionId": "acetate",
           "options": [
             {
               "id": "acetate",
               "text": "CH₃COO⁻, the O-H lost its H⁺",
-              "why": "Right. Take H⁺ off the O-H and the O keeps the pair."
+              "why": "Take H⁺ off the O-H and the O keeps the pair."
             },
             {
               "id": "carbanion",
               "text": "⁻CH₂COOH, a C-H lost its H⁺",
-              "why": "The O-H proton is the acidic one: its base is spread over two O."
+              "why": "The O-H proton is the acidic one. Its base is spread over two O."
             },
             {
               "id": "protonated",
@@ -1362,7 +1362,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A conjugate base is the acid minus one H⁺. For acetic acid the H⁺ leaves the O-H, giving acetate.",
+      "explanation": "A conjugate base is the acid minus one H⁺. For acetic acid the H⁺ leaves the O-H, because the acetate left behind spreads its charge over two O.",
       "provenance": "scripts/u0_pools.py: conjugate base made by removing H+ from the O-H in RDKit. OpenStax Organic Chemistry 2.7 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1391,17 +1391,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "oh",
               "text": "HO⁻, hydroxide",
-              "why": "Right. Water minus one H⁺ is hydroxide."
+              "why": "Water minus one H⁺ is hydroxide."
             },
             {
               "id": "h3o",
               "text": "H₃O⁺, hydronium",
-              "why": "Hydronium is water plus H⁺: water's conjugate acid."
+              "why": "Hydronium is water plus H⁺. That makes it water's conjugate acid."
             }
           ]
         }
       },
-      "explanation": "Water loses one H⁺ to become hydroxide, its conjugate base. It gains one to become hydronium, its conjugate acid.",
+      "explanation": "Water loses one H⁺ to become hydroxide, its conjugate base. It gains one to become hydronium, its conjugate acid, so water can act as either.",
       "provenance": "scripts/u0_pools.py: conjugate base and acid made in RDKit. OpenStax Organic Chemistry 2.7 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1419,7 +1419,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the stronger acid: acetic acid or ethanol.",
+          "prompt": "Choose the stronger acid, acetic acid or ethanol.",
           "correctOptionId": "acetic_acid",
           "options": [
             {
@@ -1435,12 +1435,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "acetic_acid",
               "text": "Acetic acid",
-              "why": "Right. Its pKa is about 4.76, far lower than ethanol's 16."
+              "why": "Its pKa is about 4.76, far lower than ethanol's 16."
             }
           ]
         }
       },
-      "explanation": "Lower pKa, stronger acid. Acetic acid wins because acetate shares its charge over two O atoms.",
+      "explanation": "A lower pKa means a stronger acid. Acetic acid is the stronger one because acetate shares its charge over two O atoms.",
       "provenance": "scripts/u0_pools.py: compared on the pKa table. OpenStax Organic Chemistry 2.8 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: PKA.",
       "placeholder": true
     },
@@ -1477,9 +1477,9 @@ export const U0_POOLS: UnitPools = {
         "et"
       ],
       "solution": {
-        "whatHappened": "Hydrogen chloride, then acetic acid, then phenol, then ethanol.",
-        "why": "Each step up the ladder is a lower pKa: a more stable conjugate base.",
-        "lookAt": "Compare how well each conjugate base holds its charge."
+        "whatHappened": "The order is hydrogen chloride, then acetic acid, then phenol, then ethanol.",
+        "why": "Each step up the ladder is a lower pKa, because the conjugate base is more stable.",
+        "lookAt": "Compare how well each conjugate base holds its charge, since the steadier the base, the stronger the acid."
       },
       "distractors": [
         {
@@ -1492,8 +1492,8 @@ export const U0_POOLS: UnitPools = {
             "hcl"
           ],
           "explanation": {
-            "whatHappened": "The right ladder, read from the other end.",
-            "why": "Every step holds, but the order is upside down, so flip it.",
+            "whatHappened": "This is the right ladder, read from the other end.",
+            "why": "Every step holds, but the order is upside down. Flip it.",
             "lookAt": "Put hydrogen chloride first."
           }
         },
@@ -1507,7 +1507,7 @@ export const U0_POOLS: UnitPools = {
             "et"
           ],
           "explanation": {
-            "whatHappened": "The top two are swapped.",
+            "whatHappened": "You swapped the top two.",
             "why": "Acetic acid is strong for an organic acid, but HCl's pKa is far lower.",
             "lookAt": "Compare the two lowest pKa values."
           }
@@ -1522,10 +1522,10 @@ export const U0_POOLS: UnitPools = {
         "criterion": "acidity",
         "direction": "descending",
         "notes": {
-          "hcl": "pKa about -7: gives up H⁺ almost completely.",
-          "ac": "pKa about 4.76: acetate shares its charge over two O.",
-          "ph": "pKa about 9.89: the ring spreads phenoxide's charge.",
-          "et": "pKa about 16: ethoxide keeps its charge on one O."
+          "hcl": "Its pKa is about -7, so it gives up H⁺ almost completely.",
+          "ac": "Its pKa is about 4.76, because acetate shares its charge over two O.",
+          "ph": "Its pKa is about 9.89. The ring spreads phenoxide's charge.",
+          "et": "Its pKa is about 16, since ethoxide keeps its charge on one O."
         }
       },
       "trackEnds": {
@@ -1542,7 +1542,7 @@ export const U0_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Lower pKa, stronger acid. A more stable conjugate base makes a stronger acid.",
+      "explanation": "A lower pKa means a stronger acid. The acid is stronger when its conjugate base is more stable, because the H⁺ then leaves more easily.",
       "provenance": "scripts/u0_pools.py: order read off the pKa table. OpenStax Organic Chemistry 2.8 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: PKA."
     }),
     {
@@ -1559,28 +1559,29 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Acetic acid meets hydroxide. Pick the side the equilibrium favours.",
+          "prompt": "Mix acetic acid with hydroxide. Pick the side the equilibrium favours.",
+          "brief": "pKa: acetic acid 4.76, water 15.74.",
           "correctOptionId": "right",
           "options": [
             {
               "id": "right",
               "text": "Acetate and water",
-              "why": "Right. Water (pKa about 15.74) is a weaker acid than acetic acid (about 4.76)."
+              "why": "Water (pKa 15.74) is a weaker acid than acetic acid (4.76)."
             },
             {
               "id": "left",
               "text": "Acetic acid and hydroxide",
-              "why": "Equilibrium runs toward the WEAKER acid, and that is water here."
+              "why": "Equilibrium runs toward the WEAKER acid. Here that is water, at 15.74 against 4.76."
             },
             {
               "id": "neither",
               "text": "Neither side",
-              "why": "The pKa values differ by about eleven units, so one side wins by a mile."
+              "why": "The pKa values sit 10.98 units apart, about eleven. With a gap that big, the equilibrium lies almost all the way to one side."
             }
           ]
         }
       },
-      "explanation": "Acid and base react toward the weaker acid and weaker base. Water is a much weaker acid than acetic acid.",
+      "explanation": "Acid and base react toward the weaker acid and weaker base. Water is a much weaker acid than acetic acid, so the reaction runs toward acetate and water. The acid on the left is acetic acid, pKa 4.76. The acid on the right is water, pKa 15.74. Water has the higher pKa, so it is the weaker acid. Keq ≈ 10^(15.74 − 4.76) = 10^10.98, about 10^11.",
       "provenance": "scripts/u0_pools.py: the two acids' pKa compared on the table. OpenStax Organic Chemistry 2.8 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: PKA.",
       "placeholder": true
     },
@@ -1600,7 +1601,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the electrophilic atom in bromomethane, CH₃Br.",
+          "prompt": "Find the electrophilic atom in bromomethane, CH₃Br.",
           "correctOptionId": "c",
           "options": [
             {
@@ -1611,17 +1612,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "The carbon",
-              "why": "Right. Br pulls electron density away, leaving the carbon delta plus."
+              "why": "Br pulls electron density away, leaving the carbon delta plus."
             },
             {
               "id": "br",
               "text": "The bromine",
-              "why": "Br is the electron rich end of the C-Br bond. It is what leaves."
+              "why": "Br is the electron rich end of the C-Br bond. It is the group that leaves."
             }
           ]
         }
       },
-      "explanation": "An electrophile is electron poor. In CH₃Br the carbon is delta plus, because Br pulls on the C-Br bond.",
+      "explanation": "An electrophile is electron poor. In CH₃Br the carbon is delta plus because Br pulls on the C-Br bond.",
       "provenance": "scripts/u0_pools.py: delta plus carbon by the bond polarity rule on the cited EN table (Gasteiger reported only). OpenStax Organic Chemistry 2.1 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: EN.",
       "placeholder": true
     },
@@ -1645,7 +1646,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "o",
               "text": "The oxygen",
-              "why": "O is delta minus. It has the lone pairs, so it is the nucleophilic end."
+              "why": "O is delta minus with the lone pairs, which makes it the nucleophilic end."
             },
             {
               "id": "me",
@@ -1655,12 +1656,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "cc",
               "text": "The C=O carbon",
-              "why": "Right. O pulls on the C=O, so the carbonyl carbon is delta plus."
+              "why": "O pulls on the C=O, so the carbonyl carbon is delta plus."
             }
           ]
         }
       },
-      "explanation": "The carbonyl carbon is the electrophile in every aldehyde and ketone. Nucleophiles attack it.",
+      "explanation": "The carbonyl carbon is the electrophile in every aldehyde and ketone, because O pulls on the C=O and leaves it delta plus. Nucleophiles attack it.",
       "provenance": "scripts/u0_pools.py: delta plus carbon by the bond polarity rule on the cited EN table (Gasteiger reported only). OpenStax Organic Chemistry 2.1 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: EN.",
       "placeholder": true
     },
@@ -1678,7 +1679,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the nucleophilic atom in hydroxide, HO⁻.",
+          "prompt": "Find the nucleophilic atom in hydroxide, HO⁻.",
           "correctOptionId": "o",
           "options": [
             {
@@ -1689,17 +1690,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "o",
               "text": "The oxygen",
-              "why": "Right. O carries the minus and three lone pairs to give."
+              "why": "O carries the minus, with three lone pairs to give."
             },
             {
               "id": "h",
               "text": "The hydrogen",
-              "why": "H has no lone pair. It has nothing to give."
+              "why": "H has no lone pair, so it has nothing to give."
             }
           ]
         }
       },
-      "explanation": "A nucleophile gives a pair of electrons. In hydroxide that pair sits on the negative O.",
+      "explanation": "A nucleophile gives a pair of electrons. In hydroxide that pair sits on the negative O, which is why O is the nucleophilic atom.",
       "provenance": "scripts/u0_pools.py: nucleophile site: an atom with a lone pair, most negative Gasteiger charge. OpenStax Organic Chemistry 6.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1717,28 +1718,28 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the nucleophile.",
+          "prompt": "Choose the nucleophile.",
           "correctOptionId": "oh",
           "options": [
             {
               "id": "oh",
               "text": "Hydroxide, HO⁻",
-              "why": "Right. Its O has lone pairs to give."
+              "why": "Its O has lone pairs to give."
             },
             {
               "id": "me",
               "text": "Methyl cation, CH₃⁺",
-              "why": "CH₃⁺ has an empty orbital and no pair: it wants electrons, so it is an electrophile."
+              "why": "CH₃⁺ has an empty orbital and no pair. It wants electrons, the mark of an electrophile."
             },
             {
               "id": "bh3",
               "text": "Borane, BH₃",
-              "why": "B has an empty orbital and no lone pair. Borane takes electrons."
+              "why": "B has an empty orbital and no lone pair, so borane takes electrons."
             }
           ]
         }
       },
-      "explanation": "Nucleophiles have a pair to give: a lone pair, often with a minus. Electrophiles have room to take one.",
+      "explanation": "Nucleophiles have an electron pair to give, usually a lone pair and often with a minus charge. Electrophiles have room to take one, so the two pair up.",
       "provenance": "scripts/u0_pools.py: lone pairs counted on every atom of each species in RDKit. OpenStax Organic Chemistry 6.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1905,7 +1906,7 @@ export const U0_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "A lone pair makes a nucleophile, charged or not. An empty orbital makes an electrophile.",
+      "explanation": "A lone pair makes a nucleophile, charged or not, since a lone pair is electrons to give. An empty orbital makes an electrophile.",
       "provenance": "scripts/u0_pools.py: lone pairs and charges from RDKit. OpenStax Organic Chemistry 6.5 (CC BY-NC-SA), read as a check only."
     }),
   ],
@@ -1940,12 +1941,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "lp",
               "text": "A lone pair on the O",
-              "why": "Right. Arrows start at electrons, and the O's lone pair makes the new bond."
+              "why": "Arrows start at electrons. Here the O's lone pair makes the new bond."
             }
           ]
         }
       },
-      "explanation": "An arrow always starts at electrons: a lone pair or a bond. Here the O lone pair starts the new C-O bond.",
+      "explanation": "An arrow always starts at electrons, either a lone pair or a bond, because arrows show where electrons move. Here the O lone pair starts the new C-O bond.",
       "provenance": "scripts/u0_pools.py: bonds made and broken read off the SN2 reaction SMARTS. OpenStax Organic Chemistry 6.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1963,7 +1964,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick where that first arrow ends.",
+          "prompt": "Now find where that first arrow ends.",
           "correctOptionId": "c",
           "options": [
             {
@@ -1979,12 +1980,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "The carbon bonded to Br",
-              "why": "Right. The arrow ends on the delta plus carbon, where the new bond forms."
+              "why": "The arrow ends on the delta plus carbon, where the new bond forms."
             }
           ]
         }
       },
-      "explanation": "Nucleophile to electrophile: the arrow runs from the O lone pair to the delta plus carbon.",
+      "explanation": "The arrow runs from the nucleophile to the electrophile, since electrons flow from where they are plentiful to where there is room. Here it runs from the O lone pair to the delta plus carbon.",
       "provenance": "scripts/u0_pools.py: arrow head is the delta plus carbon (EN rule), which the SMARTS bonds to O. OpenStax Organic Chemistry 6.6 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: EN.",
       "placeholder": true
     },
@@ -2002,7 +2003,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick where the C-Br bond's electrons go.",
+          "prompt": "Trace where the C-Br bond's electrons go.",
           "correctOptionId": "br",
           "options": [
             {
@@ -2018,12 +2019,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "br",
               "text": "Onto Br, which leaves as Br⁻",
-              "why": "Right. Both electrons go with Br, so it leaves with a minus."
+              "why": "Both electrons go with Br, so it leaves with a minus."
             }
           ]
         }
       },
-      "explanation": "The second arrow starts on the C-Br bond and ends on Br. Bromide leaves holding both electrons.",
+      "explanation": "The second arrow starts on the C-Br bond and ends on Br, so bromide leaves holding both electrons.",
       "provenance": "scripts/u0_pools.py: leaving group charge read off the SN2 SMARTS products. OpenStax Organic Chemistry 6.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2052,7 +2053,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "pair",
               "text": "A pair of electrons",
-              "why": "Right. A full arrowhead is two electrons: one new single bond's worth."
+              "why": "A full arrowhead is two electrons, enough for one new single bond."
             },
             {
               "id": "atom",
@@ -2062,7 +2063,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A curved arrow with a full head moves two electrons, from where they are to where they go.",
+      "explanation": "A curved arrow with a full head moves two electrons, from where they are to where they go, which is one bond's worth.",
       "provenance": "scripts/u0_pools.py: the new C-O bond in the product is single (RDKit bond order 1): two electrons. OpenStax Organic Chemistry 6.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2080,7 +2081,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick what the two arrows make.",
+          "prompt": "Choose what the two arrows make.",
           "correctOptionId": "meoh",
           "options": [
             {
@@ -2091,17 +2092,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "meoh",
               "text": "Methanol and bromide",
-              "why": "Right. O bonds to carbon, Br leaves: CH₃OH and Br⁻."
+              "why": "O bonds to carbon as Br leaves. The products are CH₃OH and Br⁻."
             },
             {
               "id": "none",
               "text": "Nothing changes",
-              "why": "Two arrows moved two pairs. A bond formed and a bond broke."
+              "why": "Two arrows moved two pairs. One bond formed while another broke."
             }
           ]
         }
       },
-      "explanation": "Follow the arrows: a new C-O bond, a broken C-Br bond. HO⁻ plus CH₃Br gives CH₃OH plus Br⁻.",
+      "explanation": "Follow the arrows. One makes a new C-O bond while the other breaks the C-Br bond, so HO⁻ plus CH₃Br gives CH₃OH plus Br⁻.",
       "provenance": "scripts/u0_pools.py: products from the SN2 reaction SMARTS. OpenStax Organic Chemistry 11.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2121,7 +2122,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the class of the carbon bearing Br in 2-bromopropane.",
+          "prompt": "Classify the carbon bearing Br in 2-bromopropane.",
           "correctOptionId": "2",
           "options": [
             {
@@ -2132,7 +2133,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "2",
               "text": "2° (secondary)",
-              "why": "Right. The C-Br carbon has two carbons on it."
+              "why": "The C-Br carbon has two carbons on it."
             },
             {
               "id": "1",
@@ -2142,7 +2143,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Count the carbons bonded to the carbon that holds the leaving group. Two means 2°.",
+      "explanation": "Count the carbons bonded to the carbon that holds the leaving group, because that count is the class. Two means 2°.",
       "provenance": "scripts/u0_pools.py: carbon neighbours of the C-Br carbon counted in RDKit. OpenStax Organic Chemistry 11.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2160,19 +2161,19 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "CH₃Br meets HO⁻. Pick the mechanism.",
+          "prompt": "Put CH₃Br with HO⁻. Pick the mechanism.",
           "brief": "Classify the C-Br carbon first, then the reagent.",
           "correctOptionId": "SN2",
           "options": [
             {
               "id": "E2",
               "text": "E2",
-              "why": "E2 removes an H from the next carbon over. Methyl has no next carbon."
+              "why": "E2 removes an H from the next carbon over, which methyl does not have."
             },
             {
               "id": "SN2",
               "text": "SN2",
-              "why": "Right. A methyl carbon is open to backside attack, and it has no beta H to eliminate."
+              "why": "A methyl carbon is open to backside attack. It has no beta H to eliminate either."
             },
             {
               "id": "SN1",
@@ -2182,7 +2183,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Methyl and 1° carbons with a strong nucleophile react by SN2: one step, backside attack.",
+      "explanation": "Methyl and 1° carbons with a strong nucleophile react by SN2, one step with backside attack, since nothing crowds the backside.",
       "provenance": "scripts/u0_pools.py: degree from RDKit, decision from the SN/E table. OpenStax Organic Chemistry 11.12 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: SN_TABLE.",
       "placeholder": true
     },
@@ -2212,17 +2213,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "E2",
               "text": "E2, giving an alkene",
-              "why": "E2 needs a strong base. Water is a weak one."
+              "why": "E2 needs a strong base. Water is only a weak one."
             },
             {
               "id": "SN1",
               "text": "SN1, giving tert-butanol",
-              "why": "Right. A 3° cation forms, then water adds to it."
+              "why": "A 3° cation forms, then water adds to it."
             }
           ]
         }
       },
-      "explanation": "3° carbon, weak nucleophile, protic solvent: the leaving group goes first (SN1). E1 competes, more so when hot.",
+      "explanation": "With a 3° carbon, a weak nucleophile and a protic solvent, the leaving group goes first (SN1). E1 competes, more so when hot.",
       "provenance": "scripts/u0_pools.py: decision from the SN/E table; product from an SN1 SMARTS with water, checked against OPSIN tert-butanol. OpenStax Organic Chemistry 11.4 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: SN_TABLE.",
       "placeholder": true
     },
@@ -2240,7 +2241,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "tert-Butyl bromide meets t-BuO⁻. Pick the product.",
+          "prompt": "Treat tert-butyl bromide with t-BuO⁻. Pick the product.",
           "correctOptionId": "alkene",
           "options": [
             {
@@ -2251,17 +2252,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "No reaction",
-              "why": "A strong base and a 3° bromide react fast, by E2."
+              "why": "Here a strong base faces a 3° bromide, a pairing that reacts fast by E2."
             },
             {
               "id": "alkene",
               "text": "2-Methylpropene, by E2",
-              "why": "Right. A bulky strong base takes a beta H; Br leaves; a C=C forms."
+              "why": "A bulky strong base takes a beta H as Br leaves, which forms a C=C."
             }
           ]
         }
       },
-      "explanation": "Strong base, 3° carbon: E2. The base pulls a beta H as Br leaves, and a C=C forms in one step.",
+      "explanation": "A strong base on a 3° carbon means E2, because three carbons block the backside. The base pulls a beta H as Br leaves, and a C=C forms in one step.",
       "provenance": "scripts/u0_pools.py: decision from the SN/E table; alkene from the E2 SMARTS, checked against OPSIN 2-methylprop-1-ene. OpenStax Organic Chemistry 11.8 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: SN_TABLE.",
       "placeholder": true
     },
@@ -2279,13 +2280,13 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Bromobutane meets EtO⁻. Pick the major product.",
+          "prompt": "Give 2-bromobutane EtO⁻ and pick the major product.",
           "correctOptionId": "b2",
           "options": [
             {
               "id": "b2",
               "text": "But-2-ene",
-              "why": "Right. E2 with a small base gives the more substituted alkene (Zaitsev)."
+              "why": "E2 with a small base gives the more substituted alkene (Zaitsev)."
             },
             {
               "id": "b1",
@@ -2295,12 +2296,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "ether",
               "text": "2-Ethoxybutane, by SN2",
-              "why": "With a 2° carbon and a strong base, E2 wins over SN2."
+              "why": "With a 2° carbon and a strong base, E2 outpaces SN2."
             }
           ]
         }
       },
-      "explanation": "2° carbon, strong base: E2. Of the two alkenes E2 can make, the more substituted one is major.",
+      "explanation": "A strong base on a 2° carbon means E2, since with a 2° carbon and a strong base E2 outruns SN2. Of the two alkenes E2 can make, the more substituted one is major.",
       "provenance": "scripts/u0_pools.py: decision from the SN/E table; both alkenes from the E2 SMARTS, major = most substituted C=C. OpenStax Organic Chemistry 11.7 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: SN_TABLE.",
       "placeholder": true
     },
@@ -2318,7 +2319,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Bromobutane meets CN⁻ in DMSO. Pick the mechanism.",
+          "prompt": "In DMSO, CN⁻ reacts with 1-bromobutane. Pick the mechanism.",
           "correctOptionId": "SN2",
           "options": [
             {
@@ -2329,7 +2330,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "SN2",
               "text": "SN2, giving pentanenitrile",
-              "why": "Right. 1° carbon, good nucleophile, aprotic solvent: backside attack."
+              "why": "A 1° carbon, a good nucleophile and an aprotic solvent mean backside attack."
             },
             {
               "id": "SN1",
@@ -2339,7 +2340,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "1° carbon, good nucleophile that is a weak base: SN2. The carbon chain grows by one, to pentanenitrile.",
+      "explanation": "A 1° carbon with a good nucleophile that is a weak base goes SN2, because CN⁻ substitutes rather than pulling off an H. The carbon chain grows by one, to pentanenitrile.",
       "provenance": "scripts/u0_pools.py: decision from the SN/E table; product from the SN2 SMARTS, checked against OPSIN pentanenitrile. OpenStax Organic Chemistry 11.3 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: SN_TABLE.",
       "placeholder": true
     },
@@ -2359,13 +2360,13 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many stereocentres 2-bromobutane has.",
+          "prompt": "Count the stereocentres in 2-bromobutane.",
           "correctOptionId": "1",
           "options": [
             {
               "id": "0",
               "text": "None",
-              "why": "C2 has four different groups on it. That makes a stereocentre."
+              "why": "C2 has four different groups on it, which makes it a stereocentre."
             },
             {
               "id": "2",
@@ -2375,12 +2376,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "1",
               "text": "One",
-              "why": "Right. C2 holds four different groups: H, Br, CH₃ and CH₂CH₃."
+              "why": "Right, only C2. Its H, Br, CH₃ and CH₂CH₃ are four different groups, and no other carbon has that."
             }
           ]
         }
       },
-      "explanation": "A stereocentre is a carbon with four different groups. In 2-bromobutane only C2 qualifies.",
+      "explanation": "A stereocentre is a carbon with four different groups. In 2-bromobutane only C2 qualifies, since every other carbon carries at least two H.",
       "provenance": "scripts/u0_pools.py: Chem.FindMolChiralCenters with includeUnassigned. OpenStax Organic Chemistry 5.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2404,22 +2405,22 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "et",
               "text": "CH₂CH₃",
-              "why": "Ethyl beats methyl, but its first atom is C. O outranks C."
+              "why": "Ethyl beats methyl, but its first atom is C, which O outranks."
             },
             {
               "id": "me",
               "text": "CH₃",
-              "why": "Methyl's first atom is C with only H on it: low priority."
+              "why": "Methyl's first atom is C with only H on it, which gives it low priority."
             },
             {
               "id": "oh",
               "text": "OH",
-              "why": "Right. O has the highest atomic number of the atoms on C2."
+              "why": "O has the highest atomic number of the atoms on C2."
             }
           ]
         }
       },
-      "explanation": "CIP rule one: rank by the atomic number of the atom attached. O beats C beats H.",
+      "explanation": "CIP rule one says to rank by the atomic number of the atom attached, so O beats C, and C beats H.",
       "provenance": "scripts/u0_pools.py: CIP ranks from RDKit on the neighbours of the stereocentre. OpenStax Organic Chemistry 5.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2437,28 +2438,28 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the label for C2 in this drawing of 2-bromobutane.",
+          "prompt": "Give C2 in this drawing of 2-bromobutane its label.",
           "correctOptionId": "S",
           "options": [
             {
               "id": "R",
               "text": "R",
-              "why": "Check where H points. If it comes toward you, the turn you trace is reversed: flip it."
+              "why": "Check where H points. If it comes toward you, the turn you trace comes out backwards, so flip it."
             },
             {
               "id": "none",
               "text": "No label, it is achiral",
-              "why": "C2 holds H, Br, CH₃ and CH₂CH₃: four different groups, so it gets a label."
+              "why": "C2 holds H, Br, CH₃ and CH₂CH₃. Four different groups means it gets a label."
             },
             {
               "id": "S",
               "text": "S",
-              "why": "Right. Br, then CH₂CH₃, then CH₃. With H pointing away, that path runs counterclockwise: S."
+              "why": "The priorities run Br, then CH₂CH₃, then CH₃. With H pointing away, that path runs counterclockwise, so the centre is S."
             }
           ]
         }
       },
-      "explanation": "Rank Br first, ethyl over methyl (ethyl's next atom is a C), H last. Point H away and trace 1 to 2 to 3.",
+      "explanation": "Rank Br first, ethyl over methyl (ethyl's next atom is a C), H last. Point H away before you trace 1 to 2 to 3, because a turn traced with H toward you comes out reversed.",
       "provenance": "scripts/u0_pools.py: label from rdCIPLabeler on OPSIN (S)-2-bromobutane, drawn with RDKit's wedges. OpenStax Organic Chemistry 5.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2476,7 +2477,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(R)-2-Butanol is reflected in a mirror. Pick the image's label.",
+          "prompt": "Reflect (R)-2-butanol in a mirror. Pick the image's label.",
           "correctOptionId": "S",
           "options": [
             {
@@ -2492,12 +2493,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "S",
               "text": "S",
-              "why": "Right. A mirror reverses the turn from priority 1 to 3, so R becomes S."
+              "why": "A mirror reverses the turn from priority 1 to 3, so R becomes S."
             }
           ]
         }
       },
-      "explanation": "The mirror image of an R centre is S. They are enantiomers.",
+      "explanation": "The mirror image of an R centre is S, because reflecting it reverses the turn. The two are enantiomers.",
       "provenance": "scripts/u0_pools.py: both labels from rdCIPLabeler; the mirror made by swapping every @ and @@. OpenStax Organic Chemistry 5.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2515,7 +2516,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the E/Z label for this 2-butene.",
+          "prompt": "Assign the E/Z label for this 2-butene.",
           "correctOptionId": "E",
           "options": [
             {
@@ -2525,18 +2526,18 @@ export const U0_POOLS: UnitPools = {
             },
             {
               "id": "none",
-              "text": "Neither, no stereo",
-              "why": "Each alkene carbon holds two different groups, so E/Z applies."
+              "text": "Neither, it has no E/Z",
+              "why": "E/Z applies because each alkene carbon holds two different groups."
             },
             {
               "id": "E",
               "text": "E",
-              "why": "Right. The two top priority groups are on opposite sides: E, from entgegen."
+              "why": "The two top priority groups are on opposite sides. That is E, from entgegen."
             }
           ]
         }
       },
-      "explanation": "On each alkene carbon CH₃ outranks H. Opposite sides is E; same side is Z.",
+      "explanation": "On each alkene carbon CH₃ outranks H, so compare the two CH₃ groups. Opposite sides is E, and same side is Z.",
       "provenance": "scripts/u0_pools.py: E/Z from rdCIPLabeler on OPSIN (E)-but-2-ene. OpenStax Organic Chemistry 7.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2684,7 +2685,7 @@ export const U0_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "Count carbons with four different groups. Each one is a stereocentre.",
+      "explanation": "Count carbons with four different groups, since each one is a stereocentre.",
       "provenance": "scripts/u0_pools.py: stereocentres from FindMolChiralCenters. OpenStax Organic Chemistry 5.2 (CC BY-NC-SA), read as a check only."
     }),
   ],
@@ -2710,7 +2711,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "six",
               "text": "A six-membered ring",
-              "why": "Right. Four diene carbons plus two from ethene close one ring of six."
+              "why": "Four diene carbons plus two from ethene close one ring of six."
             },
             {
               "id": "four",
@@ -2720,12 +2721,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "five",
               "text": "A five-membered ring",
-              "why": "Count again: four from the diene, two from ethene."
+              "why": "Count again. Four come from the diene and two from ethene."
             }
           ]
         }
       },
-      "explanation": "The Diels-Alder joins a diene and a C=C into a cyclohexene in one step. Unit 1 builds up to it.",
+      "explanation": "The Diels-Alder joins a diene and a C=C into a cyclohexene in one step. Unit 1 builds up to it, because you need allylic cations and dienes first.",
       "provenance": "scripts/u0_pools.py: product from the Diels-Alder SMARTS, checked against OPSIN cyclohexene. OpenStax Organic Chemistry 14.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2743,7 +2744,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the aromatic ring.",
+          "prompt": "Find the aromatic ring.",
           "brief": "Unit 2: Aromaticity & Benzene",
           "correctOptionId": "benzene",
           "options": [
@@ -2755,17 +2756,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "cyclohexane",
               "text": "Cyclohexane",
-              "why": "It has no pi bonds at all."
+              "why": "It has no pi bonds."
             },
             {
               "id": "benzene",
               "text": "Benzene",
-              "why": "Right. Six p orbitals in a flat ring, six pi electrons."
+              "why": "Six p orbitals in a flat ring, six pi electrons."
             }
           ]
         }
       },
-      "explanation": "Benzene is aromatic: a flat, unbroken ring of p orbitals with six pi electrons. It is extra stable.",
+      "explanation": "Benzene is aromatic because it is a flat, unbroken ring of p orbitals with six pi electrons. That makes it extra stable.",
       "provenance": "scripts/u0_pools.py: RDKit aromatic flag on every ring atom. OpenStax Organic Chemistry 15.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2783,19 +2784,19 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzene meets Br₂ and FeBr₃. Pick what happens to the ring.",
+          "prompt": "Benzene gets Br₂ and FeBr₃. Pick what happens to the ring.",
           "brief": "Unit 3: Electrophilic Aromatic Substitution",
           "correctOptionId": "h",
           "options": [
             {
               "id": "open",
               "text": "The ring breaks open",
-              "why": "The ring survives: only one C-H becomes C-Br."
+              "why": "The ring survives. Only one C-H becomes C-Br."
             },
             {
               "id": "h",
-              "text": "Br replaces an H; the ring stays aromatic",
-              "why": "Right. Substitution, not addition, keeps the aromatic ring."
+              "text": "Br replaces an H and the ring stays aromatic",
+              "why": "Substitution, not addition, keeps the aromatic ring."
             },
             {
               "id": "add",
@@ -2805,7 +2806,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Aromatic rings substitute instead of adding: an electrophile replaces an H and the ring stays aromatic.",
+      "explanation": "Aromatic rings substitute instead of adding, since adding would cost the ring its aromaticity. An electrophile replaces an H and the ring stays aromatic.",
       "provenance": "scripts/u0_pools.py: product from an aromatic bromination SMARTS, checked against OPSIN bromobenzene; aromatic flag kept. OpenStax Organic Chemistry 16.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2830,7 +2831,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "cl",
               "text": "Chloride, Cl⁻",
-              "why": "Right. The nitro group pulls density so HO⁻ can add; then Cl⁻ leaves."
+              "why": "The nitro group pulls density so HO⁻ can add, then Cl⁻ leaves."
             },
             {
               "id": "no2",
@@ -2840,12 +2841,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "h",
               "text": "A hydride, H⁻",
-              "why": "Hydride is a terrible leaving group. The halide leaves."
+              "why": "Hydride is a terrible leaving group, so the halide leaves instead."
             }
           ]
         }
       },
-      "explanation": "On a ring with a strong electron pulling group, a nucleophile can replace a halide. That is Unit 4.",
+      "explanation": "On a ring with a strong electron pulling group, a nucleophile can replace a halide, because the group pulls density out of the ring. You will meet this in Unit 4.",
       "provenance": "scripts/u0_pools.py: products from an SNAr SMARTS, checked against OPSIN 4-nitrophenol. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2880,12 +2881,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "2",
               "text": "Secondary (2°)",
-              "why": "Right. The C-OH carbon has two carbons on it."
+              "why": "The C-OH carbon has two carbons on it."
             }
           ]
         }
       },
-      "explanation": "Alcohols are classed by the carbons on the C-OH carbon. The class decides how they react in Unit 5.",
+      "explanation": "You class an alcohol by the carbons on its C-OH carbon. That class matters, since it decides how they react in Unit 5.",
       "provenance": "scripts/u0_pools.py: carbon neighbours of the C-OH carbon counted in RDKit. OpenStax Organic Chemistry 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2903,7 +2904,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the rings plus pi bonds in benzene, C₆H₆.",
+          "prompt": "Count the rings plus pi bonds in benzene, C₆H₆.",
           "brief": "Unit 6: Spectroscopy & Structure Determination",
           "correctOptionId": "4",
           "options": [
@@ -2915,7 +2916,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "4",
               "text": "Four",
-              "why": "Right. One ring and three C=C: four degrees of unsaturation."
+              "why": "One ring and three C=C make four degrees of unsaturation."
             },
             {
               "id": "3",
@@ -2925,7 +2926,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A formula tells you how many rings plus pi bonds a molecule has. Unit 6 uses it to solve structures.",
+      "explanation": "A formula tells you how many rings plus pi bonds a molecule has, which is why Unit 6 uses it to solve structures.",
       "provenance": "scripts/u0_pools.py: rings and Kekule double bonds counted in RDKit. OpenStax Organic Chemistry 13.13 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2943,14 +2944,14 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Acetone meets methylamine with mild acid. Pick the new bond.",
+          "prompt": "Stir acetone and methylamine with mild acid. Pick the new bond.",
           "brief": "Unit 7: Aldehydes & Ketones: Nucleophilic Addition",
           "correctOptionId": "cn",
           "options": [
             {
               "id": "cn",
               "text": "A C=N double bond",
-              "why": "Right. The amine N replaces the C=O oxygen, which leaves as water."
+              "why": "The amine N replaces the C=O oxygen. The oxygen leaves as water."
             },
             {
               "id": "coc",
@@ -2965,7 +2966,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Amines add to the carbonyl carbon and water leaves, giving an imine. Unit 7 is addition to C=O.",
+      "explanation": "Amines add to the carbonyl carbon and water leaves, giving an imine. The N ends up where the O was, so the C=O becomes C=N. Unit 7 is addition to C=O.",
       "provenance": "scripts/u0_pools.py: product from an imine SMARTS, checked against OPSIN N-methylpropan-2-imine. OpenStax Organic Chemistry 19.8 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2995,17 +2996,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "co2",
               "text": "Carbon dioxide",
-              "why": "No carbon is lost: both carbons of acetic acid stay in the ester."
+              "why": "No carbon is lost. Both carbons of acetic acid stay in the ester."
             },
             {
               "id": "water",
               "text": "Water",
-              "why": "Right. The acid's OH and the alcohol's H leave together as H₂O."
+              "why": "The acid's OH and the alcohol's H leave together as H₂O."
             }
           ]
         }
       },
-      "explanation": "Acid plus alcohol gives ester plus water. Unit 8 swaps groups on acid derivatives like this.",
+      "explanation": "Acid plus alcohol gives ester plus water, because the acid's OH and the alcohol's H leave together as H₂O. Unit 8 swaps groups on acid derivatives like this.",
       "provenance": "scripts/u0_pools.py: products from a Fischer ester SMARTS, checked against OPSIN ethyl acetate. OpenStax Organic Chemistry 21.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3035,7 +3036,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "alpha",
               "text": "A carbon next to the C=O",
-              "why": "Right. That anion spreads onto O by resonance: an enolate."
+              "why": "That anion spreads onto O by resonance, which makes it an enolate."
             },
             {
               "id": "co",
@@ -3070,7 +3071,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "lp",
               "text": "The lone pair on N",
-              "why": "Right. N's pair takes an H⁺: amines are the organic bases."
+              "why": "N's pair takes an H⁺, so amines are the organic bases."
             },
             {
               "id": "ch",
@@ -3103,7 +3104,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the anion whose charge spreads into a ring.",
+          "prompt": "Choose the anion whose charge spreads into a ring.",
           "brief": "Unit 11: Phenols",
           "correctOptionId": "phenoxide",
           "options": [
@@ -3120,12 +3121,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "phenoxide",
               "text": "Phenoxide, from phenol",
-              "why": "Right. The ring's pi system shares the O's charge."
+              "why": "The ring's pi system shares the O's charge."
             }
           ]
         }
       },
-      "explanation": "Phenols are more acidic than ordinary alcohols because the ring spreads phenoxide's charge. That is Unit 11.",
+      "explanation": "Phenols are more acidic than ordinary alcohols because the ring spreads phenoxide's charge. Unit 11 is about phenols.",
       "provenance": "scripts/u0_pools.py: contributors counted with ResonanceMolSupplier for both anions. OpenStax Organic Chemistry 17.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3143,7 +3144,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick how many pi electrons move in a Diels-Alder.",
+          "prompt": "Count the pi electrons that move in a Diels-Alder.",
           "brief": "Unit 12: Pericyclic Reactions",
           "correctOptionId": "6",
           "options": [
@@ -3155,7 +3156,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "6",
               "text": "Six",
-              "why": "Right. Two C=C from the diene, one from ethene: three pairs move at once."
+              "why": "Two C=C from the diene and one from ethene make three pairs moving at once."
             },
             {
               "id": "4",
@@ -3165,7 +3166,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Pericyclic reactions move electrons around a ring in one step. The Diels-Alder moves six. That is Unit 12.",
+      "explanation": "Pericyclic reactions move electrons around a ring in one step. The Diels-Alder moves six, since three pi bonds shift at once. Unit 12 covers them.",
       "provenance": "scripts/u0_pools.py: C=C bonds in the two reactants counted in RDKit, two electrons each. OpenStax Organic Chemistry 30.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3190,12 +3191,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "4",
               "text": "Four",
-              "why": "Right. C2 to C5 each hold four different groups."
+              "why": "C2 to C5 each hold four different groups."
             },
             {
               "id": "6",
               "text": "Six",
-              "why": "C1 is the C=O carbon and C6 is a CH₂OH: neither is a stereocentre."
+              "why": "C1 is the C=O carbon and C6 is a CH₂OH. Neither is a stereocentre."
             },
             {
               "id": "1",
@@ -3205,7 +3206,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Sugars are packed with stereocentres, which is why there are so many different sugars. Unit 13 sorts them out.",
+      "explanation": "Sugars are full of stereocentres. It is why there are so many different sugars, and Unit 13 sorts them out.",
       "provenance": "scripts/u0_pools.py: FindMolChiralCenters with includeUnassigned on OPSIN 2,3,4,5,6-pentahydroxyhexanal (no configuration typed). OpenStax Organic Chemistry 25.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3223,14 +3224,14 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the amino acid with no stereocentre.",
+          "prompt": "Find the amino acid with no stereocentre.",
           "brief": "Unit 14: Amino Acids, Peptides & Proteins",
           "correctOptionId": "glycine",
           "options": [
             {
               "id": "alanine",
               "text": "Alanine",
-              "why": "Alanine's alpha carbon holds H, CH₃, NH₂ and COOH: a stereocentre."
+              "why": "Alanine's alpha carbon holds H, CH₃, NH₂ and COOH, so it is a stereocentre."
             },
             {
               "id": "both",
@@ -3240,12 +3241,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "glycine",
               "text": "Glycine",
-              "why": "Right. Its alpha carbon holds two H, so no four different groups."
+              "why": "Its alpha carbon holds two H. It cannot have four different groups."
             }
           ]
         }
       },
-      "explanation": "Every amino acid but glycine has a stereocentre at its alpha carbon. Unit 14 builds proteins from them.",
+      "explanation": "Every amino acid but glycine has a stereocentre at its alpha carbon, because glycine's alpha carbon holds two identical H. Unit 14 builds proteins from them.",
       "provenance": "scripts/u0_pools.py: FindMolChiralCenters on OPSIN glycine and alanine. OpenStax Organic Chemistry 26.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3275,7 +3276,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "glycerol",
               "text": "Glycerol, with three OH",
-              "why": "Right. Each of its three OH groups held one fatty acid as an ester."
+              "why": "Each of its three OH groups held one fatty acid as an ester."
             },
             {
               "id": "ethanol",
@@ -3285,7 +3286,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A fat is three esters on glycerol. Base hydrolysis frees the glycerol and makes soap. That is Unit 15.",
+      "explanation": "A fat is three esters on glycerol, so base hydrolysis frees the glycerol and makes soap from the fatty acids. You will see it in Unit 15.",
       "provenance": "scripts/u0_pools.py: three ester hydrolyses by SMARTS on OPSIN glyceryl tributanoate; the leftover checked against OPSIN glycerol. OpenStax Organic Chemistry 27.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3322,12 +3323,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "water",
               "text": "Water",
-              "why": "Right. One O with two H: H₂O."
+              "why": "One O with two H is H₂O."
             }
           ]
         }
       },
-      "explanation": "Water is H₂O: one O and two H. Heteroatoms like O and N are always written in a drawing.",
+      "explanation": "Water is H₂O, one O carrying two H. Drawings may leave carbon's H unwritten, but they always write O and N out, so the O is easy to spot.",
       "provenance": "scripts/u0_pools.py: formula by RDKit CalcMolFormula on each OPSIN structure. OpenStax Organic Chemistry 1.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3347,7 +3348,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Guess first: pick how many bonds carbon makes in methane.",
+          "prompt": "Before the page explains it, guess how many bonds carbon makes in methane.",
           "correctOptionId": "four",
           "options": [
             {
@@ -3358,7 +3359,7 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "four",
               "text": "Four",
-              "why": "Right. Carbon makes four bonds, here one to each H."
+              "why": "Carbon makes four bonds, here one to each H."
             },
             {
               "id": "three",
@@ -3368,7 +3369,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Neutral carbon makes four bonds, nitrogen three, oxygen two. Formal charge starts from these habits.",
+      "explanation": "Neutral carbon makes four bonds, nitrogen three, oxygen two. Formal charge starts from these habits. The N in NH₄⁺ has four bonds, one past its habit, and it carries +1.",
       "provenance": "scripts/u0_pools.py: bonds on C (total valence) read in RDKit. OpenStax Organic Chemistry 1.3 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3388,13 +3389,13 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Guess first: tap the other drawing of this ion.",
+          "prompt": "Take a guess and tap the other drawing of this ion.",
           "correctOptionId": "b",
           "options": [
             {
               "id": "b",
               "text": "Drawing B",
-              "why": "Right. Same atoms, same skeleton: only the minus and the C=O swapped places."
+              "why": "The atoms and the skeleton are the same. Only the minus and the C=O swapped places."
             },
             {
               "id": "acid",
@@ -3409,7 +3410,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Two drawings of one ion that differ only in where electrons sit are resonance contributors.",
+      "explanation": "Two drawings of one ion that differ only in where electrons sit are resonance contributors, because no atom has moved.",
       "provenance": "scripts/u0_pools.py: the other contributor from ResonanceMolSupplier; candidates compared by canonical SMILES. OpenStax Organic Chemistry 2.4 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3429,7 +3430,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Guess first: pick the one that gives up its H⁺ more easily.",
+          "prompt": "Guess which one gives up its H⁺ more easily.",
           "correctOptionId": "hcl",
           "options": [
             {
@@ -3445,12 +3446,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "hcl",
               "text": "Hydrogen chloride",
-              "why": "Right. Its pKa is about -7; water's is about 15.74."
+              "why": "Its pKa is about -7, and water's is about 15.74."
             }
           ]
         }
       },
-      "explanation": "A lower pKa means an acid gives up its H⁺ more easily. HCl is far stronger than water.",
+      "explanation": "A lower pKa means an acid gives up its H⁺ more easily, so HCl is far stronger than water.",
       "provenance": "scripts/u0_pools.py: compared on the pKa table. OpenStax Organic Chemistry 2.8 (CC BY-NC-SA), read as a check only. Rests on an OWNER FLAG table: PKA.",
       "placeholder": true
     },
@@ -3470,18 +3471,18 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Guess first: tap the one with a lone pair to give.",
+          "prompt": "Take a guess. Tap the one with a lone pair to give.",
           "correctOptionId": "nh3",
           "options": [
             {
               "id": "bh3",
               "text": "Borane",
-              "why": "Boron has an empty orbital and no pair."
+              "why": "Boron has an empty orbital but no pair."
             },
             {
               "id": "nh3",
               "text": "Ammonia",
-              "why": "Right. N keeps one lone pair after its three bonds."
+              "why": "N keeps one lone pair after its three bonds."
             },
             {
               "id": "me",
@@ -3491,7 +3492,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A lone pair is electrons to give. Ammonia has one; the methyl cation and borane have room to take one.",
+      "explanation": "A lone pair is electrons to give, which makes ammonia the nucleophile. The methyl cation and borane have room to take one.",
       "provenance": "scripts/u0_pools.py: lone pairs counted on every atom in RDKit. OpenStax Organic Chemistry 6.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3511,13 +3512,13 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Guess first: HO⁻ meets CH₃Br. Pick the new bond.",
+          "prompt": "HO⁻ runs into CH₃Br. Guess which new bond forms.",
           "correctOptionId": "co",
           "options": [
             {
               "id": "co",
               "text": "A C-O bond",
-              "why": "Right. The O's pair bonds to the carbon."
+              "why": "The O's pair bonds to the carbon."
             },
             {
               "id": "ch",
@@ -3527,12 +3528,12 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "obr",
               "text": "An O-Br bond",
-              "why": "O and Br are both electron rich. They do not pair up."
+              "why": "O and Br are both electron rich, so they do not pair up."
             }
           ]
         }
       },
-      "explanation": "Electron rich O meets the carbon bonded to Br, and a C-O bond forms. Arrows show how.",
+      "explanation": "The electron rich O bonds to the carbon attached to Br, because Br leaves that carbon delta plus. Arrows show how.",
       "provenance": "scripts/u0_pools.py: bonds made read off the SN2 reaction SMARTS (map 1 carbon, map 3 oxygen). OpenStax Organic Chemistry 6.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3552,7 +3553,7 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Guess first: tap the most crowded C-Br carbon.",
+          "prompt": "Guess which C-Br carbon is the most crowded and tap it.",
           "correctOptionId": "ter",
           "options": [
             {
@@ -3563,17 +3564,17 @@ export const U0_POOLS: UnitPools = {
             {
               "id": "me",
               "text": "Bromomethane",
-              "why": "No carbons at all on its C-Br carbon: the least crowded."
+              "why": "With no carbons on its C-Br carbon, it is the least crowded."
             },
             {
               "id": "ter",
               "text": "tert-Butyl bromide",
-              "why": "Right. Three carbons sit on its C-Br carbon."
+              "why": "Three carbons sit on its C-Br carbon."
             }
           ]
         }
       },
-      "explanation": "Count the carbons on the carbon holding Br. That crowding decides SN1, SN2, E1 or E2.",
+      "explanation": "Count the carbons on the carbon holding Br, since that crowding decides SN1, SN2, E1 or E2.",
       "provenance": "scripts/u0_pools.py: carbon neighbours of the C-Br carbon counted in RDKit. OpenStax Organic Chemistry 11.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3593,18 +3594,18 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Guess first: tap the molecule with a mirror image twin.",
+          "prompt": "Take a guess and tap the molecule with a mirror image twin.",
           "correctOptionId": "but",
           "options": [
             {
               "id": "ipr",
               "text": "2-Propanol",
-              "why": "Its C2 holds two identical CH₃ groups, so its mirror image is the same molecule."
+              "why": "Its C2 holds two identical CH₃ groups. Its mirror image is the same molecule."
             },
             {
               "id": "but",
               "text": "2-Butanol",
-              "why": "Right. Its C2 holds four different groups, so its mirror image is a different molecule."
+              "why": "Its C2 holds four different groups, so its mirror image is a different molecule."
             },
             {
               "id": "eth",
@@ -3614,7 +3615,7 @@ export const U0_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A carbon with four different groups makes a molecule that differs from its mirror image, like a hand.",
+      "explanation": "A carbon with four different groups makes a molecule that differs from its mirror image, like a hand, so the molecule and its mirror image are two different compounds.",
       "provenance": "scripts/u0_pools.py: stereocentres from FindMolChiralCenters on each OPSIN structure. OpenStax Organic Chemistry 5.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -3634,28 +3635,28 @@ export const U0_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Guess first: pick how many units the map holds.",
+          "prompt": "Guess how many units the map holds.",
           "correctOptionId": "15",
           "options": [
             {
               "id": "15",
               "text": "Fifteen",
-              "why": "Right. Fifteen units, from the Diels-Alder to fats and soap."
+              "why": "Fifteen units, from the Diels-Alder to fats and soap."
             },
             {
               "id": "5",
               "text": "Five",
-              "why": "More than that: Orgo II is a long course."
+              "why": "It is more than that. Orgo II is a long course."
             },
             {
               "id": "30",
               "text": "Thirty",
-              "why": "Fewer than that. Each unit is a few weeks of a course."
+              "why": "It is fewer than that. Each unit is a few weeks of a course."
             }
           ]
         }
       },
-      "explanation": "The map holds fifteen units. Every one starts from a page of this notebook.",
+      "explanation": "The map holds fifteen units. Every one starts from a page of this notebook, so the skills here come back in all of them.",
       "provenance": "scripts/u0_pools.py: units counted in PATHWAY_UNITS (src/game/demo/pathwayMap.ts). OpenStax Organic Chemistry 14.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },

@@ -12,5 +12,5 @@
  * U2_SORT_FIGURES. U2_PI_TALLY (the Huckel counter's per atom output) is kept
  * as data for a later tap-the-atom beat; nothing renders it yet.
  */
-export { U2_EXAM_IDS, U2_OPTION_TILES, U2_PI_TALLY, U2_POOLS, U2_SORT_FIGURES, U2_VISUALS } from "./pools";
+export { U2_EXAM_IDS, U2_EXAM_NMR_IDS, U2_NOMEN_CARDS, U2_OPTION_TILES, U2_PI_TALLY, U2_POOLS, U2_SORT_FIGURES, U2_VISUALS } from "./pools";
 export type { PiTally, PiTallyAtom } from "./pools";

@@ -7,7 +7,7 @@
  * run unchanged, the exact size of every node, the drawing invariants, and
  * that every node with a pool can actually reach it: a lesson plays its MCQs,
  * and the two ladders and two match boards fill their lesson's order and
- * connect slots. u7-bisulfite is pinned EMPTY: which carbonyls form the
+ * connect slots. u7-bisulfite is pinned EMPTY and, since 30 Nov, a mention only: which carbonyls form the
  * adduct and which atom of bisulfite bonds are conventions RDKit cannot
  * check, so it has no pool and keeps no map link (see the u7 owner report).
  *
@@ -42,10 +42,12 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u7-mechanism": 6,
   "u7-hydration": 6,
   "u7-acetal": 7,
-  "u7-protect": 6,
+  // 30 Nov (UNIT-7-PLAN order): u7-pro-grignard and u7-pro-ester moved here from u7-grignard and u7-hydride,
+  // and u7-hydride gained the plan's u7-hdr-draw.
+  "u7-protect": 8,
   "u7-imine": 7,
   "u7-enamine": 6,
-  "u7-grignard": 9,
+  "u7-grignard": 8,
   "u7-hydride": 7,
   "u7-wittig": 6,
   "u7-12v14": 6,
@@ -58,9 +60,26 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u7-ald-to-acid": 6,
   "u7-cannizzaro": 6,
   "u7-mpv": 6,
+  // NEW 30 Nov (UNIT-7-PLAN): three spine lessons, each a beat lesson with no trainer.
+  "u7-naming": 6,
+  "u7-faces": 6,
+  "u7-synthesis": 6,
 };
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
+
+/**
+ * The four section quizzes, 30 Nov 2026 (UNIT-7-PLAN, "u7-quiz-a" to "-d"): drafts in Unit 1's quiz shape, each a
+ * map node with role "quiz" whose own pool plays as one in-a-row run. Sizes and spaced items as the plan lists them,
+ * with u7-qa-space-name in because u7-naming is built above it.
+ */
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u7-quiz-a": 8, "u7-quiz-b": 7, "u7-quiz-c": 7, "u7-quiz-d": 8 };
+const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
+  "u7-quiz-a": ["u7-qa-space-u2-keq", "u7-qa-space-u5-ox", "u7-qa-space-name"],
+  "u7-quiz-b": ["u7-qb-space-grg", "u7-qb-space-faces"],
+  "u7-quiz-c": ["u7-qc-space-acetal", "u7-qc-space-u3-ch2"],
+  "u7-quiz-d": ["u7-qd-space-dh", "u7-qd-space-imine"],
+};
 
 /** Nodes whose map link was a trainer before this draft. Their link is kept; the lesson embeds the trainer. */
 const TRAINER_LINKED = [
@@ -71,6 +90,7 @@ const TRAINER_LINKED = [
 const TOPIC_STAND_INS = [
   "carbonyl_chemistry", "nucleophilic_addition_carbon", "nucleophilic_addition_oxygen",
   "nucleophilic_addition_nitrogen", "conjugate_addition", "prochirality_re_si",
+  "iupac_nomenclature", "multistep_synthesis",
 ];
 
 /** Lessons whose pool holds a ladder or a match board, and the step it must fill. */
@@ -121,12 +141,13 @@ function everyFigure(): readonly { readonly where: string; readonly figure: Figu
 describe("u7 draft pools", () => {
   it("covers exactly the authored Unit 7 nodes, at the authored sizes", () => {
     const sizes = Object.fromEntries(Object.entries(U7_POOLS).map(([node, pool]) => [node, pool.length]));
-    expect(sizes).toEqual(EXPECTED_SIZES);
+    expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
   });
 
-  it("leaves u7-bisulfite without a pool and without a map link", () => {
+  it("leaves u7-bisulfite without a pool and without a map link, as a mention only (30 Nov)", () => {
     expect(U7_POOLS["u7-bisulfite"]).toBeUndefined();
     expect(pathwayNode("u7-bisulfite")?.playable).toBeUndefined();
+    expect(pathwayNode("u7-bisulfite")?.mentionOnly).toBe(true);
   });
 
   it("marks every entry as a placeholder", () => {
@@ -249,6 +270,50 @@ describe("u7 pools are reachable", () => {
 
   it("leaves the Unit 7 checkpoint on its derived mix", () => {
     expect(practicePool(checkpointNodeId("u7"))).toEqual([]);
+  });
+});
+
+describe("u7 section quizzes", () => {
+  const order = Object.keys(QUIZ_SIZES);
+
+  it("close each section on the map, in the plan's order, as quiz nodes on the main line", () => {
+    const line = (PATHWAY_UNITS.find((unit) => unit.id === "u7")?.nodes ?? []).filter((node) => node.kind === "spine").map((node) => node.id);
+    expect(line).toEqual([
+      "u7-mechanism", "u7-naming", "u7-grignard", "u7-hydride", "u7-faces", "u7-quiz-a",
+      "u7-hydration", "u7-acetal", "u7-protect", "u7-quiz-b",
+      "u7-imine", "u7-enamine", "u7-to-ch2", "u7-quiz-c",
+      "u7-wittig", "u7-12v14", "u7-synthesis", "u7-quiz-d",
+    ]);
+    for (const id of order) {
+      expect(pathwayNode(id)?.role, id).toBe("quiz");
+      expect(pathwayNode(id)?.playable, id).toEqual({ kind: "beat", id });
+    }
+    // The plan's side quests hang where their content is taught.
+    expect(pathwayNode("u7-cyanohydrin")?.after).toEqual(["u7-hydration"]);
+    expect(pathwayNode("u7-ald-to-acid")?.after).toEqual(["u7-imine"]);
+    expect(pathwayNode("u7-bv")?.after).toEqual(["u7-12v14"]);
+  });
+
+  it("play their own pool as one run, every item at level 2 or 3, with the plan's spaced items, ending on a drawing", () => {
+    for (const id of order) {
+      const run = practicePool(id).map((entry) => entry.id);
+      expect([...run].sort(), id).toEqual((U7_POOLS[id] ?? []).map((entry) => entry.id).sort());
+      expect(planLesson(id)?.steps.map((step) => step.beat.kind), id).toEqual(["practice"]);
+      for (const spaced of QUIZ_SPACED[id] ?? []) expect(run, id).toContain(spaced);
+      for (const entry of U7_POOLS[id] ?? []) {
+        const levels = entry.item.kind === "mcq" || entry.item.kind === "draw" ? entry.item.beat.levels : [2];
+        expect(Math.min(...levels), entry.id).toBeGreaterThanOrEqual(2);
+        if (entry.item.kind === "mcq") expect(entry.item.beat.brief, entry.id).toBeUndefined();
+      }
+      expect((U7_POOLS[id] ?? []).at(-1)?.item.kind, id).toBe("draw");
+    }
+  });
+
+  it("leave the acetal payoffs to u7-protect, after the Grignard and hydride lessons they lean on", () => {
+    const ids = (node: string) => (U7_POOLS[node] ?? []).map((entry) => entry.id);
+    expect(ids("u7-protect")).toEqual(expect.arrayContaining(["u7-pro-grignard", "u7-pro-ester"]));
+    expect(ids("u7-grignard")).not.toContain("u7-pro-grignard");
+    expect(ids("u7-hydride")).not.toContain("u7-pro-ester");
   });
 });
 

@@ -27,30 +27,48 @@ import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
 import { U5_OPTION_TILES, U5_POOLS, U5_SORT_FIGURES, U5_UNWIRED, U5_VISUALS } from "../content/u5";
-import { checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
+import { PATHWAY_UNITS, checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
 import { TRAINER_SEQUENCES } from "../demo/sequences";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
 
-/** Eighteen lessons of MCQs: all eleven spine nodes and seven of the eight side quests (u5-sharpless has none). */
+/**
+ * Nineteen lessons of MCQs: all twelve spine nodes and seven of the eight side quests (u5-sharpless has none).
+ * CHANGED 2026-11-30 (UNIT-5-PLAN, scripts/u5_pools_nov30.py): a worked example, the plan's why items and the
+ * stereo picks added per lesson, and the new u5-synthesis lesson (9 items). 112 lesson items to 166.
+ */
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
-  "u5-roh-rx": 7,
-  "u5-tosylate": 6,
-  "u5-dehydration": 7,
-  "u5-oxidation": 6,
-  "u5-williamson": 6,
-  "u5-protecting": 7,
-  "u5-epoxidation": 6,
-  "u5-ep-acid": 6,
-  "u5-ep-base": 7,
-  "u5-syn-diol": 6,
-  "u5-anti-diol": 6,
-  "u5-appel": 6,
-  "u5-swern": 6,
-  "u5-alkoxymerc": 6,
-  "u5-cleavage": 6,
-  "u5-diol-cleave": 6,
-  "u5-pinacol": 6,
-  "u5-thiols": 6,
+  "u5-roh-rx": 10,
+  "u5-tosylate": 10,
+  "u5-dehydration": 10,
+  "u5-oxidation": 9,
+  "u5-williamson": 9,
+  "u5-protecting": 9,
+  "u5-epoxidation": 9,
+  "u5-ep-acid": 9,
+  "u5-ep-base": 10,
+  "u5-syn-diol": 9,
+  "u5-anti-diol": 9,
+  "u5-appel": 8,
+  "u5-swern": 8,
+  "u5-alkoxymerc": 8,
+  "u5-cleavage": 8,
+  "u5-diol-cleave": 8,
+  "u5-pinacol": 7,
+  "u5-thiols": 7,
+  "u5-synthesis": 9,
+};
+
+/**
+ * The four section quizzes, 30 Nov 2026 (UNIT-5-PLAN "Checkpoints and test-outs", scripts/u5_quizzes_nov30.py): drafts in
+ * Unit 1's quiz shape, each a map node with role "quiz" whose own pool plays as one in-a-row run. Sizes and spaced items
+ * as the plan lists them. u5-ox-ladder and u5-exam-match-ox moved in from U5_UNWIRED (the plan's proposal).
+ */
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u5-quiz-a": 7, "u5-quiz-b": 7, "u5-quiz-c": 7, "u5-quiz-d": 8 };
+const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
+  "u5-quiz-a": ["u5-qa-space-u2-keq", "u5-qa-space-u1-allylic"],
+  "u5-quiz-b": ["u5-qb-space-ts", "u5-qb-space-shift", "u5-ox-ladder"],
+  "u5-quiz-c": ["u5-qc-space-ox", "u5-qc-space-wl"],
+  "u5-quiz-d": ["u5-qd-space-dh", "u5-qd-space-pg", "u5-exam-match-ox"],
 };
 
 /** Nodes whose map link stays a trainer (sequence or reaction), kept as it was. Their pools play on the lesson route only. */
@@ -88,6 +106,7 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
 function conceptIdsOf(entry: PoolEntry): readonly string[] {
   if (entry.item.kind === "mcq") return entry.item.beat.conceptIds;
   if (entry.item.kind === "sort") return entry.item.content.beat.conceptIds;
+  if (entry.item.kind === "draw") return entry.item.beat.conceptIds;
   return [];
 }
 
@@ -108,9 +127,10 @@ function everyFigure(): readonly { readonly where: string; readonly figure: Figu
 describe("u5 draft pools", () => {
   it("covers exactly the authored Unit 5 nodes, at the authored sizes", () => {
     const sizes = Object.fromEntries(Object.entries(U5_POOLS).map(([node, pool]) => [node, pool.length]));
-    expect(sizes).toEqual(EXPECTED_SIZES);
+    expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
     expect(Object.keys(U5_UNWIRED)).toEqual(["u5-exam"]);
-    expect(U5_UNWIRED["u5-exam"]?.length).toBe(4);
+    // CHANGED 2026-11-30, 4 to 2: the oxidation ladder and the oxidant board now play in quizzes B and D.
+    expect(U5_UNWIRED["u5-exam"]?.map((entry) => entry.id).sort()).toEqual(["u5-s-ladder", "u5-wl-ladder"]);
   });
 
   it("marks every entry as a placeholder", () => {
@@ -333,5 +353,47 @@ describe("the dehydration lesson plays acid E1, not hydroxide E2 (audit 23 Oct, 
     const slots = planLesson("u5-dehydration")?.steps.map((step) => step.slot) ?? [];
     expect(slots[slots.length - 1]).toBe("produce");
     expect(slots).toContain("recognise");
+  });
+});
+
+describe("u5 section quizzes", () => {
+  const order = Object.keys(QUIZ_SIZES);
+
+  it("close each section on the map, in the plan's order, as quiz nodes on the main line", () => {
+    const line = (PATHWAY_UNITS.find((unit) => unit.id === "u5")?.nodes ?? []).filter((node) => node.kind === "spine").map((node) => node.id);
+    expect(line).toEqual([
+      "u5-roh-rx", "u5-tosylate", "u5-dehydration", "u5-quiz-a",
+      "u5-oxidation", "u5-williamson", "u5-protecting", "u5-quiz-b",
+      "u5-alkoxymerc", "u5-cleavage", "u5-epoxidation", "u5-quiz-c",
+      "u5-ep-base", "u5-ep-acid", "u5-syn-diol", "u5-anti-diol", "u5-synthesis", "u5-quiz-d",
+    ]);
+    for (const id of order) {
+      expect(pathwayNode(id)?.role, id).toBe("quiz");
+      expect(pathwayNode(id)?.playable, id).toEqual({ kind: "beat", id });
+    }
+    // The plan's side quests hang where their content is taught.
+    expect(pathwayNode("u5-thiols")?.after).toEqual(["u5-williamson"]);
+    expect(pathwayNode("u5-appel")?.after).toEqual(["u5-roh-rx"]);
+    expect(pathwayNode("u5-pinacol")?.after).toEqual(["u5-dehydration"]);
+  });
+
+  it("play their own pool as one run, carry the spaced items, and ask only L2 or L3", () => {
+    for (const id of order) {
+      const run = practicePool(id).map((entry) => entry.id);
+      expect([...run].sort(), id).toEqual((U5_POOLS[id] ?? []).map((entry) => entry.id).sort());
+      expect(planLesson(id)?.steps.map((step) => step.beat.kind), id).toEqual(["practice"]);
+      for (const spaced of QUIZ_SPACED[id] ?? []) expect(run, id).toContain(spaced);
+      for (const entry of U5_POOLS[id] ?? []) {
+        const item = entry.item;
+        // The moved board (u5-exam-match-ox) plays at level 1: the pool's shared match() helper builds every board there.
+        const levels = item.kind === "mcq" || item.kind === "draw" ? item.beat.levels : [2];
+        expect(Math.min(...levels), entry.id).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it("ask no side quest's items", () => {
+    const side = new Set(["u5-appel", "u5-pinacol", "u5-swern", "u5-thiols", "u5-diol-cleave"]);
+    for (const id of order) for (const entry of U5_POOLS[id] ?? []) expect(side.has(idAndNode(entry).node), entry.id).toBe(false);
   });
 });

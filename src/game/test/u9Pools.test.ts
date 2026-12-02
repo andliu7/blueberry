@@ -52,15 +52,16 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u9-claisen": 7,
   "u9-dieckmann": 8,
   "u9-crossed-claisen": 7,
+  "u9-feasible": 7, // NEW 30 Nov 2026 (UNIT-9-PLAN); u9-fe-draw not built
   "u9-alkylation": 8,
   "u9-malonic": 8,
   "u9-acetoacetic": 8,
-  "u9-michael": 8,
+  "u9-michael": 9, // 30 Nov 2026: u9-st-mvk moved here from u9-stork (UNIT-9-PLAN)
   "u9-cuprate": 8,
   "u9-robinson": 7,
   "u9-retro": 8,
   "u9-haloform": 6,
-  "u9-stork": 6,
+  "u9-stork": 7, // 30 Nov 2026: main line (UNIT-9-PLAN); u9-st-why-mild and u9-st-draw added, u9-st-mvk moved out
   "u9-mannich": 6,
   "u9-knoevenagel": 6,
   "u9-reformatsky": 6,
@@ -68,6 +69,20 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
 };
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
+
+/**
+ * The five section quizzes, 30 Nov 2026 (UNIT-9-PLAN, "u9-quiz-a" to "-e"): drafts in Unit 1's quiz shape, each a
+ * map node with role "quiz" whose own pool plays as one in-a-row run. Sizes and spaced items as the plan lists them;
+ * the plan's u9-qa-space-u7-enamine is a substitute (the Unit 7 kinetic label waits on an owner answer).
+ */
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u9-quiz-a": 7, "u9-quiz-b": 8, "u9-quiz-c": 8, "u9-quiz-d": 8, "u9-quiz-e": 8 };
+const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
+  "u9-quiz-a": ["u9-qa-space-u1-kvt", "u9-qa-space-u7-enamine"],
+  "u9-quiz-b": ["u9-qb-space-pka", "u9-qb-space-u8-hvz"],
+  "u9-quiz-c": ["u9-qc-space-kvt", "u9-qc-space-halo"],
+  "u9-quiz-d": ["u9-qd-space-aa", "u9-qd-space-aldol"],
+  "u9-quiz-e": ["u9-qe-space-cond", "u9-qe-space-feasible"],
+};
 
 /** Nodes whose map link was a trainer before this draft. Their link is kept; the lesson embeds the trainer. */
 const TRAINER_LINKED = [
@@ -138,13 +153,13 @@ function everyFigure(): readonly { readonly where: string; readonly figure: Figu
 describe("u9 draft pools", () => {
   it("covers exactly the authored Unit 9 nodes, at the authored sizes", () => {
     const sizes = Object.fromEntries(Object.entries(U9_POOLS).map(([node, pool]) => [node, pool.length]));
-    expect(sizes).toEqual(EXPECTED_SIZES);
+    expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
   });
 
   it("drafts a pool for every Unit 9 map node", () => {
     const unit = PATHWAY_UNITS.find((entry) => entry.id === "u9");
     expect(unit).toBeDefined();
-    expect(unit!.nodes.map((node) => node.id).sort()).toEqual([...LESSON_NODES].sort());
+    expect(unit!.nodes.map((node) => node.id).sort()).toEqual([...LESSON_NODES, ...Object.keys(QUIZ_SIZES)].sort());
   });
 
   it("marks every entry as a placeholder", () => {
@@ -260,7 +275,7 @@ describe("u9 pools are reachable", () => {
 
   it("gives every spine lesson the two L2 questions pace +1 plays (audit 23 Oct, section 6)", () => {
     const unit = PATHWAY_UNITS.find((entry) => entry.id === "u9");
-    const spine = (unit?.nodes ?? []).filter((node) => node.kind === "spine").map((node) => node.id);
+    const spine = (unit?.nodes ?? []).filter((node) => node.kind === "spine" && node.role !== "quiz").map((node) => node.id);
     expect(spine.length).toBeGreaterThan(0);
     for (const node of spine) expect(hasHardRecognise(node), node).toBe(true);
   });
@@ -284,6 +299,52 @@ describe("u9 pools are reachable", () => {
 
   it("leaves the Unit 9 checkpoint on its derived mix", () => {
     expect(practicePool(checkpointNodeId("u9"))).toEqual([]);
+  });
+});
+
+describe("u9 section quizzes", () => {
+  const order = Object.keys(QUIZ_SIZES);
+
+  it("close each section on the map, in the plan's order, as quiz nodes on the main line", () => {
+    const line = (PATHWAY_UNITS.find((unit) => unit.id === "u9")?.nodes ?? []).filter((node) => node.kind === "spine").map((node) => node.id);
+    expect(line).toEqual([
+      "u9-tautomer", "u9-pka", "u9-enolate-res", "u9-kvt-enolate", "u9-quiz-a",
+      "u9-halo-acid", "u9-halo-base", "u9-alkylation", "u9-stork", "u9-malonic", "u9-acetoacetic", "u9-quiz-b",
+      "u9-aldol", "u9-aldol-cond", "u9-crossed", "u9-directed", "u9-intra", "u9-quiz-c",
+      "u9-claisen", "u9-dieckmann", "u9-crossed-claisen", "u9-feasible", "u9-quiz-d",
+      "u9-michael", "u9-cuprate", "u9-robinson", "u9-retro", "u9-quiz-e",
+    ]);
+    for (const id of order) {
+      expect(pathwayNode(id)?.role, id).toBe("quiz");
+      expect(pathwayNode(id)?.playable, id).toEqual({ kind: "beat", id });
+    }
+    // The plan's side quests hang where their content is taught.
+    expect(pathwayNode("u9-haloform")?.after).toEqual(["u9-halo-base"]);
+    expect(pathwayNode("u9-mannich")?.after).toEqual(["u9-stork"]);
+    expect(pathwayNode("u9-knoevenagel")?.after).toEqual(["u9-aldol-cond"]);
+    expect(pathwayNode("u9-reformatsky")?.after).toEqual(["u9-claisen"]);
+  });
+
+  it("play their own pool as one run, every item at level 2 or 3, with the plan's spaced items", () => {
+    for (const id of order) {
+      const run = practicePool(id).map((entry) => entry.id);
+      expect([...run].sort(), id).toEqual((U9_POOLS[id] ?? []).map((entry) => entry.id).sort());
+      expect(planLesson(id)?.steps.map((step) => step.beat.kind), id).toEqual(["practice"]);
+      for (const spaced of QUIZ_SPACED[id] ?? []) expect(run, id).toContain(spaced);
+      for (const entry of U9_POOLS[id] ?? []) {
+        const levels = entry.item.kind === "mcq" || entry.item.kind === "draw" ? entry.item.beat.levels : [2];
+        expect(Math.min(...levels), entry.id).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it("show the pKa values in the question whenever the explanation leans on them", () => {
+    for (const id of order) {
+      for (const entry of U9_POOLS[id] ?? []) {
+        if (entry.item.kind !== "mcq" || !/pKa/.test(entry.explanation)) continue;
+        expect(entry.item.beat.brief ?? "", entry.id).toMatch(/^pKa: /);
+      }
+    }
   });
 });
 

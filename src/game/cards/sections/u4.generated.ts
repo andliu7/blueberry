@@ -18,7 +18,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-chloro-2,4-dinitrobenzene, with NaOCH₃: what forms?",
     "back": "1-Methoxy-2,4-dinitrobenzene",
-    "why": "SNAr swaps the halogen for the nucleophile at the same carbon. The nitro groups ortho and para to it make the swap possible.",
+    "why": "SNAr swaps the halogen for the nucleophile at the same carbon. The nitro groups ortho and para to it make the swap possible, because they hold the negative charge while the nucleophile adds.",
     "fig": 0,
     "reactants": [
       "O=[N+]([O-])c1ccc(Cl)c([N+](=O)[O-])c1"
@@ -31,9 +31,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-snar:idea:u4-snar-meet",
     "lesson": "u4-snar",
     "kind": "idea",
-    "front": "SNAr swaps the halogen for the nucleophile ____, and the nitro groups ortho and para to it are what make the swap possible.",
+    "front": "SNAr swaps the halogen for the nucleophile ____. Nitro groups ortho and para to it make that possible, because they hold the negative charge while the nucleophile adds.",
     "back": "at the same carbon",
-    "why": "SNAr swaps the halogen for the nucleophile at the same carbon. The nitro groups ortho and para to it make the swap possible."
+    "why": "SNAr swaps the halogen for the nucleophile at the same carbon. The nitro groups ortho and para to it make the swap possible, because they hold the negative charge while the nucleophile adds."
   },
   {
     "id": "sec:u4-snar:rx1",
@@ -41,7 +41,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-fluoro-4-nitrobenzene, with HN(CH₃)₂, heat: what forms?",
     "back": "N,N-Dimethyl-4-nitroaniline",
-    "why": "SNAr swaps the halogen for the nucleophile at the same carbon. The nitro groups ortho and para to it make the swap possible.",
+    "why": "SNAr swaps the halogen for the nucleophile at the same carbon. The nitro groups ortho and para to it make the swap possible, because they hold the negative charge while the nucleophile adds.",
     "fig": 1,
     "reactants": [
       "O=[N+]([O-])c1ccc(F)cc1"
@@ -51,115 +51,130 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
-    "id": "sec:u4-snar:idea:u4-snar-which",
+    "id": "sec:u4-snar:idea:u4-snar-meet-steps",
     "lesson": "u4-snar",
     "kind": "idea",
-    "front": "The ring needs an electron acceptor ortho or para to the leaving group, so ____",
-    "back": "the anion has somewhere to put its charge.",
-    "why": "SNAr needs an electron acceptor ortho or para to the leaving group, so the anion it forms has somewhere to put its charge."
+    "front": "SNAr is ____: the nucleophile bonds to the ring first, and the halide leaves in a second step.",
+    "back": "addition, then elimination",
+    "why": "SNAr is addition, then elimination. The nucleophile bonds to the ring first, and the halide leaves in a second step."
   },
   {
-    "id": "sec:u4-snar:idea:u4-snar-meta-out",
+    "id": "sec:u4-snar:idea:u4-snar-why-not-sn2",
     "lesson": "u4-snar",
     "kind": "idea",
-    "front": "A meta acceptor does not help: ____",
-    "back": "the charge never reaches its carbon.",
-    "why": "Ortho and para acceptors activate; a meta one does not, because the charge never reaches its carbon."
-  },
-  {
-    "id": "sec:u4-snar:idea:u4-snar-acceptor",
-    "lesson": "u4-snar",
-    "kind": "idea",
-    "front": "An acceptor has a multiple bond to O or N on its first atom: ____",
-    "back": "NO₂, and C≡N too.",
-    "why": "An acceptor has a multiple bond to O or N on its first atom, so the charge can move onto that atom."
+    "front": "SN2 cannot happen here, because ____",
+    "back": "the ring sits behind the C-Cl carbon.",
+    "why": "SN2 needs the back of the C-Cl carbon, and here the ring is in the way."
   },
   {
     "id": "sec:u4-snar:idea:u4-snar-amine",
     "lesson": "u4-snar",
     "kind": "idea",
-    "front": "Amines do SNAr as well: ____",
-    "back": "N bonds where the halogen was.",
-    "why": "Amines do SNAr too: N bonds where F was, and the nitro group stays to stabilise the intermediate."
-  },
-  {
-    "id": "sec:u4-snar:slip:u4-snar-two-cl",
-    "lesson": "u4-snar",
-    "kind": "slip",
-    "front": "Spot the slip: Replacing a halogen that has no acceptor ortho or para to it.",
-    "back": "Read each halogen's relation to the acceptor first.",
-    "why": "Read each halogen's relation to the acceptor. Only the one ortho or para to NO₂ is replaced."
+    "front": "Amines do SNAr too, so ____, while the nitro group stays to stabilise the intermediate.",
+    "back": "N bonds where the halogen was",
+    "why": "Amines do SNAr too, so N bonds where F was, and the nitro group stays to stabilise the intermediate."
   },
   {
     "id": "sec:u4-snar:slip:u4-snar-oh",
     "lesson": "u4-snar",
     "kind": "slip",
     "front": "Spot the slip: Moving the new group to a different carbon.",
-    "back": "SNAr keeps the pattern: the new group takes the halogen's carbon.",
-    "why": "SNAr keeps the substitution pattern: the new group takes the halogen's carbon."
-  },
-  {
-    "id": "sec:u4-dow:rx0",
-    "lesson": "u4-dow",
-    "kind": "reaction",
-    "front": "Chlorobenzene, with 1. NaOH, heat, 2. H₃O⁺: what forms?",
-    "back": "Phenol",
-    "why": "The Dow process: chlorobenzene and hot NaOH give phenol after acid workup.",
-    "fig": 0,
-    "reactants": [
-      "Clc1ccccc1"
-    ],
-    "products": [
-      "Oc1ccccc1"
-    ]
-  },
-  {
-    "id": "sec:u4-dow:idea:u4-dow-meet",
-    "lesson": "u4-dow",
-    "kind": "idea",
-    "front": "Chlorobenzene and hot NaOH give ____ after acid workup: the Dow process.",
-    "back": "phenol",
-    "why": "The Dow process: chlorobenzene and hot NaOH give phenol after acid workup."
-  },
-  {
-    "id": "sec:u4-dow:rx1",
-    "lesson": "u4-dow",
-    "kind": "reaction",
-    "front": "1-bromo-4-methylbenzene, with 1. NaOH, heat, 2. H₃O⁺: what forms?",
-    "back": "3-Methylphenol + 4-Methylphenol",
-    "why": "The Dow process: chlorobenzene and hot NaOH give phenol after acid workup.",
-    "fig": 1,
-    "reactants": [
-      "Cc1ccc(Br)cc1"
-    ],
-    "products": [
-      "Cc1cccc(O)c1",
-      "Cc1ccc(O)cc1"
-    ]
-  },
-  {
-    "id": "sec:u4-dow:idea:u4-dow-pbt",
-    "lesson": "u4-dow",
-    "kind": "idea",
-    "front": "With no acceptor, hot hydroxide goes through benzyne, so ____",
-    "back": "two isomers form.",
-    "why": "Hot hydroxide on an unactivated aryl halide goes through benzyne, so two isomers form."
+    "back": "SNAr keeps the pattern, because the new group takes the halogen's carbon.",
+    "why": "SNAr keeps the substitution pattern, because the new group takes the halogen's carbon."
   },
   {
     "id": "sec:u4-meisenheimer:idea:u4-meis-meet",
     "lesson": "u4-meisenheimer",
     "kind": "idea",
-    "front": "The Meisenheimer complex has the nucleophile and the leaving group ____, and a minus charge spread over the ring.",
+    "front": "The Meisenheimer complex has the nucleophile and the leaving group ____, because methoxide adds before chloride leaves. Until then the ring carries a delocalised minus charge.",
     "back": "on one sp³ carbon",
-    "why": "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, and a delocalised minus charge."
+    "why": "The Meisenheimer complex has the nucleophile and the leaving group on one sp³ carbon, because methoxide adds before chloride leaves. Until then the ring carries a delocalised minus charge."
   },
   {
-    "id": "sec:u4-meisenheimer:slip:u4-meis-meta",
+    "id": "sec:u4-meisenheimer:idea:u4-meis-sites",
     "lesson": "u4-meisenheimer",
+    "kind": "idea",
+    "front": "The charge sits ortho and para to where the nucleophile added, so ____",
+    "back": "an acceptor has to be ortho or para to help.",
+    "why": "the charge sits ortho and para to where the nucleophile added, so an acceptor has to be ortho or para to help."
+  },
+  {
+    "id": "sec:u4-meisenheimer:idea:u4-meis-oxygen",
+    "lesson": "u4-meisenheimer",
+    "kind": "idea",
+    "front": "The nitro group stabilises the complex by taking the charge ____, which holds a minus well. That form is the one to draw on an exam.",
+    "back": "onto oxygen",
+    "why": "The nitro group stabilises the complex by taking the charge onto oxygen, which holds a minus well. That form is the one to draw on an exam."
+  },
+  {
+    "id": "sec:u4-activation:rx0",
+    "lesson": "u4-activation",
+    "kind": "reaction",
+    "front": "1-chloro-4-nitrobenzene, with NaOCH₃: what forms?",
+    "back": "1-Methoxy-4-nitrobenzene",
+    "why": "SNAr needs an electron acceptor ortho or para to the leaving group, because the adding nucleophile puts a negative charge on the ring.",
+    "fig": 0,
+    "reactants": [
+      "O=[N+]([O-])c1ccc(Cl)cc1"
+    ],
+    "products": [
+      "COc1ccc([N+](=O)[O-])cc1"
+    ]
+  },
+  {
+    "id": "sec:u4-activation:idea:u4-snar-which",
+    "lesson": "u4-activation",
+    "kind": "idea",
+    "front": "The ring needs ____, because the adding nucleophile puts a negative charge on the ring.",
+    "back": "an electron acceptor ortho or para to the leaving group",
+    "why": "SNAr needs an electron acceptor ortho or para to the leaving group, because the adding nucleophile puts a negative charge on the ring."
+  },
+  {
+    "id": "sec:u4-activation:rx1",
+    "lesson": "u4-activation",
+    "kind": "reaction",
+    "front": "1,2-dichloro-4-nitrobenzene, with NaOCH₃, 1 equiv: what forms?",
+    "back": "2-Chloro-1-methoxy-4-nitrobenzene",
+    "why": "SNAr needs an electron acceptor ortho or para to the leaving group, because the adding nucleophile puts a negative charge on the ring.",
+    "fig": 1,
+    "reactants": [
+      "O=[N+]([O-])c1ccc(Cl)c(Cl)c1"
+    ],
+    "products": [
+      "COc1ccc([N+](=O)[O-])cc1Cl"
+    ]
+  },
+  {
+    "id": "sec:u4-activation:idea:u4-act-meet",
+    "lesson": "u4-activation",
+    "kind": "idea",
+    "front": "An acceptor is a group whose first atom has ____, like NO₂, so it can take the pair onto that atom.",
+    "back": "a multiple bond to O or N",
+    "why": "An acceptor is a group whose first atom has a multiple bond to O or N, like NO₂."
+  },
+  {
+    "id": "sec:u4-activation:idea:u4-snar-meta-out",
+    "lesson": "u4-activation",
+    "kind": "idea",
+    "front": "A meta acceptor does not help, because ____",
+    "back": "the charge never reaches its carbon.",
+    "why": "A meta one does not, because the charge never reaches its carbon."
+  },
+  {
+    "id": "sec:u4-activation:slip:u4-meis-meta",
+    "lesson": "u4-activation",
     "kind": "slip",
     "front": "Spot the slip: Expecting a meta nitro group to activate the halogen.",
-    "back": "Only ortho and para acceptors take the charge.",
+    "back": "Only ortho and para acceptors take the charge, so a meta nitro group gives no oxygen form.",
     "why": "A meta acceptor gives no oxygen form, so the anion is barely stabilised and the reaction does not go."
+  },
+  {
+    "id": "sec:u4-activation:slip:u4-snar-two-cl",
+    "lesson": "u4-activation",
+    "kind": "slip",
+    "front": "Spot the slip: Replacing a halogen that has no acceptor ortho or para to it.",
+    "back": "Read each halogen's relation to the acceptor first, because only a halogen ortho or para to it gets swapped.",
+    "why": "Read each halogen's relation to the acceptor. Only the Cl ortho or para to NO₂ gets swapped, because only its intermediate can push the charge onto the nitro oxygens."
   },
   {
     "id": "sec:u4-lg-order:rx0",
@@ -167,7 +182,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-bromo-4-fluoro-2-nitrobenzene, with NaOCH₃: what forms?",
     "back": "4-Fluoro-1-methoxy-2-nitrobenzene",
-    "why": "In SNAr the slow step is addition, so the most electronegative halogen wins: F > Cl > Br > I.",
+    "why": "In SNAr the slow step is addition, so the most electronegative halogen wins and the order is F > Cl > Br > I.",
     "fig": 0,
     "reactants": [
       "O=[N+]([O-])c1cc(F)ccc1Br"
@@ -180,9 +195,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-lg-order:idea:u4-lg-fastest",
     "lesson": "u4-lg-order",
     "kind": "idea",
-    "front": "The slow step is addition, so the most electronegative halogen wins: ____.",
+    "front": "The slow step is addition, so the most electronegative halogen wins and the order is ____.",
     "back": "F > Cl > Br > I",
-    "why": "In SNAr the slow step is addition, so the most electronegative halogen wins: F > Cl > Br > I."
+    "why": "In SNAr the slow step is addition, so the most electronegative halogen wins and the order is F > Cl > Br > I."
   },
   {
     "id": "sec:u4-lg-order:rx1",
@@ -190,7 +205,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-chloro-5-fluoro-2,4-dinitrobenzene, with NaOCH₃, 1 equiv: what forms?",
     "back": "1-Chloro-5-methoxy-2,4-dinitrobenzene",
-    "why": "In SNAr the slow step is addition, so the most electronegative halogen wins: F > Cl > Br > I.",
+    "why": "In SNAr the slow step is addition, so the most electronegative halogen wins and the order is F > Cl > Br > I.",
     "fig": 1,
     "reactants": [
       "O=[N+]([O-])c1cc([N+](=O)[O-])c(Cl)cc1F"
@@ -200,12 +215,28 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
+    "id": "sec:u4-lg-order:idea:u4-lg-slowest",
+    "lesson": "u4-lg-order",
+    "kind": "idea",
+    "front": "The SNAr order runs F > Cl > Br > I, ____, because addition is the slow step.",
+    "back": "the reverse of SN2",
+    "why": "The SNAr order runs F > Cl > Br > I, the reverse of SN2. Addition is the slow step, so the halogen that makes its carbon most electron poor reacts fastest."
+  },
+  {
     "id": "sec:u4-lg-order:idea:u4-lg-bromo-fluoro",
     "lesson": "u4-lg-order",
     "kind": "idea",
-    "front": "Activation first, halogen second: ____",
-    "back": "only a halogen ortho or para to the acceptor reacts.",
-    "why": "Activation first, halogen second: only the halogen ortho or para to the acceptor reacts."
+    "front": "____. In 1-bromo-4-fluoro-2-nitrobenzene, Br reacts because it sits ortho to NO₂, which can take the charge.",
+    "back": "Check activation before the halogen order",
+    "why": "Check activation before the halogen order. Br reacts here because it sits ortho to NO₂, which can take the charge."
+  },
+  {
+    "id": "sec:u4-lg-order:idea:u4-lg-mixed",
+    "lesson": "u4-lg-order",
+    "kind": "idea",
+    "front": "With activation equal, the halogen order decides, and ____ because it makes its carbon more electron poor.",
+    "back": "F goes first",
+    "why": "Activation is equal, so the halogen order decides. F goes first because it makes its carbon the more electron poor of the two."
   },
   {
     "id": "sec:u4-lg-order:slip:u4-lg-why",
@@ -213,7 +244,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Using the SN2 leaving group order, with iodide fastest.",
     "back": "In SNAr fluoride is fastest, because addition is the slow step.",
-    "why": "Leaving-group ability barely matters in SNAr: the slow step is addition, and F speeds that up."
+    "why": "Leaving-group ability barely matters in SNAr because the slow step is addition, and F speeds that up."
   },
   {
     "id": "sec:u4-benzyne:rx0",
@@ -221,7 +252,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-chloro-4-methylbenzene, with NaNH₂, NH₃(l): what forms?",
     "back": "Aryne",
-    "why": "Without an acceptor, a very strong base goes the benzyne way: eliminate HCl, then add NH₂⁻ and H.",
+    "why": "Without an acceptor there is no SNAr, so a very strong base goes the benzyne way. It eliminates HCl first, then the aryne adds NH₂⁻ and H.",
     "fig": 0,
     "reactants": [
       "Cc1ccc(Cl)cc1"
@@ -234,9 +265,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-benzyne:idea:u4-bz-meet",
     "lesson": "u4-benzyne",
     "kind": "idea",
-    "front": "Without an acceptor, a very strong base goes ____: eliminate HCl, then add NH₂⁻ and H.",
+    "front": "Without an acceptor there is no SNAr, so a very strong base goes ____. It eliminates HCl, then the aryne adds NH₂⁻ and H.",
     "back": "the benzyne way",
-    "why": "Without an acceptor, a very strong base goes the benzyne way: eliminate HCl, then add NH₂⁻ and H."
+    "why": "Without an acceptor there is no SNAr, so a very strong base goes the benzyne way. It eliminates HCl first, then the aryne adds NH₂⁻ and H."
   },
   {
     "id": "sec:u4-benzyne:rx1",
@@ -244,7 +275,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Aryne, with NH₂⁻, then H⁺: what forms?",
     "back": "3-Methylaniline + 4-Methylaniline",
-    "why": "Without an acceptor, a very strong base goes the benzyne way: eliminate HCl, then add NH₂⁻ and H.",
+    "why": "Without an acceptor there is no SNAr, so a very strong base goes the benzyne way. It eliminates HCl first, then the aryne adds NH₂⁻ and H.",
     "fig": 1,
     "reactants": [
       "Cc1cc#ccc1"
@@ -255,36 +286,28 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
-    "id": "sec:u4-benzyne:idea:u4-bz-pct",
+    "id": "sec:u4-benzyne:idea:u4-bz-aryne",
     "lesson": "u4-benzyne",
     "kind": "idea",
-    "front": "Benzyne gives a mixture: ____",
-    "back": "the new group lands on either carbon of the triple bond.",
-    "why": "Benzyne gives a mixture: the new group lands on either carbon of the triple bond."
+    "front": "The aryne's two carbons are the old C-Cl carbon and ____, because the base takes an H next to Cl and chloride leaves from its neighbour.",
+    "back": "the ortho carbon that lost its H",
+    "why": "The aryne's two carbons are the old C-Cl carbon and the ortho carbon that lost its H, because the base takes an H next to Cl and chloride leaves from its neighbour."
+  },
+  {
+    "id": "sec:u4-benzyne:idea:u4-bz-no-h",
+    "lesson": "u4-benzyne",
+    "kind": "idea",
+    "front": "With no H ortho to the halogen there is ____, because the elimination starts by removing that H.",
+    "back": "no benzyne",
+    "why": "Benzyne needs an H ortho to the halogen, because the elimination starts by removing it. Block both ortho spots and the reaction stops."
   },
   {
     "id": "sec:u4-benzyne:slip:u4-bz-vs-snar",
     "lesson": "u4-benzyne",
     "kind": "slip",
     "front": "Spot the slip: Expecting methoxide to make benzyne from plain chlorobenzene.",
-    "back": "Methoxide is far too weak a base. With no acceptor either, nothing happens.",
-    "why": "No acceptor for SNAr, and methoxide is far too weak a base to pull a ring H and make benzyne."
-  },
-  {
-    "id": "sec:u4-benzyne:slip:u4-bz-oct",
-    "lesson": "u4-benzyne",
-    "kind": "slip",
-    "front": "Spot the slip: Drawing only the product with the new group where the halogen was.",
-    "back": "Add to both ends of the aryne.",
-    "why": "Find the ortho C-H, draw the aryne, and add NH₂ to each end."
-  },
-  {
-    "id": "sec:u4-benzyne:slip:u4-bz-mct-count",
-    "lesson": "u4-benzyne",
-    "kind": "slip",
-    "front": "Spot the slip: Forgetting the second aryne when both ortho carbons carry an H.",
-    "back": "Draw each aryne, then add to both ends of each.",
-    "why": "Count the ortho C-H, draw each aryne, then add to both ends of each."
+    "back": "Methoxide is far too weak a base to make benzyne, so with no acceptor either, nothing happens.",
+    "why": "Methoxide is also far too weak a base to pull a ring H and make benzyne."
   },
   {
     "id": "sec:u4-isotope:rx0",
@@ -306,9 +329,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u4-isotope:idea:u4-iso-meet",
     "lesson": "u4-isotope",
     "kind": "idea",
-    "front": "Half the aniline has the label on C-N and half next to it: the signature of ____.",
+    "front": "Half the aniline has the label on C-N and half next to it, which is what ____ would give.",
     "back": "a symmetric intermediate",
-    "why": "Half the aniline has the label on C-N, half next to it: the signature of a symmetric intermediate."
+    "why": "Half the aniline has the label on C-N and half has it next door, which is what a symmetric intermediate would give."
   },
   {
     "id": "sec:u4-isotope:idea:u4-iso-ratio",
@@ -316,6 +339,303 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "idea",
     "front": "The two ends of benzyne are the same, so ____",
     "back": "the label splits 50:50.",
-    "why": "The two ends of benzyne are the same, so the label splits 50:50 between C1 and C2."
+    "why": "The two ends of benzyne are the same, which splits the label 50:50 between C1 and C2."
+  },
+  {
+    "id": "sec:u4-isotope:idea:u4-iso-direct",
+    "lesson": "u4-isotope",
+    "kind": "idea",
+    "front": "A one-step swap keeps every carbon in place, so it gives ____. Seeing two rules it out.",
+    "back": "one labelled product",
+    "why": "A one-step swap keeps every carbon in place, so it predicts one labelled product. Seeing two rules it out."
+  },
+  {
+    "id": "sec:u4-bz-regio:rx0",
+    "lesson": "u4-bz-regio",
+    "kind": "reaction",
+    "front": "1-chloro-2-methylbenzene, with NaNH₂, NH₃(l): what forms?",
+    "back": "Aryne",
+    "why": "Each H on a carbon next to the halogen can give its own aryne.",
+    "fig": 0,
+    "reactants": [
+      "Cc1ccccc1Cl"
+    ],
+    "products": [
+      "Cc1c#cccc1"
+    ]
+  },
+  {
+    "id": "sec:u4-bz-regio:idea:u4-reg-meet",
+    "lesson": "u4-bz-regio",
+    "kind": "idea",
+    "front": "Each H on a carbon next to the halogen can give ____.",
+    "back": "its own aryne",
+    "why": "Each H on a carbon next to the halogen can give its own aryne."
+  },
+  {
+    "id": "sec:u4-bz-regio:idea:u4-bz-pct",
+    "lesson": "u4-bz-regio",
+    "kind": "idea",
+    "front": "Benzyne gives a mixture because ____",
+    "back": "the new group can land on either carbon of the triple bond.",
+    "why": "Benzyne gives a mixture because the new group can land on either carbon of the triple bond."
+  },
+  {
+    "id": "sec:u4-bz-regio:idea:u4-reg-why-two-ends",
+    "lesson": "u4-bz-regio",
+    "kind": "idea",
+    "front": "Once the ring carries a group, the aryne's ____, so one aryne gives two products.",
+    "back": "two ends are different carbons",
+    "why": "Once the ring carries a group, the aryne's two ends are different carbons."
+  },
+  {
+    "id": "sec:u4-bz-regio:slip:u4-bz-oct",
+    "lesson": "u4-bz-regio",
+    "kind": "slip",
+    "front": "Spot the slip: Drawing only the product with the new group where the halogen was.",
+    "back": "NH₂ adds to each end of the aryne, so the product with NH₂ beside the old C-Cl carbon forms too.",
+    "why": "NH₂ adds to each end of it, giving 2- and 3-methylaniline."
+  },
+  {
+    "id": "sec:u4-bz-regio:slip:u4-bz-mct-count",
+    "lesson": "u4-bz-regio",
+    "kind": "slip",
+    "front": "Spot the slip: Forgetting the second aryne when both ortho carbons carry an H.",
+    "back": "Each ortho C-H gives its own aryne, so draw both, then add to both ends of each.",
+    "why": "Each of the two ortho C-H gives its own aryne with two ends."
+  },
+  {
+    "id": "sec:u4-dow:rx0",
+    "lesson": "u4-dow",
+    "kind": "reaction",
+    "front": "Chlorobenzene, with 1. NaOH, heat, 2. H₃O⁺: what forms?",
+    "back": "Phenol",
+    "why": "The 340 °C and the pressure are what let hydroxide pull the ring H, a job amide does at -33 °C.",
+    "fig": 0,
+    "reactants": [
+      "Clc1ccccc1"
+    ],
+    "products": [
+      "Oc1ccccc1"
+    ]
+  },
+  {
+    "id": "sec:u4-dow:idea:u4-dow-meet",
+    "lesson": "u4-dow",
+    "kind": "idea",
+    "front": "Hot NaOH turns chlorobenzene into ____ in the Dow process, once acid works it up. There is no acceptor for SNAr, so it goes through benzyne. Amide pulls the ring H at -33 °C; hydroxide only manages it at 340 °C under pressure.",
+    "back": "phenol",
+    "why": "The 340 °C and the pressure are what let hydroxide pull the ring H, a job amide does at -33 °C."
+  },
+  {
+    "id": "sec:u4-dow:rx1",
+    "lesson": "u4-dow",
+    "kind": "reaction",
+    "front": "1-bromo-4-methylbenzene, with 1. NaOH, heat, 2. H₃O⁺: what forms?",
+    "back": "3-Methylphenol + 4-Methylphenol",
+    "why": "The 340 °C and the pressure are what let hydroxide pull the ring H, a job amide does at -33 °C.",
+    "fig": 1,
+    "reactants": [
+      "Cc1ccc(Br)cc1"
+    ],
+    "products": [
+      "Cc1cccc(O)c1",
+      "Cc1ccc(O)cc1"
+    ]
+  },
+  {
+    "id": "sec:u4-dow:idea:u4-dow-pbt",
+    "lesson": "u4-dow",
+    "kind": "idea",
+    "front": "With no acceptor, hot hydroxide goes through benzyne, so ____",
+    "back": "two isomers form.",
+    "why": "Hot hydroxide on an unactivated aryl halide goes through benzyne, so two isomers form."
+  },
+  {
+    "id": "sec:u4-dow:idea:u4-dow-single",
+    "lesson": "u4-dow",
+    "kind": "idea",
+    "front": "Add an acceptor and the mechanism ____, which gives one product because the OH takes the halogen's own carbon.",
+    "back": "switches to SNAr",
+    "why": "An acceptor switches the mechanism to SNAr, which gives one product because the OH takes the halogen's own carbon."
+  },
+  {
+    "id": "sec:u4-route:idea:u4-route-meet",
+    "lesson": "u4-route",
+    "kind": "idea",
+    "front": "____. If there is one, the route is SNAr.",
+    "back": "Look for an acceptor ortho or para to the halogen first",
+    "why": "Look for an acceptor ortho or para to the halogen first."
+  },
+  {
+    "id": "sec:u4-route:rx1",
+    "lesson": "u4-route",
+    "kind": "reaction",
+    "front": "Chlorobenzene, with NaNH₂, NH₃(l): what forms?",
+    "back": "Aniline",
+    "why": "Look for an acceptor ortho or para to the halogen first.",
+    "fig": 1,
+    "reactants": [
+      "Clc1ccccc1"
+    ],
+    "products": [
+      "Nc1ccccc1"
+    ]
+  },
+  {
+    "id": "sec:u4-route:idea:u4-route-trap",
+    "lesson": "u4-route",
+    "kind": "idea",
+    "front": "A strong nucleophile is ____.",
+    "back": "not enough on its own",
+    "why": "A strong nucleophile is not enough on its own."
+  },
+  {
+    "id": "sec:u4-route:slip:u4-route-trap",
+    "lesson": "u4-route",
+    "kind": "slip",
+    "front": "Spot the slip: Swapping a halogen with a strong nucleophile when the ring has no acceptor.",
+    "back": "Without an o/p acceptor and a base strong enough for benzyne, nothing happens.",
+    "why": "With no o/p acceptor and no base strong enough for benzyne, the aryl chloride stays as it is."
+  },
+  {
+    "id": "sec:u4-predict:rx0",
+    "lesson": "u4-predict",
+    "kind": "reaction",
+    "front": "1-fluoro-4-nitrobenzene, with morpholine: what forms?",
+    "back": "4-(4-Nitrophenyl)morpholine",
+    "why": "Whatever is missing left, and whatever is new came from the reagent.",
+    "fig": 0,
+    "reactants": [
+      "O=[N+]([O-])c1ccc(F)cc1"
+    ],
+    "products": [
+      "O=[N+]([O-])c1ccc(N2CCOCC2)cc1"
+    ]
+  },
+  {
+    "id": "sec:u4-predict:idea:u4-pred-meet",
+    "lesson": "u4-predict",
+    "kind": "idea",
+    "front": "Compare start and product. ____, and whatever is new came from the reagent.",
+    "back": "Whatever is missing left",
+    "why": "Whatever is missing left, and whatever is new came from the reagent."
+  },
+  {
+    "id": "sec:u4-predict:rx1",
+    "lesson": "u4-predict",
+    "kind": "reaction",
+    "front": "1-chloro-4-nitrobenzene, with Br₂, FeBr₃: what forms?",
+    "back": "2-Bromo-1-chloro-4-nitrobenzene",
+    "why": "Whatever is missing left, and whatever is new came from the reagent.",
+    "fig": 1,
+    "reactants": [
+      "O=[N+]([O-])c1ccc(Cl)cc1"
+    ],
+    "products": [
+      "O=[N+]([O-])c1ccc(Cl)c(Br)c1"
+    ]
+  },
+  {
+    "id": "sec:u4-predict:idea:u4-pred-sm",
+    "lesson": "u4-predict",
+    "kind": "idea",
+    "front": "Working backwards, the new group sits ____.",
+    "back": "where an activated halogen was",
+    "why": "The new group sits where an activated halogen was"
+  },
+  {
+    "id": "sec:u4-predict:slip:u4-pred-eas-or-snar",
+    "lesson": "u4-predict",
+    "kind": "slip",
+    "front": "Spot the slip: Treating Br₂/FeBr₃ like a nucleophile and swapping the halogen.",
+    "back": "An electrophile replaces a ring H. Only a nucleophile swaps an activated halogen.",
+    "why": "SNAr only happens with a nucleophile."
+  },
+  {
+    "id": "sec:u4-synthesis:idea:u4-syn-order",
+    "lesson": "u4-synthesis",
+    "kind": "idea",
+    "front": "____ the group that sends the next one where SNAr needs it.",
+    "back": "Put on first",
+    "why": "Put on first the group that sends the next one where SNAr needs it."
+  },
+  {
+    "id": "sec:u4-synthesis:slip:u4-syn-wrong-order",
+    "lesson": "u4-synthesis",
+    "kind": "slip",
+    "front": "Spot the slip: Nitrating benzene first on the way to an SNAr target.",
+    "back": "NO₂ first sends the halogen meta, where it can never be swapped.",
+    "why": "Nitrating first sends the Cl meta, and a meta acceptor cannot switch SNAr on"
+  },
+  {
+    "id": "sec:u4-mechanism:rx0",
+    "lesson": "u4-mechanism",
+    "kind": "reaction",
+    "front": "1-fluoro-4-nitrobenzene, with CH₃O⁻: what forms?",
+    "back": "Charge on oxygen",
+    "why": "with an arrow from the nucleophile's lone pair to the carbon that holds the halogen.",
+    "fig": 0,
+    "reactants": [
+      "O=[N+]([O-])c1ccc(F)cc1"
+    ],
+    "products": [
+      "COC1(F)C=CC(=[N+]([O-])[O-])C=C1"
+    ]
+  },
+  {
+    "id": "sec:u4-mechanism:idea:u4-mech-meet",
+    "lesson": "u4-mechanism",
+    "kind": "idea",
+    "front": "SNAr starts with an arrow from ____ to the carbon that holds the halogen.",
+    "back": "the nucleophile's lone pair",
+    "why": "with an arrow from the nucleophile's lone pair to the carbon that holds the halogen."
+  },
+  {
+    "id": "sec:u4-mechanism:rx1",
+    "lesson": "u4-mechanism",
+    "kind": "reaction",
+    "front": "Charge on oxygen, with F⁻ leaves: what forms?",
+    "back": "1-Methoxy-4-nitrobenzene",
+    "why": "with an arrow from the nucleophile's lone pair to the carbon that holds the halogen.",
+    "fig": 1,
+    "reactants": [
+      "COC1(F)C=CC(=[N+]([O-])[O-])C=C1"
+    ],
+    "products": [
+      "COc1ccc([N+](=O)[O-])cc1"
+    ]
+  },
+  {
+    "id": "sec:u4-mechanism:idea:u4-mech-count",
+    "lesson": "u4-mechanism",
+    "kind": "idea",
+    "front": "Step 1 needs four arrows: ____",
+    "back": "the attack, two ring relays, and the N=O pair onto O.",
+    "why": "Step 1 needs four arrows: the attack, two ring relays, and the N=O pair onto O."
+  },
+  {
+    "id": "sec:u4-mechanism:idea:u4-mech-restore",
+    "lesson": "u4-mechanism",
+    "kind": "idea",
+    "front": "Step 2 is ____, and the C-F pair leaves with fluoride.",
+    "back": "step 1 run backwards",
+    "why": "Step 2 is step 1 run backwards."
+  },
+  {
+    "id": "sec:u4-mechanism:slip:u4-mech-count",
+    "lesson": "u4-mechanism",
+    "kind": "slip",
+    "front": "Spot the slip: Stopping step 1 with the charge on a ring carbon.",
+    "back": "Keep pushing until the charge sits on the nitro oxygen.",
+    "why": "Stopping early leaves the charge on carbon, which misses the form the exam asks for."
+  },
+  {
+    "id": "sec:u4-mechanism:slip:u4-mech-which-slow",
+    "lesson": "u4-mechanism",
+    "kind": "slip",
+    "front": "Spot the slip: Thinking the C-F bond breaking sets the rate.",
+    "back": "Addition is the slow step, which is why F beats I.",
+    "why": "The slow step sets the rate. In SNAr that is the addition"
   }
 ];

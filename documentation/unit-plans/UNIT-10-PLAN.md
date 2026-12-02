@@ -1385,6 +1385,9 @@ u10-dr-order route, and every why-item sentence. Each is a claim against OpenSta
 round 2.
 
 ## Open questions for the owner
+
+Default for every open question in this plan, the list below and the ones inside the lesson blocks, added 9 Nov. Signing off this unit in `CURRICULUM-OVERVIEW.md` approves the stages, lessons and order. It does not answer these. Until Andrew answers one: (1) if the plan writes a proposal beside the question, the builder builds the proposal and lists it in the build report so it can be reversed; (2) if there is no proposal, that part is not built; (3) if the question is a chemical claim RDKit cannot derive, no student sees the claim until a source is cited.
+
 - ASK: Four stages instead of two sections, with Hofmann elimination *moved* up into Stage A beside
   direct alkylation? This moves `SECTION_ENDS` to: "The nitrogen lone pair", "Making amines",
   "Aniline and the diazonium salt", "The diazonium toolkit, and planning".
@@ -1422,3 +1425,27 @@ round 2.
   already tag?
 - ASK: The pathway node title "Basicity vs nucleophilicity" names nucleophilicity, which the lesson
   now leaves to u10-direct-alk. Retitle to "How basic is the N?"?
+
+## Standing-rule check, 9 Nov 2026
+
+Checked against the owner's rules of 29 Sep, 29 Oct and 3 Nov. What broke a rule is fixed above
+and listed here.
+
+| Rule | Result |
+|---|---|
+| Naming must pay off on a test | Holds. Amine naming is left out on purpose. |
+| Context before ortho, meta, para | Holds. Stage C says why the ring's director flips before it asks where the next group goes, and the words come from Units 2 and 3. |
+| One part at a time | Holds. u10-diazo-route and u10-retro are the last two spine lessons, after every route they choose between. Hofmann elimination follows the exhaustive methylation it starts with. |
+| No "too close to call" answer | Holds. |
+| Draw structures | Holds. All 102 MCQs have a figure or drawn options. |
+
+## Built against planned, rechecked 13 Nov 2026
+
+Counted from `src/game/demo/pathwayMap.ts` and `src/game/content/u10/pools.ts` on 13 Nov 2026; the map is unchanged since 4 Nov.
+
+- Built and playable: 16 lessons (8 spine, 8 side quests) with 104 pool items (9 Nov: 102), a guide and a
+  section deck.
+- Planned and not built: two lessons (u10-diazo-route, u10-retro); four stage quizzes with
+  chests; five side quests promoted to the spine (direct alkylation, Hofmann elimination,
+  Gabriel, azide, Hofmann rearrangement); the lesson chain; the new items listed in each lesson
+  block.

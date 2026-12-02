@@ -33,19 +33,24 @@ describe("every Unit 2 node is playable", () => {
   // CHANGED 2026-10-17 (round 3): round 2 made the five rows spine, which moved the owner's inventory pin.
   // The brief keeps them gates; an all-gate unit is a checkpoint unit whose playable gates run before the check.
   // Spine vs gate is listed for the owner.
-  it("keeps the briefed kinds: five playable gates in teaching order, then the side quest", () => {
-    expect(isCheckpointUnit(u2)).toBe(true);
-    expect(u2.nodes.map((node) => node.kind)).toEqual(["gate", "gate", "gate", "gate", "gate", "gate", "gate", "gate", "gate", "gate", "gate", "gate"]);
+  // CHANGED 2026-11-30 (UNIT-2-PLAN, the plan's proposals built): Unit 2 is a lesson unit. Every gate is a main-line
+  // lesson, u2-nmr is a side quest after u2-annulene, and the NEW u2-phenol sits before u2-ewg-edg.
+  it("plays as a lesson unit: main-line lessons in teaching order, the ring-current side quest after annulenes", () => {
+    expect(isCheckpointUnit(u2)).toBe(false);
+    // CHANGED 2026-11-30 (UNIT-2-PLAN, stage quizzes): u2-quiz-a, -b and -c close the three sections on the main line.
+    expect(u2.nodes.map((node) => node.kind)).toEqual(["spine", "spine", "spine", "spine", "spine", "spine", "spine", "spine", "branch", "spine", "spine", "spine", "spine", "spine", "spine", "spine"]);
+    expect(u2.nodes.find((node) => node.id === "u2-nmr")?.after).toEqual(["u2-annulene"]);
     // CHANGED 2026-10-29 (round 4): the two naming quests are main-line gates, so the priority and locant material cannot be skipped.
     // CHANGED 2026-10-29 (units-2-3 piece): three tools gates in front (induction, pKa, resonance), the donor/withdrawer gate
     // after the heterocycles, and the naming-priority side quest after the first naming quest.
     // CHANGED 2026-10-17 (round 4): was video, practice, practice, practice, video, practice.
-    expect(u2.nodes.map((node) => node.role)).toEqual(["video", "video", "video", "video", "video", "video", "video", "video", "video", "video", "practice", "practice"]);
+    expect(u2.nodes.map((node) => node.role)).toEqual(["video", "video", "video", "quiz", "video", "video", "video", "video", "video", "video", "quiz", "video", "video", "practice", "practice", "quiz"]);
   });
 
   it("links every row to their own beat, and each plans a lesson", () => {
     expect(u2.nodes.map((node) => node.id)).toEqual([
-      "u2-induction", "u2-keq-pka", "u2-energy", "u2-resonance", "u2-huckel", "u2-charged", "u2-annulene", "u2-hetero", "u2-ewg-edg", "u2-nmr", "u2-nomen", "u2-nomen-priority",
+      "u2-induction", "u2-keq-pka", "u2-energy", "u2-quiz-a", "u2-resonance", "u2-huckel", "u2-charged", "u2-annulene", "u2-nmr", "u2-hetero", "u2-quiz-b",
+      "u2-phenol", "u2-ewg-edg", "u2-nomen", "u2-nomen-priority", "u2-quiz-c",
     ]);
     for (const node of u2.nodes) {
       expect(node.playable, node.id).toEqual({ kind: "beat", id: node.id });
@@ -134,9 +139,10 @@ describe("the Unit 2 checkpoint", () => {
     expect(challengeable(check)).toBe(false);
   });
 
-  it("interleaves the topics: the first five problems come from five different lessons", () => {
+  // CHANGED 2026-11-30: four ring lessons feed the exam now (u2-nmr is a side quest), so the first four interleave.
+  it("interleaves the topics: the first four problems come from four different lessons", () => {
     const home = (id: string) => Object.keys(U2_POOLS).find((node) => (U2_POOLS[node] ?? []).some((entry) => entry.id === id));
-    expect(new Set(ids.slice(0, 5).map(home)).size).toBe(5);
+    expect(new Set(ids.slice(0, 4).map(home)).size).toBe(4);
   });
 
   it("never draws from the nomenclature side quest", () => {
@@ -237,6 +243,64 @@ describe("drafts stay drafts", () => {
       const tiles = mcqOptionTiles(beat.id, beat.options.map((option) => option.id));
       if (tiles === null) continue;
       for (const option of beat.options) expect(tiles[option.id]?.name, `${beat.id}::${option.id}`).toBeDefined();
+    }
+  });
+});
+
+/**
+ * The three stage quizzes, 30 Nov 2026 (UNIT-2-PLAN, "Checkpoints and test-outs"): drafts in Unit 1's quiz shape,
+ * each a main-line map node with role "quiz" whose own pool plays as one in-a-row run. u2-quiz-a is assembled in
+ * content/u2energy (two energy-diagram items beside four from u2_tools_pools.py), u2-quiz-b is written by u2_pools.py,
+ * u2-quiz-c by u2_tools_pools.py. Not built: u2-qa-calc (owner ASK with no proposal), u2-qb-space-keq,
+ * u2-qb-space-ind and u2-qc-space-pyrrole (no cited source).
+ */
+describe("the Unit 2 stage quizzes", () => {
+  // CHANGED 2026-11-30 (review): u2-quiz-b 7 -> 6, u2-qb-space-ind held until a cited pKa table backs its order.
+  const QUIZ_SIZES: Readonly<Record<string, number>> = { "u2-quiz-a": 6, "u2-quiz-b": 6, "u2-quiz-c": 7 };
+  const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
+    "u2-quiz-a": ["u2-qa-space-u1-anion", "u2-qa-space-u1-kvt"],
+    "u2-quiz-b": [],
+    "u2-quiz-c": ["u2-qc-space-aromatic"],
+  };
+  const order = Object.keys(QUIZ_SIZES);
+
+  it("close each section on the main line, after the lessons they test", () => {
+    const line = u2.nodes.filter((node) => node.kind === "spine").map((node) => node.id);
+    expect(line.indexOf("u2-quiz-a")).toBe(line.indexOf("u2-energy") + 1);
+    expect(line.indexOf("u2-quiz-b")).toBe(line.indexOf("u2-hetero") + 1);
+    expect(line.at(-1)).toBe("u2-quiz-c");
+    for (const id of order) {
+      const node = u2.nodes.find((one) => one.id === id)!;
+      expect(node.role, id).toBe("quiz");
+      expect(node.playable, id).toEqual({ kind: "beat", id });
+    }
+  });
+
+  it("play their own pool as one run, at the authored sizes, every item at level 2 or 3, with the spaced items", () => {
+    for (const id of order) {
+      const run = practicePool(id);
+      expect(run.length, id).toBe(QUIZ_SIZES[id]);
+      expect(planLesson(id)?.steps.map((step) => step.beat.kind), id).toEqual(["practice"]);
+      for (const spaced of QUIZ_SPACED[id] ?? []) expect(run.map((entry) => entry.id), id).toContain(spaced);
+      for (const entry of run) {
+        expect(entry.placeholder, entry.id).toBe(true);
+        const item = entry.item;
+        const levels = item.kind === "mcq" || item.kind === "draw" ? item.beat.levels : item.kind === "sort" ? item.content.beat.levels : [2];
+        expect(Math.min(...levels), entry.id).toBeGreaterThanOrEqual(2);
+        if (item.kind === "mcq") expect(item.beat.node, entry.id).toBe(id);
+      }
+    }
+    // Production plays last where a quiz has a drawing.
+    for (const id of ["u2-quiz-b", "u2-quiz-c"]) expect(practicePool(id).at(-1)?.item.kind, id).toBe("draw");
+  });
+
+  it("never reuse a lesson item, and keep the exam ids out", () => {
+    const lessonIds = new Set(u2.nodes.filter((node) => node.role !== "quiz").flatMap((node) => lessonPool(node.id).map((entry) => entry.id)));
+    for (const id of order) {
+      for (const entry of practicePool(id)) {
+        expect(lessonIds.has(entry.id), entry.id).toBe(false);
+        expect(U2_EXAM_IDS.includes(entry.id), entry.id).toBe(false);
+      }
     }
   });
 });

@@ -10,8 +10,9 @@
  * board left in U6_UNWIRED is pinned well formed and, honestly, unplayed.
  * u6-ir went live on 24 Oct 2026 when the owner signed off its band numbers
  * (audit top-25 #9): it plays its MCQs and the IR board (beats/match/boards.ts),
- * and every IR item cites OpenStax and the sign-off. The Unit 6 checkpoint
- * still plays a set drawn from the four lessons it had before (top-25 #15).
+ * and every IR item cites OpenStax and the sign-off. Since 30 Nov 2026 the
+ * three stage quizzes play as runs and the Unit 6 checkpoint plays the plan's
+ * 20-item mix (U6_EXAM_SOURCES), ending on a full structure drawing.
  *
  * CONCEPT IDS. CONCEPTS has no spectroscopy concept, so Unit 6 borrows three
  * TOPICS ids as stand-ins, as Unit 2 does for NMR, and the IR questions
@@ -30,7 +31,7 @@ import { CONCEPTS, TOPICS } from "@blueberry/curriculum";
 import { IR_SIGNAL_BOARD } from "../beats/match/boards";
 import { mcqAuthoringViolations } from "../beats/mcq/authoring";
 import { figuresOf, mcqOptionTiles, mcqVisualFor } from "../beats/mcq/mcqFigures";
-import { lessonMcqBeats, lessonRecogniseBeats, planLesson } from "../beats/template";
+import { lessonMcqBeats, planLesson } from "../beats/template";
 import { isExamRun, lessonPool, practicePool } from "../beats/practice/pools";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
@@ -49,19 +50,59 @@ import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures"
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u6-dou": 8,
   "u6-ir": 10,
-  "u6-hnmr": 12,
+  // 30 Nov 2026 (UNIT-6-PLAN): the five splitting items and the splitting board moved to u6-split, 12 to 6.
+  "u6-hnmr": 6,
   "u6-cnmr": 8,
   "u6-ms": 8,
   "u6-2d": 6,
   "u6-uv": 6,
+  // The seven lessons added 30 Nov 2026. u6-rxn-spectra is 4 generated entries plus 6 product questions.
+  "u6-split": 10,
+  "u6-shift": 7,
+  "u6-topicity": 6,
+  "u6-pieces": 7,
+  "u6-isomers": 7,
+  "u6-solve": 6,
+  "u6-rxn-spectra": 10,
+  // The three stage quizzes (30 Nov 2026, UNIT-6-PLAN Checkpoints: 7, 8 and 8 items) and the one exam-only item.
+  "u6-quiz-a": 7,
+  "u6-quiz-b": 8,
+  "u6-quiz-c": 8,
+  "u6-check": 1,
 };
 
-const LESSON_NODES = Object.keys(EXPECTED_SIZES);
+/** Nodes that play the seven-slot lesson; the rest have role "practice" and play their pool as a run. */
+const QUIZ_NODES = ["u6-quiz-a", "u6-quiz-b", "u6-quiz-c"];
+const EXAM_KEY = "u6-check";
+const LESSON_NODES = Object.keys(EXPECTED_SIZES).filter(
+  (node) => node !== EXAM_KEY && !QUIZ_NODES.includes(node) && pathwayNode(node)?.role !== "practice",
+);
+const RUN_NODES = Object.keys(EXPECTED_SIZES).filter((node) => pathwayNode(node)?.role === "practice");
 
 const TOPIC_STAND_INS = ["degrees_of_unsaturation", "spectroscopy_nmr", "structure_determination", "spectroscopy_ir"];
 
-/** The one pool board a lesson plays (top-25 #14). Every other lesson entry is an MCQ. */
-const LESSON_BOARDS: Readonly<Record<string, string>> = { "u6-hnmr": "u6-exam-match-split" };
+/** The pool boards (top-25 #14 and the 30 Nov lessons). */
+const LESSON_BOARDS: Readonly<Record<string, string>> = {
+  "u6-split": "u6-exam-match-split",
+  "u6-pieces": "u6-pc-match",
+  "u6-solve": "u6-solve-order",
+};
+
+/** The drawings, one per lesson that has one (the plan's L3 items, played at level 2 like every unit's drawings). */
+const LESSON_DRAWS: Readonly<Record<string, string>> = {
+  "u6-split": "u6-split-draw-tbubr",
+  "u6-shift": "u6-shift-draw-ester",
+  "u6-pieces": "u6-pc-draw-ether",
+  "u6-isomers": "u6-iso-draw",
+  "u6-rxn-spectra": "u6-rx-draw-ketone",
+};
+const SOLVE_DRAWS = ["u6-solve-tbuoh", "u6-solve-cumene"];
+/** The quiz drawings: one in quiz A and B, two full structures in quiz C (the plan). */
+const QUIZ_DRAWS: Readonly<Record<string, readonly string[]>> = {
+  "u6-quiz-a": ["u6-qa-draw"],
+  "u6-quiz-b": ["u6-qb-draw"],
+  "u6-quiz-c": ["u6-qc-draw-aryl", "u6-qc-draw-butanol"],
+};
 
 /** Lesson entries and the unwired board: every contract below holds for both. */
 const entries: readonly (readonly [string, PoolEntry])[] = [
@@ -81,8 +122,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       return { id: entry.item.board.beatId, node: entry.item.board.node };
     case "keqTyped": // played from content/u2energy only
       throw new Error("unexpected keqTyped item in this unit pool");
-    case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
-      throw new Error("unexpected nmrProduct item in a unit pool");
+    case "nmrProduct": // content/u6/nmrProduct.ts: six play in u6-rxn-spectra since 30 Nov 2026
+      return { id: entry.item.question.id, node: "u6-rxn-spectra" };
     case "draw":
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -149,6 +190,11 @@ describe("u6 draft pools", () => {
   it("carries an explanation and a provenance naming the script and the textbook check still owed", () => {
     for (const [, entry] of entries) {
       expect(entry.explanation.trim(), entry.id).not.toBe("");
+      if (entry.item.kind === "nmrProduct") {
+        // The product questions come from the Spectra tab's own generator.
+        expect(entry.provenance, entry.id).toContain("scripts/gen_spectra.py");
+        continue;
+      }
       expect(entry.provenance, entry.id).toContain("scripts/u6_pools.py");
       expect(entry.provenance, entry.id).toMatch(/OpenStax Organic Chemistry ch\. \d+/);
     }
@@ -159,10 +205,20 @@ describe("u6 draft pools", () => {
     expect(mcqAuthoringViolations(mcqs)).toEqual([]);
   });
 
-  it("keeps every lesson node to MCQs, bar its one named board, with at least one graded question", () => {
-    for (const node of LESSON_NODES) {
+  it("keeps every node to MCQs, bar its named board, drawings and product questions, with at least one graded question", () => {
+    for (const node of Object.keys(EXPECTED_SIZES)) {
       const pool = U6_POOLS[node] ?? [];
-      for (const entry of pool) expect(entry.item.kind, entry.id).toBe(entry.id === LESSON_BOARDS[node] ? "match" : "mcq");
+      for (const entry of pool) {
+        const kind =
+          entry.id === LESSON_BOARDS[node]
+            ? "match"
+            : entry.id === LESSON_DRAWS[node] || (node === "u6-solve" && SOLVE_DRAWS.includes(entry.id)) || (QUIZ_DRAWS[node] ?? []).includes(entry.id)
+              ? "draw"
+              : entry.id.startsWith("u6-nmr-prod-")
+                ? "nmrProduct"
+                : "mcq";
+        expect(entry.item.kind, entry.id).toBe(kind);
+      }
       const graded = pool.filter((entry) => entry.item.kind === "mcq" && entry.item.beat.levels.some((level) => level > 0));
       expect(graded.length, node).toBeGreaterThan(0);
     }
@@ -212,6 +268,7 @@ describe("u6 pools are reachable", () => {
       const kinds = (planLesson(node)?.steps ?? []).map((step) => step.beat.kind);
       for (const entry of lessonPool(node)) {
         if (entry.item.kind === "match") expect(kinds, `${node} drops ${entry.id}`).toContain("poolMatch");
+        else if (entry.item.kind === "draw") expect(kinds, `${node} drops ${entry.id}`).toContain("draw");
         else expect(ids.has(entry.id), `${node} drops ${entry.id}`).toBe(true);
       }
       expect(lessonPool(node).length, node).toBe(EXPECTED_SIZES[node]);
@@ -219,8 +276,18 @@ describe("u6 pools are reachable", () => {
     }
   });
 
+  it("plays every run node's whole pool, in authored order, as its practice run", () => {
+    expect(RUN_NODES.sort()).toEqual(["u6-isomers", "u6-rxn-spectra", "u6-shift", "u6-solve", "u6-split", "u6-topicity"]);
+    for (const node of RUN_NODES) {
+      expect(practicePool(node).map((entry) => entry.id), node).toEqual((U6_POOLS[node] ?? []).map((entry) => entry.id));
+      expect(practicePool(node).length, node).toBe(EXPECTED_SIZES[node]);
+    }
+  });
+
   it("plays the chloroethane triplet and quartet before the septet and sextet", () => {
-    const order = lessonRecogniseBeats("u6-hnmr").map((beat) => beat.id);
+    // In u6-split since 30 Nov 2026, a run that plays its pool in order.
+    const order = (U6_POOLS["u6-split"] ?? []).map((entry) => entry.id);
+    expect(order.includes("u6-split-meet") && order.indexOf("u6-split-meet") === 0).toBe(true);
     for (const basic of ["u6-hnmr-triplet", "u6-hnmr-quartet"]) {
       expect(order.indexOf(basic), basic).toBeGreaterThanOrEqual(0);
       expect(order.indexOf(basic), basic).toBeLessThan(order.indexOf("u6-hnmr-septet"));
@@ -234,17 +301,44 @@ describe("u6 pools are reachable", () => {
     expect(steps.map((step) => step.beat.kind)).toEqual(["meet", "mcq", "match"]);
   });
 
-  it("plays the Unit 6 checkpoint as a whole set drawn from the four lessons it had, with no IR item and no unwired board", () => {
+  it("plays each stage quiz from the map as a run of its whole pool, in authored order, with no hint on any item", () => {
+    for (const node of QUIZ_NODES) {
+      expect(pathwayNode(node)?.role, node).toBe("quiz");
+      expect(pathwayNode(node)?.playable, node).toEqual({ kind: "beat", id: node });
+      expect(practicePool(node, undefined, new Set()).map((entry) => entry.id), node).toEqual((U6_POOLS[node] ?? []).map((entry) => entry.id));
+      for (const entry of U6_POOLS[node] ?? []) {
+        if (entry.item.kind === "draw") expect(entry.item.beat.brief, entry.id).toBeUndefined();
+        if (entry.item.kind === "mcq") {
+          expect(entry.item.beat.brief, entry.id).toBeUndefined();
+          expect(Math.min(...entry.item.beat.levels), entry.id).toBeGreaterThanOrEqual(2);
+        }
+      }
+    }
+    // The plan's spaced items, each in the quiz it names.
+    const spaced: Readonly<Record<string, readonly string[]>> = {
+      "u6-quiz-a": ["u6-qa-space-u1-conj"],
+      "u6-quiz-b": ["u6-qb-space-dou", "u6-qb-space-cnmr", "u6-qb-space-u2-ring"],
+      "u6-quiz-c": ["u6-qc-space-split", "u6-qc-space-ir", "u6-qc-space-u5-ox"],
+    };
+    for (const [node, ids] of Object.entries(spaced)) {
+      const own = (U6_POOLS[node] ?? []).map((entry) => entry.id);
+      for (const id of ids) expect(own, `${node} ${id}`).toContain(id);
+    }
+  });
+
+  it("plays the Unit 6 checkpoint as the plan's 20-item mix from all three sections, ending on a full structure drawing", () => {
     const check = checkpointNodeId("u6");
-    const pool = practicePool(check);
+    const pool = practicePool(check, undefined, new Set());
     expect(isExamRun(check)).toBe(true);
-    const homeOf = (entry: PoolEntry) => LESSON_NODES.find((node) => (U6_POOLS[node] ?? []).includes(entry)) ?? "elsewhere";
-    expect([...new Set(pool.map(homeOf))].sort()).toEqual(["u6-cnmr", "u6-dou", "u6-hnmr", "u6-ms"]);
-    // Interleaved, not in blocks: the first four questions already sample every lesson.
-    expect(new Set(pool.slice(0, 4).map(homeOf)).size).toBe(4);
+    expect(pool).toHaveLength(20);
+    expect(pool[pool.length - 1]?.id).toBe("u6-solve-cumene");
     const ids = new Set(pool.map((entry) => entry.id));
-    for (const entry of [...(U6_POOLS["u6-ir"] ?? []), ...(U6_UNWIRED["u6-exam"] ?? [])]) expect(ids.has(entry.id), entry.id).toBe(false);
-    expect(JSON.stringify(planLesson(check))).not.toContain("u6-ir");
+    for (const id of ["u6-ir-acid", "u6-ir-carbonyl", "u6-qc-space-u5-ox", "u6-ex-space-u1-conj"]) expect(ids.has(id), id).toBe(true);
+    // Side quests and the unwired board stay off unless a syllabus covers them.
+    for (const node of ["u6-ms", "u6-2d", "u6-uv", "u6-topicity"]) {
+      for (const entry of U6_POOLS[node] ?? []) expect(ids.has(entry.id), entry.id).toBe(false);
+    }
+    for (const entry of U6_UNWIRED["u6-exam"] ?? []) expect(ids.has(entry.id), entry.id).toBe(false);
     for (const entry of pool) {
       if (entry.item.kind === "mcq") expect(entry.item.beat.levels.some((level) => level > 0), entry.id).toBe(true);
     }
@@ -261,7 +355,7 @@ describe("u6 match boards", () => {
   const boards = entries.flatMap(([, entry]) => (entry.item.kind === "match" ? [entry.item.board] : []));
 
   it("exist, so this block cannot pass vacuously", () => {
-    expect(boards.length).toBe(2);
+    expect(boards.length).toBe(4);
   });
 
   it("explain every pairing on every board", () => {

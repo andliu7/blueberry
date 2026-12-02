@@ -283,7 +283,7 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
           <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
             <defs>
               <marker id="walk-arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bb-primary, #5a3fd8)" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bb-primary, #2742a5)" />
               </marker>
             </defs>
             {arrows
@@ -291,14 +291,14 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
               .map((a) => {
                 const d = pathFor(a);
                 return d === null ? null : (
-                  <path key={a.id} d={d} fill="none" stroke="var(--bb-primary, #5a3fd8)" strokeWidth={3.5} strokeLinecap="round" markerEnd="url(#walk-arrowhead)" />
+                  <path key={a.id} d={d} fill="none" stroke="var(--bb-primary, #2742a5)" strokeWidth={3.5} strokeLinecap="round" markerEnd="url(#walk-arrowhead)" />
                 );
               })}
             {dragStart !== null && pointer !== null ? (
               <path
                 d={bowPath(dragStart, pointer).d}
                 fill="none"
-                stroke="var(--bb-primary, #5a3fd8)"
+                stroke="var(--bb-primary, #2742a5)"
                 strokeWidth={3.5}
                 strokeLinecap="round"
                 strokeDasharray="2 7"
@@ -342,10 +342,10 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
                 {resonanceSaid === step.resonance.exists
                   ? step.resonance.exists
                     ? "Right, a second form exists."
-                    : "Right. Checked, decided, moving on."
+                    : "Right, there is no second form."
                   : step.resonance.exists
-                    ? "Not quite: a second form does exist."
-                    : "Not quite: there is no second form."}
+                    ? "Not quite. A second form does exist."
+                    : "Not quite. There is no second form."}
               </p>
             )}
           </div>

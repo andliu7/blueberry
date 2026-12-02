@@ -1690,6 +1690,9 @@ mechanism claims (six-membered decarboxylation TS, E1cb), and every why-item sen
 claim against OpenStax ch. 22 and 23 for round 2.
 
 ## Open questions for the owner
+
+Default for every open question in this plan, the list below and the ones inside the lesson blocks, added 9 Nov. Signing off this unit in `CURRICULUM-OVERVIEW.md` approves the stages, lessons and order. It does not answer these. Until Andrew answers one: (1) if the plan writes a proposal beside the question, the builder builds the proposal and lists it in the build report so it can be reversed; (2) if there is no proposal, that part is not built; (3) if the question is a chemical claim RDKit cannot derive, no student sees the claim until a source is cited.
+
 - ASK: Five stages instead of six sections, with alkylation, malonic and acetoacetic *moved* up into
   Stage B beside halogenation (outline `alpha_alkylation`, Chad 21.3-21.4)? This moves
   `SECTION_ENDS` to: "Enols and enolates", "Halogens and alkyl groups", "The aldol", "The Claisen,
@@ -1738,3 +1741,26 @@ claim against OpenStax ch. 22 and 23 for round 2.
   either replace u9-kn-why-weak? And should u9-ex-space-u6-ir (IR of a conjugated C=O) be a 21st item
   or swap for u9-kvt-ipr?
 - ASK: Build a crossed-Claisen trainer sequence, or keep the shared `seq-claisen`?
+
+## Standing-rule check, 9 Nov 2026
+
+Checked against the owner's rules of 29 Sep, 29 Oct and 3 Nov. What broke a rule is fixed above
+and listed here.
+
+| Rule | Result |
+|---|---|
+| Naming must pay off on a test | Holds. No naming item. Prompts name a species and draw it. |
+| Context before ortho, meta, para | Does not apply. |
+| One part at a time | Holds. Robinson comes after Michael and the intramolecular aldol; malonic and acetoacetic come after alkylation and lean on Unit 8's hydrolysis and decarboxylation; u9-retro is last and takes one idea from each stage. |
+| No "too close to call" answer | Holds. u9-feasible's answers are "goes" or "does not go", each with its reason. |
+| Draw structures | Holds. All 189 MCQs have a figure or drawn options. |
+
+## Built against planned, rechecked 13 Nov 2026
+
+Counted from `src/game/demo/pathwayMap.ts` and `src/game/content/u9/pools.ts` on 13 Nov 2026; the map is unchanged since 4 Nov.
+
+- Built and playable: 26 lessons (20 spine, 6 side quests) with 190 pool items (9 Nov: 189), a guide and a
+  section deck. By lesson count this is the most complete of Units 2 to 10.
+- Planned and not built: one lesson (u9-feasible); five stage quizzes with chests; alkylation,
+  malonic and acetoacetic moved up into Stage B; u9-stork and u9-directed promoted to the spine;
+  the lesson chain; the new items listed in each lesson block.

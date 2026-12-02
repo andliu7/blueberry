@@ -80,10 +80,11 @@ describe("tool access", () => {
   it("hides the reference tools in an assessment and only those", () => {
     const all = visibleTools(false).map((t) => t.id);
     const test = visibleTools(true).map((t) => t.id);
-    expect(all).toEqual(expect.arrayContaining(["periodic", "spectra", "search", "focus"]));
+    // Focus left the tools for the centre tab on 1 Dec; a running session still shows its corner button everywhere.
+    expect(all).toEqual(expect.arrayContaining(["periodic", "spectra", "search"]));
     expect(test).not.toContain("spectra");
     expect(test).not.toContain("periodic");
-    expect(test).toContain("focus");
+    expect(test).toContain("search");
     expect(REFERENCE_TOOLS.has("spectra")).toBe(true);
   });
 });

@@ -49,6 +49,8 @@ CASES = [
     ("butyne-hydroxide", ("CCC#C", "1-butyne"), ("[OH-]", "hydroxide"), ("CCC#[C-]", "butynide"), ("O", "water")),
     ("butyne-amide", ("CCC#C", "1-butyne"), ("[NH2-]", "amide ion"), ("CCC#[C-]", "butynide"), ("N", "ammonia")),
     ("ammonium-hydroxide", ("[NH4+]", "ammonium"), ("[OH-]", "hydroxide"), ("N", "ammonia"), ("O", "water")),
+    # 30 Nov 2026: the u2-energy worked example (UNIT-2-PLAN), on the course ladder's alcohol class value.
+    ("propanol-hydroxide", ("CC(C)O", "propan-2-ol"), ("[OH-]", "hydroxide"), ("CC(C)[O-]", "propan-2-olate"), ("O", "water")),
 ]
 
 # Single atoms RDKit cannot lay out as a skeleton: drawn as a formula label.

@@ -1320,6 +1320,170 @@ export const U2_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     ],
     "placeholder": true
   },
+  "u2-phenol": {
+    "caption": "A CHO para to the OH takes phenoxide's charge onto its own O by resonance. That steadies the base, so 4-hydroxybenzaldehyde is the stronger acid.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "Oc1ccccc1",
+        "figure": {
+          "w": 84.6,
+          "h": 98.7,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 66.1,
+              "x2": 35.0,
+              "y2": 58.6
+            },
+            {
+              "x1": 35.0,
+              "y1": 58.6,
+              "x2": 35.1,
+              "y2": 34.6,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 35.1,
+              "y1": 34.6,
+              "x2": 55.8,
+              "y2": 22.6
+            },
+            {
+              "x1": 55.8,
+              "y1": 22.6,
+              "x2": 76.6,
+              "y2": 34.6,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 76.6,
+              "y1": 34.6,
+              "x2": 76.6,
+              "y2": 58.6
+            },
+            {
+              "x1": 76.6,
+              "y1": 58.6,
+              "x2": 55.8,
+              "y2": 70.6,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 55.8,
+              "y1": 70.6,
+              "x2": 35.0,
+              "y2": 58.6
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 75.6,
+              "t": "OH",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Phenol: charge stays on the ring",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "O=Cc1ccc(O)cc1",
+        "figure": {
+          "w": 107.1,
+          "h": 98.7,
+          "bonds": [
+            {
+              "x1": 97.4,
+              "y1": 22.4,
+              "x2": 97.4,
+              "y2": 37.4,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 97.4,
+              "y1": 37.4,
+              "x2": 76.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 76.6,
+              "y1": 49.4,
+              "x2": 76.6,
+              "y2": 73.4
+            },
+            {
+              "x1": 76.6,
+              "y1": 73.4,
+              "x2": 55.8,
+              "y2": 85.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 55.8,
+              "y1": 85.4,
+              "x2": 35.0,
+              "y2": 73.4
+            },
+            {
+              "x1": 35.0,
+              "y1": 73.4,
+              "x2": 22.0,
+              "y2": 80.8
+            },
+            {
+              "x1": 35.0,
+              "y1": 73.4,
+              "x2": 35.1,
+              "y2": 49.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 35.1,
+              "y1": 49.4,
+              "x2": 55.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 55.8,
+              "y1": 37.4,
+              "x2": 76.6,
+              "y2": 49.4,
+              "order": 2,
+              "inner": 1
+            }
+          ],
+          "labels": [
+            {
+              "x": 97.4,
+              "y": 18.4,
+              "t": "O",
+              "hi": true
+            },
+            {
+              "x": 14.2,
+              "y": 90.4,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "4-Hydroxybenzaldehyde: stronger acid",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
   "u2-nomen-priority": {
     "caption": "When a ring has an acid and an alcohol, the acid sets the suffix and the OH becomes the prefix hydroxy. Number the ring so the lowest locants go to the rest.",
     "panels": [

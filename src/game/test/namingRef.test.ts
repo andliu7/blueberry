@@ -6,6 +6,7 @@
  * figures file must be byte for byte what scripts/guide_naming.py derives.
  */
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -92,4 +93,12 @@ describe("naming reference", () => {
     const run = spawnSync("python", ["scripts/guide_naming.py", "--check"], { cwd: ROOT, encoding: "utf8", timeout: 150_000 });
     expect(run.status, `${run.stdout}\n${run.stderr}`).toBe(0);
   }, 160_000);
+});
+
+describe("naming page layout", () => {
+  it("cancels the guide overlay's 15rem rail offset, since no rail is drawn here", () => {
+    // Owner, 2026-11-15: "the left side of the page is seemingly cut off".
+    const css = readFileSync(resolve(__dirname, "../naming/naming.css"), "utf8");
+    expect(css).toMatch(/\.ug-overlay\.nm-page\s*{\s*left:\s*0;/);
+  });
 });

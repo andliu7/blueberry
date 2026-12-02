@@ -477,48 +477,6 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
       },
       {
         "kind": "mol",
-        "smiles": "CC(C)Cl",
-        "figure": {
-          "w": 57.6,
-          "h": 76.0,
-          "bonds": [
-            {
-              "x1": 49.6,
-              "y1": 58.7,
-              "x2": 28.8,
-              "y2": 46.6
-            },
-            {
-              "x1": 28.8,
-              "y1": 46.6,
-              "x2": 8.0,
-              "y2": 58.5
-            },
-            {
-              "x1": 28.8,
-              "y1": 46.6,
-              "x2": 28.9,
-              "y2": 31.6,
-              "hi": true
-            }
-          ],
-          "labels": [
-            {
-              "x": 28.9,
-              "y": 27.6,
-              "t": "Cl",
-              "hi": true
-            }
-          ]
-        },
-        "name": "2-Chloropropane: CH is a septet",
-        "focus": true
-      },
-      {
-        "kind": "break"
-      },
-      {
-        "kind": "mol",
         "smiles": "COC(C)(C)C",
         "figure": {
           "w": 78.4,
@@ -566,6 +524,910 @@ export const U6_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
           ]
         },
         "name": "2-Methoxy-2-methylpropane: ratio 3 : 1",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u6-split": {
+    "caption": "Count the H on the carbons next door, never the set's own, then add one. A C=O carbon with no H leaves its neighbour a singlet.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CCCl",
+        "figure": {
+          "w": 63.8,
+          "h": 62.8,
+          "bonds": [
+            {
+              "x1": 55.8,
+              "y1": 34.7,
+              "x2": 35.0,
+              "y2": 22.7
+            },
+            {
+              "x1": 35.0,
+              "y1": 22.7,
+              "x2": 22.0,
+              "y2": 30.2
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 39.7,
+              "t": "Cl"
+            }
+          ]
+        },
+        "name": "Chloroethane: CH₃ is a triplet",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CC(C)Cl",
+        "figure": {
+          "w": 57.6,
+          "h": 62.8,
+          "bonds": [
+            {
+              "x1": 49.6,
+              "y1": 52.1,
+              "x2": 28.8,
+              "y2": 40.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 40.0,
+              "x2": 8.0,
+              "y2": 51.9
+            },
+            {
+              "x1": 28.8,
+              "y1": 40.0,
+              "x2": 28.9,
+              "y2": 25.0,
+              "hi": true
+            }
+          ],
+          "labels": [
+            {
+              "x": 28.9,
+              "y": 21.0,
+              "t": "Cl",
+              "hi": true
+            }
+          ]
+        },
+        "name": "2-Chloropropane: CH is a septet",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CC(=O)OCC",
+        "figure": {
+          "w": 99.1,
+          "h": 62.8,
+          "bonds": [
+            {
+              "x1": 91.1,
+              "y1": 49.4,
+              "x2": 70.3,
+              "y2": 37.4,
+              "hi": true
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 70.3,
+              "y2": 22.4,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 57.4,
+              "y2": 44.9
+            },
+            {
+              "x1": 41.8,
+              "y1": 45.0,
+              "x2": 28.8,
+              "y2": 37.5
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.5,
+              "x2": 8.0,
+              "y2": 49.5
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.3,
+              "y": 18.4,
+              "t": "O",
+              "hi": true
+            },
+            {
+              "x": 49.6,
+              "y": 54.5,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "Ethyl acetate: acetyl CH₃ is a singlet",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u6-shift": {
+    "caption": "An electronegative atom on the carbon pulls its H left. Ranges come from the Spectra tab's cited chart.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CCCCl",
+        "figure": {
+          "w": 84.6,
+          "h": 76.0,
+          "bonds": [
+            {
+              "x1": 76.6,
+              "y1": 29.3,
+              "x2": 55.8,
+              "y2": 41.3
+            },
+            {
+              "x1": 55.8,
+              "y1": 41.3,
+              "x2": 35.0,
+              "y2": 29.3
+            },
+            {
+              "x1": 35.0,
+              "y1": 29.3,
+              "x2": 22.0,
+              "y2": 36.8,
+              "hi": true
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 46.3,
+              "t": "Cl",
+              "hi": true
+            }
+          ]
+        },
+        "name": "1-Chloropropane: CH₂Cl at 2.2 to 4 ppm",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "COC(C)=O",
+        "figure": {
+          "w": 60.8,
+          "h": 76.0,
+          "bonds": [
+            {
+              "x1": 51.1,
+              "y1": 8.0,
+              "x2": 51.2,
+              "y2": 23.0,
+              "hi": true
+            },
+            {
+              "x1": 43.4,
+              "y1": 36.5,
+              "x2": 30.4,
+              "y2": 44.0
+            },
+            {
+              "x1": 30.4,
+              "y1": 44.0,
+              "x2": 30.5,
+              "y2": 68.0
+            },
+            {
+              "x1": 30.4,
+              "y1": 44.0,
+              "x2": 17.4,
+              "y2": 36.6,
+              "order": 2
+            }
+          ],
+          "labels": [
+            {
+              "x": 51.2,
+              "y": 37.0,
+              "t": "O",
+              "hi": true
+            },
+            {
+              "x": 9.6,
+              "y": 37.1,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "Methyl acetate: OCH₃ at 3.7 to 4.3 ppm",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCCC=O",
+        "figure": {
+          "w": 100.8,
+          "h": 76.0,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 34.8,
+              "x2": 28.8,
+              "y2": 46.7
+            },
+            {
+              "x1": 28.8,
+              "y1": 46.7,
+              "x2": 49.6,
+              "y2": 34.7
+            },
+            {
+              "x1": 49.6,
+              "y1": 34.7,
+              "x2": 70.4,
+              "y2": 46.7
+            },
+            {
+              "x1": 70.4,
+              "y1": 46.7,
+              "x2": 83.3,
+              "y2": 39.2,
+              "order": 2,
+              "hi": true
+            }
+          ],
+          "labels": [
+            {
+              "x": 91.1,
+              "y": 39.7,
+              "t": "O",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Butanal: CHO at 9 to 10 ppm",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u6-topicity": {
+    "caption": "Swap each H of the CH₂ for D. Same compound: homotopic. Mirror images: enantiotopic. Diastereomers: diastereotopic, and the H can differ.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CCC",
+        "figure": {
+          "w": 57.6,
+          "h": 76.0,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 43.8,
+              "x2": 28.8,
+              "y2": 31.9
+            },
+            {
+              "x1": 28.8,
+              "y1": 31.9,
+              "x2": 49.6,
+              "y2": 44.0
+            }
+          ]
+        },
+        "name": "Propane: CH₂ H homotopic",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCBr",
+        "figure": {
+          "w": 63.8,
+          "h": 76.0,
+          "bonds": [
+            {
+              "x1": 55.8,
+              "y1": 41.3,
+              "x2": 35.0,
+              "y2": 29.3
+            },
+            {
+              "x1": 35.0,
+              "y1": 29.3,
+              "x2": 22.0,
+              "y2": 36.8,
+              "hi": true
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 46.3,
+              "t": "Br",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Bromoethane: CH₂ H enantiotopic",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCC(C)Cl",
+        "figure": {
+          "w": 63.8,
+          "h": 76.0,
+          "bonds": [
+            {
+              "x1": 55.8,
+              "y1": 68.0,
+              "x2": 55.8,
+              "y2": 44.0
+            },
+            {
+              "x1": 55.8,
+              "y1": 44.0,
+              "x2": 35.0,
+              "y2": 32.0
+            },
+            {
+              "x1": 35.0,
+              "y1": 32.0,
+              "x2": 35.1,
+              "y2": 8.0
+            },
+            {
+              "x1": 35.0,
+              "y1": 32.0,
+              "x2": 22.0,
+              "y2": 39.5
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 49.0,
+              "t": "Cl"
+            }
+          ]
+        },
+        "name": "2-Chlorobutane: CH₂ H diastereotopic",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u6-pieces": {
+    "caption": "Each common piece has its own pattern: an ethyl, an isopropyl, a tert-butyl.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CCCl",
+        "figure": {
+          "w": 63.8,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 55.8,
+              "y1": 32.1,
+              "x2": 35.0,
+              "y2": 20.1
+            },
+            {
+              "x1": 35.0,
+              "y1": 20.1,
+              "x2": 22.0,
+              "y2": 27.6
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 37.1,
+              "t": "Cl"
+            }
+          ]
+        },
+        "name": "Chloroethane: 3 H triplet, 2 H quartet",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CC(C)Cl",
+        "figure": {
+          "w": 57.6,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 49.6,
+              "y1": 49.5,
+              "x2": 28.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 8.0,
+              "y2": 49.3
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 28.9,
+              "y2": 22.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 28.9,
+              "y": 18.4,
+              "t": "Cl"
+            }
+          ]
+        },
+        "name": "2-Chloropropane: 6 H doublet, 1 H septet",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CC(C)(C)Cl",
+        "figure": {
+          "w": 57.6,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 16.9,
+              "y1": 14.9,
+              "x2": 28.8,
+              "y2": 35.8
+            },
+            {
+              "x1": 28.8,
+              "y1": 35.8,
+              "x2": 49.6,
+              "y2": 47.8
+            },
+            {
+              "x1": 28.8,
+              "y1": 35.8,
+              "x2": 8.0,
+              "y2": 47.7
+            },
+            {
+              "x1": 28.8,
+              "y1": 35.8,
+              "x2": 36.4,
+              "y2": 22.8
+            }
+          ],
+          "labels": [
+            {
+              "x": 40.9,
+              "y": 20.0,
+              "t": "Cl"
+            }
+          ]
+        },
+        "name": "2-Chloro-2-methylpropane: 9 H singlet",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u6-isomers": {
+    "caption": "Three C₃H₈O isomers. IR splits the alcohols from the ether, then the signal count picks the alcohol.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CCCO",
+        "figure": {
+          "w": 84.6,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 76.6,
+              "y1": 20.1,
+              "x2": 55.8,
+              "y2": 32.1
+            },
+            {
+              "x1": 55.8,
+              "y1": 32.1,
+              "x2": 35.0,
+              "y2": 20.1
+            },
+            {
+              "x1": 35.0,
+              "y1": 20.1,
+              "x2": 22.0,
+              "y2": 27.6
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 37.1,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "Propan-1-ol: O-H band, 3 C-H signals",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CC(C)O",
+        "figure": {
+          "w": 57.6,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 49.6,
+              "y1": 49.5,
+              "x2": 28.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 8.0,
+              "y2": 49.3
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 28.9,
+              "y2": 22.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 28.9,
+              "y": 18.4,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "Propan-2-ol: O-H band, 2 C-H signals",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCOC",
+        "figure": {
+          "w": 78.4,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 70.4,
+              "y1": 32.1,
+              "x2": 49.6,
+              "y2": 20.1
+            },
+            {
+              "x1": 49.6,
+              "y1": 20.1,
+              "x2": 36.6,
+              "y2": 27.6
+            },
+            {
+              "x1": 21.0,
+              "y1": 27.6,
+              "x2": 8.0,
+              "y2": 20.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 28.8,
+              "y": 37.2,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "Methoxyethane: no O-H band, 3 C-H signals",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u6-solve": {
+    "caption": "Degrees first, then IR, then pieces. Zero degrees and an O-H make an alcohol; four degrees and five ring H make a benzene ring with one group.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CC(C)(C)O",
+        "figure": {
+          "w": 57.6,
+          "h": 100.0,
+          "bonds": [
+            {
+              "x1": 16.9,
+              "y1": 36.2,
+              "x2": 28.8,
+              "y2": 57.1
+            },
+            {
+              "x1": 28.8,
+              "y1": 57.1,
+              "x2": 49.6,
+              "y2": 69.1
+            },
+            {
+              "x1": 28.8,
+              "y1": 57.1,
+              "x2": 8.0,
+              "y2": 69.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 57.1,
+              "x2": 36.4,
+              "y2": 44.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 40.9,
+              "y": 41.3,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "2-Methylpropan-2-ol: 0 degrees, 9 H singlet",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CC(C)c1ccccc1",
+        "figure": {
+          "w": 57.7,
+          "h": 100.0,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 92.0,
+              "x2": 28.8,
+              "y2": 80.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 80.0,
+              "x2": 49.6,
+              "y2": 92.0
+            },
+            {
+              "x1": 28.8,
+              "y1": 80.0,
+              "x2": 28.9,
+              "y2": 56.0
+            },
+            {
+              "x1": 28.9,
+              "y1": 56.0,
+              "x2": 49.7,
+              "y2": 44.0,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 49.7,
+              "y1": 44.0,
+              "x2": 49.7,
+              "y2": 20.0
+            },
+            {
+              "x1": 49.7,
+              "y1": 20.0,
+              "x2": 29.0,
+              "y2": 8.0,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 29.0,
+              "y1": 8.0,
+              "x2": 8.1,
+              "y2": 20.0
+            },
+            {
+              "x1": 8.1,
+              "y1": 20.0,
+              "x2": 8.1,
+              "y2": 44.0,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 8.1,
+              "y1": 44.0,
+              "x2": 28.9,
+              "y2": 56.0
+            }
+          ]
+        },
+        "name": "Propan-2-ylbenzene: 4 degrees, 5 ring H",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u6-rxn-spectra": {
+    "caption": "Jones turns cyclohexanol into cyclohexanone. Both give four ¹³C signals, so the IR shows the change: the O-H band goes, a C=O band appears.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "OC1CCCCC1",
+        "figure": {
+          "w": 84.6,
+          "h": 69.4,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 51.5,
+              "x2": 35.0,
+              "y2": 44.0
+            },
+            {
+              "x1": 35.0,
+              "y1": 44.0,
+              "x2": 35.1,
+              "y2": 20.0
+            },
+            {
+              "x1": 35.1,
+              "y1": 20.0,
+              "x2": 55.8,
+              "y2": 8.0
+            },
+            {
+              "x1": 55.8,
+              "y1": 8.0,
+              "x2": 76.6,
+              "y2": 20.0
+            },
+            {
+              "x1": 76.6,
+              "y1": 20.0,
+              "x2": 76.6,
+              "y2": 44.0
+            },
+            {
+              "x1": 76.6,
+              "y1": 44.0,
+              "x2": 55.8,
+              "y2": 56.0
+            },
+            {
+              "x1": 55.8,
+              "y1": 56.0,
+              "x2": 35.0,
+              "y2": 44.0
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 61.0,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "Cyclohexanol: O-H band, 4 ¹³C signals",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "O=C1CCCCC1",
+        "figure": {
+          "w": 80.0,
+          "h": 69.4,
+          "bonds": [
+            {
+              "x1": 17.4,
+              "y1": 17.9,
+              "x2": 30.4,
+              "y2": 25.4,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 30.4,
+              "y1": 25.4,
+              "x2": 30.4,
+              "y2": 49.4
+            },
+            {
+              "x1": 30.4,
+              "y1": 49.4,
+              "x2": 51.2,
+              "y2": 61.4
+            },
+            {
+              "x1": 51.2,
+              "y1": 61.4,
+              "x2": 72.0,
+              "y2": 49.4
+            },
+            {
+              "x1": 72.0,
+              "y1": 49.4,
+              "x2": 72.0,
+              "y2": 25.4
+            },
+            {
+              "x1": 72.0,
+              "y1": 25.4,
+              "x2": 51.2,
+              "y2": 13.4
+            },
+            {
+              "x1": 51.2,
+              "y1": 13.4,
+              "x2": 30.4,
+              "y2": 25.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 18.4,
+              "t": "O",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Cyclohexanone: C=O near 1715 cm⁻¹, 4 ¹³C signals",
         "focus": true
       }
     ],

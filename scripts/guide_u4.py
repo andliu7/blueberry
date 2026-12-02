@@ -53,7 +53,7 @@ def build() -> dict:
 
     # STAGE A: SNAr.
     ex["u4-snar"] = {
-        "caption": "Methoxide takes the place of Cl at the same carbon. The nitro groups ortho and para to it make the swap possible.",
+        "caption": "Methoxide takes the place of Cl at the same carbon. The nitro groups ortho and para to it make the swap possible, because they hold the negative charge while methoxide adds.",
         "panels": [
             sp("cdnb"), arrow("NaOCH₃"), focus(named(swap("cdnb", OME), "1-Methoxy-2,4-dinitrobenzene", hi=("[CH3]O",))),
             BREAK,
@@ -69,7 +69,7 @@ def build() -> dict:
     assert len(cresols) == 2, cresols
     meta_cresol, para_cresol = sorted(cresols, key=lambda s: s != canon("Cc1cccc(O)c1"))
     ex["u4-dow"] = {
-        "caption": "Hot NaOH turns chlorobenzene into phenol. With a methyl on the ring, two isomers form: the aryne spans the old C-Br carbon and its neighbour.",
+        "caption": "Hot NaOH turns chlorobenzene into phenol. With a methyl on the ring, two isomers form, because the aryne spans the old C-Br carbon and its neighbour.",
         "panels": [
             named("Clc1ccccc1", "Chlorobenzene"), arrow("1. NaOH, heat", "2. H₃O⁺"), focus(named(phenol, "Phenol", hi=("[OH]",))),
             BREAK,
@@ -96,7 +96,7 @@ def build() -> dict:
 
     # The reversed leaving group order: activation first, then F before the other halogens.
     ex["u4-lg-order"] = {
-        "caption": "Br is ortho to NO₂, so its carbon is activated. F is meta to NO₂ and is not.",
+        "caption": "Br is ortho to NO₂, which activates its carbon. F, meta to NO₂, gets no such help.",
         "panels": [
             sp("bfnb"), arrow("NaOCH₃"), focus(named(swap("bfnb", OME), "4-Fluoro-1-methoxy-2-nitrobenzene", hi=("[CH3]O",))),
             BREAK,
@@ -114,7 +114,7 @@ def build() -> dict:
     toluidines = u4.outcome(pct, "NaNH2")
     assert sorted(toluidines) == sorted({canon("Cc1cccc(N)c1"), canon("Cc1ccc(N)cc1")}), toluidines
     ex["u4-benzyne"] = {
-        "caption": "NH₂⁻ can add to either end of the aryne: at the old C-Cl carbon (para to CH₃) or next to it (meta).",
+        "caption": "NH₂⁻ can add to either end of the aryne, at the old C-Cl carbon (para to CH₃) or the one next to it (meta).",
         "panels": [
             sp("pct"), arrow("NaNH₂", "NH₃(l)"), mol(u4.aryne(pct, pc, px, j), "Aryne", hi=("C#C",)),
             BREAK,
@@ -137,6 +137,82 @@ def build() -> dict:
             focus(mol(rel["ortho"], "¹⁴C beside it", hi=("[14#6]~[#6]-N",))),
         ],
     }
+    # 30 Nov 2026: the six lessons UNIT-4-PLAN adds, each drawn by the same pool rules.
+    dcnb, _ = species("dcnb")
+    assert u4.op_acceptors(pcnb, u4.site(pcnb)[0]) == 1
+    ex["u4-activation"] = {
+        "caption": "Only the Cl with NO₂ ortho or para to it is swapped. The Cl meta to NO₂ gets no help and stays.",
+        "panels": [
+            sp("pcnb"), arrow("NaOCH₃"), focus(named(swap("pcnb", OME), "1-Methoxy-4-nitrobenzene", hi=("[CH3]O",))),
+            BREAK,
+            sp("dcnb"), arrow("NaOCH₃", "1 equiv"), focus(named(swap("dcnb", OME), "2-Chloro-1-methoxy-4-nitrobenzene", hi=("[CH3]O",))),
+        ],
+    }
+
+    oct_, _ = species("oct")
+    oc, ox = u4.site(oct_)
+    ohs = u4.ortho_h(oct_, oc)
+    assert len(ohs) == 1, ohs
+    o_set = u4.outcome(oct_, "NaNH2")
+    assert sorted(o_set) == sorted({canon("Cc1ccccc1N"), canon("Cc1cccc(N)c1")}), o_set
+    ex["u4-bz-regio"] = {
+        "caption": "Only one carbon beside C-Cl has an H, so one aryne forms. NH₂ adds to each end, giving two anilines.",
+        "panels": [
+            sp("oct"), arrow("NaNH₂", "NH₃(l)"), mol(u4.aryne(oct_, oc, ox, ohs[0]), "Aryne", hi=("C#C",)),
+            BREAK,
+            mol(u4.aryne(oct_, oc, ox, ohs[0]), "Aryne"), arrow("NH₂⁻, then H⁺"),
+            focus(named(canon("Cc1ccccc1N"), "2-Methylaniline", hi=("[NH2]",))), PLUS,
+            focus(named(canon("Cc1cccc(N)c1"), "3-Methylaniline", hi=("[NH2]",))),
+        ],
+    }
+
+    assert u4.route_of(pcnb, "NaOCH3") == "snar" and u4.route_of("Clc1ccccc1", "NaNH2") == "benzyne"
+    ex["u4-route"] = {
+        "caption": "An acceptor ortho or para to the halogen means SNAr. With none, only a very strong base gets a reaction, by benzyne.",
+        "panels": [
+            sp("pcnb"), arrow("NaOCH₃"), focus(named(swap("pcnb", OME), "1-Methoxy-4-nitrobenzene", hi=("[CH3]O",))),
+            BREAK,
+            named("Clc1ccccc1", "Chlorobenzene"), arrow("NaNH₂", "NH₃(l)"), focus(named(only(u4.outcome("Clc1ccccc1", "NaNH2")), "Aniline", hi=("[NH2]",))),
+        ],
+    }
+
+    eas = u4.u3.eas_major(pcnb, "Br")
+    assert len(eas) == 1, eas
+    ex["u4-predict"] = {
+        "caption": "A nucleophile takes the halogen's carbon. An electrophile like Br⁺ swaps a ring H instead, so read the reagent first.",
+        "panels": [
+            sp("pfnb"), arrow("morpholine"), focus(named(swap("pfnb", u4.MORPHOLINE), "4-(4-Nitrophenyl)morpholine", hi=("C1COCCN1",))),
+            BREAK,
+            sp("pcnb"), arrow("Br₂, FeBr₃"), focus(named(canon(eas[0]), "2-Bromo-1-chloro-4-nitrobenzene", hi=("Br",))),
+        ],
+    }
+
+    assert u4.TARGET_SYN in u4.run_route(u4.BENZENE, ["chlorinate", "nitrate", "ome"])
+    assert canon(pcnb) in {canon(s) for s in u4.u3.eas_major("Clc1ccccc1", "NO2")}
+    ex["u4-synthesis"] = {
+        "caption": "Chlorinate first, so nitration can put NO₂ para to Cl. Then methoxide swaps the Cl.",
+        "panels": [
+            named(u4.BENZENE, "Benzene"), arrow("Cl₂, FeCl₃"), named("Clc1ccccc1", "Chlorobenzene"),
+            arrow("HNO₃, H₂SO₄"), sp("pcnb"),
+            BREAK,
+            sp("pcnb"), arrow("NaOCH₃"), focus(named(u4.TARGET_SYN, "1-Methoxy-4-nitrobenzene", hi=("[CH3]O",))),
+        ],
+    }
+
+    pfnb, _ = species("pfnb")
+    fc, _fx = u4.site(pfnb)
+    f_forms = u4.anion_forms(u4.meisenheimer(pfnb, fc, OME))
+    f_on_o = [smi for smi, at, f in f_forms if f.GetAtomWithIdx(at).GetSymbol() == "O"]
+    assert len(f_on_o) == 1, f_on_o
+    ex["u4-mechanism"] = {
+        "caption": "Step 1: methoxide adds and the charge relays onto a nitro oxygen. Step 2: that pair comes back and fluoride leaves.",
+        "panels": [
+            sp("pfnb"), arrow("CH₃O⁻"), mol(f_on_o[0], "Charge on oxygen", hi=("C=[N+]([O-])[O-]",)),
+            BREAK,
+            mol(f_on_o[0], "Charge on oxygen"), arrow("F⁻ leaves"), focus(named(swap("pfnb", OME), "1-Methoxy-4-nitrobenzene", hi=("[CH3]O",))),
+        ],
+    }
+
     assert not u4.FAILURES, u4.FAILURES
     return ex
 

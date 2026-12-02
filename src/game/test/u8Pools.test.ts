@@ -39,14 +39,17 @@ import type { PoolEntry } from "../content/u1/types";
 import { U8_OPTION_TILES, U8_POOLS, U8_SORT_FIGURES, U8_TEST_ONLY, U8_VISUALS } from "../content/u8";
 import { sortContentById } from "../beats/sort";
 import { testOutPool } from "../tabs/pathway/testOutPool";
-import { testOutFor, unitExamId } from "../tabs/pathway/testOuts";
+import { testOutFor, unitExamId, unitSections } from "../tabs/pathway/testOuts";
 import { PATHWAY_UNITS, checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
 import { roadOf } from "../tabs/pathway/unitShape";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
 
 // u8-ladder joined on 23 Oct (top-25 #3) and u8-steglich went 6 to 7 for u8-ste-salt (2a #4).
+// CHANGED 1 Dec (UNIT-8-PLAN): the NEW u8-acidity (8), u8-naming (6) and u8-synthesis (8) joined.
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
+  "u8-acidity": 8,
   "u8-ladder": 7,
+  "u8-naming": 6,
   "u8-tetrahedral": 6,
   "u8-to-acylcl": 6,
   "u8-to-anhydride": 6,
@@ -61,6 +64,7 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u8-dibal": 6,
   "u8-organomet": 7,
   "u8-gilman": 6,
+  "u8-synthesis": 8,
   "u8-decarb": 7,
   "u8-steglich": 7,
   "u8-diazomethane": 6,
@@ -74,6 +78,20 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
 
+/**
+ * The five section quizzes, 1 Dec 2026 (UNIT-8-PLAN, "u8-quiz-a" to "-e"): drafts in Unit 1's quiz shape, each a
+ * map node with role "quiz" whose own pool plays as one in-a-row run. Sizes and spaced items as the plan lists them,
+ * with u8-qb-space-name in because u8-naming is built above it, and u6-nmr-prod-fischer out because no pool holds it.
+ */
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u8-quiz-a": 6, "u8-quiz-b": 7, "u8-quiz-c": 6, "u8-quiz-d": 6, "u8-quiz-e": 8 };
+const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
+  "u8-quiz-a": ["u8-qa-space-u7-co2", "u8-qa-space-u2-keq"],
+  "u8-quiz-b": ["u8-qb-space-ladder", "u8-qb-space-u5-socl2", "u8-qb-space-name"],
+  "u8-quiz-c": ["u8-qc-space-acl", "u8-qc-space-acid"],
+  "u8-quiz-d": ["u8-qd-space-sapon", "u8-qd-space-u3-ox"],
+  "u8-quiz-e": ["u8-qe-space-u7-hydride", "u8-qe-space-nitrile"],
+};
+
 /** Nodes whose map link was a trainer before this draft. Their link is kept; the lesson embeds the trainer. */
 const TRAINER_LINKED = [
   "u8-tetrahedral", "u8-to-acylcl", "u8-to-anhydride", "u8-fischer", "u8-acylcl-all", "u8-anhydride",
@@ -83,7 +101,11 @@ const TRAINER_LINKED = [
 
 const TOPIC_STAND_INS = [
   "nucleophilic_acyl_substitution", "carboxylic_acids", "nucleophilic_addition_carbon", "substitution_and_elimination",
+  "iupac_nomenclature", "multistep_synthesis",
 ];
+
+/** Nodes whose map link is an authored resonance beat; the lesson plays its drawings, then that beat (1 Dec). */
+const RESONANCE_LINKED: Readonly<Record<string, string>> = { "u8-acidity": "res-acetate" };
 
 /** Lessons whose pool holds a ladder or a match board, and the step it must fill. */
 const POOL_STEPS: Readonly<Record<string, string>> = {
@@ -92,6 +114,8 @@ const POOL_STEPS: Readonly<Record<string, string>> = {
   "u8-lialh4": "poolMatch",
   "u8-amide-hyd": "poolSort",
   "u8-dibal": "poolSort",
+  "u8-acidity": "poolSort",
+  "u8-synthesis": "poolMatch",
 };
 
 /** Lesson entries and the held-out test-only twins: every contract below holds for both. */
@@ -135,13 +159,13 @@ function everyFigure(): readonly { readonly where: string; readonly figure: Figu
 describe("u8 draft pools", () => {
   it("covers exactly the authored Unit 8 nodes, at the authored sizes", () => {
     const sizes = Object.fromEntries(Object.entries(U8_POOLS).map(([node, pool]) => [node, pool.length]));
-    expect(sizes).toEqual(EXPECTED_SIZES);
+    expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
   });
 
   it("drafts a lesson pool for every Unit 8 map node", () => {
     const unit = PATHWAY_UNITS.find((entry) => entry.id === "u8");
     expect(unit).toBeDefined();
-    expect(unit!.nodes.map((node) => node.id).sort()).toEqual([...LESSON_NODES].sort());
+    expect(unit!.nodes.map((node) => node.id).sort()).toEqual([...LESSON_NODES, ...Object.keys(QUIZ_SIZES)].sort());
   });
 
   it("opens u8-ladder on its warm-up and keeps the authored sort as its order step", () => {
@@ -156,14 +180,23 @@ describe("u8 draft pools", () => {
     expect(Object.keys(drawn).sort()).toEqual(content!.beat.items.map((item) => item.id).sort());
   });
 
-  it("keeps the held-out twins out of every lesson and puts them in the unit exam", () => {
-    const held = Object.values(U8_TEST_ONLY).flat().map((entry) => entry.id);
+  // CHANGED 1 Dec (UNIT-8-PLAN, section quizzes): the five quizzes joined the main line, so the 20-item unit exam
+  // now deals one question from each of 24 sources and runs out before the last lessons' twins. The plan puts each
+  // twin in its own section's chest test, so that is pinned here; the exam still holds the twins it reaches.
+  it("keeps the held-out twins out of every lesson and puts each in its section's test-out", () => {
+    const held = Object.entries(U8_TEST_ONLY).flatMap(([node, pool]) => pool.map((entry) => [node, entry.id] as const));
     expect(held.length).toBe(5);
     for (const node of Object.keys(U8_TEST_ONLY)) expect(LESSON_NODES, node).toContain(node);
     const lessonIds = new Set(LESSON_NODES.flatMap((node) => lessonPool(node).map((entry) => entry.id)));
-    for (const id of held) expect(lessonIds.has(id), id).toBe(false);
+    for (const [, id] of held) expect(lessonIds.has(id), id).toBe(false);
+    const unit = PATHWAY_UNITS.find((entry) => entry.id === "u8")!;
+    for (const [node, id] of held) {
+      const section = unitSections(unit).find((entry) => entry.sources.includes(node));
+      expect(section?.testId, node).toBeTruthy();
+      expect(testOutPool(testOutFor(section!.testId!)!).map((one) => one.entry.id), id).toContain(id);
+    }
     const exam = testOutPool(testOutFor(unitExamId("u8"))!).map((one) => one.entry.id);
-    for (const id of held) expect(exam, id).toContain(id);
+    expect(held.filter(([, id]) => exam.includes(id)).length).toBeGreaterThanOrEqual(3);
   });
 
   it("marks every entry as a placeholder", () => {
@@ -245,6 +278,10 @@ describe("u8 pools are reachable", () => {
       const link = pathwayNode(node)?.playable;
       if (TRAINER_LINKED.includes(node)) {
         expect(link?.kind === "sequence" || link?.kind === "reaction", `${node} lost its trainer link`).toBe(true);
+      } else if (RESONANCE_LINKED[node] !== undefined) {
+        expect(link, node).toEqual({ kind: "resonance", id: RESONANCE_LINKED[node] });
+        const kinds = (planLesson(node)?.steps ?? []).map((step) => step.beat.kind);
+        expect(kinds, node).toContain("resonance");
       } else {
         expect(link, node).toEqual({ kind: "beat", id: node });
       }
@@ -291,13 +328,55 @@ describe("u8 pools are reachable", () => {
   });
 });
 
+describe("u8 section quizzes", () => {
+  const order = Object.keys(QUIZ_SIZES);
+
+  it("close each section on the map, in the plan's order, as quiz nodes on the main line", () => {
+    const line = (PATHWAY_UNITS.find((unit) => unit.id === "u8")?.nodes ?? []).filter((node) => node.kind === "spine").map((node) => node.id);
+    expect(line).toEqual([
+      "u8-acidity", "u8-tetrahedral", "u8-ladder", "u8-naming", "u8-quiz-a",
+      "u8-to-acylcl", "u8-acylcl-all", "u8-to-anhydride", "u8-anhydride", "u8-quiz-b",
+      "u8-fischer", "u8-hydrolysis", "u8-transester", "u8-quiz-c",
+      "u8-amide-hyd", "u8-nitrile", "u8-decarb", "u8-quiz-d",
+      "u8-lialh4", "u8-dibal", "u8-organomet", "u8-gilman", "u8-synthesis", "u8-quiz-e",
+    ]);
+    for (const id of order) {
+      expect(pathwayNode(id)?.role, id).toBe("quiz");
+      expect(pathwayNode(id)?.playable, id).toEqual({ kind: "beat", id });
+    }
+    // The plan's side quests hang where their content is taught; Kolbe and Hunsdiecker stay as built.
+    expect(pathwayNode("u8-steglich")?.after).toEqual(["u8-acylcl-all"]);
+    expect(pathwayNode("u8-carboxylate-alk")?.after).toEqual(["u8-fischer"]);
+    expect(pathwayNode("u8-diazomethane")?.after).toEqual(["u8-fischer"]);
+    expect(pathwayNode("u8-kolbe-e")?.after).toEqual(["u8-decarb"]);
+    expect(pathwayNode("u8-hunsdiecker")?.after).toEqual(["u8-decarb"]);
+  });
+
+  it("play their own pool as one run, every item at level 2 or 3, with the plan's spaced items, ending on a drawing", () => {
+    for (const id of order) {
+      const run = practicePool(id).map((entry) => entry.id);
+      expect([...run].sort(), id).toEqual((U8_POOLS[id] ?? []).map((entry) => entry.id).sort());
+      expect(planLesson(id)?.steps.map((step) => step.beat.kind), id).toEqual(["practice"]);
+      for (const spaced of QUIZ_SPACED[id] ?? []) expect(run, id).toContain(spaced);
+      for (const entry of U8_POOLS[id] ?? []) {
+        const levels =
+          entry.item.kind === "mcq" || entry.item.kind === "draw" ? entry.item.beat.levels : entry.item.kind === "match" ? [entry.item.board.level] : [2];
+        expect(Math.min(...levels), entry.id).toBeGreaterThanOrEqual(2);
+        if (entry.item.kind === "mcq") expect(entry.item.beat.brief, entry.id).toBeUndefined();
+      }
+      expect((U8_POOLS[id] ?? []).at(-1)?.item.kind, id).toBe("draw");
+    }
+  });
+});
+
 describe("u8 boards and ladders", () => {
   const boards = entries.flatMap(([, entry]) => (entry.item.kind === "match" ? [entry.item.board] : []));
   const ladders = entries.flatMap(([, entry]) => (entry.item.kind === "sort" ? [entry.item.content] : []));
 
   it("exist, so this block cannot pass vacuously", () => {
-    expect(boards.length).toBe(3);
-    expect(ladders.length).toBe(2);
+    // CHANGED 1 Dec: u8-syn-web and u8-acd-rank joined, then the quizzes' u8-qe-web and u8-qa-rank.
+    expect(boards.length).toBe(5);
+    expect(ladders.length).toBe(4);
   });
 
   it("explain every pairing on every board", () => {

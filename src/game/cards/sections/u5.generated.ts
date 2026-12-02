@@ -18,7 +18,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "(R)-Butan-2-ol, with PBr₃: what forms?",
     "back": "(S)-2-Bromobutane",
-    "why": "PBr₃ is the no-cation route: the C-O carbon becomes the C-Br carbon.",
+    "why": "PBr₃ is the no-cation route. Bromide displaces the activated oxygen from behind, so the C-O carbon becomes the C-Br carbon.",
     "fig": 0,
     "reactants": [
       "CC[C@@H](C)O"
@@ -31,9 +31,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-roh-rx:idea:u5-rx-meet",
     "lesson": "u5-roh-rx",
     "kind": "idea",
-    "front": "PBr₃ is ____: the C-O carbon becomes the C-Br carbon, inverted at a stereocentre.",
+    "front": "PBr₃ is ____. Bromide displaces the activated oxygen from behind, so the C-O carbon becomes the C-Br carbon, inverted at a stereocentre.",
     "back": "the no-cation route",
-    "why": "PBr₃ is the no-cation route: the C-O carbon becomes the C-Br carbon."
+    "why": "PBr₃ is the no-cation route. Bromide displaces the activated oxygen from behind, so the C-O carbon becomes the C-Br carbon."
   },
   {
     "id": "sec:u5-roh-rx:rx1",
@@ -41,7 +41,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "3-Methylbutan-2-ol, with HBr: what forms?",
     "back": "2-Bromo-2-methylbutane",
-    "why": "PBr₃ is the no-cation route: the C-O carbon becomes the C-Br carbon.",
+    "why": "PBr₃ is the no-cation route. Bromide displaces the activated oxygen from behind, so the C-O carbon becomes the C-Br carbon.",
     "fig": 1,
     "reactants": [
       "CC(C)C(C)O"
@@ -54,9 +54,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-roh-rx:idea:u5-rx-invert",
     "lesson": "u5-roh-rx",
     "kind": "idea",
-    "front": "PBr₃ is SN2 at carbon: ____",
-    "back": "one stereocentre in, inverted out.",
-    "why": "PBr₃ is SN2 at carbon: one stereocentre in, inverted out."
+    "front": "PBr₃ is SN2 at carbon, so ____",
+    "back": "a stereocentre that goes in comes out inverted.",
+    "why": "As it bonds, the other three groups fold over to the far side, which is how (R) comes out as (S)."
   },
   {
     "id": "sec:u5-appel:rx0",
@@ -77,25 +77,33 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-appel:idea:u5-ap-meet",
     "lesson": "u5-appel",
     "kind": "idea",
-    "front": "The Appel reaction is another OH to Br swap at the same carbon, ____.",
+    "front": "The Appel reaction is another OH to Br swap at the same carbon, ____. Bromide walks in from behind as the activated oxygen leaves.",
     "back": "with no cation",
-    "why": "The Appel reaction is another OH to Br swap at the same carbon, with no cation."
+    "why": "Bromide pushes it out from behind, so Br lands on the carbon that held the OH and no cation ever forms."
+  },
+  {
+    "id": "sec:u5-appel:idea:u5-ap-invert",
+    "lesson": "u5-appel",
+    "kind": "idea",
+    "front": "Bromide attacks from behind, so ____",
+    "back": "at a stereocentre the Appel inverts, as PBr₃ does.",
+    "why": "Bromide comes in behind the C-O bond while the oxygen leaves as Ph₃P=O, and the other three groups flip through."
   },
   {
     "id": "sec:u5-appel:idea:u5-ap-byproducts",
     "lesson": "u5-appel",
     "kind": "idea",
-    "front": "Phosphorus ends up as Ph₃P=O: ____",
-    "back": "the oxygen the alcohol gave up.",
-    "why": "Phosphorus ends up as Ph₃P=O: the oxygen the alcohol gave up."
+    "front": "Phosphorus ends up as ____. The P=O bond is strong, so forming it pays for the reaction.",
+    "back": "Ph₃P=O",
+    "why": "That P=O bond is strong, so forming it pays for the reaction."
   },
   {
     "id": "sec:u5-appel:slip:u5-ap-noshift",
     "lesson": "u5-appel",
     "kind": "slip",
     "front": "Spot the slip: Using HBr on an alcohol whose skeleton must not move.",
-    "back": "Use Appel or PBr₃: no cation, no rearrangement.",
-    "why": "Use Appel or PBr₃ when a skeleton must not rearrange."
+    "back": "Use Appel or PBr₃, which make no cation, so nothing rearranges.",
+    "why": "A hydride shift needs a cation, and the Appel never makes one, so Br takes the activated oxygen's place on C2."
   },
   {
     "id": "sec:u5-tosylate:rx0",
@@ -103,7 +111,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "(R)-Butan-2-ol, with TsCl, pyridine: what forms?",
     "back": "(R)-Butan-2-yl tosylate",
-    "why": "Tosylation makes a good leaving group on oxygen without touching the carbon.",
+    "why": "The alcohol's oxygen is the nucleophile, and it attacks sulfur, so the C-O bond never breaks.",
     "fig": 0,
     "reactants": [
       "CC[C@@H](C)O"
@@ -116,9 +124,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-tosylate:idea:u5-ts-meet",
     "lesson": "u5-tosylate",
     "kind": "idea",
-    "front": "Tosylation makes a good leaving group on oxygen ____.",
+    "front": "The alcohol's O attacks sulfur, so tosylation makes a good leaving group on oxygen ____.",
     "back": "without touching the carbon",
-    "why": "Tosylation makes a good leaving group on oxygen without touching the carbon."
+    "why": "The alcohol's oxygen is the nucleophile, and it attacks sulfur, so the C-O bond never breaks."
   },
   {
     "id": "sec:u5-tosylate:rx1",
@@ -126,7 +134,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "(R)-Butan-2-yl tosylate, with NaCN, DMSO: what forms?",
     "back": "(S)-2-Methylbutanenitrile",
-    "why": "Tosylation makes a good leaving group on oxygen without touching the carbon.",
+    "why": "The alcohol's oxygen is the nucleophile, and it attacks sulfur, so the C-O bond never breaks.",
     "fig": 1,
     "reactants": [
       "CC[C@@H](C)OS(=O)(=O)c1ccc(C)cc1"
@@ -139,17 +147,17 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-tosylate:idea:u5-ts-retain",
     "lesson": "u5-tosylate",
     "kind": "idea",
-    "front": "Making the tosylate keeps the configuration; ____",
-    "back": "the inversion comes later, when a nucleophile displaces it.",
-    "why": "Making the tosylate keeps the configuration; the inversion comes later, when a nucleophile displaces it."
+    "front": "Only the O-H bond reacts when the tosylate forms, which is why the configuration survives. ____, when a nucleophile displaces it.",
+    "back": "The inversion comes later",
+    "why": "Only the O-H bond reacts, and none of the four bonds to the stereocentre breaks, so R stays R. Inversion waits for the next step, when a nucleophile pushes the tosylate out."
   },
   {
     "id": "sec:u5-tosylate:slip:u5-ts-bond",
     "lesson": "u5-tosylate",
     "kind": "slip",
     "front": "Spot the slip: Inverting the stereocentre when the tosylate is made.",
-    "back": "Tosylation is an O-H reaction. Carbon is untouched until a nucleophile arrives.",
-    "why": "Tosylation is an O-H reaction. Carbon is untouched until a nucleophile arrives later."
+    "back": "Tosylation is an O-H reaction, so carbon stays untouched until a nucleophile arrives.",
+    "why": "So the O-H bond breaks, and the carbon is left alone until a nucleophile arrives later."
   },
   {
     "id": "sec:u5-dehydration:rx0",
@@ -157,7 +165,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "3,3-Dimethylbutan-2-ol, with H₂SO₄, heat: what forms?",
     "back": "2,3-Dimethylbut-2-ene",
-    "why": "Dehydration removes H from one carbon and OH from the next: an alkene and water.",
+    "why": "Acid turns the OH into water, which can leave. The cation left behind then loses an H from the next carbon over, and that makes the C=C.",
     "fig": 0,
     "reactants": [
       "CC(O)C(C)(C)C"
@@ -170,9 +178,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-dehydration:idea:u5-dh-meet",
     "lesson": "u5-dehydration",
     "kind": "idea",
-    "front": "Dehydration removes H from one carbon and OH from the next: ____.",
+    "front": "Dehydration removes H from one carbon and OH from the next, which leaves ____.",
     "back": "an alkene and water",
-    "why": "Dehydration removes H from one carbon and OH from the next: an alkene and water."
+    "why": "Acid turns the OH into water, which can leave. The cation left behind then loses an H from the next carbon over, and that makes the C=C."
   },
   {
     "id": "sec:u5-dehydration:rx1",
@@ -180,7 +188,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "3,3-Dimethylbutan-2-ol, with POCl₃, pyridine: what forms?",
     "back": "3,3-Dimethylbut-1-ene",
-    "why": "Dehydration removes H from one carbon and OH from the next: an alkene and water.",
+    "why": "Acid turns the OH into water, which can leave. The cation left behind then loses an H from the next carbon over, and that makes the C=C.",
     "fig": 1,
     "reactants": [
       "CC(O)C(C)(C)C"
@@ -190,12 +198,36 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
+    "id": "sec:u5-dehydration:idea:u5-dh-zaitsev",
+    "lesson": "u5-dehydration",
+    "kind": "idea",
+    "front": "From the cation, lose the H that gives the most substituted alkene. More carbons on the C=C make it more stable, so ____",
+    "back": "that alkene is major.",
+    "why": "Losing the CH₂ hydrogen puts three carbons on the C=C, the more stable alkene, and that one is major."
+  },
+  {
+    "id": "sec:u5-dehydration:idea:u5-dh-shift",
+    "lesson": "u5-dehydration",
+    "kind": "idea",
+    "front": "In acid a cation forms, so ____",
+    "back": "rearrange first, then eliminate toward the most substituted alkene.",
+    "why": "One methyl moves over to make the cation tertiary, and only then does an H leave, from the side that puts four carbons on the C=C."
+  },
+  {
     "id": "sec:u5-dehydration:idea:u5-dh-rate",
     "lesson": "u5-dehydration",
     "kind": "idea",
-    "front": "E1 rate follows the cation: ____",
-    "back": "tertiary faster than secondary faster than primary.",
-    "why": "E1 rate follows the cation: tertiary faster than secondary faster than primary."
+    "front": "Losing water to make the cation is the slow step, so E1 rate follows the cation. ____.",
+    "back": "Tertiary is faster than secondary, which is faster than primary",
+    "why": "Losing water to make the cation is the slow step, so the alcohol that makes the most stable cation gets there first. That puts tertiary ahead of secondary, and secondary ahead of primary."
+  },
+  {
+    "id": "sec:u5-dehydration:slip:u5-dh-pocl3",
+    "lesson": "u5-dehydration",
+    "kind": "slip",
+    "front": "Spot the slip: Expecting POCl₃ and pyridine to shift a cation, like hot acid.",
+    "back": "POCl₃ makes no cation, so nothing can rearrange.",
+    "why": "On the POCl₃ route pyridine takes the H in the same step the oxygen leaves, so no cation ever forms and nothing can rearrange."
   },
   {
     "id": "sec:u5-pinacol:rx0",
@@ -216,9 +248,25 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-pinacol:idea:u5-pn-meet",
     "lesson": "u5-pinacol",
     "kind": "idea",
-    "front": "Pinacol: lose water, shift a group, ____.",
-    "back": "gain a C=O",
-    "why": "Pinacol: lose water, shift a group, gain a C=O."
+    "front": "In a pinacol rearrangement the diol loses water and a group shifts, which leaves an O-stabilised cation that ____.",
+    "back": "ends as a C=O",
+    "why": "The charge now sits on the carbon that still has its OH, where the oxygen's lone pair steadies it, and that carbon ends as the C=O of pinacolone."
+  },
+  {
+    "id": "sec:u5-pinacol:idea:u5-pn-moves",
+    "lesson": "u5-pinacol",
+    "kind": "idea",
+    "front": "The group that moves comes off ____, which lets that OH's lone pair steady the new cation.",
+    "back": "the carbon that keeps its OH",
+    "why": "A methyl moves, and the OH it leaves behind uses its lone pair to steady the new cation."
+  },
+  {
+    "id": "sec:u5-pinacol:idea:u5-pn-which-oh",
+    "lesson": "u5-pinacol",
+    "kind": "idea",
+    "front": "Water leaves from whichever carbon gives the better cation. A primary cation is too unstable to form, so ____",
+    "back": "the tertiary OH is the one that goes.",
+    "why": "Losing the CH₂ one would leave a primary cation, which is too unstable to form, so the better cation decides which water goes."
   },
   {
     "id": "sec:u5-oxidation:rx0",
@@ -226,7 +274,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Propan-1-ol, with PCC, CH₂Cl₂: what forms?",
     "back": "Propanal",
-    "why": "A primary alcohol goes one level up with PCC: to the aldehyde.",
+    "why": "PCC takes a primary alcohol one level up, to the aldehyde. It stops there because without water no hydrate forms to oxidise again.",
     "fig": 0,
     "reactants": [
       "CCCO"
@@ -239,9 +287,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-oxidation:idea:u5-ox-meet",
     "lesson": "u5-oxidation",
     "kind": "idea",
-    "front": "A primary alcohol goes one level up with PCC: ____.",
+    "front": "PCC runs without water, so it takes a primary alcohol one level up, ____, and no further.",
     "back": "to the aldehyde",
-    "why": "A primary alcohol goes one level up with PCC: to the aldehyde."
+    "why": "PCC takes a primary alcohol one level up, to the aldehyde. It stops there because without water no hydrate forms to oxidise again."
   },
   {
     "id": "sec:u5-oxidation:rx1",
@@ -249,7 +297,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Propan-1-ol, with CrO₃, H₂SO₄, water: what forms?",
     "back": "Propanoic acid",
-    "why": "A primary alcohol goes one level up with PCC: to the aldehyde.",
+    "why": "PCC takes a primary alcohol one level up, to the aldehyde. It stops there because without water no hydrate forms to oxidise again.",
     "fig": 1,
     "reactants": [
       "CCCO"
@@ -259,20 +307,28 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
+    "id": "sec:u5-oxidation:idea:u5-ox-tert",
+    "lesson": "u5-oxidation",
+    "kind": "idea",
+    "front": "Every oxidant here works by removing an H from the carbinol carbon. With no C-H there, a tertiary alcohol has ____.",
+    "back": "nothing to oxidise",
+    "why": "Every oxidant in this lesson works by taking an H off the C-OH carbon."
+  },
+  {
     "id": "sec:u5-oxidation:slip:u5-ox-jones",
     "lesson": "u5-oxidation",
     "kind": "slip",
     "front": "Spot the slip: Stopping a primary alcohol at the aldehyde with Jones reagent.",
-    "back": "In water the aldehyde forms its hydrate, which is oxidised again to the acid.",
-    "why": "In water the aldehyde forms its hydrate, a new C-OH that is oxidised again."
+    "back": "In water the aldehyde forms its hydrate, which Jones oxidises again to the acid.",
+    "why": "In water the aldehyde forms its hydrate, a new C-OH that Jones oxidises again."
   },
   {
     "id": "sec:u5-oxidation:slip:u5-ox-pcc-ring",
     "lesson": "u5-oxidation",
     "kind": "slip",
     "front": "Spot the slip: Classifying cyclohexylmethanol as secondary because of the ring.",
-    "back": "Classify by the carbon holding OH: CH₂OH is primary.",
-    "why": "Classify by the carbon holding OH, not by the ring: CH₂OH is primary."
+    "back": "Classify by the carbon holding OH, which makes CH₂OH primary.",
+    "why": "The OH sits on a CH₂ outside the ring, and that CH₂ has only one carbon neighbour, which makes this a primary alcohol."
   },
   {
     "id": "sec:u5-swern:rx0",
@@ -293,55 +349,25 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-swern:idea:u5-sw-meet",
     "lesson": "u5-swern",
     "kind": "idea",
-    "front": "Swern, Dess-Martin and TEMPO all ____.",
-    "back": "stop a primary alcohol at the aldehyde",
-    "why": "Swern, Dess-Martin and TEMPO all stop a primary alcohol at the aldehyde."
+    "front": "The Swern runs dry. With no water there is no hydrate, so it ____.",
+    "back": "stops a primary alcohol at the aldehyde",
+    "why": "There is no water in a Swern flask, so the aldehyde never forms a hydrate and has no new C-OH to oxidise."
   },
   {
-    "id": "sec:u5-thiols:rx0",
-    "lesson": "u5-thiols",
-    "kind": "reaction",
-    "front": "1-Bromobutane, with NaSH: what forms?",
-    "back": "Butane-1-thiol",
-    "why": "Thiol: R-SH. Sulfide: R-S-R. Sulfoxide and sulfone add one or two S=O.",
-    "fig": 0,
-    "reactants": [
-      "CCCCBr"
-    ],
-    "products": [
-      "CCCCS"
-    ]
-  },
-  {
-    "id": "sec:u5-thiols:idea:u5-th-meet",
-    "lesson": "u5-thiols",
+    "id": "sec:u5-swern:idea:u5-sw-tert",
+    "lesson": "u5-swern",
     "kind": "idea",
-    "front": "____. Sulfide: R-S-R. Sulfoxide and sulfone add one or two S=O.",
-    "back": "Thiol: R-SH",
-    "why": "Thiol: R-SH. Sulfide: R-S-R. Sulfoxide and sulfone add one or two S=O."
+    "front": "A tertiary C-OH carbon has no H to remove, so ____",
+    "back": "tertiary alcohols resist every oxidant on this list.",
+    "why": "Without that H the Swern has nothing to remove, so the alcohol comes back as it went in."
   },
   {
-    "id": "sec:u5-thiols:rx1",
-    "lesson": "u5-thiols",
-    "kind": "reaction",
-    "front": "Diethyl sulfide, with H₂O₂, 1 equiv: what forms?",
-    "back": "Diethyl sulfoxide",
-    "why": "Thiol: R-SH. Sulfide: R-S-R. Sulfoxide and sulfone add one or two S=O.",
-    "fig": 1,
-    "reactants": [
-      "CCSCC"
-    ],
-    "products": [
-      "CCS(=O)CC"
-    ]
-  },
-  {
-    "id": "sec:u5-thiols:idea:u5-th-ox1",
-    "lesson": "u5-thiols",
+    "id": "sec:u5-swern:idea:u5-sw-pair",
+    "lesson": "u5-swern",
     "kind": "idea",
-    "front": "Sulfide, then sulfoxide, then sulfone: ____",
-    "back": "one O at a time.",
-    "why": "Sulfide, then sulfoxide, then sulfone: one O at a time."
+    "front": "____. The dry Swern stops at the aldehyde, while aqueous Jones carries on through the hydrate to the acid.",
+    "back": "Water decides it",
+    "why": "Jones runs in aqueous acid, so its aldehyde turns into a hydrate and gets oxidised again to pentanoic acid, while the dry Swern leaves pentanal alone."
   },
   {
     "id": "sec:u5-williamson:rx0",
@@ -349,7 +375,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "2-Methylpropan-2-olate + Iodomethane, with SN2: what forms?",
     "back": "2-Methoxy-2-methylpropane",
-    "why": "Williamson: alkoxide plus methyl or primary halide, SN2, an ether.",
+    "why": "That backside attack only works on an uncrowded carbon, which is why a Williamson needs a methyl or primary halide.",
     "fig": 0,
     "reactants": [
       "CC(C)(C)[O-]",
@@ -363,9 +389,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-williamson:idea:u5-wl-meet",
     "lesson": "u5-williamson",
     "kind": "idea",
-    "front": "Williamson: alkoxide plus ____, SN2, an ether.",
+    "front": "Backside attack needs an uncrowded carbon, which is why a Williamson pairs an alkoxide with a ____.",
     "back": "methyl or primary halide",
-    "why": "Williamson: alkoxide plus methyl or primary halide, SN2, an ether."
+    "why": "That backside attack only works on an uncrowded carbon, which is why a Williamson needs a methyl or primary halide."
   },
   {
     "id": "sec:u5-williamson:rx1",
@@ -373,7 +399,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "(R)-Butan-2-ol, with 1. NaH, 2. CH₃I: what forms?",
     "back": "(R)-2-Methoxybutane",
-    "why": "Williamson: alkoxide plus methyl or primary halide, SN2, an ether.",
+    "why": "That backside attack only works on an uncrowded carbon, which is why a Williamson needs a methyl or primary halide.",
     "fig": 1,
     "reactants": [
       "CC[C@@H](C)O"
@@ -383,138 +409,74 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
+    "id": "sec:u5-williamson:idea:u5-wl-e2",
+    "lesson": "u5-williamson",
+    "kind": "idea",
+    "front": "Three methyls block the back of a tertiary carbon. Add an alkoxide and you get ____, not an ether.",
+    "back": "elimination",
+    "why": "Three methyls wall off the back of the C-Br carbon, so methoxide cannot get in to substitute."
+  },
+  {
     "id": "sec:u5-williamson:idea:u5-wl-retain",
     "lesson": "u5-williamson",
     "kind": "idea",
-    "front": "The alcohol's carbon keeps its configuration; ____",
-    "back": "the halide carbon is the one attacked.",
-    "why": "In a Williamson the alcohol's carbon keeps its configuration; the halide carbon is the one attacked."
+    "front": "In a Williamson the carbon that gets attacked ____, so the alcohol's carbon is never touched and keeps its configuration.",
+    "back": "belongs to the halide",
+    "why": "The carbon that gets attacked is the CH₃ of iodomethane, not the stereocentre."
   },
   {
     "id": "sec:u5-williamson:slip:u5-wl-aryl",
     "lesson": "u5-williamson",
     "kind": "slip",
     "front": "Spot the slip: Making an aryl ether from an aryl halide and an alkoxide.",
-    "back": "The aryl group must sit on the oxygen. An aryl halide does not do SN2.",
-    "why": "The aryl group must sit on the oxygen. An aryl halide does not do SN2."
+    "back": "An aryl halide does not do SN2, so the aryl group must sit on the oxygen.",
+    "why": "Bromobenzene's C-Br carbon is sp² and sits inside the ring, so nothing can reach its back side."
   },
   {
-    "id": "sec:u5-alkoxymerc:rx0",
-    "lesson": "u5-alkoxymerc",
+    "id": "sec:u5-thiols:rx0",
+    "lesson": "u5-thiols",
     "kind": "reaction",
-    "front": "3,3-Dimethylbut-1-ene, with 1. Hg(OAc)₂, CH₃OH, 2. NaBH₄: what forms?",
-    "back": "2-Methoxy-3,3-dimethylbutane",
-    "why": "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement.",
+    "front": "1-Bromobutane, with NaSH: what forms?",
+    "back": "Butane-1-thiol",
+    "why": "A thiol is R-SH, the sulfur version of an alcohol, so the thiol is the one with an S-H.",
     "fig": 0,
     "reactants": [
-      "C=CC(C)(C)C"
+      "CCCCBr"
     ],
     "products": [
-      "COC(C)C(C)(C)C"
+      "CCCCS"
     ]
   },
   {
-    "id": "sec:u5-alkoxymerc:idea:u5-am-meet",
-    "lesson": "u5-alkoxymerc",
+    "id": "sec:u5-thiols:idea:u5-th-meet",
+    "lesson": "u5-thiols",
     "kind": "idea",
-    "front": "Alkoxymercuration-demercuration makes ____ with no rearrangement.",
-    "back": "a Markovnikov ether",
-    "why": "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement."
+    "front": "A thiol is ____, the sulfur version of an alcohol. A sulfide is R-S-R, and a sulfoxide or sulfone adds one or two S=O.",
+    "back": "R-SH",
+    "why": "A thiol is R-SH, the sulfur version of an alcohol, so the thiol is the one with an S-H."
   },
   {
-    "id": "sec:u5-alkoxymerc:rx1",
-    "lesson": "u5-alkoxymerc",
+    "id": "sec:u5-thiols:rx1",
+    "lesson": "u5-thiols",
     "kind": "reaction",
-    "front": "3,3-Dimethylbut-1-ene, with CH₃OH, H₂SO₄: what forms?",
-    "back": "2-Methoxy-2,3-dimethylbutane",
-    "why": "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement.",
+    "front": "Diethyl sulfide, with H₂O₂, 1 equiv: what forms?",
+    "back": "Diethyl sulfoxide",
+    "why": "A thiol is R-SH, the sulfur version of an alcohol, so the thiol is the one with an S-H.",
     "fig": 1,
     "reactants": [
-      "C=CC(C)(C)C"
+      "CCSCC"
     ],
     "products": [
-      "COC(C)(C)C(C)C"
+      "CCS(=O)CC"
     ]
   },
   {
-    "id": "sec:u5-alkoxymerc:idea:u5-am-tert",
-    "lesson": "u5-alkoxymerc",
+    "id": "sec:u5-thiols:idea:u5-th-ox1",
+    "lesson": "u5-thiols",
     "kind": "idea",
-    "front": "OR goes where H⁺ would put the cation: ____",
-    "back": "the more substituted carbon.",
-    "why": "OR goes where H⁺ would put the cation: the more substituted carbon."
-  },
-  {
-    "id": "sec:u5-alkoxymerc:idea:u5-am-noshift",
-    "lesson": "u5-alkoxymerc",
-    "kind": "idea",
-    "front": "No free cation, no rearrangement: ____",
-    "back": "the reason to choose mercury.",
-    "why": "No free cation, no rearrangement: the reason to choose mercury."
-  },
-  {
-    "id": "sec:u5-cleavage:rx0",
-    "lesson": "u5-cleavage",
-    "kind": "reaction",
-    "front": "Methoxybenzene, with HI, excess, heat: what forms?",
-    "back": "Phenol + Iodomethane",
-    "why": "Excess HX turns every alkyl C-O into C-X.",
-    "fig": 0,
-    "reactants": [
-      "COc1ccccc1"
-    ],
-    "products": [
-      "Oc1ccccc1",
-      "CI"
-    ]
-  },
-  {
-    "id": "sec:u5-cleavage:idea:u5-cl-meet",
-    "lesson": "u5-cleavage",
-    "kind": "idea",
-    "front": "Excess HX turns ____.",
-    "back": "every alkyl C-O into C-X",
-    "why": "Excess HX turns every alkyl C-O into C-X."
-  },
-  {
-    "id": "sec:u5-cleavage:rx1",
-    "lesson": "u5-cleavage",
-    "kind": "reaction",
-    "front": "2-Methoxy-2-methylpropane, with HI, 1 equiv: what forms?",
-    "back": "2-Iodo-2-methylpropane + Methanol",
-    "why": "Excess HX turns every alkyl C-O into C-X.",
-    "fig": 1,
-    "reactants": [
-      "COC(C)(C)C"
-    ],
-    "products": [
-      "CC(C)(C)I",
-      "CO"
-    ]
-  },
-  {
-    "id": "sec:u5-cleavage:idea:u5-cl-sn2",
-    "lesson": "u5-cleavage",
-    "kind": "idea",
-    "front": "With one equivalent, cleavage follows SN2: ____",
-    "back": "iodide to the smaller group.",
-    "why": "With one equivalent, cleavage follows SN2: iodide to the smaller group."
-  },
-  {
-    "id": "sec:u5-cleavage:idea:u5-cl-sn1",
-    "lesson": "u5-cleavage",
-    "kind": "idea",
-    "front": "Check for SN1 first: ____",
-    "back": "a tertiary carbon on the ether cleaves by cation.",
-    "why": "Check for SN1 first: a tertiary carbon on the ether cleaves by cation."
-  },
-  {
-    "id": "sec:u5-cleavage:slip:u5-cl-aryl",
-    "lesson": "u5-cleavage",
-    "kind": "slip",
-    "front": "Spot the slip: Expecting an aryl halide from ether cleavage with HI.",
-    "back": "The ring carbon cannot be attacked from behind, so the O stays on the ring as a phenol.",
-    "why": "The ring carbon is sp² and cannot be attacked from behind, so the O stays on the ring."
+    "front": "Sulfide goes to sulfoxide and then sulfone, ____, so one equivalent of H₂O₂ stops at the sulfoxide.",
+    "back": "one O at a time",
+    "why": "Sulfide goes to sulfoxide and then sulfone, one O at a time, so one equivalent of H₂O₂ stops at the sulfoxide."
   },
   {
     "id": "sec:u5-protecting:rx0",
@@ -522,7 +484,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Butan-1-ol, with TBSCl, imidazole: what forms?",
     "back": "TBS ether",
-    "why": "Silyl protection: O-H becomes O-SiR₃, ready to survive bases and Grignards.",
+    "why": "That ether survives bases and Grignards, because the O-H proton a Grignard would grab is gone.",
     "fig": 0,
     "reactants": [
       "CCCCO"
@@ -535,9 +497,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-protecting:idea:u5-pg-meet",
     "lesson": "u5-protecting",
     "kind": "idea",
-    "front": "Silyl protection: ____, ready to survive bases and Grignards.",
-    "back": "O-H becomes O-SiR₃",
-    "why": "Silyl protection: O-H becomes O-SiR₃, ready to survive bases and Grignards."
+    "front": "Silyl protection turns ____, which survives bases and Grignards.",
+    "back": "O-H into O-SiR₃",
+    "why": "That ether survives bases and Grignards, because the O-H proton a Grignard would grab is gone."
   },
   {
     "id": "sec:u5-protecting:rx1",
@@ -545,7 +507,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "TBS ether, with TBAF: what forms?",
     "back": "Butan-1-ol",
-    "why": "Silyl protection: O-H becomes O-SiR₃, ready to survive bases and Grignards.",
+    "why": "That ether survives bases and Grignards, because the O-H proton a Grignard would grab is gone.",
     "fig": 1,
     "reactants": [
       "CCCCO[Si](C)(C)C(C)(C)C"
@@ -559,8 +521,134 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u5-protecting",
     "kind": "slip",
     "front": "Spot the slip: Forming a Grignard next to an unprotected OH.",
-    "back": "The Grignard takes that proton and destroys itself. Protect the OH first.",
-    "why": "A Grignard is a strong base. Formed next to an O-H, it takes that proton and destroys itself."
+    "back": "Protect the OH first. Otherwise the Grignard takes that proton and destroys itself.",
+    "why": "Formed next to an O-H, it takes that proton, destroying itself."
+  },
+  {
+    "id": "sec:u5-alkoxymerc:rx0",
+    "lesson": "u5-alkoxymerc",
+    "kind": "reaction",
+    "front": "3,3-Dimethylbut-1-ene, with 1. Hg(OAc)₂, CH₃OH, 2. NaBH₄: what forms?",
+    "back": "2-Methoxy-3,3-dimethylbutane",
+    "why": "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement, because the alcohol attacks the mercurinium ion where + charge sits best and no free cation ever forms.",
+    "fig": 0,
+    "reactants": [
+      "C=CC(C)(C)C"
+    ],
+    "products": [
+      "COC(C)C(C)(C)C"
+    ]
+  },
+  {
+    "id": "sec:u5-alkoxymerc:idea:u5-am-meet",
+    "lesson": "u5-alkoxymerc",
+    "kind": "idea",
+    "front": "No free cation ever forms, so alkoxymercuration-demercuration makes ____ with no rearrangement.",
+    "back": "a Markovnikov ether",
+    "why": "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement, because the alcohol attacks the mercurinium ion where + charge sits best and no free cation ever forms."
+  },
+  {
+    "id": "sec:u5-alkoxymerc:rx1",
+    "lesson": "u5-alkoxymerc",
+    "kind": "reaction",
+    "front": "3,3-Dimethylbut-1-ene, with CH₃OH, H₂SO₄: what forms?",
+    "back": "2-Methoxy-2,3-dimethylbutane",
+    "why": "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement, because the alcohol attacks the mercurinium ion where + charge sits best and no free cation ever forms.",
+    "fig": 1,
+    "reactants": [
+      "C=CC(C)(C)C"
+    ],
+    "products": [
+      "COC(C)(C)C(C)C"
+    ]
+  },
+  {
+    "id": "sec:u5-alkoxymerc:idea:u5-am-tert",
+    "lesson": "u5-alkoxymerc",
+    "kind": "idea",
+    "front": "OR goes where H⁺ would put the cation, on ____. That carbon holds the partial + charge best.",
+    "back": "the more substituted carbon",
+    "why": "The carbon with two methyls holds the partial + charge on the mercurinium ion best, so ethanol bonds there."
+  },
+  {
+    "id": "sec:u5-alkoxymerc:idea:u5-am-noshift",
+    "lesson": "u5-alkoxymerc",
+    "kind": "idea",
+    "front": "Mercury bridges both alkene carbons and no free cation ever forms. That means ____, and it is the reason to choose mercury.",
+    "back": "no rearrangement",
+    "why": "Mercury bridges both alkene carbons, so there is never a free cation for a methyl to shift toward."
+  },
+  {
+    "id": "sec:u5-alkoxymerc:slip:u5-am-noshift",
+    "lesson": "u5-alkoxymerc",
+    "kind": "slip",
+    "front": "Spot the slip: Letting a methyl shift during alkoxymercuration.",
+    "back": "Mercury bridges both alkene carbons, so no free cation forms and the skeleton stays as drawn.",
+    "why": "Mercury bridges both alkene carbons, so there is never a free cation for a methyl to shift toward."
+  },
+  {
+    "id": "sec:u5-cleavage:rx0",
+    "lesson": "u5-cleavage",
+    "kind": "reaction",
+    "front": "Methoxybenzene, with HI, excess, heat: what forms?",
+    "back": "Phenol + Iodomethane",
+    "why": "Excess HX turns every alkyl C-O into C-X, because the alcohol made in the first cleavage reacts again with more HX.",
+    "fig": 0,
+    "reactants": [
+      "COc1ccccc1"
+    ],
+    "products": [
+      "Oc1ccccc1",
+      "CI"
+    ]
+  },
+  {
+    "id": "sec:u5-cleavage:idea:u5-cl-meet",
+    "lesson": "u5-cleavage",
+    "kind": "idea",
+    "front": "The alcohol left by the first cut reacts again with more HX, so excess HX turns ____.",
+    "back": "every alkyl C-O into C-X",
+    "why": "Excess HX turns every alkyl C-O into C-X, because the alcohol made in the first cleavage reacts again with more HX."
+  },
+  {
+    "id": "sec:u5-cleavage:rx1",
+    "lesson": "u5-cleavage",
+    "kind": "reaction",
+    "front": "2-Methoxy-2-methylpropane, with HI, 1 equiv: what forms?",
+    "back": "2-Iodo-2-methylpropane + Methanol",
+    "why": "Excess HX turns every alkyl C-O into C-X, because the alcohol made in the first cleavage reacts again with more HX.",
+    "fig": 1,
+    "reactants": [
+      "COC(C)(C)C"
+    ],
+    "products": [
+      "CC(C)(C)I",
+      "CO"
+    ]
+  },
+  {
+    "id": "sec:u5-cleavage:idea:u5-cl-sn2",
+    "lesson": "u5-cleavage",
+    "kind": "idea",
+    "front": "With one equivalent and no carbon that can hold a stable cation, cleavage follows SN2, so ____.",
+    "back": "iodide goes to the smaller group",
+    "why": "With one equivalent and no carbon that can hold a stable cation, cleavage follows SN2, so iodide goes to the smaller group."
+  },
+  {
+    "id": "sec:u5-cleavage:idea:u5-cl-sn1",
+    "lesson": "u5-cleavage",
+    "kind": "idea",
+    "front": "Once acid protonates the oxygen, a tertiary carbon on the ether can let go as a cation, and ____, so look for it first.",
+    "back": "that SN1 route beats SN2",
+    "why": "Once acid protonates the oxygen, the bond to the tertiary carbon can break on its own and leave a tertiary cation."
+  },
+  {
+    "id": "sec:u5-cleavage:slip:u5-cl-aryl",
+    "lesson": "u5-cleavage",
+    "kind": "slip",
+    "front": "Spot the slip: Expecting an aryl halide from ether cleavage with HI.",
+    "back": "The ring carbon cannot be attacked from behind, so the O stays on the ring as a phenol.",
+    "why": "The ring carbon is sp² and cannot be attacked from behind, so the O stays on the ring."
   },
   {
     "id": "sec:u5-epoxidation:rx0",
@@ -568,7 +656,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "(Z)-But-2-ene, with mCPBA: what forms?",
     "back": "cis-2,3-Dimethyloxirane",
-    "why": "Epoxidation is stereospecific: cis alkene, cis epoxide.",
+    "why": "Both C-O bonds form in the same instant, so there is no moment when the old C=C could rotate.",
     "fig": 0,
     "reactants": [
       "C/C=C\\C"
@@ -581,9 +669,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-epoxidation:idea:u5-ep-cis",
     "lesson": "u5-epoxidation",
     "kind": "idea",
-    "front": "Epoxidation is ____: cis alkene, cis epoxide.",
+    "front": "Epoxidation is ____. Both C-O bonds form at once, so the groups get no time to rotate and a cis alkene gives a cis epoxide.",
     "back": "stereospecific",
-    "why": "Epoxidation is stereospecific: cis alkene, cis epoxide."
+    "why": "Both C-O bonds form in the same instant, so there is no moment when the old C=C could rotate."
   },
   {
     "id": "sec:u5-epoxidation:rx1",
@@ -591,7 +679,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Cyclohexene, with mCPBA: what forms?",
     "back": "Cyclohexene oxide",
-    "why": "Epoxidation is stereospecific: cis alkene, cis epoxide.",
+    "why": "Both C-O bonds form in the same instant, so there is no moment when the old C=C could rotate.",
     "fig": 1,
     "reactants": [
       "C1=CCCCC1"
@@ -604,63 +692,17 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-epoxidation:idea:u5-ep-halohydrin",
     "lesson": "u5-epoxidation",
     "kind": "idea",
-    "front": "Halohydrin plus base is the second way into an epoxide: ____",
-    "back": "an intramolecular SN2.",
-    "why": "Halohydrin plus base is the second way into an epoxide: an intramolecular SN2."
+    "front": "Halohydrin plus base is the second way into an epoxide, since the alkoxide pushes out the halide next door by ____.",
+    "back": "an intramolecular SN2",
+    "why": "The base makes an alkoxide, which pushes out the halide next door by an intramolecular SN2."
   },
   {
-    "id": "sec:u5-ep-acid:rx0",
-    "lesson": "u5-ep-acid",
-    "kind": "reaction",
-    "front": "2,2-Dimethyloxirane, with CH₃OH, H₂SO₄: what forms?",
-    "back": "2-Methoxy-2-methylpropan-1-ol",
-    "why": "Acidic opening: the nucleophile goes to the more substituted carbon.",
-    "fig": 0,
-    "reactants": [
-      "CC1(C)CO1"
-    ],
-    "products": [
-      "COC(C)(C)CO"
-    ]
-  },
-  {
-    "id": "sec:u5-ep-acid:idea:u5-ea-meet",
-    "lesson": "u5-ep-acid",
-    "kind": "idea",
-    "front": "Acidic opening: the nucleophile goes to ____.",
-    "back": "the more substituted carbon",
-    "why": "Acidic opening: the nucleophile goes to the more substituted carbon."
-  },
-  {
-    "id": "sec:u5-ep-acid:rx1",
-    "lesson": "u5-ep-acid",
-    "kind": "reaction",
-    "front": "Cyclohexene oxide, with H₃O⁺: what forms?",
-    "back": "trans-Cyclohexane-1,2-diol",
-    "why": "Acidic opening: the nucleophile goes to the more substituted carbon.",
-    "fig": 1,
-    "reactants": [
-      "C1CCC2OC2C1"
-    ],
-    "products": [
-      "O[C@@H]1CCCC[C@H]1O"
-    ]
-  },
-  {
-    "id": "sec:u5-ep-acid:idea:u5-ea-trans",
-    "lesson": "u5-ep-acid",
-    "kind": "idea",
-    "front": "Opening is backside attack: ____",
-    "back": "the two groups end up anti, trans on a ring.",
-    "why": "Opening is backside attack: the two groups end up anti, trans on a ring."
-  },
-  {
-    "id": "sec:u5-ep-acid:slip:u5-ea-conditions",
-    "lesson": "u5-ep-acid",
+    "id": "sec:u5-epoxidation:slip:u5-ep-cis",
+    "lesson": "u5-epoxidation",
     "kind": "slip",
-    "front": "Spot the slip: Putting the nucleophile on the same carbon under acid and under base.",
-    "back": "Acid sends it to the more substituted carbon, base to the less substituted one.",
-    "why": "Acid and base give opposite regiochemistry on the same epoxide."
+    "front": "Spot the slip: Turning a cis alkene into a trans epoxide.",
+    "back": "Both C-O bonds form at once, so cis stays cis.",
+    "why": "Both C-O bonds form in the same instant, so there is no moment when the old C=C could rotate."
   },
   {
     "id": "sec:u5-ep-base:rx0",
@@ -668,7 +710,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "2,2-Dimethyloxirane, with NaOCH₃, CH₃OH: what forms?",
     "back": "1-Methoxy-2-methylpropan-2-ol",
-    "why": "Basic opening: SN2 at the less substituted carbon.",
+    "why": "With no acid, nothing builds up + charge on the tertiary carbon, so methoxide has to get in by plain SN2.",
     "fig": 0,
     "reactants": [
       "CC1(C)CO1"
@@ -681,9 +723,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-ep-base:idea:u5-eb-meet",
     "lesson": "u5-ep-base",
     "kind": "idea",
-    "front": "Basic opening: SN2 at ____.",
+    "front": "With no acid, crowding decides, so a basic opening is SN2 at ____.",
     "back": "the less substituted carbon",
-    "why": "Basic opening: SN2 at the less substituted carbon."
+    "why": "With no acid, nothing builds up + charge on the tertiary carbon, so methoxide has to get in by plain SN2."
   },
   {
     "id": "sec:u5-ep-base:rx1",
@@ -691,7 +733,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "(R)-2-Methyloxirane, with NaOCH₃, CH₃OH: what forms?",
     "back": "(R)-1-Methoxypropan-2-ol",
-    "why": "Basic opening: SN2 at the less substituted carbon.",
+    "why": "With no acid, nothing builds up + charge on the tertiary carbon, so methoxide has to get in by plain SN2.",
     "fig": 1,
     "reactants": [
       "C[C@@H]1CO1"
@@ -704,17 +746,17 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-ep-base:idea:u5-eb-grignard",
     "lesson": "u5-ep-base",
     "kind": "idea",
-    "front": "Grignards open epoxides at the less hindered carbon: ____",
-    "back": "a two-carbon extension with an OH.",
-    "why": "Grignards open epoxides at the less hindered carbon: a two-carbon extension with an OH."
+    "front": "A Grignard opens an epoxide by SN2, so it goes to the less hindered carbon, which gives ____.",
+    "back": "a two-carbon extension with an OH",
+    "why": "Seen from the Grignard's side, it gains a two-carbon piece with an OH on the far carbon."
   },
   {
     "id": "sec:u5-ep-base:idea:u5-eb-stereo",
     "lesson": "u5-ep-base",
     "kind": "idea",
-    "front": "Find the carbon attacked first; ____",
-    "back": "only that carbon inverts.",
-    "why": "Find the carbon attacked first; only that carbon inverts."
+    "front": "Only ____ can invert, so find it first and check whether it is the stereocentre at all.",
+    "back": "the carbon that gets attacked",
+    "why": "Only the carbon that gets attacked can invert, and methoxide goes for the CH₂, which is not a stereocentre."
   },
   {
     "id": "sec:u5-ep-base:slip:u5-eb-trans",
@@ -722,7 +764,61 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "slip",
     "front": "Spot the slip: Drawing a cis product from an epoxide opening on a ring.",
     "back": "Opening is backside attack, so the groups end up trans.",
-    "why": "Basic opening is SN2: inversion at the carbon attacked, so trans on a ring."
+    "why": "Methoxide comes in on the face opposite the epoxide oxygen."
+  },
+  {
+    "id": "sec:u5-ep-acid:rx0",
+    "lesson": "u5-ep-acid",
+    "kind": "reaction",
+    "front": "2,2-Dimethyloxirane, with CH₃OH, H₂SO₄: what forms?",
+    "back": "2-Methoxy-2-methylpropan-1-ol",
+    "why": "Once acid protonates the ring oxygen, the C-O bond to the tertiary carbon stretches and that carbon carries most of the + charge.",
+    "fig": 0,
+    "reactants": [
+      "CC1(C)CO1"
+    ],
+    "products": [
+      "COC(C)(C)CO"
+    ]
+  },
+  {
+    "id": "sec:u5-ep-acid:idea:u5-ea-meet",
+    "lesson": "u5-ep-acid",
+    "kind": "idea",
+    "front": "Once acid protonates the O, ____ carries the most + charge, and that is where the nucleophile goes in an acidic opening.",
+    "back": "the more substituted carbon",
+    "why": "Once acid protonates the ring oxygen, the C-O bond to the tertiary carbon stretches and that carbon carries most of the + charge."
+  },
+  {
+    "id": "sec:u5-ep-acid:rx1",
+    "lesson": "u5-ep-acid",
+    "kind": "reaction",
+    "front": "Cyclohexene oxide, with H₃O⁺: what forms?",
+    "back": "trans-Cyclohexane-1,2-diol",
+    "why": "Once acid protonates the ring oxygen, the C-O bond to the tertiary carbon stretches and that carbon carries most of the + charge.",
+    "fig": 1,
+    "reactants": [
+      "C1CCC2OC2C1"
+    ],
+    "products": [
+      "O[C@@H]1CCCC[C@H]1O"
+    ]
+  },
+  {
+    "id": "sec:u5-ep-acid:idea:u5-ea-trans",
+    "lesson": "u5-ep-acid",
+    "kind": "idea",
+    "front": "The nucleophile comes in from the back, opposite the oxygen, so ____",
+    "back": "the two groups end up anti. On a ring, anti means trans.",
+    "why": "The new OH and the old one finish on opposite faces, which on a ring means trans."
+  },
+  {
+    "id": "sec:u5-ep-acid:slip:u5-ea-conditions",
+    "lesson": "u5-ep-acid",
+    "kind": "slip",
+    "front": "Spot the slip: Putting the nucleophile on the same carbon under acid and under base.",
+    "back": "Acid sends it to the more substituted carbon, base to the less substituted one. Charge rules under acid, crowding under base.",
+    "why": "Under acid the tertiary carbon wins because it holds the most charge. Under base methoxide goes to the open CH₂ because crowding decides there."
   },
   {
     "id": "sec:u5-syn-diol:rx0",
@@ -730,7 +826,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "(Z)-But-2-ene, with 1. OsO₄, 2. NMO: what forms?",
     "back": "meso-Butane-2,3-diol",
-    "why": "OsO₄ is syn dihydroxylation: both OH on one face.",
+    "why": "OsO₄ grabs both alkene carbons at once from one side, forming a cyclic osmate ester, so both oxygens land on the face the osmium came from.",
     "fig": 0,
     "reactants": [
       "C/C=C\\C"
@@ -743,9 +839,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-syn-diol:idea:u5-sd-meet",
     "lesson": "u5-syn-diol",
     "kind": "idea",
-    "front": "OsO₄ is syn dihydroxylation: ____.",
+    "front": "Both oxygens arrive together through a cyclic osmate ester, so OsO₄ puts ____. That is syn dihydroxylation.",
     "back": "both OH on one face",
-    "why": "OsO₄ is syn dihydroxylation: both OH on one face."
+    "why": "OsO₄ grabs both alkene carbons at once from one side, forming a cyclic osmate ester, so both oxygens land on the face the osmium came from."
   },
   {
     "id": "sec:u5-syn-diol:rx1",
@@ -753,7 +849,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Cyclohexene, with 1. OsO₄, 2. NMO: what forms?",
     "back": "cis-Cyclohexane-1,2-diol",
-    "why": "OsO₄ is syn dihydroxylation: both OH on one face.",
+    "why": "OsO₄ grabs both alkene carbons at once from one side, forming a cyclic osmate ester, so both oxygens land on the face the osmium came from.",
     "fig": 1,
     "reactants": [
       "C1=CCCCC1"
@@ -766,17 +862,25 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-syn-diol:idea:u5-sd-kmno4",
     "lesson": "u5-syn-diol",
     "kind": "idea",
-    "front": "Cold dilute KMnO₄ and OsO₄ are the same reaction type: ____",
-    "back": "syn dihydroxylation.",
-    "why": "Cold dilute KMnO₄ and OsO₄ are the same reaction type: syn dihydroxylation."
+    "front": "Cold dilute KMnO₄ also delivers both O from one face through a cyclic ester, so it does the same reaction as OsO₄, ____.",
+    "back": "syn dihydroxylation",
+    "why": "Permanganate forms a cyclic manganate ester the way OsO₄ forms an osmate ester, and that ring hands both oxygens to one face."
+  },
+  {
+    "id": "sec:u5-syn-diol:idea:u5-sd-e",
+    "lesson": "u5-syn-diol",
+    "kind": "idea",
+    "front": "A trans alkene plus syn addition gives a chiral diol. The two faces react equally, so ____",
+    "back": "it comes out as the racemic pair.",
+    "why": "Starting from the trans alkene, syn addition leaves the diol with no mirror plane, so it is chiral."
   },
   {
     "id": "sec:u5-syn-diol:slip:u5-sd-set-z",
     "lesson": "u5-syn-diol",
     "kind": "slip",
     "front": "Spot the slip: Calling every butane-2,3-diol a racemate.",
-    "back": "Pair geometry with mode: cis with syn, or trans with anti, gives meso.",
-    "why": "Pair the alkene geometry with the addition mode: cis with syn, or trans with anti, gives meso."
+    "back": "Pair geometry with mode. Cis with syn, or trans with anti, makes the two halves of the diol mirror images, so the product is meso.",
+    "why": "Pair the alkene geometry with the addition mode. Cis with syn, or trans with anti, gives meso, because those pairings set the two halves of the diol as mirror images."
   },
   {
     "id": "sec:u5-diol-cleave:rx0",
@@ -784,7 +888,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "Butane-2,3-diol, with HIO₄: what forms?",
     "back": "Ethanal: two of them",
-    "why": "HIO₄ splits a 1,2-diol into two carbonyls.",
+    "why": "Periodate bridges the two OH groups as a cyclic ester, then cuts the C-C bond between them.",
     "fig": 0,
     "reactants": [
       "CC(O)C(C)O"
@@ -797,9 +901,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-diol-cleave:idea:u5-dc-meet",
     "lesson": "u5-diol-cleave",
     "kind": "idea",
-    "front": "HIO₄ splits a 1,2-diol into ____.",
+    "front": "HIO₄ cuts the C-C bond between the two OH carbons, which splits a 1,2-diol into ____.",
     "back": "two carbonyls",
-    "why": "HIO₄ splits a 1,2-diol into two carbonyls."
+    "why": "Periodate bridges the two OH groups as a cyclic ester, then cuts the C-C bond between them."
   },
   {
     "id": "sec:u5-diol-cleave:rx1",
@@ -807,7 +911,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1-Methylcyclohexane-1,2-diol, with HIO₄: what forms?",
     "back": "6-Oxoheptanal",
-    "why": "HIO₄ splits a 1,2-diol into two carbonyls.",
+    "why": "Periodate bridges the two OH groups as a cyclic ester, then cuts the C-C bond between them.",
     "fig": 1,
     "reactants": [
       "CC1(O)CCCCC1O"
@@ -817,12 +921,20 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     ]
   },
   {
+    "id": "sec:u5-diol-cleave:idea:u5-dc-which",
+    "lesson": "u5-diol-cleave",
+    "kind": "idea",
+    "front": "Periodate cleavage needs OH groups on adjacent carbons, because ____",
+    "back": "the two have to bridge to iodine as a cyclic ester.",
+    "why": "Periodate has to grab both OH groups at once as a cyclic ester, which only works when they sit on neighbouring carbons."
+  },
+  {
     "id": "sec:u5-diol-cleave:idea:u5-dc-keto-ald",
     "lesson": "u5-diol-cleave",
     "kind": "idea",
-    "front": "With an H a carbinol carbon becomes CHO; ____",
-    "back": "without one, a ketone.",
-    "why": "Read each carbinol carbon: with an H it becomes CHO, without one a ketone."
+    "front": "With an H a carbinol carbon becomes CHO, and ____, since an aldehyde needs an H on its C=O carbon.",
+    "back": "without one it becomes a ketone",
+    "why": "C2 has an H, so it comes out of the cut as a CHO. C1 has a methyl in that spot instead and becomes a ketone"
   },
   {
     "id": "sec:u5-anti-diol:rx0",
@@ -830,7 +942,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "(E)-But-2-ene, with 1. mCPBA, 2. H₃O⁺: what forms?",
     "back": "meso-Butane-2,3-diol",
-    "why": "Epoxidation then acid opening is anti dihydroxylation.",
+    "why": "Water then opens the protonated epoxide from the other face, so the two OH groups finish on opposite sides of the ring.",
     "fig": 0,
     "reactants": [
       "C/C=C/C"
@@ -843,9 +955,9 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u5-anti-diol:idea:u5-ad-meet",
     "lesson": "u5-anti-diol",
     "kind": "idea",
-    "front": "Epoxidation then acid opening is ____.",
+    "front": "Epoxidation then acid opening adds the two oxygens from opposite faces, since water opens the epoxide from the side away from its O. This is ____.",
     "back": "anti dihydroxylation",
-    "why": "Epoxidation then acid opening is anti dihydroxylation."
+    "why": "Water then opens the protonated epoxide from the other face, so the two OH groups finish on opposite sides of the ring."
   },
   {
     "id": "sec:u5-anti-diol:rx1",
@@ -853,7 +965,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "(Z)-But-2-ene, with 1. mCPBA, 2. H₃O⁺: what forms?",
     "back": "(2R,3R) + (2S,3S)",
-    "why": "Epoxidation then acid opening is anti dihydroxylation.",
+    "why": "Water then opens the protonated epoxide from the other face, so the two OH groups finish on opposite sides of the ring.",
     "fig": 1,
     "reactants": [
       "C/C=C\\C"
@@ -862,5 +974,44 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
       "C[C@@H](O)[C@@H](C)O",
       "C[C@H](O)[C@H](C)O"
     ]
+  },
+  {
+    "id": "sec:u5-anti-diol:idea:u5-ad-z",
+    "lesson": "u5-anti-diol",
+    "kind": "idea",
+    "front": "A cis alkene plus anti addition gives a chiral diol. Water can attack either epoxide carbon, so ____",
+    "back": "both enantiomers form.",
+    "why": "Water can open the cis epoxide at either carbon, and the two choices give mirror-image diols."
+  },
+  {
+    "id": "sec:u5-synthesis:rx0",
+    "lesson": "u5-synthesis",
+    "kind": "reaction",
+    "front": "Cyclopentanol, with H₂SO₄, heat: what forms?",
+    "back": "Cyclopentene",
+    "why": "two OH on opposite faces is what opening an epoxide gives",
+    "fig": 0,
+    "reactants": [
+      "OC1CCCC1"
+    ],
+    "products": [
+      "C1=CCCC1"
+    ]
+  },
+  {
+    "id": "sec:u5-synthesis:idea:u5-syn-worked",
+    "lesson": "u5-synthesis",
+    "kind": "idea",
+    "front": "____ from the target, one group at a time. Two OH on opposite faces is what opening an epoxide gives, and the epoxide comes from an alkene.",
+    "back": "Work backwards",
+    "why": "two OH on opposite faces is what opening an epoxide gives"
+  },
+  {
+    "id": "sec:u5-synthesis:idea:u5-syn-pretest",
+    "lesson": "u5-synthesis",
+    "kind": "idea",
+    "front": "An OH cannot leave as it is, so ____",
+    "back": "a route usually starts by turning it into something that can react, such as an alkene.",
+    "why": "An OH cannot leave as it is, so the first step turns it into something that can react, here the alkene."
   }
 ];

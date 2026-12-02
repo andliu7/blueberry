@@ -9,4 +9,4 @@
  * beats/practice/pools.ts (pool lookup), beats/mcq/mcqFigures.ts (drawings) and
  * beats/sortFigures.ts (ladder cards).
  */
-export { U2T_OPTION_TILES, U2T_POOLS, U2T_SORT_FIGURES, U2T_VISUALS } from "./pools";
+export { U2T_OPTION_TILES, U2T_POOLS, U2T_QUIZ_A, U2T_SORT_FIGURES, U2T_VISUALS } from "./pools";

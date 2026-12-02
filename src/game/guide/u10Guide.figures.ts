@@ -12,7 +12,7 @@ import type { GuideExample } from "./types";
 
 export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
   "u10-basicity": {
-    "caption": "Cyclohexanamine keeps its N lone pair on N, aniline spreads it into the ring, acetamide shares it with the C=O: strongest base to weakest.",
+    "caption": "Cyclohexanamine keeps its N lone pair on N, aniline spreads it into the ring and acetamide shares it with the C=O, which is the order from strongest base to weakest.",
     "panels": [
       {
         "kind": "mol",
@@ -288,7 +288,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-gabriel": {
-    "caption": "The phthalimide N takes one alkyl group by SN2, then hydrazine cuts it free: one clean primary amine.",
+    "caption": "The phthalimide N takes one alkyl group by SN2, then hydrazine cuts it free as one clean primary amine.",
     "panels": [
       {
         "kind": "mol",
@@ -816,7 +816,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-red-amination": {
-    "caption": "The amine and ketone make an iminium, and NaBH₃CN delivers H to its carbon: a new C-N single bond.",
+    "caption": "The amine and ketone make an iminium, and NaBH₃CN delivers H to its carbon, which leaves a new C-N single bond.",
     "panels": [
       {
         "kind": "mol",
@@ -957,7 +957,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-hofmann-e": {
-    "caption": "Exhaustive methylation makes N(CH₃)₃⁺ a leaving group. Hydroxide takes an H from the less hindered CH₃ end, where the bulky group crowds least: the less substituted alkene.",
+    "caption": "Exhaustive methylation makes N(CH₃)₃⁺ a leaving group. Hydroxide takes an H from the less hindered CH₃ end, where the bulky group crowds least, and that gives the less substituted alkene.",
     "panels": [
       {
         "kind": "mol",
@@ -1195,7 +1195,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-cope": {
-    "caption": "H₂O₂ gives the N-oxide. Heated, its O⁻ takes a β-H and the C-N bond breaks: the alkene, plus a hydroxylamine.",
+    "caption": "H₂O₂ gives the N-oxide. Heated, its O⁻ takes a β-H and the C-N bond breaks, which gives the alkene and a hydroxylamine.",
     "panels": [
       {
         "kind": "mol",
@@ -1505,7 +1505,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-amide-red": {
-    "caption": "LiAlH₄ turns C(=O)N into CH₂N: the acetyl C=O becomes CH₂, so a secondary amide gives a secondary amine.",
+    "caption": "LiAlH₄ turns C(=O)N into CH₂N. The acetyl C=O becomes CH₂, so a secondary amide gives a secondary amine.",
     "panels": [
       {
         "kind": "mol",
@@ -1616,7 +1616,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-hofmann-r": {
-    "caption": "The carbonyl carbon is lost and the ring ends bonded straight to N: one carbon shorter.",
+    "caption": "The carbonyl carbon is lost and the ring ends bonded straight to N, which leaves the amine one carbon shorter.",
     "panels": [
       {
         "kind": "mol",
@@ -2194,7 +2194,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-nitrile-red": {
-    "caption": "Cyanide adds one carbon by SN2, and LiAlH₄ turns that C≡N into CH₂NH₂: four carbons become five.",
+    "caption": "Cyanide adds one carbon by SN2, and LiAlH₄ turns that C≡N into CH₂NH₂, so four carbons become five.",
     "panels": [
       {
         "kind": "mol",
@@ -2298,7 +2298,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-azide": {
-    "caption": "Azide displaces bromide by SN2, then reduction keeps the N on carbon and lets the other two go as N₂: no carbon added.",
+    "caption": "Azide displaces bromide by SN2, then reduction keeps the N on carbon and lets the other two go as N₂, with no carbon added.",
     "panels": [
       {
         "kind": "mol",
@@ -2542,7 +2542,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-nitro-red": {
-    "caption": "Both O atoms leave and the N gains two H; the ring stays aromatic. A meta director becomes an ortho and para one.",
+    "caption": "Both O atoms leave and the N gains two H, while the ring stays aromatic. A meta director becomes an ortho and para one.",
     "panels": [
       {
         "kind": "mol",
@@ -2711,7 +2711,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-diazonium": {
-    "caption": "Cold NaNO₂ and HCl turn the NH₂ into N≡N⁺ on the same ring carbon: the diazonium ion.",
+    "caption": "Cold NaNO₂ and HCl turn the NH₂ into N≡N⁺ on the same ring carbon, which is the diazonium ion.",
     "panels": [
       {
         "kind": "mol",
@@ -3363,7 +3363,7 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u10-azo": {
-    "caption": "The diazonium ion is the electrophile. Its terminal N bonds to the ring carbon para to OH, and N=N joins two rings: an azo dye.",
+    "caption": "The diazonium ion is the electrophile. Its terminal N bonds to the ring carbon para to OH, and N=N joins the two rings into an azo dye.",
     "panels": [
       {
         "kind": "mol",
@@ -4028,6 +4028,1242 @@ export const U10_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
           ]
         },
         "name": "N-(4-Bromophenyl)acetamide",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u10-diazo-route": {
+    "caption": "CH₃ alone cannot put Br meta to itself. A borrowed NH₂, calmed as NHAc, steers one Br next to N, then leaves as N₂.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccc(N)cc1",
+        "figure": {
+          "w": 108.4,
+          "h": 93.5,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 73.3,
+              "x2": 28.8,
+              "y2": 61.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 61.4,
+              "x2": 28.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 25.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 49.6,
+              "y1": 25.4,
+              "x2": 70.4,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 83.4,
+              "y2": 29.9
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 70.4,
+              "y2": 61.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 70.4,
+              "y1": 61.4,
+              "x2": 49.6,
+              "y2": 73.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 73.4,
+              "x2": 28.8,
+              "y2": 61.4,
+              "order": 2,
+              "inner": 1
+            }
+          ],
+          "labels": [
+            {
+              "x": 91.2,
+              "y": 30.4,
+              "t": "NH_2"
+            }
+          ]
+        },
+        "name": "4-Methylaniline"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. Ac₂O, 2. Br₂",
+        "under": "3. H₃O⁺, heat"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccc(N)c(Br)c1",
+        "figure": {
+          "w": 108.2,
+          "h": 93.5,
+          "bonds": [
+            {
+              "x1": 100.2,
+              "y1": 85.5,
+              "x2": 79.5,
+              "y2": 73.4
+            },
+            {
+              "x1": 79.5,
+              "y1": 73.4,
+              "x2": 58.7,
+              "y2": 85.4
+            },
+            {
+              "x1": 58.7,
+              "y1": 85.4,
+              "x2": 37.9,
+              "y2": 73.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 37.9,
+              "y1": 73.4,
+              "x2": 38.0,
+              "y2": 49.4
+            },
+            {
+              "x1": 38.0,
+              "y1": 49.4,
+              "x2": 25.0,
+              "y2": 41.8
+            },
+            {
+              "x1": 38.0,
+              "y1": 49.4,
+              "x2": 58.8,
+              "y2": 37.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 58.8,
+              "y1": 37.4,
+              "x2": 58.8,
+              "y2": 22.4,
+              "hi": true
+            },
+            {
+              "x1": 58.8,
+              "y1": 37.4,
+              "x2": 79.5,
+              "y2": 49.4
+            },
+            {
+              "x1": 79.5,
+              "y1": 49.4,
+              "x2": 79.5,
+              "y2": 73.4,
+              "order": 2,
+              "inner": 1
+            }
+          ],
+          "labels": [
+            {
+              "x": 17.2,
+              "y": 42.4,
+              "t": "NH_2"
+            },
+            {
+              "x": 58.8,
+              "y": 18.4,
+              "t": "Br",
+              "hi": true
+            }
+          ]
+        },
+        "name": "2-Bromo-4-methylaniline",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccc(N)c(Br)c1",
+        "figure": {
+          "w": 108.2,
+          "h": 93.5,
+          "bonds": [
+            {
+              "x1": 100.2,
+              "y1": 85.5,
+              "x2": 79.5,
+              "y2": 73.4
+            },
+            {
+              "x1": 79.5,
+              "y1": 73.4,
+              "x2": 58.7,
+              "y2": 85.4
+            },
+            {
+              "x1": 58.7,
+              "y1": 85.4,
+              "x2": 37.9,
+              "y2": 73.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 37.9,
+              "y1": 73.4,
+              "x2": 38.0,
+              "y2": 49.4
+            },
+            {
+              "x1": 38.0,
+              "y1": 49.4,
+              "x2": 25.0,
+              "y2": 41.8
+            },
+            {
+              "x1": 38.0,
+              "y1": 49.4,
+              "x2": 58.8,
+              "y2": 37.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 58.8,
+              "y1": 37.4,
+              "x2": 58.8,
+              "y2": 22.4
+            },
+            {
+              "x1": 58.8,
+              "y1": 37.4,
+              "x2": 79.5,
+              "y2": 49.4
+            },
+            {
+              "x1": 79.5,
+              "y1": 49.4,
+              "x2": 79.5,
+              "y2": 73.4,
+              "order": 2,
+              "inner": 1
+            }
+          ],
+          "labels": [
+            {
+              "x": 17.2,
+              "y": 42.4,
+              "t": "NH_2"
+            },
+            {
+              "x": 58.8,
+              "y": 18.4,
+              "t": "Br"
+            }
+          ]
+        },
+        "name": "2-Bromo-4-methylaniline"
+      },
+      {
+        "kind": "arrow",
+        "over": "NaNO₂, HCl",
+        "under": "0 to 5 °C"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1ccc([N+]#N)c(Br)c1",
+        "figure": {
+          "w": 121.9,
+          "h": 93.4,
+          "bonds": [
+            {
+              "x1": 113.9,
+              "y1": 85.1,
+              "x2": 93.1,
+              "y2": 73.3
+            },
+            {
+              "x1": 93.1,
+              "y1": 73.3,
+              "x2": 72.4,
+              "y2": 85.4
+            },
+            {
+              "x1": 72.4,
+              "y1": 85.4,
+              "x2": 51.5,
+              "y2": 73.5,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 51.5,
+              "y1": 73.5,
+              "x2": 51.3,
+              "y2": 49.5
+            },
+            {
+              "x1": 51.3,
+              "y1": 49.5,
+              "x2": 38.3,
+              "y2": 42.1
+            },
+            {
+              "x1": 22.7,
+              "y1": 33.2,
+              "x2": 17.4,
+              "y2": 30.2,
+              "order": 3
+            },
+            {
+              "x1": 51.3,
+              "y1": 49.5,
+              "x2": 72.1,
+              "y2": 37.4,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 72.1,
+              "y1": 37.4,
+              "x2": 72.0,
+              "y2": 22.4
+            },
+            {
+              "x1": 72.1,
+              "y1": 37.4,
+              "x2": 92.9,
+              "y2": 49.3
+            },
+            {
+              "x1": 92.9,
+              "y1": 49.3,
+              "x2": 93.1,
+              "y2": 73.3,
+              "order": 2,
+              "inner": 1
+            }
+          ],
+          "labels": [
+            {
+              "x": 30.5,
+              "y": 42.7,
+              "t": "N^+"
+            },
+            {
+              "x": 9.6,
+              "y": 30.8,
+              "t": "N"
+            },
+            {
+              "x": 71.9,
+              "y": 18.4,
+              "t": "Br"
+            }
+          ]
+        },
+        "name": "Ar-N₂⁺"
+      },
+      {
+        "kind": "arrow",
+        "over": "H₃PO₂"
+      },
+      {
+        "kind": "mol",
+        "smiles": "Cc1cccc(Br)c1",
+        "figure": {
+          "w": 78.4,
+          "h": 93.4,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 85.4,
+              "x2": 28.8,
+              "y2": 73.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 73.4,
+              "x2": 49.6,
+              "y2": 85.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 85.4,
+              "x2": 70.4,
+              "y2": 73.4,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 70.4,
+              "y1": 73.4,
+              "x2": 70.4,
+              "y2": 49.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 49.4,
+              "x2": 49.6,
+              "y2": 37.4,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 49.6,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 22.4,
+              "hi": true
+            },
+            {
+              "x1": 49.6,
+              "y1": 37.4,
+              "x2": 28.8,
+              "y2": 49.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 49.4,
+              "x2": 28.8,
+              "y2": 73.4,
+              "order": 2,
+              "inner": -1
+            }
+          ],
+          "labels": [
+            {
+              "x": 49.6,
+              "y": 18.4,
+              "t": "Br",
+              "hi": true
+            }
+          ]
+        },
+        "name": "1-Bromo-3-methylbenzene",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u10-retro": {
+    "caption": "One target, five starts. One carbon more than the start is the nitrile route, the same count is Gabriel, reductive amination or LiAlH₄, and one fewer is the Hofmann.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "BrCC1CCCCC1",
+        "figure": {
+          "w": 64.0,
+          "h": 105.4,
+          "bonds": [
+            {
+              "x1": 41.9,
+              "y1": 17.9,
+              "x2": 28.9,
+              "y2": 25.4
+            },
+            {
+              "x1": 28.9,
+              "y1": 25.4,
+              "x2": 28.9,
+              "y2": 49.4
+            },
+            {
+              "x1": 28.9,
+              "y1": 49.4,
+              "x2": 8.0,
+              "y2": 61.3
+            },
+            {
+              "x1": 8.0,
+              "y1": 61.3,
+              "x2": 8.0,
+              "y2": 85.3
+            },
+            {
+              "x1": 8.0,
+              "y1": 85.3,
+              "x2": 28.8,
+              "y2": 97.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 97.4,
+              "x2": 49.6,
+              "y2": 85.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 85.4,
+              "x2": 49.6,
+              "y2": 61.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 61.4,
+              "x2": 28.9,
+              "y2": 49.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 49.7,
+              "y": 18.4,
+              "t": "Br"
+            }
+          ]
+        },
+        "name": "(Bromomethyl)cyclohexane"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. NaCN",
+        "under": "2. LiAlH₄, 3. H₂O"
+      },
+      {
+        "kind": "mol",
+        "smiles": "NCCC1CCCCC1",
+        "figure": {
+          "w": 129.1,
+          "h": 69.7,
+          "bonds": [
+            {
+              "x1": 25.0,
+              "y1": 51.8,
+              "x2": 37.9,
+              "y2": 44.2,
+              "hi": true
+            },
+            {
+              "x1": 37.9,
+              "y1": 44.2,
+              "x2": 58.8,
+              "y2": 56.1
+            },
+            {
+              "x1": 58.8,
+              "y1": 56.1,
+              "x2": 79.5,
+              "y2": 44.1
+            },
+            {
+              "x1": 79.5,
+              "y1": 44.1,
+              "x2": 100.3,
+              "y2": 56.0
+            },
+            {
+              "x1": 100.3,
+              "y1": 56.0,
+              "x2": 121.1,
+              "y2": 43.9
+            },
+            {
+              "x1": 121.1,
+              "y1": 43.9,
+              "x2": 121.0,
+              "y2": 19.9
+            },
+            {
+              "x1": 121.0,
+              "y1": 19.9,
+              "x2": 100.2,
+              "y2": 8.0
+            },
+            {
+              "x1": 100.2,
+              "y1": 8.0,
+              "x2": 79.4,
+              "y2": 20.1
+            },
+            {
+              "x1": 79.4,
+              "y1": 20.1,
+              "x2": 79.5,
+              "y2": 44.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 17.2,
+              "y": 61.3,
+              "t": "NH_2",
+              "hi": true
+            }
+          ]
+        },
+        "name": "2-Cyclohexylethan-1-amine",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "BrCCC1CCCCC1",
+        "figure": {
+          "w": 126.1,
+          "h": 105.4,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 69.7,
+              "x2": 35.0,
+              "y2": 62.1
+            },
+            {
+              "x1": 35.0,
+              "y1": 62.1,
+              "x2": 55.8,
+              "y2": 74.0
+            },
+            {
+              "x1": 55.8,
+              "y1": 74.0,
+              "x2": 76.5,
+              "y2": 62.0
+            },
+            {
+              "x1": 76.5,
+              "y1": 62.0,
+              "x2": 97.4,
+              "y2": 73.9
+            },
+            {
+              "x1": 97.4,
+              "y1": 73.9,
+              "x2": 118.1,
+              "y2": 61.8
+            },
+            {
+              "x1": 118.1,
+              "y1": 61.8,
+              "x2": 118.0,
+              "y2": 37.8
+            },
+            {
+              "x1": 118.0,
+              "y1": 37.8,
+              "x2": 97.2,
+              "y2": 25.9
+            },
+            {
+              "x1": 97.2,
+              "y1": 25.9,
+              "x2": 76.5,
+              "y2": 38.0
+            },
+            {
+              "x1": 76.5,
+              "y1": 38.0,
+              "x2": 76.5,
+              "y2": 62.0
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 79.2,
+              "t": "Br"
+            }
+          ]
+        },
+        "name": "(2-Bromoethyl)cyclohexane"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. phthalimide, KOH",
+        "under": "2. N₂H₄"
+      },
+      {
+        "kind": "mol",
+        "smiles": "NCCC1CCCCC1",
+        "figure": {
+          "w": 129.1,
+          "h": 69.7,
+          "bonds": [
+            {
+              "x1": 25.0,
+              "y1": 51.8,
+              "x2": 37.9,
+              "y2": 44.2,
+              "hi": true
+            },
+            {
+              "x1": 37.9,
+              "y1": 44.2,
+              "x2": 58.8,
+              "y2": 56.1
+            },
+            {
+              "x1": 58.8,
+              "y1": 56.1,
+              "x2": 79.5,
+              "y2": 44.1
+            },
+            {
+              "x1": 79.5,
+              "y1": 44.1,
+              "x2": 100.3,
+              "y2": 56.0
+            },
+            {
+              "x1": 100.3,
+              "y1": 56.0,
+              "x2": 121.1,
+              "y2": 43.9
+            },
+            {
+              "x1": 121.1,
+              "y1": 43.9,
+              "x2": 121.0,
+              "y2": 19.9
+            },
+            {
+              "x1": 121.0,
+              "y1": 19.9,
+              "x2": 100.2,
+              "y2": 8.0
+            },
+            {
+              "x1": 100.2,
+              "y1": 8.0,
+              "x2": 79.4,
+              "y2": 20.1
+            },
+            {
+              "x1": 79.4,
+              "y1": 20.1,
+              "x2": 79.5,
+              "y2": 44.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 17.2,
+              "y": 61.3,
+              "t": "NH_2",
+              "hi": true
+            }
+          ]
+        },
+        "name": "2-Cyclohexylethan-1-amine",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "NC(=O)CCC1CCCCC1",
+        "figure": {
+          "w": 149.9,
+          "h": 105.4,
+          "bonds": [
+            {
+              "x1": 25.0,
+              "y1": 50.8,
+              "x2": 38.0,
+              "y2": 43.3
+            },
+            {
+              "x1": 38.0,
+              "y1": 43.3,
+              "x2": 38.1,
+              "y2": 28.3,
+              "order": 2
+            },
+            {
+              "x1": 38.0,
+              "y1": 43.3,
+              "x2": 58.8,
+              "y2": 55.4
+            },
+            {
+              "x1": 58.8,
+              "y1": 55.4,
+              "x2": 79.6,
+              "y2": 43.4
+            },
+            {
+              "x1": 79.6,
+              "y1": 43.4,
+              "x2": 100.3,
+              "y2": 55.5
+            },
+            {
+              "x1": 100.3,
+              "y1": 55.5,
+              "x2": 121.2,
+              "y2": 43.6
+            },
+            {
+              "x1": 121.2,
+              "y1": 43.6,
+              "x2": 141.9,
+              "y2": 55.7
+            },
+            {
+              "x1": 141.9,
+              "y1": 55.7,
+              "x2": 141.8,
+              "y2": 79.7
+            },
+            {
+              "x1": 141.8,
+              "y1": 79.7,
+              "x2": 121.0,
+              "y2": 91.6
+            },
+            {
+              "x1": 121.0,
+              "y1": 91.6,
+              "x2": 100.2,
+              "y2": 79.5
+            },
+            {
+              "x1": 100.2,
+              "y1": 79.5,
+              "x2": 100.3,
+              "y2": 55.5
+            }
+          ],
+          "labels": [
+            {
+              "x": 17.2,
+              "y": 60.3,
+              "t": "NH_2"
+            },
+            {
+              "x": 38.1,
+              "y": 24.3,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "3-Cyclohexylpropanamide"
+      },
+      {
+        "kind": "arrow",
+        "over": "Br₂, NaOH"
+      },
+      {
+        "kind": "mol",
+        "smiles": "NCCC1CCCCC1",
+        "figure": {
+          "w": 129.1,
+          "h": 69.7,
+          "bonds": [
+            {
+              "x1": 25.0,
+              "y1": 51.8,
+              "x2": 37.9,
+              "y2": 44.2,
+              "hi": true
+            },
+            {
+              "x1": 37.9,
+              "y1": 44.2,
+              "x2": 58.8,
+              "y2": 56.1
+            },
+            {
+              "x1": 58.8,
+              "y1": 56.1,
+              "x2": 79.5,
+              "y2": 44.1
+            },
+            {
+              "x1": 79.5,
+              "y1": 44.1,
+              "x2": 100.3,
+              "y2": 56.0
+            },
+            {
+              "x1": 100.3,
+              "y1": 56.0,
+              "x2": 121.1,
+              "y2": 43.9
+            },
+            {
+              "x1": 121.1,
+              "y1": 43.9,
+              "x2": 121.0,
+              "y2": 19.9
+            },
+            {
+              "x1": 121.0,
+              "y1": 19.9,
+              "x2": 100.2,
+              "y2": 8.0
+            },
+            {
+              "x1": 100.2,
+              "y1": 8.0,
+              "x2": 79.4,
+              "y2": 20.1
+            },
+            {
+              "x1": 79.4,
+              "y1": 20.1,
+              "x2": 79.5,
+              "y2": 44.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 17.2,
+              "y": 61.3,
+              "t": "NH_2",
+              "hi": true
+            }
+          ]
+        },
+        "name": "2-Cyclohexylethan-1-amine",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "O=CCC1CCCCC1",
+        "figure": {
+          "w": 121.5,
+          "h": 105.4,
+          "bonds": [
+            {
+              "x1": 17.4,
+              "y1": 35.8,
+              "x2": 30.4,
+              "y2": 43.4,
+              "order": 2
+            },
+            {
+              "x1": 30.4,
+              "y1": 43.4,
+              "x2": 51.2,
+              "y2": 31.4
+            },
+            {
+              "x1": 51.2,
+              "y1": 31.4,
+              "x2": 71.9,
+              "y2": 43.5
+            },
+            {
+              "x1": 71.9,
+              "y1": 43.5,
+              "x2": 92.8,
+              "y2": 31.6
+            },
+            {
+              "x1": 92.8,
+              "y1": 31.6,
+              "x2": 113.5,
+              "y2": 43.7
+            },
+            {
+              "x1": 113.5,
+              "y1": 43.7,
+              "x2": 113.4,
+              "y2": 67.7
+            },
+            {
+              "x1": 113.4,
+              "y1": 67.7,
+              "x2": 92.6,
+              "y2": 79.6
+            },
+            {
+              "x1": 92.6,
+              "y1": 79.6,
+              "x2": 71.8,
+              "y2": 67.5
+            },
+            {
+              "x1": 71.8,
+              "y1": 67.5,
+              "x2": 71.9,
+              "y2": 43.5
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 36.3,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "2-Cyclohexylacetaldehyde"
+      },
+      {
+        "kind": "arrow",
+        "over": "NH₃",
+        "under": "NaBH₃CN"
+      },
+      {
+        "kind": "mol",
+        "smiles": "NCCC1CCCCC1",
+        "figure": {
+          "w": 129.1,
+          "h": 69.7,
+          "bonds": [
+            {
+              "x1": 25.0,
+              "y1": 51.8,
+              "x2": 37.9,
+              "y2": 44.2,
+              "hi": true
+            },
+            {
+              "x1": 37.9,
+              "y1": 44.2,
+              "x2": 58.8,
+              "y2": 56.1
+            },
+            {
+              "x1": 58.8,
+              "y1": 56.1,
+              "x2": 79.5,
+              "y2": 44.1
+            },
+            {
+              "x1": 79.5,
+              "y1": 44.1,
+              "x2": 100.3,
+              "y2": 56.0
+            },
+            {
+              "x1": 100.3,
+              "y1": 56.0,
+              "x2": 121.1,
+              "y2": 43.9
+            },
+            {
+              "x1": 121.1,
+              "y1": 43.9,
+              "x2": 121.0,
+              "y2": 19.9
+            },
+            {
+              "x1": 121.0,
+              "y1": 19.9,
+              "x2": 100.2,
+              "y2": 8.0
+            },
+            {
+              "x1": 100.2,
+              "y1": 8.0,
+              "x2": 79.4,
+              "y2": 20.1
+            },
+            {
+              "x1": 79.4,
+              "y1": 20.1,
+              "x2": 79.5,
+              "y2": 44.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 17.2,
+              "y": 61.3,
+              "t": "NH_2",
+              "hi": true
+            }
+          ]
+        },
+        "name": "2-Cyclohexylethan-1-amine",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "NC(=O)CC1CCCCC1",
+        "figure": {
+          "w": 129.1,
+          "h": 105.4,
+          "bonds": [
+            {
+              "x1": 25.0,
+              "y1": 69.7,
+              "x2": 37.9,
+              "y2": 62.1
+            },
+            {
+              "x1": 37.9,
+              "y1": 62.1,
+              "x2": 37.9,
+              "y2": 47.1,
+              "order": 2
+            },
+            {
+              "x1": 37.9,
+              "y1": 62.1,
+              "x2": 58.8,
+              "y2": 74.0
+            },
+            {
+              "x1": 58.8,
+              "y1": 74.0,
+              "x2": 79.5,
+              "y2": 62.0
+            },
+            {
+              "x1": 79.5,
+              "y1": 62.0,
+              "x2": 100.3,
+              "y2": 73.9
+            },
+            {
+              "x1": 100.3,
+              "y1": 73.9,
+              "x2": 121.1,
+              "y2": 61.8
+            },
+            {
+              "x1": 121.1,
+              "y1": 61.8,
+              "x2": 121.0,
+              "y2": 37.8
+            },
+            {
+              "x1": 121.0,
+              "y1": 37.8,
+              "x2": 100.2,
+              "y2": 25.9
+            },
+            {
+              "x1": 100.2,
+              "y1": 25.9,
+              "x2": 79.4,
+              "y2": 38.0
+            },
+            {
+              "x1": 79.4,
+              "y1": 38.0,
+              "x2": 79.5,
+              "y2": 62.0
+            }
+          ],
+          "labels": [
+            {
+              "x": 17.2,
+              "y": 79.2,
+              "t": "NH_2"
+            },
+            {
+              "x": 37.8,
+              "y": 43.2,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "2-Cyclohexylacetamide"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. LiAlH₄",
+        "under": "2. H₂O"
+      },
+      {
+        "kind": "mol",
+        "smiles": "NCCC1CCCCC1",
+        "figure": {
+          "w": 129.1,
+          "h": 69.7,
+          "bonds": [
+            {
+              "x1": 25.0,
+              "y1": 51.8,
+              "x2": 37.9,
+              "y2": 44.2,
+              "hi": true
+            },
+            {
+              "x1": 37.9,
+              "y1": 44.2,
+              "x2": 58.8,
+              "y2": 56.1
+            },
+            {
+              "x1": 58.8,
+              "y1": 56.1,
+              "x2": 79.5,
+              "y2": 44.1
+            },
+            {
+              "x1": 79.5,
+              "y1": 44.1,
+              "x2": 100.3,
+              "y2": 56.0
+            },
+            {
+              "x1": 100.3,
+              "y1": 56.0,
+              "x2": 121.1,
+              "y2": 43.9
+            },
+            {
+              "x1": 121.1,
+              "y1": 43.9,
+              "x2": 121.0,
+              "y2": 19.9
+            },
+            {
+              "x1": 121.0,
+              "y1": 19.9,
+              "x2": 100.2,
+              "y2": 8.0
+            },
+            {
+              "x1": 100.2,
+              "y1": 8.0,
+              "x2": 79.4,
+              "y2": 20.1
+            },
+            {
+              "x1": 79.4,
+              "y1": 20.1,
+              "x2": 79.5,
+              "y2": 44.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 17.2,
+              "y": 61.3,
+              "t": "NH_2",
+              "hi": true
+            }
+          ]
+        },
+        "name": "2-Cyclohexylethan-1-amine",
         "focus": true
       }
     ],

@@ -12,7 +12,7 @@ import type { GuideExample } from "./types";
 
 export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
   "u9-tautomer": {
-    "caption": "An α-H moves to the oxygen and the C=O becomes C=C: same atoms, new places for one H and one π bond.",
+    "caption": "An α-H moves to the oxygen and the C=O becomes C=C. The atoms are the same, and only one H and one π bond have moved.",
     "panels": [
       {
         "kind": "mol",
@@ -174,7 +174,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-enolate-res": {
-    "caption": "An enolate is one ion drawn two ways: the charge on O or on the α-carbon. Both ends can attack.",
+    "caption": "An enolate is one ion drawn two ways, with the charge on O or on the α-carbon, and both ends can attack.",
     "panels": [
       {
         "kind": "mol",
@@ -321,7 +321,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-kvt-enolate": {
-    "caption": "Cold, bulky LDA takes the most reachable H: the kinetic enolate. Warm, reversible ethoxide lets the enolates settle on the more substituted C=C.",
+    "caption": "Cold, bulky LDA takes the most reachable H and gives the kinetic enolate. Warm, reversible ethoxide lets the enolates settle on the more substituted C=C.",
     "panels": [
       {
         "kind": "mol",
@@ -618,7 +618,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-halo-acid": {
-    "caption": "Acid forms the more substituted enol, toward the CH₂, and it attacks Br₂ once: one bromine, on that carbon.",
+    "caption": "Acid forms the more substituted enol, toward the CH₂, and it attacks Br₂ once, which puts one bromine on that carbon.",
     "panels": [
       {
         "kind": "mol",
@@ -729,7 +729,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-halo-base": {
-    "caption": "Under base each Br makes the H left on that carbon more acidic, so the same carbon is hit again and again: CBr₃.",
+    "caption": "Under base each Br makes the H left on that carbon more acidic, so the same carbon is hit again and again until it is CBr₃.",
     "panels": [
       {
         "kind": "mol",
@@ -1085,7 +1085,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-aldol": {
-    "caption": "One ethanal's enolate adds to the other's C=O. The new C-C bond joins the α-carbon to the carbonyl carbon: a β-hydroxy aldehyde.",
+    "caption": "One ethanal's enolate adds to the other's C=O. The new C-C bond joins the α-carbon to the carbonyl carbon, which makes a β-hydroxy aldehyde.",
     "panels": [
       {
         "kind": "mol",
@@ -1218,7 +1218,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-mannich": {
-    "caption": "Methanal and dimethylamine make an iminium ion, and the ketone's enol attacks its CH₂: a β-amino ketone.",
+    "caption": "Methanal and dimethylamine make an iminium ion, and the ketone's enol attacks its CH₂, which gives a β-amino ketone.",
     "panels": [
       {
         "kind": "mol",
@@ -1337,7 +1337,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-aldol-cond": {
-    "caption": "Heat takes the aldol on: the α-H and the β-OH leave as water and the new C=C sits in conjugation with the C=O.",
+    "caption": "Heat takes the aldol further. The α-H and the β-OH leave as water, and the new C=C sits in conjugation with the C=O.",
     "panels": [
       {
         "kind": "mol",
@@ -1486,7 +1486,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-knoevenagel": {
-    "caption": "The doubly activated CH₂ adds to the aldehyde, then water leaves: an aldol condensation with a stabilised donor.",
+    "caption": "The doubly activated CH₂ adds to the aldehyde, then water leaves. This is an aldol condensation with a stabilised donor.",
     "panels": [
       {
         "kind": "mol",
@@ -2047,7 +2047,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-directed": {
-    "caption": "LDA at −78 °C turns all the ketone into its kinetic enolate first, on the CH₃ side. Only then is the aldehyde added: one partner, one product.",
+    "caption": "LDA at −78 °C turns all the ketone into its kinetic enolate first, on the CH₃ side. The aldehyde is added only then, so one partner gives one product.",
     "panels": [
       {
         "kind": "mol",
@@ -2170,7 +2170,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-intra": {
-    "caption": "A terminal α-carbon reaches the other C=O and closes a five-membered ring; water leaves to give the enone.",
+    "caption": "A terminal α-carbon reaches the other C=O and closes a five-membered ring, then water leaves to give the enone.",
     "panels": [
       {
         "kind": "mol",
@@ -2316,7 +2316,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-claisen": {
-    "caption": "One ester's enolate attacks the other's C=O and ethoxide leaves: a β-keto ester.",
+    "caption": "One ester's enolate attacks the other's C=O and ethoxide leaves, which makes a β-keto ester.",
     "panels": [
       {
         "kind": "mol",
@@ -2523,7 +2523,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-reformatsky": {
-    "caption": "Zinc inserts into C-Br to make a zinc enolate, mild enough not to self-condense. Its carbon adds to the ketone: a β-hydroxy ester.",
+    "caption": "Zinc inserts into C-Br to make a zinc enolate, mild enough not to self-condense. Its carbon adds to the ketone and gives a β-hydroxy ester.",
     "panels": [
       {
         "kind": "mol",
@@ -2685,7 +2685,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-dieckmann": {
-    "caption": "A Claisen inside one molecule: one end's α-carbon attacks the other end's ester C=O and closes a five-membered ring.",
+    "caption": "This is a Claisen inside one molecule. One end's α-carbon attacks the other end's ester C=O and closes a five-membered ring.",
     "panels": [
       {
         "kind": "mol",
@@ -3203,8 +3203,321 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     ],
     "placeholder": true
   },
+  "u9-feasible": {
+    "caption": "Count the α-H first. None means no enolate, and one means no self-Claisen with NaOEt, so only the ester with two goes.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CCOC(=O)c1ccccc1",
+        "figure": {
+          "w": 140.7,
+          "h": 93.6,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.2,
+              "x2": 28.8,
+              "y2": 37.3
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.3,
+              "x2": 41.8,
+              "y2": 44.8
+            },
+            {
+              "x1": 57.4,
+              "y1": 44.9,
+              "x2": 70.4,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 70.5,
+              "y2": 22.4,
+              "order": 2
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 91.1,
+              "y2": 49.5
+            },
+            {
+              "x1": 91.1,
+              "y1": 49.5,
+              "x2": 112.0,
+              "y2": 37.5,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 112.0,
+              "y1": 37.5,
+              "x2": 132.7,
+              "y2": 49.6
+            },
+            {
+              "x1": 132.7,
+              "y1": 49.6,
+              "x2": 132.6,
+              "y2": 73.6,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 132.6,
+              "y1": 73.6,
+              "x2": 111.8,
+              "y2": 85.6
+            },
+            {
+              "x1": 111.8,
+              "y1": 85.6,
+              "x2": 91.1,
+              "y2": 73.5,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 91.1,
+              "y1": 73.5,
+              "x2": 91.1,
+              "y2": 49.5
+            }
+          ],
+          "labels": [
+            {
+              "x": 49.6,
+              "y": 54.4,
+              "t": "O"
+            },
+            {
+              "x": 70.5,
+              "y": 18.4,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "No α-H"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCOC(=O)C(C)c1ccccc1",
+        "figure": {
+          "w": 161.5,
+          "h": 93.6,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 59.1,
+              "x2": 28.7,
+              "y2": 47.1
+            },
+            {
+              "x1": 28.7,
+              "y1": 47.1,
+              "x2": 41.8,
+              "y2": 54.5
+            },
+            {
+              "x1": 57.3,
+              "y1": 54.5,
+              "x2": 70.3,
+              "y2": 46.9
+            },
+            {
+              "x1": 70.3,
+              "y1": 46.9,
+              "x2": 70.3,
+              "y2": 31.9,
+              "order": 2
+            },
+            {
+              "x1": 70.3,
+              "y1": 46.9,
+              "x2": 91.1,
+              "y2": 58.9
+            },
+            {
+              "x1": 91.1,
+              "y1": 58.9,
+              "x2": 91.2,
+              "y2": 82.9
+            },
+            {
+              "x1": 91.1,
+              "y1": 58.9,
+              "x2": 111.9,
+              "y2": 46.8
+            },
+            {
+              "x1": 111.9,
+              "y1": 46.8,
+              "x2": 132.7,
+              "y2": 58.7,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 132.7,
+              "y1": 58.7,
+              "x2": 153.5,
+              "y2": 46.6
+            },
+            {
+              "x1": 153.5,
+              "y1": 46.6,
+              "x2": 153.4,
+              "y2": 22.6,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 153.4,
+              "y1": 22.6,
+              "x2": 132.5,
+              "y2": 10.7
+            },
+            {
+              "x1": 132.5,
+              "y1": 10.7,
+              "x2": 111.8,
+              "y2": 22.8,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 111.8,
+              "y1": 22.8,
+              "x2": 111.9,
+              "y2": 46.8
+            }
+          ],
+          "labels": [
+            {
+              "x": 49.6,
+              "y": 64.0,
+              "t": "O"
+            },
+            {
+              "x": 70.2,
+              "y": 28.0,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "One α-H"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCOC(=O)Cc1ccccc1",
+        "figure": {
+          "w": 161.4,
+          "h": 69.7,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 56.4,
+              "x2": 28.7,
+              "y2": 44.4
+            },
+            {
+              "x1": 28.7,
+              "y1": 44.4,
+              "x2": 41.8,
+              "y2": 51.8
+            },
+            {
+              "x1": 57.3,
+              "y1": 51.8,
+              "x2": 70.3,
+              "y2": 44.2
+            },
+            {
+              "x1": 70.3,
+              "y1": 44.2,
+              "x2": 70.3,
+              "y2": 29.2,
+              "order": 2
+            },
+            {
+              "x1": 70.3,
+              "y1": 44.2,
+              "x2": 91.1,
+              "y2": 56.1
+            },
+            {
+              "x1": 91.1,
+              "y1": 56.1,
+              "x2": 111.9,
+              "y2": 44.1
+            },
+            {
+              "x1": 111.9,
+              "y1": 44.1,
+              "x2": 132.7,
+              "y2": 56.0,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 132.7,
+              "y1": 56.0,
+              "x2": 153.4,
+              "y2": 43.9
+            },
+            {
+              "x1": 153.4,
+              "y1": 43.9,
+              "x2": 153.4,
+              "y2": 19.9,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 153.4,
+              "y1": 19.9,
+              "x2": 132.5,
+              "y2": 8.0
+            },
+            {
+              "x1": 132.5,
+              "y1": 8.0,
+              "x2": 111.8,
+              "y2": 20.1,
+              "order": 2,
+              "inner": -1
+            },
+            {
+              "x1": 111.8,
+              "y1": 20.1,
+              "x2": 111.9,
+              "y2": 44.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 49.6,
+              "y": 61.3,
+              "t": "O"
+            },
+            {
+              "x": 70.2,
+              "y": 25.3,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "Two α-H",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
   "u9-alkylation": {
-    "caption": "LDA makes the enolate fully, and its α-carbon attacks CH₃I in an SN2: a new C-C bond at the α-carbon.",
+    "caption": "LDA makes the enolate fully, and its α-carbon attacks CH₃I in an SN2, which makes a new C-C bond at the α-carbon.",
     "panels": [
       {
         "kind": "mol",
@@ -3682,7 +3995,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-malonic": {
-    "caption": "Alkylate the carbon between the two esters, then hydrolyse and lose one CO₂: R-X becomes R-CH₂-CO₂H.",
+    "caption": "Alkylate the carbon between the two esters, then hydrolyse and lose one CO₂. That turns R-X into R-CH₂-CO₂H.",
     "panels": [
       {
         "kind": "mol",
@@ -4073,7 +4386,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-acetoacetic": {
-    "caption": "Same three steps on ethyl acetoacetate: alkylate between the carbonyls, hydrolyse, lose CO₂. Out comes a methyl ketone.",
+    "caption": "The same three steps work on ethyl acetoacetate: alkylate between the carbonyls, hydrolyse, lose CO₂. The product is a methyl ketone.",
     "panels": [
       {
         "kind": "mol",
@@ -4789,7 +5102,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-robinson": {
-    "caption": "Michael addition first gives a 1,5-diketone. Then the new chain's methyl attacks the ring C=O and water leaves: a new six-membered ring.",
+    "caption": "Michael addition first gives a 1,5-diketone. Then the new chain's methyl attacks the ring C=O and water leaves, which closes a new six-membered ring.",
     "panels": [
       {
         "kind": "mol",
@@ -5209,7 +5522,7 @@ export const U9_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u9-retro": {
-    "caption": "Find the methyl ketone, then the R on its α-carbon: pentan-2-one is CH₃COCH₂ plus an ethyl, so bromoethane goes on acetoacetate.",
+    "caption": "Find the methyl ketone, then the R on its α-carbon. Pentan-2-one is CH₃COCH₂ plus an ethyl, so bromoethane goes on acetoacetate.",
     "panels": [
       {
         "kind": "mol",

@@ -99,7 +99,7 @@ export const RULE_COPY: Readonly<Record<ArrowLegalityRuleId, RuleCopy>> = {
   lone_pairs_overdrawn: {
     headline: "Those lone pairs are all used.",
     why: "Every arrow from a lone pair spends one whole pair. This atom now has more arrows leaving its lone pairs than it has lone pairs, so the last arrow asks for electrons that are already on their way somewhere else.",
-    lookAt: "Count the lone pairs on the atom and the arrows leaving them. If two arrows are doing the same job, undo one; if one should come from a neighbouring bond, move its tail there.",
+    lookAt: "Count the lone pairs on the atom and the arrows leaving them. If two arrows are doing the same job, undo one. If one should come from a neighbouring bond, move its tail there.",
   },
   unpaired_electrons_overdrawn: {
     headline: "That radical is already spent.",
@@ -433,7 +433,7 @@ export function missSheet(verdict: Exclude<DrawVerdict, { kind: "correct" }>, di
         layers: [
           {
             label: "What's left",
-            text: `${left === 1 ? "One more push" : `${capitalise(spell(left))} more pushes`} and the step is complete: a step is finished when every bond that forms or breaks has electrons moving to make it happen.`,
+            text: `${left === 1 ? "One more push" : `${capitalise(spell(left))} more pushes`} and the step is complete. A step is finished when every bond that forms or breaks has electrons moving to make it happen.`,
           },
           {
             label: "Where to look",

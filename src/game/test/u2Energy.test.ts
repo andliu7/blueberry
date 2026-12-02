@@ -30,7 +30,7 @@ describe("the u2-energy lesson", () => {
     const meet = lessonMeetBeats("u2-energy").map((b) => b.id);
     const session = startMcqSession(lessonRecogniseBeats("u2-energy"), "declared");
     const graded = session.beats.map((b) => b.id);
-    expect(meet.length).toBe(3);
+    expect(meet.length).toBe(4); // CHANGED 2026-11-30: the worked example (u2e-worked) is a fourth L0 item
     expect([...meet, ...graded].sort()).toEqual(entries.filter((e) => e.item.kind === "mcq").map((e) => e.id).sort());
     const rungs = session.beats.map((_, index) => levelNow({ ...session, index }));
     expect(rungs.filter((r) => r === 2).length).toBeGreaterThanOrEqual(2);

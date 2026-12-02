@@ -27,7 +27,7 @@ import { figuresOf } from "../beats/mcq/mcqFigures";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
-import { U2_EXAM_IDS, U2_OPTION_TILES, U2_PI_TALLY, U2_POOLS, U2_SORT_FIGURES, U2_VISUALS } from "../content/u2";
+import { U2_EXAM_IDS, U2_EXAM_NMR_IDS, U2_NOMEN_CARDS, U2_OPTION_TILES, U2_PI_TALLY, U2_POOLS, U2_SORT_FIGURES, U2_VISUALS } from "../content/u2";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
 
 /**
@@ -39,14 +39,21 @@ import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures"
 // CHANGED 2026-10-23 (content audit #7 and section 6): Hückel gains the Frost worked example, the cyclobutadiene
 // Frost circle (moved from Annulenes) and two level 2 items (7 to 11); Charged one level 2 item (16 to 17);
 // Annulenes lose the Frost circle and gain one level 2 item (14 stays 14); NMR two level 2 items (5 to 7).
+// CHANGED 2026-11-30 (UNIT-2-PLAN): every lesson gains two say-why mix-ups, and all but Annulenes an L0 worked
+// example (Hückel 11 to 14, Charged 17 to 20, Annulenes 14 to 16, Heterocycles 15 to 18, NMR 7 to 10). The naming
+// lesson is cut to the plan's 14, plus a worked example, two mix-ups and a drawing (23 to 18); the nine items it
+// lost are U2_NOMEN_CARDS.
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
-  "u2-huckel": 11,
-  "u2-annulene": 14,
-  "u2-hetero": 15,
-  "u2-charged": 17,
-  "u2-nmr": 7,
-  "u2-nomen": 23,
+  "u2-huckel": 14,
+  "u2-annulene": 16,
+  "u2-hetero": 18,
+  "u2-charged": 20,
+  "u2-nmr": 10,
+  "u2-nomen": 18,
 };
+// CHANGED 2026-11-30 (UNIT-2-PLAN, stage quizzes): the Stage B quiz's pool is written here too (u2Wiring pins its play).
+// CHANGED 2026-11-30 (review): 7 -> 6, u2-qb-space-ind held for a cited pKa source.
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u2-quiz-b": 6 };
 
 // CHANGED 2026-10-17 (round 4): five lessons now, was Hückel and NMR only. Nomenclature stays the in-a-row set.
 const LESSON_NODES = ["u2-huckel", "u2-charged", "u2-annulene", "u2-hetero", "u2-nmr"];
@@ -99,7 +106,7 @@ function everyFigure(): readonly { readonly where: string; readonly figure: Figu
 describe("u2 draft pools", () => {
   it("covers exactly the Unit 2 nodes, at the authored sizes", () => {
     const sizes = Object.fromEntries(Object.entries(U2_POOLS).map(([node, pool]) => [node, pool.length]));
-    expect(sizes).toEqual(EXPECTED_SIZES);
+    expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
   });
 
   it("marks every entry as a placeholder", () => {
@@ -141,13 +148,14 @@ describe("u2 draft pools", () => {
   // declared-rung lesson played at rung 1.
   it("gives each lesson its MCQs (its meet questions at L0, the rest at rung 1, two or more at rung 2) and its exact boards, ladders and drawings", () => {
     const WANT: Readonly<Record<string, Readonly<Record<string, number>>>> = {
-      "u2-huckel": { mcq: 9, match: 1, draw: 1 },
-      "u2-charged": { mcq: 13, sort: 2, draw: 2 },
-      "u2-annulene": { mcq: 12, match: 1, sort: 1 },
-      "u2-hetero": { mcq: 13, match: 1, draw: 1 },
-      "u2-nmr": { mcq: 6, match: 1 },
+      "u2-huckel": { mcq: 12, match: 1, draw: 1 },
+      "u2-charged": { mcq: 16, sort: 2, draw: 2 },
+      "u2-annulene": { mcq: 14, match: 1, sort: 1 },
+      "u2-hetero": { mcq: 16, match: 1, draw: 1 },
+      "u2-nmr": { mcq: 9, match: 1 },
     };
-    const MEET: Readonly<Record<string, number>> = { "u2-huckel": 3 };
+    // CHANGED 2026-11-30: the worked example is one more L0 item in every lesson but Annulenes.
+    const MEET: Readonly<Record<string, number>> = { "u2-huckel": 4, "u2-charged": 3, "u2-hetero": 3, "u2-nmr": 3 };
     for (const node of LESSON_NODES) {
       const pool = U2_POOLS[node] ?? [];
       const counts: Record<string, number> = {};
@@ -215,10 +223,15 @@ describe("u2 draft pools", () => {
 
   // CHANGED 2026-10-17 (round 2): 10 was below the owner's 12 item floor for Prodigy (run.ts POOL_SLACK), so the
   // checkpoint said "too few for Prodigy" and then paid Prodigy. Now 14, at least two from every lesson and run.
-  it("sets aside 14 real exam ids from the runs and lessons, at least two from each, none from the nomenclature branch", () => {
-    expect(U2_EXAM_IDS.length).toBe(14);
-    expect(new Set(U2_EXAM_IDS).size).toBe(14);
-    for (const node of ["u2-huckel", "u2-charged", "u2-annulene", "u2-hetero", "u2-nmr"]) {
+  // CHANGED 2026-11-30 (UNIT-2-PLAN): u2-nmr is a side quest, so its two exam items are U2_EXAM_NMR_IDS, asked only
+  // when the syllabus covers it. The exam keeps 12, the owner's floor, three from each ring lesson.
+  it("sets aside 12 real exam ids from the ring lessons, at least two from each, none from naming or the NMR side quest", () => {
+    expect(U2_EXAM_IDS.length).toBe(12);
+    expect(new Set(U2_EXAM_IDS).size).toBe(12);
+    const nmr = new Set((U2_POOLS["u2-nmr"] ?? []).map((entry) => entry.id));
+    for (const id of U2_EXAM_IDS) expect(nmr.has(id), id).toBe(false);
+    expect([...U2_EXAM_NMR_IDS].every((id) => nmr.has(id))).toBe(true);
+    for (const node of ["u2-huckel", "u2-charged", "u2-annulene", "u2-hetero"]) {
       const own = new Set((U2_POOLS[node] ?? []).map((entry) => entry.id));
       expect(U2_EXAM_IDS.filter((id) => own.has(id)).length, node).toBeGreaterThanOrEqual(2);
     }
@@ -282,8 +295,10 @@ describe("u2 drawings", () => {
     }
   });
 
+  // CHANGED 2026-11-30: the naming entries moved out of u2-nomen keep their drawings, for the guide and the cards.
   it("keys no drawing to a beat that does not exist", () => {
-    const ids = new Set(mcqs.map((beat) => beat.id));
+    const moved = Object.values(U2_NOMEN_CARDS).flat().map((entry) => entry.id);
+    const ids = new Set([...mcqs.map((beat) => beat.id), ...moved]);
     for (const key of [...Object.keys(U2_VISUALS), ...Object.keys(U2_OPTION_TILES)]) expect(ids.has(key), key).toBe(true);
   });
 

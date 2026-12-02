@@ -5585,7 +5585,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-wittig",
     title: "Wittig olefination · 2 steps",
     brief: "The ylide attacks, then the betaine collapses to the alkene. Trimethyl on screen where the flask holds triphenyl; the electrons do not care.",
-    successLine: "The Wittig whole: carbanion onto the carbonyl, then the alkoxide grabs phosphorus and the C–P bond becomes the new π. The alkene lands exactly where the carbonyl was, which is the whole point of the reaction.",
+    successLine: "The Wittig whole: carbanion onto the carbonyl, then the alkoxide grabs phosphorus and the C–P bond becomes the new π. The alkene lands exactly where the carbonyl was.",
     steps: [
       {
         step: WITTIG_ATTACK,
@@ -6204,7 +6204,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-halo-acid",
     title: "Acid α-bromination · 2 steps",
     brief: "The ENOL attacks bromine, and bromide comes back for the proton. Acid-side halogenation stops at one Br.",
-    successLine: "The enol's alkene took bromine, the oxygen relayed the charge, and bromide collected the proton. Under acid the product ketone is less reactive than the starting one, so it stops at a single bromine; under base it would run away to the haloform. Same reagent, opposite endings.",
+    successLine: "The enol's alkene took bromine, the oxygen relayed the charge, and bromide collected the proton. Under acid the product ketone is less reactive than the starting one, so it stops at a single bromine. Under base it would run away to the haloform.",
     steps: [
       {
         step: HALO_ACID_ATTACK,
@@ -6385,7 +6385,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-malonic",
     title: "Malonic ester synthesis · 2 steps",
     brief: "Two esters make one proton cheap. Take it, then alkylate the carbanion. The decarboxylation comes later, free.",
-    successLine: "Ethoxide took the doubly activated proton, and the stabilised carbanion did a clean SN2 on the halide. Hydrolyse and warm it later and CO2 walks away, leaving exactly the acetic acid you designed. Two esters, one of which was only ever scaffolding.",
+    successLine: "Ethoxide took the doubly activated proton, and the stabilised carbanion did a clean SN2 on the halide. Hydrolyse and warm it later and CO2 walks away, leaving exactly the acetic acid you designed.",
     steps: [
       {
         step: MALONIC_DEPROT,
@@ -6636,7 +6636,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-socl2",
     title: "SOCl2: acid → acyl chloride · 3 steps",
     brief: "Turn the worst leaving group in the ladder into one that cannot wait to go. Activation, then the usual two beats.",
-    successLine: "The acid's OH attacked sulfur and became a chlorosulfite: a leaving group that leaves. Chloride then ran the standard attack-collapse pair, and the ejected chlorosulfite falls apart into SO2 gas and chloride, which is why this reaction only runs forward. Every synthesis that starts 'first, SOCl2' is buying this exact upgrade.",
+    successLine: "The acid's OH attacked sulfur and became a chlorosulfite: a leaving group that leaves. Chloride then ran the standard attack-collapse pair, and the ejected chlorosulfite falls apart into SO2 gas and chloride, which is why this reaction only runs forward.",
     steps: [
       {
         step: SOCL2_ACTIVATE,
@@ -6995,7 +6995,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-eas-br",
     title: "EAS bromination · 2 steps",
     brief: "Same dance as nitration, new partner: the ring attacks Br2 and bromide comes back for the proton.",
-    successLine: "The ring broke its aromaticity to take the bromine, and got it back by handing bromide the proton. Every EAS you will ever draw is these two beats; only the electrophile changes costume.",
+    successLine: "The ring broke its aromaticity to take the bromine, and got it back by handing bromide the proton. Every EAS you draw has these two beats. Only the electrophile changes.",
     steps: [
       {
         step: EASBR_ATTACK,
@@ -7055,7 +7055,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-sulfonation",
     title: "Sulfonation · 2 steps",
     brief: "SO3 is electrophilic enough on its own, and the whole reaction runs backwards in steam. The reversible EAS.",
-    successLine: "The ring attacked sulfur, the charge parked on oxygen, and the same oxygen reached back for the proton. Sulfonation is the one EAS you can undo: park a sulfonic acid on a position to block it, do your chemistry, then steam it off. That trick is the entire blocking-group strategy.",
+    successLine: "The ring attacked sulfur, the charge parked on oxygen, and the same oxygen reached back for the proton. Sulfonation is the one EAS you can undo: park a sulfonic acid on a position to block it, do your chemistry, then steam it off.",
     steps: [
       {
         step: SULFO_ATTACK,
@@ -7123,7 +7123,7 @@ export const TRAINER_SEQUENCES: readonly TrainerSequence[] = [
     id: "seq-fc-acyl",
     title: "Friedel-Crafts acylation · 2 steps",
     brief: "The acylium cannot rearrange, so what you aim is what you get. The reason acylation beats alkylation.",
-    successLine: "The ring took the acylium's carbon and chloride cleaned up the proton: acetophenone. The acylium is resonance-stabilised and cannot shift the way alkyl cations do, and the ketone it leaves deactivates the ring against a second hit. Both problems of FC alkylation, solved by one carbonyl.",
+    successLine: "The ring took the acylium's carbon and chloride cleaned up the proton: acetophenone. The acylium is resonance-stabilised and cannot shift the way alkyl cations do, and the ketone it leaves deactivates the ring against a second hit.",
     steps: [
       {
         step: FC_ATTACK,

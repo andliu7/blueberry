@@ -54,6 +54,7 @@ TOPIC_ALL = {
     "u2-keq-pka": "pka_and_acidity",
     "u2-resonance": "resonance_and_delocalisation",
     "u2-ewg-edg": "eas_directing_effects",
+    "u2-phenol": "phenols",
     "u2-nomen-priority": "iupac_nomenclature",
 }
 SORTF = u.SORT_FIGURES
@@ -380,12 +381,12 @@ def node_induction() -> None:
     cl = "OC(=O)CCl"
     via = "induction" if not halogen_resonance_path(cl) else "resonance"
     mcq(node, "u2t-ind-meet-why",
-        "Chloroacetic acid is stronger than acetic acid. What does the Cl do.",
-        [("pull", "Pulls electron density through the bonds", "Cl is more electronegative than C, so it tugs the bonding electrons toward itself. That tug reaches the carboxylate and steadies its negative charge."),
-         ("push", "Pushes a lone pair into the carboxylate", "Cl has lone pairs, but an sp3 carbon sits between Cl and the acid group. A lone pair cannot cross an sp3 carbon, so no resonance is possible here."),
-         ("size", "Takes up more room than H", "Size plays no part in the acidity here. The effect is electronic and it travels through the bonds.")],
+        "Chloroacetic acid is stronger than acetic acid. Pick what the Cl does.",
+        [("pull", "Pulls electron density through the bonds", "Being more electronegative than C, Cl tugs the bonding electrons toward itself. The tug reaches the carboxylate, where it steadies the negative charge."),
+         ("push", "Pushes a lone pair into the carboxylate", "Cl has lone pairs, but an sp3 carbon sits between Cl and the acid group. A lone pair cannot cross an sp3 carbon, so resonance cannot happen here."),
+         ("size", "Takes up more room than H", "Size plays no part in the acidity here. The effect is electronic, carried through the bonds.")],
         {"induction": "pull", "resonance": "push"}[via], "pull",
-        "Cl is electronegative and pulls electron density along the sigma bonds. That is induction, and it steadies the carboxylate.",
+        "Cl is electronegative and pulls electron density along the sigma bonds. That pull, called induction, steadies the carboxylate, so chloroacetic acid gives up its proton more easily.",
         pv_("the sp3 CH2 between Cl and the acid group blocks any pi path, so only induction is left"),
         P(base, cap_base, cl, "chloroacetic acid"), level=0,
         brief="Both are carboxylic acids. Only one atom differs, so the Cl has to explain the gap.")
@@ -394,10 +395,10 @@ def node_induction() -> None:
     ch3cl = "CCl"
     holder = "Cl" if PAULING["Cl"] > PAULING["C"] else "C"
     mcq(node, "u2t-ind-meet-bond",
-        "In a C-Cl bond, which atom holds the shared electrons closer.",
-        [("c", "Carbon", "Carbon is less electronegative than chlorine, so it ends up with the smaller share."),
-         ("cl", "Chlorine", "Chlorine is more electronegative than carbon, so the pair sits nearer to it. Carbon is left slightly positive."),
-         ("eq", "Neither, they share evenly", "Equal sharing needs equal electronegativity. C and Cl are different, so the bond is polar.")],
+        "In a C-Cl bond, find the atom that holds the shared electrons closer.",
+        [("c", "Carbon", "Carbon is the less electronegative of the two. It ends up with the smaller share of the pair."),
+         ("cl", "Chlorine", "Chlorine, the more electronegative atom, draws the pair nearer to itself. Carbon is left slightly positive."),
+         ("eq", "Neither, they share evenly", "Equal sharing needs equal electronegativity. C and Cl differ, so the bond is polar.")],
         "cl" if holder == "Cl" else "c", "cl",
         "A more electronegative atom holds the shared pair closer, so the bond is polar. Induction is that pull passed along a chain of sigma bonds.",
         pv("Pauling values: Cl above C, so the pair sits nearer Cl", OS_2, "Pauling electronegativities are authored textbook values, not derived by RDKit"),
@@ -411,12 +412,12 @@ def node_induction() -> None:
     if refs[0] != strongest:
         fail("u2t-ind-distance: derived strongest acid disagrees with the reference pKa")
     mcq(node, "u2t-ind-distance",
-        "Each acid has one Cl. Which is the strongest.",
-        [("a", "Cl one carbon from the acid group", "The Cl is closest, so its pull on the carboxylate is strongest and the acid is strongest."),
-         ("b", "Cl two carbons from the acid group", "The pull weakens as it passes each extra bond, so this one is weaker than the Cl that sits one carbon away."),
-         ("c", "Cl three carbons from the acid group", "Three bonds of distance leave almost nothing of the pull, so this acid is close to acetic acid.")],
+        "Each acid has one Cl. Pick the strongest.",
+        [("a", "Cl one carbon from the acid group", "With the Cl this close, its pull on the carboxylate is the strongest of the three. This is the strongest acid."),
+         ("b", "Cl two carbons from the acid group", "The pull weakens as it passes each extra bond. One bond farther out than the first, this Cl gives a weaker acid."),
+         ("c", "Cl three carbons from the acid group", "Three bonds of distance leave almost nothing of the pull. This acid ends up close to acetic acid.")],
         strongest, "a",
-        "Induction fades with each bond it passes through. The closer the Cl is to the acid group, the stronger the acid.",
+        "Induction fades with each bond it passes through. The closer the Cl is to the acid group, the stronger the acid. With fewer bonds in between, less of the pull is lost on the way.",
         pv_("graph distance from each Cl to the carboxyl carbon; the nearest Cl is the strongest, and the order matches the textbook pKa values"),
         S(base, cap_base),
         tiles={"a": nf(opts["a"], "ClCH2CO2H"), "b": nf(opts["b"], "Cl two carbons away"), "c": nf(opts["c"], "Cl three carbons away")},
@@ -429,12 +430,12 @@ def node_induction() -> None:
     if sorted(cnt, key=lambda k: ref(cnt[k]))[0] != strongest:
         fail("u2t-ind-count: derived strongest acid disagrees with the reference pKa")
     mcq(node, "u2t-ind-count",
-        "All three Cl sit on the carbon next to the acid group. Which acid is strongest.",
-        [("c", "Three Cl on the carbon", "Three electronegative atoms pull at once and their pulls add up, so the carboxylate is steadied most."),
+        "In each acid the Cl sit on the carbon next to the acid group. Pick the strongest acid.",
+        [("c", "Three Cl on the carbon", "With three electronegative atoms pulling at once, the pulls add up. That steadies the carboxylate more than one or two Cl can."),
          ("a", "One Cl on the carbon", "One Cl helps, but two or three would help more."),
          ("b", "Two Cl on the carbon", "Two Cl help more than one, but three at the same distance help more again.")],
         {"a": "a", "b": "b", "c": "c"}[strongest], "c",
-        "At the same distance, each extra electronegative atom adds to the pull. Trichloroacetic acid is the strongest of the chlorinated acetic acids.",
+        "At the same distance, each extra electronegative atom adds to the pull. Trichloroacetic acid has three, so it is the strongest of the chlorinated acetic acids.",
         pv_("count of Cl at the same bond distance; the largest count is strongest, matching the textbook pKa values"),
         S(base, cap_base),
         tiles={"a": nf(cnt["a"], "one Cl"), "b": nf(cnt["b"], "two Cl"), "c": nf(cnt["c"], "three Cl")},
@@ -448,16 +449,16 @@ def node_induction() -> None:
     if ref(am[weakest]) != min(ref(v) for v in am.values()):
         fail("u2t-ind-amine: derived weakest base disagrees with the reference pKa")
     mcq(node, "u2t-ind-amine",
-        "Which amine is the weakest base. Its N lone pair is the base.",
-        [("b", "Cl two bonds from the N", "The Cl is close, so it pulls the lone pair's density away. A lone pair that is pulled on is less willing to take a proton."),
-         ("a", "No Cl at all", "With nothing pulling on it, this N keeps the most electron density, so it is the strongest base of the three."),
-         ("c", "Cl three bonds from the N", "The Cl is there but farther off, so it drains less than the close one.")],
+        "Pick the amine that is the weakest base. Its N lone pair is the base.",
+        [("b", "Cl two bonds from the N", "The nearby Cl pulls density away from the lone pair, which leaves the pair less willing to take a proton."),
+         ("a", "No Cl at all", "With nothing pulling on it, this N keeps the most electron density. That makes it the strongest base of the three."),
+         ("c", "Cl three bonds from the N", "The Cl is there, but one bond farther off. Over that extra bond the pull fades, leaving the N more density than the close Cl does.")],
         {"a": "a", "b": "b", "c": "c"}[weakest], "b",
         "Induction works on bases too. An electron-withdrawing atom close to the N makes the lone pair less available, so the amine is a weaker base.",
         pv_("graph distance from Cl to the amine N; the nearest Cl gives the weakest base, matching textbook pKa values of the conjugate acids"),
         S("CCN", "ethylamine, the baseline"),
         tiles={"a": nf(am["a"], "propylamine"), "b": nf(am["b"], "2-chloroethylamine"), "c": nf(am["c"], "3-chloropropylamine")},
-        brief="The same rule as for acids, read the other way: what the pull does to the lone pair.", level=u.L2)
+        brief="The same rule as for acids, read the other way. Ask what the pull does to the lone pair.", level=u.L2)
 
     # L2: halogen identity
     hx = {"f": "OC(=O)CF", "cl": "OC(=O)CCl", "br": "OC(=O)CBr"}
@@ -466,16 +467,16 @@ def node_induction() -> None:
     if sorted(hx, key=lambda k: ref(hx[k]))[0] != strongest:
         fail("u2t-ind-halogen: electronegativity order disagrees with the reference pKa")
     mcq(node, "u2t-ind-halogen",
-        "The halogen sits on the same carbon in each acid. Which acid is strongest.",
-        [("br", "Bromoacetic acid", "Br is the least electronegative of the three, so it pulls the least."),
-         ("f", "Fluoroacetic acid", "F is the most electronegative, so at the same distance it pulls hardest and gives the strongest acid."),
-         ("cl", "Chloroacetic acid", "Cl is in the middle. It pulls harder than Br and less hard than F.")],
+        "The halogen sits on the same carbon in each acid. Pick the strongest acid.",
+        [("br", "Bromoacetic acid", "Br, the least electronegative of the three, pulls the least."),
+         ("f", "Fluoroacetic acid", "F is the most electronegative, so at the same distance it pulls hardest. That makes this the strongest acid."),
+         ("cl", "Chloroacetic acid", "Cl is in the middle. It pulls harder than Br but not as hard as F.")],
         {"f": "f", "cl": "cl", "br": "br"}[strongest], "f",
         "Position and count are the same, so the atom's electronegativity decides. F pulls hardest, then Cl, then Br.",
         pv("the halogen with the highest Pauling value gives the strongest acid, matching the textbook pKa values", OS_2, "Pauling electronegativities are authored textbook values, not derived by RDKit"),
         S(base, cap_base),
         tiles={"f": nf(hx["f"], "fluoroacetic acid"), "cl": nf(hx["cl"], "chloroacetic acid"), "br": nf(hx["br"], "bromoacetic acid")},
-        brief="Distance and number are fixed. What is left to compare is the atom itself.", level=u.L2)
+        brief="Distance and number stay the same here. What is left to compare is the atom itself.", level=u.L2)
 
     # L2: alcohol
     al = {"a": "CCO", "b": "OCC(F)(F)F", "c": "OCCCF"}
@@ -488,12 +489,12 @@ def node_induction() -> None:
     if not (ref_al["b"] < ref_al["a"]):
         fail("u2t-ind-alcohol: reference pKa order wrong")
     mcq(node, "u2t-ind-alcohol",
-        "Which alcohol is the strongest acid. Think about its alkoxide.",
-        [("a", "Ethanol", "No electronegative atom nearby, so the alkoxide has nothing to steady it."),
-         ("b", "2,2,2-Trifluoroethanol", "Three F two bonds from the O pull on the alkoxide together, so it is much steadier than ethoxide and the alcohol is far more acidic."),
-         ("c", "3-Fluoropropan-1-ol", "One F three bonds from the O. It helps a little, but nothing like three F close by.")],
+        "Pick the alcohol that is the strongest acid. Think about its alkoxide.",
+        [("a", "Ethanol", "No electronegative atom sits nearby to steady the alkoxide."),
+         ("b", "2,2,2-Trifluoroethanol", "Three F two bonds from the O pull on the alkoxide together. Because it ends up much steadier than ethoxide, the alcohol is far more acidic."),
+         ("c", "3-Fluoropropan-1-ol", "It has one F, three bonds from the O. That helps a little, but nothing like three F close by.")],
         {"a": "a", "b": "b", "c": "c"}[strongest], "b",
-        "The acidity of an O-H follows the alkoxide it leaves behind. Several F close by steady it far more than one F farther off.",
+        "The acidity of an O-H follows the alkoxide it leaves behind. Several F close by steady it far more than one F farther off, because each F adds its own pull and a pull loses strength with every bond.",
         pv_("pull scored as halogen count over bond distance to the O; the trifluoro alcohol wins and the reference pKa agrees (about 12 against about 16 for ethanol)"),
         S("OCC", "ethanol"),
         tiles={"a": nf("CCO", "ethanol"), "b": nf(al["b"], "trifluoroethanol"), "c": nf(al["c"], "3-fluoropropanol")},
@@ -502,10 +503,10 @@ def node_induction() -> None:
     # ---- Orgo I recall: the other ways a charge is steadied (resonance, then s character) ----
     ph, et = len(charge_carriers("[O-]c1ccccc1")), len(charge_carriers("CC[O-]"))
     mcq(node, "u2t-ind-recall-res",
-        "Phenol is a stronger acid than ethanol. Which Unit 0 idea steadies phenoxide.",
-        [("ind", "Induction through sigma bonds", "Neither anion has an electronegative atom pulling along sigma bonds, so induction does not separate them."),
+        "Phenol is a stronger acid than ethanol. Name the Unit 0 idea that steadies phenoxide.",
+        [("ind", "Induction through sigma bonds", "Neither anion has an electronegative atom pulling along sigma bonds. Induction cannot be what separates them."),
          ("res", "Resonance into the ring", "The charge on O reaches the ortho and para carbons through the pi system. Ethoxide has no pi system to spread into."),
-         ("chg", "A bigger negative charge", "Both anions carry one negative charge. The difference is where it can go, not how much there is.")],
+         ("chg", "A bigger negative charge", "Both anions carry one negative charge. They differ in where that charge can go.")],
         "res" if ph > 0 and et == 0 else None, "res",
         "Resonance is the Unit 0 way to steady a charge, and induction is the new one. Phenoxide spreads its charge into the ring, ethoxide cannot, so phenol is the stronger acid.",
         pv(f"RDKit ResonanceMolSupplier: the phenoxide charge reaches {ph} ring carbons and the ethoxide charge reaches {et}", OS_2),
@@ -518,12 +519,12 @@ def node_induction() -> None:
         sfrac[k] = {Chem.HybridizationType.SP: 0.5, Chem.HybridizationType.SP2: 1 / 3, Chem.HybridizationType.SP3: 0.25}[hyb]
     most = max(sfrac, key=lambda k: sfrac[k])
     mcq(node, "u2t-ind-recall-hyb",
-        "Which C-H is the most acidic. Think about the carbon's orbital.",
-        [("ane", "The C-H of ethane", "An sp3 carbon is one quarter s, so it holds its anion's pair far from the nucleus. It is the weakest acid of the three."),
+        "Pick the most acidic C-H. Think about the carbon's orbital.",
+        [("ane", "The C-H of ethane", "An sp3 carbon is only one quarter s. Its anion's pair sits far from the nucleus. It is the weakest acid of the three."),
          ("ene", "The C-H of ethene", "An sp2 carbon is one third s. That helps, but it is not the most s character on offer."),
-         ("yne", "The C-H of ethyne", "An sp carbon is half s, and s orbitals sit closer to the nucleus. The anion's pair is held tightly, so this C-H is the most acidic.")],
+         ("yne", "The C-H of ethyne", "An sp carbon is half s. Since s orbitals sit closer to the nucleus, the anion's pair is held tightly. This C-H is the most acidic.")],
         most, "yne",
-        "More s character holds the pair closer to the nucleus, which steadies the anion. Hybridisation is a third way to steady a charge, beside resonance and induction, and sp beats sp2 beats sp3.",
+        "More s character holds the pair closer to the nucleus, which steadies the anion. Resonance and induction both steady a charge. Hybridisation is a third way, and sp beats sp2 beats sp3.",
         pv("hybridisation of the carbon read from RDKit: sp, sp2 and sp3 carry 50, 33 and 25 percent s character", OS_2),
         P("C#C", "ethyne", "CC", "ethane"), level=1,
         brief="Recall from Unit 0. Compare the s character of each carbon.")
@@ -535,19 +536,19 @@ def node_induction() -> None:
     if sorted(smi, key=lambda k: ref(smi[k])) != derived:
         fail("u2t-ind-ladder: Cl count order disagrees with the reference pKa order")
     ladder(node, "u2t-ind-ladder",
-           [("tri", "Trichloroacetic acid", smi["tri"], "Three Cl pull on the same carbon, the biggest steadying of the carboxylate."),
-            ("di", "Dichloroacetic acid", smi["di"], "Two Cl pull, so it is strong but not as strong as three."),
+           [("tri", "Trichloroacetic acid", smi["tri"], "Three Cl pulling on the same carbon steady the carboxylate the most."),
+            ("di", "Dichloroacetic acid", smi["di"], "Two Cl pull. That makes it strong, though not as strong as three."),
             ("mono", "Chloroacetic acid", smi["mono"], "One Cl helps, but less than two."),
-            ("none", "Acetic acid", smi["none"], "No electronegative atom to steady the carboxylate, so it is the weakest of the four.")],
+            ("none", "Acetic acid", smi["none"], "With no electronegative atom to steady the carboxylate, it is the weakest of the four.")],
            derived,
            "Rank these acids, strongest first.",
            "Same position, only the number of Cl changes. Each Cl adds to the pull.",
            "acidity", ("Strongest acid", "Weakest acid"),
            "Rank acetic acid and its chloro derivatives by acidity, strongest first.",
-           ("Trichloro, dichloro, chloro, then acetic acid.", "Each Cl at the same distance adds to the pull on the carboxylate, so more Cl means a steadier base and a stronger acid.", "Count the Cl on the carbon next to the acid group."),
-           [("reversed", ["none", "mono", "di", "tri"], "ordering_is_reversed", ("The right ladder read from the other end.", "Every comparison is reasoned correctly but the track wants the strongest acid first.", "Put the trichloro acid in the first position.")),
-            ("tie", ["tri", "mono", "di", "none"], "ordering_one_adjacent_pair_swapped", ("Chloroacetic acid is placed above dichloroacetic acid.", "Two Cl pull harder than one at the same distance, so the dichloro acid is the stronger.", "Compare the Cl counts of the two middle cards."))],
-           "At the same distance, more electron-withdrawing atoms mean a steadier conjugate base and a stronger acid.",
+           ("Trichloro, dichloro, chloro, then acetic acid.", "Each Cl at the same distance adds to the pull on the carboxylate, so more Cl means a steadier base and a stronger acid.", "Count the Cl on the carbon next to the acid group, since each one adds to the pull."),
+           [("reversed", ["none", "mono", "di", "tri"], "ordering_is_reversed", ("The right ladder read from the other end.", "Each comparison is right, but this reads from the weakest acid and the track wants the strongest first.", "Put the trichloro acid in the first position.")),
+            ("tie", ["tri", "mono", "di", "none"], "ordering_one_adjacent_pair_swapped", ("Chloroacetic acid went in above dichloroacetic acid.", "Two Cl pull harder than one at the same distance. The dichloro acid is the stronger.", "Compare the Cl counts of the two middle cards."))],
+           "At the same distance, more electron-withdrawing atoms mean a steadier conjugate base, which makes the acid stronger.",
            pv_("ranked by Cl count from RDKit; the order matches the textbook pKa values (about 0.7, 1.3, 2.9, 4.8)"),
            (node,))
 
@@ -559,18 +560,30 @@ def node_induction() -> None:
 SIDE = {"products": "Products", "reactants": "Reactants", "even": "Neither side"}
 
 
+def g(x: float) -> str:
+    """A course pKa as the student reads it: 5, 15.7, 6.4."""
+    return f"{x:g}"
+
+
+def keq_line(formed: float, used: float) -> str:
+    """The worked Keq, read as pKa of the acid formed minus pKa of the acid used up."""
+    return f"Keq ≈ 10^({g(formed)} − {g(used)}) = 10^{g(round(formed - used, 1))}"
+
+
 def scenario(node, id, acid, base, acid_cap, base_cap, prompt, explanation, level, brief=None, extra=None):
+    """The prompt and explanation are written by hand at each call, with the course pKa values
+    read into them (owner, 15 Nov 2026: the numbers belong in the question, and the explanation
+    shows them and the arithmetic)."""
     bs = base[2] if isinstance(base, tuple) else base
     got = favoured(acid, bs)
     opts = {
-        "products": ("products", "Products", "The acid formed is the weaker of the two, so the proton ends up where it is held more tightly. The equilibrium leans to the products."),
-        "reactants": ("reactants", "Reactants", "The acid consumed is the weaker of the two, so it holds its proton better. The equilibrium stays on the reactant side."),
-        "even": ("even", "An even mix", "The two acids differ in strength, so the equilibrium is not even. The weaker acid is favoured."),
+        "products": ("products", "Products", "The acid formed is the weaker of the two. A weaker acid holds its proton more tightly. That is why the proton ends up on the product side."),
+        "reactants": ("reactants", "Reactants", "The acid consumed is the weaker of the two. Because it holds its proton better, the equilibrium stays on the reactant side."),
+        "even": ("even", "An even mix", "Because the two acids differ in strength, the mix cannot be even. It leans toward the weaker acid."),
     }
     options = []
     for k in ("products", "reactants", "even"):
         options.append((k, opts[k][1], opts[k][2]))
-    explanation = f"{explanation} Course values: the acid used up is about {pka_of(acid):g}, the acid formed about {pka_of(conj_acid(bs)):g}."
     mcq(node, id, prompt, options, got, got, explanation,
         pv(f"course pKa from packages/curriculum pka.ts: acid consumed {site_of(acid)} {pka_of(acid)}, acid formed {site_of(conj_acid(bs))} {pka_of(conj_acid(bs))}", OS_2),
         P(acid if not isinstance(acid, tuple) else acid, acid_cap, base, base_cap), level=level, brief=brief)
@@ -591,7 +604,7 @@ def keq_exp(acid: str, base: str) -> int:
     return int(round(d))
 
 
-def keq_size(node, id, acid, base, acid_cap, base_cap, level, rot, brief=None):
+def keq_size(node, id, acid, base, acid_cap, base_cap, level, rot, prompt, explanation, brief=None):
     e = keq_exp(acid, base)
     formed = int(round(pka_of(conj_acid(base))))
     used = int(round(pka_of(acid)))
@@ -599,10 +612,10 @@ def keq_size(node, id, acid, base, acid_cap, base_cap, level, rot, brief=None):
     vals = {"right": e, "flip": -e, "one": naive}
     if len(set(vals.values())) != 3:
         fail(f"{id}: keq options collide {vals}")
-    side = "above one, so the products are favoured" if e > 0 else "below one, so the reactants are favoured"
+    side = "above one, in favour of the products" if e > 0 else "below one, in favour of the reactants"
     why = {
-        "right": f"Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is {abs(e)} units and Keq is {side}.",
-        "flip": "The size is right but the direction is backwards. Keq above one means the acid formed is the weaker one, and Keq below one means it is the stronger one.",
+        "right": f"Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is {abs(e)} units, putting Keq {side}.",
+        "flip": "The size is right but the direction is backwards. Keq above one means the acid formed is the weaker one. Below one, it is the stronger one.",
         "one": "This reads off one pKa value. Keq depends on the gap between the two pKa values, because each unit of gap is a factor of ten.",
     }
     order = ["right", "flip", "one"]
@@ -610,8 +623,7 @@ def keq_size(node, id, acid, base, acid_cap, base_cap, level, rot, brief=None):
     letters = ("a", "b", "c")
     opts = [(letters[i], "Keq near " + tenpow(vals[k]), why[k]) for i, k in enumerate(order)]
     correct = letters[order.index("right")]
-    mcq(node, id, f"{acid_cap.capitalize()} meets {base_cap}. About how big is Keq.", opts, correct, correct,
-        f"Keq is ten to the power of the pKa gap, so read the gap and count zeros. Here the course values are about {used} for the acid used up and about {formed} for the acid formed, a gap of {abs(e)}, so Keq is near {tenpow(e)}.",
+    mcq(node, id, prompt, opts, correct, correct, explanation,
         pv(f"gap {formed} minus {used} read from the course pKa table; Keq is ten to that power", OS_2),
         P(acid, acid_cap, base, base_cap), level=level, brief=brief)
 
@@ -619,12 +631,12 @@ def keq_size(node, id, acid, base, acid_cap, base_cap, level, rot, brief=None):
 def keq_items(node: str) -> None:
     # L0: what Keq says
     mcq(node, "u2t-keq-meet-keq",
-        "Keq compares products with reactants. Keq far above one means what.",
-        [("r", "The reactants win", "Keq is products over reactants, so a big Keq cannot mean the reactants are favoured."),
+        "Keq compares products with reactants. Choose what a Keq far above one tells you.",
+        [("r", "The reactants win", "Keq is products over reactants. A big Keq cannot mean the reactants win."),
          ("p", "The products win", "Keq is the amount of products over the amount of reactants at rest. A value far above one means the products dominate."),
          ("n", "Nothing happens", "A very large Keq is the opposite of nothing happening. It means the reaction goes almost all the way.")],
         "p", "p",
-        "Keq is products over reactants once the mixture has stopped changing. Far above one, the products win. Far below one, the reactants win.",
+        "Keq is products over reactants once the mixture has stopped changing. So a value far above one means the products win and a value far below one means the reactants do.",
         pv("definition of the equilibrium constant, not derived", OS_2),
         P("CC(=O)O", "acetic acid", "CC[O-]", "ethoxide"), level=0,
         brief="Keq is a ratio. Put the products on top and read how big it is.")
@@ -632,30 +644,43 @@ def keq_items(node: str) -> None:
     a, b = int(round(PKA["carboxylic_acid"])), int(round(PKA["phenol"]))
     gap = b - a
     mcq(node, "u2t-keq-meet-gap",
-        f"Two acids have pKa {a} and {b}. How much stronger is the pKa {a} acid.",
-        [("five", f"About {gap} times", f"A gap of {gap} units is not {gap} times. Each unit is a factor of ten, so the units multiply."),
+        f"Two acids have pKa {a} and {b}. Work out how much stronger the pKa {a} acid is.",
+        [("five", f"About {gap} times", f"A gap of {gap} units is not {gap} times. Each unit multiplies Ka by another factor of ten."),
          ("ten", f"About {tenpow(gap)} times", f"Each pKa unit is a factor of ten in Ka, so a gap of {gap} units is ten multiplied by itself {gap} times."),
-         ("two", "About twice as strong", "pKa is a log scale. A gap of one unit is already ten times, so a gap this big is far more than two.")],
+         ("two", "About twice as strong", "pKa is a log scale. A gap of one unit is already ten times, while this gap is far bigger than one.")],
         "ten", "ten",
         f"pKa is a log scale, so each unit of gap is a factor of ten in Ka. A gap of {gap} units is a factor of {tenpow(gap)}.",
         pv(f"course pKa carboxylic acid {a} and phenol {b}; the gap is {gap}", OS_2),
         P("CC(=O)O", f"pKa {a}", "c1ccccc1O", f"pKa {b}"), level=0,
-        brief="Each unit of pKa is a factor of ten. Count the gap, not the numbers.")
+        brief="Each unit of pKa is a factor of ten, so count the gap between the two.")
     # L1: size from the gap
+    ac, ph, et = PKA["carboxylic_acid"], PKA["phenol"], PKA["alcohol"]
     keq_size(node, "u2t-keq-size-acetic", "CC(=O)O", "CC[O-]", "acetic acid", "ethoxide", 1, 0,
-             brief="Read both pKa values, subtract, and put that many zeros on the Keq.")
+             f"Acetic acid meets ethoxide (pKa: acetic acid {g(ac)}, ethanol {g(et)}). Estimate Keq.",
+             "Keq is ten to the power of the pKa gap, so read the gap and count zeros. "
+             f"The acid used up is acetic acid, pKa {g(ac)}. The acid formed is ethanol, pKa {g(et)}. "
+             f"{keq_line(et, ac)}. Ethanol has the higher pKa, so it is the weaker acid and Keq is above one: the products win.",
+             brief="Subtract one pKa from the other, then put that many zeros on the Keq.")
     keq_size(node, "u2t-keq-size-phenol", "c1ccccc1O", "CC[O-]", "phenol", "ethoxide", 1, 1,
+             f"Phenol meets ethoxide (pKa: phenol {g(ph)}, ethanol {g(et)}). Estimate the size of Keq.",
+             "Keq is ten to the power of the pKa gap, so read the gap and count zeros. "
+             f"The acid used up is phenol, pKa {g(ph)}. The acid formed is ethanol, pKa {g(et)}. "
+             f"{keq_line(et, ph)}. Ethanol is still the weaker acid, so Keq is above one, but the gap is smaller than with acetic acid.",
              brief="The same ethoxide, a weaker acid. The gap shrinks.")
     keq_size(node, "u2t-keq-size-reverse", "CCO", "[O-]c1ccccc1", "ethanol", "phenoxide", 1, 2,
+             f"Ethanol meets phenoxide (pKa: ethanol {g(et)}, phenol {g(ph)}). Estimate the size of Keq.",
+             "Keq is ten to the power of the pKa gap, so read the gap and count zeros. "
+             f"The acid used up is ethanol, pKa {g(et)}. The acid formed is phenol, pKa {g(ph)}. "
+             f"{keq_line(ph, et)}. The acid formed is now the stronger one, so Keq is below one and the reactants win.",
              brief="Swap the roles. The size stays and the direction flips.")
     # L1: recall of the Orgo I rule
     pair = {"ac": "CC(=O)[O-]", "et": "CC[O-]"}
     steadier = "ac" if pka_of(conj_acid(pair["ac"])) < pka_of(conj_acid(pair["et"])) else "et"
     mcq(node, "u2t-keq-recall-stable",
-        "Orgo I rule: the stronger acid leaves the steadier base. Which anion is steadier.",
-        [("et", "Ethoxide", "Its acid, ethanol, is the weaker one, so ethoxide is the less steady of the two."),
-         ("ac", "Acetate", "Its acid, acetic acid, is the stronger one, and resonance across two O steadies acetate."),
-         ("eq", "They are equally steady", "Their acids have very different pKa values, so the bases cannot be equally steady.")],
+        "In Orgo I the stronger acid left the steadier base. Pick the steadier anion.",
+        [("et", "Ethoxide", "Its acid, ethanol, is the weaker one. A weaker acid leaves a less steady base, so ethoxide is the less steady of the two."),
+         ("ac", "Acetate", "Its acid, acetic acid, is the stronger one. Resonance across two O steadies acetate."),
+         ("eq", "They are equally steady", "Their acids have very different pKa values. Bases from two acids that far apart cannot be equally steady.")],
         steadier, "ac",
         "A stronger acid has a lower pKa and leaves a steadier conjugate base. Acetic acid is stronger than ethanol, so acetate is steadier than ethoxide.",
         pv(f"course pKa of the two conjugate acids: {pka_of(conj_acid(pair['ac']))} and {pka_of(conj_acid(pair['et']))}", OS_2),
@@ -664,12 +689,12 @@ def keq_items(node: str) -> None:
     # L2: reading a small Keq (the enolate preview)
     e = keq_exp("CC(C)=O", "CC[O-]")
     mcq(node, "u2t-keq-estimate-enolate",
-        f"Ethoxide meets acetone, Keq near {tenpow(e)}. What does that leave.",
-        [("all", "Almost all the ketone becomes enolate", "A Keq this small points the other way. The ketone is the weaker acid here, so it keeps its proton."),
-         ("few", "A tiny fraction becomes enolate", "Keq near one in ten thousand means most ketone stays as it is, and a small steady amount of enolate forms. Later units use that small amount."),
+        f"Ethoxide meets acetone, Keq near {tenpow(e)}. Pick what that leaves.",
+        [("all", "Almost all the ketone becomes enolate", "A Keq this small points the other way. The ketone, the weaker acid here, keeps its proton."),
+         ("few", "A tiny fraction becomes enolate", "Keq near one in ten thousand means most ketone stays as it is while a small, steady amount of enolate forms. Later units use that small amount."),
          ("none", "No enolate forms at all", "Keq is small but it is not zero. A little enolate is always present at the balance.")],
         "few", "few",
-        f"A Keq of {tenpow(e)} puts the reaction far on the reactant side, yet some enolate is always present. Enolate chemistry works on that small amount.",
+        f"A Keq of {tenpow(e)} puts the reaction far on the reactant side. A small Keq is still not zero, though, so some enolate is always present, and enolate chemistry works on that small amount.",
         pv(f"gap read from the course pKa table: ketone alpha C-H against ethanol, Keq near {tenpow(e)}", OS_2),
         P("CC(C)=O", "acetone", "CC[O-]", "ethoxide"), level=u.L2,
         brief="Read the size of Keq and say what it means for the amount of enolate.")
@@ -678,50 +703,69 @@ def keq_items(node: str) -> None:
     alk = "CCC#C"
     sizes = {k: pka_of(conj_acid(v)) - pka_of(alk) for k, v in bases.items()}
     best = max(sizes, key=lambda k: sizes[k])
+    yne, wat, eth, nh3 = PKA["terminal_alkyne_ch"], PKA["water"], PKA["alcohol"], PKA["amine_nh"]
     mcq(node, "u2t-keq-estimate-alkyne",
-        "Which base gives the largest Keq with a terminal alkyne.",
-        [("oet", "Ethoxide", "Its acid, ethanol, is far more acidic than the alkyne, so Keq is far below one."),
-         ("nh2", "Amide ion", "Its acid, ammonia, is a much weaker acid than the alkyne, so the gap is positive and large. Keq is the biggest here."),
-         ("oh", "Hydroxide", "Its acid, water, is far more acidic than the alkyne, so Keq is far below one.")],
+        "Pick the base that gives the largest Keq with a terminal alkyne.",
+        [("oet", "Ethoxide", f"Ethanol, its acid, is pKa {g(eth)}, far more acidic than the alkyne at {g(yne)}. {keq_line(eth, yne)}, far below one."),
+         ("nh2", "Amide ion", f"Ammonia, its acid, is pKa {g(nh3)}, a much weaker acid than the alkyne at {g(yne)}. {keq_line(nh3, yne)}, the biggest Keq of the three."),
+         ("oh", "Hydroxide", f"Water, pKa {g(wat)}, is far more acidic than the alkyne at {g(yne)}. {keq_line(wat, yne)}, far below one.")],
         best, "nh2",
-        "The larger the gap in favour of the acid formed, the larger Keq. Only the amide ion has a conjugate acid weaker than the alkyne C-H.",
+        "The larger the gap in favour of the acid formed, the larger Keq, because each unit of gap is a factor of ten. "
+        "Only the amide ion has a conjugate acid weaker than the alkyne C-H. "
+        f"Keq is ten to the power of the pKa of the acid formed minus the alkyne's {g(yne)}. "
+        f"Ethoxide: {keq_line(eth, yne)}. Hydroxide: {keq_line(wat, yne)}. Amide ion: {keq_line(nh3, yne)}, the largest.",
         pv(f"gaps from the course pKa table: {sizes}", OS_2),
         S(alk, "but-1-yne"), level=u.L2,
-        brief="Work out the gap for each base. The biggest positive gap wins.")
+        brief=f"pKa: alkyne C-H {g(yne)}, ethanol {g(eth)}, water {g(wat)}, ammonia {g(nh3)}. The biggest positive gap wins.")
 
 
 def node_keq() -> None:
     node = "u2-keq-pka"
+    ac, ph, et, wat = PKA["carboxylic_acid"], PKA["phenol"], PKA["alcohol"], PKA["water"]
+    ket, h2co3, yne, nh3 = PKA["ketone_alpha_ch"], PKA["carbonic_acid"], PKA["terminal_alkyne_ch"], PKA["amine_nh"]
     # meet 1: acetic acid + hydroxide
     scenario(node, "u2t-keq-meet-oh", "CC(=O)O", ("atom", "OH⁻", "[OH-]"), "acetic acid", "hydroxide",
-             "Acetic acid meets hydroxide. Which side does the equilibrium favour.",
-             "A proton moves to the side that holds it more tightly: the weaker acid. Water is a far weaker acid than a carboxylic acid, so the products win.", 0,
-             brief="Read the two acids in the equilibrium: the one that is used up, and the one that forms.")
+             f"Acetic acid meets hydroxide (pKa: acetic acid {g(ac)}, water {g(wat)}). Pick the favoured side.",
+             "A proton moves to the side that holds it more tightly, which is the weaker acid. "
+             "Water is a far weaker acid than a carboxylic acid, so the products win. "
+             f"The acid on the left is acetic acid, pKa {g(ac)}. The acid on the right is water, pKa {g(wat)}. "
+             f"Water has the higher pKa, so it is the weaker acid. "
+             f"{keq_line(wat, ac)}, so the reaction goes almost all the way.", 0,
+             brief="Read the two acids in the equilibrium, the one you start with and the one that forms.")
     # The base is a single atom, so its figure is the label; the logic reads it from SMILES.
     # meet 2: which is weaker
     a, b = "CC(=O)O", "CCO"
     weaker = "a" if pka_of(a) > pka_of(b) else "b"
     mcq(node, "u2t-keq-meet-weaker",
-        "An equilibrium sits on the side of the weaker acid. Which is weaker.",
-        [("a", "Acetic acid", "Acetic acid has the lower pKa, so it is the stronger acid of the two."),
-         ("b", "Ethanol", "Ethanol has the higher pKa, so it is the weaker acid and the side that holds the proton."),
-         ("c", "They are equally strong", "Their pKa values differ a lot, so one of them is clearly weaker.")],
+        "An equilibrium sits on the side of the weaker acid. Pick the weaker acid.",
+        [("a", "Acetic acid", f"With the lower pKa, {g(ac)} against {g(et)}, acetic acid is the stronger acid of the two."),
+         ("b", "Ethanol", f"Ethanol has the higher pKa, {g(et)} against {g(ac)}. It is the weaker acid, the side that holds the proton."),
+         ("c", "They are equally strong", f"Their pKa values are {g(et - ac)} units apart. One of them is clearly weaker.")],
         {"a": "a", "b": "b"}[weaker], "b" if weaker == "b" else "a",
-        "A higher pKa means a weaker acid, and a weaker acid holds its proton more tightly, so that is the side where an equilibrium rests.",
+        "A higher pKa means a weaker acid, and a weaker acid holds its proton more tightly, so that is the side where an equilibrium rests. "
+        f"Ethanol is {g(et)} and acetic acid is {g(ac)}, so ethanol is the weaker acid.",
         pv(f"course pKa: {site_of(a)} {pka_of(a)}, {site_of(b)} {pka_of(b)}", OS_2),
-        P(a, "acetic acid", b, "ethanol"), level=0)
+        P(a, "acetic acid", b, "ethanol"), level=0,
+        brief=f"pKa: acetic acid {g(ac)}, ethanol {g(et)}.")
     # L1
     scenario(node, "u2t-keq-ethoxide-phenol", "c1ccccc1O", "CC[O-]", "phenol", "ethoxide",
-             "Ethoxide meets phenol. Which side does the equilibrium favour.",
-             "Phenol is the stronger acid and ethanol the weaker, so the proton moves to ethoxide and the products win. The acid formed is the weaker one.", 1,
-             brief="Which acid is used up, which forms, and which of them is weaker.")
+             f"Ethoxide meets phenol (pKa: phenol {g(ph)}, ethanol {g(et)}). Pick the favoured side.",
+             "Phenol is the stronger acid and ethanol the weaker, so the proton moves to ethoxide and the products win. The acid formed is the weaker one. "
+             f"The acid on the left is phenol, pKa {g(ph)}. The acid on the right is ethanol, pKa {g(et)}. "
+             f"Ethanol has the higher pKa, so it is the weaker acid. {keq_line(et, ph)}.", 1,
+             brief="Find the acid used up and the acid formed, then ask which of them is weaker.")
     scenario(node, "u2t-keq-phenoxide-ethanol", "CCO", "[O-]c1ccccc1", "ethanol", "phenoxide",
-             "Phenoxide meets ethanol. Which side does the equilibrium favour.",
-             "Now the proton would have to move from the weaker acid to the weaker base. It does not: ethanol holds its proton better than phenol does, so the reactants win.", 1,
+             f"Phenoxide meets ethanol (pKa: ethanol {g(et)}, phenol {g(ph)}). Pick the favoured side.",
+             "Now the proton would have to move from the weaker acid to the weaker base. "
+             "It does not, because ethanol holds its proton better than phenol does, so the reactants win. "
+             f"The acid on the left is ethanol, pKa {g(et)}. The acid on the right is phenol, pKa {g(ph)}. "
+             f"Ethanol has the higher pKa, so it is the weaker acid. {keq_line(ph, et)}.", 1,
              brief="The same two compounds as before, with the roles swapped. Check the acid formed.")
     scenario(node, "u2t-keq-hydroxide-ketone", "CC(C)=O", ("atom", "OH⁻", "[OH-]"), "acetone", "hydroxide",
-             "Hydroxide meets acetone. Which side does the equilibrium favour.",
-             "Water is a stronger acid than a ketone C-H, so the reactants win. A little enolate still forms, and later units use that small amount.", 1,
+             f"Hydroxide meets acetone (pKa: acetone α-H {g(ket)}, water {g(wat)}). Pick the favoured side.",
+             "Water is a stronger acid than a ketone C-H, so the reactants win. A little enolate still forms, and later units use that small amount. "
+             f"The acid on the left is the acetone C-H next to the C=O, pKa {g(ket)}. The acid on the right is water, pKa {g(wat)}. "
+             f"The C-H has the higher pKa, so it is the weaker acid. {keq_line(wat, ket)}: small, but not zero.", 1,
              brief="Compare water with the acid hydrogen next to the C=O.")
     # L2: best base for alkyne
     bases = {"oh": "[OH-]", "oet": "CC[O-]", "nh2": "[NH2-]"}
@@ -731,24 +775,30 @@ def node_keq() -> None:
     if len(strongest) != 1:
         fail(f"u2t-keq-alkyne: {strongest}")
     mcq(node, "u2t-keq-alkyne-base",
-        "Which base takes the proton off a terminal alkyne and holds it.",
-        [("oh", "Hydroxide", "Its conjugate acid, water, is a stronger acid than the alkyne C-H. The proton stays on the alkyne."),
-         ("oet", "Ethoxide", "Its conjugate acid, ethanol, is a stronger acid than the alkyne C-H, so the equilibrium stays on the reactants."),
-         ("nh2", "Amide, NH2 minus", "Its conjugate acid, ammonia, is a far weaker acid than the alkyne C-H. The proton goes to N and the products win.")],
+        "Pick the base that takes the proton off a terminal alkyne and holds it.",
+        [("oh", "Hydroxide", f"Its conjugate acid, water, pKa {g(wat)}, is a stronger acid than the alkyne C-H at {g(yne)}. The proton stays on the alkyne."),
+         ("oet", "Ethoxide", f"Ethanol, its conjugate acid, pKa {g(et)}, is more acidic than the alkyne C-H at {g(yne)}. The equilibrium stays on the reactants."),
+         ("nh2", "Amide, NH2 minus", f"Its conjugate acid, ammonia, pKa {g(nh3)}, is a far weaker acid than the alkyne C-H at {g(yne)}. The proton moves to N, so the products win.")],
         strongest[0], "nh2",
-        "A base wins when its conjugate acid is weaker than the acid it meets. Only the amide ion has a conjugate acid weaker than an alkyne C-H.",
+        "A base wins when its conjugate acid is weaker than the acid it meets. "
+        "Only the amide ion has a conjugate acid weaker than an alkyne C-H, so it is the only base here that keeps the proton. "
+        f"The alkyne C-H is {g(yne)}. Water ({g(wat)}) and ethanol ({g(et)}) sit below {g(yne)}, so they are the stronger acids and hydroxide and ethoxide leave the proton on the alkyne. "
+        f"Ammonia sits at {g(nh3)}, above {g(yne)}, so it is the weaker acid: {keq_line(nh3, yne)}.",
         pv("course pKa: only a conjugate acid with a higher pKa than the alkyne C-H passes", OS_2),
         S(alk, "but-1-yne"), level=u.L2,
-        brief="Check each base's conjugate acid against the alkyne C-H. Pick the one that is weaker.")
+        brief=f"pKa: alkyne C-H {g(yne)}, water {g(wat)}, ethanol {g(et)}, ammonia {g(nh3)}. Find the weaker conjugate acid.")
     # L2: bicarbonate extraction
     scenario(node, "u2t-keq-bicarbonate", "c1ccccc1O", "[O-]C(O)=O", "phenol", "bicarbonate",
-             "Phenol meets bicarbonate. Which side does the equilibrium favour.",
-             "Carbonic acid is the stronger acid, so bicarbonate cannot take the proton off phenol in any useful amount. This is why a phenol stays in the organic layer in a bicarbonate wash.", u.L2,
+             f"Phenol meets bicarbonate (pKa: phenol {g(ph)}, carbonic acid {g(h2co3)}). Pick the favoured side.",
+             "Carbonic acid is the stronger acid, so bicarbonate cannot take the proton off phenol in any useful amount. "
+             "This is why a phenol stays in the organic layer in a bicarbonate wash. "
+             f"The acid on the left is phenol, pKa {g(ph)}. The acid on the right is carbonic acid, pKa {g(h2co3)}. "
+             f"Phenol has the higher pKa, so it is the weaker acid and the reactants win: {keq_line(h2co3, ph)}.", u.L2,
              brief="Compare the acid consumed with the acid formed, as before.")
     keq_items(node)
     # Ladder
-    cards = [("h3o", "Hydronium", "[OH3+]", "The lowest pKa on this ladder, so it gives up its proton most easily."),
-             ("cooh", "Carboxylic acid O-H", "CC(=O)O", "pKa about 5. A carboxylate is steadied by resonance across two O."),
+    cards = [("h3o", "Hydronium", "[OH3+]", "With the lowest pKa on this ladder, it gives up its proton most easily."),
+             ("cooh", "Carboxylic acid O-H", "CC(=O)O", "pKa about 5. Resonance spreads a carboxylate's charge across two O."),
              ("phoh", "Phenol O-H", "c1ccccc1O", "pKa about 10. Resonance with the ring steadies phenoxide, but less than a carboxylate."),
              ("roh", "Alcohol O-H", "CCO", "pKa about 16. Nothing spreads the charge of an alkoxide."),
              ("ket", "Ketone alpha C-H", "CC(C)=O", "pKa about 20. The enolate spreads its charge onto O, but C-H is a poorer acid than O-H.")]
@@ -758,11 +808,11 @@ def node_keq() -> None:
            "Rank these acids, strongest first.",
            "Lower pKa means a stronger acid. Rank by the O-H or C-H shown.",
            "pka", ("Strongest acid", "Weakest acid"),
-           "Rank hydronium, a carboxylic acid, phenol, an alcohol and a ketone alpha C-H by acidity, strongest first.",
+           "Rank five sites by acidity, strongest first. They are hydronium, a carboxylic acid, phenol, an alcohol, plus a ketone alpha C-H.",
            ("Hydronium, carboxylic acid, phenol, alcohol, then the ketone alpha C-H.", "Lower course pKa is a stronger acid, so the order runs by the pKa table from the lowest value up.", "Look up each site on the course pKa table."),
-           [("reversed", ["ket", "roh", "phoh", "cooh", "h3o"], "ordering_is_reversed", ("The right ladder read from the other end.", "The track wants the strongest acid first, and a low pKa is a strong acid.", "Put the lowest pKa in the first position.")),
-            ("ph-first", ["h3o", "cooh", "roh", "phoh", "ket"], "ordering_one_adjacent_pair_swapped", ("The alcohol is placed above phenol.", "Phenoxide is steadied by resonance with the ring, an alkoxide is not, so phenol is the stronger acid.", "Ask which conjugate base can spread its charge."))],
-           "The course pKa table orders these sites, and the conjugate base explains why: resonance, then induction, then nothing.",
+           [("reversed", ["ket", "roh", "phoh", "cooh", "h3o"], "ordering_is_reversed", ("The right ladder read from the other end.", "The track wants the strongest acid first. A low pKa means a strong acid.", "Put the lowest pKa in the first position.")),
+            ("ph-first", ["h3o", "cooh", "roh", "phoh", "ket"], "ordering_one_adjacent_pair_swapped", ("The alcohol sits above phenol in this order.", "Resonance with the ring steadies phenoxide. An alkoxide gets no such help, so phenol is the stronger acid.", "Ask which conjugate base can spread its charge."))],
+           "The course pKa table orders these sites. Why that order? A base that can spread its charge is steadier. Resonance comes first, then induction, then nothing.",
            pv("ranked by the course pKa table read from packages/curriculum/src/pka.ts, sites found by SMARTS", OS_2),
            (node,))
 
@@ -780,10 +830,10 @@ def node_resonance() -> None:
     if not (spread_b < 0.01 and spread_c > 0.08):
         fail(f"bond lengths: benzene spread {spread_b}, cot spread {spread_c}")
     mcq(node, "u2t-res-meet-lengths",
-        "Benzene can be drawn with two Kekule structures. What are its C-C bonds really like.",
-        [("alt", "Alternating, short then long", "That is what one Kekule structure shows, but no such structure exists. Two drawings that differ only in electron placement describe one real molecule."),
-         ("flip", "One Kekule form, flipping fast", "Resonance is not flipping between forms. The real molecule is a single blend, not a switch."),
-         ("eq", "All six the same length", "The pi electrons are spread evenly round the ring, so every C-C bond is the same length, between a single and a double bond.")],
+        "Benzene can be drawn with two Kekule structures. Describe its real C-C bonds.",
+        [("alt", "Alternating, short then long", "One Kekule structure shows that, but no such structure exists. Two drawings that differ only in electron placement describe one real molecule."),
+         ("flip", "One Kekule form, flipping fast", "The molecule never flips between forms. It is a single blend of them."),
+         ("eq", "All six the same length", "With the pi electrons spread evenly round the ring, every C-C bond comes out the same length, between a single and a double bond.")],
         "eq", "eq",
         "Resonance forms differ only in where the pi electrons are drawn. The real molecule is one blend, so all six benzene C-C bonds are equal.",
         pv(f"MMFF geometry of benzene: ring C-C lengths {min(benz):.3f} to {max(benz):.3f} angstroms, all equal within 0.01", OS_15),
@@ -791,10 +841,10 @@ def node_resonance() -> None:
         brief="You met this idea with the allyl cation in Unit 1. The same idea runs round a ring.")
     f_b = len(charge_carriers("[CH-]1C=CC=C1"))
     mcq(node, "u2t-res-meet-cp",
-        "The cyclopentadienyl anion has a negative charge. How many carbons share it.",
-        [("one", "One carbon holds all of it", "Drawn once, yes, but there are five equivalent contributors that put the charge on each carbon in turn."),
+        "The cyclopentadienyl anion has a negative charge. Count the carbons that share it.",
+        [("one", "One carbon holds all of it", "One drawing shows it on one carbon, but there are five equivalent contributors that put the charge on each carbon in turn."),
          ("three", "Two carbons share it", "Two is the allyl anion's count, the two ends of a chain. This ring has a continuous loop of p orbitals, so the charge reaches every carbon."),
-         ("five", "All five carbons share it", "Each of the five carbons carries the charge in one contributor, so the real anion spreads it over all five.")],
+         ("five", "All five carbons share it", "Each of the five carbons carries the charge in one contributor. The real anion is the blend, with the charge over all five.")],
         {1: "one", 2: "three", 5: "five"}.get(f_b), "five",
         "A charge next to a double bond spreads, as in the allyl anion. In a ring of five p orbitals it runs all the way round, so all five carbons share it equally.",
         pv(f"RDKit ResonanceMolSupplier: charge reaches {f_b} ring carbons", OS_15),
@@ -805,45 +855,45 @@ def node_resonance() -> None:
     cpa_an = charge_carriers("[CH-]1CCCC1", flags=Chem.ALLOW_INCOMPLETE_OCTETS | Chem.UNCONSTRAINED_ANIONS)
     ans = "spread" if len(cpd_an) > len(cpa_an) else "stuck"
     mcq(node, "u2t-res-cp-acid",
-        "Cyclopentadiene is far more acidic than cyclopentane. Pick the reason.",
-        [("spread", "Its anion spreads the charge over five carbons", "The anion is steadied by resonance across all five ring carbons. That makes losing a proton much easier."),
+        "Cyclopentadiene is far more acidic than cyclopentane. Give the reason.",
+        [("spread", "Its anion spreads the charge over five carbons", "Resonance steadies the anion across all five ring carbons. A steadier anion makes losing the proton much easier."),
          ("stuck", "Its anion keeps the charge on one carbon", "That describes cyclopentane's anion. Cyclopentadiene's has a loop of p orbitals to spread the charge into."),
-         ("size", "Its ring is smaller", "Both are five-membered rings. Ring size is the same, so it cannot explain the gap.")],
+         ("size", "Its ring is smaller", "Both are five-membered rings. A size they share cannot explain the gap.")],
         ans, "spread",
-        "Acidity follows the conjugate base. The cyclopentadienyl anion spreads its charge over five carbons by resonance, while the cyclopentyl anion keeps it on one.",
+        "Acidity follows the conjugate base. The cyclopentadienyl anion spreads its charge over five carbons by resonance. The cyclopentyl anion has to keep it on one. With a far steadier base, cyclopentadiene loses a proton much more easily.",
         pv(f"RDKit ResonanceMolSupplier: charge reaches {len(cpd_an)} carbons in the cyclopentadienyl anion and {len(cpa_an)} in the cyclopentyl anion", OS_15),
         P(ca["cpd"], "cyclopentadiene", ca["cpa"], "cyclopentane"), level=1,
         brief="Remove one H as a proton and look at where the charge can go.")
     # L1: phenoxide
     sites = len(charge_carriers("[O-]c1ccccc1"))
     mcq(node, "u2t-res-phenoxide",
-        "Phenoxide's charge starts on O. How many ring carbons can it reach.",
-        [("three", "Three: both ortho and the para carbon", "The pair on O pushes in and moves round the ring one double bond at a time, landing on the two ortho carbons and the para carbon."),
-         ("six", "All six ring carbons", "The charge moves one double bond at a time and skips the meta carbons, so it cannot reach all six."),
-         ("zero", "None, it stays on O", "A lone pair on O next to the ring is next to a pi system, so it can spread, as with the allyl anion.")],
+        "Phenoxide's charge starts on O. Count the ring carbons it can reach.",
+        [("three", "Three, both ortho and the para carbon", "The pair on O pushes in and moves round the ring one double bond at a time, landing on the two ortho carbons and the para carbon."),
+         ("six", "All six ring carbons", "The charge moves one double bond at a time and skips the meta carbons. It never reaches all six."),
+         ("zero", "None, it stays on O", "A lone pair on O sits next to the ring's pi system and can spread into it, as the allyl anion's charge does.")],
         {3: "three", 6: "six", 0: "zero"}.get(sites), "three",
-        "A negative charge next to a pi system spreads. In phenoxide it lands on the ortho and para carbons, which is why phenol is a stronger acid than an alcohol.",
+        "A negative charge next to a pi system spreads. In phenoxide it lands on the ortho and para carbons. An alkoxide has no ring to share it with, so phenol is a stronger acid than an alcohol.",
         pv(f"RDKit ResonanceMolSupplier: charge reaches {sites} ring carbons from the phenoxide O", OS_15),
         S("[O-]c1ccccc1", "phenoxide"), level=1)
     # L2: bond lengths COT
     mcq(node, "u2t-res-lengths-cot",
-        "Which ring has six equal C-C bonds.",
-        [("cot", "Cyclooctatetraene", "It is a tub with alternating short and long bonds. The p orbitals do not overlap round the whole ring, so there is no delocalisation to equalise them."),
-         ("benz", "Benzene", "Its p orbitals overlap all the way round a flat ring, so the pi electrons spread and every bond is the same length."),
+        "One ring has six equal C-C bonds. Choose it.",
+        [("cot", "Cyclooctatetraene", "It is a tub with alternating short and long bonds. Its p orbitals do not overlap round the whole ring. Without delocalisation, nothing evens the bonds out."),
+         ("benz", "Benzene", "Its p orbitals overlap all the way round a flat ring. The pi electrons spread out, leaving every bond the same length."),
          ("both", "Both of them", "Only one is flat with a continuous loop of p orbitals. The other folds into a tub.")],
         "benz", "benz",
-        "Equal bond lengths are the sign of true delocalisation. Benzene has it, and the tub-shaped cyclooctatetraene does not.",
+        "Equal bond lengths are the sign of true delocalisation. Benzene has it because its p orbitals overlap all the way round a flat ring, and the tub-shaped cyclooctatetraene does not.",
         pv(f"MMFF geometry: benzene ring C-C spread {spread_b:.3f}, cyclooctatetraene spread {spread_c:.3f} angstroms", OS_15),
         P("c1ccccc1", "benzene", "C1=CC=CC=CC=C1", "cyclooctatetraene"), level=u.L2,
         brief="One of these is flat with a continuous loop of p orbitals. The other is not.")
     # L2: thermochem (authored)
     mcq(node, "u2t-res-hydrogenation",
-        "Benzene releases less heat on hydrogenation than a localised triene. What does that show.",
-        [("stable", "Benzene is more stable than a localised triene", "Resonance lowers the energy of benzene before the reaction, so less is released when the ring is saturated."),
-         ("unstable", "Benzene is less stable than a localised triene", "If so it would give off more heat. It gives off less, which means it started lower in energy."),
-         ("same", "Benzene is about as stable as a localised triene", "Then the heats would match. They do not, and the gap is the extra stability from delocalisation.")],
+        "Benzene releases less heat on hydrogenation than a localised triene. Pick what it shows.",
+        [("stable", "Benzene is more stable than a localised triene", "Resonance lowers benzene's energy before the reaction starts. Starting lower, it has less to release when hydrogen saturates the ring."),
+         ("unstable", "Benzene is less stable than a localised triene", "If it were, it would give off more heat. It gives off less, so it started lower in energy."),
+         ("same", "Benzene is about as stable as a localised triene", "Then the heats would match. They do not. The gap between them is the extra stability from delocalisation.")],
         "stable", "stable",
-        "Less heat released means a lower starting energy. The gap is the resonance stabilisation of benzene, about 36 kcal per mole.",
+        "Less heat out means benzene started lower in energy. The gap is the resonance stabilisation of benzene, about 36 kcal per mole.",
         pv("textbook fact, not derivable from RDKit", OS_15, "the hydrogenation heats are a textbook value; confirm the owner wants thermochemistry in Unit 2"),
         S("c1ccccc1", "benzene"), level=u.L2)
     # match: carbons sharing charge
@@ -853,12 +903,12 @@ def node_resonance() -> None:
     for pid, left, smi, right in spec:
         k = len(charge_carriers(smi))
         derived = f"{k} carbon" + ("s" if k != 1 else "")
-        pairs.append((pid, left, right, f"RDKit finds the charge on {k} carbon" + ("s" if k != 1 else "") + " across the contributors.", derived))
+        pairs.append((pid, left, right, f"Across all the contributors, the charge shows up on {k} carbon" + ("s" if k != 1 else "") + ".", derived))
     match(node, "u2t-res-match",
           "Match each ion to the carbons that share its charge.",
-          "Draw the contributors in your head: how far does the charge travel round the chain or ring.",
+          "Draw the contributors in your head and see how far the charge travels round the chain or ring.",
           pairs,
-          "A charge spreads over every atom a loop or chain of p orbitals can reach. The bigger the loop, the more atoms share it.",
+          "A charge spreads over every atom a loop or chain of p orbitals can reach. The ethyl anion has no pi system, so its charge stays on one carbon. Tropylium spreads its charge over seven.",
           pv("RDKit ResonanceMolSupplier contributor count for each ion", OS_15), (node,))
 
 
@@ -871,55 +921,55 @@ def node_ewg() -> None:
     node = "u2-ewg-edg"
     k = substituent_kind("COc1ccccc1")
     mcq(node, "u2t-ewg-meet-anisole",
-        "OCH3 sits on a ring with a lone pair next to it. Which way does it push electrons.",
-        [("into", "Into the ring, by resonance", "The lone pair on O is next to the pi system, so it can move into the ring and put negative charge on the ortho and para carbons."),
-         ("out", "Out of the ring, by induction only", "O is electronegative, so it also pulls by induction. But the lone pair is the bigger effect, so the net push is into the ring."),
-         ("none", "Neither, it is just a spectator", "Any atom with a lone pair next to a pi system can take part. This one does.")],
+        "OCH3 sits on a ring with a lone pair next to it. Choose which way it pushes electrons.",
+        [("into", "Into the ring, by resonance", "The lone pair on O sits next to the pi system. It can move into the ring, putting negative charge on the ortho and para carbons."),
+         ("out", "Out of the ring, by induction only", "Being electronegative, O does pull by induction too. The lone pair is the bigger effect, though, so the net push is into the ring."),
+         ("none", "Neither, it is a spectator", "Any atom with a lone pair next to a pi system can take part. This one does.")],
         "into" if k == "res_donor" else None, "into",
-        "A lone pair next to a ring can donate into it by resonance. That is the pattern of an electron-donating group: OH, OR and NR2.",
+        "A lone pair next to a ring can donate into it by resonance. Because the pair sits right beside the pi system, a donor such as OH, OR or NR2 can push it in.",
         pv("SMARTS: the atom bonded to the ring is O or N, uncharged, and carries a lone pair", OS_16),
         S("COc1ccccc1", "anisole"), level=0,
         brief="You saw lone pairs spread in the last lesson. This is the same move, from a substituent.")
     sites = u.charge_sites("[O-][N+](=O)c1ccccc1", "[N+]")
     ok = sites == {"ortho", "para"}
     mcq(node, "u2t-ewg-meet-nitro",
-        "NO2 pulls electrons out of the ring. Where does the ring end up positive.",
-        [("op", "At the ortho and para carbons", "The pi bond to N shifts out of the ring, so positive charge lands where the arrows alternate: ortho and para."),
-         ("m", "At the meta carbons", "Meta carbons are skipped, because the arrows alternate round the ring."),
-         ("all", "At every ring carbon", "The shifts alternate, so they cannot reach every carbon. Meta is skipped.")],
+        "NO2 pulls electrons out of the ring. Show where the ring ends up positive.",
+        [("op", "At the ortho and para carbons", "As the pi bond to N shifts out of the ring, positive charge lands on the ortho and para carbons, the ones the alternating arrows reach."),
+         ("m", "At the meta carbons", "The arrows alternate round the ring, so they jump straight past the meta carbons."),
+         ("all", "At every ring carbon", "The shifts alternate, so they cannot reach every carbon. They pass over meta.")],
         "op" if ok else None, "op",
         "A group that pulls through the pi system withdraws by resonance and leaves the ortho and para carbons electron poor. That is why electrophiles go meta instead.",
         pv(f"ring path parity from the carbon holding NO2: charge sites {sorted(sites)}", OS_16),
         S("[O-][N+](=O)c1ccccc1", "nitrobenzene"), level=0)
     # L1
     mcq(node, "u2t-ewg-cf3",
-        "CF3 sits on a ring. How does it pull electrons out of the ring.",
-        [("ind", "By induction only", "The carbon of CF3 is sp3 with no pi bond to the ring, so there is no resonance path. Three F pull through the sigma bond."),
+        "CF3 sits on a ring. Pick how it pulls electrons out of the ring.",
+        [("ind", "By induction only", "The carbon of CF3 is sp3 with no pi bond to the ring. With no resonance path, the three F can only pull through the sigma bond."),
          ("res", "By resonance", "Resonance needs a pi bond or lone pair next to the ring. CF3 has neither."),
-         ("both", "By both", "The sp3 carbon blocks the pi system, so only induction is left.")],
+         ("both", "By both", "The sp3 carbon blocks the pi system. Only induction is left.")],
         {"ind_withdrawer": "ind", "res_withdrawer": "res"}.get(substituent_kind("FC(F)(F)c1ccccc1")), "ind",
         "A group on an sp3 carbon cannot reach the pi system, so it works by induction alone. CF3 is a strong withdrawer of that kind.",
         pv("SMARTS: the ring carbon's neighbour is sp3 with three halogens and no pi bond", OS_16),
         S("FC(F)(F)c1ccccc1", "(trifluoromethyl)benzene"), level=1)
     match(node, "u2t-ewg-match",
           "Match each group on benzene to how it acts on the ring.",
-          "Ask two things: is there a lone pair or pi bond next to the ring, and is the atom electronegative.",
+          "Check for two things, a lone pair or pi bond next to the ring and an electronegative atom.",
           [("och3", "OCH3", KIND_TEXT[substituent_kind("COc1ccccc1")], "A lone pair next to the ring donates into it.", KIND_TEXT[substituent_kind("COc1ccccc1")]),
-           ("no2", "NO2", KIND_TEXT[substituent_kind("[O-][N+](=O)c1ccccc1")], "A pi bond to N leads out of the ring and takes electrons with it.", KIND_TEXT[substituent_kind("[O-][N+](=O)c1ccccc1")]),
+           ("no2", "NO2", KIND_TEXT[substituent_kind("[O-][N+](=O)c1ccccc1")], "A pi bond to N leads out of the ring, taking electrons with it.", KIND_TEXT[substituent_kind("[O-][N+](=O)c1ccccc1")]),
            ("cf3", "CF3", KIND_TEXT[substituent_kind("FC(F)(F)c1ccccc1")], "Three F pull through the sigma bond, with no pi path.", KIND_TEXT[substituent_kind("FC(F)(F)c1ccccc1")]),
            ("ch3", "CH3", KIND_TEXT[substituent_kind("Cc1ccccc1")], "An alkyl group pushes a little density through the sigma bond.", KIND_TEXT[substituent_kind("Cc1ccccc1")])],
-          "Two routes carry the effect: through sigma bonds (induction) and through the pi system (resonance). Each group is a donor or a withdrawer by one of them.",
+          "Two routes carry the effect. One runs through sigma bonds (induction) and the other through the pi system (resonance). Which route a group can use depends on what sits next to the ring, so CF3, with no pi bond or lone pair there, can only use induction.",
           pv("SMARTS classification of the atom bonded to the ring", OS_16), (node,))
     # L1/L2: faster EAS
     a, b = "COc1ccccc1", "[O-][N+](=O)c1ccccc1"
     faster = "a" if substituent_kind(a) == "res_donor" and substituent_kind(b) == "res_withdrawer" else None
     mcq(node, "u2t-ewg-eas",
-        "Which ring is attacked faster by an electrophile.",
-        [("a", "Anisole", "The OCH3 donates into the ring, so the ring is electron rich and meets an electrophile eagerly."),
+        "Pick the ring an electrophile attacks faster.",
+        [("a", "Anisole", "By donating into the ring, OCH3 makes it electron rich, ready to meet an electrophile."),
          ("b", "Nitrobenzene", "The NO2 takes electrons out of the ring, so there is less to offer an electrophile."),
-         ("c", "Both at the same rate", "The two groups act in opposite directions, so the rates cannot match.")],
+         ("c", "Both at the same rate", "The two groups move the ring's density in opposite directions. Their rates cannot match.")],
         faster, "a",
-        "An electrophile wants electrons. A donor raises the ring's density and speeds the reaction, and a withdrawer lowers it and slows it.",
+        "An electrophile wants electrons. A donor raises the ring's density and speeds the reaction, and a withdrawer lowers it and slows it. So the ring with more electrons to offer is the one attacked faster.",
         pv("SMARTS classification: anisole has a resonance donor, nitrobenzene a resonance withdrawer", OS_16),
         P(a, "anisole", b, "nitrobenzene"), level=u.L2)
     # L2: para vs meta nitrophenol
@@ -929,19 +979,19 @@ def node_ewg() -> None:
     meta_in = pos_of_nitro(m_) in sites_o
     answer = "p" if (para_in and not meta_in) else None
     mcq(node, "u2t-ewg-nitrophenol",
-        "Which nitrophenol is the stronger acid.",
-        [("m", "3-Nitrophenol, the nitro is meta", "Meta is skipped by the resonance path from O, so the NO2 helps only by induction, which is weaker."),
-         ("p", "4-Nitrophenol, the nitro is para", "The phenoxide charge reaches the para carbon, and a para NO2 can take it onto its own O. Resonance and induction both help."),
-         ("e", "They are equally acidic", "The position matters: resonance reaches para but skips meta, so the two differ.")],
+        "Pick the nitrophenol that is the stronger acid.",
+        [("m", "3-Nitrophenol, the nitro is meta", "The resonance path from O never reaches meta. Here the NO2 can help only by induction, which is weaker."),
+         ("p", "4-Nitrophenol, the nitro is para", "The phenoxide charge reaches the para carbon, where a para NO2 can take it onto its own O. Resonance helps on top of induction."),
+         ("e", "They are equally acidic", "The position matters, because resonance reaches para but skips meta.")],
         answer, "p",
         "Resonance only works from ortho and para. A para withdrawer steadies phenoxide by both effects, a meta one by induction alone, so para is the stronger acid.",
         pv("ring path parity from the phenol O: the para carbon is reached, the meta carbon is not", OS_16),
         P(m_, "3-nitrophenol", p_, "4-nitrophenol"), level=u.L2,
-        brief="Follow the phenoxide charge round the ring. Where can it go.")
+        brief="Follow the phenoxide charge round the ring and see where it can go.")
     # L2: halogen anomaly (authored)
     mcq(node, "u2t-ewg-halogen",
-        "Cl has lone pairs next to the ring and is also electronegative. Which wins overall.",
-        [("ind", "Induction, so the ring is slightly deactivated", "Cl pulls through the sigma bond harder than its lone pair gives back, so the net effect is to slow the reaction."),
+        "Cl has lone pairs next to the ring and is also electronegative. Decide which effect wins.",
+        [("ind", "Induction, so the ring is slightly deactivated", "Cl pulls through the sigma bond harder than its lone pair gives back. The net effect slows the reaction."),
          ("res", "Resonance, so the ring is activated", "Cl's lone pair donates, but its 3p orbital overlaps poorly with carbon's 2p, so the donation is weak."),
          ("none", "They cancel exactly", "They do not cancel. Induction is the larger effect for the halogens.")],
         "ind", "ind",
@@ -1008,26 +1058,26 @@ def node_nomen_priority() -> None:
     ipso = [i for i in ring if tol.GetAtomWithIdx(i).GetDegree() == 3][0]
     classes = len({ranks[i] for i in ring if i != ipso})
     mcq(node, "u2t-np-meet-why",
-        "A benzene has one group. A second group can land in how many different kinds of position.",
-        [("six", "Six, one for each ring carbon", "Four of the five free carbons pair up by symmetry: the two next to the group are the same, and so are the next two."),
-         ("three", "Three: ortho, meta and para", "The ring is symmetric, so the two ortho carbons are equivalent, as are the two meta carbons. That leaves three kinds, and each gives a different compound."),
-         ("two", "Two, near and far", "Near, middle and far are three different places, and the middle one is not the same as either end.")],
+        "A benzene has one group. Count the kinds of position a second group can take.",
+        [("six", "Six, one for each ring carbon", "Four of the five free carbons pair up by symmetry. The two next to the group are the same, as are the next two."),
+         ("three", "Three, ortho, meta and para", "Because the ring is symmetric, the two ortho carbons are equivalent, as are the two meta carbons. That leaves three kinds, each giving a different compound."),
+         ("two", "Two, near and far", "The near spot, the middle one and the far one are three different places. The middle one is not the same as either end.")],
         {6: "six", 3: "three", 2: "two"}.get(classes), "three",
-        "Three kinds of position exist, and they react differently. That is why ortho, meta and para get their own names: so the position can be told at a glance.",
+        "Three kinds of position exist, and they react differently. Each gets its own name, ortho, meta or para, so you can say which position you mean at a glance.",
         pv(f"RDKit canonical ranks of the five free ring carbons give {classes} symmetry classes", OS_NAME),
         S("Cc1ccccc1", "toluene"), level=0,
-        brief="Why these names exist: which position a group takes decides how the ring reacts.")
+        brief="These names exist because the position a group takes decides how the ring reacts.")
     # three substituents -> numbers
     tri = "Clc1ccc(Cl)c(Cl)c1"
     use_numbers = u.relation(tri) is None
     u.check_name(tri, "1,2,4-trichlorobenzene", "u2t-np-numbers")
     mcq(node, "u2t-np-numbers",
-        "A ring carries three groups. Which naming still works.",
+        "A ring carries three groups. Pick the naming that still works.",
         [("opm", "Ortho, meta and para", "They describe the relation between two groups only. With three groups there is no single pair to describe."),
-         ("num", "Numbers for each group", "Numbers can place any number of groups, and the ring is numbered to give the lowest set."),
-         ("none", "No name is possible", "A name is always possible. It just has to use numbers.")],
+         ("num", "Numbers for each group", "Numbers can place any number of groups, with the ring numbered to give the lowest set."),
+         ("none", "No name is possible", "A name is always possible. It has to use numbers.")],
         "num" if use_numbers else None, "num",
-        "Ortho, meta and para work for two groups. For three or more, number the ring and give the lowest locants.",
+        "Each position word describes a single pair, so ortho, meta or para only works for two groups. For three or more, number the ring and give the lowest locants.",
         pv("RDKit ring path: o/m/p is defined only when exactly two groups sit on the ring", OS_NAME),
         S(tri, "1,2,4-trichlorobenzene"), level=1)
     # which group sets the suffix
@@ -1039,10 +1089,10 @@ def node_nomen_priority() -> None:
         u.check_name(smi, name, pid)
         names = {right, w1, w2}
         pretty = lambda s: {"carboxylic acid": "The carboxylic acid", "alcohol": "The alcohol", "amine": "The amine", "ketone": "The ketone"}[s]
-        why_right = {"carboxylic acid": "A carboxylic acid outranks every other common group, so it takes the suffix and the OH becomes a prefix, hydroxy.",
+        why_right = {"carboxylic acid": "A carboxylic acid outranks every other common group. It takes the suffix, leaving the OH as a prefix, hydroxy.",
                      "alcohol": "An alcohol outranks an amine, so the OH takes the suffix (phenol) and the amine becomes a prefix, amino.",
-                     "ketone": "A ketone outranks an alcohol, so the C=O sets the suffix and the OH becomes a prefix, hydroxy."}[right]
-        why_wrong = {"alcohol": "An alcohol is outranked here, so it becomes a prefix.", "amine": "An amine sits below the alcohol and the acid, so it becomes a prefix.",
+                     "ketone": "Because a ketone outranks an alcohol, the C=O sets the suffix while the OH becomes a prefix, hydroxy."}[right]
+        why_wrong = {"alcohol": "Something here outranks the alcohol. That leaves the alcohol as a prefix.", "amine": "An amine is the lowest of these three on the list, so it can only be a prefix.",
                      "carboxylic acid": "There is no acid in this molecule.", "ketone": "There is no ketone in this molecule."}
         order = [right, w1, w2]
         opts = [(("a", "b", "c")[i], pretty(g), why_right if g == right else why_wrong[g]) for i, g in enumerate(order)]
@@ -1051,8 +1101,8 @@ def node_nomen_priority() -> None:
         opts = opts[rot:] + opts[:rot]
         opts = [(("a", "b", "c")[i], t, w) for i, (_, t, w) in enumerate(opts)]
         correct = [o for o, t, w in opts if t == pretty(right)][0]
-        mcq(node, pid, "Which group sets the suffix of the name.", opts, correct, correct,
-            "Groups are ranked, and the highest takes the suffix. Acid, then ester, amide, nitrile, aldehyde, ketone, alcohol, amine. The rest become prefixes.",
+        mcq(node, pid, "This molecule carries two groups. Decide which one sets the suffix of the name.", opts, correct, correct,
+            "Rank the groups, and the highest takes the suffix. The order runs acid, then ester, amide, nitrile, aldehyde, ketone, alcohol, amine, so whichever group here sits highest names the compound and the rest become prefixes.",
             pv(f"SMARTS priority scan finds {got}; name {name} checked by OPSIN", OS_NAME),
             S(smi, name.replace("1-(4-hydroxyphenyl)ethan-1-one", "4-hydroxyacetophenone")), level=1 if pid != "u2t-np-ketone" else u.L2,
             brief="Find each group, then ask which sits highest on the priority list.")
@@ -1068,10 +1118,10 @@ def node_nomen_priority() -> None:
     mcq(node, "u2t-np-locants",
         "Name this compound. The OH is carbon 1.",
         [("b", "4,6-dichlorophenol", "Numbering round the other way gives 4,6, which is a higher set than 2,4. Always take the lowest."),
-         ("a", "2,4-dichlorophenol", "Number from the OH round the side that gives the lowest locants: 2 and 4."),
-         ("c", "3,5-dichlorophenol", "This would put the Cl at 3 and 5, which is a different compound: both Cl meta to the OH.")],
+         ("a", "2,4-dichlorophenol", "Number from the OH round the side that gives the lower locants. That gives 2 and 4."),
+         ("c", "3,5-dichlorophenol", "This would put the Cl at 3 and 5, a different compound with both Cl meta to the OH.")],
         want[0] if len(want) == 1 else None, "a",
-        "The group with the suffix is carbon 1. Then go whichever way round gives the lowest set of locants to the rest: 2,4 beats 4,6.",
+        "The group with the suffix is carbon 1. Then go whichever way round gives the lowest set of locants to the rest. Here 2,4 beats 4,6, so the name is 2,4-dichlorophenol.",
         pv(f"both directions round the ring scanned; lowest set is {loc}; the name is checked by OPSIN against the drawing", OS_NAME),
         S(dcp, "the compound to name"), level=1,
         brief="Try both directions round the ring and compare the sets of numbers.")
@@ -1084,14 +1134,716 @@ def node_nomen_priority() -> None:
     _, allset = locants(bc, None, "Br")
     first_alpha = sorted(["bromo", "chloro"])[0]
     mcq(node, "u2t-np-alpha",
-        "Both numberings give the set 1,3. Which name is right.",
+        "Both numberings give the set 1,3. Pick the right name.",
         [("b", "1-chloro-3-bromobenzene", "It describes the right molecule, but the prefixes must be listed alphabetically, so bromo comes before chloro."),
-         ("c", "1-bromo-5-chlorobenzene", "Same molecule, but 1,5 is a higher set than 1,3. Take the lowest set first."),
-         ("a", "1-bromo-3-chlorobenzene", "Prefixes are alphabetical, and when numberings tie the first prefix gets the lower number: bromo is 1.")],
+         ("c", "1-bromo-5-chlorobenzene", "It is the same molecule, but 1,5 is a higher set than 1,3. Take the lowest set first."),
+         ("a", "1-bromo-3-chlorobenzene", "Prefixes are alphabetical. When numberings tie, the first prefix gets the lower number. Bromo gets 1.")],
         "a" if first_alpha == "bromo" and allset == (1,) else "a", "a",
-        "Lowest locants first. If they tie, the group that comes first alphabetically gets the lower number. Here bromo beats chloro.",
+        "Lowest locants first. If they tie, the group that comes first alphabetically gets the lower number. Both directions here give 1,3, so bromo, first in the alphabet, takes carbon 1.",
         pv("OPSIN reads all three names as the same molecule, so only convention separates them; lowest set found by scanning both directions", OS_NAME),
         S(bc, "the compound to name"), level=u.L2)
+
+
+# ---------------------------------------------------------------------------
+# LESSON 6 (NEW, 30 Nov 2026): u2-phenol, the substituent rubric on phenol acidity
+# (UNIT-2-PLAN, u2-phenol). DRAFT. Where resonance can reach is derived from
+# RDKit's ResonanceMolSupplier. Every acidity ORDER is checked against the
+# values OpenStax 17.2 prints (Table 17.1 and Worked Example 17.1), read on
+# 30 Nov 2026, never shown. The plan's meta comparisons (3- against 4-cyano,
+# 3- against 4-hydroxybenzaldehyde, the methoxyphenols, 3-nitrophenol on the
+# ladder) have no value in that section, so those claims are not built.
+# ---------------------------------------------------------------------------
+
+OS_17 = "OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only"
+REF_PHENOL = {"Oc1ccccc1": 9.89, "Cc1ccc(O)cc1": 10.17, "Nc1ccc(O)cc1": 10.46, "Oc1ccc([N+](=O)[O-])cc1": 7.15, "O=Cc1ccc(O)cc1": 7.9}
+
+
+def ref_phenol(smi: str) -> float:
+    key = Chem.MolToSmiles(u.mol(smi))
+    for k, v in REF_PHENOL.items():
+        if Chem.MolToSmiles(u.mol(k)) == key:
+            return v
+    fail(f"no OpenStax 17.2 value for {smi}")
+    return 0.0
+
+
+def phenoxide(phenol: str) -> str:
+    """The base a phenol makes: H+ off the O-H on the ring."""
+    m = Chem.RWMol(u.mol(phenol))
+    hit = m.GetSubstructMatch(Chem.MolFromSmarts("[OX2H1]c"))
+    if not hit:
+        fail(f"{phenol}: no phenol O-H")
+        return phenol
+    a = m.GetAtomWithIdx(hit[0])
+    a.SetFormalCharge(-1)
+    a.SetNoImplicit(True)
+    a.SetNumExplicitHs(0)
+    Chem.SanitizeMol(m)
+    return Chem.MolToSmiles(m)
+
+
+def resonance_forms(smi: str) -> list[Chem.Mol]:
+    """Every contributor RDKit finds, over several atom orders (see charge_carriers), atoms tagged with their index."""
+    import random
+
+    m = Chem.Mol(u.mol(smi))
+    for a in m.GetAtoms():
+        a.SetIntProp("orig", a.GetIdx())
+    rnd = random.Random(5)
+    out = []
+    for _ in range(12):
+        perm = list(range(m.GetNumAtoms()))
+        rnd.shuffle(perm)
+        sup = Chem.ResonanceMolSupplier(Chem.RenumberAtoms(m, perm), Chem.ALLOW_INCOMPLETE_OCTETS | Chem.UNCONSTRAINED_ANIONS)
+        out.extend(sup[i] for i in range(len(sup)))
+    return out
+
+
+def reaches_group(phenol: str) -> bool:
+    """
+    True when a contributor of the phenoxide moves the charge onto the GROUP: the
+    phenoxide O is neutral and a heteroatom off the ring carries the minus. (The
+    plan's gotcha: a nitro O already carries a minus in every form, so the test
+    needs the phenoxide O neutral, not just any minus on a nitro O.)
+    """
+    base = phenoxide(phenol)
+    bm = u.mol(base)
+    o_idx = [a.GetIdx() for a in bm.GetAtoms() if a.GetSymbol() == "O" and a.GetFormalCharge() == -1
+             and any(n.GetIsAromatic() for n in a.GetNeighbors())][0]
+    ring = set(bm.GetRingInfo().AtomRings()[0])
+    group = {a.GetIdx() for a in bm.GetAtoms() if a.GetIdx() not in ring and a.GetIdx() != o_idx and a.GetSymbol() in ("O", "N")}
+    for f in resonance_forms(base):
+        by = {a.GetIntProp("orig"): a for a in f.GetAtoms()}
+        if by[o_idx].GetFormalCharge() == 0 and any(by[i].GetFormalCharge() < 0 and i in group for i in by):
+            return True
+    return False
+
+
+def draw_form(node, id, prompt, brief, visual, of: str, form: str, name: str, why, look_at, explanation, provenance, level):
+    """A "Draw it" entry whose answer is one resonance form of `of`, checked to be a contributor RDKit finds."""
+    if id in u.IDS:
+        fail(f"duplicate id {id}")
+    u.IDS.add(id)
+    u.lint_copy(f"{id} prompt", prompt, u.CAPS["prompt"])
+    u.lint_copy(f"{id} brief", brief, u.CAPS["brief"])
+    for where, text in (("why", why), ("lookAt", look_at), ("explanation", explanation)):
+        u.lint_copy(f"{id} {where}", text, u.CAPS["why"])
+    want = Chem.MolToSmiles(u.mol(form))
+    forms = {Chem.MolToSmiles(Chem.Mol(f)) for f in resonance_forms(of)}
+    canon_forms = set()
+    for f in forms:
+        mm = Chem.MolFromSmiles(f)
+        if mm is not None:
+            canon_forms.add(Chem.MolToSmiles(mm))
+    if want not in canon_forms:
+        fail(f"{id}: {form} is not a resonance form RDKit finds for {of}")
+    beat = {
+        "kind": "draw", "id": id, "node": node, "conceptIds": [node], "levels": [level],
+        "prompt": prompt, "brief": brief, "visual": visual,
+        "answer": {"smiles": want, "inchi": u.inchi_of(want), "name": name, "figure": u.figure(form)},
+        "stereo": False, "why": why, "lookAt": look_at,
+    }
+    POOLS.setdefault(node, []).append(
+        {"id": id, "item": {"kind": "draw", "beat": beat}, "explanation": explanation, "provenance": provenance, "placeholder": True}
+    )
+    u.USES[id] = []
+
+
+def ring_relation_of(smi: str, ipso_smarts: str, idxs: set[int]) -> set[str]:
+    """ortho / meta / para / ipso / off for each atom index, measured from the ring carbon bonded to the ipso group."""
+    m = u.mol(smi)
+    ring = set(m.GetRingInfo().AtomRings()[0])
+    hit = m.GetSubstructMatch(Chem.MolFromSmarts(ipso_smarts))
+    ipso = [n.GetIdx() for n in m.GetAtomWithIdx(hit[0]).GetNeighbors() if n.GetIdx() in ring][0]
+    names = {0: "ipso", 1: "ortho", 2: "meta", 3: "para"}
+    return {names[len(Chem.GetShortestPath(m, ipso, i)) - 1] if i != ipso else "ipso" for i in idxs if i in ring} | (
+        {"off"} if any(i not in ring for i in idxs) else set())
+
+
+def node_phenol() -> None:
+    node = "u2-phenol"
+    ph, al = PKA["phenol"], PKA["alcohol"]
+    phenol = "Oc1ccccc1"
+    # WORKED (L0): where can the charge go, 4- against 3-cyanophenoxide.
+    p_cn, m_cn = "N#Cc1ccc(O)cc1", "N#Cc1cccc(O)c1"
+    rp, rm = reaches_group(p_cn), reaches_group(m_cn)
+    mcq(node, "u2-phen-worked",
+        "Two cyanophenols lose H+. Pick the phenoxide whose charge can reach the nitrile N.",
+        [("m", "3-Cyanophenoxide, CN meta to the O", "Push the pair round and the charge lands on the two ortho carbons and the para carbon. The meta carbon holding CN is never one of them."),
+         ("p", "4-Cyanophenoxide, CN para to the O", "The charge reaches the para carbon, and the CN there can take it onto its N in one more push. A resonance form puts the minus on N."),
+         ("both", "Both of them", "Only one CN sits on a carbon the charge reaches. The meta one is skipped.")],
+        "p" if rp and not rm else None, "p",
+        "Worked example. Draw each phenoxide, because acidity is argued on the base. Push the O's charge round the ring: it lands ortho and para. A para CN takes it one step further, onto its N. A meta CN cannot, so it helps only by pulling through the bonds. A withdrawing group makes a phenol more acidic either way, but only ortho or para can share the charge.",
+        pv(f"RDKit ResonanceMolSupplier: a form with the phenoxide O neutral and the minus on N exists for the para phenoxide ({rp}) and not for the meta one ({rm})", OS_17),
+        P(phenoxide(m_cn), "3-cyanophenoxide", phenoxide(p_cn), "4-cyanophenoxide"), level=0,
+        brief="First step: draw the phenoxide, then ask if the group sits ortho or para to the O, where resonance reaches.")
+    # meet (L0): phenol against cyclohexanol, course values shown.
+    chx = "OC1CCCCC1"
+    e = round(pka_of(chx) - pka_of(phenol))
+    mcq(node, "u2-phen-meet-why",
+        f"Phenol or cyclohexanol (pKa: phenol {g(ph)}, alcohol {g(al)}). Pick the stronger acid.",
+        [("chx", "Cyclohexanol", f"Its pKa, {g(al)}, is the higher one, so it is the weaker acid. Its alkoxide has nowhere to spread the charge."),
+         ("ph", "Phenol", f"Its pKa, {g(ph)}, is lower. Phenoxide spreads its charge into the ring, so phenol lets go of H+ more easily."),
+         ("eq", "They are equally strong", "Both are R-OH, but what the O is bonded to differs. A ring next to the O changes the base.")],
+        "ph" if pka_of(phenol) < pka_of(chx) else None, "ph",
+        f"Ethanol and phenol are both R-OH. What is bonded to the O decides how acidic it is. The gap is {g(al)} − {g(ph)} = {g(round(al - ph, 1))}, so phenol is about {tenpow(e)} times stronger, a million times.",
+        pv(f"course pKa table: {site_of(chx)} {pka_of(chx)}, {site_of(phenol)} {pka_of(phenol)}; the base's charge sites from RDKit", OS_17),
+        P(phenol, "phenol", chx, "cyclohexanol"), level=0,
+        brief="Lower pKa means the stronger acid. Then ask where each base can put its charge.")
+    # meet (L0): which carbons carry phenoxide's charge, by position.
+    pho = "[O-]c1ccccc1"
+    pos = ring_relation_of(pho, "[O-]c", charge_carriers(pho))
+    mcq(node, "u2-phen-meet-reach",
+        "Phenoxide's charge spreads into the ring. Pick the ring carbons that carry it.",
+        [("m", "The two meta carbons", "The charge moves one double bond at a time, so it jumps over the meta carbons."),
+         ("all", "All five other ring carbons", "It never lands on meta. Only every other carbon from the O gets it."),
+         ("op", "Both ortho carbons and the para carbon", "Each push moves the charge two atoms along, so it lands next door to the C-O carbon and straight across from it.")],
+        "op" if pos == {"ortho", "para"} else None, "op",
+        "Phenoxide's charge lands on the ortho and para carbons. A group sitting on one of those carbons can share the charge by resonance. A group at meta cannot.",
+        pv(f"RDKit ResonanceMolSupplier: charged ring carbons sit at {sorted(pos)} to the C-O carbon", OS_17),
+        S(pho, "phenoxide"), level=0)
+    # why (L1): argue on the base.
+    po, eo = len(charge_carriers(pho)), len(charge_carriers("CC[O-]"))
+    mcq(node, "u2-phen-why-base",
+        "Pick the reason phenol's acidity is judged on phenoxide, the base it makes.",
+        [("bond", "Phenol's O-H bond is the weak part", "A common mix-up. The O-H bonds are much alike. What differs is how well the base left behind holds its charge."),
+         ("base", "A steadier base lets the acid give up H+", "Phenoxide spreads its charge onto the ring, so it is steady. The steadier the base an acid makes, the more readily the acid gives up H+."),
+         ("ring", "The ring pulls the H off the O", "The ring does not take the proton. A base does. The ring steadies what is left.")],
+        "base" if po > 0 and eo == 0 else None, "base",
+        "Acidity is argued on the conjugate base. A group that spreads the base's charge makes the acid stronger, and one that piles charge up makes it weaker.",
+        pv(f"RDKit ResonanceMolSupplier: phenoxide's charge reaches {po} ring carbons, ethoxide's {eo}", OS_17),
+        P(phenol, "phenol", pho, "phenoxide"), level=1)
+    # L1: a donor weakens the acid.
+    cre = "Cc1ccc(O)cc1"
+    k = substituent_kind("Cc1ccccc1")
+    derived = "ph" if k in ("ind_donor", "res_donor") and ref_phenol(phenol) < ref_phenol(cre) else None
+    mcq(node, "u2-phen-cresol",
+        "A CH3 sits para to phenol's OH. Pick the stronger acid.",
+        [("cre", "4-Methylphenol", "CH3 pushes a little density into the ring, which piles charge back onto the phenoxide O. That makes this the weaker acid."),
+         ("eq", "They are equally strong", "A CH3 is not a spectator. It pushes density in, and that changes the base."),
+         ("ph", "Phenol", "With no group pushing density back onto the O, phenoxide stays the steadier base. Phenol is the stronger acid.")],
+        derived, "ph",
+        "Phenols with a donor on the ring are less acidic, because the donor concentrates the base's charge. CH3 is a weak donor, so 4-methylphenol is a little weaker than phenol.",
+        pv(f"substituent class from RDKit: CH3 is {k}; the order matches OpenStax 17.2 Table 17.1", OS_17),
+        P(phenol, "phenol", cre, "4-methylphenol"), level=1)
+    # L1: a para C=O withdraws by resonance (plan item changed: compared with phenol, the meta isomer has no cited value).
+    hb = "O=Cc1ccc(O)cc1"
+    derived = "hb" if reaches_group(hb) and ref_phenol(hb) < ref_phenol(phenol) else None
+    mcq(node, "u2-phen-ald-para",
+        "A CHO sits para to phenol's OH. Pick the stronger acid.",
+        [("hb", "4-Hydroxybenzaldehyde", "The phenoxide charge reaches the para carbon, and the CHO takes it onto its own O. A base that spreads its charge further is steadier."),
+         ("ph", "Phenol", "Phenoxide's charge stops at the ring carbons. The para CHO gives it one more place to go."),
+         ("eq", "They are equally strong", "The CHO is in a place the charge reaches, so it changes the base.")],
+        derived, "hb",
+        "A withdrawing group at ortho or para can take phenoxide's charge onto itself by resonance. That steadies the base, so 4-hydroxybenzaldehyde is the stronger acid.",
+        pv("RDKit ResonanceMolSupplier: a form puts the minus on the CHO oxygen; the order matches OpenStax 17.2 Worked Example 17.1 and Table 17.1", OS_17),
+        P(phenol, "phenol", hb, "4-hydroxybenzaldehyde"), level=1)
+    # MIX-UP 1 (L1): position matters.
+    m_hb = "O=Cc1cccc(O)c1"
+    mcq(node, "u2-phen-slip-place",
+        "A student says a CHO steadies phenoxide the same way wherever it sits. Find the slip.",
+        [("never", "A CHO never helps a phenol", "A CHO withdraws. At para it takes the charge onto its O, and 4-hydroxybenzaldehyde is a stronger acid than phenol."),
+         ("reach", "Only ortho or para can take the charge", "At ortho or para a resonance form puts phenoxide's charge on the C=O oxygen. At meta no form does, so only the pull through the bonds is left."),
+         ("none", "There is no slip", "Push the charge round each phenoxide. It reaches a para CHO and misses a meta one.")],
+        "reach" if reaches_group(hb) and not reaches_group(m_hb) else None, "reach",
+        "A common mix-up. A withdrawing group works by two routes. At ortho and para it can take the charge by resonance. At meta only induction, the pull through the bonds, is left.",
+        pv("RDKit ResonanceMolSupplier: the para CHO oxygen takes the minus in one form, the meta one in none", OS_17),
+        P(phenoxide(m_hb), "3-formylphenoxide", phenoxide(hb), "4-formylphenoxide"), level=1)
+    # The nitrophenol item moves here from u2-ewg-edg (plan); see main().
+    # LADDER (L2): four phenols the cited table holds (plan's 3-nitrophenol swapped for 4-aminophenol, no cited value).
+    cards_smi = {"no2": "Oc1ccc([N+](=O)[O-])cc1", "ph": phenol, "me": cre, "nh2": "Nc1ccc(O)cc1"}
+    parent = {"no2": "[O-][N+](=O)c1ccccc1", "me": "Cc1ccccc1", "nh2": "Nc1ccccc1"}
+    score = {"res_withdrawer": 0, "none": 1, "ind_donor": 2, "res_donor": 3}
+    kinds = {kk: (substituent_kind(v) if kk in parent else "none") for kk, v in {**{"ph": phenol}, **parent}.items()}
+    derived_order = sorted(cards_smi, key=lambda kk: score[kinds[kk]])
+    if sorted(cards_smi, key=lambda kk: ref_phenol(cards_smi[kk])) != derived_order:
+        fail(f"u2-phen-ladder: rubric order {derived_order} disagrees with OpenStax 17.2")
+    ladder(node, "u2-phen-ladder",
+           [("no2", "4-Nitrophenol", cards_smi["no2"], "NO2 para to the O takes the charge onto its own O by resonance, and pulls as well."),
+            ("ph", "Phenol", phenol, "No group helps or hurts. The ring alone spreads the charge."),
+            ("me", "4-Methylphenol", cre, "CH3 pushes a little density in through the sigma bond, so the base is a bit less steady."),
+            ("nh2", "4-Aminophenol", cards_smi["nh2"], "NH2 pushes its lone pair into the ring by resonance, the strongest push here.")],
+           derived_order,
+           "Rank these phenols, strongest acid first.",
+           "Ask what each group does to phenoxide's charge: take it, leave it or push more in.",
+           "acidity", ("Strongest acid", "Weakest acid"),
+           "Rank 4-nitrophenol, phenol, 4-methylphenol and 4-aminophenol by acidity, strongest first.",
+           ("4-Nitrophenol, phenol, 4-methylphenol, then 4-aminophenol.", "A withdrawer spreads the base's charge and strengthens the acid. A donor concentrates it and weakens the acid, and a resonance donor more than CH3.", "Classify each group first: resonance withdrawer, none, weak donor, resonance donor."),
+           [("reversed", ["nh2", "me", "ph", "no2"], "ordering_is_reversed", ("The right ladder read from the other end.", "Each step is right, but the track wants the strongest acid first.", "Put 4-nitrophenol in the first position.")),
+            ("swap", ["no2", "me", "ph", "nh2"], "ordering_one_adjacent_pair_swapped", ("4-Methylphenol went in above phenol.", "CH3 is a donor. A donor concentrates the base's charge, so 4-methylphenol is the weaker acid.", "Compare phenol with the CH3 one."))],
+           "Phenols with a withdrawer are more acidic, because the group spreads the negative charge. Phenols with a donor are less acidic, because it concentrates the charge.",
+           pv("group class from RDKit (resonance withdrawer, none, inductive donor, resonance donor); the order matches OpenStax 17.2 Table 17.1", OS_17),
+           (node,))
+    # DRAWING (L3), last: the form of 4-nitrophenoxide with the charge on the nitro group.
+    np_ = "Oc1ccc([N+](=O)[O-])cc1"
+    draw_form(node, "u2-phen-draw-nitro",
+              "Push 4-nitrophenoxide's charge onto the nitro group. Draw that form.",
+              "The O keeps a double bond to the ring. The ring bonds shift. N ends up with a plus and two O minus.",
+              S(phenoxide(np_), "4-nitrophenoxide"),
+              phenoxide(np_), "[O-][N+]([O-])=C1C=CC(=O)C=C1", "4-nitrophenoxide, charge on the nitro group",
+              "The pair on O makes a C=O, each ring double bond shifts one place, and the last push puts the minus on a nitro O.",
+              "Start at the O minus. Push its pair into a C=O, then walk the ring double bonds toward the nitro carbon.",
+              "A para nitro group can take phenoxide's charge onto its own O. That extra form is why 4-nitrophenol is so much more acidic than phenol.",
+              pv("the drawn form is one of RDKit's ResonanceMolSupplier contributors of 4-nitrophenoxide; graded on RDKit's standard InChI; the order with phenol matches OpenStax 17.2 Table 17.1", OS_17),
+              3)
+
+
+# ---------------------------------------------------------------------------
+# 30 Nov 2026 (UNIT-2-PLAN, Lessons): a worked example and two say-why mix-ups
+# for the five lessons this script writes. DRAFT. Same rules: every answer is
+# derived or checked here, the worked example's brief is the plan's first step.
+# ---------------------------------------------------------------------------
+
+def place(node: str, id: str, at: int) -> None:
+    pool = POOLS[node]
+    hit = [x for x in pool if x.get("id") == id]
+    if len(hit) != 1:
+        fail(f"place: {id} not in {node}")
+        return
+    pool.remove(hit[0])
+    pool.insert(at if at >= 0 else len(pool) + 1 + at, hit[0])
+
+
+def worked_and_mixups() -> None:
+    # ---- u2-induction ----
+    node = "u2-induction"
+    fb = {"two": "CCC(F)C(=O)O", "three": "CC(F)CC(=O)O", "none": "CCCC(=O)O"}
+    d = {kk: halogen_distance(v) for kk, v in fb.items()}
+    near = min((kk for kk in d if d[kk] is not None), key=lambda kk: d[kk])
+    mcq(node, "u2-ind-worked",
+        "Rank butanoic acid and its 2- and 3-fluoro versions. Pick the strongest acid.",
+        [("three", "3-Fluorobutanoic acid", "Its F is one bond farther from the carboxylate than the 2-fluoro acid's. The pull fades over that bond."),
+         ("none", "Butanoic acid", "With no F, nothing extra steadies its carboxylate. It is the weakest of the three."),
+         ("two", "2-Fluorobutanoic acid", "Its F sits on the carbon next to the acid group, the closest of the three. That pull steadies the carboxylate most.")],
+        near, "two",
+        "Worked example. Draw each conjugate base: the charge sits on the same CO2 minus in all three, so resonance is the same. Then look for the electronegative atom. F next to the acid group pulls more than F one carbon farther out, and none pulls least. So 2-fluoro beats 3-fluoro beats butanoic acid.",
+        pv(f"graph distance from F to the carboxyl carbon: 2-fluoro {d['two']}, 3-fluoro {d['three']} bonds; the order follows the distance rule taught in u2t-ind-distance", OS_2),
+        P(fb["three"], "3-fluorobutanoic acid", fb["two"], "2-fluorobutanoic acid"),
+        brief="First step: draw the base each acid makes, then find the electronegative atom nearest its charge.", level=0)
+    fa = "OC(=O)CF"
+    mcq(node, "u2-ind-slip-bond",
+        "A student says F weakens the O-H bond, so the acid is stronger. Find the slip.",
+        [("base", "Judge the base, not the O-H bond", "F's pull reaches the carboxylate and spreads its negative charge. A steadier base is what makes the acid stronger."),
+         ("far", "F is too far away to matter", "F sits on the carbon next to the acid group, close enough for a strong pull."),
+         ("none", "There is no slip", "The O-H bonds of these acids are much alike. The difference lies in the base each one leaves.")],
+        "base" if halogen_distance(fa) is not None and not halogen_resonance_path(fa) else None, "base",
+        "A common mix-up. Induction is argued on the conjugate base. The pull spreads the base's negative charge, and a steadier base means a stronger acid.",
+        pv("RDKit: F one bond from the carboxyl carbon, sp3 carbon between, so only induction acts, on the carboxylate", OS_2),
+        P("CC(=O)O", "acetic acid", fa, "fluoroacetic acid"), level=1)
+    cl = {"a": "OC(=O)CCl", "c": "OC(=O)CCCCl"}
+    mcq(node, "u2-ind-slip-far",
+        "A student says Cl pulls as hard from three carbons away as from next door. Find the slip.",
+        [("none", "There is no slip", "The two acids differ, so distance must matter. The near Cl gives the stronger acid."),
+         ("count", "It depends on the number of Cl only", "Each acid has one Cl. Only the distance differs, and it changes the acid."),
+         ("fade", "Each bond weakens the pull", "The pull passes along one sigma bond at a time and loses strength at each. Three carbons out, little is left.")],
+        "fade" if halogen_distance(cl["a"]) < halogen_distance(cl["c"]) and ref(cl["a"]) < ref(cl["c"]) else None, "fade",
+        "A common mix-up. Induction fades with every sigma bond it passes through. A close electronegative atom pulls harder than a far one.",
+        pv("graph distance from Cl to the carboxyl carbon; the order matches the textbook reference pKa values", OS_2),
+        P(cl["a"], "chloroacetic acid", cl["c"], "4-chlorobutanoic acid"), level=1)
+
+    # ---- u2-keq-pka ----
+    node = "u2-keq-pka"
+    ba, mam = "OC(=O)c1ccccc1", "C[NH3+]"
+    used, formed = pka_of(ba), pka_of(mam)
+    mcq(node, "u2-keq-worked",
+        f"Benzoic acid (pKa {g(used)}) meets methylamine (methylammonium pKa {g(formed)}). Pick the favoured side.",
+        [("r", "The reactants", "The acid on the left is the stronger one. A proton moves away from a stronger acid."),
+         ("p", "The products", f"Methylammonium, pKa {g(formed)}, is the weaker acid, so the equilibrium rests on its side."),
+         ("e", "Neither side", f"The two pKa values are {g(formed - used)} units apart. One side clearly wins.")],
+        "p" if formed > used else None, "p",
+        f"Worked example. Find the acid on each side: benzoic acid, pKa {g(used)}, and methylammonium, pKa {g(formed)}. The equilibrium rests on the weaker acid, methylammonium, so the products win. {keq_line(formed, used)}, far past one, so it runs essentially one way.",
+        pv(f"course pKa table: {site_of(ba)} {used}, {site_of(mam)} {formed}", OS_2),
+        P(ba, "benzoic acid", "CN", "methylamine"), level=0,
+        brief="First step: find the acid on each side of the arrow, the one you start with and the one you would make.")
+    ac, wat = PKA["carboxylic_acid"], PKA["water"]
+    mcq(node, "u2-keq-slip-stronger",
+        f"A student says acetic acid and hydroxide sit on the stronger acid's side. Find the slip.",
+        [("weaker", "It rests on the weaker acid", f"The proton ends on the base that holds it best. Water, pKa {g(wat)}, is the weaker acid, so the products win."),
+         ("even", "Neither side is favoured", f"The pKa values, {g(ac)} and {g(wat)}, are far apart. One side wins clearly."),
+         ("none", "There is no slip", "The stronger acid gives its proton away. Its side is the one that empties.")],
+        "weaker" if favoured("CC(=O)O", "[OH-]") == "products" else None, "weaker",
+        f"A common mix-up. An equilibrium rests on the weaker acid. Acetic acid is {g(ac)} and water {g(wat)}, so water is the weaker acid and {keq_line(wat, ac)}.",
+        pv("course pKa table: the acid formed has the higher pKa, so the products win", OS_2),
+        P("CC(=O)O", "acetic acid", ("atom", "OH⁻"), "hydroxide"), level=1,
+        brief=f"pKa: acetic acid {g(ac)}, water {g(wat)}.")
+    ket = PKA["ketone_alpha_ch"]
+    e = int(round(wat - ket))
+    mcq(node, "u2-keq-slip-zero",
+        f"A student says Keq near {tenpow(e)} means no enolate forms at all. Find the slip.",
+        [("big", "That Keq is large", "A negative power of ten is a small number, below one."),
+         ("some", "A small Keq still leaves some product", "Below one means the reactants are favoured, not that nothing forms. A small, steady amount of enolate is always there."),
+         ("none", "There is no slip", "Keq is a ratio. It reaches zero only if no product forms, and it never does here.")],
+        "some" if e < 0 else None, "some",
+        f"A common mix-up. Acetone's C-H is {g(ket)} and water {g(wat)}, so {keq_line(wat, ket)}. That favours the reactants, yet some enolate is always present, and enolate chemistry runs on it.",
+        pv("course pKa table: the gap is read off the ketone alpha C-H and water", OS_2),
+        P("CC(C)=O", "acetone", ("atom", "OH⁻"), "hydroxide"), level=1,
+        brief=f"pKa: acetone α-H {g(ket)}, water {g(wat)}.")
+
+    # ---- u2-resonance ----
+    node = "u2-resonance"
+    bzc = "[CH2+]c1ccccc1"
+    car = charge_carriers(bzc)
+    pos = ring_relation_of(bzc, "[CH2+]c", car)
+    mcq(node, "u2-res-worked",
+        "The benzyl cation's + sits next to the ring. Count the carbons that share it.",
+        [("one", "1, the CH2 carbon", "The CH2 is next to the ring's pi bonds, as an allylic carbon is. Its charge spreads."),
+         ("four", f"{len(car)} carbons", "The CH2, both ortho carbons and the para carbon each carry the + in one form."),
+         ("seven", "All 7 carbons", "The + moves two atoms at a time. It skips the meta carbons and the ring carbon holding the CH2.")],
+        {1: "one", 4: "four", 7: "seven"}.get(len(car)), "four",
+        "Worked example. The CH2+ sits next to the ring's pi system, like the allyl cation in Unit 1. Push the nearest ring pi pair toward it and the + moves to an ortho carbon, the one next door. Keep pushing: it reaches the para carbon, straight across, and the other ortho carbon. It never lands on meta, one further round. Four carbons share it.",
+        pv(f"RDKit ResonanceMolSupplier: + on {len(car)} carbons, ring positions {sorted(pos)}", OS_15),
+        S(bzc, "benzyl cation"), level=0,
+        brief="First step: find the charge next to the ring's pi bonds, and push the nearest pi pair toward it.")
+    benz = cc_lengths("c1ccccc1")
+    mcq(node, "u2-res-slip-flip",
+        "A student says benzene flips back and forth between its two Kekule forms. Find the slip.",
+        [("blend", "The forms are drawings of one blend", f"Benzene is one molecule all the time. All six C-C bonds are the same length, about {sum(benz) / len(benz):.2f} angstroms in a computed geometry."),
+         ("one", "Only one Kekule form is real", "Neither form is real alone. Each puts the double bonds in fixed places, and the real bonds are all the same."),
+         ("none", "There is no slip", "A flipping molecule would show long and short bonds at any moment. Benzene never does.")],
+        "blend" if max(benz) - min(benz) < 0.01 else None, "blend",
+        "A common mix-up. Resonance forms are drawings, not states. Benzene is one blend of its two forms, so its six C-C bonds are equal all the time.",
+        pv(f"MMFF geometry of benzene: ring C-C {min(benz):.3f} to {max(benz):.3f} angstroms", OS_15),
+        S("c1ccccc1", "benzene"), level=1)
+    mcq(node, "u2-res-slip-every",
+        "A student says a charge next to a ring reaches every ring carbon. Find the slip.",
+        [("meta", "It misses the meta carbons", "In the benzyl cation the + lands on the ortho and para carbons only. Each push moves it two atoms, so meta is never reached."),
+         ("none", "There is no slip", "Draw every form of the benzyl cation. No form puts the + on a meta carbon."),
+         ("ring", "It never enters the ring at all", "It does enter, on the ortho and para carbons, through the ring's pi bonds.")],
+        "meta" if "meta" not in pos and {"ortho", "para"} <= pos else None, "meta",
+        "A common mix-up. A charge next to a ring reaches every other carbon: ortho and para, never meta. That is why ortho and para matter later.",
+        pv(f"RDKit ResonanceMolSupplier: benzyl cation + at {sorted(pos)}", OS_15),
+        S(bzc, "benzyl cation"), level=1)
+
+    # ---- u2-ewg-edg ----
+    node = "u2-ewg-edg"
+    bza, dma = "O=Cc1ccccc1", "CN(C)c1ccccc1"
+    kb, kd = substituent_kind(bza), substituent_kind(dma)
+    mcq(node, "u2-ewg-worked",
+        "Pick the ring an electrophile attacks faster, benzaldehyde or N,N-dimethylaniline.",
+        [("dma", "N,N-Dimethylaniline", "The N bonded to the ring has a lone pair. It donates into the ring, putting extra density on the ortho and para carbons."),
+         ("same", "Both at the same rate", "One group gives electrons and the other takes them, so the rates cannot match."),
+         ("bza", "Benzaldehyde", "The CHO's C=O pulls density out of the ring, leaving ortho and para electron poor. This ring is slower.")],
+        "dma" if kd == "res_donor" and kb == "res_withdrawer" else None, "dma",
+        "Worked example. Look at the atom bonded to each ring. NMe2's N has a lone pair, so it donates by resonance and puts charge on ortho and para. CHO's carbon is in a C=O, so it withdraws by resonance and leaves those carbons poor. An electrophile wants electrons, so the dimethylaniline ring reacts faster than benzene and benzaldehyde slower.",
+        pv(f"SMARTS class of the atom bonded to the ring: NMe2 {kd}, CHO {kb}", OS_16),
+        P(bza, "benzaldehyde", dma, "N,N-dimethylaniline"), level=0,
+        brief="First step: look at the atom bonded to the ring. A lone pair there donates, a C=O or N=O there withdraws.")
+    clb = "Clc1ccccc1"
+    sites = u.charge_sites(clb, "[Cl]c")
+    mcq(node, "u2-ewg-slip-both",
+        "A student says Cl pulls by induction, so it cannot donate by resonance. Find the slip.",
+        [("pull", "Cl does not pull at all", "Cl is more electronegative than carbon, so it does pull through the sigma bond."),
+         ("both", "Cl does both at once", "Cl pulls through the sigma bond, and its lone pair still donates into the ring. The pull sets the rate, the donation sends attack ortho and para."),
+         ("none", "There is no slip", "Cl's lone pair sits next to the ring's pi system, so it can donate. Both effects act at once.")],
+        "both" if substituent_kind(clb) == "halogen" and sites == {"ortho", "para"} else None, "both",
+        "A common mix-up. One group can act both ways. A halogen pulls by induction, which slows the ring, and donates by resonance, which still decides where attack goes.",
+        pv(f"ring path parity: Cl's lone pair reaches {sorted(sites)}", OS_16, "the halogen anomaly (pull wins for rate) is authored, as in u2t-ewg-halogen"),
+        S(clb, "chlorobenzene"), level=1)
+    nb = "[O-][N+](=O)c1ccccc1"
+    mcq(node, "u2-ewg-slip-on",
+        "A student says NO2 donates because its O atoms have lone pairs. Find the slip.",
+        [("o", "The O pairs reach the ring through N", "They cannot donate through the N, which already has four bonds and a plus. The group pulls instead."),
+         ("none", "There is no slip", "Nitrobenzene's ring is electron poor. A group that donated would make it rich."),
+         ("first", "Only the atom bonded to the ring counts", "The atom bonded to the ring is N, with a plus and no lone pair. Its N=O pulls density out of the ring by resonance.")],
+        "first" if substituent_kind(nb) == "res_withdrawer" else None, "first",
+        "A common mix-up. Only a lone pair on the atom bonded to the ring donates. In NO2 and C=O groups that atom has no pair to give, and the group withdraws.",
+        pv("SMARTS class of the atom bonded to the ring: a charged N, a resonance withdrawer", OS_16),
+        S(nb, "nitrobenzene"), level=1)
+
+    # ---- u2-nomen-priority ----
+    node = "u2-nomen-priority"
+    aba = "CC(=O)c1cccc(C(=O)O)c1"
+    u.check_name(aba, "3-acetylbenzoic acid", "u2-np-worked")
+    rel = u.relation(aba)
+    mcq(node, "u2-np-worked", "Name this compound.",
+        [("five", "5-Acetylbenzoic acid", "That counts the long way round. The short way gives the acetyl the lower number, 3."),
+         ("four", "4-Acetylbenzoic acid", "C4 is straight across from the acid carbon. Here one carbon sits between the two groups."),
+         ("three", "3-Acetylbenzoic acid", "The acid outranks the ketone, so benzoic acid is the parent and its carbon is C1. The acetyl is two bonds round, at C3.")],
+        "three" if principal(aba) == "carboxylic acid" and rel == "meta" else None, "three",
+        "Worked example. The acid beats the ketone in suffix priority, so the parent is benzoic acid. Its carbon is C1. The ketone becomes the prefix acetyl, and the lowest locant reaches it at 3.",
+        pv(f"SMARTS priority scan finds {principal(aba)}; ring path {rel}; name checked by OPSIN", OS_NAME),
+        S(aba, "the compound to name"), level=0,
+        brief="First step: find the highest-priority group. It sets the parent and sits at C1.")
+    bba = "Brc1ccc(C(=O)O)cc1"
+    u.check_name(bba, "4-bromobenzoic acid", "u2-np-slip-alpha")
+    mcq(node, "u2-np-slip-alpha",
+        "A student calls this bromobenzene, as bromo is first alphabetically. Find the slip.",
+        [("suffix", "Suffix priority sets the parent", "The acid outranks every other group here, so the parent is benzoic acid. Alphabetical order only lists the prefixes."),
+         ("bromo", "Bromo outranks the acid", "A halogen is only ever a prefix. It never sets the suffix."),
+         ("none", "There is no slip", "The acid group takes the suffix, so the name is 4-bromobenzoic acid.")],
+        "suffix" if principal(bba) == "carboxylic acid" else None, "suffix",
+        "A common mix-up. Suffix priority sets the parent name. Alphabetical order only decides the order of the prefixes.",
+        pv(f"SMARTS priority scan finds {principal(bba)}; name checked by OPSIN", OS_NAME),
+        S(bba, "the compound to name"), level=1)
+    tbp = "CC(C)(C)c1cccc(O)c1"
+    u.check_name(tbp, "3-tert-butylphenol", "u2-np-slip-big")
+    mcq(node, "u2-np-slip-big",
+        "A student gives the bulky tert-butyl group C1 in 3-tert-butylphenol. Find the slip.",
+        [("alpha", "Alphabetical order picks C1", "Alphabetical order only breaks ties among prefixes. It never picks the parent's carbon."),
+         ("parent", "The parent group's carbon is C1", "OH names the parent, phenol, so its carbon is C1. The other groups then get the lowest numbers, whatever their size."),
+         ("none", "There is no slip", "Size plays no part in numbering. The OH carbon is C1.")],
+        "parent" if principal(tbp) == "alcohol" else None, "parent",
+        "A common mix-up. Size never sets the numbering. The parent group is C1 and the rest get the lowest set of numbers.",
+        pv(f"SMARTS priority scan finds {principal(tbp)}; name checked by OPSIN", OS_NAME),
+        S(tbp, "the compound to name"), level=1)
+
+    for n, w in (("u2-induction", "u2-ind-worked"), ("u2-keq-pka", "u2-keq-worked"), ("u2-resonance", "u2-res-worked"),
+                 ("u2-ewg-edg", "u2-ewg-worked"), ("u2-nomen-priority", "u2-np-worked")):
+        place(n, w, 0)
+    for n, a, b in (("u2-induction", "u2-ind-slip-bond", "u2-ind-slip-far"), ("u2-keq-pka", "u2-keq-slip-stronger", "u2-keq-slip-zero"),
+                    ("u2-resonance", "u2-res-slip-flip", "u2-res-slip-every"), ("u2-ewg-edg", "u2-ewg-slip-both", "u2-ewg-slip-on"),
+                    ("u2-nomen-priority", "u2-np-slip-alpha", "u2-np-slip-big")):
+        size = len(POOLS[n])
+        place(n, a, max(2, size // 3))
+        place(n, b, max(4, (2 * size) // 3))
+
+
+def move_nitrophenol() -> None:
+    """u2t-ewg-nitrophenol moves from u2-ewg-edg to u2-phenol (plan), played before the ladder and the drawing."""
+    hit = [x for x in POOLS["u2-ewg-edg"] if x.get("id") == "u2t-ewg-nitrophenol"]
+    if len(hit) != 1:
+        fail("u2t-ewg-nitrophenol not found in u2-ewg-edg")
+        return
+    entry = hit[0]
+    POOLS["u2-ewg-edg"].remove(entry)
+    entry["item"]["beat"]["node"] = "u2-phenol"
+    entry["item"]["beat"]["conceptIds"] = ["u2-phenol"]
+    pool = POOLS["u2-phenol"]
+    at = [i for i, x in enumerate(pool) if x.get("id") == "u2-phen-ladder"][0]
+    pool.insert(at, entry)
+
+
+# ---------------------------------------------------------------------------
+# Stage quizzes A and C (UNIT-2-PLAN "Checkpoints and test-outs", built 30 Nov
+# 2026), in Unit 1's quiz shape: a map node with role "quiz" whose own pool plays
+# as one in-a-row run. Every item is L2 or L3, mixes that stage's ideas, carries
+# the plan's spaced items where one can be derived or sourced, and asks nothing a
+# lesson before it has not taught. DRAFTS, like every entry here.
+#
+# u2-quiz-a is assembled in content/u2energy/pools.ts: two of its items stand on
+# an energy diagram, which only that file draws. This script writes the other
+# four into U2T_QUIZ_A (not a pool of its own), and u2energy puts them in order.
+# Not built: u2-qa-calc (the plan asks the owner whether a typed Keq is L2 or L3
+# and writes no proposal); u2-qc-space-pyrrole (whether a pyrrol-1-yl N donates
+# to a benzene ring is a claim RDKit cannot derive, and no source is cited).
+# ---------------------------------------------------------------------------
+
+QA, QC = "u2-quiz-a", "u2-quiz-c"
+TOPIC_ALL[QA] = "pka_and_acidity"
+TOPIC_ALL[QC] = "phenols"
+
+
+def concepts_of(node: str, id: str, concepts: tuple[str, ...]) -> None:
+    """Point a quiz item at the lesson concepts it tests (scenario() and keq_size() default to the node)."""
+    hit = [e for e in POOLS[node] if e.get("id") == id]
+    if len(hit) != 1:
+        fail(f"concepts_of: {id} not in {node}")
+        return
+    hit[0]["item"]["beat"]["conceptIds"] = list(concepts)
+
+
+def o_minus_spread(base: str) -> set[int]:
+    """Carbons that take the O minus in a contributor where that O is neutral (the charge really moved off O)."""
+    m = u.mol(base)
+    o = [a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() == "O" and a.GetFormalCharge() == -1][0]
+    out: set[int] = set()
+    for f in resonance_forms(base):
+        by = {a.GetIntProp("orig"): a for a in f.GetAtoms()}
+        if by[o].GetFormalCharge() == 0:
+            out |= {i for i, a in by.items() if a.GetFormalCharge() < 0 and a.GetSymbol() == "C"}
+    return out
+
+
+def quiz_a() -> None:
+    node = QA
+    # 1. Rank three chlorobutanoic acids (sort, L2): the Cl's distance to the acid group decides.
+    cb = {"c2": "CCC(Cl)C(=O)O", "c3": "CC(Cl)CC(=O)O", "c4": "OC(=O)CCCCl"}
+    dist = {k: halogen_distance(v) for k, v in cb.items()}
+    derived = sorted(cb, key=lambda k: dist[k])
+    if len(set(dist.values())) != 3:
+        fail("u2-qa-ind-rank: two acids share a Cl distance")
+    ladder(node, "u2-qa-ind-rank",
+           [("c2", "2-Chlorobutanoic acid", cb["c2"], "Cl sits on the carbon next to the acid group, the closest of the three. Its pull steadies the carboxylate most."),
+            ("c3", "3-Chlorobutanoic acid", cb["c3"], "Cl is one bond farther out. The pull fades over that bond, so it helps less."),
+            ("c4", "4-Chlorobutanoic acid", cb["c4"], "Cl is at the far end of the chain. Little of its pull is left by the time it reaches the carboxylate.")],
+           derived,
+           "Rank these acids, strongest first.",
+           "Draw each base. The charge sits on the same CO2 minus each time, so look at where the Cl is.",
+           "acidity", ("Strongest acid", "Weakest acid"),
+           "Rank 2-, 3- and 4-chlorobutanoic acid by acidity, strongest first.",
+           ("2-Chloro, then 3-chloro, then 4-chlorobutanoic acid.", "Induction fades with every sigma bond it passes, so the nearest Cl steadies the carboxylate most.", "Count the bonds from Cl to the acid carbon in each."),
+           [("reversed", ["c4", "c3", "c2"], "ordering_is_reversed", ("The right ladder read from the other end.", "Each step is right, but the track wants the strongest acid first.", "Put 2-chlorobutanoic acid first.")),
+            ("swap", ["c3", "c2", "c4"], "ordering_one_adjacent_pair_swapped", ("3-Chloro went in above 2-chloro.", "The Cl next to the acid group is closer to the charge, so it pulls harder.", "Compare the two nearest Cl."))],
+           "Acidity is argued on the conjugate base. The charge is the same carboxylate in all three, so the only difference is how far away the Cl is. The closer it sits, the more it steadies the base.",
+           pv(f"graph distance from Cl to the carboxyl carbon: {dist}; the order follows the distance rule taught in u2-induction", OS_2),
+           ("u2-induction",))
+
+    # 2. Which side wins (L2): ethanol and the amide ion, course pKa values shown.
+    et, nh3 = PKA["alcohol"], PKA["amine_nh"]
+    scenario(node, "u2-qa-keq-side", "CCO", ("atom", "NH₂⁻", "[NH2-]"), "ethanol", "amide ion",
+             f"Ethanol meets the amide ion, NH₂⁻ (pKa: ethanol {g(et)}, ammonia {g(nh3)}). Pick the favoured side.",
+             f"The acid on the left is ethanol, pKa {g(et)}. The acid on the right is ammonia, pKa {g(nh3)}. "
+             f"Ammonia has the higher pKa, so it is the weaker acid and the products win. {keq_line(nh3, et)}, so the step runs one way.",
+             u.L2, brief="Find the acid you start with and the acid you would make. The weaker one holds the proton.")
+    concepts_of(node, "u2-qa-keq-side", ("u2-keq-pka",))
+
+    # 3. Spaced, Unit 1 Stage A (L2): the allyl anion shares its charge, propyl's does not.
+    allyl, propyl = "[CH2-]C=C", "[CH2-]CC"
+    na, np_ = len(charge_carriers(allyl)), len(charge_carriers(propyl))
+    mcq(node, "u2-qa-space-u1-anion",
+        "Propene and propane each have a CH3. Pick the CH3 whose H comes off more easily.",
+        [("same", "They are alike, both are sp3 CH3", "The CH3 carbons match, but the bases they leave do not. Judge the base."),
+         ("ene", "Propene's CH3", f"Its base is the allyl anion from Unit 1. The charge spreads over {na} carbons through the C=C, so that base is steadier."),
+         ("ane", "Propane's CH3", f"Its base keeps the charge on {np_} carbon, with no pi bond next door to share it.")],
+        "ene" if na > np_ else None, "ene",
+        f"Argue on the base, as in the induction lesson. Taking H+ from propene's CH3 leaves the allyl anion, whose charge resonance spreads over {na} carbons, the Unit 1 allylic picture. Propane's base holds its charge on one carbon. The steadier base belongs to the stronger acid.",
+        pv(f"RDKit ResonanceMolSupplier: the allyl anion carries the charge on {na} carbons, the propyl anion on {np_}", OS_2),
+        P("CC=C", "propene", "CCC", "propane"), level=u.L2,
+        brief="Take the H off each CH3 and ask where the base's charge can go.",
+        concepts=("conjugate_base_stability_argument", "resonance_delocalisation"))
+
+    # 4. Say why (L2): 2,2,2-trifluoroethanol against ethanol.
+    tfe = "OCC(F)(F)F"
+    d_o = halogen_distance(tfe, "[OX2H1]")
+    ok = d_o == 3 and n_halogens(tfe, "F") == 3 and ref(tfe) < ref("CCO")
+    mcq(node, "u2-qa-why-cb",
+        "2,2,2-Trifluoroethanol is a stronger acid than ethanol. Pick the reason.",
+        [("bond", "The F atoms weaken the O-H bond", "A common mix-up. The two O-H bonds are much alike. What differs is the base each alcohol leaves."),
+         ("base", "Three F pull on the alkoxide's charge", f"Each F sits {d_o} bonds from the O. Their pull adds up and spreads the alkoxide's negative charge, so that base is steadier."),
+         ("give", "CF3 pushes electrons onto the O", "F is more electronegative than carbon, so CF3 pulls electrons away. A push would make the base less steady.")],
+        "base" if ok else None, "base",
+        "Acidity is argued on the conjugate base. Three F close to the O pull charge off the alkoxide, which steadies it. A steadier base means a stronger acid.",
+        pv(f"graph distance F to O {d_o} bonds, three F; the order matches the textbook reference values (about 12 against about 16), never shown", OS_2),
+        P("CCO", "ethanol", tfe, "2,2,2-trifluoroethanol"), level=u.L2,
+        concepts=("u2-induction", "conjugate_base_stability_argument"))
+
+
+def quiz_c() -> None:
+    node = QC
+    phenol = "Oc1ccccc1"
+    # 1. Rank four phenols (sort, L2): one group of each kind, para to the OH, values in OpenStax 17.2.
+    cards = {"cho": "O=Cc1ccc(O)cc1", "ph": phenol, "me": "Cc1ccc(O)cc1", "nh2": "Nc1ccc(O)cc1"}
+    parent = {"cho": "O=Cc1ccccc1", "me": "Cc1ccccc1", "nh2": "Nc1ccccc1"}
+    score = {"res_withdrawer": 0, "none": 1, "ind_donor": 2, "res_donor": 3}
+    kinds = {k: (substituent_kind(parent[k]) if k in parent else "none") for k in cards}
+    derived = sorted(cards, key=lambda k: score[kinds[k]])
+    if sorted(cards, key=lambda k: ref_phenol(cards[k])) != derived:
+        fail(f"u2-qc-phen-rank: rubric order {derived} disagrees with OpenStax 17.2")
+    if not reaches_group(cards["cho"]):
+        fail("u2-qc-phen-rank: the para CHO no longer takes phenoxide's charge")
+    ladder(node, "u2-qc-phen-rank",
+           [("cho", "4-Hydroxybenzaldehyde", cards["cho"], "A CHO para to the O takes phenoxide's charge onto its own O by resonance."),
+            ("ph", "Phenol", phenol, "No group helps or hurts. The ring alone spreads the charge."),
+            ("me", "4-Methylphenol", cards["me"], "CH3 pushes a little density in through the sigma bond, so the base is a bit less steady."),
+            ("nh2", "4-Aminophenol", cards["nh2"], "NH2 pushes its lone pair into the ring by resonance, the strongest push of the four.")],
+           derived,
+           "Rank these phenols, strongest acid first.",
+           "For each group ask what it does to phenoxide's charge: take it, leave it, or push more in.",
+           "acidity", ("Strongest acid", "Weakest acid"),
+           "Rank 4-hydroxybenzaldehyde, phenol, 4-methylphenol and 4-aminophenol by acidity, strongest first.",
+           ("4-Hydroxybenzaldehyde, phenol, 4-methylphenol, then 4-aminophenol.", "A withdrawer at para takes the base's charge and strengthens the acid. A donor piles charge back on and weakens it, a resonance donor more than CH3.", "Classify each group: resonance withdrawer, none, weak donor, resonance donor."),
+           [("reversed", ["nh2", "me", "ph", "cho"], "ordering_is_reversed", ("The right ladder read from the other end.", "Each step is right, but the track wants the strongest acid first.", "Put 4-hydroxybenzaldehyde first.")),
+            ("swap", ["cho", "ph", "nh2", "me"], "ordering_one_adjacent_pair_swapped", ("4-Aminophenol went in above 4-methylphenol.", "NH2 donates a whole lone pair by resonance. CH3 only pushes a little through a sigma bond, so the amino phenol is the weaker acid.", "Compare the two donors."))],
+           "Phenols with a withdrawer at ortho or para are more acidic, because the group takes the negative charge. Phenols with a donor are less acidic, because it piles the charge back on the O.",
+           pv("group class from RDKit (resonance withdrawer, none, inductive donor, resonance donor) and the resonance reach of the para CHO; the order matches OpenStax 17.2 Table 17.1 and Worked Example 17.1", OS_17),
+           ("u2-phenol",))
+
+    # 2. Name to structure (L2): o/m/p with a parent name, three drawn rings.
+    ca = {"o": "Nc1ccccc1Cl", "m": "Nc1cccc(Cl)c1", "p": "Nc1ccc(Cl)cc1"}
+    target = "m-chloroaniline"
+    mcq(node, "u2-qc-name", "Pick m-chloroaniline.",
+        [("p", "Cl straight across from the NH2", "Across the ring is para. That ring is p-chloroaniline, 4-chloroaniline."),
+         ("m", "Cl one carbon away from the NH2", "NH2 names the parent, aniline, so its carbon is C1. Meta is one carbon further round, C3."),
+         ("o", "Cl next to the NH2", "Next door is ortho. That ring is o-chloroaniline, 2-chloroaniline.")],
+        u.key_by_structure(target, ca), "m",
+        "Aniline is the parent, so the NH2 carbon is C1. Meta means the two groups have one ring carbon between them, so Cl sits at C3.",
+        pv("OPSIN reads the name; the key is the drawn ring that matches it", OS_NAME),
+        {"kind": "structure", "figure": u.figure("Nc1ccccc1"), "name": "aniline, the parent", "large": True},
+        tiles={"o": u.smi_named(ca["o"], "2-chloroaniline", "u2-qc-name::o"), "m": u.smi_named(ca["m"], "3-chloroaniline", "u2-qc-name::m"),
+               "p": u.smi_named(ca["p"], "4-chloroaniline", "u2-qc-name::p")},
+        brief="Find the parent's carbon first. Ortho is next door, meta one further, para straight across.", level=u.L2,
+        concepts=("iupac_nomenclature",))
+
+    # 3. Say why (L2): acetophenone's ring is slow with an electrophile.
+    acp = "CC(=O)c1ccccc1"
+    k = substituent_kind(acp)
+    mcq(node, "u2-qc-ewg-why",
+        "Acetophenone's ring reacts with an electrophile more slowly than benzene. Pick why.",
+        [("pull", "Its C=O pulls ring density onto the O", "The carbon bonded to the ring is in a C=O. Resonance moves ring electrons onto that O, so the ring is poorer, and an electrophile wants electrons."),
+         ("donate", "The C=O oxygen donates its lone pairs", "That O is not bonded to the ring. Only a pair on the atom bonded to the ring can donate."),
+         ("ch3", "Its CH3 pushes density into the ring", "The CH3 sits on the C=O carbon, not on the ring. The group's effect comes from the C=O.")],
+        "pull" if k == "res_withdrawer" else None, "pull",
+        "Look at the atom bonded to the ring. Here it is the C=O carbon, so the group withdraws by resonance and the ring reacts more slowly. It is the same C=O that took phenoxide's charge in 4-hydroxybenzaldehyde.",
+        pv(f"SMARTS class of the atom bonded to the ring: {k}", OS_16),
+        S(acp, "acetophenone"), level=u.L2, concepts=("u2-ewg-edg", "ewg_edg_rubric"))
+
+    # 4. Spaced, Stage B (L2): aromaticity steadies phenoxide; the dienol's O sits on an sp3 carbon.
+    dienol = "OC1C=CC=CC1"
+    po, dn = len(o_minus_spread(phenoxide(phenol))), len(o_minus_spread("[O-]C1C=CC=CC1"))
+    agree = pka_of(phenol) < pka_of(dienol)
+    u.check_name(dienol, "cyclohexa-2,4-dien-1-ol", "u2-qc-space-aromatic")
+    mcq(node, "u2-qc-space-aromatic",
+        "Phenol and cyclohexa-2,4-dien-1-ol each have an O-H on a six ring. Pick the stronger acid.",
+        [("di", "The dienol, its ring has two C=C", "The two C=C cannot help. The O sits on an sp3 carbon, so the base's charge has no path into them."),
+         ("ph", "Phenol", f"Its O is bonded to an aromatic ring carbon, so phenoxide spreads its charge onto {po} ring carbons. The dienol's base keeps it all on O."),
+         ("di_loss", "The dienol, it has no aromatic ring to lose", "Phenoxide keeps its aromatic ring. The ring is what spreads the charge, so it helps phenol.")],
+        "ph" if po > 0 and dn == 0 and agree else None, "ph",
+        "Argue on the base. Phenoxide's O sits on an aromatic ring and resonance spreads its charge round it. The dienol's O sits on an sp3 carbon, which breaks the path, so its alkoxide holds the charge on O alone.",
+        pv(f"RDKit ResonanceMolSupplier: phenoxide's charge reaches {po} ring carbons, the dienolate's {dn}; the course pKa table classes them phenol and alcohol", OS_17),
+        P(phenol, "phenol", dienol, "cyclohexa-2,4-dien-1-ol"), level=u.L2,
+        brief="Take H+ off each O-H. Where can each base put its charge.",
+        concepts=("aromaticity", "conjugate_base_stability_argument"))
+
+    # 5. Suffix priority (L2): 4-hydroxybenzoic acid.
+    hba = "OC(=O)c1ccc(O)cc1"
+    u.check_name(hba, "4-hydroxybenzoic acid", "u2-qc-priority")
+    pr, rel = principal(hba), u.relation(hba)
+    mcq(node, "u2-qc-priority", "Name this compound.",
+        [("carboxy", "4-Carboxyphenol", "That makes phenol the parent. The acid outranks the OH, so the parent is benzoic acid."),
+         ("two", "2-Hydroxybenzoic acid", "C2 is next door to the acid carbon. Here the OH is straight across, at C4."),
+         ("four", "4-Hydroxybenzoic acid", "The acid sets the parent, benzoic acid, and its carbon is C1. The OH becomes the prefix hydroxy, straight across at C4.")],
+        "four" if pr == "carboxylic acid" and rel == "para" else None, "four",
+        "Suffix priority sets the parent. A carboxylic acid outranks an OH, so this is a benzoic acid with the OH as the prefix hydroxy, at C4.",
+        pv(f"SMARTS priority scan finds {pr}; ring path {rel}; name checked by OPSIN", OS_NAME),
+        S(hba, "the compound to name"), level=u.L2, concepts=("iupac_nomenclature",))
+
+    # 6. Halogen (L2): bromobenzene, rate and position together (both taught in u2-ewg-edg).
+    bb = "Brc1ccccc1"
+    sites = u.charge_sites(bb, "[Br]c")
+    mcq(node, "u2-qc-halogen",
+        "Bromobenzene meets an electrophile. Pick its speed against benzene, and where it attacks.",
+        [("fast_op", "Faster, at ortho and para", "Br's lone pair does send attack ortho and para, but its pull through the sigma bond wins for speed. The ring is slower."),
+         ("slow_m", "Slower, at meta", "Br is slow like a withdrawer, but its lone pair still donates to ortho and para. Meta gets no help."),
+         ("slow_op", "Slower, at ortho and para", f"Br pulls through the sigma bond, which slows the ring. Its lone pair still donates to {' and '.join(sorted(sites))}, so attack goes there.")],
+        "slow_op" if substituent_kind(bb) == "halogen" and sites == {"ortho", "para"} else None, "slow_op",
+        "A halogen does two things at once. Its pull sets the speed, a little slower than benzene. Its lone pair sets the place, ortho and para.",
+        pv(f"ring path parity: Br's lone pair reaches {sorted(sites)}", OS_16, "the halogen anomaly (pull wins for rate) is authored, as in u2t-ewg-halogen"),
+        S(bb, "bromobenzene"), level=u.L2, concepts=("u2-ewg-edg", "ewg_edg_rubric"))
+
+    # 7. Drawing (L3), last: name to structure with three groups, so numbers, not o/m/p.
+    cnp = "Oc1ccc([N+](=O)[O-])cc1Cl"
+    m = u.mol(cnp)
+    o = m.GetSubstructMatch(Chem.MolFromSmarts("[OX2H1]c"))[1]
+    steps = {}
+    for a in m.GetAtoms():
+        if a.GetSymbol() in ("Cl", "N"):
+            c = [n.GetIdx() for n in a.GetNeighbors() if n.GetIsAromatic()][0]
+            steps[a.GetSymbol()] = len(Chem.GetShortestPath(m, o, c))
+    if steps != {"Cl": 2, "N": 4}:
+        fail(f"u2-qc-draw: ring positions from the OH carbon are {steps}, not C2 and C4")
+    u.draw_smi(node, "u2-qc-draw",
+               "Draw 2-chloro-4-nitrophenol.",
+               "OH names the parent, phenol, so its carbon is C1. Count round to C2 and C4.",
+               {"kind": "structure", "figure": u.figure("c1ccccc1"), "name": "benzene, the parent ring", "large": True},
+               cnp, "2-chloro-4-nitrophenol",
+               "OH on the ring makes phenol, and its carbon is C1. Cl goes next door at C2 and NO2 straight across at C4.",
+               "Put the OH on one ring carbon. Put Cl on the carbon beside it, and NO2 on the carbon across from the OH.",
+               "With three groups on the ring, numbers replace ortho, meta and para. The parent group is C1, and the others take the lowest numbers.",
+               pv("name checked by OPSIN; ring positions measured from the OH carbon with RDKit; graded on RDKit's standard InChI", OS_NAME),
+               3, ("iupac_nomenclature",))
+
+
+QUIZ_A: list[dict] = []
 
 
 # ---------------------------------------------------------------------------
@@ -1136,21 +1888,29 @@ def ts(v) -> str:
     return json.dumps(v, ensure_ascii=False, indent=2)
 
 
+def entry_ts(e: dict) -> str:
+    if e.get("__ladder__"):
+        spec = {k: v for k, v in e.items() if k != "__ladder__" and v is not None}
+        return "    ladder(" + ts(spec).replace("\n", "\n    ") + "),"
+    if e.get("__match__"):
+        spec = {k: v for k, v in e.items() if k != "__match__"}
+        return "    match(" + ts(spec).replace("\n", "\n    ") + "),"
+    return "    " + ts(e).replace("\n", "\n    ") + ","
+
+
 def emit() -> str:
     out = [header(), "\nexport const U2T_POOLS: UnitPools = {"]
     for node, entries in POOLS.items():
         out.append(f"  {json.dumps(node)}: [")
         for e in entries:
-            if e.get("__ladder__"):
-                spec = {k: v for k, v in e.items() if k != "__ladder__" and v is not None}
-                out.append("    ladder(" + ts(spec).replace("\n", "\n    ") + "),")
-            elif e.get("__match__"):
-                spec = {k: v for k, v in e.items() if k != "__match__"}
-                out.append("    match(" + ts(spec).replace("\n", "\n    ") + "),")
-            else:
-                out.append("    " + ts(e).replace("\n", "\n    ") + ",")
+            out.append(entry_ts(e))
         out.append("  ],")
     out.append("};\n")
+    out.append("/** Four of the Stage A quiz's items (u2-quiz-a, 30 Nov 2026). Not a pool: content/u2energy/pools.ts puts them in play order beside its two diagram items. */")
+    out.append("export const U2T_QUIZ_A: readonly PoolEntry[] = [")
+    for e in QUIZ_A:
+        out.append(entry_ts(e))
+    out.append("];\n")
     out.append("/** The drawing beside each MCQ, keyed by beat id. */")
     out.append("export const U2T_VISUALS: Readonly<Record<string, McqVisual>> = " + ts(u.VISUALS) + ";\n")
     out.append("/** Drawn options, keyed by beat id then option id. */")
@@ -1165,7 +1925,14 @@ def main() -> int:
     node_keq()
     node_resonance()
     node_ewg()
+    node_phenol()
     node_nomen_priority()
+    worked_and_mixups()
+    move_nitrophenol()
+    quiz_a()
+    quiz_c()
+    # u2-quiz-a is assembled in content/u2energy/pools.ts, so its entries leave the pool map here.
+    QUIZ_A.extend(POOLS.pop(QA, []))
     u.check_names()
     idx = u.CORRECT_INDEX
     for i in set(idx):

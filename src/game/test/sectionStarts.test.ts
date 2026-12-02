@@ -129,10 +129,11 @@ describe("the first lesson of every section is open", () => {
 
   it("(g) opens a side quest in a unit the stricter rule calls unreachable once its `after` lessons clear", () => {
     const quest = unit("u3").nodes.find((node) => node.id === "u3-benzylic-br")!;
-    expect(quest.after).toEqual(["u3-halo"]);
-    expect(baseOf([cleared("u3-arenium"), cleared("u3-halo")]).status.units.get("u3")?.reachable).toBe(false);
+    // 30 Nov 2026 (UNIT-3-PLAN): benzylic bromination moved to Stage C, beside benzylic oxidation.
+    expect(quest.after).toEqual(["u3-benzylic-ox"]);
+    expect(baseOf([cleared("u3-arenium"), cleared("u3-benzylic-ox")]).status.units.get("u3")?.reachable).toBe(false);
     expect(statusOf(pathStatus(PATHWAY_UNITS, [cleared("u3-arenium")]).status, quest.id).state).toBe("locked");
-    expect(statusOf(pathStatus(PATHWAY_UNITS, [cleared("u3-arenium"), cleared("u3-halo")]).status, quest.id).state).toBe("open");
+    expect(statusOf(pathStatus(PATHWAY_UNITS, [cleared("u3-arenium"), cleared("u3-benzylic-ox")]).status, quest.id).state).toBe("open");
   });
 
   it("(h) opens a unit's check once all of its lessons are cleared, while Unit 1 is unfinished", () => {

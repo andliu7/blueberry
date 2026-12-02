@@ -736,8 +736,8 @@ def ladder(node: str, id: str, cards: list[tuple[str, str, str, str]], score, pr
         "solution": {"whatHappened": solution[0], "why": solution[1], "lookAt": solution[2]},
         "distractors": [
             {"id": "reversed", "cause": "ordering_is_reversed", "order": list(reversed(order)),
-             "explanation": {"whatHappened": "The right ladder, read from the other end.",
-                             "why": "Every step holds, but the order is upside down, so flip it.",
+             "explanation": {"whatHappened": "This is the right ladder, read from the other end.",
+                             "why": "Every step holds, but the order is upside down. Flip it.",
                              "lookAt": f"Put {cards[0][1][:1].lower() + cards[0][1][1:]} first."}},
             {"id": "top-swap", "cause": "ordering_one_adjacent_pair_swapped", "order": swapped,
              "explanation": {"whatHappened": swap[0], "why": swap[1], "lookAt": swap[2]}},
@@ -886,11 +886,11 @@ def ch1() -> None:
     cands = {"eth": "ethanol", "ether": "dimethyl_ether", "ethane": "ethane"}
     with_oh = [k for k, key in cands.items() if mol(species(key)).HasSubstructMatch(oh)]
     mcq(node, "u0-ctl-tap", "Tap the molecule with an O-H group.",
-        [("eth", "Ethanol", "Right. Its O carries an H: an O-H on a carbon makes an alcohol."),
+        [("eth", "Ethanol", "Its O carries an H. An O-H on a carbon is what makes an alcohol."),
          ("ether", "Dimethyl ether", "Its O sits between two carbons and has no H on it."),
-         ("ethane", "Ethane", "Ethane is only carbon and hydrogen. There is no O at all.")],
+         ("ethane", "Ethane", "Ethane holds nothing but C-H and C-C bonds. It has no O.")],
         with_oh[0] if len(with_oh) == 1 else None, "eth",
-        "An alcohol is an O-H on an sp3 carbon. Ethanol, CH₃CH₂OH, has one; dimethyl ether's O has no H.",
+        "An alcohol is an O-H on an sp3 carbon. Ethanol, CH₃CH₂OH, has one. Dimethyl ether is not an alcohol, because its O sits between two carbons with no H on it.",
         prov("O-H found by SMARTS on each OPSIN structure", "3.1"),
         None, brief="Tap a card, then CHECK.",
         tiles={k: named(key) for k, key in cands.items()}, note=f"O-H found in: {with_oh}")
@@ -901,36 +901,36 @@ def ch1() -> None:
         c = next(a for a in m.GetAtoms() if a.GetSymbol() == "C")
         return int(sum(b.GetBondTypeAsDouble() for b in c.GetBonds() if b.GetOtherAtom(c).GetSymbol() == "O"))
 
-    cards = [("fa", "Formic acid", "formic_acid", "Three bonds to O: a C=O and a C-OH."),
-             ("fm", "Formaldehyde", "formaldehyde", "Two bonds to O, as one C=O double bond."),
-             ("me", "Methanol", "methanol", "One bond to O: a single C-O."),
-             ("ch4", "Methane", "methane", "No O at all: four C-H bonds.")]
+    cards = [("fa", "Formic acid", "formic_acid", "Formic acid's carbon has three bonds to O, two in its C=O plus one in its C-OH."),
+             ("fm", "Formaldehyde", "formaldehyde", "Formaldehyde's carbon has two bonds to O, both in its C=O."),
+             ("me", "Methanol", "methanol", "Methanol's carbon has one bond to O, a single C-O."),
+             ("ch4", "Methane", "methane", "Methane has no O, only four C-H bonds.")]
     ladder(node, "u0-ctl-sort", cards, to_o,
            "Drag these into order, most bonds to O first.",
            "Count the lines from the carbon to O. A double bond counts two.",
            "oxidation_level", "structure_and_bonding", ("Most bonds to O", "Fewest bonds to O"),
            "Rank formic acid, formaldehyde, methanol and methane by bonds from carbon to oxygen, most first.",
-           ("Formic acid (3), then formaldehyde (2), then methanol (1), then methane (0).",
-            "Each line between the carbon and an O is one bond; a double line is two.",
-            "Count the lines from the carbon to each O."),
-           ("The top two are swapped.", "Formic acid has a C=O and a C-OH, three bonds to O; formaldehyde has only its C=O.",
+           ("The order is formic acid (3), then formaldehyde (2), then methanol (1), then methane (0).",
+            "Each line between the carbon and an O is one bond, so a double line counts as two.",
+            "Count the lines from the carbon to each O, since every line is one bond."),
+           ("You have the top two the wrong way round.", "Formic acid has a C=O and a C-OH, three bonds to O. Formaldehyde has only its C=O.",
             "Count the lines to O on the top two again."),
-           "Bonds from carbon to O count up: methane 0, methanol 1, formaldehyde 2, formic acid 3. Orgo II calls this the oxidation level.",
+           "Count the bonds from carbon to O. They go up one at a time, so methane sits at 0, methanol 1, formaldehyde 2 and formic acid 3. Orgo II calls this the oxidation level.",
            prov("bonds from C to O summed by RDKit bond order on each OPSIN structure", "17.7"),
            "structure_and_bonding", figure_kw={"explicit_h": True})
 
     # Match: a drawing to its formula. All four have two carbons, so the H count decides.
     pairs = []
-    for pid, key, why in (("ane", "ethane", "Two carbons joined by a single bond: six H."),
-                          ("ene", "ethene", "A double bond: each carbon has room for two H, four in all."),
-                          ("yne", "ethyne", "A triple bond: one H on each carbon, two in all."),
-                          ("ol", "ethanol", "Ethane's carbons plus an O: six H, one of them on the O.")):
+    for pid, key, why in (("ane", "ethane", "Two carbons joined by a single bond hold six H."),
+                          ("ene", "ethene", "A double bond leaves each carbon room for two H, four in all."),
+                          ("yne", "ethyne", "A triple bond leaves room for one H on each carbon, two in all."),
+                          ("ol", "ethanol", "This is ethane's two carbons plus an O. Of its six H, one sits on the O.")):
         f = formula(species(key))
         shown = re.sub(r"(\d+)", lambda g: "".join("₀₁₂₃₄₅₆₇₈₉"[int(c)] for c in g.group(1)), f)
         pairs.append((pid, name_of(key).capitalize(), shown, why, shown, key, {"explicit_h": True}))
     match(node, "u0-ctl-match", "Match each drawing to its formula.",
           "Tap a drawing, then its formula.",
-          pairs, "A molecular formula counts every atom. More bonds between two carbons leaves room for fewer H.",
+          pairs, "A molecular formula counts every atom. More bonds between two carbons leaves room for fewer H, because each carbon still makes only four bonds.",
           prov("formulas by RDKit CalcMolFormula on the OPSIN structures", "1.1"), "structure_and_bonding")
 
     draw(node, "u0-ctl-draw", "Draw ethanol.",
@@ -938,11 +938,11 @@ def ch1() -> None:
          structure("ethane", "ethane: add an OH to one end"), "ethanol",
          lambda s: formula(s) == "C2H6O" and mol(s).HasSubstructMatch(Chem.MolFromSmarts("[CH3][CH2][OH]")),
          "Ethanol is two carbons with an OH on the end, CH₃CH₂OH.",
-         "Count the carbons, then check the O carries an H.",
+         "Count the carbons, then check the O carries an H, since an O between two carbons would make an ether instead.",
          [("ethane", "ethane", "That is the starting two carbons. Put an OH on one end."),
-          ("methanol", "methanol", "One carbon short. Ethanol has two carbons."),
-          ("ether", "dimethyl_ether", "Same atoms, but the O sits between the carbons. Ethanol keeps its O-H.")],
-         "Ethanol is CH₃CH₂OH: two carbons, and an O-H on the end.",
+          ("methanol", "methanol", "This one is a carbon short. Ethanol has two carbons."),
+          ("ether", "dimethyl_ether", "The atoms are the same, but the O sits between the carbons. Ethanol keeps its O-H.")],
+         "Ethanol is CH₃CH₂OH, two carbons with an O-H on the end. That O-H is what makes it an alcohol.",
          prov("answer and misses from OPSIN names, InChI by RDKit; the answer must match C2H6O and CH3CH2OH by SMARTS", "3.1"))
 
 
@@ -960,70 +960,70 @@ def ch2() -> None:
     node = "u0-bonding"
     nh4 = species("ammonium")
     n = next(a for a in mol(nh4).GetAtoms() if a.GetSymbol() == "N")
-    mcq(node, "u0-bond-fc-nh4", "Four H atoms on one N. Pick the formal charge on that N.",
-        [("p", "+1", "Right. N brings 5 valence electrons but owns only 4 here: one for each bond."),
-         ("z", "0", "Neutral N has three bonds and a lone pair. This N has four bonds and no pair."),
+    mcq(node, "u0-bond-fc-nh4", "This N has four H atoms on it. Pick its formal charge.",
+        [("p", "+1", "N brings 5 valence electrons but owns only 4 here, one for each bond."),
+         ("z", "0", "Neutral N has three bonds plus a lone pair. This N has four bonds and no pair left."),
          ("m", f"{MINUS}1", "A minus means extra electrons. This N has fewer than it brought.")],
         key_where({"p": 1, "z": 0, "m": -1}, n.GetFormalCharge()), "p",
         "Formal charge is valence electrons minus the electrons the atom owns. N in NH₄⁺ owns 4 of its 5, so it is +1.",
         prov("formal charge read from RDKit on ammonia protonated at N", "2.3"), structure("ammonium", pairs=True, charges=False),
-        brief="Count the electrons N owns: one per bond, two per lone pair.", note=f"N formal charge {n.GetFormalCharge()}")
+        brief="Count the electrons N owns. It owns one per bond and two per lone pair.", note=f"N formal charge {n.GetFormalCharge()}")
 
     oh = species("hydroxide")
     o = next(a for a in mol(oh).GetAtoms() if a.GetSymbol() == "O")
-    mcq(node, "u0-bond-fc-oh", "One bond and three lone pairs on O. Pick its formal charge.",
-        [("m", f"{MINUS}1", "Right. O brings 6 and owns 7: three lone pairs plus one from its bond."),
+    mcq(node, "u0-bond-fc-oh", "This O has one bond and three lone pairs. Pick its formal charge.",
+        [("m", f"{MINUS}1", "O brings 6 and owns 7, three lone pairs plus one from its bond."),
          ("z", "0", "Neutral O has two bonds, like water. This O has only one."),
          ("p", "+1", "A plus means the atom owns fewer electrons than it brought. This O owns more.")],
         key_where({"p": 1, "z": 0, "m": -1}, o.GetFormalCharge()), "m",
-        "O in hydroxide has one bond and three lone pairs. It owns 7 electrons against the 6 it brought, so it is minus 1.",
+        "O in hydroxide has one bond and three lone pairs. It owns 7 electrons, one more than the 6 it brought, so it is minus 1.",
         prov("hydroxide made by removing H+ from water; formal charge from RDKit", "2.3"), structure("hydroxide", pairs=True, charges=False),
         note=f"O formal charge {o.GetFormalCharge()}, lone pairs {lone_pairs(o)}")
 
     # Charge on O+ (hydronium), which every protonated alcohol and carbonyl ahead carries (content audit, 23 Oct).
     h3o = species("hydronium")
     o3 = next(a for a in mol(h3o).GetAtoms() if a.GetSymbol() == "O")
-    mcq(node, "u0-bond-fc-h3o", "Three bonds and one lone pair on O. Pick its formal charge.",
-        [("p", "+1", "Right. O brings 6 and owns 5: two in its lone pair plus one from each of three bonds."),
+    mcq(node, "u0-bond-fc-h3o", "This O has three bonds and one lone pair. Pick its formal charge.",
+        [("p", "+1", "O brings 6 and owns 5, two in its lone pair plus one from each of three bonds."),
          ("z", "0", "Neutral O has two bonds and two lone pairs, like water. This O has a third bond."),
          ("m", f"{MINUS}1", "Minus 1 is hydroxide's O, with one bond and three pairs. This O owns fewer than it brought.")],
         key_where({"p": 1, "z": 0, "m": -1}, o3.GetFormalCharge()), "p",
-        "O in hydronium, H₃O⁺, has three bonds and one lone pair. It owns 5 electrons against the 6 it brought, so it is +1.",
+        "O in hydronium, H₃O⁺, has three bonds and one lone pair. It brought 6 electrons but owns only 5, which leaves it at +1.",
         prov("hydronium made by adding H+ to water; formal charge and lone pairs from RDKit", "2.3"),
         structure("hydronium", pairs=True, charges=False),
         note=f"O formal charge {o3.GetFormalCharge()}, lone pairs {lone_pairs(o3)}, bonds {o3.GetTotalDegree()}")
 
     w = next(a for a in mol(species("water")).GetAtoms() if a.GetSymbol() == "O")
-    mcq(node, "u0-bond-lp-water", "Pick how many lone pairs sit on the O in water.",
-        [("two", "Two", "Right. Two bonds use 2 of O's 6 valence electrons; the other 4 make two pairs."),
+    mcq(node, "u0-bond-lp-water", "Count the lone pairs on the O in water.",
+        [("two", "Two", "Two bonds use 2 of O's 6 valence electrons. The other 4 make two pairs."),
          ("one", "One", "One pair is ammonia's N. O has one more valence electron pair to place."),
          ("three", "Three", "Three pairs is hydroxide's O, with one bond. Water's O has two bonds.")],
         key_where({"one": 1, "two": 2, "three": 3}, lone_pairs(w)), "two",
-        "Neutral O makes two bonds and keeps two lone pairs. That is water.",
+        "Neutral O makes two bonds and keeps two lone pairs, as it does in water, because two bonds use 2 of its 6 valence electrons and the other 4 pair up.",
         prov("lone pairs counted from valence electrons, charge and bonds in RDKit", "1.12"), structure("water", pairs=True),
         note=f"lone pairs on O {lone_pairs(w)}")
 
     nn = next(a for a in mol(species("ammonia")).GetAtoms() if a.GetSymbol() == "N")
-    mcq(node, "u0-bond-lp-nh3", "Pick how many lone pairs sit on the N in ammonia.",
-        [("one", "One", "Right. Three bonds use 3 of N's 5 valence electrons; the last 2 are one pair."),
+    mcq(node, "u0-bond-lp-nh3", "Count the lone pairs on the N in ammonia.",
+        [("one", "One", "Three bonds use 3 of N's 5 valence electrons, which leaves the last 2 as one pair."),
          ("zero", "None", "No pair is ammonium, NH₄⁺, where the pair became a fourth bond."),
          ("two", "Two", "Two pairs is water's O. N has one fewer valence electron than O.")],
         key_where({"zero": 0, "one": 1, "two": 2}, lone_pairs(nn)), "one",
-        "Neutral N makes three bonds and keeps one lone pair. That pair is what makes ammonia a base.",
+        "Neutral N makes three bonds and keeps one lone pair, since three bonds use 3 of its 5 valence electrons. That pair is what makes ammonia a base.",
         prov("lone pairs counted in RDKit", "1.12"), structure("ammonia", pairs=True),
         note=f"lone pairs on N {lone_pairs(nn)}")
 
     hyb = {Chem.HybridizationType.SP3: "sp³", Chem.HybridizationType.SP2: "sp²", Chem.HybridizationType.SP: "sp"}
     pairs = []
-    for pid, key, why in (("ane", "ethane", "Four single bonds: four sp3 orbitals."),
-                          ("ene", "ethene", "One double bond: three sp2 orbitals plus a p for the pi bond."),
-                          ("yne", "ethyne", "One triple bond: two sp orbitals plus two p for two pi bonds.")):
+    for pid, key, why in (("ane", "ethane", "Four single bonds use four sp3 orbitals."),
+                          ("ene", "ethene", "A carbon with one double bond uses three sp2 orbitals and keeps a p orbital for the pi bond."),
+                          ("yne", "ethyne", "A carbon with one triple bond uses two sp orbitals and keeps two p orbitals for the two pi bonds.")):
         c = next(a for a in mol(species(key)).GetAtoms() if a.GetSymbol() == "C")
         derived = hyb.get(c.GetHybridization())
         pairs.append((pid, f"Carbon in {name_of(key)}", f"{derived}", why, derived, key))
     match(node, "u0-bond-match-hyb", "Match each carbon to its hybridisation.",
-          "Count the groups around carbon: four, three or two.",
-          pairs, "Single bonds only: sp3. One double bond: sp2. A triple bond: sp.",
+          "Count the groups around carbon. There will be four, three or two.",
+          pairs, "Only single bonds means sp3. One double bond means sp2, and a triple bond means sp, because each pi bond needs one p orbital left unhybridised.",
           prov("hybridisation from RDKit Atom.GetHybridization", "1.8 to 1.10"), "structure_and_bonding")
 
 
@@ -1035,12 +1035,12 @@ def ch3() -> None:
     node = "u0-resonance"
     ac = species("acetate")
     n_ac = resonance_count(ac)
-    mcq(node, "u0-res-count", "Pick how many resonance contributors acetate has.",
-        [("two", "Two", "Right. The minus can sit on either O, with the C=O on the other."),
+    mcq(node, "u0-res-count", "Count the resonance contributors acetate has.",
+        [("two", "Two", "The minus can sit on either O, with the C=O on the other."),
          ("one", "One", "One would mean the charge is stuck on one O. A lone pair next to C=O can move."),
-         ("three", "Three", "Three is carbonate, which has three O atoms around its carbon.")],
+         ("three", "Three", "Three is carbonate. It has three O atoms around its carbon.")],
         key_where({"one": 1, "two": 2, "three": 3}, n_ac), "two",
-        "Acetate has two contributors: the minus on one O or on the other. The real ion is a blend of both.",
+        "Acetate has two contributors, with the minus on one O or on the other. Since only electrons move between them, the real ion is a blend of both.",
         prov("contributors counted with Chem.ResonanceMolSupplier", "2.4"), structure("acetate", pairs=True),
         concept="resonance_and_delocalisation", note=f"ResonanceMolSupplier {n_ac}")
 
@@ -1051,23 +1051,23 @@ def ch3() -> None:
                 minus_on.add(a.GetIdx())
     syms = sorted(mol(ac).GetAtomWithIdx(i).GetSymbol() for i in minus_on)
     shared = "both_o" if syms == ["O", "O"] else "one_o" if syms == ["O"] else "carbon" if syms == ["C"] else None
-    mcq(node, "u0-res-where", "Pick where the negative charge lives in real acetate.",
-        [("both_o", "Shared by both O atoms", "Right. Each contributor puts it on a different O, so the real ion splits it."),
+    mcq(node, "u0-res-where", "Find where the negative charge lives in real acetate.",
+        [("both_o", "Shared by both O atoms", "Each contributor puts it on a different O, so the real ion splits it between them."),
          ("one_o", "On one O only", "That is one contributor. Neither drawing is the real ion alone."),
          ("carbon", "On the central carbon", "The carbon has no lone pair in either contributor.")],
         shared, "both_o",
-        "The charge is shared by both O atoms. That spreading is why acetate is a stable base.",
+        "Both O atoms share the charge, which is why acetate is a stable base.",
         prov("every contributor's charged atoms collected from ResonanceMolSupplier", "2.5"), structure("acetate"),
         concept="resonance_and_delocalisation", note=f"charged in some contributor: {syms}")
 
     counts = {k: resonance_count(species(k)) for k in ("acetate", "ethoxide", "methoxide")}
     many = [k for k, v in counts.items() if v > 1]
-    mcq(node, "u0-res-which", "Pick the ion whose charge is spread by resonance.",
-        [("acetate", "Acetate", "Right. Its minus O sits next to a C=O, so the pair can move."),
+    mcq(node, "u0-res-which", "Choose the ion whose charge is spread by resonance.",
+        [("acetate", "Acetate", "Its minus O sits next to a C=O, so the pair can move."),
          ("ethoxide", "Ethoxide", "Ethoxide's O sits on an sp3 carbon. No pi bond is next door."),
-         ("methoxide", "Methoxide", "Methoxide has no pi bond at all. The charge stays on its O.")],
+         ("methoxide", "Methoxide", "Methoxide has no pi bond. The charge stays on its O.")],
         many[0] if len(many) == 1 else None, "acetate",
-        "Resonance needs a pi bond next to the charge. Acetate has one; ethoxide and methoxide do not.",
+        "Resonance needs a pi bond next to the charge. Acetate has one, so its charge spreads. Ethoxide and methoxide do not.",
         prov("contributors counted with ResonanceMolSupplier for each ion", "2.5"),
         None, concept="resonance_and_delocalisation", note=f"counts {counts}",
         tiles={k: named(k) for k in ("acetate", "ethoxide", "methoxide")})
@@ -1077,24 +1077,24 @@ def ch3() -> None:
     orders = {tuple(b.GetBondTypeAsDouble() for b in f.GetBonds()) for f in forms}
     moved = "electrons" if len(skel) == 1 and len(orders) > 1 else None
     mcq(node, "u0-res-moves", "Pick what moves between two resonance contributors.",
-        [("electrons", "Only electrons", "Right. The atoms and the skeleton stay put; pairs and pi bonds shift."),
+        [("electrons", "Only electrons", "The skeleton stays put. Only lone pairs and pi bonds shift."),
          ("atoms", "Atoms", "If an atom moves, it is a different molecule, not a contributor."),
          ("both", "Atoms and electrons", "Atoms never move in resonance. Only the electrons are redrawn.")],
         moved, "electrons",
-        "Contributors have the same atoms joined the same way. Only electrons move: lone pairs and pi bonds.",
+        "Contributors have the same atoms joined the same way, so only electrons move, and the ones that move are lone pairs and pi bonds.",
         prov("the two acetate contributors compared bond by bond: same connections, different bond orders", "2.4"),
         structure("acetate"), concept="resonance_and_delocalisation", note=f"skeletons {len(skel)}, bond order sets {len(orders)}")
 
     words = {1: "One contributor", 2: "Two contributors", 3: "Three contributors"}
     pairs = []
-    for pid, key, why in (("eto", "ethoxide", "No pi bond next to the O: one structure only."),
-                          ("ac", "acetate", "Two O atoms on the carbon: the minus can sit on either."),
-                          ("co3", "carbonate", "Three O atoms on the carbon: the C=O can be any of them.")):
+    for pid, key, why in (("eto", "ethoxide", "With no pi bond next to the O, there is only one structure."),
+                          ("ac", "acetate", "The carbon has two O atoms, so the minus can sit on either."),
+                          ("co3", "carbonate", "The carbon has three O atoms, any of which can hold the C=O.")):
         cnt = resonance_count(species(key))
         pairs.append((pid, name_of(key).capitalize(), words[2 if pid == "ac" else 1 if pid == "eto" else 3], why, words.get(cnt), key))
     match(node, "u0-res-match", "Match each ion to its number of contributors.",
           "Look for a pi bond next to the charge.", pairs,
-          "Count the places the charge can go. Each place is one contributor.",
+          "Count the places the charge can go, because each place is one contributor.",
           prov("contributors counted with ResonanceMolSupplier", "2.5"), "resonance_and_delocalisation")
 
 
@@ -1107,12 +1107,12 @@ def ch4() -> None:
     base = species("acetate")
     opts = {"acetate": species("acetate"), "carbanion": species("acetic_carbanion"), "protonated": species("acetic_protonated")}
     derived = key_where(opts, conj_base(species("acetic_acid"), "[OX2H1]"))
-    mcq(node, "u0-acid-cb-acetic", "Pick the conjugate base of acetic acid, CH₃COOH.",
-        [("acetate", "CH₃COO⁻, the O-H lost its H⁺", "Right. Take H⁺ off the O-H and the O keeps the pair."),
-         ("carbanion", "⁻CH₂COOH, a C-H lost its H⁺", "The O-H proton is the acidic one: its base is spread over two O."),
+    mcq(node, "u0-acid-cb-acetic", "Name the conjugate base of acetic acid, CH₃COOH.",
+        [("acetate", "CH₃COO⁻, the O-H lost its H⁺", "Take H⁺ off the O-H and the O keeps the pair."),
+         ("carbanion", "⁻CH₂COOH, a C-H lost its H⁺", "The O-H proton is the acidic one. Its base is spread over two O."),
          ("protonated", "CH₃C(OH)₂⁺, an H⁺ added", "Adding H⁺ makes the conjugate ACID. A base has one H⁺ fewer.")],
         derived, "acetate",
-        "A conjugate base is the acid minus one H⁺. For acetic acid the H⁺ leaves the O-H, giving acetate.",
+        "A conjugate base is the acid minus one H⁺. For acetic acid the H⁺ leaves the O-H, because the acetate left behind spreads its charge over two O.",
         prov("conjugate base made by removing H+ from the O-H in RDKit", "2.7"), structure("acetic_acid"),
         concept="pka_and_acidity", note=f"conjugate base {base}",
         tiles={"acetate": named("acetate"), "carbanion": named("acetic_carbanion", "C-H lost H⁺"),
@@ -1120,50 +1120,55 @@ def ch4() -> None:
 
     opts = {"oh": species("hydroxide"), "h3o": species("hydronium"), "o2": species("oxide")}
     mcq(node, "u0-acid-cb-water", "Pick the conjugate base of water.",
-        [("oh", "HO⁻, hydroxide", "Right. Water minus one H⁺ is hydroxide."),
-         ("h3o", "H₃O⁺, hydronium", "Hydronium is water plus H⁺: water's conjugate acid."),
+        [("oh", "HO⁻, hydroxide", "Water minus one H⁺ is hydroxide."),
+         ("h3o", "H₃O⁺, hydronium", "Hydronium is water plus H⁺. That makes it water's conjugate acid."),
          ("o2", "O²⁻, oxide", "That is two protons gone. A conjugate base differs by exactly one.")],
         key_where(opts, conj_base(species("water"), "[OX2H2]")), "oh",
-        "Water loses one H⁺ to become hydroxide, its conjugate base. It gains one to become hydronium, its conjugate acid.",
+        "Water loses one H⁺ to become hydroxide, its conjugate base. It gains one to become hydronium, its conjugate acid, so water can act as either.",
         prov("conjugate base and acid made in RDKit", "2.7"), structure("water", pairs=True), concept="pka_and_acidity",
         tiles={"oh": named("hydroxide"), "h3o": named("hydronium"), "o2": named("oxide", "oxide")})
 
     pk = {k: PKA[k][0] for k in ("acetic_acid", "ethanol")}
     stronger = min(pk, key=pk.get)
-    mcq(node, "u0-acid-stronger", "Pick the stronger acid: acetic acid or ethanol.",
-        [("acetic_acid", "Acetic acid", f"Right. Its pKa is about {PKA['acetic_acid'][0]:g}, far lower than ethanol's {PKA['ethanol'][0]:g}."),
+    mcq(node, "u0-acid-stronger", "Choose the stronger acid, acetic acid or ethanol.",
+        [("acetic_acid", "Acetic acid", f"Its pKa is about {PKA['acetic_acid'][0]:g}, far lower than ethanol's {PKA['ethanol'][0]:g}."),
          ("ethanol", "Ethanol", f"Ethanol's pKa is about {PKA['ethanol'][0]:g}. Higher pKa means a weaker acid."),
          ("same", "About the same", "Both have an O-H, but acetate spreads its charge over two O atoms and ethoxide cannot.")],
         stronger, "acetic_acid",
-        "Lower pKa, stronger acid. Acetic acid wins because acetate shares its charge over two O atoms.",
+        "A lower pKa means a stronger acid. Acetic acid is the stronger one because acetate shares its charge over two O atoms.",
         prov("compared on the pKa table", "2.8", "PKA"), pair(named("acetic_acid"), named("ethanol")),
         concept="pka_and_acidity", note=f"pKa {pk}")
 
-    cards = [("hcl", "Hydrogen chloride", "hcl", f"pKa about {PKA['hcl'][0]:g}: gives up H⁺ almost completely."),
-             ("ac", "Acetic acid", "acetic_acid", f"pKa about {PKA['acetic_acid'][0]:g}: acetate shares its charge over two O."),
-             ("ph", "Phenol", "phenol", f"pKa about {PKA['phenol'][0]:g}: the ring spreads phenoxide's charge."),
-             ("et", "Ethanol", "ethanol", f"pKa about {PKA['ethanol'][0]:g}: ethoxide keeps its charge on one O.")]
+    cards = [("hcl", "Hydrogen chloride", "hcl", f"Its pKa is about {PKA['hcl'][0]:g}, so it gives up H⁺ almost completely."),
+             ("ac", "Acetic acid", "acetic_acid", f"Its pKa is about {PKA['acetic_acid'][0]:g}, because acetate shares its charge over two O."),
+             ("ph", "Phenol", "phenol", f"Its pKa is about {PKA['phenol'][0]:g}. The ring spreads phenoxide's charge."),
+             ("et", "Ethanol", "ethanol", f"Its pKa is about {PKA['ethanol'][0]:g}, since ethoxide keeps its charge on one O.")]
     ladder(node, "u0-acid-sort", cards, lambda k: -PKA[k][0],
            "Drag these acids into order, strongest first.", "Rank by how stable each conjugate base is.",
            "acidity", "pka_and_acidity", ("Strongest acid", "Weakest acid"),
            "Rank hydrogen chloride, acetic acid, phenol and ethanol by acidity, strongest first.",
-           ("Hydrogen chloride, then acetic acid, then phenol, then ethanol.",
-            "Each step up the ladder is a lower pKa: a more stable conjugate base.",
-            "Compare how well each conjugate base holds its charge."),
-           ("The top two are swapped.", "Acetic acid is strong for an organic acid, but HCl's pKa is far lower.",
+           ("The order is hydrogen chloride, then acetic acid, then phenol, then ethanol.",
+            "Each step up the ladder is a lower pKa, because the conjugate base is more stable.",
+            "Compare how well each conjugate base holds its charge, since the steadier the base, the stronger the acid."),
+           ("You swapped the top two.", "Acetic acid is strong for an organic acid, but HCl's pKa is far lower.",
             "Compare the two lowest pKa values."),
-           "Lower pKa, stronger acid. A more stable conjugate base makes a stronger acid.",
+           "A lower pKa means a stronger acid. The acid is stronger when its conjugate base is more stable, because the H⁺ then leaves more easily.",
            prov("order read off the pKa table", "2.8", "PKA"), "pka_and_acidity")
 
     left, right = PKA["acetic_acid"][0], PKA["water"][0]
     side = "right" if left < right else "left"
-    mcq(node, "u0-acid-equilibrium", "Acetic acid meets hydroxide. Pick the side the equilibrium favours.",
-        [("right", "Acetate and water", f"Right. Water (pKa about {right:g}) is a weaker acid than acetic acid (about {left:g})."),
-         ("left", "Acetic acid and hydroxide", "Equilibrium runs toward the WEAKER acid, and that is water here."),
-         ("neither", "Neither side", "The pKa values differ by about eleven units, so one side wins by a mile.")],
+    mcq(node, "u0-acid-equilibrium", "Mix acetic acid with hydroxide. Pick the side the equilibrium favours.",
+        [("right", "Acetate and water", f"Water (pKa {right:g}) is a weaker acid than acetic acid ({left:g})."),
+         ("left", "Acetic acid and hydroxide", f"Equilibrium runs toward the WEAKER acid. Here that is water, at {right:g} against {left:g}."),
+         ("neither", "Neither side", f"The pKa values sit {right - left:.2f} units apart, about eleven. With a gap that big, the equilibrium lies almost all the way to one side.")],
         side, "right",
-        "Acid and base react toward the weaker acid and weaker base. Water is a much weaker acid than acetic acid.",
+        "Acid and base react toward the weaker acid and weaker base. "
+        "Water is a much weaker acid than acetic acid, so the reaction runs toward acetate and water. "
+        f"The acid on the left is acetic acid, pKa {left:g}. The acid on the right is water, pKa {right:g}. "
+        f"Water has the higher pKa, so it is the weaker acid. "
+        f"Keq ≈ 10^({right:g} − {left:g}) = 10^{right - left:.2f}, about 10^11.",
         prov("the two acids' pKa compared on the table", "2.8", "PKA"), pair(named("acetic_acid"), named("hydroxide")),
+        brief=f"pKa: acetic acid {left:g}, water {right:g}.",
         concept="pka_and_acidity", note=f"pKa acetic {left}, water {right}")
 
 
@@ -1176,12 +1181,12 @@ def ch5() -> None:
     br = species("bromomethane")
     dp_i = delta_plus(br)
     dp = None if dp_i is None else mol(br).GetAtomWithIdx(dp_i).GetSymbol()
-    mcq(node, "u0-ne-ch3br", "Pick the electrophilic atom in bromomethane, CH₃Br.",
-        [("c", "The carbon", "Right. Br pulls electron density away, leaving the carbon delta plus."),
-         ("br", "The bromine", "Br is the electron rich end of the C-Br bond. It is what leaves."),
+    mcq(node, "u0-ne-ch3br", "Find the electrophilic atom in bromomethane, CH₃Br.",
+        [("c", "The carbon", "Br pulls electron density away, leaving the carbon delta plus."),
+         ("br", "The bromine", "Br is the electron rich end of the C-Br bond. It is the group that leaves."),
          ("h", "A hydrogen", "The C-H bonds are barely polar. The C-Br bond is the polar one.")],
         {"C": "c", "Br": "br"}.get(dp), "c",
-        "An electrophile is electron poor. In CH₃Br the carbon is delta plus, because Br pulls on the C-Br bond.",
+        "An electrophile is electron poor. In CH₃Br the carbon is delta plus because Br pulls on the C-Br bond.",
         prov("delta plus carbon by the bond polarity rule on the cited EN table (Gasteiger reported only)", "2.1", "EN"), structure("bromomethane", marks=[delta_plus(br)]),
         concept="nucleophiles_and_leaving_groups", note=f"Gasteiger {gasteiger(br)}")
 
@@ -1193,33 +1198,33 @@ def ch5() -> None:
     a = mol(ace).GetAtomWithIdx(i)
     is_carbonyl_c = a.GetSymbol() == "C" and any(n.GetSymbol() == "O" for n in a.GetNeighbors())
     mcq(node, "u0-ne-acetone", "Pick the electrophilic atom in acetone.",
-        [("cc", "The C=O carbon", "Right. O pulls on the C=O, so the carbonyl carbon is delta plus."),
-         ("o", "The oxygen", "O is delta minus. It has the lone pairs, so it is the nucleophilic end."),
+        [("cc", "The C=O carbon", "O pulls on the C=O, so the carbonyl carbon is delta plus."),
+         ("o", "The oxygen", "O is delta minus with the lone pairs, which makes it the nucleophilic end."),
          ("me", "A methyl carbon", "The CH₃ carbons are not attached to O, so they barely feel the pull.")],
         "cc" if is_carbonyl_c else None, "cc",
-        "The carbonyl carbon is the electrophile in every aldehyde and ketone. Nucleophiles attack it.",
+        "The carbonyl carbon is the electrophile in every aldehyde and ketone, because O pulls on the C=O and leaves it delta plus. Nucleophiles attack it.",
         prov("delta plus carbon by the bond polarity rule on the cited EN table (Gasteiger reported only)", "2.1", "EN"), structure("acetone", marks=[i]),
         concept="nucleophiles_and_leaving_groups", note=f"Gasteiger {gasteiger(ace)}")
 
     oh = species("hydroxide")
     j = nucleophile_atom(oh)
-    mcq(node, "u0-ne-hydroxide", "Pick the nucleophilic atom in hydroxide, HO⁻.",
-        [("o", "The oxygen", "Right. O carries the minus and three lone pairs to give."),
-         ("h", "The hydrogen", "H has no lone pair. It has nothing to give."),
+    mcq(node, "u0-ne-hydroxide", "Find the nucleophilic atom in hydroxide, HO⁻.",
+        [("o", "The oxygen", "O carries the minus, with three lone pairs to give."),
+         ("h", "The hydrogen", "H has no lone pair, so it has nothing to give."),
          ("bond", "The O-H bond", "Bond electrons hold O and H together. The lone pairs are the ones to give.")],
         "o" if j is not None and mol(oh).GetAtomWithIdx(j).GetSymbol() == "O" else None, "o",
-        "A nucleophile gives a pair of electrons. In hydroxide that pair sits on the negative O.",
+        "A nucleophile gives a pair of electrons. In hydroxide that pair sits on the negative O, which is why O is the nucleophilic atom.",
         prov("nucleophile site: an atom with a lone pair, most negative Gasteiger charge", "6.5"),
         structure("hydroxide", pairs=True), concept="nucleophiles_and_leaving_groups")
 
     opts = {"oh": "hydroxide", "me": "methyl_cation", "bh3": "borane"}
     nucs = [k for k, s in opts.items() if nucleophile_atom(species(s)) is not None]
-    mcq(node, "u0-ne-which-nuc", "Pick the nucleophile.",
-        [("oh", "Hydroxide, HO⁻", "Right. Its O has lone pairs to give."),
-         ("me", "Methyl cation, CH₃⁺", "CH₃⁺ has an empty orbital and no pair: it wants electrons, so it is an electrophile."),
-         ("bh3", "Borane, BH₃", "B has an empty orbital and no lone pair. Borane takes electrons.")],
+    mcq(node, "u0-ne-which-nuc", "Choose the nucleophile.",
+        [("oh", "Hydroxide, HO⁻", "Its O has lone pairs to give."),
+         ("me", "Methyl cation, CH₃⁺", "CH₃⁺ has an empty orbital and no pair. It wants electrons, the mark of an electrophile."),
+         ("bh3", "Borane, BH₃", "B has an empty orbital and no lone pair, so borane takes electrons.")],
         nucs[0] if len(nucs) == 1 else None, "oh",
-        "Nucleophiles have a pair to give: a lone pair, often with a minus. Electrophiles have room to take one.",
+        "Nucleophiles have an electron pair to give, usually a lone pair and often with a minus charge. Electrophiles have room to take one, so the two pair up.",
         prov("lone pairs counted on every atom of each species in RDKit", "6.5"),
         None, concept="nucleophiles_and_leaving_groups",
         note=f"species with a lone pair: {nucs}",
@@ -1237,7 +1242,7 @@ def ch5() -> None:
             pk if roles["methyl_cation"] == "Electrophile" else None, "methyl_cation"),
            ("nh3", "Ammonia, NH₃", "Nucleophile, neutral", "N has one lone pair and no charge.",
             "Nucleophile, neutral" if roles["ammonia"] == "Nucleophile" and Chem.GetFormalCharge(mol(species("ammonia"))) == 0 else None, "ammonia")],
-          "A lone pair makes a nucleophile, charged or not. An empty orbital makes an electrophile.",
+          "A lone pair makes a nucleophile, charged or not, since a lone pair is electrons to give. An empty orbital makes an electrophile.",
           prov("lone pairs and charges from RDKit", "6.5"), "nucleophiles_and_leaving_groups")
 
 
@@ -1270,56 +1275,56 @@ def ch6() -> None:
     tail_ok = formed == {(1, 3)} and broken == {(1, 2)}
     prods = only(react(sm, species("bromomethane"), species("hydroxide")), "SN2 hydroxide + bromomethane")
     mcq(node, "u0-arr-tail", "HO⁻ attacks CH₃Br. Pick where the first arrow starts.",
-        [("lp", "A lone pair on the O", "Right. Arrows start at electrons, and the O's lone pair makes the new bond."),
+        [("lp", "A lone pair on the O", "Arrows start at electrons. Here the O's lone pair makes the new bond."),
          ("cbr", "The C-Br bond", "That is where the SECOND arrow starts. The first one brings electrons in."),
          ("c", "The carbon", "The carbon is where the first arrow ENDS. Arrows start at electrons.")],
         "lp" if tail_ok else None, "lp",
-        "An arrow always starts at electrons: a lone pair or a bond. Here the O lone pair starts the new C-O bond.",
+        "An arrow always starts at electrons, either a lone pair or a bond, because arrows show where electrons move. Here the O lone pair starts the new C-O bond.",
         prov("bonds made and broken read off the SN2 reaction SMARTS", "6.6"),
         pair(named("hydroxide", pairs=True), named("bromomethane")), concept="substitution_and_elimination",
         note=f"formed {formed}, broken {broken}")
 
     br = species("bromomethane")
     head = mol(br).GetAtomWithIdx(delta_plus(br)).GetSymbol() if delta_plus(br) is not None else None
-    mcq(node, "u0-arr-head", "Pick where that first arrow ends.",
-        [("c", "The carbon bonded to Br", "Right. The arrow ends on the delta plus carbon, where the new bond forms."),
+    mcq(node, "u0-arr-head", "Now find where that first arrow ends.",
+        [("c", "The carbon bonded to Br", "The arrow ends on the delta plus carbon, where the new bond forms."),
          ("br", "The bromine", "Br is the electron rich end. The nucleophile goes for the poor end."),
          ("h", "A hydrogen on carbon", "Taking an H would be a base at work. This arrow makes a C-O bond.")],
         "c" if head == "C" and tail_ok else None, "c",
-        "Nucleophile to electrophile: the arrow runs from the O lone pair to the delta plus carbon.",
+        "The arrow runs from the nucleophile to the electrophile, since electrons flow from where they are plentiful to where there is room. Here it runs from the O lone pair to the delta plus carbon.",
         prov("arrow head is the delta plus carbon (EN rule), which the SMARTS bonds to O", "6.6", "EN"),
         structure("bromomethane", marks=[delta_plus(br)]), concept="substitution_and_elimination")
 
     gains = "br" if "[Br-]" in prods else None
-    mcq(node, "u0-arr-second", "Pick where the C-Br bond's electrons go.",
-        [("br", "Onto Br, which leaves as Br⁻", "Right. Both electrons go with Br, so it leaves with a minus."),
+    mcq(node, "u0-arr-second", "Trace where the C-Br bond's electrons go.",
+        [("br", "Onto Br, which leaves as Br⁻", "Both electrons go with Br, so it leaves with a minus."),
          ("c", "Onto the carbon", "The carbon is gaining a bond to O. Keeping the pair would give it five."),
          ("o", "Onto the O", "The O already gave its pair to make the new bond.")],
         gains, "br",
-        "The second arrow starts on the C-Br bond and ends on Br. Bromide leaves holding both electrons.",
+        "The second arrow starts on the C-Br bond and ends on Br, so bromide leaves holding both electrons.",
         prov("leaving group charge read off the SN2 SMARTS products", "6.6"), structure("bromomethane"),
         concept="substitution_and_elimination", note=f"products {prods}")
 
     orders = [b.GetBondTypeAsDouble() for b in mol(species("methanol")).GetBonds()]
     two = "pair" if 1.0 in orders else None
     mcq(node, "u0-arr-means", "Pick what one full curved arrow moves.",
-        [("pair", "A pair of electrons", "Right. A full arrowhead is two electrons: one new single bond's worth."),
+        [("pair", "A pair of electrons", "A full arrowhead is two electrons, enough for one new single bond."),
          ("atom", "An atom", "Arrows never move atoms. Atoms follow the electrons."),
          ("proton", "A proton", "A proton moves as a result, but the arrow itself tracks electrons.")],
         two, "pair",
-        "A curved arrow with a full head moves two electrons, from where they are to where they go.",
+        "A curved arrow with a full head moves two electrons, from where they are to where they go, which is one bond's worth.",
         prov("the new C-O bond in the product is single (RDKit bond order 1): two electrons", "6.6"),
         structure("methanol"), concept="substitution_and_elimination")
 
     opts = {"meoh": sorted([species("methanol"), species("bromide")]),
             "none": sorted([species("bromomethane"), species("hydroxide")]),
             "ether": sorted([species("dimethyl_ether")])}
-    mcq(node, "u0-arr-product", "Pick what the two arrows make.",
-        [("meoh", "Methanol and bromide", "Right. O bonds to carbon, Br leaves: CH₃OH and Br⁻."),
-         ("none", "Nothing changes", "Two arrows moved two pairs. A bond formed and a bond broke."),
+    mcq(node, "u0-arr-product", "Choose what the two arrows make.",
+        [("meoh", "Methanol and bromide", "O bonds to carbon as Br leaves. The products are CH₃OH and Br⁻."),
+         ("none", "Nothing changes", "Two arrows moved two pairs. One bond formed while another broke."),
          ("ether", "Dimethyl ether", "That needs two carbons. Only one CH₃ group is here.")],
         key_where(opts, prods), "meoh",
-        "Follow the arrows: a new C-O bond, a broken C-Br bond. HO⁻ plus CH₃Br gives CH₃OH plus Br⁻.",
+        "Follow the arrows. One makes a new C-O bond while the other breaks the C-Br bond, so HO⁻ plus CH₃Br gives CH₃OH plus Br⁻.",
         prov("products from the SN2 reaction SMARTS", "11.2"), pair(named("hydroxide"), named("bromomethane")),
         concept="substitution_and_elimination")
 
@@ -1332,22 +1337,22 @@ def ch7() -> None:
     node = "u0-subst-elim"
     s = species("bromopropane2")
     d = carbon_degree(s, lg_carbon(s))
-    mcq(node, "u0-se-degree", "Pick the class of the carbon bearing Br in 2-bromopropane.",
-        [("2", "2° (secondary)", "Right. The C-Br carbon has two carbons on it."),
+    mcq(node, "u0-se-degree", "Classify the carbon bearing Br in 2-bromopropane.",
+        [("2", "2° (secondary)", "The C-Br carbon has two carbons on it."),
          ("1", "1° (primary)", "1° would be one carbon on the C-Br carbon, as in 1-bromopropane."),
          ("3", "3° (tertiary)", "3° needs three carbons on it, as in tert-butyl bromide.")],
         {1: "1", 2: "2", 3: "3"}.get(d), "2",
-        "Count the carbons bonded to the carbon that holds the leaving group. Two means 2°.",
+        "Count the carbons bonded to the carbon that holds the leaving group, because that count is the class. Two means 2°.",
         prov("carbon neighbours of the C-Br carbon counted in RDKit", "11.1"),
         structure("bromopropane2", marks=[lg_carbon(s)]), concept="substitution_and_elimination", note=f"degree {d}")
 
     mech = mechanism(species("bromomethane"), "strong_base")
-    mcq(node, "u0-se-methyl", "CH₃Br meets HO⁻. Pick the mechanism.",
-        [("SN2", "SN2", "Right. A methyl carbon is open to backside attack, and it has no beta H to eliminate."),
+    mcq(node, "u0-se-methyl", "Put CH₃Br with HO⁻. Pick the mechanism.",
+        [("SN2", "SN2", "A methyl carbon is open to backside attack. It has no beta H to eliminate either."),
          ("SN1", "SN1", "SN1 needs a stable cation. The methyl cation is the least stable of all."),
-         ("E2", "E2", "E2 removes an H from the next carbon over. Methyl has no next carbon.")],
+         ("E2", "E2", "E2 removes an H from the next carbon over, which methyl does not have.")],
         mech, "SN2",
-        "Methyl and 1° carbons with a strong nucleophile react by SN2: one step, backside attack.",
+        "Methyl and 1° carbons with a strong nucleophile react by SN2, one step with backside attack, since nothing crowds the backside.",
         prov("degree from RDKit, decision from the SN/E table", "11.12", "SN_TABLE"), structure("bromomethane"),
         brief="Classify the C-Br carbon first, then the reagent.", concept="substitution_and_elimination", note=f"table says {mech}")
 
@@ -1355,11 +1360,11 @@ def ch7() -> None:
     prod = only(react(SN1_WATER, species("tbubr"), species("water")), "SN1 water")
     alcohol = [p for p in prod if p != species("bromide")]
     mcq(node, "u0-se-sn1", "tert-Butyl bromide sits in water. Pick the mechanism.",
-        [("SN1", "SN1, giving tert-butanol", "Right. A 3° cation forms, then water adds to it."),
+        [("SN1", "SN1, giving tert-butanol", "A 3° cation forms, then water adds to it."),
          ("SN2", "SN2, giving tert-butanol", "Three carbons crowd the backside. A 3° carbon does not do SN2."),
-         ("E2", "E2, giving an alkene", "E2 needs a strong base. Water is a weak one.")],
+         ("E2", "E2, giving an alkene", "E2 needs a strong base. Water is only a weak one.")],
         "SN1" if mech.startswith("SN1") and alcohol == [species("tbuoh")] else None, "SN1",
-        "3° carbon, weak nucleophile, protic solvent: the leaving group goes first (SN1). E1 competes, more so when hot.",
+        "With a 3° carbon, a weak nucleophile and a protic solvent, the leaving group goes first (SN1). E1 competes, more so when hot.",
         prov("decision from the SN/E table; product from an SN1 SMARTS with water, checked against OPSIN tert-butanol", "11.4", "SN_TABLE"),
         structure("tbubr"), brief="Classify the carbon, then ask how strong the reagent is.", concept="substitution_and_elimination",
         note=f"table says {mech}; product {alcohol}")
@@ -1370,12 +1375,12 @@ def ch7() -> None:
     # The SN2 distractor's product, made by the SN2 SMARTS (round 2: it used to say tert-butanol, which no step makes).
     sn2_ether = [p for p in only(react(SN2_SMARTS["O-"], species("tbubr"), species("tbuo")), "SN2 t-BuO- on t-BuBr")
                  if p != species("bromide")]
-    mcq(node, "u0-se-e2", "tert-Butyl bromide meets t-BuO⁻. Pick the product.",
-        [("alkene", "2-Methylpropene, by E2", "Right. A bulky strong base takes a beta H; Br leaves; a C=C forms."),
+    mcq(node, "u0-se-e2", "Treat tert-butyl bromide with t-BuO⁻. Pick the product.",
+        [("alkene", "2-Methylpropene, by E2", "A bulky strong base takes a beta H as Br leaves, which forms a C=C."),
          ("ether", "Di-tert-butyl ether, by SN2", "SN2 would bond t-BuO to that carbon, but its three carbons block the backside."),
-         ("none", "No reaction", "A strong base and a 3° bromide react fast, by E2.")],
+         ("none", "No reaction", "Here a strong base faces a 3° bromide, a pairing that reacts fast by E2.")],
         "alkene" if mech == "E2" and alkenes == [isobutylene] and sn2_ether == [species("dtbe")] else None, "alkene",
-        "Strong base, 3° carbon: E2. The base pulls a beta H as Br leaves, and a C=C forms in one step.",
+        "A strong base on a 3° carbon means E2, because three carbons block the backside. The base pulls a beta H as Br leaves, and a C=C forms in one step.",
         prov("decision from the SN/E table; alkene from the E2 SMARTS, checked against OPSIN 2-methylprop-1-ene", "11.8", "SN_TABLE"),
         structure("tbubr"), concept="substitution_and_elimination", note=f"table says {mech}; E2 products {alkenes}; SN2 distractor {sn2_ether}")
 
@@ -1385,12 +1390,12 @@ def ch7() -> None:
     sn2_eto = [p for p in only(react(SN2_SMARTS["O-"], species("bromobutane2"), species("ethoxide")), "SN2 EtO- on 2-bromobutane")
                if p != species("bromide")]
     both = found == sorted([species("but1ene"), species("but2ene")]) and sn2_eto == [species("ethoxybutane")]
-    mcq(node, "u0-se-zaitsev", "2-Bromobutane meets EtO⁻. Pick the major product.",
-        [("b2", "But-2-ene", "Right. E2 with a small base gives the more substituted alkene (Zaitsev)."),
+    mcq(node, "u0-se-zaitsev", "Give 2-bromobutane EtO⁻ and pick the major product.",
+        [("b2", "But-2-ene", "E2 with a small base gives the more substituted alkene (Zaitsev)."),
          ("b1", "But-1-ene", "That is the less substituted alkene, the minor one with a small base."),
-         ("ether", "2-Ethoxybutane, by SN2", "With a 2° carbon and a strong base, E2 wins over SN2.")],
+         ("ether", "2-Ethoxybutane, by SN2", "With a 2° carbon and a strong base, E2 outpaces SN2.")],
         "b2" if mech == "E2" and both and zaitsev == species("but2ene") else None, "b2",
-        "2° carbon, strong base: E2. Of the two alkenes E2 can make, the more substituted one is major.",
+        "A strong base on a 2° carbon means E2, since with a 2° carbon and a strong base E2 outruns SN2. Of the two alkenes E2 can make, the more substituted one is major.",
         prov("decision from the SN/E table; both alkenes from the E2 SMARTS, major = most substituted C=C", "11.7", "SN_TABLE"),
         structure("bromobutane2"), concept="substitution_and_elimination", note=f"table says {mech}; E2 gave {found}; SN2 gives {sn2_eto}",
         tiles={"b2": named("but2ene"), "b1": named("but1ene"), "ether": named("ethoxybutane")})
@@ -1398,12 +1403,12 @@ def ch7() -> None:
     mech = mechanism(species("bromobutane1"), "good_nuc")
     prod = only(react(SN2_SMARTS["C-"], species("bromobutane1"), species("cyanide")), "SN2 cyanide")
     nitrile = [p for p in prod if p != species("bromide")]
-    mcq(node, "u0-se-sn2", "1-Bromobutane meets CN⁻ in DMSO. Pick the mechanism.",
-        [("SN2", "SN2, giving pentanenitrile", "Right. 1° carbon, good nucleophile, aprotic solvent: backside attack."),
+    mcq(node, "u0-se-sn2", "In DMSO, CN⁻ reacts with 1-bromobutane. Pick the mechanism.",
+        [("SN2", "SN2, giving pentanenitrile", "A 1° carbon, a good nucleophile and an aprotic solvent mean backside attack."),
          ("SN1", "SN1, through a 1° cation", "A 1° cation is too unstable to form."),
          ("E2", "E2, giving but-1-ene", "CN⁻ is a good nucleophile but a weak base, so it substitutes.")],
         "SN2" if mech == "SN2" and nitrile == [OPSIN.get("pentanenitrile")] else None, "SN2",
-        "1° carbon, good nucleophile that is a weak base: SN2. The carbon chain grows by one, to pentanenitrile.",
+        "A 1° carbon with a good nucleophile that is a weak base goes SN2, because CN⁻ substitutes rather than pulling off an H. The carbon chain grows by one, to pentanenitrile.",
         prov("decision from the SN/E table; product from the SN2 SMARTS, checked against OPSIN pentanenitrile", "11.3", "SN_TABLE"),
         structure("bromobutane1"), concept="substitution_and_elimination", note=f"table says {mech}; product {nitrile}")
 
@@ -1415,12 +1420,12 @@ def ch7() -> None:
 def ch8() -> None:
     node = "u0-stereo"
     n = len(stereocentres(species("bromobutane2")))
-    mcq(node, "u0-st-count", "Pick how many stereocentres 2-bromobutane has.",
-        [("1", "One", "Right. C2 holds four different groups: H, Br, CH₃ and CH₂CH₃."),
-         ("0", "None", "C2 has four different groups on it. That makes a stereocentre."),
+    mcq(node, "u0-st-count", "Count the stereocentres in 2-bromobutane.",
+        [("1", "One", "Right, only C2. Its H, Br, CH₃ and CH₂CH₃ are four different groups, and no other carbon has that."),
+         ("0", "None", "C2 has four different groups on it, which makes it a stereocentre."),
          ("2", "Two", "Only C2 has four different groups. C3 has two H atoms.")],
         {0: "0", 1: "1", 2: "2"}.get(n), "1",
-        "A stereocentre is a carbon with four different groups. In 2-bromobutane only C2 qualifies.",
+        "A stereocentre is a carbon with four different groups. In 2-bromobutane only C2 qualifies, since every other carbon carries at least two H.",
         prov("Chem.FindMolChiralCenters with includeUnassigned", "5.2"),
         structure("bromobutane2", marks=stereocentres(species("bromobutane2"))), concept="structure_and_bonding",
         note=f"stereocentres {n}")
@@ -1436,11 +1441,11 @@ def ch8() -> None:
     top = max(nbrs)
     top_word = "oh" if top[1] == "O" else None
     mcq(node, "u0-st-priority", "Pick the top CIP priority group on C2 of 2-butanol.",
-        [("oh", "OH", "Right. O has the highest atomic number of the atoms on C2."),
-         ("et", "CH₂CH₃", "Ethyl beats methyl, but its first atom is C. O outranks C."),
-         ("me", "CH₃", "Methyl's first atom is C with only H on it: low priority.")],
+        [("oh", "OH", "O has the highest atomic number of the atoms on C2."),
+         ("et", "CH₂CH₃", "Ethyl beats methyl, but its first atom is C, which O outranks."),
+         ("me", "CH₃", "Methyl's first atom is C with only H on it, which gives it low priority.")],
         top_word, "oh",
-        "CIP rule one: rank by the atomic number of the atom attached. O beats C beats H.",
+        "CIP rule one says to rank by the atomic number of the atom attached, so O beats C, and C beats H.",
         prov("CIP ranks from RDKit on the neighbours of the stereocentre", "5.5"), structure("r_butan2ol"),
         concept="structure_and_bonding", note=f"neighbour ranks {nbrs}")
 
@@ -1449,33 +1454,33 @@ def ch8() -> None:
     sb = species("s_bromobutane2")
     sb_c = stereocentres(sb)
     sb_lab = cip_atoms(sb).get(sb_c[0]) if len(sb_c) == 1 else None
-    mcq(node, "u0-st-rs", "Pick the label for C2 in this drawing of 2-bromobutane.",
-        [("S", "S", "Right. Br, then CH₂CH₃, then CH₃. With H pointing away, that path runs counterclockwise: S."),
-         ("R", "R", "Check where H points. If it comes toward you, the turn you trace is reversed: flip it."),
-         ("none", "No label, it is achiral", "C2 holds H, Br, CH₃ and CH₂CH₃: four different groups, so it gets a label.")],
+    mcq(node, "u0-st-rs", "Give C2 in this drawing of 2-bromobutane its label.",
+        [("S", "S", "The priorities run Br, then CH₂CH₃, then CH₃. With H pointing away, that path runs counterclockwise, so the centre is S."),
+         ("R", "R", "Check where H points. If it comes toward you, the turn you trace comes out backwards, so flip it."),
+         ("none", "No label, it is achiral", "C2 holds H, Br, CH₃ and CH₂CH₃. Four different groups means it gets a label.")],
         {"R": "R", "S": "S"}.get(sb_lab or ""), "S",
-        "Rank Br first, ethyl over methyl (ethyl's next atom is a C), H last. Point H away and trace 1 to 2 to 3.",
+        "Rank Br first, ethyl over methyl (ethyl's next atom is a C), H last. Point H away before you trace 1 to 2 to 3, because a turn traced with H toward you comes out reversed.",
         prov("label from rdCIPLabeler on OPSIN (S)-2-bromobutane, drawn with RDKit's wedges", "5.5"),
         structure("s_bromobutane2", "2-bromobutane"), concept="structure_and_bonding", note=f"stereocentres {sb_c}, label {sb_lab}")
 
     r_lab = cip_atoms(species("r_butan2ol")).get(centre)
     s_lab = cip_atoms(species("s_butan2ol")).get(stereocentres(species("s_butan2ol"))[0])
-    mcq(node, "u0-st-mirror", "(R)-2-Butanol is reflected in a mirror. Pick the image's label.",
-        [("S", "S", "Right. A mirror reverses the turn from priority 1 to 3, so R becomes S."),
+    mcq(node, "u0-st-mirror", "Reflect (R)-2-butanol in a mirror. Pick the image's label.",
+        [("S", "S", "A mirror reverses the turn from priority 1 to 3, so R becomes S."),
          ("R", "R", "A reflection swaps the direction of travel. Only a rotation keeps R as R."),
          ("none", "No label, it is achiral", "C2 is still a stereocentre in the mirror image.")],
         s_lab if r_lab == "R" else None, "S",
-        "The mirror image of an R centre is S. They are enantiomers.",
+        "The mirror image of an R centre is S, because reflecting it reverses the turn. The two are enantiomers.",
         prov("both labels from rdCIPLabeler; the mirror made by swapping every @ and @@", "5.5"),
         pair(named("r_butan2ol"), named("s_butan2ol")), concept="structure_and_bonding", note=f"R form {r_lab}, mirror {s_lab}")
 
     ez = list(cip_bonds(species("e_butene")).values())
-    mcq(node, "u0-st-ez", "Pick the E/Z label for this 2-butene.",
-        [("E", "E", "Right. The two top priority groups are on opposite sides: E, from entgegen."),
+    mcq(node, "u0-st-ez", "Assign the E/Z label for this 2-butene.",
+        [("E", "E", "The two top priority groups are on opposite sides. That is E, from entgegen."),
          ("Z", "Z", "Z means the top priority groups are on the SAME side."),
-         ("none", "Neither, no stereo", "Each alkene carbon holds two different groups, so E/Z applies.")],
+         ("none", "Neither, it has no E/Z", "E/Z applies because each alkene carbon holds two different groups.")],
         ez[0] if len(ez) == 1 else None, "E",
-        "On each alkene carbon CH₃ outranks H. Opposite sides is E; same side is Z.",
+        "On each alkene carbon CH₃ outranks H, so compare the two CH₃ groups. Opposite sides is E, and same side is Z.",
         prov("E/Z from rdCIPLabeler on OPSIN (E)-but-2-ene", "7.5"), structure("e_butene"),
         concept="structure_and_bonding", note=f"bond label {ez}")
 
@@ -1489,7 +1494,7 @@ def ch8() -> None:
         pairs.append((pid, name_of(key).capitalize(), authored, why, words.get(cnt), key))
     match(node, "u0-st-match", "Match each molecule to its stereocentre count.",
           "Look for carbons with four different groups.", pairs,
-          "Count carbons with four different groups. Each one is a stereocentre.",
+          "Count carbons with four different groups, since each one is a stereocentre.",
           prov("stereocentres from FindMolChiralCenters", "5.2"), "structure_and_bonding")
 
 
@@ -1525,45 +1530,45 @@ def ch9() -> None:
     da_mol = mol(da[0])  # keep the Mol alive: RingInfo of a temporary Mol reads as empty
     ring = da_mol.GetRingInfo().AtomRings()
     preview("u1", t, "u0-pv-u1", "Butadiene and ethene join in a Diels-Alder. Pick the ring that forms.",
-            [("six", "A six-membered ring", "Right. Four diene carbons plus two from ethene close one ring of six."),
+            [("six", "A six-membered ring", "Four diene carbons plus two from ethene close one ring of six."),
              ("four", "A four-membered ring", "That would join only two C=C bonds. The diene brings four carbons."),
-             ("five", "A five-membered ring", "Count again: four from the diene, two from ethene.")],
+             ("five", "A five-membered ring", "Count again. Four come from the diene and two from ethene.")],
             {4: "four", 5: "five", 6: "six"}.get(len(ring[0])) if len(ring) == 1 and da[0] == OPSIN["cyclohexene"] else None, "six",
-            "The Diels-Alder joins a diene and a C=C into a cyclohexene in one step. Unit 1 builds up to it.",
+            "The Diels-Alder joins a diene and a C=C into a cyclohexene in one step. Unit 1 builds up to it, because you need allylic cations and dienes first.",
             prov("product from the Diels-Alder SMARTS, checked against OPSIN cyclohexene", "14.4"),
             pair(named("butadiene"), named("ethene")), concept="diels_alder", note=f"product {da}")
 
     aro = {k: all(a.GetIsAromatic() for a in mol(species(k)).GetAtoms() if a.IsInRing()) for k in ("benzene", "cyclohexene", "cyclohexane")}
     hits = [k for k, v in aro.items() if v]
-    preview("u2", t, "u0-pv-u2", "Pick the aromatic ring.",
-            [("benzene", "Benzene", "Right. Six p orbitals in a flat ring, six pi electrons."),
+    preview("u2", t, "u0-pv-u2", "Find the aromatic ring.",
+            [("benzene", "Benzene", "Six p orbitals in a flat ring, six pi electrons."),
              ("cyclohexene", "Cyclohexene", "Its four sp3 carbons break the ring of p orbitals."),
-             ("cyclohexane", "Cyclohexane", "It has no pi bonds at all.")],
+             ("cyclohexane", "Cyclohexane", "It has no pi bonds.")],
             hits[0] if len(hits) == 1 else None, "benzene",
-            "Benzene is aromatic: a flat, unbroken ring of p orbitals with six pi electrons. It is extra stable.",
+            "Benzene is aromatic because it is a flat, unbroken ring of p orbitals with six pi electrons. That makes it extra stable.",
             prov("RDKit aromatic flag on every ring atom", "15.3"), None, concept="aromaticity",
             note=f"aromatic {aro}", tiles={k: named(k) for k in ("benzene", "cyclohexene", "cyclohexane")})
 
     eas = only(react(EAS_BR, species("benzene"), canon("BrBr")), "EAS bromination")
     pb = [p for p in eas if p != canon("Br")][0]
     stays = all(a.GetIsAromatic() for a in mol(pb).GetAtoms() if a.IsInRing())
-    preview("u3", t, "u0-pv-u3", "Benzene meets Br₂ and FeBr₃. Pick what happens to the ring.",
-            [("h", "Br replaces an H; the ring stays aromatic", "Right. Substitution, not addition, keeps the aromatic ring."),
+    preview("u3", t, "u0-pv-u3", "Benzene gets Br₂ and FeBr₃. Pick what happens to the ring.",
+            [("h", "Br replaces an H and the ring stays aromatic", "Substitution, not addition, keeps the aromatic ring."),
              ("add", "Br₂ adds across a C=C", "That is what an alkene does. Benzene would lose its aromaticity."),
-             ("open", "The ring breaks open", "The ring survives: only one C-H becomes C-Br.")],
+             ("open", "The ring breaks open", "The ring survives. Only one C-H becomes C-Br.")],
             "h" if stays and pb == OPSIN["bromobenzene"] else None, "h",
-            "Aromatic rings substitute instead of adding: an electrophile replaces an H and the ring stays aromatic.",
+            "Aromatic rings substitute instead of adding, since adding would cost the ring its aromaticity. An electrophile replaces an H and the ring stays aromatic.",
             prov("product from an aromatic bromination SMARTS, checked against OPSIN bromobenzene; aromatic flag kept", "16.1"),
             structure("benzene"), concept="aromatic_substitution", note=f"product {pb}")
 
     snar = only(react(SNAR_OH, species("chloronitrobenzene"), species("hydroxide")), "SNAr")
     leaves = "cl" if canon("[Cl-]") in snar and OPSIN["4-nitrophenol"] in snar else None
     preview("u4", t, "u0-pv-u4", "HO⁻ attacks 4-chloronitrobenzene. Pick what leaves the ring.",
-            [("cl", "Chloride, Cl⁻", "Right. The nitro group pulls density so HO⁻ can add; then Cl⁻ leaves."),
+            [("cl", "Chloride, Cl⁻", "The nitro group pulls density so HO⁻ can add, then Cl⁻ leaves."),
              ("no2", "The nitro group", "The nitro group stays. It is the helper that makes the attack possible."),
-             ("h", "A hydride, H⁻", "Hydride is a terrible leaving group. The halide leaves.")],
+             ("h", "A hydride, H⁻", "Hydride is a terrible leaving group, so the halide leaves instead.")],
             leaves, "cl",
-            "On a ring with a strong electron pulling group, a nucleophile can replace a halide. That is Unit 4.",
+            "On a ring with a strong electron pulling group, a nucleophile can replace a halide, because the group pulls density out of the ring. You will meet this in Unit 4.",
             prov("products from an SNAr SMARTS, checked against OPSIN 4-nitrophenol", "16.6"),
             structure("chloronitrobenzene"), concept="nucleophilic_aromatic_substitution", note=f"products {snar}")
 
@@ -1571,11 +1576,11 @@ def ch9() -> None:
     c = site(s, "[CX4][OX2H]")
     deg = carbon_degree(s, c)
     preview("u5", t, "u0-pv-u5", "Pick the class of 2-propanol as an alcohol.",
-            [("2", "Secondary (2°)", "Right. The C-OH carbon has two carbons on it."),
+            [("2", "Secondary (2°)", "The C-OH carbon has two carbons on it."),
              ("1", "Primary (1°)", "Primary would have one carbon on the C-OH carbon, like 1-propanol."),
              ("3", "Tertiary (3°)", "Tertiary needs three, like tert-butanol.")],
             {1: "1", 2: "2", 3: "3"}.get(deg), "2",
-            "Alcohols are classed by the carbons on the C-OH carbon. The class decides how they react in Unit 5.",
+            "You class an alcohol by the carbons on its C-OH carbon. That class matters, since it decides how they react in Unit 5.",
             prov("carbon neighbours of the C-OH carbon counted in RDKit", "17.1"), structure("propan2ol", marks=[c]),
             concept="alcohol_leaving_groups", note=f"degree {deg}")
 
@@ -1584,42 +1589,42 @@ def ch9() -> None:
     kek = Chem.Mol(bz)
     Chem.Kekulize(kek, clearAromaticFlags=True)
     pis = sum(1 for b in kek.GetBonds() if b.GetBondType() == Chem.BondType.DOUBLE)
-    preview("u6", t, "u0-pv-u6", "Pick the rings plus pi bonds in benzene, C₆H₆.",
-            [("4", "Four", "Right. One ring and three C=C: four degrees of unsaturation."),
+    preview("u6", t, "u0-pv-u6", "Count the rings plus pi bonds in benzene, C₆H₆.",
+            [("4", "Four", "One ring and three C=C make four degrees of unsaturation."),
              ("3", "Three", "Three counts the C=C bonds but forgets the ring itself."),
              ("6", "Six", "Six is the number of carbons, not of rings and pi bonds.")],
             {3: "3", 4: "4", 6: "6"}.get(ring_n + pis), "4",
-            "A formula tells you how many rings plus pi bonds a molecule has. Unit 6 uses it to solve structures.",
+            "A formula tells you how many rings plus pi bonds a molecule has, which is why Unit 6 uses it to solve structures.",
             prov("rings and Kekule double bonds counted in RDKit", "13.13"), structure("benzene"),
             concept="degrees_of_unsaturation", note=f"rings {ring_n}, pi {pis}")
 
     im = only(react(IMINE_SMARTS, species("acetone"), species("methylamine")), "imine")
     imine = [p for p in im if p != canon("O")][0]
     has_cn = mol(imine).HasSubstructMatch(Chem.MolFromSmarts("C=N"))
-    preview("u7", t, "u0-pv-u7", "Acetone meets methylamine with mild acid. Pick the new bond.",
-            [("cn", "A C=N double bond", "Right. The amine N replaces the C=O oxygen, which leaves as water."),
+    preview("u7", t, "u0-pv-u7", "Stir acetone and methylamine with mild acid. Pick the new bond.",
+            [("cn", "A C=N double bond", "The amine N replaces the C=O oxygen. The oxygen leaves as water."),
              ("coc", "A C-O-C link", "That would be an ether. Here N, not O, bonds to the carbon."),
              ("cc", "A C=C double bond", "No new carbon joins. The C=O becomes C=N.")],
             "cn" if has_cn and imine == OPSIN["N-methylpropan-2-imine"] else None, "cn",
-            "Amines add to the carbonyl carbon and water leaves, giving an imine. Unit 7 is addition to C=O.",
+            "Amines add to the carbonyl carbon and water leaves, giving an imine. The N ends up where the O was, so the C=O becomes C=N. Unit 7 is addition to C=O.",
             prov("product from an imine SMARTS, checked against OPSIN N-methylpropan-2-imine", "19.8"),
             pair(named("acetone"), named("methylamine")), concept="nucleophilic_addition_nitrogen", note=f"products {im}")
 
     es = only(react(ESTER_SMARTS, species("acetic_acid"), species("ethanol")), "Fischer ester")
     left = [p for p in es if p != OPSIN["ethyl acetate"]]
     preview("u8", t, "u0-pv-u8", "Acetic acid and ethanol make an ester. Pick what else forms.",
-            [("water", "Water", "Right. The acid's OH and the alcohol's H leave together as H₂O."),
+            [("water", "Water", "The acid's OH and the alcohol's H leave together as H₂O."),
              ("h2", "Hydrogen gas", "No H-H bond forms. The O-H pieces combine into water."),
-             ("co2", "Carbon dioxide", "No carbon is lost: both carbons of acetic acid stay in the ester.")],
+             ("co2", "Carbon dioxide", "No carbon is lost. Both carbons of acetic acid stay in the ester.")],
             "water" if left == [species("water")] else None, "water",
-            "Acid plus alcohol gives ester plus water. Unit 8 swaps groups on acid derivatives like this.",
+            "Acid plus alcohol gives ester plus water, because the acid's OH and the alcohol's H leave together as H₂O. Unit 8 swaps groups on acid derivatives like this.",
             prov("products from a Fischer ester SMARTS, checked against OPSIN ethyl acetate", "21.3"),
             pair(named("acetic_acid"), named("ethanol")), concept="nucleophilic_acyl_substitution", note=f"products {es}")
 
     enol_n = resonance_count(species("enolate"))
     alpha = site(species("acetone"), "[CH3]")
     preview("u9", t, "u0-pv-u9", "A base pulls H⁺ off acetone. Pick the carbon it comes from.",
-            [("alpha", "A carbon next to the C=O", "Right. That anion spreads onto O by resonance: an enolate."),
+            [("alpha", "A carbon next to the C=O", "That anion spreads onto O by resonance, which makes it an enolate."),
              ("co", "The C=O carbon", "The carbonyl carbon has no H on it in acetone."),
              ("none", "No carbon, only O-H", "Acetone has no O-H. Its alpha C-H is the acidic one.")],
             "alpha" if enol_n >= 2 else None, "alpha",
@@ -1629,7 +1634,7 @@ def ch9() -> None:
 
     nn = next(a for a in mol(species("methylamine")).GetAtoms() if a.GetSymbol() == "N")
     preview("u10", t, "u0-pv-u10", "Pick what makes methylamine a base.",
-            [("lp", "The lone pair on N", "Right. N's pair takes an H⁺: amines are the organic bases."),
+            [("lp", "The lone pair on N", "N's pair takes an H⁺, so amines are the organic bases."),
              ("ch", "Its C-H bonds", "C-H bonds hold no free pair to give."),
              ("charge", "A negative charge", "Methylamine is neutral. The lone pair alone does the job.")],
             "lp" if lone_pairs(nn) == 1 and nn.GetFormalCharge() == 0 else None, "lp",
@@ -1639,42 +1644,42 @@ def ch9() -> None:
 
     counts = {"phenoxide": resonance_count(species("phenoxide")), "cyclohexoxide": resonance_count(species("cyclohexoxide"))}
     spread = max(counts, key=counts.get)
-    preview("u11", t, "u0-pv-u11", "Pick the anion whose charge spreads into a ring.",
-            [("phenoxide", "Phenoxide, from phenol", "Right. The ring's pi system shares the O's charge."),
+    preview("u11", t, "u0-pv-u11", "Choose the anion whose charge spreads into a ring.",
+            [("phenoxide", "Phenoxide, from phenol", "The ring's pi system shares the O's charge."),
              ("cyclohexoxide", "Cyclohexoxide, from cyclohexanol", "Its ring has no pi bonds, so the charge stays on O."),
              ("same", "Both the same", "Only phenoxide has a pi system next to its O.")],
             spread if counts[spread] > 1 and counts["cyclohexoxide"] == 1 else None, "phenoxide",
-            "Phenols are more acidic than ordinary alcohols because the ring spreads phenoxide's charge. That is Unit 11.",
+            "Phenols are more acidic than ordinary alcohols because the ring spreads phenoxide's charge. Unit 11 is about phenols.",
             prov("contributors counted with ResonanceMolSupplier for both anions", "17.2"),
             pair(named("phenoxide"), named("cyclohexoxide")), concept="phenols", note=f"contributors {counts}")
 
     pi_in = sum(1 for k in ("butadiene", "ethene") for b in mol(species(k)).GetBonds() if b.GetBondType() == Chem.BondType.DOUBLE)
-    preview("u12", t, "u0-pv-u12", "Pick how many pi electrons move in a Diels-Alder.",
-            [("6", "Six", "Right. Two C=C from the diene, one from ethene: three pairs move at once."),
+    preview("u12", t, "u0-pv-u12", "Count the pi electrons that move in a Diels-Alder.",
+            [("6", "Six", "Two C=C from the diene and one from ethene make three pairs moving at once."),
              ("4", "Four", "Four is the diene alone. The dienophile's C=C moves too."),
              ("2", "Two", "Two is a single C=C. Three move together, in a ring.")],
             {2: "2", 4: "4", 6: "6"}.get(pi_in * 2), "6",
-            "Pericyclic reactions move electrons around a ring in one step. The Diels-Alder moves six. That is Unit 12.",
+            "Pericyclic reactions move electrons around a ring in one step. The Diels-Alder moves six, since three pi bonds shift at once. Unit 12 covers them.",
             prov("C=C bonds in the two reactants counted in RDKit, two electrons each", "30.1"),
             pair(named("butadiene"), named("ethene")), concept="diels_alder", note=f"pi bonds {pi_in}")
 
     gl = len(stereocentres(species("glucose_chain")))
     preview("u13", t, "u0-pv-u13", "Pick how many stereocentres an open-chain aldohexose (such as glucose) has.",
-            [("4", "Four", "Right. C2 to C5 each hold four different groups."),
-             ("6", "Six", "C1 is the C=O carbon and C6 is a CH₂OH: neither is a stereocentre."),
+            [("4", "Four", "C2 to C5 each hold four different groups."),
+             ("6", "Six", "C1 is the C=O carbon and C6 is a CH₂OH. Neither is a stereocentre."),
              ("1", "One", "Every carbon from C2 to C5 has H, OH and two different chains.")],
             {1: "1", 4: "4", 6: "6"}.get(gl), "4",
-            "Sugars are packed with stereocentres, which is why there are so many different sugars. Unit 13 sorts them out.",
+            "Sugars are full of stereocentres. It is why there are so many different sugars, and Unit 13 sorts them out.",
             prov("FindMolChiralCenters with includeUnassigned on OPSIN 2,3,4,5,6-pentahydroxyhexanal (no configuration typed)", "25.3"),
             structure("glucose_chain"), concept="structure_and_bonding", note=f"stereocentres {gl}")
 
     achiral = [k for k in ("glycine", "alanine") if not stereocentres(species(k))]
-    preview("u14", t, "u0-pv-u14", "Pick the amino acid with no stereocentre.",
-            [("glycine", "Glycine", "Right. Its alpha carbon holds two H, so no four different groups."),
-             ("alanine", "Alanine", "Alanine's alpha carbon holds H, CH₃, NH₂ and COOH: a stereocentre."),
+    preview("u14", t, "u0-pv-u14", "Find the amino acid with no stereocentre.",
+            [("glycine", "Glycine", "Its alpha carbon holds two H. It cannot have four different groups."),
+             ("alanine", "Alanine", "Alanine's alpha carbon holds H, CH₃, NH₂ and COOH, so it is a stereocentre."),
              ("both", "Both have one", "Glycine's alpha carbon has two identical H atoms.")],
             achiral[0] if len(achiral) == 1 else None, "glycine",
-            "Every amino acid but glycine has a stereocentre at its alpha carbon. Unit 14 builds proteins from them.",
+            "Every amino acid but glycine has a stereocentre at its alpha carbon, because glycine's alpha carbon holds two identical H. Unit 14 builds proteins from them.",
             prov("FindMolChiralCenters on OPSIN glycine and alanine", "26.1"),
             pair(named("glycine"), named("alanine")), concept="structure_and_bonding", note=f"achiral {achiral}")
 
@@ -1689,11 +1694,11 @@ def ch9() -> None:
         cur = max(out[0], key=lambda x: mol(x).GetNumAtoms() if "[O-]" not in x else -1)
     alcohols.add(cur)
     preview("u15", t, "u0-pv-u15", "A fat is split by NaOH, as in soap making. Pick the alcohol released.",
-            [("glycerol", "Glycerol, with three OH", "Right. Each of its three OH groups held one fatty acid as an ester."),
+            [("glycerol", "Glycerol, with three OH", "Each of its three OH groups held one fatty acid as an ester."),
              ("ethanol", "Ethanol", "Fats are not ethyl esters. The backbone has three carbons."),
              ("methanol", "Methanol", "Methyl esters are biodiesel, not fats.")],
             "glycerol" if alcohols == {species("glycerol")} and hyd else None, "glycerol",
-            "A fat is three esters on glycerol. Base hydrolysis frees the glycerol and makes soap. That is Unit 15.",
+            "A fat is three esters on glycerol, so base hydrolysis frees the glycerol and makes soap from the fatty acids. You will see it in Unit 15.",
             prov("three ester hydrolyses by SMARTS on OPSIN glyceryl tributanoate; the leftover checked against OPSIN glycerol", "27.1"),
             structure("tributyrin", "a small fat"), concept="carboxylic_acids", note=f"leftover {cur}",
             tiles={k: named(k) for k in ("glycerol", "ethanol", "methanol")})
@@ -1722,21 +1727,21 @@ def primes() -> None:
     cands = {"water": "water", "methane": "methane", "ammonia": "ammonia"}
     hits = [k for k, key in cands.items() if formula(species(key)) == "H2O"]
     mcq("u0-controls-scene", "u0-prime-ch1", "Bloom found a page. Tap the drawing of water.",
-        [("water", "Water", "Right. One O with two H: H₂O."),
+        [("water", "Water", "One O with two H is H₂O."),
          ("methane", "Methane", "That is one C with four H. Water has an O."),
          ("ammonia", "Ammonia", "That N carries three H. Water's O carries two.")],
         hits[0] if len(hits) == 1 else None, "water",
-        "Water is H₂O: one O and two H. Heteroatoms like O and N are always written in a drawing.",
+        "Water is H₂O, one O carrying two H. Drawings may leave carbon's H unwritten, but they always write O and N out, so the O is easy to spot.",
         prov("formula by RDKit CalcMolFormula on each OPSIN structure", "1.1"), None,
         brief="Tap a card, then CHECK.", tiles={k: tile(key, pairs=True) for k, key in cands.items()}, **p0)
 
     c = next(a for a in mol(species("methane")).GetAtoms() if a.GetSymbol() == "C")
-    mcq("u0-bonding-scene", "u0-prime-ch2", "Guess first: pick how many bonds carbon makes in methane.",
-        [("four", "Four", "Right. Carbon makes four bonds, here one to each H."),
+    mcq("u0-bonding-scene", "u0-prime-ch2", "Before the page explains it, guess how many bonds carbon makes in methane.",
+        [("four", "Four", "Carbon makes four bonds, here one to each H."),
          ("three", "Three", "Three bonds is nitrogen's habit, as in ammonia."),
          ("two", "Two", "Two bonds is oxygen's habit, as in water.")],
         {4: "four", 3: "three", 2: "two"}.get(c.GetTotalValence()), "four",
-        "Neutral carbon makes four bonds, nitrogen three, oxygen two. Formal charge starts from these habits.",
+        "Neutral carbon makes four bonds, nitrogen three, oxygen two. Formal charge starts from these habits. The N in NH₄⁺ has four bonds, one past its habit, and it carries +1.",
         prov("bonds on C (total valence) read in RDKit", "1.3"), structure("methane"),
         concept="structure_and_bonding", **p0)
 
@@ -1745,80 +1750,80 @@ def primes() -> None:
     other = next(f for f in resonance_forms(ac) if f.GetAtomWithIdx(o_minus).GetFormalCharge() == 0)
     opts = {"b": Chem.MolToSmiles(other), "acid": species("acetic_acid"), "eto": species("ethoxide")}
     same = [k for k, v in opts.items() if canon(v) == ac]
-    mcq("u0-resonance-scene", "u0-prime-ch3", "Guess first: tap the other drawing of this ion.",
-        [("b", "Drawing B", "Right. Same atoms, same skeleton: only the minus and the C=O swapped places."),
+    mcq("u0-resonance-scene", "u0-prime-ch3", "Take a guess and tap the other drawing of this ion.",
+        [("b", "Drawing B", "The atoms and the skeleton are the same. Only the minus and the C=O swapped places."),
          ("acid", "Drawing A", "That one has an extra H on O. A second drawing never adds atoms."),
          ("eto", "Drawing C", "That has a CH₂ in place of the C=O. The atoms must stay the same.")],
         same[0] if len(same) == 1 else None, "b",
-        "Two drawings of one ion that differ only in where electrons sit are resonance contributors.",
+        "Two drawings of one ion that differ only in where electrons sit are resonance contributors, because no atom has moved.",
         prov("the other contributor from ResonanceMolSupplier; candidates compared by canonical SMILES", "2.4"),
         structure("acetate", "this ion", pairs=True), concept="resonance_and_delocalisation",
         tiles={"b": {"figure": figure(ac, source=other, pairs=True), "name": "B"},
                "acid": tile("acetic_acid", "A"), "eto": tile("ethoxide", "C", pairs=True)}, **p0)
 
     pk = {k: PKA[k][0] for k in ("hcl", "water")}
-    mcq("u0-acids-scene", "u0-prime-ch4", "Guess first: pick the one that gives up its H⁺ more easily.",
-        [("hcl", "Hydrogen chloride", f"Right. Its pKa is about {pk['hcl']:g}; water's is about {pk['water']:g}."),
+    mcq("u0-acids-scene", "u0-prime-ch4", "Guess which one gives up its H⁺ more easily.",
+        [("hcl", "Hydrogen chloride", f"Its pKa is about {pk['hcl']:g}, and water's is about {pk['water']:g}."),
          ("water", "Water", "Water holds its H⁺ tightly. HCl lets go almost completely."),
          ("same", "About the same", "Their pKa values are more than twenty units apart.")],
         min(pk, key=pk.get), "hcl",
-        "A lower pKa means an acid gives up its H⁺ more easily. HCl is far stronger than water.",
+        "A lower pKa means an acid gives up its H⁺ more easily, so HCl is far stronger than water.",
         prov("compared on the pKa table", "2.8", "PKA"), pair(named("hcl"), named("water", pairs=True)),
         concept="pka_and_acidity", **p0)
 
     cands = {"nh3": "ammonia", "me": "methyl_cation", "bh3": "borane"}
     givers = [k for k, key in cands.items() if nucleophile_atom(species(key)) is not None]
-    mcq("u0-nuc-elec-scene", "u0-prime-ch5", "Guess first: tap the one with a lone pair to give.",
-        [("nh3", "Ammonia", "Right. N keeps one lone pair after its three bonds."),
+    mcq("u0-nuc-elec-scene", "u0-prime-ch5", "Take a guess. Tap the one with a lone pair to give.",
+        [("nh3", "Ammonia", "N keeps one lone pair after its three bonds."),
          ("me", "Methyl cation", "Its carbon has an empty orbital and no pair."),
-         ("bh3", "Borane", "Boron has an empty orbital and no pair.")],
+         ("bh3", "Borane", "Boron has an empty orbital but no pair.")],
         givers[0] if len(givers) == 1 else None, "nh3",
-        "A lone pair is electrons to give. Ammonia has one; the methyl cation and borane have room to take one.",
+        "A lone pair is electrons to give, which makes ammonia the nucleophile. The methyl cation and borane have room to take one.",
         prov("lone pairs counted on every atom in RDKit", "6.5"), None,
         concept="nucleophiles_and_leaving_groups",
         tiles={k: tile(key, pairs=True) for k, key in cands.items()}, **p0)
 
     formed, _broken = bond_changes(SN2_SMARTS["O-"])
-    mcq("u0-arrows-scene", "u0-prime-ch6", "Guess first: HO⁻ meets CH₃Br. Pick the new bond.",
-        [("co", "A C-O bond", "Right. The O's pair bonds to the carbon."),
+    mcq("u0-arrows-scene", "u0-prime-ch6", "HO⁻ runs into CH₃Br. Guess which new bond forms.",
+        [("co", "A C-O bond", "The O's pair bonds to the carbon."),
          ("ch", "A C-H bond", "The carbon already has its three H. No new H arrives."),
-         ("obr", "An O-Br bond", "O and Br are both electron rich. They do not pair up.")],
+         ("obr", "An O-Br bond", "O and Br are both electron rich, so they do not pair up.")],
         "co" if formed == {(1, 3)} else None, "co",
-        "Electron rich O meets the carbon bonded to Br, and a C-O bond forms. Arrows show how.",
+        "The electron rich O bonds to the carbon attached to Br, because Br leaves that carbon delta plus. Arrows show how.",
         prov("bonds made read off the SN2 reaction SMARTS (map 1 carbon, map 3 oxygen)", "6.6"),
         pair(named("hydroxide", pairs=True), named("bromomethane")), concept="substitution_and_elimination", **p0)
 
     cands = {"me": "bromomethane", "sec": "bromopropane2", "ter": "tbubr"}
     deg = {k: carbon_degree(species(key), lg_carbon(species(key))) for k, key in cands.items()}
     top = [k for k, v in deg.items() if v == max(deg.values())]
-    mcq("u0-subst-elim-scene", "u0-prime-ch7", "Guess first: tap the most crowded C-Br carbon.",
-        [("ter", "tert-Butyl bromide", "Right. Three carbons sit on its C-Br carbon."),
+    mcq("u0-subst-elim-scene", "u0-prime-ch7", "Guess which C-Br carbon is the most crowded and tap it.",
+        [("ter", "tert-Butyl bromide", "Three carbons sit on its C-Br carbon."),
          ("sec", "2-Bromopropane", "This one has two carbons on its C-Br carbon. One drawing has three."),
-         ("me", "Bromomethane", "No carbons at all on its C-Br carbon: the least crowded.")],
+         ("me", "Bromomethane", "With no carbons on its C-Br carbon, it is the least crowded.")],
         top[0] if len(top) == 1 else None, "ter",
-        "Count the carbons on the carbon holding Br. That crowding decides SN1, SN2, E1 or E2.",
+        "Count the carbons on the carbon holding Br, since that crowding decides SN1, SN2, E1 or E2.",
         prov("carbon neighbours of the C-Br carbon counted in RDKit", "11.1"), None,
         concept="substitution_and_elimination",
         tiles={k: tile(key, marks=[lg_carbon(species(key))]) for k, key in cands.items()}, **p0)
 
     cands = {"but": "butan2ol", "eth": "ethanol", "ipr": "propan2ol"}
     chiral = [k for k, key in cands.items() if stereocentres(species(key))]
-    mcq("u0-stereo-scene", "u0-prime-ch8", "Guess first: tap the molecule with a mirror image twin.",
-        [("but", "2-Butanol", "Right. Its C2 holds four different groups, so its mirror image is a different molecule."),
+    mcq("u0-stereo-scene", "u0-prime-ch8", "Take a guess and tap the molecule with a mirror image twin.",
+        [("but", "2-Butanol", "Its C2 holds four different groups, so its mirror image is a different molecule."),
          ("eth", "Ethanol", "No carbon in ethanol holds four different groups."),
-         ("ipr", "2-Propanol", "Its C2 holds two identical CH₃ groups, so its mirror image is the same molecule.")],
+         ("ipr", "2-Propanol", "Its C2 holds two identical CH₃ groups. Its mirror image is the same molecule.")],
         chiral[0] if len(chiral) == 1 else None, "but",
-        "A carbon with four different groups makes a molecule that differs from its mirror image, like a hand.",
+        "A carbon with four different groups makes a molecule that differs from its mirror image, like a hand, so the molecule and its mirror image are two different compounds.",
         prov("stereocentres from FindMolChiralCenters on each OPSIN structure", "5.2"), None,
         concept="structure_and_bonding", tiles={k: tile(key) for k, key in cands.items()}, **p0)
 
     n_units = len(unit_titles())
-    mcq("u0-preview-scene", "u0-prime-ch9", "Guess first: pick how many units the map holds.",
-        [("15", "Fifteen", "Right. Fifteen units, from the Diels-Alder to fats and soap."),
-         ("5", "Five", "More than that: Orgo II is a long course."),
-         ("30", "Thirty", "Fewer than that. Each unit is a few weeks of a course.")],
+    mcq("u0-preview-scene", "u0-prime-ch9", "Guess how many units the map holds.",
+        [("15", "Fifteen", "Fifteen units, from the Diels-Alder to fats and soap."),
+         ("5", "Five", "It is more than that. Orgo II is a long course."),
+         ("30", "Thirty", "It is fewer than that. Each unit is a few weeks of a course.")],
         {15: "15", 5: "5", 30: "30"}.get(n_units), "15",
-        "The map holds fifteen units. Every one starts from a page of this notebook.",
+        "The map holds fifteen units. Every one starts from a page of this notebook, so the skills here come back in all of them.",
         prov("units counted in PATHWAY_UNITS (src/game/demo/pathwayMap.ts)", "14.1"),
         structure("cyclohexene", "where Unit 1 ends up"), concept="diels_alder", **p0)
 
@@ -1968,36 +1973,36 @@ def build_guide() -> dict:
         return g.mol(species(key) if key in SP else key, name or (name_of(key) if key in SP else None), hi=hi, explicit_h=explicit_h)
 
     ex: dict[str, dict] = {}
-    ex["u0-controls"] = {"caption": "Ethanol: two carbons and an O-H. Every control in Unit 0 starts from a drawing like this.",
+    ex["u0-controls"] = {"caption": "Ethanol is two carbons and an O-H. Every control in Unit 0 starts from a drawing like this.",
                          "panels": [g.focus(gm("ethanol", hi=("[OX2H]",)))]}
-    ex["u0-bonding"] = {"caption": "Ammonia keeps one lone pair; give it an H⁺ and N carries +1.",
+    ex["u0-bonding"] = {"caption": "Ammonia keeps one lone pair. Give it an H⁺ and N carries +1.",
                         "panels": [gm("ammonia"), g.arrow("H⁺"), g.focus(gm("ammonium", hi=("[N+]",)))]}
     ac = species("acetate")
     forms = resonance_forms(ac)
     pa, pts = g.mol_panel(Chem.MolToSmiles(forms[0]), "acetate", source=forms[0], hi=("[O-]",))
     pb, _ = g.mol_panel(Chem.MolToSmiles(forms[1]), None, coords=pts, source=forms[1], hi=("[O-]",))
-    ex["u0-resonance"] = {"caption": "Acetate's two contributors: the minus sits on one O, then the other. Only electrons move.",
+    ex["u0-resonance"] = {"caption": "Acetate has two contributors. The minus sits on one O, then the other. Only electrons move.",
                           "panels": [pa, g.RES, pb]}
-    ex["u0-acids"] = {"caption": "Acetic acid gives up its O-H proton; acetate shares the charge over two O.",
+    ex["u0-acids"] = {"caption": "Acetic acid gives up its O-H proton. Acetate shares the charge over two O.",
                       "panels": [gm("acetic_acid", hi=("[OX2H1]",)), g.arrow(f"{MINUS}H⁺"), g.focus(gm("acetate", hi=("[O-]",)))]}
-    ex["u0-nuc-elec"] = {"caption": "Hydroxide's O gives a pair; bromomethane's delta plus carbon takes it.",
+    ex["u0-nuc-elec"] = {"caption": "Hydroxide's O gives a pair and bromomethane's delta plus carbon takes it.",
                          "panels": [gm("hydroxide", hi=("[O-]",)), g.PLUS, gm("bromomethane", hi=("[CX4]",))]}
     prods = only(react(SN2_SMARTS["O-"], species("bromomethane"), species("hydroxide")), "guide SN2")
     meoh = [p for p in prods if p != species("bromide")][0]
     GUIDE_PRODUCTS.append(("methanol", meoh, "SN2 SMARTS on bromomethane and hydroxide"))
-    ex["u0-arrows"] = {"caption": "Two arrows, one step: the O lone pair makes a C-O bond as the C-Br bond leaves with Br.",
+    ex["u0-arrows"] = {"caption": "Two arrows, one step. The O lone pair makes a C-O bond as the C-Br bond leaves with Br.",
                        "panels": [gm("hydroxide"), g.PLUS, gm("bromomethane"), g.arrow("SN2"), g.focus(gm(meoh, "methanol"))]}
     e2 = sorted({next(p for p in ps if p != species("bromide")) for ps in react(E2_SMARTS, species("tbubr"))})
     if e2 != [OPSIN["2-methylprop-1-ene"]]:
         fail(f"guide E2: expected 2-methylpropene only, got {e2}")
     GUIDE_PRODUCTS.append(("2-methylpropene", e2[0], "E2 SMARTS on tert-butyl bromide, checked against OPSIN 2-methylprop-1-ene"))
-    ex["u0-subst-elim"] = {"caption": "A strong bulky base on a 3° bromide: E2 makes the alkene.",
+    ex["u0-subst-elim"] = {"caption": "A strong bulky base on a 3° bromide goes E2 and makes the alkene.",
                            "panels": [gm("tbubr", hi=("[CX4][Br]",)), g.arrow("t-BuO⁻", "E2"), g.focus(gm(e2[0], "2-methylpropene"))]}
-    ex["u0-stereo"] = {"caption": "(R)- and (S)-2-butanol are mirror images: one stereocentre, two labels.",
+    ex["u0-stereo"] = {"caption": "(R)- and (S)-2-butanol are mirror images. One stereocentre gets two labels.",
                        "panels": [gm("r_butan2ol", "(R)-2-butanol"), gm("s_butan2ol", "(S)-2-butanol")]}  # no connector: a resonance arrow would say they are one molecule
     da = only(react(DA_SMARTS, species("butadiene"), species("ethene")), "guide DA")[0]
     GUIDE_PRODUCTS.append(("cyclohexene", da, "Diels-Alder SMARTS on 1,3-butadiene and ethene"))
-    ex["u0-preview"] = {"caption": "A first taste of Unit 1: a diene and a C=C close a six-membered ring.",
+    ex["u0-preview"] = {"caption": "A first taste of Unit 1. A diene and a C=C close a six-membered ring.",
                         "panels": [gm("butadiene"), g.PLUS, gm("ethene"), g.arrow("heat"), g.focus(gm(da, "cyclohexene"))]}
     for e in ex.values():
         g.equalize(e["panels"])

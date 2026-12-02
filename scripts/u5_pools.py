@@ -100,6 +100,22 @@ OUT = REPO / "src" / "game" / "content" / "u5" / "pools.ts"
 SCRIPT = "scripts/u5_pools.py"
 
 
+def read_pka_table() -> dict[str, float]:
+    """The course pKa ladder, read from packages/curriculum/src/pka.ts (never typed here)."""
+    src = (REPO / "packages" / "curriculum" / "src" / "pka.ts").read_text(encoding="utf-8")
+    rows = re.findall(r'id: "(\w+)",\s*label: "[^"]*",\s*pka: (-?[\d.]+),', src)
+    if len(rows) < 10:
+        raise ValueError("could not read PKA_TABLE from packages/curriculum/src/pka.ts")
+    return {k: float(v) for k, v in rows}
+
+
+PKA_TABLE = read_pka_table()
+
+
+def pk(site: str) -> str:
+    return f"{PKA_TABLE[site]:g}"
+
+
 def os16(section: str) -> str:
     return f"OpenStax Organic Chemistry {section} (CC BY-NC-SA) is the named check, not yet read against this draft"
 
@@ -244,6 +260,27 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
     span_y = max(ys) - min(ys) or 1.0
     lengths = [math.dist(pts[b.GetBeginAtomIdx()], pts[b.GetEndAtomIdx()]) for b in m.GetBonds()]
     unit = sum(lengths) / len(lengths)
+    # LIE IT DOWN (owner, 30 Nov 2026: "why don't the other rings look that good?").
+    # The box is 84 wide and 50 tall, so a para ring that RDKit laid out tall was
+    # shrunk to fit the height while the stroke stayed the same, and read as a small
+    # chunky blob. Turn the drawing to whichever 30-degree step lets it draw biggest.
+    # A rotation in the plane, so wedges and every stereo reading are unchanged.
+    def _fit(ps: list[tuple[float, float]]) -> float:
+        sx = max(p[0] for p in ps) - min(p[0] for p in ps) or 1.0
+        sy = max(p[1] for p in ps) - min(p[1] for p in ps) or 1.0
+        return min(20.0 / unit, 84.0 / sx, 50.0 / sy)
+
+    def _turn(ps: list[tuple[float, float]], k: int) -> list[tuple[float, float]]:
+        c, s = math.cos(k * math.pi / 6), math.sin(k * math.pi / 6)
+        return [(x * c - y * s, x * s + y * c) for x, y in ps]
+
+    best_k = max(range(12), key=lambda k: (round(_fit(_turn(pts, k)), 6), -k))
+    if best_k:
+        pts = _turn(pts, best_k)
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        span_x = max(xs) - min(xs) or 1.0
+        span_y = max(ys) - min(ys) or 1.0
     scale = min(20.0 / unit, 84.0 / span_x, 50.0 / span_y)
     cx = (max(xs) + min(xs)) / 2
     cy = (max(ys) + min(ys)) / 2
@@ -1345,44 +1382,44 @@ def node_roh_rx() -> None:
     node = "u5-roh-rx"
     s = S["butanol"]
     c, o = the_oh(s)
-    pick(node, "u5-rx-meet", "Butan-1-ol meets PBr₃. Pick the product.",
+    pick(node, "u5-rx-meet", "Butan-1-ol reacts with PBr₃, and the product depends on which carbon the bromine reaches.",
          [("br", swap(s, c, o, "Br"), "1-bromobutane", "1-Bromobutane",
-           "PBr₃ turns the OH into a leaving group on phosphorus, and bromide pushes it out from behind. Br lands on the carbon that held OH."),
+           "PBr₃ turns the OH into a leaving group on phosphorus. Bromide then pushes it out from behind, leaving Br on the carbon that held OH."),
           ("ene", "C=CCC", "but-1-ene", "But-1-ene",
-           "Nothing here is a strong base, and a primary carbon has no cation to lose a proton from. Substitution wins."),
+           "Nothing here is a strong base. A primary carbon also makes no cation that could lose a proton, which leaves substitution as the only path."),
           ("shift", "CCC(C)Br", "2-bromobutane", "2-Bromobutane",
-           "Br on C2 would need a cation and a shift. PBr₃ works by backside attack, so no cation forms and nothing moves.")],
+           "Br on C2 would need a cation and a shift. PBr₃ works by backside attack, which never makes a cation for anything to move toward.")],
          [swap(s, c, o, "Br")], "br",
-         "PBr₃ is the no-cation route: the C-O carbon becomes the C-Br carbon.",
+         "PBr₃ is the no-cation route. Bromide displaces the activated oxygen from behind, so the C-O carbon becomes the C-Br carbon.",
          prov("Rule S: PBr3 swaps OH for Br at the same carbon by SN2", ROH),
          lead(s, "butan-1-ol", "butan-1-ol + PBr₃"), level=0, concepts=LG)
 
     s = S["r2butanol"]
     c, o = the_oh(s)
     inv, ret = sn2_3d(s, c, o, "Br"), sn2_3d(s, c, o, "Br", invert=False)
-    pick(node, "u5-rx-invert", "(R)-Butan-2-ol meets PBr₃. Pick the product.",
+    pick(node, "u5-rx-invert", "This time the alcohol is (R)-butan-2-ol, so the carbon PBr₃ works on is a stereocentre.",
          [("inv", inv, "(S)-2-bromobutane", "(S)-2-Bromobutane",
            "Bromide attacks the back of the C-O carbon as the activated oxygen leaves, so the other three groups flip like an umbrella."),
           ("ret", ret, "(R)-2-bromobutane", "(R)-2-Bromobutane",
            "Retention would need Br to arrive from the same side the oxygen leaves. Backside attack puts it on the opposite side."),
           ("ene", "CC=CC", "but-2-ene", "But-2-ene",
-           "PBr₃ gives a substitution. No strong base is present to take a proton.")],
+           "PBr₃ gives a substitution, because no strong base is present to take a proton.")],
          [inv], "inv",
-         "PBr₃ is SN2 at carbon: one stereocentre in, inverted out. Here R becomes S.",
+         "Bromide can only come in on the side away from the leaving oxygen. As it bonds, the other three groups fold over to the far side, which is how (R) comes out as (S).",
          prov("Rule S: Br placed behind the leaving O on a 3D conformer, configuration read back by RDKit", ROH),
          lead(s, "(R)-butan-2-ol", "(R)-butan-2-ol + PBr₃"), concepts=LG)
 
     s = S["tbuoh"]
     c, o = the_oh(s)
-    pick(node, "u5-rx-tert", "2-Methylpropan-2-ol meets HCl. Pick the product.",
+    pick(node, "u5-rx-tert", "Think about what is left behind when water leaves 2-methylpropan-2-ol in HCl.",
          [("cl", sn1(s, c, o, "Cl"), "2-chloro-2-methylpropane", "2-Chloro-2-methylpropane",
-           "Acid protonates the OH, water leaves, and chloride traps the tertiary cation on the same carbon."),
+           "Once acid protonates the OH, water leaves from a tertiary carbon. Chloride then traps the cation right where it formed."),
           ("prim", "CC(C)CCl", "1-chloro-2-methylpropane", "1-Chloro-2-methylpropane",
-           "Cl on the CH₂ would need the cation to move to a primary carbon, which is less stable. The cation stays tertiary."),
+           "Cl on the CH₂ would need the cation to move to a primary carbon. A primary cation is less stable, so the charge stays on the tertiary carbon."),
           ("ene", "C=C(C)C", "2-methylprop-1-ene", "2-Methylpropene",
-           "Loss of H⁺ competes, but with chloride present in excess the cation is trapped as the chloride.")],
+           "Loss of H⁺ does compete. With chloride in excess, though, chloride catches the cation first.")],
          [sn1(s, c, o, "Cl")], "cl",
-         "A tertiary alcohol with HX goes through a cation, and the halide bonds where the cation sits.",
+         "Water leaves this alcohol easily in HX because the cation it leaves behind is tertiary, propped up by three neighbouring carbons. Chloride then bonds right where that cation sits.",
          prov("Rule C: OH off as water, cation at the tertiary carbon, no shift improves it, Cl on", ROH,
               "with excess halide the cation is trapped by substitution, not elimination"),
          lead(s, "2-methylpropan-2-ol", "2-methylpropan-2-ol + HCl"), concepts=REARR)
@@ -1390,28 +1427,28 @@ def node_roh_rx() -> None:
     s = S["3mb2ol"]
     c, o = the_oh(s)
     shifted_p, plain = sn1(s, c, o, "Br"), swap(s, c, o, "Br")
-    pick(node, "u5-rx-shift", "3-Methylbutan-2-ol meets HBr. Pick the major product.",
+    pick(node, "u5-rx-shift", "Follow 3-methylbutan-2-ol through HBr, from the moment water leaves to the C-Br bond.",
          [("shift", shifted_p, "2-bromo-2-methylbutane", "2-Bromo-2-methylbutane",
-           "Water leaves a secondary cation next to a carbon with an H and three carbon neighbours. The hydride shift makes it tertiary, and Br bonds there."),
+           "Water leaves a secondary cation beside a carbon that holds one H plus three carbon neighbours. One hydride shift makes the cation tertiary, where Br then bonds."),
           ("plain", plain, "2-bromo-3-methylbutane", "2-Bromo-3-methylbutane",
            "That is Br where the OH was, which skips the shift. A secondary cation one hydride away from a tertiary one shifts first."),
           ("ene", "CC=C(C)C", "2-methylbut-2-ene", "2-Methylbut-2-ene",
-           "With bromide in excess the cation is trapped, so the product keeps a Br.")],
+           "Bromide, present in excess, catches the cation before H⁺ can leave.")],
          [shifted_p], "shift",
-         "HX makes a cation, and a cation moves if one shift makes it more substituted.",
+         "A tertiary cation is more stable than a secondary one, and here a tertiary C-H sits right next door. One hydride shift gets the charge there before bromide arrives, which is why Br lands on the branched carbon.",
          prov("Rule C: hydride shift from C3 (three carbon neighbours) to C2 (two), Br on the tertiary carbon", ROH,
               "with excess halide the cation is trapped by substitution, not elimination"),
          lead(s, "3-methylbutan-2-ol", "3-methylbutan-2-ol + HBr"), level=2, concepts=REARR)
 
-    pick(node, "u5-rx-noshift", "3-Methylbutan-2-ol meets PBr₃. Pick the product.",
+    pick(node, "u5-rx-noshift", "Swap HBr for PBr₃ and run 3-methylbutan-2-ol again.",
          [("plain", plain, "2-bromo-3-methylbutane", "2-Bromo-3-methylbutane",
-           "PBr₃ never makes a cation. Bromide displaces the activated oxygen at C2, so the skeleton stays as drawn."),
+           "PBr₃ never makes a cation. Bromide displaces the activated oxygen right at C2 and the skeleton stays as drawn."),
           ("shift", shifted_p, "2-bromo-2-methylbutane", "2-Bromo-2-methylbutane",
            "A hydride shift needs a cation to move toward. With PBr₃ there is none, so Br stays on C2."),
           ("ene", "CC=C(C)C", "2-methylbut-2-ene", "2-Methylbut-2-ene",
-           "PBr₃ gives substitution, not elimination.")],
+           "Nothing in the flask is a strong base that could take a proton. PBr₃ substitutes instead.")],
          [swap(s, c, o, "Br")], "plain",
-         "Same alcohol, two reagents: HBr can rearrange, PBr₃ cannot.",
+         "Fresh from the HBr question, you might expect the same hydride shift. A shift needs a cation to move toward, though. HBr makes one and PBr₃ never does, which is the whole reason one alcohol gives two different bromides.",
          prov("Rule S: PBr3 swaps OH for Br at the same carbon, no cation, no shift", ROH),
          lead(s, "3-methylbutan-2-ol", "3-methylbutan-2-ol + PBr₃"), level=2, concepts=REARR)
 
@@ -1421,9 +1458,9 @@ def node_roh_rx() -> None:
     left = [s, "O=S(Cl)Cl"]
     sets = {"so2": [prod, "O=S=O", "Cl"], "cl2": [prod, "O=S=O", "ClCl"], "h2so3": [prod, "OS(O)=O", "Cl"]}
     good = [k for k, v in sets.items() if balances(left, v)]
-    mcq(node, "u5-rx-socl2", "Pentan-1-ol meets SOCl₂ with pyridine. Pick the two byproducts.",
-        [("so2", "SO₂ and HCl", "Both atoms balance: the O-H hydrogen and one Cl leave as HCl, and S keeps two oxygens as SO₂. Pyridine soaks up the HCl."),
-         ("cl2", "SO₂ and Cl₂", "Count hydrogens: the alcohol's O-H hydrogen has to go somewhere, and Cl₂ has none to take it."),
+    mcq(node, "u5-rx-socl2", "Pentan-1-ol reacts with SOCl₂ and pyridine. Two byproducts leave along with the chloride.",
+        [("so2", "SO₂ and HCl", "Every atom balances this way. The O-H hydrogen leaves with one Cl as HCl, S keeps two oxygens as SO₂, then pyridine soaks up the HCl."),
+         ("cl2", "SO₂ and Cl₂", "This set fails the hydrogen count. The alcohol's O-H hydrogen has to end up somewhere, yet Cl₂ has no H to carry it."),
          ("h2so3", "H₂SO₃ and HCl", "That needs three H on the right but the alcohol gives up only one. The equation does not balance.")],
         good[0] if len(good) == 1 else None, "so2",
         "SOCl₂ turns C-OH into C-Cl and sheds SO₂ gas and HCl, which is why the reaction runs one way.",
@@ -1432,17 +1469,17 @@ def node_roh_rx() -> None:
 
     cands = {"shift": S["3mb2ol"], "sec": "CCC(C)O", "cy": S["cyhexol"], "tert": S["2mb2ol"]}
     moves = [k for k, v in cands.items() if shifted(mol(v), the_oh(v)[0])[2] != "none"]
-    pick(node, "u5-rx-which-shifts", "With HBr, only one of these alcohols rearranges. Pick it.",
+    pick(node, "u5-rx-which-shifts", "All four alcohols react with HBr, and exactly one rearranges on the way.",
          [("shift", cands["shift"], "3-methylbutan-2-ol", "3-Methylbutan-2-ol",
            "Its cation is secondary with a tertiary C-H next door. One hydride shift makes it tertiary."),
           ("sec", cands["sec"], "butan-2-ol", "Butan-2-ol",
-           "Its cation is secondary and both neighbours are no better, so a shift gains nothing."),
+           "Its cation is secondary, and no carbon next door is any better. A shift would gain nothing."),
           ("cy", cands["cy"], "cyclohexanol", "Cyclohexanol",
            "Every ring neighbour is also secondary. Moving the charge around the ring changes nothing."),
           ("tert", cands["tert"], "2-methylbutan-2-ol", "2-Methylbutan-2-ol",
            "Its cation is already tertiary. There is nothing better one shift away.")],
          [cands[moves[0]]] if len(moves) == 1 else None, "shift",
-         "Look one carbon over from the cation: if a shift makes it more substituted, it happens.",
+         "Look one carbon over from the cation. A shift that makes it more substituted also makes it more stable, so it happens. Any other shift gains nothing.",
          prov("Rule C: shift test on each alcohol's cation", ROH),
          lead("CCC(C)O", "butan-2-ol", "four alcohols + HBr"), level=2, concepts=REARR)
 
@@ -1455,57 +1492,57 @@ def node_tosylate() -> None:
     node = "u5-tosylate"
     s = S["butanol"]
     ots = tosylate(s)
-    pick(node, "u5-ts-meet", "Butan-1-ol meets TsCl with pyridine. Pick the product.",
+    pick(node, "u5-ts-meet", "Mix butan-1-ol with TsCl and pyridine. Sulfur could bond to its oxygen or to a carbon.",
          [("ots", ots, "butyl 4-methylbenzenesulfonate", "Butyl tosylate",
-           "The alcohol's O attacks sulfur and chloride leaves from S. The O-H loses its H; the C-O bond stays whole."),
+           "The alcohol's O attacks sulfur, pushing chloride off S. The O-H gives up its H, while the C-O bond stays whole."),
           ("cl", "CCCCCl", "1-chlorobutane", "1-Chlorobutane",
-           "Chloride leaves sulfur and is swept up by pyridine as pyridinium chloride. It does not replace the O on carbon here."),
+           "Chloride leaves sulfur, then pyridine sweeps it up as pyridinium chloride. It never replaces the O on carbon here."),
           ("cs", "CCCCS(=O)(=O)c1ccc(C)cc1", "1-(butane-1-sulfonyl)-4-methylbenzene", "Butyl tolyl sulfone",
-           "That bonds S to carbon. The nucleophile is the alcohol's oxygen, so S ends up on O.")],
+           "That bonds S to carbon. The nucleophile is the alcohol's oxygen, and that is where S ends up.")],
          [ots], "ots",
-         "Tosylation makes a good leaving group on oxygen without touching the carbon.",
+         "The alcohol's oxygen is the nucleophile, and it attacks sulfur, so the C-O bond never breaks. You get the same carbon chain with a far better leaving group sitting on its oxygen.",
          prov("Rule T: O-H becomes O-SO2Ar, the C-O bond is kept", ROH),
          lead(s, "butan-1-ol", "butan-1-ol + TsCl, pyridine"), level=0, concepts=LG)
 
     s = S["r2butanol"]
     ots = tosylate(s)
-    pick(node, "u5-ts-retain", "(R)-Butan-2-ol meets TsCl with pyridine. Pick the product.",
+    pick(node, "u5-ts-retain", "TsCl and pyridine turn (R)-butan-2-ol into its tosylate, and the R label is what to watch.",
          [("ret", ots, "(2R)-butan-2-yl 4-methylbenzenesulfonate", "(R)-Butan-2-yl tosylate",
-           "Only the O-H bond reacts. The stereocentre's four bonds are untouched, so its configuration is kept."),
+           "Only the O-H bond reacts. The stereocentre's four bonds stay as they were and it keeps its configuration."),
           ("inv", mirror(ots), "(2S)-butan-2-yl 4-methylbenzenesulfonate", "(S)-Butan-2-yl tosylate",
-           "Inversion needs an attack at carbon. Here oxygen attacks sulfur, and the carbon is a bystander."),
+           "Inversion needs an attack at carbon. Here oxygen attacks sulfur, leaving the carbon as a bystander."),
           ("cl", sn2_3d(s, *the_oh(s), "Cl"), "(S)-2-chlorobutane", "(S)-2-Chlorobutane",
-           "Pyridine holds the chloride as a salt. The product is the sulfonate ester, not a chloride.")],
+           "Pyridine holds the chloride as a salt. The product is the sulfonate ester.")],
          [ots], "ret",
-         "Making the tosylate keeps the configuration; the inversion comes later, when a nucleophile displaces it.",
+         "Only the O-H bond reacts, and none of the four bonds to the stereocentre breaks, so R stays R. Inversion waits for the next step, when a nucleophile pushes the tosylate out.",
          prov("Rule T: the C-O bond is kept, so RDKit's stereo tag on carbon is carried unchanged", ROH),
          lead(s, "(R)-butan-2-ol", "(R)-butan-2-ol + TsCl, pyridine"), concepts=LG)
 
     c, o = tosylate_atoms(ots)
     cn_inv, cn_ret = sn2_3d(ots, c, o, "C#N"), sn2_3d(ots, c, o, "C#N", invert=False)
-    pick(node, "u5-ts-cyanide", "(R)-Butan-2-yl tosylate meets NaCN in DMSO. Pick the product.",
+    pick(node, "u5-ts-cyanide", "(R)-Butan-2-yl tosylate reacts with cyanide in DMSO, right at its stereocentre.",
          [("inv", cn_inv, "(2S)-2-methylbutanenitrile", "(S)-2-Methylbutanenitrile",
-           "Cyanide attacks behind the C-OTs bond and tosylate leaves: SN2 at a secondary carbon, with inversion."),
+           "Cyanide attacks behind the C-OTs bond as tosylate leaves. That is SN2 at a secondary carbon, with inversion."),
           ("ret", cn_ret, "(2R)-2-methylbutanenitrile", "(R)-2-Methylbutanenitrile",
            "That keeps the configuration, which needs a front side attack. The backside is the only open path in SN2."),
           ("ene", "CC=CC", "but-2-ene", "But-2-ene",
-           "Cyanide is a good nucleophile and a weak base, and DMSO speeds SN2, so substitution wins.")],
+           "Cyanide is a good nucleophile but a weak base. DMSO speeds SN2 as well, so substitution wins.")],
          [cn_inv], "inv",
-         "Tosylate is the leaving group the alcohol could not be. The displacement is a clean SN2 with inversion.",
+         "Tosylate is the leaving group the alcohol could not be. Cyanide displaces it from behind, so the stereocentre inverts.",
          prov("Rule S: CN placed behind the leaving O on a 3D conformer, configuration read back by RDKit", ROH,
               "cyanide in DMSO substitutes rather than eliminates at a secondary carbon"),
          lead(ots, "(2R)-butan-2-yl 4-methylbenzenesulfonate", "(R)-butan-2-yl tosylate + NaCN"), concepts=LG)
 
     br_inv = sn2_3d(ots, c, o, "Br")
-    pick(node, "u5-ts-two-step", "(R)-Butan-2-ol: TsCl and pyridine, then NaBr. Pick the product.",
+    pick(node, "u5-ts-two-step", "(R)-Butan-2-ol reacts with TsCl and pyridine, then with NaBr.",
          [("inv", br_inv, "(S)-2-bromobutane", "(S)-2-Bromobutane",
            "Step one keeps R (only O-H reacts). Step two is SN2 at carbon, which inverts it."),
           ("ret", sn2_3d(ots, c, o, "Br", invert=False), "(R)-2-bromobutane", "(R)-2-Bromobutane",
            "One inversion happens, in the bromide step. Retention would need both steps to keep or both to invert."),
           ("ots", ots, "(2R)-butan-2-yl 4-methylbenzenesulfonate", "The tosylate, unchanged",
-           "Bromide is a good nucleophile and tosylate a very good leaving group. The second step goes.")],
+           "The second step does go. Bromide is a good nucleophile, while tosylate is a very good leaving group.")],
          [br_inv], "inv",
-         "Count inversions step by step: tosylation keeps, SN2 inverts. Net: one inversion.",
+         "Count inversions step by step. Tosylation keeps the configuration and SN2 inverts it, so the net is one inversion.",
          prov("Rule T then Rule S, each built on a 3D conformer", ROH),
          lead(S["r2butanol"], "(R)-butan-2-ol", "(R)-butan-2-ol, then TsCl, then NaBr"), level=2, concepts=LG)
 
@@ -1515,26 +1552,26 @@ def node_tosylate() -> None:
     kept_co = prod.HasSubstructMatch(Chem.MolFromSmarts("[CH2][OX2][SX4]"))
     lost_oh = not prod.HasSubstructMatch(Chem.MolFromSmarts("[OX2H]"))
     derived = "oh" if kept_co and lost_oh else None
-    mcq(node, "u5-ts-bond", "In making a tosylate from an alcohol, pick the bond that breaks.",
-        [("oh", "The O-H bond", "The alcohol's H leaves (taken by pyridine) and O bonds to S. Carbon keeps its O, which is why its configuration survives."),
-         ("co", "The C-O bond", "If C-O broke, carbon would lose its oxygen, and the product would not be an O-tosyl compound at all."),
+    mcq(node, "u5-ts-bond", "An alcohol becomes a tosylate, and one bond in the alcohol breaks along the way.",
+        [("oh", "The O-H bond", "Pyridine takes the alcohol's H while O bonds to S. Carbon keeps its O, which is why its configuration survives."),
+         ("co", "The C-O bond", "If C-O broke, carbon would lose its oxygen. The product would then not be an O-tosyl compound at all."),
          ("ch", "A C-H bond", "No C-H bond takes part. Only the oxygen's H is acidic enough for pyridine to remove.")],
         derived, "oh",
-        "Tosylation is an O-H reaction. Carbon is untouched until a nucleophile arrives later.",
+        "Pyridine can only pull off a proton that is acidic enough, and in an alcohol that means the O-H one. So the O-H bond breaks, and the carbon is left alone until a nucleophile arrives later.",
         prov("graph comparison: product keeps the C-O bond and has no O-H", ROH),
         lead(ots, "(2R)-butan-2-yl 4-methylbenzenesulfonate", "a tosylate"), concepts=LG)
 
     s = S["cyhexol"]
     oms = tosylate(s, "S(=O)(=O)C")
-    pick(node, "u5-ts-mesyl", "Cyclohexanol meets MsCl with Et₃N. Pick the product.",
+    pick(node, "u5-ts-mesyl", "Swap TsCl for MsCl and pyridine for Et₃N, then run the same reaction on cyclohexanol.",
          [("oms", oms, "cyclohexyl methanesulfonate", "Cyclohexyl mesylate",
-           "MsCl works like TsCl: the alcohol's O bonds to S, Et₃N takes the H and the HCl."),
+           "MsCl works like TsCl. The alcohol's O bonds to S, while Et₃N takes the H, ending up as Et₃NH⁺Cl⁻."),
           ("cl", "ClC1CCCCC1", "chlorocyclohexane", "Chlorocyclohexane",
            "The chloride ends up as Et₃NH⁺Cl⁻. The new group sits on oxygen."),
           ("ene", "C1=CCCCC1", "cyclohexene", "Cyclohexene",
            "Et₃N only takes the O-H proton here. Elimination needs a later, stronger push.")],
          [oms], "oms",
-         "Mesylate and tosylate do the same job: turn OH into a leaving group without touching carbon.",
+         "MsCl reacts at the O-H the same way TsCl did, so the ring carbon keeps its oxygen. A mesylate carries a methyl on sulfur where a tosylate carries a tolyl ring, and it does the same job.",
          prov("Rule T with a methanesulfonyl group", ROH),
          lead(s, "cyclohexanol", "cyclohexanol + MsCl, Et₃N"), concepts=LG)
 
@@ -1547,76 +1584,76 @@ def node_dehydration() -> None:
     node = "u5-dehydration"
     s = S["cyhexol"]
     c, o = the_oh(s)
-    pick(node, "u5-dh-meet", "Cyclohexanol is heated with H₂SO₄. Pick the product.",
+    pick(node, "u5-dh-meet", "Heat cyclohexanol in H₂SO₄. The heat is part of the answer.",
          [("ene", zaitsev(e1(s, c, o)) or "C", "cyclohexene", "Cyclohexene",
-           "Acid turns OH into water, water leaves, and the cation loses a neighbouring H to make the C=C."),
+           "Acid turns the OH into water, which leaves. The cation then loses a neighbouring H to make the C=C."),
           ("one", "O=C1CCCCC1", "cyclohexanone", "Cyclohexanone",
-           "That is an oxidation. Sulfuric acid removes water; it does not remove H₂ from the C-O carbon."),
+           "That would be an oxidation, which sulfuric acid cannot do. It removes water, not H₂ from the C-O carbon."),
           ("ether", "C1CCC(CC1)OC1CCCCC1", "(cyclohexyloxy)cyclohexane", "Dicyclohexyl ether",
            "Ethers form at lower temperature. With heat, loss of water to the alkene wins.")],
          e1(s, c, o), "ene",
-         "Dehydration removes H from one carbon and OH from the next: an alkene and water.",
+         "Acid turns the OH into water, which can leave. The cation left behind then loses an H from the next carbon over, and that makes the C=C. Heat tips the balance toward this alkene rather than the ether.",
          prov("Rule C then E1: every beta H loss enumerated, one product", ROH,
               "heat favours the alkene over the ether"),
          lead(s, "cyclohexanol", "cyclohexanol, H₂SO₄, heat"), level=0, concepts=REARR)
 
     s = S["2mb2ol"]
     c, o = the_oh(s)
-    pick(node, "u5-dh-zaitsev", "2-Methylbutan-2-ol is heated with H₂SO₄. Pick the major alkene.",
+    pick(node, "u5-dh-zaitsev", "In hot H₂SO₄, 2-methylbutan-2-ol can lose an H from more than one neighbour.",
          [("tri", "CC=C(C)C", "2-methylbut-2-ene", "2-Methylbut-2-ene",
-           "Three carbons on the C=C. The more substituted alkene is the more stable one, so it is the major product."),
+           "Its C=C carries three carbons. The more substituted alkene is the more stable one, so it is the major product."),
           ("di", "C=C(C)CC", "2-methylbut-1-ene", "2-Methylbut-1-ene",
-           "This forms too, but its C=C carries only two carbons. It is the minor product."),
+           "This forms too, but its C=C carries only two carbons. Being less stable, it is the minor product."),
           ("shift", "C=CC(C)C", "3-methylbut-1-ene", "3-Methylbut-1-ene",
            "That would need a C=C away from the cation carbon. The double bond forms at the cation.")],
          [zaitsev(e1(s, c, o))] if zaitsev(e1(s, c, o)) else None, "tri",
-         "From the cation, lose the H that gives the most substituted alkene.",
+         "The cation has two kinds of H in reach, on a CH₃ and on the CH₂. Losing the CH₂ hydrogen puts three carbons on the C=C, the more stable alkene, and that one is major.",
          prov("E1 products enumerated, ranked by carbons on the C=C", ROH, "Zaitsev: the most substituted alkene is major"),
          lead(s, "2-methylbutan-2-ol", "2-methylbutan-2-ol, H₂SO₄, heat"), concepts=REARR)
 
     s = S["1mecyhexol"]
     c, o = the_oh(s)
-    pick(node, "u5-dh-ring", "1-Methylcyclohexan-1-ol is heated with H₃PO₄. Pick the major alkene.",
+    pick(node, "u5-dh-ring", "Heated with H₃PO₄, 1-methylcyclohexan-1-ol can put its C=C in the ring or outside it.",
          [("endo", "CC1=CCCCC1", "1-methylcyclohex-1-ene", "1-Methylcyclohexene",
            "The C=C inside the ring carries three carbons. That beats the two-carbon exocyclic alkene."),
           ("exo", "C=C1CCCCC1", "methylidenecyclohexane", "Methylenecyclohexane",
-           "Losing an H from the methyl gives a C=C with only two carbons on it. Minor."),
+           "Losing an H from the methyl gives a C=C with only two carbons on it, which makes it the minor product."),
           ("far", "CC1CC=CCC1", "4-methylcyclohex-1-ene", "4-Methylcyclohexene",
            "The double bond has to start at the cation carbon, C1. This one is three carbons away.")],
          [zaitsev(e1(s, c, o))] if zaitsev(e1(s, c, o)) else None, "endo",
-         "Count carbons on each possible C=C: the most substituted one is major.",
+         "Inside the ring the C=C carries three carbons. Out on the methyl it carries only two. More carbons on the double bond means a more stable alkene, so the ring alkene is what you mostly get.",
          prov("E1 products enumerated, ranked by carbons on the C=C", ROH, "Zaitsev: the most substituted alkene is major"),
          lead(s, "1-methylcyclohexan-1-ol", "1-methylcyclohexanol, H₃PO₄, heat"), concepts=REARR)
 
     s = S["33dmb2ol"]
     c, o = the_oh(s)
-    pick(node, "u5-dh-shift", "3,3-Dimethylbutan-2-ol is heated with H₂SO₄. Pick the major alkene.",
+    pick(node, "u5-dh-shift", "Heat 3,3-dimethylbutan-2-ol in H₂SO₄ and follow its cation all the way to the alkene.",
          [("tetra", "CC(C)=C(C)C", "2,3-dimethylbut-2-ene", "2,3-Dimethylbut-2-ene",
            "The secondary cation sits next to a carbon with three methyls. A methyl shift makes it tertiary, then the most substituted C=C forms."),
           ("plain", "C=CC(C)(C)C", "3,3-dimethylbut-1-ene", "3,3-Dimethylbut-1-ene",
            "That alkene comes from the unshifted cation. A methyl shift that turns secondary into tertiary happens first."),
           ("hof", "C=C(C)C(C)C", "2,3-dimethylbut-1-ene", "2,3-Dimethylbut-1-ene",
-           "Right skeleton after the shift, but its C=C carries two carbons. The four-carbon alkene is major.")],
+           "This has the right skeleton after the shift, but its C=C carries two carbons. The four-carbon alkene is major.")],
          [zaitsev(e1(s, c, o))] if zaitsev(e1(s, c, o)) else None, "tetra",
-         "In acid, rearrange first, then eliminate toward the most substituted alkene.",
+         "The first cation is secondary, and the carbon beside it holds three methyls. One methyl moves over to make the cation tertiary, and only then does an H leave, from the side that puts four carbons on the C=C.",
          prov("Rule C: methyl shift to the tertiary carbon, then E1 products ranked", ROH, "Zaitsev: the most substituted alkene is major"),
          lead(s, "3,3-dimethylbutan-2-ol", "3,3-dimethylbutan-2-ol, H₂SO₄, heat"), level=2, concepts=REARR)
 
-    pick(node, "u5-dh-pocl3", "3,3-Dimethylbutan-2-ol meets POCl₃ in pyridine. Pick the product.",
+    pick(node, "u5-dh-pocl3", "3,3-Dimethylbutan-2-ol again, but this time with POCl₃ in pyridine.",
          [("plain", "C=CC(C)(C)C", "3,3-dimethylbut-1-ene", "3,3-Dimethylbut-1-ene",
-           "POCl₃ makes the OH a leaving group and pyridine removes a beta H in one step. No cation, no shift, and only the CH₃ side has an H."),
+           "POCl₃ turns the OH into a leaving group, and pyridine removes a beta H in the same step. With no cation there is no shift. Only the CH₃ side has an H to remove."),
           ("tetra", "CC(C)=C(C)C", "2,3-dimethylbut-2-ene", "2,3-Dimethylbut-2-ene",
-           "That needs the methyl shift, and a shift needs a cation. The POCl₃ route has none."),
+           "That needs the methyl shift. A shift needs a cation, which the POCl₃ route never makes."),
           ("hof", "C=C(C)C(C)C", "2,3-dimethylbut-1-ene", "2,3-Dimethylbut-1-ene",
-           "Also a shifted skeleton. Without a cation the carbons stay where they are.")],
+           "This skeleton has moved too. Without a cation the carbons stay where they are.")],
          e1(s, c, o, allow_shift=False), "plain",
-         "POCl₃ with pyridine is the E2 route: no cation, so no rearrangement.",
+         "On the POCl₃ route pyridine takes the H in the same step the oxygen leaves, so no cation ever forms and nothing can rearrange. The only H in reach is on the CH₃, and that decides where the C=C goes.",
          prov("E2 with no cation: beta H loss enumerated from the unshifted carbon", ROH),
          lead(s, "3,3-dimethylbutan-2-ol", "3,3-dimethylbutan-2-ol, POCl₃, pyridine"), level=2, concepts=REARR)
 
     cands = {"tert": S["tbuoh"], "sec": "CCC(C)O", "prim": S["butanol"]}
     fastest = max(cands, key=lambda k: alcohol_class(cands[k]))
-    pick(node, "u5-dh-rate", "With hot H₂SO₄, pick the alcohol that dehydrates fastest.",
+    pick(node, "u5-dh-rate", "Three alcohols race to dehydrate in hot H₂SO₄.",
          [("tert", cands["tert"], "2-methylpropan-2-ol", "2-Methylpropan-2-ol",
            "Its cation is tertiary, the most stabilised by neighbouring carbons. The slow step, losing water, is easiest here."),
           ("sec", cands["sec"], "butan-2-ol", "Butan-2-ol",
@@ -1624,22 +1661,22 @@ def node_dehydration() -> None:
           ("prim", cands["prim"], "butan-1-ol", "Butan-1-ol",
            "A primary cation is too unstable to form freely. This one needs the harshest conditions.")],
          [cands[fastest]], "tert",
-         "E1 rate follows the cation: tertiary faster than secondary faster than primary.",
+         "Losing water to make the cation is the slow step, so the alcohol that makes the most stable cation gets there first. That puts tertiary ahead of secondary, and secondary ahead of primary.",
          prov("alcohol class counted as carbon neighbours of the C-OH carbon", ROH,
               "E1 rate follows cation substitution"),
          lead("CCC(C)O", "butan-2-ol", "three alcohols, H₂SO₄"), concepts=REARR)
 
     s = S["2mecyhexol"]
     c, o = the_oh(s)
-    pick(node, "u5-dh-hshift", "2-Methylcyclohexan-1-ol is heated with H₂SO₄. Pick the major alkene.",
+    pick(node, "u5-dh-hshift", "Heat 2-methylcyclohexan-1-ol in H₂SO₄, and check if a hydride shift changes anything.",
          [("tri", "CC1=CCCCC1", "1-methylcyclohex-1-ene", "1-Methylcyclohexene",
            "Whether or not the hydride shifts to make the tertiary cation, the best C=C to form carries three carbons."),
           ("di", "CC1CCCC=C1", "3-methylcyclohex-1-ene", "3-Methylcyclohexene",
            "This alkene forms by losing the H on the other side. Its C=C has only two carbons."),
           ("exo", "C=C1CCCCC1", "methylidenecyclohexane", "Methylenecyclohexane",
-           "Only possible from the shifted cation via the methyl H, and its C=C has two carbons. Minor.")],
+           "This is only possible from the shifted cation via the methyl H. Its C=C has two carbons, which makes it minor.")],
          [zaitsev(e1(s, c, o))] if zaitsev(e1(s, c, o)) else None, "tri",
-         "The cation can move to the tertiary carbon, and the trisubstituted alkene is major either way.",
+         "Shift or no shift, the best C=C you can make carries three carbons. That trisubstituted alkene is the most stable, so it is major.",
          prov("Rule C: hydride shift to the tertiary carbon, E1 products ranked", ROH, "Zaitsev: the most substituted alkene is major"),
          lead(s, "2-methylcyclohexan-1-ol", "2-methylcyclohexanol, H₂SO₄, heat"), level=2, concepts=REARR)
 
@@ -1651,46 +1688,46 @@ def node_dehydration() -> None:
 def node_oxidation() -> None:
     node = "u5-oxidation"
     s = S["propanol"]
-    pick(node, "u5-ox-meet", "Propan-1-ol meets PCC in CH₂Cl₂. Pick the product.",
+    pick(node, "u5-ox-meet", "PCC in CH₂Cl₂ oxidises propan-1-ol, a primary alcohol.",
          [("ald", "CCC=O", "propanal", "Propanal",
-           "PCC removes two H (one from O, one from the C-O carbon) and stops. With no water, the aldehyde is not oxidised further."),
+           "PCC removes one H from O, one from the C-O carbon, then stops. With no water around, the aldehyde goes no further."),
           ("acid", "CCC(=O)O", "propanoic acid", "Propanoic acid",
-           "Going on to the acid needs water to make the hydrate. PCC is used dry, so it stops at the aldehyde."),
+           "Going on to the acid needs water to make the hydrate. PCC runs dry and stops at the aldehyde."),
           ("ene", "C=CC", "prop-1-ene", "Propene",
-           "That is a dehydration. PCC is an oxidant: it removes H₂, not H₂O.")],
+           "A dehydration would give that. PCC is an oxidant, which removes H₂ instead.")],
          no_rxn(s, oxidize(s, strong=False)), "ald",
-         "A primary alcohol goes one level up with PCC: to the aldehyde.",
+         "PCC takes a primary alcohol one level up, to the aldehyde. It stops there because without water no hydrate forms to oxidise again.",
          prov("Rule O: one level for a mild oxidant", OXI),
          lead(s, "propan-1-ol", "propan-1-ol + PCC"), level=0, concepts=OXL)
 
     s = S["butanol"]
-    pick(node, "u5-ox-jones", "Butan-1-ol meets Jones reagent (CrO₃, H₂SO₄, water). Pick the product.",
+    pick(node, "u5-ox-jones", "Jones reagent (CrO₃, H₂SO₄, water) oxidises butan-1-ol. The water matters here.",
          [("acid", "CCCC(=O)O", "butanoic acid", "Butanoic acid",
-           "In water the aldehyde forms its hydrate, a new C-OH that is oxidised again. Two levels: alcohol to acid."),
+           "In water the aldehyde forms its hydrate, a new C-OH that Jones oxidises again. That makes two levels, alcohol to acid."),
           ("ald", "CCCC=O", "butanal", "Butanal",
            "That is where PCC stops. Jones runs in water, so the aldehyde keeps going."),
           ("ket", "CCC(C)=O", "butan-2-one", "Butan-2-one",
            "A ketone needs the OH on an inner carbon. Here it is on C1.")],
          no_rxn(s, oxidize(s, strong=True)), "acid",
-         "Strong, aqueous oxidants take a primary alcohol all the way to the carboxylic acid.",
+         "The aldehyde does form first. In water it adds H₂O to make a hydrate with a fresh C-OH, and Jones oxidises that too, which takes it two steps up the ladder to the carboxylic acid.",
          prov("Rule O: a strong oxidant goes on to the acid", OXI),
          lead(s, "butan-1-ol", "butan-1-ol + Jones reagent"), concepts=OXL)
 
     s = "CCC(C)O"
-    pick(node, "u5-ox-sec", "Butan-2-ol meets PCC. Pick the product.",
+    pick(node, "u5-ox-sec", "PCC oxidises butan-2-ol, where the OH sits on an inner carbon.",
          [("ket", "CCC(C)=O", "butan-2-one", "Butan-2-one",
            "A secondary alcohol has one H on its C-OH carbon. Removing it with the O-H gives the ketone."),
           ("ald", "CCCC=O", "butanal", "Butanal",
            "An aldehyde needs the oxygen on an end carbon. Oxidation never moves the oxygen."),
           ("acid", "CCC(C)C(=O)O", "2-methylbutanoic acid", "2-Methylbutanoic acid",
-           "That adds a carbon. Oxidants only change bonds to O and H on the carbon that already has the O.")],
+           "That adds a carbon, which no oxidant does. An oxidant only changes the bonds to O or H on the carbon that already holds the O.")],
          no_rxn(s, oxidize(s, strong=False)), "ket",
-         "Secondary alcohols become ketones, and a ketone has no C-H left to oxidise.",
+         "The C-OH carbon in butan-2-ol has only one H. Take that H and the O-H hydrogen away and you have a ketone. No C-H is left on that carbon, so it can go no further.",
          prov("Rule O: one level for a secondary alcohol", OXI),
          lead(s, "butan-2-ol", "butan-2-ol + PCC"), concepts=OXL)
 
     s = S["tbuoh"]
-    pick(node, "u5-ox-tert", "2-Methylpropan-2-ol meets Jones reagent. Pick what happens.",
+    pick(node, "u5-ox-tert", "Add Jones reagent to 2-methylpropan-2-ol and look at the carbon that holds the OH.",
          [("none", s, "2-methylpropan-2-ol", "No reaction",
            "The C-OH carbon has no H to lose. Breaking a C-C bond is beyond these conditions."),
           ("ald", "CC(C)C=O", "2-methylpropanal", "2-Methylpropanal",
@@ -1698,34 +1735,34 @@ def node_oxidation() -> None:
           ("acid", "CC(C)C(=O)O", "2-methylpropanoic acid", "2-Methylpropanoic acid",
            "Going to an acid needs two C-H bonds on the C-OH carbon. A tertiary alcohol has none.")],
          no_rxn(s, oxidize(s, strong=True)), "none",
-         "No C-H on the carbinol carbon, no oxidation.",
+         "Every oxidant in this lesson works by taking an H off the C-OH carbon. This one holds three methyls and the OH, so it has no H to give, and the alcohol comes through unchanged.",
          prov("Rule O: the C-OH carbon has no H, nothing is oxidised", OXI),
          lead(s, "2-methylpropan-2-ol", "2-methylpropan-2-ol + Jones reagent"), concepts=OXL)
 
     s = S["cyhexmeoh"]
-    pick(node, "u5-ox-pcc-ring", "Cyclohexylmethanol meets PCC. Pick the product.",
+    pick(node, "u5-ox-pcc-ring", "Cyclohexylmethanol reacts with PCC. Classify the alcohol before you look at the options.",
          [("ald", "O=CC1CCCCC1", "cyclohexanecarbaldehyde", "Cyclohexanecarbaldehyde",
            "The OH is on a CH₂, so this is a primary alcohol. PCC takes it one level, to the aldehyde."),
           ("acid", "OC(=O)C1CCCCC1", "cyclohexanecarboxylic acid", "Cyclohexanecarboxylic acid",
-           "That is the Jones product. PCC has no water to make the hydrate."),
+           "Jones would make this. PCC has no water to make the hydrate."),
           ("ket", "O=C1CCCCC1", "cyclohexanone", "Cyclohexanone",
-           "That drops the CH₂ carbon. Oxidation keeps every carbon.")],
+           "That drops the CH₂ carbon, whereas oxidation keeps every carbon.")],
          no_rxn(s, oxidize(s, strong=False)), "ald",
-         "Classify by the carbon holding OH, not by the ring: CH₂OH is primary.",
+         "The OH sits on a CH₂ outside the ring, and that CH₂ has only one carbon neighbour, which makes this a primary alcohol. PCC takes a primary alcohol one level, to the aldehyde.",
          prov("Rule O: one level for a mild oxidant", OXI),
          lead(s, "cyclohexylmethanol", "cyclohexylmethanol + PCC"), concepts=OXL)
 
     cands = {"sec": S["cyhexol"], "prim": S["cyhexmeoh"], "tert": S["1mecyhexol"]}
     ketone = [k for k, v in cands.items() if oxidize(v, strong=True) and mol(oxidize(v, True)[0]).HasSubstructMatch(Chem.MolFromSmarts("[#6][CX3](=O)[#6]"))]
-    pick(node, "u5-ox-which-ketone", "Jones reagent turns only one of these into a ketone. Pick it.",
+    pick(node, "u5-ox-which-ketone", "Run Jones reagent over all three alcohols. Only one stops at a ketone.",
          [("sec", cands["sec"], "cyclohexanol", "Cyclohexanol",
-           "Secondary: one H on the C-OH carbon. It becomes cyclohexanone and stops there."),
+           "It is secondary, with one H on the C-OH carbon. Losing that H gives cyclohexanone, where it stops."),
           ("prim", cands["prim"], "cyclohexylmethanol", "Cyclohexylmethanol",
-           "Primary: Jones takes it past the aldehyde to the carboxylic acid."),
+           "Jones takes a primary alcohol like this past the aldehyde to the carboxylic acid."),
           ("tert", cands["tert"], "1-methylcyclohexan-1-ol", "1-Methylcyclohexanol",
-           "Tertiary: no H on the C-OH carbon, so no reaction.")],
+           "It is tertiary. With no H on the C-OH carbon, nothing happens.")],
          [cands[ketone[0]]] if len(ketone) == 1 else None, "sec",
-         "Ketones come from secondary alcohols, whatever the oxidant.",
+         "A secondary carbinol carbon has only one H to lose. That is why ketones come from secondary alcohols, whatever the oxidant.",
          prov("Rule O applied to each alcohol, product class read by SMARTS", OXI),
          lead(S["cyhexol"], "cyclohexanol", "three alcohols + Jones reagent"), concepts=OXL)
 
@@ -1737,41 +1774,41 @@ def node_oxidation() -> None:
 def node_williamson() -> None:
     node = "u5-williamson"
     prod = swap("CI", 0, 1, "OCC")
-    pick(node, "u5-wl-meet", "Sodium ethoxide meets iodomethane. Pick the product.",
+    pick(node, "u5-wl-meet", "Sodium ethoxide and iodomethane share a flask. One atom attacks and another leaves.",
          [("ether", prod, "methoxyethane", "Methoxyethane",
-           "Ethoxide's O attacks the CH₃ carbon from behind and iodide leaves: SN2 makes the C-O-C bond."),
+           "Ethoxide's O attacks the CH₃ carbon from behind, pushing out iodide. That SN2 step makes the C-O-C bond."),
           ("diethyl", "CCOCC", "ethoxyethane", "Ethoxyethane",
-           "Each partner brings one carbon group. Ethoxide gives the ethyl; iodomethane gives the methyl."),
+           "Each partner brings one carbon group. Ethoxide gives the ethyl, iodomethane the methyl."),
           ("ene", "C=C", "ethene", "Ethene",
-           "Iodomethane has no carbon next door to lose an H from, so it cannot eliminate.")],
+           "Iodomethane has no carbon next door to lose an H from. It cannot eliminate.")],
          [prod], "ether",
-         "Williamson: alkoxide plus methyl or primary halide, SN2, an ether.",
+         "Ethoxide's oxygen comes in behind the CH₃ carbon and pushes iodide out the other side. That backside attack only works on an uncrowded carbon, which is why a Williamson needs a methyl or primary halide.",
          prov("Rule W: alkoxide O onto the halide carbon", ETH),
          lead("CC[O-].[Na+]", "sodium ethoxide", "sodium ethoxide + CH₃I"), level=0, concepts=DEPROT)
 
     pairs = {"good": ("CC(C)(C)[O-]", "CI"), "bad": ("C[O-]", "CC(C)(C)Br"), "none": ("CO", "CC(C)(C)O")}
     ok = [k for k, (alk, hal) in pairs.items() if k != "none" and williamson_ok(alk, hal)]
-    mcq(node, "u5-wl-pair", "Pick the best pair to make 2-methoxy-2-methylpropane.",
+    mcq(node, "u5-wl-pair", "Plan 2-methoxy-2-methylpropane by Williamson. Only one pair of partners will work.",
         [("good", "(CH₃)₃CO⁻ with CH₃I", "The halide carbon is a methyl, the best SN2 target. The bulky part rides on the alkoxide, where bulk does no harm."),
          ("bad", "CH₃O⁻ with (CH₃)₃CBr", "A tertiary halide cannot be attacked from behind. Methoxide acts as a base and makes 2-methylpropene."),
-         ("none", "CH₃OH with (CH₃)₃COH", "Two neutral alcohols: neither has a leaving group, and neither is an alkoxide.")],
+         ("none", "CH₃OH with (CH₃)₃COH", "These are two neutral alcohols. Neither carries a leaving group, and you have no alkoxide to attack with.")],
         ok[0] if len(ok) == 1 else None, "good",
-        "Put the crowded group on the oxygen and the methyl or primary carbon on the halide.",
+        "On paper, methoxide plus tert-butyl bromide joins the same two halves, so it looks as good as the right pair. It fails because a tertiary carbon cannot be attacked from behind, so methoxide acts as a base and makes 2-methylpropene instead. Bulk is harmless on the attacking side, but the carbon being hit has to be open, so the tert-butyl goes on oxygen and the methyl on iodine.",
         prov("Rule W tested on each disconnection: the halide carbon must be methyl or primary sp3", ETH),
         lead("COC(C)(C)C", "2-methoxy-2-methylpropane", "the target ether"), concepts=DEPROT)
 
     s = "CC(C)(C)Br"
     c, x = match_one(s, "[CX4]Br")
     ene = e1(s, c, x, allow_shift=False)
-    pick(node, "u5-wl-e2", "Sodium methoxide meets 2-bromo-2-methylpropane. Pick the main product.",
+    pick(node, "u5-wl-e2", "Mix sodium methoxide with 2-bromo-2-methylpropane, a tertiary halide.",
          [("ene", ene[0] if ene else "C", "2-methylprop-1-ene", "2-Methylpropene",
-           "Three methyls block the back of the C-Br carbon. Methoxide takes a beta H instead: E2."),
+           "Three methyls block the back of the C-Br carbon, so methoxide takes a beta H instead, which is an E2."),
           ("ether", "COC(C)(C)C", "2-methoxy-2-methylpropane", "2-Methoxy-2-methylpropane",
            "That ether needs backside attack at a tertiary carbon, which is too crowded."),
           ("alc", "CC(C)(C)O", "2-methylpropan-2-ol", "2-Methylpropan-2-ol",
            "There is no water or hydroxide here to supply the OH.")],
          ene if not williamson_ok("C[O-]", s) else None, "ene",
-         "Alkoxide plus tertiary halide is an elimination, not a Williamson synthesis.",
+         "Three methyls wall off the back of the C-Br carbon, so methoxide cannot get in to substitute. It grabs a neighbouring H instead, and that E2 gives the alkene.",
          prov("Rule W fails (tertiary halide carbon); E2 products enumerated", ETH,
               "a tertiary halide with an alkoxide eliminates"),
          lead(s, "2-bromo-2-methylpropane", "2-bromo-2-methylpropane + NaOCH₃"), concepts=DEPROT)
@@ -1786,41 +1823,41 @@ def node_williamson() -> None:
     rw.AddBond(o, c, Chem.BondType.SINGLE)
     rw = drop_fragment(rw, o)
     ring = finish(rw)
-    pick(node, "u5-wl-ring", "4-Bromobutan-1-ol meets NaH. Pick the product.",
+    pick(node, "u5-wl-ring", "4-Bromobutan-1-ol has OH at one end of the chain and Br at the other. Now add NaH.",
          [("thf", ring, "oxolane", "Oxolane (THF)",
            "NaH removes the O-H proton. The alkoxide reaches back to the C-Br carbon of its own chain and closes a five-membered ring."),
           ("ene", "C=CCCO", "but-3-en-1-ol", "But-3-en-1-ol",
-           "The C-Br carbon is primary, which favours SN2, and a five-membered ring closes fast."),
+           "The C-Br carbon is primary, which favours SN2. A five-membered ring also closes fast."),
           ("ald", "O=CCCCBr", "4-bromobutanal", "4-Bromobutanal",
-           "NaH is a base, not an oxidant. It takes H⁺ from O and nothing else.")],
+           "NaH is a base, not an oxidant. All it does is take H⁺ from O.")],
          [ring], "thf",
-         "A Williamson can happen inside one molecule. Count atoms to see the ring size.",
+         "The alkoxide can reach back to a C-Br carbon on its own chain, so a Williamson can happen inside one molecule. Count atoms to see the ring size.",
          prov("Rule W applied intramolecularly: O-H off, O bonded to the C-Br carbon", ETH,
               "a five-membered ring closes faster than the molecule finds a partner"),
          lead(s, "4-bromobutan-1-ol", "4-bromobutan-1-ol + NaH"), level=2, concepts=DEPROT)
 
     pairs = {"good": ("[O-]c1ccccc1", "CI"), "aryl": ("C[O-]", "Brc1ccccc1")}
     ok = [k for k, (alk, hal) in pairs.items() if williamson_ok(alk, hal)]
-    mcq(node, "u5-wl-aryl", "Pick the pair that makes methoxybenzene.",
+    mcq(node, "u5-wl-aryl", "Build methoxybenzene from an alkoxide and a halide.",
         [("good", "PhO⁻ with CH₃I", "Phenoxide's O attacks the methyl carbon. Methyl is the ideal SN2 partner."),
          ("aryl", "CH₃O⁻ with PhBr", "Bromobenzene's C-Br carbon is sp² and inside the ring, so nothing can attack it from behind."),
-         ("none", "PhOH with CH₃OH", "Neither partner has a leaving group, and no alkoxide is made.")],
+         ("none", "PhOH with CH₃OH", "Neither partner has a leaving group, nor is either one an alkoxide.")],
         ok[0] if len(ok) == 1 else None, "good",
-        "The aryl group must sit on the oxygen. An aryl halide does not do SN2.",
+        "Bromobenzene's C-Br carbon is sp² and sits inside the ring, so nothing can reach its back side. Put the ring on the oxygen instead and let phenoxide attack a methyl.",
         prov("Rule W: the halide carbon must be sp3 methyl or primary; aromatic carbon fails", ETH),
         lead("COc1ccccc1", "methoxybenzene", "the target ether"), concepts=DEPROT)
 
     s = S["r2butanol"]
     eth = o_alkylate(s, "C")
-    pick(node, "u5-wl-retain", "(R)-Butan-2-ol: NaH, then CH₃I. Pick the product.",
+    pick(node, "u5-wl-retain", "First NaH, then CH₃I, on (R)-butan-2-ol. The SN2 step hits only one carbon.",
          [("ret", eth, "(2R)-2-methoxybutane", "(R)-2-Methoxybutane",
            "The new bond is O-CH₃. The stereocentre's C-O bond is never broken, so R stays R."),
           ("inv", mirror(eth), "(2S)-2-methoxybutane", "(S)-2-Methoxybutane",
-           "The inversion, if any, happens at the carbon attacked: the CH₃ of iodomethane, which is not a stereocentre."),
+           "Inversion can only happen at the carbon the nucleophile hits, and here that is the CH₃ of iodomethane, which is not a stereocentre."),
           ("ene", "CC=CC", "but-2-ene", "But-2-ene",
-           "Iodomethane cannot eliminate, and the alkoxide attacks it cleanly.")],
+           "With no neighbouring carbon on iodomethane, there is no H for a base to pull off in an elimination.")],
          [eth], "ret",
-         "In a Williamson the alcohol's carbon keeps its configuration; the halide carbon is the one attacked.",
+         "The carbon that gets attacked is the CH₃ of iodomethane, not the stereocentre. The stereocentre's C-O bond never breaks, so R stays R.",
          prov("Rule W: O-H becomes O-CH3, the stereocentre's bonds are untouched", ETH),
          lead(s, "(R)-butan-2-ol", "(R)-butan-2-ol, NaH, then CH₃I"), concepts=DEPROT)
 
@@ -1836,92 +1873,97 @@ def node_protecting() -> None:
     node = "u5-protecting"
     s = S["butanol"]
     tbs = o_alkylate(s, TBS)
-    pick(node, "u5-pg-meet", "Butan-1-ol meets TBSCl with imidazole. Pick the product.",
+    pick(node, "u5-pg-meet", "TBSCl and imidazole react with butan-1-ol. Watch what happens to the O-H.",
          [("tbs", tbs, "butoxy(tert-butyl)dimethylsilane", "The TBS ether",
-           "The alcohol's O bonds to silicon and chloride leaves Si. The OH is now masked as O-Si."),
+           "The alcohol's O bonds to silicon as chloride leaves Si. The OH is now masked as O-Si."),
           ("cl", "CCCCCl", "1-chlorobutane", "1-Chlorobutane",
-           "Chloride leaves silicon and ends up with imidazole as a salt. Carbon is not touched."),
+           "Chloride leaves silicon, ending up with imidazole as a salt. The carbon is never touched."),
           ("none", s, "butan-1-ol", "No reaction",
-           "Imidazole helps the O attack silicon, and the Si-O bond is strong. The reaction goes.")],
+           "The reaction does go. Imidazole helps the O attack silicon, which forms a strong Si-O bond.")],
          [tbs], "tbs",
-         "Silyl protection: O-H becomes O-SiR₃, ready to survive bases and Grignards.",
+         "The alcohol's oxygen attacks silicon as chloride leaves, turning O-H into O-SiR₃. That ether survives bases and Grignards, because the O-H proton a Grignard would grab is gone.",
          prov("Rule P: O-H becomes O-Si, the C-O bond is kept", PROT),
          lead(s, "butan-1-ol", "butan-1-ol + TBSCl, imidazole"), level=0, concepts=PROTECT)
 
-    pick(node, "u5-pg-tbaf", "The TBS ether of butan-1-ol meets TBAF. Pick the organic product.",
+    pick(node, "u5-pg-tbaf", "Fluoride from TBAF reaches the TBS ether of butan-1-ol.",
          [("oh", silyl_off(tbs), "butan-1-ol", "Butan-1-ol",
-           "Fluoride attacks silicon and the Si-O bond breaks. The alcohol comes back unchanged."),
+           "Fluoride attacks silicon, breaking the Si-O bond. The alcohol comes back unchanged."),
           ("f", "CCCCF", "1-fluorobutane", "1-Fluorobutane",
-           "Fluoride goes to silicon, not to carbon. The C-O bond is never touched."),
+           "Fluoride goes to silicon, never to carbon. The C-O bond is never touched."),
           ("same", tbs, "butoxy(tert-butyl)dimethylsilane", "The TBS ether, unchanged",
-           "TBAF is the standard way off: the Si-F bond formed is stronger than the Si-O bond lost.")],
+           "TBAF is the standard way off, because the Si-F bond formed is stronger than the Si-O bond lost.")],
          [silyl_off(tbs)], "oh",
-         "TBAF removes silyl groups and nothing else.",
+         "The Si-F bond fluoride makes is stronger than the Si-O bond it breaks, so fluoride goes for silicon and leaves carbon alone. The alcohol comes back exactly as it was before you protected it.",
          prov("Rule P: TBAF cuts Si-O only", PROT, "fluoride removes silyl ethers selectively"),
          lead(tbs, "butoxy(tert-butyl)dimethylsilane", "the TBS ether + TBAF"), concepts=PROTECT)
 
     s = "OCCCCBr"
     protic = mol(s).HasSubstructMatch(Chem.MolFromSmarts("[O,N;!H0]"))
-    mcq(node, "u5-pg-why", "You want a Grignard from 4-bromobutan-1-ol. Pick what to mask first.",
-        [("oh", "The OH group", "A Grignard is a strong base. Formed next to an O-H, it takes that proton and destroys itself."),
+    mcq(node, "u5-pg-why", "You plan to make a Grignard from 4-bromobutan-1-ol, and something may need masking first.",
+        [("oh", "The OH group", "A Grignard is a strong base. Formed next to an O-H, it takes that proton, destroying itself."),
          ("br", "The C-Br bond", "C-Br is where magnesium inserts. Masking it would stop the Grignard forming at all."),
-         ("none", "Nothing, it works as drawn", "The O-H proton is far more acidic than the Grignard's conjugate acid, so it quenches the reagent.")],
+         ("none", "Nothing, it works as drawn", f"The O-H proton, pKa {pk('alcohol')}, is far more acidic than the Grignard's conjugate acid, an alkane C-H at {pk('alkane_ch')}, so it quenches the reagent.")],
         "oh" if protic else None, "oh",
-        "Any O-H or N-H in the molecule must be protected before a Grignard or organolithium is made.",
+        "The C-Br looks like the end to worry about, but that is where magnesium has to insert, so it must stay free. The OH is the problem. "
+        "A Grignard is a strong base, and an O-H proton is far more acidic than the Grignard's conjugate acid. "
+        "Leave the OH bare and the reagent takes that proton and destroys itself, which is why you protect any O-H or N-H before making a Grignard or organolithium. "
+        f"In numbers: the Grignard's conjugate acid is an alkane C-H, pKa {pk('alkane_ch')}, and the O-H is pKa {pk('alcohol')}. "
+        f"The alkane is the weaker acid, so Keq ≈ 10^({pk('alkane_ch')} − {pk('alcohol')}) = 10^{PKA_TABLE['alkane_ch'] - PKA_TABLE['alcohol']:g}.",
         prov("protic H found by SMARTS on O or N", PROT, "a Grignard is destroyed by any O-H or N-H in the same molecule"),
-        lead(s, "4-bromobutan-1-ol", "4-bromobutan-1-ol, then Mg"), concepts=PROTECT)
+        lead(s, "4-bromobutan-1-ol", "4-bromobutan-1-ol, then Mg"), concepts=PROTECT,
+        brief=f"pKa: alcohol O-H {pk('alcohol')}, alkane C-H {pk('alkane_ch')} (the Grignard's conjugate acid).")
 
     s = S["cyhexol"]
     bn = o_alkylate(s, "Cc1ccccc1")
-    pick(node, "u5-pg-benzyl", "Cyclohexanol: NaH, then benzyl bromide. Pick the product.",
+    pick(node, "u5-pg-benzyl", "NaH, then benzyl bromide, on cyclohexanol. The benzyl could end up on O or on C.",
          [("bn", bn, "(benzyloxy)cyclohexane", "Benzyl cyclohexyl ether",
-           "NaH makes the alkoxide, which attacks the benzylic CH₂ by SN2. A Williamson that installs a protecting group."),
+           "NaH makes the alkoxide, which attacks the benzylic CH₂ by SN2. This is a Williamson that installs a protecting group."),
           ("br", "BrC1CCCCC1", "bromocyclohexane", "Bromocyclohexane",
            "Bromide is the leaving group. It stays off carbon in this step."),
           ("cbn", "OC1(Cc2ccccc2)CCCCC1", "1-benzylcyclohexan-1-ol", "1-Benzylcyclohexanol",
-           "The nucleophile is the oxygen, so the benzyl group ends up on O, not on the ring carbon.")],
+           "Because the nucleophile is the oxygen, the benzyl group ends up on O and the ring carbon gains nothing.")],
          [bn], "bn",
-         "Benzyl ethers form by Williamson and survive acids, bases and most oxidants.",
+         "The alkoxide attacks the benzylic CH₂ by SN2, so a benzyl ether forms by Williamson. Once on, the benzyl group rides through acid or base, and most oxidants leave it alone too.",
          prov("Rule W: alkoxide O onto the benzylic CH2", PROT),
          lead(s, "cyclohexanol", "cyclohexanol, NaH, then BnBr"), concepts=PROTECT)
 
     pieces = benzyl_off(bn)
-    pick(node, "u5-pg-h2", "Benzyl cyclohexyl ether meets H₂ with Pd/C. Pick the alcohol released.",
+    pick(node, "u5-pg-h2", "Benzyl cyclohexyl ether sits under H₂ with Pd/C, and one C-O bond breaks.",
          [("oh", S["cyhexol"], "cyclohexanol", "Cyclohexanol",
-           "H₂ on Pd cuts the benzylic C-O bond. The cyclohexyl side keeps its O and gets the H; the benzyl side leaves as toluene."),
+           "H₂ on Pd cuts the benzylic C-O bond. The cyclohexyl side keeps its O, gaining an H, while the benzyl side leaves as toluene."),
           ("bnoh", "OCc1ccccc1", "phenylmethanol", "Benzyl alcohol",
            "That would cut the other C-O bond. Hydrogenolysis breaks the bond to the benzylic carbon."),
           ("ring", "C1CCC(CC1)COC1CCCCC1", "(cyclohexylmethoxy)cyclohexane", "Ring reduced, ether kept",
            "Pd/C with H₂ at room conditions cleaves the benzylic C-O bond long before it reduces a benzene ring.")],
          pieces, "oh",
-         "Benzyl comes off by hydrogenolysis: alcohol plus toluene.",
+         "Of the two C-O bonds, H₂ on Pd cuts the one to the benzylic CH₂, and each end picks up an H. The cyclohexyl side keeps its oxygen and comes off as the alcohol, while the benzyl side leaves as toluene.",
          prov("Rule P: the O-CH2Ph bond is cut, H onto both ends", PROT, "H2, Pd/C cleaves benzylic C-O before reducing the ring"),
          lead(bn, "(benzyloxy)cyclohexane", "the benzyl ether + H₂, Pd/C"), concepts=PROTECT)
 
     both = o_alkylate("OCCCCOCc1ccccc1", TBS)
     off = silyl_off(both)
-    pick(node, "u5-pg-orthogonal", "This molecule carries a TBS ether and a benzyl ether. Add TBAF. Pick the product.",
+    pick(node, "u5-pg-orthogonal", "This molecule carries a TBS ether and a benzyl ether, and the only reagent is TBAF.",
          [("tbs", off, "4-(benzyloxy)butan-1-ol", "Benzyl kept, TBS removed",
-           "TBAF attacks only silicon. The benzyl ether has no silicon, so it survives."),
+           "TBAF attacks only silicon. The benzyl ether has none and comes through intact."),
           ("both", "OCCCCO", "butane-1,4-diol", "Both groups removed",
-           "Each group has its own key. TBAF does not unlock a benzyl ether; H₂ on Pd does."),
+           "Each group comes off with its own reagent. TBAF does not remove a benzyl ether, but H₂ on Pd does."),
           ("bn", "OCCCCO" + TBS.replace("[SiH]", "[Si]"), "4-[(tert-butyldimethylsilyl)oxy]butan-1-ol", "TBS kept, benzyl removed",
-           "That is the H₂ on Pd result. Fluoride cannot cut a C-O bond.")],
+           "You would need H₂ on Pd to take the benzyl off. Fluoride cannot cut a C-O bond.")],
          [off], "tbs",
-         "Orthogonal groups come off one at a time, each with its own reagent.",
+         "Fluoride attacks only silicon, and the benzyl ether has none, so it sits through TBAF untouched. It would take H₂ on Pd to cut that benzylic C-O. Chemists call groups that come off with separate reagents like this orthogonal.",
          prov("Rule P: TBAF cuts Si-O only", PROT, "fluoride removes silyl ethers and leaves benzyl ethers"),
          lead(both, "tert-butyl[4-(benzyloxy)butoxy]dimethylsilane", "TBS and benzyl ethers + TBAF"), level=2, concepts=PROTECT)
 
     thp = thp_ether(S["butanol"])
-    pick(node, "u5-pg-thp", "Butan-1-ol meets dihydropyran with a trace of acid. Pick the product.",
+    pick(node, "u5-pg-thp", "A trace of acid joins butan-1-ol to dihydropyran, and a cation decides where they bond.",
          [("c2", thp, "2-butoxyoxane", "2-Butoxyoxane (THP ether)",
-           "Acid protonates the C=C so the cation sits next to the ring O, where O can share its lone pair. The alcohol bonds there."),
+           "Acid protonates the C=C to put the cation next to the ring O, where O can share its lone pair. The alcohol bonds to that carbon."),
           ("c3", "CCCCOC1CCCOC1", "3-butoxyoxane", "3-Butoxyoxane",
            "A cation on that carbon gets no help from the ring oxygen, so it does not form."),
           ("none", S["butanol"], "butan-1-ol", "No reaction",
-           "A trace of acid is all it takes: the oxygen-stabilised cation forms easily.")],
+           "A trace of acid is all it takes, because the oxygen-stabilised cation forms easily.")],
          [thp], "c2",
-         "A THP ether is an acetal: the alcohol bonds to the carbon beside the ring O.",
+         "A THP ether is an acetal. The alcohol bonds to the carbon beside the ring O, the one carbon where that oxygen can stabilise the cation with its lone pair.",
          prov("Rule P: alcohol O onto the C=C carbon bonded to ring O, H onto the other", PROT,
               "the cation forms on the carbon next to the ring oxygen"),
          lead("C1=COCCC1", "3,4-dihydro-2H-pyran", "butan-1-ol + dihydropyran, H⁺"), concepts=PROTECT)
@@ -1935,54 +1977,54 @@ def node_epoxidation() -> None:
     node = "u5-epoxidation"
     s = S["cyhexene"]
     ep = add_across(s, "epoxide")
-    pick(node, "u5-ep-meet", "Cyclohexene meets mCPBA. Pick the product.",
+    pick(node, "u5-ep-meet", "mCPBA is a peracid with one oxygen to hand over, and cyclohexene is the alkene.",
          [("ep", ep[0], "(1R,6S)-7-oxabicyclo[4.1.0]heptane", "Cyclohexene oxide",
            "The peracid hands one O to both alkene carbons at once, from one face. A three-membered C-O-C ring forms."),
           ("diol", add_across(s, "anti")[0], "(1R,2R)-cyclohexane-1,2-diol", "trans-Cyclohexane-1,2-diol",
-           "The diol needs a second step: aqueous acid to open the epoxide. mCPBA alone stops at the epoxide."),
+           "The diol needs a second step, aqueous acid to open the epoxide. mCPBA alone stops at the epoxide."),
           ("one", "O=C1CCCCC1", "cyclohexanone", "Cyclohexanone",
-           "One oxygen goes across the C=C, bonded to both carbons. No C=O forms.")],
+           "One oxygen goes across the C=C, bonded to both carbons, so no C=O forms.")],
          ep, "ep",
-         "A peracid turns a C=C into an epoxide in one step.",
+         "The peracid hands one oxygen to both alkene carbons at the same moment, from one face. That single O bonded to both carbons closes a three-membered C-O-C ring, which is the epoxide.",
          prov("O placed on one face of the C=C in 3D, both faces run, configuration read back", ALK),
          lead(s, "cyclohexene", "cyclohexene + mCPBA"), level=0, concepts=SYN)
 
     z, e = add_across(S["zbut"], "epoxide"), add_across(S["ebut"], "epoxide")
-    pick(node, "u5-ep-cis", "(Z)-But-2-ene meets mCPBA. Pick the product.",
+    pick(node, "u5-ep-cis", "mCPBA epoxidises (Z)-but-2-ene, whose two methyls start out cis.",
          [("cis", z[0], "(2R,3S)-2,3-dimethyloxirane", "cis-2,3-Dimethyloxirane",
-           "Both C-O bonds form at once on the same face, so the two methyls that were cis stay cis. It is meso."),
+           "Both C-O bonds form at once on the same face, so the two methyls that were cis stay cis, which makes the product meso."),
           ("trans", e[0], cip_name(e[0], "2,3-dimethyloxirane", ("2", "3")), "trans-2,3-Dimethyloxirane",
            "Trans methyls would need rotation about the C-C bond mid reaction. A concerted addition gives no time to rotate."),
           ("ethyl", "CCC1CO1", "2-ethyloxirane", "2-Ethyloxirane",
-           "The O bridges the two carbons of the original C=C, C2 and C3. The skeleton does not change.")],
+           "The O bridges C2 and C3, the two carbons of the original C=C. The skeleton does not change.")],
          z, "cis",
-         "Epoxidation is stereospecific: cis alkene, cis epoxide.",
+         "Both C-O bonds form in the same instant, so there is no moment when the old C=C could rotate. Methyls that start cis finish cis, and a cis alkene always gives a cis epoxide. That is what stereospecific means.",
          prov("O placed on each face of the (Z) alkene in 3D; meso read back by comparing mirror images", ALK),
          lead(S["zbut"], "(Z)-but-2-ene", "(Z)-but-2-ene + mCPBA"), concepts=SYN)
 
-    pick(node, "u5-ep-trans", "(E)-But-2-ene meets mCPBA. Pick the product (it forms with its mirror image).",
+    pick(node, "u5-ep-trans", "mCPBA again, now on (E)-but-2-ene. The product forms along with its mirror image.",
          [("trans", e[0], cip_name(e[0], "2,3-dimethyloxirane", ("2", "3")), "trans-2,3-Dimethyloxirane",
            "Trans methyls stay trans. Attack on either face gives one of the two mirror images, so the product is racemic."),
           ("cis", z[0], "(2R,3S)-2,3-dimethyloxirane", "cis-2,3-Dimethyloxirane",
            "Cis would mean the methyls swapped sides, which a one-step addition cannot do."),
           ("one", "CCC(C)=O", "butan-2-one", "Butan-2-one",
-           "That is a rearranged, oxidised product. A peracid simply adds O across the C=C.")],
+           "That is a rearranged, oxidised product. A peracid only adds O across the C=C.")],
          e, "trans",
-         "Trans in, trans out, as a pair of enantiomers.",
+         "The methyls start trans and never get a chance to swap, so the epoxide is trans too. The peracid can add from the top face or the bottom, and each face gives one of the two mirror images.",
          prov("O placed on each face of the (E) alkene in 3D; two enantiomers read back", ALK),
          lead(S["ebut"], "(E)-but-2-ene", "(E)-but-2-ene + mCPBA"), concepts=SYN)
 
     s = S["mecyhexene"]
     ep = add_across(s, "epoxide")
-    pick(node, "u5-ep-methyl", "1-Methylcyclohexene meets mCPBA. Pick the product (shown as one enantiomer).",
+    pick(node, "u5-ep-methyl", "mCPBA epoxidises 1-methylcyclohexene (product shown as one enantiomer).",
          [("ep", ep[0], cip_name(ep[0], "1-methyl-7-oxabicyclo[4.1.0]heptane", ("1", "6")), "1-Methylcyclohexene oxide",
            "O bridges C1 and C2, the two carbons of the C=C. The methyl stays on C1."),
           ("one", "CC1CCCCC1=O", "2-methylcyclohexan-1-one", "2-Methylcyclohexanone",
-           "No C=O forms. The peracid adds one O to both alkene carbons."),
+           "No C=O forms, because the peracid adds one O to both alkene carbons."),
           ("diol", add_across(s, "syn")[0], cip_name(add_across(s, "syn")[0], "1-methylcyclohexane-1,2-diol"), "1,2-Diol, both OH on the same face",
-           "A diol needs two oxygens, from OsO₄ or from opening the epoxide later. mCPBA delivers one.")],
+           "A diol needs two oxygens, from OsO₄ or from opening the epoxide later. mCPBA delivers only one.")],
          ep, "ep",
-         "Trisubstituted or not, the C=C becomes an epoxide in place.",
+         "The peracid only touches the two alkene carbons, adding its O to both. The methyl is on C1 before the reaction and stays there after, and the epoxide forms right where the C=C was.",
          prov("O placed on each face of the C=C in 3D", ALK),
          lead(s, "1-methylcyclohex-1-ene", "1-methylcyclohexene + mCPBA"), concepts=SYN)
 
@@ -1996,15 +2038,15 @@ def node_epoxidation() -> None:
     rw = drop_fragment(rw, o)
     closed = finish(rw)
     chox = add_across(S["cyhexene"], "epoxide")[0]
-    pick(node, "u5-ep-halohydrin", "trans-2-Bromocyclohexan-1-ol meets NaOH. Pick the product.",
+    pick(node, "u5-ep-halohydrin", "Add NaOH to trans-2-bromocyclohexan-1-ol, whose OH sits right next to the C-Br carbon.",
          [("ep", chox, "(1R,6S)-7-oxabicyclo[4.1.0]heptane", "Cyclohexene oxide",
-           "Hydroxide removes the O-H proton, and the alkoxide pushes out bromide from the next carbon. The ring closes."),
+           "Hydroxide removes the O-H proton. The alkoxide then pushes out bromide from the next carbon, closing the ring."),
           ("diol", "OC1CCCCC1O", "cyclohexane-1,2-diol", "Cyclohexane-1,2-diol",
-           "Hydroxide could attack C-Br from outside, but the alkoxide is already in place next door. Ring closing wins."),
+           "Hydroxide could attack C-Br from outside, but the alkoxide is already in place next door, so ring closing wins."),
           ("one", "O=C1CCCCC1", "cyclohexanone", "Cyclohexanone",
-           "Nothing here oxidises the C-OH carbon. The base just removes the O-H proton.")],
+           "Nothing here oxidises the C-OH carbon. The base only removes the O-H proton.")],
          [closed], "ep",
-         "Halohydrin plus base is the second way into an epoxide: an intramolecular SN2.",
+         "Halohydrin plus base is the second way into an epoxide. The base makes an alkoxide, which pushes out the halide next door by an intramolecular SN2.",
          prov("Rule W applied intramolecularly: O-H off, O bonded to the C-Br carbon", EPX,
               "the neighbouring alkoxide closes the ring faster than hydroxide substitutes"),
          lead("O[C@@H]1CCCC[C@H]1Br", "(1R,2R)-2-bromocyclohexan-1-ol", "trans-2-bromocyclohexanol + NaOH"),
@@ -2023,15 +2065,15 @@ def node_epoxidation() -> None:
         return finish(rw)
     ranked = sorted(alkenes, key=lambda ab: cdeg(m, ab[0]) + cdeg(m, ab[1]), reverse=True)
     best = ep_at(*ranked[0]) if cdeg(m, ranked[0][0]) + cdeg(m, ranked[0][1]) > cdeg(m, ranked[1][0]) + cdeg(m, ranked[1][1]) else None
-    pick(node, "u5-ep-select", "Limonene meets one equivalent of mCPBA. Pick the main product.",
+    pick(node, "u5-ep-select", "Limonene has two C=C bonds, but there is only one equivalent of mCPBA.",
          [("ring", ep_at(*ranked[0]), "1-methyl-4-(prop-1-en-2-yl)-7-oxabicyclo[4.1.0]heptane", "The ring C=C epoxidised",
-           "The ring alkene carries three carbons, the side chain alkene two. More alkyl groups make a C=C richer in electrons, and the peracid reacts with it first."),
+           "The ring alkene carries three carbons, the side chain alkene two. More alkyl groups make a C=C richer in electrons, which the peracid reacts with first."),
           ("side", ep_at(*ranked[1]), "2-methyl-2-(4-methylcyclohex-3-en-1-yl)oxirane", "The side chain C=C epoxidised",
            "That alkene has only two carbon groups, so it reacts more slowly. With one equivalent it mostly survives."),
           ("both", "CC12CCC(CC1O2)C1(C)CO1", "1-methyl-4-(2-methyloxiran-2-yl)-7-oxabicyclo[4.1.0]heptane", "Both C=C epoxidised",
            "One equivalent of mCPBA delivers one oxygen per molecule.")],
          [best] if best else None, "ring",
-         "With a choice of alkenes, the peracid picks the most substituted one.",
+         "Alkyl groups make a C=C richer in electrons, and the ring alkene carries three carbons to the side chain's two. The peracid reacts with the richer one first, and one equivalent runs out before the other gets much.",
          prov("each C=C counted for carbon substituents, the epoxide built on the higher count", EPX,
               "a more substituted alkene reacts faster with a peracid"),
          lead(s, "1-methyl-4-(prop-1-en-2-yl)cyclohex-1-ene", "limonene + mCPBA (one equivalent)"), level=2, concepts=SYN)
@@ -2045,43 +2087,43 @@ def node_ep_acid() -> None:
     node = "u5-ep-acid"
     s = S["dmox"]
     acid, base = open_epoxide(s, True, "OC"), open_epoxide(s, False, "OC")
-    pick(node, "u5-ea-meet", "2,2-Dimethyloxirane meets CH₃OH with a trace of H₂SO₄. Pick the product.",
+    pick(node, "u5-ea-meet", "In CH₃OH with a trace of H₂SO₄, 2,2-dimethyloxirane can open at either of two carbons.",
          [("more", acid[0], "2-methoxy-2-methylpropan-1-ol", "2-Methoxy-2-methylpropan-1-ol",
-           "Acid protonates the epoxide O. The C-O bond to the tertiary carbon is weakest and carries the most + charge, so methanol attacks there."),
+           "Acid protonates the epoxide O. The C-O bond to the tertiary carbon is the weakest, carrying the most + charge, so methanol attacks there."),
           ("less", base[0], "1-methoxy-2-methylpropan-2-ol", "1-Methoxy-2-methylpropan-2-ol",
-           "That is the basic result, where methoxide hits the less crowded CH₂. Under acid, charge decides, not crowding."),
+           "Methoxide in base would give this by hitting the less crowded CH₂. Under acid, charge decides where the nucleophile goes."),
           ("diol", "CC(C)(O)CO", "2-methylpropane-1,2-diol", "2-Methylpropane-1,2-diol",
-           "The nucleophile is the solvent, methanol, so the new group is OCH₃, not OH.")],
+           "The nucleophile is the solvent, methanol, which makes the new group OCH₃.")],
          acid, "more",
-         "Acidic opening: the nucleophile goes to the more substituted carbon.",
+         "The open CH₂ looks like the obvious target, since that is where an SN2 would go. Acid changes that. Once acid protonates the ring oxygen, the C-O bond to the tertiary carbon stretches and that carbon carries most of the + charge. Methanol follows the charge rather than the open space, so OCH₃ ends up on the tertiary carbon.",
          prov("Rule E: acid sends the nucleophile to the carbon with more carbon neighbours", EPO),
          lead(s, "2,2-dimethyloxirane", "2,2-dimethyloxirane + CH₃OH, H⁺"), level=0, concepts=GEOM)
 
     hbr = open_epoxide(s, True, "Br")
-    pick(node, "u5-ea-hbr", "2,2-Dimethyloxirane meets one equivalent of dry HBr. Pick the product.",
+    pick(node, "u5-ea-hbr", "Add one equivalent of dry HBr to 2,2-dimethyloxirane.",
          [("more", hbr[0], "2-bromo-2-methylpropan-1-ol", "2-Bromo-2-methylpropan-1-ol",
-           "HBr protonates the O, and bromide attacks the tertiary carbon, the one that best holds the developing + charge."),
+           "Once HBr protonates the O, bromide attacks the tertiary carbon, which best holds the developing + charge."),
           ("less", open_epoxide(s, False, "Br")[0], "1-bromo-2-methylpropan-2-ol", "1-Bromo-2-methylpropan-2-ol",
-           "Br on the CH₂ is the pattern for a basic, SN2-like opening. Here the epoxide is protonated first."),
+           "Br on the CH₂ is the pattern for a basic, SN2-like opening. Here HBr protonates the epoxide first."),
           ("di", "CC(C)(Br)CBr", "1,2-dibromo-2-methylpropane", "1,2-Dibromo-2-methylpropane",
            "One equivalent of HBr opens the ring once. The OH left behind would need more HBr.")],
          hbr, "more",
-         "Same rule with any nucleophile under acid: more substituted carbon.",
+         "Bromide follows the same rule as any nucleophile under acid. The more substituted carbon best holds the developing + charge, so that is where it bonds.",
          prov("Rule E: acid sends the nucleophile to the carbon with more carbon neighbours", EPO),
          lead(s, "2,2-dimethyloxirane", "2,2-dimethyloxirane + HBr"), concepts=GEOM)
 
     s = S["chox"]
     trans = open_epoxide(s, True, "O")
     cis = add_across(S["cyhexene"], "syn")
-    pick(node, "u5-ea-trans", "Cyclohexene oxide meets H₃O⁺. Pick the product (it forms with its mirror image).",
+    pick(node, "u5-ea-trans", "Cyclohexene oxide sits in H₃O⁺ (the product comes as a pair of mirror images).",
          [("trans", trans[0], "(1R,2R)-cyclohexane-1,2-diol", "trans-Cyclohexane-1,2-diol",
-           "Water attacks the back of the protonated C-O bond, so the new OH ends up on the face opposite the old one: trans."),
+           "Water attacks the back of the protonated C-O bond, so the new OH ends up on the face opposite the old one, which is trans."),
           ("cis", cis[0], "(1R,2S)-cyclohexane-1,2-diol", "cis-Cyclohexane-1,2-diol",
            "Cis needs both OH groups on one face. Backside attack puts them on opposite faces."),
           ("ene", "OC1CCCC=C1", "cyclohex-2-en-1-ol", "Cyclohex-2-en-1-ol",
-           "Water is the nucleophile here. The protonated epoxide is opened, not turned into an alkene.")],
+           "Water is the nucleophile here. It opens the protonated epoxide without making any alkene.")],
          trans, "trans",
-         "Opening is backside attack: the two groups end up anti, trans on a ring.",
+         "Water has to come in from the back of the protonated C-O bond, on the side away from the oxygen. The new OH and the old one finish on opposite faces, which on a ring means trans.",
          prov("Rule E: nucleophile placed behind the C-O bond in 3D, configuration read back", EPO),
          lead(add_across(S["cyhexene"], "epoxide")[0], "(1R,6S)-7-oxabicyclo[4.1.0]heptane", "cyclohexene oxide + H₃O⁺"), concepts=GEOM)
 
@@ -2091,15 +2133,15 @@ def node_ep_acid() -> None:
     a, b_, o = epoxide_atoms(s)
     more = a if cdeg(mol(s), a) > cdeg(mol(s), b_) else b_
     same_face = sn2_3d(s, more, o, "OC", keep_lg=True, invert=False)
-    pick(node, "u5-ea-ring", "1-Methylcyclohexene oxide meets CH₃OH with H⁺. Pick the product.",
+    pick(node, "u5-ea-ring", "1-Methylcyclohexene oxide opens in CH₃OH with H⁺. Settle the carbon, then the face.",
          [("right", a_set[0], cip_name(a_set[0], "2-methoxy-2-methylcyclohexan-1-ol"), "OCH₃ on the tertiary C, trans to OH",
            "Under acid methanol attacks the more substituted carbon, C1, from the back. OCH₃ and OH end up trans."),
           ("regio", b_set[0], cip_name(b_set[0], "2-methoxy-1-methylcyclohexan-1-ol"), "OCH₃ on the CH, trans to OH",
-           "That is the basic pattern: attack at the less crowded carbon. Acid favours the carbon that holds + charge better."),
+           "Attack at the less crowded carbon is what base does. Acid favours the carbon that holds + charge better."),
           ("cis", same_face, cip_name(same_face, "2-methoxy-2-methylcyclohexan-1-ol"), "OCH₃ on the tertiary C, cis to OH",
-           "Right carbon, wrong face. The nucleophile comes in opposite the C-O bond that breaks, so the groups are trans.")],
+           "The carbon is right but the face is wrong. The nucleophile comes in opposite the C-O bond that breaks, so the groups are trans.")],
          a_set, "right",
-         "Under acid: more substituted carbon, and anti.",
+         "C1 carries the methyl, so it holds + charge better than C2, and under acid methanol goes there. It arrives from the back, opposite the C-O bond that breaks, which leaves OCH₃ trans to the OH.",
          prov("Rule E: regiochemistry by carbon neighbours, anti by 3D placement", EPO),
          lead(s, cip_name(s, "1-methyl-7-oxabicyclo[4.1.0]heptane", ("1", "6")), "1-methylcyclohexene oxide + CH₃OH, H⁺"),
          level=2, concepts=GEOM)
@@ -2107,26 +2149,26 @@ def node_ep_acid() -> None:
     s = S["dmox"]
     conds = {"acid": open_epoxide(s, True, "OC")[0], "base": open_epoxide(s, False, "OC")[0]}
     tert = [k for k, p in conds.items() if mol(p).HasSubstructMatch(Chem.MolFromSmarts("CO[CX4](C)(C)C"))]
-    mcq(node, "u5-ea-conditions", "Pick the conditions that put OCH₃ on the tertiary carbon of 2,2-dimethyloxirane.",
-        [("acid", "CH₃OH with H₂SO₄", "Protonating the O first lets the tertiary C-O bond stretch and carry + charge. Methanol bonds there."),
-         ("base", "NaOCH₃ in CH₃OH", "Methoxide attacks without help from acid, so crowding decides: the CH₂ carbon."),
-         ("neutral", "CH₃OH alone, no catalyst", "Neutral methanol is too weak a nucleophile to open an unprotonated epoxide.")],
+    mcq(node, "u5-ea-conditions", "You want OCH₃ on the tertiary carbon of 2,2-dimethyloxirane, not the CH₂.",
+        [("acid", "CH₃OH with H₂SO₄", "Protonating the O first lets the tertiary C-O bond stretch and carry + charge, which is why methanol bonds there."),
+         ("base", "NaOCH₃ in CH₃OH", "Methoxide attacks without help from acid. Crowding decides, and it goes to the CH₂ carbon."),
+         ("neutral", "CH₃OH with no catalyst", "Neutral methanol is too weak a nucleophile to open an unprotonated epoxide.")],
         tert[0] if len(tert) == 1 else None, "acid",
-        "Acid and base give opposite regiochemistry on the same epoxide.",
+        "Under acid the tertiary carbon wins because it holds the most charge. Under base methoxide goes to the open CH₂ because crowding decides there. That is how one epoxide opens at opposite ends.",
         prov("Rule E run under each condition, product read by SMARTS", EPO, "neutral methanol does not open the epoxide"),
         lead(s, "2,2-dimethyloxirane", "2,2-dimethyloxirane"), concepts=GEOM)
 
     # Replaces u5-ea-charge and u5-ea-water (cut in the fix round): same rule, a new substrate.
     s = "CCC1(C)CO1"
-    pick(node, "u5-ea-ethyl", "2-Ethyl-2-methyloxirane meets CH₃CH₂OH with H₂SO₄. Pick the product.",
+    pick(node, "u5-ea-ethyl", "Now the epoxide is 2-ethyl-2-methyloxirane, in CH₃CH₂OH with H₂SO₄.",
          [("more", "CCOC(C)(CC)CO", "2-ethoxy-2-methylbutan-1-ol", "2-Ethoxy-2-methylbutan-1-ol",
-           "Acid protonates the epoxide O, and ethanol bonds to the tertiary carbon, the one with more carbon neighbours."),
+           "After acid protonates the epoxide O, ethanol bonds to the tertiary carbon, the one with more carbon neighbours."),
           ("less", "CCOCC(C)(O)CC", "1-ethoxy-2-methylbutan-2-ol", "1-Ethoxy-2-methylbutan-2-ol",
-           "Ethoxy on the CH₂ is the basic pattern, ethoxide attacking the less crowded carbon. Here acid acts first."),
+           "Ethoxy on the CH₂ is the basic pattern, ethoxide attacking the less crowded carbon, but here acid acts first."),
           ("diol", "CCC(C)(O)CO", "2-methylbutane-1,2-diol", "2-Methylbutane-1,2-diol",
-           "The nucleophile is the solvent, ethanol, so the new group is OCH₂CH₃, not OH.")],
+           "Ethanol doubles as the nucleophile here, which makes the new group OCH₂CH₃.")],
          open_epoxide(s, True, "OCC"), "more",
-         "Acidic opening: the nucleophile goes to the more substituted carbon, whatever the alcohol.",
+         "Swapping methanol for ethanol changes the group that adds, not where it adds. The protonated epoxide still puts the most + charge on the tertiary carbon, which is why ethanol bonds there.",
          prov("Rule E: acid sends the nucleophile to the carbon with more carbon neighbours; constitution compared", EPO),
          lead(s, "2-ethyl-2-methyloxirane", "2-ethyl-2-methyloxirane + CH₃CH₂OH, H⁺"), flat_key=True, concepts=GEOM)
 
@@ -2155,29 +2197,29 @@ def node_ep_base() -> None:
     node = "u5-ep-base"
     s = S["dmox"]
     base, acid = open_epoxide(s, False, "OC"), open_epoxide(s, True, "OC")
-    pick(node, "u5-eb-meet", "2,2-Dimethyloxirane meets NaOCH₃ in CH₃OH. Pick the product.",
+    pick(node, "u5-eb-meet", "NaOCH₃ opens 2,2-dimethyloxirane in CH₃OH, with no acid to help.",
          [("less", base[0], "1-methoxy-2-methylpropan-2-ol", "1-Methoxy-2-methylpropan-2-ol",
-           "Methoxide attacks by SN2, so it goes to the less crowded CH₂. The ring O leaves with the tertiary carbon and picks up H."),
+           "Methoxide attacks by SN2, so it goes to the less crowded CH₂. The ring O stays on the tertiary carbon, picking up H."),
           ("more", acid[0], "2-methoxy-2-methylpropan-1-ol", "2-Methoxy-2-methylpropan-1-ol",
-           "That is the acid result. With no acid, nothing builds + charge on the tertiary carbon, and crowding decides."),
+           "Acid would give this one. With no acid, nothing builds + charge on the tertiary carbon. Crowding decides instead."),
           ("diol", "CC(C)(O)CO", "2-methylpropane-1,2-diol", "2-Methylpropane-1,2-diol",
-           "The nucleophile is methoxide, so the new group is OCH₃.")],
+           "Methoxide is the nucleophile here. It brings OCH₃, not OH.")],
          base, "less",
-         "Basic opening: SN2 at the less substituted carbon.",
+         "With no acid, nothing builds up + charge on the tertiary carbon, so methoxide has to get in by plain SN2. Two methyls guard the tertiary end while the CH₂ is open, and that is where OCH₃ goes.",
          prov("Rule E: base sends the nucleophile to the carbon with fewer carbon neighbours", EPO),
          lead(s, "2,2-dimethyloxirane", "2,2-dimethyloxirane + NaOCH₃"), level=0, concepts=GEOM)
 
     s = S["pox"]
     cn = open_epoxide(s, False, "C#N")
-    pick(node, "u5-eb-cyanide", "2-Methyloxirane meets NaCN, then H₃O⁺. Pick the product.",
+    pick(node, "u5-eb-cyanide", "Cyanide from NaCN attacks 2-methyloxirane, and H₃O⁺ works up the result.",
          [("less", flat(cn[0]), "3-hydroxybutanenitrile", "3-Hydroxybutanenitrile",
-           "Cyanide attacks the CH₂ end. The new C-C bond adds one carbon, and workup protonates the alkoxide."),
+           "Cyanide attacks the CH₂ end. The new C-C bond adds one carbon, then workup protonates the alkoxide."),
           ("more", "CC(C#N)CO", "3-hydroxy-2-methylpropanenitrile", "3-Hydroxy-2-methylpropanenitrile",
            "That is attack at the CH carbon. In basic SN2 the less crowded CH₂ wins."),
           ("cyano", "CCC(O)C#N", "2-hydroxybutanenitrile", "2-Hydroxybutanenitrile",
            "That puts OH and CN on one carbon, a cyanohydrin from a carbonyl. The epoxide gives them on neighbouring carbons.")],
          cn, "less",
-         "Carbon nucleophiles open epoxides too, at the less hindered carbon, adding a carbon chain.",
+         "Cyanide opens the ring the way methoxide does, by SN2 at the CH₂ end, since the other end carries a methyl in the way. The new C-C bond adds a carbon, which is how a three-carbon epoxide becomes a butanenitrile.",
          prov("Rule E: base sends the nucleophile to the carbon with fewer carbon neighbours", EPO),
          lead(s, "2-methyloxirane", "2-methyloxirane + NaCN, then H₃O⁺"), flat_key=True, concepts=GEOM)
 
@@ -2185,44 +2227,44 @@ def node_ep_base() -> None:
     tr = open_epoxide(s, False, "OC")
     a, b_, o = epoxide_atoms(s)
     cisp = sn2_3d(s, a, o, "OC", keep_lg=True, invert=False)
-    pick(node, "u5-eb-trans", "Cyclohexene oxide meets NaOCH₃. Pick the product (it forms with its mirror image).",
+    pick(node, "u5-eb-trans", "Methoxide from NaOCH₃ attacks cyclohexene oxide (the product forms with its mirror image).",
          [("trans", tr[0], cip_name(tr[0], "2-methoxycyclohexan-1-ol"), "trans-2-Methoxycyclohexanol",
-           "Methoxide attacks from the face opposite the epoxide O. After opening, OCH₃ and OH sit on opposite faces."),
+           "Methoxide attacks from the face opposite the epoxide O. Once the ring opens, the OCH₃ sits on the face opposite the OH."),
           ("cis", cisp, cip_name(cisp, "2-methoxycyclohexan-1-ol"), "cis-2-Methoxycyclohexanol",
-           "Same face would need a front side attack. SN2 always comes from behind."),
+           "Putting both groups on the same face would need a front side attack, and SN2 always comes from behind."),
           ("lost", "COC1CCCCC1", "methoxycyclohexane", "Methoxycyclohexane",
-           "The epoxide O is not lost: it stays on the other carbon and becomes the OH.")],
+           "The epoxide O is not lost. It stays on the other carbon and becomes the OH.")],
          tr, "trans",
-         "Basic opening is SN2: inversion at the carbon attacked, so trans on a ring.",
+         "Methoxide comes in on the face opposite the epoxide oxygen. When the ring opens, that oxygen stays put and becomes the OH, so the OCH₃ ends up on the opposite face from it, which is trans.",
          prov("Rule E: nucleophile placed behind the C-O bond in 3D, configuration read back", EPO),
          lead(s, "(1R,6S)-7-oxabicyclo[4.1.0]heptane", "cyclohexene oxide + NaOCH₃"), concepts=GEOM)
 
     s = S["pox"]
     gr = open_epoxide(s, False, "C")
-    pick(node, "u5-eb-grignard", "2-Methyloxirane meets CH₃MgBr, then H₃O⁺. Pick the product.",
+    pick(node, "u5-eb-grignard", "Add CH₃MgBr to 2-methyloxirane, followed by H₃O⁺. Count the carbons as you go.",
          [("less", flat(gr[0]), "butan-2-ol", "Butan-2-ol",
-           "The Grignard's carbon attacks the CH₂ end: CH₃ adds there, and the O stays on the CH as an OH after workup."),
+           "The Grignard's carbon attacks the CH₂ end. CH₃ adds there, leaving the O on the CH as an OH after workup."),
           ("more", "CC(C)CO", "2-methylpropan-1-ol", "2-Methylpropan-1-ol",
            "That puts the new CH₃ on the more crowded CH carbon. A Grignard opens at the less hindered end."),
           ("noC", "CC(C)O", "propan-2-ol", "Propan-2-ol",
-           "No new C-C bond here. The Grignard carbon bonds to the epoxide carbon, adding one carbon.")],
+           "This product has no new C-C bond. The Grignard carbon bonds to the epoxide carbon, which adds one carbon.")],
          gr, "less",
-         "Grignards open epoxides at the less hindered carbon: a two-carbon extension with an OH.",
+         "The Grignard's carbon opens the ring by SN2, which sends it to the less hindered CH₂. Seen from the Grignard's side, it gains a two-carbon piece with an OH on the far carbon.",
          prov("Rule E: base sends the nucleophile (CH3) to the carbon with fewer carbon neighbours", EPO,
               "a Grignard opens an epoxide like any strong nucleophile, by SN2"),
          lead(s, "2-methyloxirane", "2-methyloxirane + CH₃MgBr, then H₃O⁺"), flat_key=True, concepts=GEOM)
 
     s = S["dmox"]
     h = open_epoxide(s, False, "[H][H]")
-    pick(node, "u5-eb-hydride", "2,2-Dimethyloxirane meets LiAlH₄, then H₃O⁺. Pick the product.",
+    pick(node, "u5-eb-hydride", "LiAlH₄ reduces 2,2-dimethyloxirane, then H₃O⁺. Hydride is the nucleophile this time.",
          [("tert", h[0], "2-methylpropan-2-ol", "2-Methylpropan-2-ol",
            "Hydride attacks the CH₂ end, which becomes CH₃. The O stays on the tertiary carbon."),
           ("prim", "CC(C)CO", "2-methylpropan-1-ol", "2-Methylpropan-1-ol",
-           "That needs hydride at the tertiary carbon, the more hindered end. SN2 avoids it."),
+           "That needs hydride at the tertiary carbon, the more hindered end, which SN2 avoids."),
           ("diol", "CC(C)(O)CO", "2-methylpropane-1,2-diol", "2-Methylpropane-1,2-diol",
-           "Hydride adds H, not OH. Only one O is present, from the epoxide.")],
+           "Hydride brings H but no oxygen. Only one O is present, from the epoxide.")],
          h, "tert",
-         "Hydride is a nucleophile too: less hindered carbon.",
+         "LiAlH₄ delivers hydride by SN2, so it behaves like methoxide or cyanide and hits the open CH₂, which becomes a CH₃. The oxygen stays on the tertiary carbon, and workup turns it into a tertiary alcohol.",
          prov("Rule E: base sends the nucleophile (H) to the carbon with fewer carbon neighbours", EPO,
               "LiAlH4 delivers hydride by SN2 to the less hindered carbon"),
          lead(s, "2,2-dimethyloxirane", "2,2-dimethyloxirane + LiAlH₄"), concepts=GEOM)
@@ -2230,15 +2272,15 @@ def node_ep_base() -> None:
     s = S["rpox"]
     keep = open_epoxide(s, False, "OC", racemic=False)
     acidish = open_epoxide(s, True, "OC", racemic=False)
-    pick(node, "u5-eb-stereo", "(R)-2-Methyloxirane meets NaOCH₃. Pick the product.",
+    pick(node, "u5-eb-stereo", "Methoxide (NaOCH₃) attacks (R)-2-methyloxirane, and the R label may or may not survive.",
          [("keep", keep[0], cip_name(keep[0], "1-methoxypropan-2-ol", ("2",)), "(R)-1-Methoxypropan-2-ol",
-           "Methoxide attacks the CH₂, which is not a stereocentre. The stereocentre's bonds are untouched, so it keeps its arrangement."),
+           "Methoxide attacks the CH₂, which is not a stereocentre. The stereocentre's bonds stay intact, so it keeps its arrangement."),
           ("inv", mirror(keep[0]), cip_name(mirror(keep[0]), "1-methoxypropan-2-ol", ("2",)), "(S)-1-Methoxypropan-2-ol",
            "Inversion happens only where the nucleophile attacks, the CH₂. The stereocentre is a bystander."),
           ("more", acidish[0], cip_name(acidish[0], "2-methoxypropan-1-ol", ("2",)), "2-Methoxypropan-1-ol",
            "That is attack at the CH, the acid pattern. Methoxide picks the less hindered CH₂.")],
          keep, "keep",
-         "Find the carbon attacked first; only that carbon inverts.",
+         "Only the carbon that gets attacked can invert, and methoxide goes for the CH₂, which is not a stereocentre. The stereocentre's bonds never break, so it keeps its arrangement.",
          prov("Rule E run on the single (R) enantiomer in 3D, configuration read back", EPO),
          lead(s, "(2R)-2-methyloxirane", "(R)-2-methyloxirane + NaOCH₃"), level=2, concepts=GEOM)
 
@@ -2247,15 +2289,15 @@ def node_ep_base() -> None:
     a, b_, o = epoxide_atoms(s)
     less = a if cdeg(mol(s), a) < cdeg(mol(s), b_) else b_
     same_face = sn2_3d(s, less, o, "OC", keep_lg=True, invert=False)
-    pick(node, "u5-eb-ring", "1-Methylcyclohexene oxide meets NaOCH₃. Pick the product.",
+    pick(node, "u5-eb-ring", "This time 1-methylcyclohexene oxide sees NaOCH₃ instead of acid.",
          [("right", b_set[0], cip_name(b_set[0], "2-methoxy-1-methylcyclohexan-1-ol"), "OCH₃ on the CH, trans to OH",
-           "Methoxide attacks the less hindered ring carbon (the CH) from the back, so OCH₃ and OH end up trans."),
+           "Methoxide attacks the less hindered ring carbon, the CH, from the back. The OCH₃ therefore ends up trans to the OH."),
           ("regio", a_set[0], cip_name(a_set[0], "2-methoxy-2-methylcyclohexan-1-ol"), "OCH₃ on the tertiary C, trans to OH",
-           "That is the acid result. With methoxide, crowding steers it to the CH carbon."),
+           "You would get this under acid. With methoxide, crowding steers it to the CH carbon."),
           ("cis", same_face, cip_name(same_face, "2-methoxy-1-methylcyclohexan-1-ol"), "OCH₃ on the CH, cis to OH",
-           "Right carbon, wrong face: SN2 comes from behind the breaking C-O bond.")],
+           "The carbon is right but the face is wrong, because SN2 comes from behind the breaking C-O bond.")],
          b_set, "right",
-         "Under base: less substituted carbon, and anti.",
+         "Without acid there is no charge to follow, so methoxide goes where there is room, the CH rather than the carbon carrying the methyl. It still comes in from behind, and that leaves OCH₃ trans to the OH.",
          prov("Rule E: regiochemistry by carbon neighbours, anti by 3D placement", EPO),
          lead(s, cip_name(s, "1-methyl-7-oxabicyclo[4.1.0]heptane", ("1", "6")), "1-methylcyclohexene oxide + NaOCH₃"), level=2, concepts=GEOM)
 
@@ -2271,54 +2313,54 @@ def node_syn_diol() -> None:
     node = "u5-syn-diol"
     s = S["cyhexene"]
     syn, anti = add_across(s, "syn"), add_across(s, "anti")
-    pick(node, "u5-sd-meet", "Cyclohexene meets OsO₄, then NMO. Pick the product.",
+    pick(node, "u5-sd-meet", "OsO₄, then NMO, on cyclohexene. Watch which faces the oxygens end up on.",
          [("cis", syn[0], "(1R,2S)-cyclohexane-1,2-diol", "cis-Cyclohexane-1,2-diol",
            "OsO₄ adds both oxygens at once from one face, through a cyclic osmate ester. Both OH groups end up on the same face."),
           ("trans", anti[0], "(1R,2R)-cyclohexane-1,2-diol", "trans-Cyclohexane-1,2-diol",
            "Trans comes from the two-step route, epoxide then acid. OsO₄ delivers both O from one side."),
           ("ep", add_across(s, "epoxide")[0], "(1R,6S)-7-oxabicyclo[4.1.0]heptane", "Cyclohexene oxide",
-           "That is the peracid product. OsO₄ gives two C-OH bonds, not a bridging O.")],
+           "A peracid makes this epoxide. OsO₄ gives two C-OH bonds where a peracid gives one bridging O.")],
          syn, "cis",
-         "OsO₄ is syn dihydroxylation: both OH on one face.",
+         "OsO₄ grabs both alkene carbons at once from one side, forming a cyclic osmate ester, so both oxygens land on the face the osmium came from. The two OH groups end up cis, which is what syn dihydroxylation means.",
          prov("two OH placed on one face of the C=C in 3D, both faces run, configuration read back", ALK),
          lead(s, "cyclohexene", "cyclohexene + OsO₄, NMO"), level=0, concepts=SYN)
 
     zs, es = add_across(S["zbut"], "syn"), add_across(S["ebut"], "syn")
-    pick(node, "u5-sd-z", "(Z)-But-2-ene meets OsO₄, then NMO. Pick the product.",
+    pick(node, "u5-sd-z", "OsO₄, then NMO, dihydroxylates (Z)-but-2-ene.",
          [("meso", zs[0], "(2R,3S)-butane-2,3-diol", "meso-Butane-2,3-diol",
-           "Syn addition to a cis alkene gives a product with a mirror plane through the middle: meso."),
+           "Syn addition to a cis alkene gives a product with a mirror plane through the middle, which makes it meso."),
           ("chiral", es[0], "(2R,3R)-butane-2,3-diol", "(2R,3R)-Butane-2,3-diol",
            "That one comes from syn addition to the trans alkene, or anti addition to this cis one."),
           ("12", "CCC(O)CO", "butane-1,2-diol", "Butane-1,2-diol",
-           "The OH groups go on the two carbons of the C=C, C2 and C3.")],
+           "The OH groups go on C2 and C3, the two carbons of the C=C.")],
          zs, "meso",
-         "cis alkene plus syn addition gives meso.",
+         "Both OH groups go onto the same face of a cis alkene, so the two halves of the diol come out as mirror images of each other. A mirror plane runs through the middle of the molecule, and that makes it meso.",
          prov("syn OH placement on the (Z) alkene in 3D; meso read back by comparing mirror images", ALK),
          lead(S["zbut"], "(Z)-but-2-ene", "(Z)-but-2-ene + OsO₄"), concepts=SYN)
 
-    pick(node, "u5-sd-e", "(E)-But-2-ene meets OsO₄, then NMO. Pick a product (its mirror image forms too).",
+    pick(node, "u5-sd-e", "With OsO₄, then NMO, (E)-but-2-ene gives the product shown plus its mirror image.",
          [("chiral", es[0], "(2R,3R)-butane-2,3-diol", "(2R,3R)-Butane-2,3-diol",
-           "Syn addition to a trans alkene gives a chiral diol; the two faces give the two enantiomers equally."),
+           "Syn addition to a trans alkene gives a chiral diol. The two faces give the two enantiomers equally."),
           ("meso", zs[0], "(2R,3S)-butane-2,3-diol", "meso-Butane-2,3-diol",
-           "meso comes from the cis alkene with syn addition. Starting trans changes the answer."),
+           "Meso comes from the cis alkene with syn addition. Starting trans changes the answer."),
           ("one", "CC(=O)C(C)O", "3-hydroxybutan-2-one", "3-Hydroxybutan-2-one",
-           "NMO only regenerates OsO₄. Nothing oxidises the diol further.")],
+           "NMO only regenerates OsO₄. Nothing in the flask oxidises the diol further.")],
          es, "chiral",
-         "trans alkene plus syn addition gives the racemic pair.",
+         "Starting from the trans alkene, syn addition leaves the diol with no mirror plane, so it is chiral. Nothing in the flask is chiral either, so OsO₄ adds to the top and bottom faces alike and you get the racemic pair.",
          prov("syn OH placement on the (E) alkene in 3D, two enantiomers read back", ALK),
          lead(S["ebut"], "(E)-but-2-ene", "(E)-but-2-ene + OsO₄"), concepts=SYN)
 
     s = S["mecyhexene"]
     syn, anti = add_across(s, "syn"), add_across(s, "anti")
-    pick(node, "u5-sd-kmno4", "1-Methylcyclohexene meets cold, dilute KMnO₄ with NaOH. Pick a product.",
+    pick(node, "u5-sd-kmno4", "Try cold, dilute KMnO₄ with NaOH on 1-methylcyclohexene.",
          [("cis", syn[0], cip_name(syn[0], "1-methylcyclohexane-1,2-diol"), "1,2-Diol, both OH on the same face",
-           "Cold permanganate works like OsO₄: a cyclic manganate ester delivers both O from one face."),
+           "Cold permanganate works like OsO₄. A cyclic manganate ester delivers both O from one face."),
           ("trans", anti[0], cip_name(anti[0], "1-methylcyclohexane-1,2-diol"), "1,2-Diol, OH on opposite faces",
            "OH on opposite faces needs the epoxide route. Permanganate adds both O together."),
           ("one", "CC1CCCCC1=O", "2-methylcyclohexan-1-one", "2-Methylcyclohexanone",
-           "Cold, dilute, basic conditions stop at the diol. Neither carbon becomes C=O.")],
+           "Cold, dilute, basic conditions stop at the diol, so neither carbon becomes C=O.")],
          syn, "cis",
-         "Cold dilute KMnO₄ and OsO₄ are the same reaction type: syn dihydroxylation.",
+         "Permanganate forms a cyclic manganate ester the way OsO₄ forms an osmate ester, and that ring hands both oxygens to one face. Kept cold and dilute in base, it stops at the diol with both OH on the same face.",
          prov("syn OH placement in 3D, configuration read back", ALK, "cold dilute basic KMnO4 stops at the cis diol"),
          lead(s, "1-methylcyclohex-1-ene", "1-methylcyclohexene + cold KMnO₄"), concepts=SYN)
 
@@ -2327,15 +2369,17 @@ def node_syn_diol() -> None:
         key = {"meso": "meso", "enantiomers": "pair", "one enantiomer": "single"}.get(got)
         right = key
         whys = {
-            "meso": ("One meso compound", "Syn addition to a cis alkene puts the two OH and the two CH₃ in mirror positions. The molecule is its own mirror image."),
-            "pair": ("A pair of enantiomers", "Syn addition to a trans alkene gives a chiral diol, and the two faces of the C=C give the two mirror images equally."),
+            "meso": ("One meso compound", "Syn addition to a cis alkene sets the OH groups in mirror positions, the CH₃ groups too, so the molecule is its own mirror image."),
+            "pair": ("A pair of enantiomers", "Syn addition to a trans alkene gives a chiral diol. Each face of the C=C gives one mirror image, in equal amounts."),
             "single": ("A single enantiomer", "Nothing chiral is present to favour one face, so both faces react equally."),
         }
         correct = "meso" if label == "(Z)" else "pair"
-        mcq(node, oid, f"{label}-But-2-ene meets OsO₄. Pick how the product set is described.",
+        stem = ("Add OsO₄ to (Z)-but-2-ene. Describe the product set." if label == "(Z)"
+                else "Now the alkene is (E)-but-2-ene, again with OsO₄. Describe the product set.")
+        mcq(node, oid, stem,
             [(k, t, w) for k, (t, w) in sorted(whys.items(), key=lambda kv: kv[0] != correct)],
             right, correct,
-            "Pair the alkene geometry with the addition mode: cis with syn, or trans with anti, gives meso.",
+            "Pair the alkene geometry with the addition mode. Cis with syn, or trans with anti, gives meso, because those pairings set the two halves of the diol as mirror images.",
             prov("both faces run in 3D; meso or enantiomer pair read back by comparing mirror images", ALK),
             lead(alk, f"{label}-but-2-ene", f"{label}-but-2-ene + OsO₄"),
             level=2, concepts=SYN)
@@ -2349,46 +2393,46 @@ def node_anti_diol() -> None:
     via = open_epoxide(ep, True, "O")
     if via != anti:
         fail(f"u5-anti-diol: epoxide then H3O+ gives {via}, anti addition gives {anti}")
-    pick(node, "u5-ad-meet", "Cyclohexene: mCPBA, then H₃O⁺. Pick a product (its mirror image forms too).",
+    pick(node, "u5-ad-meet", "Two steps on cyclohexene, mCPBA then H₃O⁺. The product comes with its mirror image.",
          [("trans", anti[0], "(1R,2R)-cyclohexane-1,2-diol", "trans-Cyclohexane-1,2-diol",
-           "Step one puts an O on one face. Step two, water attacks from the opposite face. The two OH groups end up trans."),
+           "Step one puts an O on one face. In step two water attacks from the opposite face, so the two OH groups end up trans."),
           ("cis", syn[0], "(1R,2S)-cyclohexane-1,2-diol", "cis-Cyclohexane-1,2-diol",
-           "cis is the OsO₄ answer. Opening an epoxide is always backside, so this route gives trans."),
+           "Cis is the OsO₄ answer. Opening an epoxide is always backside, so this route gives trans."),
           ("ep", ep, "(1R,6S)-7-oxabicyclo[4.1.0]heptane", "Cyclohexene oxide",
-           "That is the product after step one only. Aqueous acid opens it.")],
+           "This is where step one stops. Aqueous acid still has to open the epoxide.")],
          anti, "trans",
-         "Epoxidation then acid opening is anti dihydroxylation.",
+         "mCPBA puts the first oxygen on one face. Water then opens the protonated epoxide from the other face, so the two OH groups finish on opposite sides of the ring. That two-step route is anti dihydroxylation.",
          prov("epoxide built in 3D then opened from the back; matches anti OH placement", ALK),
          lead(s, "cyclohexene", "cyclohexene, mCPBA, then H₃O⁺"), level=0, concepts=GEOM)
 
     za, ea = add_across(S["zbut"], "anti"), add_across(S["ebut"], "anti")
-    pick(node, "u5-ad-z", "(Z)-But-2-ene: mCPBA, then H₃O⁺. Pick a product (its mirror image forms too).",
+    pick(node, "u5-ad-z", "(Z)-But-2-ene through mCPBA, then H₃O⁺. Both mirror images of the product form.",
          [("chiral", za[0], "(2R,3R)-butane-2,3-diol", "(2R,3R)-Butane-2,3-diol",
-           "Anti addition to a cis alkene gives the chiral diol; attack at either epoxide carbon gives the two enantiomers."),
+           "Anti addition to a cis alkene gives the chiral diol. Attack at either epoxide carbon gives one of the two enantiomers."),
           ("meso", add_across(S["zbut"], "syn")[0], "(2R,3S)-butane-2,3-diol", "meso-Butane-2,3-diol",
-           "meso from the cis alkene needs syn addition, the OsO₄ route."),
+           "Meso from the cis alkene needs syn addition, the OsO₄ route."),
           ("ep", add_across(S["zbut"], "epoxide")[0], "(2R,3S)-2,3-dimethyloxirane", "cis-2,3-Dimethyloxirane",
-           "That is the intermediate. H₃O⁺ opens it to the diol.")],
+           "That is the intermediate, which H₃O⁺ opens to the diol.")],
          za, "chiral",
-         "cis alkene plus anti addition gives the racemic pair.",
+         "Water can open the cis epoxide at either carbon, and the two choices give mirror-image diols. Anti addition to a cis alkene leaves no mirror plane, so they really are two enantiomers, formed in equal amounts.",
          prov("anti OH placement on the (Z) alkene in 3D, two enantiomers read back", ALK),
          lead(S["zbut"], "(Z)-but-2-ene", "(Z)-but-2-ene, mCPBA, then H₃O⁺"), concepts=GEOM)
 
-    pick(node, "u5-ad-e", "(E)-But-2-ene: mCPBA, then H₃O⁺. Pick the product.",
+    pick(node, "u5-ad-e", "Now start from (E)-but-2-ene and run the same two steps, mCPBA then H₃O⁺.",
          [("meso", ea[0], "(2R,3S)-butane-2,3-diol", "meso-Butane-2,3-diol",
-           "Anti addition to a trans alkene gives the meso diol: both routes of attack lead to the same achiral product."),
+           "Anti addition to a trans alkene gives the meso diol, because both routes of attack lead to the same achiral product."),
           ("chiral", add_across(S["ebut"], "syn")[0], "(2R,3R)-butane-2,3-diol", "(2R,3R)-Butane-2,3-diol",
-           "That is syn addition to the trans alkene. Anti flips one centre."),
+           "That is syn addition to the trans alkene, whereas anti addition flips one centre."),
           ("12", "CCC(O)CO", "butane-1,2-diol", "Butane-1,2-diol",
            "The OH groups land on C2 and C3, the carbons of the C=C.")],
          ea, "meso",
-         "trans alkene plus anti addition gives meso.",
+         "Water can still open the epoxide at either carbon, but starting from the trans alkene both choices land on the same molecule. That diol has a mirror plane through its middle, so it is meso.",
          prov("anti OH placement on the (E) alkene in 3D; meso read back by comparing mirror images", ALK),
          lead(S["ebut"], "(E)-but-2-ene", "(E)-but-2-ene, mCPBA, then H₃O⁺"), concepts=GEOM)
 
     s = S["mecyhexene"]
     syn, anti = add_across(s, "syn"), add_across(s, "anti")
-    pick(node, "u5-ad-methyl", "1-Methylcyclohexene: mCPBA, then H₃O⁺. Pick a product.",
+    pick(node, "u5-ad-methyl", "Run 1-methylcyclohexene through mCPBA, then H₃O⁺, and place both oxygens.",
          [("trans", anti[0], cip_name(anti[0], "1-methylcyclohexane-1,2-diol"), "1,2-Diol, OH on opposite faces",
            "Water opens the protonated epoxide from the back, at the tertiary carbon. The two OH groups end up on opposite faces."),
           ("cis", syn[0], cip_name(syn[0], "1-methylcyclohexane-1,2-diol"), "1,2-Diol, both OH on the same face",
@@ -2396,17 +2440,17 @@ def node_anti_diol() -> None:
           ("one", "CC1CCCCC1=O", "2-methylcyclohexan-1-one", "2-Methylcyclohexanone",
            "Opening an epoxide with water gives a diol. No C=O forms.")],
          anti, "trans",
-         "Anti dihydroxylation on a ring always gives the trans diol.",
+         "mCPBA puts the first oxygen on from one face. Water opens the protonated epoxide at the tertiary carbon from the opposite face, which on a ring leaves the two OH groups trans.",
          prov("anti OH placement in 3D, configuration read back", ALK),
          lead(s, "1-methylcyclohex-1-ene", "1-methylcyclohexene, mCPBA, then H₃O⁺"), concepts=GEOM)
 
     got = describe_set(add_across(S["zbut"], "anti"))
-    mcq(node, "u5-ad-set", "(Z)-But-2-ene: mCPBA, then H₃O⁺. Pick how the product set is described.",
+    mcq(node, "u5-ad-set", "Describe the product set when (Z)-but-2-ene is taken through mCPBA, then H₃O⁺.",
         [("pair", "A pair of enantiomers", "Anti addition to a cis alkene gives a chiral diol, formed as both mirror images in equal amounts."),
-         ("meso", "One meso compound", "meso needs cis with syn, or trans with anti. This is cis with anti."),
-         ("single", "A single enantiomer", "No chiral reagent is used, so both enantiomers form equally.")],
+         ("meso", "One meso compound", "Meso needs cis with syn, or trans with anti. This is cis with anti."),
+         ("single", "A single enantiomer", "No chiral reagent is present, so both enantiomers form equally.")],
         {"meso": "meso", "enantiomers": "pair", "one enantiomer": "single"}.get(got), "pair",
-        "Geometry and mode together decide meso or racemic.",
+        "Geometry and mode together decide meso or racemic. Cis with anti is not one of the meso pairings, so this route gives the racemic pair.",
         prov("both routes run in 3D; enantiomer pair read back by comparing mirror images", ALK),
         lead(S["zbut"], "(Z)-but-2-ene", "(Z)-but-2-ene, epoxide route"), level=2, concepts=GEOM)
 
@@ -2416,12 +2460,12 @@ def node_anti_diol() -> None:
         "z_both": (add_across(S["zbut"], "anti"), add_across(S["zbut"], "syn")),
     }
     same = [k for k, (x, y) in routes.items() if x == y]
-    mcq(node, "u5-ad-same", "Pick the two routes that give the same butane-2,3-diol.",
-        [("match", "(E) via epoxide, and (Z) with OsO₄", "Both give meso: trans with anti, cis with syn. Two wrongs of geometry make the same right."),
-         ("e_both", "(E) via epoxide, and (E) with OsO₄", "Same alkene, opposite modes: one gives meso, the other the chiral pair."),
-         ("z_both", "(Z) via epoxide, and (Z) with OsO₄", "Same alkene, opposite modes: the chiral pair from one, meso from the other.")],
+    mcq(node, "u5-ad-same", "Two of these routes make the same butane-2,3-diol.",
+        [("match", "(E) via epoxide, and (Z) with OsO₄", "Both give meso. One is trans with anti, the other cis with syn."),
+         ("e_both", "(E) via epoxide, and (E) with OsO₄", "It is the same alkene with opposite modes. One gives meso, the other the chiral pair."),
+         ("z_both", "(Z) via epoxide, and (Z) with OsO₄", "Opposite modes on the same alkene give different products. One route makes the chiral pair, the other meso.")],
         same[0] if len(same) == 1 else None, "match",
-        "Flip the alkene geometry and flip the mode, and the product comes out the same.",
+        "Flip the alkene geometry and flip the mode, and the product comes out the same, since trans with anti and cis with syn both give meso.",
         prov("product sets from the four routes built in 3D and compared", ALK),
         lead(S["zbut"], "(Z)-but-2-ene", "but-2-ene, four routes"), level=2, concepts=GEOM + SYN)
 
@@ -2439,15 +2483,15 @@ def node_appel() -> None:
     node = "u5-appel"
     s = S["butanol"]
     c, o = the_oh(s)
-    pick(node, "u5-ap-meet", "Butan-1-ol meets CBr₄ and PPh₃. Pick the product.",
+    pick(node, "u5-ap-meet", "The Appel conditions, CBr₄ with PPh₃, act on butan-1-ol.",
          [("br", swap(s, c, o, "Br"), "1-bromobutane", "1-Bromobutane",
-           "PPh₃ and CBr₄ turn the OH into O-PPh₃⁺, a superb leaving group. Bromide displaces it from behind."),
+           "CBr₄ with PPh₃ turns the OH into O-PPh₃⁺, a superb leaving group. Bromide then displaces it from behind."),
           ("ene", "C=CCC", "but-1-ene", "But-1-ene",
-           "No strong base is present, and a primary carbon does not eliminate easily. Substitution wins."),
+           "No strong base is present, and a primary carbon does not eliminate easily either. Substitution wins."),
           ("ether", "CCCCOCCCC", "1-butoxybutane", "Dibutyl ether",
-           "The nucleophile that attacks carbon is bromide, the most available one, not a second alcohol.")],
+           "The nucleophile that attacks carbon is bromide, the most available one. A second alcohol does not compete.")],
          [swap(s, c, o, "Br")], "br",
-         "The Appel reaction is another OH to Br swap at the same carbon, with no cation.",
+         "CBr₄ and PPh₃ turn the OH into O-PPh₃⁺, a group that leaves very easily. Bromide pushes it out from behind, so Br lands on the carbon that held the OH and no cation ever forms.",
          prov("Rule S: the activated O is swapped for Br at the same carbon", ROH,
               "Appel conditions substitute by SN2 at the C-O carbon"),
          lead(s, "butan-1-ol", "butan-1-ol + CBr₄, PPh₃"), level=0, concepts=LG)
@@ -2455,15 +2499,15 @@ def node_appel() -> None:
     s = S["r2butanol"]
     c, o = the_oh(s)
     inv, ret = sn2_3d(s, c, o, "Br"), sn2_3d(s, c, o, "Br", invert=False)
-    pick(node, "u5-ap-invert", "(R)-Butan-2-ol meets CBr₄ and PPh₃. Pick the product.",
+    pick(node, "u5-ap-invert", "Run the Appel (CBr₄, PPh₃) on (R)-butan-2-ol and compare it with what PBr₃ did.",
          [("inv", inv, "(S)-2-bromobutane", "(S)-2-Bromobutane",
-           "Bromide attacks behind the C-O bond as Ph₃P=O leaves, so the stereocentre inverts, exactly as with PBr₃."),
+           "Bromide attacks behind the C-O bond as Ph₃P=O leaves, so the stereocentre inverts, as it does with PBr₃."),
           ("ret", ret, "(R)-2-bromobutane", "(R)-2-Bromobutane",
            "Retention would need Br to arrive on the side the oxygen leaves from. SN2 comes in from behind."),
           ("ene", "CC=CC", "but-2-ene", "But-2-ene",
-           "Bromide is a good nucleophile and a weak base. It substitutes.")],
+           "Bromide is a good nucleophile but a weak base, which means it substitutes.")],
          [inv], "inv",
-         "Appel at a stereocentre: inversion.",
+         "Bromide comes in behind the C-O bond while the oxygen leaves as Ph₃P=O, and the other three groups flip through. R goes in and S comes out, the same flip PBr₃ gives.",
          prov("Rule S: Br placed behind the leaving O on a 3D conformer, configuration read back", ROH,
               "Appel conditions substitute by SN2 at the C-O carbon"),
          lead(s, "(R)-butan-2-ol", "(R)-butan-2-ol + CBr₄, PPh₃"), concepts=LG)
@@ -2473,55 +2517,55 @@ def node_appel() -> None:
     left = [s, "BrC(Br)(Br)Br", PPH3]
     sets = {"good": [prod, PPH3O, "BrC(Br)Br"], "hbr": [prod, PPH3O, "Br"], "noox": [prod, PPH3, "BrC(Br)Br", "O"]}
     good = [k for k, v in sets.items() if balances(left, v)]
-    mcq(node, "u5-ap-byproducts", "Butan-1-ol, CBr₄ and PPh₃ give 1-bromobutane. Pick the byproducts.",
-        [("good", "Ph₃P=O and CHBr₃", "Every atom balances: the alcohol's O ends on phosphorus, its H on the CBr₃ fragment. The strong P=O bond pays for the reaction."),
-         ("hbr", "Ph₃P=O and HBr", "Count carbons: CBr₄ brought one carbon in, and HBr has none. The equation does not balance."),
-         ("noox", "PPh₃ back, CHBr₃ and H₂O", "Count hydrogens: the right side has two more than the left. The O goes to phosphorus, not into water.")],
+    mcq(node, "u5-ap-byproducts", "Butan-1-ol with CBr₄ plus PPh₃ gives 1-bromobutane. Name the byproducts.",
+        [("good", "Ph₃P=O and CHBr₃", "Every atom balances. The alcohol's O ends on phosphorus, its H on the CBr₃ fragment, while the strong P=O bond pays for the reaction."),
+         ("hbr", "Ph₃P=O and HBr", "CBr₄ brought one carbon in. HBr has none, so the carbons in this equation do not balance."),
+         ("noox", "PPh₃ back, with CHBr₃ plus H₂O", "The right side has two more H than the left. The O goes to phosphorus instead of into water.")],
         good[0] if len(good) == 1 else None, "good",
-        "Phosphorus ends up as Ph₃P=O: the oxygen the alcohol gave up.",
+        "Phosphorus ends up as Ph₃P=O, holding the oxygen the alcohol gave up. That P=O bond is strong, so forming it pays for the reaction.",
         prov("mass balance computed atom by atom over each candidate set", ROH),
         lead(s, "butan-1-ol", "butan-1-ol + CBr₄ + PPh₃"), concepts=LG)
 
     s = S["pentanol"]
     c, o = the_oh(s)
-    pick(node, "u5-ap-ccl4", "Pentan-1-ol meets CCl₄ and PPh₃. Pick the product.",
+    pick(node, "u5-ap-ccl4", "This time CCl₄ stands in for CBr₄, with pentan-1-ol and PPh₃.",
          [("cl", swap(s, c, o, "Cl"), "1-chloropentane", "1-Chloropentane",
-           "Same reaction with CCl₄: the halide comes from the tetrahalomethane, so here it is chloride."),
+           "It is the same reaction with CCl₄. The halide comes from the tetrahalomethane, which here supplies chloride."),
           ("br", "CCCCCBr", "1-bromopentane", "1-Bromopentane",
            "There is no bromine in this flask. The halide that arrives is the one CCl₄ supplies."),
           ("ald", "CCCCC=O", "pentanal", "Pentanal",
-           "Nothing here oxidises the alcohol. Its O is handed to phosphorus.")],
+           "Nothing here oxidises the alcohol. Its O goes to phosphorus.")],
          [swap(s, c, o, "Cl")], "cl",
-         "Swap CBr₄ for CCl₄ and the Appel gives the chloride.",
+         "The halide that attacks carbon comes from the tetrahalomethane. With CCl₄ in the flask that halide is chloride, so the Appel gives 1-chloropentane.",
          prov("Rule S: the activated O is swapped for Cl at the same carbon", ROH,
               "Appel conditions substitute by SN2 at the C-O carbon"),
          lead(s, "pentan-1-ol", "pentan-1-ol + CCl₄, PPh₃"), concepts=LG)
 
     s = S["3mb2ol"]
     c, o = the_oh(s)
-    pick(node, "u5-ap-noshift", "3-Methylbutan-2-ol meets CBr₄ and PPh₃. Pick the product.",
+    pick(node, "u5-ap-noshift", "3-Methylbutan-2-ol rearranged in HBr. Now it reacts with CBr₄ and PPh₃ instead.",
          [("plain", swap(s, c, o, "Br"), "2-bromo-3-methylbutane", "2-Bromo-3-methylbutane",
            "No cation forms in the Appel, so nothing can shift. Br takes the place of the activated oxygen on C2."),
           ("shift", sn1(s, c, o, "Br"), "2-bromo-2-methylbutane", "2-Bromo-2-methylbutane",
-           "That is the HBr result, where a cation forms and a hydride shifts. The Appel never makes the cation."),
+           "HBr gives this, by way of a cation and a hydride shift. The Appel never makes the cation."),
           ("ene", "CC=C(C)C", "2-methylbut-2-ene", "2-Methylbut-2-ene",
            "Bromide substitutes here. Without acid, nothing drives loss of water.")],
          [swap(s, c, o, "Br")], "plain",
-         "Use Appel or PBr₃ when a skeleton must not rearrange.",
+         "A hydride shift needs a cation, and the Appel never makes one, so Br takes the activated oxygen's place on C2. That is the reason to reach for Appel or PBr₃ when a skeleton must not rearrange.",
          prov("Rule S: no cation, so no shift test", ROH, "Appel conditions substitute by SN2 at the C-O carbon"),
          lead(s, "3-methylbutan-2-ol", "3-methylbutan-2-ol + CBr₄, PPh₃"), level=2, concepts=REARR)
 
     s = S["cyhexol"]
     c, o = the_oh(s)
-    pick(node, "u5-ap-ring", "Cyclohexanol meets CBr₄ and PPh₃. Pick the product.",
+    pick(node, "u5-ap-ring", "The Appel on a secondary alcohol, this time cyclohexanol with CBr₄ and PPh₃.",
          [("br", swap(s, c, o, "Br"), "bromocyclohexane", "Bromocyclohexane",
            "The secondary C-O carbon is still open to backside attack, so bromide replaces the activated O."),
           ("ene", "C1=CCCCC1", "cyclohexene", "Cyclohexene",
-           "Bromide is a weak base. With no acid and no strong base, elimination is minor."),
+           "Bromide is a weak base. Without acid or a strong base around, elimination stays minor."),
           ("one", "O=C1CCCCC1", "cyclohexanone", "Cyclohexanone",
-           "The O is transferred to phosphorus, not oxidised. The carbon gains Br.")],
+           "The O moves to phosphorus while the carbon gains Br. Nothing gets oxidised.")],
          [swap(s, c, o, "Br")], "br",
-         "Primary or secondary, the Appel gives the alkyl bromide.",
+         "Primary and secondary carbons are both open to backside attack, so the Appel turns either kind of alcohol into the alkyl bromide.",
          prov("Rule S: the activated O is swapped for Br at the same carbon", ROH,
               "Appel conditions substitute by SN2 at the C-O carbon"),
          lead(s, "cyclohexanol", "cyclohexanol + CBr₄, PPh₃"), concepts=LG)
@@ -2534,41 +2578,41 @@ def node_appel() -> None:
 def node_swern() -> None:
     node = "u5-swern"
     s = S["butanol"]
-    pick(node, "u5-sw-meet", "Butan-1-ol: (COCl)₂ and DMSO at minus 78 °C, then Et₃N. Pick the product.",
+    pick(node, "u5-sw-meet", "In a Swern, butan-1-ol sees (COCl)₂ and DMSO at minus 78 °C, then Et₃N.",
          [("ald", "CCCC=O", "butanal", "Butanal",
-           "The Swern is a mild oxidation: activated DMSO takes the alcohol's H atoms, and there is no water, so it stops at the aldehyde."),
+           "The Swern is a mild oxidation. Activated DMSO takes the alcohol's H atoms, and with no water present it stops at the aldehyde."),
           ("acid", "CCCC(=O)O", "butanoic acid", "Butanoic acid",
            "Over-oxidation needs water to form the hydrate. The Swern runs dry."),
           ("cl", "CCCCCl", "1-chlorobutane", "1-Chlorobutane",
-           "Oxalyl chloride activates DMSO, not the alcohol carbon. The alcohol's carbon is oxidised, not substituted.")],
+           "Oxalyl chloride only activates DMSO. The alcohol carbon gets oxidised, with nothing substituting on it.")],
          no_rxn(s, oxidize(s, strong=False)), "ald",
-         "Swern, Dess-Martin and TEMPO all stop a primary alcohol at the aldehyde.",
+         "There is no water in a Swern flask, so the aldehyde never forms a hydrate and has no new C-OH to oxidise. It stops at butanal, as it would with Dess-Martin or TEMPO.",
          prov("Rule O: one level for a mild oxidant", OXI, "the Swern belongs with the mild oxidants"),
          lead(s, "butan-1-ol", "butan-1-ol, Swern conditions"), level=0, concepts=OXL)
 
     s = S["cyhexol"]
-    pick(node, "u5-sw-dmp", "Cyclohexanol meets Dess-Martin periodinane. Pick the product.",
+    pick(node, "u5-sw-dmp", "Dess-Martin periodinane, a mild reagent, oxidises cyclohexanol.",
          [("ket", "O=C1CCCCC1", "cyclohexanone", "Cyclohexanone",
-           "A secondary alcohol goes up one level to the ketone, and a ketone has no C-H left on that carbon to oxidise."),
+           "A secondary alcohol goes up one level to the ketone. The ketone has no C-H left on that carbon, so it stops."),
           ("ene", "C1=CCCCC1", "cyclohexene", "Cyclohexene",
-           "Dess-Martin is an oxidant. It removes H₂, not H₂O."),
+           "Dess-Martin is an oxidant. It takes off H₂, leaving the oxygen in place."),
           ("acid", "OC(=O)CCCCC(=O)O", "hexanedioic acid", "Hexanedioic acid",
-           "Breaking the ring needs a harsh oxidant and heat. Dess-Martin is mild.")],
+           "Breaking the ring needs a harsh oxidant and heat, whereas Dess-Martin is mild.")],
          no_rxn(s, oxidize(s, strong=False)), "ket",
-         "Mild oxidants and strong ones agree on a secondary alcohol: the ketone.",
+         "Mild oxidants and strong ones agree on a secondary alcohol. Either way it becomes the ketone, since that carbon then has no C-H left to remove.",
          prov("Rule O: one level for a secondary alcohol", OXI, "Dess-Martin belongs with the mild oxidants"),
          lead(s, "cyclohexanol", "cyclohexanol + Dess-Martin"), concepts=OXL)
 
     s = S["2mb2ol"]
-    pick(node, "u5-sw-tert", "2-Methylbutan-2-ol meets Swern conditions. Pick what happens.",
+    pick(node, "u5-sw-tert", "Try Swern conditions on 2-methylbutan-2-ol, a tertiary alcohol.",
          [("none", s, "2-methylbutan-2-ol", "No reaction",
            "The C-OH carbon has no H. Every oxidant here removes an H from that carbon, so nothing happens."),
           ("ald", "CCC(C)C=O", "2-methylbutanal", "2-Methylbutanal",
            "That puts the O on a different carbon. Oxidation never moves the oxygen."),
           ("ene", "CC=C(C)C", "2-methylbut-2-ene", "2-Methylbut-2-ene",
-           "Swern conditions are basic and cold, not the hot acid that dehydrates a tertiary alcohol.")],
+           "Dehydrating a tertiary alcohol takes hot acid, the opposite of a cold, basic Swern.")],
          no_rxn(s, oxidize(s, strong=False)), "none",
-         "Tertiary alcohols resist every oxidant on this list.",
+         "The C-OH carbon here holds three carbons and the OH, which leaves no place for an H. Without that H the Swern has nothing to remove, so the alcohol comes back as it went in.",
          prov("Rule O: no H on the C-OH carbon, nothing is oxidised", OXI),
          lead(s, "2-methylbutan-2-ol", "2-methylbutan-2-ol, Swern conditions"), concepts=OXL)
 
@@ -2581,12 +2625,12 @@ def node_swern() -> None:
         "twoco2": ["CCCC=O", "CSC", "O=C=O", "O=C=O", salt, salt],
     }
     good = [k for k, v in sets.items() if balances(left, v)]
-    mcq(node, "u5-sw-byproducts", "Pick the byproducts of a Swern oxidation of butan-1-ol.",
-        [("good", "Me₂S, CO, CO₂ and Et₃NH⁺Cl⁻", "Atoms balance only this way. Dimethyl sulfide, the famous smell, is DMSO after giving up its O."),
-         ("sulfone", "Me₂SO₂, CO and Et₃NH⁺Cl⁻", "DMSO is the oxidant, so its S is reduced to Me₂S, not oxidised to a sulfone. The atoms do not balance either."),
-         ("twoco2", "Me₂S, two CO₂ and Et₃NH⁺Cl⁻", "Count oxygens: two CO₂ need one more O than the reagents supply.")],
+    mcq(node, "u5-sw-byproducts", "Name the byproducts of a Swern oxidation of butan-1-ol.",
+        [("good", "Me₂S, CO, CO₂, Et₃NH⁺Cl⁻", "Atoms balance only this way. Dimethyl sulfide, the famous smell, is DMSO after giving up its O."),
+         ("sulfone", "Me₂SO₂, CO, Et₃NH⁺Cl⁻", "DMSO is the oxidant, so its S drops to Me₂S rather than climbing to a sulfone. The atoms do not balance either."),
+         ("twoco2", "Me₂S, two CO₂, Et₃NH⁺Cl⁻", "Two CO₂ need one more O than the reagents supply.")],
         good[0] if len(good) == 1 else None, "good",
-        "The Swern trades DMSO's oxygen for two of the alcohol's H atoms and sheds small gases.",
+        "The Swern trades DMSO's oxygen for two of the alcohol's H atoms, which is why Me₂S comes out along with the small gases CO and CO₂.",
         prov("mass balance computed atom by atom and charge over each candidate set", OXI),
         lead("CS(C)=O", "(methanesulfinyl)methane", "DMSO, the Swern oxidant"), concepts=OXL)
 
@@ -2595,25 +2639,25 @@ def node_swern() -> None:
     names = {canon("CCCCC=O"): "pentanal", canon("CCCCC(=O)O"): "pentanoic acid"}
     pair_key = (names.get(mild), names.get(strong))
     opts = {"split": ("pentanal", "pentanoic acid"), "acid": ("pentanoic acid", "pentanoic acid"), "ald": ("pentanal", "pentanal")}
-    mcq(node, "u5-sw-pair", "Pentan-1-ol: Swern in one flask, Jones in another. Pick the two products.",
-        [("split", "Pentanal, then pentanoic acid", "Swern is dry and mild: aldehyde. Jones has water: the aldehyde hydrate is oxidised again to the acid."),
-         ("acid", "Pentanoic acid from both", "Swern has no water, so no hydrate forms and the aldehyde survives."),
+    mcq(node, "u5-sw-pair", "Pentan-1-ol is split between two flasks, one running a Swern and one with Jones reagent.",
+        [("split", "Pentanal, then pentanoic acid", "The dry Swern stops at the aldehyde. Jones has water, which turns the aldehyde into a hydrate that oxidises on to the acid."),
+         ("acid", "Pentanoic acid from both", "Swern has no water, so no hydrate forms. The aldehyde survives."),
          ("ald", "Pentanal from both", "Jones runs in aqueous acid, which lets the aldehyde go on to the acid.")],
         key_word(opts, pair_key), "split",
-        "This is the near miss pair: same alcohol, mild versus strong oxidant, two different answers.",
+        "Water is the difference. Jones runs in aqueous acid, so its aldehyde turns into a hydrate and gets oxidised again to pentanoic acid, while the dry Swern leaves pentanal alone.",
         prov("Rule O run twice, mild and strong", OXI),
         lead(s, "pentan-1-ol", "pentan-1-ol, two oxidants"), level=2, concepts=OXL)
 
     s = "OCCc1ccccc1"
-    pick(node, "u5-sw-tempo", "2-Phenylethan-1-ol meets TEMPO with NaOCl. Pick the product.",
+    pick(node, "u5-sw-tempo", "TEMPO and NaOCl oxidise 2-phenylethan-1-ol, which also carries a benzene ring.",
          [("ald", "O=CCc1ccccc1", "2-phenylacetaldehyde", "2-Phenylacetaldehyde",
-           "TEMPO is a mild, selective oxidant: the primary CH₂OH becomes CHO and the ring is untouched."),
+           "TEMPO is a mild, selective oxidant. The primary CH₂OH becomes CHO, while the ring stays untouched."),
           ("acid", "OC(=O)Cc1ccccc1", "2-phenylacetic acid", "2-Phenylacetic acid",
-           "Stopping at the aldehyde is the point of the mild reagents. Going on to the acid takes a strong aqueous oxidant."),
+           "Chemists reach for the mild reagents because they stop at the aldehyde. Going on to the acid takes a strong aqueous oxidant."),
           ("ket", "CC(=O)c1ccccc1", "1-phenylethan-1-one", "Acetophenone",
            "That puts C=O on the benzylic carbon, which holds no O here. Oxidation stays on the C-OH carbon.")],
          no_rxn(s, oxidize(s, strong=False)), "ald",
-         "TEMPO joins PCC, Swern and Dess-Martin: primary alcohol to aldehyde.",
+         "TEMPO is a mild oxidant like PCC or the Swern, so it takes a primary alcohol to the aldehyde and stops.",
          prov("Rule O: one level for a mild oxidant", OXI, "TEMPO with bleach belongs with the mild oxidants"),
          lead(s, "2-phenylethan-1-ol", "2-phenylethanol + TEMPO, NaOCl"), concepts=OXL)
 
@@ -2625,7 +2669,7 @@ def node_swern() -> None:
 def node_alkoxymerc() -> None:
     node = "u5-alkoxymerc"
     s = "C=CC"
-    pick(node, "u5-am-meet", "Propene: Hg(OAc)₂ in CH₃OH, then NaBH₄. Pick the product.",
+    pick(node, "u5-am-meet", "Propene takes Hg(OAc)₂ in CH₃OH, then NaBH₄. Methanol could bond to either alkene carbon.",
          [("mark", markovnikov(s, "OC", False), "2-methoxypropane", "2-Methoxypropane",
            "Methanol attacks the mercurinium ion at the carbon that holds + charge better, the CH. NaBH₄ then swaps Hg for H."),
           ("anti", "COCCC", "1-methoxypropane", "1-Methoxypropane",
@@ -2633,72 +2677,72 @@ def node_alkoxymerc() -> None:
           ("alc", "CC(C)O", "propan-2-ol", "Propan-2-ol",
            "The solvent is methanol, so the O that adds carries a CH₃. Water would give the alcohol.")],
          [markovnikov(s, "OC", False)], "mark",
-         "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement.",
+         "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement, because the alcohol attacks the mercurinium ion where + charge sits best and no free cation ever forms.",
          prov("Rule M: OR to the alkene carbon with more carbon neighbours, H to the other, no shift", ETH),
          lead(s, "propene", "propene, Hg(OAc)₂, CH₃OH, then NaBH₄"), level=0, concepts=REARR)
 
     s = "C=C(C)C"
-    pick(node, "u5-am-tert", "2-Methylpropene: Hg(OAc)₂ in ethanol, then NaBH₄. Pick the product.",
+    pick(node, "u5-am-tert", "2-Methylpropene reacts with Hg(OAc)₂ in ethanol, then NaBH₄.",
          [("mark", markovnikov(s, "OCC", False), "2-ethoxy-2-methylpropane", "2-Ethoxy-2-methylpropane",
            "Ethanol bonds to the carbon carrying two methyls, the one best able to hold the partial + charge."),
           ("anti", "CCOCC(C)C", "1-ethoxy-2-methylpropane", "1-Ethoxy-2-methylpropane",
            "OR on the CH₂ end is the anti-Markovnikov pattern, which this reaction does not give."),
           ("alc", "CC(C)(C)O", "2-methylpropan-2-ol", "2-Methylpropan-2-ol",
-           "Ethanol is the nucleophile here, so an ethoxy group adds, not OH.")],
+           "Ethanol is the nucleophile here, which makes the group that adds ethoxy.")],
          [markovnikov(s, "OCC", False)], "mark",
-         "OR goes where H⁺ would put the cation: the more substituted carbon.",
+         "The carbon with two methyls holds the partial + charge on the mercurinium ion best, so ethanol bonds there. It is the same carbon H⁺ would have put a cation on.",
          prov("Rule M: OR to the alkene carbon with more carbon neighbours", ETH),
          lead(s, "2-methylprop-1-ene", "2-methylpropene, Hg(OAc)₂, EtOH, then NaBH₄"), concepts=REARR)
 
     s = S["mecyhexene"]
-    pick(node, "u5-am-ring", "1-Methylcyclohexene: Hg(OAc)₂ in CH₃OH, then NaBH₄. Pick the product.",
+    pick(node, "u5-am-ring", "Hg(OAc)₂ in CH₃OH, then NaBH₄, on 1-methylcyclohexene this time.",
          [("mark", markovnikov(s, "OC", False), "1-methoxy-1-methylcyclohexane", "1-Methoxy-1-methylcyclohexane",
-           "C1 carries the methyl and two ring carbons, so it holds + charge best. Methanol bonds there."),
+           "C1 carries the methyl plus two ring carbons, so it holds + charge best. Methanol bonds there."),
           ("anti", "COC1CCCCC1C", "1-methoxy-2-methylcyclohexane", "1-Methoxy-2-methylcyclohexane",
            "That puts OCH₃ on the less substituted alkene carbon."),
           ("alc", "CC1(O)CCCCC1", "1-methylcyclohexan-1-ol", "1-Methylcyclohexanol",
-           "That is the oxymercuration product in water. In methanol the ether forms.")],
+           "Water as the solvent would give this alcohol. In methanol the ether forms.")],
          [markovnikov(s, "OC", False)], "mark",
-         "Ring or chain, the same rule: OR to the more substituted carbon.",
+         "C1 carries the methyl and two ring carbons, more than C2 has, so it holds + charge best and methanol bonds there. Being in a ring changes nothing.",
          prov("Rule M: OR to the alkene carbon with more carbon neighbours", ETH),
          lead(s, "1-methylcyclohex-1-ene", "1-methylcyclohexene, Hg(OAc)₂, CH₃OH"), concepts=REARR)
 
     s = "C=CC(C)(C)C"
     hg, acid = markovnikov(s, "OC", False), markovnikov(s, "OC", True)
-    pick(node, "u5-am-noshift", "3,3-Dimethylbut-1-ene: Hg(OAc)₂ in CH₃OH, then NaBH₄. Pick the product.",
+    pick(node, "u5-am-noshift", "Run 3,3-dimethylbut-1-ene through Hg(OAc)₂ in CH₃OH, then NaBH₄. Mind the skeleton.",
          [("plain", hg, "2-methoxy-3,3-dimethylbutane", "2-Methoxy-3,3-dimethylbutane",
-           "Mercury bridges the two alkene carbons, so no free cation forms and no methyl can shift. OCH₃ lands on C2."),
+           "Mercury bridges the two alkene carbons, so no free cation forms for a methyl to shift toward. OCH₃ ends up on C2."),
           ("shift", acid, "2-methoxy-2,3-dimethylbutane", "2-Methoxy-2,3-dimethylbutane",
            "That skeleton needs a methyl shift, which needs a free cation. The mercurinium ion never becomes one."),
           ("anti", "COCCC(C)(C)C", "1-methoxy-3,3-dimethylbutane", "1-Methoxy-3,3-dimethylbutane",
            "OR on the CH₂ is anti-Markovnikov, which this reaction does not give.")],
          [hg], "plain",
-         "No free cation, no rearrangement: the reason to choose mercury.",
+         "Mercury bridges both alkene carbons, so there is never a free cation for a methyl to shift toward. The skeleton stays as drawn and OCH₃ goes on C2, which is why chemists choose mercury here.",
          prov("Rule M without a shift (mercurinium bridge)", ETH, "the mercurinium ion does not rearrange"),
          lead(s, "3,3-dimethylbut-1-ene", "3,3-dimethylbut-1-ene, Hg(OAc)₂, CH₃OH"), level=2, concepts=REARR)
 
-    pick(node, "u5-am-acid", "3,3-Dimethylbut-1-ene meets CH₃OH with H₂SO₄. Pick the major product.",
+    pick(node, "u5-am-acid", "Without mercury, 3,3-dimethylbut-1-ene sits in CH₃OH with H₂SO₄.",
          [("shift", acid, "2-methoxy-2,3-dimethylbutane", "2-Methoxy-2,3-dimethylbutane",
            "Acid makes a free secondary cation next to a carbon with three methyls. A methyl shifts to make it tertiary, then methanol bonds."),
           ("plain", hg, "2-methoxy-3,3-dimethylbutane", "2-Methoxy-3,3-dimethylbutane",
-           "That is the mercury result. With acid, a real cation forms and shifts before methanol arrives."),
+           "Mercury gives this unshifted ether. With acid, a real cation forms and shifts before methanol arrives."),
           ("anti", "COCCC(C)(C)C", "1-methoxy-3,3-dimethylbutane", "1-Methoxy-3,3-dimethylbutane",
-           "Protonation puts H on the CH₂ end, so OR never goes there.")],
+           "Protonation puts H on the CH₂ end. OR never goes there.")],
          [acid], "shift",
-         "Acid-catalysed ether formation can rearrange; alkoxymercuration cannot.",
+         "Acid-catalysed ether formation can rearrange because it makes a free cation. Alkoxymercuration cannot, since the mercurinium ion never becomes one.",
          prov("Rule M with Rule C's shift test", ETH),
          lead(s, "3,3-dimethylbut-1-ene", "3,3-dimethylbut-1-ene, CH₃OH, H₂SO₄"), level=2, concepts=REARR)
 
     s = "C=Cc1ccccc1"
-    pick(node, "u5-am-styrene", "Styrene: Hg(OAc)₂ in CH₃OH, then NaBH₄. Pick the product.",
+    pick(node, "u5-am-styrene", "One alkene carbon of styrene sits next to the ring. Add Hg(OAc)₂ in CH₃OH, then NaBH₄.",
          [("mark", markovnikov(s, "OC", False), "(1-methoxyethyl)benzene", "(1-Methoxyethyl)benzene",
-           "The carbon next to the ring holds + charge best, so methanol bonds there."),
+           "The carbon next to the ring holds + charge best, and that is where methanol bonds."),
           ("anti", "COCCc1ccccc1", "(2-methoxyethyl)benzene", "(2-Methoxyethyl)benzene",
            "OCH₃ on the end CH₂ is anti-Markovnikov."),
           ("alc", "CC(O)c1ccccc1", "1-phenylethan-1-ol", "1-Phenylethanol",
-           "Methanol is the solvent and the nucleophile, so the product is an ether, not an alcohol.")],
+           "Methanol, the solvent, is also the nucleophile, which makes the product an ether.")],
          [markovnikov(s, "OC", False)], "mark",
-         "The benzylic carbon is the more substituted alkene carbon here.",
+         "The benzylic carbon is the more substituted alkene carbon here and holds + charge best, so OCH₃ goes there.",
          prov("Rule M: OR to the alkene carbon with more carbon neighbours", ETH),
          lead(s, "ethenylbenzene", "styrene, Hg(OAc)₂, CH₃OH"), concepts=REARR)
 
@@ -2711,87 +2755,87 @@ def node_cleavage() -> None:
     node = "u5-cleavage"
     s = "CCOCC"
     got = ether_cleave(s, "I", excess=True)
-    pick(node, "u5-cl-meet", "Ethoxyethane is heated with excess HI. Pick the organic product.",
+    pick(node, "u5-cl-meet", "Heat ethoxyethane with excess HI, more than enough for one cleavage.",
          [("ei", "CCI", "iodoethane", "Iodoethane (two of them)",
-           "HI protonates the O, iodide cuts one C-O bond, and the ethanol made is turned into iodoethane by more HI."),
+           "HI protonates the O so iodide can cut one C-O bond. More HI then turns the ethanol made into iodoethane."),
           ("eoh", "CCO", "ethanol", "Ethanol",
            "With one equivalent, ethanol would be left. Excess HI converts it to iodoethane too."),
           ("ene", "C=C", "ethene", "Ethene",
-           "Iodide is an excellent nucleophile and a weak base. It substitutes.")],
+           "Iodide substitutes, because it is an excellent nucleophile and a weak base.")],
          got, "ei",
-         "Excess HX turns every alkyl C-O into C-X.",
+         "Excess HX turns every alkyl C-O into C-X, because the alcohol made in the first cleavage reacts again with more HX.",
          prov("Rule X with excess HX: every sp3 C-O cut, alcohols carried on to C-I", CLV),
          lead(s, "ethoxyethane", "diethyl ether + excess HI, heat"), level=0, concepts=LG)
 
     s = "COc1ccccc1"
     got = ether_cleave(s, "I", excess=True)
-    pick(node, "u5-cl-aryl", "Methoxybenzene is heated with excess HI. Pick the aromatic product.",
+    pick(node, "u5-cl-aryl", "Heat methoxybenzene with excess HI. One of its C-O bonds belongs to a ring carbon.",
          [("phenol", "Oc1ccccc1", "phenol", "Phenol",
            "Iodide attacks the CH₃ carbon. The ring carbon is sp² and cannot be attacked from behind, so the O stays on the ring."),
           ("phi", "Ic1ccccc1", "iodobenzene", "Iodobenzene",
            "That needs substitution at the ring carbon, which neither SN2 nor SN1 can do."),
           ("ring", "COc1ccc(I)cc1", "1-iodo-4-methoxybenzene", "4-Iodoanisole",
-           "HI cleaves ethers; it does not put iodine on the ring.")],
+           "HI cleaves ethers. It never puts iodine on the ring.")],
          got, "phenol",
-         "Aryl alkyl ethers cleave to a phenol and an alkyl halide, never an aryl halide.",
+         "Aryl alkyl ethers cleave to a phenol and an alkyl halide. The aryl halide never forms, because the sp² ring carbon cannot be attacked from behind.",
          prov("Rule X: aryl C-O never cut, the methyl C-O cut", CLV),
          lead(s, "methoxybenzene", "anisole + excess HI, heat"), concepts=LG)
 
     s = "CCOC"
     got = ether_cleave(s, "I", excess=False)
     halide = [p for p in got if "I" in p]
-    pick(node, "u5-cl-sn2", "Methoxyethane meets one equivalent of HI. Pick the alkyl iodide formed.",
+    pick(node, "u5-cl-sn2", "Methoxyethane is given one equivalent of HI, enough to cut one C-O bond.",
          [("mei", "CI", "iodomethane", "Iodomethane",
            "Neither carbon can make a stable cation, so iodide attacks by SN2 at the less crowded one, the CH₃."),
           ("eti", "CCI", "iodoethane", "Iodoethane",
-           "SN2 favours the least hindered carbon. CH₃ beats CH₂."),
+           "SN2 favours the least hindered carbon, and CH₃ is less hindered than CH₂."),
           ("none", s, "methoxyethane", "No reaction",
-           "HI is strong enough to protonate the ether, and iodide is an excellent nucleophile. The cleavage goes.")],
+           "The cleavage does go, because HI is strong enough to protonate the ether and iodide is an excellent nucleophile.")],
          halide if halide else None, "mei",
-         "With one equivalent, cleavage follows SN2: iodide to the smaller group.",
+         "With one equivalent and no carbon that can hold a stable cation, cleavage follows SN2, so iodide goes to the smaller group.",
          prov("Rule X, one equivalent: no tertiary carbon, so the less substituted C-O is cut", CLV),
          lead(s, "methoxyethane", "ethyl methyl ether + HI (one equivalent)"), concepts=LG)
 
     s = "COC(C)(C)C"
     got = ether_cleave(s, "I", excess=False)
     halide = [p for p in got if "I" in p]
-    pick(node, "u5-cl-sn1", "2-Methoxy-2-methylpropane meets one equivalent of HI. Pick the alkyl iodide.",
+    pick(node, "u5-cl-sn1", "Add one equivalent of HI to 2-methoxy-2-methylpropane. Look at both sides of the oxygen.",
          [("tbu", "CC(C)(C)I", "2-iodo-2-methylpropane", "2-Iodo-2-methylpropane",
-           "Protonation lets the tertiary C-O bond break on its own, giving a tertiary cation. Iodide bonds there: SN1."),
+           "Protonation lets the tertiary C-O bond break on its own to give a tertiary cation. Iodide bonds there, which is SN1."),
           ("mei", "CI", "iodomethane", "Iodomethane",
            "That is the SN2 answer. With a tertiary carbon on one side, the cation route is faster."),
           ("iso", "CC(C)CI", "1-iodo-2-methylpropane", "1-Iodo-2-methylpropane",
            "That puts I on a carbon that was never bonded to O.")],
          halide if halide else None, "tbu",
-         "Check for SN1 first: a tertiary carbon on the ether cleaves by cation.",
+         "Once acid protonates the oxygen, the bond to the tertiary carbon can break on its own and leave a tertiary cation. That route is faster than SN2 at the methyl, so iodide ends up on the tertiary carbon.",
          prov("Rule X, one equivalent: the tertiary C-O is cut", CLV),
          lead(s, "2-methoxy-2-methylpropane", "tert-butyl methyl ether + HI (one equivalent)"), level=2, concepts=REARR)
 
     s = "C1CCOC1"
     got = ether_cleave(s, "Br", excess=True)
-    pick(node, "u5-cl-thf-excess", "Oxolane (THF) is heated with excess HBr. Pick the product.",
+    pick(node, "u5-cl-thf-excess", "Oxolane (THF) is a ring ether, heated here with excess HBr.",
          [("di", "BrCCCCBr", "1,4-dibromobutane", "1,4-Dibromobutane",
            "Cutting a ring C-O bond opens the ring into one chain. Excess HBr then turns the new OH into Br as well."),
           ("one", "OCCCCBr", "4-bromobutan-1-ol", "4-Bromobutan-1-ol",
            "That is where one equivalent stops. Excess HBr carries on to the dibromide."),
           ("mono", "CCCCBr", "1-bromobutane", "1-Bromobutane",
-           "Both ends of the chain held the O, so both end up with Br. No C-H forms.")],
+           "Both ends of the chain held the O, so both end up with Br. No new C-H forms.")],
          got, "di",
-         "A cyclic ether opens to one chain with a group at each end.",
+         "Cutting one ring C-O bond opens THF into a single chain, with Br at one end and OH at the other. Excess HBr then turns that OH into Br too, so both ends that once held the ring O finish as C-Br.",
          prov("Rule X with excess HX on a ring", CLV),
          lead(s, "oxolane", "THF + excess HBr, heat"), concepts=LG)
 
     s = "C1CCOC1"
     got = ether_cleave(s, "I", excess=False)
-    pick(node, "u5-cl-thf-one", "Oxolane (THF) meets one equivalent of HI. Pick the product.",
+    pick(node, "u5-cl-thf-one", "This time oxolane (THF) sees only a single equivalent of HI.",
          [("one", "OCCCCI", "4-iodobutan-1-ol", "4-Iodobutan-1-ol",
            "Iodide opens the protonated ring at one CH₂. The other end keeps the O as an OH."),
           ("di", "ICCCCI", "1,4-diiodobutane", "1,4-Diiodobutane",
            "Turning the OH into I needs a second equivalent of HI."),
           ("ene", "C=CCCO", "but-3-en-1-ol", "But-3-en-1-ol",
-           "Iodide substitutes; it is far too weak a base to eliminate.")],
+           "Iodide substitutes, because it is far too weak a base to eliminate.")],
          got, "one",
-         "One equivalent opens the ring once: a halo alcohol.",
+         "Iodide opens the protonated ring at one CH₂, and the other end keeps the oxygen as an OH. Turning that OH into I would take a second equivalent of HI, so with one you stop at the iodo alcohol.",
          prov("Rule X, one equivalent, on a ring", CLV),
          lead(s, "oxolane", "THF + HI (one equivalent)"), concepts=LG)
 
@@ -2803,87 +2847,87 @@ def node_cleavage() -> None:
 def node_diol_cleave() -> None:
     node = "u5-diol-cleave"
     s = "CC(O)C(C)O"
-    pick(node, "u5-dc-meet", "Butane-2,3-diol meets HIO₄. Pick the product.",
+    pick(node, "u5-dc-meet", "Add HIO₄ to butane-2,3-diol, a 1,2-diol.",
          [("ald", "CC=O", "acetaldehyde", "Ethanal (two of them)",
            "Periodate bridges the two OH groups as a cyclic ester, then cuts the C-C bond between them. Each carbon becomes C=O."),
           ("dione", "CC(=O)C(C)=O", "butane-2,3-dione", "Butane-2,3-dione",
-           "That oxidises each C-OH but keeps the C-C bond. Periodate breaks that bond."),
+           "That oxidises each C-OH but keeps the C-C bond, the one bond periodate breaks."),
           ("acid", "CC(=O)O", "acetic acid", "Ethanoic acid",
            "Periodate stops at the carbonyl level. It does not add another O to the aldehyde.")],
          diol_cleave(s), "ald",
-         "HIO₄ splits a 1,2-diol into two carbonyls.",
+         "Periodate bridges the two OH groups as a cyclic ester, then cuts the C-C bond between them. Each carbon that held an OH comes away as a C=O, so one diol gives two molecules of ethanal.",
          prov("Rule D: the C-C bond between the two C-OH carbons is cut, each C-OH becomes C=O", CUT),
          lead(s, "butane-2,3-diol", "butane-2,3-diol + HIO₄"), level=0, concepts=OXL)
 
     s = "OC1CCCCC1O"
-    pick(node, "u5-dc-ring", "Cyclohexane-1,2-diol meets HIO₄. Pick the product.",
+    pick(node, "u5-dc-ring", "Now the 1,2-diol sits inside a ring. Add HIO₄ to cyclohexane-1,2-diol.",
          [("dial", "O=CCCCCC=O", "hexanedial", "Hexanedial",
-           "Cutting the bond inside a ring opens it: one six-carbon chain with CHO at each end."),
+           "Cutting the bond inside a ring opens it into one six-carbon chain with CHO at each end."),
           ("dione", "O=C1CCCCC1=O", "cyclohexane-1,2-dione", "Cyclohexane-1,2-dione",
-           "That keeps the C1-C2 bond. Periodate cleaves it."),
+           "That keeps the C1-C2 bond, which periodate cleaves."),
           ("acid", "OC(=O)CCCCC(=O)O", "hexanedioic acid", "Hexanedioic acid",
            "Periodate gives aldehydes from CH(OH) carbons. Going on to acids takes a stronger oxidant.")],
          diol_cleave(s), "dial",
-         "A ring diol opens to one chain.",
+         "The C1-C2 bond periodate cuts is a ring bond, so cutting it opens the ring instead of splitting off two pieces. You get one six-carbon chain with a CHO at each end.",
          prov("Rule D on a ring", CUT),
          lead(s, "cyclohexane-1,2-diol", "cyclohexane-1,2-diol + HIO₄"), concepts=OXL)
 
     s = "CC(O)C(C)(C)O"
     got = diol_cleave(s)
     ket = [p for p in got if mol(p).HasSubstructMatch(Chem.MolFromSmarts("[#6][CX3](=O)[#6]"))]
-    pick(node, "u5-dc-ketone", "2-Methylbutane-2,3-diol meets HIO₄. Pick the ketone formed.",
+    pick(node, "u5-dc-ketone", "HIO₄ cleaves 2-methylbutane-2,3-diol. Follow the half that becomes a ketone.",
          [("acetone", "CC(C)=O", "propan-2-one", "Propanone",
-           "C2 carries two methyls and an OH. After the cut it keeps both methyls and becomes C=O: acetone."),
+           "C2 carries two methyls plus an OH. After the cut it keeps both methyls as it becomes C=O, which is acetone."),
           ("butanone", "CCC(C)=O", "butan-2-one", "Butan-2-one",
            "That keeps four carbons together. Periodate cuts the C2-C3 bond, splitting the chain."),
           ("hk", "CC(=O)C(C)(C)O", "3-hydroxy-3-methylbutan-2-one", "3-Hydroxy-3-methylbutan-2-one",
-           "Oxidising one OH without the cut is not what periodate does. It cleaves.")],
+           "Oxidising one OH without the cut is not what periodate does, because periodate cleaves the C-C bond.")],
          ket, "acetone",
-         "Each carbinol carbon keeps its other groups: two alkyls give a ketone, one gives an aldehyde.",
+         "Only the C2-C3 bond breaks, so each carbon keeps everything else it was holding. C2 has two methyls, and a C=O with two alkyl groups is a ketone. A carbon with one alkyl group, like C3, gives an aldehyde.",
          prov("Rule D, products read by SMARTS", CUT),
          lead(s, "2-methylbutane-2,3-diol", "2-methylbutane-2,3-diol + HIO₄"), concepts=OXL)
 
     cands = {"13": "OCCCO", "12": "OCCO", "23": "CC(O)C(C)O", "ring": "OC1CCCCC1O"}
     inert = [k for k, v in cands.items() if not diol_cleave(v)]
-    pick(node, "u5-dc-which", "HIO₄ leaves only one of these diols intact. Pick it.",
+    pick(node, "u5-dc-which", "HIO₄ cuts three of these diols and leaves one alone.",
          [("13", cands["13"], "propane-1,3-diol", "Propane-1,3-diol",
            "Its OH groups are on C1 and C3. Periodate needs them on neighbouring carbons to form the cyclic ester."),
           ("12", cands["12"], "ethane-1,2-diol", "Ethane-1,2-diol",
-           "Neighbouring OH groups: it is cut into two formaldehydes."),
+           "With its OH groups on neighbouring carbons, it splits into two formaldehydes."),
           ("23", cands["23"], "butane-2,3-diol", "Butane-2,3-diol",
-           "A 1,2-diol: it is cut into two acetaldehydes."),
+           "A 1,2-diol like this is cut into two acetaldehydes."),
           ("ring", cands["ring"], "cyclohexane-1,2-diol", "Cyclohexane-1,2-diol",
-           "A 1,2-diol in a ring: it opens to hexanedial.")],
+           "This 1,2-diol is in a ring. Cutting it opens the ring to hexanedial.")],
          [cands[inert[0]]] if len(inert) == 1 else None, "13",
-         "Periodate cleavage needs a 1,2-diol: OH groups on adjacent carbons.",
+         "Periodate has to grab both OH groups at once as a cyclic ester, which only works when they sit on neighbouring carbons. In propane-1,3-diol they are on C1 and C3, so it is the one left intact.",
          prov("Rule D: SMARTS test for HO-C-C-OH", CUT),
          lead("OCCO", "ethane-1,2-diol", "four diols + HIO₄"), concepts=OXL)
 
     s = "CC1(O)CCCCC1O"
-    pick(node, "u5-dc-keto-ald", "1-Methylcyclohexane-1,2-diol meets HIO₄. Pick the product.",
+    pick(node, "u5-dc-keto-ald", "HIO₄ opens 1-methylcyclohexane-1,2-diol, whose two carbinol carbons are not alike.",
          [("ka", "CC(=O)CCCCC=O", "6-oxoheptanal", "6-Oxoheptanal",
-           "The ring opens. C1, with its methyl, becomes a ketone; C2, with an H, becomes an aldehyde."),
+           "The ring opens. C1, with its methyl, becomes a ketone while C2, with an H, becomes an aldehyde."),
           ("dial", "O=CCCCCCC=O", "heptanedial", "Heptanedial",
-           "C1 carries a methyl, not an H, so it cannot become CHO. It becomes a methyl ketone."),
+           "C1 carries a methyl where an aldehyde carbon needs an H, so it cannot become CHO. It becomes a methyl ketone."),
           ("acid", "CC(=O)CCCCC(=O)O", "6-oxoheptanoic acid", "6-Oxoheptanoic acid",
            "Periodate stops at the aldehyde.")],
          diol_cleave(s), "ka",
-         "Read each carbinol carbon: with an H it becomes CHO, without one a ketone.",
+         "C2 has an H, so it comes out of the cut as a CHO. C1 has a methyl in that spot instead and becomes a ketone, which makes the opened ring 6-oxoheptanal.",
          prov("Rule D on a ring", CUT),
          lead(s, "1-methylcyclohexane-1,2-diol", "1-methylcyclohexane-1,2-diol + HIO₄"), level=2, concepts=OXL)
 
     s = "OCC(O)c1ccccc1"
     got = diol_cleave(s)
     arom = [p for p in got if mol(p).HasSubstructMatch(Chem.MolFromSmarts("c"))]
-    pick(node, "u5-dc-aryl", "1-Phenylethane-1,2-diol meets HIO₄. Pick the aromatic product.",
+    pick(node, "u5-dc-aryl", "1-Phenylethane-1,2-diol is cut by HIO₄. Follow the piece that keeps the ring.",
          [("bzh", "O=Cc1ccccc1", "benzaldehyde", "Benzaldehyde",
-           "The C-C bond between the two carbinol carbons breaks. The ring side keeps one carbon, now CHO; the other leaves as formaldehyde."),
+           "The C-C bond between the two carbinol carbons breaks. The ring side keeps one carbon, now a CHO, while the other leaves as formaldehyde."),
           ("acph", "CC(=O)c1ccccc1", "1-phenylethan-1-one", "Acetophenone",
-           "That keeps both carbons together. Periodate cuts between them."),
+           "That keeps both carbons together, but periodate cuts between them."),
           ("bzoh", "OC(=O)c1ccccc1", "benzoic acid", "Benzoic acid",
-           "Periodate gives the aldehyde, not the acid.")],
+           "Periodate stops at the aldehyde. It never makes the acid.")],
          arom, "bzh",
-         "Find the C-C bond between the two OH carbons; everything else rides along.",
+         "Find the C-C bond between the two OH carbons. Periodate breaks only that bond, so everything else, the ring included, rides along.",
          prov("Rule D, aromatic piece read by SMARTS", CUT),
          lead(s, "1-phenylethane-1,2-diol", "1-phenylethane-1,2-diol + HIO₄"), concepts=OXL)
 
@@ -2896,64 +2940,64 @@ def node_pinacol() -> None:
     node = "u5-pinacol"
     s = "CC(C)(O)C(C)(C)O"
     prod, kind, _ = pinacol(s)
-    pick(node, "u5-pn-meet", "Pinacol (2,3-dimethylbutane-2,3-diol) is heated with H₂SO₄. Pick the product.",
+    pick(node, "u5-pn-meet", "Heat pinacol (2,3-dimethylbutane-2,3-diol) with H₂SO₄.",
          [("one", prod, "3,3-dimethylbutan-2-one", "3,3-Dimethylbutan-2-one",
-           "One OH leaves as water, a methyl shifts to the cation, and the other C-OH becomes C=O. That is pinacolone."),
+           "One OH leaves as water. A methyl shifts to the cation, then the other C-OH becomes C=O, which gives pinacolone."),
           ("ald", "CC(C)(C)CC=O", "3,3-dimethylbutanal", "3,3-Dimethylbutanal",
            "An aldehyde needs an H on the C=O carbon. The carbon that keeps its O still carries a methyl after the shift, so it becomes a ketone."),
           ("ene", "C=C(C)C(C)(C)O", "2,3-dimethylbut-3-en-2-ol", "2,3-Dimethylbut-3-en-2-ol",
            "Losing H⁺ next to the cation competes, but the shift gives an O-stabilised cation that ends as C=O.")],
          [prod], "one",
-         "Pinacol: lose water, shift a group, gain a C=O.",
+         "One OH leaves as water, and a methyl from the next carbon moves over to the cation. The charge now sits on the carbon that still has its OH, where the oxygen's lone pair steadies it, and that carbon ends as the C=O of pinacolone.",
          prov("Rule R: graph edit for the 1,2-shift, both carbons tertiary so either OH may leave", ROH),
          lead(s, "2,3-dimethylbutane-2,3-diol", "pinacol + H₂SO₄, heat"), level=0, concepts=REARR)
 
-    mcq(node, "u5-pn-moves", "In the pinacol rearrangement of pinacol, pick the group that moves.",
-        [("me", "A methyl group", "The carbon next to the cation carries two methyls and an OH. A methyl moves over with its bonding pair."),
-         ("h", "A hydride", "No H is on that carbon: it holds two methyls and the OH, so a hydride cannot move."),
-         ("oh", "The OH group", "The OH stays put and becomes the C=O. Its lone pair is what stabilises the new cation.")],
+    mcq(node, "u5-pn-moves", "One group shifts when pinacol rearranges. Check what sits on the carbon next door.",
+        [("me", "A methyl group", "The carbon next to the cation carries two methyls besides its OH. A methyl moves over with its bonding pair."),
+         ("h", "A hydride", "No H is on that carbon, only two methyls plus the OH, so a hydride cannot move."),
+         ("oh", "The OH group", "The OH stays put to become the C=O. Its lone pair is what stabilises the new cation.")],
         {"C": "me", "H": "h"}.get(kind), "me",
-        "The group that moves comes from the carbon that keeps its OH.",
+        "Only the carbon next to the cation can send a group over, and that carbon holds two methyls and an OH. A methyl moves, and the OH it leaves behind uses its lone pair to steady the new cation.",
         prov("Rule R: migrating group read off the graph", ROH),
         lead(s, "2,3-dimethylbutane-2,3-diol", "pinacol, H₂SO₄"), concepts=REARR)
 
     s = "CC(C)(O)CO"
     prod, kind, cat_deg = pinacol(s)
-    pick(node, "u5-pn-hshift", "2-Methylpropane-1,2-diol is heated with H₂SO₄. Pick the product.",
+    pick(node, "u5-pn-hshift", "Heat 2-methylpropane-1,2-diol in H₂SO₄.",
          [("ald", prod, "2-methylpropanal", "2-Methylpropanal",
-           "The tertiary OH leaves. A hydride moves from the CH₂OH carbon, which becomes CHO."),
+           "The tertiary OH leaves, then a hydride moves from the CH₂OH carbon, which becomes CHO."),
           ("ket", "CCC(C)=O", "butan-2-one", "Butan-2-one",
            "That needs the primary OH to leave and a methyl to move. A primary cation does not form."),
           ("ene", "C=C(C)CO", "2-methylprop-2-en-1-ol", "2-Methylprop-2-en-1-ol",
            "With an OH next door, the shift to an O-stabilised cation beats simple loss of H⁺.")],
          [prod], "ald",
-         "The tertiary OH leaves; what moves is whatever the other carbon has, here H.",
+         "Water leaves from the tertiary carbon, since a primary cation would not form. The CH₂OH carbon next door has only H atoms to offer, so a hydride moves over, and that carbon, still holding its O, becomes the CHO.",
          prov("Rule R: the OH on the carbon with more carbon neighbours leaves; only H can move", ROH),
          lead(s, "2-methylpropane-1,2-diol", "2-methylpropane-1,2-diol + H₂SO₄"), level=2, concepts=REARR)
 
     m = mol(s)
     o1, c1, c2, o2 = match_one(s, "[OX2H]-[CX4]-[CX4]-[OX2H]")
     leaves = "tert" if max(cdeg(m, c1), cdeg(m, c2)) == 3 and cdeg(m, c1) != cdeg(m, c2) else None
-    mcq(node, "u5-pn-which-oh", "2-Methylpropane-1,2-diol meets H₂SO₄. Pick the OH that leaves.",
+    mcq(node, "u5-pn-which-oh", "In H₂SO₄, only one OH of 2-methylpropane-1,2-diol leaves as water.",
         [("tert", "The OH on the tertiary carbon", "Losing that water leaves a tertiary cation, far more stable than a primary one."),
          ("prim", "The OH on the CH₂", "That would leave a primary cation, which is too unstable to form."),
-         ("both", "Both leave together", "One water leaves; the other O stays and ends up as the C=O.")],
+         ("both", "Both leave together", "Only one water leaves. The other O stays behind to become the C=O.")],
         leaves, "tert",
-        "The leaving OH is the one whose departure makes the better cation.",
+        "Losing the tertiary OH leaves a tertiary cation. Losing the CH₂ one would leave a primary cation, which is too unstable to form, so the better cation decides which water goes.",
         prov("Rule R: carbon neighbours of each C-OH carbon compared", ROH),
         lead(s, "2-methylpropane-1,2-diol", "2-methylpropane-1,2-diol, H⁺"), concepts=REARR)
 
     s = "OC1(CCCC1)C1(O)CCCC1"
     prod, kind, _ = pinacol(s)
-    pick(node, "u5-pn-expand", "1,1'-Bi(cyclopentane)-1,1'-diol is heated with acid. Pick the product.",
+    pick(node, "u5-pn-expand", "Heat 1,1'-bi(cyclopentane)-1,1'-diol with acid. Only ring bonds can shift.",
          [("spiro", prod, "spiro[4.5]decan-6-one", "Spiro[4.5]decan-6-one",
-           "A ring C-C bond is the group that shifts. Its ring grows by one carbon, to six, and keeps the C=O."),
+           "A ring C-C bond is the group that shifts. Its ring grows from five carbons to six while keeping the C=O."),
           ("small", "O=C1CCCC12CCCC2", "spiro[4.4]nonan-1-one", "Spiro[4.4]nonan-1-one",
-           "That loses a carbon. When a ring bond moves, the ring takes the cation carbon in and grows."),
-          ("ene", "OC1(CCCC1)C1=CCCC1", "1-(cyclopent-1-en-1-yl)cyclopentan-1-ol", "Dehydrated, no shift",
+           "That loses a carbon, but when a ring bond moves, the ring takes the cation carbon in and grows."),
+          ("ene", "OC1(CCCC1)C1=CCCC1", "1-(cyclopent-1-en-1-yl)cyclopentan-1-ol", "Dehydrated without a shift",
            "The shift gives an O-stabilised cation, which wins over losing a ring H.")],
          [prod], "spiro",
-         "In a ring, the pinacol shift is a ring expansion.",
+         "Besides its OH, the carbon next to the cation carries only ring carbons, so a ring C-C bond does the shifting. That pulls the cation carbon into the ring, and the five-membered ring grows to six with the C=O in it.",
          prov("Rule R: the migrating group is a ring C-C bond; graph edit gives the larger ring", ROH),
          lead(s, "[1,1'-bi(cyclopentane)]-1,1'-diol", "the bicyclopentyl diol + H⁺"), level=2, concepts=REARR)
 
@@ -2961,12 +3005,12 @@ def node_pinacol() -> None:
     prod, _, _ = pinacol(s)
     is_ket = mol(prod).HasSubstructMatch(Chem.MolFromSmarts("[#6][CX3](=O)[#6]"))
     is_ald = mol(prod).HasSubstructMatch(Chem.MolFromSmarts("[CX3H1](=O)"))
-    mcq(node, "u5-pn-class", "Pick the functional group pinacol becomes in hot acid.",
+    mcq(node, "u5-pn-class", "Name the functional group pinacol becomes in hot acid.",
         [("ket", "A ketone", "The carbon that keeps its O also keeps a methyl, so the new C=O has carbon on both sides."),
-         ("ald", "An aldehyde", "An aldehyde needs an H on the C=O carbon. That carbon carries two methyls before the shift and one after."),
-         ("ep", "An epoxide", "The O ends as a C=O, not a three-membered ring.")],
+         ("ald", "An aldehyde", "An aldehyde needs an H on the C=O carbon. That carbon carries two methyls before the shift, one after."),
+         ("ep", "An epoxide", "The O ends as a C=O, so no three-membered ring forms.")],
         "ket" if is_ket and not is_ald else ("ald" if is_ald else None), "ket",
-        "Pinacol rearrangements end as carbonyls; what is on the C=O carbon decides which kind.",
+        "Every pinacol rearrangement ends at a C=O. The C=O carbon here keeps one methyl and stays bonded to its neighbour, so it has carbon on both sides and is a ketone.",
         prov("Rule R product read by SMARTS", ROH),
         lead(s, "2,3-dimethylbutane-2,3-diol", "pinacol, H⁺, heat"), concepts=REARR)
 
@@ -2979,73 +3023,73 @@ def node_thiols() -> None:
     node = "u5-thiols"
     cands = {"thiol": "CCS", "sulfide": "CCSCC", "alcohol": "CCO", "sulfoxide": "CS(C)=O"}
     thiols = [k for k, v in cands.items() if mol(v).HasSubstructMatch(Chem.MolFromSmarts("[SX2H1]"))]
-    pick(node, "u5-th-meet", "Pick the thiol.",
+    pick(node, "u5-th-meet", "Only one of these four is a thiol.",
          [("thiol", cands["thiol"], "ethanethiol", "Ethanethiol",
-           "S-H on a carbon: the sulfur cousin of an alcohol."),
+           "The S-H on a carbon makes it a thiol, the sulfur cousin of an alcohol."),
           ("sulfide", cands["sulfide"], "(ethylsulfanyl)ethane", "Diethyl sulfide",
-           "S between two carbons, no S-H: the sulfur cousin of an ether."),
+           "Sulfur sits between two carbons with no S-H. This is the sulfur cousin of an ether."),
           ("alcohol", cands["alcohol"], "ethanol", "Ethanol",
-           "O-H, not S-H. Same shape, different element."),
+           "It has O-H where a thiol has S-H. The shape is the same but the element differs."),
           ("sulfoxide", cands["sulfoxide"], "(methanesulfinyl)methane", "Dimethyl sulfoxide",
-           "S=O with two carbons: an oxidised sulfide, with no S-H.")],
+           "S=O with two carbons on sulfur makes this an oxidised sulfide. It has no S-H at all.")],
          [cands[thiols[0]]] if len(thiols) == 1 else None, "thiol",
-         "Thiol: R-SH. Sulfide: R-S-R. Sulfoxide and sulfone add one or two S=O.",
+         "A thiol is R-SH, the sulfur version of an alcohol, so the thiol is the one with an S-H. A sulfide is R-S-R, and a sulfoxide or sulfone adds one or two S=O.",
          prov("SMARTS test for S-H", THI),
          lead("CCS", "ethanethiol", "sulfur and oxygen compounds"), level=0, concepts=DEPROT)
 
     s = "CCCCBr"
     c, x = match_one(s, "[CX4]Br")
-    pick(node, "u5-th-nash", "1-Bromobutane meets NaSH. Pick the product.",
+    pick(node, "u5-th-nash", "Stir NaSH with 1-bromobutane.",
          [("sh", swap(s, c, x, "S"), "butane-1-thiol", "Butane-1-thiol",
-           "HS⁻ is a strong nucleophile and the carbon is primary: clean SN2, Br out, SH in."),
+           "HS⁻ is a strong nucleophile on a primary carbon, which makes for a clean SN2. Br leaves as SH takes its place."),
           ("oh", "CCCCO", "butan-1-ol", "Butan-1-ol",
-           "The nucleophile is HS⁻, so sulfur bonds to carbon, not oxygen."),
+           "The nucleophile is HS⁻, and sulfur is the atom that bonds to carbon."),
           ("ene", "C=CCC", "but-1-ene", "But-1-ene",
-           "HS⁻ is a weak base and a good nucleophile, so it substitutes at a primary carbon.")],
+           "HS⁻ is a weak base but a good nucleophile. At a primary carbon it substitutes.")],
          [swap(s, c, x, "S")], "sh",
-         "Thiols are made like alcohols would be by SN2, but with HS⁻.",
+         "Since HS⁻ is a strong nucleophile and a primary halide carbon is open to attack, SN2 runs cleanly and gives the thiol.",
          prov("Rule S: SH swapped in for Br", THI),
          lead(s, "1-bromobutane", "1-bromobutane + NaSH"), concepts=DEPROT)
 
     s = "CI"
-    pick(node, "u5-th-sulfide", "Sodium ethanethiolate meets iodomethane. Pick the product.",
+    pick(node, "u5-th-sulfide", "Mix sodium ethanethiolate with iodomethane, and compare it with the Williamson you know.",
          [("ses", swap(s, 0, 1, "SCC"), "(methylsulfanyl)ethane", "Ethyl methyl sulfide",
-           "Thiolate S attacks the CH₃ carbon and iodide leaves: a sulfur Williamson."),
+           "Thiolate S attacks the CH₃ carbon, pushing out iodide. It is a Williamson done with sulfur."),
           ("dis", "CCSSCC", "(ethyldisulfanyl)ethane", "Diethyl disulfide",
            "An S-S bond needs an oxidant. Here sulfur makes a bond to carbon."),
           ("mesh", "CS", "methanethiol", "Methanethiol",
-           "The thiolate brings its ethyl group with it, so the product keeps both carbon groups.")],
+           "The thiolate brings its ethyl group along. The product keeps both carbon groups.")],
          [swap(s, 0, 1, "SCC")], "ses",
-         "Thiolate plus methyl or primary halide gives a sulfide.",
+         "A thiolate runs the Williamson's SN2 with sulfur in place of oxygen, so a methyl or primary halide gives a sulfide.",
          prov("Rule W with sulfur: S onto the halide carbon", THI),
          lead("CC[S-].[Na+]", "sodium ethanethiolate", "sodium ethanethiolate + CH₃I"), concepts=DEPROT)
 
     s = "CCSCC"
-    pick(node, "u5-th-ox1", "Diethyl sulfide meets one equivalent of H₂O₂. Pick the product.",
+    pick(node, "u5-th-ox1", "One equivalent of H₂O₂ oxidises diethyl sulfide.",
          [("sox", s_oxidize(s, 1), "(ethanesulfinyl)ethane", "Diethyl sulfoxide",
-           "One oxidant, one oxygen: the sulfur gains one S=O."),
+           "One equivalent of oxidant adds one oxygen, giving the sulfur one S=O."),
           ("sone", s_oxidize(s, 2), "(ethanesulfonyl)ethane", "Diethyl sulfone",
            "A second S=O needs a second equivalent of oxidant."),
           ("thiol", "CCS", "ethanethiol", "Ethanethiol",
            "Oxidation adds O to sulfur. It does not break a C-S bond.")],
          [s_oxidize(s, 1)], "sox",
-         "Sulfide, then sulfoxide, then sulfone: one O at a time.",
+         "Sulfide goes to sulfoxide and then sulfone, one O at a time, so one equivalent of H₂O₂ stops at the sulfoxide.",
          prov("one S=O added by graph edit", THI, "one equivalent of H2O2 stops at the sulfoxide"),
          lead(s, "(ethylsulfanyl)ethane", "diethyl sulfide + H₂O₂ (one equivalent)"), concepts=OXL)
 
     cands = {"sone": "CCS(=O)(=O)CC", "sox": "CCS(=O)CC", "sulfide": "CCSCC", "thiol": "CCS"}
     sones = [k for k, v in cands.items() if s_level(v) == 2]
-    pick(node, "u5-th-sulfone", "Pick the sulfone.",
+    pick(node, "u5-th-sulfone", "One of these four sulfur compounds is a sulfone.",
          [("sone", cands["sone"], "(ethanesulfonyl)ethane", "Diethyl sulfone",
-           "Two S=O bonds on a sulfur between two carbons: the most oxidised of the four."),
+           "Two S=O bonds on a sulfur between two carbons make it the most oxidised of the four."),
           ("sox", cands["sox"], "(ethanesulfinyl)ethane", "Diethyl sulfoxide",
-           "One S=O: a sulfoxide, one step short of the sulfone."),
+           "One S=O makes a sulfoxide, one step short of the sulfone."),
           ("sulfide", cands["sulfide"], "(ethylsulfanyl)ethane", "Diethyl sulfide",
-           "No S=O at all: the sulfide, where oxidation starts."),
+           "With no S=O at all, this is the sulfide, where oxidation starts."),
           ("thiol", cands["thiol"], "ethanethiol", "Ethanethiol",
-           "S-H and no S=O: a thiol.")],
+           "S-H with no S=O makes it a thiol.")],
          [cands[sones[0]]] if len(sones) == 1 else None, "sone",
-         "Count the S=O bonds: none sulfide, one sulfoxide, two sulfone.",
+         "A sulfone has two S=O bonds on its sulfur, a sulfoxide one and a sulfide none, so counting the S=O bonds is enough to tell them apart.",
          prov("S=O bonds counted on each S", THI),
          lead("CCS(=O)CC", "(ethanesulfinyl)ethane", "four sulfur compounds"), concepts=OXL)
 
@@ -3056,15 +3100,15 @@ def node_thiols() -> None:
         set_h(rw, i, -1)
     rw.AddBond(ss[0], ss[1], Chem.BondType.SINGLE)
     disulfide = finish(rw)
-    pick(node, "u5-th-disulfide", "Ethanethiol meets Br₂ (a mild oxidant). Pick the product.",
+    pick(node, "u5-th-disulfide", "Br₂ acts as a mild oxidant toward ethanethiol here.",
          [("dis", disulfide, "(ethyldisulfanyl)ethane", "Diethyl disulfide",
-           "Each S loses its H, and the two sulfurs bond to each other. Two thiols become one disulfide."),
+           "Each S loses its H, then the two sulfurs bond to each other. Two thiols become one disulfide."),
           ("sulfide", "CCSCC", "(ethylsulfanyl)ethane", "Diethyl sulfide",
            "A sulfide has one S. Joining two thiols keeps both sulfurs."),
           ("br", "CCBr", "bromoethane", "Bromoethane",
            "Br₂ oxidises the S-H here. It does not cut the C-S bond.")],
          [disulfide], "dis",
-         "Thiols oxidise to disulfides, the S-S link that holds proteins in shape.",
+         "Thiols oxidise to disulfides because a mild oxidant takes the H off each S, leaving the two sulfurs to bond. That S-S link is what holds proteins in shape.",
          prov("graph edit: two S-H off, one S-S on", THI, "mild oxidants such as Br2 or I2 couple thiols to disulfides"),
          lead(s, "ethanethiol", "ethanethiol + Br₂"), concepts=OXL)
 
@@ -3080,30 +3124,31 @@ def exam_items() -> None:
         return max(c_ox_state(smi, c) for c in cs) if cs else c_ox_state(smi, 0)
 
     cards = [
-        ("acid", "Ethanoic acid", "CC(=O)O", "acetic acid", "Three bonds to O on C1: the top of the ladder."),
-        ("ald", "Ethanal", "CC=O", "acetaldehyde", "Two bonds to O and one H on C1."),
-        ("alc", "Ethanol", "CCO", "ethanol", "One bond to O and two H on C1."),
-        ("ane", "Ethane", "CC", "ethane", "No bonds to O: the bottom of the ladder."),
+        ("acid", "Ethanoic acid", "CC(=O)O", "acetic acid", "Three bonds to O on C1 put it at the top of the ladder."),
+        ("ald", "Ethanal", "CC=O", "acetaldehyde", "Two bonds to O, one H on C1."),
+        ("alc", "Ethanol", "CCO", "ethanol", "One bond to O, two H on C1."),
+        ("ane", "Ethane", "CC", "ethane", "No bonds to O puts it at the bottom of the ladder."),
     ]
     ladder("u5-exam", "u5-ox-ladder", cards, lambda s: -ox_of(s),
            "Rank by oxidation level of C1, most oxidised first.",
            "Count bonds to O minus bonds to H on the carbon that changes.",
            "oxidation_level", ("Most oxidised", "Least oxidised"),
-           "Rank ethanoic acid, ethanal, ethanol and ethane by the oxidation level of C1, most oxidised first.",
-           ("Acid, aldehyde, alcohol, alkane.", "Each step up the ladder swaps a C-H for one more bond to O.",
-            "Count bonds to oxygen on C1."),
+           "Rank ethanoic acid, ethanal, ethanol, ethane by the oxidation level of C1, most oxidised first.",
+           ("Acid, then aldehyde, then alcohol, then alkane, since each one down has one fewer bond to O on C1.",
+            "Each step up swaps a C-H for one more bond to O, so C1 is more oxidised at every rung.",
+            "Count bonds to oxygen on C1. That count sets the rung."),
            [("reversed", ["ane", "alc", "ald", "acid"], "ordering_is_reversed",
              ("The ladder read from the bottom.", "More bonds to O means more oxidised.", "Put the acid first.")),
             ("ald-up", ["ald", "acid", "alc", "ane"], "ordering_one_adjacent_pair_swapped",
              ("Aldehyde above acid.", "The acid has one more bond to O than the aldehyde.", "Compare C1 in the aldehyde and the acid."))],
-           "Oxidation level climbs one step per extra bond to oxygen.",
+           "Each new bond to oxygen replaces a C-H, and every one of them moves the carbon up a level.",
            prov("carbon oxidation state computed per card", OXI),
            OXL, "oxidation_and_reduction_ladder")
 
     cards = [
-        ("me", "CH₃Br", "CBr", "bromomethane", "No carbon neighbours: the back of the C-Br bond is wide open."),
-        ("prim", "1-Bromobutane", "CCCCBr", "1-bromobutane", "One carbon neighbour: still open, a little slower."),
-        ("sec", "2-Bromobutane", "CCC(C)Br", "2-bromobutane", "Two carbon neighbours crowd the back side: slow, and E2 competes."),
+        ("me", "CH₃Br", "CBr", "bromomethane", "With no carbon neighbours, the back of the C-Br bond is wide open."),
+        ("prim", "1-Bromobutane", "CCCCBr", "1-bromobutane", "One carbon neighbour leaves it open but a little slower."),
+        ("sec", "2-Bromobutane", "CCC(C)Br", "2-bromobutane", "Two carbon neighbours crowd the back side, so it reacts slowly while E2 competes."),
         ("tert", "2-Bromo-2-methylpropane", "CC(C)(C)Br", "2-bromo-2-methylpropane", "Three carbon neighbours block the back side. An alkoxide eliminates instead."),
     ]
     ladder("u5-exam", "u5-wl-ladder", cards, lambda s: cdeg(mol(s), match_one(s, "[CX4]Br")[0]),
@@ -3111,32 +3156,35 @@ def exam_items() -> None:
            "Look at how crowded the C-Br carbon is.",
            "sn2_rate", ("Best partner", "Worst partner"),
            "Rank bromomethane, 1-bromobutane, 2-bromobutane and 2-bromo-2-methylpropane by SN2 rate with methoxide, fastest first.",
-           ("Methyl, primary, secondary, tertiary.", "SN2 needs the back of the C-Br bond, and each carbon neighbour blocks more of it.",
-            "Count carbon neighbours on the C-Br carbon."),
+           ("Methyl first, then primary, secondary, tertiary. Each added carbon neighbour crowds the back side more.",
+            "SN2 needs the back of the C-Br bond, so each carbon neighbour that blocks more of it slows the reaction.",
+            "Count carbon neighbours on the C-Br carbon, since each one crowds the back side."),
            [("reversed", ["tert", "sec", "prim", "me"], "ordering_is_reversed",
-             ("The SN1 order.", "Cation stability does not matter in SN2; open access to the back side does.", "Put the methyl first.")),
+             ("The SN1 order.", "Cation stability does not matter in SN2. Open access to the back side does.", "Put the methyl first.")),
             ("prim-up", ["prim", "me", "sec", "tert"], "ordering_one_adjacent_pair_swapped",
              ("Primary above methyl.", "Methyl has no carbon neighbours at all, so it is the least crowded.", "Compare CH₃Br with the primary halide."))],
-           "Williamson works on methyl and primary halides; the rate falls with each carbon neighbour.",
+           "Every carbon neighbour on the halide carbon slows SN2, which is why a Williamson works on methyl and primary halides.",
            prov("carbon neighbours of each C-Br carbon counted", ETH, "SN2 rate falls with substitution at the attacked carbon"),
            DEPROT, "ethers")
 
     cards = [
-        ("sone", "Diethyl sulfone", "CCS(=O)(=O)CC", "(ethanesulfonyl)ethane", "Two S=O: the most oxidised sulfur here."),
-        ("sox", "Diethyl sulfoxide", "CCS(=O)CC", "(ethanesulfinyl)ethane", "One S=O."),
-        ("sulfide", "Diethyl sulfide", "CCSCC", "(ethylsulfanyl)ethane", "No S=O: where oxidation starts."),
+        ("sone", "Diethyl sulfone", "CCS(=O)(=O)CC", "(ethanesulfonyl)ethane", "Two S=O make this the most oxidised sulfur here."),
+        ("sox", "Diethyl sulfoxide", "CCS(=O)CC", "(ethanesulfinyl)ethane", "One S=O, one step below the sulfone."),
+        ("sulfide", "Diethyl sulfide", "CCSCC", "(ethylsulfanyl)ethane", "No S=O, so this is where oxidation starts."),
     ]
     ladder("u5-exam", "u5-s-ladder", cards, lambda s: -s_level(s),
            "Rank by how oxidised the sulfur is, most first.",
            "Count S=O bonds.",
            "oxidation_level", ("Most oxidised", "Least oxidised"),
-           "Rank diethyl sulfone, diethyl sulfoxide and diethyl sulfide by sulfur oxidation level, most oxidised first.",
-           ("Sulfone, sulfoxide, sulfide.", "Each oxidation adds one S=O.", "Count S=O bonds on each sulfur."),
+           "Rank diethyl sulfone, diethyl sulfoxide, diethyl sulfide by sulfur oxidation level, most oxidised first.",
+           ("Sulfone, then sulfoxide, then sulfide, since each has one S=O fewer than the one before.",
+            "Each oxidation adds one S=O, so more S=O bonds mean a more oxidised sulfur.",
+            "Count S=O bonds on each sulfur. Each one marks a step of oxidation."),
            [("reversed", ["sulfide", "sox", "sone"], "ordering_is_reversed",
              ("The ladder read from the bottom.", "More S=O bonds means more oxidised.", "Put the sulfone first.")),
             ("sox-up", ["sox", "sone", "sulfide"], "ordering_one_adjacent_pair_swapped",
              ("Sulfoxide above sulfone.", "The sulfone has one more S=O.", "Compare the sulfoxide and the sulfone."))],
-           "Sulfur climbs its own ladder: sulfide, sulfoxide, sulfone.",
+           "Each oxidation adds one S=O, so sulfur climbs in steps, from sulfide to sulfoxide to sulfone.",
            prov("S=O bonds counted per card", THI),
            OXL, "oxidation_and_reduction_ladder")
 
@@ -3154,14 +3202,14 @@ def exam_items() -> None:
         return "other"
 
     pairs = [
-        ("p-pcc", "primary alcohol + PCC", "aldehyde", "PCC moves one level and has no water to make the hydrate.", describe(S["butanol"], False)),
+        ("p-pcc", "primary alcohol + PCC", "aldehyde", "PCC moves one level, then stops with no water to make the hydrate.", describe(S["butanol"], False)),
         ("p-jones", "primary alcohol + Jones", "carboxylic acid", "Jones runs in water, so the aldehyde goes on to the acid.", describe(S["butanol"], True)),
-        ("s-pcc", "secondary alcohol + PCC", "ketone", "One C-H on the carbinol carbon: one level, and it stops.", describe("CCC(C)O", False)),
-        ("t-jones", "tertiary alcohol + Jones", "no reaction", "No C-H on the carbinol carbon, so nothing to remove.", describe(S["tbuoh"], True)),
+        ("s-pcc", "secondary alcohol + PCC", "ketone", "With one C-H on the carbinol carbon it goes up one level and stops.", describe("CCC(C)O", False)),
+        ("t-jones", "tertiary alcohol + Jones", "no reaction", "The carbinol carbon has no C-H, so there is nothing to remove.", describe(S["tbuoh"], True)),
     ]
     match("u5-exam", "u5-exam-match-ox", "Match each alcohol and oxidant to its product.",
           "Classify the alcohol, then ask if the oxidant stops at one level.", pairs,
-          "Primary: aldehyde with a mild oxidant, acid with a strong one. Secondary: ketone. Tertiary: nothing.",
+          "A primary alcohol gives the aldehyde with a mild oxidant and the acid with a strong one, since only a strong aqueous oxidant goes on through the hydrate. A secondary alcohol gives the ketone. A tertiary one has no H on its carbinol carbon and does not react.",
           prov("Rule O applied to each pair, product class read by SMARTS", OXI), OXL)
 
 
@@ -3185,6 +3233,9 @@ def build() -> None:
     node_pinacol()
     node_thiols()
     exam_items()
+    # 30 Nov 2026: worked examples, why items, stereo picks and u5-synthesis (scripts/u5_pools_nov30.py).
+    import u5_pools_nov30
+    u5_pools_nov30.build_all(sys.modules[__name__])
     check_names()
     for node, entries in POOLS.items():
         if node != "u5-exam" and not 6 <= len(entries) <= 12:

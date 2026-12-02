@@ -156,28 +156,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the strongest base of the three.",
+          "prompt": "Three compounds, each with one N. Pick the strongest base.",
           "correctOptionId": "chxa",
           "options": [
             {
               "id": "chxa",
               "text": "Cyclohexanamine",
-              "why": "Its N carries only alkyl groups, so the lone pair stays on N, fully available to a proton."
+              "why": "Its N carries only alkyl groups, which keeps the lone pair on N and fully available to a proton."
             },
             {
               "id": "anil",
               "text": "Aniline",
-              "why": "The lone pair is spread into the benzene ring by resonance, so less of it is available to a proton."
+              "why": "Resonance spreads the lone pair into the benzene ring, which leaves less of it available to a proton."
             },
             {
               "id": "amide",
               "text": "Acetamide",
-              "why": "The lone pair is shared with the C=O. An amide N barely acts as a base."
+              "why": "Sharing the lone pair with the C=O leaves an amide N barely basic."
             }
           ]
         }
       },
-      "explanation": "Alkyl amine above aryl amine above amide: the more the lone pair is spread out, the weaker the base.",
+      "explanation": "Down the order alkyl amine, aryl amine, amide, the N lone pair is spread out more and more. A spread-out pair is less free to bond to H⁺, so each one is a weaker base than the one before.",
       "provenance": "scripts/u10_pools.py: Rule L, the lone pair class of each N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
       "placeholder": true
     },
@@ -196,7 +196,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the weakest base of the three.",
+          "prompt": "Find the base here that is much weaker than the other two.",
           "correctOptionId": "anil",
           "options": [
             {
@@ -207,17 +207,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "anil",
               "text": "Aniline",
-              "why": "Its lone pair is delocalised into the ring, so it is the one least ready to take a proton."
+              "why": "Because the ring delocalises its lone pair, it is the one least ready to take a proton."
             },
             {
               "id": "chxa",
               "text": "Cyclohexanamine",
-              "why": "An alkyl amine. Nothing pulls its lone pair away from N."
+              "why": "It is an alkyl amine, with nothing to pull its lone pair away from N."
             }
           ]
         }
       },
-      "explanation": "A ring on N spreads the lone pair out; alkyl groups do not.",
+      "explanation": "Aniline is the weak base of the three. Its ring spreads the N lone pair out, which alkyl groups do not do.",
       "provenance": "scripts/u10_pools.py: Rule L, the lone pair class of each N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
       "placeholder": true
     },
@@ -236,28 +236,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "4-(Aminomethyl)aniline meets one H⁺. Pick the N it protonates.",
+          "prompt": "4-(Aminomethyl)aniline takes one H⁺. Decide which N gets it.",
           "correctOptionId": "ch2",
           "options": [
             {
               "id": "ch2",
               "text": "The CH₂NH₂ nitrogen",
-              "why": "That N has only sp3 carbon beside it, so its lone pair is localised. It is the stronger base and takes the proton."
+              "why": "That N has only sp3 carbon beside it, so its lone pair stays on N. It is the stronger base, so it takes the proton."
             },
             {
               "id": "ring",
               "text": "The NH₂ on the ring",
-              "why": "Its lone pair is spread into the ring, so it holds a proton less well than the other N."
+              "why": "With its lone pair spread into the ring, it holds a proton less well than the other N."
             },
             {
               "id": "same",
               "text": "Both equally",
-              "why": "One N sits on the ring and one is a CH₂ away from it, so their lone pairs are not alike."
+              "why": "One N sits on the ring while the other is a CH₂ away from it, so their lone pairs are different."
             }
           ]
         }
       },
-      "explanation": "In a molecule with two N, the one whose lone pair is not delocalised is protonated first.",
+      "explanation": "Look for the N whose lone pair is not delocalised. That pair is free to bond to H⁺, so in a molecule with two N it takes the proton first.",
       "provenance": "scripts/u10_pools.py: Rule L on each N of the molecule. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
       "placeholder": true
     },
@@ -276,7 +276,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the course pKa for the N-H of an alkylammonium ion, R-NH₃⁺.",
+          "prompt": "An alkylammonium ion, R-NH₃⁺, has an N-H. Choose its course pKa.",
           "correctOptionId": "ten",
           "options": [
             {
@@ -287,17 +287,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "tf",
               "text": "About 35",
-              "why": "That is an amine N-H losing a proton to make R-NH⁻, a far weaker acid. The table keeps the two apart."
+              "why": "About 35 is an amine N-H losing a proton to make R-NH⁻, a far weaker acid. The table keeps the two apart."
             },
             {
               "id": "five",
               "text": "About 5",
-              "why": "That is a carboxylic acid O-H. An ammonium N-H holds its proton more tightly."
+              "why": "About 5 is a carboxylic acid O-H. An ammonium N-H holds its proton more tightly than that."
             }
           ]
         }
       },
-      "explanation": "R-NH₃⁺ near pKa 10; R-NH₂ itself near 35. A stronger amine base has a higher pKa for its conjugate acid.",
+      "explanation": "R-NH₃⁺ is near pKa 10 and R-NH₂ itself is near 35. A stronger amine base has a higher pKa for its conjugate acid, because it holds the proton more tightly.",
       "provenance": "scripts/u10_pools.py: pKa read from packages/curriculum/src/pka.ts. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -316,13 +316,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Acetamide's N is barely basic. Pick the reason.",
+          "prompt": "Say why acetamide's N is barely basic.",
           "correctOptionId": "shared",
           "options": [
             {
               "id": "none",
               "text": "Its N has no lone pair",
-              "why": "The N has three bonds and still one lone pair. The pair is there, just delocalised."
+              "why": "The N has three bonds and still one lone pair. The pair is there, but resonance spreads it out."
             },
             {
               "id": "ring",
@@ -331,13 +331,13 @@ export const U10_POOLS: UnitPools = {
             },
             {
               "id": "shared",
-              "text": "Its lone pair is shared with the C=O",
-              "why": "Resonance moves the N lone pair toward the carbonyl O, so little is left for a proton."
+              "text": "Its lone pair is spread onto the C=O",
+              "why": "Little of the N lone pair is left for a proton, because resonance moves it toward the carbonyl O."
             }
           ]
         }
       },
-      "explanation": "An amide N's lone pair is shared with the C=O, so amides are not basic at N.",
+      "explanation": "Amides are not basic at N because the C=O shares the N lone pair.",
       "provenance": "scripts/u10_pools.py: Rule L, the amide class. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
       "placeholder": true
     },
@@ -362,29 +362,29 @@ export const U10_POOLS: UnitPools = {
             "id": "c",
             "left": "Cyclohexanamine",
             "right": "Localised lone pair",
-            "why": "Only alkyl groups on N, so its lone pair is localised on N."
+            "why": "N carries only alkyl groups, which keeps its lone pair localised on N."
           },
           {
             "id": "a",
             "left": "Aniline",
             "right": "Lone pair spread into the ring",
-            "why": "The N sits on the ring, and its lone pair is spread into the ring by resonance."
+            "why": "The N sits on the ring, so resonance spreads its lone pair into the ring."
           },
           {
             "id": "m",
             "left": "Acetamide",
             "right": "Lone pair shared with C=O",
-            "why": "The N sits on a C=O, and its lone pair is shared with the carbonyl."
+            "why": "The N sits on a C=O, which shares its lone pair with the carbonyl."
           },
           {
             "id": "p",
             "left": "Pyrrole",
             "right": "Lone pair in the aromatic sextet",
-            "why": "The N is in the aromatic ring and its lone pair is two of the six pi electrons."
+            "why": "The N is in the aromatic ring. Its lone pair is two of the six pi electrons."
           }
         ]
       },
-      "explanation": "Localised pair: a strong base. Spread into a ring or a C=O, or used in the sextet: a weak one.",
+      "explanation": "A localised pair makes a strong base because it is free to take a proton. A pair spread into a ring or a C=O, or used in the sextet, makes a weak one.",
       "provenance": "scripts/u10_pools.py: Rule L run on each card (RDKit aromaticity for pyrrole). OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order)."
     }),
     ladder({
@@ -393,7 +393,7 @@ export const U10_POOLS: UnitPools = {
       "problemId": "u10-pool-u10-bas-ladder",
       "topic": "amines",
       "difficulty": 1100,
-      "problemPrompt": "Rank cyclohexanamine, aniline and acetamide by basicity, strongest base first.",
+      "problemPrompt": "Rank cyclohexanamine, aniline, acetamide by basicity, from strongest base to weakest.",
       "criterionText": "strongest base",
       "items": [
         {
@@ -415,9 +415,9 @@ export const U10_POOLS: UnitPools = {
         "amide"
       ],
       "solution": {
-        "whatHappened": "Cyclohexanamine, aniline, acetamide.",
-        "why": "The more the N lone pair is spread out, the weaker the base.",
-        "lookAt": "Ask where the N lone pair can go."
+        "whatHappened": "Cyclohexanamine is the strongest base, then aniline, then acetamide.",
+        "why": "The more the N lone pair is spread out, the less free it is to take a proton, so the base gets weaker.",
+        "lookAt": "Ask where the N lone pair can go, because a pair that spreads out is less available to a proton."
       },
       "distractors": [
         {
@@ -429,8 +429,8 @@ export const U10_POOLS: UnitPools = {
             "chxa"
           ],
           "explanation": {
-            "whatHappened": "The ladder read from the bottom.",
-            "why": "An amide N barely acts as a base; an alkyl N is the strongest here.",
+            "whatHappened": "This order reads the ladder from the bottom.",
+            "why": "An amide N is barely basic, while an alkyl N is the strongest here.",
             "lookAt": "Put cyclohexanamine first."
           }
         },
@@ -443,8 +443,8 @@ export const U10_POOLS: UnitPools = {
             "amide"
           ],
           "explanation": {
-            "whatHappened": "Aniline above cyclohexanamine.",
-            "why": "The ring pulls aniline's lone pair into its pi system; an alkyl N keeps its pair.",
+            "whatHappened": "This order puts aniline above cyclohexanamine.",
+            "why": "The ring pulls aniline's lone pair into its pi system, while an alkyl N keeps its pair.",
             "lookAt": "Ask whether the N sits on the ring."
           }
         }
@@ -455,13 +455,13 @@ export const U10_POOLS: UnitPools = {
           "resonance_delocalisation"
         ],
         "prompt": "Rank these three by how strongly they take a proton, strongest base first.",
-        "brief": "Follow the N lone pair: on N alone, spread into a ring, or shared with a C=O.",
+        "brief": "Follow the N lone pair. It is on N alone, spread into a ring, or shared with a C=O.",
         "criterion": "basicity",
         "direction": "descending",
         "notes": {
-          "chxa": "Only alkyl groups on N, so its lone pair stays on N, ready for a proton.",
-          "anil": "The N sits on the ring, and its lone pair is spread into the ring by resonance.",
-          "amide": "The N sits on a C=O, and its lone pair is shared with the carbonyl. Barely basic."
+          "chxa": "With only alkyl groups on N, its lone pair stays on N, ready for a proton.",
+          "anil": "The N sits on the ring, so resonance spreads its lone pair into the ring.",
+          "amide": "The N sits on a C=O. Sharing its lone pair with the carbonyl leaves it barely basic."
         }
       },
       "trackEnds": {
@@ -478,7 +478,7 @@ export const U10_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "The more the N lone pair is spread out, the weaker the base: alkyl, then aryl, then amide.",
+      "explanation": "An alkyl amine keeps its lone pair on N, an aryl amine shares it with the ring, and an amide shares it with the C=O. The more spread out the pair, the weaker the base, so the order runs alkyl, aryl, amide.",
       "provenance": "scripts/u10_pools.py: Rule L, basic_rank per card. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order)."
     }),
     {
@@ -496,7 +496,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "N-(4-Aminophenyl)acetamide meets one H⁺. Pick the N it protonates.",
+          "prompt": "N-(4-Aminophenyl)acetamide takes one H⁺. Point to the N that gets it.",
           "correctOptionId": "ring",
           "options": [
             {
@@ -507,17 +507,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "amide",
               "text": "The N-H beside the C=O",
-              "why": "That is an amide N. Its lone pair is shared with the C=O, so it barely acts as a base."
+              "why": "That is an amide N. The C=O shares its lone pair, so it is barely basic."
             },
             {
               "id": "same",
               "text": "Both equally",
-              "why": "One N is an aryl amine and one is an amide N, so their lone pairs are not alike."
+              "why": "One N is an aryl amine, the other an amide N. Those two lone pairs are not alike."
             }
           ]
         }
       },
-      "explanation": "Aryl amine above amide: even an NH₂ on a ring beats an N that shares its pair with a C=O.",
+      "explanation": "Both a ring and a C=O pull on the N lone pair, but the C=O pulls harder. So the amide ends up as the weaker base, below the aryl amine.",
       "provenance": "scripts/u10_pools.py: Rule L on each N of the molecule. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
       "placeholder": true
     },
@@ -537,28 +537,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Cyclohexanone meets CH₃NH₂ and NaBH₃CN. Pick the product.",
+          "prompt": "Stir cyclohexanone with CH₃NH₂ and NaBH₃CN, then choose the amine that forms.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "amine",
               "text": "N-methylcyclohexanamine",
-              "why": "The amine and ketone make an iminium, and NaBH₃CN delivers H to its carbon. The C=O carbon ends bonded to N."
+              "why": "The amine and ketone make an iminium, then NaBH₃CN delivers H to its carbon. The C=O carbon ends bonded to N."
             },
             {
               "id": "alcohol",
               "text": "Cyclohexanol",
-              "why": "NaBH₃CN is chosen because it leaves the ketone alone and reduces the iminium instead."
+              "why": "NaBH₃CN is the pick because it reduces the iminium while leaving the ketone alone."
             },
             {
               "id": "imine",
               "text": "N-cyclohexylidenemethanamine",
-              "why": "That is the C=N on the way. The reductant is in the pot, so the C=N is reduced."
+              "why": "This C=N forms on the way, but the reductant in the same pot reduces it."
             }
           ]
         }
       },
-      "explanation": "Reductive amination: C=O plus N-H, then reduce, gives a new C-N single bond.",
+      "explanation": "First the C=O and the N-H join, then the reducing agent works on what they made. The old C=O carbon is left with a new C-N single bond, which is the bond to look for.",
       "provenance": "scripts/u10_pools.py: Rule R. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from.",
       "placeholder": true
     },
@@ -576,28 +576,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzaldehyde meets NH₃ and NaBH₃CN. Pick the product.",
+          "prompt": "Benzaldehyde and NH₃ share a pot with NaBH₃CN. Choose what the aldehyde carbon ends up as.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "amine",
               "text": "Phenylmethanamine",
-              "why": "The aldehyde carbon bonds to N and gains an H. The product is a primary amine, PhCH₂NH₂."
+              "why": "The aldehyde carbon bonds to N, picking up an H as well. The product is a primary amine, PhCH₂NH₂."
             },
             {
               "id": "alcohol",
               "text": "Phenylmethanol",
-              "why": "That is reduction of the C=O itself, which NaBH₃CN avoids."
+              "why": "Phenylmethanol comes from reducing the C=O itself, which NaBH₃CN avoids."
             },
             {
               "id": "imine",
               "text": "1-phenylmethanimine",
-              "why": "That C=N is the intermediate, and it is reduced in the same pot."
+              "why": "This C=N is the intermediate. It does not survive, because the reductant is in the same pot."
             }
           ]
         }
       },
-      "explanation": "With NH₃ the product is a primary amine.",
+      "explanation": "The N of NH₃ starts with no carbon and gains exactly one. That means the product is a primary amine.",
       "provenance": "scripts/u10_pools.py: Rule R. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from.",
       "placeholder": true
     },
@@ -615,7 +615,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexanone meets (CH₃)₂NH and NaBH₃CN. Pick the product.",
+          "prompt": "Add (CH₃)₂NH and NaBH₃CN to cyclohexanone and pick the product.",
           "correctOptionId": "amine",
           "options": [
             {
@@ -626,17 +626,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "N,N-dimethylcyclohexanamine",
-              "why": "A secondary amine makes an iminium with no N-H, and its reduction gives a tertiary amine."
+              "why": "A secondary amine makes an iminium with no N-H. Reducing it gives a tertiary amine."
             },
             {
               "id": "lost",
               "text": "N-methylcyclohexanamine",
-              "why": "Both methyl groups stay on N. Nothing here removes one."
+              "why": "Both methyl groups stay on N, because nothing here removes one."
             }
           ]
         }
       },
-      "explanation": "A secondary amine gives a tertiary amine.",
+      "explanation": "The N keeps its two carbons and picks up a third from the C=O. A secondary amine therefore comes out tertiary.",
       "provenance": "scripts/u10_pools.py: Rule R. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from.",
       "placeholder": true
     },
@@ -655,28 +655,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Benzylamine and NaBH₃CN make this amine. Pick the carbonyl partner.",
+          "prompt": "Benzylamine and NaBH₃CN make this amine. Work back to the carbonyl partner.",
           "correctOptionId": "acetone",
           "options": [
             {
               "id": "acetone",
               "text": "Propan-2-one",
-              "why": "Its C=O carbon carries two CH₃, so it becomes the CH that holds the N."
+              "why": "Its C=O carbon carries two CH₃, which makes it the CH that holds the N."
             },
             {
               "id": "propanal",
               "text": "Propanal",
-              "why": "The aldehyde carbon is at the chain end, which would put N on a CH₂, not a CH."
+              "why": "The aldehyde carbon is at the chain end, which would put N on a CH₂ where the target has a CH."
             },
             {
               "id": "ipa",
               "text": "Propan-2-ol",
-              "why": "An alcohol has no C=O, so no iminium can form."
+              "why": "An alcohol has no C=O. Without one, no iminium can form."
             }
           ]
         }
       },
-      "explanation": "Work back: the carbon on N that carries the H came from a C=O carbon.",
+      "explanation": "Work back from the amine. The carbon on N that carries the H came from a C=O carbon, because the hydride put that H there.",
       "provenance": "scripts/u10_pools.py: Rule R run forward on each option. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from.",
       "placeholder": true
     },
@@ -694,28 +694,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzaldehyde and (CH₃)₂NH meet NaBH₃CN. Pick the amine class made.",
+          "prompt": "Benzaldehyde and (CH₃)₂NH react with NaBH₃CN. Name the class of amine made.",
           "correctOptionId": "three",
           "options": [
             {
               "id": "one",
               "text": "Primary",
-              "why": "A primary amine comes from NH₃, not from (CH₃)₂NH."
+              "why": "A primary amine comes from NH₃, but this pot holds (CH₃)₂NH."
             },
             {
               "id": "three",
               "text": "Tertiary",
-              "why": "N ends with three carbons: two methyls and the new CH₂ from the aldehyde."
+              "why": "N ends with three carbons, the two methyls plus the new CH₂ from the aldehyde."
             },
             {
               "id": "two",
               "text": "Secondary",
-              "why": "That would need one methyl to leave. Both stay."
+              "why": "A secondary amine would need one methyl to leave, but both stay."
             }
           ]
         }
       },
-      "explanation": "Each reductive amination adds one carbon group to N.",
+      "explanation": "Each reductive amination adds one carbon group to N, so a secondary amine comes out tertiary.",
       "provenance": "scripts/u10_pools.py: Rule R, then the C count on N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from.",
       "placeholder": true
     },
@@ -733,18 +733,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick what NaBH₃CN reduces fastest in a reductive amination pot.",
+          "prompt": "A ketone and its iminium share a pot with NaBH₃CN. Decide which it reduces fastest.",
           "correctOptionId": "iminium",
           "options": [
             {
               "id": "iminium",
               "text": "The iminium C=N⁺",
-              "why": "The charged C=N⁺ is the better electrophile, and NaBH₃CN is mild enough to wait for it."
+              "why": "The charged C=N⁺ is the better electrophile. NaBH₃CN is mild enough to wait for it."
             },
             {
               "id": "ketone",
               "text": "The ketone C=O",
-              "why": "If it reduced the ketone first, the pot would make an alcohol and no amine."
+              "why": "If it reduced the ketone first, the pot would make an alcohol instead of an amine."
             },
             {
               "id": "both",
@@ -754,7 +754,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "NaBH₃CN reduces the iminium, not the C=O, so amine and carbonyl can share one pot.",
+      "explanation": "NaBH₃CN reduces the iminium but leaves the C=O alone. That means the amine and the carbonyl can go into one pot together.",
       "provenance": "scripts/u10_pools.py: the reductant's selectivity, a convention. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from.",
       "placeholder": true
     },
@@ -773,18 +773,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the pair that NaBH₃CN joins into this amine.",
+          "prompt": "NaBH₃CN joined two partners into this amine. Work back to the pair.",
           "correctOptionId": "one",
           "options": [
             {
               "id": "ol",
               "text": "Cyclohexanol and aniline",
-              "why": "An alcohol has no C=O, so no iminium forms and nothing is joined."
+              "why": "An alcohol has no C=O. Without one no iminium forms, so there is nothing to join."
             },
             {
               "id": "bz",
               "text": "Cyclohexanamine and benzaldehyde",
-              "why": "That puts a CH₂ between ring and N: N-benzylcyclohexanamine, one carbon too many."
+              "why": "Benzaldehyde would put a CH₂ between ring and N and give N-benzylcyclohexanamine, one carbon too many."
             },
             {
               "id": "one",
@@ -794,7 +794,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Work back from the C-N bond: the carbon on N that carries an H came from a C=O carbon.",
+      "explanation": "Start from the C-N bond and work back. The carbon on N that carries an H came from a C=O carbon, so that is where the C=O goes back on.",
       "provenance": "scripts/u10_pools.py: Rule R run forward on each pair. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from.",
       "placeholder": true
     },
@@ -814,18 +814,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "N,N-Dimethylbenzamide meets LiAlH₄, then water. Pick the product.",
+          "prompt": "Pick what is left once LiAlH₄ and then water have reduced N,N-dimethylbenzamide.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "amine",
               "text": "N,N-dimethyl-1-phenylmethanamine",
-              "why": "The C=O oxygen is removed and the carbon becomes CH₂. The C-N bond and both methyls stay."
+              "why": "The C=O oxygen goes, leaving that carbon as CH₂. The C-N bond and both methyls stay."
             },
             {
               "id": "alcohol",
               "text": "Phenylmethanol",
-              "why": "That would mean losing the N as an ester loses its OR. An amide loses its O instead."
+              "why": "An alcohol would mean losing the N the way an ester loses its OR. An amide loses its O instead."
             },
             {
               "id": "lost",
@@ -835,7 +835,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "LiAlH₄ turns C(=O)N into CH₂N.",
+      "explanation": "LiAlH₄ takes the O off an amide and leaves the N where it is. C(=O)N becomes CH₂N.",
       "provenance": "scripts/u10_pools.py: Rule D, amide. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: LiAlH4 removes an amide's O and keeps its C-N bond (an ester loses its OR instead).",
       "placeholder": true
     },
@@ -853,18 +853,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "N-Ethylacetamide meets LiAlH₄, then water. Pick the product.",
+          "prompt": "Follow N-ethylacetamide through LiAlH₄, then water, to the product.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "alcohol",
               "text": "Ethanol",
-              "why": "That would need the N to leave, which an amide does not do with LiAlH₄."
+              "why": "Ethanol would need the N to leave, which an amide does not do with LiAlH₄."
             },
             {
               "id": "amine",
               "text": "N-ethylethanamine",
-              "why": "The acetyl C=O becomes CH₂, so N now carries two ethyl groups."
+              "why": "The acetyl C=O becomes CH₂, which leaves N carrying two ethyl groups."
             },
             {
               "id": "cut",
@@ -874,7 +874,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A secondary amide gives a secondary amine.",
+      "explanation": "LiAlH₄ turns the C=O into CH₂ and leaves the N with every group it had. So a secondary amide comes out as a secondary amine.",
       "provenance": "scripts/u10_pools.py: Rule D, amide. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: LiAlH4 removes an amide's O and keeps its C-N bond (an ester loses its OR instead).",
       "placeholder": true
     },
@@ -892,18 +892,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Phenylacetamide meets LiAlH₄, then water. Pick the product.",
+          "prompt": "Choose the amine 2-phenylacetamide becomes with LiAlH₄, then water.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "short",
               "text": "Phenylmethanamine",
-              "why": "One carbon fewer is the Hofmann rearrangement. LiAlH₄ keeps the carbon."
+              "why": "One carbon fewer is the Hofmann rearrangement, while LiAlH₄ keeps the carbon."
             },
             {
               "id": "alcohol",
               "text": "2-phenylethan-1-ol",
-              "why": "The N stays bonded. Only the O leaves."
+              "why": "No alcohol forms, because the N stays bonded to its carbon."
             },
             {
               "id": "amine",
@@ -913,7 +913,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Amide reduction keeps the carbon count.",
+      "explanation": "Nothing leaves the chain. The C=O carbon stays put and becomes CH₂, so amide reduction keeps the carbon count.",
       "provenance": "scripts/u10_pools.py: Rule D, amide. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: LiAlH4 removes an amide's O and keeps its C-N bond (an ester loses its OR instead).",
       "placeholder": true
     },
@@ -931,28 +931,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pyrrolidin-2-one meets LiAlH₄, then water. Pick the product.",
+          "prompt": "LiAlH₄, then water, reduces the lactam pyrrolidin-2-one. Show what happens to its ring.",
           "correctOptionId": "ring",
           "options": [
             {
               "id": "open",
               "text": "Butan-1-amine",
-              "why": "Opening the ring would need the C-N bond to break, and it does not."
+              "why": "Opening the ring would need the C-N bond to break, but it does not."
             },
             {
               "id": "aminoalc",
               "text": "4-aminobutan-1-ol",
-              "why": "That is the ring opened and the C=O reduced, which an amide does not do here."
+              "why": "Here the ring has opened on top of the C=O reduction, which an amide does not do."
             },
             {
               "id": "ring",
               "text": "Pyrrolidine",
-              "why": "The ring C=O becomes CH₂ and the ring stays closed, because the C-N bond is never cut."
+              "why": "The ring C=O becomes CH₂ while the ring stays closed, because the C-N bond is never cut."
             }
           ]
         }
       },
-      "explanation": "A cyclic amide gives a cyclic amine.",
+      "explanation": "LiAlH₄ never cuts the C-N bond that holds the ring shut. So a cyclic amide comes out as a cyclic amine.",
       "provenance": "scripts/u10_pools.py: Rule D, amide. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: LiAlH4 removes an amide's O and keeps its C-N bond (an ester loses its OR instead).",
       "placeholder": true
     },
@@ -971,7 +971,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the amide whose LiAlH₄ reduction gives this amine.",
+          "prompt": "LiAlH₄ reduced an amide to this amine. Work back to the amide.",
           "correctOptionId": "acet",
           "options": [
             {
@@ -982,17 +982,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "form",
               "text": "N-cyclohexylformamide",
-              "why": "A formyl C=O becomes CH₃, giving N-methyl, one carbon short."
+              "why": "A formyl C=O becomes CH₃, which makes N-methyl, one carbon short."
             },
             {
               "id": "rev",
               "text": "N-ethylcyclohexanecarboxamide",
-              "why": "Here the C=O is on the ring side, so the product has a CH₂ between ring and N."
+              "why": "Here the C=O is on the ring side, which would leave a CH₂ between ring and N."
             }
           ]
         }
       },
-      "explanation": "Work back: the CH₂ next to N in the amine was the amide's C=O.",
+      "explanation": "Work back from the amine. The CH₂ next to N was the amide's C=O, because that carbon is the only one LiAlH₄ changes.",
       "provenance": "scripts/u10_pools.py: Rule D run forward on each option. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: LiAlH4 removes an amide's O and keeps its C-N bond (an ester loses its OR instead).",
       "placeholder": true
     },
@@ -1010,7 +1010,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick what stays the same when LiAlH₄ reduces an amide.",
+          "prompt": "LiAlH₄ reduces an amide. Decide what stays the same.",
           "correctOptionId": "pattern",
           "options": [
             {
@@ -1021,17 +1021,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "co",
               "text": "The C=O group",
-              "why": "The C=O is the part that changes: it becomes CH₂."
+              "why": "The C=O is the part that changes, since it becomes CH₂."
             },
             {
               "id": "count",
               "text": "Nothing, one carbon is lost",
-              "why": "No carbon is lost. Losing one is the Hofmann rearrangement."
+              "why": "No carbon is lost here, whereas losing one is what the Hofmann rearrangement does."
             }
           ]
         }
       },
-      "explanation": "Same carbons, same N substitution; only the C=O becomes CH₂.",
+      "explanation": "The carbons and the N substitution stay the same. Only the C=O becomes CH₂, because the O is the one atom that leaves.",
       "provenance": "scripts/u10_pools.py: Rule D on three amides, then N and C counts compared. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: LiAlH4 removes an amide's O and keeps its C-N bond (an ester loses its OR instead).",
       "placeholder": true
     },
@@ -1050,7 +1050,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Benzoyl chloride meets (CH₃)₂NH, then LiAlH₄ and water. Pick the product.",
+          "prompt": "Benzoyl chloride gets (CH₃)₂NH, then LiAlH₄ followed by water. Work out the product.",
           "correctOptionId": "amine",
           "options": [
             {
@@ -1061,7 +1061,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "amide",
               "text": "N,N-dimethylbenzamide",
-              "why": "That is the halfway point. LiAlH₄ then removes the amide's O."
+              "why": "The amide is the halfway point. LiAlH₄ then removes its O."
             },
             {
               "id": "alcohol",
@@ -1071,7 +1071,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Acyl chloride to amide, then amide to amine: two steps, and the new C-N bond is kept.",
+      "explanation": "Acyl chloride to amide, then amide to amine. The new C-N bond survives the second step, because LiAlH₄ removes the O and not the N.",
       "provenance": "scripts/u10_pools.py: acyl substitution by the amine, then Rule D. OpenStax Organic Chemistry ch. 21 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: an amine turns an acyl chloride into an amide (the Unit 8 rule); LiAlH4 removes an amide's O and keeps its C-N bond (an ester loses its OR instead).",
       "placeholder": true
     },
@@ -1091,13 +1091,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzonitrile meets LiAlH₄, then water. Pick the product.",
+          "prompt": "LiAlH₄, then water, works on benzonitrile's C≡N. Choose what that carbon becomes.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "anil",
               "text": "Aniline",
-              "why": "The nitrile carbon is not lost. It becomes the CH₂ between ring and N."
+              "why": "The nitrile carbon is not lost, since it becomes the CH₂ between ring and N."
             },
             {
               "id": "ald",
@@ -1107,12 +1107,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "amine",
               "text": "Phenylmethanamine",
-              "why": "Two hydrides add to the C≡N carbon. It ends as CH₂ bonded to NH₂."
+              "why": "The C≡N carbon ends as CH₂ bonded to NH₂ because two hydrides add to it."
             }
           ]
         }
       },
-      "explanation": "R-C≡N with LiAlH₄ gives R-CH₂-NH₂.",
+      "explanation": "LiAlH₄ gives the nitrile carbon two hydrides. It keeps its N, which is how R-C≡N becomes R-CH₂-NH₂.",
       "provenance": "scripts/u10_pools.py: Rule D, nitrile. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1131,28 +1131,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "1-Bromobutane meets NaCN, then LiAlH₄ and water. Pick the product.",
+          "prompt": "Name the amine 1-bromobutane gives after NaCN, then LiAlH₄, then water.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "short",
               "text": "Butan-1-amine",
-              "why": "That keeps four carbons. The cyanide carbon stays in the product."
+              "why": "Butan-1-amine keeps four carbons, but the cyanide carbon stays in the product."
             },
             {
               "id": "nitrile",
               "text": "Pentanenitrile",
-              "why": "That is the halfway point. LiAlH₄ reduces the C≡N."
+              "why": "Pentanenitrile is the halfway point, before LiAlH₄ reduces the C≡N."
             },
             {
               "id": "amine",
               "text": "Pentan-1-amine",
-              "why": "Cyanide adds one carbon by SN2, and reducing that C≡N gives CH₂NH₂. Four carbons become five."
+              "why": "Cyanide adds one carbon by SN2. Reducing that C≡N gives CH₂NH₂, so four carbons become five."
             }
           ]
         }
       },
-      "explanation": "NaCN then LiAlH₄: one more carbon, ending in CH₂NH₂.",
+      "explanation": "NaCN puts a C≡N on the chain, and LiAlH₄ turns it into CH₂NH₂. That CH₂ was the cyanide carbon, so the chain grows by one.",
       "provenance": "scripts/u10_pools.py: SN2 by cyanide, then Rule D. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
       "placeholder": true
     },
@@ -1171,28 +1171,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Bromobutane goes through NaCN, then LiAlH₄. Pick the carbon count change.",
+          "prompt": "1-Bromobutane goes through NaCN, then LiAlH₄. Pick the change in carbon count.",
           "correctOptionId": "plus",
           "options": [
             {
               "id": "zero",
               "text": "No change",
-              "why": "That is the azide route, which adds N and no carbon."
+              "why": "No change is the azide route, which adds N but no carbon."
             },
             {
               "id": "minus",
               "text": "One fewer carbon",
-              "why": "Losing a carbon is the Hofmann rearrangement, not this route."
+              "why": "Losing a carbon is what the Hofmann rearrangement does. This route adds one."
             },
             {
               "id": "plus",
               "text": "One more carbon",
-              "why": "The cyanide carbon joins the chain and becomes the CH₂ next to N."
+              "why": "The cyanide carbon joins the chain, ending up as the CH₂ next to N."
             }
           ]
         }
       },
-      "explanation": "The nitrile route lengthens the chain by one.",
+      "explanation": "Cyanide brings a carbon of its own. So the nitrile route ends one carbon longer than the halide it started from.",
       "provenance": "scripts/u10_pools.py: carbon counts of start and product. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
       "placeholder": true
     },
@@ -1211,28 +1211,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the nitrile whose LiAlH₄ reduction gives 2-phenylethan-1-amine.",
+          "prompt": "LiAlH₄ reduced a nitrile to 2-phenylethan-1-amine. Choose the nitrile.",
           "correctOptionId": "bn",
           "options": [
             {
               "id": "ph",
               "text": "Benzonitrile",
-              "why": "That gives one CH₂ between ring and N, benzylamine."
+              "why": "Benzonitrile gives one CH₂ between ring and N, benzylamine."
             },
             {
               "id": "pr",
               "text": "3-phenylpropanenitrile",
-              "why": "That gives three CH₂ between ring and N, one too many."
+              "why": "3-Phenylpropanenitrile gives three CH₂ between ring and N, one too many."
             },
             {
               "id": "bn",
               "text": "2-phenylacetonitrile",
-              "why": "Its C≡N carbon becomes the CH₂ next to N, and the ring CH₂ stays: two carbons between ring and N."
+              "why": "Its C≡N carbon becomes the CH₂ next to N and the ring CH₂ stays, so two carbons sit between ring and N."
             }
           ]
         }
       },
-      "explanation": "Work back: the CH₂ on N was the nitrile carbon.",
+      "explanation": "Work back from the amine. The CH₂ on N was once the nitrile carbon, so that is the carbon to turn back into C≡N.",
       "provenance": "scripts/u10_pools.py: Rule D run forward on each option. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1250,13 +1250,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Hexanedinitrile meets excess LiAlH₄, then water. Pick the product.",
+          "prompt": "Hexanedinitrile has a C≡N at each end. Show what excess LiAlH₄, then water, does to both.",
           "correctOptionId": "di",
           "options": [
             {
               "id": "half",
               "text": "6-aminohexanenitrile",
-              "why": "With excess LiAlH₄ the second C≡N is reduced too."
+              "why": "Excess LiAlH₄ reduces the second C≡N too."
             },
             {
               "id": "mono",
@@ -1271,7 +1271,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Every C≡N is reduced when the hydride is in excess.",
+      "explanation": "A dinitrile has two C≡N, and excess hydride reduces both. Each one becomes CH₂NH₂, which gives a diamine.",
       "provenance": "scripts/u10_pools.py: Rule D at every nitrile. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1289,13 +1289,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the amine class that every nitrile reduction gives.",
+          "prompt": "Name the class of amine every nitrile reduction gives.",
           "correctOptionId": "one",
           "options": [
             {
               "id": "one",
               "text": "Primary, R-CH₂-NH₂",
-              "why": "The N of a nitrile has only one carbon, and it keeps only that one."
+              "why": "The N of a nitrile has only one carbon on it. Reduction adds H, not carbon."
             },
             {
               "id": "two",
@@ -1305,12 +1305,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "three",
               "text": "Tertiary",
-              "why": "A tertiary amine needs three carbons on N. A nitrile's N has one."
+              "why": "A tertiary amine needs three carbons on N, but a nitrile's N has one."
             }
           ]
         }
       },
-      "explanation": "Nitrile reduction is a clean primary amine route.",
+      "explanation": "In nitrile reduction the N starts with one carbon and never gains another, which is how the route gives a clean primary amine.",
       "provenance": "scripts/u10_pools.py: Rule D on three nitriles, then the C count on N. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1331,28 +1331,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Nitrobenzene meets Fe and HCl, then base. Pick the product.",
+          "prompt": "Fe and HCl, then base, reduce nitrobenzene. Pick the compound you isolate.",
           "correctOptionId": "anil",
           "options": [
             {
               "id": "noso",
               "text": "Nitrosobenzene",
-              "why": "N=O is partway down. The metal and acid take the N all the way to NH₂."
+              "why": "N=O is partway down. The metal in acid takes the N all the way to NH₂."
             },
             {
               "id": "chx",
               "text": "Cyclohexanamine",
-              "why": "The ring is not reduced. Only the nitro group changes."
+              "why": "The ring is not reduced, since only the nitro group changes."
             },
             {
               "id": "anil",
               "text": "Aniline",
-              "why": "Both O atoms leave and the N gains two H. The ring stays aromatic."
+              "why": "Both O atoms leave while the N gains two H. The ring stays aromatic."
             }
           ]
         }
       },
-      "explanation": "Ar-NO₂ to Ar-NH₂: the standard way onto an aryl amine.",
+      "explanation": "Nitration is what puts an N on the ring in the first place. Reducing that Ar-NO₂ to Ar-NH₂ is the standard way to an aryl amine.",
       "provenance": "scripts/u10_pools.py: Rule D, nitro. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Fe or Sn with HCl, or H2 over Pd, reduce an aryl NO2 and leave the ring and a CO2H alone.",
       "placeholder": true
     },
@@ -1371,13 +1371,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Methyl-4-nitrobenzene meets H₂ over Pd. Pick the product.",
+          "prompt": "H₂ over Pd reduces 1-methyl-4-nitrobenzene. Find the one part of it that changes.",
           "correctOptionId": "tol",
           "options": [
             {
               "id": "lost",
               "text": "Toluene",
-              "why": "The N stays on the ring. It is reduced, not removed."
+              "why": "The N stays on the ring, because reduction changes it without removing it."
             },
             {
               "id": "tol",
@@ -1392,7 +1392,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Catalytic hydrogenation also reduces Ar-NO₂ to Ar-NH₂.",
+      "explanation": "H₂ over Pd reduces Ar-NO₂ to Ar-NH₂ as well. It is a second route to the same amine that metal and acid give.",
       "provenance": "scripts/u10_pools.py: Rule D, nitro. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Fe or Sn with HCl, or H2 over Pd, reduce an aryl NO2 and leave the ring and a CO2H alone.",
       "placeholder": true
     },
@@ -1417,7 +1417,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "a",
               "text": "From +3 to −3",
-              "why": "Three bonds to O count +3 for nitro N, plus its charge, minus its C. In aniline N has only C and H bonds: −3."
+              "why": "Three bonds to O count +3 for nitro N, plus its charge, minus its C. In aniline N has only C and H bonds, which puts it at −3."
             },
             {
               "id": "b",
@@ -1427,12 +1427,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "From +3 to 0",
-              "why": "Aniline's N carries two H and a C, all less electronegative, so it sits at −3, not 0."
+              "why": "Aniline's N carries two H and a C, all less electronegative, so it sits at −3."
             }
           ]
         }
       },
-      "explanation": "Six electrons gained by N: this is a reduction, as the reagents say.",
+      "explanation": "On the way from NO₂ to NH₂ the N gains six electrons. That makes it a reduction, which is what the reagents say too.",
       "provenance": "scripts/u10_pools.py: N oxidation state counted from bonds and charge. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1451,28 +1451,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1,3-Dinitrobenzene meets excess H₂ over Pd. Pick the product.",
+          "prompt": "Run 1,3-dinitrobenzene under excess H₂ over Pd. Say what is left on the ring.",
           "correctOptionId": "di",
           "options": [
             {
               "id": "half",
               "text": "3-nitroaniline",
-              "why": "That reduces only one. Excess H₂ takes both."
+              "why": "3-Nitroaniline has only one group reduced, but excess H₂ takes both."
             },
             {
               "id": "one",
               "text": "Aniline",
-              "why": "Neither N is removed. Both stay on the ring as NH₂."
+              "why": "Both N stay on the ring as NH₂, since neither one leaves."
             },
             {
               "id": "di",
               "text": "Benzene-1,3-diamine",
-              "why": "With excess H₂ both nitro groups are reduced, each to NH₂."
+              "why": "Excess H₂ reduces both nitro groups, each to NH₂."
             }
           ]
         }
       },
-      "explanation": "Every Ar-NO₂ becomes Ar-NH₂.",
+      "explanation": "There is enough H₂ to reduce every NO₂ on the ring. So each Ar-NO₂ becomes Ar-NH₂.",
       "provenance": "scripts/u10_pools.py: Rule D at every nitro group. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Fe or Sn with HCl, or H2 over Pd, reduce an aryl NO2 and leave the ring and a CO2H alone.",
       "placeholder": true
     },
@@ -1491,13 +1491,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "4-Nitrobenzoic acid meets Sn and HCl, then neutral workup. Pick the product.",
+          "prompt": "4-Nitrobenzoic acid gets Sn and HCl, then neutral workup. Decide which groups change.",
           "correctOptionId": "paba",
           "options": [
             {
               "id": "decarb",
               "text": "Aniline",
-              "why": "The CO₂H is not lost. Only the nitro group reacts."
+              "why": "The CO₂H is not lost, because only the nitro group reacts."
             },
             {
               "id": "paba",
@@ -1507,12 +1507,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "alc",
               "text": "(4-aminophenyl)methanol",
-              "why": "Reducing CO₂H to CH₂OH needs LiAlH₄. Metal and acid leave it."
+              "why": "Reducing CO₂H to CH₂OH needs LiAlH₄. Metal with acid leaves it alone."
             }
           ]
         }
       },
-      "explanation": "Metal and acid are selective for Ar-NO₂.",
+      "explanation": "Metal and acid are selective for Ar-NO₂. So a CO₂H on the same ring comes through unchanged.",
       "provenance": "scripts/u10_pools.py: Rule D, nitro, at the one NO₂. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Fe or Sn with HCl, or H2 over Pd, reduce an aryl NO2 and leave the ring and a CO2H alone.",
       "placeholder": true
     },
@@ -1531,13 +1531,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Reducing Ar-NO₂ to Ar-NH₂ changes the ring. Pick how.",
+          "prompt": "Reducing Ar-NO₂ to Ar-NH₂ changes the ring. Decide how its directing changes.",
           "correctOptionId": "flip",
           "options": [
             {
               "id": "none",
               "text": "No change in how it directs",
-              "why": "The two groups direct in opposite ways, which is why the reduction is so useful in a synthesis."
+              "why": "The two groups direct in opposite ways, which is what makes the reduction useful in a synthesis."
             },
             {
               "id": "flip",
@@ -1547,12 +1547,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "back",
               "text": "Activating o/p to deactivating meta",
-              "why": "That is the wrong way round. NO₂ is the deactivating one."
+              "why": "This is the wrong way round, since NO₂ is the deactivating one."
             }
           ]
         }
       },
-      "explanation": "One reduction flips a meta director into an ortho/para director.",
+      "explanation": "NO₂ pulls electrons out of the ring and NH₂ pushes its lone pair in. So one reduction turns a meta director into an ortho/para director.",
       "provenance": "scripts/u10_pools.py: Rule D, then each group read by SMARTS against the Unit 3 table. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 is a deactivating meta director and NH2 an activating ortho/para director (the Unit 3 rubric).",
       "placeholder": true
     },
@@ -1572,7 +1572,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Bromobenzene: HNO₃ and H₂SO₄, then Sn and HCl. Pick the product.",
+          "prompt": "Bromobenzene goes through HNO₃ with H₂SO₄, then Sn with HCl. Pick the product.",
           "correctOptionId": "para",
           "options": [
             {
@@ -1583,17 +1583,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "nitro",
               "text": "1-bromo-4-nitrobenzene",
-              "why": "That is the halfway point. Sn and HCl reduce the NO₂ to NH₂."
+              "why": "1-Bromo-4-nitrobenzene is the halfway point. Sn and HCl go on to reduce the NO₂ to NH₂."
             },
             {
               "id": "para",
               "text": "4-bromoaniline",
-              "why": "Br directs the NO₂ ortho and para, para mostly, and Sn with HCl then reduces it to NH₂."
+              "why": "Br directs the NO₂ ortho and para, para mostly. Sn with HCl then reduces it to NH₂."
             }
           ]
         }
       },
-      "explanation": "Nitrate where the ring directs, then reduce: the NH₂ lands where the NO₂ went.",
+      "explanation": "Nitrate where the ring directs, then reduce. Reduction does not move the N, which means the NH₂ lands where the NO₂ went.",
       "provenance": "scripts/u10_pools.py: EAS position counted by RDKit, then Rule D. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 directs meta; Br, NHAc and NH2 direct ortho and para, the para product taken as the major one; Br2 on free aniline takes every ortho and para C-H (the Unit 3 rubric); Fe or Sn with HCl, or H2 over Pd, reduce an aryl NO2 and leave the ring and a CO2H alone.",
       "placeholder": true
     },
@@ -1613,29 +1613,29 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the order that turns benzene into 3-bromoaniline.",
+          "prompt": "Benzene must become 3-bromoaniline. Put the steps in order.",
           "brief": "Nitrate = HNO₃, H₂SO₄. Brominate = Br₂, FeBr₃. Reduce = Sn, HCl.",
           "correctOptionId": "nbr",
           "options": [
             {
               "id": "nbr",
               "text": "Nitrate, brominate, reduce",
-              "why": "NO₂ goes on first and sends the Br meta. Reducing last turns NO₂ into NH₂, meta to Br."
+              "why": "NO₂ goes on first, so it sends the Br meta. Reducing last turns NO₂ into NH₂, meta to Br."
             },
             {
               "id": "brn",
               "text": "Brominate, nitrate, reduce",
-              "why": "Br goes on first and sends the NO₂ para: that makes 4-bromoaniline."
+              "why": "Br goes on first, which sends the NO₂ para. The route ends at 4-bromoaniline."
             },
             {
               "id": "nrb",
               "text": "Nitrate, reduce, brominate",
-              "why": "Reducing first gives aniline, and Br₂ then takes all three ortho and para C-H: 2,4,6-tribromoaniline."
+              "why": "Reducing first gives aniline. Br₂ then takes all three ortho and para C-H to make 2,4,6-tribromoaniline."
             }
           ]
         }
       },
-      "explanation": "Order sets position: put on the meta director while it is still NO₂, and reduce it last.",
+      "explanation": "While the group is still NO₂, it directs meta. Brominate then, and reduce last, because NH₂ would send the Br ortho/para.",
       "provenance": "scripts/u10_pools.py: each order run step by step: EAS position counted by RDKit, Rule D. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 directs meta; Br, NHAc and NH2 direct ortho and para, the para product taken as the major one; Br2 on free aniline takes every ortho and para C-H (the Unit 3 rubric).",
       "placeholder": true
     },
@@ -1655,7 +1655,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Aniline meets NaNO₂ and HCl, cold. Pick the product.",
+          "prompt": "Choose what cold NaNO₂ and HCl turn aniline's NH₂ into.",
           "correctOptionId": "dz",
           "options": [
             {
@@ -1666,17 +1666,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "dz",
               "text": "Benzenediazonium",
-              "why": "The NH₂ becomes N≡N⁺ on the same ring carbon: the diazonium ion."
+              "why": "The NH₂ becomes N≡N⁺ on the same ring carbon, which is the diazonium ion."
             },
             {
               "id": "nitro",
               "text": "Nitrobenzene",
-              "why": "NaNO₂ does not oxidise the N to NO₂. It turns NH₂ into N≡N⁺."
+              "why": "NaNO₂ turns NH₂ into N≡N⁺. It does not oxidise the N to NO₂."
             }
           ]
         }
       },
-      "explanation": "Ar-NH₂ with NaNO₂ and HCl at 0 to 5 °C gives Ar-N₂⁺.",
+      "explanation": "Ar-NH₂ with NaNO₂ and HCl at 0 to 5 °C gives Ar-N₂⁺. The cold matters because the salt falls apart when warm.",
       "provenance": "scripts/u10_pools.py: Rule Z, diazotisation. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: only a primary aryl amine gives a diazonium salt that lasts long enough to use.",
       "placeholder": true
     },
@@ -1694,28 +1694,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "4-Methylaniline meets NaNO₂ and HCl, cold. Pick the product.",
+          "prompt": "4-Methylaniline gets cold NaNO₂ and HCl. Find what sits para to the methyl afterwards.",
           "correctOptionId": "dz",
           "options": [
             {
               "id": "dz",
               "text": "4-methylbenzenediazonium",
-              "why": "Only the NH₂ changes. The methyl stays para to the new N≡N⁺."
+              "why": "Only the NH₂ changes, which leaves the methyl para to the new N≡N⁺."
             },
             {
               "id": "lost",
               "text": "Benzenediazonium",
-              "why": "The methyl is not touched."
+              "why": "Nothing in these conditions touches the methyl, but this ring has lost it."
             },
             {
               "id": "nitro",
               "text": "1-methyl-4-nitrobenzene",
-              "why": "The N is not oxidised to NO₂."
+              "why": "The N becomes N≡N⁺ and is not oxidised to NO₂."
             }
           ]
         }
       },
-      "explanation": "The rest of the ring rides along unchanged.",
+      "explanation": "NaNO₂ and HCl react with the NH₂ and nothing else, so the methyl rides along, still para to the new N≡N⁺.",
       "provenance": "scripts/u10_pools.py: Rule Z, diazotisation. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: only a primary aryl amine gives a diazonium salt that lasts long enough to use.",
       "placeholder": true
     },
@@ -1734,33 +1734,33 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the amine that gives an aryl diazonium salt with NaNO₂ and HCl.",
+          "prompt": "Spot the amine that NaNO₂ and HCl turn into an aryl diazonium salt.",
           "correctOptionId": "br",
           "options": [
             {
               "id": "nme",
               "text": "N-methylaniline",
-              "why": "A secondary amine has only one N-H, so it cannot reach N≡N⁺."
+              "why": "A secondary amine has only one N-H, but reaching N≡N⁺ takes two."
             },
             {
               "id": "chx",
               "text": "Cyclohexanamine",
-              "why": "An alkyl diazonium ion loses N₂ almost at once, so it is never kept as a salt."
+              "why": "An alkyl diazonium ion is never kept as a salt, because it loses N₂ almost at once."
             },
             {
               "id": "nme2",
               "text": "N,N-dimethylaniline",
-              "why": "A tertiary amine has no N-H at all."
+              "why": "A tertiary amine has no N-H at all, which rules out N≡N⁺."
             },
             {
               "id": "br",
               "text": "4-bromoaniline",
-              "why": "A primary NH₂ on a ring: both N-H can go, leaving Ar-N≡N⁺."
+              "why": "Its primary NH₂ sits on a ring, so both N-H can go to leave Ar-N≡N⁺."
             }
           ]
         }
       },
-      "explanation": "Only a primary aryl amine gives a usable diazonium salt.",
+      "explanation": "Reaching N≡N⁺ takes two N-H, so the amine has to be primary. It also has to sit on an aromatic ring. An alkyl diazonium ion, like the one cyclohexanamine would give, loses N₂ almost at once, while the aryl salt lasts long enough to use.",
       "provenance": "scripts/u10_pools.py: Rule Z SMARTS, primary aryl NH₂ only. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: only a primary aryl amine gives a diazonium salt that lasts long enough to use.",
       "placeholder": true
     },
@@ -1778,18 +1778,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzenediazonium becomes chlorobenzene. Pick what leaves.",
+          "prompt": "Benzenediazonium becomes chlorobenzene. Name what leaves.",
           "correctOptionId": "n2",
           "options": [
             {
               "id": "no2",
               "text": "Nitrite, NO₂⁻",
-              "why": "No O is bonded to the diazonium N. Nitrite was the reagent, not the leaving group."
+              "why": "The diazonium N carries no O. Nitrite was the reagent that made the salt."
             },
             {
               "id": "n2",
               "text": "N₂ gas",
-              "why": "Both N atoms leave together as N₂, a very stable molecule. That is why the group is such a good leaving group."
+              "why": "Both N atoms leave together as N₂, a very stable molecule, which makes the group a very good leaving group."
             },
             {
               "id": "nh3",
@@ -1799,7 +1799,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Ar-N₂⁺ swaps N₂ for a new group.",
+      "explanation": "N₂ is so stable that it leaves easily. That lets Ar-N₂⁺ swap it for a new group.",
       "provenance": "scripts/u10_pools.py: atom and charge balance on the substitution. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1817,13 +1817,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the bond between the two N atoms in Ar-N₂⁺.",
+          "prompt": "In Ar-N₂⁺ two N atoms bond to each other. Decide what kind of bond joins them.",
           "correctOptionId": "triple",
           "options": [
             {
               "id": "triple",
               "text": "A triple bond",
-              "why": "N≡N⁺: the inner N carries the + charge and four bonds, the outer N a lone pair."
+              "why": "In N≡N⁺ the inner N, with four bonds, carries the + charge. The outer N keeps a lone pair."
             },
             {
               "id": "double",
@@ -1833,12 +1833,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "single",
               "text": "A single bond",
-              "why": "N-N single is a hydrazine. The diazonium N are joined much more tightly."
+              "why": "N-N single is a hydrazine. The two N of a diazonium ion hold together much more tightly."
             }
           ]
         }
       },
-      "explanation": "Diazonium: N≡N⁺, the same bond as in N₂ itself.",
+      "explanation": "A diazonium group is N≡N⁺, the same bond as in N₂ itself. When it goes, N₂ leaves in one piece.",
       "provenance": "scripts/u10_pools.py: bond order read off the RDKit graph. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1856,7 +1856,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the amine that NaNO₂ and HCl turn into this diazonium salt.",
+          "prompt": "NaNO₂ and HCl made this diazonium salt. Work back to the amine.",
           "correctOptionId": "p",
           "options": [
             {
@@ -1872,12 +1872,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "m",
               "text": "3-chloroaniline",
-              "why": "That puts the Cl meta to the N. Diazotisation moves nothing."
+              "why": "3-Chloroaniline has the Cl meta to the N, but diazotisation moves nothing."
             }
           ]
         }
       },
-      "explanation": "Work back: put NH₂ where the N≡N⁺ is.",
+      "explanation": "Diazotisation changes the N but leaves it on the same carbon. To work back, put NH₂ where the N≡N⁺ is.",
       "provenance": "scripts/u10_pools.py: Rule Z run forward on each option. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: only a primary aryl amine gives a diazonium salt that lasts long enough to use.",
       "placeholder": true
     },
@@ -1895,28 +1895,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Aniline meets NaNO₂ and HCl at 40 °C in water. Pick the main product.",
+          "prompt": "Mix aniline with NaNO₂ and HCl at 40 °C in water. Find the main product.",
           "correctOptionId": "oh",
           "options": [
             {
               "id": "cl",
               "text": "Chlorobenzene",
-              "why": "Cl⁻ is only the counter-ion. Without CuCl, water is what replaces the N₂."
+              "why": "Cl⁻ is only the counter-ion, so without CuCl water is what replaces the N₂."
             },
             {
               "id": "oh",
               "text": "Phenol",
-              "why": "Warm, the diazonium salt loses N₂ as fast as it forms, and water takes that ring carbon: phenol."
+              "why": "Warm, the diazonium salt loses N₂ as fast as it forms. Water then takes that ring carbon to give phenol."
             },
             {
               "id": "dz",
               "text": "Benzenediazonium",
-              "why": "That salt is kept only at 0 to 5 °C. At 40 °C in water it does not last."
+              "why": "The salt is kept only at 0 to 5 °C. At 40 °C in water it does not last."
             }
           ]
         }
       },
-      "explanation": "Keep it cold: a warm diazonium salt in water turns into the phenol.",
+      "explanation": "Keep it cold. A warm diazonium salt in water turns into the phenol, so the salt is kept at 0 to 5 °C.",
       "provenance": "scripts/u10_pools.py: Rule Z, then water on the diazonium salt. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: an aryl diazonium salt is kept at 0 to 5 °C; warmer, in water, it loses N2 and water gives the phenol.",
       "placeholder": true
     },
@@ -1935,28 +1935,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "N-Methylaniline meets NaNO₂ and HCl, cold. Pick the product.",
+          "prompt": "N-Methylaniline reacts with cold NaNO₂ and HCl. Show where the N=O ends up.",
           "correctOptionId": "nno",
           "options": [
             {
               "id": "nno",
               "text": "PhN(CH₃)-N=O",
-              "why": "Its one N-H is swapped for N=O. With no second N-H to lose, it stops at this N-nitrosamine."
+              "why": "N=O takes the place of its one N-H. With no second N-H to lose, it stops at this N-nitrosamine."
             },
             {
               "id": "dz",
               "text": "Benzenediazonium",
-              "why": "The N-CH₃ bond does not break, so the N can never reach N≡N⁺."
+              "why": "The N can never reach N≡N⁺, because the N-CH₃ bond does not break."
             },
             {
               "id": "ring",
               "text": "N-methyl-4-nitrosoaniline",
-              "why": "The N-H is where the N=O goes, not the ring."
+              "why": "The N=O goes on in place of the N-H. The ring is left alone."
             }
           ]
         }
       },
-      "explanation": "A secondary amine with NaNO₂ and HCl stops at R₂N-N=O, never a diazonium salt.",
+      "explanation": "A secondary amine has only one N-H, and getting to a diazonium salt takes a second. So NaNO₂ and HCl stop at R₂N-N=O.",
       "provenance": "scripts/u10_pools.py: N-nitrosation edit on the one N-H. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a secondary amine with NaNO2 and HCl stops at the N-nitrosamine, R2N-N=O: it has no second N-H to lose.",
       "placeholder": true
     },
@@ -1976,28 +1976,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzenediazonium meets CuCN. Pick the product.",
+          "prompt": "Add CuCN to benzenediazonium and pick the product.",
           "correctOptionId": "cn",
           "options": [
             {
               "id": "cl",
               "text": "Chlorobenzene",
-              "why": "The Cl⁻ counter-ion is not the reagent. The copper salt sets the group."
+              "why": "The Cl⁻ counter-ion is not the reagent, since the copper salt sets the group."
             },
             {
               "id": "oh",
               "text": "Phenol",
-              "why": "OH needs warm water, not CuCN."
+              "why": "OH needs warm water, but the reagent here is CuCN."
             },
             {
               "id": "cn",
               "text": "Benzonitrile",
-              "why": "N₂ leaves and the copper salt delivers CN to that ring carbon."
+              "why": "N₂ leaves, then the copper salt delivers CN to that ring carbon."
             }
           ]
         }
       },
-      "explanation": "CuCN on Ar-N₂⁺ gives Ar-CN.",
+      "explanation": "Which group replaces N₂ depends on the copper salt. CuCN brings CN, and Ar-N₂⁺ becomes Ar-CN.",
       "provenance": "scripts/u10_pools.py: Rule Z, the reagent table. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
       "placeholder": true
     },
@@ -2015,28 +2015,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "4-Methylbenzenediazonium meets KI. Pick the product.",
+          "prompt": "Name the group KI puts where the N₂ of 4-methylbenzenediazonium was.",
           "correctOptionId": "i",
           "options": [
             {
               "id": "h",
               "text": "Toluene",
-              "why": "That is the H₃PO₂ product."
+              "why": "Toluene is what H₃PO₂ gives, by putting H where the N₂ was."
             },
             {
               "id": "i",
               "text": "1-iodo-4-methylbenzene",
-              "why": "Iodide replaces N₂ directly. No copper is needed for I."
+              "why": "Iodide replaces N₂ directly, without any copper."
             },
             {
               "id": "oh",
               "text": "4-methylphenol",
-              "why": "That is the warm water product."
+              "why": "4-Methylphenol is the warm water product, but this reaction has no water in it."
             }
           ]
         }
       },
-      "explanation": "KI on Ar-N₂⁺ gives Ar-I.",
+      "explanation": "KI on Ar-N₂⁺ gives Ar-I. Iodide replaces N₂ on its own, which is why it needs no copper.",
       "provenance": "scripts/u10_pools.py: Rule Z, the reagent table. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
       "placeholder": true
     },
@@ -2054,13 +2054,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "4-Methylbenzenediazonium meets H₃PO₂. Pick the product.",
+          "prompt": "H₃PO₂ reacts with 4-methylbenzenediazonium. Pick the compound left behind.",
           "correctOptionId": "h",
           "options": [
             {
               "id": "oh",
               "text": "4-methylphenol",
-              "why": "OH comes from warm water, not H₃PO₂."
+              "why": "OH comes from warm water, whereas H₃PO₂ delivers H."
             },
             {
               "id": "h",
@@ -2070,12 +2070,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "nh2",
               "text": "4-methylaniline",
-              "why": "H₃PO₂ does not give the NH₂ back. It removes the N."
+              "why": "H₃PO₂ does not give the NH₂ back, because it removes the N."
             }
           ]
         }
       },
-      "explanation": "H₃PO₂ deletes the group: the NH₂ was only a temporary director.",
+      "explanation": "H₃PO₂ deletes the group outright. That means an NH₂ can do a job as a temporary director and then be taken off.",
       "provenance": "scripts/u10_pools.py: Rule Z, the reagent table. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
       "placeholder": true
     },
@@ -2093,13 +2093,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "3-Nitrobenzenediazonium is warmed in water. Pick the product.",
+          "prompt": "Warming 3-nitrobenzenediazonium in water swaps out the N₂. Pick what goes in.",
           "correctOptionId": "oh",
           "options": [
             {
               "id": "h",
               "text": "Nitrobenzene",
-              "why": "That is the H₃PO₂ product."
+              "why": "Nitrobenzene is the H₃PO₂ product, with H where the N₂ was."
             },
             {
               "id": "oh",
@@ -2109,12 +2109,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "nh2",
               "text": "3-nitroaniline",
-              "why": "The NH₂ does not come back. Water gives OH."
+              "why": "The NH₂ does not come back, since water gives OH."
             }
           ]
         }
       },
-      "explanation": "Warm water on Ar-N₂⁺ gives a phenol.",
+      "explanation": "Once N₂ has left, water is the nucleophile on hand. Warm water on Ar-N₂⁺ gives a phenol.",
       "provenance": "scripts/u10_pools.py: Rule Z, the reagent table. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
       "placeholder": true
     },
@@ -2134,7 +2134,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Aniline: excess Br₂, then NaNO₂ and HCl, then H₃PO₂. Pick the product.",
+          "prompt": "Aniline gets excess Br₂, then NaNO₂ with HCl, then H₃PO₂. Show where the Br end up.",
           "correctOptionId": "135",
           "options": [
             {
@@ -2150,12 +2150,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "135",
               "text": "1,3,5-tribromobenzene",
-              "why": "NH₂ sends Br to both ortho and the para carbon, then the N is removed: three Br, each meta to the others."
+              "why": "NH₂ sends Br to both ortho carbons and the para carbon. Then the N comes off, so three Br are left, each meta to the others."
             }
           ]
         }
       },
-      "explanation": "NH₂ as a temporary director: place the groups, then delete it.",
+      "explanation": "Use NH₂ as a temporary director. It places the groups and is then deleted, which is how three Br end up meta to each other.",
       "provenance": "scripts/u10_pools.py: ortho and para counted by RDKit, Rule Z, then the reagent table. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken; the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
       "placeholder": true
     },
@@ -2175,19 +2175,19 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the order that turns benzene into 3-bromophenol.",
+          "prompt": "Benzene must become 3-bromophenol. Choose the order of steps.",
           "brief": "Nitrate = HNO₃, H₂SO₄. Brominate = Br₂, FeBr₃. Reduce = Sn, HCl. Diazotise = NaNO₂, HCl. Warm = H₂O, heat.",
           "correctOptionId": "nbr",
           "options": [
             {
               "id": "nbr",
               "text": "Nitrate, brominate, reduce, diazotise, warm",
-              "why": "NO₂ sends the Br meta, then NO₂ becomes NH₂, then N₂⁺, then OH: OH and Br end meta."
+              "why": "NO₂ sends the Br meta. It then becomes NH₂, then N₂⁺, then OH, which leaves the OH meta to the Br."
             },
             {
               "id": "brn",
               "text": "Brominate, nitrate, reduce, diazotise, warm",
-              "why": "Br first sends the NO₂ para, so the OH ends para to Br: 4-bromophenol."
+              "why": "Br first sends the NO₂ para, so the OH ends para to Br in 4-bromophenol."
             },
             {
               "id": "nrb",
@@ -2197,7 +2197,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "OH cannot go straight onto the meta carbon: place a NO₂, let it direct, then turn it into OH through N₂⁺.",
+      "explanation": "There is no way to put OH straight onto the meta carbon. Place a NO₂ first, since it directs meta, then turn it into OH through N₂⁺.",
       "provenance": "scripts/u10_pools.py: each order run step by step: EAS position counted by RDKit, Rule D, Rule Z, the reagent table. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 directs meta; Br, NHAc and NH2 direct ortho and para, the para product taken as the major one; Br2 on free aniline takes every ortho and para C-H (the Unit 3 rubric); the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
       "placeholder": true
     },
@@ -2215,7 +2215,7 @@ export const U10_POOLS: UnitPools = {
         ],
         "presentation": "columns",
         "prompt": "Match each reagent to what it makes from benzenediazonium.",
-        "brief": "Each reagent swaps N₂ for a different group. This list is learned member by member.",
+        "brief": "Each reagent swaps N₂ for a different group. You learn this list one member at a time.",
         "pairs": [
           {
             "id": "cucl",
@@ -2245,7 +2245,7 @@ export const U10_POOLS: UnitPools = {
             "id": "hbf4",
             "left": "HBF₄, heat",
             "right": "Fluorobenzene",
-            "why": "The tetrafluoroborate salt loses N₂ and BF₃ on heating, leaving F."
+            "why": "On heating, the tetrafluoroborate salt loses N₂ and BF₃, which leaves F on the ring."
           },
           {
             "id": "h3po2",
@@ -2255,7 +2255,7 @@ export const U10_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "Cl, Br, CN with copper; I with KI; F with HBF₄ and heat; H with H₃PO₂.",
+      "explanation": "Copper brings in Cl, Br or CN. KI brings in I, HBF₄ with heat gives F, and H₃PO₂ gives H. Each works because N₂ leaves and the reagent supplies what takes its place.",
       "provenance": "scripts/u10_pools.py: Rule Z run per reagent, product read against OPSIN. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H."
     }),
   ],
@@ -2275,7 +2275,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Aniline meets acetic anhydride. Pick the product.",
+          "prompt": "Aniline has a ring and an NH₂. Decide where acetic anhydride puts its acetyl group.",
           "correctOptionId": "amide",
           "options": [
             {
@@ -2286,17 +2286,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "ester",
               "text": "Phenyl acetate",
-              "why": "Aniline has no O to acylate."
+              "why": "An ester would need an O to acylate, but aniline has none."
             },
             {
               "id": "amide",
               "text": "N-phenylacetamide",
-              "why": "The N lone pair attacks the anhydride, and N gains an acetyl group: an amide."
+              "why": "The N lone pair attacks the anhydride. N gains an acetyl group, which makes it an amide."
             }
           ]
         }
       },
-      "explanation": "Ac₂O turns Ar-NH₂ into Ar-NHAc.",
+      "explanation": "Ac₂O reacts at the N because N is the best nucleophile in the molecule. Ar-NH₂ becomes Ar-NHAc.",
       "provenance": "scripts/u10_pools.py: N acylation edit. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2315,13 +2315,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Aniline meets excess Br₂. Pick the product.",
+          "prompt": "Add excess Br₂ to aniline. Count the Br that go on, and say where.",
           "correctOptionId": "tri",
           "options": [
             {
               "id": "tri",
               "text": "2,4,6-tribromoaniline",
-              "why": "NH₂ activates the ring so strongly that every ortho and para C-H is brominated."
+              "why": "NH₂ activates the ring so strongly that Br goes on at every ortho and para C-H."
             },
             {
               "id": "mono",
@@ -2331,12 +2331,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "meta",
               "text": "3-bromoaniline",
-              "why": "NH₂ directs ortho and para, not meta."
+              "why": "NH₂ directs ortho and para, which leaves meta untouched."
             }
           ]
         }
       },
-      "explanation": "Free aniline is too activated to stop at one Br.",
+      "explanation": "Free aniline will not stop at one Br. Its NH₂ pushes its lone pair straight into the ring, which leaves the ring too activated to stop.",
       "provenance": "scripts/u10_pools.py: ortho and para counted by RDKit. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken.",
       "placeholder": true
     },
@@ -2355,13 +2355,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "N-Phenylacetamide meets Br₂. Pick the major product.",
+          "prompt": "N-Phenylacetamide reacts with Br₂. Choose the major product.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "para",
               "text": "N-(4-bromophenyl)acetamide",
-              "why": "NHAc still directs ortho and para, but more gently, and the bulky group favours para. One Br."
+              "why": "NHAc still directs ortho and para, but more gently. The bulky group favours para, so one Br goes on there."
             },
             {
               "id": "tri",
@@ -2376,7 +2376,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Protected aniline brominates once, para.",
+      "explanation": "Sharing the N lone pair with the C=O calms the ring down, so protected aniline brominates once, para.",
       "provenance": "scripts/u10_pools.py: para position counted by RDKit. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken.",
       "placeholder": true
     },
@@ -2395,18 +2395,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Aniline: Ac₂O, then Br₂, then H₃O⁺ with heat. Pick the product.",
+          "prompt": "Run aniline through Ac₂O, then Br₂, then H₃O⁺ with heat. Work out the product.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "tri",
               "text": "2,4,6-tribromoaniline",
-              "why": "That is what happens without the acetyl step."
+              "why": "2,4,6-Tribromoaniline is what happens without the acetyl step."
             },
             {
               "id": "amide",
               "text": "N-(4-bromophenyl)acetamide",
-              "why": "The last step, acid and heat, removes the acetyl group."
+              "why": "The amide does not survive the last step, where hot acid removes the acetyl group."
             },
             {
               "id": "para",
@@ -2416,7 +2416,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Protect, react, deprotect.",
+      "explanation": "Protect the N, run the reaction, then take the protecting group off, so the ring reacts once and the NH₂ comes back at the end.",
       "provenance": "scripts/u10_pools.py: acylation, para bromination, then amide hydrolysis. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken.",
       "placeholder": true
     },
@@ -2435,7 +2435,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick why the acetyl group calms the aniline ring.",
+          "prompt": "Explain why the acetyl group calms the aniline ring.",
           "correctOptionId": "shared",
           "options": [
             {
@@ -2445,18 +2445,18 @@ export const U10_POOLS: UnitPools = {
             },
             {
               "id": "shared",
-              "text": "The N lone pair is shared with C=O",
-              "why": "The amide C=O pulls on the lone pair, so less of it pushes into the ring."
+              "text": "The C=O shares the N lone pair",
+              "why": "Less of the lone pair pushes into the ring because the amide C=O pulls on it."
             },
             {
               "id": "removed",
               "text": "Acetyl removes the N lone pair",
-              "why": "The lone pair is still on N. It is now spread over N and the C=O."
+              "why": "The lone pair is still on N, but it is now spread over N and the C=O."
             }
           ]
         }
       },
-      "explanation": "Protection works by sharing the lone pair, not removing it.",
+      "explanation": "Protection works because the C=O shares the lone pair. It is still on N, so NHAc directs the same way as NH₂.",
       "provenance": "scripts/u10_pools.py: Rule L, the amide class. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a free N lone pair activates the ring most, sharing it with a C=O moderates it, and NO2 deactivates (the Unit 3 rubric).",
       "placeholder": true
     },
@@ -2476,18 +2476,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Aniline: Ac₂O, then HNO₃ and H₂SO₄, then H₃O⁺ with heat. Pick the product.",
+          "prompt": "Treat aniline with Ac₂O, then HNO₃ with H₂SO₄, then H₃O⁺ with heat. Find the product.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "amide",
               "text": "N-(4-nitrophenyl)acetamide",
-              "why": "The last step, acid and heat, removes the acetyl group."
+              "why": "In the last step, hot acid hydrolyses the amide, taking the acetyl group off."
             },
             {
               "id": "meta",
               "text": "3-nitroaniline",
-              "why": "NHAc directs ortho and para, never meta."
+              "why": "NHAc directs ortho and para, so it never gives the meta product."
             },
             {
               "id": "para",
@@ -2497,7 +2497,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Protect, nitrate para, deprotect.",
+      "explanation": "Protect the N, nitrate para, then remove the protecting group. The acetyl is there so the ring reacts once and in one place.",
       "provenance": "scripts/u10_pools.py: acylation, para nitration, then amide hydrolysis. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 directs meta; Br, NHAc and NH2 direct ortho and para, the para product taken as the major one; Br2 on free aniline takes every ortho and para C-H (the Unit 3 rubric).",
       "placeholder": true
     },
@@ -2507,7 +2507,7 @@ export const U10_POOLS: UnitPools = {
       "problemId": "u10-pool-u10-ap-ladder",
       "topic": "amines",
       "difficulty": 1100,
-      "problemPrompt": "Rank aniline, acetanilide, benzene and nitrobenzene by ring activation toward EAS, most activated first.",
+      "problemPrompt": "Rank by ring activation toward EAS, most activated first. The four rings are aniline, acetanilide, benzene, nitrobenzene.",
       "criterionText": "most activated",
       "items": [
         {
@@ -2534,9 +2534,9 @@ export const U10_POOLS: UnitPools = {
         "nitro"
       ],
       "solution": {
-        "whatHappened": "Aniline, acetanilide, benzene, nitrobenzene.",
-        "why": "Acetylation turns the strongest activator into a moderate one.",
-        "lookAt": "Ask how much N lone pair reaches the ring."
+        "whatHappened": "Aniline reacts fastest, then acetanilide, then benzene, with nitrobenzene slowest.",
+        "why": "Acetylation turns the strongest activator into a moderate one, because the C=O now shares the N lone pair.",
+        "lookAt": "Ask how much N lone pair reaches the ring, since that lone pair is what activates it."
       },
       "distractors": [
         {
@@ -2549,8 +2549,8 @@ export const U10_POOLS: UnitPools = {
             "anil"
           ],
           "explanation": {
-            "whatHappened": "The ladder read from the bottom.",
-            "why": "Nitro deactivates; NH₂ activates most.",
+            "whatHappened": "This order reads the ladder from the bottom.",
+            "why": "Nitro deactivates, whereas NH₂ activates most.",
             "lookAt": "Put aniline first."
           }
         },
@@ -2564,7 +2564,7 @@ export const U10_POOLS: UnitPools = {
             "nitro"
           ],
           "explanation": {
-            "whatHappened": "Acetanilide above aniline.",
+            "whatHappened": "This order puts acetanilide above aniline.",
             "why": "Sharing the lone pair with C=O lowers the push into the ring.",
             "lookAt": "Compare a free NH₂ with NHAc."
           }
@@ -2576,14 +2576,14 @@ export const U10_POOLS: UnitPools = {
           "protecting_group_strategy"
         ],
         "prompt": "Rank by how fast each ring reacts with Br₂, fastest first.",
-        "brief": "Follow the N lone pair: free, shared with C=O, absent, or replaced by a group that pulls.",
+        "brief": "Follow the N lone pair. It is free, shared with C=O, absent, or replaced by a group that pulls.",
         "criterion": "ring_activation",
         "direction": "descending",
         "notes": {
-          "anil": "A free N lone pair pushes straight into the ring: the most activated.",
-          "acet": "The lone pair is shared with the C=O, so it activates less.",
-          "bz": "No group to push or pull.",
-          "nitro": "NO₂ pulls electron density out: deactivated."
+          "anil": "A free N lone pair pushes straight into the ring, which makes this the most activated.",
+          "acet": "The C=O takes a share of the lone pair, so it activates less.",
+          "bz": "It has no group to push or pull electrons.",
+          "nitro": "NO₂ pulls electron density out, which deactivates the ring."
         }
       },
       "trackEnds": {
@@ -2600,7 +2600,7 @@ export const U10_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Protection moves aniline one rung down the ladder, which is what makes one bromination possible.",
+      "explanation": "Protecting the N moves aniline one rung down the ladder. That means the calmer ring stops after one bromination.",
       "provenance": "scripts/u10_pools.py: ring_rank rule per card. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a free N lone pair activates the ring most, sharing it with a C=O moderates it, and NO2 deactivates (the Unit 3 rubric)."
     }),
   ],
@@ -2619,28 +2619,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "NH₃ meets excess bromoethane. Pick where the alkylation ends.",
+          "prompt": "Mix NH₃ with excess bromoethane. Decide where the alkylation ends.",
           "correctOptionId": "quat",
           "options": [
             {
               "id": "one",
               "text": "Ethanamine",
-              "why": "Ethylamine is the first product, and it keeps reacting with the excess bromoethane."
+              "why": "Ethylamine is the first product, but it keeps reacting with the excess bromoethane."
             },
             {
               "id": "three",
               "text": "N,N-diethylethanamine",
-              "why": "Triethylamine still has a lone pair, so it takes one more ethyl."
+              "why": "Triethylamine still has a lone pair, which takes one more ethyl."
             },
             {
               "id": "quat",
               "text": "(CH₃CH₂)₄N⁺, the quaternary salt",
-              "why": "Each new amine is still a nucleophile, so alkylation runs on until N has four ethyls and no lone pair."
+              "why": "Each new amine is still a nucleophile, so alkylation runs on until N carries four ethyls with no lone pair left."
             }
           ]
         }
       },
-      "explanation": "With excess R-X, direct alkylation of NH₃ runs to the quaternary salt.",
+      "explanation": "Every amine the reaction makes is still a nucleophile. With excess R-X, direct alkylation of NH₃ keeps going all the way to the quaternary salt.",
       "provenance": "scripts/u10_pools.py: Rule S repeated until N has no lone pair. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
       "placeholder": true
     },
@@ -2658,7 +2658,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "NH₃ and bromoethane give a mixture of amines. Pick why.",
+          "prompt": "Say why NH₃ and bromoethane give a mixture of amines.",
           "correctOptionId": "nu",
           "options": [
             {
@@ -2679,7 +2679,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Over alkylation: every amine product is another nucleophile.",
+      "explanation": "Over alkylation happens because every amine product is another nucleophile.",
       "provenance": "scripts/u10_pools.py: Rule S run on the first product. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
       "placeholder": true
     },
@@ -2697,13 +2697,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many N products NH₃ and excess bromoethane can make.",
+          "prompt": "NH₃ reacts with excess bromoethane. Count the N products it can make.",
           "correctOptionId": "four",
           "options": [
             {
               "id": "two",
               "text": "Two",
-              "why": "It does not stop at two. Each product has a lone pair until the fourth."
+              "why": "It does not stop at two, since each product has a lone pair until the fourth."
             },
             {
               "id": "one",
@@ -2713,12 +2713,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "four",
               "text": "Four",
-              "why": "Primary, secondary, tertiary and the quaternary salt: one N-C bond added at a time."
+              "why": "Every stage forms, from primary amine through to the quaternary salt, because each step adds one N-C bond."
             }
           ]
         }
       },
-      "explanation": "One NH₃ can end in any of four products.",
+      "explanation": "N takes one carbon at a time until it has four. One NH₃ can end in any of four products as a result.",
       "provenance": "scripts/u10_pools.py: Rule S repeated, products counted. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
       "placeholder": true
     },
@@ -2736,18 +2736,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexanamine meets excess CH₃I. Pick the product.",
+          "prompt": "Cyclohexanamine reacts with excess CH₃I. Count the methyls its N ends up carrying.",
           "correctOptionId": "quat",
           "options": [
             {
               "id": "quat",
               "text": "N,N,N-trimethylcyclohexanaminium",
-              "why": "Three methyls go on, one per step, and the N ends with four carbons and a + charge."
+              "why": "Three methyls go on, one per step, until the N has four carbons and a + charge."
             },
             {
               "id": "one",
               "text": "N-methylcyclohexanamine",
-              "why": "One methyl is only the first step. Excess CH₃I keeps going."
+              "why": "One methyl is only the first step, because excess CH₃I keeps going."
             },
             {
               "id": "two",
@@ -2757,7 +2757,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Excess CH₃I: exhaustive methylation to R-N(CH₃)₃⁺.",
+      "explanation": "As long as the N has a lone pair it keeps attacking CH₃I. So excess CH₃I runs all the way to R-N(CH₃)₃⁺, exhaustive methylation.",
       "provenance": "scripts/u10_pools.py: Rule S repeated with CH₃I. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
       "placeholder": true
     },
@@ -2775,7 +2775,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Triethylamine meets bromoethane. Pick the product.",
+          "prompt": "Triethylamine has no N-H left. Mix it with bromoethane and decide what happens.",
           "correctOptionId": "quat",
           "options": [
             {
@@ -2786,7 +2786,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "N,N-diethylethanamine",
-              "why": "A tertiary amine is still a nucleophile. It reacts."
+              "why": "A tertiary amine is still a nucleophile, so it does react."
             },
             {
               "id": "ene",
@@ -2796,7 +2796,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A tertiary amine alkylates once, to the quaternary salt.",
+      "explanation": "After one alkylation a tertiary amine's N has no lone pair left. Since it has nothing left to attack with, it stops at the quaternary salt.",
       "provenance": "scripts/u10_pools.py: Rule S. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
       "placeholder": true
     },
@@ -2814,18 +2814,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the amine that CH₃I can alkylate only once.",
+          "prompt": "Spot the amine that CH₃I can alkylate only once.",
           "correctOptionId": "tert",
           "options": [
             {
               "id": "prim",
               "text": "Cyclohexanamine",
-              "why": "Two N-H and a lone pair: it can take three methyls."
+              "why": "With two N-H and a lone pair it can take three methyls."
             },
             {
               "id": "sec",
               "text": "N-methylcyclohexanamine",
-              "why": "One N-H and a lone pair: it can take two methyls."
+              "why": "With one N-H and a lone pair it can take two methyls."
             },
             {
               "id": "tert",
@@ -2835,7 +2835,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Count the N-H, then add one for the lone pair.",
+      "explanation": "Count the N-H, then add one for the lone pair, because each N-H can be swapped for a carbon and the lone pair takes the last one.",
       "provenance": "scripts/u10_pools.py: Rule S repeated, steps counted. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
       "placeholder": true
     },
@@ -2855,28 +2855,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Phthalimide meets KOH, then benzyl bromide. Pick the product.",
+          "prompt": "Phthalimide gets KOH, then benzyl bromide. Name the group its N carries afterwards.",
           "correctOptionId": "nalk",
           "options": [
             {
               "id": "none",
               "text": "Isoindole-1,3-dione",
-              "why": "The deprotonated N is a good nucleophile, so the SN2 does happen."
+              "why": "The SN2 does happen, because the deprotonated N is a good nucleophile."
             },
             {
               "id": "nalk",
               "text": "2-benzylisoindole-1,3-dione",
-              "why": "The phthalimide anion's N attacks the CH₂Br carbon. N gains a benzyl."
+              "why": "The phthalimide anion's N attacks the CH₂Br carbon, which puts a benzyl on N."
             },
             {
               "id": "amine",
               "text": "Phenylmethanamine",
-              "why": "The amine is freed only in the next step, with hydrazine."
+              "why": "The amine comes free only in the next step, with hydrazine."
             }
           ]
         }
       },
-      "explanation": "Step one: N-alkyl phthalimide.",
+      "explanation": "Step one makes the N-alkyl phthalimide. Once deprotonated, the N does an SN2 on the halide and takes its alkyl group.",
       "provenance": "scripts/u10_pools.py: Rule S, phthalimide. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
       "placeholder": true
     },
@@ -2894,28 +2894,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Benzylisoindole-1,3-dione meets hydrazine, N₂H₄. Pick the amine.",
+          "prompt": "2-Benzylisoindole-1,3-dione reacts with hydrazine, N₂H₄. Pick the amine that comes free.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "tol",
               "text": "Toluene",
-              "why": "The C-N bond to the benzyl is kept. The bonds cut are to the C=O groups."
+              "why": "The C-N bond to the benzyl is kept. The bonds cut are the ones to the C=O groups."
             },
             {
               "id": "amine",
               "text": "Phenylmethanamine",
-              "why": "Both C(=O)-N bonds are cut and the N leaves with its one benzyl as PhCH₂NH₂."
+              "why": "Both C(=O)-N bonds are cut, so the N leaves with its one benzyl as PhCH₂NH₂."
             },
             {
               "id": "di",
               "text": "N-benzyl-1-phenylmethanamine",
-              "why": "The phthalimide N could take only one alkyl, so no second benzyl is possible."
+              "why": "No second benzyl is possible, because the phthalimide N could take only one alkyl."
             }
           ]
         }
       },
-      "explanation": "Step two frees a pure primary amine.",
+      "explanation": "The phthalimide N only ever held one alkyl group. Step two sets it free as a primary amine, so nothing over alkylated comes with it.",
       "provenance": "scripts/u10_pools.py: Rule S, the two C(=O)-N cuts. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2933,13 +2933,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Hydrazine frees benzylamine from N-benzylphthalimide. Pick the byproduct.",
+          "prompt": "Hydrazine frees benzylamine from N-benzylphthalimide. Choose the byproduct.",
           "correctOptionId": "ph",
           "options": [
             {
               "id": "imide",
               "text": "Isoindole-1,3-dione",
-              "why": "Phthalimide itself is not given back: its N leaves with the benzyl."
+              "why": "Phthalimide itself is not given back, because its N leaves with the benzyl."
             },
             {
               "id": "ph",
@@ -2949,12 +2949,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "Benzene-1,2-dicarboxylic acid",
-              "why": "That is the acid hydrolysis byproduct. With N₂H₄ the C=O carbons bond to N."
+              "why": "Benzene-1,2-dicarboxylic acid is the acid hydrolysis byproduct, whereas with N₂H₄ the C=O carbons bond to N."
             }
           ]
         }
       },
-      "explanation": "Hydrazine ends up in a cyclic hydrazide.",
+      "explanation": "When the amine N lets go of the two C=O carbons, the two N of hydrazine take them. Hydrazine ends up in a cyclic hydrazide.",
       "provenance": "scripts/u10_pools.py: atom balance picks the one byproduct. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2972,28 +2972,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the amine class the Gabriel synthesis gives.",
+          "prompt": "Name the class of amine the Gabriel synthesis gives.",
           "correctOptionId": "one",
           "options": [
             {
               "id": "two",
               "text": "Secondary",
-              "why": "The N can be alkylated only once, so a second R never arrives."
+              "why": "A second R never arrives, since the N can be alkylated only once."
             },
             {
               "id": "mix",
               "text": "A mixture",
-              "why": "A mixture is the direct alkylation problem. Gabriel avoids it."
+              "why": "A mixture is the direct alkylation problem, which Gabriel avoids."
             },
             {
               "id": "one",
               "text": "Primary only",
-              "why": "The phthalimide N takes one alkyl group and gives it up as R-NH₂."
+              "why": "The phthalimide N takes one alkyl group, then gives it up as R-NH₂."
             }
           ]
         }
       },
-      "explanation": "Gabriel: one clean primary amine.",
+      "explanation": "A Gabriel synthesis gives one clean primary amine, since the N can be alkylated only once.",
       "provenance": "scripts/u10_pools.py: Rule S, then the C count on N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3012,13 +3012,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the bromide that Gabriel turns into 3-phenylpropan-1-amine.",
+          "prompt": "A Gabriel synthesis made 3-phenylpropan-1-amine. Pick the bromide it used.",
           "correctOptionId": "c3",
           "options": [
             {
               "id": "c1",
               "text": "(bromomethyl)benzene",
-              "why": "That gives benzylamine, one carbon between ring and N."
+              "why": "(Bromomethyl)benzene gives benzylamine, one carbon between ring and N."
             },
             {
               "id": "c3",
@@ -3028,12 +3028,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "c2",
               "text": "(2-bromoethyl)benzene",
-              "why": "That gives two carbons between ring and N."
+              "why": "(2-Bromoethyl)benzene gives two carbons between ring and N."
             }
           ]
         }
       },
-      "explanation": "Gabriel swaps Br for NH₂ and adds no carbon.",
+      "explanation": "Gabriel swaps Br for NH₂ and adds no carbon, which means the bromide has the same skeleton as the amine.",
       "provenance": "scripts/u10_pools.py: Rule S run forward on each option. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
       "placeholder": true
     },
@@ -3051,18 +3051,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the halide the phthalimide anion substitutes well.",
+          "prompt": "Choose the halide the phthalimide anion substitutes well.",
           "correctOptionId": "p",
           "options": [
             {
               "id": "t",
               "text": "2-bromo-2-methylpropane",
-              "why": "A tertiary carbon blocks backside attack. The bulky anion eliminates instead."
+              "why": "A tertiary carbon blocks backside attack, so the bulky anion eliminates instead."
             },
             {
               "id": "a",
               "text": "Bromobenzene",
-              "why": "An aryl C-Br cannot be attacked from behind."
+              "why": "An aryl C-Br cannot be attacked from behind, which rules out SN2."
             },
             {
               "id": "p",
@@ -3092,18 +3092,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "1-Bromobutane meets NaN₃. Pick the product.",
+          "prompt": "Pick the group that replaces Br when NaN₃ reacts with 1-bromobutane.",
           "correctOptionId": "az",
           "options": [
             {
               "id": "cn",
               "text": "Pentanenitrile",
-              "why": "That is what cyanide gives. Azide adds three N, no carbon."
+              "why": "Pentanenitrile is what cyanide gives, while azide adds three N but no carbon."
             },
             {
               "id": "az",
               "text": "1-azidobutane",
-              "why": "Azide displaces bromide by SN2, giving R-N₃."
+              "why": "Azide displaces bromide by SN2, which makes R-N₃."
             },
             {
               "id": "amine",
@@ -3113,7 +3113,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Step one: R-Br to R-N₃.",
+      "explanation": "Azide is a good SN2 nucleophile, so in step one it replaces the Br. R-Br becomes R-N₃.",
       "provenance": "scripts/u10_pools.py: Rule S, azide. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
       "placeholder": true
     },
@@ -3131,28 +3131,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Azidobutane meets LiAlH₄, then water. Pick the product.",
+          "prompt": "LiAlH₄, then water, reduces 1-azidobutane. Choose the compound that is left.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "long",
               "text": "Pentan-1-amine",
-              "why": "The azide route adds no carbon. Five carbons is the nitrile route."
+              "why": "The azide route adds no carbon. Five carbons would need the nitrile route."
             },
             {
               "id": "alc",
               "text": "Butan-1-ol",
-              "why": "The C-N bond is kept. Only N-N bonds break."
+              "why": "The C-N bond is kept, because only N-N bonds break."
             },
             {
               "id": "amine",
               "text": "Butan-1-amine",
-              "why": "The N bonded to carbon stays and gains two H. The other two N leave as N₂."
+              "why": "The N bonded to carbon stays, gaining two H, while the other two N leave as N₂."
             }
           ]
         }
       },
-      "explanation": "R-N₃ reduces to R-NH₂.",
+      "explanation": "On reduction the N bonded to carbon stays and the other two leave as N₂. What is left is R-NH₂.",
       "provenance": "scripts/u10_pools.py: Rule S, azide reduction. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3170,7 +3170,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Azidobutane meets H₂ over Pd. Pick what leaves.",
+          "prompt": "1-Azidobutane reacts with H₂ over Pd. Name what leaves.",
           "correctOptionId": "n2",
           "options": [
             {
@@ -3186,12 +3186,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "nh3",
               "text": "NH₃",
-              "why": "Only one N stays on carbon, and the other two leave bonded to each other."
+              "why": "Only one N stays on carbon. The other two leave bonded to each other."
             }
           ]
         }
       },
-      "explanation": "R-N₃ plus H₂ gives R-NH₂ and N₂.",
+      "explanation": "The two outer N are already bonded to each other. When H₂ turns R-N₃ into R-NH₂, they leave together as N₂.",
       "provenance": "scripts/u10_pools.py: atom balance on the reduction. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3210,28 +3210,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Bromobutane goes through NaN₃, then LiAlH₄. Pick the carbon count change.",
+          "prompt": "1-Bromobutane goes through NaN₃, then LiAlH₄. Decide what happens to the carbon count.",
           "correctOptionId": "zero",
           "options": [
             {
               "id": "minus",
               "text": "One fewer carbon",
-              "why": "That is the Hofmann rearrangement."
+              "why": "Losing a carbon is what the Hofmann rearrangement does, but nothing is lost here."
             },
             {
               "id": "zero",
               "text": "No change",
-              "why": "Azide brings only N, so the amine has the halide's four carbons."
+              "why": "Azide brings only N, which leaves the amine with the halide's four carbons."
             },
             {
               "id": "plus",
               "text": "One more carbon",
-              "why": "That is the cyanide route."
+              "why": "An extra carbon comes from the cyanide route, but azide brings none."
             }
           ]
         }
       },
-      "explanation": "The azide route keeps the carbon count.",
+      "explanation": "The azide route keeps the carbon count, because azide brings only N.",
       "provenance": "scripts/u10_pools.py: carbon counts of start and product. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
       "placeholder": true
     },
@@ -3249,13 +3249,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzyl bromide meets NaN₃, then H₂ over Pd. Pick the product.",
+          "prompt": "Follow benzyl bromide through NaN₃, then H₂ over Pd, to the product.",
           "correctOptionId": "amine",
           "options": [
             {
               "id": "di",
               "text": "N-benzyl-1-phenylmethanamine",
-              "why": "The alkyl azide is not a nucleophile, so no second benzyl adds."
+              "why": "No second benzyl adds, because the alkyl azide is not a nucleophile."
             },
             {
               "id": "amine",
@@ -3265,12 +3265,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "long",
               "text": "2-phenylethan-1-amine",
-              "why": "That extra CH₂ would come from cyanide, not azide."
+              "why": "The extra CH₂ would have to come from cyanide, but azide brings no carbon."
             }
           ]
         }
       },
-      "explanation": "Azide gives one clean primary amine.",
+      "explanation": "Once formed, the alkyl azide is not a nucleophile, so it cannot be alkylated a second time. The azide route gives one clean primary amine.",
       "provenance": "scripts/u10_pools.py: Rule S, azide then reduction. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
       "placeholder": true
     },
@@ -3289,18 +3289,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the bromide the azide route turns into pentan-1-amine.",
+          "prompt": "The azide route made pentan-1-amine. Work back to the bromide it started from.",
           "correctOptionId": "c5",
           "options": [
             {
               "id": "c6",
               "text": "1-bromohexane",
-              "why": "Six carbons is one too many; the azide route removes none."
+              "why": "Six carbons is one too many, since the azide route removes none."
             },
             {
               "id": "c5",
               "text": "1-bromopentane",
-              "why": "Same five carbons, with Br where NH₂ will be."
+              "why": "It has the same five carbons, with Br where NH₂ will be."
             },
             {
               "id": "c4",
@@ -3310,7 +3310,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Work back: put Br where the NH₂ is.",
+      "explanation": "The route changes no carbon, so working back is a swap. Put Br where the NH₂ is.",
       "provenance": "scripts/u10_pools.py: azide route run forward on each option. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
       "placeholder": true
     },
@@ -3330,28 +3330,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzamide meets Br₂ and NaOH. Pick the amine.",
+          "prompt": "Identify the amine benzamide gives with Br₂ and NaOH.",
           "correctOptionId": "anil",
           "options": [
             {
               "id": "bn",
               "text": "Phenylmethanamine",
-              "why": "Keeping the carbon as CH₂ is LiAlH₄ reduction, not this."
+              "why": "Keeping the carbon as CH₂ is what LiAlH₄ reduction does. Here the carbon is lost."
             },
             {
               "id": "acid",
               "text": "Benzoic acid",
-              "why": "Hydrolysis would lose the N. Here N stays and C leaves."
+              "why": "Hydrolysis would lose the N, but here N stays and C leaves."
             },
             {
               "id": "anil",
               "text": "Aniline",
-              "why": "The carbonyl carbon is lost and the ring ends bonded straight to N."
+              "why": "The carbonyl carbon is lost, so the ring ends up bonded straight to N."
             }
           ]
         }
       },
-      "explanation": "R-C(=O)NH₂ to R-NH₂, one carbon shorter.",
+      "explanation": "The carbonyl carbon is lost and R ends up bonded to N. R-C(=O)NH₂ becomes R-NH₂, one carbon shorter.",
       "provenance": "scripts/u10_pools.py: Rule H, Hofmann. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2.",
       "placeholder": true
     },
@@ -3369,13 +3369,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "3-Phenylpropanamide meets Br₂ and NaOH. Pick the amine.",
+          "prompt": "Add Br₂ and NaOH to 3-phenylpropanamide and choose the amine.",
           "correctOptionId": "short",
           "options": [
             {
               "id": "acid",
               "text": "3-phenylpropanoic acid",
-              "why": "The N stays in the product."
+              "why": "An acid would mean losing the N, but the N stays in the product."
             },
             {
               "id": "short",
@@ -3385,12 +3385,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "same",
               "text": "3-phenylpropan-1-amine",
-              "why": "That keeps every carbon, which LiAlH₄ would do."
+              "why": "3-Phenylpropan-1-amine keeps every carbon, which is what LiAlH₄ would do."
             }
           ]
         }
       },
-      "explanation": "The amine is one carbon shorter than the amide.",
+      "explanation": "Count the carbons. The C=O carbon leaves during the rearrangement, so the amine has one fewer than the amide.",
       "provenance": "scripts/u10_pools.py: Rule H, Hofmann. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2.",
       "placeholder": true
     },
@@ -3408,13 +3408,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the carbon count change from amide to amine in a Hofmann rearrangement.",
+          "prompt": "A Hofmann rearrangement takes an amide to an amine. Pick the change in carbon count.",
           "correctOptionId": "minus",
           "options": [
             {
               "id": "zero",
               "text": "No change",
-              "why": "That is amide reduction with LiAlH₄."
+              "why": "Keeping every carbon is what amide reduction with LiAlH₄ does."
             },
             {
               "id": "plus",
@@ -3429,7 +3429,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Hofmann: lose the C=O carbon.",
+      "explanation": "A Hofmann rearrangement loses the C=O carbon, so the amine has one carbon fewer than the amide.",
       "provenance": "scripts/u10_pools.py: carbon counts of amide and amine. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2.",
       "placeholder": true
     },
@@ -3448,13 +3448,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the amide that the Hofmann rearrangement turns into cyclohexanamine.",
+          "prompt": "A Hofmann rearrangement made cyclohexanamine. Find the amide it came from.",
           "correctOptionId": "carb",
           "options": [
             {
               "id": "acet",
               "text": "2-cyclohexylacetamide",
-              "why": "That leaves a CH₂ between ring and N."
+              "why": "2-Cyclohexylacetamide would leave a CH₂ between ring and N."
             },
             {
               "id": "nsub",
@@ -3464,12 +3464,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "carb",
               "text": "Cyclohexanecarboxamide",
-              "why": "Its C=O carbon leaves and the ring carbon bonds straight to N."
+              "why": "Its C=O carbon is lost, leaving the ring carbon bonded straight to N."
             }
           ]
         }
       },
-      "explanation": "Work back: add one C(=O) between the carbon and the N.",
+      "explanation": "The rearrangement removed one carbon, the C(=O). So to work back, put a C(=O) between the carbon and the N.",
       "provenance": "scripts/u10_pools.py: Rule H run forward on each option. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2.",
       "placeholder": true
     },
@@ -3487,13 +3487,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pentanamide meets Br₂ and NaOH. Pick the amine.",
+          "prompt": "Pentanamide reacts with Br₂ and NaOH. Predict the amine.",
           "correctOptionId": "bu",
           "options": [
             {
               "id": "pe",
               "text": "Pentan-1-amine",
-              "why": "That keeps all five carbons."
+              "why": "Pentan-1-amine keeps all five carbons, but the rearrangement loses one."
             },
             {
               "id": "acid",
@@ -3503,12 +3503,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "bu",
               "text": "Butan-1-amine",
-              "why": "Five carbons in the amide, four in the amine."
+              "why": "The amide has five carbons but the amine has four, because the C=O carbon leaves."
             }
           ]
         }
       },
-      "explanation": "One carbon shorter, every time.",
+      "explanation": "The C=O carbon leaves every time. Whatever amide you start from, the amine comes out one carbon shorter.",
       "provenance": "scripts/u10_pools.py: Rule H, Hofmann. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2.",
       "placeholder": true
     },
@@ -3526,28 +3526,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the amide that cannot do the Hofmann rearrangement.",
+          "prompt": "Spot the amide that cannot do the Hofmann rearrangement.",
           "correctOptionId": "nme2",
           "options": [
             {
               "id": "bz",
               "text": "Benzamide",
-              "why": "A primary amide, C(=O)NH₂: it gives aniline."
+              "why": "It is a primary amide, C(=O)NH₂, which rearranges to aniline."
             },
             {
               "id": "ac",
               "text": "Acetamide",
-              "why": "A primary amide: it gives methylamine."
+              "why": "As a primary amide it rearranges, giving methylamine."
             },
             {
               "id": "nme2",
               "text": "N,N-dimethylbenzamide",
-              "why": "Its N has no H, so it cannot start the rearrangement."
+              "why": "With no H on its N, it cannot start the rearrangement."
             }
           ]
         }
       },
-      "explanation": "Only a primary amide rearranges.",
+      "explanation": "The N needs its H to start, which means only a primary amide rearranges.",
       "provenance": "scripts/u10_pools.py: Rule H SMARTS needs C(=O)NH₂. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2.",
       "placeholder": true
     },
@@ -3567,28 +3567,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzoyl chloride meets NaN₃. Pick the product.",
+          "prompt": "In step one, NaN₃ reacts with benzoyl chloride. Find what forms at the acyl carbon.",
           "correctOptionId": "az",
           "options": [
             {
               "id": "phaz",
               "text": "Azidobenzene",
-              "why": "The C=O carbon is still there at this stage. It leaves later, not now."
+              "why": "The C=O carbon is still there at this stage. It leaves in a later step."
             },
             {
               "id": "az",
               "text": "Benzoyl azide",
-              "why": "Azide replaces Cl at the acyl carbon: an acyl azide, C(=O)N₃."
+              "why": "Azide replaces Cl at the acyl carbon, which makes an acyl azide, C(=O)N₃."
             },
             {
               "id": "amide",
               "text": "Benzamide",
-              "why": "An amide would need NH₃, not azide."
+              "why": "An amide would need NH₃, but the nucleophile in this step is azide."
             }
           ]
         }
       },
-      "explanation": "Step one: the acyl azide.",
+      "explanation": "In step one, azide replaces Cl at the acyl carbon. What forms is the acyl azide.",
       "provenance": "scripts/u10_pools.py: Rule H, acyl substitution by azide. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3606,7 +3606,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzoyl azide is heated. Pick the organic product.",
+          "prompt": "Heat benzoyl azide and find the organic product.",
           "correctOptionId": "iso",
           "options": [
             {
@@ -3617,7 +3617,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "iso",
               "text": "Isocyanatobenzene",
-              "why": "N₂ leaves and the ring ends on N, with the C=O carbon now in N=C=O."
+              "why": "As N₂ leaves, the ring moves onto N. The C=O carbon is now in N=C=O."
             },
             {
               "id": "anil",
@@ -3627,7 +3627,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Heat turns the acyl azide into an isocyanate.",
+      "explanation": "The acyl azide becomes an isocyanate because N₂ leaves on heating and the ring moves from C to N.",
       "provenance": "scripts/u10_pools.py: Rule H, acyl azide to isocyanate. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3645,7 +3645,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzoyl azide becomes isocyanatobenzene on heating. Pick what leaves.",
+          "prompt": "Benzoyl azide becomes isocyanatobenzene on heating. Name what leaves.",
           "correctOptionId": "n2",
           "options": [
             {
@@ -3666,7 +3666,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Losing N₂ is what drives the step.",
+      "explanation": "N₂ is a very stable gas, so losing it is what drives the step.",
       "provenance": "scripts/u10_pools.py: atom balance on the step. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3684,7 +3684,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Isocyanatobenzene meets water. Pick the amine.",
+          "prompt": "Give the amine isocyanatobenzene makes with water.",
           "correctOptionId": "anil",
           "options": [
             {
@@ -3695,17 +3695,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "anil",
               "text": "Aniline",
-              "why": "Water adds to N=C=O and the carbon leaves as CO₂, leaving Ar-NH₂."
+              "why": "Water adds to N=C=O, then the carbon leaves as CO₂, so Ar-NH₂ is what remains."
             },
             {
               "id": "amide",
               "text": "Benzamide",
-              "why": "The ring is bonded to N now, not to C. An amide would need the reverse."
+              "why": "The ring is now bonded to N, but an amide would need it bonded to the C=O carbon."
             }
           ]
         }
       },
-      "explanation": "Water on R-N=C=O gives R-NH₂ and CO₂.",
+      "explanation": "The carbon between N and O is the one that leaves, as CO₂. Water turns R-N=C=O into R-NH₂ and CO₂.",
       "provenance": "scripts/u10_pools.py: Rule H, isocyanate hydrolysis, CO₂ checked by atom balance. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3723,7 +3723,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzoyl chloride goes all the way to aniline. Pick the carbon count change.",
+          "prompt": "Benzoyl chloride goes all the way to aniline. Decide how the carbon count changes.",
           "correctOptionId": "minus",
           "options": [
             {
@@ -3739,12 +3739,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "zero",
               "text": "No change",
-              "why": "The C=O carbon does not stay."
+              "why": "The C=O carbon does not stay, since it leaves as CO₂."
             }
           ]
         }
       },
-      "explanation": "Curtius, like Hofmann: one carbon shorter.",
+      "explanation": "The acyl carbon leaves as CO₂, which is why a Curtius, like a Hofmann, ends one carbon shorter.",
       "provenance": "scripts/u10_pools.py: carbon counts of start and amine. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3763,28 +3763,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the acid chloride the Curtius route turns into cyclopentanamine.",
+          "prompt": "The Curtius route made cyclopentanamine. Choose the acid chloride.",
           "correctOptionId": "c5",
           "options": [
             {
               "id": "ch2",
               "text": "2-cyclopentylacetyl chloride",
-              "why": "That leaves a CH₂ between the ring and N."
+              "why": "2-Cyclopentylacetyl chloride would leave a CH₂ between the ring and N."
             },
             {
               "id": "c5",
               "text": "Cyclopentanecarbonyl chloride",
-              "why": "Its acyl carbon leaves and N lands on the ring carbon."
+              "why": "When its acyl carbon leaves, N ends up on the ring carbon."
             },
             {
               "id": "c6",
               "text": "Cyclohexanecarbonyl chloride",
-              "why": "That gives a six-membered ring on N."
+              "why": "Cyclohexanecarbonyl chloride gives a six-membered ring on N."
             }
           ]
         }
       },
-      "explanation": "Work back: add a C(=O)Cl where the N is.",
+      "explanation": "The route removes the acyl carbon. Work back by adding a C(=O)Cl where the N is, so that carbon goes back on.",
       "provenance": "scripts/u10_pools.py: Rule H Curtius run forward on each option. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3804,28 +3804,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "This salt meets Ag₂O, then heat. Pick the major alkene.",
+          "prompt": "Treat this salt with Ag₂O, then heat. Identify the major alkene.",
           "correctOptionId": "one",
           "options": [
             {
               "id": "one",
               "text": "Pent-1-ene",
-              "why": "Hydroxide takes an H from the less hindered CH₃ end, because the bulky N(CH₃)₃⁺ group crowds the inside CH₂: the less substituted alkene."
+              "why": "Hydroxide takes an H from the less hindered CH₃ end, because the bulky N(CH₃)₃⁺ group crowds the inside CH₂. The result is the less substituted alkene."
             },
             {
               "id": "two",
               "text": "Pent-2-ene",
-              "why": "That more substituted alkene is the Zaitsev product, which a halide gives. Here it is minor."
+              "why": "Pent-2-ene is the more substituted, Zaitsev product, which a halide gives. Here it is minor."
             },
             {
               "id": "alc",
               "text": "Pentan-2-ol",
-              "why": "Hydroxide acts as a base here, and heat drives elimination."
+              "why": "Hydroxide acts as a base here, taking an H while heat drives the elimination."
             }
           ]
         }
       },
-      "explanation": "Hofmann elimination: the less substituted alkene wins.",
+      "explanation": "The bulky N(CH₃)₃⁺ leaves the end CH₃ as the easiest H to reach. In a Hofmann elimination the less substituted alkene wins.",
       "provenance": "scripts/u10_pools.py: Rule E, every alkene enumerated, the least substituted picked. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Hofmann elimination of a quaternary ammonium hydroxide gives the less substituted alkene.",
       "placeholder": true
     },
@@ -3843,7 +3843,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many CH₃I it takes to make pentan-2-amine a quaternary salt.",
+          "prompt": "Pentan-2-amine is to become a quaternary salt. Count the CH₃I it takes.",
           "correctOptionId": "three",
           "options": [
             {
@@ -3864,7 +3864,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A primary amine takes three CH₃.",
+      "explanation": "A CH₃ replaces each of its two N-H, and the lone pair takes a third. So a primary amine takes three CH₃ in all.",
       "provenance": "scripts/u10_pools.py: Rule S repeated, steps counted. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
       "placeholder": true
     },
@@ -3882,13 +3882,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pentan-2-amine meets excess CH₃I. Pick the product.",
+          "prompt": "Choose where methylation stops when excess CH₃I goes onto pentan-2-amine.",
           "correctOptionId": "q",
           "options": [
             {
               "id": "q",
               "text": "N,N,N-trimethylpentan-2-aminium",
-              "why": "Exhaustive methylation: N ends with three CH₃, the pentyl, and a + charge."
+              "why": "Exhaustive methylation leaves N with three CH₃, the pentyl group and a + charge."
             },
             {
               "id": "one",
@@ -3903,7 +3903,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Step one of a Hofmann elimination: make N(CH₃)₃⁺ a leaving group.",
+      "explanation": "Step one turns the N into N(CH₃)₃⁺. It is set up that way so that it can leave later as neutral N(CH₃)₃.",
       "provenance": "scripts/u10_pools.py: Rule S repeated with CH₃I. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
       "placeholder": true
     },
@@ -3921,18 +3921,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "2-Methylbutan-2-amine: excess CH₃I, then Ag₂O and heat. Pick the major alkene.",
+          "prompt": "Give 2-methylbutan-2-amine excess CH₃I, then Ag₂O with heat. Find the major alkene.",
           "correctOptionId": "one",
           "options": [
             {
               "id": "alc",
               "text": "2-methylbutan-2-ol",
-              "why": "Hydroxide removes an H; it does not replace the N."
+              "why": "Hydroxide removes an H here. It does not replace the N."
             },
             {
               "id": "one",
               "text": "2-methylbut-1-ene",
-              "why": "Six H on the two CH₃ against two on the CH₂, and the CH₃ are less hindered: C=C at the end."
+              "why": "There are six H on the two CH₃ against two on the CH₂, and the CH₃ are less hindered, so the C=C forms at the end."
             },
             {
               "id": "two",
@@ -3942,7 +3942,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Hofmann elimination prefers the less substituted alkene.",
+      "explanation": "Hydroxide reaches the less hindered H first, which is why Hofmann elimination prefers the less substituted alkene.",
       "provenance": "scripts/u10_pools.py: Rule E, every alkene enumerated, the least substituted picked. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Hofmann elimination of a quaternary ammonium hydroxide gives the less substituted alkene.",
       "placeholder": true
     },
@@ -3960,13 +3960,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the leaving group a Hofmann elimination loses.",
+          "prompt": "Name the leaving group a Hofmann elimination loses.",
           "correctOptionId": "tma",
           "options": [
             {
               "id": "tma",
               "text": "Trimethylamine, N(CH₃)₃",
-              "why": "The C-N bond breaks and the N leaves with its three methyls as a neutral amine."
+              "why": "When the C-N bond breaks, the N leaves with its three methyls as a neutral amine."
             },
             {
               "id": "dma",
@@ -3981,7 +3981,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Leaving group: N(CH₃)₃, neutral and stable.",
+      "explanation": "N(CH₃)₃ leaves as a neutral, stable molecule, so it goes easily.",
       "provenance": "scripts/u10_pools.py: atom and charge balance. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3999,13 +3999,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many different alkenes this salt can give, ignoring E and Z.",
+          "prompt": "Count the different alkenes this salt can give, leaving out E/Z isomers.",
           "correctOptionId": "two",
           "options": [
             {
               "id": "two",
               "text": "Two",
-              "why": "There are two kinds of β-carbon with H: the CH₃ (C1) and the CH₂ (C3)."
+              "why": "There are two kinds of β-carbon with H, the CH₃ (C1) and the CH₂ (C3)."
             },
             {
               "id": "one",
@@ -4020,7 +4020,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "One major, one minor.",
+      "explanation": "Two alkenes form because two different β-carbons carry H. One is major, the other minor.",
       "provenance": "scripts/u10_pools.py: Rule E, alkenes enumerated. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4040,7 +4040,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "N,N-Dimethylcyclohexanamine meets H₂O₂. Pick the product.",
+          "prompt": "Find what the N of N,N-dimethylcyclohexanamine picks up from H₂O₂.",
           "correctOptionId": "ox",
           "options": [
             {
@@ -4051,17 +4051,17 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "ox",
               "text": "The N-oxide, R₃N⁺-O⁻",
-              "why": "The N lone pair takes an O, giving N⁺-O⁻, the amine oxide."
+              "why": "The N lone pair picks up an O, giving N⁺-O⁻, the amine oxide."
             },
             {
               "id": "dem",
               "text": "N-methylcyclohexanamine",
-              "why": "H₂O₂ adds O to N. It does not remove a methyl."
+              "why": "H₂O₂ adds O to N. It never removes a methyl."
             }
           ]
         }
       },
-      "explanation": "Step one of a Cope elimination: the N-oxide.",
+      "explanation": "The O on N is the base that will take the β-H later. Step one of a Cope elimination makes the N-oxide for that reason.",
       "provenance": "scripts/u10_pools.py: Rule E, N-oxide. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2O2 oxidises a tertiary amine to its N-oxide; primary and secondary amines are not taken this way.",
       "placeholder": true
     },
@@ -4079,28 +4079,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "The N-oxide of N,N-dimethylcyclohexanamine is heated. Pick the alkene.",
+          "prompt": "Heat the N-oxide of N,N-dimethylcyclohexanamine and pick the alkene.",
           "correctOptionId": "ene",
           "options": [
             {
               "id": "back",
               "text": "N,N-dimethylcyclohexanamine",
-              "why": "Heat does not just remove the O; it breaks the C-N bond."
+              "why": "Heat breaks the C-N bond. It does not take the O back off."
             },
             {
               "id": "ene",
               "text": "Cyclohexene",
-              "why": "The O⁻ takes a β-H and the C-N bond breaks: a C=C in the ring."
+              "why": "The O⁻ takes a β-H as the C-N bond breaks, putting a C=C in the ring."
             },
             {
               "id": "alc",
               "text": "Cyclohexanol",
-              "why": "The O stays on N and leaves with it."
+              "why": "The O stays on N, leaving with it."
             }
           ]
         }
       },
-      "explanation": "Heat the N-oxide: an alkene and a hydroxylamine.",
+      "explanation": "As the C-N bond breaks, the O⁻ takes a β-H. Heating the N-oxide gives an alkene and a hydroxylamine.",
       "provenance": "scripts/u10_pools.py: Rule E, Cope. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4118,13 +4118,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the byproduct when this N-oxide is heated.",
+          "prompt": "Heating this N-oxide gives an alkene. Choose the byproduct.",
           "correctOptionId": "hyd",
           "options": [
             {
               "id": "tma",
               "text": "N,N-dimethylmethanamine",
-              "why": "That is the Hofmann leaving group, from a quaternary salt."
+              "why": "N,N-Dimethylmethanamine is the Hofmann leaving group, from a quaternary salt."
             },
             {
               "id": "hyd",
@@ -4134,12 +4134,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "dma",
               "text": "N-methylmethanamine",
-              "why": "The O does not leave N, so the byproduct keeps it."
+              "why": "The O does not leave N, which means the byproduct keeps it."
             }
           ]
         }
       },
-      "explanation": "Cope leaves R₂N-OH.",
+      "explanation": "The O stays on N and picks up the β-H. What a Cope leaves behind is R₂N-OH.",
       "provenance": "scripts/u10_pools.py: atom balance picks the one byproduct. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4157,7 +4157,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick how many different alkenes this N-oxide gives on heating.",
+          "prompt": "Count the different alkenes this N-oxide gives on heating.",
           "correctOptionId": "one",
           "options": [
             {
@@ -4178,7 +4178,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Symmetry leaves one alkene.",
+      "explanation": "The two ring β-carbons are equivalent. Whichever one gives up its H, the same alkene forms, so there is only one.",
       "provenance": "scripts/u10_pools.py: Rule E, alkenes enumerated. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4196,7 +4196,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the amine that H₂O₂ turns into an N-oxide for a Cope.",
+          "prompt": "A Cope needs an N-oxide made with H₂O₂. Pick the amine to start from.",
           "correctOptionId": "tert",
           "options": [
             {
@@ -4212,12 +4212,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "tert",
               "text": "N,N-dimethylcyclohexanamine",
-              "why": "A tertiary amine: no N-H, so the lone pair takes the O cleanly."
+              "why": "A tertiary amine has no N-H, so the lone pair takes the O cleanly."
             }
           ]
         }
       },
-      "explanation": "Cope starts from a tertiary amine.",
+      "explanation": "With no N-H, a tertiary amine's lone pair takes the O cleanly. A Cope starts from a tertiary amine.",
       "provenance": "scripts/u10_pools.py: N-oxide SMARTS, tertiary N only. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2O2 oxidises a tertiary amine to its N-oxide; primary and secondary amines are not taken this way.",
       "placeholder": true
     },
@@ -4235,13 +4235,13 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "N,N-Dimethyl-2-phenylethan-1-amine: H₂O₂, then heat. Pick the alkene.",
+          "prompt": "N,N-Dimethyl-2-phenylethan-1-amine takes H₂O₂, then heat. Find the alkene.",
           "correctOptionId": "sty",
           "options": [
             {
               "id": "et",
               "text": "Ethylbenzene",
-              "why": "The C-N bond becomes a C=C, not a C-H."
+              "why": "A C=C takes the place of the C-N bond. No new C-H forms there."
             },
             {
               "id": "sty",
@@ -4251,12 +4251,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "alc",
               "text": "2-phenylethan-1-ol",
-              "why": "The O leaves with N. No alcohol forms."
+              "why": "No alcohol forms, because the O leaves with N."
             }
           ]
         }
       },
-      "explanation": "One β-carbon, one alkene.",
+      "explanation": "Only one β-carbon carries an H the O⁻ can take. That means only one alkene can form.",
       "provenance": "scripts/u10_pools.py: Rule E, Cope. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2O2 oxidises a tertiary amine to its N-oxide; primary and secondary amines are not taken this way.",
       "placeholder": true
     },
@@ -4277,28 +4277,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzenediazonium meets phenol in mild base. Pick the product.",
+          "prompt": "Benzenediazonium couples with phenol in mild base. Pick the ring carbon that gains N=N.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "ortho",
               "text": "2-(phenyldiazenyl)phenol",
-              "why": "Ortho is open too, but para is less crowded and wins."
+              "why": "Ortho is open too, but para is less crowded, so it wins."
             },
             {
               "id": "ether",
               "text": "Phenoxybenzene",
-              "why": "The ring carbon, not the O, is the nucleophile, and N₂ is kept."
+              "why": "The nucleophile is the ring carbon, not the O. N₂ is kept as well."
             },
             {
               "id": "para",
               "text": "4-(phenyldiazenyl)phenol",
-              "why": "The terminal N bonds to the ring carbon para to OH. The N=N link joins two rings: an azo dye."
+              "why": "The terminal N bonds to the ring carbon para to OH. The N=N link joins two rings, which makes an azo dye."
             }
           ]
         }
       },
-      "explanation": "Azo coupling: Ar-N₂⁺ is the electrophile, para to the activating group.",
+      "explanation": "In azo coupling Ar-N₂⁺ is the electrophile. It bonds para to the activating group because para is less crowded than ortho.",
       "provenance": "scripts/u10_pools.py: Rule Z, coupling at the para C counted by RDKit. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium ion is a weak electrophile and couples only with a strongly activated ring (OH or NR2 on it); NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken.",
       "placeholder": true
     },
@@ -4317,28 +4317,28 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzenediazonium meets N,N-dimethylaniline. Pick the product.",
+          "prompt": "Add benzenediazonium to N,N-dimethylaniline. Find where on the ring the N=N lands.",
           "correctOptionId": "para",
           "options": [
             {
               "id": "para",
               "text": "N,N-dimethyl-4-(phenyldiazenyl)aniline",
-              "why": "NMe₂ activates the ring, and the N=N goes para to it."
+              "why": "NMe₂ activates the ring, so the N=N goes para to it."
             },
             {
               "id": "ortho",
               "text": "N,N-dimethyl-2-(phenyldiazenyl)aniline",
-              "why": "Ortho to the bulky NMe₂ is crowded; para is open."
+              "why": "The bulky NMe₂ crowds its ortho positions, while para is open."
             },
             {
               "id": "meta",
               "text": "N,N-dimethyl-3-(phenyldiazenyl)aniline",
-              "why": "NMe₂ directs ortho and para, not meta."
+              "why": "NMe₂ directs ortho and para, which rules out meta."
             }
           ]
         }
       },
-      "explanation": "Aryl amines couple para, like phenols.",
+      "explanation": "NR₂ activates the ring the way OH does. So aryl amines couple para, the same as phenols.",
       "provenance": "scripts/u10_pools.py: Rule Z, coupling at the para C. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium ion is a weak electrophile and couples only with a strongly activated ring (OH or NR2 on it); NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken.",
       "placeholder": true
     },
@@ -4357,7 +4357,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the ring that couples with benzenediazonium.",
+          "prompt": "Spot the ring that couples with benzenediazonium.",
           "correctOptionId": "ph",
           "options": [
             {
@@ -4368,12 +4368,12 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "no2",
               "text": "Nitrobenzene",
-              "why": "NO₂ pulls density out. That ring is even less willing."
+              "why": "NO₂ pulls density out, which makes that ring even less willing than benzene."
             },
             {
               "id": "cl",
               "text": "Chlorobenzene",
-              "why": "Cl deactivates the ring slightly."
+              "why": "Cl deactivates the ring slightly, but this electrophile needs a strong donor."
             },
             {
               "id": "ph",
@@ -4383,7 +4383,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The partner needs OH or NR₂ on the ring.",
+      "explanation": "Ar-N₂⁺ is a weak electrophile, and only a strongly activated ring will attack it. The partner needs OH or NR₂ on its ring.",
       "provenance": "scripts/u10_pools.py: strong donor SMARTS on each ring. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium ion is a weak electrophile and couples only with a strongly activated ring (OH or NR2 on it).",
       "placeholder": true
     },
@@ -4401,18 +4401,18 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the N-N bond in an azo dye, Ar-N=N-Ar.",
+          "prompt": "Two N atoms link the rings of an azo dye. Choose the bond between them.",
           "correctOptionId": "double",
           "options": [
             {
               "id": "single",
               "text": "A single bond",
-              "why": "N-N single would need two more H. The azo link is N=N."
+              "why": "An N-N single bond would need two more H. The azo link is N=N."
             },
             {
               "id": "double",
               "text": "A double bond",
-              "why": "Coupling turns N≡N⁺ into N=N: one bond to each ring, one double bond between the N."
+              "why": "Coupling turns N≡N⁺ into N=N, with one bond to each ring and a double bond between the N."
             },
             {
               "id": "triple",
@@ -4422,7 +4422,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Diazonium N≡N⁺, azo N=N.",
+      "explanation": "Coupling gives the outer N a bond to the second ring. The N≡N⁺ of the diazonium ion becomes the N=N of an azo dye.",
       "provenance": "scripts/u10_pools.py: bond order read off the coupled product. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4441,7 +4441,7 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzenediazonium meets 4-methylphenol. Pick the product.",
+          "prompt": "Benzenediazonium reacts with 4-methylphenol. Decide where it couples.",
           "correctOptionId": "ortho",
           "options": [
             {
@@ -4452,7 +4452,7 @@ export const U10_POOLS: UnitPools = {
             {
               "id": "lost",
               "text": "4-(phenyldiazenyl)phenol",
-              "why": "The methyl is not displaced."
+              "why": "The methyl is not displaced, but this dye has lost it."
             },
             {
               "id": "ortho",
@@ -4462,7 +4462,7 @@ export const U10_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Para blocked: coupling goes ortho.",
+      "explanation": "OH directs to both ortho and para. With para taken, ortho is the one left, so that is where coupling goes.",
       "provenance": "scripts/u10_pools.py: Rule Z, para taken so ortho. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken.",
       "placeholder": true
     },
@@ -4481,29 +4481,2620 @@ export const U10_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Phenol is the partner. Pick the diazonium salt that gives this dye.",
+          "prompt": "Phenol is the partner. Work back to the diazonium salt that gives this dye.",
           "correctOptionId": "p",
           "options": [
             {
               "id": "h",
               "text": "Benzenediazonium",
-              "why": "That gives the dye with no NO₂."
+              "why": "Benzenediazonium gives the dye with no NO₂, but the target has one."
             },
             {
               "id": "m",
               "text": "3-nitrobenzenediazonium",
-              "why": "That puts the NO₂ meta to the N=N."
+              "why": "3-Nitrobenzenediazonium would put the NO₂ meta to the N=N."
             },
             {
               "id": "p",
               "text": "4-nitrobenzenediazonium",
-              "why": "The ring without OH came from the diazonium salt, and its NO₂ is para to the N."
+              "why": "The ring without OH came from the diazonium salt, so its NO₂ is para to the N."
             }
           ]
         }
       },
-      "explanation": "Cut the N=N: the ring without OH was the diazonium salt.",
+      "explanation": "Cut the N=N. The ring without OH was the diazonium salt, because the ring with OH is the one activated enough to attack.",
       "provenance": "scripts/u10_pools.py: Rule Z run forward on each option. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken.",
+      "placeholder": true
+    },
+  ],
+  "u10-diazo-route": [
+    {
+      "id": "u10-dr-meet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-dr-meet",
+          "node": "u10-diazo-route",
+          "conceptIds": [
+            "eas_directing_effects",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Toluene reacts with Br₂ and FeBr₃. Spot the product it cannot give.",
+          "correctOptionId": "meta",
+          "options": [
+            {
+              "id": "meta",
+              "text": "1-bromo-3-methylbenzene",
+              "why": "CH₃ sends an incoming group ortho or para to itself, never meta. So this isomer cannot come from toluene by EAS."
+            },
+            {
+              "id": "ortho",
+              "text": "1-bromo-2-methylbenzene",
+              "why": "Ortho to CH₃ is one of the two places CH₃ sends Br, so toluene does give this."
+            },
+            {
+              "id": "para",
+              "text": "1-bromo-4-methylbenzene",
+              "why": "Para to CH₃ is where most of the Br goes, so toluene does give this."
+            }
+          ]
+        }
+      },
+      "explanation": "An ortho/para director cannot put a group meta to itself. When a target has a group meta to CH₃, EAS on toluene alone cannot reach it.",
+      "provenance": "scripts/u10_pools.py: ortho and para to CH₃ counted by RDKit; the option outside that set is the key. OpenStax Organic Chemistry ch. 16 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: an alkyl group (CH3, CH2CH3) directs ortho and para (the Unit 3 rubric).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-dr-why",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-dr-why",
+          "node": "u10-diazo-route",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis",
+            "eas_directing_effects"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A route puts an NH₂ on the ring, then takes it off later. Say why.",
+          "correctOptionId": "borrow",
+          "options": [
+            {
+              "id": "meta",
+              "text": "NH₂ directs the next group meta",
+              "why": "NH₂ directs ortho and para, not meta. Its use is that it beats a weaker director on the same ring."
+            },
+            {
+              "id": "stays",
+              "text": "It ends up in the product",
+              "why": "H₃PO₂ puts H where the N₂ was, so no N is left in the product."
+            },
+            {
+              "id": "borrow",
+              "text": "It steers the next group, then leaves as N₂",
+              "why": "NH₂ is a strong ortho/para director, so it places the next group. Then NaNO₂ and HCl, and H₃PO₂, take it off as N₂."
+            }
+          ]
+        }
+      },
+      "explanation": "The NH₂ is borrowed. It is the strongest ortho/para director on the ring, so it decides where the next group goes, and it can then leave as N₂.",
+      "provenance": "scripts/u10_pools.py: NH₂ class from the Unit 3 rubric; NaNO₂ then H₃PO₂ run on aniline and the N counted. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 is a deactivating meta director and NH2 an activating ortho/para director (the Unit 3 rubric); the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-dr-sites",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-dr-sites",
+          "node": "u10-diazo-route",
+          "conceptIds": [
+            "eas_directing_effects",
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "N-(4-Ethylphenyl)acetamide takes one Br from Br₂. Choose where it goes.",
+          "correctOptionId": "nhac",
+          "options": [
+            {
+              "id": "two",
+              "text": "N-(2,6-dibromo-4-ethylphenyl)acetamide",
+              "why": "NHAc is calmer than NH₂, so one Br goes on, not two."
+            },
+            {
+              "id": "nhac",
+              "text": "N-(2-bromo-4-ethylphenyl)acetamide",
+              "why": "Para to NHAc is taken by the ethyl group, so the Br goes ortho to NHAc. NHAc is the stronger activator, so it wins over the ethyl."
+            },
+            {
+              "id": "ethyl",
+              "text": "N-(3-bromo-4-ethylphenyl)acetamide",
+              "why": "This is ortho to the ethyl group. The ethyl is the weaker director, so it does not decide."
+            }
+          ]
+        }
+      },
+      "explanation": "When two groups disagree, the stronger activator decides. NHAc beats an alkyl group, so the Br goes next to the N, which is meta to the ethyl.",
+      "provenance": "scripts/u10_pools.py: ortho to NHAc counted by RDKit, para taken. OpenStax Organic Chemistry ch. 16 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: with two ortho/para directors on one ring, the stronger activator (NH2 or NHAc over an alkyl) sets the position (the Unit 3 two-groups convention); NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-dr-off",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-dr-off",
+          "node": "u10-diazo-route",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "This diazonium salt must become 1-bromo-3-ethylbenzene. Choose the reagent.",
+          "correctOptionId": "h",
+          "options": [
+            {
+              "id": "br",
+              "text": "CuBr",
+              "why": "CuBr puts a second Br where the N₂ was. The target has only one Br."
+            },
+            {
+              "id": "h",
+              "text": "H₃PO₂",
+              "why": "H₃PO₂ puts H where the N₂ was. The N is gone, and the Br is left meta to the ethyl."
+            },
+            {
+              "id": "oh",
+              "text": "H₂O, heat",
+              "why": "Warm water puts OH where the N₂ was, which gives a phenol, not the target."
+            }
+          ]
+        }
+      },
+      "explanation": "To delete a borrowed N, use H₃PO₂. The other reagents swap N₂ for a new group instead of for H.",
+      "provenance": "scripts/u10_pools.py: Rule Z run per reagent, each product compared with the target. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-dr-early",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-dr-early",
+          "node": "u10-diazo-route",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis",
+            "eas_directing_effects"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "4-Methylaniline gets NaNO₂ and HCl, then H₃PO₂, then Br₂ with FeBr₃. Find the product.",
+          "correctOptionId": "para",
+          "options": [
+            {
+              "id": "para",
+              "text": "1-bromo-4-methylbenzene",
+              "why": "The N was gone before the Br came in. Only CH₃ was left to direct, so the Br went para to it."
+            },
+            {
+              "id": "meta",
+              "text": "1-bromo-3-methylbenzene",
+              "why": "Getting Br meta to CH₃ needs the N still on the ring when the Br goes on. Here it left first."
+            },
+            {
+              "id": "amine",
+              "text": "2-bromo-4-methylaniline",
+              "why": "H₃PO₂ already took the N off, so there is no NH₂ left to keep."
+            }
+          ]
+        }
+      },
+      "explanation": "The borrowed N has to steer the Br in before it leaves. Diazotise too early and the ring is just toluene again.",
+      "provenance": "scripts/u10_pools.py: each step run in order: Rule Z, the reagent table, then para to CH₃. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 directs meta; Br, NHAc and NH2 direct ortho and para, the para product taken as the major one; Br2 on free aniline takes every ortho and para C-H (the Unit 3 rubric); the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-dr-order",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-dr-order",
+          "node": "u10-diazo-route",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis",
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "4-Ethylaniline must become 1-bromo-3-ethylbenzene. Choose the order.",
+          "brief": "Protect = Ac₂O. Brominate = Br₂. Deprotect = H₃O⁺, heat. Diazotise = NaNO₂, HCl. Delete = H₃PO₂.",
+          "correctOptionId": "good",
+          "options": [
+            {
+              "id": "late",
+              "text": "Protect, brominate, diazotise, delete, deprotect",
+              "why": "NaNO₂ and HCl need a free NH₂. An amide N cannot become N₂⁺, so the route stops there."
+            },
+            {
+              "id": "first",
+              "text": "Diazotise, delete, brominate",
+              "why": "The N leaves before the Br comes in, so only the ethyl directs and the Br goes para."
+            },
+            {
+              "id": "good",
+              "text": "Protect, brominate, deprotect, diazotise, delete",
+              "why": "NHAc puts one Br next to N. The NH₂ comes back, turns into N₂⁺, and H₃PO₂ deletes it, which leaves Br meta to ethyl."
+            },
+            {
+              "id": "noac",
+              "text": "Brominate, diazotise, delete",
+              "why": "Free NH₂ takes a Br at both ortho carbons, so the route ends with two Br."
+            }
+          ]
+        }
+      },
+      "explanation": "Protect so only one Br goes on, brominate while the N steers, then free the NH₂ so it can be diazotised and deleted.",
+      "provenance": "scripts/u10_pools.py: each order run step by step: acylation, bromination by OP_CONV, hydrolysis, Rule Z. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken; the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-dr-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u10-dr-draw",
+          "node": "u10-diazo-route",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis",
+            "eas_directing_effects"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "4-Methylaniline: excess Br₂, then NaNO₂ and HCl at 0 °C, then H₃PO₂. Draw the product.",
+          "brief": "Follow the NH₂. It sends Br in first, then it leaves.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.3,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 54.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 89.5,
+                  "y2": 27.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 94.7,
+                  "y": 29.0,
+                  "t": "NH_2",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "excess Br₂; NaNO₂, HCl; H₃PO₂"
+          },
+          "answer": {
+            "smiles": "Cc1cc(Br)cc(Br)c1",
+            "inchi": "InChI=1S/C7H6Br2/c1-5-2-6(8)4-7(9)3-5/h2-4H,1H3",
+            "name": "1,3-dibromo-5-methylbenzene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 31.1,
+                  "y1": 19.0,
+                  "x2": 45.6,
+                  "y2": 27.3
+                },
+                {
+                  "x1": 45.6,
+                  "y1": 27.3,
+                  "x2": 60.0,
+                  "y2": 19.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 19.0,
+                  "x2": 74.4,
+                  "y2": 27.4
+                },
+                {
+                  "x1": 74.4,
+                  "y1": 27.4,
+                  "x2": 84.5,
+                  "y2": 21.5
+                },
+                {
+                  "x1": 74.4,
+                  "y1": 27.4,
+                  "x2": 74.4,
+                  "y2": 44.0,
+                  "order": 2
+                },
+                {
+                  "x1": 74.4,
+                  "y1": 44.0,
+                  "x2": 60.0,
+                  "y2": 52.3
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 52.3,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 52.3,
+                  "x2": 45.6,
+                  "y2": 44.0,
+                  "order": 2
+                },
+                {
+                  "x1": 45.6,
+                  "y1": 44.0,
+                  "x2": 45.6,
+                  "y2": 27.3
+                }
+              ],
+              "labels": [
+                {
+                  "x": 88.9,
+                  "y": 24.0,
+                  "t": "Br",
+                  "size": 13
+                },
+                {
+                  "x": 60.0,
+                  "y": 74.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "NH₂ puts a Br on both carbons ortho to it, since para holds the CH₃. Then the N leaves as N₂ and H takes its place.",
+          "lookAt": "Find the carbons ortho to the NH₂. They end up meta to the CH₃ once the N is gone.",
+          "misses": [
+            {
+              "id": "kept",
+              "inchi": "InChI=1S/C7H7Br2N/c1-4-2-5(8)7(10)6(9)3-4/h2-3H,10H2,1H3",
+              "smiles": "Cc1cc(Br)c(N)c(Br)c1",
+              "name": "2,6-dibromo-4-methylaniline",
+              "says": "That is the ring before the last two steps. NaNO₂ and HCl, then H₃PO₂, take the NH₂ off."
+            },
+            {
+              "id": "one",
+              "inchi": "InChI=1S/C7H7Br/c1-6-3-2-4-7(8)5-6/h2-5H,1H3",
+              "smiles": "Cc1cccc(Br)c1",
+              "name": "1-bromo-3-methylbenzene",
+              "says": "Free NH₂ with excess Br₂ fills both ortho carbons, so there are two Br, not one."
+            },
+            {
+              "id": "next",
+              "inchi": "InChI=1S/C7H6Br2/c1-5-6(8)3-2-4-7(5)9/h2-4H,1H3",
+              "smiles": "Cc1c(Br)cccc1Br",
+              "name": "1,3-dibromo-2-methylbenzene",
+              "says": "The NH₂ directs, not the CH₃. The Br went next to the N, which is meta to CH₃."
+            }
+          ]
+        }
+      },
+      "explanation": "The NH₂ was borrowed: it placed two Br where CH₃ alone never could, then H₃PO₂ took it off.",
+      "provenance": "scripts/u10_pools.py: bromination of every free ortho and para C-H, then Rule Z (H₃PO₂). OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken; the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
+      "placeholder": true
+    },
+  ],
+  "u10-retro": [
+    {
+      "id": "u10-re-meet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-re-meet",
+          "node": "u10-retro",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "1-Bromobutane must become butan-1-amine and nothing else. Choose the route.",
+          "correctOptionId": "azide",
+          "options": [
+            {
+              "id": "nh3",
+              "text": "NH₃",
+              "why": "The butylamine made is still a nucleophile, so it keeps reacting. You get a mixture of amines."
+            },
+            {
+              "id": "cn",
+              "text": "NaCN, then LiAlH₄",
+              "why": "Cyanide adds a carbon, so this gives pentan-1-amine, one carbon too many."
+            },
+            {
+              "id": "azide",
+              "text": "NaN₃, then LiAlH₄",
+              "why": "Azide replaces Br once, and reduction leaves R-NH₂. One product, with the same four carbons."
+            }
+          ]
+        }
+      },
+      "explanation": "For a clean primary amine from R-X, avoid NH₃. Use a route that adds one N once: azide or Gabriel.",
+      "provenance": "scripts/u10_pools.py: each route run from the halide: Rule S repeated for NH₃, azide then reduction, cyanide then reduction. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide; SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-re-why-not-nh3",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-re-why-not-nh3",
+          "node": "u10-retro",
+          "conceptIds": [
+            "amines"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Explain why NH₃ and 1-bromobutane is not a clean route to butan-1-amine.",
+          "correctOptionId": "nu",
+          "options": [
+            {
+              "id": "no",
+              "text": "NH₃ cannot attack a primary bromide",
+              "why": "NH₃ does attack it. The trouble is that its product attacks as well."
+            },
+            {
+              "id": "n2",
+              "text": "The product loses N₂",
+              "why": "Losing N₂ belongs to diazonium and azide chemistry, not to an amine made from NH₃."
+            },
+            {
+              "id": "nu",
+              "text": "The amine made attacks the halide too",
+              "why": "Butan-1-amine still has a lone pair and N-H, so it takes more butyl groups, all the way to the quaternary salt."
+            }
+          ]
+        }
+      },
+      "explanation": "Every amine the reaction makes is another nucleophile, so NH₃ and R-X give a mixture. The azide and Gabriel routes add N only once.",
+      "provenance": "scripts/u10_pools.py: Rule S run on the first product. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-re-count",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-re-count",
+          "node": "u10-retro",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "1-Bromo-3-methylbutane has one carbon fewer than the target. Choose the route.",
+          "correctOptionId": "cn",
+          "options": [
+            {
+              "id": "azide",
+              "text": "NaN₃, then LiAlH₄",
+              "why": "The azide route adds no carbon, so it stops at 3-methylbutan-1-amine, one short."
+            },
+            {
+              "id": "gabriel",
+              "text": "Phthalimide and KOH, then hydrazine",
+              "why": "Gabriel adds no carbon either, so it gives 3-methylbutan-1-amine too."
+            },
+            {
+              "id": "cn",
+              "text": "NaCN, then LiAlH₄",
+              "why": "Cyanide adds one carbon by SN2, and LiAlH₄ turns the C≡N into CH₂NH₂. Five carbons become six."
+            }
+          ]
+        }
+      },
+      "explanation": "Count first. One carbon more than the start means the nitrile route, because C≡N brings its own carbon.",
+      "provenance": "scripts/u10_pools.py: carbons counted by RDKit; each route run from the halide. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-re-fewer",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-re-fewer",
+          "node": "u10-retro",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Pentanamide must become butan-1-amine, one carbon fewer. Choose the reagents.",
+          "correctOptionId": "hofmann",
+          "options": [
+            {
+              "id": "hofmann",
+              "text": "Br₂, NaOH",
+              "why": "The Hofmann rearrangement loses the carbonyl carbon, so five carbons become four."
+            },
+            {
+              "id": "lialh4",
+              "text": "LiAlH₄, then H₂O",
+              "why": "LiAlH₄ keeps every carbon. The C=O becomes CH₂, which gives pentan-1-amine."
+            },
+            {
+              "id": "azide",
+              "text": "NaN₃, then LiAlH₄",
+              "why": "Azide needs an alkyl halide to displace. Pentanamide has no C-Br."
+            }
+          ]
+        }
+      },
+      "explanation": "One carbon fewer than the amide points to the Hofmann rearrangement, the one route that removes a carbon.",
+      "provenance": "scripts/u10_pools.py: Rule H and Rule D run on the amide, carbons counted. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-re-class",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-re-class",
+          "node": "u10-retro",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "This secondary amine is the target. Choose the route that makes it.",
+          "correctOptionId": "ra",
+          "options": [
+            {
+              "id": "ra",
+              "text": "Cyclopentanone, CH₃CH₂NH₂, NaBH₃CN",
+              "why": "Reductive amination joins the ring carbon to the N of ethylamine. The N ends with two carbons, a secondary amine."
+            },
+            {
+              "id": "gabriel",
+              "text": "Bromoethane by the Gabriel route",
+              "why": "Gabriel gives a primary amine, R-NH₂. Here that is ethanamine, with only one carbon on N."
+            },
+            {
+              "id": "azide",
+              "text": "Bromoethane, NaN₃, then LiAlH₄",
+              "why": "The azide route also gives only a primary amine, ethanamine."
+            }
+          ]
+        }
+      },
+      "explanation": "Check the class. Gabriel and azide make primary amines only. A secondary or tertiary amine needs reductive amination or amide reduction.",
+      "provenance": "scripts/u10_pools.py: Rule R, Gabriel and azide run; carbons on N counted. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from; SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-re-several",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-re-several",
+          "node": "u10-retro",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Count the routes in the brief that reach hexan-1-amine.",
+          "brief": "1: 1-bromohexane, NaN₃, LiAlH₄. 2: 1-bromopentane, NaCN, LiAlH₄. 3: 1-bromohexane, NaCN, LiAlH₄.",
+          "correctOptionId": "two",
+          "options": [
+            {
+              "id": "one",
+              "text": "One",
+              "why": "More than one route works here. Count carbons on each line before ruling one out."
+            },
+            {
+              "id": "three",
+              "text": "Three",
+              "why": "Route 3 starts with six carbons and adds a seventh, so it misses the target."
+            },
+            {
+              "id": "two",
+              "text": "Two",
+              "why": "Route 1 keeps six carbons and Route 2 adds one to five. Route 3 adds one to six, which makes seven."
+            }
+          ]
+        }
+      },
+      "explanation": "There is often more than one right route. Count carbons and check the class, then keep every route that fits.",
+      "provenance": "scripts/u10_pools.py: each route run from its halide; carbons counted. The course outline: several valid routes routinely exist. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-re-routes",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-re-routes",
+          "node": "u10-retro",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Choose the start that Br₂ and NaOH turn into 2-phenylethan-1-amine.",
+          "correctOptionId": "pp",
+          "options": [
+            {
+              "id": "pa",
+              "text": "2-phenylacetamide",
+              "why": "Eight carbons, and Hofmann loses one. That gives seven, benzylamine."
+            },
+            {
+              "id": "bn",
+              "text": "Benzyl bromide",
+              "why": "Br₂ and NaOH act on an amide, not a bromide. This needs NaCN, then LiAlH₄."
+            },
+            {
+              "id": "pe",
+              "text": "(2-bromoethyl)benzene",
+              "why": "Br₂ and NaOH act on an amide. This one suits the Gabriel route."
+            },
+            {
+              "id": "pp",
+              "text": "3-phenylpropanamide",
+              "why": "Nine carbons to eight. The Hofmann rearrangement loses the C=O carbon."
+            }
+          ]
+        }
+      },
+      "explanation": "Count carbons. The target has eight, and the Hofmann rearrangement loses one, so the amide needs nine.",
+      "provenance": "scripts/u10_pools.py: the Hofmann route run from each start, only one reaching the target. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2.",
+      "placeholder": true
+    },
+  ],
+  "u10-quiz-a": [
+    {
+      "id": "u10-qa-site",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qa-site",
+          "node": "u10-quiz-a",
+          "conceptIds": [
+            "amines",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "4-(2-Aminoethyl)aniline meets one H⁺. Decide which N takes it.",
+          "correctOptionId": "chain",
+          "options": [
+            {
+              "id": "chain",
+              "text": "The N at the end of the CH₂CH₂ chain",
+              "why": "Only sp3 carbons touch that N, so its lone pair stays put. It is the stronger base and takes the H⁺."
+            },
+            {
+              "id": "ring",
+              "text": "The NH₂ on the ring",
+              "why": "The ring spreads this N's lone pair into its pi system, so it holds an H⁺ less well."
+            },
+            {
+              "id": "same",
+              "text": "Both equally",
+              "why": "One N is on the ring and one is two carbons away from it. Their lone pairs are not alike."
+            }
+          ]
+        }
+      },
+      "explanation": "Find the N whose lone pair is not spread out. An alkyl N keeps its pair on N, so it bonds to H⁺ before an aryl N does.",
+      "provenance": "scripts/u10_pools.py: Rule L on each N of the molecule. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qa-mix",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qa-mix",
+          "node": "u10-quiz-a",
+          "conceptIds": [
+            "amines"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "NH₃ meets excess 1-bromopropane. Predict where it ends, and why.",
+          "correctOptionId": "quat",
+          "options": [
+            {
+              "id": "three",
+              "text": "At the tertiary amine: no N-H is left",
+              "why": "No N-H is needed. The lone pair alone attacks once more and gives the quaternary salt."
+            },
+            {
+              "id": "quat",
+              "text": "At R₄N⁺: each amine made attacks again",
+              "why": "Propylamine, then the secondary and tertiary amines, all keep a lone pair, so each takes one more propyl until N has four."
+            },
+            {
+              "id": "one",
+              "text": "At propan-1-amine: NH₃ reacts once",
+              "why": "The propylamine made is still a nucleophile, and there is excess bromide left for it."
+            }
+          ]
+        }
+      },
+      "explanation": "Every amine the reaction makes still has a lone pair. With the halide in excess, alkylation runs on until N has four carbons and no lone pair.",
+      "provenance": "scripts/u10_pools.py: Rule S repeated until N has no lone pair. OpenStax Organic Chemistry ch. 24, section 24.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qa-keq",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qa-keq",
+          "node": "u10-quiz-a",
+          "conceptIds": [
+            "amines",
+            "pka_keq_viability"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pick the acid that turns ethanamine fully into its ammonium salt.",
+          "brief": "pKa: ethanaminium ion 10, acetic acid 5, ethanol 16.",
+          "correctOptionId": "acetic",
+          "options": [
+            {
+              "id": "ethanol",
+              "text": "Ethanol",
+              "why": "Ethanol, pKa 16, is the weaker acid: 10 − 16 = -6, so Keq is about 10⁻⁶. The proton stays on O."
+            },
+            {
+              "id": "both",
+              "text": "Both of them",
+              "why": "Only an acid stronger than the salt, pKa below 10, gives its proton up fully. Ethanol is not one."
+            },
+            {
+              "id": "acetic",
+              "text": "Acetic acid",
+              "why": "The salt, pKa 10, is the weaker acid: 10 − 5 = 5, so Keq is about 10⁵. The proton moves to N."
+            }
+          ]
+        }
+      },
+      "explanation": "An acid-base reaction favours the weaker acid. Keq is 10 to the power (pKa of the salt − pKa of the acid). Acetic acid: 10 − 5 = 5, Keq about 10⁵, so the amine is fully protonated. Ethanol: 10 − 16 = -6, Keq about 10⁻⁶, so almost nothing happens.",
+      "provenance": "scripts/u10_pools.py: pKa read from packages/curriculum/src/pka.ts, the side with the weaker acid taken. OpenStax Organic Chemistry ch. 24, section 24.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qa-space-u5-zaitsev",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qa-space-u5-zaitsev",
+          "node": "u10-quiz-a",
+          "conceptIds": [
+            "amines"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "2-Bromobutane and NaOEt give but-2-ene, its N(CH₃)₃⁺ twin but-1-ene. Say why.",
+          "correctOptionId": "bulk",
+          "options": [
+            {
+              "id": "base",
+              "text": "Hydroxide always takes the end H",
+              "why": "The base is not what flips it. With Br leaving, hydroxide gives mostly but-2-ene too."
+            },
+            {
+              "id": "bulk",
+              "text": "The bulky N(CH₃)₃⁺ leaves the end H easiest",
+              "why": "The big leaving group crowds the inside CH₂, so the base takes an H from the open CH₃ end. That gives the less substituted alkene."
+            },
+            {
+              "id": "lg",
+              "text": "Br⁻ cannot leave from a secondary carbon",
+              "why": "Br⁻ leaves fine here. It is the E2 Unit 5 taught, which gives the more substituted alkene."
+            }
+          ]
+        }
+      },
+      "explanation": "Unit 5's rule still holds for a halide: the more substituted alkene wins. With N(CH₃)₃⁺ leaving, its bulk makes the end H the easy one, so the less substituted alkene wins.",
+      "provenance": "scripts/u10_pools.py: E2 alkenes enumerated for the bromide (most substituted taken) and Rule E for the salt (least substituted taken). OpenStax Organic Chemistry ch. 24, section 24.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: E2 with ethoxide gives the more substituted alkene (Zaitsev, Unit 5); Hofmann elimination of a quaternary ammonium hydroxide gives the less substituted alkene.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qa-draw-salt",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qa-draw-salt",
+          "node": "u10-quiz-a",
+          "conceptIds": [
+            "amines",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "N-(2-Aminoethyl)acetamide takes one H⁺. Pick the ion it forms.",
+          "correctOptionId": "amine",
+          "options": [
+            {
+              "id": "amine",
+              "text": "H⁺ on the chain-end NH₂",
+              "why": "H⁺ goes on the NH₂ at the chain end. Its lone pair is localised, so it is the basic N."
+            },
+            {
+              "id": "amide",
+              "text": "H⁺ on the amide N",
+              "why": "This N is an amide N. The C=O shares its lone pair, so it is barely basic."
+            },
+            {
+              "id": "lost",
+              "text": "H⁺ taken off the NH₂",
+              "why": "This ion has lost an H⁺. Taking one gives a cation, R-NH₃⁺."
+            }
+          ]
+        }
+      },
+      "explanation": "Protonate the N whose lone pair is free. The amide N shares its pair with C=O, so the chain-end NH₂ becomes NH₃⁺.",
+      "provenance": "scripts/u10_pools.py: Rule L picks the one non-amide N; H⁺ added there. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qa-space-u2-het",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qa-space-u2-het",
+          "node": "u10-quiz-a",
+          "conceptIds": [
+            "amines",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pyrrole is the weakest base of piperidine, pyridine and pyrrole. Say why.",
+          "correctOptionId": "sextet",
+          "options": [
+            {
+              "id": "ring",
+              "text": "Its pair spreads into a benzene ring",
+              "why": "Pyrrole has no benzene ring. Its own five-membered ring uses the pair to be aromatic."
+            },
+            {
+              "id": "sextet",
+              "text": "Its N lone pair is in the aromatic sextet",
+              "why": "The pair is two of pyrrole's six pi electrons. Giving it to H⁺ would cost the ring its aromaticity."
+            },
+            {
+              "id": "none",
+              "text": "Its N has no lone pair",
+              "why": "The N does have a lone pair. The trouble is where it sits, inside the pi system."
+            }
+          ]
+        }
+      },
+      "explanation": "Piperidine's lone pair is localised, like any alkyl amine's. Pyridine's sits outside the pi system, still free. Pyrrole's is part of the aromatic sextet, so it is barely basic.",
+      "provenance": "scripts/u10_pools.py: Rule L, the pyrrole class from RDKit aromaticity. OpenStax Organic Chemistry ch. 24, section 24.9 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: pyrrole's N lone pair is two of the six pi electrons of its aromatic ring, so pyrrole is barely basic; pyridine's lone pair sits outside the pi system (the Unit 2 heterocycle rule).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qa-hofe",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u10-qa-hofe",
+          "node": "u10-quiz-a",
+          "conceptIds": [
+            "amines"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "3-Methylbutan-2-amine: excess CH₃I, then Ag₂O, H₂O and heat. Draw the major alkene.",
+          "brief": "Draw the alkene only, not the amine that leaves.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 80.0,
+                  "y1": 26.6,
+                  "x2": 70.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 70.0,
+                  "y1": 44.0,
+                  "x2": 80.0,
+                  "y2": 61.3
+                },
+                {
+                  "x1": 70.0,
+                  "y1": 44.0,
+                  "x2": 50.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 50.0,
+                  "y1": 44.0,
+                  "x2": 40.0,
+                  "y2": 61.4
+                },
+                {
+                  "x1": 50.0,
+                  "y1": 44.0,
+                  "x2": 43.0,
+                  "y2": 31.9
+                }
+              ],
+              "labels": [
+                {
+                  "x": 40.0,
+                  "y": 31.7,
+                  "t": "NH_2",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "excess CH₃I; Ag₂O, heat"
+          },
+          "answer": {
+            "smiles": "C=CC(C)C",
+            "inchi": "InChI=1S/C5H10/c1-4-5(2)3/h4-5H,1H2,2-3H3",
+            "name": "3-methylbut-1-ene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 80.0,
+                  "y1": 26.6,
+                  "x2": 70.0,
+                  "y2": 44.0,
+                  "order": 2
+                },
+                {
+                  "x1": 70.0,
+                  "y1": 44.0,
+                  "x2": 50.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 50.0,
+                  "y1": 44.0,
+                  "x2": 40.1,
+                  "y2": 61.4
+                },
+                {
+                  "x1": 50.0,
+                  "y1": 44.0,
+                  "x2": 40.0,
+                  "y2": 26.7
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Three CH₃I make the N(CH₃)₃⁺ group. Its bulk leaves the CH₃ end H easiest to reach, so the C=C forms at the end of the chain.",
+          "lookAt": "Find the two β-carbons. One is a CH₃, the other a CH with two methyls on it.",
+          "misses": [
+            {
+              "id": "zaitsev",
+              "inchi": "InChI=1S/C5H10/c1-4-5(2)3/h4H,1-3H3",
+              "smiles": "CC=C(C)C",
+              "name": "2-methylbut-2-ene",
+              "says": "That is the more substituted alkene, Unit 5's halide answer. With N(CH₃)₃⁺ leaving, the end H goes instead."
+            },
+            {
+              "id": "alc",
+              "inchi": "InChI=1S/C5H12O/c1-4(2)5(3)6/h4-6H,1-3H3",
+              "smiles": "CC(C)C(C)O",
+              "name": "3-methylbutan-2-ol",
+              "says": "Hydroxide takes an H here. It does not replace the N."
+            }
+          ]
+        }
+      },
+      "explanation": "Exhaustive methylation, then elimination. With N(CH₃)₃⁺ leaving, the less substituted alkene wins.",
+      "provenance": "scripts/u10_pools.py: Rule S repeated with CH₃I, then Rule E, every alkene enumerated, the least substituted picked. OpenStax Organic Chemistry ch. 24, section 24.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Hofmann elimination of a quaternary ammonium hydroxide gives the less substituted alkene.",
+      "placeholder": true
+    },
+  ],
+  "u10-quiz-b": [
+    {
+      "id": "u10-qb-count",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qb-count",
+          "node": "u10-quiz-b",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Br₂ and NaOH must give heptan-1-amine. Pick the start.",
+          "correctOptionId": "hof",
+          "options": [
+            {
+              "id": "hof",
+              "text": "Octanamide",
+              "why": "Eight carbons, and the C=O carbon leaves. Seven are left, with N on the end one."
+            },
+            {
+              "id": "lial",
+              "text": "Heptanamide",
+              "why": "This amide has the right carbon count for LiAlH₄. Br₂ and NaOH would take one off and give hexan-1-amine."
+            },
+            {
+              "id": "cn",
+              "text": "1-bromohexane",
+              "why": "This is the start for NaCN, then LiAlH₄. Br₂ and NaOH need a C(=O)NH₂."
+            }
+          ]
+        }
+      },
+      "explanation": "Count first. The Hofmann rearrangement loses one carbon, so its amide has one carbon more than the target amine.",
+      "provenance": "scripts/u10_pools.py: Rule H run on each start, carbons counted. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qb-reagent",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qb-reagent",
+          "node": "u10-quiz-b",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Choose what turns 2-cyclopentylacetamide into cyclopentylmethanamine.",
+          "correctOptionId": "hof",
+          "options": [
+            {
+              "id": "hof",
+              "text": "Br₂, NaOH",
+              "why": "The amine has one carbon fewer than the amide. Only the Hofmann rearrangement removes the C=O carbon."
+            },
+            {
+              "id": "lial",
+              "text": "LiAlH₄, then H₂O",
+              "why": "LiAlH₄ keeps every carbon and gives 2-cyclopentylethan-1-amine, one carbon too many."
+            },
+            {
+              "id": "cn",
+              "text": "NaBH₃CN",
+              "why": "NaBH₃CN reduces an iminium. It leaves an amide alone."
+            }
+          ]
+        }
+      },
+      "explanation": "Compare carbon counts. One carbon fewer from an amide means the Hofmann rearrangement.",
+      "provenance": "scripts/u10_pools.py: Rule H and Rule D run on the amide, products compared. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Hofmann rearrangement needs a primary amide, C(=O)NH2; LiAlH4 removes an amide's O and keeps its C-N bond (an ester loses its OR instead).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qb-space-u7-imine",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qb-space-u7-imine",
+          "node": "u10-quiz-b",
+          "conceptIds": [
+            "amines"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Cyclopentanone and CH₃NH₂ react with mild acid, no reductant. Pick the product.",
+          "correctOptionId": "imine",
+          "options": [
+            {
+              "id": "amine",
+              "text": "N-methylcyclopentanamine",
+              "why": "This amine needs a hydride on the C=N. That is reductive amination, and there is no NaBH₃CN here."
+            },
+            {
+              "id": "ol",
+              "text": "1-(methylamino)cyclopentan-1-ol",
+              "why": "This is the addition step only. Acid carries on until water is lost."
+            },
+            {
+              "id": "imine",
+              "text": "N-cyclopentylidenemethanamine",
+              "why": "A primary amine and a ketone lose water to give C=N. With nothing to reduce it, the imine is the product."
+            }
+          ]
+        }
+      },
+      "explanation": "Unit 7's rule: ketone and primary amine give an imine. Reductive amination is the same start plus a reductant in the pot.",
+      "provenance": "scripts/u10_pools.py: imine edit on the C=O and the NH₂. OpenStax Organic Chemistry ch. 19, section 19.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a ketone and a primary amine with mild acid give the imine, water lost; with no reductant it stays an imine (Unit 7).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qb-gabriel-no",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qb-gabriel-no",
+          "node": "u10-quiz-b",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Spot the amine a Gabriel synthesis cannot make.",
+          "correctOptionId": "sec",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cyclohexylmethanamine",
+              "why": "A primary amine. (Bromomethyl)cyclohexane is a primary bromide, so Gabriel makes it."
+            },
+            {
+              "id": "b",
+              "text": "2-cyclopentylethan-1-amine",
+              "why": "A primary amine from a primary bromide, (2-bromoethyl)cyclopentane. Gabriel makes it."
+            },
+            {
+              "id": "sec",
+              "text": "N-methylpropan-1-amine",
+              "why": "Its N carries two carbons. The phthalimide N takes only one alkyl group, so Gabriel gives primary amines only."
+            }
+          ]
+        }
+      },
+      "explanation": "Gabriel adds one alkyl group to N, then frees R-NH₂. A secondary amine needs reductive amination or amide reduction instead.",
+      "provenance": "scripts/u10_pools.py: Gabriel run on a primary bromide, carbons on N counted against each option. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qb-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u10-qb-draw",
+          "node": "u10-quiz-b",
+          "conceptIds": [
+            "amines"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Butan-2-one and cyclohexanamine react with NaBH₃CN. Draw the amine.",
+          "brief": "Draw the organic product only.",
+          "visual": {
+            "kind": "pair",
+            "a": {
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 80.0,
+                    "y1": 26.6,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 40.1,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 43.0,
+                    "y2": 31.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 40.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "butan-2-one"
+            },
+            "b": {
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "NH_2",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "cyclohexanamine"
+            }
+          },
+          "answer": {
+            "smiles": "CCC(C)NC1CCCCC1",
+            "inchi": "InChI=1S/C10H21N/c1-3-9(2)11-10-7-5-4-6-8-10/h9-11H,3-8H2,1-2H3",
+            "name": "N-(butan-2-yl)cyclohexanamine",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 22.4,
+                  "x2": 26.4,
+                  "y2": 36.9
+                },
+                {
+                  "x1": 26.4,
+                  "y1": 36.9,
+                  "x2": 43.2,
+                  "y2": 36.8
+                },
+                {
+                  "x1": 43.2,
+                  "y1": 36.8,
+                  "x2": 51.6,
+                  "y2": 22.2
+                },
+                {
+                  "x1": 43.2,
+                  "y1": 36.8,
+                  "x2": 49.1,
+                  "y2": 47.0
+                },
+                {
+                  "x1": 56.7,
+                  "y1": 51.3,
+                  "x2": 68.4,
+                  "y2": 51.2
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 51.2,
+                  "x2": 76.9,
+                  "y2": 65.8
+                },
+                {
+                  "x1": 76.9,
+                  "y1": 65.8,
+                  "x2": 93.7,
+                  "y2": 65.7
+                },
+                {
+                  "x1": 93.7,
+                  "y1": 65.7,
+                  "x2": 102.0,
+                  "y2": 51.1
+                },
+                {
+                  "x1": 102.0,
+                  "y1": 51.1,
+                  "x2": 93.6,
+                  "y2": 36.6
+                },
+                {
+                  "x1": 93.6,
+                  "y1": 36.6,
+                  "x2": 76.8,
+                  "y2": 36.7
+                },
+                {
+                  "x1": 76.8,
+                  "y1": 36.7,
+                  "x2": 68.4,
+                  "y2": 51.2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 51.7,
+                  "y": 56.3,
+                  "t": "NH",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The ketone and the amine make an iminium, and NaBH₃CN puts H on its carbon. The old C=O carbon ends bonded to N.",
+          "lookAt": "Find the C=O carbon. It becomes the CH that holds the N.",
+          "misses": [
+            {
+              "id": "imine",
+              "inchi": "InChI=1S/C10H19N/c1-3-9(2)11-10-7-5-4-6-8-10/h10H,3-8H2,1-2H3",
+              "smiles": "CCC(C)=NC1CCCCC1",
+              "name": "N-cyclohexylbutan-2-imine",
+              "says": "That C=N forms on the way. NaBH₃CN in the same pot reduces it."
+            },
+            {
+              "id": "alc",
+              "inchi": "InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3",
+              "smiles": "CCC(C)O",
+              "name": "butan-2-ol",
+              "says": "NaBH₃CN leaves the ketone alone and reduces the iminium instead."
+            }
+          ]
+        }
+      },
+      "explanation": "Reductive amination joins the C=O carbon to N. A primary amine comes out secondary.",
+      "provenance": "scripts/u10_pools.py: Rule R. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NaBH3CN reduces the iminium faster than the aldehyde or ketone it came from.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qb-space-overalk",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qb-space-overalk",
+          "node": "u10-quiz-b",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Explain why phthalimide, not NH₃, turns 1-bromo-2-methylbutane into its amine.",
+          "correctOptionId": "mix",
+          "options": [
+            {
+              "id": "sn2",
+              "text": "NH₃ cannot attack a primary bromide",
+              "why": "NH₃ does attack it. The trouble is that its product attacks too."
+            },
+            {
+              "id": "carbon",
+              "text": "Phthalimide adds the carbon the amine needs",
+              "why": "Gabriel adds no carbon. The amine has the bromide's five carbons."
+            },
+            {
+              "id": "mix",
+              "text": "NH₃ gives a mix: the amine made reacts on",
+              "why": "2-Methylbutan-1-amine still has a lone pair and N-H, so it takes more alkyl groups. The phthalimide N takes one and stops."
+            }
+          ]
+        }
+      },
+      "explanation": "Section A's lesson: every amine NH₃ makes is another nucleophile. Gabriel's N can be alkylated once only, so one clean primary amine comes out.",
+      "provenance": "scripts/u10_pools.py: Rule S run on the first product, and on the N-alkyl phthalimide. OpenStax Organic Chemistry ch. 24, section 24.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the product amine is still a nucleophile, so it keeps reacting with the alkyl halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qb-start",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qb-start",
+          "node": "u10-quiz-b",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "NaCN, then LiAlH₄, gave 4-phenylbutan-1-amine. Pick the bromide.",
+          "correctOptionId": "c3",
+          "options": [
+            {
+              "id": "c2",
+              "text": "(2-bromoethyl)benzene",
+              "why": "Two chain carbons plus one from cyanide make three, one short."
+            },
+            {
+              "id": "c3",
+              "text": "(3-bromopropyl)benzene",
+              "why": "Three chain carbons, plus the cyanide carbon, make the four CH₂ of the target."
+            },
+            {
+              "id": "c4",
+              "text": "(4-bromobutyl)benzene",
+              "why": "Four chain carbons plus cyanide's make five, one too many. This is the azide or Gabriel start."
+            }
+          ]
+        }
+      },
+      "explanation": "Cyanide brings a carbon of its own. So the bromide for the nitrile route has one carbon fewer than the amine.",
+      "provenance": "scripts/u10_pools.py: SN2 by cyanide, then Rule D, run on each option. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qb-synth",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u10-qb-synth",
+          "node": "u10-quiz-b",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "1-Bromo-2-methylpropane: NaCN, then LiAlH₄, then H₂O. Draw the amine.",
+          "brief": "Draw the organic product only.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 86.0,
+                  "y1": 59.0,
+                  "x2": 68.7,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 68.7,
+                  "y1": 49.0,
+                  "x2": 68.6,
+                  "y2": 29.0
+                },
+                {
+                  "x1": 68.7,
+                  "y1": 49.0,
+                  "x2": 51.3,
+                  "y2": 59.0
+                },
+                {
+                  "x1": 51.3,
+                  "y1": 59.0,
+                  "x2": 39.2,
+                  "y2": 52.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 34.0,
+                  "y": 54.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "NaCN; LiAlH₄; H₂O"
+          },
+          "answer": {
+            "smiles": "CC(C)CCN",
+            "inchi": "InChI=1S/C5H13N/c1-5(2)3-4-6/h5H,3-4,6H2,1-2H3",
+            "name": "3-methylbutan-1-amine",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 94.6,
+                  "y1": 59.0,
+                  "x2": 77.3,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 49.0,
+                  "x2": 77.3,
+                  "y2": 29.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 49.0,
+                  "x2": 60.0,
+                  "y2": 59.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 59.0,
+                  "x2": 42.7,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 49.0,
+                  "x2": 30.6,
+                  "y2": 56.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 25.4,
+                  "y": 64.0,
+                  "t": "NH_2",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Cyanide swaps Br for C≡N, one carbon more. LiAlH₄ turns C≡N into CH₂NH₂, so four carbons become five.",
+          "lookAt": "Count the carbons. The cyanide carbon stays as the CH₂ next to N.",
+          "misses": [
+            {
+              "id": "same",
+              "inchi": "InChI=1S/C4H11N/c1-4(2)3-5/h4H,3,5H2,1-2H3",
+              "smiles": "CC(C)CN",
+              "name": "2-methylpropan-1-amine",
+              "says": "That keeps four carbons, as the azide route would. The cyanide carbon stays in the product."
+            },
+            {
+              "id": "nitrile",
+              "inchi": "InChI=1S/C5H9N/c1-5(2)3-4-6/h5H,3H2,1-2H3",
+              "smiles": "CC(C)CC#N",
+              "name": "3-methylbutanenitrile",
+              "says": "That is the halfway point. LiAlH₄ then reduces the C≡N to CH₂NH₂."
+            }
+          ]
+        }
+      },
+      "explanation": "Halide, then nitrile, then amine: the route adds one carbon and gives a primary amine.",
+      "provenance": "scripts/u10_pools.py: SN2 by cyanide, then Rule D, carbons counted. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
+      "placeholder": true
+    },
+  ],
+  "u10-quiz-c": [
+    {
+      "id": "u10-qc-protect",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qc-protect",
+          "node": "u10-quiz-c",
+          "conceptIds": [
+            "protecting_group_strategy",
+            "eas_directing_effects"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "One Br is wanted on 4-fluoroaniline, so Ac₂O goes on before Br₂. Say why.",
+          "correctOptionId": "over",
+          "options": [
+            {
+              "id": "meta",
+              "text": "NHAc sends the Br meta to the N",
+              "why": "NHAc still directs ortho and para. It only activates less than NH₂."
+            },
+            {
+              "id": "block",
+              "text": "Ac₂O stops Br₂ reacting at all",
+              "why": "The ring still reacts once NHAc is on. It just stops after one Br."
+            },
+            {
+              "id": "over",
+              "text": "Free NH₂ would put Br on both ortho carbons",
+              "why": "NH₂ activates the ring so strongly that Br₂ takes every free ortho and para C-H. Para holds F, so two Br go on."
+            }
+          ]
+        }
+      },
+      "explanation": "Free aniline rings brominate at every ortho and para C-H. The acetyl group calms the ring so it takes one Br, then H₃O⁺ gives the NH₂ back.",
+      "provenance": "scripts/u10_pools.py: Br₂ run on the free amine and on its acetamide, Br counted. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken; with two ortho/para directors on one ring, the stronger activator (NH2 or NHAc over an alkyl) sets the position (the Unit 3 two-groups convention).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qc-dz-which",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qc-dz-which",
+          "node": "u10-quiz-c",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "amines"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pick the amine that NaNO₂ and HCl turn into a usable diazonium salt.",
+          "correctOptionId": "aryl",
+          "options": [
+            {
+              "id": "aryl",
+              "text": "3-methoxyaniline",
+              "why": "A primary NH₂ on the ring carbon itself. Both N-H can go, and the aryl salt lasts in the cold."
+            },
+            {
+              "id": "sec",
+              "text": "N-ethylaniline",
+              "why": "A secondary amine has one N-H. It stops at the N-nitrosamine."
+            },
+            {
+              "id": "bn",
+              "text": "Phenylmethanamine",
+              "why": "Its NH₂ is on a CH₂, not on the ring. An alkyl diazonium ion loses N₂ almost at once."
+            }
+          ]
+        }
+      },
+      "explanation": "Two checks: a primary NH₂, bonded straight to the aromatic ring. A CH₂ between them makes it an alkyl amine.",
+      "provenance": "scripts/u10_pools.py: Rule Z SMARTS, primary aryl NH₂ only. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: only a primary aryl amine gives a diazonium salt that lasts long enough to use; a secondary amine with NaNO2 and HCl stops at the N-nitrosamine, R2N-N=O: it has no second N-H to lose.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qc-space-u3-order",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qc-space-u3-order",
+          "node": "u10-quiz-c",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis",
+            "eas_directing_effects"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Benzene must become 4-bromoaniline. Choose the order of steps.",
+          "brief": "Nitrate = HNO₃, H₂SO₄. Brominate = Br₂, FeBr₃. Reduce = Sn, HCl.",
+          "correctOptionId": "brn",
+          "options": [
+            {
+              "id": "nrb",
+              "text": "Nitrate, reduce, brominate",
+              "why": "Aniline with Br₂ takes three Br, at both ortho carbons and para."
+            },
+            {
+              "id": "brn",
+              "text": "Brominate, nitrate, reduce",
+              "why": "Br goes on first and sends the NO₂ para. Reducing last turns it into NH₂, para to Br."
+            },
+            {
+              "id": "nbr",
+              "text": "Nitrate, brominate, reduce",
+              "why": "NO₂ first sends the Br meta. That route gives 3-bromoaniline."
+            }
+          ]
+        }
+      },
+      "explanation": "The group on the ring when the second one arrives sets its place. Br directs ortho and para, so it must go on before the NO₂.",
+      "provenance": "scripts/u10_pools.py: each order run step by step: EAS position counted by RDKit, Rule D. OpenStax Organic Chemistry ch. 16 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 directs meta; Br, NHAc and NH2 direct ortho and para, the para product taken as the major one; Br2 on free aniline takes every ortho and para C-H (the Unit 3 rubric).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qc-explain",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qc-explain",
+          "node": "u10-quiz-c",
+          "conceptIds": [
+            "protecting_group_strategy",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "NHAc calms the ring, yet still directs ortho and para. Say why.",
+          "correctOptionId": "pair",
+          "options": [
+            {
+              "id": "pair",
+              "text": "N keeps its lone pair, only shared with C=O",
+              "why": "The pair still reaches the ring, just less of it. So NHAc directs where NH₂ does, but more gently."
+            },
+            {
+              "id": "co",
+              "text": "The C=O pushes electrons into the ring",
+              "why": "The C=O pulls on the N lone pair. It does not push into the ring."
+            },
+            {
+              "id": "gone",
+              "text": "Acetyl removes the N lone pair",
+              "why": "The lone pair is still on N. With none, NHAc could not direct ortho and para."
+            }
+          ]
+        }
+      },
+      "explanation": "Sharing is not losing. The C=O takes part of the N lone pair, which calms the ring, and the rest still steers E⁺ ortho and para.",
+      "provenance": "scripts/u10_pools.py: Rule L, the amide class. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a free N lone pair activates the ring most, sharing it with a C=O moderates it, and NO2 deactivates (the Unit 3 rubric).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qc-warm",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qc-warm",
+          "node": "u10-quiz-c",
+          "conceptIds": [
+            "diazonium_chemistry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "3-Methylbenzenediazonium chloride is warmed in water. Pick the main product.",
+          "correctOptionId": "oh",
+          "options": [
+            {
+              "id": "nh2",
+              "text": "3-methylaniline",
+              "why": "The NH₂ is never given back. Once N₂ leaves, water brings in OH."
+            },
+            {
+              "id": "cl",
+              "text": "1-chloro-3-methylbenzene",
+              "why": "Cl⁻ is only the counter-ion. Without CuCl, water replaces the N₂."
+            },
+            {
+              "id": "oh",
+              "text": "3-methylphenol",
+              "why": "Warm, the salt loses N₂, and water takes that ring carbon. OH ends up meta to the methyl."
+            }
+          ]
+        }
+      },
+      "explanation": "A diazonium salt is kept at 0 to 5 °C. Warm it in water and it turns into the phenol.",
+      "provenance": "scripts/u10_pools.py: Rule Z, then water on the diazonium salt. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: an aryl diazonium salt is kept at 0 to 5 °C; warmer, in water, it loses N2 and water gives the phenol.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qc-space-basicity",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qc-space-basicity",
+          "node": "u10-quiz-c",
+          "conceptIds": [
+            "amines",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pick the stronger base of these three.",
+          "correctOptionId": "anil",
+          "options": [
+            {
+              "id": "anil",
+              "text": "Aniline",
+              "why": "Its N lone pair is shared with the ring only. An amide N shares it with a C=O, which pulls harder."
+            },
+            {
+              "id": "acet",
+              "text": "N-phenylacetamide",
+              "why": "The C=O shares this N's lone pair. That is why acetylation calms the ring, and why this N is barely basic."
+            },
+            {
+              "id": "bzam",
+              "text": "Benzamide",
+              "why": "An amide N again. Its lone pair is shared with the C=O beside it."
+            }
+          ]
+        }
+      },
+      "explanation": "Section A's order: alkyl amine, aryl amine, amide. The amide N that protects the ring in this section is the weakest base of all.",
+      "provenance": "scripts/u10_pools.py: Rule L, the lone pair class of each N. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: basicity order alkyl amine > aryl amine > amide, set by where the N lone pair is delocalised (the course outline's order).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qc-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qc-draw",
+          "node": "u10-quiz-c",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis",
+            "eas_directing_effects"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Ethylbenzene: HNO₃ and H₂SO₄, then Sn and HCl, then cold NaNO₂ and HCl. Pick the product.",
+          "correctOptionId": "para",
+          "options": [
+            {
+              "id": "meta",
+              "text": "3-ethylbenzenediazonium",
+              "why": "Ethyl directs ortho and para, so the N never goes meta to it."
+            },
+            {
+              "id": "amine",
+              "text": "4-ethylaniline",
+              "why": "This is the ring before the last step. Cold NaNO₂ and HCl turn the NH₂ into N≡N⁺."
+            },
+            {
+              "id": "para",
+              "text": "4-ethylbenzenediazonium",
+              "why": "Ethyl sends the NO₂ para. Reduction makes NH₂ there, and NaNO₂ with HCl turns it into N≡N⁺."
+            }
+          ]
+        }
+      },
+      "explanation": "Nitrate where the ring directs, reduce, then diazotise. The N stays on the carbon the NO₂ first went to.",
+      "provenance": "scripts/u10_pools.py: EAS position counted by RDKit, Rule D, then Rule Z. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 directs meta; Br, NHAc and NH2 direct ortho and para, the para product taken as the major one; Br2 on free aniline takes every ortho and para C-H (the Unit 3 rubric); only a primary aryl amine gives a diazonium salt that lasts long enough to use.",
+      "placeholder": true
+    },
+  ],
+  "u10-quiz-d": [
+    {
+      "id": "u10-qd-family",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qd-family",
+          "node": "u10-quiz-d",
+          "conceptIds": [
+            "diazonium_chemistry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "3-Chlorobenzenediazonium reacts with CuCN. Pick the product.",
+          "correctOptionId": "cn",
+          "options": [
+            {
+              "id": "i",
+              "text": "1-chloro-3-iodobenzene",
+              "why": "This is the KI product. Iodide needs no copper."
+            },
+            {
+              "id": "cn",
+              "text": "3-chlorobenzonitrile",
+              "why": "CuCN puts CN where the N₂ was, a new C-C bond. The Cl stays meta to it."
+            },
+            {
+              "id": "br",
+              "text": "1-bromo-3-chlorobenzene",
+              "why": "This is the CuBr product. Each copper salt brings its own group."
+            },
+            {
+              "id": "oh",
+              "text": "3-chlorophenol",
+              "why": "This is what warm water gives, with no copper salt."
+            }
+          ]
+        }
+      },
+      "explanation": "One diazonium salt, many products: the reagent names the group that replaces N₂. CuCN brings CN.",
+      "provenance": "scripts/u10_pools.py: Rule Z run per reagent. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qd-temp",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qd-temp",
+          "node": "u10-quiz-d",
+          "conceptIds": [
+            "eas_directing_effects",
+            "multistep_synthesis",
+            "diazonium_chemistry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Each target starts from (propan-2-yl)benzene. Pick the one that needs a borrowed NH₂.",
+          "correctOptionId": "meta",
+          "options": [
+            {
+              "id": "para",
+              "text": "1-bromo-4-(propan-2-yl)benzene",
+              "why": "Para is where the alkyl group sends Br, so Br₂ and FeBr₃ make this directly."
+            },
+            {
+              "id": "ortho",
+              "text": "1-bromo-2-(propan-2-yl)benzene",
+              "why": "Ortho is one of the places the alkyl group sends Br. No borrowed NH₂ is needed."
+            },
+            {
+              "id": "meta",
+              "text": "1-bromo-3-(propan-2-yl)benzene",
+              "why": "The alkyl group sends Br ortho and para only. Br meta to it needs an NH₂ to steer, then to be deleted."
+            }
+          ]
+        }
+      },
+      "explanation": "A borrowed NH₂ earns its place when the start's own group cannot reach the position. An alkyl group never sends a group meta.",
+      "provenance": "scripts/u10_pools.py: ortho and para to the alkyl group counted by RDKit; the option outside that set is the key. OpenStax Organic Chemistry ch. 16 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: an alkyl group (CH3, CH2CH3) directs ortho and para (the Unit 3 rubric).",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qd-space-count",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qd-space-count",
+          "node": "u10-quiz-d",
+          "conceptIds": [
+            "amines",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "1-Bromo-3,3-dimethylbutane must become 4,4-dimethylpentan-1-amine. Choose the route.",
+          "correctOptionId": "cn",
+          "options": [
+            {
+              "id": "azide",
+              "text": "NaN₃, then LiAlH₄",
+              "why": "Azide adds no carbon, so this stops at 3,3-dimethylbutan-1-amine, one short."
+            },
+            {
+              "id": "gabriel",
+              "text": "Phthalimide and KOH, then N₂H₄",
+              "why": "Gabriel adds no carbon either. It gives the six-carbon amine."
+            },
+            {
+              "id": "cn",
+              "text": "NaCN, then LiAlH₄",
+              "why": "Cyanide adds one carbon by SN2, and LiAlH₄ makes it CH₂NH₂. Six carbons become seven."
+            }
+          ]
+        }
+      },
+      "explanation": "Section B's habit: count the carbons first. One more than the start means the nitrile route.",
+      "provenance": "scripts/u10_pools.py: carbons counted by RDKit; each route run from the halide. OpenStax Organic Chemistry ch. 20 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 by azide, cyanide or phthalimide wants a primary (or methyl) halide.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qd-order",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qd-order",
+          "node": "u10-quiz-d",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis",
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "4-Propylaniline must become 1-bromo-3-propylbenzene. Choose the order.",
+          "brief": "Protect = Ac₂O. Brominate = Br₂. Deprotect = H₃O⁺, heat. Diazotise = NaNO₂, HCl. Delete = H₃PO₂.",
+          "correctOptionId": "good",
+          "options": [
+            {
+              "id": "noac",
+              "text": "Brominate, diazotise, delete",
+              "why": "Free NH₂ takes a Br at both ortho carbons, so the route ends with two Br."
+            },
+            {
+              "id": "late",
+              "text": "Protect, brominate, diazotise, delete, deprotect",
+              "why": "NaNO₂ and HCl need a free NH₂. The amide N cannot become N₂⁺, so the route stalls."
+            },
+            {
+              "id": "first",
+              "text": "Diazotise, delete, brominate",
+              "why": "The N leaves before the Br arrives, so only propyl directs, and Br goes para."
+            },
+            {
+              "id": "good",
+              "text": "Protect, brominate, deprotect, diazotise, delete",
+              "why": "NHAc puts one Br beside the N. The NH₂ comes back, becomes N₂⁺, and H₃PO₂ deletes it, so Br ends meta to propyl."
+            }
+          ]
+        }
+      },
+      "explanation": "Borrow, steer, then delete. Protect so one Br goes on, brominate while the N steers, free the NH₂, then remove it through N₂⁺.",
+      "provenance": "scripts/u10_pools.py: each order run step by step: acylation, bromination, hydrolysis, Rule Z. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken; with two ortho/para directors on one ring, the stronger activator (NH2 or NHAc over an alkyl) sets the position (the Unit 3 two-groups convention); the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qd-reagent",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qd-reagent",
+          "node": "u10-quiz-d",
+          "conceptIds": [
+            "diazonium_chemistry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Choose what turns 4-methoxybenzenediazonium into 1-fluoro-4-methoxybenzene.",
+          "correctOptionId": "hbf4",
+          "options": [
+            {
+              "id": "warm",
+              "text": "H₂O, heat",
+              "why": "Warm water brings OH, giving 4-methoxyphenol."
+            },
+            {
+              "id": "hbf4",
+              "text": "HBF₄, then heat",
+              "why": "The tetrafluoroborate salt loses N₂ and BF₃ on heating, which leaves F on the ring."
+            },
+            {
+              "id": "cucl",
+              "text": "CuCl",
+              "why": "CuCl brings Cl, giving 1-chloro-4-methoxybenzene."
+            }
+          ]
+        }
+      },
+      "explanation": "F is the one halogen no copper salt delivers. The diazonium route to an aryl fluoride is HBF₄, then heat.",
+      "provenance": "scripts/u10_pools.py: Rule Z run per reagent, each product compared with the target. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qd-space-protect",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u10-qd-space-protect",
+          "node": "u10-quiz-d",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis",
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Aniline must become 4-bromophenol. Choose the route.",
+          "brief": "Protect = Ac₂O. Brominate = Br₂. Deprotect = H₃O⁺, heat. Diazotise = NaNO₂, HCl. Warm = H₂O, heat.",
+          "correctOptionId": "good",
+          "options": [
+            {
+              "id": "noac",
+              "text": "Brominate, diazotise, warm",
+              "why": "Free aniline takes three Br, so this route ends at 2,4,6-tribromophenol."
+            },
+            {
+              "id": "keep",
+              "text": "Protect, brominate, diazotise, warm",
+              "why": "The acetyl group was never taken off. An amide N cannot become N₂⁺."
+            },
+            {
+              "id": "good",
+              "text": "Protect, brominate, deprotect, diazotise, warm",
+              "why": "NHAc lets one Br on, para. The NH₂ comes back, becomes N₂⁺, and warm water swaps it for OH."
+            }
+          ]
+        }
+      },
+      "explanation": "Section C's protection still matters here. One Br needs the calmer NHAc ring, and the NH₂ must be free again before NaNO₂ and HCl.",
+      "provenance": "scripts/u10_pools.py: each route run step by step: acylation, para bromination, hydrolysis, Rule Z, the reagent table. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NH2, NHAc, OH and NMe2 direct ortho and para; Br2 on aniline takes every ortho and para C-H; NHAc and the azo electrophile go para first, ortho when para is taken; the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qd-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u10-qd-draw",
+          "node": "u10-quiz-d",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "4-Nitroaniline: NaNO₂ and HCl at 0 °C, then CuCl, then Sn and HCl. Draw the product.",
+          "brief": "Follow each N. One leaves as N₂, the other is reduced.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 96.4,
+                  "y1": 44.0,
+                  "x2": 83.3,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 83.3,
+                  "y1": 44.0,
+                  "x2": 74.0,
+                  "y2": 60.1
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 60.1,
+                  "x2": 55.4,
+                  "y2": 60.2,
+                  "order": 2
+                },
+                {
+                  "x1": 55.4,
+                  "y1": 60.2,
+                  "x2": 46.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 44.0,
+                  "x2": 32.9,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 44.0,
+                  "x2": 55.3,
+                  "y2": 27.8,
+                  "order": 2
+                },
+                {
+                  "x1": 55.3,
+                  "y1": 27.8,
+                  "x2": 74.0,
+                  "y2": 27.8
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 27.8,
+                  "x2": 83.3,
+                  "y2": 44.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 102.0,
+                  "y": 49.0,
+                  "t": "NH_2",
+                  "size": 13
+                },
+                {
+                  "x": 31.8,
+                  "y": 49.0,
+                  "t": "O_2N",
+                  "size": 13,
+                  "anchor": "end"
+                }
+              ]
+            },
+            "name": "NaNO₂, HCl; CuCl; Sn, HCl"
+          },
+          "answer": {
+            "smiles": "Nc1ccc(Cl)cc1",
+            "inchi": "InChI=1S/C6H6ClN/c7-5-1-3-6(8)4-2-5/h1-4H,8H2",
+            "name": "4-chloroaniline",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 30.5,
+                  "y1": 61.0,
+                  "x2": 42.7,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 54.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 89.5,
+                  "y2": 27.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 25.3,
+                  "y": 69.0,
+                  "t": "NH_2",
+                  "size": 13
+                },
+                {
+                  "x": 94.7,
+                  "y": 29.0,
+                  "t": "Cl",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The NH₂ becomes N₂⁺ and CuCl swaps it for Cl. Then Sn and HCl reduce the NO₂ to a new NH₂, para to the Cl.",
+          "lookAt": "Two N groups start on the ring. Only the NH₂ can be diazotised.",
+          "misses": [
+            {
+              "id": "stop",
+              "inchi": "InChI=1S/C6H4ClNO2/c7-5-1-3-6(4-2-5)8(9)10/h1-4H",
+              "smiles": "O=[N+]([O-])c1ccc(Cl)cc1",
+              "name": "1-chloro-4-nitrobenzene",
+              "says": "That is the ring before the last step. Sn and HCl reduce the NO₂ to NH₂."
+            },
+            {
+              "id": "back",
+              "inchi": "InChI=1S/C6H8N2/c7-5-1-2-6(8)4-3-5/h1-4H,7-8H2",
+              "smiles": "Nc1ccc(N)cc1",
+              "name": "benzene-1,4-diamine",
+              "says": "The first NH₂ left as N₂, and CuCl put Cl there. Only the NO₂ becomes NH₂."
+            }
+          ]
+        }
+      },
+      "explanation": "Diazotise, substitute, then reduce. The ring's two N groups do different jobs.",
+      "provenance": "scripts/u10_pools.py: Rule Z, the reagent table, then Rule D. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H; Fe or Sn with HCl, or H2 over Pd, reduce an aryl NO2 and leave the ring and a CO2H alone.",
+      "placeholder": true
+    },
+    {
+      "id": "u10-qd-synth",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u10-qd-synth",
+          "node": "u10-quiz-d",
+          "conceptIds": [
+            "diazonium_chemistry",
+            "multistep_synthesis",
+            "eas_directing_effects"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Benzene: nitrate, brominate, reduce, diazotise, then CuCN. Draw the product.",
+          "brief": "Nitrate = HNO₃, H₂SO₄. Brominate = Br₂, FeBr₃. Reduce = Sn, HCl. Diazotise = NaNO₂, HCl.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 42.7,
+                  "y1": 54.0,
+                  "x2": 42.7,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 24.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 24.0,
+                  "x2": 77.3,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 34.0,
+                  "x2": 77.3,
+                  "y2": 54.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 54.0,
+                  "x2": 60.0,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 64.0,
+                  "x2": 42.7,
+                  "y2": 54.0,
+                  "order": 2
+                }
+              ]
+            },
+            "name": "five steps"
+          },
+          "answer": {
+            "smiles": "N#Cc1cccc(Br)c1",
+            "inchi": "InChI=1S/C7H4BrN/c8-7-3-1-2-6(4-7)5-9/h1-4H",
+            "name": "3-bromobenzonitrile",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 97.0,
+                  "y1": 22.7,
+                  "x2": 85.2,
+                  "y2": 29.5,
+                  "order": 3
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 29.5,
+                  "x2": 68.4,
+                  "y2": 39.1
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 39.1,
+                  "x2": 68.3,
+                  "y2": 58.5,
+                  "order": 2
+                },
+                {
+                  "x1": 68.3,
+                  "y1": 58.5,
+                  "x2": 51.5,
+                  "y2": 68.2
+                },
+                {
+                  "x1": 51.5,
+                  "y1": 68.2,
+                  "x2": 34.7,
+                  "y2": 58.5,
+                  "order": 2
+                },
+                {
+                  "x1": 34.7,
+                  "y1": 58.5,
+                  "x2": 34.8,
+                  "y2": 39.1
+                },
+                {
+                  "x1": 34.8,
+                  "y1": 39.1,
+                  "x2": 23.0,
+                  "y2": 32.3
+                },
+                {
+                  "x1": 34.8,
+                  "y1": 39.1,
+                  "x2": 51.6,
+                  "y2": 29.4,
+                  "order": 2
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 29.4,
+                  "x2": 68.4,
+                  "y2": 39.1
+                }
+              ],
+              "labels": [
+                {
+                  "x": 102.0,
+                  "y": 24.8,
+                  "t": "N",
+                  "size": 13
+                },
+                {
+                  "x": 18.0,
+                  "y": 34.3,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "NO₂ goes on first and sends Br meta. NO₂ becomes NH₂, then N₂⁺, and CuCN swaps that for CN, meta to Br.",
+          "lookAt": "Find the group that was on the ring when Br arrived. It sets where Br goes.",
+          "misses": [
+            {
+              "id": "para",
+              "inchi": "InChI=1S/C7H4BrN/c8-7-3-1-6(5-9)2-4-7/h1-4H",
+              "smiles": "N#Cc1ccc(Br)cc1",
+              "name": "4-bromobenzonitrile",
+              "says": "That needs Br on first. Here NO₂ came first and sent the Br meta."
+            },
+            {
+              "id": "amine",
+              "inchi": "InChI=1S/C6H6BrN/c7-5-2-1-3-6(8)4-5/h1-4H,8H2",
+              "smiles": "Nc1cccc(Br)c1",
+              "name": "3-bromoaniline",
+              "says": "That is the ring before the last two steps. NaNO₂ and HCl, then CuCN, replace the NH₂ with CN."
+            }
+          ]
+        }
+      },
+      "explanation": "NO₂ placed the Br meta, then turned into CN through the diazonium salt.",
+      "provenance": "scripts/u10_pools.py: each step run in order: EAS position counted by RDKit, Rule D, Rule Z, the reagent table. OpenStax Organic Chemistry ch. 24 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: NO2 directs meta; Br, NHAc and NH2 direct ortho and para, the para product taken as the major one; Br2 on free aniline takes every ortho and para C-H (the Unit 3 rubric); the diazonium reagent table: CuCl gives Cl, CuBr Br, CuCN CN, KI I, HBF4 with heat F, water with heat OH, H3PO2 H.",
       "placeholder": true
     },
   ],
@@ -4596,73 +7187,73 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 66.8,
-          "y1": 67.3,
-          "x2": 60.0,
-          "y2": 63.5
+          "x1": 23.0,
+          "y1": 31.5,
+          "x2": 34.8,
+          "y2": 24.7
         },
         {
-          "x1": 60.0,
-          "y1": 63.5,
-          "x2": 60.0,
-          "y2": 52.3
+          "x1": 34.8,
+          "y1": 24.7,
+          "x2": 51.6,
+          "y2": 34.3
         },
         {
-          "x1": 60.0,
-          "y1": 52.3,
-          "x2": 50.4,
-          "y2": 46.8
+          "x1": 51.6,
+          "y1": 34.3,
+          "x2": 68.3,
+          "y2": 24.6
         },
         {
-          "x1": 50.4,
-          "y1": 46.8,
-          "x2": 50.3,
-          "y2": 35.7,
+          "x1": 68.3,
+          "y1": 24.6,
+          "x2": 85.2,
+          "y2": 34.3,
           "order": 2
         },
         {
-          "x1": 50.3,
-          "y1": 35.7,
-          "x2": 60.0,
-          "y2": 30.1
+          "x1": 85.2,
+          "y1": 34.3,
+          "x2": 85.2,
+          "y2": 53.7
         },
         {
-          "x1": 60.0,
-          "y1": 30.1,
-          "x2": 59.9,
-          "y2": 22.3
+          "x1": 85.2,
+          "y1": 53.7,
+          "x2": 97.0,
+          "y2": 60.4
         },
         {
-          "x1": 60.0,
-          "y1": 30.1,
-          "x2": 69.6,
-          "y2": 35.7,
+          "x1": 85.2,
+          "y1": 53.7,
+          "x2": 68.4,
+          "y2": 63.4,
           "order": 2
         },
         {
-          "x1": 69.6,
-          "y1": 35.7,
-          "x2": 69.6,
-          "y2": 46.8
+          "x1": 68.4,
+          "y1": 63.4,
+          "x2": 51.6,
+          "y2": 53.7
         },
         {
-          "x1": 69.6,
-          "y1": 46.8,
-          "x2": 60.0,
-          "y2": 52.3,
+          "x1": 51.6,
+          "y1": 53.7,
+          "x2": 51.6,
+          "y2": 34.3,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 69.7,
-          "y": 74.0,
+          "x": 18.0,
+          "y": 39.4,
           "t": "NH_2",
           "size": 13
         },
         {
-          "x": 59.9,
-          "y": 24.0,
+          "x": 102.0,
+          "y": 68.3,
           "t": "NH_2",
           "size": 13
         }
@@ -4901,62 +7492,62 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 68.7,
-          "y1": 21.1,
+          "x1": 89.5,
+          "y1": 31.1,
+          "x2": 77.4,
+          "y2": 24.1,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 24.1,
           "x2": 60.0,
-          "y2": 26.1,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 42.7,
+          "y1": 24.0,
+          "x2": 25.4,
+          "y2": 34.0
+        },
+        {
+          "x1": 25.4,
+          "y1": 34.0,
+          "x2": 25.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 25.3,
+          "y1": 54.0,
+          "x2": 42.6,
+          "y2": 64.0
+        },
+        {
+          "x1": 42.6,
+          "y1": 64.0,
+          "x2": 60.0,
+          "y2": 54.0,
           "order": 2
         },
         {
           "x1": 60.0,
-          "y1": 26.1,
+          "y1": 54.0,
           "x2": 60.0,
-          "y2": 40.4
-        },
-        {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 47.6,
-          "y2": 47.5,
-          "order": 2
-        },
-        {
-          "x1": 47.6,
-          "y1": 47.5,
-          "x2": 47.6,
-          "y2": 61.8
-        },
-        {
-          "x1": 47.6,
-          "y1": 61.8,
-          "x2": 59.9,
-          "y2": 69.0,
-          "order": 2
-        },
-        {
-          "x1": 59.9,
-          "y1": 69.0,
-          "x2": 72.3,
-          "y2": 61.9
-        },
-        {
-          "x1": 72.3,
-          "y1": 61.9,
-          "x2": 72.4,
-          "y2": 47.6,
-          "order": 2
-        },
-        {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "y2": 34.0
         }
       ],
       "labels": [
         {
-          "x": 72.4,
-          "y": 24.0,
+          "x": 94.7,
+          "y": 39.1,
           "t": "O",
           "size": 13
         }
@@ -5028,79 +7619,79 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 18.0,
-          "y1": 43.9,
-          "x2": 32.0,
-          "y2": 35.8
-        },
-        {
-          "x1": 32.0,
-          "y1": 35.8,
-          "x2": 32.1,
-          "y2": 19.7
-        },
-        {
-          "x1": 32.0,
-          "y1": 35.8,
-          "x2": 41.8,
-          "y2": 41.5
-        },
-        {
-          "x1": 50.2,
-          "y1": 41.5,
-          "x2": 60.0,
-          "y2": 35.9
-        },
-        {
-          "x1": 60.0,
-          "y1": 35.9,
-          "x2": 74.0,
-          "y2": 44.1
-        },
-        {
-          "x1": 74.0,
-          "y1": 44.1,
-          "x2": 88.0,
-          "y2": 36.0,
-          "order": 2
-        },
-        {
-          "x1": 88.0,
-          "y1": 36.0,
-          "x2": 102.0,
-          "y2": 44.2
-        },
-        {
           "x1": 102.0,
-          "y1": 44.2,
+          "y1": 22.3,
+          "x2": 93.6,
+          "y2": 36.8
+        },
+        {
+          "x1": 93.6,
+          "y1": 36.8,
           "x2": 101.9,
-          "y2": 60.3,
+          "y2": 51.4
+        },
+        {
+          "x1": 93.6,
+          "y1": 36.8,
+          "x2": 81.8,
+          "y2": 36.8
+        },
+        {
+          "x1": 74.2,
+          "y1": 41.1,
+          "x2": 68.3,
+          "y2": 51.3
+        },
+        {
+          "x1": 68.3,
+          "y1": 51.3,
+          "x2": 51.6,
+          "y2": 51.2
+        },
+        {
+          "x1": 51.6,
+          "y1": 51.2,
+          "x2": 43.1,
+          "y2": 65.7,
           "order": 2
         },
         {
-          "x1": 101.9,
-          "y1": 60.3,
-          "x2": 87.9,
-          "y2": 68.3
+          "x1": 43.1,
+          "y1": 65.7,
+          "x2": 26.3,
+          "y2": 65.6
         },
         {
-          "x1": 87.9,
-          "y1": 68.3,
-          "x2": 73.9,
-          "y2": 60.2,
+          "x1": 26.3,
+          "y1": 65.6,
+          "x2": 18.0,
+          "y2": 51.1,
           "order": 2
         },
         {
-          "x1": 73.9,
-          "y1": 60.2,
-          "x2": 74.0,
-          "y2": 44.1
+          "x1": 18.0,
+          "y1": 51.1,
+          "x2": 26.4,
+          "y2": 36.6
+        },
+        {
+          "x1": 26.4,
+          "y1": 36.6,
+          "x2": 43.2,
+          "y2": 36.6,
+          "order": 2
+        },
+        {
+          "x1": 43.2,
+          "y1": 36.6,
+          "x2": 51.6,
+          "y2": 51.2
         }
       ],
       "labels": [
         {
-          "x": 46.0,
-          "y": 49.0,
+          "x": 76.8,
+          "y": 41.7,
           "t": "NH",
           "size": 13
         }
@@ -5113,62 +7704,62 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 68.7,
-          "y1": 21.1,
+          "x1": 89.5,
+          "y1": 31.1,
+          "x2": 77.4,
+          "y2": 24.1,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 24.1,
           "x2": 60.0,
-          "y2": 26.1,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 42.7,
+          "y1": 24.0,
+          "x2": 25.4,
+          "y2": 34.0
+        },
+        {
+          "x1": 25.4,
+          "y1": 34.0,
+          "x2": 25.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 25.3,
+          "y1": 54.0,
+          "x2": 42.6,
+          "y2": 64.0
+        },
+        {
+          "x1": 42.6,
+          "y1": 64.0,
+          "x2": 60.0,
+          "y2": 54.0,
           "order": 2
         },
         {
           "x1": 60.0,
-          "y1": 26.1,
+          "y1": 54.0,
           "x2": 60.0,
-          "y2": 40.4
-        },
-        {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 47.6,
-          "y2": 47.5,
-          "order": 2
-        },
-        {
-          "x1": 47.6,
-          "y1": 47.5,
-          "x2": 47.6,
-          "y2": 61.8
-        },
-        {
-          "x1": 47.6,
-          "y1": 61.8,
-          "x2": 59.9,
-          "y2": 69.0,
-          "order": 2
-        },
-        {
-          "x1": 59.9,
-          "y1": 69.0,
-          "x2": 72.3,
-          "y2": 61.9
-        },
-        {
-          "x1": 72.3,
-          "y1": 61.9,
-          "x2": 72.4,
-          "y2": 47.6,
-          "order": 2
-        },
-        {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "y2": 34.0
         }
       ],
       "labels": [
         {
-          "x": 72.4,
-          "y": 24.0,
+          "x": 94.7,
+          "y": 39.1,
           "t": "O",
           "size": 13
         }
@@ -5240,97 +7831,97 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 42.7,
-          "y1": 64.0,
-          "x2": 51.4,
-          "y2": 69.0,
+          "x1": 18.0,
+          "y1": 36.0,
+          "x2": 18.0,
+          "y2": 52.2,
           "order": 2
         },
         {
-          "x1": 51.4,
-          "y1": 69.0,
-          "x2": 60.0,
-          "y2": 64.0
+          "x1": 18.0,
+          "y1": 52.2,
+          "x2": 32.0,
+          "y2": 60.2
         },
         {
-          "x1": 60.0,
-          "y1": 64.0,
-          "x2": 60.0,
-          "y2": 54.0,
+          "x1": 32.0,
+          "y1": 60.2,
+          "x2": 46.0,
+          "y2": 52.1,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 54.0,
-          "x2": 66.1,
-          "y2": 50.5
+          "x1": 46.0,
+          "y1": 52.1,
+          "x2": 55.8,
+          "y2": 57.7
         },
         {
-          "x1": 68.7,
-          "y1": 46.0,
-          "x2": 68.6,
-          "y2": 39.0
+          "x1": 64.2,
+          "y1": 57.7,
+          "x2": 74.0,
+          "y2": 52.1
         },
         {
-          "x1": 68.6,
-          "y1": 39.0,
-          "x2": 60.0,
-          "y2": 34.0
+          "x1": 74.0,
+          "y1": 52.1,
+          "x2": 74.0,
+          "y2": 35.9
         },
         {
-          "x1": 60.0,
-          "y1": 34.0,
-          "x2": 60.0,
-          "y2": 24.0
+          "x1": 74.0,
+          "y1": 35.9,
+          "x2": 88.0,
+          "y2": 27.8
         },
         {
-          "x1": 60.0,
-          "y1": 24.0,
-          "x2": 68.6,
-          "y2": 19.0
+          "x1": 88.0,
+          "y1": 27.8,
+          "x2": 102.0,
+          "y2": 35.8
         },
         {
-          "x1": 68.6,
-          "y1": 19.0,
-          "x2": 77.3,
-          "y2": 24.0
+          "x1": 102.0,
+          "y1": 35.8,
+          "x2": 102.0,
+          "y2": 52.0
         },
         {
-          "x1": 77.3,
-          "y1": 24.0,
-          "x2": 77.3,
-          "y2": 34.0
+          "x1": 102.0,
+          "y1": 52.0,
+          "x2": 88.0,
+          "y2": 60.1
         },
         {
-          "x1": 60.0,
-          "y1": 54.0,
-          "x2": 51.4,
-          "y2": 49.0
+          "x1": 46.0,
+          "y1": 52.1,
+          "x2": 46.0,
+          "y2": 35.9
         },
         {
-          "x1": 51.4,
-          "y1": 49.0,
-          "x2": 42.7,
-          "y2": 54.0,
+          "x1": 46.0,
+          "y1": 35.9,
+          "x2": 32.0,
+          "y2": 27.9,
           "order": 2
         },
         {
-          "x1": 42.7,
-          "y1": 54.0,
-          "x2": 42.7,
-          "y2": 64.0
+          "x1": 32.0,
+          "y1": 27.9,
+          "x2": 18.0,
+          "y2": 36.0
         },
         {
-          "x1": 77.3,
-          "y1": 34.0,
-          "x2": 68.6,
-          "y2": 39.0
+          "x1": 88.0,
+          "y1": 60.1,
+          "x2": 74.0,
+          "y2": 52.1
         }
       ],
       "labels": [
         {
-          "x": 68.7,
-          "y": 54.0,
+          "x": 60.0,
+          "y": 65.2,
           "t": "NH",
           "size": 13
         }
@@ -5343,86 +7934,86 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 35.2,
-          "y1": 69.0,
-          "x2": 43.9,
-          "y2": 64.0
+          "x1": 18.0,
+          "y1": 52.1,
+          "x2": 31.1,
+          "y2": 52.1
         },
         {
-          "x1": 51.3,
-          "y1": 64.0,
-          "x2": 60.0,
-          "y2": 69.0
+          "x1": 39.5,
+          "y1": 56.9,
+          "x2": 46.0,
+          "y2": 68.2
         },
         {
-          "x1": 47.6,
-          "y1": 57.6,
-          "x2": 47.6,
-          "y2": 47.6
+          "x1": 39.5,
+          "y1": 47.2,
+          "x2": 46.0,
+          "y2": 35.9
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 39.0,
-          "y2": 42.5,
+          "x1": 46.0,
+          "y1": 35.9,
+          "x2": 39.5,
+          "y2": 24.6,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 46.0,
+          "y1": 35.9,
+          "x2": 64.7,
+          "y2": 35.9
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 60.0,
-          "y2": 26.1,
+          "x1": 64.7,
+          "y1": 35.9,
+          "x2": 74.0,
+          "y2": 19.8,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 26.1,
-          "x2": 72.4,
-          "y2": 19.0
+          "x1": 74.0,
+          "y1": 19.8,
+          "x2": 92.7,
+          "y2": 19.8
         },
         {
-          "x1": 72.4,
-          "y1": 19.0,
-          "x2": 84.8,
-          "y2": 26.2,
+          "x1": 92.7,
+          "y1": 19.8,
+          "x2": 102.0,
+          "y2": 36.0,
           "order": 2
         },
         {
-          "x1": 84.8,
-          "y1": 26.2,
-          "x2": 84.8,
-          "y2": 40.4
+          "x1": 102.0,
+          "y1": 36.0,
+          "x2": 92.7,
+          "y2": 52.1
         },
         {
-          "x1": 84.8,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 92.7,
+          "y1": 52.1,
+          "x2": 74.0,
+          "y2": 52.1,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 74.0,
+          "y1": 52.1,
+          "x2": 64.7,
+          "y2": 35.9
         }
       ],
       "labels": [
         {
-          "x": 47.6,
-          "y": 66.8,
+          "x": 36.7,
+          "y": 57.1,
           "t": "N",
           "size": 13
         },
         {
-          "x": 35.3,
-          "y": 45.4,
+          "x": 36.7,
+          "y": 24.8,
           "t": "O",
           "size": 13
         }
@@ -5703,86 +8294,86 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 35.2,
-          "y1": 69.0,
-          "x2": 43.9,
-          "y2": 64.0
+          "x1": 18.0,
+          "y1": 52.1,
+          "x2": 31.1,
+          "y2": 52.1
         },
         {
-          "x1": 51.3,
-          "y1": 64.0,
-          "x2": 60.0,
-          "y2": 69.0
+          "x1": 39.5,
+          "y1": 56.9,
+          "x2": 46.0,
+          "y2": 68.2
         },
         {
-          "x1": 47.6,
-          "y1": 57.6,
-          "x2": 47.6,
-          "y2": 47.6
+          "x1": 39.5,
+          "y1": 47.2,
+          "x2": 46.0,
+          "y2": 35.9
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 39.0,
-          "y2": 42.5,
+          "x1": 46.0,
+          "y1": 35.9,
+          "x2": 39.5,
+          "y2": 24.6,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 46.0,
+          "y1": 35.9,
+          "x2": 64.7,
+          "y2": 35.9
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 60.0,
-          "y2": 26.1,
+          "x1": 64.7,
+          "y1": 35.9,
+          "x2": 74.0,
+          "y2": 19.8,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 26.1,
-          "x2": 72.4,
-          "y2": 19.0
+          "x1": 74.0,
+          "y1": 19.8,
+          "x2": 92.7,
+          "y2": 19.8
         },
         {
-          "x1": 72.4,
-          "y1": 19.0,
-          "x2": 84.8,
-          "y2": 26.2,
+          "x1": 92.7,
+          "y1": 19.8,
+          "x2": 102.0,
+          "y2": 36.0,
           "order": 2
         },
         {
-          "x1": 84.8,
-          "y1": 26.2,
-          "x2": 84.8,
-          "y2": 40.4
+          "x1": 102.0,
+          "y1": 36.0,
+          "x2": 92.7,
+          "y2": 52.1
         },
         {
-          "x1": 84.8,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 92.7,
+          "y1": 52.1,
+          "x2": 74.0,
+          "y2": 52.1,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 74.0,
+          "y1": 52.1,
+          "x2": 64.7,
+          "y2": 35.9
         }
       ],
       "labels": [
         {
-          "x": 47.6,
-          "y": 66.8,
+          "x": 36.7,
+          "y": 57.1,
           "t": "N",
           "size": 13
         },
         {
-          "x": 35.3,
-          "y": 45.4,
+          "x": 36.7,
+          "y": 24.8,
           "t": "O",
           "size": 13
         }
@@ -5795,74 +8386,74 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 35.4,
-          "y1": 46.5,
-          "x2": 45.5,
-          "y2": 52.3,
+          "x1": 28.0,
+          "y1": 31.9,
+          "x2": 35.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 45.5,
-          "y1": 52.3,
-          "x2": 45.5,
-          "y2": 64.0
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 28.0,
+          "y2": 56.1
         },
         {
-          "x1": 45.5,
-          "y1": 52.3,
-          "x2": 60.0,
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 55.0,
           "y2": 44.0
         },
         {
-          "x1": 60.0,
+          "x1": 55.0,
           "y1": 44.0,
-          "x2": 60.0,
-          "y2": 27.3,
+          "x2": 65.0,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 27.3,
-          "x2": 74.5,
-          "y2": 19.0
+          "x1": 65.0,
+          "y1": 26.7,
+          "x2": 85.0,
+          "y2": 26.7
         },
         {
-          "x1": 74.5,
-          "y1": 19.0,
-          "x2": 88.9,
-          "y2": 27.4,
+          "x1": 85.0,
+          "y1": 26.7,
+          "x2": 95.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 88.9,
-          "y1": 27.4,
-          "x2": 88.9,
-          "y2": 44.0
-        },
-        {
-          "x1": 88.9,
+          "x1": 95.0,
           "y1": 44.0,
-          "x2": 74.4,
-          "y2": 52.3,
+          "x2": 85.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 85.0,
+          "y1": 61.3,
+          "x2": 65.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 74.4,
-          "y1": 52.3,
-          "x2": 60.0,
+          "x1": 65.0,
+          "y1": 61.3,
+          "x2": 55.0,
           "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 31.1,
-          "y": 49.0,
+          "x": 25.0,
+          "y": 31.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 45.5,
-          "y": 74.0,
+          "x": 25.0,
+          "y": 66.3,
           "t": "Cl",
           "size": 13
         }
@@ -6096,60 +8687,60 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 98.4,
-          "y1": 35.7,
-          "x2": 90.0,
-          "y2": 40.6,
+          "x1": 97.8,
+          "y1": 56.2,
+          "x2": 88.0,
+          "y2": 56.2,
           "order": 3
         },
         {
-          "x1": 90.0,
-          "y1": 40.6,
-          "x2": 78.0,
-          "y2": 47.5
+          "x1": 88.0,
+          "y1": 56.2,
+          "x2": 74.0,
+          "y2": 56.1
         },
         {
-          "x1": 78.0,
-          "y1": 47.5,
-          "x2": 66.0,
-          "y2": 40.5
+          "x1": 74.0,
+          "y1": 56.1,
+          "x2": 67.0,
+          "y2": 44.0
         },
         {
-          "x1": 66.0,
-          "y1": 40.5,
-          "x2": 54.0,
-          "y2": 47.5
+          "x1": 67.0,
+          "y1": 44.0,
+          "x2": 53.0,
+          "y2": 44.0
         },
         {
-          "x1": 54.0,
-          "y1": 47.5,
-          "x2": 42.0,
-          "y2": 40.5
+          "x1": 53.0,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 31.9
         },
         {
-          "x1": 42.0,
-          "y1": 40.5,
-          "x2": 30.0,
-          "y2": 47.4
+          "x1": 46.0,
+          "y1": 31.9,
+          "x2": 32.0,
+          "y2": 31.8
         },
         {
-          "x1": 30.0,
-          "y1": 47.4,
-          "x2": 21.6,
-          "y2": 52.3,
+          "x1": 32.0,
+          "y1": 31.8,
+          "x2": 22.2,
+          "y2": 31.8,
           "order": 3
         }
       ],
       "labels": [
         {
           "x": 102.0,
-          "y": 38.6,
+          "y": 61.2,
           "t": "N",
           "size": 13
         },
         {
           "x": 18.0,
-          "y": 59.4,
+          "y": 36.8,
           "t": "N",
           "size": 13
         }
@@ -6162,41 +8753,41 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 102.0,
-          "y1": 43.9,
-          "x2": 85.2,
-          "y2": 53.7
-        },
-        {
-          "x1": 85.2,
-          "y1": 53.7,
-          "x2": 68.4,
+          "x1": 20.0,
+          "y1": 61.4,
+          "x2": 30.0,
           "y2": 44.0
         },
         {
-          "x1": 68.4,
+          "x1": 30.0,
           "y1": 44.0,
-          "x2": 51.6,
-          "y2": 53.7
-        },
-        {
-          "x1": 51.6,
-          "y1": 53.7,
-          "x2": 34.8,
+          "x2": 50.0,
           "y2": 44.0
         },
         {
-          "x1": 34.8,
+          "x1": 50.0,
           "y1": 44.0,
-          "x2": 23.0,
-          "y2": 37.2,
+          "x2": 60.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 26.7,
+          "x2": 80.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 80.0,
+          "y1": 26.7,
+          "x2": 94.0,
+          "y2": 26.7,
           "order": 3
         }
       ],
       "labels": [
         {
-          "x": 18.0,
-          "y": 39.3,
+          "x": 100.0,
+          "y": 31.6,
           "t": "N",
           "size": 13
         }
@@ -6209,57 +8800,58 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 60.0,
-          "y1": 30.4,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 31.2,
+          "x": 80.5,
+          "y": 49.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -6270,64 +8862,64 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 23.9,
-          "y1": 19.0,
-          "x2": 38.3,
-          "y2": 27.3
-        },
-        {
-          "x1": 38.3,
-          "y1": 27.3,
-          "x2": 52.8,
-          "y2": 19.0
-        },
-        {
-          "x1": 52.8,
-          "y1": 19.0,
-          "x2": 67.2,
-          "y2": 27.3,
-          "order": 2
-        },
-        {
-          "x1": 67.2,
-          "y1": 27.3,
-          "x2": 67.2,
+          "x1": 102.0,
+          "y1": 44.0,
+          "x2": 83.3,
           "y2": 44.0
         },
         {
-          "x1": 67.2,
+          "x1": 83.3,
           "y1": 44.0,
-          "x2": 77.3,
-          "y2": 49.8
+          "x2": 74.0,
+          "y2": 60.1
         },
         {
-          "x1": 67.2,
-          "y1": 44.0,
-          "x2": 52.8,
-          "y2": 52.3,
+          "x1": 74.0,
+          "y1": 60.1,
+          "x2": 55.4,
+          "y2": 60.2,
           "order": 2
         },
         {
-          "x1": 52.8,
-          "y1": 52.3,
-          "x2": 38.3,
+          "x1": 55.4,
+          "y1": 60.2,
+          "x2": 46.0,
           "y2": 44.0
         },
         {
-          "x1": 38.3,
+          "x1": 46.0,
           "y1": 44.0,
-          "x2": 38.3,
-          "y2": 27.3,
+          "x2": 32.9,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 55.3,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 55.3,
+          "y1": 27.8,
+          "x2": 74.0,
+          "y2": 27.8
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 83.3,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 77.2,
-          "y": 57.3,
-          "t": "NO_2",
+          "x": 31.8,
+          "y": 49.0,
+          "t": "O_2N",
           "size": 13,
-          "anchor": "start"
+          "anchor": "end"
         }
       ]
     },
@@ -6338,57 +8930,58 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 60.0,
-          "y1": 30.4,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 31.2,
+          "x": 80.5,
+          "y": 49.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -6399,70 +8992,71 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 53.2,
-          "y1": 56.2,
+          "x1": 36.2,
+          "y1": 38.3,
+          "x2": 46.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 46.0,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 60.2
+        },
+        {
+          "x1": 46.0,
+          "y1": 60.2,
           "x2": 60.0,
-          "y2": 52.3
-        },
-        {
-          "x1": 60.0,
-          "y1": 52.3,
-          "x2": 69.6,
-          "y2": 57.9
-        },
-        {
-          "x1": 69.6,
-          "y1": 57.9,
-          "x2": 79.2,
-          "y2": 52.4,
+          "y2": 68.3,
           "order": 2
         },
         {
-          "x1": 79.2,
-          "y1": 52.4,
-          "x2": 79.2,
-          "y2": 41.2
+          "x1": 60.0,
+          "y1": 68.3,
+          "x2": 74.0,
+          "y2": 60.2
         },
         {
-          "x1": 79.2,
-          "y1": 41.2,
-          "x2": 69.6,
-          "y2": 35.7,
+          "x1": 74.0,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 69.6,
-          "y1": 35.7,
-          "x2": 69.6,
-          "y2": 27.9
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 83.8,
+          "y2": 38.4
         },
         {
-          "x1": 69.6,
-          "y1": 35.7,
+          "x1": 74.0,
+          "y1": 44.0,
           "x2": 60.0,
-          "y2": 41.2
+          "y2": 35.9
         },
         {
           "x1": 60.0,
-          "y1": 41.2,
-          "x2": 60.0,
-          "y2": 52.3,
+          "y1": 35.9,
+          "x2": 46.0,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 54.9,
-          "y": 62.9,
+          "x": 36.5,
+          "y": 40.9,
           "t": "O_2N",
           "size": 13,
           "anchor": "end"
         },
         {
-          "x": 69.6,
-          "y": 29.6,
+          "x": 83.5,
+          "y": 41.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -6473,86 +9067,86 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 30.7,
-          "y1": 52.1,
-          "x2": 38.3,
-          "y2": 56.5,
+          "x1": 20.5,
+          "y1": 33.8,
+          "x2": 26.4,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 38.3,
-          "y1": 56.5,
-          "x2": 38.3,
-          "y2": 65.2
+          "x1": 26.4,
+          "y1": 44.0,
+          "x2": 20.5,
+          "y2": 54.2
         },
         {
-          "x1": 38.3,
-          "y1": 56.5,
-          "x2": 49.2,
-          "y2": 50.2
+          "x1": 26.4,
+          "y1": 44.0,
+          "x2": 43.2,
+          "y2": 44.0
         },
         {
-          "x1": 49.2,
-          "y1": 50.2,
-          "x2": 49.2,
-          "y2": 37.7
+          "x1": 43.2,
+          "y1": 44.0,
+          "x2": 51.6,
+          "y2": 29.4
         },
         {
-          "x1": 49.2,
-          "y1": 37.7,
-          "x2": 60.0,
-          "y2": 31.5,
+          "x1": 51.6,
+          "y1": 29.4,
+          "x2": 68.4,
+          "y2": 29.5,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 31.5,
-          "x2": 70.8,
-          "y2": 37.8
+          "x1": 68.4,
+          "y1": 29.5,
+          "x2": 76.8,
+          "y2": 44.0
         },
         {
-          "x1": 70.8,
-          "y1": 37.8,
-          "x2": 78.4,
-          "y2": 33.4
+          "x1": 76.8,
+          "y1": 44.0,
+          "x2": 88.6,
+          "y2": 44.0
         },
         {
-          "x1": 70.8,
-          "y1": 37.8,
-          "x2": 70.8,
-          "y2": 50.3,
+          "x1": 76.8,
+          "y1": 44.0,
+          "x2": 68.4,
+          "y2": 58.6,
           "order": 2
         },
         {
-          "x1": 70.8,
-          "y1": 50.3,
-          "x2": 60.0,
-          "y2": 56.5
+          "x1": 68.4,
+          "y1": 58.6,
+          "x2": 51.6,
+          "y2": 58.5
         },
         {
-          "x1": 60.0,
-          "y1": 56.5,
-          "x2": 49.2,
-          "y2": 50.2,
+          "x1": 51.6,
+          "y1": 58.5,
+          "x2": 43.2,
+          "y2": 44.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 27.5,
-          "y": 55.2,
+          "x": 18.0,
+          "y": 34.4,
           "t": "O",
           "size": 13
         },
         {
-          "x": 38.3,
-          "y": 74.0,
+          "x": 18.0,
+          "y": 63.5,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 77.2,
-          "y": 36.5,
+          "x": 89.1,
+          "y": 49.0,
           "t": "NO_2",
           "size": 13,
           "anchor": "start"
@@ -6566,57 +9160,58 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 60.0,
-          "y1": 30.4,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 79.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 47.6,
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 61.8
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 35.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 61.8,
-          "x2": 60.1,
-          "y2": 69.0,
+          "x1": 35.0,
+          "y1": 61.4,
+          "x2": 25.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 69.0,
-          "x2": 47.7,
-          "y2": 61.9
+          "x1": 25.0,
+          "y1": 44.1,
+          "x2": 34.9,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 61.9,
-          "x2": 47.6,
-          "y2": 47.6,
+          "x1": 34.9,
+          "y1": 26.7,
+          "x2": 54.9,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 47.6,
-          "x2": 60.0,
-          "y2": 40.4
+          "x1": 54.9,
+          "y1": 26.7,
+          "x2": 65.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 31.2,
+          "x": 80.5,
+          "y": 49.0,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -6688,67 +9283,67 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
+          "x1": 30.6,
+          "y1": 27.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
           "x1": 42.7,
-          "y1": 66.5,
-          "x2": 52.8,
-          "y2": 60.7
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 54.0
         },
         {
-          "x1": 52.8,
-          "y1": 60.7,
-          "x2": 67.2,
-          "y2": 69.0
-        },
-        {
-          "x1": 67.2,
-          "y1": 69.0,
-          "x2": 81.6,
-          "y2": 60.7,
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0,
           "order": 2
         },
         {
-          "x1": 81.6,
-          "y1": 60.7,
-          "x2": 81.7,
-          "y2": 44.0
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 77.3,
+          "y2": 54.0
         },
         {
-          "x1": 81.7,
-          "y1": 44.0,
-          "x2": 67.2,
-          "y2": 35.7,
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 77.3,
+          "y2": 34.0,
           "order": 2
         },
         {
-          "x1": 67.2,
-          "y1": 35.7,
-          "x2": 67.2,
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 89.4,
+          "y2": 27.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 60.0,
           "y2": 24.0
         },
         {
-          "x1": 67.2,
-          "y1": 35.7,
-          "x2": 52.8,
-          "y2": 44.0
-        },
-        {
-          "x1": 52.8,
-          "y1": 44.0,
-          "x2": 52.8,
-          "y2": 60.7,
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 42.7,
+          "y2": 34.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 38.3,
-          "y": 74.0,
+          "x": 25.4,
+          "y": 29.0,
           "t": "NH_2",
           "size": 13
         },
         {
-          "x": 67.2,
-          "y": 24.0,
+          "x": 94.6,
+          "y": 29.0,
           "t": "Br",
           "size": 13
         }
@@ -6950,6 +9545,13 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
+          "x1": 30.4,
+          "y1": 65.9,
+          "x2": 37.4,
+          "y2": 61.9,
+          "order": 3
+        },
+        {
           "x1": 47.8,
           "y1": 56.0,
           "x2": 60.0,
@@ -6997,11 +9599,22 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 47.1,
+          "x": 25.2,
+          "y": 73.8,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 42.6,
           "y": 63.9,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 51.6,
+          "y": 57.4,
+          "t": "+",
+          "size": 13
         }
       ]
     },
@@ -7012,6 +9625,13 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
+          "x1": 30.4,
+          "y1": 65.9,
+          "x2": 37.4,
+          "y2": 61.9,
+          "order": 3
+        },
+        {
           "x1": 47.8,
           "y1": 56.0,
           "x2": 60.0,
@@ -7059,11 +9679,22 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 47.1,
+          "x": 25.2,
+          "y": 73.8,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 42.6,
           "y": 63.9,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 51.6,
+          "y": 57.4,
+          "t": "+",
+          "size": 13
         }
       ]
     },
@@ -7074,68 +9705,86 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 39.8,
-          "y1": 32.4,
-          "x2": 51.6,
+          "x1": 97.0,
+          "y1": 22.3,
+          "x2": 90.2,
+          "y2": 26.3,
+          "order": 3
+        },
+        {
+          "x1": 80.2,
+          "y1": 32.2,
+          "x2": 68.4,
           "y2": 39.1
         },
         {
-          "x1": 51.6,
+          "x1": 68.4,
           "y1": 39.1,
-          "x2": 68.3,
-          "y2": 29.3
-        },
-        {
-          "x1": 68.3,
-          "y1": 29.3,
-          "x2": 85.1,
-          "y2": 38.9,
-          "order": 2
-        },
-        {
-          "x1": 85.1,
-          "y1": 38.9,
-          "x2": 85.2,
-          "y2": 58.2
-        },
-        {
-          "x1": 85.2,
-          "y1": 58.2,
-          "x2": 97.0,
-          "y2": 64.9
-        },
-        {
-          "x1": 85.2,
-          "y1": 58.2,
           "x2": 68.5,
-          "y2": 68.0,
-          "order": 2
+          "y2": 58.5
         },
         {
           "x1": 68.5,
-          "y1": 68.0,
+          "y1": 58.5,
           "x2": 51.7,
-          "y2": 58.4
+          "y2": 68.4,
+          "order": 2
         },
         {
           "x1": 51.7,
-          "y1": 58.4,
-          "x2": 51.6,
+          "y1": 68.4,
+          "x2": 34.8,
+          "y2": 58.8
+        },
+        {
+          "x1": 34.8,
+          "y1": 58.8,
+          "x2": 23.0,
+          "y2": 65.7
+        },
+        {
+          "x1": 34.8,
+          "y1": 58.8,
+          "x2": 34.7,
+          "y2": 39.3,
+          "order": 2
+        },
+        {
+          "x1": 34.7,
+          "y1": 39.3,
+          "x2": 51.5,
+          "y2": 29.5
+        },
+        {
+          "x1": 51.5,
+          "y1": 29.5,
+          "x2": 68.4,
           "y2": 39.1,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 39.3,
-          "y": 34.6,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "x": 102.0,
+          "y": 24.4,
+          "t": "N",
+          "size": 13
         },
         {
-          "x": 102.0,
-          "y": 72.8,
+          "x": 85.2,
+          "y": 34.2,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 94.2,
+          "y": 27.7,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 18.0,
+          "y": 73.6,
           "t": "Cl",
           "size": 13
         }
@@ -7276,6 +9925,13 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
+          "x1": 30.4,
+          "y1": 65.9,
+          "x2": 37.4,
+          "y2": 61.9,
+          "order": 3
+        },
+        {
           "x1": 47.8,
           "y1": 56.0,
           "x2": 60.0,
@@ -7323,11 +9979,22 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 47.1,
+          "x": 25.2,
+          "y": 73.8,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 42.6,
           "y": 63.9,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 51.6,
+          "y": 57.4,
+          "t": "+",
+          "size": 13
         }
       ]
     },
@@ -7338,64 +10005,82 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 102.0,
-          "y1": 67.8,
-          "x2": 85.2,
-          "y2": 58.2
+          "x1": 18.0,
+          "y1": 68.6,
+          "x2": 34.8,
+          "y2": 58.8
         },
         {
-          "x1": 85.2,
-          "y1": 58.2,
-          "x2": 85.1,
-          "y2": 38.9
-        },
-        {
-          "x1": 85.1,
-          "y1": 38.9,
-          "x2": 68.3,
-          "y2": 29.3,
-          "order": 2
-        },
-        {
-          "x1": 68.3,
-          "y1": 29.3,
-          "x2": 51.6,
-          "y2": 39.1
-        },
-        {
-          "x1": 51.6,
-          "y1": 39.1,
-          "x2": 39.8,
-          "y2": 32.4
-        },
-        {
-          "x1": 51.6,
-          "y1": 39.1,
+          "x1": 34.8,
+          "y1": 58.8,
           "x2": 51.7,
-          "y2": 58.4,
-          "order": 2
+          "y2": 68.4
         },
         {
           "x1": 51.7,
-          "y1": 58.4,
+          "y1": 68.4,
           "x2": 68.5,
-          "y2": 68.0
+          "y2": 58.5,
+          "order": 2
         },
         {
           "x1": 68.5,
-          "y1": 68.0,
-          "x2": 85.2,
-          "y2": 58.2,
+          "y1": 58.5,
+          "x2": 68.4,
+          "y2": 39.1
+        },
+        {
+          "x1": 68.4,
+          "y1": 39.1,
+          "x2": 80.2,
+          "y2": 32.2
+        },
+        {
+          "x1": 90.2,
+          "y1": 26.3,
+          "x2": 97.0,
+          "y2": 22.3,
+          "order": 3
+        },
+        {
+          "x1": 68.4,
+          "y1": 39.1,
+          "x2": 51.5,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 51.5,
+          "y1": 29.5,
+          "x2": 34.7,
+          "y2": 39.3
+        },
+        {
+          "x1": 34.7,
+          "y1": 39.3,
+          "x2": 34.8,
+          "y2": 58.8,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 39.3,
-          "y": 34.6,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "x": 85.2,
+          "y": 34.2,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 94.2,
+          "y": 27.7,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 24.4,
+          "t": "N",
+          "size": 13
         }
       ]
     },
@@ -7406,64 +10091,82 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 102.0,
-          "y1": 67.8,
-          "x2": 85.2,
-          "y2": 58.2
+          "x1": 18.0,
+          "y1": 68.6,
+          "x2": 34.8,
+          "y2": 58.8
         },
         {
-          "x1": 85.2,
-          "y1": 58.2,
-          "x2": 85.1,
-          "y2": 38.9
-        },
-        {
-          "x1": 85.1,
-          "y1": 38.9,
-          "x2": 68.3,
-          "y2": 29.3,
-          "order": 2
-        },
-        {
-          "x1": 68.3,
-          "y1": 29.3,
-          "x2": 51.6,
-          "y2": 39.1
-        },
-        {
-          "x1": 51.6,
-          "y1": 39.1,
-          "x2": 39.8,
-          "y2": 32.4
-        },
-        {
-          "x1": 51.6,
-          "y1": 39.1,
+          "x1": 34.8,
+          "y1": 58.8,
           "x2": 51.7,
-          "y2": 58.4,
-          "order": 2
+          "y2": 68.4
         },
         {
           "x1": 51.7,
-          "y1": 58.4,
+          "y1": 68.4,
           "x2": 68.5,
-          "y2": 68.0
+          "y2": 58.5,
+          "order": 2
         },
         {
           "x1": 68.5,
-          "y1": 68.0,
-          "x2": 85.2,
-          "y2": 58.2,
+          "y1": 58.5,
+          "x2": 68.4,
+          "y2": 39.1
+        },
+        {
+          "x1": 68.4,
+          "y1": 39.1,
+          "x2": 80.2,
+          "y2": 32.2
+        },
+        {
+          "x1": 90.2,
+          "y1": 26.3,
+          "x2": 97.0,
+          "y2": 22.3,
+          "order": 3
+        },
+        {
+          "x1": 68.4,
+          "y1": 39.1,
+          "x2": 51.5,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 51.5,
+          "y1": 29.5,
+          "x2": 34.7,
+          "y2": 39.3
+        },
+        {
+          "x1": 34.7,
+          "y1": 39.3,
+          "x2": 34.8,
+          "y2": 58.8,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 39.3,
-          "y": 34.6,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "x": 85.2,
+          "y": 34.2,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 94.2,
+          "y": 27.7,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 24.4,
+          "t": "N",
+          "size": 13
         }
       ]
     },
@@ -7474,70 +10177,89 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 52.4,
-          "y1": 60.9,
-          "x2": 60.0,
-          "y2": 56.5
+          "x1": 22.2,
+          "y1": 30.2,
+          "x2": 27.8,
+          "y2": 33.4,
+          "order": 3
         },
         {
-          "x1": 60.0,
-          "y1": 56.5,
-          "x2": 70.8,
-          "y2": 62.8
+          "x1": 36.2,
+          "y1": 38.3,
+          "x2": 46.0,
+          "y2": 43.9
         },
         {
-          "x1": 70.8,
-          "y1": 62.8,
-          "x2": 81.6,
-          "y2": 56.6,
+          "x1": 46.0,
+          "y1": 43.9,
+          "x2": 45.9,
+          "y2": 60.1
+        },
+        {
+          "x1": 45.9,
+          "y1": 60.1,
+          "x2": 59.9,
+          "y2": 68.2,
           "order": 2
         },
         {
-          "x1": 81.6,
-          "y1": 56.6,
-          "x2": 81.7,
-          "y2": 44.1
+          "x1": 59.9,
+          "y1": 68.2,
+          "x2": 74.0,
+          "y2": 60.2
         },
         {
-          "x1": 81.7,
-          "y1": 44.1,
-          "x2": 70.8,
-          "y2": 37.8,
+          "x1": 74.0,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 70.8,
-          "y1": 37.8,
-          "x2": 70.9,
-          "y2": 29.0
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 83.8,
+          "y2": 38.4
         },
         {
-          "x1": 70.8,
-          "y1": 37.8,
-          "x2": 60.0,
-          "y2": 44.0
-        },
-        {
-          "x1": 60.0,
+          "x1": 74.0,
           "y1": 44.0,
           "x2": 60.0,
-          "y2": 56.5,
+          "y2": 35.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 35.9,
+          "x2": 46.0,
+          "y2": 43.9,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 53.6,
-          "y": 67.8,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "x": 18.0,
+          "y": 32.7,
+          "t": "N",
+          "size": 13
         },
         {
-          "x": 70.9,
-          "y": 30.3,
-          "t": "NO_2",
+          "x": 32.0,
+          "y": 40.8,
+          "t": "N",
           "size": 13
+        },
+        {
+          "x": 41.0,
+          "y": 34.3,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 83.5,
+          "y": 40.9,
+          "t": "NO_2",
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -7609,67 +10331,67 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
+          "x1": 30.6,
+          "y1": 27.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
           "x1": 42.7,
-          "y1": 66.5,
-          "x2": 52.8,
-          "y2": 60.7
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 54.0
         },
         {
-          "x1": 52.8,
-          "y1": 60.7,
-          "x2": 67.2,
-          "y2": 69.0
-        },
-        {
-          "x1": 67.2,
-          "y1": 69.0,
-          "x2": 81.6,
-          "y2": 60.7,
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0,
           "order": 2
         },
         {
-          "x1": 81.6,
-          "y1": 60.7,
-          "x2": 81.7,
-          "y2": 44.0
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 77.3,
+          "y2": 54.0
         },
         {
-          "x1": 81.7,
-          "y1": 44.0,
-          "x2": 67.2,
-          "y2": 35.7,
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 77.3,
+          "y2": 34.0,
           "order": 2
         },
         {
-          "x1": 67.2,
-          "y1": 35.7,
-          "x2": 67.2,
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 89.4,
+          "y2": 27.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 60.0,
           "y2": 24.0
         },
         {
-          "x1": 67.2,
-          "y1": 35.7,
-          "x2": 52.8,
-          "y2": 44.0
-        },
-        {
-          "x1": 52.8,
-          "y1": 44.0,
-          "x2": 52.8,
-          "y2": 60.7,
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 42.7,
+          "y2": 34.0,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 38.3,
-          "y": 74.0,
+          "x": 25.4,
+          "y": 29.0,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 67.2,
-          "y": 24.0,
+          "x": 94.6,
+          "y": 29.0,
           "t": "Br",
           "size": 13
         }
@@ -8240,45 +10962,45 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 81.6,
-          "y1": 19.0,
-          "x2": 81.6,
-          "y2": 35.6
+          "x1": 90.0,
+          "y1": 26.6,
+          "x2": 80.0,
+          "y2": 44.0
         },
         {
-          "x1": 81.6,
-          "y1": 35.6,
-          "x2": 71.5,
-          "y2": 41.5
+          "x1": 80.0,
+          "y1": 44.0,
+          "x2": 66.0,
+          "y2": 44.0
         },
         {
-          "x1": 62.9,
-          "y1": 41.5,
-          "x2": 52.8,
-          "y2": 35.7
+          "x1": 57.0,
+          "y1": 38.8,
+          "x2": 50.0,
+          "y2": 26.7
         },
         {
-          "x1": 52.8,
-          "y1": 35.7,
-          "x2": 38.4,
-          "y2": 44.1
+          "x1": 50.0,
+          "y1": 26.7,
+          "x2": 30.0,
+          "y2": 26.7
         },
         {
-          "x1": 67.2,
-          "y1": 49.0,
-          "x2": 67.3,
-          "y2": 60.6
+          "x1": 57.0,
+          "y1": 49.2,
+          "x2": 50.1,
+          "y2": 61.3
         },
         {
-          "x1": 67.3,
-          "y1": 60.6,
-          "x2": 52.9,
-          "y2": 69.0
+          "x1": 50.1,
+          "y1": 61.3,
+          "x2": 30.1,
+          "y2": 61.4
         }
       ],
       "labels": [
         {
-          "x": 67.2,
+          "x": 60.0,
           "y": 49.0,
           "t": "N",
           "size": 13
@@ -8314,99 +11036,99 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.9,
-          "y1": 23.1,
-          "x2": 74.9,
-          "y2": 32.5,
+          "x1": 82.5,
+          "y1": 63.3,
+          "x2": 72.4,
+          "y2": 60.0,
           "order": 2
         },
         {
-          "x1": 74.9,
-          "y1": 32.5,
-          "x2": 80.7,
-          "y2": 40.6
+          "x1": 72.4,
+          "y1": 60.0,
+          "x2": 63.7,
+          "y2": 66.3
         },
         {
-          "x1": 80.7,
-          "y1": 47.4,
-          "x2": 74.9,
-          "y2": 55.5
+          "x1": 56.3,
+          "y1": 66.3,
+          "x2": 47.6,
+          "y2": 60.0
         },
         {
-          "x1": 74.9,
-          "y1": 55.5,
-          "x2": 78.0,
-          "y2": 64.9,
+          "x1": 47.6,
+          "y1": 60.0,
+          "x2": 37.5,
+          "y2": 63.3,
           "order": 2
         },
         {
-          "x1": 74.9,
-          "y1": 55.5,
-          "x2": 61.4,
-          "y2": 51.1
+          "x1": 47.6,
+          "y1": 60.0,
+          "x2": 52.3,
+          "y2": 45.5
         },
         {
-          "x1": 61.4,
-          "y1": 51.1,
-          "x2": 49.1,
-          "y2": 58.2,
+          "x1": 52.3,
+          "y1": 45.5,
+          "x2": 44.7,
+          "y2": 32.3,
           "order": 2
         },
         {
-          "x1": 49.1,
-          "y1": 58.2,
-          "x2": 36.8,
-          "y2": 51.1
+          "x1": 44.7,
+          "y1": 32.3,
+          "x2": 52.3,
+          "y2": 19.0
         },
         {
-          "x1": 36.8,
-          "y1": 51.1,
-          "x2": 36.8,
-          "y2": 36.9,
+          "x1": 52.3,
+          "y1": 19.0,
+          "x2": 67.6,
+          "y2": 19.0,
           "order": 2
         },
         {
-          "x1": 36.8,
-          "y1": 36.9,
-          "x2": 49.1,
-          "y2": 29.8
+          "x1": 67.6,
+          "y1": 19.0,
+          "x2": 75.3,
+          "y2": 32.2
         },
         {
-          "x1": 49.1,
-          "y1": 29.8,
-          "x2": 61.4,
-          "y2": 36.9,
+          "x1": 75.3,
+          "y1": 32.2,
+          "x2": 67.6,
+          "y2": 45.5,
           "order": 2
         },
         {
-          "x1": 61.4,
-          "y1": 36.9,
-          "x2": 74.9,
-          "y2": 32.5
+          "x1": 67.6,
+          "y1": 45.5,
+          "x2": 72.4,
+          "y2": 60.0
         },
         {
-          "x1": 61.4,
-          "y1": 36.9,
-          "x2": 61.4,
-          "y2": 51.1
+          "x1": 67.6,
+          "y1": 45.5,
+          "x2": 52.3,
+          "y2": 45.5
         }
       ],
       "labels": [
         {
-          "x": 79.3,
-          "y": 24.0,
+          "x": 86.9,
+          "y": 69.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 83.2,
-          "y": 49.0,
+          "x": 60.0,
+          "y": 74.0,
           "t": "NH",
           "size": 13
         },
         {
-          "x": 79.3,
-          "y": 74.0,
+          "x": 33.1,
+          "y": 69.8,
           "t": "O",
           "size": 13
         }
@@ -8419,150 +11141,150 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 57.3,
-          "y1": 22.3,
-          "x2": 54.8,
-          "y2": 29.9,
+          "x1": 76.1,
+          "y1": 62.4,
+          "x2": 74.2,
+          "y2": 53.6,
           "order": 2
         },
         {
-          "x1": 54.8,
-          "y1": 29.9,
-          "x2": 43.9,
-          "y2": 33.5
+          "x1": 74.2,
+          "y1": 53.6,
+          "x2": 82.8,
+          "y2": 44.1
         },
         {
-          "x1": 43.9,
-          "y1": 33.5,
-          "x2": 33.9,
-          "y2": 27.7,
+          "x1": 82.8,
+          "y1": 44.1,
+          "x2": 95.6,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 33.9,
-          "y1": 27.7,
-          "x2": 24.0,
-          "y2": 33.5
+          "x1": 95.6,
+          "y1": 44.1,
+          "x2": 102.0,
+          "y2": 32.9
         },
         {
-          "x1": 24.0,
-          "y1": 33.5,
-          "x2": 24.0,
-          "y2": 45.0,
+          "x1": 102.0,
+          "y1": 32.9,
+          "x2": 95.6,
+          "y2": 21.8,
           "order": 2
         },
         {
-          "x1": 24.0,
-          "y1": 45.0,
-          "x2": 34.0,
-          "y2": 50.7
+          "x1": 95.6,
+          "y1": 21.8,
+          "x2": 82.7,
+          "y2": 21.8
         },
         {
-          "x1": 34.0,
-          "y1": 50.7,
-          "x2": 43.9,
-          "y2": 44.9,
+          "x1": 82.7,
+          "y1": 21.8,
+          "x2": 76.3,
+          "y2": 33.0,
           "order": 2
         },
         {
-          "x1": 43.9,
-          "y1": 44.9,
-          "x2": 54.8,
-          "y2": 48.5
+          "x1": 76.3,
+          "y1": 33.0,
+          "x2": 63.8,
+          "y2": 35.6
         },
         {
-          "x1": 54.8,
-          "y1": 48.5,
-          "x2": 57.3,
-          "y2": 56.1,
+          "x1": 63.8,
+          "y1": 35.6,
+          "x2": 57.1,
+          "y2": 29.6,
           "order": 2
         },
         {
-          "x1": 54.8,
-          "y1": 48.5,
-          "x2": 59.5,
-          "y2": 42.0
+          "x1": 63.8,
+          "y1": 35.6,
+          "x2": 62.9,
+          "y2": 44.6
         },
         {
-          "x1": 65.0,
-          "y1": 39.2,
-          "x2": 73.0,
-          "y2": 39.2
+          "x1": 59.1,
+          "y1": 50.3,
+          "x2": 51.4,
+          "y2": 54.8
         },
         {
-          "x1": 73.0,
-          "y1": 39.2,
-          "x2": 78.8,
-          "y2": 49.1
+          "x1": 51.4,
+          "y1": 54.8,
+          "x2": 40.2,
+          "y2": 48.4
         },
         {
-          "x1": 78.8,
-          "y1": 49.1,
-          "x2": 73.0,
-          "y2": 59.1,
+          "x1": 40.2,
+          "y1": 48.4,
+          "x2": 40.2,
+          "y2": 35.6,
           "order": 2
         },
         {
-          "x1": 73.0,
-          "y1": 59.1,
-          "x2": 78.8,
-          "y2": 69.0
+          "x1": 40.2,
+          "y1": 35.6,
+          "x2": 29.1,
+          "y2": 29.2
         },
         {
-          "x1": 78.8,
-          "y1": 69.0,
-          "x2": 90.3,
-          "y2": 69.0,
+          "x1": 29.1,
+          "y1": 29.2,
+          "x2": 18.0,
+          "y2": 35.6,
           "order": 2
         },
         {
-          "x1": 90.3,
-          "y1": 69.0,
-          "x2": 96.0,
-          "y2": 59.0
+          "x1": 18.0,
+          "y1": 35.6,
+          "x2": 18.0,
+          "y2": 48.4
         },
         {
-          "x1": 96.0,
-          "y1": 59.0,
-          "x2": 90.2,
-          "y2": 49.1,
+          "x1": 18.0,
+          "y1": 48.4,
+          "x2": 29.1,
+          "y2": 54.8,
           "order": 2
         },
         {
-          "x1": 59.5,
-          "y1": 36.4,
-          "x2": 54.8,
-          "y2": 29.9
+          "x1": 66.0,
+          "y1": 50.0,
+          "x2": 74.2,
+          "y2": 53.6
         },
         {
-          "x1": 90.2,
-          "y1": 49.1,
-          "x2": 78.8,
-          "y2": 49.1
+          "x1": 29.1,
+          "y1": 54.8,
+          "x2": 40.2,
+          "y2": 48.4
         },
         {
-          "x1": 43.9,
-          "y1": 44.9,
-          "x2": 43.9,
-          "y2": 33.5
+          "x1": 76.3,
+          "y1": 33.0,
+          "x2": 82.8,
+          "y2": 44.1
         }
       ],
       "labels": [
         {
-          "x": 58.3,
-          "y": 24.0,
+          "x": 76.9,
+          "y": 71.2,
           "t": "O",
           "size": 13
         },
         {
-          "x": 58.4,
-          "y": 64.4,
+          "x": 54.2,
+          "y": 32.1,
           "t": "O",
           "size": 13
         },
         {
-          "x": 61.5,
-          "y": 44.2,
+          "x": 62.5,
+          "y": 53.4,
           "t": "N",
           "size": 13
         }
@@ -8575,150 +11297,150 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 57.3,
-          "y1": 22.3,
-          "x2": 54.8,
-          "y2": 29.9,
+          "x1": 76.1,
+          "y1": 62.4,
+          "x2": 74.2,
+          "y2": 53.6,
           "order": 2
         },
         {
-          "x1": 54.8,
-          "y1": 29.9,
-          "x2": 43.9,
-          "y2": 33.5
+          "x1": 74.2,
+          "y1": 53.6,
+          "x2": 82.8,
+          "y2": 44.1
         },
         {
-          "x1": 43.9,
-          "y1": 33.5,
-          "x2": 33.9,
-          "y2": 27.7,
+          "x1": 82.8,
+          "y1": 44.1,
+          "x2": 95.6,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 33.9,
-          "y1": 27.7,
-          "x2": 24.0,
-          "y2": 33.5
+          "x1": 95.6,
+          "y1": 44.1,
+          "x2": 102.0,
+          "y2": 32.9
         },
         {
-          "x1": 24.0,
-          "y1": 33.5,
-          "x2": 24.0,
-          "y2": 45.0,
+          "x1": 102.0,
+          "y1": 32.9,
+          "x2": 95.6,
+          "y2": 21.8,
           "order": 2
         },
         {
-          "x1": 24.0,
-          "y1": 45.0,
-          "x2": 34.0,
-          "y2": 50.7
+          "x1": 95.6,
+          "y1": 21.8,
+          "x2": 82.7,
+          "y2": 21.8
         },
         {
-          "x1": 34.0,
-          "y1": 50.7,
-          "x2": 43.9,
-          "y2": 44.9,
+          "x1": 82.7,
+          "y1": 21.8,
+          "x2": 76.3,
+          "y2": 33.0,
           "order": 2
         },
         {
-          "x1": 43.9,
-          "y1": 44.9,
-          "x2": 54.8,
-          "y2": 48.5
+          "x1": 76.3,
+          "y1": 33.0,
+          "x2": 63.8,
+          "y2": 35.6
         },
         {
-          "x1": 54.8,
-          "y1": 48.5,
-          "x2": 57.3,
-          "y2": 56.1,
+          "x1": 63.8,
+          "y1": 35.6,
+          "x2": 57.1,
+          "y2": 29.6,
           "order": 2
         },
         {
-          "x1": 54.8,
-          "y1": 48.5,
-          "x2": 59.5,
-          "y2": 42.0
+          "x1": 63.8,
+          "y1": 35.6,
+          "x2": 62.9,
+          "y2": 44.6
         },
         {
-          "x1": 65.0,
-          "y1": 39.2,
-          "x2": 73.0,
-          "y2": 39.2
+          "x1": 59.1,
+          "y1": 50.3,
+          "x2": 51.4,
+          "y2": 54.8
         },
         {
-          "x1": 73.0,
-          "y1": 39.2,
-          "x2": 78.8,
-          "y2": 49.1
+          "x1": 51.4,
+          "y1": 54.8,
+          "x2": 40.2,
+          "y2": 48.4
         },
         {
-          "x1": 78.8,
-          "y1": 49.1,
-          "x2": 73.0,
-          "y2": 59.1,
+          "x1": 40.2,
+          "y1": 48.4,
+          "x2": 40.2,
+          "y2": 35.6,
           "order": 2
         },
         {
-          "x1": 73.0,
-          "y1": 59.1,
-          "x2": 78.8,
-          "y2": 69.0
+          "x1": 40.2,
+          "y1": 35.6,
+          "x2": 29.1,
+          "y2": 29.2
         },
         {
-          "x1": 78.8,
-          "y1": 69.0,
-          "x2": 90.3,
-          "y2": 69.0,
+          "x1": 29.1,
+          "y1": 29.2,
+          "x2": 18.0,
+          "y2": 35.6,
           "order": 2
         },
         {
-          "x1": 90.3,
-          "y1": 69.0,
-          "x2": 96.0,
-          "y2": 59.0
+          "x1": 18.0,
+          "y1": 35.6,
+          "x2": 18.0,
+          "y2": 48.4
         },
         {
-          "x1": 96.0,
-          "y1": 59.0,
-          "x2": 90.2,
-          "y2": 49.1,
+          "x1": 18.0,
+          "y1": 48.4,
+          "x2": 29.1,
+          "y2": 54.8,
           "order": 2
         },
         {
-          "x1": 59.5,
-          "y1": 36.4,
-          "x2": 54.8,
-          "y2": 29.9
+          "x1": 66.0,
+          "y1": 50.0,
+          "x2": 74.2,
+          "y2": 53.6
         },
         {
-          "x1": 90.2,
-          "y1": 49.1,
-          "x2": 78.8,
-          "y2": 49.1
+          "x1": 29.1,
+          "y1": 54.8,
+          "x2": 40.2,
+          "y2": 48.4
         },
         {
-          "x1": 43.9,
-          "y1": 44.9,
-          "x2": 43.9,
-          "y2": 33.5
+          "x1": 76.3,
+          "y1": 33.0,
+          "x2": 82.8,
+          "y2": 44.1
         }
       ],
       "labels": [
         {
-          "x": 58.3,
-          "y": 24.0,
+          "x": 76.9,
+          "y": 71.2,
           "t": "O",
           "size": 13
         },
         {
-          "x": 58.4,
-          "y": 64.4,
+          "x": 54.2,
+          "y": 32.1,
           "t": "O",
           "size": 13
         },
         {
-          "x": 61.5,
-          "y": 44.2,
+          "x": 62.5,
+          "y": 53.4,
           "t": "N",
           "size": 13
         }
@@ -8731,99 +11453,99 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.9,
-          "y1": 23.1,
-          "x2": 74.9,
-          "y2": 32.5,
+          "x1": 82.5,
+          "y1": 63.3,
+          "x2": 72.4,
+          "y2": 60.0,
           "order": 2
         },
         {
-          "x1": 74.9,
-          "y1": 32.5,
-          "x2": 80.7,
-          "y2": 40.6
+          "x1": 72.4,
+          "y1": 60.0,
+          "x2": 63.7,
+          "y2": 66.3
         },
         {
-          "x1": 80.7,
-          "y1": 47.4,
-          "x2": 74.9,
-          "y2": 55.5
+          "x1": 56.3,
+          "y1": 66.3,
+          "x2": 47.6,
+          "y2": 60.0
         },
         {
-          "x1": 74.9,
-          "y1": 55.5,
-          "x2": 78.0,
-          "y2": 64.9,
+          "x1": 47.6,
+          "y1": 60.0,
+          "x2": 37.5,
+          "y2": 63.3,
           "order": 2
         },
         {
-          "x1": 74.9,
-          "y1": 55.5,
-          "x2": 61.4,
-          "y2": 51.1
+          "x1": 47.6,
+          "y1": 60.0,
+          "x2": 52.3,
+          "y2": 45.5
         },
         {
-          "x1": 61.4,
-          "y1": 51.1,
-          "x2": 49.1,
-          "y2": 58.2,
+          "x1": 52.3,
+          "y1": 45.5,
+          "x2": 44.7,
+          "y2": 32.3,
           "order": 2
         },
         {
-          "x1": 49.1,
-          "y1": 58.2,
-          "x2": 36.8,
-          "y2": 51.1
+          "x1": 44.7,
+          "y1": 32.3,
+          "x2": 52.3,
+          "y2": 19.0
         },
         {
-          "x1": 36.8,
-          "y1": 51.1,
-          "x2": 36.8,
-          "y2": 36.9,
+          "x1": 52.3,
+          "y1": 19.0,
+          "x2": 67.6,
+          "y2": 19.0,
           "order": 2
         },
         {
-          "x1": 36.8,
-          "y1": 36.9,
-          "x2": 49.1,
-          "y2": 29.8
+          "x1": 67.6,
+          "y1": 19.0,
+          "x2": 75.3,
+          "y2": 32.2
         },
         {
-          "x1": 49.1,
-          "y1": 29.8,
-          "x2": 61.4,
-          "y2": 36.9,
+          "x1": 75.3,
+          "y1": 32.2,
+          "x2": 67.6,
+          "y2": 45.5,
           "order": 2
         },
         {
-          "x1": 61.4,
-          "y1": 36.9,
-          "x2": 74.9,
-          "y2": 32.5
+          "x1": 67.6,
+          "y1": 45.5,
+          "x2": 72.4,
+          "y2": 60.0
         },
         {
-          "x1": 61.4,
-          "y1": 36.9,
-          "x2": 61.4,
-          "y2": 51.1
+          "x1": 67.6,
+          "y1": 45.5,
+          "x2": 52.3,
+          "y2": 45.5
         }
       ],
       "labels": [
         {
-          "x": 79.3,
-          "y": 24.0,
+          "x": 86.9,
+          "y": 69.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 83.2,
-          "y": 49.0,
+          "x": 60.0,
+          "y": 74.0,
           "t": "NH",
           "size": 13
         },
         {
-          "x": 79.3,
-          "y": 74.0,
+          "x": 33.1,
+          "y": 69.8,
           "t": "O",
           "size": 13
         }
@@ -8836,73 +11558,73 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 22.2,
-          "y1": 54.6,
-          "x2": 32.0,
-          "y2": 60.3
+          "x1": 20.5,
+          "y1": 26.7,
+          "x2": 26.4,
+          "y2": 36.8
         },
         {
-          "x1": 32.0,
-          "y1": 60.3,
-          "x2": 46.0,
-          "y2": 52.1
+          "x1": 26.4,
+          "y1": 36.8,
+          "x2": 43.2,
+          "y2": 36.7
         },
         {
-          "x1": 46.0,
-          "y1": 52.1,
-          "x2": 60.0,
-          "y2": 60.2
+          "x1": 43.2,
+          "y1": 36.7,
+          "x2": 51.7,
+          "y2": 51.2
         },
         {
-          "x1": 60.0,
-          "y1": 60.2,
-          "x2": 74.0,
-          "y2": 52.0
+          "x1": 51.7,
+          "y1": 51.2,
+          "x2": 68.4,
+          "y2": 51.2
         },
         {
-          "x1": 74.0,
-          "y1": 52.0,
-          "x2": 88.0,
-          "y2": 60.1,
+          "x1": 68.4,
+          "y1": 51.2,
+          "x2": 76.9,
+          "y2": 65.7,
           "order": 2
         },
         {
-          "x1": 88.0,
-          "y1": 60.1,
+          "x1": 76.9,
+          "y1": 65.7,
+          "x2": 93.7,
+          "y2": 65.6
+        },
+        {
+          "x1": 93.7,
+          "y1": 65.6,
           "x2": 102.0,
-          "y2": 51.9
+          "y2": 51.1,
+          "order": 2
         },
         {
           "x1": 102.0,
-          "y1": 51.9,
-          "x2": 101.9,
-          "y2": 35.8,
+          "y1": 51.1,
+          "x2": 93.6,
+          "y2": 36.6
+        },
+        {
+          "x1": 93.6,
+          "y1": 36.6,
+          "x2": 76.8,
+          "y2": 36.6,
           "order": 2
         },
         {
-          "x1": 101.9,
-          "y1": 35.8,
-          "x2": 87.9,
-          "y2": 27.7
-        },
-        {
-          "x1": 87.9,
-          "y1": 27.7,
-          "x2": 73.9,
-          "y2": 35.9,
-          "order": 2
-        },
-        {
-          "x1": 73.9,
-          "y1": 35.9,
-          "x2": 74.0,
-          "y2": 52.0
+          "x1": 76.8,
+          "y1": 36.6,
+          "x2": 68.4,
+          "y2": 51.2
         }
       ],
       "labels": [
         {
           "x": 18.0,
-          "y": 57.2,
+          "y": 27.3,
           "t": "NH_2",
           "size": 13
         }
@@ -8915,99 +11637,99 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.9,
-          "y1": 23.1,
-          "x2": 74.9,
-          "y2": 32.5,
+          "x1": 82.5,
+          "y1": 63.3,
+          "x2": 72.4,
+          "y2": 60.0,
           "order": 2
         },
         {
-          "x1": 74.9,
-          "y1": 32.5,
-          "x2": 80.7,
-          "y2": 40.6
+          "x1": 72.4,
+          "y1": 60.0,
+          "x2": 63.7,
+          "y2": 66.3
         },
         {
-          "x1": 80.7,
-          "y1": 47.4,
-          "x2": 74.9,
-          "y2": 55.5
+          "x1": 56.3,
+          "y1": 66.3,
+          "x2": 47.6,
+          "y2": 60.0
         },
         {
-          "x1": 74.9,
-          "y1": 55.5,
-          "x2": 78.0,
-          "y2": 64.9,
+          "x1": 47.6,
+          "y1": 60.0,
+          "x2": 37.5,
+          "y2": 63.3,
           "order": 2
         },
         {
-          "x1": 74.9,
-          "y1": 55.5,
-          "x2": 61.4,
-          "y2": 51.1
+          "x1": 47.6,
+          "y1": 60.0,
+          "x2": 52.3,
+          "y2": 45.5
         },
         {
-          "x1": 61.4,
-          "y1": 51.1,
-          "x2": 49.1,
-          "y2": 58.2,
+          "x1": 52.3,
+          "y1": 45.5,
+          "x2": 44.7,
+          "y2": 32.3,
           "order": 2
         },
         {
-          "x1": 49.1,
-          "y1": 58.2,
-          "x2": 36.8,
-          "y2": 51.1
+          "x1": 44.7,
+          "y1": 32.3,
+          "x2": 52.3,
+          "y2": 19.0
         },
         {
-          "x1": 36.8,
-          "y1": 51.1,
-          "x2": 36.8,
-          "y2": 36.9,
+          "x1": 52.3,
+          "y1": 19.0,
+          "x2": 67.6,
+          "y2": 19.0,
           "order": 2
         },
         {
-          "x1": 36.8,
-          "y1": 36.9,
-          "x2": 49.1,
-          "y2": 29.8
+          "x1": 67.6,
+          "y1": 19.0,
+          "x2": 75.3,
+          "y2": 32.2
         },
         {
-          "x1": 49.1,
-          "y1": 29.8,
-          "x2": 61.4,
-          "y2": 36.9,
+          "x1": 75.3,
+          "y1": 32.2,
+          "x2": 67.6,
+          "y2": 45.5,
           "order": 2
         },
         {
-          "x1": 61.4,
-          "y1": 36.9,
-          "x2": 74.9,
-          "y2": 32.5
+          "x1": 67.6,
+          "y1": 45.5,
+          "x2": 72.4,
+          "y2": 60.0
         },
         {
-          "x1": 61.4,
-          "y1": 36.9,
-          "x2": 61.4,
-          "y2": 51.1
+          "x1": 67.6,
+          "y1": 45.5,
+          "x2": 52.3,
+          "y2": 45.5
         }
       ],
       "labels": [
         {
-          "x": 79.3,
-          "y": 24.0,
+          "x": 86.9,
+          "y": 69.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 83.2,
-          "y": 49.0,
+          "x": 60.0,
+          "y": 74.0,
           "t": "NH",
           "size": 13
         },
         {
-          "x": 79.3,
-          "y": 74.0,
+          "x": 33.1,
+          "y": 69.8,
           "t": "O",
           "size": 13
         }
@@ -9060,50 +11782,74 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 102.0,
-          "y1": 52.0,
-          "x2": 88.0,
+          "x1": 18.0,
+          "y1": 58.6,
+          "x2": 34.8,
+          "y2": 58.6
+        },
+        {
+          "x1": 34.8,
+          "y1": 58.6,
+          "x2": 43.2,
           "y2": 44.0
         },
         {
-          "x1": 88.0,
+          "x1": 43.2,
           "y1": 44.0,
-          "x2": 74.0,
-          "y2": 52.0
-        },
-        {
-          "x1": 74.0,
-          "y1": 52.0,
           "x2": 60.0,
           "y2": 44.0
         },
         {
           "x1": 60.0,
           "y1": 44.0,
-          "x2": 50.2,
-          "y2": 49.6
+          "x2": 65.9,
+          "y2": 33.8
         },
         {
-          "x1": 41.8,
-          "y1": 49.6,
-          "x2": 36.2,
-          "y2": 46.4,
+          "x1": 73.4,
+          "y1": 29.4,
+          "x2": 80.2,
+          "y2": 29.4,
+          "order": 2
+        },
+        {
+          "x1": 90.2,
+          "y1": 29.4,
+          "x2": 97.0,
+          "y2": 29.4,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 46.0,
-          "y": 57.1,
+          "x": 68.4,
+          "y": 34.4,
           "t": "N",
           "size": 13
         },
         {
-          "x": 36.5,
-          "y": 49.0,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "x": 85.2,
+          "y": 34.4,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 94.2,
+          "y": 27.9,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 34.4,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 111.0,
+          "y": 27.9,
+          "t": "−",
+          "size": 13
         }
       ]
     },
@@ -9114,50 +11860,74 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 102.0,
-          "y1": 52.0,
-          "x2": 88.0,
+          "x1": 18.0,
+          "y1": 58.6,
+          "x2": 34.8,
+          "y2": 58.6
+        },
+        {
+          "x1": 34.8,
+          "y1": 58.6,
+          "x2": 43.2,
           "y2": 44.0
         },
         {
-          "x1": 88.0,
+          "x1": 43.2,
           "y1": 44.0,
-          "x2": 74.0,
-          "y2": 52.0
-        },
-        {
-          "x1": 74.0,
-          "y1": 52.0,
           "x2": 60.0,
           "y2": 44.0
         },
         {
           "x1": 60.0,
           "y1": 44.0,
-          "x2": 50.2,
-          "y2": 49.6
+          "x2": 65.9,
+          "y2": 33.8
         },
         {
-          "x1": 41.8,
-          "y1": 49.6,
-          "x2": 36.2,
-          "y2": 46.4,
+          "x1": 73.4,
+          "y1": 29.4,
+          "x2": 80.2,
+          "y2": 29.4,
+          "order": 2
+        },
+        {
+          "x1": 90.2,
+          "y1": 29.4,
+          "x2": 97.0,
+          "y2": 29.4,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 46.0,
-          "y": 57.1,
+          "x": 68.4,
+          "y": 34.4,
           "t": "N",
           "size": 13
         },
         {
-          "x": 36.5,
-          "y": 49.0,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "x": 85.2,
+          "y": 34.4,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 94.2,
+          "y": 27.9,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 34.4,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 111.0,
+          "y": 27.9,
+          "t": "−",
+          "size": 13
         }
       ]
     },
@@ -9208,61 +11978,61 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 68.7,
-          "y1": 21.1,
+          "x1": 89.5,
+          "y1": 31.1,
+          "x2": 77.4,
+          "y2": 24.1
+        },
+        {
+          "x1": 77.4,
+          "y1": 24.1,
           "x2": 60.0,
-          "y2": 26.1
+          "y2": 34.0
         },
         {
           "x1": 60.0,
-          "y1": 26.1,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 42.7,
+          "y1": 24.0,
+          "x2": 25.4,
+          "y2": 34.0
+        },
+        {
+          "x1": 25.4,
+          "y1": 34.0,
+          "x2": 25.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 25.3,
+          "y1": 54.0,
+          "x2": 42.6,
+          "y2": 64.0
+        },
+        {
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 40.4
+          "y2": 54.0,
+          "order": 2
         },
         {
           "x1": 60.0,
-          "y1": 40.4,
-          "x2": 47.6,
-          "y2": 47.5,
-          "order": 2
-        },
-        {
-          "x1": 47.6,
-          "y1": 47.5,
-          "x2": 47.6,
-          "y2": 61.8
-        },
-        {
-          "x1": 47.6,
-          "y1": 61.8,
-          "x2": 59.9,
-          "y2": 69.0,
-          "order": 2
-        },
-        {
-          "x1": 59.9,
-          "y1": 69.0,
-          "x2": 72.3,
-          "y2": 61.9
-        },
-        {
-          "x1": 72.3,
-          "y1": 61.9,
-          "x2": 72.4,
-          "y2": 47.6,
-          "order": 2
-        },
-        {
-          "x1": 72.4,
-          "y1": 47.6,
+          "y1": 54.0,
           "x2": 60.0,
-          "y2": 40.4
+          "y2": 34.0
         }
       ],
       "labels": [
         {
-          "x": 72.4,
-          "y": 24.0,
+          "x": 94.7,
+          "y": 39.1,
           "t": "Br",
           "size": 13
         }
@@ -9275,40 +12045,40 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 102.0,
-          "y1": 39.2,
-          "x2": 85.2,
-          "y2": 48.9
+          "x1": 100.0,
+          "y1": 61.4,
+          "x2": 80.0,
+          "y2": 61.3
         },
         {
-          "x1": 85.2,
-          "y1": 48.9,
-          "x2": 68.4,
-          "y2": 39.2
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.4,
-          "y1": 39.2,
-          "x2": 51.6,
-          "y2": 48.8
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.6,
-          "y1": 48.8,
-          "x2": 34.8,
-          "y2": 39.1
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
         },
         {
-          "x1": 34.8,
-          "y1": 39.1,
-          "x2": 23.0,
-          "y2": 45.9
+          "x1": 40.0,
+          "y1": 26.7,
+          "x2": 26.0,
+          "y2": 26.7
         }
       ],
       "labels": [
         {
-          "x": 18.0,
-          "y": 53.8,
+          "x": 20.0,
+          "y": 31.6,
           "t": "NH_2",
           "size": 13
         }
@@ -9321,74 +12091,74 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 35.4,
-          "y1": 41.5,
-          "x2": 45.5,
-          "y2": 35.7
-        },
-        {
-          "x1": 45.5,
-          "y1": 35.7,
-          "x2": 45.5,
-          "y2": 24.0,
-          "order": 2
-        },
-        {
-          "x1": 45.5,
-          "y1": 35.7,
-          "x2": 60.0,
+          "x1": 92.0,
+          "y1": 31.9,
+          "x2": 85.0,
           "y2": 44.0
         },
         {
-          "x1": 60.0,
+          "x1": 85.0,
           "y1": 44.0,
-          "x2": 60.0,
-          "y2": 60.7,
+          "x2": 92.0,
+          "y2": 56.1,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 60.7,
-          "x2": 74.5,
-          "y2": 69.0
-        },
-        {
-          "x1": 74.5,
-          "y1": 69.0,
-          "x2": 88.9,
-          "y2": 60.6,
-          "order": 2
-        },
-        {
-          "x1": 88.9,
-          "y1": 60.6,
-          "x2": 88.9,
+          "x1": 85.0,
+          "y1": 44.0,
+          "x2": 65.0,
           "y2": 44.0
         },
         {
-          "x1": 88.9,
+          "x1": 65.0,
           "y1": 44.0,
-          "x2": 74.4,
-          "y2": 35.7,
+          "x2": 55.0,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 74.4,
-          "y1": 35.7,
-          "x2": 60.0,
+          "x1": 55.0,
+          "y1": 26.7,
+          "x2": 35.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 35.0,
+          "y1": 26.7,
+          "x2": 25.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 25.0,
+          "y1": 44.0,
+          "x2": 35.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 35.0,
+          "y1": 61.3,
+          "x2": 55.0,
+          "y2": 61.3,
+          "order": 2
+        },
+        {
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 65.0,
           "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 31.1,
-          "y": 49.0,
+          "x": 95.0,
+          "y": 31.7,
           "t": "NH_2",
           "size": 13
         },
         {
-          "x": 45.5,
-          "y": 24.0,
+          "x": 95.0,
+          "y": 66.3,
           "t": "O",
           "size": 13
         }
@@ -9401,86 +12171,86 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 22.2,
-          "y1": 41.4,
-          "x2": 32.0,
-          "y2": 35.8
+          "x1": 99.5,
+          "y1": 26.7,
+          "x2": 93.6,
+          "y2": 36.8
         },
         {
-          "x1": 32.0,
-          "y1": 35.8,
-          "x2": 32.1,
-          "y2": 24.5,
+          "x1": 93.6,
+          "y1": 36.8,
+          "x2": 99.4,
+          "y2": 47.0,
           "order": 2
         },
         {
-          "x1": 32.0,
-          "y1": 35.8,
-          "x2": 46.0,
-          "y2": 44.0
+          "x1": 93.6,
+          "y1": 36.8,
+          "x2": 76.8,
+          "y2": 36.7
         },
         {
-          "x1": 46.0,
-          "y1": 44.0,
-          "x2": 60.0,
-          "y2": 35.9
+          "x1": 76.8,
+          "y1": 36.7,
+          "x2": 68.3,
+          "y2": 51.3
         },
         {
-          "x1": 60.0,
-          "y1": 35.9,
-          "x2": 74.0,
-          "y2": 44.1
+          "x1": 68.3,
+          "y1": 51.3,
+          "x2": 51.6,
+          "y2": 51.2
         },
         {
-          "x1": 74.0,
-          "y1": 44.1,
-          "x2": 88.0,
-          "y2": 36.0,
+          "x1": 51.6,
+          "y1": 51.2,
+          "x2": 43.1,
+          "y2": 65.7,
           "order": 2
         },
         {
-          "x1": 88.0,
-          "y1": 36.0,
-          "x2": 102.0,
-          "y2": 44.2
+          "x1": 43.1,
+          "y1": 65.7,
+          "x2": 26.3,
+          "y2": 65.6
         },
         {
-          "x1": 102.0,
-          "y1": 44.2,
-          "x2": 101.9,
-          "y2": 60.3,
+          "x1": 26.3,
+          "y1": 65.6,
+          "x2": 18.0,
+          "y2": 51.1,
           "order": 2
         },
         {
-          "x1": 101.9,
-          "y1": 60.3,
-          "x2": 87.9,
-          "y2": 68.3
+          "x1": 18.0,
+          "y1": 51.1,
+          "x2": 26.4,
+          "y2": 36.6
         },
         {
-          "x1": 87.9,
-          "y1": 68.3,
-          "x2": 73.9,
-          "y2": 60.2,
+          "x1": 26.4,
+          "y1": 36.6,
+          "x2": 43.2,
+          "y2": 36.6,
           "order": 2
         },
         {
-          "x1": 73.9,
-          "y1": 60.2,
-          "x2": 74.0,
-          "y2": 44.1
+          "x1": 43.2,
+          "y1": 36.6,
+          "x2": 51.6,
+          "y2": 51.2
         }
       ],
       "labels": [
         {
-          "x": 18.0,
-          "y": 48.9,
+          "x": 102.0,
+          "y": 27.3,
           "t": "NH_2",
           "size": 13
         },
         {
-          "x": 32.1,
-          "y": 24.7,
+          "x": 101.9,
+          "y": 56.4,
           "t": "O",
           "size": 13
         }
@@ -9493,86 +12263,86 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 22.2,
-          "y1": 41.4,
-          "x2": 32.0,
-          "y2": 35.8
+          "x1": 99.5,
+          "y1": 26.7,
+          "x2": 93.6,
+          "y2": 36.8
         },
         {
-          "x1": 32.0,
-          "y1": 35.8,
-          "x2": 32.1,
-          "y2": 24.5,
+          "x1": 93.6,
+          "y1": 36.8,
+          "x2": 99.4,
+          "y2": 47.0,
           "order": 2
         },
         {
-          "x1": 32.0,
-          "y1": 35.8,
-          "x2": 46.0,
-          "y2": 44.0
+          "x1": 93.6,
+          "y1": 36.8,
+          "x2": 76.8,
+          "y2": 36.7
         },
         {
-          "x1": 46.0,
-          "y1": 44.0,
-          "x2": 60.0,
-          "y2": 35.9
+          "x1": 76.8,
+          "y1": 36.7,
+          "x2": 68.3,
+          "y2": 51.3
         },
         {
-          "x1": 60.0,
-          "y1": 35.9,
-          "x2": 74.0,
-          "y2": 44.1
+          "x1": 68.3,
+          "y1": 51.3,
+          "x2": 51.6,
+          "y2": 51.2
         },
         {
-          "x1": 74.0,
-          "y1": 44.1,
-          "x2": 88.0,
-          "y2": 36.0,
+          "x1": 51.6,
+          "y1": 51.2,
+          "x2": 43.1,
+          "y2": 65.7,
           "order": 2
         },
         {
-          "x1": 88.0,
-          "y1": 36.0,
-          "x2": 102.0,
-          "y2": 44.2
+          "x1": 43.1,
+          "y1": 65.7,
+          "x2": 26.3,
+          "y2": 65.6
         },
         {
-          "x1": 102.0,
-          "y1": 44.2,
-          "x2": 101.9,
-          "y2": 60.3,
+          "x1": 26.3,
+          "y1": 65.6,
+          "x2": 18.0,
+          "y2": 51.1,
           "order": 2
         },
         {
-          "x1": 101.9,
-          "y1": 60.3,
-          "x2": 87.9,
-          "y2": 68.3
+          "x1": 18.0,
+          "y1": 51.1,
+          "x2": 26.4,
+          "y2": 36.6
         },
         {
-          "x1": 87.9,
-          "y1": 68.3,
-          "x2": 73.9,
-          "y2": 60.2,
+          "x1": 26.4,
+          "y1": 36.6,
+          "x2": 43.2,
+          "y2": 36.6,
           "order": 2
         },
         {
-          "x1": 73.9,
-          "y1": 60.2,
-          "x2": 74.0,
-          "y2": 44.1
+          "x1": 43.2,
+          "y1": 36.6,
+          "x2": 51.6,
+          "y2": 51.2
         }
       ],
       "labels": [
         {
-          "x": 18.0,
-          "y": 48.9,
+          "x": 102.0,
+          "y": 27.3,
           "t": "NH_2",
           "size": 13
         },
         {
-          "x": 32.1,
-          "y": 24.7,
+          "x": 101.9,
+          "y": 56.4,
           "t": "O",
           "size": 13
         }
@@ -9702,74 +12472,74 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 35.4,
-          "y1": 41.5,
-          "x2": 45.5,
-          "y2": 35.7
-        },
-        {
-          "x1": 45.5,
-          "y1": 35.7,
-          "x2": 45.5,
-          "y2": 24.0,
-          "order": 2
-        },
-        {
-          "x1": 45.5,
-          "y1": 35.7,
-          "x2": 60.0,
+          "x1": 92.0,
+          "y1": 31.9,
+          "x2": 85.0,
           "y2": 44.0
         },
         {
-          "x1": 60.0,
+          "x1": 85.0,
           "y1": 44.0,
-          "x2": 60.0,
-          "y2": 60.7,
+          "x2": 92.0,
+          "y2": 56.1,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 60.7,
-          "x2": 74.5,
-          "y2": 69.0
-        },
-        {
-          "x1": 74.5,
-          "y1": 69.0,
-          "x2": 88.9,
-          "y2": 60.6,
-          "order": 2
-        },
-        {
-          "x1": 88.9,
-          "y1": 60.6,
-          "x2": 88.9,
+          "x1": 85.0,
+          "y1": 44.0,
+          "x2": 65.0,
           "y2": 44.0
         },
         {
-          "x1": 88.9,
+          "x1": 65.0,
           "y1": 44.0,
-          "x2": 74.4,
-          "y2": 35.7,
+          "x2": 55.0,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 74.4,
-          "y1": 35.7,
-          "x2": 60.0,
+          "x1": 55.0,
+          "y1": 26.7,
+          "x2": 35.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 35.0,
+          "y1": 26.7,
+          "x2": 25.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 25.0,
+          "y1": 44.0,
+          "x2": 35.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 35.0,
+          "y1": 61.3,
+          "x2": 55.0,
+          "y2": 61.3,
+          "order": 2
+        },
+        {
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 65.0,
           "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 31.1,
-          "y": 49.0,
+          "x": 95.0,
+          "y": 31.7,
           "t": "NH_2",
           "size": 13
         },
         {
-          "x": 45.5,
-          "y": 24.0,
+          "x": 95.0,
+          "y": 66.3,
           "t": "O",
           "size": 13
         }
@@ -9782,74 +12552,74 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 35.4,
-          "y1": 46.5,
-          "x2": 45.5,
-          "y2": 52.3,
+          "x1": 28.0,
+          "y1": 31.9,
+          "x2": 35.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 45.5,
-          "y1": 52.3,
-          "x2": 45.5,
-          "y2": 64.0
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 28.0,
+          "y2": 56.1
         },
         {
-          "x1": 45.5,
-          "y1": 52.3,
-          "x2": 60.0,
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 55.0,
           "y2": 44.0
         },
         {
-          "x1": 60.0,
+          "x1": 55.0,
           "y1": 44.0,
-          "x2": 60.0,
-          "y2": 27.3,
+          "x2": 65.0,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 27.3,
-          "x2": 74.5,
-          "y2": 19.0
+          "x1": 65.0,
+          "y1": 26.7,
+          "x2": 85.0,
+          "y2": 26.7
         },
         {
-          "x1": 74.5,
-          "y1": 19.0,
-          "x2": 88.9,
-          "y2": 27.4,
+          "x1": 85.0,
+          "y1": 26.7,
+          "x2": 95.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 88.9,
-          "y1": 27.4,
-          "x2": 88.9,
-          "y2": 44.0
-        },
-        {
-          "x1": 88.9,
+          "x1": 95.0,
           "y1": 44.0,
-          "x2": 74.4,
-          "y2": 52.3,
+          "x2": 85.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 85.0,
+          "y1": 61.3,
+          "x2": 65.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 74.4,
-          "y1": 52.3,
-          "x2": 60.0,
+          "x1": 65.0,
+          "y1": 61.3,
+          "x2": 55.0,
           "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 31.1,
-          "y": 49.0,
+          "x": 25.0,
+          "y": 31.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 45.5,
-          "y": 74.0,
+          "x": 25.0,
+          "y": 66.3,
           "t": "Cl",
           "size": 13
         }
@@ -9862,88 +12632,112 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 47.0,
-          "y1": 27.1,
-          "x2": 51.3,
-          "y2": 29.6,
+          "x1": 97.8,
+          "y1": 30.2,
+          "x2": 92.2,
+          "y2": 33.5,
           "order": 2
         },
         {
-          "x1": 54.6,
-          "y1": 35.2,
-          "x2": 54.6,
+          "x1": 83.8,
+          "y1": 38.3,
+          "x2": 78.2,
+          "y2": 41.5,
+          "order": 2
+        },
+        {
+          "x1": 69.8,
+          "y1": 41.6,
+          "x2": 60.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 35.9,
+          "x2": 60.0,
+          "y2": 24.6,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 35.9,
+          "x2": 46.0,
           "y2": 44.0
         },
         {
-          "x1": 54.6,
+          "x1": 46.0,
           "y1": 44.0,
-          "x2": 47.0,
-          "y2": 48.4,
+          "x2": 32.0,
+          "y2": 35.9,
           "order": 2
         },
         {
-          "x1": 54.6,
+          "x1": 32.0,
+          "y1": 35.9,
+          "x2": 18.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 18.0,
           "y1": 44.0,
-          "x2": 65.4,
-          "y2": 50.2
-        },
-        {
-          "x1": 65.4,
-          "y1": 50.2,
-          "x2": 65.4,
-          "y2": 62.8,
+          "x2": 18.0,
+          "y2": 60.2,
           "order": 2
         },
         {
-          "x1": 65.4,
-          "y1": 62.8,
-          "x2": 76.3,
-          "y2": 69.0
+          "x1": 18.0,
+          "y1": 60.2,
+          "x2": 32.0,
+          "y2": 68.3
         },
         {
-          "x1": 76.3,
-          "y1": 69.0,
-          "x2": 87.1,
-          "y2": 62.7,
+          "x1": 32.0,
+          "y1": 68.3,
+          "x2": 46.0,
+          "y2": 60.2,
           "order": 2
         },
         {
-          "x1": 87.1,
-          "y1": 62.7,
-          "x2": 87.1,
-          "y2": 50.2
-        },
-        {
-          "x1": 87.1,
-          "y1": 50.2,
-          "x2": 76.3,
-          "y2": 44.0,
-          "order": 2
-        },
-        {
-          "x1": 76.3,
-          "y1": 44.0,
-          "x2": 65.4,
-          "y2": 50.2
+          "x1": 46.0,
+          "y1": 60.2,
+          "x2": 46.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 48.2,
-          "y": 30.2,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
-        },
-        {
-          "x": 54.6,
-          "y": 36.5,
+          "x": 102.0,
+          "y": 32.8,
           "t": "N",
           "size": 13
         },
         {
-          "x": 43.8,
-          "y": 55.3,
+          "x": 111.0,
+          "y": 26.3,
+          "t": "−",
+          "size": 13
+        },
+        {
+          "x": 88.0,
+          "y": 40.9,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 97.0,
+          "y": 34.4,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 74.0,
+          "y": 49.0,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 60.0,
+          "y": 24.7,
           "t": "O",
           "size": 13
         }
@@ -9956,88 +12750,112 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 47.0,
-          "y1": 27.1,
-          "x2": 51.3,
-          "y2": 29.6,
+          "x1": 97.8,
+          "y1": 30.2,
+          "x2": 92.2,
+          "y2": 33.5,
           "order": 2
         },
         {
-          "x1": 54.6,
-          "y1": 35.2,
-          "x2": 54.6,
+          "x1": 83.8,
+          "y1": 38.3,
+          "x2": 78.2,
+          "y2": 41.5,
+          "order": 2
+        },
+        {
+          "x1": 69.8,
+          "y1": 41.6,
+          "x2": 60.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 35.9,
+          "x2": 60.0,
+          "y2": 24.6,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 35.9,
+          "x2": 46.0,
           "y2": 44.0
         },
         {
-          "x1": 54.6,
+          "x1": 46.0,
           "y1": 44.0,
-          "x2": 47.0,
-          "y2": 48.4,
+          "x2": 32.0,
+          "y2": 35.9,
           "order": 2
         },
         {
-          "x1": 54.6,
+          "x1": 32.0,
+          "y1": 35.9,
+          "x2": 18.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 18.0,
           "y1": 44.0,
-          "x2": 65.4,
-          "y2": 50.2
-        },
-        {
-          "x1": 65.4,
-          "y1": 50.2,
-          "x2": 65.4,
-          "y2": 62.8,
+          "x2": 18.0,
+          "y2": 60.2,
           "order": 2
         },
         {
-          "x1": 65.4,
-          "y1": 62.8,
-          "x2": 76.3,
-          "y2": 69.0
+          "x1": 18.0,
+          "y1": 60.2,
+          "x2": 32.0,
+          "y2": 68.3
         },
         {
-          "x1": 76.3,
-          "y1": 69.0,
-          "x2": 87.1,
-          "y2": 62.7,
+          "x1": 32.0,
+          "y1": 68.3,
+          "x2": 46.0,
+          "y2": 60.2,
           "order": 2
         },
         {
-          "x1": 87.1,
-          "y1": 62.7,
-          "x2": 87.1,
-          "y2": 50.2
-        },
-        {
-          "x1": 87.1,
-          "y1": 50.2,
-          "x2": 76.3,
-          "y2": 44.0,
-          "order": 2
-        },
-        {
-          "x1": 76.3,
-          "y1": 44.0,
-          "x2": 65.4,
-          "y2": 50.2
+          "x1": 46.0,
+          "y1": 60.2,
+          "x2": 46.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 48.2,
-          "y": 30.2,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
-        },
-        {
-          "x": 54.6,
-          "y": 36.5,
+          "x": 102.0,
+          "y": 32.8,
           "t": "N",
           "size": 13
         },
         {
-          "x": 43.8,
-          "y": 55.3,
+          "x": 111.0,
+          "y": 26.3,
+          "t": "−",
+          "size": 13
+        },
+        {
+          "x": 88.0,
+          "y": 40.9,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 97.0,
+          "y": 34.4,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 74.0,
+          "y": 49.0,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 60.0,
+          "y": 24.7,
           "t": "O",
           "size": 13
         }
@@ -10131,74 +12949,74 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 35.4,
-          "y1": 46.5,
-          "x2": 45.5,
-          "y2": 52.3,
+          "x1": 28.0,
+          "y1": 31.9,
+          "x2": 35.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 45.5,
-          "y1": 52.3,
-          "x2": 45.5,
-          "y2": 64.0
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 28.0,
+          "y2": 56.1
         },
         {
-          "x1": 45.5,
-          "y1": 52.3,
-          "x2": 60.0,
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 55.0,
           "y2": 44.0
         },
         {
-          "x1": 60.0,
+          "x1": 55.0,
           "y1": 44.0,
-          "x2": 60.0,
-          "y2": 27.3,
+          "x2": 65.0,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 60.0,
-          "y1": 27.3,
-          "x2": 74.5,
-          "y2": 19.0
+          "x1": 65.0,
+          "y1": 26.7,
+          "x2": 85.0,
+          "y2": 26.7
         },
         {
-          "x1": 74.5,
-          "y1": 19.0,
-          "x2": 88.9,
-          "y2": 27.4,
+          "x1": 85.0,
+          "y1": 26.7,
+          "x2": 95.0,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 88.9,
-          "y1": 27.4,
-          "x2": 88.9,
-          "y2": 44.0
-        },
-        {
-          "x1": 88.9,
+          "x1": 95.0,
           "y1": 44.0,
-          "x2": 74.4,
-          "y2": 52.3,
+          "x2": 85.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 85.0,
+          "y1": 61.3,
+          "x2": 65.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 74.4,
-          "y1": 52.3,
-          "x2": 60.0,
+          "x1": 65.0,
+          "y1": 61.3,
+          "x2": 55.0,
           "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 31.1,
-          "y": 49.0,
+          "x": 25.0,
+          "y": 31.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 45.5,
-          "y": 74.0,
+          "x": 25.0,
+          "y": 66.3,
           "t": "Cl",
           "size": 13
         }
@@ -10611,64 +13429,64 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 47.6,
-          "y1": 68.9,
-          "x2": 56.3,
-          "y2": 64.0
+          "x1": 25.1,
+          "y1": 26.6,
+          "x2": 32.0,
+          "y2": 38.8
         },
         {
-          "x1": 63.7,
-          "y1": 64.0,
-          "x2": 72.3,
-          "y2": 69.0
+          "x1": 32.0,
+          "y1": 49.1,
+          "x2": 25.0,
+          "y2": 61.3
         },
         {
-          "x1": 60.0,
-          "y1": 57.6,
-          "x2": 60.0,
-          "y2": 47.6
+          "x1": 41.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 40.4
+          "x1": 55.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 61.3
         },
         {
-          "x1": 72.4,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 26.2
+          "x1": 65.0,
+          "y1": 61.3,
+          "x2": 85.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 26.2,
-          "x2": 60.1,
-          "y2": 19.0
+          "x1": 85.0,
+          "y1": 61.4,
+          "x2": 95.0,
+          "y2": 44.1
         },
         {
-          "x1": 60.1,
-          "y1": 19.0,
-          "x2": 47.7,
-          "y2": 26.1
+          "x1": 95.0,
+          "y1": 44.1,
+          "x2": 85.1,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 26.1,
-          "x2": 47.6,
-          "y2": 40.4
+          "x1": 85.1,
+          "y1": 26.7,
+          "x2": 65.1,
+          "y2": 26.7
         },
         {
-          "x1": 47.6,
-          "y1": 40.4,
-          "x2": 60.0,
-          "y2": 47.6
+          "x1": 65.1,
+          "y1": 26.7,
+          "x2": 55.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 66.8,
+          "x": 35.0,
+          "y": 49.0,
           "t": "N",
           "size": 13
         }
@@ -10681,88 +13499,88 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 36.3,
-          "y1": 69.0,
-          "x2": 42.4,
-          "y2": 58.4
+          "x1": 21.4,
+          "y1": 52.8,
+          "x2": 33.5,
+          "y2": 45.8
         },
         {
-          "x1": 40.4,
-          "y1": 51.3,
-          "x2": 29.9,
-          "y2": 45.3
+          "x1": 35.6,
+          "y1": 37.6,
+          "x2": 28.6,
+          "y2": 25.5
         },
         {
-          "x1": 47.6,
-          "y1": 58.4,
-          "x2": 51.1,
-          "y2": 64.4
+          "x1": 38.7,
+          "y1": 48.8,
+          "x2": 38.7,
+          "y2": 56.8
         },
         {
-          "x1": 49.5,
-          "y1": 51.3,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 44.6,
+          "y1": 42.7,
+          "x2": 58.6,
+          "y2": 42.7
         },
         {
-          "x1": 60.0,
-          "y1": 45.2,
-          "x2": 75.1,
-          "y2": 53.8
+          "x1": 58.6,
+          "y1": 42.7,
+          "x2": 68.7,
+          "y2": 60.0
         },
         {
-          "x1": 75.1,
-          "y1": 53.8,
-          "x2": 90.1,
-          "y2": 45.0
+          "x1": 68.7,
+          "y1": 60.0,
+          "x2": 88.7,
+          "y2": 59.9
         },
         {
-          "x1": 90.1,
-          "y1": 45.0,
-          "x2": 90.1,
-          "y2": 27.6
+          "x1": 88.7,
+          "y1": 59.9,
+          "x2": 98.6,
+          "y2": 42.5
         },
         {
-          "x1": 90.1,
-          "y1": 27.6,
-          "x2": 75.0,
-          "y2": 19.0
+          "x1": 98.6,
+          "y1": 42.5,
+          "x2": 88.6,
+          "y2": 25.3
         },
         {
-          "x1": 75.0,
-          "y1": 19.0,
-          "x2": 59.9,
-          "y2": 27.8
+          "x1": 88.6,
+          "y1": 25.3,
+          "x2": 68.6,
+          "y2": 25.3
         },
         {
-          "x1": 59.9,
-          "y1": 27.8,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 68.6,
+          "y1": 25.3,
+          "x2": 58.6,
+          "y2": 42.7
         }
       ],
       "labels": [
         {
-          "x": 45.0,
-          "y": 58.9,
+          "x": 38.6,
+          "y": 47.8,
           "t": "N",
           "size": 13
         },
         {
-          "x": 54.0,
-          "y": 52.4,
+          "x": 47.6,
+          "y": 41.3,
           "t": "+",
           "size": 13
         },
         {
-          "x": 53.7,
-          "y": 73.9,
+          "x": 38.7,
+          "y": 67.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 62.7,
-          "y": 67.4,
+          "x": 47.7,
+          "y": 61.2,
           "t": "−",
           "size": 13
         }
@@ -10775,88 +13593,88 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 36.3,
-          "y1": 69.0,
-          "x2": 42.4,
-          "y2": 58.4
+          "x1": 21.4,
+          "y1": 52.8,
+          "x2": 33.5,
+          "y2": 45.8
         },
         {
-          "x1": 40.4,
-          "y1": 51.3,
-          "x2": 29.9,
-          "y2": 45.3
+          "x1": 35.6,
+          "y1": 37.6,
+          "x2": 28.6,
+          "y2": 25.5
         },
         {
-          "x1": 47.6,
-          "y1": 58.4,
-          "x2": 51.1,
-          "y2": 64.4
+          "x1": 38.7,
+          "y1": 48.8,
+          "x2": 38.7,
+          "y2": 56.8
         },
         {
-          "x1": 49.5,
-          "y1": 51.3,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 44.6,
+          "y1": 42.7,
+          "x2": 58.6,
+          "y2": 42.7
         },
         {
-          "x1": 60.0,
-          "y1": 45.2,
-          "x2": 75.1,
-          "y2": 53.8
+          "x1": 58.6,
+          "y1": 42.7,
+          "x2": 68.7,
+          "y2": 60.0
         },
         {
-          "x1": 75.1,
-          "y1": 53.8,
-          "x2": 90.1,
-          "y2": 45.0
+          "x1": 68.7,
+          "y1": 60.0,
+          "x2": 88.7,
+          "y2": 59.9
         },
         {
-          "x1": 90.1,
-          "y1": 45.0,
-          "x2": 90.1,
-          "y2": 27.6
+          "x1": 88.7,
+          "y1": 59.9,
+          "x2": 98.6,
+          "y2": 42.5
         },
         {
-          "x1": 90.1,
-          "y1": 27.6,
-          "x2": 75.0,
-          "y2": 19.0
+          "x1": 98.6,
+          "y1": 42.5,
+          "x2": 88.6,
+          "y2": 25.3
         },
         {
-          "x1": 75.0,
-          "y1": 19.0,
-          "x2": 59.9,
-          "y2": 27.8
+          "x1": 88.6,
+          "y1": 25.3,
+          "x2": 68.6,
+          "y2": 25.3
         },
         {
-          "x1": 59.9,
-          "y1": 27.8,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 68.6,
+          "y1": 25.3,
+          "x2": 58.6,
+          "y2": 42.7
         }
       ],
       "labels": [
         {
-          "x": 45.0,
-          "y": 58.9,
+          "x": 38.6,
+          "y": 47.8,
           "t": "N",
           "size": 13
         },
         {
-          "x": 54.0,
-          "y": 52.4,
+          "x": 47.6,
+          "y": 41.3,
           "t": "+",
           "size": 13
         },
         {
-          "x": 53.7,
-          "y": 73.9,
+          "x": 38.7,
+          "y": 67.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 62.7,
-          "y": 67.4,
+          "x": 47.7,
+          "y": 61.2,
           "t": "−",
           "size": 13
         }
@@ -10869,88 +13687,88 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 36.3,
-          "y1": 69.0,
-          "x2": 42.4,
-          "y2": 58.4
+          "x1": 21.4,
+          "y1": 52.8,
+          "x2": 33.5,
+          "y2": 45.8
         },
         {
-          "x1": 40.4,
-          "y1": 51.3,
-          "x2": 29.9,
-          "y2": 45.3
+          "x1": 35.6,
+          "y1": 37.6,
+          "x2": 28.6,
+          "y2": 25.5
         },
         {
-          "x1": 47.6,
-          "y1": 58.4,
-          "x2": 51.1,
-          "y2": 64.4
+          "x1": 38.7,
+          "y1": 48.8,
+          "x2": 38.7,
+          "y2": 56.8
         },
         {
-          "x1": 49.5,
-          "y1": 51.3,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 44.6,
+          "y1": 42.7,
+          "x2": 58.6,
+          "y2": 42.7
         },
         {
-          "x1": 60.0,
-          "y1": 45.2,
-          "x2": 75.1,
-          "y2": 53.8
+          "x1": 58.6,
+          "y1": 42.7,
+          "x2": 68.7,
+          "y2": 60.0
         },
         {
-          "x1": 75.1,
-          "y1": 53.8,
-          "x2": 90.1,
-          "y2": 45.0
+          "x1": 68.7,
+          "y1": 60.0,
+          "x2": 88.7,
+          "y2": 59.9
         },
         {
-          "x1": 90.1,
-          "y1": 45.0,
-          "x2": 90.1,
-          "y2": 27.6
+          "x1": 88.7,
+          "y1": 59.9,
+          "x2": 98.6,
+          "y2": 42.5
         },
         {
-          "x1": 90.1,
-          "y1": 27.6,
-          "x2": 75.0,
-          "y2": 19.0
+          "x1": 98.6,
+          "y1": 42.5,
+          "x2": 88.6,
+          "y2": 25.3
         },
         {
-          "x1": 75.0,
-          "y1": 19.0,
-          "x2": 59.9,
-          "y2": 27.8
+          "x1": 88.6,
+          "y1": 25.3,
+          "x2": 68.6,
+          "y2": 25.3
         },
         {
-          "x1": 59.9,
-          "y1": 27.8,
-          "x2": 60.0,
-          "y2": 45.2
+          "x1": 68.6,
+          "y1": 25.3,
+          "x2": 58.6,
+          "y2": 42.7
         }
       ],
       "labels": [
         {
-          "x": 45.0,
-          "y": 58.9,
+          "x": 38.6,
+          "y": 47.8,
           "t": "N",
           "size": 13
         },
         {
-          "x": 54.0,
-          "y": 52.4,
+          "x": 47.6,
+          "y": 41.3,
           "t": "+",
           "size": 13
         },
         {
-          "x": 53.7,
-          "y": 73.9,
+          "x": 38.7,
+          "y": 67.7,
           "t": "O",
           "size": 13
         },
         {
-          "x": 62.7,
-          "y": 67.4,
+          "x": 47.7,
+          "y": 61.2,
           "t": "−",
           "size": 13
         }
@@ -10991,79 +13809,79 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 18.0,
-          "y1": 43.9,
-          "x2": 27.8,
-          "y2": 38.2
-        },
-        {
-          "x1": 32.0,
-          "y1": 31.0,
-          "x2": 32.1,
-          "y2": 19.7
-        },
-        {
-          "x1": 36.2,
-          "y1": 38.3,
-          "x2": 46.0,
-          "y2": 44.0
-        },
-        {
-          "x1": 46.0,
-          "y1": 44.0,
-          "x2": 60.0,
-          "y2": 35.9
-        },
-        {
-          "x1": 60.0,
-          "y1": 35.9,
-          "x2": 74.0,
-          "y2": 44.1
-        },
-        {
-          "x1": 74.0,
-          "y1": 44.1,
-          "x2": 88.0,
-          "y2": 36.0,
-          "order": 2
-        },
-        {
-          "x1": 88.0,
-          "y1": 36.0,
-          "x2": 102.0,
-          "y2": 44.2
-        },
-        {
           "x1": 102.0,
-          "y1": 44.2,
+          "y1": 22.3,
+          "x2": 96.1,
+          "y2": 32.5
+        },
+        {
+          "x1": 96.1,
+          "y1": 41.2,
           "x2": 101.9,
-          "y2": 60.3,
+          "y2": 51.4
+        },
+        {
+          "x1": 88.5,
+          "y1": 36.8,
+          "x2": 76.8,
+          "y2": 36.7
+        },
+        {
+          "x1": 76.8,
+          "y1": 36.7,
+          "x2": 68.3,
+          "y2": 51.3
+        },
+        {
+          "x1": 68.3,
+          "y1": 51.3,
+          "x2": 51.6,
+          "y2": 51.2
+        },
+        {
+          "x1": 51.6,
+          "y1": 51.2,
+          "x2": 43.1,
+          "y2": 65.7,
           "order": 2
         },
         {
-          "x1": 101.9,
-          "y1": 60.3,
-          "x2": 87.9,
-          "y2": 68.3
+          "x1": 43.1,
+          "y1": 65.7,
+          "x2": 26.3,
+          "y2": 65.6
         },
         {
-          "x1": 87.9,
-          "y1": 68.3,
-          "x2": 73.9,
-          "y2": 60.2,
+          "x1": 26.3,
+          "y1": 65.6,
+          "x2": 18.0,
+          "y2": 51.1,
           "order": 2
         },
         {
-          "x1": 73.9,
-          "y1": 60.2,
-          "x2": 74.0,
-          "y2": 44.1
+          "x1": 18.0,
+          "y1": 51.1,
+          "x2": 26.4,
+          "y2": 36.6
+        },
+        {
+          "x1": 26.4,
+          "y1": 36.6,
+          "x2": 43.2,
+          "y2": 36.6,
+          "order": 2
+        },
+        {
+          "x1": 43.2,
+          "y1": 36.6,
+          "x2": 51.6,
+          "y2": 51.2
         }
       ],
       "labels": [
         {
-          "x": 32.0,
-          "y": 40.8,
+          "x": 93.6,
+          "y": 41.8,
           "t": "N",
           "size": 13
         }
@@ -11137,67 +13955,67 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 47.6,
-          "y1": 68.9,
-          "x2": 56.3,
-          "y2": 64.0
+          "x1": 25.1,
+          "y1": 26.6,
+          "x2": 32.0,
+          "y2": 38.8
         },
         {
-          "x1": 63.7,
-          "y1": 64.0,
-          "x2": 72.3,
-          "y2": 69.0
+          "x1": 32.0,
+          "y1": 49.1,
+          "x2": 25.0,
+          "y2": 61.3
         },
         {
-          "x1": 60.0,
-          "y1": 57.6,
-          "x2": 60.0,
-          "y2": 47.6
+          "x1": 41.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 47.6,
-          "x2": 72.4,
-          "y2": 40.4,
+          "x1": 55.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 61.3,
           "order": 2
         },
         {
-          "x1": 72.4,
-          "y1": 40.4,
-          "x2": 72.4,
-          "y2": 26.2
+          "x1": 65.0,
+          "y1": 61.3,
+          "x2": 85.0,
+          "y2": 61.4
         },
         {
-          "x1": 72.4,
-          "y1": 26.2,
-          "x2": 60.1,
-          "y2": 19.0,
+          "x1": 85.0,
+          "y1": 61.4,
+          "x2": 95.0,
+          "y2": 44.1,
           "order": 2
         },
         {
-          "x1": 60.1,
-          "y1": 19.0,
-          "x2": 47.7,
-          "y2": 26.1
+          "x1": 95.0,
+          "y1": 44.1,
+          "x2": 85.1,
+          "y2": 26.7
         },
         {
-          "x1": 47.7,
-          "y1": 26.1,
-          "x2": 47.6,
-          "y2": 40.4,
+          "x1": 85.1,
+          "y1": 26.7,
+          "x2": 65.1,
+          "y2": 26.7,
           "order": 2
         },
         {
-          "x1": 47.6,
-          "y1": 40.4,
-          "x2": 60.0,
-          "y2": 47.6
+          "x1": 65.1,
+          "y1": 26.7,
+          "x2": 55.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 60.0,
-          "y": 66.8,
+          "x": 35.0,
+          "y": 49.0,
           "t": "N",
           "size": 13
         }
@@ -11209,6 +14027,13 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "kind": "structure",
     "figure": {
       "bonds": [
+        {
+          "x1": 30.4,
+          "y1": 65.9,
+          "x2": 37.4,
+          "y2": 61.9,
+          "order": 3
+        },
         {
           "x1": 47.8,
           "y1": 56.0,
@@ -11257,11 +14082,22 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 47.1,
+          "x": 25.2,
+          "y": 73.8,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 42.6,
           "y": 63.9,
-          "t": "H_2NN",
-          "size": 13,
-          "anchor": "end"
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 51.6,
+          "y": 57.4,
+          "t": "+",
+          "size": 13
         }
       ]
     },
@@ -11470,143 +14306,2875 @@ export const U10_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 62.4,
-          "y1": 23.5,
-          "x2": 62.4,
-          "y2": 27.3
+          "x1": 91.1,
+          "y1": 33.4,
+          "x2": 85.2,
+          "y2": 36.8
         },
         {
-          "x1": 62.4,
-          "y1": 27.3,
-          "x2": 57.6,
-          "y2": 30.1
+          "x1": 85.2,
+          "y1": 36.8,
+          "x2": 76.8,
+          "y2": 31.9
         },
         {
-          "x1": 57.6,
-          "y1": 30.1,
-          "x2": 57.6,
-          "y2": 35.7,
+          "x1": 76.8,
+          "y1": 31.9,
+          "x2": 68.4,
+          "y2": 36.7,
           "order": 2
         },
         {
-          "x1": 57.6,
-          "y1": 35.7,
-          "x2": 62.4,
-          "y2": 38.5
+          "x1": 68.4,
+          "y1": 36.7,
+          "x2": 68.4,
+          "y2": 46.4
         },
         {
-          "x1": 62.4,
-          "y1": 38.5,
-          "x2": 62.4,
-          "y2": 42.3
-        },
-        {
-          "x1": 61.0,
-          "y1": 44.8,
-          "x2": 59.0,
-          "y2": 45.9,
-          "order": 2
-        },
-        {
-          "x1": 57.6,
-          "y1": 48.4,
-          "x2": 57.6,
-          "y2": 52.3
-        },
-        {
-          "x1": 57.6,
-          "y1": 52.3,
-          "x2": 52.8,
-          "y2": 55.1
-        },
-        {
-          "x1": 52.8,
-          "y1": 55.1,
-          "x2": 52.7,
-          "y2": 60.7,
-          "order": 2
-        },
-        {
-          "x1": 52.7,
-          "y1": 60.7,
-          "x2": 57.5,
-          "y2": 63.4
+          "x1": 68.4,
+          "y1": 46.4,
+          "x2": 62.5,
+          "y2": 49.8
         },
         {
           "x1": 57.5,
-          "y1": 63.4,
-          "x2": 57.5,
-          "y2": 67.3
-        },
-        {
-          "x1": 57.5,
-          "y1": 63.4,
-          "x2": 62.4,
-          "y2": 60.7,
+          "y1": 49.8,
+          "x2": 54.1,
+          "y2": 47.9,
           "order": 2
         },
         {
-          "x1": 62.4,
-          "y1": 60.7,
-          "x2": 62.4,
-          "y2": 55.1
+          "x1": 49.1,
+          "y1": 47.8,
+          "x2": 43.2,
+          "y2": 51.2
         },
         {
-          "x1": 62.4,
-          "y1": 38.5,
-          "x2": 67.2,
-          "y2": 35.7,
+          "x1": 43.2,
+          "y1": 51.2,
+          "x2": 34.8,
+          "y2": 46.4
+        },
+        {
+          "x1": 34.8,
+          "y1": 46.4,
+          "x2": 26.4,
+          "y2": 51.2,
           "order": 2
         },
         {
-          "x1": 67.2,
-          "y1": 35.7,
-          "x2": 67.2,
-          "y2": 30.1
+          "x1": 26.4,
+          "y1": 51.2,
+          "x2": 26.4,
+          "y2": 60.9
         },
         {
-          "x1": 67.2,
-          "y1": 30.1,
-          "x2": 62.4,
-          "y2": 27.3,
+          "x1": 26.4,
+          "y1": 60.9,
+          "x2": 20.5,
+          "y2": 64.3
+        },
+        {
+          "x1": 26.4,
+          "y1": 60.9,
+          "x2": 34.8,
+          "y2": 65.7,
           "order": 2
         },
         {
-          "x1": 62.4,
-          "y1": 55.1,
-          "x2": 57.6,
-          "y2": 52.3,
+          "x1": 34.8,
+          "y1": 65.7,
+          "x2": 43.2,
+          "y2": 60.9
+        },
+        {
+          "x1": 68.4,
+          "y1": 46.4,
+          "x2": 76.8,
+          "y2": 51.3,
+          "order": 2
+        },
+        {
+          "x1": 76.8,
+          "y1": 51.3,
+          "x2": 85.2,
+          "y2": 46.5
+        },
+        {
+          "x1": 85.2,
+          "y1": 46.5,
+          "x2": 85.2,
+          "y2": 36.8,
+          "order": 2
+        },
+        {
+          "x1": 43.2,
+          "y1": 60.9,
+          "x2": 43.2,
+          "y2": 51.2,
           "order": 2
         }
       ],
       "labels": [
         {
-          "x": 62.4,
-          "y": 26.8,
+          "x": 89.1,
+          "y": 36.9,
           "t": "NO_2",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         },
         {
-          "x": 62.4,
-          "y": 49.0,
+          "x": 60.0,
+          "y": 56.3,
           "t": "N",
           "size": 13
         },
         {
-          "x": 57.6,
-          "y": 51.8,
+          "x": 51.6,
+          "y": 51.4,
           "t": "N",
           "size": 13
         },
         {
-          "x": 57.5,
-          "y": 74.0,
+          "x": 18.0,
+          "y": 70.7,
           "t": "OH",
           "size": 13
         }
       ]
     },
     "name": "the target dye"
+  },
+  "u10-dr-meet": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.0,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 51.4,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 24.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 24.0,
+          "x2": 86.0,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 86.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 54.0,
+          "x2": 68.6,
+          "y2": 64.0,
+          "order": 2
+        },
+        {
+          "x1": 68.6,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "Br₂, FeBr₃"
+  },
+  "u10-dr-why": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 39.2,
+          "y1": 61.0,
+          "x2": 51.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 51.4,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 24.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 24.0,
+          "x2": 86.0,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 86.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 54.0,
+          "x2": 68.6,
+          "y2": 64.0,
+          "order": 2
+        },
+        {
+          "x1": 68.6,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.0,
+          "y": 69.0,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the borrowed NH₂"
+  },
+  "u10-dr-sites": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 101.9,
+          "y1": 19.6,
+          "x2": 102.0,
+          "y2": 35.8
+        },
+        {
+          "x1": 102.0,
+          "y1": 35.8,
+          "x2": 88.0,
+          "y2": 43.9
+        },
+        {
+          "x1": 88.0,
+          "y1": 43.9,
+          "x2": 88.1,
+          "y2": 60.1
+        },
+        {
+          "x1": 88.1,
+          "y1": 60.1,
+          "x2": 74.1,
+          "y2": 68.2,
+          "order": 2
+        },
+        {
+          "x1": 74.1,
+          "y1": 68.2,
+          "x2": 60.0,
+          "y2": 60.2
+        },
+        {
+          "x1": 60.0,
+          "y1": 60.2,
+          "x2": 50.2,
+          "y2": 65.9
+        },
+        {
+          "x1": 41.8,
+          "y1": 65.9,
+          "x2": 32.0,
+          "y2": 60.3
+        },
+        {
+          "x1": 32.0,
+          "y1": 60.3,
+          "x2": 18.0,
+          "y2": 68.4
+        },
+        {
+          "x1": 32.0,
+          "y1": 60.3,
+          "x2": 31.9,
+          "y2": 49.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 60.2,
+          "x2": 60.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 44.0,
+          "x2": 74.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 74.0,
+          "y1": 35.9,
+          "x2": 88.0,
+          "y2": 43.9,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 46.0,
+          "y": 73.3,
+          "t": "NH",
+          "size": 13
+        },
+        {
+          "x": 31.9,
+          "y": 49.1,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "Br₂"
+  },
+  "u10-dr-off": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 56.1,
+          "x2": 32.0,
+          "y2": 64.2
+        },
+        {
+          "x1": 32.0,
+          "y1": 64.2,
+          "x2": 46.0,
+          "y2": 56.1
+        },
+        {
+          "x1": 46.0,
+          "y1": 56.1,
+          "x2": 46.0,
+          "y2": 39.9
+        },
+        {
+          "x1": 46.0,
+          "y1": 39.9,
+          "x2": 60.0,
+          "y2": 31.9,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 31.9,
+          "x2": 74.0,
+          "y2": 39.9
+        },
+        {
+          "x1": 74.0,
+          "y1": 39.9,
+          "x2": 83.8,
+          "y2": 34.3
+        },
+        {
+          "x1": 92.2,
+          "y1": 29.5,
+          "x2": 97.8,
+          "y2": 26.2,
+          "order": 3
+        },
+        {
+          "x1": 74.0,
+          "y1": 39.9,
+          "x2": 74.0,
+          "y2": 56.1,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 56.1,
+          "x2": 83.8,
+          "y2": 61.8
+        },
+        {
+          "x1": 74.0,
+          "y1": 56.1,
+          "x2": 60.0,
+          "y2": 64.2
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.2,
+          "x2": 46.0,
+          "y2": 56.1,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 88.0,
+          "y": 36.9,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 97.0,
+          "y": 30.4,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 28.8,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 88.0,
+          "y": 69.2,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the salt"
+  },
+  "u10-dr-early": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.3,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 77.3,
+          "y2": 34.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 89.5,
+          "y2": 27.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 77.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.7,
+          "y": 29.0,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "NaNO₂, HCl; H₃PO₂; Br₂, FeBr₃"
+  },
+  "u10-dr-order": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 53.8,
+          "x2": 34.8,
+          "y2": 63.4
+        },
+        {
+          "x1": 34.8,
+          "y1": 63.4,
+          "x2": 51.6,
+          "y2": 53.7
+        },
+        {
+          "x1": 51.6,
+          "y1": 53.7,
+          "x2": 51.5,
+          "y2": 34.3,
+          "order": 2
+        },
+        {
+          "x1": 51.5,
+          "y1": 34.3,
+          "x2": 68.3,
+          "y2": 24.6
+        },
+        {
+          "x1": 68.3,
+          "y1": 24.6,
+          "x2": 85.1,
+          "y2": 34.2,
+          "order": 2
+        },
+        {
+          "x1": 85.1,
+          "y1": 34.2,
+          "x2": 85.2,
+          "y2": 53.6
+        },
+        {
+          "x1": 85.2,
+          "y1": 53.6,
+          "x2": 97.0,
+          "y2": 60.3
+        },
+        {
+          "x1": 85.2,
+          "y1": 53.6,
+          "x2": 68.4,
+          "y2": 63.3,
+          "order": 2
+        },
+        {
+          "x1": 68.4,
+          "y1": 63.3,
+          "x2": 51.6,
+          "y2": 53.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 102.0,
+          "y": 68.2,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-re-meet": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 39.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 39.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 89.4,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.6,
+          "y": 54.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the start"
+  },
+  "u10-re-why-not-nh3": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 39.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 39.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 89.4,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.6,
+          "y": 54.0,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the first product"
+  },
+  "u10-re-count": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 58.5,
+          "x2": 85.2,
+          "y2": 48.8
+        },
+        {
+          "x1": 85.2,
+          "y1": 48.8,
+          "x2": 85.2,
+          "y2": 29.4
+        },
+        {
+          "x1": 85.2,
+          "y1": 48.8,
+          "x2": 68.4,
+          "y2": 58.5
+        },
+        {
+          "x1": 68.4,
+          "y1": 58.5,
+          "x2": 51.6,
+          "y2": 48.9
+        },
+        {
+          "x1": 51.6,
+          "y1": 48.9,
+          "x2": 34.8,
+          "y2": 58.6
+        },
+        {
+          "x1": 34.8,
+          "y1": 58.6,
+          "x2": 23.0,
+          "y2": 51.8
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 53.9,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-re-fewer": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 48.9,
+          "x2": 34.8,
+          "y2": 58.6
+        },
+        {
+          "x1": 34.8,
+          "y1": 58.6,
+          "x2": 51.6,
+          "y2": 48.9
+        },
+        {
+          "x1": 51.6,
+          "y1": 48.9,
+          "x2": 68.4,
+          "y2": 58.5
+        },
+        {
+          "x1": 68.4,
+          "y1": 58.5,
+          "x2": 85.2,
+          "y2": 48.8
+        },
+        {
+          "x1": 85.2,
+          "y1": 48.8,
+          "x2": 97.0,
+          "y2": 55.6
+        },
+        {
+          "x1": 85.2,
+          "y1": 48.8,
+          "x2": 85.2,
+          "y2": 35.2,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 102.0,
+          "y": 63.5,
+          "t": "NH_2",
+          "size": 13
+        },
+        {
+          "x": 85.1,
+          "y": 34.4,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the start"
+  },
+  "u10-re-class": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.2,
+          "y1": 61.0,
+          "x2": 35.5,
+          "y2": 51.0
+        },
+        {
+          "x1": 35.5,
+          "y1": 51.0,
+          "x2": 47.6,
+          "y2": 58.0
+        },
+        {
+          "x1": 58.0,
+          "y1": 58.0,
+          "x2": 70.2,
+          "y2": 51.0
+        },
+        {
+          "x1": 70.2,
+          "y1": 51.0,
+          "x2": 88.4,
+          "y2": 59.2
+        },
+        {
+          "x1": 88.4,
+          "y1": 59.2,
+          "x2": 101.8,
+          "y2": 44.3
+        },
+        {
+          "x1": 101.8,
+          "y1": 44.3,
+          "x2": 91.8,
+          "y2": 27.0
+        },
+        {
+          "x1": 91.8,
+          "y1": 27.0,
+          "x2": 72.3,
+          "y2": 31.1
+        },
+        {
+          "x1": 72.3,
+          "y1": 31.1,
+          "x2": 70.2,
+          "y2": 51.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 52.8,
+          "y": 66.0,
+          "t": "NH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-re-several": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 19.7,
+          "x2": 36.7,
+          "y2": 19.7
+        },
+        {
+          "x1": 36.7,
+          "y1": 19.7,
+          "x2": 46.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 46.0,
+          "y1": 35.9,
+          "x2": 64.7,
+          "y2": 35.9
+        },
+        {
+          "x1": 64.7,
+          "y1": 35.9,
+          "x2": 74.0,
+          "y2": 52.1
+        },
+        {
+          "x1": 74.0,
+          "y1": 52.1,
+          "x2": 92.7,
+          "y2": 52.1
+        },
+        {
+          "x1": 92.7,
+          "y1": 52.1,
+          "x2": 99.2,
+          "y2": 63.4
+        }
+      ],
+      "labels": [
+        {
+          "x": 102.0,
+          "y": 73.3,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-re-routes": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 23.0,
+          "y1": 60.6,
+          "x2": 34.8,
+          "y2": 53.8
+        },
+        {
+          "x1": 34.8,
+          "y1": 53.8,
+          "x2": 51.6,
+          "y2": 63.4
+        },
+        {
+          "x1": 51.6,
+          "y1": 63.4,
+          "x2": 68.4,
+          "y2": 53.6
+        },
+        {
+          "x1": 68.4,
+          "y1": 53.6,
+          "x2": 85.2,
+          "y2": 63.3,
+          "order": 2
+        },
+        {
+          "x1": 85.2,
+          "y1": 63.3,
+          "x2": 102.0,
+          "y2": 53.5
+        },
+        {
+          "x1": 102.0,
+          "y1": 53.5,
+          "x2": 101.9,
+          "y2": 34.1,
+          "order": 2
+        },
+        {
+          "x1": 101.9,
+          "y1": 34.1,
+          "x2": 85.1,
+          "y2": 24.5
+        },
+        {
+          "x1": 85.1,
+          "y1": 24.5,
+          "x2": 68.3,
+          "y2": 34.2,
+          "order": 2
+        },
+        {
+          "x1": 68.3,
+          "y1": 34.2,
+          "x2": 68.4,
+          "y2": 53.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 68.5,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-qa-site": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 22.2,
+          "y1": 57.9,
+          "x2": 32.0,
+          "y2": 52.2
+        },
+        {
+          "x1": 32.0,
+          "y1": 52.2,
+          "x2": 46.0,
+          "y2": 60.2
+        },
+        {
+          "x1": 46.0,
+          "y1": 60.2,
+          "x2": 60.0,
+          "y2": 52.1
+        },
+        {
+          "x1": 60.0,
+          "y1": 52.1,
+          "x2": 74.1,
+          "y2": 60.1
+        },
+        {
+          "x1": 74.1,
+          "y1": 60.1,
+          "x2": 88.1,
+          "y2": 52.0,
+          "order": 2
+        },
+        {
+          "x1": 88.1,
+          "y1": 52.0,
+          "x2": 88.0,
+          "y2": 35.8
+        },
+        {
+          "x1": 88.0,
+          "y1": 35.8,
+          "x2": 97.8,
+          "y2": 30.1
+        },
+        {
+          "x1": 88.0,
+          "y1": 35.8,
+          "x2": 74.0,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 60.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 35.9,
+          "x2": 60.0,
+          "y2": 52.1,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 65.3,
+          "t": "NH_2",
+          "size": 13
+        },
+        {
+          "x": 102.0,
+          "y": 32.7,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "two kinds of N"
+  },
+  "u10-qa-mix": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 39.0,
+          "x2": 68.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 51.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 39.0,
+          "x2": 39.2,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.0,
+          "y": 54.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "NH₃, excess bromide"
+  },
+  "u10-qa-keq": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 39.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 47.9,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 54.0,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "CH₃CH₂NH₂"
+  },
+  "u10-qa-space-u5-zaitsev": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 47.9,
+            "y2": 27.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 29.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-bromobutane"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 40.3,
+            "x2": 42.7,
+            "y2": 50.3
+          },
+          {
+            "x1": 42.7,
+            "y1": 50.3,
+            "x2": 60.0,
+            "y2": 40.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 40.3,
+            "x2": 60.0,
+            "y2": 20.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 40.3,
+            "x2": 72.1,
+            "y2": 47.3
+          },
+          {
+            "x1": 74.3,
+            "y1": 55.5,
+            "x2": 67.3,
+            "y2": 67.7
+          },
+          {
+            "x1": 80.3,
+            "y1": 55.5,
+            "x2": 87.3,
+            "y2": 67.7
+          },
+          {
+            "x1": 82.5,
+            "y1": 47.3,
+            "x2": 94.6,
+            "y2": 40.4
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 55.3,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 86.3,
+            "y": 48.8,
+            "t": "+",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N,N,N-trimethylbutan-2-aminium"
+    }
+  },
+  "u10-qa-draw-salt": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 58.5,
+          "x2": 85.2,
+          "y2": 48.8
+        },
+        {
+          "x1": 85.2,
+          "y1": 48.8,
+          "x2": 85.2,
+          "y2": 35.2,
+          "order": 2
+        },
+        {
+          "x1": 85.2,
+          "y1": 48.8,
+          "x2": 73.4,
+          "y2": 55.6
+        },
+        {
+          "x1": 63.4,
+          "y1": 55.6,
+          "x2": 51.6,
+          "y2": 48.9
+        },
+        {
+          "x1": 51.6,
+          "y1": 48.9,
+          "x2": 34.8,
+          "y2": 58.6
+        },
+        {
+          "x1": 34.8,
+          "y1": 58.6,
+          "x2": 23.0,
+          "y2": 51.8
+        }
+      ],
+      "labels": [
+        {
+          "x": 85.1,
+          "y": 34.4,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 68.4,
+          "y": 63.5,
+          "t": "NH",
+          "size": 13
+        },
+        {
+          "x": 18.0,
+          "y": 53.9,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "one H⁺"
+  },
+  "u10-qa-space-u2-het": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 48.0,
+            "order": 2
+          },
+          {
+            "x1": 47.9,
+            "y1": 57.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 59.0,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pyridine"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 58.7,
+            "y1": 28.2,
+            "x2": 43.9,
+            "y2": 41.6
+          },
+          {
+            "x1": 43.9,
+            "y1": 41.6,
+            "x2": 52.1,
+            "y2": 59.8,
+            "order": 2
+          },
+          {
+            "x1": 52.1,
+            "y1": 59.8,
+            "x2": 66.1,
+            "y2": 58.3
+          },
+          {
+            "x1": 73.2,
+            "y1": 51.8,
+            "x2": 76.1,
+            "y2": 38.1
+          },
+          {
+            "x1": 76.1,
+            "y1": 38.1,
+            "x2": 58.7,
+            "y2": 28.2,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 72.0,
+            "y": 62.6,
+            "t": "NH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pyrrole"
+    }
+  },
+  "u10-qb-count": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 63.9,
+          "x2": 86.7,
+          "y2": 63.9
+        },
+        {
+          "x1": 86.7,
+          "y1": 63.9,
+          "x2": 79.1,
+          "y2": 50.6
+        },
+        {
+          "x1": 79.1,
+          "y1": 50.6,
+          "x2": 63.8,
+          "y2": 50.6
+        },
+        {
+          "x1": 63.8,
+          "y1": 50.6,
+          "x2": 56.2,
+          "y2": 37.4
+        },
+        {
+          "x1": 56.2,
+          "y1": 37.4,
+          "x2": 40.9,
+          "y2": 37.4
+        },
+        {
+          "x1": 40.9,
+          "y1": 37.4,
+          "x2": 33.3,
+          "y2": 24.1
+        },
+        {
+          "x1": 33.3,
+          "y1": 24.1,
+          "x2": 22.6,
+          "y2": 24.1
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 29.1,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-qb-reagent": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.4,
+            "y1": 58.0,
+            "x2": 35.5,
+            "y2": 51.0
+          },
+          {
+            "x1": 35.5,
+            "y1": 51.0,
+            "x2": 35.5,
+            "y2": 37.0,
+            "order": 2
+          },
+          {
+            "x1": 35.5,
+            "y1": 51.0,
+            "x2": 52.8,
+            "y2": 61.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 61.0,
+            "x2": 70.2,
+            "y2": 51.0
+          },
+          {
+            "x1": 70.2,
+            "y1": 51.0,
+            "x2": 88.4,
+            "y2": 59.2
+          },
+          {
+            "x1": 88.4,
+            "y1": 59.2,
+            "x2": 101.8,
+            "y2": 44.3
+          },
+          {
+            "x1": 101.8,
+            "y1": 44.3,
+            "x2": 91.8,
+            "y2": 27.0
+          },
+          {
+            "x1": 91.8,
+            "y1": 27.0,
+            "x2": 72.3,
+            "y2": 31.1
+          },
+          {
+            "x1": 72.3,
+            "y1": 31.1,
+            "x2": 70.2,
+            "y2": 51.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.2,
+            "y": 66.0,
+            "t": "NH_2",
+            "size": 13
+          },
+          {
+            "x": 35.5,
+            "y": 36.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-cyclopentylacetamide"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 32.0,
+            "y1": 54.0,
+            "x2": 44.2,
+            "y2": 61.0
+          },
+          {
+            "x1": 44.2,
+            "y1": 61.0,
+            "x2": 61.5,
+            "y2": 51.0
+          },
+          {
+            "x1": 61.5,
+            "y1": 51.0,
+            "x2": 79.8,
+            "y2": 59.2
+          },
+          {
+            "x1": 79.8,
+            "y1": 59.2,
+            "x2": 93.1,
+            "y2": 44.3
+          },
+          {
+            "x1": 93.1,
+            "y1": 44.3,
+            "x2": 83.2,
+            "y2": 27.0
+          },
+          {
+            "x1": 83.2,
+            "y1": 27.0,
+            "x2": 63.6,
+            "y2": 31.1
+          },
+          {
+            "x1": 63.6,
+            "y1": 31.1,
+            "x2": 61.5,
+            "y2": 51.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.9,
+            "y": 56.0,
+            "t": "NH_2",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclopentylmethanamine"
+    }
+  },
+  "u10-qb-space-u7-imine": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 40.7,
+          "y1": 30.0,
+          "x2": 52.8,
+          "y2": 37.0,
+          "order": 2
+        },
+        {
+          "x1": 52.8,
+          "y1": 37.0,
+          "x2": 71.1,
+          "y2": 28.8
+        },
+        {
+          "x1": 71.1,
+          "y1": 28.8,
+          "x2": 84.5,
+          "y2": 43.7
+        },
+        {
+          "x1": 84.5,
+          "y1": 43.7,
+          "x2": 74.5,
+          "y2": 61.0
+        },
+        {
+          "x1": 74.5,
+          "y1": 61.0,
+          "x2": 54.9,
+          "y2": 56.9
+        },
+        {
+          "x1": 54.9,
+          "y1": 56.9,
+          "x2": 52.8,
+          "y2": 37.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 35.5,
+          "y": 32.0,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "CH₃NH₂, H⁺, no reductant"
+  },
+  "u10-qb-gabriel-no": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 82.5,
+          "y1": 63.3,
+          "x2": 72.4,
+          "y2": 60.0,
+          "order": 2
+        },
+        {
+          "x1": 72.4,
+          "y1": 60.0,
+          "x2": 63.7,
+          "y2": 66.3
+        },
+        {
+          "x1": 56.3,
+          "y1": 66.3,
+          "x2": 47.6,
+          "y2": 60.0
+        },
+        {
+          "x1": 47.6,
+          "y1": 60.0,
+          "x2": 37.5,
+          "y2": 63.3,
+          "order": 2
+        },
+        {
+          "x1": 47.6,
+          "y1": 60.0,
+          "x2": 52.3,
+          "y2": 45.5
+        },
+        {
+          "x1": 52.3,
+          "y1": 45.5,
+          "x2": 44.7,
+          "y2": 32.3,
+          "order": 2
+        },
+        {
+          "x1": 44.7,
+          "y1": 32.3,
+          "x2": 52.3,
+          "y2": 19.0
+        },
+        {
+          "x1": 52.3,
+          "y1": 19.0,
+          "x2": 67.6,
+          "y2": 19.0,
+          "order": 2
+        },
+        {
+          "x1": 67.6,
+          "y1": 19.0,
+          "x2": 75.3,
+          "y2": 32.2
+        },
+        {
+          "x1": 75.3,
+          "y1": 32.2,
+          "x2": 67.6,
+          "y2": 45.5,
+          "order": 2
+        },
+        {
+          "x1": 67.6,
+          "y1": 45.5,
+          "x2": 72.4,
+          "y2": 60.0
+        },
+        {
+          "x1": 67.6,
+          "y1": 45.5,
+          "x2": 52.3,
+          "y2": 45.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 86.9,
+          "y": 69.7,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 60.0,
+          "y": 74.0,
+          "t": "NH",
+          "size": 13
+        },
+        {
+          "x": 33.1,
+          "y": 69.8,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "KOH; R-Br; N₂H₄"
+  },
+  "u10-qb-space-overalk": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 59.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 59.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 29.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 59.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 59.0,
+          "x2": 30.6,
+          "y2": 52.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 25.4,
+          "y": 54.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the start"
+  },
+  "u10-qb-start": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 22.2,
+          "y1": 26.0,
+          "x2": 32.0,
+          "y2": 25.9
+        },
+        {
+          "x1": 32.0,
+          "y1": 25.9,
+          "x2": 39.0,
+          "y2": 38.0
+        },
+        {
+          "x1": 39.0,
+          "y1": 38.0,
+          "x2": 53.0,
+          "y2": 38.0
+        },
+        {
+          "x1": 53.0,
+          "y1": 38.0,
+          "x2": 60.0,
+          "y2": 50.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 50.0,
+          "x2": 74.0,
+          "y2": 50.0
+        },
+        {
+          "x1": 74.0,
+          "y1": 50.0,
+          "x2": 81.1,
+          "y2": 62.1,
+          "order": 2
+        },
+        {
+          "x1": 81.1,
+          "y1": 62.1,
+          "x2": 95.0,
+          "y2": 62.0
+        },
+        {
+          "x1": 95.0,
+          "y1": 62.0,
+          "x2": 102.0,
+          "y2": 49.9,
+          "order": 2
+        },
+        {
+          "x1": 102.0,
+          "y1": 49.9,
+          "x2": 95.0,
+          "y2": 37.8
+        },
+        {
+          "x1": 95.0,
+          "y1": 37.8,
+          "x2": 81.0,
+          "y2": 37.9,
+          "order": 2
+        },
+        {
+          "x1": 81.0,
+          "y1": 37.9,
+          "x2": 74.0,
+          "y2": 50.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 31.0,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-qc-protect": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 30.5,
+          "y1": 61.0,
+          "x2": 42.7,
+          "y2": 54.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 77.3,
+          "y2": 34.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 89.5,
+          "y2": 27.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 77.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 25.3,
+          "y": 69.0,
+          "t": "NH_2",
+          "size": 13
+        },
+        {
+          "x": 94.7,
+          "y": 29.0,
+          "t": "F",
+          "size": 13
+        }
+      ]
+    },
+    "name": "one Br wanted"
+  },
+  "u10-qc-dz-which": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 68.6,
+          "y1": 35.0,
+          "x2": 68.7,
+          "y2": 43.0,
+          "order": 2
+        },
+        {
+          "x1": 63.5,
+          "y1": 52.0,
+          "x2": 56.5,
+          "y2": 56.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 68.6,
+          "y": 34.0,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 68.7,
+          "y": 54.0,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 51.3,
+          "y": 64.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "NaNO₂, HCl, 0 to 5 °C"
+  },
+  "u10-qc-space-u3-order": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 30.5,
+          "y1": 61.0,
+          "x2": 42.7,
+          "y2": 54.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 77.3,
+          "y2": 34.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 89.5,
+          "y2": 27.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 77.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 25.3,
+          "y": 69.0,
+          "t": "NH_2",
+          "size": 13
+        },
+        {
+          "x": 94.7,
+          "y": 29.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-qc-explain": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 60.3,
+          "x2": 32.0,
+          "y2": 52.2
+        },
+        {
+          "x1": 32.0,
+          "y1": 52.2,
+          "x2": 31.9,
+          "y2": 40.9,
+          "order": 2
+        },
+        {
+          "x1": 32.0,
+          "y1": 52.2,
+          "x2": 41.8,
+          "y2": 57.8
+        },
+        {
+          "x1": 50.2,
+          "y1": 57.8,
+          "x2": 60.0,
+          "y2": 52.1
+        },
+        {
+          "x1": 60.0,
+          "y1": 52.1,
+          "x2": 74.1,
+          "y2": 60.1
+        },
+        {
+          "x1": 74.1,
+          "y1": 60.1,
+          "x2": 88.1,
+          "y2": 52.0,
+          "order": 2
+        },
+        {
+          "x1": 88.1,
+          "y1": 52.0,
+          "x2": 88.0,
+          "y2": 35.8
+        },
+        {
+          "x1": 88.0,
+          "y1": 35.8,
+          "x2": 102.0,
+          "y2": 27.7
+        },
+        {
+          "x1": 88.0,
+          "y1": 35.8,
+          "x2": 74.0,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 60.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 35.9,
+          "x2": 60.0,
+          "y2": 52.1,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 31.9,
+          "y": 41.0,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 46.0,
+          "y": 65.2,
+          "t": "NH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "NHAc on a ring"
+  },
+  "u10-qc-warm": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 58.9,
+          "x2": 85.3,
+          "y2": 49.1
+        },
+        {
+          "x1": 85.3,
+          "y1": 49.1,
+          "x2": 85.4,
+          "y2": 29.7
+        },
+        {
+          "x1": 85.4,
+          "y1": 29.7,
+          "x2": 68.7,
+          "y2": 19.9,
+          "order": 2
+        },
+        {
+          "x1": 68.7,
+          "y1": 19.9,
+          "x2": 51.8,
+          "y2": 29.5
+        },
+        {
+          "x1": 51.8,
+          "y1": 29.5,
+          "x2": 51.7,
+          "y2": 48.9,
+          "order": 2
+        },
+        {
+          "x1": 51.7,
+          "y1": 48.9,
+          "x2": 39.9,
+          "y2": 55.6
+        },
+        {
+          "x1": 29.8,
+          "y1": 61.4,
+          "x2": 23.1,
+          "y2": 65.2,
+          "order": 3
+        },
+        {
+          "x1": 51.7,
+          "y1": 48.9,
+          "x2": 68.4,
+          "y2": 58.7
+        },
+        {
+          "x1": 68.4,
+          "y1": 58.7,
+          "x2": 85.3,
+          "y2": 49.1,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.8,
+          "y": 63.5,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 43.8,
+          "y": 57.0,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 18.0,
+          "y": 73.1,
+          "t": "N",
+          "size": 13
+        }
+      ]
+    },
+    "name": "warmed in water"
+  },
+  "u10-qc-space-basicity": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 64.0,
+          "y2": 44.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 70.0,
+          "y": 49.0,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "compare each N with CH₃NH₂"
+  },
+  "u10-qc-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 54.1,
+          "x2": 42.7,
+          "y2": 64.1
+        },
+        {
+          "x1": 42.7,
+          "y1": 64.1,
+          "x2": 60.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 77.4,
+          "y2": 63.9,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 63.9,
+          "x2": 94.6,
+          "y2": 53.9
+        },
+        {
+          "x1": 94.6,
+          "y1": 53.9,
+          "x2": 94.6,
+          "y2": 33.9,
+          "order": 2
+        },
+        {
+          "x1": 94.6,
+          "y1": 33.9,
+          "x2": 77.2,
+          "y2": 23.9
+        },
+        {
+          "x1": 77.2,
+          "y1": 23.9,
+          "x2": 59.9,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "three steps"
+  },
+  "u10-qd-family": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 97.0,
+          "y1": 22.7,
+          "x2": 90.2,
+          "y2": 26.6,
+          "order": 3
+        },
+        {
+          "x1": 80.1,
+          "y1": 32.4,
+          "x2": 68.4,
+          "y2": 39.1
+        },
+        {
+          "x1": 68.4,
+          "y1": 39.1,
+          "x2": 68.3,
+          "y2": 58.5,
+          "order": 2
+        },
+        {
+          "x1": 68.3,
+          "y1": 58.5,
+          "x2": 51.5,
+          "y2": 68.2
+        },
+        {
+          "x1": 51.5,
+          "y1": 68.2,
+          "x2": 34.7,
+          "y2": 58.5,
+          "order": 2
+        },
+        {
+          "x1": 34.7,
+          "y1": 58.5,
+          "x2": 34.8,
+          "y2": 39.1
+        },
+        {
+          "x1": 34.8,
+          "y1": 39.1,
+          "x2": 23.0,
+          "y2": 32.3
+        },
+        {
+          "x1": 34.8,
+          "y1": 39.1,
+          "x2": 51.6,
+          "y2": 29.4,
+          "order": 2
+        },
+        {
+          "x1": 51.6,
+          "y1": 29.4,
+          "x2": 68.4,
+          "y2": 39.1
+        }
+      ],
+      "labels": [
+        {
+          "x": 102.0,
+          "y": 24.8,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 85.2,
+          "y": 34.5,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 94.2,
+          "y": 28.0,
+          "t": "+",
+          "size": 13
+        },
+        {
+          "x": 18.0,
+          "y": 34.3,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "CuCN"
+  },
+  "u10-qd-temp": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.1,
+          "y1": 26.6,
+          "x2": 35.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 25.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 35.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 55.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 61.3,
+          "order": 2
+        },
+        {
+          "x1": 65.0,
+          "y1": 61.3,
+          "x2": 85.0,
+          "y2": 61.4
+        },
+        {
+          "x1": 85.0,
+          "y1": 61.4,
+          "x2": 95.0,
+          "y2": 44.1,
+          "order": 2
+        },
+        {
+          "x1": 95.0,
+          "y1": 44.1,
+          "x2": 85.1,
+          "y2": 26.7
+        },
+        {
+          "x1": 85.1,
+          "y1": 26.7,
+          "x2": 65.1,
+          "y2": 26.7,
+          "order": 2
+        },
+        {
+          "x1": 65.1,
+          "y1": 26.7,
+          "x2": 55.0,
+          "y2": 44.0
+        }
+      ]
+    },
+    "name": "the start"
+  },
+  "u10-qd-space-count": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 75.5,
+          "y1": 30.7,
+          "x2": 85.2,
+          "y2": 47.5
+        },
+        {
+          "x1": 85.2,
+          "y1": 47.5,
+          "x2": 94.9,
+          "y2": 30.7
+        },
+        {
+          "x1": 85.2,
+          "y1": 47.5,
+          "x2": 102.0,
+          "y2": 57.2
+        },
+        {
+          "x1": 85.2,
+          "y1": 47.5,
+          "x2": 68.4,
+          "y2": 57.2
+        },
+        {
+          "x1": 68.4,
+          "y1": 57.2,
+          "x2": 51.6,
+          "y2": 47.6
+        },
+        {
+          "x1": 51.6,
+          "y1": 47.6,
+          "x2": 34.8,
+          "y2": 57.3
+        },
+        {
+          "x1": 34.8,
+          "y1": 57.3,
+          "x2": 23.0,
+          "y2": 50.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 52.6,
+          "t": "NH_2",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-qd-order": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 20.1,
+          "x2": 36.6,
+          "y2": 20.0
+        },
+        {
+          "x1": 36.6,
+          "y1": 20.0,
+          "x2": 46.0,
+          "y2": 36.1
+        },
+        {
+          "x1": 46.0,
+          "y1": 36.1,
+          "x2": 64.6,
+          "y2": 36.1
+        },
+        {
+          "x1": 64.6,
+          "y1": 36.1,
+          "x2": 73.9,
+          "y2": 19.9,
+          "order": 2
+        },
+        {
+          "x1": 73.9,
+          "y1": 19.9,
+          "x2": 92.5,
+          "y2": 19.8
+        },
+        {
+          "x1": 92.5,
+          "y1": 19.8,
+          "x2": 101.9,
+          "y2": 35.9,
+          "order": 2
+        },
+        {
+          "x1": 101.9,
+          "y1": 35.9,
+          "x2": 92.6,
+          "y2": 52.1
+        },
+        {
+          "x1": 92.6,
+          "y1": 52.1,
+          "x2": 99.2,
+          "y2": 63.4
+        },
+        {
+          "x1": 92.6,
+          "y1": 52.1,
+          "x2": 74.0,
+          "y2": 52.2,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 52.2,
+          "x2": 64.6,
+          "y2": 36.1
+        }
+      ],
+      "labels": [
+        {
+          "x": 102.0,
+          "y": 73.2,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
+  },
+  "u10-qd-reagent": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 55.7,
+            "x2": 92.3,
+            "y2": 61.4
+          },
+          {
+            "x1": 83.9,
+            "y1": 61.5,
+            "x2": 74.1,
+            "y2": 55.9
+          },
+          {
+            "x1": 74.1,
+            "y1": 55.9,
+            "x2": 60.2,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.2,
+            "y1": 64.0,
+            "x2": 46.1,
+            "y2": 56.0,
+            "order": 2
+          },
+          {
+            "x1": 46.1,
+            "y1": 56.0,
+            "x2": 46.0,
+            "y2": 39.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 39.9,
+            "x2": 36.2,
+            "y2": 34.3
+          },
+          {
+            "x1": 27.8,
+            "y1": 29.6,
+            "x2": 22.2,
+            "y2": 26.4,
+            "order": 3
+          },
+          {
+            "x1": 46.0,
+            "y1": 39.9,
+            "x2": 59.9,
+            "y2": 31.8,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 31.8,
+            "x2": 74.0,
+            "y2": 39.7
+          },
+          {
+            "x1": 74.0,
+            "y1": 39.7,
+            "x2": 74.1,
+            "y2": 55.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 88.1,
+            "y": 68.8,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 32.0,
+            "y": 37.0,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 41.0,
+            "y": 30.5,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 29.0,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-methoxybenzenediazonium"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 29.7,
+            "y2": 27.6
+          },
+          {
+            "x1": 39.8,
+            "y1": 27.6,
+            "x2": 51.6,
+            "y2": 34.3
+          },
+          {
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
+          },
+          {
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 97.0,
+            "y2": 60.4
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.8,
+            "y": 29.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 68.3,
+            "t": "F",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-fluoro-4-methoxybenzene"
+    }
+  },
+  "u10-qd-space-protect": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 30.5,
+          "y1": 61.0,
+          "x2": 42.7,
+          "y2": 54.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 42.7,
+          "y2": 34.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 77.3,
+          "y2": 34.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 89.5,
+          "y2": 27.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 77.3,
+          "y2": 54.0,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 25.3,
+          "y": 69.0,
+          "t": "OH",
+          "size": 13
+        },
+        {
+          "x": 94.7,
+          "y": 29.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target"
   }
 };
 
@@ -12144,61 +17712,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "NH_2",
             "size": 13
           }
@@ -12210,61 +17778,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "OH",
             "size": 13
           }
@@ -12276,62 +17844,62 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
-          },
-          {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "NH",
             "size": 13
           }
@@ -12345,64 +17913,64 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 56.3,
-            "y2": 64.0
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 32.0,
+            "y2": 38.8
           },
           {
-            "x1": 63.7,
-            "y1": 64.0,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 32.0,
+            "y1": 49.1,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 57.6,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 41.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 66.8,
+            "x": 35.0,
+            "y": 49.0,
             "t": "N",
             "size": 13
           }
@@ -12477,65 +18045,65 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 56.3,
-            "y2": 64.0
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 32.0,
+            "y2": 38.8
           },
           {
-            "x1": 63.7,
-            "y1": 64.0,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 32.0,
+            "y1": 49.1,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 57.6,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 41.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4,
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 66.8,
+            "x": 35.0,
+            "y": 49.0,
             "t": "N",
             "size": 13
           }
@@ -12730,61 +18298,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "OH",
             "size": 13
           }
@@ -13037,61 +18605,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "NH_2",
             "size": 13
           }
@@ -13261,46 +18829,46 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 97.0,
-            "y1": 42.1,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 94.0,
+            "y1": 61.3,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 102.0,
-            "y": 44.2,
+            "x": 100.0,
+            "y": 66.4,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           }
@@ -13472,83 +19040,83 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 43.8,
-            "x2": 32.0,
-            "y2": 35.8
+            "x1": 102.0,
+            "y1": 22.2,
+            "x2": 93.6,
+            "y2": 36.7
           },
           {
-            "x1": 32.0,
-            "y1": 35.8,
-            "x2": 41.8,
-            "y2": 41.5
+            "x1": 93.6,
+            "y1": 36.7,
+            "x2": 81.8,
+            "y2": 36.7
           },
           {
-            "x1": 50.2,
-            "y1": 41.5,
-            "x2": 60.0,
-            "y2": 35.9
+            "x1": 74.2,
+            "y1": 41.0,
+            "x2": 68.3,
+            "y2": 51.2
           },
           {
-            "x1": 60.0,
-            "y1": 35.9,
-            "x2": 60.1,
-            "y2": 24.6,
+            "x1": 68.3,
+            "y1": 51.2,
+            "x2": 74.2,
+            "y2": 61.4,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 35.9,
-            "x2": 74.0,
-            "y2": 44.0
+            "x1": 68.3,
+            "y1": 51.2,
+            "x2": 51.6,
+            "y2": 51.1
           },
           {
-            "x1": 74.0,
-            "y1": 44.0,
-            "x2": 88.0,
-            "y2": 36.0
+            "x1": 51.6,
+            "y1": 51.1,
+            "x2": 43.1,
+            "y2": 65.6
           },
           {
-            "x1": 88.0,
-            "y1": 36.0,
-            "x2": 102.0,
-            "y2": 44.1
+            "x1": 43.1,
+            "y1": 65.6,
+            "x2": 26.3,
+            "y2": 65.6
           },
           {
-            "x1": 102.0,
-            "y1": 44.1,
-            "x2": 101.9,
-            "y2": 60.3
+            "x1": 26.3,
+            "y1": 65.6,
+            "x2": 18.0,
+            "y2": 51.0
           },
           {
-            "x1": 101.9,
-            "y1": 60.3,
-            "x2": 87.9,
-            "y2": 68.3
+            "x1": 18.0,
+            "y1": 51.0,
+            "x2": 26.4,
+            "y2": 36.5
           },
           {
-            "x1": 87.9,
-            "y1": 68.3,
-            "x2": 73.9,
-            "y2": 60.2
+            "x1": 26.4,
+            "y1": 36.5,
+            "x2": 43.2,
+            "y2": 36.6
           },
           {
-            "x1": 73.9,
-            "y1": 60.2,
-            "x2": 74.0,
-            "y2": 44.0
+            "x1": 43.2,
+            "y1": 36.6,
+            "x2": 51.6,
+            "y2": 51.1
           }
         ],
         "labels": [
           {
-            "x": 46.0,
-            "y": 48.9,
+            "x": 76.8,
+            "y": 41.7,
             "t": "NH",
             "size": 13
           },
           {
-            "x": 60.1,
-            "y": 24.7,
+            "x": 76.7,
+            "y": 70.8,
             "t": "O",
             "size": 13
           }
@@ -13640,86 +19208,86 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 35.2,
-            "y1": 69.0,
-            "x2": 43.9,
-            "y2": 64.0
+            "x1": 18.0,
+            "y1": 52.1,
+            "x2": 31.1,
+            "y2": 52.1
           },
           {
-            "x1": 51.3,
-            "y1": 64.0,
-            "x2": 60.0,
-            "y2": 69.0
+            "x1": 39.5,
+            "y1": 56.9,
+            "x2": 46.0,
+            "y2": 68.2
           },
           {
-            "x1": 47.6,
-            "y1": 57.6,
-            "x2": 47.6,
-            "y2": 47.6
+            "x1": 39.5,
+            "y1": 47.2,
+            "x2": 46.0,
+            "y2": 35.9
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 39.0,
-            "y2": 42.5,
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 39.5,
+            "y2": 24.6,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 26.1,
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 19.8,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.1,
-            "x2": 72.4,
-            "y2": 19.0
+            "x1": 74.0,
+            "y1": 19.8,
+            "x2": 92.7,
+            "y2": 19.8
           },
           {
-            "x1": 72.4,
-            "y1": 19.0,
-            "x2": 84.8,
-            "y2": 26.2,
+            "x1": 92.7,
+            "y1": 19.8,
+            "x2": 102.0,
+            "y2": 36.0,
             "order": 2
           },
           {
-            "x1": 84.8,
-            "y1": 26.2,
-            "x2": 84.8,
-            "y2": 40.4
+            "x1": 102.0,
+            "y1": 36.0,
+            "x2": 92.7,
+            "y2": 52.1
           },
           {
-            "x1": 84.8,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 52.1,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 64.7,
+            "y2": 35.9
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 66.8,
+            "x": 36.7,
+            "y": 57.1,
             "t": "N",
             "size": 13
           },
           {
-            "x": 35.3,
-            "y": 45.4,
+            "x": 36.7,
+            "y": 24.8,
             "t": "O",
             "size": 13
           }
@@ -13731,61 +19299,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "OH",
             "size": 13
           }
@@ -13799,61 +19367,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "NH_2",
             "size": 13
           }
@@ -13925,62 +19493,62 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
-          },
-          {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "O",
             "size": 13
           }
@@ -13994,40 +19562,40 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "NH_2",
             "size": 13
           }
@@ -14078,41 +19646,41 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 43.9,
-            "x2": 85.2,
-            "y2": 53.7
-          },
-          {
-            "x1": 85.2,
-            "y1": 53.7,
-            "x2": 68.4,
+            "x1": 20.0,
+            "y1": 61.4,
+            "x2": 30.0,
             "y2": 44.0
           },
           {
-            "x1": 68.4,
+            "x1": 30.0,
             "y1": 44.0,
-            "x2": 51.6,
-            "y2": 53.7
-          },
-          {
-            "x1": 51.6,
-            "y1": 53.7,
-            "x2": 34.8,
+            "x2": 50.0,
             "y2": 44.0
           },
           {
-            "x1": 34.8,
+            "x1": 50.0,
             "y1": 44.0,
-            "x2": 23.0,
-            "y2": 37.2,
+            "x2": 60.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 26.7,
+            "x2": 80.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 80.0,
+            "y1": 26.7,
+            "x2": 94.0,
+            "y2": 26.7,
             "order": 3
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 39.3,
+            "x": 100.0,
+            "y": 31.6,
             "t": "N",
             "size": 13
           }
@@ -14126,68 +19694,68 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 47.0,
-            "y1": 20.9,
-            "x2": 54.6,
-            "y2": 25.2,
+            "x1": 97.0,
+            "y1": 46.8,
+            "x2": 85.2,
+            "y2": 53.6,
             "order": 3
           },
           {
-            "x1": 54.6,
-            "y1": 25.2,
-            "x2": 65.4,
-            "y2": 31.5
+            "x1": 85.2,
+            "y1": 53.6,
+            "x2": 68.4,
+            "y2": 63.3
           },
           {
-            "x1": 65.4,
-            "y1": 31.5,
-            "x2": 65.4,
-            "y2": 44.0
+            "x1": 68.4,
+            "y1": 63.3,
+            "x2": 51.6,
+            "y2": 53.7
           },
           {
-            "x1": 65.4,
-            "y1": 44.0,
-            "x2": 76.3,
-            "y2": 50.2,
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 34.9,
+            "y2": 63.4,
             "order": 2
           },
           {
-            "x1": 76.3,
-            "y1": 50.2,
-            "x2": 76.3,
-            "y2": 62.7
+            "x1": 34.9,
+            "y1": 63.4,
+            "x2": 18.0,
+            "y2": 53.7
           },
           {
-            "x1": 76.3,
-            "y1": 62.7,
-            "x2": 65.5,
-            "y2": 69.0,
+            "x1": 18.0,
+            "y1": 53.7,
+            "x2": 18.0,
+            "y2": 34.3,
             "order": 2
           },
           {
-            "x1": 65.5,
-            "y1": 69.0,
-            "x2": 54.6,
-            "y2": 62.8
+            "x1": 18.0,
+            "y1": 34.3,
+            "x2": 34.8,
+            "y2": 24.6
           },
           {
-            "x1": 54.6,
-            "y1": 62.8,
-            "x2": 54.6,
-            "y2": 50.3,
+            "x1": 34.8,
+            "y1": 24.6,
+            "x2": 51.6,
+            "y2": 34.3,
             "order": 2
           },
           {
-            "x1": 54.6,
-            "y1": 50.3,
-            "x2": 65.4,
-            "y2": 44.0
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 51.6,
+            "y2": 53.7
           }
         ],
         "labels": [
           {
-            "x": 43.7,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 48.9,
             "t": "N",
             "size": 13
           }
@@ -14347,58 +19915,58 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 98.4,
-            "y1": 42.6,
-            "x2": 90.0,
-            "y2": 47.5
+            "x1": 97.4,
+            "y1": 63.9,
+            "x2": 86.7,
+            "y2": 63.9
           },
           {
-            "x1": 90.0,
-            "y1": 47.5,
-            "x2": 78.0,
-            "y2": 40.5
+            "x1": 86.7,
+            "y1": 63.9,
+            "x2": 79.1,
+            "y2": 50.6
           },
           {
-            "x1": 78.0,
-            "y1": 40.5,
-            "x2": 66.0,
-            "y2": 47.5
+            "x1": 79.1,
+            "y1": 50.6,
+            "x2": 63.8,
+            "y2": 50.6
           },
           {
-            "x1": 66.0,
-            "y1": 47.5,
-            "x2": 54.0,
-            "y2": 40.5
+            "x1": 63.8,
+            "y1": 50.6,
+            "x2": 56.2,
+            "y2": 37.4
           },
           {
-            "x1": 54.0,
-            "y1": 40.5,
-            "x2": 42.0,
-            "y2": 47.5
+            "x1": 56.2,
+            "y1": 37.4,
+            "x2": 40.9,
+            "y2": 37.4
           },
           {
-            "x1": 42.0,
-            "y1": 47.5,
-            "x2": 30.0,
-            "y2": 40.5
+            "x1": 40.9,
+            "y1": 37.4,
+            "x2": 33.3,
+            "y2": 24.1
           },
           {
-            "x1": 30.0,
-            "y1": 40.5,
-            "x2": 21.6,
-            "y2": 45.4
+            "x1": 33.3,
+            "y1": 24.1,
+            "x2": 22.6,
+            "y2": 24.1
           }
         ],
         "labels": [
           {
             "x": 102.0,
-            "y": 45.6,
+            "y": 68.9,
             "t": "NH_2",
             "size": 13
           },
           {
             "x": 18.0,
-            "y": 52.4,
+            "y": 29.1,
             "t": "NH_2",
             "size": 13
           }
@@ -14410,59 +19978,59 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 21.6,
-            "y1": 39.2,
-            "x2": 30.0,
-            "y2": 44.0,
+            "x1": 97.4,
+            "y1": 24.1,
+            "x2": 86.7,
+            "y2": 24.1,
             "order": 3
           },
           {
-            "x1": 30.0,
-            "y1": 44.0,
-            "x2": 42.0,
-            "y2": 50.9
+            "x1": 86.7,
+            "y1": 24.1,
+            "x2": 71.4,
+            "y2": 24.1
           },
           {
-            "x1": 42.0,
-            "y1": 50.9,
-            "x2": 54.0,
-            "y2": 44.0
+            "x1": 71.4,
+            "y1": 24.1,
+            "x2": 63.8,
+            "y2": 37.4
           },
           {
-            "x1": 54.0,
-            "y1": 44.0,
-            "x2": 66.0,
-            "y2": 50.9
+            "x1": 63.8,
+            "y1": 37.4,
+            "x2": 48.5,
+            "y2": 37.4
           },
           {
-            "x1": 66.0,
-            "y1": 50.9,
-            "x2": 78.0,
-            "y2": 44.0
+            "x1": 48.5,
+            "y1": 37.4,
+            "x2": 40.9,
+            "y2": 50.6
           },
           {
-            "x1": 78.0,
-            "y1": 44.0,
-            "x2": 90.0,
-            "y2": 50.9
+            "x1": 40.9,
+            "y1": 50.6,
+            "x2": 25.6,
+            "y2": 50.6
           },
           {
-            "x1": 90.0,
-            "y1": 50.9,
-            "x2": 98.4,
-            "y2": 46.0
+            "x1": 25.6,
+            "y1": 50.6,
+            "x2": 20.3,
+            "y2": 59.9
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 42.1,
+            "x": 102.0,
+            "y": 29.1,
             "t": "N",
             "size": 13
           },
           {
-            "x": 102.0,
-            "y": 48.9,
+            "x": 18.0,
+            "y": 68.9,
             "t": "NH_2",
             "size": 13
           }
@@ -14475,45 +20043,45 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 48.0,
-            "x2": 32.0,
-            "y2": 39.9
+            "y1": 19.7,
+            "x2": 36.7,
+            "y2": 19.7
           },
           {
-            "x1": 32.0,
-            "y1": 39.9,
+            "x1": 36.7,
+            "y1": 19.7,
             "x2": 46.0,
-            "y2": 48.0
+            "y2": 35.9
           },
           {
             "x1": 46.0,
-            "y1": 48.0,
-            "x2": 60.0,
-            "y2": 40.0
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
           },
           {
-            "x1": 60.0,
-            "y1": 40.0,
+            "x1": 64.7,
+            "y1": 35.9,
             "x2": 74.0,
-            "y2": 48.0
+            "y2": 52.1
           },
           {
             "x1": 74.0,
-            "y1": 48.0,
-            "x2": 88.0,
-            "y2": 40.0
+            "y1": 52.1,
+            "x2": 92.7,
+            "y2": 52.1
           },
           {
-            "x1": 88.0,
-            "y1": 40.0,
-            "x2": 97.8,
-            "y2": 45.6
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 99.2,
+            "y2": 63.4
           }
         ],
         "labels": [
           {
             "x": 102.0,
-            "y": 53.1,
+            "y": 73.3,
             "t": "NH_2",
             "size": 13
           }
@@ -14587,68 +20155,68 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
-            "x2": 63.7,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 82.5,
+            "y2": 27.1,
+            "order": 2
+          },
+          {
+            "x1": 72.2,
+            "y1": 27.1,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
             "y2": 24.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 30.4,
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 60.0,
-            "y": 31.1,
+            "x": 77.4,
+            "y": 29.1,
             "t": "N",
             "size": 13
           }
@@ -14902,67 +20470,67 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
+            "x1": 30.6,
+            "y1": 27.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
             "x1": 42.7,
-            "y1": 66.5,
-            "x2": 52.8,
-            "y2": 60.7
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 81.6,
-            "y2": 60.7,
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 81.7,
-            "y2": 44.0
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 67.2,
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
             "y2": 24.0
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 52.8,
-            "y2": 44.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 60.7,
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.3,
-            "y": 74.0,
+            "x": 25.4,
+            "y": 29.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 67.2,
-            "y": 24.0,
+            "x": 94.6,
+            "y": 29.0,
             "t": "NH_2",
             "size": 13
           }
@@ -14974,67 +20542,67 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 70.8,
-            "y1": 22.8,
-            "x2": 70.8,
-            "y2": 31.5
+            "x1": 90.8,
+            "y1": 24.0,
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 81.7,
-            "y2": 37.8
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 93.7,
+            "y2": 52.3
           },
           {
-            "x1": 81.7,
-            "y1": 37.8,
-            "x2": 81.7,
-            "y2": 50.3,
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.0,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 50.3,
-            "x2": 70.8,
-            "y2": 56.5
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 64.8,
+            "y2": 69.0
           },
           {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 60.0,
-            "y2": 50.3,
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 55.2,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 52.4,
-            "y2": 54.6
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 41.7,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 37.7
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 35.6
           },
           {
-            "x1": 60.0,
-            "y1": 37.7,
-            "x2": 70.8,
-            "y2": 31.5,
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 84.1,
+            "y2": 35.7,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 70.8,
+            "x": 93.7,
             "y": 24.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 53.7,
-            "y": 61.5,
+            "x": 40.4,
+            "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
@@ -15109,86 +20677,86 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 28.2,
-            "y1": 21.5,
-            "x2": 38.3,
-            "y2": 27.3
-          },
-          {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 67.2,
-            "y2": 27.3,
-            "order": 2
-          },
-          {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 67.2,
+            "x1": 96.4,
+            "y1": 44.0,
+            "x2": 83.3,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 83.3,
             "y1": 44.0,
-            "x2": 81.7,
-            "y2": 52.3
+            "x2": 74.0,
+            "y2": 60.1
           },
           {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 91.8,
-            "y2": 46.5,
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 55.4,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 81.7,
-            "y2": 64.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3,
-            "order": 2
-          },
-          {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 38.3,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 38.3,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 38.3,
-            "y2": 27.3,
+            "x2": 27.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 20.8,
+            "y2": 55.3,
+            "order": 2
+          },
+          {
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 20.8,
+            "y2": 32.7
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 27.8
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 83.3,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 23.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 49.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 96.1,
-            "y": 49.0,
+            "x": 18.0,
+            "y": 65.2,
             "t": "O",
             "size": 13
           },
           {
-            "x": 81.7,
-            "y": 74.0,
+            "x": 18.0,
+            "y": 32.9,
             "t": "OH",
             "size": 13
           }
@@ -15412,67 +20980,67 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
+            "x1": 30.6,
+            "y1": 27.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
             "x1": 42.7,
-            "y1": 66.5,
-            "x2": 52.8,
-            "y2": 60.7
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 81.6,
-            "y2": 60.7,
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 81.7,
-            "y2": 44.0
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 67.2,
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
             "y2": 24.0
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 52.8,
-            "y2": 44.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 60.7,
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.3,
-            "y": 74.0,
+            "x": 25.4,
+            "y": 29.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 67.2,
-            "y": 24.0,
+            "x": 94.6,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -15484,68 +21052,68 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 49.8,
-            "x2": 67.2,
+            "x1": 32.9,
+            "y1": 44.0,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 67.2,
-            "y2": 27.3
+            "x2": 55.4,
+            "y2": 60.2
           },
           {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 83.3,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 28.2,
-            "y2": 21.5
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 96.4,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 38.3,
-            "y2": 44.0,
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 27.8
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 67.2,
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 46.0,
             "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 57.3,
-            "t": "NO_2",
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           },
           {
-            "x": 23.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 49.0,
             "t": "Br",
             "size": 13
           }
@@ -15558,6 +21126,13 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
     "dz": {
       "figure": {
         "bonds": [
+          {
+            "x1": 30.4,
+            "y1": 65.9,
+            "x2": 37.4,
+            "y2": 61.9,
+            "order": 3
+          },
           {
             "x1": 47.8,
             "y1": 56.0,
@@ -15606,11 +21181,22 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         ],
         "labels": [
           {
-            "x": 47.1,
+            "x": 25.2,
+            "y": 73.8,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 42.6,
             "y": 63.9,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 51.6,
+            "y": 57.4,
+            "t": "+",
+            "size": 13
           }
         ]
       },
@@ -15620,57 +21206,58 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 30.4,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -15742,64 +21329,82 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 67.8,
-            "x2": 85.2,
-            "y2": 58.2
+            "x1": 18.0,
+            "y1": 68.6,
+            "x2": 34.8,
+            "y2": 58.8
           },
           {
-            "x1": 85.2,
-            "y1": 58.2,
-            "x2": 85.1,
-            "y2": 38.9
-          },
-          {
-            "x1": 85.1,
-            "y1": 38.9,
-            "x2": 68.3,
-            "y2": 29.3,
-            "order": 2
-          },
-          {
-            "x1": 68.3,
-            "y1": 29.3,
-            "x2": 51.6,
-            "y2": 39.1
-          },
-          {
-            "x1": 51.6,
-            "y1": 39.1,
-            "x2": 39.8,
-            "y2": 32.4
-          },
-          {
-            "x1": 51.6,
-            "y1": 39.1,
+            "x1": 34.8,
+            "y1": 58.8,
             "x2": 51.7,
-            "y2": 58.4,
-            "order": 2
+            "y2": 68.4
           },
           {
             "x1": 51.7,
-            "y1": 58.4,
+            "y1": 68.4,
             "x2": 68.5,
-            "y2": 68.0
+            "y2": 58.5,
+            "order": 2
           },
           {
             "x1": 68.5,
-            "y1": 68.0,
-            "x2": 85.2,
-            "y2": 58.2,
+            "y1": 58.5,
+            "x2": 68.4,
+            "y2": 39.1
+          },
+          {
+            "x1": 68.4,
+            "y1": 39.1,
+            "x2": 80.2,
+            "y2": 32.2
+          },
+          {
+            "x1": 90.2,
+            "y1": 26.3,
+            "x2": 97.0,
+            "y2": 22.3,
+            "order": 3
+          },
+          {
+            "x1": 68.4,
+            "y1": 39.1,
+            "x2": 51.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 51.5,
+            "y1": 29.5,
+            "x2": 34.7,
+            "y2": 39.3
+          },
+          {
+            "x1": 34.7,
+            "y1": 39.3,
+            "x2": 34.8,
+            "y2": 58.8,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 39.3,
-            "y": 34.6,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "x": 85.2,
+            "y": 34.2,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 94.2,
+            "y": 27.7,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 24.4,
+            "t": "N",
+            "size": 13
           }
         ]
       },
@@ -15808,6 +21413,13 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
     "lost": {
       "figure": {
         "bonds": [
+          {
+            "x1": 30.4,
+            "y1": 65.9,
+            "x2": 37.4,
+            "y2": 61.9,
+            "order": 3
+          },
           {
             "x1": 47.8,
             "y1": 56.0,
@@ -15856,11 +21468,22 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         ],
         "labels": [
           {
-            "x": 47.1,
+            "x": 25.2,
+            "y": 73.8,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 42.6,
             "y": 63.9,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 51.6,
+            "y": 57.4,
+            "t": "+",
+            "size": 13
           }
         ]
       },
@@ -15870,64 +21493,64 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 23.9,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
-          },
-          {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 67.2,
-            "y2": 27.3,
-            "order": 2
-          },
-          {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 67.2,
+            "x1": 102.0,
+            "y1": 44.0,
+            "x2": 83.3,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 83.3,
             "y1": 44.0,
-            "x2": 77.3,
-            "y2": 49.8
+            "x2": 74.0,
+            "y2": 60.1
           },
           {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3,
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 55.4,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 38.3,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 38.3,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 38.3,
-            "y2": 27.3,
+            "x2": 32.9,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 27.8
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 83.3,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 57.3,
-            "t": "NO_2",
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           }
         ]
       },
@@ -16134,67 +21757,67 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 56.3,
-            "y2": 64.0
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 32.0,
+            "y2": 38.8
           },
           {
-            "x1": 63.7,
-            "y1": 64.0,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 32.0,
+            "y1": 49.1,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 57.6,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 41.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4,
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0,
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4,
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 66.8,
+            "x": 35.0,
+            "y": 49.0,
             "t": "N",
             "size": 13
           }
@@ -16280,67 +21903,67 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
+            "x1": 30.6,
+            "y1": 27.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
             "x1": 42.7,
-            "y1": 66.5,
-            "x2": 52.8,
-            "y2": 60.7
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 81.6,
-            "y2": 60.7,
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 81.7,
-            "y2": 44.0
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 67.2,
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
             "y2": 24.0
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 52.8,
-            "y2": 44.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 60.7,
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.3,
-            "y": 74.0,
+            "x": 25.4,
+            "y": 29.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 67.2,
-            "y": 24.0,
+            "x": 94.6,
+            "y": 29.0,
             "t": "Cl",
             "size": 13
           }
@@ -16352,73 +21975,73 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 69.0,
-            "x2": 62.9,
-            "y2": 65.1
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 29.7,
+            "y2": 27.6
           },
           {
-            "x1": 60.0,
-            "y1": 60.1,
-            "x2": 60.0,
-            "y2": 52.3
+            "x1": 39.8,
+            "y1": 27.6,
+            "x2": 51.6,
+            "y2": 34.3
           },
           {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 50.4,
-            "y2": 46.8
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
           },
           {
-            "x1": 50.4,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 35.7,
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 30.1
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 59.9,
-            "y2": 22.3
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 97.0,
+            "y2": 60.4
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 69.6,
-            "y2": 35.7,
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 46.8
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
           },
           {
-            "x1": 69.6,
-            "y1": 46.8,
-            "x2": 60.0,
-            "y2": 52.3,
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 68.5,
+            "x": 34.8,
+            "y": 29.7,
             "t": "NH",
             "size": 13
           },
           {
-            "x": 59.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 68.3,
             "t": "Cl",
             "size": 13
           }
@@ -16492,6 +22115,13 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
+            "x1": 30.4,
+            "y1": 65.9,
+            "x2": 37.4,
+            "y2": 61.9,
+            "order": 3
+          },
+          {
             "x1": 47.8,
             "y1": 56.0,
             "x2": 60.0,
@@ -16539,11 +22169,22 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         ],
         "labels": [
           {
-            "x": 47.1,
+            "x": 25.2,
+            "y": 73.8,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 42.6,
             "y": 63.9,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 51.6,
+            "y": 57.4,
+            "t": "+",
+            "size": 13
           }
         ]
       },
@@ -16615,86 +22256,86 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 50.4,
-            "y1": 30.1,
-            "x2": 57.1,
-            "y2": 34.0
+            "x1": 83.4,
+            "y1": 27.9,
+            "x2": 76.8,
+            "y2": 39.2
           },
           {
-            "x1": 62.9,
-            "y1": 34.0,
-            "x2": 66.8,
-            "y2": 31.8
+            "x1": 76.8,
+            "y1": 48.9,
+            "x2": 80.5,
+            "y2": 55.4
           },
           {
-            "x1": 69.7,
-            "y1": 26.8,
-            "x2": 69.7,
-            "y2": 22.3,
+            "x1": 88.9,
+            "y1": 60.2,
+            "x2": 96.4,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 68.4,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 52.3,
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 52.3,
-            "x2": 50.3,
-            "y2": 63.4
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
           },
           {
-            "x1": 50.3,
-            "y1": 63.4,
-            "x2": 59.9,
-            "y2": 69.0,
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 69.6,
-            "y2": 63.5
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
           },
           {
-            "x1": 69.6,
-            "y1": 63.5,
-            "x2": 69.6,
-            "y2": 52.3,
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 52.3,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 40.7,
+            "x": 74.0,
+            "y": 49.0,
             "t": "N",
             "size": 13
           },
           {
-            "x": 69.6,
-            "y": 35.1,
+            "x": 83.3,
+            "y": 65.2,
             "t": "N",
             "size": 13
           },
           {
-            "x": 69.7,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 65.2,
             "t": "O",
             "size": 13
           }
@@ -16705,6 +22346,13 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
     "dz": {
       "figure": {
         "bonds": [
+          {
+            "x1": 30.4,
+            "y1": 65.9,
+            "x2": 37.4,
+            "y2": 61.9,
+            "order": 3
+          },
           {
             "x1": 47.8,
             "y1": 56.0,
@@ -16753,11 +22401,22 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         ],
         "labels": [
           {
-            "x": 47.1,
+            "x": 25.2,
+            "y": 73.8,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 42.6,
             "y": 63.9,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 51.6,
+            "y": 57.4,
+            "t": "+",
+            "size": 13
           }
         ]
       },
@@ -16767,86 +22426,86 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 69.0,
-            "x2": 62.6,
-            "y2": 65.5
+            "x1": 18.0,
+            "y1": 58.6,
+            "x2": 23.9,
+            "y2": 48.4
           },
           {
-            "x1": 60.0,
-            "y1": 61.0,
-            "x2": 60.0,
-            "y2": 54.0
+            "x1": 31.4,
+            "y1": 44.1,
+            "x2": 43.2,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 54.0,
-            "x2": 51.3,
-            "y2": 49.0
+            "x1": 43.2,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 29.5
           },
           {
-            "x1": 51.3,
-            "y1": 49.0,
-            "x2": 51.3,
-            "y2": 39.0,
+            "x1": 51.6,
+            "y1": 29.5,
+            "x2": 68.4,
+            "y2": 29.4,
             "order": 2
           },
           {
-            "x1": 51.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 34.0
+            "x1": 68.4,
+            "y1": 29.4,
+            "x2": 76.8,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 34.0,
-            "x2": 60.0,
-            "y2": 27.0
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 88.6,
+            "y2": 43.9
           },
           {
-            "x1": 57.4,
-            "y1": 22.5,
-            "x2": 53.9,
-            "y2": 20.5,
+            "x1": 96.1,
+            "y1": 39.6,
+            "x2": 99.5,
+            "y2": 33.7,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 34.0,
-            "x2": 68.7,
-            "y2": 39.0,
+            "x1": 76.8,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 58.5,
             "order": 2
           },
           {
-            "x1": 68.7,
-            "y1": 39.0,
-            "x2": 68.7,
-            "y2": 49.0
+            "x1": 68.4,
+            "y1": 58.5,
+            "x2": 51.6,
+            "y2": 58.6
           },
           {
-            "x1": 68.7,
-            "y1": 49.0,
-            "x2": 60.0,
-            "y2": 54.0,
+            "x1": 51.6,
+            "y1": 58.6,
+            "x2": 43.2,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 69.0,
+            "x": 26.4,
+            "y": 49.1,
             "t": "NH",
             "size": 13
           },
           {
-            "x": 60.0,
-            "y": 29.0,
+            "x": 93.6,
+            "y": 48.9,
             "t": "N",
             "size": 13
           },
           {
-            "x": 51.3,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 34.4,
             "t": "O",
             "size": 13
           }
@@ -17421,67 +23080,67 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 52.4,
-            "y1": 54.6,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 41.7,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 70.8,
-            "y2": 56.5,
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 81.7,
-            "y2": 50.3
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 84.0,
+            "y2": 69.0
           },
           {
-            "x1": 81.7,
-            "y1": 50.3,
-            "x2": 81.7,
-            "y2": 37.8,
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 93.7,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 31.5
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 22.8
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 90.8,
+            "y2": 24.0
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 60.0,
-            "y2": 37.7,
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 64.8,
+            "y2": 35.6,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 37.7,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 52.3
           }
         ],
         "labels": [
           {
-            "x": 53.7,
-            "y": 61.5,
+            "x": 40.4,
+            "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
           },
           {
-            "x": 70.8,
+            "x": 93.7,
             "y": 24.0,
             "t": "OH",
             "size": 13
@@ -17494,67 +23153,67 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 70.8,
-            "y1": 22.8,
-            "x2": 70.8,
-            "y2": 31.5
+            "x1": 90.8,
+            "y1": 24.0,
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 81.7,
-            "y2": 37.8
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 93.7,
+            "y2": 52.3
           },
           {
-            "x1": 81.7,
-            "y1": 37.8,
-            "x2": 81.7,
-            "y2": 50.3,
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.0,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 50.3,
-            "x2": 70.8,
-            "y2": 56.5
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 64.8,
+            "y2": 69.0
           },
           {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 60.0,
-            "y2": 50.3,
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 55.2,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 52.4,
-            "y2": 54.6
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 41.7,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 37.7
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 35.6
           },
           {
-            "x1": 60.0,
-            "y1": 37.7,
-            "x2": 70.8,
-            "y2": 31.5,
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 84.1,
+            "y2": 35.7,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 70.8,
+            "x": 93.7,
             "y": 24.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 53.7,
-            "y": 61.5,
+            "x": 40.4,
+            "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
@@ -17567,57 +23226,58 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 30.4,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -17630,77 +23290,77 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         "bonds": [
           {
             "x1": 35.5,
-            "y1": 66.5,
+            "y1": 21.5,
             "x2": 45.6,
-            "y2": 60.6
+            "y2": 27.3
           },
           {
             "x1": 45.6,
-            "y1": 60.6,
-            "x2": 45.6,
-            "y2": 44.0,
+            "y1": 27.3,
+            "x2": 60.0,
+            "y2": 19.0,
             "order": 2
           },
           {
-            "x1": 45.6,
-            "y1": 44.0,
-            "x2": 60.0,
-            "y2": 35.7
-          },
-          {
             "x1": 60.0,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 24.0
-          },
-          {
-            "x1": 60.0,
-            "y1": 35.7,
+            "y1": 19.0,
             "x2": 74.4,
-            "y2": 44.0,
-            "order": 2
+            "y2": 27.4
           },
           {
             "x1": 74.4,
-            "y1": 44.0,
-            "x2": 74.4,
-            "y2": 60.7
-          },
-          {
-            "x1": 74.4,
-            "y1": 60.7,
+            "y1": 27.4,
             "x2": 84.5,
-            "y2": 66.5
+            "y2": 21.5
           },
           {
             "x1": 74.4,
-            "y1": 60.7,
-            "x2": 60.0,
-            "y2": 69.0,
+            "y1": 27.4,
+            "x2": 74.4,
+            "y2": 44.0,
             "order": 2
           },
           {
+            "x1": 74.4,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 52.3
+          },
+          {
             "x1": 60.0,
-            "y1": 69.0,
+            "y1": 52.3,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 52.3,
             "x2": 45.6,
-            "y2": 60.6
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 45.6,
+            "y1": 44.0,
+            "x2": 45.6,
+            "y2": 27.3
           }
         ],
         "labels": [
           {
             "x": 31.1,
-            "y": 74.0,
-            "t": "Br",
-            "size": 13
-          },
-          {
-            "x": 60.0,
             "y": 24.0,
             "t": "Br",
             "size": 13
           },
           {
             "x": 88.9,
+            "y": 24.0,
+            "t": "Br",
+            "size": 13
+          },
+          {
+            "x": 60.0,
             "y": 74.0,
             "t": "Br",
             "size": 13
@@ -17713,79 +23373,79 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 84.5,
-            "y1": 66.5,
-            "x2": 74.4,
-            "y2": 60.6
+            "x1": 30.5,
+            "y1": 60.9,
+            "x2": 42.7,
+            "y2": 53.9
           },
           {
-            "x1": 74.4,
-            "y1": 60.6,
+            "x1": 42.7,
+            "y1": 53.9,
+            "x2": 42.7,
+            "y2": 33.9
+          },
+          {
+            "x1": 42.7,
+            "y1": 33.9,
             "x2": 60.0,
-            "y2": 68.9
-          },
-          {
-            "x1": 60.0,
-            "y1": 68.9,
-            "x2": 45.6,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 45.6,
-            "y1": 60.6,
-            "x2": 45.6,
-            "y2": 43.9
-          },
-          {
-            "x1": 45.6,
-            "y1": 43.9,
-            "x2": 35.5,
-            "y2": 38.1
-          },
-          {
-            "x1": 45.6,
-            "y1": 43.9,
-            "x2": 60.0,
-            "y2": 35.6,
+            "y2": 24.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 35.6,
-            "x2": 60.1,
-            "y2": 24.0
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 89.4,
+            "y2": 61.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
           },
           {
             "x1": 60.0,
-            "y1": 35.6,
-            "x2": 74.4,
-            "y2": 44.0
-          },
-          {
-            "x1": 74.4,
-            "y1": 44.0,
-            "x2": 74.4,
-            "y2": 60.6,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 53.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 88.8,
-            "y": 74.0,
+            "x": 25.3,
+            "y": 68.9,
             "t": "Br",
             "size": 13
           },
           {
-            "x": 31.2,
-            "y": 40.6,
+            "x": 94.7,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           },
           {
-            "x": 60.1,
-            "y": 24.0,
+            "x": 94.6,
+            "y": 69.0,
             "t": "Br",
             "size": 13
           }
@@ -17944,80 +23604,80 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 81.7,
-            "y1": 69.0,
-            "x2": 81.7,
-            "y2": 52.3
-          },
-          {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 91.8,
-            "y2": 46.5,
-            "order": 2
-          },
-          {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 67.2,
+            "x1": 18.0,
+            "y1": 27.9,
+            "x2": 27.3,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 27.3,
             "y1": 44.0,
-            "x2": 67.2,
-            "y2": 27.3
-          },
-          {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0,
+            "x2": 20.8,
+            "y2": 55.3,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 38.3,
-            "y2": 27.3
+            "x1": 27.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 44.0
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 28.2,
-            "y2": 21.5
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.4,
+            "y2": 60.2
           },
           {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 38.3,
-            "y2": 44.0,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 83.3,
+            "y2": 44.0
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 67.2,
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 96.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 27.8
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 46.0,
             "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 96.1,
-            "y": 49.0,
+            "x": 18.0,
+            "y": 65.2,
             "t": "O",
             "size": 13
           },
           {
-            "x": 23.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 49.0,
             "t": "NH_2",
             "size": 13
           }
@@ -18117,89 +23777,89 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         "bonds": [
           {
             "x1": 84.5,
-            "y1": 38.2,
+            "y1": 49.9,
             "x2": 74.4,
             "y2": 44.0
           },
           {
             "x1": 74.4,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 60.7,
+            "x2": 60.0,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 60.7,
-            "x2": 84.5,
-            "y2": 66.5
-          },
-          {
-            "x1": 74.4,
-            "y1": 60.7,
+            "x1": 60.0,
+            "y1": 52.3,
             "x2": 60.0,
-            "y2": 69.0
+            "y2": 64.0
           },
           {
             "x1": 60.0,
-            "y1": 69.0,
+            "y1": 52.3,
             "x2": 45.6,
-            "y2": 60.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 45.6,
+            "y1": 44.0,
+            "x2": 45.6,
+            "y2": 27.3,
             "order": 2
           },
           {
             "x1": 45.6,
-            "y1": 60.6,
+            "y1": 27.3,
             "x2": 35.5,
-            "y2": 66.5
+            "y2": 21.5
           },
           {
             "x1": 45.6,
-            "y1": 60.6,
-            "x2": 45.6,
-            "y2": 44.0
-          },
-          {
-            "x1": 45.6,
-            "y1": 44.0,
+            "y1": 27.3,
             "x2": 60.0,
-            "y2": 35.7,
+            "y2": 19.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 19.0,
+            "x2": 74.4,
+            "y2": 27.4,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 24.0
+            "x1": 74.4,
+            "y1": 27.4,
+            "x2": 84.5,
+            "y2": 21.5
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
+            "x1": 74.4,
+            "y1": 27.4,
             "x2": 74.4,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 88.9,
-            "y": 40.7,
+            "x": 88.8,
+            "y": 57.4,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 88.8,
+            "x": 60.0,
             "y": 74.0,
             "t": "Br",
             "size": 13
           },
           {
             "x": 31.1,
-            "y": 74.0,
+            "y": 24.0,
             "t": "Br",
             "size": 13
           },
           {
-            "x": 60.0,
+            "x": 88.9,
             "y": 24.0,
             "t": "Br",
             "size": 13
@@ -18284,67 +23944,67 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
+            "x1": 30.6,
+            "y1": 27.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
             "x1": 42.7,
-            "y1": 66.5,
-            "x2": 52.8,
-            "y2": 60.7
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
           },
           {
-            "x1": 52.8,
-            "y1": 60.7,
-            "x2": 67.2,
-            "y2": 69.0
-          },
-          {
-            "x1": 67.2,
-            "y1": 69.0,
-            "x2": 81.6,
-            "y2": 60.7,
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 60.7,
-            "x2": 81.7,
-            "y2": 44.0
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.0,
-            "x2": 67.2,
-            "y2": 35.7,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 67.2,
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
             "y2": 24.0
           },
           {
-            "x1": 67.2,
-            "y1": 35.7,
-            "x2": 52.8,
-            "y2": 44.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 60.7,
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 38.3,
-            "y": 74.0,
+            "x": 25.4,
+            "y": 29.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 67.2,
-            "y": 24.0,
+            "x": 94.6,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -18455,116 +24115,116 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 90.9,
-            "y1": 19.0,
-            "x2": 78.6,
-            "y2": 26.2
+            "x1": 102.0,
+            "y1": 52.1,
+            "x2": 88.0,
+            "y2": 44.0
           },
           {
-            "x1": 78.6,
-            "y1": 26.2,
-            "x2": 69.9,
-            "y2": 21.1,
+            "x1": 88.0,
+            "y1": 44.0,
+            "x2": 88.0,
+            "y2": 32.7,
             "order": 2
           },
           {
-            "x1": 78.6,
-            "y1": 26.2,
-            "x2": 78.6,
-            "y2": 36.1
+            "x1": 88.0,
+            "y1": 44.0,
+            "x2": 78.2,
+            "y2": 49.7
           },
           {
-            "x1": 74.8,
-            "y1": 42.6,
-            "x2": 66.2,
-            "y2": 47.6
+            "x1": 69.8,
+            "y1": 49.7,
+            "x2": 60.0,
+            "y2": 44.0
           },
           {
-            "x1": 66.2,
-            "y1": 47.6,
-            "x2": 66.2,
-            "y2": 61.8,
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 52.1,
             "order": 2
           },
           {
-            "x1": 66.2,
-            "y1": 61.8,
-            "x2": 74.8,
-            "y2": 66.9
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 46.0,
+            "y2": 63.4
           },
           {
-            "x1": 66.2,
-            "y1": 61.8,
-            "x2": 53.8,
-            "y2": 69.0
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 32.0,
+            "y2": 44.0
           },
           {
-            "x1": 53.8,
-            "y1": 69.0,
-            "x2": 41.4,
-            "y2": 61.8,
+            "x1": 32.0,
+            "y1": 44.0,
+            "x2": 32.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 41.4,
-            "y1": 61.8,
-            "x2": 32.8,
-            "y2": 66.8
+            "x1": 32.0,
+            "y1": 27.8,
+            "x2": 22.2,
+            "y2": 22.2
           },
           {
-            "x1": 41.4,
-            "y1": 61.8,
-            "x2": 41.4,
-            "y2": 47.5
+            "x1": 32.0,
+            "y1": 27.8,
+            "x2": 46.0,
+            "y2": 19.8
           },
           {
-            "x1": 41.4,
-            "y1": 47.5,
-            "x2": 53.8,
-            "y2": 40.4,
+            "x1": 46.0,
+            "y1": 19.8,
+            "x2": 60.0,
+            "y2": 27.9,
             "order": 2
           },
           {
-            "x1": 53.8,
-            "y1": 40.4,
-            "x2": 53.8,
-            "y2": 30.4
+            "x1": 60.0,
+            "y1": 27.9,
+            "x2": 69.8,
+            "y2": 22.2
           },
           {
-            "x1": 53.8,
-            "y1": 40.4,
-            "x2": 66.2,
-            "y2": 47.6
+            "x1": 60.0,
+            "y1": 27.9,
+            "x2": 60.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 66.2,
-            "y": 24.0,
+            "x": 88.0,
+            "y": 32.9,
             "t": "O",
             "size": 13
           },
           {
-            "x": 78.6,
-            "y": 45.4,
+            "x": 74.0,
+            "y": 57.1,
             "t": "NH",
             "size": 13
           },
           {
-            "x": 78.5,
-            "y": 74.0,
+            "x": 46.0,
+            "y": 73.3,
             "t": "Br",
             "size": 13
           },
           {
-            "x": 29.1,
-            "y": 74.0,
+            "x": 18.0,
+            "y": 24.7,
             "t": "Br",
             "size": 13
           },
           {
-            "x": 53.8,
-            "y": 31.1,
+            "x": 74.0,
+            "y": 24.8,
             "t": "Br",
             "size": 13
           }
@@ -18748,89 +24408,89 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         "bonds": [
           {
             "x1": 84.5,
-            "y1": 38.2,
+            "y1": 49.9,
             "x2": 74.4,
             "y2": 44.0
           },
           {
             "x1": 74.4,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 60.7,
+            "x2": 60.0,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 60.7,
-            "x2": 84.5,
-            "y2": 66.5
-          },
-          {
-            "x1": 74.4,
-            "y1": 60.7,
+            "x1": 60.0,
+            "y1": 52.3,
             "x2": 60.0,
-            "y2": 69.0
+            "y2": 64.0
           },
           {
             "x1": 60.0,
-            "y1": 69.0,
+            "y1": 52.3,
             "x2": 45.6,
-            "y2": 60.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 45.6,
+            "y1": 44.0,
+            "x2": 45.6,
+            "y2": 27.3,
             "order": 2
           },
           {
             "x1": 45.6,
-            "y1": 60.6,
+            "y1": 27.3,
             "x2": 35.5,
-            "y2": 66.5
+            "y2": 21.5
           },
           {
             "x1": 45.6,
-            "y1": 60.6,
-            "x2": 45.6,
-            "y2": 44.0
-          },
-          {
-            "x1": 45.6,
-            "y1": 44.0,
+            "y1": 27.3,
             "x2": 60.0,
-            "y2": 35.7,
+            "y2": 19.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 19.0,
+            "x2": 74.4,
+            "y2": 27.4,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 24.0
+            "x1": 74.4,
+            "y1": 27.4,
+            "x2": 84.5,
+            "y2": 21.5
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
+            "x1": 74.4,
+            "y1": 27.4,
             "x2": 74.4,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 88.9,
-            "y": 40.7,
+            "x": 88.8,
+            "y": 57.4,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 88.8,
+            "x": 60.0,
             "y": 74.0,
             "t": "Br",
             "size": 13
           },
           {
             "x": 31.1,
-            "y": 74.0,
+            "y": 24.0,
             "t": "Br",
             "size": 13
           },
           {
-            "x": 60.0,
+            "x": 88.9,
             "y": 24.0,
             "t": "Br",
             "size": 13
@@ -18942,70 +24602,70 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 28.2,
-            "y1": 21.5,
-            "x2": 38.3,
-            "y2": 27.3
-          },
-          {
-            "x1": 38.3,
-            "y1": 27.3,
-            "x2": 52.8,
-            "y2": 19.0
-          },
-          {
-            "x1": 52.8,
-            "y1": 19.0,
-            "x2": 67.2,
-            "y2": 27.3,
-            "order": 2
-          },
-          {
-            "x1": 67.2,
-            "y1": 27.3,
-            "x2": 67.2,
+            "x1": 96.4,
+            "y1": 44.0,
+            "x2": 83.3,
             "y2": 44.0
           },
           {
-            "x1": 67.2,
+            "x1": 83.3,
             "y1": 44.0,
-            "x2": 77.3,
-            "y2": 49.8
+            "x2": 74.0,
+            "y2": 60.1
           },
           {
-            "x1": 67.2,
-            "y1": 44.0,
-            "x2": 52.8,
-            "y2": 52.3,
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 55.4,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 52.8,
-            "y1": 52.3,
-            "x2": 38.3,
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 38.3,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 38.3,
-            "y2": 27.3,
+            "x2": 32.9,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 27.8
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 83.3,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 23.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 49.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 77.2,
-            "y": 57.3,
-            "t": "NO_2",
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           }
         ]
       },
@@ -19016,91 +24676,91 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 64.7,
-            "x2": 30.0,
-            "y2": 57.8
+            "y1": 37.9,
+            "x2": 32.0,
+            "y2": 37.9
           },
           {
-            "x1": 30.0,
-            "y1": 57.8,
-            "x2": 30.0,
-            "y2": 48.1,
+            "x1": 32.0,
+            "y1": 37.9,
+            "x2": 36.9,
+            "y2": 29.4,
             "order": 2
           },
           {
-            "x1": 30.0,
-            "y1": 57.8,
-            "x2": 38.4,
-            "y2": 62.7
+            "x1": 32.0,
+            "y1": 37.9,
+            "x2": 36.9,
+            "y2": 46.4
           },
           {
-            "x1": 45.6,
-            "y1": 62.7,
-            "x2": 54.0,
-            "y2": 57.8
+            "x1": 43.2,
+            "y1": 50.0,
+            "x2": 53.0,
+            "y2": 50.0
           },
           {
-            "x1": 54.0,
-            "y1": 57.8,
-            "x2": 66.0,
-            "y2": 64.8
+            "x1": 53.0,
+            "y1": 50.0,
+            "x2": 60.0,
+            "y2": 62.2
           },
           {
-            "x1": 66.0,
-            "y1": 64.8,
-            "x2": 78.0,
-            "y2": 57.9,
+            "x1": 60.0,
+            "y1": 62.2,
+            "x2": 74.0,
+            "y2": 62.2,
             "order": 2
           },
           {
-            "x1": 78.0,
-            "y1": 57.9,
-            "x2": 78.0,
-            "y2": 44.0
+            "x1": 74.0,
+            "y1": 62.2,
+            "x2": 81.0,
+            "y2": 50.1
           },
           {
-            "x1": 78.0,
-            "y1": 44.0,
-            "x2": 86.4,
-            "y2": 39.2
+            "x1": 81.0,
+            "y1": 50.1,
+            "x2": 90.8,
+            "y2": 50.1
           },
           {
-            "x1": 78.0,
-            "y1": 44.0,
-            "x2": 66.0,
-            "y2": 37.1,
+            "x1": 81.0,
+            "y1": 50.1,
+            "x2": 74.0,
+            "y2": 37.9,
             "order": 2
           },
           {
-            "x1": 66.0,
-            "y1": 37.1,
-            "x2": 54.0,
-            "y2": 44.0
+            "x1": 74.0,
+            "y1": 37.9,
+            "x2": 60.0,
+            "y2": 37.9
           },
           {
-            "x1": 54.0,
-            "y1": 44.0,
-            "x2": 54.0,
-            "y2": 57.8,
+            "x1": 60.0,
+            "y1": 37.9,
+            "x2": 53.0,
+            "y2": 50.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 30.0,
-            "y": 49.0,
+            "x": 39.0,
+            "y": 30.8,
             "t": "O",
             "size": 13
           },
           {
-            "x": 42.0,
-            "y": 69.8,
+            "x": 39.0,
+            "y": 55.0,
             "t": "NH",
             "size": 13
           },
           {
-            "x": 85.5,
-            "y": 42.1,
+            "x": 90.5,
+            "y": 55.1,
             "t": "NO_2",
             "size": 13,
             "anchor": "start"
@@ -19113,67 +24773,67 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 70.8,
-            "y1": 22.8,
-            "x2": 70.8,
-            "y2": 31.5
+            "x1": 90.8,
+            "y1": 24.0,
+            "x2": 84.1,
+            "y2": 35.7
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 81.7,
-            "y2": 37.8
+            "x1": 84.1,
+            "y1": 35.7,
+            "x2": 93.7,
+            "y2": 52.3
           },
           {
-            "x1": 81.7,
-            "y1": 37.8,
-            "x2": 81.7,
-            "y2": 50.3,
+            "x1": 93.7,
+            "y1": 52.3,
+            "x2": 84.0,
+            "y2": 69.0,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 50.3,
-            "x2": 70.8,
-            "y2": 56.5
+            "x1": 84.0,
+            "y1": 69.0,
+            "x2": 64.8,
+            "y2": 69.0
           },
           {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 60.0,
-            "y2": 50.3,
+            "x1": 64.8,
+            "y1": 69.0,
+            "x2": 55.2,
+            "y2": 52.3,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 52.4,
-            "y2": 54.6
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 41.7,
+            "y2": 52.3
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 37.7
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 35.6
           },
           {
-            "x1": 60.0,
-            "y1": 37.7,
-            "x2": 70.8,
-            "y2": 31.5,
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 84.1,
+            "y2": 35.7,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 70.8,
+            "x": 93.7,
             "y": 24.0,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 53.7,
-            "y": 61.5,
+            "x": 40.4,
+            "y": 57.3,
             "t": "O_2N",
             "size": 13,
             "anchor": "end"
@@ -19284,45 +24944,45 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 81.6,
-            "y1": 19.0,
-            "x2": 81.6,
-            "y2": 35.6
+            "x1": 90.0,
+            "y1": 26.6,
+            "x2": 80.0,
+            "y2": 44.0
           },
           {
-            "x1": 81.6,
-            "y1": 35.6,
-            "x2": 71.5,
-            "y2": 41.5
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 66.0,
+            "y2": 44.0
           },
           {
-            "x1": 62.9,
-            "y1": 41.5,
-            "x2": 52.8,
-            "y2": 35.7
+            "x1": 57.0,
+            "y1": 38.8,
+            "x2": 50.0,
+            "y2": 26.7
           },
           {
-            "x1": 52.8,
-            "y1": 35.7,
-            "x2": 38.4,
-            "y2": 44.1
+            "x1": 50.0,
+            "y1": 26.7,
+            "x2": 30.0,
+            "y2": 26.7
           },
           {
-            "x1": 67.2,
-            "y1": 49.0,
-            "x2": 67.3,
-            "y2": 60.6
+            "x1": 57.0,
+            "y1": 49.2,
+            "x2": 50.1,
+            "y2": 61.3
           },
           {
-            "x1": 67.3,
-            "y1": 60.6,
-            "x2": 52.9,
-            "y2": 69.0
+            "x1": 50.1,
+            "y1": 61.3,
+            "x2": 30.1,
+            "y2": 61.4
           }
         ],
         "labels": [
           {
-            "x": 67.2,
+            "x": 60.0,
             "y": 49.0,
             "t": "N",
             "size": 13
@@ -19337,76 +24997,76 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 53.7,
-            "y1": 68.9,
-            "x2": 47.6,
-            "y2": 58.4
+            "x1": 38.7,
+            "y1": 62.7,
+            "x2": 38.7,
+            "y2": 48.8
           },
           {
-            "x1": 42.4,
-            "y1": 58.4,
-            "x2": 36.3,
-            "y2": 69.0
+            "x1": 33.5,
+            "y1": 45.8,
+            "x2": 21.4,
+            "y2": 52.8
           },
           {
-            "x1": 40.4,
-            "y1": 51.3,
-            "x2": 29.9,
-            "y2": 45.3
+            "x1": 35.6,
+            "y1": 37.6,
+            "x2": 28.6,
+            "y2": 25.5
           },
           {
-            "x1": 49.5,
-            "y1": 51.3,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 44.6,
+            "y1": 42.7,
+            "x2": 58.6,
+            "y2": 42.7
           },
           {
-            "x1": 60.0,
-            "y1": 45.2,
-            "x2": 75.1,
-            "y2": 53.8
+            "x1": 58.6,
+            "y1": 42.7,
+            "x2": 68.7,
+            "y2": 60.0
           },
           {
-            "x1": 75.1,
-            "y1": 53.8,
-            "x2": 90.1,
-            "y2": 45.0
+            "x1": 68.7,
+            "y1": 60.0,
+            "x2": 88.7,
+            "y2": 59.9
           },
           {
-            "x1": 90.1,
-            "y1": 45.0,
-            "x2": 90.1,
-            "y2": 27.6
+            "x1": 88.7,
+            "y1": 59.9,
+            "x2": 98.6,
+            "y2": 42.5
           },
           {
-            "x1": 90.1,
-            "y1": 27.6,
-            "x2": 75.0,
-            "y2": 19.0
+            "x1": 98.6,
+            "y1": 42.5,
+            "x2": 88.6,
+            "y2": 25.3
           },
           {
-            "x1": 75.0,
-            "y1": 19.0,
-            "x2": 59.9,
-            "y2": 27.8
+            "x1": 88.6,
+            "y1": 25.3,
+            "x2": 68.6,
+            "y2": 25.3
           },
           {
-            "x1": 59.9,
-            "y1": 27.8,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 68.6,
+            "y1": 25.3,
+            "x2": 58.6,
+            "y2": 42.7
           }
         ],
         "labels": [
           {
-            "x": 45.0,
-            "y": 58.9,
+            "x": 38.6,
+            "y": 47.8,
             "t": "N",
             "size": 13
           },
           {
-            "x": 54.0,
-            "y": 52.4,
+            "x": 47.6,
+            "y": 41.3,
             "t": "+",
             "size": 13
           }
@@ -19481,64 +25141,64 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 56.3,
-            "y2": 64.0
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 32.0,
+            "y2": 38.8
           },
           {
-            "x1": 63.7,
-            "y1": 64.0,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 32.0,
+            "y1": 49.1,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 57.6,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 41.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 66.8,
+            "x": 35.0,
+            "y": 49.0,
             "t": "N",
             "size": 13
           }
@@ -19621,45 +25281,45 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 81.6,
-            "y1": 19.0,
-            "x2": 81.6,
-            "y2": 35.6
+            "x1": 90.0,
+            "y1": 26.6,
+            "x2": 80.0,
+            "y2": 44.0
           },
           {
-            "x1": 81.6,
-            "y1": 35.6,
-            "x2": 71.5,
-            "y2": 41.5
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 66.0,
+            "y2": 44.0
           },
           {
-            "x1": 62.9,
-            "y1": 41.5,
-            "x2": 52.8,
-            "y2": 35.7
+            "x1": 57.0,
+            "y1": 38.8,
+            "x2": 50.0,
+            "y2": 26.7
           },
           {
-            "x1": 52.8,
-            "y1": 35.7,
-            "x2": 38.4,
-            "y2": 44.1
+            "x1": 50.0,
+            "y1": 26.7,
+            "x2": 30.0,
+            "y2": 26.7
           },
           {
-            "x1": 67.2,
-            "y1": 49.0,
-            "x2": 67.3,
-            "y2": 60.6
+            "x1": 57.0,
+            "y1": 49.2,
+            "x2": 50.1,
+            "y2": 61.3
           },
           {
-            "x1": 67.3,
-            "y1": 60.6,
-            "x2": 52.9,
-            "y2": 69.0
+            "x1": 50.1,
+            "y1": 61.3,
+            "x2": 30.1,
+            "y2": 61.4
           }
         ],
         "labels": [
           {
-            "x": 67.2,
+            "x": 60.0,
             "y": 49.0,
             "t": "N",
             "size": 13
@@ -19688,64 +25348,64 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 56.3,
-            "y2": 64.0
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 32.0,
+            "y2": 38.8
           },
           {
-            "x1": 63.7,
-            "y1": 64.0,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 32.0,
+            "y1": 49.1,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 57.6,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 41.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 66.8,
+            "x": 35.0,
+            "y": 49.0,
             "t": "N",
             "size": 13
           }
@@ -19879,150 +25539,150 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 57.3,
-            "y1": 22.3,
-            "x2": 54.8,
-            "y2": 29.9,
+            "x1": 76.1,
+            "y1": 62.4,
+            "x2": 74.2,
+            "y2": 53.6,
             "order": 2
           },
           {
-            "x1": 54.8,
-            "y1": 29.9,
-            "x2": 43.9,
-            "y2": 33.5
+            "x1": 74.2,
+            "y1": 53.6,
+            "x2": 82.8,
+            "y2": 44.1
           },
           {
-            "x1": 43.9,
-            "y1": 33.5,
-            "x2": 33.9,
-            "y2": 27.7,
+            "x1": 82.8,
+            "y1": 44.1,
+            "x2": 95.6,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 33.9,
-            "y1": 27.7,
-            "x2": 24.0,
-            "y2": 33.5
+            "x1": 95.6,
+            "y1": 44.1,
+            "x2": 102.0,
+            "y2": 32.9
           },
           {
-            "x1": 24.0,
-            "y1": 33.5,
-            "x2": 24.0,
-            "y2": 45.0,
+            "x1": 102.0,
+            "y1": 32.9,
+            "x2": 95.6,
+            "y2": 21.8,
             "order": 2
           },
           {
-            "x1": 24.0,
-            "y1": 45.0,
-            "x2": 34.0,
-            "y2": 50.7
+            "x1": 95.6,
+            "y1": 21.8,
+            "x2": 82.7,
+            "y2": 21.8
           },
           {
-            "x1": 34.0,
-            "y1": 50.7,
-            "x2": 43.9,
-            "y2": 44.9,
+            "x1": 82.7,
+            "y1": 21.8,
+            "x2": 76.3,
+            "y2": 33.0,
             "order": 2
           },
           {
-            "x1": 43.9,
-            "y1": 44.9,
-            "x2": 54.8,
-            "y2": 48.5
+            "x1": 76.3,
+            "y1": 33.0,
+            "x2": 63.8,
+            "y2": 35.6
           },
           {
-            "x1": 54.8,
-            "y1": 48.5,
-            "x2": 57.3,
-            "y2": 56.1,
+            "x1": 63.8,
+            "y1": 35.6,
+            "x2": 57.1,
+            "y2": 29.6,
             "order": 2
           },
           {
-            "x1": 54.8,
-            "y1": 48.5,
-            "x2": 59.5,
-            "y2": 42.0
+            "x1": 63.8,
+            "y1": 35.6,
+            "x2": 62.9,
+            "y2": 44.6
           },
           {
-            "x1": 65.0,
-            "y1": 39.2,
-            "x2": 73.0,
-            "y2": 39.2
+            "x1": 59.1,
+            "y1": 50.3,
+            "x2": 51.4,
+            "y2": 54.8
           },
           {
-            "x1": 73.0,
-            "y1": 39.2,
-            "x2": 78.8,
-            "y2": 49.1
+            "x1": 51.4,
+            "y1": 54.8,
+            "x2": 40.2,
+            "y2": 48.4
           },
           {
-            "x1": 78.8,
-            "y1": 49.1,
-            "x2": 73.0,
-            "y2": 59.1,
+            "x1": 40.2,
+            "y1": 48.4,
+            "x2": 40.2,
+            "y2": 35.6,
             "order": 2
           },
           {
-            "x1": 73.0,
-            "y1": 59.1,
-            "x2": 78.8,
-            "y2": 69.0
+            "x1": 40.2,
+            "y1": 35.6,
+            "x2": 29.1,
+            "y2": 29.2
           },
           {
-            "x1": 78.8,
-            "y1": 69.0,
-            "x2": 90.3,
-            "y2": 69.0,
+            "x1": 29.1,
+            "y1": 29.2,
+            "x2": 18.0,
+            "y2": 35.6,
             "order": 2
           },
           {
-            "x1": 90.3,
-            "y1": 69.0,
-            "x2": 96.0,
-            "y2": 59.0
+            "x1": 18.0,
+            "y1": 35.6,
+            "x2": 18.0,
+            "y2": 48.4
           },
           {
-            "x1": 96.0,
-            "y1": 59.0,
-            "x2": 90.2,
-            "y2": 49.1,
+            "x1": 18.0,
+            "y1": 48.4,
+            "x2": 29.1,
+            "y2": 54.8,
             "order": 2
           },
           {
-            "x1": 59.5,
-            "y1": 36.4,
-            "x2": 54.8,
-            "y2": 29.9
+            "x1": 66.0,
+            "y1": 50.0,
+            "x2": 74.2,
+            "y2": 53.6
           },
           {
-            "x1": 90.2,
-            "y1": 49.1,
-            "x2": 78.8,
-            "y2": 49.1
+            "x1": 29.1,
+            "y1": 54.8,
+            "x2": 40.2,
+            "y2": 48.4
           },
           {
-            "x1": 43.9,
-            "y1": 44.9,
-            "x2": 43.9,
-            "y2": 33.5
+            "x1": 76.3,
+            "y1": 33.0,
+            "x2": 82.8,
+            "y2": 44.1
           }
         ],
         "labels": [
           {
-            "x": 58.3,
-            "y": 24.0,
+            "x": 76.9,
+            "y": 71.2,
             "t": "O",
             "size": 13
           },
           {
-            "x": 58.4,
-            "y": 64.4,
+            "x": 54.2,
+            "y": 32.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 61.5,
-            "y": 44.2,
+            "x": 62.5,
+            "y": 53.4,
             "t": "N",
             "size": 13
           }
@@ -20034,61 +25694,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "NH_2",
             "size": 13
           }
@@ -20100,99 +25760,99 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 77.9,
-            "y1": 23.1,
-            "x2": 74.9,
-            "y2": 32.5,
+            "x1": 82.5,
+            "y1": 63.3,
+            "x2": 72.4,
+            "y2": 60.0,
             "order": 2
           },
           {
-            "x1": 74.9,
-            "y1": 32.5,
-            "x2": 80.7,
-            "y2": 40.6
+            "x1": 72.4,
+            "y1": 60.0,
+            "x2": 63.7,
+            "y2": 66.3
           },
           {
-            "x1": 80.7,
-            "y1": 47.4,
-            "x2": 74.9,
-            "y2": 55.5
+            "x1": 56.3,
+            "y1": 66.3,
+            "x2": 47.6,
+            "y2": 60.0
           },
           {
-            "x1": 74.9,
-            "y1": 55.5,
-            "x2": 78.0,
-            "y2": 64.9,
+            "x1": 47.6,
+            "y1": 60.0,
+            "x2": 37.5,
+            "y2": 63.3,
             "order": 2
           },
           {
-            "x1": 74.9,
-            "y1": 55.5,
-            "x2": 61.4,
-            "y2": 51.1
+            "x1": 47.6,
+            "y1": 60.0,
+            "x2": 52.3,
+            "y2": 45.5
           },
           {
-            "x1": 61.4,
-            "y1": 51.1,
-            "x2": 49.1,
-            "y2": 58.2,
+            "x1": 52.3,
+            "y1": 45.5,
+            "x2": 44.7,
+            "y2": 32.3,
             "order": 2
           },
           {
-            "x1": 49.1,
-            "y1": 58.2,
-            "x2": 36.8,
-            "y2": 51.1
+            "x1": 44.7,
+            "y1": 32.3,
+            "x2": 52.3,
+            "y2": 19.0
           },
           {
-            "x1": 36.8,
-            "y1": 51.1,
-            "x2": 36.8,
-            "y2": 36.9,
+            "x1": 52.3,
+            "y1": 19.0,
+            "x2": 67.6,
+            "y2": 19.0,
             "order": 2
           },
           {
-            "x1": 36.8,
-            "y1": 36.9,
-            "x2": 49.1,
-            "y2": 29.8
+            "x1": 67.6,
+            "y1": 19.0,
+            "x2": 75.3,
+            "y2": 32.2
           },
           {
-            "x1": 49.1,
-            "y1": 29.8,
-            "x2": 61.4,
-            "y2": 36.9,
+            "x1": 75.3,
+            "y1": 32.2,
+            "x2": 67.6,
+            "y2": 45.5,
             "order": 2
           },
           {
-            "x1": 61.4,
-            "y1": 36.9,
-            "x2": 74.9,
-            "y2": 32.5
+            "x1": 67.6,
+            "y1": 45.5,
+            "x2": 72.4,
+            "y2": 60.0
           },
           {
-            "x1": 61.4,
-            "y1": 36.9,
-            "x2": 61.4,
-            "y2": 51.1
+            "x1": 67.6,
+            "y1": 45.5,
+            "x2": 52.3,
+            "y2": 45.5
           }
         ],
         "labels": [
           {
-            "x": 79.3,
-            "y": 24.0,
+            "x": 86.9,
+            "y": 69.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 83.2,
-            "y": 49.0,
+            "x": 60.0,
+            "y": 74.0,
             "t": "NH",
             "size": 13
           },
           {
-            "x": 79.3,
-            "y": 74.0,
+            "x": 33.1,
+            "y": 69.8,
             "t": "O",
             "size": 13
           }
@@ -20206,61 +25866,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "NH_2",
             "size": 13
           }
@@ -20443,111 +26103,111 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 70.8,
-            "y1": 22.8,
-            "x2": 70.8,
-            "y2": 31.5,
-            "order": 2
-          },
-          {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 78.4,
-            "y2": 35.9
-          },
-          {
-            "x1": 81.6,
-            "y1": 41.5,
-            "x2": 81.7,
-            "y2": 46.5
-          },
-          {
-            "x1": 78.4,
-            "y1": 52.1,
-            "x2": 70.8,
-            "y2": 56.5
-          },
-          {
-            "x1": 70.8,
+            "x1": 84.5,
             "y1": 56.5,
-            "x2": 70.8,
-            "y2": 65.2,
-            "order": 2
-          },
-          {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 60.0,
-            "y2": 50.3
-          },
-          {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 49.2,
+            "x2": 74.4,
             "y2": 56.5,
             "order": 2
           },
           {
-            "x1": 49.2,
+            "x1": 74.4,
             "y1": 56.5,
-            "x2": 38.4,
-            "y2": 50.3
+            "x2": 69.4,
+            "y2": 65.2
           },
           {
-            "x1": 38.4,
-            "y1": 50.3,
-            "x2": 38.3,
-            "y2": 37.8,
+            "x1": 62.9,
+            "y1": 69.0,
+            "x2": 57.1,
+            "y2": 69.0
+          },
+          {
+            "x1": 50.6,
+            "y1": 65.3,
+            "x2": 45.6,
+            "y2": 56.5
+          },
+          {
+            "x1": 45.6,
+            "y1": 56.5,
+            "x2": 35.5,
+            "y2": 56.5,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 37.8,
-            "x2": 49.2,
-            "y2": 31.5
+            "x1": 45.6,
+            "y1": 56.5,
+            "x2": 52.8,
+            "y2": 44.0
           },
           {
-            "x1": 49.2,
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 45.5,
+            "y2": 31.5,
+            "order": 2
+          },
+          {
+            "x1": 45.5,
             "y1": 31.5,
-            "x2": 60.0,
-            "y2": 37.8,
+            "x2": 52.8,
+            "y2": 19.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 19.0,
+            "x2": 67.2,
+            "y2": 19.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 37.8,
-            "x2": 70.8,
+            "x1": 67.2,
+            "y1": 19.0,
+            "x2": 74.4,
             "y2": 31.5
           },
           {
-            "x1": 60.0,
-            "y1": 37.8,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 74.4,
+            "y1": 31.5,
+            "x2": 67.2,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 74.4,
+            "y2": 56.5
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 52.8,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 70.8,
-            "y": 24.0,
+            "x": 88.9,
+            "y": 61.5,
             "t": "O",
             "size": 13
           },
           {
-            "x": 81.6,
-            "y": 42.7,
-            "t": "NH",
-            "size": 13
-          },
-          {
-            "x": 81.7,
-            "y": 55.2,
-            "t": "NH",
-            "size": 13
-          },
-          {
-            "x": 70.8,
+            "x": 67.2,
             "y": 74.0,
+            "t": "NH",
+            "size": 13
+          },
+          {
+            "x": 52.8,
+            "y": 74.0,
+            "t": "NH",
+            "size": 13
+          },
+          {
+            "x": 31.1,
+            "y": 61.5,
             "t": "O",
             "size": 13
           }
@@ -20559,105 +26219,105 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 78.4,
-            "y1": 52.1,
-            "x2": 70.8,
+            "x1": 50.6,
+            "y1": 65.3,
+            "x2": 45.6,
             "y2": 56.5,
             "order": 2
           },
           {
-            "x1": 70.8,
+            "x1": 45.6,
             "y1": 56.5,
-            "x2": 70.8,
-            "y2": 65.2
+            "x2": 35.5,
+            "y2": 56.5
           },
           {
-            "x1": 70.8,
+            "x1": 45.6,
             "y1": 56.5,
-            "x2": 60.0,
-            "y2": 50.3
+            "x2": 52.8,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 50.3,
-            "x2": 49.2,
-            "y2": 56.5,
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 45.5,
+            "y2": 31.5,
             "order": 2
           },
           {
-            "x1": 49.2,
-            "y1": 56.5,
-            "x2": 38.4,
-            "y2": 50.3
+            "x1": 45.5,
+            "y1": 31.5,
+            "x2": 52.8,
+            "y2": 19.0
           },
           {
-            "x1": 38.4,
-            "y1": 50.3,
-            "x2": 38.3,
-            "y2": 37.8,
+            "x1": 52.8,
+            "y1": 19.0,
+            "x2": 67.2,
+            "y2": 19.0,
             "order": 2
           },
           {
-            "x1": 38.3,
-            "y1": 37.8,
-            "x2": 49.2,
+            "x1": 67.2,
+            "y1": 19.0,
+            "x2": 74.4,
             "y2": 31.5
           },
           {
-            "x1": 49.2,
+            "x1": 74.4,
             "y1": 31.5,
-            "x2": 60.0,
-            "y2": 37.8,
+            "x2": 67.2,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 37.8,
-            "x2": 70.8,
-            "y2": 31.5
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 74.4,
+            "y2": 56.5
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 78.4,
-            "y2": 35.9,
+            "x1": 74.4,
+            "y1": 56.5,
+            "x2": 69.4,
+            "y2": 65.2,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 22.8
+            "x1": 74.4,
+            "y1": 56.5,
+            "x2": 84.5,
+            "y2": 56.5
           },
           {
-            "x1": 60.0,
-            "y1": 37.8,
-            "x2": 60.0,
-            "y2": 50.3
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 52.8,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 81.7,
-            "y": 55.2,
+            "x": 52.8,
+            "y": 74.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 70.8,
-            "y": 74.0,
+            "x": 31.1,
+            "y": 61.5,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 81.6,
-            "y": 42.7,
+            "x": 67.2,
+            "y": 74.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 70.8,
-            "y": 24.0,
+            "x": 88.9,
+            "y": 61.5,
             "t": "OH",
             "size": 13
           }
@@ -20669,99 +26329,99 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 77.9,
-            "y1": 23.1,
-            "x2": 74.9,
-            "y2": 32.5,
+            "x1": 82.5,
+            "y1": 63.3,
+            "x2": 72.4,
+            "y2": 60.0,
             "order": 2
           },
           {
-            "x1": 74.9,
-            "y1": 32.5,
-            "x2": 80.7,
-            "y2": 40.6
+            "x1": 72.4,
+            "y1": 60.0,
+            "x2": 63.7,
+            "y2": 66.3
           },
           {
-            "x1": 80.7,
-            "y1": 47.4,
-            "x2": 74.9,
-            "y2": 55.5
+            "x1": 56.3,
+            "y1": 66.3,
+            "x2": 47.6,
+            "y2": 60.0
           },
           {
-            "x1": 74.9,
-            "y1": 55.5,
-            "x2": 78.0,
-            "y2": 64.9,
+            "x1": 47.6,
+            "y1": 60.0,
+            "x2": 37.5,
+            "y2": 63.3,
             "order": 2
           },
           {
-            "x1": 74.9,
-            "y1": 55.5,
-            "x2": 61.4,
-            "y2": 51.1
+            "x1": 47.6,
+            "y1": 60.0,
+            "x2": 52.3,
+            "y2": 45.5
           },
           {
-            "x1": 61.4,
-            "y1": 51.1,
-            "x2": 49.1,
-            "y2": 58.2,
+            "x1": 52.3,
+            "y1": 45.5,
+            "x2": 44.7,
+            "y2": 32.3,
             "order": 2
           },
           {
-            "x1": 49.1,
-            "y1": 58.2,
-            "x2": 36.8,
-            "y2": 51.1
+            "x1": 44.7,
+            "y1": 32.3,
+            "x2": 52.3,
+            "y2": 19.0
           },
           {
-            "x1": 36.8,
-            "y1": 51.1,
-            "x2": 36.8,
-            "y2": 36.9,
+            "x1": 52.3,
+            "y1": 19.0,
+            "x2": 67.6,
+            "y2": 19.0,
             "order": 2
           },
           {
-            "x1": 36.8,
-            "y1": 36.9,
-            "x2": 49.1,
-            "y2": 29.8
+            "x1": 67.6,
+            "y1": 19.0,
+            "x2": 75.3,
+            "y2": 32.2
           },
           {
-            "x1": 49.1,
-            "y1": 29.8,
-            "x2": 61.4,
-            "y2": 36.9,
+            "x1": 75.3,
+            "y1": 32.2,
+            "x2": 67.6,
+            "y2": 45.5,
             "order": 2
           },
           {
-            "x1": 61.4,
-            "y1": 36.9,
-            "x2": 74.9,
-            "y2": 32.5
+            "x1": 67.6,
+            "y1": 45.5,
+            "x2": 72.4,
+            "y2": 60.0
           },
           {
-            "x1": 61.4,
-            "y1": 36.9,
-            "x2": 61.4,
-            "y2": 51.1
+            "x1": 67.6,
+            "y1": 45.5,
+            "x2": 52.3,
+            "y2": 45.5
           }
         ],
         "labels": [
           {
-            "x": 79.3,
-            "y": 24.0,
+            "x": 86.9,
+            "y": 69.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 83.2,
-            "y": 49.0,
+            "x": 60.0,
+            "y": 74.0,
             "t": "NH",
             "size": 13
           },
           {
-            "x": 79.3,
-            "y": 74.0,
+            "x": 33.1,
+            "y": 69.8,
             "t": "O",
             "size": 13
           }
@@ -20775,73 +26435,73 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 22.2,
-            "y1": 54.6,
-            "x2": 32.0,
-            "y2": 60.3
+            "x1": 20.5,
+            "y1": 26.7,
+            "x2": 26.4,
+            "y2": 36.8
           },
           {
-            "x1": 32.0,
-            "y1": 60.3,
-            "x2": 46.0,
-            "y2": 52.1
+            "x1": 26.4,
+            "y1": 36.8,
+            "x2": 43.2,
+            "y2": 36.7
           },
           {
-            "x1": 46.0,
-            "y1": 52.1,
-            "x2": 60.0,
-            "y2": 60.2
+            "x1": 43.2,
+            "y1": 36.7,
+            "x2": 51.7,
+            "y2": 51.2
           },
           {
-            "x1": 60.0,
-            "y1": 60.2,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 51.7,
+            "y1": 51.2,
+            "x2": 68.4,
+            "y2": 51.2
           },
           {
-            "x1": 74.0,
-            "y1": 52.0,
-            "x2": 88.0,
-            "y2": 60.1,
+            "x1": 68.4,
+            "y1": 51.2,
+            "x2": 76.9,
+            "y2": 65.7,
             "order": 2
           },
           {
-            "x1": 88.0,
-            "y1": 60.1,
+            "x1": 76.9,
+            "y1": 65.7,
+            "x2": 93.7,
+            "y2": 65.6
+          },
+          {
+            "x1": 93.7,
+            "y1": 65.6,
             "x2": 102.0,
-            "y2": 51.9
+            "y2": 51.1,
+            "order": 2
           },
           {
             "x1": 102.0,
-            "y1": 51.9,
-            "x2": 101.9,
-            "y2": 35.8,
+            "y1": 51.1,
+            "x2": 93.6,
+            "y2": 36.6
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.6,
+            "x2": 76.8,
+            "y2": 36.6,
             "order": 2
           },
           {
-            "x1": 101.9,
-            "y1": 35.8,
-            "x2": 87.9,
-            "y2": 27.7
-          },
-          {
-            "x1": 87.9,
-            "y1": 27.7,
-            "x2": 73.9,
-            "y2": 35.9,
-            "order": 2
-          },
-          {
-            "x1": 73.9,
-            "y1": 35.9,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 76.8,
+            "y1": 36.6,
+            "x2": 68.4,
+            "y2": 51.2
           }
         ],
         "labels": [
           {
             "x": 18.0,
-            "y": 57.2,
+            "y": 27.3,
             "t": "Br",
             "size": 13
           }
@@ -20925,61 +26585,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "Br",
             "size": 13
           }
@@ -21133,50 +26793,74 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 52.0,
-            "x2": 88.0,
+            "x1": 18.0,
+            "y1": 58.6,
+            "x2": 34.8,
+            "y2": 58.6
+          },
+          {
+            "x1": 34.8,
+            "y1": 58.6,
+            "x2": 43.2,
             "y2": 44.0
           },
           {
-            "x1": 88.0,
+            "x1": 43.2,
             "y1": 44.0,
-            "x2": 74.0,
-            "y2": 52.0
-          },
-          {
-            "x1": 74.0,
-            "y1": 52.0,
             "x2": 60.0,
             "y2": 44.0
           },
           {
             "x1": 60.0,
             "y1": 44.0,
-            "x2": 50.2,
-            "y2": 49.6
+            "x2": 65.9,
+            "y2": 33.8
           },
           {
-            "x1": 41.8,
-            "y1": 49.6,
-            "x2": 36.2,
-            "y2": 46.4,
+            "x1": 73.4,
+            "y1": 29.4,
+            "x2": 80.2,
+            "y2": 29.4,
+            "order": 2
+          },
+          {
+            "x1": 90.2,
+            "y1": 29.4,
+            "x2": 97.0,
+            "y2": 29.4,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 46.0,
-            "y": 57.1,
+            "x": 68.4,
+            "y": 34.4,
             "t": "N",
             "size": 13
           },
           {
-            "x": 36.5,
-            "y": 49.0,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "x": 85.2,
+            "y": 34.4,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 94.2,
+            "y": 27.9,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 34.4,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 111.0,
+            "y": 27.9,
+            "t": "−",
+            "size": 13
           }
         ]
       },
@@ -21225,41 +26909,41 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 43.9,
-            "x2": 85.2,
-            "y2": 53.7
-          },
-          {
-            "x1": 85.2,
-            "y1": 53.7,
-            "x2": 68.4,
+            "x1": 20.0,
+            "y1": 61.4,
+            "x2": 30.0,
             "y2": 44.0
           },
           {
-            "x1": 68.4,
+            "x1": 30.0,
             "y1": 44.0,
-            "x2": 51.6,
-            "y2": 53.7
-          },
-          {
-            "x1": 51.6,
-            "y1": 53.7,
-            "x2": 34.8,
+            "x2": 50.0,
             "y2": 44.0
           },
           {
-            "x1": 34.8,
+            "x1": 50.0,
             "y1": 44.0,
-            "x2": 23.0,
-            "y2": 37.2,
+            "x2": 60.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 26.7,
+            "x2": 80.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 80.0,
+            "y1": 26.7,
+            "x2": 94.0,
+            "y2": 26.7,
             "order": 3
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 39.3,
+            "x": 100.0,
+            "y": 31.6,
             "t": "N",
             "size": 13
           }
@@ -21312,40 +26996,40 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "NH_2",
             "size": 13
           }
@@ -21398,61 +27082,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "NH_2",
             "size": 13
           }
@@ -21655,40 +27339,40 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "Br",
             "size": 13
           }
@@ -21740,45 +27424,45 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 48.0,
-            "x2": 32.0,
-            "y2": 39.9
+            "y1": 19.7,
+            "x2": 36.7,
+            "y2": 19.7
           },
           {
-            "x1": 32.0,
-            "y1": 39.9,
+            "x1": 36.7,
+            "y1": 19.7,
             "x2": 46.0,
-            "y2": 48.0
+            "y2": 35.9
           },
           {
             "x1": 46.0,
-            "y1": 48.0,
-            "x2": 60.0,
-            "y2": 40.0
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
           },
           {
-            "x1": 60.0,
-            "y1": 40.0,
+            "x1": 64.7,
+            "y1": 35.9,
             "x2": 74.0,
-            "y2": 48.0
+            "y2": 52.1
           },
           {
             "x1": 74.0,
-            "y1": 48.0,
-            "x2": 88.0,
-            "y2": 40.0
+            "y1": 52.1,
+            "x2": 92.7,
+            "y2": 52.1
           },
           {
-            "x1": 88.0,
-            "y1": 40.0,
-            "x2": 97.8,
-            "y2": 45.6
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 99.2,
+            "y2": 63.4
           }
         ],
         "labels": [
           {
             "x": 102.0,
-            "y": 53.1,
+            "y": 73.3,
             "t": "Br",
             "size": 13
           }
@@ -21852,61 +27536,61 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "NH_2",
             "size": 13
           }
@@ -21918,74 +27602,74 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 51.3,
-            "y1": 21.2,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 68.6,
-            "y2": 21.1
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -22071,73 +27755,73 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 22.2,
-            "y1": 54.6,
-            "x2": 32.0,
-            "y2": 60.3
+            "x1": 20.5,
+            "y1": 26.7,
+            "x2": 26.4,
+            "y2": 36.8
           },
           {
-            "x1": 32.0,
-            "y1": 60.3,
-            "x2": 46.0,
-            "y2": 52.1
+            "x1": 26.4,
+            "y1": 36.8,
+            "x2": 43.2,
+            "y2": 36.7
           },
           {
-            "x1": 46.0,
-            "y1": 52.1,
-            "x2": 60.0,
-            "y2": 60.2
+            "x1": 43.2,
+            "y1": 36.7,
+            "x2": 51.7,
+            "y2": 51.2
           },
           {
-            "x1": 60.0,
-            "y1": 60.2,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 51.7,
+            "y1": 51.2,
+            "x2": 68.4,
+            "y2": 51.2
           },
           {
-            "x1": 74.0,
-            "y1": 52.0,
-            "x2": 88.0,
-            "y2": 60.1,
+            "x1": 68.4,
+            "y1": 51.2,
+            "x2": 76.9,
+            "y2": 65.7,
             "order": 2
           },
           {
-            "x1": 88.0,
-            "y1": 60.1,
+            "x1": 76.9,
+            "y1": 65.7,
+            "x2": 93.7,
+            "y2": 65.6
+          },
+          {
+            "x1": 93.7,
+            "y1": 65.6,
             "x2": 102.0,
-            "y2": 51.9
+            "y2": 51.1,
+            "order": 2
           },
           {
             "x1": 102.0,
-            "y1": 51.9,
-            "x2": 101.9,
-            "y2": 35.8,
+            "y1": 51.1,
+            "x2": 93.6,
+            "y2": 36.6
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.6,
+            "x2": 76.8,
+            "y2": 36.6,
             "order": 2
           },
           {
-            "x1": 101.9,
-            "y1": 35.8,
-            "x2": 87.9,
-            "y2": 27.7
-          },
-          {
-            "x1": 87.9,
-            "y1": 27.7,
-            "x2": 73.9,
-            "y2": 35.9,
-            "order": 2
-          },
-          {
-            "x1": 73.9,
-            "y1": 35.9,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 76.8,
+            "y1": 36.6,
+            "x2": 68.4,
+            "y2": 51.2
           }
         ],
         "labels": [
           {
             "x": 18.0,
-            "y": 57.2,
+            "y": 27.3,
             "t": "NH_2",
             "size": 13
           }
@@ -22149,86 +27833,86 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 32.1,
-            "y1": 24.5,
-            "x2": 32.0,
-            "y2": 35.8,
+            "x1": 99.4,
+            "y1": 47.0,
+            "x2": 93.6,
+            "y2": 36.8,
             "order": 2
           },
           {
-            "x1": 32.0,
-            "y1": 35.8,
-            "x2": 22.2,
-            "y2": 41.4
+            "x1": 93.6,
+            "y1": 36.8,
+            "x2": 99.5,
+            "y2": 26.7
           },
           {
-            "x1": 32.0,
-            "y1": 35.8,
-            "x2": 46.0,
-            "y2": 44.0
+            "x1": 93.6,
+            "y1": 36.8,
+            "x2": 76.8,
+            "y2": 36.7
           },
           {
-            "x1": 46.0,
-            "y1": 44.0,
-            "x2": 60.0,
-            "y2": 35.9
+            "x1": 76.8,
+            "y1": 36.7,
+            "x2": 68.3,
+            "y2": 51.3
           },
           {
-            "x1": 60.0,
-            "y1": 35.9,
-            "x2": 74.0,
-            "y2": 44.1
+            "x1": 68.3,
+            "y1": 51.3,
+            "x2": 51.6,
+            "y2": 51.2
           },
           {
-            "x1": 74.0,
-            "y1": 44.1,
-            "x2": 88.0,
-            "y2": 36.0,
+            "x1": 51.6,
+            "y1": 51.2,
+            "x2": 43.1,
+            "y2": 65.7,
             "order": 2
           },
           {
-            "x1": 88.0,
-            "y1": 36.0,
-            "x2": 102.0,
-            "y2": 44.2
+            "x1": 43.1,
+            "y1": 65.7,
+            "x2": 26.3,
+            "y2": 65.6
           },
           {
-            "x1": 102.0,
-            "y1": 44.2,
-            "x2": 101.9,
-            "y2": 60.3,
+            "x1": 26.3,
+            "y1": 65.6,
+            "x2": 18.0,
+            "y2": 51.1,
             "order": 2
           },
           {
-            "x1": 101.9,
-            "y1": 60.3,
-            "x2": 87.9,
-            "y2": 68.3
+            "x1": 18.0,
+            "y1": 51.1,
+            "x2": 26.4,
+            "y2": 36.6
           },
           {
-            "x1": 87.9,
-            "y1": 68.3,
-            "x2": 73.9,
-            "y2": 60.2,
+            "x1": 26.4,
+            "y1": 36.6,
+            "x2": 43.2,
+            "y2": 36.6,
             "order": 2
           },
           {
-            "x1": 73.9,
-            "y1": 60.2,
-            "x2": 74.0,
-            "y2": 44.1
+            "x1": 43.2,
+            "y1": 36.6,
+            "x2": 51.6,
+            "y2": 51.2
           }
         ],
         "labels": [
           {
-            "x": 32.1,
-            "y": 24.7,
+            "x": 101.9,
+            "y": 56.4,
             "t": "O",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 48.9,
+            "x": 102.0,
+            "y": 27.3,
             "t": "OH",
             "size": 13
           }
@@ -22242,71 +27926,71 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 35.4,
-            "y1": 41.5,
-            "x2": 45.5,
-            "y2": 35.7
+            "x1": 92.0,
+            "y1": 31.9,
+            "x2": 85.0,
+            "y2": 44.0
           },
           {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 24.0,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7
+            "x2": 55.0,
+            "y2": 26.7
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
           },
           {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 25.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7
+            "x2": 35.0,
+            "y2": 61.3
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 31.1,
-            "y": 49.0,
+            "x": 95.0,
+            "y": 31.7,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -22523,40 +28207,40 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "NH_2",
             "size": 13
           }
@@ -22628,86 +28312,86 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 35.2,
-            "y1": 69.0,
-            "x2": 43.9,
-            "y2": 64.0
+            "x1": 18.0,
+            "y1": 52.1,
+            "x2": 31.1,
+            "y2": 52.1
           },
           {
-            "x1": 51.3,
-            "y1": 64.0,
-            "x2": 60.0,
-            "y2": 69.0
+            "x1": 39.5,
+            "y1": 56.9,
+            "x2": 46.0,
+            "y2": 68.2
           },
           {
-            "x1": 47.6,
-            "y1": 57.6,
-            "x2": 47.6,
-            "y2": 47.6
+            "x1": 39.5,
+            "y1": 47.2,
+            "x2": 46.0,
+            "y2": 35.9
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 39.0,
-            "y2": 42.5,
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 39.5,
+            "y2": 24.6,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 26.1,
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 19.8,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.1,
-            "x2": 72.4,
-            "y2": 19.0
+            "x1": 74.0,
+            "y1": 19.8,
+            "x2": 92.7,
+            "y2": 19.8
           },
           {
-            "x1": 72.4,
-            "y1": 19.0,
-            "x2": 84.8,
-            "y2": 26.2,
+            "x1": 92.7,
+            "y1": 19.8,
+            "x2": 102.0,
+            "y2": 36.0,
             "order": 2
           },
           {
-            "x1": 84.8,
-            "y1": 26.2,
-            "x2": 84.8,
-            "y2": 40.4
+            "x1": 102.0,
+            "y1": 36.0,
+            "x2": 92.7,
+            "y2": 52.1
           },
           {
-            "x1": 84.8,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 52.1,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 64.7,
+            "y2": 35.9
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 66.8,
+            "x": 36.7,
+            "y": 57.1,
             "t": "N",
             "size": 13
           },
           {
-            "x": 35.3,
-            "y": 45.4,
+            "x": 36.7,
+            "y": 24.8,
             "t": "O",
             "size": 13
           }
@@ -22719,74 +28403,74 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 35.4,
-            "y1": 41.5,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 24.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 92.0,
+            "y1": 31.9,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 31.1,
-            "y": 49.0,
+            "x": 95.0,
+            "y": 31.7,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -22840,88 +28524,112 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 47.0,
-            "y1": 27.1,
-            "x2": 51.3,
-            "y2": 29.6,
+            "x1": 97.8,
+            "y1": 30.2,
+            "x2": 92.2,
+            "y2": 33.5,
             "order": 2
           },
           {
-            "x1": 54.6,
-            "y1": 35.2,
-            "x2": 54.6,
+            "x1": 83.8,
+            "y1": 38.3,
+            "x2": 78.2,
+            "y2": 41.5,
+            "order": 2
+          },
+          {
+            "x1": 69.8,
+            "y1": 41.6,
+            "x2": 60.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 60.0,
+            "y1": 35.9,
+            "x2": 60.0,
+            "y2": 24.6,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 35.9,
+            "x2": 46.0,
             "y2": 44.0
           },
           {
-            "x1": 54.6,
+            "x1": 46.0,
             "y1": 44.0,
-            "x2": 47.0,
-            "y2": 48.4,
+            "x2": 32.0,
+            "y2": 35.9,
             "order": 2
           },
           {
-            "x1": 54.6,
+            "x1": 32.0,
+            "y1": 35.9,
+            "x2": 18.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 18.0,
             "y1": 44.0,
-            "x2": 65.4,
-            "y2": 50.2
-          },
-          {
-            "x1": 65.4,
-            "y1": 50.2,
-            "x2": 65.4,
-            "y2": 62.8,
+            "x2": 18.0,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 65.4,
-            "y1": 62.8,
-            "x2": 76.3,
-            "y2": 69.0
+            "x1": 18.0,
+            "y1": 60.2,
+            "x2": 32.0,
+            "y2": 68.3
           },
           {
-            "x1": 76.3,
-            "y1": 69.0,
-            "x2": 87.1,
-            "y2": 62.7,
+            "x1": 32.0,
+            "y1": 68.3,
+            "x2": 46.0,
+            "y2": 60.2,
             "order": 2
           },
           {
-            "x1": 87.1,
-            "y1": 62.7,
-            "x2": 87.1,
-            "y2": 50.2
-          },
-          {
-            "x1": 87.1,
-            "y1": 50.2,
-            "x2": 76.3,
-            "y2": 44.0,
-            "order": 2
-          },
-          {
-            "x1": 76.3,
-            "y1": 44.0,
-            "x2": 65.4,
-            "y2": 50.2
+            "x1": 46.0,
+            "y1": 60.2,
+            "x2": 46.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 48.2,
-            "y": 30.2,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
-          },
-          {
-            "x": 54.6,
-            "y": 36.5,
+            "x": 102.0,
+            "y": 32.8,
             "t": "N",
             "size": 13
           },
           {
-            "x": 43.8,
-            "y": 55.3,
+            "x": 111.0,
+            "y": 26.3,
+            "t": "−",
+            "size": 13
+          },
+          {
+            "x": 88.0,
+            "y": 40.9,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 97.0,
+            "y": 34.4,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 74.0,
+            "y": 49.0,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 60.0,
+            "y": 24.7,
             "t": "O",
             "size": 13
           }
@@ -22933,74 +28641,74 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 35.4,
-            "y1": 41.5,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 24.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 92.0,
+            "y1": 31.9,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 31.1,
-            "y": 49.0,
+            "x": 95.0,
+            "y": 31.7,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -23012,69 +28720,93 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 57.8,
-            "y1": 27.1,
-            "x2": 62.1,
-            "y2": 29.6,
+            "x1": 97.0,
+            "y1": 46.8,
+            "x2": 90.3,
+            "y2": 50.7,
             "order": 2
           },
           {
-            "x1": 65.4,
-            "y1": 35.2,
-            "x2": 65.4,
-            "y2": 44.0
-          },
-          {
-            "x1": 65.4,
-            "y1": 44.0,
-            "x2": 76.3,
-            "y2": 50.2,
+            "x1": 80.2,
+            "y1": 56.5,
+            "x2": 73.5,
+            "y2": 60.4,
             "order": 2
           },
           {
-            "x1": 76.3,
-            "y1": 50.2,
-            "x2": 76.3,
-            "y2": 62.7
+            "x1": 63.4,
+            "y1": 60.4,
+            "x2": 51.6,
+            "y2": 53.7
           },
           {
-            "x1": 76.3,
-            "y1": 62.7,
-            "x2": 65.5,
-            "y2": 69.0,
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 34.9,
+            "y2": 63.4,
             "order": 2
           },
           {
-            "x1": 65.5,
-            "y1": 69.0,
-            "x2": 54.6,
-            "y2": 62.8
+            "x1": 34.9,
+            "y1": 63.4,
+            "x2": 18.0,
+            "y2": 53.7
           },
           {
-            "x1": 54.6,
-            "y1": 62.8,
-            "x2": 54.6,
-            "y2": 50.3,
+            "x1": 18.0,
+            "y1": 53.7,
+            "x2": 18.0,
+            "y2": 34.3,
             "order": 2
           },
           {
-            "x1": 54.6,
-            "y1": 50.3,
-            "x2": 65.4,
-            "y2": 44.0
+            "x1": 18.0,
+            "y1": 34.3,
+            "x2": 34.8,
+            "y2": 24.6
+          },
+          {
+            "x1": 34.8,
+            "y1": 24.6,
+            "x2": 51.6,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 51.6,
+            "y2": 53.7
           }
         ],
         "labels": [
           {
-            "x": 59.1,
-            "y": 30.2,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "x": 102.0,
+            "y": 48.9,
+            "t": "N",
+            "size": 13
           },
           {
-            "x": 65.4,
-            "y": 36.5,
+            "x": 111.0,
+            "y": 42.4,
+            "t": "−",
+            "size": 13
+          },
+          {
+            "x": 85.2,
+            "y": 58.6,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 94.2,
+            "y": 52.1,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 68.4,
+            "y": 68.3,
             "t": "N",
             "size": 13
           }
@@ -23357,74 +29089,74 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 35.4,
-            "y1": 41.5,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 24.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 92.0,
+            "y1": 31.9,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 31.1,
-            "y": 49.0,
+            "x": 95.0,
+            "y": 31.7,
             "t": "NH_2",
             "size": 13
           },
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -23436,74 +29168,74 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 51.3,
-            "y1": 21.2,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 68.6,
-            "y2": 21.1
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -23517,65 +29249,65 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 45.3,
-            "y1": 24.6,
-            "x2": 45.3,
-            "y2": 37.5,
+            "x1": 87.4,
+            "y1": 56.1,
+            "x2": 80.4,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 45.3,
-            "y1": 37.5,
-            "x2": 34.1,
+            "x1": 80.4,
+            "y1": 44.0,
+            "x2": 87.4,
+            "y2": 31.9
+          },
+          {
+            "x1": 80.4,
+            "y1": 44.0,
+            "x2": 60.4,
             "y2": 44.0
           },
           {
-            "x1": 45.3,
-            "y1": 37.5,
-            "x2": 61.4,
-            "y2": 46.8
+            "x1": 60.4,
+            "y1": 44.0,
+            "x2": 48.6,
+            "y2": 60.2
           },
           {
-            "x1": 61.4,
-            "y1": 46.8,
-            "x2": 78.3,
-            "y2": 39.2
+            "x1": 48.6,
+            "y1": 60.2,
+            "x2": 29.6,
+            "y2": 54.1
           },
           {
-            "x1": 78.3,
-            "y1": 39.2,
-            "x2": 90.7,
-            "y2": 53.0
+            "x1": 29.6,
+            "y1": 54.1,
+            "x2": 29.6,
+            "y2": 34.1
           },
           {
-            "x1": 90.7,
-            "y1": 53.0,
-            "x2": 81.5,
-            "y2": 69.0
+            "x1": 29.6,
+            "y1": 34.1,
+            "x2": 48.6,
+            "y2": 27.9
           },
           {
-            "x1": 81.5,
-            "y1": 69.0,
-            "x2": 63.3,
-            "y2": 65.2
-          },
-          {
-            "x1": 63.3,
-            "y1": 65.2,
-            "x2": 61.4,
-            "y2": 46.8
+            "x1": 48.6,
+            "y1": 27.9,
+            "x2": 60.4,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.3,
-            "y": 24.0,
+            "x": 90.4,
+            "y": 66.3,
             "t": "O",
             "size": 13
           },
           {
-            "x": 29.3,
-            "y": 51.8,
+            "x": 90.4,
+            "y": 31.7,
             "t": "Cl",
             "size": 13
           }
@@ -23587,71 +29319,71 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 35.4,
-            "y1": 46.5,
-            "x2": 45.5,
-            "y2": 52.3,
+            "x1": 28.0,
+            "y1": 31.9,
+            "x2": 35.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 45.5,
-            "y1": 52.3,
-            "x2": 45.5,
-            "y2": 64.0
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 28.0,
+            "y2": 56.1
           },
           {
-            "x1": 45.5,
-            "y1": 52.3,
-            "x2": 60.0,
+            "x1": 35.0,
+            "y1": 44.0,
+            "x2": 55.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 55.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 27.3
+            "x2": 65.0,
+            "y2": 26.7
           },
           {
-            "x1": 60.0,
-            "y1": 27.3,
-            "x2": 74.5,
-            "y2": 19.0
+            "x1": 65.0,
+            "y1": 26.7,
+            "x2": 85.0,
+            "y2": 26.7
           },
           {
-            "x1": 74.5,
-            "y1": 19.0,
-            "x2": 88.9,
-            "y2": 27.4
-          },
-          {
-            "x1": 88.9,
-            "y1": 27.4,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 26.7,
+            "x2": 95.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 95.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 52.3
+            "x2": 85.0,
+            "y2": 61.3
           },
           {
-            "x1": 74.4,
-            "y1": 52.3,
-            "x2": 60.0,
+            "x1": 85.0,
+            "y1": 61.3,
+            "x2": 65.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 55.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 31.1,
-            "y": 49.0,
+            "x": 25.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 45.5,
-            "y": 74.0,
+            "x": 25.0,
+            "y": 66.3,
             "t": "Cl",
             "size": 13
           }
@@ -23921,46 +29653,46 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 58.5,
-            "x2": 34.8,
-            "y2": 48.8
+            "x1": 20.0,
+            "y1": 26.6,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 48.8,
-            "x2": 51.6,
-            "y2": 58.5
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 58.5,
-            "x2": 68.4,
-            "y2": 48.8
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 48.8,
-            "x2": 68.4,
-            "y2": 29.4
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 26.7
           },
           {
-            "x1": 68.4,
-            "y1": 48.8,
-            "x2": 80.2,
-            "y2": 55.6
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 56.1
           },
           {
-            "x1": 90.2,
-            "y1": 55.6,
-            "x2": 102.0,
-            "y2": 48.9
+            "x1": 86.0,
+            "y1": 61.3,
+            "x2": 100.0,
+            "y2": 61.4
           }
         ],
         "labels": [
           {
-            "x": 85.2,
-            "y": 63.6,
+            "x": 80.0,
+            "y": 66.3,
             "t": "NH",
             "size": 13
           }
@@ -24063,29 +29795,29 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
           },
           {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 60.0,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 39.0,
+            "y2": 34.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 42.7,
-            "y2": 48.9
+            "y2": 24.0
           }
         ]
       },
@@ -24142,88 +29874,88 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 36.3,
-            "y1": 69.0,
-            "x2": 42.4,
-            "y2": 58.4
+            "x1": 21.4,
+            "y1": 52.8,
+            "x2": 33.5,
+            "y2": 45.8
           },
           {
-            "x1": 40.4,
-            "y1": 51.3,
-            "x2": 29.9,
-            "y2": 45.3
+            "x1": 35.6,
+            "y1": 37.6,
+            "x2": 28.6,
+            "y2": 25.5
           },
           {
-            "x1": 47.6,
-            "y1": 58.4,
-            "x2": 51.1,
-            "y2": 64.4
+            "x1": 38.7,
+            "y1": 48.8,
+            "x2": 38.7,
+            "y2": 56.8
           },
           {
-            "x1": 49.5,
-            "y1": 51.3,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 44.6,
+            "y1": 42.7,
+            "x2": 58.6,
+            "y2": 42.7
           },
           {
-            "x1": 60.0,
-            "y1": 45.2,
-            "x2": 75.1,
-            "y2": 53.8
+            "x1": 58.6,
+            "y1": 42.7,
+            "x2": 68.7,
+            "y2": 60.0
           },
           {
-            "x1": 75.1,
-            "y1": 53.8,
-            "x2": 90.1,
-            "y2": 45.0
+            "x1": 68.7,
+            "y1": 60.0,
+            "x2": 88.7,
+            "y2": 59.9
           },
           {
-            "x1": 90.1,
-            "y1": 45.0,
-            "x2": 90.1,
-            "y2": 27.6
+            "x1": 88.7,
+            "y1": 59.9,
+            "x2": 98.6,
+            "y2": 42.5
           },
           {
-            "x1": 90.1,
-            "y1": 27.6,
-            "x2": 75.0,
-            "y2": 19.0
+            "x1": 98.6,
+            "y1": 42.5,
+            "x2": 88.6,
+            "y2": 25.3
           },
           {
-            "x1": 75.0,
-            "y1": 19.0,
-            "x2": 59.9,
-            "y2": 27.8
+            "x1": 88.6,
+            "y1": 25.3,
+            "x2": 68.6,
+            "y2": 25.3
           },
           {
-            "x1": 59.9,
-            "y1": 27.8,
-            "x2": 60.0,
-            "y2": 45.2
+            "x1": 68.6,
+            "y1": 25.3,
+            "x2": 58.6,
+            "y2": 42.7
           }
         ],
         "labels": [
           {
-            "x": 45.0,
-            "y": 58.9,
+            "x": 38.6,
+            "y": 47.8,
             "t": "N",
             "size": 13
           },
           {
-            "x": 54.0,
-            "y": 52.4,
+            "x": 47.6,
+            "y": 41.3,
             "t": "+",
             "size": 13
           },
           {
-            "x": 53.7,
-            "y": 73.9,
+            "x": 38.7,
+            "y": 67.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 62.7,
-            "y": 67.4,
+            "x": 47.7,
+            "y": 61.2,
             "t": "−",
             "size": 13
           }
@@ -24458,64 +30190,64 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 56.3,
-            "y2": 64.0
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 32.0,
+            "y2": 38.8
           },
           {
-            "x1": 63.7,
-            "y1": 64.0,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 32.0,
+            "y1": 49.1,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 57.6,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 41.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 66.8,
+            "x": 35.0,
+            "y": 49.0,
             "t": "N",
             "size": 13
           }
@@ -24630,64 +30362,64 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 47.6,
-            "y1": 68.9,
-            "x2": 56.3,
-            "y2": 64.0
+            "x1": 25.1,
+            "y1": 26.6,
+            "x2": 32.0,
+            "y2": 38.8
           },
           {
-            "x1": 63.7,
-            "y1": 64.0,
-            "x2": 72.3,
-            "y2": 69.0
+            "x1": 32.0,
+            "y1": 49.1,
+            "x2": 25.0,
+            "y2": 61.3
           },
           {
-            "x1": 60.0,
-            "y1": 57.6,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 41.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 40.4
+            "x1": 55.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 61.3
           },
           {
-            "x1": 72.4,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 26.2
+            "x1": 65.0,
+            "y1": 61.3,
+            "x2": 85.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 26.2,
-            "x2": 60.1,
-            "y2": 19.0
+            "x1": 85.0,
+            "y1": 61.4,
+            "x2": 95.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 47.7,
-            "y2": 26.1
+            "x1": 95.0,
+            "y1": 44.1,
+            "x2": 85.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 26.1,
-            "x2": 47.6,
-            "y2": 40.4
+            "x1": 85.1,
+            "y1": 26.7,
+            "x2": 65.1,
+            "y2": 26.7
           },
           {
-            "x1": 47.6,
-            "y1": 40.4,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 65.1,
+            "y1": 26.7,
+            "x2": 55.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 66.8,
+            "x": 35.0,
+            "y": 49.0,
             "t": "N",
             "size": 13
           }
@@ -25272,100 +31004,100 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 19.0,
-            "x2": 77.4,
-            "y2": 24.0,
+            "x1": 102.0,
+            "y1": 36.0,
+            "x2": 102.0,
+            "y2": 52.2,
             "order": 2
           },
           {
-            "x1": 77.4,
-            "y1": 24.0,
-            "x2": 77.4,
-            "y2": 34.0
+            "x1": 102.0,
+            "y1": 52.2,
+            "x2": 88.0,
+            "y2": 60.2
           },
           {
-            "x1": 77.4,
-            "y1": 34.0,
-            "x2": 68.7,
-            "y2": 39.0,
+            "x1": 88.0,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 52.1,
             "order": 2
           },
           {
-            "x1": 68.7,
-            "y1": 39.0,
-            "x2": 68.7,
-            "y2": 46.0
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 64.2,
+            "y2": 57.7
           },
           {
-            "x1": 66.1,
-            "y1": 50.5,
-            "x2": 60.0,
-            "y2": 54.0
+            "x1": 55.8,
+            "y1": 57.7,
+            "x2": 46.0,
+            "y2": 52.1
           },
           {
-            "x1": 60.0,
-            "y1": 54.0,
-            "x2": 51.3,
-            "y2": 49.0,
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 46.0,
+            "y2": 35.9,
             "order": 2
           },
           {
-            "x1": 51.3,
-            "y1": 49.0,
-            "x2": 42.6,
-            "y2": 54.0
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 32.0,
+            "y2": 27.8
           },
           {
-            "x1": 42.6,
-            "y1": 54.0,
-            "x2": 42.6,
-            "y2": 64.0,
+            "x1": 32.0,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 35.8,
             "order": 2
           },
           {
-            "x1": 42.6,
-            "y1": 64.0,
-            "x2": 51.3,
-            "y2": 69.0
+            "x1": 18.0,
+            "y1": 35.8,
+            "x2": 18.0,
+            "y2": 52.0
           },
           {
-            "x1": 51.3,
-            "y1": 69.0,
-            "x2": 60.0,
-            "y2": 64.0,
+            "x1": 18.0,
+            "y1": 52.0,
+            "x2": 32.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 68.7,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 34.0
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 35.9
           },
           {
-            "x1": 60.0,
-            "y1": 34.0,
-            "x2": 60.0,
-            "y2": 24.0,
+            "x1": 74.0,
+            "y1": 35.9,
+            "x2": 88.0,
+            "y2": 27.9,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 24.0,
-            "x2": 68.7,
-            "y2": 19.0
+            "x1": 88.0,
+            "y1": 27.9,
+            "x2": 102.0,
+            "y2": 36.0
           },
           {
-            "x1": 60.0,
-            "y1": 64.0,
-            "x2": 60.0,
-            "y2": 54.0
+            "x1": 32.0,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 52.1
           }
         ],
         "labels": [
           {
-            "x": 68.7,
-            "y": 54.0,
+            "x": 60.0,
+            "y": 65.2,
             "t": "O",
             "size": 13
           }
@@ -25379,137 +31111,137 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 31.5,
-            "x2": 36.2,
-            "y2": 28.6
-          },
-          {
-            "x1": 38.3,
-            "y1": 24.8,
-            "x2": 38.3,
-            "y2": 19.0
-          },
-          {
-            "x1": 40.5,
-            "y1": 28.6,
-            "x2": 45.5,
-            "y2": 31.5
-          },
-          {
-            "x1": 45.5,
-            "y1": 31.5,
-            "x2": 45.6,
-            "y2": 39.8
-          },
-          {
-            "x1": 45.6,
-            "y1": 39.8,
-            "x2": 52.8,
-            "y2": 44.0,
-            "order": 2
-          },
-          {
-            "x1": 52.8,
-            "y1": 44.0,
-            "x2": 60.0,
-            "y2": 39.8
-          },
-          {
-            "x1": 60.0,
-            "y1": 39.8,
-            "x2": 65.1,
-            "y2": 42.7
-          },
-          {
-            "x1": 67.2,
-            "y1": 46.5,
-            "x2": 67.2,
-            "y2": 49.8,
-            "order": 2
-          },
-          {
-            "x1": 69.4,
-            "y1": 53.6,
-            "x2": 74.4,
-            "y2": 56.5
-          },
-          {
-            "x1": 74.4,
-            "y1": 56.5,
-            "x2": 74.5,
-            "y2": 64.8,
-            "order": 2
-          },
-          {
-            "x1": 74.5,
-            "y1": 64.8,
-            "x2": 81.7,
-            "y2": 69.0
-          },
-          {
-            "x1": 81.7,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 64.8,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 64.8,
-            "x2": 88.9,
-            "y2": 56.5
-          },
-          {
-            "x1": 88.9,
-            "y1": 56.5,
-            "x2": 81.7,
-            "y2": 52.3,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 39.8,
-            "x2": 60.0,
-            "y2": 31.5,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 52.8,
+            "x1": 92.7,
+            "y1": 19.7,
+            "x2": 92.7,
             "y2": 27.3
           },
           {
-            "x1": 52.8,
-            "y1": 27.3,
-            "x2": 45.5,
-            "y2": 31.5,
+            "x1": 95.5,
+            "y1": 32.1,
+            "x2": 102.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 89.9,
+            "y1": 32.1,
+            "x2": 83.3,
+            "y2": 35.9
+          },
+          {
+            "x1": 83.3,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 30.5
+          },
+          {
+            "x1": 74.0,
+            "y1": 30.5,
+            "x2": 64.7,
+            "y2": 35.9,
             "order": 2
           },
           {
-            "x1": 81.7,
-            "y1": 52.3,
-            "x2": 74.4,
-            "y2": 56.5
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 46.7
+          },
+          {
+            "x1": 64.7,
+            "y1": 46.7,
+            "x2": 58.1,
+            "y2": 50.5
+          },
+          {
+            "x1": 52.5,
+            "y1": 50.5,
+            "x2": 48.8,
+            "y2": 48.3,
+            "order": 2
+          },
+          {
+            "x1": 43.2,
+            "y1": 48.3,
+            "x2": 36.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 36.7,
+            "y1": 52.1,
+            "x2": 27.3,
+            "y2": 46.7,
+            "order": 2
+          },
+          {
+            "x1": 27.3,
+            "y1": 46.7,
+            "x2": 18.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 18.0,
+            "y1": 52.1,
+            "x2": 18.0,
+            "y2": 62.9,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 62.9,
+            "x2": 27.3,
+            "y2": 68.3
+          },
+          {
+            "x1": 27.3,
+            "y1": 68.3,
+            "x2": 36.7,
+            "y2": 62.9,
+            "order": 2
+          },
+          {
+            "x1": 64.7,
+            "y1": 46.7,
+            "x2": 74.0,
+            "y2": 52.1,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 83.3,
+            "y2": 46.7
+          },
+          {
+            "x1": 83.3,
+            "y1": 46.7,
+            "x2": 83.3,
+            "y2": 35.9,
+            "order": 2
+          },
+          {
+            "x1": 36.7,
+            "y1": 62.9,
+            "x2": 36.7,
+            "y2": 52.1
           }
         ],
         "labels": [
           {
-            "x": 38.3,
-            "y": 32.3,
+            "x": 92.7,
+            "y": 35.5,
             "t": "N",
             "size": 13
           },
           {
-            "x": 67.2,
-            "y": 49.0,
+            "x": 55.3,
+            "y": 57.1,
             "t": "N",
             "size": 13
           },
           {
-            "x": 67.2,
-            "y": 57.3,
+            "x": 46.0,
+            "y": 51.7,
             "t": "N",
             "size": 13
           }
@@ -25663,137 +31395,137 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 80.0,
-            "y1": 19.0,
-            "x2": 75.4,
-            "y2": 21.7
+            "x1": 102.0,
+            "y1": 29.5,
+            "x2": 94.2,
+            "y2": 29.5
           },
           {
-            "x1": 71.4,
-            "y1": 21.7,
-            "x2": 66.7,
-            "y2": 19.0
+            "x1": 89.1,
+            "y1": 26.6,
+            "x2": 85.2,
+            "y2": 19.8
           },
           {
-            "x1": 73.4,
-            "y1": 25.2,
-            "x2": 73.4,
-            "y2": 30.6
+            "x1": 89.1,
+            "y1": 32.4,
+            "x2": 85.2,
+            "y2": 39.2
           },
           {
-            "x1": 73.4,
-            "y1": 30.6,
-            "x2": 80.0,
-            "y2": 34.4,
+            "x1": 85.2,
+            "y1": 39.2,
+            "x2": 90.8,
+            "y2": 48.9,
             "order": 2
           },
           {
-            "x1": 80.0,
-            "y1": 34.4,
-            "x2": 80.0,
-            "y2": 42.1
+            "x1": 90.8,
+            "y1": 48.9,
+            "x2": 85.2,
+            "y2": 58.6
           },
           {
-            "x1": 80.0,
-            "y1": 42.1,
-            "x2": 73.3,
-            "y2": 46.0,
+            "x1": 85.2,
+            "y1": 58.6,
+            "x2": 74.0,
+            "y2": 58.6,
             "order": 2
           },
           {
-            "x1": 73.3,
-            "y1": 46.0,
-            "x2": 66.7,
-            "y2": 42.1
+            "x1": 74.0,
+            "y1": 58.6,
+            "x2": 68.4,
+            "y2": 48.9
           },
           {
-            "x1": 66.7,
-            "y1": 42.1,
-            "x2": 62.0,
-            "y2": 44.8
+            "x1": 68.4,
+            "y1": 48.9,
+            "x2": 60.5,
+            "y2": 48.8
           },
           {
-            "x1": 60.0,
-            "y1": 48.2,
-            "x2": 60.0,
-            "y2": 51.3,
-            "order": 2
-          },
-          {
-            "x1": 58.0,
-            "y1": 54.8,
+            "x1": 55.5,
+            "y1": 51.7,
             "x2": 53.3,
-            "y2": 57.5
-          },
-          {
-            "x1": 53.3,
-            "y1": 57.5,
-            "x2": 46.6,
-            "y2": 53.6,
+            "y2": 55.6,
             "order": 2
           },
           {
-            "x1": 46.6,
-            "y1": 53.6,
-            "x2": 40.0,
-            "y2": 57.4
+            "x1": 48.2,
+            "y1": 58.5,
+            "x2": 40.4,
+            "y2": 58.5
           },
           {
-            "x1": 40.0,
-            "y1": 57.4,
-            "x2": 40.0,
-            "y2": 65.1,
+            "x1": 40.4,
+            "y1": 58.5,
+            "x2": 34.8,
+            "y2": 48.8,
             "order": 2
           },
           {
-            "x1": 40.0,
-            "y1": 65.1,
-            "x2": 46.6,
-            "y2": 69.0
+            "x1": 34.8,
+            "y1": 48.8,
+            "x2": 23.6,
+            "y2": 48.8
           },
           {
-            "x1": 46.6,
-            "y1": 69.0,
-            "x2": 53.3,
-            "y2": 65.2,
+            "x1": 23.6,
+            "y1": 48.8,
+            "x2": 18.0,
+            "y2": 58.5,
             "order": 2
           },
           {
-            "x1": 66.7,
-            "y1": 42.1,
-            "x2": 66.7,
-            "y2": 34.4,
+            "x1": 18.0,
+            "y1": 58.5,
+            "x2": 23.6,
+            "y2": 68.2
+          },
+          {
+            "x1": 23.6,
+            "y1": 68.2,
+            "x2": 34.8,
+            "y2": 68.2,
             "order": 2
           },
           {
-            "x1": 66.7,
-            "y1": 34.4,
-            "x2": 73.4,
-            "y2": 30.6
+            "x1": 68.4,
+            "y1": 48.9,
+            "x2": 74.0,
+            "y2": 39.2,
+            "order": 2
           },
           {
-            "x1": 53.3,
-            "y1": 65.2,
-            "x2": 53.3,
-            "y2": 57.5
+            "x1": 74.0,
+            "y1": 39.2,
+            "x2": 85.2,
+            "y2": 39.2
+          },
+          {
+            "x1": 34.8,
+            "y1": 68.2,
+            "x2": 40.4,
+            "y2": 58.5
           }
         ],
         "labels": [
           {
-            "x": 73.4,
-            "y": 27.9,
+            "x": 90.8,
+            "y": 34.5,
             "t": "N",
             "size": 13
           },
           {
-            "x": 60.0,
-            "y": 50.9,
+            "x": 57.2,
+            "y": 53.8,
             "t": "N",
             "size": 13
           },
           {
-            "x": 60.0,
-            "y": 58.6,
+            "x": 51.6,
+            "y": 63.5,
             "t": "N",
             "size": 13
           }
@@ -25913,57 +31645,58 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 30.4,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -26036,130 +31769,130 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 40.9,
-            "x2": 28.5,
-            "y2": 47.0
+            "y1": 21.6,
+            "x2": 24.5,
+            "y2": 32.8
           },
           {
-            "x1": 28.5,
-            "y1": 47.0,
-            "x2": 28.5,
-            "y2": 59.1
+            "x1": 24.5,
+            "y1": 32.8,
+            "x2": 18.0,
+            "y2": 44.0
           },
           {
-            "x1": 28.5,
-            "y1": 59.1,
-            "x2": 39.0,
-            "y2": 65.2,
+            "x1": 18.0,
+            "y1": 44.0,
+            "x2": 24.5,
+            "y2": 55.2,
             "order": 2
           },
           {
-            "x1": 39.0,
-            "y1": 65.2,
-            "x2": 49.5,
-            "y2": 59.1
+            "x1": 24.5,
+            "y1": 55.2,
+            "x2": 37.4,
+            "y2": 55.2
           },
           {
-            "x1": 49.5,
-            "y1": 59.1,
-            "x2": 56.8,
-            "y2": 63.4
+            "x1": 37.4,
+            "y1": 55.2,
+            "x2": 41.9,
+            "y2": 63.0
           },
           {
-            "x1": 49.5,
-            "y1": 59.1,
-            "x2": 49.5,
-            "y2": 47.0,
+            "x1": 37.4,
+            "y1": 55.2,
+            "x2": 43.8,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 49.5,
-            "y1": 47.0,
-            "x2": 56.8,
-            "y2": 42.8
+            "x1": 43.8,
+            "y1": 44.0,
+            "x2": 52.9,
+            "y2": 44.0
           },
           {
-            "x1": 63.1,
-            "y1": 42.8,
-            "x2": 67.3,
-            "y2": 45.2,
+            "x1": 58.7,
+            "y1": 47.4,
+            "x2": 61.3,
+            "y2": 51.8,
             "order": 2
           },
           {
-            "x1": 73.6,
-            "y1": 45.2,
-            "x2": 81.0,
-            "y2": 41.0
+            "x1": 67.1,
+            "y1": 55.2,
+            "x2": 76.2,
+            "y2": 55.2
           },
           {
-            "x1": 81.0,
-            "y1": 41.0,
-            "x2": 81.0,
-            "y2": 28.8,
+            "x1": 76.2,
+            "y1": 55.2,
+            "x2": 82.6,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 81.0,
-            "y1": 28.8,
-            "x2": 91.5,
-            "y2": 22.8
+            "x1": 82.6,
+            "y1": 44.0,
+            "x2": 95.5,
+            "y2": 44.0
           },
           {
-            "x1": 91.5,
-            "y1": 22.8,
+            "x1": 95.5,
+            "y1": 44.0,
             "x2": 102.0,
-            "y2": 28.9,
+            "y2": 55.2,
             "order": 2
           },
           {
             "x1": 102.0,
-            "y1": 28.9,
-            "x2": 102.0,
-            "y2": 41.0
+            "y1": 55.2,
+            "x2": 95.5,
+            "y2": 66.4
           },
           {
-            "x1": 102.0,
-            "y1": 41.0,
-            "x2": 91.5,
-            "y2": 47.0,
+            "x1": 95.5,
+            "y1": 66.4,
+            "x2": 82.6,
+            "y2": 66.4,
             "order": 2
           },
           {
-            "x1": 49.5,
-            "y1": 47.0,
-            "x2": 39.0,
-            "y2": 40.9
+            "x1": 43.8,
+            "y1": 44.0,
+            "x2": 37.4,
+            "y2": 32.8
           },
           {
-            "x1": 39.0,
-            "y1": 40.9,
-            "x2": 28.5,
-            "y2": 47.0,
+            "x1": 37.4,
+            "y1": 32.8,
+            "x2": 24.5,
+            "y2": 32.8,
             "order": 2
           },
           {
-            "x1": 91.5,
-            "y1": 47.0,
-            "x2": 81.0,
-            "y2": 41.0
+            "x1": 82.6,
+            "y1": 66.4,
+            "x2": 76.2,
+            "y2": 55.2
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 70.2,
+            "x": 43.8,
+            "y": 71.4,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 60.0,
-            "y": 46.0,
+            "x": 56.8,
+            "y": 49.0,
             "t": "N",
             "size": 13
           },
           {
-            "x": 70.5,
-            "y": 52.0,
+            "x": 63.2,
+            "y": 60.2,
             "t": "N",
             "size": 13
           }
@@ -26171,131 +31904,131 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 65.2,
-            "x2": 49.5,
-            "y2": 59.1
+            "x1": 43.8,
+            "y1": 66.4,
+            "x2": 37.4,
+            "y2": 55.2
           },
           {
-            "x1": 49.5,
-            "y1": 59.1,
-            "x2": 39.0,
-            "y2": 65.2
+            "x1": 37.4,
+            "y1": 55.2,
+            "x2": 24.5,
+            "y2": 55.2
           },
           {
-            "x1": 39.0,
-            "y1": 65.2,
-            "x2": 28.5,
-            "y2": 59.1,
+            "x1": 24.5,
+            "y1": 55.2,
+            "x2": 18.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 28.5,
-            "y1": 59.1,
-            "x2": 28.5,
-            "y2": 47.0
+            "x1": 18.0,
+            "y1": 44.0,
+            "x2": 24.5,
+            "y2": 32.8
           },
           {
-            "x1": 28.5,
-            "y1": 47.0,
-            "x2": 21.1,
-            "y2": 42.7
+            "x1": 24.5,
+            "y1": 32.8,
+            "x2": 20.0,
+            "y2": 24.9
           },
           {
-            "x1": 28.5,
-            "y1": 47.0,
-            "x2": 39.0,
-            "y2": 40.9,
+            "x1": 24.5,
+            "y1": 32.8,
+            "x2": 37.4,
+            "y2": 32.8,
             "order": 2
           },
           {
-            "x1": 39.0,
-            "y1": 40.9,
-            "x2": 49.5,
-            "y2": 47.0
+            "x1": 37.4,
+            "y1": 32.8,
+            "x2": 43.8,
+            "y2": 44.0
           },
           {
-            "x1": 49.5,
-            "y1": 47.0,
-            "x2": 56.8,
-            "y2": 42.8
+            "x1": 43.8,
+            "y1": 44.0,
+            "x2": 52.9,
+            "y2": 44.0
           },
           {
-            "x1": 63.1,
-            "y1": 42.8,
-            "x2": 67.3,
-            "y2": 45.2,
+            "x1": 58.7,
+            "y1": 47.4,
+            "x2": 61.3,
+            "y2": 51.8,
             "order": 2
           },
           {
-            "x1": 73.6,
-            "y1": 45.2,
-            "x2": 81.0,
-            "y2": 41.0
+            "x1": 67.1,
+            "y1": 55.2,
+            "x2": 76.2,
+            "y2": 55.2
           },
           {
-            "x1": 81.0,
-            "y1": 41.0,
-            "x2": 81.0,
-            "y2": 28.8,
+            "x1": 76.2,
+            "y1": 55.2,
+            "x2": 82.6,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 81.0,
-            "y1": 28.8,
-            "x2": 91.5,
-            "y2": 22.8
+            "x1": 82.6,
+            "y1": 44.0,
+            "x2": 95.5,
+            "y2": 44.0
           },
           {
-            "x1": 91.5,
-            "y1": 22.8,
+            "x1": 95.5,
+            "y1": 44.0,
             "x2": 102.0,
-            "y2": 28.9,
+            "y2": 55.2,
             "order": 2
           },
           {
             "x1": 102.0,
-            "y1": 28.9,
-            "x2": 102.0,
-            "y2": 41.0
+            "y1": 55.2,
+            "x2": 95.5,
+            "y2": 66.4
           },
           {
-            "x1": 102.0,
-            "y1": 41.0,
-            "x2": 91.5,
-            "y2": 47.0,
+            "x1": 95.5,
+            "y1": 66.4,
+            "x2": 82.6,
+            "y2": 66.4,
             "order": 2
           },
           {
-            "x1": 49.5,
-            "y1": 47.0,
-            "x2": 49.5,
-            "y2": 59.1,
+            "x1": 43.8,
+            "y1": 44.0,
+            "x2": 37.4,
+            "y2": 55.2,
             "order": 2
           },
           {
-            "x1": 91.5,
-            "y1": 47.0,
-            "x2": 81.0,
-            "y2": 41.0
+            "x1": 82.6,
+            "y1": 66.4,
+            "x2": 76.2,
+            "y2": 55.2
           }
         ],
         "labels": [
           {
             "x": 18.0,
-            "y": 45.9,
+            "y": 26.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 60.0,
-            "y": 46.0,
+            "x": 56.8,
+            "y": 49.0,
             "t": "N",
             "size": 13
           },
           {
-            "x": 70.5,
-            "y": 52.0,
+            "x": 63.2,
+            "y": 60.2,
             "t": "N",
             "size": 13
           }
@@ -26439,71 +32172,89 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 38.9,
-            "y1": 28.3,
-            "x2": 47.6,
-            "y2": 33.3
+            "x1": 97.4,
+            "y1": 44.0,
+            "x2": 91.3,
+            "y2": 44.0,
+            "order": 3
           },
           {
-            "x1": 47.6,
-            "y1": 33.3,
-            "x2": 60.0,
-            "y2": 26.1
+            "x1": 82.1,
+            "y1": 44.0,
+            "x2": 71.5,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 26.1,
-            "x2": 72.4,
-            "y2": 33.3,
+            "x1": 71.5,
+            "y1": 44.0,
+            "x2": 63.8,
+            "y2": 57.2
+          },
+          {
+            "x1": 63.8,
+            "y1": 57.2,
+            "x2": 48.6,
+            "y2": 57.2,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 33.3,
-            "x2": 72.4,
-            "y2": 47.6
+            "x1": 48.6,
+            "y1": 57.2,
+            "x2": 40.9,
+            "y2": 44.0
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 81.1,
-            "y2": 52.6
+            "x1": 40.9,
+            "y1": 44.0,
+            "x2": 30.2,
+            "y2": 44.0
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 54.7,
+            "x1": 40.9,
+            "y1": 44.0,
+            "x2": 48.5,
+            "y2": 30.8,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 54.7,
-            "x2": 47.6,
-            "y2": 47.6
+            "x1": 48.5,
+            "y1": 30.8,
+            "x2": 63.8,
+            "y2": 30.8
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 47.6,
-            "y2": 33.3,
+            "x1": 63.8,
+            "y1": 30.8,
+            "x2": 71.5,
+            "y2": 44.0,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 39.7,
-            "y": 31.1,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "x": 102.0,
+            "y": 49.0,
+            "t": "N",
+            "size": 13
           },
           {
-            "x": 80.3,
-            "y": 59.7,
-            "t": "NO_2",
+            "x": 86.7,
+            "y": 49.0,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 95.7,
+            "y": 42.5,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 30.1,
+            "y": 49.0,
+            "t": "O_2N",
             "size": 13,
-            "anchor": "start"
+            "anchor": "end"
           }
         ]
       },
@@ -26512,6 +32263,13 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
     "h": {
       "figure": {
         "bonds": [
+          {
+            "x1": 30.4,
+            "y1": 65.9,
+            "x2": 37.4,
+            "y2": 61.9,
+            "order": 3
+          },
           {
             "x1": 47.8,
             "y1": 56.0,
@@ -26560,11 +32318,22 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
         ],
         "labels": [
           {
-            "x": 47.1,
+            "x": 25.2,
+            "y": 73.8,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 42.6,
             "y": 63.9,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 51.6,
+            "y": 57.4,
+            "t": "+",
+            "size": 13
           }
         ]
       },
@@ -26574,74 +32343,3595 @@ export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 52.4,
-            "y1": 60.9,
+            "x1": 22.2,
+            "y1": 30.2,
+            "x2": 27.8,
+            "y2": 33.4,
+            "order": 3
+          },
+          {
+            "x1": 36.2,
+            "y1": 38.3,
+            "x2": 46.0,
+            "y2": 43.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 43.9,
+            "x2": 45.9,
+            "y2": 60.1
+          },
+          {
+            "x1": 45.9,
+            "y1": 60.1,
+            "x2": 59.9,
+            "y2": 68.2,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 68.2,
+            "x2": 74.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 83.8,
+            "y2": 38.4
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
             "x2": 60.0,
-            "y2": 56.5
+            "y2": 35.9
           },
           {
             "x1": 60.0,
-            "y1": 56.5,
-            "x2": 70.8,
-            "y2": 62.8
+            "y1": 35.9,
+            "x2": 46.0,
+            "y2": 43.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 32.7,
+            "t": "N",
+            "size": 13
           },
           {
-            "x1": 70.8,
-            "y1": 62.8,
-            "x2": 81.6,
-            "y2": 56.6,
+            "x": 32.0,
+            "y": 40.8,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 41.0,
+            "y": 34.3,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 83.5,
+            "y": 40.9,
+            "t": "NO_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "3-nitrobenzenediazonium"
+    }
+  },
+  "u10-dr-meet": {
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
             "order": 2
           },
           {
-            "x1": 81.6,
-            "y1": 56.6,
-            "x2": 81.7,
-            "y2": 44.1
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
           },
           {
-            "x1": 81.7,
-            "y1": 44.1,
-            "x2": 70.8,
-            "y2": 37.8,
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 70.9,
-            "y2": 29.0
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
           },
           {
-            "x1": 70.8,
-            "y1": 37.8,
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 29.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-3-methylbenzene"
+    },
+    "ortho": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.0,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 39.2,
+            "y2": 27.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 29.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-2-methylbenzene"
+    },
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.3,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 29.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-4-methylbenzene"
+    }
+  },
+  "u10-dr-sites": {
+    "nhac": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 97.2,
+            "y1": 61.6,
+            "x2": 84.8,
+            "y2": 68.8
+          },
+          {
+            "x1": 84.8,
+            "y1": 68.8,
+            "x2": 72.4,
+            "y2": 61.7
+          },
+          {
+            "x1": 72.4,
+            "y1": 61.7,
+            "x2": 72.4,
+            "y2": 47.5
+          },
+          {
+            "x1": 72.4,
+            "y1": 47.5,
+            "x2": 60.0,
+            "y2": 40.4,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 40.4,
+            "x2": 47.7,
+            "y2": 47.5
+          },
+          {
+            "x1": 47.7,
+            "y1": 47.5,
+            "x2": 39.0,
+            "y2": 42.6
+          },
+          {
+            "x1": 35.3,
+            "y1": 36.2,
+            "x2": 35.2,
+            "y2": 26.2
+          },
+          {
+            "x1": 35.2,
+            "y1": 26.2,
+            "x2": 22.8,
+            "y2": 19.1
+          },
+          {
+            "x1": 35.2,
+            "y1": 26.2,
+            "x2": 43.9,
+            "y2": 21.2,
+            "order": 2
+          },
+          {
+            "x1": 47.7,
+            "y1": 47.5,
+            "x2": 47.7,
+            "y2": 61.8,
+            "order": 2
+          },
+          {
+            "x1": 47.7,
+            "y1": 61.8,
+            "x2": 39.1,
+            "y2": 66.8
+          },
+          {
+            "x1": 47.7,
+            "y1": 61.8,
+            "x2": 60.1,
+            "y2": 68.9
+          },
+          {
+            "x1": 60.1,
+            "y1": 68.9,
+            "x2": 72.4,
+            "y2": 61.7,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 35.3,
+            "y": 45.5,
+            "t": "NH",
+            "size": 13
+          },
+          {
+            "x": 47.6,
+            "y": 24.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 35.4,
+            "y": 74.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-(2-bromo-4-ethylphenyl)acetamide"
+    },
+    "ethyl": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 101.8,
+            "y1": 19.6,
+            "x2": 101.9,
+            "y2": 35.8
+          },
+          {
+            "x1": 101.9,
+            "y1": 35.8,
+            "x2": 87.9,
+            "y2": 43.9
+          },
+          {
+            "x1": 87.9,
+            "y1": 43.9,
+            "x2": 73.9,
+            "y2": 35.9
+          },
+          {
+            "x1": 73.9,
+            "y1": 35.9,
+            "x2": 59.9,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 60.2
+          },
+          {
+            "x1": 60.0,
+            "y1": 60.2,
+            "x2": 50.2,
+            "y2": 65.9
+          },
+          {
+            "x1": 41.8,
+            "y1": 65.9,
+            "x2": 32.0,
+            "y2": 60.3
+          },
+          {
+            "x1": 32.0,
+            "y1": 60.3,
+            "x2": 18.0,
+            "y2": 68.4
+          },
+          {
+            "x1": 32.0,
+            "y1": 60.3,
+            "x2": 31.9,
+            "y2": 49.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 68.2,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 68.2,
+            "x2": 88.0,
+            "y2": 60.1
+          },
+          {
+            "x1": 88.0,
+            "y1": 60.1,
+            "x2": 97.8,
+            "y2": 65.7
+          },
+          {
+            "x1": 88.0,
+            "y1": 60.1,
+            "x2": 87.9,
+            "y2": 43.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 46.0,
+            "y": 73.3,
+            "t": "NH",
+            "size": 13
+          },
+          {
+            "x": 31.9,
+            "y": 49.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 73.1,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-(3-bromo-4-ethylphenyl)acetamide"
+    },
+    "two": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 22.9,
+            "y1": 61.8,
+            "x2": 35.2,
+            "y2": 69.0
+          },
+          {
+            "x1": 35.2,
+            "y1": 69.0,
+            "x2": 47.6,
+            "y2": 61.8
+          },
+          {
+            "x1": 47.6,
+            "y1": 61.8,
+            "x2": 60.0,
+            "y2": 69.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 69.0,
+            "x2": 72.4,
+            "y2": 61.8
+          },
+          {
+            "x1": 72.4,
+            "y1": 61.8,
+            "x2": 81.0,
+            "y2": 66.9
+          },
+          {
+            "x1": 72.4,
+            "y1": 61.8,
+            "x2": 72.4,
+            "y2": 47.6,
+            "order": 2
+          },
+          {
+            "x1": 72.4,
+            "y1": 47.6,
+            "x2": 81.0,
+            "y2": 42.6
+          },
+          {
+            "x1": 84.7,
+            "y1": 36.2,
+            "x2": 84.7,
+            "y2": 26.2
+          },
+          {
+            "x1": 84.7,
+            "y1": 26.2,
+            "x2": 97.1,
+            "y2": 19.0
+          },
+          {
+            "x1": 84.7,
+            "y1": 26.2,
+            "x2": 76.1,
+            "y2": 21.1,
+            "order": 2
+          },
+          {
+            "x1": 72.4,
+            "y1": 47.6,
+            "x2": 60.0,
+            "y2": 40.4
+          },
+          {
+            "x1": 60.0,
+            "y1": 40.4,
+            "x2": 60.0,
+            "y2": 30.4
+          },
+          {
+            "x1": 60.0,
+            "y1": 40.4,
+            "x2": 47.6,
+            "y2": 47.5,
+            "order": 2
+          },
+          {
+            "x1": 47.6,
+            "y1": 47.5,
+            "x2": 47.6,
+            "y2": 61.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 84.7,
+            "y": 74.0,
+            "t": "Br",
+            "size": 13
+          },
+          {
+            "x": 84.7,
+            "y": 45.4,
+            "t": "NH",
+            "size": 13
+          },
+          {
+            "x": 72.4,
+            "y": 24.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 60.0,
+            "y": 31.1,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-(2,6-dibromo-4-ethylphenyl)acetamide"
+    }
+  },
+  "u10-dr-early": {
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.3,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 54.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 29.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-4-methylbenzene"
+    },
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 29.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-3-methylbenzene"
+    },
+    "amine": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.3,
+            "y1": 63.9,
+            "x2": 42.7,
+            "y2": 53.9
+          },
+          {
+            "x1": 42.7,
+            "y1": 53.9,
+            "x2": 42.7,
+            "y2": 33.9
+          },
+          {
+            "x1": 42.7,
+            "y1": 33.9,
+            "x2": 60.0,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 77.3,
+            "y2": 34.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 77.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 89.4,
+            "y2": 61.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 42.7,
+            "y2": 53.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 29.0,
+            "t": "NH_2",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 69.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-bromo-4-methylaniline"
+    }
+  },
+  "u10-re-routes": {
+    "pp": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 99.5,
+            "y1": 26.7,
+            "x2": 93.6,
+            "y2": 36.8
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.8,
+            "x2": 99.4,
+            "y2": 47.0,
+            "order": 2
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.8,
+            "x2": 76.8,
+            "y2": 36.7
+          },
+          {
+            "x1": 76.8,
+            "y1": 36.7,
+            "x2": 68.3,
+            "y2": 51.3
+          },
+          {
+            "x1": 68.3,
+            "y1": 51.3,
+            "x2": 51.6,
+            "y2": 51.2
+          },
+          {
+            "x1": 51.6,
+            "y1": 51.2,
+            "x2": 43.1,
+            "y2": 65.7,
+            "order": 2
+          },
+          {
+            "x1": 43.1,
+            "y1": 65.7,
+            "x2": 26.3,
+            "y2": 65.6
+          },
+          {
+            "x1": 26.3,
+            "y1": 65.6,
+            "x2": 18.0,
+            "y2": 51.1,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 51.1,
+            "x2": 26.4,
+            "y2": 36.6
+          },
+          {
+            "x1": 26.4,
+            "y1": 36.6,
+            "x2": 43.2,
+            "y2": 36.6,
+            "order": 2
+          },
+          {
+            "x1": 43.2,
+            "y1": 36.6,
+            "x2": 51.6,
+            "y2": 51.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 27.3,
+            "t": "NH_2",
+            "size": 13
+          },
+          {
+            "x": 101.9,
+            "y": 56.4,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-phenylpropanamide"
+    },
+    "pa": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.0,
+            "y1": 60.6,
+            "x2": 34.8,
+            "y2": 53.8
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 34.7,
+            "y2": 40.2,
+            "order": 2
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 51.6,
+            "y2": 63.4
+          },
+          {
+            "x1": 51.6,
+            "y1": 63.4,
+            "x2": 68.4,
+            "y2": 53.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 53.6,
+            "x2": 85.2,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 53.5
+          },
+          {
+            "x1": 102.0,
+            "y1": 53.5,
+            "x2": 101.9,
+            "y2": 34.1,
+            "order": 2
+          },
+          {
+            "x1": 101.9,
+            "y1": 34.1,
+            "x2": 85.1,
+            "y2": 24.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 24.5,
+            "x2": 68.3,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 34.2,
+            "x2": 68.4,
+            "y2": 53.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 68.5,
+            "t": "NH_2",
+            "size": 13
+          },
+          {
+            "x": 34.7,
+            "y": 39.4,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-phenylacetamide"
+    },
+    "bn": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 39.1,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzyl bromide"
+    },
+    "pe": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.0,
+            "y1": 60.6,
+            "x2": 34.8,
+            "y2": 53.8
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 51.6,
+            "y2": 63.4
+          },
+          {
+            "x1": 51.6,
+            "y1": 63.4,
+            "x2": 68.4,
+            "y2": 53.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 53.6,
+            "x2": 85.2,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 53.5
+          },
+          {
+            "x1": 102.0,
+            "y1": 53.5,
+            "x2": 101.9,
+            "y2": 34.1,
+            "order": 2
+          },
+          {
+            "x1": 101.9,
+            "y1": 34.1,
+            "x2": 85.1,
+            "y2": 24.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 24.5,
+            "x2": 68.3,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 34.2,
+            "x2": 68.4,
+            "y2": 53.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 68.5,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2-bromoethyl)benzene"
+    }
+  },
+  "u10-qa-draw-salt": {
+    "amine": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 58.5,
+            "x2": 85.2,
+            "y2": 48.8
+          },
+          {
+            "x1": 85.2,
+            "y1": 48.8,
+            "x2": 85.2,
+            "y2": 35.2,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 48.8,
+            "x2": 73.4,
+            "y2": 55.6
+          },
+          {
+            "x1": 63.4,
+            "y1": 55.6,
+            "x2": 51.6,
+            "y2": 48.9
+          },
+          {
+            "x1": 51.6,
+            "y1": 48.9,
+            "x2": 34.8,
+            "y2": 58.6
+          },
+          {
+            "x1": 34.8,
+            "y1": 58.6,
+            "x2": 23.0,
+            "y2": 51.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 85.1,
+            "y": 34.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 68.4,
+            "y": 63.5,
+            "t": "NH",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 53.9,
+            "t": "NH_3",
+            "size": 13
+          },
+          {
+            "x": 31.0,
+            "y": 47.4,
+            "t": "+",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-acetamidoethan-1-aminium"
+    },
+    "amide": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 58.5,
+            "x2": 85.2,
+            "y2": 48.8
+          },
+          {
+            "x1": 85.2,
+            "y1": 48.8,
+            "x2": 85.2,
+            "y2": 35.2,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 48.8,
+            "x2": 73.4,
+            "y2": 55.6
+          },
+          {
+            "x1": 63.4,
+            "y1": 55.6,
+            "x2": 51.6,
+            "y2": 48.9
+          },
+          {
+            "x1": 51.6,
+            "y1": 48.9,
+            "x2": 34.8,
+            "y2": 58.6
+          },
+          {
+            "x1": 34.8,
+            "y1": 58.6,
+            "x2": 23.0,
+            "y2": 51.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 85.1,
+            "y": 34.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 68.4,
+            "y": 63.5,
+            "t": "NH_2",
+            "size": 13
+          },
+          {
+            "x": 81.4,
+            "y": 57.0,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 53.9,
+            "t": "NH_2",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-(2-aminoethyl)-1-oxoethan-1-aminium"
+    },
+    "lost": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 58.5,
+            "x2": 85.2,
+            "y2": 48.8
+          },
+          {
+            "x1": 85.2,
+            "y1": 48.8,
+            "x2": 85.2,
+            "y2": 35.2,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 48.8,
+            "x2": 73.4,
+            "y2": 55.6
+          },
+          {
+            "x1": 63.4,
+            "y1": 55.6,
+            "x2": 51.6,
+            "y2": 48.9
+          },
+          {
+            "x1": 51.6,
+            "y1": 48.9,
+            "x2": 34.8,
+            "y2": 58.6
+          },
+          {
+            "x1": 34.8,
+            "y1": 58.6,
+            "x2": 23.0,
+            "y2": 51.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 85.1,
+            "y": 34.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 68.4,
+            "y": 63.5,
+            "t": "NH",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 53.9,
+            "t": "NH",
+            "size": 13
+          },
+          {
+            "x": 31.0,
+            "y": 47.4,
+            "t": "−",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2-acetamidoethyl)azanide"
+    }
+  },
+  "u10-qb-count": {
+    "hof": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 19.9,
+            "x2": 32.0,
+            "y2": 19.8
+          },
+          {
+            "x1": 32.0,
+            "y1": 19.8,
+            "x2": 39.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 39.0,
+            "y1": 31.9,
+            "x2": 53.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 53.0,
+            "y1": 31.9,
             "x2": 60.0,
             "y2": 44.0
           },
           {
             "x1": 60.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 56.5,
+            "x2": 74.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 81.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 81.0,
+            "y1": 56.1,
+            "x2": 95.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 95.0,
+            "y1": 56.1,
+            "x2": 99.9,
+            "y2": 64.5
+          },
+          {
+            "x1": 95.0,
+            "y1": 56.1,
+            "x2": 99.9,
+            "y2": 47.6,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 53.6,
-            "y": 67.8,
-            "t": "H_2NN",
-            "size": 13,
-            "anchor": "end"
+            "x": 102.0,
+            "y": 73.2,
+            "t": "NH_2",
+            "size": 13
           },
           {
-            "x": 70.9,
-            "y": 30.3,
-            "t": "NO_2",
+            "x": 102.0,
+            "y": 48.9,
+            "t": "O",
             "size": 13
           }
         ]
       },
-      "name": "3-nitrobenzenediazonium"
+      "name": "octanamide"
+    },
+    "lial": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.8,
+            "y1": 19.0,
+            "x2": 31.0,
+            "y2": 31.5
+          },
+          {
+            "x1": 31.0,
+            "y1": 31.5,
+            "x2": 45.5,
+            "y2": 31.5
+          },
+          {
+            "x1": 45.5,
+            "y1": 31.5,
+            "x2": 52.8,
+            "y2": 44.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 67.2,
+            "y2": 44.0
+          },
+          {
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 74.5,
+            "y2": 56.5
+          },
+          {
+            "x1": 74.5,
+            "y1": 56.5,
+            "x2": 89.0,
+            "y2": 56.5
+          },
+          {
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 94.1,
+            "y2": 65.2
+          },
+          {
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 94.0,
+            "y2": 47.7,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 96.2,
+            "y": 74.0,
+            "t": "NH_2",
+            "size": 13
+          },
+          {
+            "x": 96.2,
+            "y": 48.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "heptanamide"
+    },
+    "cn": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 19.7,
+            "x2": 36.7,
+            "y2": 19.7
+          },
+          {
+            "x1": 36.7,
+            "y1": 19.7,
+            "x2": 46.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
+          },
+          {
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 92.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 99.2,
+            "y2": 63.4
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 73.3,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromohexane"
+    }
+  },
+  "u10-qb-space-u7-imine": {
+    "imine": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 26.8,
+            "y1": 51.0,
+            "x2": 39.0,
+            "y2": 58.0
+          },
+          {
+            "x1": 49.4,
+            "y1": 58.0,
+            "x2": 61.5,
+            "y2": 51.0,
+            "order": 2
+          },
+          {
+            "x1": 61.5,
+            "y1": 51.0,
+            "x2": 79.8,
+            "y2": 59.2
+          },
+          {
+            "x1": 79.8,
+            "y1": 59.2,
+            "x2": 93.2,
+            "y2": 44.3
+          },
+          {
+            "x1": 93.2,
+            "y1": 44.3,
+            "x2": 83.2,
+            "y2": 27.0
+          },
+          {
+            "x1": 83.2,
+            "y1": 27.0,
+            "x2": 63.6,
+            "y2": 31.1
+          },
+          {
+            "x1": 63.6,
+            "y1": 31.1,
+            "x2": 61.5,
+            "y2": 51.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 44.2,
+            "y": 66.0,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-cyclopentylidenemethanamine"
+    },
+    "amine": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 26.9,
+            "y1": 51.0,
+            "x2": 39.0,
+            "y2": 58.0
+          },
+          {
+            "x1": 49.4,
+            "y1": 58.0,
+            "x2": 61.5,
+            "y2": 51.0
+          },
+          {
+            "x1": 61.5,
+            "y1": 51.0,
+            "x2": 79.8,
+            "y2": 59.2
+          },
+          {
+            "x1": 79.8,
+            "y1": 59.2,
+            "x2": 93.1,
+            "y2": 44.3
+          },
+          {
+            "x1": 93.1,
+            "y1": 44.3,
+            "x2": 83.2,
+            "y2": 27.0
+          },
+          {
+            "x1": 83.2,
+            "y1": 27.0,
+            "x2": 63.6,
+            "y2": 31.1
+          },
+          {
+            "x1": 63.6,
+            "y1": 31.1,
+            "x2": 61.5,
+            "y2": 51.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 44.2,
+            "y": 66.0,
+            "t": "NH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-methylcyclopentanamine"
+    },
+    "ol": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.2,
+            "y1": 30.8,
+            "x2": 37.2,
+            "y2": 42.9
+          },
+          {
+            "x1": 46.2,
+            "y1": 48.1,
+            "x2": 60.2,
+            "y2": 48.1
+          },
+          {
+            "x1": 60.2,
+            "y1": 48.1,
+            "x2": 58.8,
+            "y2": 62.0
+          },
+          {
+            "x1": 60.2,
+            "y1": 48.1,
+            "x2": 58.1,
+            "y2": 28.2
+          },
+          {
+            "x1": 58.1,
+            "y1": 28.2,
+            "x2": 76.4,
+            "y2": 20.0
+          },
+          {
+            "x1": 76.4,
+            "y1": 20.0,
+            "x2": 89.8,
+            "y2": 34.9
+          },
+          {
+            "x1": 89.8,
+            "y1": 34.9,
+            "x2": 79.8,
+            "y2": 52.2
+          },
+          {
+            "x1": 79.8,
+            "y1": 52.2,
+            "x2": 60.2,
+            "y2": 48.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.2,
+            "y": 53.1,
+            "t": "NH",
+            "size": 13
+          },
+          {
+            "x": 58.2,
+            "y": 73.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(methylamino)cyclopentan-1-ol"
+    }
+  },
+  "u10-qb-gabriel-no": {
+    "sec": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 47.9,
+            "y2": 42.0
+          },
+          {
+            "x1": 37.5,
+            "y1": 42.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 44.0,
+            "t": "NH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-methylpropan-1-amine"
+    },
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 39.1,
+            "t": "NH_2",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclohexylmethanamine"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.4,
+            "y1": 58.0,
+            "x2": 35.5,
+            "y2": 51.0
+          },
+          {
+            "x1": 35.5,
+            "y1": 51.0,
+            "x2": 52.8,
+            "y2": 61.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 61.0,
+            "x2": 70.2,
+            "y2": 51.0
+          },
+          {
+            "x1": 70.2,
+            "y1": 51.0,
+            "x2": 88.4,
+            "y2": 59.2
+          },
+          {
+            "x1": 88.4,
+            "y1": 59.2,
+            "x2": 101.8,
+            "y2": 44.3
+          },
+          {
+            "x1": 101.8,
+            "y1": 44.3,
+            "x2": 91.8,
+            "y2": 27.0
+          },
+          {
+            "x1": 91.8,
+            "y1": 27.0,
+            "x2": 72.3,
+            "y2": 31.1
+          },
+          {
+            "x1": 72.3,
+            "y1": 31.1,
+            "x2": 70.2,
+            "y2": 51.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.2,
+            "y": 66.0,
+            "t": "NH_2",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-cyclopentylethan-1-amine"
+    }
+  },
+  "u10-qb-start": {
+    "c3": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 20.5,
+            "y1": 26.7,
+            "x2": 26.4,
+            "y2": 36.8
+          },
+          {
+            "x1": 26.4,
+            "y1": 36.8,
+            "x2": 43.2,
+            "y2": 36.7
+          },
+          {
+            "x1": 43.2,
+            "y1": 36.7,
+            "x2": 51.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 51.7,
+            "y1": 51.2,
+            "x2": 68.4,
+            "y2": 51.2
+          },
+          {
+            "x1": 68.4,
+            "y1": 51.2,
+            "x2": 76.9,
+            "y2": 65.7,
+            "order": 2
+          },
+          {
+            "x1": 76.9,
+            "y1": 65.7,
+            "x2": 93.7,
+            "y2": 65.6
+          },
+          {
+            "x1": 93.7,
+            "y1": 65.6,
+            "x2": 102.0,
+            "y2": 51.1,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 51.1,
+            "x2": 93.6,
+            "y2": 36.6
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.6,
+            "x2": 76.8,
+            "y2": 36.6,
+            "order": 2
+          },
+          {
+            "x1": 76.8,
+            "y1": 36.6,
+            "x2": 68.4,
+            "y2": 51.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 27.3,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(3-bromopropyl)benzene"
+    },
+    "c4": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 22.2,
+            "y1": 26.0,
+            "x2": 32.0,
+            "y2": 25.9
+          },
+          {
+            "x1": 32.0,
+            "y1": 25.9,
+            "x2": 39.0,
+            "y2": 38.0
+          },
+          {
+            "x1": 39.0,
+            "y1": 38.0,
+            "x2": 53.0,
+            "y2": 38.0
+          },
+          {
+            "x1": 53.0,
+            "y1": 38.0,
+            "x2": 60.0,
+            "y2": 50.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 50.0,
+            "x2": 74.0,
+            "y2": 50.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 50.0,
+            "x2": 81.1,
+            "y2": 62.1,
+            "order": 2
+          },
+          {
+            "x1": 81.1,
+            "y1": 62.1,
+            "x2": 95.0,
+            "y2": 62.0
+          },
+          {
+            "x1": 95.0,
+            "y1": 62.0,
+            "x2": 102.0,
+            "y2": 49.9,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 49.9,
+            "x2": 95.0,
+            "y2": 37.8
+          },
+          {
+            "x1": 95.0,
+            "y1": 37.8,
+            "x2": 81.0,
+            "y2": 37.9,
+            "order": 2
+          },
+          {
+            "x1": 81.0,
+            "y1": 37.9,
+            "x2": 74.0,
+            "y2": 50.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 31.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(4-bromobutyl)benzene"
+    },
+    "c2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.0,
+            "y1": 60.6,
+            "x2": 34.8,
+            "y2": 53.8
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 51.6,
+            "y2": 63.4
+          },
+          {
+            "x1": 51.6,
+            "y1": 63.4,
+            "x2": 68.4,
+            "y2": 53.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 53.6,
+            "x2": 85.2,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 53.5
+          },
+          {
+            "x1": 102.0,
+            "y1": 53.5,
+            "x2": 101.9,
+            "y2": 34.1,
+            "order": 2
+          },
+          {
+            "x1": 101.9,
+            "y1": 34.1,
+            "x2": 85.1,
+            "y2": 24.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 24.5,
+            "x2": 68.3,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 34.2,
+            "x2": 68.4,
+            "y2": 53.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 68.5,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2-bromoethyl)benzene"
+    }
+  },
+  "u10-qc-dz-which": {
+    "aryl": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 53.8,
+            "x2": 29.8,
+            "y2": 60.6
+          },
+          {
+            "x1": 39.9,
+            "y1": 60.5,
+            "x2": 51.6,
+            "y2": 53.7
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.5,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 51.5,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
+          },
+          {
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.1,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 34.2,
+            "x2": 85.2,
+            "y2": 53.6
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.6,
+            "x2": 97.0,
+            "y2": 60.3
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.6,
+            "x2": 68.4,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 63.3,
+            "x2": 51.6,
+            "y2": 53.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.8,
+            "y": 68.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 68.2,
+            "t": "NH_2",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methoxyaniline"
+    },
+    "sec": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 63.5,
+            "x2": 34.8,
+            "y2": 53.8
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 46.6,
+            "y2": 60.5
+          },
+          {
+            "x1": 56.6,
+            "y1": 60.5,
+            "x2": 68.4,
+            "y2": 53.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 53.6,
+            "x2": 85.2,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 53.5
+          },
+          {
+            "x1": 102.0,
+            "y1": 53.5,
+            "x2": 101.9,
+            "y2": 34.1,
+            "order": 2
+          },
+          {
+            "x1": 101.9,
+            "y1": 34.1,
+            "x2": 85.1,
+            "y2": 24.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 24.5,
+            "x2": 68.3,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 34.2,
+            "x2": 68.4,
+            "y2": 53.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 51.6,
+            "y": 68.4,
+            "t": "NH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-ethylaniline"
+    },
+    "bn": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 39.1,
+            "t": "NH_2",
+            "size": 13
+          }
+        ]
+      },
+      "name": "phenylmethanamine"
+    }
+  },
+  "u10-qc-warm": {
+    "oh": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 29.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylphenol"
+    },
+    "nh2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 29.0,
+            "t": "NH_2",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylaniline"
+    },
+    "cl": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 29.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-chloro-3-methylbenzene"
+    }
+  },
+  "u10-qc-space-basicity": {
+    "anil": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.2,
+            "y1": 61.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 69.0,
+            "t": "NH_2",
+            "size": 13
+          }
+        ]
+      },
+      "name": "aniline"
+    },
+    "acet": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 63.5,
+            "x2": 34.8,
+            "y2": 53.8
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 34.7,
+            "y2": 40.2,
+            "order": 2
+          },
+          {
+            "x1": 34.8,
+            "y1": 53.8,
+            "x2": 46.6,
+            "y2": 60.5
+          },
+          {
+            "x1": 56.6,
+            "y1": 60.5,
+            "x2": 68.4,
+            "y2": 53.6
+          },
+          {
+            "x1": 68.4,
+            "y1": 53.6,
+            "x2": 85.2,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 53.5
+          },
+          {
+            "x1": 102.0,
+            "y1": 53.5,
+            "x2": 101.9,
+            "y2": 34.1,
+            "order": 2
+          },
+          {
+            "x1": 101.9,
+            "y1": 34.1,
+            "x2": 85.1,
+            "y2": 24.5
+          },
+          {
+            "x1": 85.1,
+            "y1": 24.5,
+            "x2": 68.3,
+            "y2": 34.2,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 34.2,
+            "x2": 68.4,
+            "y2": 53.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.7,
+            "y": 39.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 51.6,
+            "y": 68.4,
+            "t": "NH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N-phenylacetamide"
+    },
+    "bzam": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 92.0,
+            "y1": 31.9,
+            "x2": 85.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1,
+            "order": 2
+          },
+          {
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 26.7,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 95.0,
+            "y": 31.7,
+            "t": "NH_2",
+            "size": 13
+          },
+          {
+            "x": 95.0,
+            "y": 66.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzamide"
+    }
+  },
+  "u10-qc-draw": {
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 55.7,
+            "x2": 88.1,
+            "y2": 63.8
+          },
+          {
+            "x1": 88.1,
+            "y1": 63.8,
+            "x2": 74.1,
+            "y2": 55.9
+          },
+          {
+            "x1": 74.1,
+            "y1": 55.9,
+            "x2": 60.2,
+            "y2": 64.0
+          },
+          {
+            "x1": 60.2,
+            "y1": 64.0,
+            "x2": 46.1,
+            "y2": 56.0,
+            "order": 2
+          },
+          {
+            "x1": 46.1,
+            "y1": 56.0,
+            "x2": 46.0,
+            "y2": 39.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 39.9,
+            "x2": 36.2,
+            "y2": 34.3
+          },
+          {
+            "x1": 27.8,
+            "y1": 29.6,
+            "x2": 22.2,
+            "y2": 26.4,
+            "order": 3
+          },
+          {
+            "x1": 46.0,
+            "y1": 39.9,
+            "x2": 59.9,
+            "y2": 31.8,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 31.8,
+            "x2": 74.0,
+            "y2": 39.7
+          },
+          {
+            "x1": 74.0,
+            "y1": 39.7,
+            "x2": 74.1,
+            "y2": 55.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 32.0,
+            "y": 37.0,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 41.0,
+            "y": 30.5,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 29.0,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-ethylbenzenediazonium"
+    },
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 65.9,
+            "x2": 85.2,
+            "y2": 65.9
+          },
+          {
+            "x1": 85.2,
+            "y1": 65.9,
+            "x2": 76.8,
+            "y2": 51.3
+          },
+          {
+            "x1": 76.8,
+            "y1": 51.3,
+            "x2": 85.3,
+            "y2": 36.7
+          },
+          {
+            "x1": 85.3,
+            "y1": 36.7,
+            "x2": 76.9,
+            "y2": 22.1,
+            "order": 2
+          },
+          {
+            "x1": 76.9,
+            "y1": 22.1,
+            "x2": 60.1,
+            "y2": 22.1
+          },
+          {
+            "x1": 60.1,
+            "y1": 22.1,
+            "x2": 51.6,
+            "y2": 36.6,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 36.6,
+            "x2": 39.9,
+            "y2": 36.6
+          },
+          {
+            "x1": 29.8,
+            "y1": 36.5,
+            "x2": 23.0,
+            "y2": 36.5,
+            "order": 3
+          },
+          {
+            "x1": 51.6,
+            "y1": 36.6,
+            "x2": 60.0,
+            "y2": 51.2
+          },
+          {
+            "x1": 60.0,
+            "y1": 51.2,
+            "x2": 76.8,
+            "y2": 51.3,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.8,
+            "y": 41.5,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 43.8,
+            "y": 35.0,
+            "t": "+",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 41.5,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-ethylbenzenediazonium"
+    },
+    "amine": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 34.8,
+            "y2": 24.7
+          },
+          {
+            "x1": 34.8,
+            "y1": 24.7,
+            "x2": 51.6,
+            "y2": 34.3
+          },
+          {
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
+          },
+          {
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 97.0,
+            "y2": 60.4
+          },
+          {
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 68.3,
+            "t": "NH_2",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-ethylaniline"
+    }
+  },
+  "u10-qd-family": {
+    "cn": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 97.0,
+            "y1": 22.7,
+            "x2": 85.2,
+            "y2": 29.5,
+            "order": 3
+          },
+          {
+            "x1": 85.2,
+            "y1": 29.5,
+            "x2": 68.4,
+            "y2": 39.1
+          },
+          {
+            "x1": 68.4,
+            "y1": 39.1,
+            "x2": 68.3,
+            "y2": 58.5,
+            "order": 2
+          },
+          {
+            "x1": 68.3,
+            "y1": 58.5,
+            "x2": 51.5,
+            "y2": 68.2
+          },
+          {
+            "x1": 51.5,
+            "y1": 68.2,
+            "x2": 34.7,
+            "y2": 58.5,
+            "order": 2
+          },
+          {
+            "x1": 34.7,
+            "y1": 58.5,
+            "x2": 34.8,
+            "y2": 39.1
+          },
+          {
+            "x1": 34.8,
+            "y1": 39.1,
+            "x2": 23.0,
+            "y2": 32.3
+          },
+          {
+            "x1": 34.8,
+            "y1": 39.1,
+            "x2": 51.6,
+            "y2": 29.4,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 29.4,
+            "x2": 68.4,
+            "y2": 39.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 24.8,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 34.3,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-chlorobenzonitrile"
+    },
+    "br": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.6,
+            "y1": 27.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.4,
+            "y": 29.0,
+            "t": "Cl",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 29.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-3-chlorobenzene"
+    },
+    "oh": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.6,
+            "y1": 27.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.4,
+            "y": 29.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 29.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-chlorophenol"
+    },
+    "i": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.6,
+            "y1": 27.0,
+            "x2": 42.7,
+            "y2": 34.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 54.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 64.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.0,
+            "x2": 77.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 89.4,
+            "y2": 27.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 24.0,
+            "x2": 42.7,
+            "y2": 34.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.4,
+            "y": 29.0,
+            "t": "Cl",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 29.0,
+            "t": "I",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-chloro-3-iodobenzene"
+    }
+  },
+  "u10-qd-temp": {
+    "meta": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 93.5,
+            "y1": 69.0,
+            "x2": 84.0,
+            "y2": 52.4
+          },
+          {
+            "x1": 84.0,
+            "y1": 52.4,
+            "x2": 93.6,
+            "y2": 35.8
+          },
+          {
+            "x1": 84.0,
+            "y1": 52.4,
+            "x2": 64.8,
+            "y2": 52.3
+          },
+          {
+            "x1": 64.8,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 68.9,
+            "order": 2
+          },
+          {
+            "x1": 55.2,
+            "y1": 68.9,
+            "x2": 36.0,
+            "y2": 68.9
+          },
+          {
+            "x1": 36.0,
+            "y1": 68.9,
+            "x2": 26.4,
+            "y2": 52.2,
+            "order": 2
+          },
+          {
+            "x1": 26.4,
+            "y1": 52.2,
+            "x2": 36.0,
+            "y2": 35.6
+          },
+          {
+            "x1": 36.0,
+            "y1": 35.6,
+            "x2": 29.3,
+            "y2": 24.0
+          },
+          {
+            "x1": 36.0,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 35.7,
+            "order": 2
+          },
+          {
+            "x1": 55.2,
+            "y1": 35.7,
+            "x2": 64.8,
+            "y2": 52.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.5,
+            "y": 24.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-3-(propan-2-yl)benzene"
+    },
+    "para": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 92.7,
+            "y2": 44.0
+          },
+          {
+            "x1": 92.7,
+            "y1": 44.0,
+            "x2": 102.0,
+            "y2": 27.9
+          },
+          {
+            "x1": 92.7,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 64.6,
+            "y2": 60.2
+          },
+          {
+            "x1": 64.6,
+            "y1": 60.2,
+            "x2": 46.0,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 36.7,
+            "y2": 44.0
+          },
+          {
+            "x1": 36.7,
+            "y1": 44.0,
+            "x2": 23.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 36.7,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 64.7,
+            "y2": 27.8
+          },
+          {
+            "x1": 64.7,
+            "y1": 27.8,
+            "x2": 74.0,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 49.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-4-(propan-2-yl)benzene"
+    },
+    "ortho": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 26.4,
+            "y1": 69.0,
+            "x2": 36.0,
+            "y2": 52.3
+          },
+          {
+            "x1": 36.0,
+            "y1": 52.3,
+            "x2": 26.3,
+            "y2": 35.7
+          },
+          {
+            "x1": 36.0,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 52.3
+          },
+          {
+            "x1": 55.2,
+            "y1": 52.3,
+            "x2": 64.9,
+            "y2": 68.9,
+            "order": 2
+          },
+          {
+            "x1": 64.9,
+            "y1": 68.9,
+            "x2": 84.1,
+            "y2": 68.9
+          },
+          {
+            "x1": 84.1,
+            "y1": 68.9,
+            "x2": 93.7,
+            "y2": 52.2,
+            "order": 2
+          },
+          {
+            "x1": 93.7,
+            "y1": 52.2,
+            "x2": 84.0,
+            "y2": 35.6
+          },
+          {
+            "x1": 84.0,
+            "y1": 35.6,
+            "x2": 64.8,
+            "y2": 35.6,
+            "order": 2
+          },
+          {
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 58.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 64.8,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 52.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 55.1,
+            "y": 24.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-2-(propan-2-yl)benzene"
     }
   }
 };
@@ -27003,57 +36293,58 @@ export const U10_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, N
       "figure": {
         "bonds": [
           {
-            "x1": 60.0,
-            "y1": 30.4,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 79.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 31.2,
+            "x": 80.5,
+            "y": 49.0,
             "t": "NO_2",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },

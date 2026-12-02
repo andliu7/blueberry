@@ -130,9 +130,13 @@ resonance).
 
 Order note: the outline delivers spectroscopy as lesson 1 of the course (D1, C2); the game has it
 as Unit 6. Outline section 4 says the timetable edge into alcohols is deliberately not a
-prerequisite, so the unit can sit anywhere. Nothing in it needs Units 1 to 5 except the spaced
-items. Kept as Unit 6 (**ASK** if the owner wants Stage A unlocked from the start, as the
-pathway note "parallel track" suggests).
+prerequisite. The plan still leans on earlier units (*corrected 13 Nov*: this note used to say
+nothing did): u6-shift assumes u2:induction, u6-rxn-spectra plays a Friedel-Crafts acylation
+(Unit 3) and two Unit 5 oxidations plus a Jones drawing, and quiz C carries a Unit 5 item.
+Stage A assumes only Unit 0 primers, plus one Unit 1 item in quiz A. Kept as Unit 6 (**ASK** if
+the owner wants Stage A unlocked from the start, as the pathway note "parallel track" suggests;
+that needs u0:functional-groups, u0:symmetry and u0:hybridization written first and
+u6-qa-space-u1-conj moved to quiz B, with Stage B left behind Unit 2 and Stage C behind Unit 5).
 
 ## Stages
 
@@ -151,9 +155,12 @@ checkpoint-unit draw, as the Unit 2 plan also asks; pins in `reactions.test.ts` 
 **ASK**); u6-ms becomes a `branch`; `SECTION_ENDS` gains `"u6-cnmr": "Formula, bonds and carbons"`,
 `"u6-shift": "Reading a proton spectrum"`, `"u6-rxn-spectra": "Structure determination"` and loses
 the side-quest-only `"u6-uv"` entry. `EXAM_SOURCES` for `u6` becomes every spine lesson plus named
-side-quest ids (Checkpoints, below). The nine product questions move from the Challenge extras
-(`CHALLENGE_EXTRAS`, `U6_NMR_PRODUCT_KEY`) to the u6-rxn-spectra pool (**ASK**: the Challenge then
-draws them through that node as it does any lesson).
+side-quest ids (Checkpoints, below). Six of the nine product questions move from the Challenge
+extras (`CHALLENGE_EXTRAS`, `U6_NMR_PRODUCT_KEY`) to the u6-rxn-spectra pool (**ASK**: the
+Challenge then draws them through that node as it does any lesson). *Changed 9 Nov*: the other
+three (ketone-reduction, aryl-ketone-reduction, fischer) use NaBH4 and Fischer esterification,
+which Units 7 and 8 teach. They stay out of this lesson and come back as spaced items in
+u7-quiz-a and u8-quiz-c.
 
 Fallback if MS stays on the spine: Stage A becomes u6-dou, u6-ms, u6-ir and u6-cnmr opens Stage B
 (four spine lessons there); nothing else changes.
@@ -621,8 +628,11 @@ assumes `u6:integration`, `u6:n-plus-1`, `u6:shift-ranges`. u6-isomers assumes `
   questions. Figure: start and product skeletal structures, each beside its stick spectrum.
 - First step (fade line): "First step: compare the two formulas and say what was added or lost."
 - Practice (play order): **NEW u6-rx-meet** mcq L0; **NEW u6-rx-ir-change** mcq L1 (hydroboration
-  of but-1-ene: which band appears); **NEW u6-rx-why-oh** mcq L1; the nine product questions
-  `u6-nmr-prod-*` nmrProduct L2 (*moved* from the Challenge extras, **ASK**); **NEW
+  of but-1-ene: which band appears); **NEW u6-rx-why-oh** mcq L1; six of the nine product
+  questions `u6-nmr-prod-*` nmrProduct L2 (*moved* from the Challenge extras, **ASK**): the ones
+  whose reaction is Orgo I or Units 3 and 5 (hydroboration, markovnikov-hbr, sn2-cyanide,
+  fc-acylation, alcohol-oxidation, aldehyde-oxidation). The three that need Unit 7 or 8
+  (ketone-reduction, aryl-ketone-reduction, fischer) are held back, *changed 9 Nov*; **NEW
   u6-rx-draw-ketone** draw L3 ("Cyclohexanol with Jones gives C6H10O: a strong band near 1715, four
   ¹³C signals. Draw it." Key cyclohexanone `O=C1CCCCC1`, derived 4 ¹³C signals, model band 1715;
   cyclohexanol also gives 4, so the IR is what decides).
@@ -708,7 +718,7 @@ Every spaced item is new, never a copy.
 | u6-pieces | 1 | 3 | 2 | 1 | u6-pc-para, u6-pc-draw-ether |
 | u6-isomers | 1 | 2 | 3 | 1 | u6-iso-ester, u6-iso-draw |
 | u6-solve | 0 | 1 | 3 | 2 | u6-solve-scaffold, u6-solve-tbuoh, u6-solve-cumene |
-| u6-rxn-spectra | 1 | 2 | 9 | 1 | the nine `u6-nmr-prod-*`, u6-rx-draw-ketone |
+| u6-rxn-spectra | 1 | 2 | 6 | 1 | the six `u6-nmr-prod-*` kept here, u6-rx-draw-ketone |
 
 Harder means more steps (formula plus three spectra) or less scaffolding (no F18 boxes), never a
 rarer compound. No item asks for arithmetic beyond the degrees formula and scaling a ratio, which
@@ -752,6 +762,9 @@ splitting; (4) the predictor puts methoxyacetone's CH2 at 4.85 ppm and ethyl for
 both to verify against a cited table; only orders are taught.
 
 ## Open questions for the owner
+
+Default for every open question in this plan, the list below and the ones inside the lesson blocks, added 9 Nov. Signing off this unit in `CURRICULUM-OVERVIEW.md` approves the stages, lessons and order. It does not answer these. Until Andrew answers one: (1) if the plan writes a proposal beside the question, the builder builds the proposal and lists it in the build report so it can be reversed; (2) if there is no proposal, that part is not built; (3) if the question is a chemical claim RDKit cannot derive, no student sees the claim until a source is cited.
+
 - ASK: Change Unit 6's five `gate` nodes to `spine` so it plays as a lesson unit with stages (same
   question as Unit 2; moves the spine pin in `reactions.test.ts`)?
 - ASK: Demote mass spectrometry to a side quest? It carries no measured exam weight and is not in
@@ -760,20 +773,47 @@ both to verify against a cited table; only orders are taught.
   u6-rxn-spectra, side quest u6-topicity)? Stage C is the 10-point exam page and has nothing today.
 - ASK: Show chemical shift values to students at all? Every value would be a cited range plus the
   labelled prediction from the Spectra tab; only orders are graded.
-- ASK: Move the nine product-from-NMR questions out of the Challenge into u6-rxn-spectra (they then
-  still reach the Challenge through that node)? Both files involved (`nmrProduct.ts`,
+- ASK: Move six of the nine product-from-NMR questions out of the Challenge into u6-rxn-spectra
+  (they then still reach the Challenge through that node), and hold the two NaBH4 questions and
+  the Fischer question for Units 7 and 8? Both files involved (`nmrProduct.ts`,
   `gen_spectra.py`) touch the Spectra run's area.
 - ASK: Should the unit exam draw u6-ir (STATUS open item)? This plan says yes, 2 items.
 - ASK: A `spectroscopy` cause category in `causes.ts`, or file the ten NEW causes under `route`?
 - ASK: An "order the steps" item kind for the six-step procedure, or a match board?
 - ASK: Keep u6-ir-1500 (fingerprint region) or drop it as low ROI?
-- ASK: Fragmentation (Chad 14.6a to c) and complex splitting (Chad 15.7): leave out, or later side
-  quests?
+- ASK: Fragmentation (Chad 14.6a to c), complex splitting (Chad 15.7) and coupling constants:
+  leave out, or later side quests? Khan's proton NMR lesson has a video on each of the last two
+  (read 13 Nov), so leaving them out leaves two Khan videos with no home.
 - ASK: Add a concept `equivalence_by_symmetry` to `CONCEPTS`, introduced here?
 - ASK: Where do u0:functional-groups and u0:symmetry primers live (Unit 0's file or Unit 6's)?
 - ASK: The style guide's "no arithmetic" rule: DoU and ratio scaling are arithmetic the exam asks
   for. Allowed here?
 - ASK: Unlock Stage A from the start (the outline teaches spectroscopy in lesson 1 and the pathway
-  note calls the unit a parallel track), or keep it behind Unit 5?
+  note calls the unit a parallel track), or keep it behind Unit 5? Stage A only: Stage B needs
+  u2:induction and Stage C needs Units 3 and 5 (see the order note under the header).
 - ASK: A structure generator for draw-key uniqueness (for example MAYGEN), or hand-written isomer
   lists per item?
+
+## Standing-rule check, 9 Nov 2026
+
+Checked against the owner's rules of 29 Sep, 29 Oct and 3 Nov. What broke a rule is fixed above
+and listed here.
+
+| Rule | Result |
+|---|---|
+| Naming must pay off on a test | Holds. No naming item. |
+| Context before ortho, meta, para | Holds. Ring positions appear only in spaced items that follow Unit 2. |
+| One part at a time | **Fixed.** u6-rxn-spectra was to play all nine product questions. Three of them run a reaction the learner has not met by Unit 6 (two NaBH4 reductions, one Fischer esterification). Those three are held for Units 7 and 8. u6-solve, the full structure problem, comes after every observable has its own lesson. |
+| No "too close to call" answer | Holds. Every L3 key must be the only isomer that fits the data (generator rule 10). |
+| Draw structures | Holds. All 57 MCQs have a figure or drawn options. u6-ms-formula asks for a formula because a formula is the answer. |
+
+## Built against planned, rechecked 13 Nov 2026
+
+Counted from `src/game/demo/pathwayMap.ts` and `src/game/content/u6/pools.ts` on 13 Nov 2026; the map is unchanged since 4 Nov.
+
+- Built and playable: 7 lessons (five `gate` nodes: u6-dou, u6-ir, u6-cnmr, u6-ms, u6-hnmr; two
+  side quests: u6-uv, u6-2d) with 57 pool items; nine product questions played only by the
+  Challenge; a guide and a section deck.
+- Planned and not built: seven lessons (u6-split, u6-shift, u6-topicity, u6-pieces, u6-isomers,
+  u6-solve, u6-rxn-spectra). All of Stage C, the 10-point page on every exam, is in this list.
+  Also three stage quizzes with chests, the lesson chain, and the change from `gate` to `spine`.

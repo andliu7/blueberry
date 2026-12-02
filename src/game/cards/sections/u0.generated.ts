@@ -16,16 +16,24 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u0-controls:idea:u0-ctl-tap",
     "lesson": "u0-controls",
     "kind": "idea",
-    "front": "An alcohol is ____. Tap that group to pick it.",
+    "front": "An alcohol is ____, so look for an O that carries an H. Tap that group to pick it.",
     "back": "an O-H on an sp3 carbon",
     "why": "An alcohol is an O-H on an sp3 carbon."
+  },
+  {
+    "id": "sec:u0-controls:idea:u0-ctl-match",
+    "lesson": "u0-controls",
+    "kind": "idea",
+    "front": "A formula counts every atom. More bonds between two carbons leaves room for fewer H, because ____",
+    "back": "each carbon still makes only four bonds.",
+    "why": "More bonds between two carbons leaves room for fewer H, because each carbon still makes only four bonds."
   },
   {
     "id": "sec:u0-controls:slip:u0-ctl-tap",
     "lesson": "u0-controls",
     "kind": "slip",
     "front": "Spot the slip: Calling any molecule with an O in it an alcohol.",
-    "back": "An alcohol needs an O-H on an sp3 carbon.",
+    "back": "An alcohol needs an O-H on an sp3 carbon, so an O with no H on it does not count.",
     "why": "An alcohol is an O-H on an sp3 carbon."
   },
   {
@@ -33,7 +41,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-controls",
     "kind": "slip",
     "front": "Spot the slip: Drawing the O between the two carbons.",
-    "back": "That is dimethyl ether. Ethanol keeps its O-H on the end.",
+    "back": "That is dimethyl ether, because its O sits between the carbons. Ethanol keeps its O-H on the end.",
     "why": "an O-H on the end"
   },
   {
@@ -41,8 +49,8 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-controls",
     "kind": "slip",
     "front": "Spot the slip: Giving ethene and ethyne the same H count as ethane.",
-    "back": "Each extra bond between the carbons takes the place of two H.",
-    "why": "More bonds between two carbons leaves room for fewer H."
+    "back": "Each extra bond between the carbons takes the place of two H, since every carbon still stops at four bonds.",
+    "why": "because each carbon still makes only four bonds"
   },
   {
     "id": "sec:u0-bonding:rx0",
@@ -50,7 +58,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "ammonia, with H⁺: what forms?",
     "back": "ammonium",
-    "why": "Ammonia keeps one lone pair; give it an H⁺ and N carries +1.",
+    "why": "Ammonia keeps one lone pair. Give it an H⁺ and N carries +1.",
     "fig": 0,
     "reactants": [
       "N"
@@ -63,25 +71,41 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u0-bonding:idea:u0-bond-fc-nh4",
     "lesson": "u0-bonding",
     "kind": "idea",
-    "front": "Formal charge is the valence electrons an atom brought, ____.",
+    "front": "Formal charge is the valence electrons an atom brought, ____, so an atom that owns one extra electron is minus 1.",
     "back": "minus the electrons it owns",
     "why": "Formal charge is valence electrons minus the electrons the atom owns."
+  },
+  {
+    "id": "sec:u0-bonding:idea:u0-bond-lp-water",
+    "lesson": "u0-bonding",
+    "kind": "idea",
+    "front": "A neutral O makes two bonds and keeps two lone pairs, because ____",
+    "back": "two bonds use 2 of its 6 valence electrons.",
+    "why": "Neutral O makes two bonds and keeps two lone pairs"
+  },
+  {
+    "id": "sec:u0-bonding:idea:u0-bond-lp-nh3",
+    "lesson": "u0-bonding",
+    "kind": "idea",
+    "front": "Three bonds use 3 of nitrogen's 5 valence electrons. The last 2 stay as one lone pair, so ____",
+    "back": "a neutral N makes three bonds and keeps one pair.",
+    "why": "Neutral N makes three bonds and keeps one lone pair, since three bonds use 3 of its 5 valence electrons."
   },
   {
     "id": "sec:u0-resonance:idea:u0-res-moves",
     "lesson": "u0-resonance",
     "kind": "idea",
-    "front": "Resonance contributors keep every atom in place. ____.",
+    "front": "Resonance contributors keep every atom in place. ____, which is why the drawings are one molecule.",
     "back": "Only electrons move",
-    "why": "Only electrons move: lone pairs and pi bonds."
+    "why": "so only electrons move, and the ones that move are lone pairs and pi bonds."
   },
   {
     "id": "sec:u0-resonance:slip:u0-res-moves",
     "lesson": "u0-resonance",
     "kind": "slip",
     "front": "Spot the slip: Drawing resonance by moving an atom.",
-    "back": "Keep the skeleton still. Move only lone pairs and pi bonds.",
-    "why": "Only electrons move: lone pairs and pi bonds."
+    "back": "Keep the skeleton still, since contributors have the same atoms joined the same way. Move only lone pairs and pi bonds.",
+    "why": "so only electrons move, and the ones that move are lone pairs and pi bonds."
   },
   {
     "id": "sec:u0-acids:rx0",
@@ -89,7 +113,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "acetic acid, with −H⁺: what forms?",
     "back": "acetate",
-    "why": "Acetic acid gives up its O-H proton; acetate shares the charge over two O.",
+    "why": "Acetic acid gives up its O-H proton. Acetate shares the charge over two O.",
     "fig": 0,
     "reactants": [
       "CC(=O)O"
@@ -102,25 +126,49 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u0-acids:idea:u0-acid-sort",
     "lesson": "u0-acids",
     "kind": "idea",
-    "front": "____ means a stronger acid.",
+    "front": "____ means a stronger acid, because it gives up its H⁺ more easily.",
     "back": "Lower pKa",
-    "why": "Lower pKa, stronger acid."
+    "why": "A lower pKa means a stronger acid."
+  },
+  {
+    "id": "sec:u0-acids:idea:u0-acid-cb-acetic",
+    "lesson": "u0-acids",
+    "kind": "idea",
+    "front": "A conjugate base is the acid with one H⁺ taken off, so ____",
+    "back": "acetic acid's is acetate.",
+    "why": "A conjugate base is the acid minus one H⁺."
+  },
+  {
+    "id": "sec:u0-acids:idea:u0-acid-equilibrium",
+    "lesson": "u0-acids",
+    "kind": "idea",
+    "front": "Acid and base react toward the weaker acid and the weaker base, so ____",
+    "back": "compare the pKa on each side.",
+    "why": "Acid and base react toward the weaker acid and weaker base."
   },
   {
     "id": "sec:u0-acids:slip:u0-acid-stronger",
     "lesson": "u0-acids",
     "kind": "slip",
     "front": "Spot the slip: Picking the acid with the bigger pKa as the stronger one.",
-    "back": "It is the other way round: lower pKa, stronger acid.",
-    "why": "Lower pKa, stronger acid."
+    "back": "It is the other way round. The acid that gives up its H⁺ more easily has the lower pKa, and it is the stronger one.",
+    "why": "A lower pKa means a stronger acid."
   },
   {
     "id": "sec:u0-nuc-elec:idea:u0-ne-hydroxide",
     "lesson": "u0-nuc-elec",
     "kind": "idea",
-    "front": "A nucleophile ____.",
+    "front": "A nucleophile ____, so look for a lone pair.",
     "back": "gives a pair of electrons",
     "why": "A nucleophile gives a pair of electrons."
+  },
+  {
+    "id": "sec:u0-nuc-elec:idea:u0-ne-acetone",
+    "lesson": "u0-nuc-elec",
+    "kind": "idea",
+    "front": "In every aldehyde and ketone, the carbonyl carbon is the electrophile, because ____",
+    "back": "O pulls on the C=O.",
+    "why": "The carbonyl carbon is the electrophile in every aldehyde and ketone, because O pulls on the C=O and leaves it delta plus."
   },
   {
     "id": "sec:u0-arrows:rx0",
@@ -128,7 +176,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "hydroxide + bromomethane, with SN2: what forms?",
     "back": "methanol",
-    "why": "Two arrows, one step: the O lone pair makes a C-O bond as the C-Br bond leaves with Br.",
+    "why": "Two arrows, one step. The O lone pair makes a C-O bond as the C-Br bond leaves with Br.",
     "fig": 0,
     "reactants": [
       "[OH-]",
@@ -142,16 +190,24 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u0-arrows:idea:u0-arr-tail",
     "lesson": "u0-arrows",
     "kind": "idea",
-    "front": "A curved arrow always ____: a lone pair or a bond.",
+    "front": "A curved arrow always ____, either a lone pair or a bond, because it shows where electrons move.",
     "back": "starts at electrons",
-    "why": "An arrow always starts at electrons: a lone pair or a bond."
+    "why": "An arrow always starts at electrons, either a lone pair or a bond, because arrows show where electrons move."
+  },
+  {
+    "id": "sec:u0-arrows:idea:u0-arr-second",
+    "lesson": "u0-arrows",
+    "kind": "idea",
+    "front": "The leaving group takes the bond's two electrons with it, so ____",
+    "back": "bromide leaves with a minus.",
+    "why": "so bromide leaves holding both electrons"
   },
   {
     "id": "sec:u0-arrows:slip:u0-arr-tail",
     "lesson": "u0-arrows",
     "kind": "slip",
-    "front": "Spot the slip: Starting an arrow on the atom being attacked.",
-    "back": "Arrows start at electrons and end where the new bond forms.",
+    "front": "Spot the slip: Starting an arrow on the atom under attack.",
+    "back": "Arrows start at electrons and end where the new bond forms, because they track electrons, not atoms.",
     "why": "An arrow always starts at electrons"
   },
   {
@@ -160,7 +216,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "tert-butyl bromide, with t-BuO⁻, E2: what forms?",
     "back": "2-methylpropene",
-    "why": "A strong bulky base on a 3° bromide: E2 makes the alkene.",
+    "why": "A strong bulky base on a 3° bromide goes E2 and makes the alkene.",
     "fig": 0,
     "reactants": [
       "CC(C)(C)Br"
@@ -173,16 +229,24 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u0-subst-elim:idea:u0-se-degree",
     "lesson": "u0-subst-elim",
     "kind": "idea",
-    "front": "First, ____ bonded to the carbon that holds the leaving group.",
+    "front": "First, ____ bonded to the carbon that holds the leaving group, since that count is the carbon's class.",
     "back": "count the carbons",
-    "why": "Count the carbons bonded to the carbon that holds the leaving group."
+    "why": "Count the carbons bonded to the carbon that holds the leaving group, because that count is the class."
+  },
+  {
+    "id": "sec:u0-subst-elim:idea:u0-se-e2",
+    "lesson": "u0-subst-elim",
+    "kind": "idea",
+    "front": "A 3° carbon with a strong base goes E2, because ____",
+    "back": "three carbons block the backside.",
+    "why": "A strong base on a 3° carbon means E2, because three carbons block the backside."
   },
   {
     "id": "sec:u0-subst-elim:idea:u0-se-sn1",
     "lesson": "u0-subst-elim",
     "kind": "idea",
-    "front": "A 3° carbon with a weak nucleophile goes SN1: ____",
-    "back": "the leaving group leaves first.",
+    "front": "A 3° carbon with a weak nucleophile goes SN1. ____, so a 3° cation forms before water adds.",
+    "back": "The leaving group leaves first",
     "why": "the leaving group goes first (SN1)"
   },
   {
@@ -190,24 +254,40 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-subst-elim",
     "kind": "slip",
     "front": "Spot the slip: Calling a 3° bromide with a strong base an SN2.",
-    "back": "Strong base on a 3° carbon is E2.",
-    "why": "Strong base, 3° carbon: E2."
+    "back": "The crowded 3° carbon blocks backside attack, so a strong base pulls off a beta H instead. That is E2.",
+    "why": "A strong base on a 3° carbon means E2, because three carbons block the backside."
   },
   {
     "id": "sec:u0-stereo:idea:u0-st-count",
     "lesson": "u0-stereo",
     "kind": "idea",
-    "front": "A stereocentre is a carbon holding ____.",
+    "front": "A stereocentre is a carbon holding ____, so a carbon with two identical groups is not one.",
     "back": "four different groups",
     "why": "A stereocentre is a carbon with four different groups."
+  },
+  {
+    "id": "sec:u0-stereo:idea:u0-st-priority",
+    "lesson": "u0-stereo",
+    "kind": "idea",
+    "front": "Rank the groups by the atomic number of the attached atom, so ____",
+    "back": "O beats C.",
+    "why": "rank by the atomic number of the atom attached"
+  },
+  {
+    "id": "sec:u0-stereo:idea:u0-st-mirror",
+    "lesson": "u0-stereo",
+    "kind": "idea",
+    "front": "The mirror image of an R centre is S, because ____",
+    "back": "reflecting it reverses the turn.",
+    "why": "The mirror image of an R centre is S, because reflecting it reverses the turn."
   },
   {
     "id": "sec:u0-stereo:idea:u0-st-ez",
     "lesson": "u0-stereo",
     "kind": "idea",
-    "front": "On an alkene, top groups on opposite sides is E; ____",
-    "back": "same side is Z.",
-    "why": "Opposite sides is E; same side is Z."
+    "front": "On an alkene, compare the top group on each carbon, since CIP ranking picks them. Opposite sides is E. ____.",
+    "back": "Same side is Z",
+    "why": "Opposite sides is E, and same side is Z."
   },
   {
     "id": "sec:u0-preview:rx0",
@@ -215,7 +295,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "kind": "reaction",
     "front": "1,3-butadiene + ethene, with heat: what forms?",
     "back": "cyclohexene",
-    "why": "A first taste of Unit 1: a diene and a C=C close a six-membered ring.",
+    "why": "A first taste of Unit 1. A diene and a C=C close a six-membered ring.",
     "fig": 0,
     "reactants": [
       "C=CC=C",
@@ -229,16 +309,32 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u0-preview:idea:u0-pv-u1",
     "lesson": "u0-preview",
     "kind": "idea",
-    "front": "The Diels-Alder joins a diene and a C=C into a six-membered ring ____.",
+    "front": "In the Diels-Alder both new bonds form at once, so a diene and a C=C close into a six-membered ring ____.",
     "back": "in one step",
     "why": "The Diels-Alder joins a diene and a C=C into a cyclohexene in one step."
+  },
+  {
+    "id": "sec:u0-preview:idea:u0-pv-u2",
+    "lesson": "u0-preview",
+    "kind": "idea",
+    "front": "Benzene is aromatic because ____",
+    "back": "its flat ring of p orbitals holds six pi electrons, and that makes it extra stable.",
+    "why": "Benzene is aromatic"
+  },
+  {
+    "id": "sec:u0-preview:idea:u0-pv-u7",
+    "lesson": "u0-preview",
+    "kind": "idea",
+    "front": "Amines add to a carbonyl carbon and water leaves, giving an imine, so ____",
+    "back": "the C=O becomes a C=N.",
+    "why": "Amines add to the carbonyl carbon and water leaves, giving an imine."
   },
   {
     "id": "sec:u0-preview:slip:u0-pv-u3",
     "lesson": "u0-preview",
     "kind": "slip",
     "front": "Spot the slip: Expecting benzene to add Br₂ the way an alkene does.",
-    "back": "Aromatic rings substitute: Br replaces an H and the ring stays aromatic.",
+    "back": "Aromatic rings substitute, since adding would cost them their aromaticity. Br replaces an H and the ring stays aromatic.",
     "why": "Aromatic rings substitute instead of adding"
   },
   {
@@ -246,7 +342,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-preview",
     "kind": "slip",
     "front": "Spot the slip: Counting every carbon of open-chain glucose as a stereocentre.",
-    "back": "Only C2 to C5 hold four different groups.",
+    "back": "Only C2 to C5 hold four different groups, so only they are stereocentres.",
     "why": "C2 to C5 each hold four different groups."
   },
   {
@@ -254,7 +350,7 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "lesson": "u0-preview",
     "kind": "slip",
     "front": "Spot the slip: Thinking an amine needs a charge to act as a base.",
-    "back": "The lone pair on N is enough.",
+    "back": "The lone pair on N is enough, because a base only needs a pair to give.",
     "why": "Amines are bases because N keeps one lone pair."
   }
 ];

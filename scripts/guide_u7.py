@@ -27,6 +27,7 @@ from __future__ import annotations
 import sys
 
 from rdkit import Chem
+from rdkit.Chem.EnumerateStereoisomers import EnumerateStereoisomers
 
 from guide_kit import PLUS, alkene_isomer, arrow, charge_edit, focus, header, named, only, react, run
 
@@ -86,6 +87,40 @@ def build() -> dict:
     ex: dict[str, dict] = {}
     acetone = "CC(C)=O"
     cyclohexanone = "O=C1CCCCC1"
+
+    # NEW 30 Nov (UNIT-7-PLAN): the naming, faces and route lessons.
+    ex["u7-naming"] = {
+        "caption": "Read the ending first. The C=O takes the lowest number, C2, and the methyl takes what is left, C4.",
+        "panels": [focus(named("CC(=O)CC(C)C", "4-Methylpentan-2-one", hi=("[CX3]=O",)))],
+    }
+    pentanol = add_then_workup("CCCC(C)=O", "[H]")
+    # Both mirror images, made by RDKit from the one product; OPSIN checks each R/S name.
+    mirror = sorted(Chem.MolToSmiles(m) for m in EnumerateStereoisomers(Chem.MolFromSmiles(pentanol)))
+    assert len(mirror) == 2, "one stereocentre, two mirror images"
+    by_label = {}
+    for smi in mirror:
+        m = Chem.MolFromSmiles(smi)
+        Chem.AssignStereochemistry(m, cleanIt=True, force=True)
+        label = [a.GetProp("_CIPCode") for a in m.GetAtoms() if a.HasProp("_CIPCode")]
+        assert len(label) == 1
+        by_label[label[0]] = smi
+    ex["u7-faces"] = {
+        "caption": "The C=O is flat, so hydride arrives from either face. Each face gives one mirror image, so both alcohols form.",
+        "panels": [
+            named("CCCC(C)=O", "Pentan-2-one"), arrow("NaBH₄", "CH₃OH"),
+            focus(named(by_label["R"], "(R)-Pentan-2-ol", label="one face")), PLUS,
+            focus(named(by_label["S"], "(S)-Pentan-2-ol", label="other face")),
+        ],
+    }
+    hexanol = add_then_workup("CCC=O", "CCC")
+    ex["u7-synthesis"] = {
+        "caption": "Count carbons: three become six. The Grignard adds the propyl, workup is its own step, and PCC turns the alcohol into the ketone.",
+        "panels": [
+            named("CCC=O", "Propanal"), arrow("1. CH₃CH₂CH₂MgBr", "2. H₃O⁺"), focus(named(hexanol, "Hexan-3-ol", hi=("[CX4]-[OH]",))),
+            {"kind": "break"},
+            named(hexanol, "Hexan-3-ol"), arrow("PCC"), focus(named(only(react("[CX4H1:1]-[OH:2]>>[C:1]=[O:2]", hexanol)), "Hexan-3-one", hi=("[CX3]=O",))),
+        ],
+    }
 
     # STAGE A: adding to C=O.
     alkoxide = add(acetone, "C")

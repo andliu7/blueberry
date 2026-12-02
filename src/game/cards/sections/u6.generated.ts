@@ -16,167 +16,343 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u6-dou:idea:u6-dou-meet-ring",
     "lesson": "u6-dou",
     "kind": "idea",
-    "front": "Each ring and each pi bond is ____. Benzene has one ring and three C=C, so four.",
+    "front": "Since closing a ring or adding a pi bond costs the molecule two H, each one counts as ____. Benzene has a ring and three C=C, four in all.",
     "back": "one degree of unsaturation",
-    "why": "Each ring and each pi bond is one degree of unsaturation. Benzene has one ring and three C=C, so four."
+    "why": "Each ring and each pi bond is one degree of unsaturation, because each one costs the molecule two H. Benzene has one ring and three C=C, so four."
   },
   {
     "id": "sec:u6-dou:idea:u6-dou-c6h10",
     "lesson": "u6-dou",
     "kind": "idea",
-    "front": "Compare with the saturated alkane, CₙH₂ₙ₊₂: ____",
-    "back": "every two H missing is one ring or one pi bond.",
-    "why": "Compare with the saturated alkane, CₙH₂ₙ₊₂: every two H missing is one ring or one pi bond."
+    "front": "Start from the saturated alkane, CₙH₂ₙ₊₂. A ring or a pi bond costs two H, so every pair of H your formula falls short of means ____.",
+    "back": "one ring or one pi bond",
+    "why": "Count every two missing H as one ring or one pi bond, since closing a ring or adding a pi bond costs two H."
+  },
+  {
+    "id": "sec:u6-dou:idea:u6-dou-halogen",
+    "lesson": "u6-dou",
+    "kind": "idea",
+    "front": "____. It makes one bond, which puts it in exactly the spot an H would fill.",
+    "back": "Count a halogen as an H",
+    "why": "A halogen makes one bond where an H would have been, so count it as an H."
+  },
+  {
+    "id": "sec:u6-dou:idea:u6-dou-nitrogen",
+    "lesson": "u6-dou",
+    "kind": "idea",
+    "front": "Nitrogen makes three bonds, one more than a link in a chain needs, so each N has room for an extra H. ____.",
+    "back": "Add one H to the saturated count for each N",
+    "why": "A nitrogen makes three bonds, one more than it needs to sit in a chain, so each N adds one H to the saturated count."
+  },
+  {
+    "id": "sec:u6-dou:idea:u6-dou-fit-c8h10",
+    "lesson": "u6-dou",
+    "kind": "idea",
+    "front": "Four or more degrees should send you ____, since its one ring and three pi bonds use exactly four.",
+    "back": "looking for a benzene ring first",
+    "why": "One ring and three pi bonds use exactly four, which is why four or more is the cue to look for a benzene ring first."
   },
   {
     "id": "sec:u6-dou:slip:u6-dou-ester",
     "lesson": "u6-dou",
     "kind": "slip",
     "front": "Spot the slip: Counting the oxygen atoms when working out degrees of unsaturation.",
-    "back": "Ignore O: only C, H, N and the halogens enter the count.",
-    "why": "Oxygen does not enter the count."
+    "back": "Leave O out. It makes two bonds, so it can sit in a chain without changing how many H the carbons carry.",
+    "why": "Oxygen does not enter the count"
   },
   {
     "id": "sec:u6-ir:idea:u6-ir-meet",
     "lesson": "u6-ir",
     "kind": "idea",
-    "front": "Each bond stretches in its own range. A strong, sharp band from ____ is a C=O.",
+    "front": "A bond's stiffness and the masses of its two atoms set where it absorbs, which gives each kind of bond its own range. Stiffer and lighter means higher. A strong, sharp band from ____ is a C=O.",
     "back": "1670 to 1780 cm⁻¹",
-    "why": "Each bond stretches in its own range. A strong, sharp band from 1670 to 1780 cm⁻¹ is a C=O."
+    "why": "Each kind of bond has its own range because its stiffness and the masses of its atoms set where it absorbs. Stiffer bonds and lighter atoms absorb higher. A strong, sharp band from 1670 to 1780 cm⁻¹ is a C=O."
   },
   {
     "id": "sec:u6-ir:idea:u6-ir-carbonyl",
     "lesson": "u6-ir",
     "kind": "idea",
-    "front": "Read C=O shifts from the 1715 ketone: ____",
-    "back": "conjugation, or an amide's N, lowers it toward 1690; an ester's O raises it toward 1735.",
-    "why": "Read C=O shifts from the 1715 ketone: conjugation, or an amide's N, lowers it toward 1690; an ester's O raises it toward 1735."
+    "front": "Measure every C=O against the ketone at 1715. Conjugation or an amide's N lends the C=O some single-bond character through resonance, so the weaker bond absorbs lower, ____. An ester's extra O pulls electron density through the sigma bond instead, leaving a shorter, stiffer C=O up near 1735.",
+    "back": "toward 1690",
+    "why": "Read C=O shifts from the 1715 ketone. Conjugation, or an amide's N, shares electrons with the C=O by resonance. That gives the C=O some single-bond character, so the weaker bond absorbs lower, toward 1690. An ester's extra O pulls electron density through the sigma bond instead. The C=O gets shorter and stiffer, and its band climbs toward 1735."
   },
   {
     "id": "sec:u6-ir:idea:u6-ir-ch",
     "lesson": "u6-ir",
     "kind": "idea",
-    "front": "Read the 3000 line: ____",
-    "back": "sp³ C-H just below it, alkene and aromatic C-H just above, a terminal alkyne C-H sharp at 3300.",
-    "why": "Read the 3000 line: sp³ C-H just below it, alkene and aromatic C-H just above, a terminal alkyne C-H sharp at 3300."
+    "front": "Use 3000 cm⁻¹ as the dividing line. More s character makes a C-H shorter and stiffer, so an sp³ C-H sits ____ and alkene and aromatic C-H sit above it. A terminal alkyne C-H has the most s character of all and shows sharp at 3300.",
+    "back": "below the line",
+    "why": "Read the 3000 line. An sp³ C-H sits below it. Alkene and aromatic C-H sit above, because more s character makes a shorter, stiffer bond; a terminal alkyne C-H, with more s character still, is sharp at 3300."
   },
   {
     "id": "sec:u6-ir:idea:u6-ir-1500",
     "lesson": "u6-ir",
     "kind": "idea",
-    "front": "Read the 1500 line: ____",
-    "back": "above it each band names a bond, below it is the fingerprint region, matched as a whole pattern.",
-    "why": "Read the 1500 line: above it each band names a bond, below it is the fingerprint region, matched as a whole pattern."
+    "front": "Above 1500 cm⁻¹ each band names a bond. Below it the bands crowd too thickly to read one at a time, so you match that stretch, ____, as a whole against a known compound's spectrum.",
+    "back": "the fingerprint region",
+    "why": "Read the 1500 line. Above it each band names a bond. Below it lies the fingerprint region, where so many bands crowd together that you match it as a whole pattern."
   },
   {
     "id": "sec:u6-ir:idea:u6-ir-acid",
     "lesson": "u6-ir",
     "kind": "idea",
-    "front": "Only a carboxylic acid has both: ____",
-    "back": "an O-H band so broad it runs down to 2500 cm⁻¹, and a C=O near 1710.",
-    "why": "Only a carboxylic acid has both: an O-H band so broad it runs down to 2500 cm⁻¹, and a C=O near 1710."
+    "front": "Carboxylic acids pair up through two strong hydrogen bonds, and that smears the O-H band so wide it ____. Only an acid shows that band alongside a C=O near 1710.",
+    "back": "runs down to 2500 cm⁻¹",
+    "why": "Acid molecules pair up, held by two strong hydrogen bonds, and that spreads the O-H stretch so far it runs down to 2500 cm⁻¹."
   },
   {
     "id": "sec:u6-ir:idea:u6-ir-amine",
     "lesson": "u6-ir",
     "kind": "idea",
-    "front": "Count the N-H bands: ____",
-    "back": "two for a primary amine, one for a secondary, none for a tertiary.",
-    "why": "Count the N-H bands: two for a primary amine, one for a secondary, none for a tertiary."
+    "front": "An NH₂ has two N-H bonds that stretch in step and out of step, so ____ N-H bands. A secondary amine has one N-H and one band, and a tertiary amine shows none.",
+    "back": "a primary amine shows two",
+    "why": "Count the N-H bands. A primary amine shows two, since its two N-H bonds stretch in step and out of step; a secondary shows one, a tertiary none."
   },
   {
     "id": "sec:u6-ir:slip:u6-ir-alcohol",
     "lesson": "u6-ir",
     "kind": "slip",
     "front": "Spot the slip: Reading an ether's oxygen as an O-H band.",
-    "back": "An ether has no O-H, so the 3400 to 3650 region stays empty.",
+    "back": "An ether's O sits between two carbons and carries no H, so the 3400 to 3650 region stays empty.",
     "why": "An ether has the same O but no O-H, so it shows no band there."
-  },
-  {
-    "id": "sec:u6-hnmr:idea:u6-hnmr-meet-count",
-    "lesson": "u6-hnmr",
-    "kind": "idea",
-    "front": "____. Ask whether a symmetry operation swaps two groups; if not, they differ.",
-    "back": "One signal per set of equivalent H",
-    "why": "One signal per set of equivalent H. Ask whether a symmetry operation swaps two groups; if not, they differ."
-  },
-  {
-    "id": "sec:u6-hnmr:idea:u6-hnmr-ratio-ether",
-    "lesson": "u6-hnmr",
-    "kind": "idea",
-    "front": "Integration is proportional to the number of H in each set, so ____",
-    "back": "count them all and reduce.",
-    "why": "Integration is proportional to the number of H in each set, so count all of them and reduce."
-  },
-  {
-    "id": "sec:u6-hnmr:slip:u6-hnmr-symmetry",
-    "lesson": "u6-hnmr",
-    "kind": "slip",
-    "front": "Spot the slip: Giving each ethyl group of a symmetric molecule its own signals.",
-    "back": "Groups that symmetry swaps are one environment.",
-    "why": "Symmetry cuts the signal count"
   },
   {
     "id": "sec:u6-cnmr:idea:u6-cnmr-meet-count",
     "lesson": "u6-cnmr",
     "kind": "idea",
-    "front": "One ¹³C signal ____, quaternary and C=O carbons included.",
-    "back": "per carbon environment",
-    "why": "One ¹³C signal per carbon environment, quaternary and C=O carbons included."
+    "front": "¹³C NMR looks at the carbons themselves, not at their H, so ____. That counts quaternary carbons and the C=O too.",
+    "back": "every carbon environment gives one signal",
+    "why": "¹³C NMR reads the carbons themselves, so each carbon environment gives one signal. That includes quaternary carbons as well as the C=O."
   },
   {
     "id": "sec:u6-cnmr:idea:u6-cnmr-toluene",
     "lesson": "u6-cnmr",
     "kind": "idea",
-    "front": "A monosubstituted benzene gives four ring carbon signals: ____",
-    "back": "ipso, ortho, meta, para.",
-    "why": "A monosubstituted benzene gives four ring carbon signals: ipso, ortho, meta, para."
+    "front": "In a monosubstituted benzene, a mirror through the substituent swaps the two ortho carbons with each other and the two meta carbons with each other. Only ipso and para sit alone on the mirror, so the six ring carbons give ____.",
+    "back": "four ring signals",
+    "why": "A mirror through the substituent pairs the two ortho carbons with each other, the two meta carbons likewise. So a monosubstituted benzene gives four ring signals, one per position from ipso round to para."
   },
   {
     "id": "sec:u6-cnmr:idea:u6-cnmr-dept135",
     "lesson": "u6-cnmr",
     "kind": "idea",
-    "front": "DEPT-135 sorts carbons by H count: ____",
-    "back": "CH and CH₃ up, CH₂ down, carbons with no H gone.",
-    "why": "DEPT-135 sorts carbons by H count: CH and CH₃ up, CH₂ down, no-H carbons gone."
+    "front": "DEPT-135 sorts carbons by how many H they carry. ____. A peak pointing down can only be a CH₂.",
+    "back": "CH and CH₃ point up, CH₂ points down, and carbons with no H disappear",
+    "why": "DEPT-135 sorts carbons by H count. CH and CH₃ point up, CH₂ points down, and carbons with no H disappear, so a peak pointing down always means a CH₂."
   },
   {
     "id": "sec:u6-cnmr:slip:u6-cnmr-xylene",
     "lesson": "u6-cnmr",
     "kind": "slip",
     "front": "Spot the slip: Leaving out carbons with no H in a ¹³C count.",
-    "back": "They have no H, yet they still give a ¹³C signal.",
-    "why": "Ring carbons bearing a substituent have no H, yet they still give a ¹³C signal."
+    "back": "Count them anyway. ¹³C NMR reads the carbon itself, so a carbon with no H still gives a signal.",
+    "why": "have no H, yet they still give a ¹³C signal."
   },
   {
     "id": "sec:u6-cnmr:slip:u6-cnmr-neopentane",
     "lesson": "u6-cnmr",
     "kind": "slip",
     "front": "Spot the slip: Expecting the ¹H and ¹³C signal counts to match.",
-    "back": "A quaternary carbon shows only in ¹³C.",
-    "why": "¹H and ¹³C counts can differ: a quaternary carbon shows only in ¹³C."
+    "back": "A quaternary carbon has no H, so it shows in ¹³C but not in ¹H. The two counts need not match.",
+    "why": "¹H and ¹³C counts can differ, because a quaternary carbon shows only in ¹³C."
   },
   {
-    "id": "sec:u6-ms:idea:u6-ms-meet-mplus",
-    "lesson": "u6-ms",
+    "id": "sec:u6-hnmr:idea:u6-hnmr-meet-count",
+    "lesson": "u6-hnmr",
     "kind": "idea",
-    "front": "The molecular ion is the intact molecule with one electron removed, so its m/z is ____.",
-    "back": "the molecular mass",
-    "why": "The molecular ion is the intact molecule with one electron removed, so its m/z is the molecular mass."
+    "front": "H in the same surroundings give ____. To test two groups, look for a mirror or a rotation that swaps them. If nothing swaps them, then their surroundings differ and each gets a signal of its own.",
+    "back": "one signal",
+    "why": "Each set of equivalent H gives one signal. Look for a mirror or a rotation that swaps two groups; if none does, their surroundings differ, so they give separate signals."
   },
   {
-    "id": "sec:u6-ms:idea:u6-ms-nitrogen",
-    "lesson": "u6-ms",
+    "id": "sec:u6-hnmr:idea:u6-hnmr-ratio-ether",
+    "lesson": "u6-hnmr",
     "kind": "idea",
-    "front": "The nitrogen rule: ____",
-    "back": "an odd molecular ion means an odd number of nitrogens.",
-    "why": "The nitrogen rule: an odd molecular ion means an odd number of nitrogens."
+    "front": "The area under each signal grows with the number of H that made it, so ____ before you reduce to the smallest whole-number ratio.",
+    "back": "count every H in each set",
+    "why": "Integration is proportional to the number of H in each set, so every H counts."
+  },
+  {
+    "id": "sec:u6-hnmr:slip:u6-hnmr-symmetry",
+    "lesson": "u6-hnmr",
+    "kind": "slip",
+    "front": "Spot the slip: Giving each ethyl group of a symmetric molecule its own signals.",
+    "back": "If a mirror swaps the two groups, then their H sit in identical surroundings and share one signal.",
+    "why": "Symmetry cuts the signal count"
+  },
+  {
+    "id": "sec:u6-split:idea:u6-split-meet",
+    "lesson": "u6-split",
+    "kind": "idea",
+    "front": "When n H sit on the carbons next door, a signal splits into ____, with heights that follow Pascal's triangle.",
+    "back": "n + 1 lines",
+    "why": "A signal next to n H on neighbouring carbons splits into n + 1 lines."
+  },
+  {
+    "id": "sec:u6-split:idea:u6-split-why-o",
+    "lesson": "u6-split",
+    "kind": "idea",
+    "front": "An O or a C=O carbon carries no H, so ____",
+    "back": "the groups on its two sides do not split each other.",
+    "why": "An O or a C=O carbon carries no H, so groups on either side of one do not split each other."
+  },
+  {
+    "id": "sec:u6-split:slip:u6-split-why-own",
+    "lesson": "u6-split",
+    "kind": "slip",
+    "front": "Spot the slip: Counting a set's own H when you work out its splitting.",
+    "back": "Count only the H on the carbons next door. H in one set never split each other.",
+    "why": "Count only the H on the neighbouring carbons, never the H of the set itself."
+  },
+  {
+    "id": "sec:u6-shift:idea:u6-shift-meet",
+    "lesson": "u6-shift",
+    "kind": "idea",
+    "front": "The ppm scale grows to the left. Downfield, deshielded and further left all mean ____.",
+    "back": "less electron density around the H",
+    "why": "Downfield, deshielded and further left all mean the same thing: less electron density around the H."
+  },
+  {
+    "id": "sec:u6-shift:idea:u6-shift-clpr",
+    "lesson": "u6-shift",
+    "kind": "idea",
+    "front": "An electronegative atom such as Cl or O on a carbon pulls electron density off that carbon's H, so ____",
+    "back": "they sit further left.",
+    "why": "An electronegative atom on a carbon pulls electron density away from that carbon's H."
+  },
+  {
+    "id": "sec:u6-shift:slip:u6-shift-meet",
+    "lesson": "u6-shift",
+    "kind": "slip",
+    "front": "Spot the slip: Reading downfield as more shielded.",
+    "back": "Downfield is to the left, at larger ppm, where H have less electron density around them.",
+    "why": "The ppm scale grows to the left."
+  },
+  {
+    "id": "sec:u6-shift:slip:u6-shift-why-ewg",
+    "lesson": "u6-shift",
+    "kind": "slip",
+    "front": "Spot the slip: Using shift to count neighbours.",
+    "back": "Shift reads what sits on the carbon. The neighbours' H set the splitting instead.",
+    "why": "Shift reads an H's surroundings."
+  },
+  {
+    "id": "sec:u6-pieces:idea:u6-pc-meet-ethyl",
+    "lesson": "u6-pieces",
+    "kind": "idea",
+    "front": "Signals that split each other belong to one piece. A 3 H triplet beside a 2 H quartet is ____.",
+    "back": "an ethyl group",
+    "why": "A 3 H triplet and a 2 H quartet are the two halves of an ethyl group."
+  },
+  {
+    "id": "sec:u6-pieces:idea:u6-pc-why-sum",
+    "lesson": "u6-pieces",
+    "kind": "idea",
+    "front": "Atoms with no H give no ¹H signal, so ____",
+    "back": "add the pieces up and compare them with the formula to find what is missing.",
+    "why": "Add the pieces up and compare with the formula to find them."
+  },
+  {
+    "id": "sec:u6-pieces:slip:u6-pc-why-sum",
+    "lesson": "u6-pieces",
+    "kind": "slip",
+    "front": "Spot the slip: Expecting every atom to give a ¹H signal.",
+    "back": "A C=O, an O or a carbon with no H gives none. The formula shows them.",
+    "why": "Atoms with no H, such as a C=O, an O or a carbon with four carbons on it, give no ¹H signal."
+  },
+  {
+    "id": "sec:u6-isomers:idea:u6-iso-c3h8o",
+    "lesson": "u6-isomers",
+    "kind": "idea",
+    "front": "____. One band can rule out a whole family, such as every alcohol, before you count a single signal.",
+    "back": "Read IR first",
+    "why": "Read IR first."
+  },
+  {
+    "id": "sec:u6-isomers:idea:u6-iso-xylene",
+    "lesson": "u6-isomers",
+    "kind": "idea",
+    "front": "Symmetry decides how many carbon environments an isomer has, so ____",
+    "back": "isomers of one formula can give very different ¹³C counts.",
+    "why": "Isomers of one formula can give very different ¹³C counts, because symmetry decides how many carbon environments each has."
+  },
+  {
+    "id": "sec:u6-isomers:slip:u6-iso-why",
+    "lesson": "u6-isomers",
+    "kind": "slip",
+    "front": "Spot the slip: Calling two isomers the same compound because they split the same way.",
+    "back": "Check where the signals sit before you decide.",
+    "why": "Check where the signals sit before you decide."
+  },
+  {
+    "id": "sec:u6-solve:idea:u6-solve-first",
+    "lesson": "u6-solve",
+    "kind": "idea",
+    "front": "____. Work out the degrees of unsaturation, scan the spectra for groups, turn signals into pieces, check them against the formula, join them by splitting, and use shift last.",
+    "back": "Start from the formula",
+    "why": "Start from the formula."
+  },
+  {
+    "id": "sec:u6-solve:idea:u6-solve-why-dou",
+    "lesson": "u6-solve",
+    "kind": "idea",
+    "front": "Zero degrees of unsaturation means no ring and no pi bond, so ____",
+    "back": "an O can only be an alcohol or an ether.",
+    "why": "Zero means no ring and no pi bond, so the O can only be an alcohol or an ether."
+  },
+  {
+    "id": "sec:u6-solve:slip:u6-solve-first",
+    "lesson": "u6-solve",
+    "kind": "slip",
+    "front": "Spot the slip: Starting a structure problem from the biggest ¹H signal.",
+    "back": "Start from the formula and its degrees of unsaturation. Integration means nothing until it is scaled to the formula.",
+    "why": "Start from the formula."
+  },
+  {
+    "id": "sec:u6-rxn-spectra:idea:u6-rx-meet",
+    "lesson": "u6-rxn-spectra",
+    "kind": "idea",
+    "front": "____ before any spectrum. What was added or lost says what kind of reaction ran.",
+    "back": "Compare the two formulas",
+    "why": "Compare the two formulas before any spectrum."
+  },
+  {
+    "id": "sec:u6-rxn-spectra:slip:u6-rx-draw-ketone",
+    "lesson": "u6-rxn-spectra",
+    "kind": "slip",
+    "front": "Spot the slip: Taking an unchanged ¹³C count to mean nothing reacted.",
+    "back": "Look at the IR: a lost O-H band and a new C=O band show the change.",
+    "why": "The IR can: the O-H band goes and a C=O band appears."
+  },
+  {
+    "id": "sec:u6-topicity:idea:u6-top-meet",
+    "lesson": "u6-topicity",
+    "kind": "idea",
+    "front": "Test a pair of H by ____, one at a time. The same compound both times means homotopic H, which always share one signal.",
+    "back": "swapping each for D",
+    "why": "Test a pair of H by swapping each for D, one at a time."
+  },
+  {
+    "id": "sec:u6-topicity:idea:u6-top-signals",
+    "lesson": "u6-topicity",
+    "kind": "idea",
+    "front": "Enantiotopic H give mirror-image compounds when swapped. Their surroundings are mirror images, so ____",
+    "back": "in an ordinary solvent they share one signal.",
+    "why": "Enantiotopic H share one signal in an ordinary solvent, because their surroundings are mirror images."
+  },
+  {
+    "id": "sec:u6-topicity:slip:u6-top-why",
+    "lesson": "u6-topicity",
+    "kind": "slip",
+    "front": "Spot the slip: Treating the two H of every CH₂ as one signal.",
+    "back": "Next to a stereocentre they are diastereotopic, and their signals can differ.",
+    "why": "They are diastereotopic, and their signals can differ."
   },
   {
     "id": "sec:u6-2d:idea:u6-2d-meet-cosy",
     "lesson": "u6-2d",
     "kind": "idea",
-    "front": "COSY pairs H that couple, which for a chain means ____.",
+    "front": "COSY pairs up H that couple to each other. Coupling runs between H on neighbouring carbons, so in a chain the pairs are ____.",
     "back": "H on bonded carbons",
     "why": "COSY pairs H that couple, which for a chain means H on bonded carbons."
   },
@@ -184,40 +360,72 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "id": "sec:u6-2d:idea:u6-2d-hsqc-count",
     "lesson": "u6-2d",
     "kind": "idea",
-    "front": "HSQC links each H to the carbon it sits on, so ____",
-    "back": "carbons without H are missing.",
-    "why": "HSQC links each H to the carbon it sits on, so carbons without H are missing."
+    "front": "Every HSQC cross peak starts at an H and lands on the carbon it sits on, so ____.",
+    "back": "carbons without H are missing",
+    "why": "HSQC links each H to the carbon it sits on, which is why carbons without H are missing."
   },
   {
     "id": "sec:u6-2d:slip:u6-2d-cosy-none",
     "lesson": "u6-2d",
     "kind": "slip",
     "front": "Spot the slip: Looking for a COSY cross peak from a singlet.",
-    "back": "A singlet has no partner in COSY.",
-    "why": "A singlet in ¹H has no partner in COSY."
+    "back": "COSY shows only H that couple, and since nothing couples to a singlet, expect no cross peak from it.",
+    "why": "A singlet in ¹H has no partner in COSY, because nothing couples to it."
   },
   {
     "id": "sec:u6-2d:slip:u6-2d-hsqc-none",
     "lesson": "u6-2d",
     "kind": "slip",
     "front": "Spot the slip: Expecting a C=O carbon in HSQC.",
-    "back": "A carbon with no H is invisible there; HMBC assigns it.",
-    "why": "A carbon with no H is invisible in HSQC; HMBC is how it gets assigned."
+    "back": "HSQC only sees carbons that carry an H, so a carbon with none never appears there and HMBC has to place it.",
+    "why": "A carbon with no H is invisible in HSQC, so HMBC has to place it instead."
   },
   {
     "id": "sec:u6-uv:idea:u6-uv-meet",
     "lesson": "u6-uv",
     "kind": "idea",
-    "front": "Each pi bond added to a conjugated system narrows the HOMO-LUMO gap and moves the absorption to ____.",
+    "front": "Every pi bond you add to a conjugated system narrows the HOMO-LUMO gap. A narrower gap takes less energy to cross, so the molecule absorbs at a ____.",
     "back": "longer wavelength",
-    "why": "Each pi bond added to a conjugated system narrows the HOMO-LUMO gap and moves the absorption to longer wavelength."
+    "why": "Each pi bond added to a conjugated system narrows the HOMO-LUMO gap. Less energy then lifts an electron across it, so the absorption moves to longer wavelength."
+  },
+  {
+    "id": "sec:u6-uv:idea:u6-uv-conj-diene",
+    "lesson": "u6-uv",
+    "kind": "idea",
+    "front": "Conjugated pi bonds alternate with single bonds. An sp³ carbon has ____, so one sitting between two pi bonds breaks the overlap and leaves them isolated.",
+    "back": "no p orbital",
+    "why": "Conjugated pi bonds alternate with single bonds. One sp³ carbon in between isolates them, because it has no p orbital to carry the overlap across."
   },
   {
     "id": "sec:u6-uv:slip:u6-uv-ring",
     "lesson": "u6-uv",
     "kind": "slip",
     "front": "Spot the slip: Counting every C=C toward the wavelength.",
-    "back": "Only pi bonds in one conjugated system count.",
-    "why": "Counting C=C is not enough. Only pi bonds in one conjugated system lengthen the wavelength."
+    "back": "Only pi bonds joined in one conjugated system shrink the gap together. An isolated C=C absorbs like a lone alkene, so it adds nothing to the wavelength.",
+    "why": "Counting C=C is not enough. Only pi bonds in one conjugated system shrink the HOMO-LUMO gap, so only they lengthen the wavelength."
+  },
+  {
+    "id": "sec:u6-ms:idea:u6-ms-meet-mplus",
+    "lesson": "u6-ms",
+    "kind": "idea",
+    "front": "Knock one electron off the intact molecule and you have the molecular ion. Nothing has broken away, so its m/z is ____.",
+    "back": "the molecular mass",
+    "why": "The molecular ion is the intact molecule with one electron removed, which is why its m/z is the molecular mass."
+  },
+  {
+    "id": "sec:u6-ms:idea:u6-ms-br",
+    "lesson": "u6-ms",
+    "kind": "idea",
+    "front": "Bromine comes as ⁷⁹Br and ⁸¹Br in nearly equal amounts, so one Br gives two molecular ion peaks, two units apart and ____.",
+    "back": "almost the same height",
+    "why": "One Br gives two molecular ion peaks two units apart at nearly the same height, because ⁷⁹Br is about as common as ⁸¹Br."
+  },
+  {
+    "id": "sec:u6-ms:idea:u6-ms-nitrogen",
+    "lesson": "u6-ms",
+    "kind": "idea",
+    "front": "Nitrogen's own mass, 14, is even, but each N brings one extra H into the formula, so one N tips the total to odd. That is the nitrogen rule. An odd molecular ion means ____.",
+    "back": "an odd number of nitrogens",
+    "why": "The nitrogen rule says an odd molecular ion means an odd number of nitrogens. Nitrogen's own mass, 14, is even, but each N brings one extra H to the formula, so one N tips the total to odd."
   }
 ];

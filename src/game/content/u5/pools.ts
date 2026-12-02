@@ -145,6 +145,46 @@ function match(spec: { readonly beat: MatchBeat; readonly explanation: string; r
 export const U5_POOLS: UnitPools = {
   "u5-roh-rx": [
     {
+      "id": "u5-rx-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-rx-worked",
+          "node": "u5-roh-rx",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. (S)-Pentan-2-ol meets PBr₃. Follow its stereocentre.",
+          "brief": "First step: ask whether a cation can form. HBr on a 2° carbon can make one. PBr₃ never does.",
+          "correctOptionId": "inv",
+          "options": [
+            {
+              "id": "inv",
+              "text": "(R)-2-Bromopentane",
+              "why": "No cation forms with PBr₃. Bromide comes in from behind as the activated O leaves, so the three other groups flip and S becomes R."
+            },
+            {
+              "id": "ret",
+              "text": "(S)-2-Bromopentane",
+              "why": "Keeping S would need bromide to arrive on the same side the O leaves. Backside attack puts it on the far side."
+            },
+            {
+              "id": "shift",
+              "text": "3-Bromopentane",
+              "why": "Br on C3 would need a cation that moved. PBr₃ makes no cation, and a move from one 2° carbon to another gains nothing anyway."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: the carbon is 2°, so HBr could make a cation, but PBr₃ never does. Step 2: the O bonds to P and becomes a leaving group. Step 3: bromide attacks the back of that carbon as the O leaves. Step 4: the other three groups fold over, so (S) comes out as (R)-2-bromopentane.",
+      "provenance": "scripts/u5_pools.py: Rule S: Br placed behind the leaving O on a 3D conformer, configuration read back; the start built from its OPSIN name. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
       "id": "u5-rx-meet",
       "item": {
         "kind": "mcq",
@@ -158,28 +198,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Butan-1-ol meets PBr₃. Pick the product.",
+          "prompt": "Butan-1-ol reacts with PBr₃, and the product depends on which carbon the bromine reaches.",
           "correctOptionId": "br",
           "options": [
             {
               "id": "br",
               "text": "1-Bromobutane",
-              "why": "PBr₃ turns the OH into a leaving group on phosphorus, and bromide pushes it out from behind. Br lands on the carbon that held OH."
+              "why": "PBr₃ turns the OH into a leaving group on phosphorus. Bromide then pushes it out from behind, leaving Br on the carbon that held OH."
             },
             {
               "id": "ene",
               "text": "But-1-ene",
-              "why": "Nothing here is a strong base, and a primary carbon has no cation to lose a proton from. Substitution wins."
+              "why": "Nothing here is a strong base. A primary carbon also makes no cation that could lose a proton, which leaves substitution as the only path."
             },
             {
               "id": "shift",
               "text": "2-Bromobutane",
-              "why": "Br on C2 would need a cation and a shift. PBr₃ works by backside attack, so no cation forms and nothing moves."
+              "why": "Br on C2 would need a cation and a shift. PBr₃ works by backside attack, which never makes a cation for anything to move toward."
             }
           ]
         }
       },
-      "explanation": "PBr₃ is the no-cation route: the C-O carbon becomes the C-Br carbon.",
+      "explanation": "PBr₃ is the no-cation route. Bromide displaces the activated oxygen from behind, so the C-O carbon becomes the C-Br carbon.",
       "provenance": "scripts/u5_pools.py: Rule S: PBr3 swaps OH for Br at the same carbon by SN2. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -197,7 +237,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(R)-Butan-2-ol meets PBr₃. Pick the product.",
+          "prompt": "This time the alcohol is (R)-butan-2-ol, so the carbon PBr₃ works on is a stereocentre.",
           "correctOptionId": "inv",
           "options": [
             {
@@ -213,12 +253,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "But-2-ene",
-              "why": "PBr₃ gives a substitution. No strong base is present to take a proton."
+              "why": "PBr₃ gives a substitution, because no strong base is present to take a proton."
             }
           ]
         }
       },
-      "explanation": "PBr₃ is SN2 at carbon: one stereocentre in, inverted out. Here R becomes S.",
+      "explanation": "Bromide can only come in on the side away from the leaving oxygen. As it bonds, the other three groups fold over to the far side, which is how (R) comes out as (S).",
       "provenance": "scripts/u5_pools.py: Rule S: Br placed behind the leaving O on a 3D conformer, configuration read back by RDKit. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -236,29 +276,69 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Methylpropan-2-ol meets HCl. Pick the product.",
+          "prompt": "Think about what is left behind when water leaves 2-methylpropan-2-ol in HCl.",
           "correctOptionId": "cl",
           "options": [
             {
               "id": "ene",
               "text": "2-Methylpropene",
-              "why": "Loss of H⁺ competes, but with chloride present in excess the cation is trapped as the chloride."
+              "why": "Loss of H⁺ does compete. With chloride in excess, though, chloride catches the cation first."
             },
             {
               "id": "cl",
               "text": "2-Chloro-2-methylpropane",
-              "why": "Acid protonates the OH, water leaves, and chloride traps the tertiary cation on the same carbon."
+              "why": "Once acid protonates the OH, water leaves from a tertiary carbon. Chloride then traps the cation right where it formed."
             },
             {
               "id": "prim",
               "text": "1-Chloro-2-methylpropane",
-              "why": "Cl on the CH₂ would need the cation to move to a primary carbon, which is less stable. The cation stays tertiary."
+              "why": "Cl on the CH₂ would need the cation to move to a primary carbon. A primary cation is less stable, so the charge stays on the tertiary carbon."
             }
           ]
         }
       },
-      "explanation": "A tertiary alcohol with HX goes through a cation, and the halide bonds where the cation sits.",
+      "explanation": "Water leaves this alcohol easily in HX because the cation it leaves behind is tertiary, propped up by three neighbouring carbons. Chloride then bonds right where that cation sits.",
       "provenance": "scripts/u5_pools.py: Rule C: OH off as water, cation at the tertiary carbon, no shift improves it, Cl on. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: with excess halide the cation is trapped by substitution, not elimination.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-rx-why-lg",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-rx-why-lg",
+          "node": "u5-roh-rx",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "HBr makes an alcohol's OH leave carbon. NaBr alone does not. Pick why.",
+          "brief": "Conjugate acids: H₃O⁺ has pKa −1.7. H₂O has pKa 15.7.",
+          "correctOptionId": "h2o",
+          "options": [
+            {
+              "id": "bond",
+              "text": "Acid makes the C-O bond stronger",
+              "why": "Protonation weakens the C-O bond, because the O now carries a + charge and pulls electrons harder."
+            },
+            {
+              "id": "h2o",
+              "text": "Acid turns OH into H₂O, a far better leaver",
+              "why": "A group leaves well when its conjugate acid is strong. Water's conjugate acid, H₃O⁺, is strong. Hydroxide's, water, is weak."
+            },
+            {
+              "id": "br",
+              "text": "HBr carries more bromide than NaBr",
+              "why": "Both supply plenty of bromide. What changes with acid is the leaving group, not the nucleophile."
+            }
+          ]
+        }
+      },
+      "explanation": "Compare the leaving groups through their conjugate acids. OH⁻ would leave as hydroxide, whose conjugate acid, water, has pKa 15.7. H₂O leaves as water, whose conjugate acid, H₃O⁺, has pKa −1.7. The gap is 15.7 − (−1.7) = 17.4 pKa units, so water is by far the better leaving group.",
+      "provenance": "scripts/u5_pools.py: leaving groups ranked by their conjugate acids' pKa on the course ladder (packages/curriculum/src/pka.ts). OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -275,7 +355,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "3-Methylbutan-2-ol meets HBr. Pick the major product.",
+          "prompt": "Follow 3-methylbutan-2-ol through HBr, from the moment water leaves to the C-Br bond.",
           "correctOptionId": "shift",
           "options": [
             {
@@ -286,18 +366,57 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "2-Methylbut-2-ene",
-              "why": "With bromide in excess the cation is trapped, so the product keeps a Br."
+              "why": "Bromide, present in excess, catches the cation before H⁺ can leave."
             },
             {
               "id": "shift",
               "text": "2-Bromo-2-methylbutane",
-              "why": "Water leaves a secondary cation next to a carbon with an H and three carbon neighbours. The hydride shift makes it tertiary, and Br bonds there."
+              "why": "Water leaves a secondary cation beside a carbon that holds one H plus three carbon neighbours. One hydride shift makes the cation tertiary, where Br then bonds."
             }
           ]
         }
       },
-      "explanation": "HX makes a cation, and a cation moves if one shift makes it more substituted.",
+      "explanation": "A tertiary cation is more stable than a secondary one, and here a tertiary C-H sits right next door. One hydride shift gets the charge there before bromide arrives, which is why Br lands on the branched carbon.",
       "provenance": "scripts/u5_pools.py: Rule C: hydride shift from C3 (three carbon neighbours) to C2 (two), Br on the tertiary carbon. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: with excess halide the cation is trapped by substitution, not elimination.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-rx-why-shift",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-rx-why-shift",
+          "node": "u5-roh-rx",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "With HBr, Br ends one carbon over from where the OH of 3-methylbutan-2-ol was.",
+          "correctOptionId": "shift",
+          "options": [
+            {
+              "id": "shift",
+              "text": "The cation moved to a more substituted carbon",
+              "why": "Water leaves a 2° cation. A hydride from the next carbon moves over, leaving the charge on a 3° carbon, where bromide bonds."
+            },
+            {
+              "id": "crowd",
+              "text": "Bromide picks the less crowded carbon",
+              "why": "The carbon Br ends on is the more crowded one. Bromide follows the cation, not the open space."
+            },
+            {
+              "id": "oh",
+              "text": "The OH moved before it left",
+              "why": "The OH leaves as water from where it sat. What moves afterwards is an H, carrying the charge with it."
+            }
+          ]
+        }
+      },
+      "explanation": "Water leaves from C2 and leaves a 2° cation. C3 next door holds one H and has three carbon neighbours. That H moves over with its electron pair, so the charge lands on C3, a 3° carbon, and bromide bonds there.",
+      "provenance": "scripts/u5_pools.py: Rule C: shift test by carbon-neighbour count. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -314,13 +433,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "3-Methylbutan-2-ol meets PBr₃. Pick the product.",
+          "prompt": "Swap HBr for PBr₃ and run 3-methylbutan-2-ol again.",
           "correctOptionId": "plain",
           "options": [
             {
               "id": "plain",
               "text": "2-Bromo-3-methylbutane",
-              "why": "PBr₃ never makes a cation. Bromide displaces the activated oxygen at C2, so the skeleton stays as drawn."
+              "why": "PBr₃ never makes a cation. Bromide displaces the activated oxygen right at C2 and the skeleton stays as drawn."
             },
             {
               "id": "shift",
@@ -330,12 +449,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "2-Methylbut-2-ene",
-              "why": "PBr₃ gives substitution, not elimination."
+              "why": "Nothing in the flask is a strong base that could take a proton. PBr₃ substitutes instead."
             }
           ]
         }
       },
-      "explanation": "Same alcohol, two reagents: HBr can rearrange, PBr₃ cannot.",
+      "explanation": "Fresh from the HBr question, you might expect the same hydride shift. A shift needs a cation to move toward, though. HBr makes one and PBr₃ never does, which is the whole reason one alcohol gives two different bromides.",
       "provenance": "scripts/u5_pools.py: Rule S: PBr3 swaps OH for Br at the same carbon, no cation, no shift. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -353,7 +472,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pentan-1-ol meets SOCl₂ with pyridine. Pick the two byproducts.",
+          "prompt": "Pentan-1-ol reacts with SOCl₂ and pyridine. Two byproducts leave along with the chloride.",
           "correctOptionId": "so2",
           "options": [
             {
@@ -364,12 +483,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "so2",
               "text": "SO₂ and HCl",
-              "why": "Both atoms balance: the O-H hydrogen and one Cl leave as HCl, and S keeps two oxygens as SO₂. Pyridine soaks up the HCl."
+              "why": "Every atom balances this way. The O-H hydrogen leaves with one Cl as HCl, S keeps two oxygens as SO₂, then pyridine soaks up the HCl."
             },
             {
               "id": "cl2",
               "text": "SO₂ and Cl₂",
-              "why": "Count hydrogens: the alcohol's O-H hydrogen has to go somewhere, and Cl₂ has none to take it."
+              "why": "This set fails the hydrogen count. The alcohol's O-H hydrogen has to end up somewhere, yet Cl₂ has no H to carry it."
             }
           ]
         }
@@ -392,7 +511,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "With HBr, only one of these alcohols rearranges. Pick it.",
+          "prompt": "All four alcohols react with HBr, and exactly one rearranges on the way.",
           "correctOptionId": "shift",
           "options": [
             {
@@ -408,7 +527,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "sec",
               "text": "Butan-2-ol",
-              "why": "Its cation is secondary and both neighbours are no better, so a shift gains nothing."
+              "why": "Its cation is secondary, and no carbon next door is any better. A shift would gain nothing."
             },
             {
               "id": "cy",
@@ -418,12 +537,52 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Look one carbon over from the cation: if a shift makes it more substituted, it happens.",
+      "explanation": "Look one carbon over from the cation. A shift that makes it more substituted also makes it more stable, so it happens. Any other shift gains nothing.",
       "provenance": "scripts/u5_pools.py: Rule C: shift test on each alcohol's cation. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-tosylate": [
+    {
+      "id": "u5-ts-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ts-worked",
+          "node": "u5-tosylate",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. cis-4-tert-Butylcyclohexanol: TsCl and pyridine, then NaCN.",
+          "brief": "First step: find the bond that breaks. Making the tosylate breaks O-H, so the carbon keeps its groups.",
+          "correctOptionId": "trans",
+          "options": [
+            {
+              "id": "trans",
+              "text": "trans nitrile",
+              "why": "TsCl bonds to the O, so the tosylate is still cis. Cyanide then attacks from the face opposite the tosylate, which leaves CN trans to the tert-butyl."
+            },
+            {
+              "id": "cis",
+              "text": "cis nitrile",
+              "why": "Cis would mean no inversion at all. Tosylation keeps the carbon, but the SN2 step flips it."
+            },
+            {
+              "id": "ene",
+              "text": "4-tert-Butylcyclohexene",
+              "why": "Cyanide in DMSO is a strong nucleophile, and the tosylate carbon is open enough for SN2. The plan here is substitution."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: TsCl bonds to the O. Only the O-H breaks, so the ring carbon keeps its groups and the tosylate is still cis. Step 2: cyanide attacks that carbon from the face opposite the tosylate. Step 3: the carbon inverts, so CN ends up trans to the tert-butyl group.",
+      "provenance": "scripts/u5_pools.py: Rule T then rule S: tosylate on O, cyanide placed behind the C-O in 3D; cis and trans read from the 3D ring faces and by OPSIN. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-ts-meet",
       "item": {
@@ -438,28 +597,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Butan-1-ol meets TsCl with pyridine. Pick the product.",
+          "prompt": "Mix butan-1-ol with TsCl and pyridine. Sulfur could bond to its oxygen or to a carbon.",
           "correctOptionId": "ots",
           "options": [
             {
               "id": "ots",
               "text": "Butyl tosylate",
-              "why": "The alcohol's O attacks sulfur and chloride leaves from S. The O-H loses its H; the C-O bond stays whole."
+              "why": "The alcohol's O attacks sulfur, pushing chloride off S. The O-H gives up its H, while the C-O bond stays whole."
             },
             {
               "id": "cl",
               "text": "1-Chlorobutane",
-              "why": "Chloride leaves sulfur and is swept up by pyridine as pyridinium chloride. It does not replace the O on carbon here."
+              "why": "Chloride leaves sulfur, then pyridine sweeps it up as pyridinium chloride. It never replaces the O on carbon here."
             },
             {
               "id": "cs",
               "text": "Butyl tolyl sulfone",
-              "why": "That bonds S to carbon. The nucleophile is the alcohol's oxygen, so S ends up on O."
+              "why": "That bonds S to carbon. The nucleophile is the alcohol's oxygen, and that is where S ends up."
             }
           ]
         }
       },
-      "explanation": "Tosylation makes a good leaving group on oxygen without touching the carbon.",
+      "explanation": "The alcohol's oxygen is the nucleophile, and it attacks sulfur, so the C-O bond never breaks. You get the same carbon chain with a far better leaving group sitting on its oxygen.",
       "provenance": "scripts/u5_pools.py: Rule T: O-H becomes O-SO2Ar, the C-O bond is kept. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -477,29 +636,68 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(R)-Butan-2-ol meets TsCl with pyridine. Pick the product.",
+          "prompt": "TsCl and pyridine turn (R)-butan-2-ol into its tosylate, and the R label is what to watch.",
           "correctOptionId": "ret",
           "options": [
             {
               "id": "ret",
               "text": "(R)-Butan-2-yl tosylate",
-              "why": "Only the O-H bond reacts. The stereocentre's four bonds are untouched, so its configuration is kept."
+              "why": "Only the O-H bond reacts. The stereocentre's four bonds stay as they were and it keeps its configuration."
             },
             {
               "id": "inv",
               "text": "(S)-Butan-2-yl tosylate",
-              "why": "Inversion needs an attack at carbon. Here oxygen attacks sulfur, and the carbon is a bystander."
+              "why": "Inversion needs an attack at carbon. Here oxygen attacks sulfur, leaving the carbon as a bystander."
             },
             {
               "id": "cl",
               "text": "(S)-2-Chlorobutane",
-              "why": "Pyridine holds the chloride as a salt. The product is the sulfonate ester, not a chloride."
+              "why": "Pyridine holds the chloride as a salt. The product is the sulfonate ester."
             }
           ]
         }
       },
-      "explanation": "Making the tosylate keeps the configuration; the inversion comes later, when a nucleophile displaces it.",
+      "explanation": "Only the O-H bond reacts, and none of the four bonds to the stereocentre breaks, so R stays R. Inversion waits for the next step, when a nucleophile pushes the tosylate out.",
       "provenance": "scripts/u5_pools.py: Rule T: the C-O bond is kept, so RDKit's stereo tag on carbon is carried unchanged. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ts-why-retain",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ts-why-retain",
+          "node": "u5-tosylate",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "TsCl turns (R)-butan-2-ol into a tosylate that is still R. Pick why.",
+          "correctOptionId": "oh",
+          "options": [
+            {
+              "id": "pyr",
+              "text": "Pyridine holds the carbon still",
+              "why": "Pyridine only mops up the HCl. The carbon keeps its groups because none of its bonds break."
+            },
+            {
+              "id": "oh",
+              "text": "Only the O-H bond breaks",
+              "why": "TsCl bonds to the oxygen and takes the H. The C-O bond is never touched, so the carbon keeps its four groups in place."
+            },
+            {
+              "id": "front",
+              "text": "TsCl attacks the carbon from the front",
+              "why": "TsCl never attacks the carbon at all. It reacts at the oxygen."
+            }
+          ]
+        }
+      },
+      "explanation": "Making the tosylate breaks the O-H bond and forms an O-S bond. The C-O bond stays whole, so the stereocentre is never touched and R stays R. The flip comes later, when a nucleophile pushes the tosylate out.",
+      "provenance": "scripts/u5_pools.py: Rule T: CIP label of the carbon read before and after tosylation. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -516,13 +714,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(R)-Butan-2-yl tosylate meets NaCN in DMSO. Pick the product.",
+          "prompt": "(R)-Butan-2-yl tosylate reacts with cyanide in DMSO, right at its stereocentre.",
           "correctOptionId": "inv",
           "options": [
             {
               "id": "inv",
               "text": "(S)-2-Methylbutanenitrile",
-              "why": "Cyanide attacks behind the C-OTs bond and tosylate leaves: SN2 at a secondary carbon, with inversion."
+              "why": "Cyanide attacks behind the C-OTs bond as tosylate leaves. That is SN2 at a secondary carbon, with inversion."
             },
             {
               "id": "ret",
@@ -532,13 +730,52 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "But-2-ene",
-              "why": "Cyanide is a good nucleophile and a weak base, and DMSO speeds SN2, so substitution wins."
+              "why": "Cyanide is a good nucleophile but a weak base. DMSO speeds SN2 as well, so substitution wins."
             }
           ]
         }
       },
-      "explanation": "Tosylate is the leaving group the alcohol could not be. The displacement is a clean SN2 with inversion.",
+      "explanation": "Tosylate is the leaving group the alcohol could not be. Cyanide displaces it from behind, so the stereocentre inverts.",
       "provenance": "scripts/u5_pools.py: Rule S: CN placed behind the leaving O on a 3D conformer, configuration read back by RDKit. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cyanide in DMSO substitutes rather than eliminates at a secondary carbon.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ts-why-lg",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ts-why-lg",
+          "node": "u5-tosylate",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A tosylate leaves carbon about as well as a halide does. Pick why.",
+          "correctOptionId": "spread",
+          "options": [
+            {
+              "id": "weak",
+              "text": "The C-O bond is unusually weak",
+              "why": "The C-O bond is an ordinary one. What makes it break easily is how steady the anion is once it has gone."
+            },
+            {
+              "id": "spread",
+              "text": "Its charge is shared by three O atoms",
+              "why": "Once it leaves, the tosylate anion's negative charge is spread over three equal oxygens. A steady anion is a good leaving group."
+            },
+            {
+              "id": "big",
+              "text": "Sulfur is a large atom",
+              "why": "The charge does not sit on sulfur. It sits on the oxygens, shared three ways."
+            }
+          ]
+        }
+      },
+      "explanation": "A group leaves well when it is steady on its own. The tosylate anion's negative charge is shared over three oxygens, so no one atom carries all of it, and that makes tosylate about as good a leaving group as bromide.",
+      "provenance": "scripts/u5_pools.py: the three sulfonate O atoms read as symmetry-equivalent by RDKit canonical ranking. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a steadier anion is a better leaving group.",
       "placeholder": true
     },
     {
@@ -555,7 +792,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "(R)-Butan-2-ol: TsCl and pyridine, then NaBr. Pick the product.",
+          "prompt": "(R)-Butan-2-ol reacts with TsCl and pyridine, then with NaBr.",
           "correctOptionId": "inv",
           "options": [
             {
@@ -571,12 +808,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ots",
               "text": "The tosylate, unchanged",
-              "why": "Bromide is a good nucleophile and tosylate a very good leaving group. The second step goes."
+              "why": "The second step does go. Bromide is a good nucleophile, while tosylate is a very good leaving group."
             }
           ]
         }
       },
-      "explanation": "Count inversions step by step: tosylation keeps, SN2 inverts. Net: one inversion.",
+      "explanation": "Count inversions step by step. Tosylation keeps the configuration and SN2 inverts it, so the net is one inversion.",
       "provenance": "scripts/u5_pools.py: Rule T then Rule S, each built on a 3D conformer. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -594,13 +831,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "In making a tosylate from an alcohol, pick the bond that breaks.",
+          "prompt": "An alcohol becomes a tosylate, and one bond in the alcohol breaks along the way.",
           "correctOptionId": "oh",
           "options": [
             {
               "id": "co",
               "text": "The C-O bond",
-              "why": "If C-O broke, carbon would lose its oxygen, and the product would not be an O-tosyl compound at all."
+              "why": "If C-O broke, carbon would lose its oxygen. The product would then not be an O-tosyl compound at all."
             },
             {
               "id": "ch",
@@ -610,12 +847,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "oh",
               "text": "The O-H bond",
-              "why": "The alcohol's H leaves (taken by pyridine) and O bonds to S. Carbon keeps its O, which is why its configuration survives."
+              "why": "Pyridine takes the alcohol's H while O bonds to S. Carbon keeps its O, which is why its configuration survives."
             }
           ]
         }
       },
-      "explanation": "Tosylation is an O-H reaction. Carbon is untouched until a nucleophile arrives later.",
+      "explanation": "Pyridine can only pull off a proton that is acidic enough, and in an alcohol that means the O-H one. So the O-H bond breaks, and the carbon is left alone until a nucleophile arrives later.",
       "provenance": "scripts/u5_pools.py: graph comparison: product keeps the C-O bond and has no O-H. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -633,7 +870,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexanol meets MsCl with Et₃N. Pick the product.",
+          "prompt": "Swap TsCl for MsCl and pyridine for Et₃N, then run the same reaction on cyclohexanol.",
           "correctOptionId": "oms",
           "options": [
             {
@@ -649,17 +886,96 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "oms",
               "text": "Cyclohexyl mesylate",
-              "why": "MsCl works like TsCl: the alcohol's O bonds to S, Et₃N takes the H and the HCl."
+              "why": "MsCl works like TsCl. The alcohol's O bonds to S, while Et₃N takes the H, ending up as Et₃NH⁺Cl⁻."
             }
           ]
         }
       },
-      "explanation": "Mesylate and tosylate do the same job: turn OH into a leaving group without touching carbon.",
+      "explanation": "MsCl reacts at the O-H the same way TsCl did, so the ring carbon keeps its oxygen. A mesylate carries a methyl on sulfur where a tosylate carries a tolyl ring, and it does the same job.",
       "provenance": "scripts/u5_pools.py: Rule T with a methanesulfonyl group. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ts-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ts-draw",
+          "node": "u5-tosylate",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "trans-2-Methylcyclopentanol: TsCl and pyridine, then NaBr. Pick the drawn product.",
+          "correctOptionId": "cis",
+          "options": [
+            {
+              "id": "cis",
+              "text": "Br cis to CH₃",
+              "why": "Tosylation keeps the carbon, then bromide attacks from the face opposite the tosylate. The flip puts Br on the same face as the methyl."
+            },
+            {
+              "id": "trans",
+              "text": "Br trans to CH₃",
+              "why": "Trans would mean no flip. The SN2 step always inverts the carbon it attacks."
+            },
+            {
+              "id": "shift",
+              "text": "Br on the CH₃ carbon",
+              "why": "That needs a cation that shifted. A tosylate with bromide reacts by SN2, with no cation."
+            }
+          ]
+        }
+      },
+      "explanation": "Two steps, two outcomes at the carbon. TsCl keeps its groups, so the tosylate is still trans. Bromide then attacks from behind, inverting that carbon, so Br ends cis to the methyl.",
+      "provenance": "scripts/u5_pools.py: Rule T then rule S in 3D; cis read from the ring faces; R and S read back by OPSIN. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-dehydration": [
+    {
+      "id": "u5-dh-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-dh-worked",
+          "node": "u5-dehydration",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. 3-Methylpentan-3-ol is heated with H₂SO₄. Pick the major alkene.",
+          "brief": "First step: find the cation. Then ask whether a neighbour's H or CH₃ can move to make it more substituted.",
+          "correctOptionId": "major",
+          "options": [
+            {
+              "id": "major",
+              "text": "3-Methylpent-2-ene",
+              "why": "The cation is already 3°, so nothing shifts. Of the two alkenes it can give, this C=C carries three carbons, the most."
+            },
+            {
+              "id": "minor",
+              "text": "2-Ethylbut-1-ene",
+              "why": "This alkene forms too, but its C=C carries only two carbons. The one with more carbons on the C=C is the major one."
+            },
+            {
+              "id": "far",
+              "text": "3-Methylpent-1-ene",
+              "why": "A C=C here would need the H to leave from a carbon two away from the cation. The H always leaves from the carbon next door."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: the OH sits on a 3° carbon, so the cation is 3° and nothing shifts. Step 2: list the alkenes the cation can give by losing an H from a neighbour: 3-methylpent-2-ene and 2-ethylbut-1-ene. Step 3: count carbons on each C=C, three against two. Step 4: the major one is 3-methylpent-2-ene.",
+      "provenance": "scripts/u5_pools.py: Rule C: every beta H loss from the cation enumerated, the alkene with most carbons on the C=C taken. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Zaitsev: the alkene with more carbons on the C=C is the major product. E and Z of 3-methylpent-2-ene are not asked (plan ASK).",
+      "placeholder": true
+    },
     {
       "id": "u5-dh-meet",
       "item": {
@@ -674,18 +990,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Cyclohexanol is heated with H₂SO₄. Pick the product.",
+          "prompt": "Heat cyclohexanol in H₂SO₄. The heat is part of the answer.",
           "correctOptionId": "ene",
           "options": [
             {
               "id": "ene",
               "text": "Cyclohexene",
-              "why": "Acid turns OH into water, water leaves, and the cation loses a neighbouring H to make the C=C."
+              "why": "Acid turns the OH into water, which leaves. The cation then loses a neighbouring H to make the C=C."
             },
             {
               "id": "one",
               "text": "Cyclohexanone",
-              "why": "That is an oxidation. Sulfuric acid removes water; it does not remove H₂ from the C-O carbon."
+              "why": "That would be an oxidation, which sulfuric acid cannot do. It removes water, not H₂ from the C-O carbon."
             },
             {
               "id": "ether",
@@ -695,7 +1011,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Dehydration removes H from one carbon and OH from the next: an alkene and water.",
+      "explanation": "Acid turns the OH into water, which can leave. The cation left behind then loses an H from the next carbon over, and that makes the C=C. Heat tips the balance toward this alkene rather than the ether.",
       "provenance": "scripts/u5_pools.py: Rule C then E1: every beta H loss enumerated, one product. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: heat favours the alkene over the ether.",
       "placeholder": true
     },
@@ -713,7 +1029,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Methylbutan-2-ol is heated with H₂SO₄. Pick the major alkene.",
+          "prompt": "In hot H₂SO₄, 2-methylbutan-2-ol can lose an H from more than one neighbour.",
           "correctOptionId": "tri",
           "options": [
             {
@@ -724,17 +1040,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "tri",
               "text": "2-Methylbut-2-ene",
-              "why": "Three carbons on the C=C. The more substituted alkene is the more stable one, so it is the major product."
+              "why": "Its C=C carries three carbons. The more substituted alkene is the more stable one, so it is the major product."
             },
             {
               "id": "di",
               "text": "2-Methylbut-1-ene",
-              "why": "This forms too, but its C=C carries only two carbons. It is the minor product."
+              "why": "This forms too, but its C=C carries only two carbons. Being less stable, it is the minor product."
             }
           ]
         }
       },
-      "explanation": "From the cation, lose the H that gives the most substituted alkene.",
+      "explanation": "The cation has two kinds of H in reach, on a CH₃ and on the CH₂. Losing the CH₂ hydrogen puts three carbons on the C=C, the more stable alkene, and that one is major.",
       "provenance": "scripts/u5_pools.py: E1 products enumerated, ranked by carbons on the C=C. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Zaitsev: the most substituted alkene is major.",
       "placeholder": true
     },
@@ -752,7 +1068,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Methylcyclohexan-1-ol is heated with H₃PO₄. Pick the major alkene.",
+          "prompt": "Heated with H₃PO₄, 1-methylcyclohexan-1-ol can put its C=C in the ring or outside it.",
           "correctOptionId": "endo",
           "options": [
             {
@@ -768,12 +1084,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "exo",
               "text": "Methylenecyclohexane",
-              "why": "Losing an H from the methyl gives a C=C with only two carbons on it. Minor."
+              "why": "Losing an H from the methyl gives a C=C with only two carbons on it, which makes it the minor product."
             }
           ]
         }
       },
-      "explanation": "Count carbons on each possible C=C: the most substituted one is major.",
+      "explanation": "Inside the ring the C=C carries three carbons. Out on the methyl it carries only two. More carbons on the double bond means a more stable alkene, so the ring alkene is what you mostly get.",
       "provenance": "scripts/u5_pools.py: E1 products enumerated, ranked by carbons on the C=C. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Zaitsev: the most substituted alkene is major.",
       "placeholder": true
     },
@@ -791,7 +1107,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "3,3-Dimethylbutan-2-ol is heated with H₂SO₄. Pick the major alkene.",
+          "prompt": "Heat 3,3-dimethylbutan-2-ol in H₂SO₄ and follow its cation all the way to the alkene.",
           "correctOptionId": "tetra",
           "options": [
             {
@@ -802,7 +1118,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "hof",
               "text": "2,3-Dimethylbut-1-ene",
-              "why": "Right skeleton after the shift, but its C=C carries two carbons. The four-carbon alkene is major."
+              "why": "This has the right skeleton after the shift, but its C=C carries two carbons. The four-carbon alkene is major."
             },
             {
               "id": "tetra",
@@ -812,8 +1128,47 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "In acid, rearrange first, then eliminate toward the most substituted alkene.",
+      "explanation": "The first cation is secondary, and the carbon beside it holds three methyls. One methyl moves over to make the cation tertiary, and only then does an H leave, from the side that puts four carbons on the C=C.",
       "provenance": "scripts/u5_pools.py: Rule C: methyl shift to the tertiary carbon, then E1 products ranked. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Zaitsev: the most substituted alkene is major.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-dh-why-shift",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-dh-why-shift",
+          "node": "u5-dehydration",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "3,3-Dimethylbutan-2-ol puts its C=C one carbon over from the OH. Pick why.",
+          "correctOptionId": "me",
+          "options": [
+            {
+              "id": "me",
+              "text": "A methyl moved and made the cation 3°",
+              "why": "Water leaves a 2° cation next to a carbon with three methyls. One methyl moves over, leaving a 3° cation, and the C=C forms beside it."
+            },
+            {
+              "id": "h",
+              "text": "A hydride moved and made the cation 3°",
+              "why": "The next carbon has no H to give. It holds three methyls, so a methyl is what moves."
+            },
+            {
+              "id": "zait",
+              "text": "Zaitsev moves the OH before it leaves",
+              "why": "Zaitsev only picks among alkenes from the final cation. The OH leaves from where it was."
+            }
+          ]
+        }
+      },
+      "explanation": "Water leaves C2 and leaves a 2° cation. C3 holds three methyls and no H, so one methyl moves over with its pair of electrons. The charge lands on C3, now 3°, and the alkene forms next to that carbon.",
+      "provenance": "scripts/u5_pools.py: Rule C: shift test by carbon-neighbour count, H before methyl. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -830,28 +1185,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "3,3-Dimethylbutan-2-ol meets POCl₃ in pyridine. Pick the product.",
+          "prompt": "3,3-Dimethylbutan-2-ol again, but this time with POCl₃ in pyridine.",
           "correctOptionId": "plain",
           "options": [
             {
               "id": "plain",
               "text": "3,3-Dimethylbut-1-ene",
-              "why": "POCl₃ makes the OH a leaving group and pyridine removes a beta H in one step. No cation, no shift, and only the CH₃ side has an H."
+              "why": "POCl₃ turns the OH into a leaving group, and pyridine removes a beta H in the same step. With no cation there is no shift. Only the CH₃ side has an H to remove."
             },
             {
               "id": "tetra",
               "text": "2,3-Dimethylbut-2-ene",
-              "why": "That needs the methyl shift, and a shift needs a cation. The POCl₃ route has none."
+              "why": "That needs the methyl shift. A shift needs a cation, which the POCl₃ route never makes."
             },
             {
               "id": "hof",
               "text": "2,3-Dimethylbut-1-ene",
-              "why": "Also a shifted skeleton. Without a cation the carbons stay where they are."
+              "why": "This skeleton has moved too. Without a cation the carbons stay where they are."
             }
           ]
         }
       },
-      "explanation": "POCl₃ with pyridine is the E2 route: no cation, so no rearrangement.",
+      "explanation": "On the POCl₃ route pyridine takes the H in the same step the oxygen leaves, so no cation ever forms and nothing can rearrange. The only H in reach is on the CH₃, and that decides where the C=C goes.",
       "provenance": "scripts/u5_pools.py: E2 with no cation: beta H loss enumerated from the unshifted carbon. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -869,7 +1224,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "With hot H₂SO₄, pick the alcohol that dehydrates fastest.",
+          "prompt": "Three alcohols race to dehydrate in hot H₂SO₄.",
           "correctOptionId": "tert",
           "options": [
             {
@@ -890,8 +1245,47 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "E1 rate follows the cation: tertiary faster than secondary faster than primary.",
+      "explanation": "Losing water to make the cation is the slow step, so the alcohol that makes the most stable cation gets there first. That puts tertiary ahead of secondary, and secondary ahead of primary.",
       "provenance": "scripts/u5_pools.py: alcohol class counted as carbon neighbours of the C-OH carbon. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: E1 rate follows cation substitution.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-dh-why-rate",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-dh-why-rate",
+          "node": "u5-dehydration",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "The 3° alcohol dehydrates fastest of the three in hot acid. Pick why.",
+          "correctOptionId": "cation",
+          "options": [
+            {
+              "id": "cation",
+              "text": "Its slow step makes the steadiest cation",
+              "why": "The slow step is water leaving to make the cation. A 3° cation is the steadiest, so it forms fastest."
+            },
+            {
+              "id": "h",
+              "text": "It has the most H atoms to lose",
+              "why": "Losing an H is the fast, last step. The slow step, making the cation, is what sets the rate."
+            },
+            {
+              "id": "acid",
+              "text": "Its OH is the most acidic",
+              "why": "The OH is protonated, not deprotonated, in acid. Acidity of the OH is not what changes from 1° to 3°."
+            }
+          ]
+        }
+      },
+      "explanation": "The slow step of E1 is water leaving to form the cation. A 3° cation is held up by three neighbouring carbons, so it is the easiest to make, and the 3° alcohol dehydrates fastest.",
+      "provenance": "scripts/u5_pools.py: Rule C: carbon neighbours counted on each carbinol carbon. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: E1 rate follows the stability of the cation formed in the slow step.",
       "placeholder": true
     },
     {
@@ -908,7 +1302,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "2-Methylcyclohexan-1-ol is heated with H₂SO₄. Pick the major alkene.",
+          "prompt": "Heat 2-methylcyclohexan-1-ol in H₂SO₄, and check if a hydride shift changes anything.",
           "correctOptionId": "tri",
           "options": [
             {
@@ -924,17 +1318,57 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "exo",
               "text": "Methylenecyclohexane",
-              "why": "Only possible from the shifted cation via the methyl H, and its C=C has two carbons. Minor."
+              "why": "This is only possible from the shifted cation via the methyl H. Its C=C has two carbons, which makes it minor."
             }
           ]
         }
       },
-      "explanation": "The cation can move to the tertiary carbon, and the trisubstituted alkene is major either way.",
+      "explanation": "Shift or no shift, the best C=C you can make carries three carbons. That trisubstituted alkene is the most stable, so it is major.",
       "provenance": "scripts/u5_pools.py: Rule C: hydride shift to the tertiary carbon, E1 products ranked. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Zaitsev: the most substituted alkene is major.",
       "placeholder": true
     },
   ],
   "u5-oxidation": [
+    {
+      "id": "u5-ox-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ox-worked",
+          "node": "u5-oxidation",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. 3-Methylbutan-1-ol meets Jones reagent, in water. Pick the product.",
+          "brief": "First step: count the H atoms on the carbon that holds the OH.",
+          "correctOptionId": "acid",
+          "options": [
+            {
+              "id": "acid",
+              "text": "3-Methylbutanoic acid",
+              "why": "The C-OH carbon has two H, so it can climb two rungs. In water the aldehyde becomes a hydrate with a new C-OH, and Jones oxidises that too."
+            },
+            {
+              "id": "ald",
+              "text": "3-Methylbutanal",
+              "why": "That is where PCC in dry CH₂Cl₂ stops. Jones runs in water, which lets the aldehyde go one rung further."
+            },
+            {
+              "id": "none",
+              "text": "No reaction",
+              "why": "The C-OH carbon carries two H. A carbon with any H on it can be oxidised."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: count the H on the C-OH carbon. It has two, so it can go up twice. Step 2: PCC would stop at 3-methylbutanal. Step 3: Jones runs in water, where the aldehyde adds water to a hydrate, whose carbon still has an H. Step 4: that is oxidised again, giving 3-methylbutanoic acid.",
+      "provenance": "scripts/u5_pools.py: Rule O: a strong aqueous oxidant takes a primary alcohol on to the acid. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Jones is a strong aqueous oxidant and PCC a mild one (course equivalence table, COURSE-OUTLINE-ORGO2 section 6); the aldehyde forms a hydrate in water.",
+      "placeholder": true
+    },
     {
       "id": "u5-ox-meet",
       "item": {
@@ -949,28 +1383,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Propan-1-ol meets PCC in CH₂Cl₂. Pick the product.",
+          "prompt": "PCC in CH₂Cl₂ oxidises propan-1-ol, a primary alcohol.",
           "correctOptionId": "ald",
           "options": [
             {
               "id": "ald",
               "text": "Propanal",
-              "why": "PCC removes two H (one from O, one from the C-O carbon) and stops. With no water, the aldehyde is not oxidised further."
+              "why": "PCC removes one H from O, one from the C-O carbon, then stops. With no water around, the aldehyde goes no further."
             },
             {
               "id": "acid",
               "text": "Propanoic acid",
-              "why": "Going on to the acid needs water to make the hydrate. PCC is used dry, so it stops at the aldehyde."
+              "why": "Going on to the acid needs water to make the hydrate. PCC runs dry and stops at the aldehyde."
             },
             {
               "id": "ene",
               "text": "Propene",
-              "why": "That is a dehydration. PCC is an oxidant: it removes H₂, not H₂O."
+              "why": "A dehydration would give that. PCC is an oxidant, which removes H₂ instead."
             }
           ]
         }
       },
-      "explanation": "A primary alcohol goes one level up with PCC: to the aldehyde.",
+      "explanation": "PCC takes a primary alcohol one level up, to the aldehyde. It stops there because without water no hydrate forms to oxidise again.",
       "provenance": "scripts/u5_pools.py: Rule O: one level for a mild oxidant. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -988,7 +1422,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Butan-1-ol meets Jones reagent (CrO₃, H₂SO₄, water). Pick the product.",
+          "prompt": "Jones reagent (CrO₃, H₂SO₄, water) oxidises butan-1-ol. The water matters here.",
           "correctOptionId": "acid",
           "options": [
             {
@@ -999,7 +1433,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "Butanoic acid",
-              "why": "In water the aldehyde forms its hydrate, a new C-OH that is oxidised again. Two levels: alcohol to acid."
+              "why": "In water the aldehyde forms its hydrate, a new C-OH that Jones oxidises again. That makes two levels, alcohol to acid."
             },
             {
               "id": "ald",
@@ -1009,8 +1443,47 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Strong, aqueous oxidants take a primary alcohol all the way to the carboxylic acid.",
+      "explanation": "The aldehyde does form first. In water it adds H₂O to make a hydrate with a fresh C-OH, and Jones oxidises that too, which takes it two steps up the ladder to the carboxylic acid.",
       "provenance": "scripts/u5_pools.py: Rule O: a strong oxidant goes on to the acid. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ox-why-hydrate",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ox-why-hydrate",
+          "node": "u5-oxidation",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Jones takes butan-1-ol to the acid. PCC stops at the aldehyde. Pick why.",
+          "correctOptionId": "hydrate",
+          "options": [
+            {
+              "id": "more",
+              "text": "Jones is stronger, so it makes more product",
+              "why": "Strength sets how far it goes, not how much forms. PCC gives a full yield of aldehyde."
+            },
+            {
+              "id": "eats",
+              "text": "PCC destroys the acid as it forms",
+              "why": "PCC makes no acid to destroy. With no water there is no hydrate, so it stops at the aldehyde."
+            },
+            {
+              "id": "hydrate",
+              "text": "In water the aldehyde becomes a hydrate",
+              "why": "Jones runs in water. The aldehyde adds water to give a hydrate, a carbon with two OH and one H, which is an alcohol Jones can oxidise again."
+            }
+          ]
+        }
+      },
+      "explanation": "Oxidation needs an H on a C-OH carbon. The aldehyde's carbon has an H but no OH. In water it adds H₂O to become a hydrate, which has an OH and an H on that carbon, so Jones oxidises it once more, to the acid. PCC runs dry, so it stops.",
+      "provenance": "scripts/u5_pools.py: the hydrate's carbon read for an H by RDKit; Rule O on it. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: an aldehyde in water forms its hydrate, and the strong aqueous oxidant oxidises that.",
       "placeholder": true
     },
     {
@@ -1027,13 +1500,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Butan-2-ol meets PCC. Pick the product.",
+          "prompt": "PCC oxidises butan-2-ol, where the OH sits on an inner carbon.",
           "correctOptionId": "ket",
           "options": [
             {
               "id": "acid",
               "text": "2-Methylbutanoic acid",
-              "why": "That adds a carbon. Oxidants only change bonds to O and H on the carbon that already has the O."
+              "why": "That adds a carbon, which no oxidant does. An oxidant only changes the bonds to O or H on the carbon that already holds the O."
             },
             {
               "id": "ket",
@@ -1048,7 +1521,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Secondary alcohols become ketones, and a ketone has no C-H left to oxidise.",
+      "explanation": "The C-OH carbon in butan-2-ol has only one H. Take that H and the O-H hydrogen away and you have a ketone. No C-H is left on that carbon, so it can go no further.",
       "provenance": "scripts/u5_pools.py: Rule O: one level for a secondary alcohol. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1066,7 +1539,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Methylpropan-2-ol meets Jones reagent. Pick what happens.",
+          "prompt": "Add Jones reagent to 2-methylpropan-2-ol and look at the carbon that holds the OH.",
           "correctOptionId": "none",
           "options": [
             {
@@ -1087,8 +1560,47 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "No C-H on the carbinol carbon, no oxidation.",
+      "explanation": "Every oxidant in this lesson works by taking an H off the C-OH carbon. This one holds three methyls and the OH, so it has no H to give, and the alcohol comes through unchanged.",
       "provenance": "scripts/u5_pools.py: Rule O: the C-OH carbon has no H, nothing is oxidised. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ox-why-tert",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ox-why-tert",
+          "node": "u5-oxidation",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Jones reagent leaves 2-methylpropan-2-ol unchanged. Pick why.",
+          "correctOptionId": "noh",
+          "options": [
+            {
+              "id": "crowd",
+              "text": "It is too crowded for chromium to reach",
+              "why": "Crowding is not the reason. Even with room, there is no C-H on that carbon to remove."
+            },
+            {
+              "id": "acid",
+              "text": "Its OH is not acidic enough",
+              "why": "The OH's acidity is not what oxidation uses. It needs an H on the carbon."
+            },
+            {
+              "id": "noh",
+              "text": "Its C-OH carbon has no H to lose",
+              "why": "Oxidation removes an H from the C-OH carbon as the C=O forms. This carbon holds three methyls and the OH, and no H."
+            }
+          ]
+        }
+      },
+      "explanation": "An oxidation turns C-OH into C=O by removing the H on that carbon. A 3° C-OH carbon has three carbon groups and no H, so there is nothing to remove and no reaction.",
+      "provenance": "scripts/u5_pools.py: Rule O: H count read on the C-OH carbon. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -1105,7 +1617,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexylmethanol meets PCC. Pick the product.",
+          "prompt": "Cyclohexylmethanol reacts with PCC. Classify the alcohol before you look at the options.",
           "correctOptionId": "ald",
           "options": [
             {
@@ -1116,17 +1628,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "acid",
               "text": "Cyclohexanecarboxylic acid",
-              "why": "That is the Jones product. PCC has no water to make the hydrate."
+              "why": "Jones would make this. PCC has no water to make the hydrate."
             },
             {
               "id": "ket",
               "text": "Cyclohexanone",
-              "why": "That drops the CH₂ carbon. Oxidation keeps every carbon."
+              "why": "That drops the CH₂ carbon, whereas oxidation keeps every carbon."
             }
           ]
         }
       },
-      "explanation": "Classify by the carbon holding OH, not by the ring: CH₂OH is primary.",
+      "explanation": "The OH sits on a CH₂ outside the ring, and that CH₂ has only one carbon neighbour, which makes this a primary alcohol. PCC takes a primary alcohol one level, to the aldehyde.",
       "provenance": "scripts/u5_pools.py: Rule O: one level for a mild oxidant. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1144,33 +1656,73 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Jones reagent turns only one of these into a ketone. Pick it.",
+          "prompt": "Run Jones reagent over all three alcohols. Only one stops at a ketone.",
           "correctOptionId": "sec",
           "options": [
             {
               "id": "sec",
               "text": "Cyclohexanol",
-              "why": "Secondary: one H on the C-OH carbon. It becomes cyclohexanone and stops there."
+              "why": "It is secondary, with one H on the C-OH carbon. Losing that H gives cyclohexanone, where it stops."
             },
             {
               "id": "prim",
               "text": "Cyclohexylmethanol",
-              "why": "Primary: Jones takes it past the aldehyde to the carboxylic acid."
+              "why": "Jones takes a primary alcohol like this past the aldehyde to the carboxylic acid."
             },
             {
               "id": "tert",
               "text": "1-Methylcyclohexanol",
-              "why": "Tertiary: no H on the C-OH carbon, so no reaction."
+              "why": "It is tertiary. With no H on the C-OH carbon, nothing happens."
             }
           ]
         }
       },
-      "explanation": "Ketones come from secondary alcohols, whatever the oxidant.",
+      "explanation": "A secondary carbinol carbon has only one H to lose. That is why ketones come from secondary alcohols, whatever the oxidant.",
       "provenance": "scripts/u5_pools.py: Rule O applied to each alcohol, product class read by SMARTS. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-williamson": [
+    {
+      "id": "u5-wl-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-wl-worked",
+          "node": "u5-williamson",
+          "conceptIds": [
+            "pka_keq_viability"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Plan 2-ethoxypropane. Pick the pair of partners.",
+          "brief": "First step: cut the ether at each C-O bond and ask which halide carbon is less crowded.",
+          "correctOptionId": "good",
+          "options": [
+            {
+              "id": "two",
+              "text": "Sodium propan-2-olate and 2-bromopropane",
+              "why": "This pair would give 2-isopropoxypropane, not the target, and its halide carbon is 2° as well."
+            },
+            {
+              "id": "good",
+              "text": "Sodium propan-2-olate and CH₃CH₂Br",
+              "why": "Cut the C-O bond to the ethyl. The halide carbon is then a CH₂, a 1° carbon, so SN2 works cleanly."
+            },
+            {
+              "id": "bad",
+              "text": "Sodium ethoxide and 2-bromopropane",
+              "why": "Cut the other way, the halide carbon is 2°. Ethoxide is a strong base, so E2 competes and propene forms."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: cut the ether at each C-O bond on paper. Step 2: one cut gives propan-2-olate plus bromoethane, the other ethoxide plus 2-bromopropane. Step 3: the bromoethane carbon is 1°, so SN2 works. The 2-bromopropane carbon is 2°, so E2 competes. Step 4: choose propan-2-olate and bromoethane, making the alkoxide with NaH first.",
+      "provenance": "scripts/u5_pools.py: Rule W: each cut's halide carbon classed by carbon neighbours. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-wl-meet",
       "item": {
@@ -1185,28 +1737,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Sodium ethoxide meets iodomethane. Pick the product.",
+          "prompt": "Sodium ethoxide and iodomethane share a flask. One atom attacks and another leaves.",
           "correctOptionId": "ether",
           "options": [
             {
               "id": "ene",
               "text": "Ethene",
-              "why": "Iodomethane has no carbon next door to lose an H from, so it cannot eliminate."
+              "why": "Iodomethane has no carbon next door to lose an H from. It cannot eliminate."
             },
             {
               "id": "ether",
               "text": "Methoxyethane",
-              "why": "Ethoxide's O attacks the CH₃ carbon from behind and iodide leaves: SN2 makes the C-O-C bond."
+              "why": "Ethoxide's O attacks the CH₃ carbon from behind, pushing out iodide. That SN2 step makes the C-O-C bond."
             },
             {
               "id": "diethyl",
               "text": "Ethoxyethane",
-              "why": "Each partner brings one carbon group. Ethoxide gives the ethyl; iodomethane gives the methyl."
+              "why": "Each partner brings one carbon group. Ethoxide gives the ethyl, iodomethane the methyl."
             }
           ]
         }
       },
-      "explanation": "Williamson: alkoxide plus methyl or primary halide, SN2, an ether.",
+      "explanation": "Ethoxide's oxygen comes in behind the CH₃ carbon and pushes iodide out the other side. That backside attack only works on an uncrowded carbon, which is why a Williamson needs a methyl or primary halide.",
       "provenance": "scripts/u5_pools.py: Rule W: alkoxide O onto the halide carbon. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1224,7 +1776,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the best pair to make 2-methoxy-2-methylpropane.",
+          "prompt": "Plan 2-methoxy-2-methylpropane by Williamson. Only one pair of partners will work.",
           "correctOptionId": "good",
           "options": [
             {
@@ -1240,13 +1792,53 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "CH₃OH with (CH₃)₃COH",
-              "why": "Two neutral alcohols: neither has a leaving group, and neither is an alkoxide."
+              "why": "These are two neutral alcohols. Neither carries a leaving group, and you have no alkoxide to attack with."
             }
           ]
         }
       },
-      "explanation": "Put the crowded group on the oxygen and the methyl or primary carbon on the halide.",
+      "explanation": "On paper, methoxide plus tert-butyl bromide joins the same two halves, so it looks as good as the right pair. It fails because a tertiary carbon cannot be attacked from behind, so methoxide acts as a base and makes 2-methylpropene instead. Bulk is harmless on the attacking side, but the carbon being hit has to be open, so the tert-butyl goes on oxygen and the methyl on iodine.",
       "provenance": "scripts/u5_pools.py: Rule W tested on each disconnection: the halide carbon must be methyl or primary sp3. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-wl-why-nah",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-wl-why-nah",
+          "node": "u5-williamson",
+          "conceptIds": [
+            "pka_keq_viability"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "NaOH turns only part of an alcohol into its alkoxide. Pick why.",
+          "brief": "Alcohol O-H pKa 16. Water pKa 15.7.",
+          "correctOptionId": "even",
+          "options": [
+            {
+              "id": "na",
+              "text": "Sodium ties up the alkoxide",
+              "why": "Na⁺ is a spectator here. The equilibrium is set by the two acids, water and the alcohol."
+            },
+            {
+              "id": "even",
+              "text": "Water and the alcohol are about as acidic",
+              "why": "Hydroxide would take the alcohol's H and become water. The two acids are nearly equal, so the swap goes about halfway."
+            },
+            {
+              "id": "nuc",
+              "text": "Hydroxide is too weak a nucleophile",
+              "why": "Taking an H is an acid-base step, so what matters is acidity, not nucleophile strength."
+            }
+          ]
+        }
+      },
+      "explanation": "Compare the two acids. The alcohol has pKa 16 and water has pKa 15.7, and 16 − 15.7 = 0.3. Less than one unit apart, so the equilibrium sits near the middle and much alcohol is left. That is why NaH, not NaOH, makes the alkoxide.",
+      "provenance": "scripts/u5_pools.py: both acids read from the course pKa ladder (packages/curriculum/src/pka.ts). OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -1263,7 +1855,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Sodium methoxide meets 2-bromo-2-methylpropane. Pick the main product.",
+          "prompt": "Mix sodium methoxide with 2-bromo-2-methylpropane, a tertiary halide.",
           "correctOptionId": "ene",
           "options": [
             {
@@ -1274,7 +1866,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "2-Methylpropene",
-              "why": "Three methyls block the back of the C-Br carbon. Methoxide takes a beta H instead: E2."
+              "why": "Three methyls block the back of the C-Br carbon, so methoxide takes a beta H instead, which is an E2."
             },
             {
               "id": "ether",
@@ -1284,8 +1876,47 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Alkoxide plus tertiary halide is an elimination, not a Williamson synthesis.",
+      "explanation": "Three methyls wall off the back of the C-Br carbon, so methoxide cannot get in to substitute. It grabs a neighbouring H instead, and that E2 gives the alkene.",
       "provenance": "scripts/u5_pools.py: Rule W fails (tertiary halide carbon); E2 products enumerated. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a tertiary halide with an alkoxide eliminates.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-wl-why-e2",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-wl-why-e2",
+          "node": "u5-williamson",
+          "conceptIds": [
+            "pka_keq_viability"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Methoxide and 2-bromo-2-methylpropane give an alkene, not an ether. Pick why.",
+          "correctOptionId": "block",
+          "options": [
+            {
+              "id": "weak",
+              "text": "Methoxide is too weak a base",
+              "why": "Methoxide is a strong base. That is exactly why it pulls off an H once SN2 is blocked."
+            },
+            {
+              "id": "lg",
+              "text": "Bromide is a poor leaving group",
+              "why": "Bromide leaves well. It does leave here, in the E2 step."
+            },
+            {
+              "id": "block",
+              "text": "Three carbons block the back of the C-Br",
+              "why": "SN2 needs the back of the C-Br bond. Three methyls guard it, so methoxide acts as a base and takes an H instead: E2."
+            }
+          ]
+        }
+      },
+      "explanation": "A Williamson is SN2, and SN2 needs open access to the back of the C-Br bond. A 3° carbon has three groups in the way. Methoxide is a strong base, so it takes an H from a neighbouring carbon and the alkene forms. Put the crowded group on the O instead.",
+      "provenance": "scripts/u5_pools.py: Rule W: carbon neighbours counted on the C-Br carbon. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a strong base on a tertiary halide eliminates by E2.",
       "placeholder": true
     },
     {
@@ -1302,18 +1933,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "4-Bromobutan-1-ol meets NaH. Pick the product.",
+          "prompt": "4-Bromobutan-1-ol has OH at one end of the chain and Br at the other. Now add NaH.",
           "correctOptionId": "thf",
           "options": [
             {
               "id": "ene",
               "text": "But-3-en-1-ol",
-              "why": "The C-Br carbon is primary, which favours SN2, and a five-membered ring closes fast."
+              "why": "The C-Br carbon is primary, which favours SN2. A five-membered ring also closes fast."
             },
             {
               "id": "ald",
               "text": "4-Bromobutanal",
-              "why": "NaH is a base, not an oxidant. It takes H⁺ from O and nothing else."
+              "why": "NaH is a base, not an oxidant. All it does is take H⁺ from O."
             },
             {
               "id": "thf",
@@ -1323,7 +1954,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A Williamson can happen inside one molecule. Count atoms to see the ring size.",
+      "explanation": "The alkoxide can reach back to a C-Br carbon on its own chain, so a Williamson can happen inside one molecule. Count atoms to see the ring size.",
       "provenance": "scripts/u5_pools.py: Rule W applied intramolecularly: O-H off, O bonded to the C-Br carbon. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a five-membered ring closes faster than the molecule finds a partner.",
       "placeholder": true
     },
@@ -1341,7 +1972,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the pair that makes methoxybenzene.",
+          "prompt": "Build methoxybenzene from an alkoxide and a halide.",
           "correctOptionId": "good",
           "options": [
             {
@@ -1357,12 +1988,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "PhOH with CH₃OH",
-              "why": "Neither partner has a leaving group, and no alkoxide is made."
+              "why": "Neither partner has a leaving group, nor is either one an alkoxide."
             }
           ]
         }
       },
-      "explanation": "The aryl group must sit on the oxygen. An aryl halide does not do SN2.",
+      "explanation": "Bromobenzene's C-Br carbon is sp² and sits inside the ring, so nothing can reach its back side. Put the ring on the oxygen instead and let phenoxide attack a methyl.",
       "provenance": "scripts/u5_pools.py: Rule W: the halide carbon must be sp3 methyl or primary; aromatic carbon fails. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1380,13 +2011,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(R)-Butan-2-ol: NaH, then CH₃I. Pick the product.",
+          "prompt": "First NaH, then CH₃I, on (R)-butan-2-ol. The SN2 step hits only one carbon.",
           "correctOptionId": "ret",
           "options": [
             {
               "id": "ene",
               "text": "But-2-ene",
-              "why": "Iodomethane cannot eliminate, and the alkoxide attacks it cleanly."
+              "why": "With no neighbouring carbon on iodomethane, there is no H for a base to pull off in an elimination."
             },
             {
               "id": "ret",
@@ -1396,17 +2027,57 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "inv",
               "text": "(S)-2-Methoxybutane",
-              "why": "The inversion, if any, happens at the carbon attacked: the CH₃ of iodomethane, which is not a stereocentre."
+              "why": "Inversion can only happen at the carbon the nucleophile hits, and here that is the CH₃ of iodomethane, which is not a stereocentre."
             }
           ]
         }
       },
-      "explanation": "In a Williamson the alcohol's carbon keeps its configuration; the halide carbon is the one attacked.",
+      "explanation": "The carbon that gets attacked is the CH₃ of iodomethane, not the stereocentre. The stereocentre's C-O bond never breaks, so R stays R.",
       "provenance": "scripts/u5_pools.py: Rule W: O-H becomes O-CH3, the stereocentre's bonds are untouched. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-protecting": [
+    {
+      "id": "u5-pg-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-pg-worked",
+          "node": "u5-protecting",
+          "conceptIds": [
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Hex-5-yn-1-ol must gain a CH₃ on the alkyne end. Pick step 1.",
+          "brief": "O-H pKa 16. Alkyne C-H pKa 25. The base takes the most acidic H first.",
+          "correctOptionId": "tbs",
+          "options": [
+            {
+              "id": "tbaf",
+              "text": "TBAF, to free the OH",
+              "why": "TBAF takes a silyl group off. There is none on yet, so it has nothing to do here."
+            },
+            {
+              "id": "tbs",
+              "text": "TBSCl and imidazole, to mask the OH",
+              "why": "The O-H (pKa 16) is more acidic than the alkyne C-H (pKa 25). Mask it first, or NaNH₂ takes it."
+            },
+            {
+              "id": "nanh2",
+              "text": "NaNH₂, then CH₃I",
+              "why": "NaNH₂ takes the most acidic H first, and that is the O-H, not the alkyne C-H. CH₃I would then methylate the oxygen."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: find the most acidic H. The O-H has pKa 16 and the alkyne C-H has pKa 25, and 25 − 16 = 9, so the O-H is far more acidic and NaNH₂ would take it first. Step 2: mask it with TBSCl and imidazole. Step 3: NaNH₂ then CH₃I methylates the alkyne. Step 4: TBAF takes the TBS off.",
+      "provenance": "scripts/u5_pools.py: acidity read from the course pKa ladder (packages/curriculum/src/pka.ts). OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-pg-meet",
       "item": {
@@ -1421,28 +2092,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Butan-1-ol meets TBSCl with imidazole. Pick the product.",
+          "prompt": "TBSCl and imidazole react with butan-1-ol. Watch what happens to the O-H.",
           "correctOptionId": "tbs",
           "options": [
             {
               "id": "none",
               "text": "No reaction",
-              "why": "Imidazole helps the O attack silicon, and the Si-O bond is strong. The reaction goes."
+              "why": "The reaction does go. Imidazole helps the O attack silicon, which forms a strong Si-O bond."
             },
             {
               "id": "tbs",
               "text": "The TBS ether",
-              "why": "The alcohol's O bonds to silicon and chloride leaves Si. The OH is now masked as O-Si."
+              "why": "The alcohol's O bonds to silicon as chloride leaves Si. The OH is now masked as O-Si."
             },
             {
               "id": "cl",
               "text": "1-Chlorobutane",
-              "why": "Chloride leaves silicon and ends up with imidazole as a salt. Carbon is not touched."
+              "why": "Chloride leaves silicon, ending up with imidazole as a salt. The carbon is never touched."
             }
           ]
         }
       },
-      "explanation": "Silyl protection: O-H becomes O-SiR₃, ready to survive bases and Grignards.",
+      "explanation": "The alcohol's oxygen attacks silicon as chloride leaves, turning O-H into O-SiR₃. That ether survives bases and Grignards, because the O-H proton a Grignard would grab is gone.",
       "provenance": "scripts/u5_pools.py: Rule P: O-H becomes O-Si, the C-O bond is kept. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1460,28 +2131,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "The TBS ether of butan-1-ol meets TBAF. Pick the organic product.",
+          "prompt": "Fluoride from TBAF reaches the TBS ether of butan-1-ol.",
           "correctOptionId": "oh",
           "options": [
             {
               "id": "oh",
               "text": "Butan-1-ol",
-              "why": "Fluoride attacks silicon and the Si-O bond breaks. The alcohol comes back unchanged."
+              "why": "Fluoride attacks silicon, breaking the Si-O bond. The alcohol comes back unchanged."
             },
             {
               "id": "f",
               "text": "1-Fluorobutane",
-              "why": "Fluoride goes to silicon, not to carbon. The C-O bond is never touched."
+              "why": "Fluoride goes to silicon, never to carbon. The C-O bond is never touched."
             },
             {
               "id": "same",
               "text": "The TBS ether, unchanged",
-              "why": "TBAF is the standard way off: the Si-F bond formed is stronger than the Si-O bond lost."
+              "why": "TBAF is the standard way off, because the Si-F bond formed is stronger than the Si-O bond lost."
             }
           ]
         }
       },
-      "explanation": "TBAF removes silyl groups and nothing else.",
+      "explanation": "The Si-F bond fluoride makes is stronger than the Si-O bond it breaks, so fluoride goes for silicon and leaves carbon alone. The alcohol comes back exactly as it was before you protected it.",
       "provenance": "scripts/u5_pools.py: Rule P: TBAF cuts Si-O only. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: fluoride removes silyl ethers selectively.",
       "placeholder": true
     },
@@ -1499,13 +2170,14 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "You want a Grignard from 4-bromobutan-1-ol. Pick what to mask first.",
+          "prompt": "You plan to make a Grignard from 4-bromobutan-1-ol, and something may need masking first.",
+          "brief": "pKa: alcohol O-H 16, alkane C-H 50 (the Grignard's conjugate acid).",
           "correctOptionId": "oh",
           "options": [
             {
               "id": "oh",
               "text": "The OH group",
-              "why": "A Grignard is a strong base. Formed next to an O-H, it takes that proton and destroys itself."
+              "why": "A Grignard is a strong base. Formed next to an O-H, it takes that proton, destroying itself."
             },
             {
               "id": "br",
@@ -1515,13 +2187,53 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "Nothing, it works as drawn",
-              "why": "The O-H proton is far more acidic than the Grignard's conjugate acid, so it quenches the reagent."
+              "why": "The O-H proton, pKa 16, is far more acidic than the Grignard's conjugate acid, an alkane C-H at 50, so it quenches the reagent."
             }
           ]
         }
       },
-      "explanation": "Any O-H or N-H in the molecule must be protected before a Grignard or organolithium is made.",
+      "explanation": "The C-Br looks like the end to worry about, but that is where magnesium has to insert, so it must stay free. The OH is the problem. A Grignard is a strong base, and an O-H proton is far more acidic than the Grignard's conjugate acid. Leave the OH bare and the reagent takes that proton and destroys itself, which is why you protect any O-H or N-H before making a Grignard or organolithium. In numbers: the Grignard's conjugate acid is an alkane C-H, pKa 50, and the O-H is pKa 16. The alkane is the weaker acid, so Keq ≈ 10^(50 − 16) = 10^34.",
       "provenance": "scripts/u5_pools.py: protic H found by SMARTS on O or N. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a Grignard is destroyed by any O-H or N-H in the same molecule.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-pg-why-acid",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-pg-why-acid",
+          "node": "u5-protecting",
+          "conceptIds": [
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "A Grignard made beside a free OH is destroyed before it can react. Pick why.",
+          "brief": "Alcohol O-H pKa 16. Alkane C-H pKa 50.",
+          "correctOptionId": "acid",
+          "options": [
+            {
+              "id": "mg",
+              "text": "Magnesium bonds to the oxygen",
+              "why": "The loss is an acid-base step. The carbon takes the H and becomes an alkane."
+            },
+            {
+              "id": "acid",
+              "text": "The Grignard takes the O-H proton first",
+              "why": "A Grignard is a carbon base. The O-H is a far stronger acid than the alkane the Grignard becomes, so the proton is taken at once."
+            },
+            {
+              "id": "far",
+              "text": "The OH is too far away to matter",
+              "why": "Distance does not help. Another molecule's O-H is right there in the flask."
+            }
+          ]
+        }
+      },
+      "explanation": "A Grignard's carbon acts as a strong base. Taking the O-H proton turns it into an alkane (C-H pKa 50) and the alcohol into an alkoxide (O-H pKa 16). 50 − 16 = 34, so the swap runs all the way and the Grignard is gone. Mask the OH first.",
+      "provenance": "scripts/u5_pools.py: both acids read from the course pKa ladder (packages/curriculum/src/pka.ts). OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -1538,7 +2250,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexanol: NaH, then benzyl bromide. Pick the product.",
+          "prompt": "NaH, then benzyl bromide, on cyclohexanol. The benzyl could end up on O or on C.",
           "correctOptionId": "bn",
           "options": [
             {
@@ -1549,17 +2261,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "cbn",
               "text": "1-Benzylcyclohexanol",
-              "why": "The nucleophile is the oxygen, so the benzyl group ends up on O, not on the ring carbon."
+              "why": "Because the nucleophile is the oxygen, the benzyl group ends up on O and the ring carbon gains nothing."
             },
             {
               "id": "bn",
               "text": "Benzyl cyclohexyl ether",
-              "why": "NaH makes the alkoxide, which attacks the benzylic CH₂ by SN2. A Williamson that installs a protecting group."
+              "why": "NaH makes the alkoxide, which attacks the benzylic CH₂ by SN2. This is a Williamson that installs a protecting group."
             }
           ]
         }
       },
-      "explanation": "Benzyl ethers form by Williamson and survive acids, bases and most oxidants.",
+      "explanation": "The alkoxide attacks the benzylic CH₂ by SN2, so a benzyl ether forms by Williamson. Once on, the benzyl group rides through acid or base, and most oxidants leave it alone too.",
       "provenance": "scripts/u5_pools.py: Rule W: alkoxide O onto the benzylic CH2. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1577,7 +2289,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Benzyl cyclohexyl ether meets H₂ with Pd/C. Pick the alcohol released.",
+          "prompt": "Benzyl cyclohexyl ether sits under H₂ with Pd/C, and one C-O bond breaks.",
           "correctOptionId": "oh",
           "options": [
             {
@@ -1588,7 +2300,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "oh",
               "text": "Cyclohexanol",
-              "why": "H₂ on Pd cuts the benzylic C-O bond. The cyclohexyl side keeps its O and gets the H; the benzyl side leaves as toluene."
+              "why": "H₂ on Pd cuts the benzylic C-O bond. The cyclohexyl side keeps its O, gaining an H, while the benzyl side leaves as toluene."
             },
             {
               "id": "bnoh",
@@ -1598,7 +2310,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Benzyl comes off by hydrogenolysis: alcohol plus toluene.",
+      "explanation": "Of the two C-O bonds, H₂ on Pd cuts the one to the benzylic CH₂, and each end picks up an H. The cyclohexyl side keeps its oxygen and comes off as the alcohol, while the benzyl side leaves as toluene.",
       "provenance": "scripts/u5_pools.py: Rule P: the O-CH2Ph bond is cut, H onto both ends. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: H2, Pd/C cleaves benzylic C-O before reducing the ring.",
       "placeholder": true
     },
@@ -1616,28 +2328,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "This molecule carries a TBS ether and a benzyl ether. Add TBAF. Pick the product.",
+          "prompt": "This molecule carries a TBS ether and a benzyl ether, and the only reagent is TBAF.",
           "correctOptionId": "tbs",
           "options": [
             {
               "id": "tbs",
               "text": "Benzyl kept, TBS removed",
-              "why": "TBAF attacks only silicon. The benzyl ether has no silicon, so it survives."
+              "why": "TBAF attacks only silicon. The benzyl ether has none and comes through intact."
             },
             {
               "id": "both",
               "text": "Both groups removed",
-              "why": "Each group has its own key. TBAF does not unlock a benzyl ether; H₂ on Pd does."
+              "why": "Each group comes off with its own reagent. TBAF does not remove a benzyl ether, but H₂ on Pd does."
             },
             {
               "id": "bn",
               "text": "TBS kept, benzyl removed",
-              "why": "That is the H₂ on Pd result. Fluoride cannot cut a C-O bond."
+              "why": "You would need H₂ on Pd to take the benzyl off. Fluoride cannot cut a C-O bond."
             }
           ]
         }
       },
-      "explanation": "Orthogonal groups come off one at a time, each with its own reagent.",
+      "explanation": "Fluoride attacks only silicon, and the benzyl ether has none, so it sits through TBAF untouched. It would take H₂ on Pd to cut that benzylic C-O. Chemists call groups that come off with separate reagents like this orthogonal.",
       "provenance": "scripts/u5_pools.py: Rule P: TBAF cuts Si-O only. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: fluoride removes silyl ethers and leaves benzyl ethers.",
       "placeholder": true
     },
@@ -1655,13 +2367,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Butan-1-ol meets dihydropyran with a trace of acid. Pick the product.",
+          "prompt": "A trace of acid joins butan-1-ol to dihydropyran, and a cation decides where they bond.",
           "correctOptionId": "c2",
           "options": [
             {
               "id": "c2",
               "text": "2-Butoxyoxane (THP ether)",
-              "why": "Acid protonates the C=C so the cation sits next to the ring O, where O can share its lone pair. The alcohol bonds there."
+              "why": "Acid protonates the C=C to put the cation next to the ring O, where O can share its lone pair. The alcohol bonds to that carbon."
             },
             {
               "id": "c3",
@@ -1671,17 +2383,57 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "none",
               "text": "No reaction",
-              "why": "A trace of acid is all it takes: the oxygen-stabilised cation forms easily."
+              "why": "A trace of acid is all it takes, because the oxygen-stabilised cation forms easily."
             }
           ]
         }
       },
-      "explanation": "A THP ether is an acetal: the alcohol bonds to the carbon beside the ring O.",
+      "explanation": "A THP ether is an acetal. The alcohol bonds to the carbon beside the ring O, the one carbon where that oxygen can stabilise the cation with its lone pair.",
       "provenance": "scripts/u5_pools.py: Rule P: alcohol O onto the C=C carbon bonded to ring O, H onto the other. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the cation forms on the carbon next to the ring oxygen.",
       "placeholder": true
     },
   ],
   "u5-epoxidation": [
+    {
+      "id": "u5-ep-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ep-worked",
+          "node": "u5-epoxidation",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. (Z)-Hex-3-ene meets mCPBA. Keep track of the two ethyls.",
+          "brief": "First step: note whether the groups on the C=C are cis or trans. The epoxide keeps it.",
+          "correctOptionId": "cis",
+          "options": [
+            {
+              "id": "cis",
+              "text": "cis-2,3-Diethyloxirane",
+              "why": "Both C-O bonds form at once on one face, so the ethyls that started cis stay cis. The product has a mirror plane, so it is one meso compound."
+            },
+            {
+              "id": "trans",
+              "text": "trans-2,3-Diethyloxirane",
+              "why": "This one comes from (E)-hex-3-ene. A one-step addition gives the C-C bond no time to turn."
+            },
+            {
+              "id": "one",
+              "text": "Hexan-3-one",
+              "why": "The peracid bonds one O to both alkene carbons. No C=O forms."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: mCPBA hands one O to the C=C, on one face, both bonds at once. Step 2: the two ethyls cannot swap sides, so they stay cis. Step 3: the product is cis-2,3-diethyloxirane, a single meso compound. Step 4: (E)-hex-3-ene would give the trans epoxide, with its mirror image.",
+      "provenance": "scripts/u5_pools.py: O placed on each face of the alkene in 3D, configuration read back; meso by comparing mirror images. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-ep-meet",
       "item": {
@@ -1696,7 +2448,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Cyclohexene meets mCPBA. Pick the product.",
+          "prompt": "mCPBA is a peracid with one oxygen to hand over, and cyclohexene is the alkene.",
           "correctOptionId": "ep",
           "options": [
             {
@@ -1707,17 +2459,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "diol",
               "text": "trans-Cyclohexane-1,2-diol",
-              "why": "The diol needs a second step: aqueous acid to open the epoxide. mCPBA alone stops at the epoxide."
+              "why": "The diol needs a second step, aqueous acid to open the epoxide. mCPBA alone stops at the epoxide."
             },
             {
               "id": "one",
               "text": "Cyclohexanone",
-              "why": "One oxygen goes across the C=C, bonded to both carbons. No C=O forms."
+              "why": "One oxygen goes across the C=C, bonded to both carbons, so no C=O forms."
             }
           ]
         }
       },
-      "explanation": "A peracid turns a C=C into an epoxide in one step.",
+      "explanation": "The peracid hands one oxygen to both alkene carbons at the same moment, from one face. That single O bonded to both carbons closes a three-membered C-O-C ring, which is the epoxide.",
       "provenance": "scripts/u5_pools.py: O placed on one face of the C=C in 3D, both faces run, configuration read back. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1735,13 +2487,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(Z)-But-2-ene meets mCPBA. Pick the product.",
+          "prompt": "mCPBA epoxidises (Z)-but-2-ene, whose two methyls start out cis.",
           "correctOptionId": "cis",
           "options": [
             {
               "id": "cis",
               "text": "cis-2,3-Dimethyloxirane",
-              "why": "Both C-O bonds form at once on the same face, so the two methyls that were cis stay cis. It is meso."
+              "why": "Both C-O bonds form at once on the same face, so the two methyls that were cis stay cis, which makes the product meso."
             },
             {
               "id": "trans",
@@ -1751,13 +2503,52 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ethyl",
               "text": "2-Ethyloxirane",
-              "why": "The O bridges the two carbons of the original C=C, C2 and C3. The skeleton does not change."
+              "why": "The O bridges C2 and C3, the two carbons of the original C=C. The skeleton does not change."
             }
           ]
         }
       },
-      "explanation": "Epoxidation is stereospecific: cis alkene, cis epoxide.",
+      "explanation": "Both C-O bonds form in the same instant, so there is no moment when the old C=C could rotate. Methyls that start cis finish cis, and a cis alkene always gives a cis epoxide. That is what stereospecific means.",
       "provenance": "scripts/u5_pools.py: O placed on each face of the (Z) alkene in 3D; meso read back by comparing mirror images. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ep-why-meso",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ep-why-meso",
+          "node": "u5-epoxidation",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(Z)-But-2-ene gives one epoxide, with no mirror-image partner. Pick why.",
+          "correctOptionId": "plane",
+          "options": [
+            {
+              "id": "trans",
+              "text": "The trans epoxide forms, then reopens",
+              "why": "No trans epoxide forms from the cis alkene. The addition keeps the geometry."
+            },
+            {
+              "id": "plane",
+              "text": "The cis epoxide has a mirror plane",
+              "why": "The two methyls sit on one face, mirroring each other through the ring O. Its mirror image is the same molecule, so it is meso."
+            },
+            {
+              "id": "face",
+              "text": "mCPBA can reach only one face",
+              "why": "Both faces react equally. Each face gives the same molecule here, because it has a mirror plane."
+            }
+          ]
+        }
+      },
+      "explanation": "Attack on the top face and on the bottom face gives two drawings, but they are the same molecule. The cis epoxide has a mirror plane through the O and the middle of the C-C bond, so it is its own mirror image, a single meso compound.",
+      "provenance": "scripts/u5_pools.py: O placed on each face in 3D; the two products compared with their mirror images. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -1774,13 +2565,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(E)-But-2-ene meets mCPBA. Pick the product (it forms with its mirror image).",
+          "prompt": "mCPBA again, now on (E)-but-2-ene. The product forms along with its mirror image.",
           "correctOptionId": "trans",
           "options": [
             {
               "id": "one",
               "text": "Butan-2-one",
-              "why": "That is a rearranged, oxidised product. A peracid simply adds O across the C=C."
+              "why": "That is a rearranged, oxidised product. A peracid only adds O across the C=C."
             },
             {
               "id": "trans",
@@ -1795,7 +2586,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Trans in, trans out, as a pair of enantiomers.",
+      "explanation": "The methyls start trans and never get a chance to swap, so the epoxide is trans too. The peracid can add from the top face or the bottom, and each face gives one of the two mirror images.",
       "provenance": "scripts/u5_pools.py: O placed on each face of the (E) alkene in 3D; two enantiomers read back. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1813,18 +2604,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Methylcyclohexene meets mCPBA. Pick the product (shown as one enantiomer).",
+          "prompt": "mCPBA epoxidises 1-methylcyclohexene (product shown as one enantiomer).",
           "correctOptionId": "ep",
           "options": [
             {
               "id": "one",
               "text": "2-Methylcyclohexanone",
-              "why": "No C=O forms. The peracid adds one O to both alkene carbons."
+              "why": "No C=O forms, because the peracid adds one O to both alkene carbons."
             },
             {
               "id": "diol",
               "text": "1,2-Diol, both OH on the same face",
-              "why": "A diol needs two oxygens, from OsO₄ or from opening the epoxide later. mCPBA delivers one."
+              "why": "A diol needs two oxygens, from OsO₄ or from opening the epoxide later. mCPBA delivers only one."
             },
             {
               "id": "ep",
@@ -1834,7 +2625,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Trisubstituted or not, the C=C becomes an epoxide in place.",
+      "explanation": "The peracid only touches the two alkene carbons, adding its O to both. The methyl is on C1 before the reaction and stays there after, and the epoxide forms right where the C=C was.",
       "provenance": "scripts/u5_pools.py: O placed on each face of the C=C in 3D. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1852,28 +2643,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "trans-2-Bromocyclohexan-1-ol meets NaOH. Pick the product.",
+          "prompt": "Add NaOH to trans-2-bromocyclohexan-1-ol, whose OH sits right next to the C-Br carbon.",
           "correctOptionId": "ep",
           "options": [
             {
               "id": "one",
               "text": "Cyclohexanone",
-              "why": "Nothing here oxidises the C-OH carbon. The base just removes the O-H proton."
+              "why": "Nothing here oxidises the C-OH carbon. The base only removes the O-H proton."
             },
             {
               "id": "ep",
               "text": "Cyclohexene oxide",
-              "why": "Hydroxide removes the O-H proton, and the alkoxide pushes out bromide from the next carbon. The ring closes."
+              "why": "Hydroxide removes the O-H proton. The alkoxide then pushes out bromide from the next carbon, closing the ring."
             },
             {
               "id": "diol",
               "text": "Cyclohexane-1,2-diol",
-              "why": "Hydroxide could attack C-Br from outside, but the alkoxide is already in place next door. Ring closing wins."
+              "why": "Hydroxide could attack C-Br from outside, but the alkoxide is already in place next door, so ring closing wins."
             }
           ]
         }
       },
-      "explanation": "Halohydrin plus base is the second way into an epoxide: an intramolecular SN2.",
+      "explanation": "Halohydrin plus base is the second way into an epoxide. The base makes an alkoxide, which pushes out the halide next door by an intramolecular SN2.",
       "provenance": "scripts/u5_pools.py: Rule W applied intramolecularly: O-H off, O bonded to the C-Br carbon. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the neighbouring alkoxide closes the ring faster than hydroxide substitutes.",
       "placeholder": true
     },
@@ -1891,13 +2682,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Limonene meets one equivalent of mCPBA. Pick the main product.",
+          "prompt": "Limonene has two C=C bonds, but there is only one equivalent of mCPBA.",
           "correctOptionId": "ring",
           "options": [
             {
               "id": "ring",
               "text": "The ring C=C epoxidised",
-              "why": "The ring alkene carries three carbons, the side chain alkene two. More alkyl groups make a C=C richer in electrons, and the peracid reacts with it first."
+              "why": "The ring alkene carries three carbons, the side chain alkene two. More alkyl groups make a C=C richer in electrons, which the peracid reacts with first."
             },
             {
               "id": "side",
@@ -1912,12 +2703,91 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "With a choice of alkenes, the peracid picks the most substituted one.",
+      "explanation": "Alkyl groups make a C=C richer in electrons, and the ring alkene carries three carbons to the side chain's two. The peracid reacts with the richer one first, and one equivalent runs out before the other gets much.",
       "provenance": "scripts/u5_pools.py: each C=C counted for carbon substituents, the epoxide built on the higher count. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a more substituted alkene reacts faster with a peracid.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ep-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ep-draw",
+          "node": "u5-epoxidation",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(E)-Pent-2-ene meets mCPBA. Pick the drawn epoxide (one of a mirror pair).",
+          "correctOptionId": "trans",
+          "options": [
+            {
+              "id": "trans",
+              "text": "Ethyl and methyl trans",
+              "why": "The two groups start trans and the O arrives on one face in one step, so they stay trans. The other face gives the mirror image."
+            },
+            {
+              "id": "cis",
+              "text": "Ethyl and methyl cis",
+              "why": "Cis comes from (Z)-pent-2-ene. The groups cannot swap sides during a one-step addition."
+            },
+            {
+              "id": "one",
+              "text": "Butan-2-one",
+              "why": "A peracid adds one O across the C=C. The carbon skeleton keeps all five carbons."
+            }
+          ]
+        }
+      },
+      "explanation": "mCPBA adds the O to both carbons at once, so the trans alkene gives the trans epoxide. Nothing chiral is present, so the two faces react equally and the drawn epoxide forms with its mirror image.",
+      "provenance": "scripts/u5_pools.py: O placed on each face of the alkene in 3D; the pair read back by mirror comparison. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-ep-acid": [
+    {
+      "id": "u5-ea-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ea-worked",
+          "node": "u5-ep-acid",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. 2,2,3-Trimethyloxirane in CH₃OH with a trace of H₂SO₄.",
+          "brief": "First step: acid or base. With acid, the O is protonated first and the more substituted carbon is attacked.",
+          "correctOptionId": "acid",
+          "options": [
+            {
+              "id": "acid",
+              "text": "3-Methoxy-3-methylbutan-2-ol",
+              "why": "Acid protonates the O. The 3° carbon carries more of the + charge, so methanol attacks it from behind and OCH₃ ends there."
+            },
+            {
+              "id": "base",
+              "text": "3-Methoxy-2-methylbutan-2-ol",
+              "why": "NaOCH₃ would give this, by SN2 at the less crowded carbon. With acid, charge decides instead."
+            },
+            {
+              "id": "diol",
+              "text": "2-Methylbutane-2,3-diol",
+              "why": "The nucleophile is the solvent, methanol, so the new group is OCH₃, not OH."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: acid protonates the epoxide O. Step 2: the 3° carbon holds the growing + charge best. Step 3: methanol attacks that carbon from behind. Step 4: a proton comes off, giving 3-methoxy-3-methylbutan-2-ol. With NaOCH₃ the OCH₃ would go to the other carbon.",
+      "provenance": "scripts/u5_pools.py: Rule E: acid sends the nucleophile to the carbon with more carbon neighbours; constitution compared. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-ea-meet",
       "item": {
@@ -1932,28 +2802,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "2,2-Dimethyloxirane meets CH₃OH with a trace of H₂SO₄. Pick the product.",
+          "prompt": "In CH₃OH with a trace of H₂SO₄, 2,2-dimethyloxirane can open at either of two carbons.",
           "correctOptionId": "more",
           "options": [
             {
               "id": "more",
               "text": "2-Methoxy-2-methylpropan-1-ol",
-              "why": "Acid protonates the epoxide O. The C-O bond to the tertiary carbon is weakest and carries the most + charge, so methanol attacks there."
+              "why": "Acid protonates the epoxide O. The C-O bond to the tertiary carbon is the weakest, carrying the most + charge, so methanol attacks there."
             },
             {
               "id": "less",
               "text": "1-Methoxy-2-methylpropan-2-ol",
-              "why": "That is the basic result, where methoxide hits the less crowded CH₂. Under acid, charge decides, not crowding."
+              "why": "Methoxide in base would give this by hitting the less crowded CH₂. Under acid, charge decides where the nucleophile goes."
             },
             {
               "id": "diol",
               "text": "2-Methylpropane-1,2-diol",
-              "why": "The nucleophile is the solvent, methanol, so the new group is OCH₃, not OH."
+              "why": "The nucleophile is the solvent, methanol, which makes the new group OCH₃."
             }
           ]
         }
       },
-      "explanation": "Acidic opening: the nucleophile goes to the more substituted carbon.",
+      "explanation": "The open CH₂ looks like the obvious target, since that is where an SN2 would go. Acid changes that. Once acid protonates the ring oxygen, the C-O bond to the tertiary carbon stretches and that carbon carries most of the + charge. Methanol follows the charge rather than the open space, so OCH₃ ends up on the tertiary carbon.",
       "provenance": "scripts/u5_pools.py: Rule E: acid sends the nucleophile to the carbon with more carbon neighbours. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -1971,18 +2841,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2,2-Dimethyloxirane meets one equivalent of dry HBr. Pick the product.",
+          "prompt": "Add one equivalent of dry HBr to 2,2-dimethyloxirane.",
           "correctOptionId": "more",
           "options": [
             {
               "id": "more",
               "text": "2-Bromo-2-methylpropan-1-ol",
-              "why": "HBr protonates the O, and bromide attacks the tertiary carbon, the one that best holds the developing + charge."
+              "why": "Once HBr protonates the O, bromide attacks the tertiary carbon, which best holds the developing + charge."
             },
             {
               "id": "less",
               "text": "1-Bromo-2-methylpropan-2-ol",
-              "why": "Br on the CH₂ is the pattern for a basic, SN2-like opening. Here the epoxide is protonated first."
+              "why": "Br on the CH₂ is the pattern for a basic, SN2-like opening. Here HBr protonates the epoxide first."
             },
             {
               "id": "di",
@@ -1992,7 +2862,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Same rule with any nucleophile under acid: more substituted carbon.",
+      "explanation": "Bromide follows the same rule as any nucleophile under acid. The more substituted carbon best holds the developing + charge, so that is where it bonds.",
       "provenance": "scripts/u5_pools.py: Rule E: acid sends the nucleophile to the carbon with more carbon neighbours. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2010,18 +2880,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexene oxide meets H₃O⁺. Pick the product (it forms with its mirror image).",
+          "prompt": "Cyclohexene oxide sits in H₃O⁺ (the product comes as a pair of mirror images).",
           "correctOptionId": "trans",
           "options": [
             {
               "id": "ene",
               "text": "Cyclohex-2-en-1-ol",
-              "why": "Water is the nucleophile here. The protonated epoxide is opened, not turned into an alkene."
+              "why": "Water is the nucleophile here. It opens the protonated epoxide without making any alkene."
             },
             {
               "id": "trans",
               "text": "trans-Cyclohexane-1,2-diol",
-              "why": "Water attacks the back of the protonated C-O bond, so the new OH ends up on the face opposite the old one: trans."
+              "why": "Water attacks the back of the protonated C-O bond, so the new OH ends up on the face opposite the old one, which is trans."
             },
             {
               "id": "cis",
@@ -2031,7 +2901,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Opening is backside attack: the two groups end up anti, trans on a ring.",
+      "explanation": "Water has to come in from the back of the protonated C-O bond, on the side away from the oxygen. The new OH and the old one finish on opposite faces, which on a ring means trans.",
       "provenance": "scripts/u5_pools.py: Rule E: nucleophile placed behind the C-O bond in 3D, configuration read back. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2049,13 +2919,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "1-Methylcyclohexene oxide meets CH₃OH with H⁺. Pick the product.",
+          "prompt": "1-Methylcyclohexene oxide opens in CH₃OH with H⁺. Settle the carbon, then the face.",
           "correctOptionId": "right",
           "options": [
             {
               "id": "cis",
               "text": "OCH₃ on the tertiary C, cis to OH",
-              "why": "Right carbon, wrong face. The nucleophile comes in opposite the C-O bond that breaks, so the groups are trans."
+              "why": "The carbon is right but the face is wrong. The nucleophile comes in opposite the C-O bond that breaks, so the groups are trans."
             },
             {
               "id": "right",
@@ -2065,12 +2935,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "regio",
               "text": "OCH₃ on the CH, trans to OH",
-              "why": "That is the basic pattern: attack at the less crowded carbon. Acid favours the carbon that holds + charge better."
+              "why": "Attack at the less crowded carbon is what base does. Acid favours the carbon that holds + charge better."
             }
           ]
         }
       },
-      "explanation": "Under acid: more substituted carbon, and anti.",
+      "explanation": "C1 carries the methyl, so it holds + charge better than C2, and under acid methanol goes there. It arrives from the back, opposite the C-O bond that breaks, which leaves OCH₃ trans to the OH.",
       "provenance": "scripts/u5_pools.py: Rule E: regiochemistry by carbon neighbours, anti by 3D placement. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2088,28 +2958,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the conditions that put OCH₃ on the tertiary carbon of 2,2-dimethyloxirane.",
+          "prompt": "You want OCH₃ on the tertiary carbon of 2,2-dimethyloxirane, not the CH₂.",
           "correctOptionId": "acid",
           "options": [
             {
               "id": "base",
               "text": "NaOCH₃ in CH₃OH",
-              "why": "Methoxide attacks without help from acid, so crowding decides: the CH₂ carbon."
+              "why": "Methoxide attacks without help from acid. Crowding decides, and it goes to the CH₂ carbon."
             },
             {
               "id": "neutral",
-              "text": "CH₃OH alone, no catalyst",
+              "text": "CH₃OH with no catalyst",
               "why": "Neutral methanol is too weak a nucleophile to open an unprotonated epoxide."
             },
             {
               "id": "acid",
               "text": "CH₃OH with H₂SO₄",
-              "why": "Protonating the O first lets the tertiary C-O bond stretch and carry + charge. Methanol bonds there."
+              "why": "Protonating the O first lets the tertiary C-O bond stretch and carry + charge, which is why methanol bonds there."
             }
           ]
         }
       },
-      "explanation": "Acid and base give opposite regiochemistry on the same epoxide.",
+      "explanation": "Under acid the tertiary carbon wins because it holds the most charge. Under base methoxide goes to the open CH₂ because crowding decides there. That is how one epoxide opens at opposite ends.",
       "provenance": "scripts/u5_pools.py: Rule E run under each condition, product read by SMARTS. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: neutral methanol does not open the epoxide.",
       "placeholder": true
     },
@@ -2127,33 +2997,151 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Ethyl-2-methyloxirane meets CH₃CH₂OH with H₂SO₄. Pick the product.",
+          "prompt": "Now the epoxide is 2-ethyl-2-methyloxirane, in CH₃CH₂OH with H₂SO₄.",
           "correctOptionId": "more",
           "options": [
             {
               "id": "more",
               "text": "2-Ethoxy-2-methylbutan-1-ol",
-              "why": "Acid protonates the epoxide O, and ethanol bonds to the tertiary carbon, the one with more carbon neighbours."
+              "why": "After acid protonates the epoxide O, ethanol bonds to the tertiary carbon, the one with more carbon neighbours."
             },
             {
               "id": "less",
               "text": "1-Ethoxy-2-methylbutan-2-ol",
-              "why": "Ethoxy on the CH₂ is the basic pattern, ethoxide attacking the less crowded carbon. Here acid acts first."
+              "why": "Ethoxy on the CH₂ is the basic pattern, ethoxide attacking the less crowded carbon, but here acid acts first."
             },
             {
               "id": "diol",
               "text": "2-Methylbutane-1,2-diol",
-              "why": "The nucleophile is the solvent, ethanol, so the new group is OCH₂CH₃, not OH."
+              "why": "Ethanol doubles as the nucleophile here, which makes the new group OCH₂CH₃."
             }
           ]
         }
       },
-      "explanation": "Acidic opening: the nucleophile goes to the more substituted carbon, whatever the alcohol.",
+      "explanation": "Swapping methanol for ethanol changes the group that adds, not where it adds. The protonated epoxide still puts the most + charge on the tertiary carbon, which is why ethanol bonds there.",
       "provenance": "scripts/u5_pools.py: Rule E: acid sends the nucleophile to the carbon with more carbon neighbours; constitution compared. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ea-why-more",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ea-why-more",
+          "node": "u5-ep-acid",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "In acid, ethanol bonds to the carbon of 2-ethyl-2-methyloxirane with two alkyls.",
+          "correctOptionId": "charge",
+          "options": [
+            {
+              "id": "room",
+              "text": "That carbon has more room",
+              "why": "It has less room. Under acid the nucleophile follows charge, not space."
+            },
+            {
+              "id": "oh",
+              "text": "The O-H stays on the CH₂ for a reason",
+              "why": "Where the OH ends is a result, not a cause. It is the ring O left on the carbon that was not attacked."
+            },
+            {
+              "id": "charge",
+              "text": "That carbon holds the + charge best",
+              "why": "Once the O is protonated, its C-O bonds stretch. The carbon with two alkyl groups carries more of the + charge, as a 3° cation would."
+            }
+          ]
+        }
+      },
+      "explanation": "Acid protonates the ring O, and the C-O bond to the more substituted carbon stretches most. That carbon, with two alkyl groups, holds the + charge best, the way a 3° cation would. The weak nucleophile goes where the charge is.",
+      "provenance": "scripts/u5_pools.py: Rule E: carbon neighbours counted on each epoxide carbon. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: under acid the more substituted epoxide carbon carries more + charge.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ea-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ea-draw",
+          "node": "u5-ep-acid",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "1-Methylcyclopentene oxide in CH₃OH with H⁺. Pick the drawn product (one of a pair).",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "right",
+              "text": "OCH₃ on the 3° C, trans to OH",
+              "why": "Under acid methanol attacks the carbon with the methyl, which holds the + charge best, from behind. OCH₃ ends trans to the OH."
+            },
+            {
+              "id": "regio",
+              "text": "OCH₃ on the CH, trans to OH",
+              "why": "The CH carbon is the base answer. In acid, charge decides, so the methyl-bearing carbon is attacked."
+            },
+            {
+              "id": "cis",
+              "text": "OCH₃ on the 3° C, cis to OH",
+              "why": "Right carbon, wrong face. The nucleophile comes in opposite the breaking C-O bond."
+            }
+          ]
+        }
+      },
+      "explanation": "Settle the carbon, then the face. Acid makes the carbon with the methyl carry the + charge, so methanol goes there. It arrives from behind the breaking C-O bond, so OCH₃ is trans to the OH.",
+      "provenance": "scripts/u5_pools.py: Rule E: regiochemistry by carbon neighbours, anti by 3D placement, configuration read back. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-ep-base": [
+    {
+      "id": "u5-eb-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-eb-worked",
+          "node": "u5-ep-base",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. (R)-2-Propyloxirane meets NaOCH₂CH₃ in ethanol.",
+          "brief": "First step: is the nucleophile strong and charged. Then it goes to the less crowded carbon.",
+          "correctOptionId": "keep",
+          "options": [
+            {
+              "id": "inv",
+              "text": "(S)-1-Ethoxypentan-2-ol",
+              "why": "Only the attacked carbon can flip, and that is the CH₂. The stereocentre is a bystander."
+            },
+            {
+              "id": "more",
+              "text": "2-Ethoxypentan-1-ol",
+              "why": "OCH₂CH₃ on the CH is the acid pattern. A strong base goes to the less crowded carbon."
+            },
+            {
+              "id": "keep",
+              "text": "(R)-1-Ethoxypentan-2-ol",
+              "why": "Ethoxide attacks the open CH₂ end. That carbon is not a stereocentre, so the stereocentre's bonds never break and it keeps its arrangement."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: ethoxide is strong and charged, so it goes to the less crowded CH₂ end. Step 2: that carbon is not a stereocentre, so the stereocentre's bonds are untouched. Step 3: the alkoxide formed takes a proton from ethanol. Step 4: the product is (R)-1-ethoxypentan-2-ol.",
+      "provenance": "scripts/u5_pools.py: Rule E run on the single (R) enantiomer in 3D, configuration read back; the start built from its OPSIN name. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-eb-meet",
       "item": {
@@ -2168,29 +3156,68 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "2,2-Dimethyloxirane meets NaOCH₃ in CH₃OH. Pick the product.",
+          "prompt": "NaOCH₃ opens 2,2-dimethyloxirane in CH₃OH, with no acid to help.",
           "correctOptionId": "less",
           "options": [
             {
               "id": "more",
               "text": "2-Methoxy-2-methylpropan-1-ol",
-              "why": "That is the acid result. With no acid, nothing builds + charge on the tertiary carbon, and crowding decides."
+              "why": "Acid would give this one. With no acid, nothing builds + charge on the tertiary carbon. Crowding decides instead."
             },
             {
               "id": "diol",
               "text": "2-Methylpropane-1,2-diol",
-              "why": "The nucleophile is methoxide, so the new group is OCH₃."
+              "why": "Methoxide is the nucleophile here. It brings OCH₃, not OH."
             },
             {
               "id": "less",
               "text": "1-Methoxy-2-methylpropan-2-ol",
-              "why": "Methoxide attacks by SN2, so it goes to the less crowded CH₂. The ring O leaves with the tertiary carbon and picks up H."
+              "why": "Methoxide attacks by SN2, so it goes to the less crowded CH₂. The ring O stays on the tertiary carbon, picking up H."
             }
           ]
         }
       },
-      "explanation": "Basic opening: SN2 at the less substituted carbon.",
+      "explanation": "With no acid, nothing builds up + charge on the tertiary carbon, so methoxide has to get in by plain SN2. Two methyls guard the tertiary end while the CH₂ is open, and that is where OCH₃ goes.",
       "provenance": "scripts/u5_pools.py: Rule E: base sends the nucleophile to the carbon with fewer carbon neighbours. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-eb-why-strain",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-eb-why-strain",
+          "node": "u5-ep-base",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Methoxide opens 2,2-dimethyloxirane but ignores diethyl ether. Pick why.",
+          "correctOptionId": "strain",
+          "options": [
+            {
+              "id": "o",
+              "text": "Methoxide attacks the epoxide O",
+              "why": "Methoxide is a nucleophile for carbon. The O stays bonded to the other carbon and ends as OH."
+            },
+            {
+              "id": "strain",
+              "text": "Its three-membered ring is strained",
+              "why": "The ring squeezes each angle to about 60°, far from the usual 109°. Breaking a C-O bond lets the ring spring open."
+            },
+            {
+              "id": "basic",
+              "text": "Its O is more basic",
+              "why": "Base does not touch the O here. Methoxide attacks a ring carbon."
+            }
+          ]
+        }
+      },
+      "explanation": "An ordinary ether has relaxed angles, so methoxide has nothing to gain by breaking a C-O bond. An epoxide is a three-membered ring with angles near 60°, so opening it releases that strain, and a strong nucleophile can push one C-O bond open by SN2.",
+      "provenance": "scripts/u5_pools.py: ring size read by RDKit. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a three-membered ring's strain (angles near 60 degrees against 109.5 at an sp3 carbon, UNIT-5-PLAN u5-ep-base idea 1) lets a strong nucleophile open it.",
       "placeholder": true
     },
     {
@@ -2207,7 +3234,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Methyloxirane meets NaCN, then H₃O⁺. Pick the product.",
+          "prompt": "Cyanide from NaCN attacks 2-methyloxirane, and H₃O⁺ works up the result.",
           "correctOptionId": "less",
           "options": [
             {
@@ -2223,12 +3250,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "less",
               "text": "3-Hydroxybutanenitrile",
-              "why": "Cyanide attacks the CH₂ end. The new C-C bond adds one carbon, and workup protonates the alkoxide."
+              "why": "Cyanide attacks the CH₂ end. The new C-C bond adds one carbon, then workup protonates the alkoxide."
             }
           ]
         }
       },
-      "explanation": "Carbon nucleophiles open epoxides too, at the less hindered carbon, adding a carbon chain.",
+      "explanation": "Cyanide opens the ring the way methoxide does, by SN2 at the CH₂ end, since the other end carries a methyl in the way. The new C-C bond adds a carbon, which is how a three-carbon epoxide becomes a butanenitrile.",
       "provenance": "scripts/u5_pools.py: Rule E: base sends the nucleophile to the carbon with fewer carbon neighbours. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2246,28 +3273,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexene oxide meets NaOCH₃. Pick the product (it forms with its mirror image).",
+          "prompt": "Methoxide from NaOCH₃ attacks cyclohexene oxide (the product forms with its mirror image).",
           "correctOptionId": "trans",
           "options": [
             {
               "id": "trans",
               "text": "trans-2-Methoxycyclohexanol",
-              "why": "Methoxide attacks from the face opposite the epoxide O. After opening, OCH₃ and OH sit on opposite faces."
+              "why": "Methoxide attacks from the face opposite the epoxide O. Once the ring opens, the OCH₃ sits on the face opposite the OH."
             },
             {
               "id": "cis",
               "text": "cis-2-Methoxycyclohexanol",
-              "why": "Same face would need a front side attack. SN2 always comes from behind."
+              "why": "Putting both groups on the same face would need a front side attack, and SN2 always comes from behind."
             },
             {
               "id": "lost",
               "text": "Methoxycyclohexane",
-              "why": "The epoxide O is not lost: it stays on the other carbon and becomes the OH."
+              "why": "The epoxide O is not lost. It stays on the other carbon and becomes the OH."
             }
           ]
         }
       },
-      "explanation": "Basic opening is SN2: inversion at the carbon attacked, so trans on a ring.",
+      "explanation": "Methoxide comes in on the face opposite the epoxide oxygen. When the ring opens, that oxygen stays put and becomes the OH, so the OCH₃ ends up on the opposite face from it, which is trans.",
       "provenance": "scripts/u5_pools.py: Rule E: nucleophile placed behind the C-O bond in 3D, configuration read back. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2285,13 +3312,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Methyloxirane meets CH₃MgBr, then H₃O⁺. Pick the product.",
+          "prompt": "Add CH₃MgBr to 2-methyloxirane, followed by H₃O⁺. Count the carbons as you go.",
           "correctOptionId": "less",
           "options": [
             {
               "id": "less",
               "text": "Butan-2-ol",
-              "why": "The Grignard's carbon attacks the CH₂ end: CH₃ adds there, and the O stays on the CH as an OH after workup."
+              "why": "The Grignard's carbon attacks the CH₂ end. CH₃ adds there, leaving the O on the CH as an OH after workup."
             },
             {
               "id": "more",
@@ -2301,12 +3328,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "noC",
               "text": "Propan-2-ol",
-              "why": "No new C-C bond here. The Grignard carbon bonds to the epoxide carbon, adding one carbon."
+              "why": "This product has no new C-C bond. The Grignard carbon bonds to the epoxide carbon, which adds one carbon."
             }
           ]
         }
       },
-      "explanation": "Grignards open epoxides at the less hindered carbon: a two-carbon extension with an OH.",
+      "explanation": "The Grignard's carbon opens the ring by SN2, which sends it to the less hindered CH₂. Seen from the Grignard's side, it gains a two-carbon piece with an OH on the far carbon.",
       "provenance": "scripts/u5_pools.py: Rule E: base sends the nucleophile (CH3) to the carbon with fewer carbon neighbours. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a Grignard opens an epoxide like any strong nucleophile, by SN2.",
       "placeholder": true
     },
@@ -2324,18 +3351,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2,2-Dimethyloxirane meets LiAlH₄, then H₃O⁺. Pick the product.",
+          "prompt": "LiAlH₄ reduces 2,2-dimethyloxirane, then H₃O⁺. Hydride is the nucleophile this time.",
           "correctOptionId": "tert",
           "options": [
             {
               "id": "prim",
               "text": "2-Methylpropan-1-ol",
-              "why": "That needs hydride at the tertiary carbon, the more hindered end. SN2 avoids it."
+              "why": "That needs hydride at the tertiary carbon, the more hindered end, which SN2 avoids."
             },
             {
               "id": "diol",
               "text": "2-Methylpropane-1,2-diol",
-              "why": "Hydride adds H, not OH. Only one O is present, from the epoxide."
+              "why": "Hydride brings H but no oxygen. Only one O is present, from the epoxide."
             },
             {
               "id": "tert",
@@ -2345,7 +3372,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Hydride is a nucleophile too: less hindered carbon.",
+      "explanation": "LiAlH₄ delivers hydride by SN2, so it behaves like methoxide or cyanide and hits the open CH₂, which becomes a CH₃. The oxygen stays on the tertiary carbon, and workup turns it into a tertiary alcohol.",
       "provenance": "scripts/u5_pools.py: Rule E: base sends the nucleophile (H) to the carbon with fewer carbon neighbours. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: LiAlH4 delivers hydride by SN2 to the less hindered carbon.",
       "placeholder": true
     },
@@ -2363,7 +3390,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "(R)-2-Methyloxirane meets NaOCH₃. Pick the product.",
+          "prompt": "Methoxide (NaOCH₃) attacks (R)-2-methyloxirane, and the R label may or may not survive.",
           "correctOptionId": "keep",
           "options": [
             {
@@ -2379,12 +3406,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "keep",
               "text": "(R)-1-Methoxypropan-2-ol",
-              "why": "Methoxide attacks the CH₂, which is not a stereocentre. The stereocentre's bonds are untouched, so it keeps its arrangement."
+              "why": "Methoxide attacks the CH₂, which is not a stereocentre. The stereocentre's bonds stay intact, so it keeps its arrangement."
             }
           ]
         }
       },
-      "explanation": "Find the carbon attacked first; only that carbon inverts.",
+      "explanation": "Only the carbon that gets attacked can invert, and methoxide goes for the CH₂, which is not a stereocentre. The stereocentre's bonds never break, so it keeps its arrangement.",
       "provenance": "scripts/u5_pools.py: Rule E run on the single (R) enantiomer in 3D, configuration read back. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2402,33 +3429,112 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "1-Methylcyclohexene oxide meets NaOCH₃. Pick the product.",
+          "prompt": "This time 1-methylcyclohexene oxide sees NaOCH₃ instead of acid.",
           "correctOptionId": "right",
           "options": [
             {
               "id": "right",
               "text": "OCH₃ on the CH, trans to OH",
-              "why": "Methoxide attacks the less hindered ring carbon (the CH) from the back, so OCH₃ and OH end up trans."
+              "why": "Methoxide attacks the less hindered ring carbon, the CH, from the back. The OCH₃ therefore ends up trans to the OH."
             },
             {
               "id": "regio",
               "text": "OCH₃ on the tertiary C, trans to OH",
-              "why": "That is the acid result. With methoxide, crowding steers it to the CH carbon."
+              "why": "You would get this under acid. With methoxide, crowding steers it to the CH carbon."
             },
             {
               "id": "cis",
               "text": "OCH₃ on the CH, cis to OH",
-              "why": "Right carbon, wrong face: SN2 comes from behind the breaking C-O bond."
+              "why": "The carbon is right but the face is wrong, because SN2 comes from behind the breaking C-O bond."
             }
           ]
         }
       },
-      "explanation": "Under base: less substituted carbon, and anti.",
+      "explanation": "Without acid there is no charge to follow, so methoxide goes where there is room, the CH rather than the carbon carrying the methyl. It still comes in from behind, and that leaves OCH₃ trans to the OH.",
       "provenance": "scripts/u5_pools.py: Rule E: regiochemistry by carbon neighbours, anti by 3D placement. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-eb-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-eb-draw",
+          "node": "u5-ep-base",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Cyclopentene oxide meets NaCN, then H₃O⁺. Pick the drawn product (one of a pair).",
+          "correctOptionId": "trans",
+          "options": [
+            {
+              "id": "cis",
+              "text": "CN cis to OH",
+              "why": "Cis would need a front side attack. SN2 always comes from behind the C-O bond it breaks."
+            },
+            {
+              "id": "lost",
+              "text": "No OH left",
+              "why": "The epoxide O is not lost. Workup turns it into the OH."
+            },
+            {
+              "id": "trans",
+              "text": "CN trans to OH",
+              "why": "Cyanide attacks a ring carbon from the face opposite the epoxide O. The O stays on the other carbon and becomes the OH, on the far face."
+            }
+          ]
+        }
+      },
+      "explanation": "Cyanide comes in on the face opposite the epoxide O. When the ring opens, that O stays put and workup makes it an OH, so CN and OH end on opposite faces. Either carbon can be attacked, so the product forms with its mirror image.",
+      "provenance": "scripts/u5_pools.py: Rule E: nucleophile placed behind the C-O bond in 3D; cis and trans read from the ring faces. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-syn-diol": [
+    {
+      "id": "u5-sd-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sd-worked",
+          "node": "u5-syn-diol",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Cyclopentene meets OsO₄, then NMO. Place both OH groups.",
+          "brief": "First step: both oxygens come from one face. Mark that face.",
+          "correctOptionId": "cis",
+          "options": [
+            {
+              "id": "ep",
+              "text": "Cyclopentene oxide",
+              "why": "One bridging O is what a peracid gives. OsO₄ puts an OH on each carbon."
+            },
+            {
+              "id": "cis",
+              "text": "cis-Cyclopentane-1,2-diol",
+              "why": "The osmium bridges one face of the C=C and hands both O over from that side. Both OH end on one face, and the product is meso."
+            },
+            {
+              "id": "trans",
+              "text": "trans-Cyclopentane-1,2-diol",
+              "why": "Trans comes from mCPBA then H₃O⁺. OsO₄ delivers both O together from one face."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: OsO₄ bridges the C=C from one face as a cyclic osmate ester. Step 2: both O sit on that face, so both OH end there. Step 3: the product is cis-cyclopentane-1,2-diol. It has a mirror plane, so it is one meso compound.",
+      "provenance": "scripts/u5_pools.py: two OH placed on one face of the C=C in 3D, both faces run; meso read back by comparing mirror images. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-sd-meet",
       "item": {
@@ -2443,13 +3549,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Cyclohexene meets OsO₄, then NMO. Pick the product.",
+          "prompt": "OsO₄, then NMO, on cyclohexene. Watch which faces the oxygens end up on.",
           "correctOptionId": "cis",
           "options": [
             {
               "id": "ep",
               "text": "Cyclohexene oxide",
-              "why": "That is the peracid product. OsO₄ gives two C-OH bonds, not a bridging O."
+              "why": "A peracid makes this epoxide. OsO₄ gives two C-OH bonds where a peracid gives one bridging O."
             },
             {
               "id": "cis",
@@ -2464,7 +3570,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "OsO₄ is syn dihydroxylation: both OH on one face.",
+      "explanation": "OsO₄ grabs both alkene carbons at once from one side, forming a cyclic osmate ester, so both oxygens land on the face the osmium came from. The two OH groups end up cis, which is what syn dihydroxylation means.",
       "provenance": "scripts/u5_pools.py: two OH placed on one face of the C=C in 3D, both faces run, configuration read back. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2482,13 +3588,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(Z)-But-2-ene meets OsO₄, then NMO. Pick the product.",
+          "prompt": "OsO₄, then NMO, dihydroxylates (Z)-but-2-ene.",
           "correctOptionId": "meso",
           "options": [
             {
               "id": "meso",
               "text": "meso-Butane-2,3-diol",
-              "why": "Syn addition to a cis alkene gives a product with a mirror plane through the middle: meso."
+              "why": "Syn addition to a cis alkene gives a product with a mirror plane through the middle, which makes it meso."
             },
             {
               "id": "chiral",
@@ -2498,13 +3604,52 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "12",
               "text": "Butane-1,2-diol",
-              "why": "The OH groups go on the two carbons of the C=C, C2 and C3."
+              "why": "The OH groups go on C2 and C3, the two carbons of the C=C."
             }
           ]
         }
       },
-      "explanation": "cis alkene plus syn addition gives meso.",
+      "explanation": "Both OH groups go onto the same face of a cis alkene, so the two halves of the diol come out as mirror images of each other. A mirror plane runs through the middle of the molecule, and that makes it meso.",
       "provenance": "scripts/u5_pools.py: syn OH placement on the (Z) alkene in 3D; meso read back by comparing mirror images. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-sd-why-syn",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sd-why-syn",
+          "node": "u5-syn-diol",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "OsO₄ puts both OH groups of (Z)-but-2-ene on one face. Pick why.",
+          "correctOptionId": "ring",
+          "options": [
+            {
+              "id": "attract",
+              "text": "The two OH groups attract each other",
+              "why": "The faces are set while the osmium is attached, before any OH exists."
+            },
+            {
+              "id": "clash",
+              "text": "Trans would clash with the osmium",
+              "why": "Syn is not a choice made to avoid a clash. One reagent delivers both O at once, from one side."
+            },
+            {
+              "id": "ring",
+              "text": "Both O come from one osmium, together",
+              "why": "Osmium grips both alkene carbons at once from one side as a cyclic ester. Both O are delivered from that side."
+            }
+          ]
+        }
+      },
+      "explanation": "OsO₄ adds across the C=C in one step, gripping both carbons from the same side as a cyclic osmate ester. When that ester comes apart, both oxygens are on that face, so syn is forced. On the cis alkene that gives the meso diol.",
+      "provenance": "scripts/u5_pools.py: syn OH placement in 3D; meso read back by comparing mirror images. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: OsO4 adds through a cyclic osmate ester from one face.",
       "placeholder": true
     },
     {
@@ -2521,28 +3666,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(E)-But-2-ene meets OsO₄, then NMO. Pick a product (its mirror image forms too).",
+          "prompt": "With OsO₄, then NMO, (E)-but-2-ene gives the product shown plus its mirror image.",
           "correctOptionId": "chiral",
           "options": [
             {
               "id": "chiral",
               "text": "(2R,3R)-Butane-2,3-diol",
-              "why": "Syn addition to a trans alkene gives a chiral diol; the two faces give the two enantiomers equally."
+              "why": "Syn addition to a trans alkene gives a chiral diol. The two faces give the two enantiomers equally."
             },
             {
               "id": "meso",
               "text": "meso-Butane-2,3-diol",
-              "why": "meso comes from the cis alkene with syn addition. Starting trans changes the answer."
+              "why": "Meso comes from the cis alkene with syn addition. Starting trans changes the answer."
             },
             {
               "id": "one",
               "text": "3-Hydroxybutan-2-one",
-              "why": "NMO only regenerates OsO₄. Nothing oxidises the diol further."
+              "why": "NMO only regenerates OsO₄. Nothing in the flask oxidises the diol further."
             }
           ]
         }
       },
-      "explanation": "trans alkene plus syn addition gives the racemic pair.",
+      "explanation": "Starting from the trans alkene, syn addition leaves the diol with no mirror plane, so it is chiral. Nothing in the flask is chiral either, so OsO₄ adds to the top and bottom faces alike and you get the racemic pair.",
       "provenance": "scripts/u5_pools.py: syn OH placement on the (E) alkene in 3D, two enantiomers read back. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2560,7 +3705,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Methylcyclohexene meets cold, dilute KMnO₄ with NaOH. Pick a product.",
+          "prompt": "Try cold, dilute KMnO₄ with NaOH on 1-methylcyclohexene.",
           "correctOptionId": "cis",
           "options": [
             {
@@ -2571,17 +3716,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "one",
               "text": "2-Methylcyclohexanone",
-              "why": "Cold, dilute, basic conditions stop at the diol. Neither carbon becomes C=O."
+              "why": "Cold, dilute, basic conditions stop at the diol, so neither carbon becomes C=O."
             },
             {
               "id": "cis",
               "text": "1,2-Diol, both OH on the same face",
-              "why": "Cold permanganate works like OsO₄: a cyclic manganate ester delivers both O from one face."
+              "why": "Cold permanganate works like OsO₄. A cyclic manganate ester delivers both O from one face."
             }
           ]
         }
       },
-      "explanation": "Cold dilute KMnO₄ and OsO₄ are the same reaction type: syn dihydroxylation.",
+      "explanation": "Permanganate forms a cyclic manganate ester the way OsO₄ forms an osmate ester, and that ring hands both oxygens to one face. Kept cold and dilute in base, it stops at the diol with both OH on the same face.",
       "provenance": "scripts/u5_pools.py: syn OH placement in 3D, configuration read back. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: cold dilute basic KMnO4 stops at the cis diol.",
       "placeholder": true
     },
@@ -2599,7 +3744,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "(Z)-But-2-ene meets OsO₄. Pick how the product set is described.",
+          "prompt": "Add OsO₄ to (Z)-but-2-ene. Describe the product set.",
           "correctOptionId": "meso",
           "options": [
             {
@@ -2610,17 +3755,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "meso",
               "text": "One meso compound",
-              "why": "Syn addition to a cis alkene puts the two OH and the two CH₃ in mirror positions. The molecule is its own mirror image."
+              "why": "Syn addition to a cis alkene sets the OH groups in mirror positions, the CH₃ groups too, so the molecule is its own mirror image."
             },
             {
               "id": "pair",
               "text": "A pair of enantiomers",
-              "why": "Syn addition to a trans alkene gives a chiral diol, and the two faces of the C=C give the two mirror images equally."
+              "why": "Syn addition to a trans alkene gives a chiral diol. Each face of the C=C gives one mirror image, in equal amounts."
             }
           ]
         }
       },
-      "explanation": "Pair the alkene geometry with the addition mode: cis with syn, or trans with anti, gives meso.",
+      "explanation": "Pair the alkene geometry with the addition mode. Cis with syn, or trans with anti, gives meso, because those pairings set the two halves of the diol as mirror images.",
       "provenance": "scripts/u5_pools.py: both faces run in 3D; meso or enantiomer pair read back by comparing mirror images. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2638,7 +3783,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "(E)-But-2-ene meets OsO₄. Pick how the product set is described.",
+          "prompt": "Now the alkene is (E)-but-2-ene, again with OsO₄. Describe the product set.",
           "correctOptionId": "pair",
           "options": [
             {
@@ -2649,22 +3794,101 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "pair",
               "text": "A pair of enantiomers",
-              "why": "Syn addition to a trans alkene gives a chiral diol, and the two faces of the C=C give the two mirror images equally."
+              "why": "Syn addition to a trans alkene gives a chiral diol. Each face of the C=C gives one mirror image, in equal amounts."
             },
             {
               "id": "meso",
               "text": "One meso compound",
-              "why": "Syn addition to a cis alkene puts the two OH and the two CH₃ in mirror positions. The molecule is its own mirror image."
+              "why": "Syn addition to a cis alkene sets the OH groups in mirror positions, the CH₃ groups too, so the molecule is its own mirror image."
             }
           ]
         }
       },
-      "explanation": "Pair the alkene geometry with the addition mode: cis with syn, or trans with anti, gives meso.",
+      "explanation": "Pair the alkene geometry with the addition mode. Cis with syn, or trans with anti, gives meso, because those pairings set the two halves of the diol as mirror images.",
       "provenance": "scripts/u5_pools.py: both faces run in 3D; meso or enantiomer pair read back by comparing mirror images. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-sd-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sd-draw",
+          "node": "u5-syn-diol",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(E)-Hex-3-ene meets OsO₄, then NMO. Pick the drawn diol (one of a pair).",
+          "correctOptionId": "chiral",
+          "options": [
+            {
+              "id": "one",
+              "text": "A hydroxy ketone",
+              "why": "NMO only recycles the osmium. Nothing oxidises the diol further."
+            },
+            {
+              "id": "chiral",
+              "text": "A chiral diol",
+              "why": "Syn addition to a trans alkene gives a diol with no mirror plane. The two faces give the two enantiomers equally."
+            },
+            {
+              "id": "meso",
+              "text": "The meso diol",
+              "why": "Meso from the trans alkene needs anti addition, the epoxide route. OsO₄ adds syn."
+            }
+          ]
+        }
+      },
+      "explanation": "OsO₄ adds both O from one face. On the trans alkene that leaves the diol with no mirror plane, so it is chiral, and attack on the two faces gives it with its mirror image.",
+      "provenance": "scripts/u5_pools.py: syn OH placement in 3D; sets read back by mirror comparison. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-anti-diol": [
+    {
+      "id": "u5-ad-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ad-worked",
+          "node": "u5-anti-diol",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Cyclopentene: mCPBA, then H₃O⁺. The product forms with its mirror image.",
+          "brief": "First step: the epoxide's O and the incoming water end on opposite faces.",
+          "correctOptionId": "trans",
+          "options": [
+            {
+              "id": "ep",
+              "text": "Cyclopentene oxide",
+              "why": "That is where step one stops. H₃O⁺ still has to open it."
+            },
+            {
+              "id": "trans",
+              "text": "trans-Cyclopentane-1,2-diol",
+              "why": "The epoxide O sits on one face. Water opens the protonated epoxide from the other face, so the two OH end trans."
+            },
+            {
+              "id": "cis",
+              "text": "cis-Cyclopentane-1,2-diol",
+              "why": "Cis is the OsO₄ answer, the matched pair of this route. Opening an epoxide comes from behind."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: mCPBA puts the O on one face. Step 2: acid protonates it, and water attacks either carbon from behind. Step 3: the two OH end on opposite faces, trans-cyclopentane-1,2-diol, formed with its mirror image. Step 4: set it beside OsO₄ on the same alkene, which gives the cis diol.",
+      "provenance": "scripts/u5_pools.py: epoxide built in 3D then opened from the back; matches anti OH placement; enantiomers read by mirror comparison. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-ad-meet",
       "item": {
@@ -2679,29 +3903,68 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Cyclohexene: mCPBA, then H₃O⁺. Pick a product (its mirror image forms too).",
+          "prompt": "Two steps on cyclohexene, mCPBA then H₃O⁺. The product comes with its mirror image.",
           "correctOptionId": "trans",
           "options": [
             {
               "id": "ep",
               "text": "Cyclohexene oxide",
-              "why": "That is the product after step one only. Aqueous acid opens it."
+              "why": "This is where step one stops. Aqueous acid still has to open the epoxide."
             },
             {
               "id": "trans",
               "text": "trans-Cyclohexane-1,2-diol",
-              "why": "Step one puts an O on one face. Step two, water attacks from the opposite face. The two OH groups end up trans."
+              "why": "Step one puts an O on one face. In step two water attacks from the opposite face, so the two OH groups end up trans."
             },
             {
               "id": "cis",
               "text": "cis-Cyclohexane-1,2-diol",
-              "why": "cis is the OsO₄ answer. Opening an epoxide is always backside, so this route gives trans."
+              "why": "Cis is the OsO₄ answer. Opening an epoxide is always backside, so this route gives trans."
             }
           ]
         }
       },
-      "explanation": "Epoxidation then acid opening is anti dihydroxylation.",
+      "explanation": "mCPBA puts the first oxygen on one face. Water then opens the protonated epoxide from the other face, so the two OH groups finish on opposite sides of the ring. That two-step route is anti dihydroxylation.",
       "provenance": "scripts/u5_pools.py: epoxide built in 3D then opened from the back; matches anti OH placement. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ad-why-anti",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ad-why-anti",
+          "node": "u5-anti-diol",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "mCPBA then H₃O⁺ leaves cyclohexene's two OH groups trans. Pick why.",
+          "correctOptionId": "back",
+          "options": [
+            {
+              "id": "flip",
+              "text": "Acid flips the epoxide over",
+              "why": "Acid only protonates the O. Where water attacks sets the faces."
+            },
+            {
+              "id": "back",
+              "text": "Water attacks opposite the epoxide O",
+              "why": "The epoxide O sits on one face. Water must come in from behind the C-O bond it breaks, which is the other face."
+            },
+            {
+              "id": "repel",
+              "text": "The two OH groups push apart",
+              "why": "The faces are fixed during the attack, not afterwards. Two OH groups do not swap faces."
+            }
+          ]
+        }
+      },
+      "explanation": "mCPBA places the O on one face of the ring. Water opens the protonated epoxide from behind, on the opposite face, so one OH is up and the other down. That is anti dihydroxylation, the opposite of OsO₄.",
+      "provenance": "scripts/u5_pools.py: epoxide opened from the back in 3D, compared with anti OH placement. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -2718,28 +3981,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(Z)-But-2-ene: mCPBA, then H₃O⁺. Pick a product (its mirror image forms too).",
+          "prompt": "(Z)-But-2-ene through mCPBA, then H₃O⁺. Both mirror images of the product form.",
           "correctOptionId": "chiral",
           "options": [
             {
               "id": "chiral",
               "text": "(2R,3R)-Butane-2,3-diol",
-              "why": "Anti addition to a cis alkene gives the chiral diol; attack at either epoxide carbon gives the two enantiomers."
+              "why": "Anti addition to a cis alkene gives the chiral diol. Attack at either epoxide carbon gives one of the two enantiomers."
             },
             {
               "id": "meso",
               "text": "meso-Butane-2,3-diol",
-              "why": "meso from the cis alkene needs syn addition, the OsO₄ route."
+              "why": "Meso from the cis alkene needs syn addition, the OsO₄ route."
             },
             {
               "id": "ep",
               "text": "cis-2,3-Dimethyloxirane",
-              "why": "That is the intermediate. H₃O⁺ opens it to the diol."
+              "why": "That is the intermediate, which H₃O⁺ opens to the diol."
             }
           ]
         }
       },
-      "explanation": "cis alkene plus anti addition gives the racemic pair.",
+      "explanation": "Water can open the cis epoxide at either carbon, and the two choices give mirror-image diols. Anti addition to a cis alkene leaves no mirror plane, so they really are two enantiomers, formed in equal amounts.",
       "provenance": "scripts/u5_pools.py: anti OH placement on the (Z) alkene in 3D, two enantiomers read back. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2757,18 +4020,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(E)-But-2-ene: mCPBA, then H₃O⁺. Pick the product.",
+          "prompt": "Now start from (E)-but-2-ene and run the same two steps, mCPBA then H₃O⁺.",
           "correctOptionId": "meso",
           "options": [
             {
               "id": "meso",
               "text": "meso-Butane-2,3-diol",
-              "why": "Anti addition to a trans alkene gives the meso diol: both routes of attack lead to the same achiral product."
+              "why": "Anti addition to a trans alkene gives the meso diol, because both routes of attack lead to the same achiral product."
             },
             {
               "id": "chiral",
               "text": "(2R,3R)-Butane-2,3-diol",
-              "why": "That is syn addition to the trans alkene. Anti flips one centre."
+              "why": "That is syn addition to the trans alkene, whereas anti addition flips one centre."
             },
             {
               "id": "12",
@@ -2778,7 +4041,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "trans alkene plus anti addition gives meso.",
+      "explanation": "Water can still open the epoxide at either carbon, but starting from the trans alkene both choices land on the same molecule. That diol has a mirror plane through its middle, so it is meso.",
       "provenance": "scripts/u5_pools.py: anti OH placement on the (E) alkene in 3D; meso read back by comparing mirror images. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2796,7 +4059,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Methylcyclohexene: mCPBA, then H₃O⁺. Pick a product.",
+          "prompt": "Run 1-methylcyclohexene through mCPBA, then H₃O⁺, and place both oxygens.",
           "correctOptionId": "trans",
           "options": [
             {
@@ -2817,7 +4080,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Anti dihydroxylation on a ring always gives the trans diol.",
+      "explanation": "mCPBA puts the first oxygen on from one face. Water opens the protonated epoxide at the tertiary carbon from the opposite face, which on a ring leaves the two OH groups trans.",
       "provenance": "scripts/u5_pools.py: anti OH placement in 3D, configuration read back. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2835,7 +4098,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "(Z)-But-2-ene: mCPBA, then H₃O⁺. Pick how the product set is described.",
+          "prompt": "Describe the product set when (Z)-but-2-ene is taken through mCPBA, then H₃O⁺.",
           "correctOptionId": "pair",
           "options": [
             {
@@ -2846,17 +4109,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "meso",
               "text": "One meso compound",
-              "why": "meso needs cis with syn, or trans with anti. This is cis with anti."
+              "why": "Meso needs cis with syn, or trans with anti. This is cis with anti."
             },
             {
               "id": "single",
               "text": "A single enantiomer",
-              "why": "No chiral reagent is used, so both enantiomers form equally."
+              "why": "No chiral reagent is present, so both enantiomers form equally."
             }
           ]
         }
       },
-      "explanation": "Geometry and mode together decide meso or racemic.",
+      "explanation": "Geometry and mode together decide meso or racemic. Cis with anti is not one of the meso pairings, so this route gives the racemic pair.",
       "provenance": "scripts/u5_pools.py: both routes run in 3D; enantiomer pair read back by comparing mirror images. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -2875,33 +4138,112 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pick the two routes that give the same butane-2,3-diol.",
+          "prompt": "Two of these routes make the same butane-2,3-diol.",
           "correctOptionId": "match",
           "options": [
             {
               "id": "match",
               "text": "(E) via epoxide, and (Z) with OsO₄",
-              "why": "Both give meso: trans with anti, cis with syn. Two wrongs of geometry make the same right."
+              "why": "Both give meso. One is trans with anti, the other cis with syn."
             },
             {
               "id": "e_both",
               "text": "(E) via epoxide, and (E) with OsO₄",
-              "why": "Same alkene, opposite modes: one gives meso, the other the chiral pair."
+              "why": "It is the same alkene with opposite modes. One gives meso, the other the chiral pair."
             },
             {
               "id": "z_both",
               "text": "(Z) via epoxide, and (Z) with OsO₄",
-              "why": "Same alkene, opposite modes: the chiral pair from one, meso from the other."
+              "why": "Opposite modes on the same alkene give different products. One route makes the chiral pair, the other meso."
             }
           ]
         }
       },
-      "explanation": "Flip the alkene geometry and flip the mode, and the product comes out the same.",
+      "explanation": "Flip the alkene geometry and flip the mode, and the product comes out the same, since trans with anti and cis with syn both give meso.",
       "provenance": "scripts/u5_pools.py: product sets from the four routes built in 3D and compared. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ad-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ad-draw",
+          "node": "u5-anti-diol",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(E)-Hex-3-ene: mCPBA, then H₃O⁺. Pick the drawn diol.",
+          "correctOptionId": "meso",
+          "options": [
+            {
+              "id": "ep",
+              "text": "The epoxide",
+              "why": "That is where step one stops. H₃O⁺ still has to open it."
+            },
+            {
+              "id": "meso",
+              "text": "The meso diol",
+              "why": "Anti addition to a trans alkene gives a diol with a mirror plane. Opening at either epoxide carbon gives this same molecule."
+            },
+            {
+              "id": "chiral",
+              "text": "A chiral diol",
+              "why": "That is syn addition to the trans alkene, the OsO₄ answer. The epoxide route adds anti."
+            }
+          ]
+        }
+      },
+      "explanation": "mCPBA puts the O on one face, and water opens it from the other. On the trans alkene the two OH then sit as mirror images of each other, so the product is one meso compound, whichever carbon water attacks.",
+      "provenance": "scripts/u5_pools.py: epoxide built in 3D, opened from the back; compared with anti placement; meso by mirror comparison. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-appel": [
+    {
+      "id": "u5-ap-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ap-worked",
+          "node": "u5-appel",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Cyclopentylmethanol meets CBr₄ and PPh₃.",
+          "brief": "First step: the O bonds to phosphorus. The carbon has not moved yet.",
+          "correctOptionId": "br",
+          "options": [
+            {
+              "id": "ene",
+              "text": "Methylenecyclopentane",
+              "why": "Nothing here is a strong base. The Appel reaction substitutes."
+            },
+            {
+              "id": "br",
+              "text": "(Bromomethyl)cyclopentane",
+              "why": "The O bonds to phosphorus and becomes a leaving group. Bromide pushes it out from behind at the same CH₂, and no cation ever forms."
+            },
+            {
+              "id": "shift",
+              "text": "1-Bromo-1-methylcyclopentane",
+              "why": "Br on the ring carbon would need a cation that shifted. The Appel reaction makes none."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: PPh₃ and CBr₄ make the O a leaving group on phosphorus. Step 2: the carbon has not moved yet. Step 3: bromide attacks the CH₂ from behind as the O leaves with phosphorus. Step 4: the product is (bromomethyl)cyclopentane, and Ph₃P=O and CHBr₃ are the byproducts.",
+      "provenance": "scripts/u5_pools.py: Rule S: OH swapped for Br at the same carbon by SN2. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-ap-meet",
       "item": {
@@ -2916,28 +4258,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Butan-1-ol meets CBr₄ and PPh₃. Pick the product.",
+          "prompt": "The Appel conditions, CBr₄ with PPh₃, act on butan-1-ol.",
           "correctOptionId": "br",
           "options": [
             {
               "id": "ether",
               "text": "Dibutyl ether",
-              "why": "The nucleophile that attacks carbon is bromide, the most available one, not a second alcohol."
+              "why": "The nucleophile that attacks carbon is bromide, the most available one. A second alcohol does not compete."
             },
             {
               "id": "br",
               "text": "1-Bromobutane",
-              "why": "PPh₃ and CBr₄ turn the OH into O-PPh₃⁺, a superb leaving group. Bromide displaces it from behind."
+              "why": "CBr₄ with PPh₃ turns the OH into O-PPh₃⁺, a superb leaving group. Bromide then displaces it from behind."
             },
             {
               "id": "ene",
               "text": "But-1-ene",
-              "why": "No strong base is present, and a primary carbon does not eliminate easily. Substitution wins."
+              "why": "No strong base is present, and a primary carbon does not eliminate easily either. Substitution wins."
             }
           ]
         }
       },
-      "explanation": "The Appel reaction is another OH to Br swap at the same carbon, with no cation.",
+      "explanation": "CBr₄ and PPh₃ turn the OH into O-PPh₃⁺, a group that leaves very easily. Bromide pushes it out from behind, so Br lands on the carbon that held the OH and no cation ever forms.",
       "provenance": "scripts/u5_pools.py: Rule S: the activated O is swapped for Br at the same carbon. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Appel conditions substitute by SN2 at the C-O carbon.",
       "placeholder": true
     },
@@ -2955,18 +4297,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "(R)-Butan-2-ol meets CBr₄ and PPh₃. Pick the product.",
+          "prompt": "Run the Appel (CBr₄, PPh₃) on (R)-butan-2-ol and compare it with what PBr₃ did.",
           "correctOptionId": "inv",
           "options": [
             {
               "id": "ene",
               "text": "But-2-ene",
-              "why": "Bromide is a good nucleophile and a weak base. It substitutes."
+              "why": "Bromide is a good nucleophile but a weak base, which means it substitutes."
             },
             {
               "id": "inv",
               "text": "(S)-2-Bromobutane",
-              "why": "Bromide attacks behind the C-O bond as Ph₃P=O leaves, so the stereocentre inverts, exactly as with PBr₃."
+              "why": "Bromide attacks behind the C-O bond as Ph₃P=O leaves, so the stereocentre inverts, as it does with PBr₃."
             },
             {
               "id": "ret",
@@ -2976,7 +4318,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Appel at a stereocentre: inversion.",
+      "explanation": "Bromide comes in behind the C-O bond while the oxygen leaves as Ph₃P=O, and the other three groups flip through. R goes in and S comes out, the same flip PBr₃ gives.",
       "provenance": "scripts/u5_pools.py: Rule S: Br placed behind the leaving O on a 3D conformer, configuration read back. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Appel conditions substitute by SN2 at the C-O carbon.",
       "placeholder": true
     },
@@ -2994,29 +4336,68 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Butan-1-ol, CBr₄ and PPh₃ give 1-bromobutane. Pick the byproducts.",
+          "prompt": "Butan-1-ol with CBr₄ plus PPh₃ gives 1-bromobutane. Name the byproducts.",
           "correctOptionId": "good",
           "options": [
             {
               "id": "good",
               "text": "Ph₃P=O and CHBr₃",
-              "why": "Every atom balances: the alcohol's O ends on phosphorus, its H on the CBr₃ fragment. The strong P=O bond pays for the reaction."
+              "why": "Every atom balances. The alcohol's O ends on phosphorus, its H on the CBr₃ fragment, while the strong P=O bond pays for the reaction."
             },
             {
               "id": "hbr",
               "text": "Ph₃P=O and HBr",
-              "why": "Count carbons: CBr₄ brought one carbon in, and HBr has none. The equation does not balance."
+              "why": "CBr₄ brought one carbon in. HBr has none, so the carbons in this equation do not balance."
             },
             {
               "id": "noox",
-              "text": "PPh₃ back, CHBr₃ and H₂O",
-              "why": "Count hydrogens: the right side has two more than the left. The O goes to phosphorus, not into water."
+              "text": "PPh₃ back, with CHBr₃ plus H₂O",
+              "why": "The right side has two more H than the left. The O goes to phosphorus instead of into water."
             }
           ]
         }
       },
-      "explanation": "Phosphorus ends up as Ph₃P=O: the oxygen the alcohol gave up.",
+      "explanation": "Phosphorus ends up as Ph₃P=O, holding the oxygen the alcohol gave up. That P=O bond is strong, so forming it pays for the reaction.",
       "provenance": "scripts/u5_pools.py: mass balance computed atom by atom over each candidate set. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ap-why-po",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-ap-why-po",
+          "node": "u5-appel",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "The Appel reaction runs one way, to the bromide. Pick the reason.",
+          "correctOptionId": "po",
+          "options": [
+            {
+              "id": "gas",
+              "text": "Bromine gas escapes the flask",
+              "why": "No Br₂ forms. The other byproduct is CHBr₃, which stays in solution."
+            },
+            {
+              "id": "acid",
+              "text": "CBr₄ is a strong acid",
+              "why": "CBr₄ has no H to give. It supplies the bromine, not a proton."
+            },
+            {
+              "id": "po",
+              "text": "Phosphorus ends with a very strong P=O bond",
+              "why": "PPh₃ starts with no bond to O and ends as Ph₃P=O. That strong P=O bond pays for the whole reaction."
+            }
+          ]
+        }
+      },
+      "explanation": "Follow the oxygen. It starts on carbon in the alcohol and ends on phosphorus in Ph₃P=O. The P=O bond is very strong, so forming it drives the reaction forward.",
+      "provenance": "scripts/u5_pools.py: mass balance over the reaction computed by RDKit. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the P=O bond formed in Ph3P=O drives the Appel reaction (UNIT-5-PLAN u5-appel, OpenStax 17.6 the named check).",
       "placeholder": true
     },
     {
@@ -3033,18 +4414,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pentan-1-ol meets CCl₄ and PPh₃. Pick the product.",
+          "prompt": "This time CCl₄ stands in for CBr₄, with pentan-1-ol and PPh₃.",
           "correctOptionId": "cl",
           "options": [
             {
               "id": "ald",
               "text": "Pentanal",
-              "why": "Nothing here oxidises the alcohol. Its O is handed to phosphorus."
+              "why": "Nothing here oxidises the alcohol. Its O goes to phosphorus."
             },
             {
               "id": "cl",
               "text": "1-Chloropentane",
-              "why": "Same reaction with CCl₄: the halide comes from the tetrahalomethane, so here it is chloride."
+              "why": "It is the same reaction with CCl₄. The halide comes from the tetrahalomethane, which here supplies chloride."
             },
             {
               "id": "br",
@@ -3054,7 +4435,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Swap CBr₄ for CCl₄ and the Appel gives the chloride.",
+      "explanation": "The halide that attacks carbon comes from the tetrahalomethane. With CCl₄ in the flask that halide is chloride, so the Appel gives 1-chloropentane.",
       "provenance": "scripts/u5_pools.py: Rule S: the activated O is swapped for Cl at the same carbon. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Appel conditions substitute by SN2 at the C-O carbon.",
       "placeholder": true
     },
@@ -3072,7 +4453,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "3-Methylbutan-2-ol meets CBr₄ and PPh₃. Pick the product.",
+          "prompt": "3-Methylbutan-2-ol rearranged in HBr. Now it reacts with CBr₄ and PPh₃ instead.",
           "correctOptionId": "plain",
           "options": [
             {
@@ -3088,12 +4469,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "shift",
               "text": "2-Bromo-2-methylbutane",
-              "why": "That is the HBr result, where a cation forms and a hydride shifts. The Appel never makes the cation."
+              "why": "HBr gives this, by way of a cation and a hydride shift. The Appel never makes the cation."
             }
           ]
         }
       },
-      "explanation": "Use Appel or PBr₃ when a skeleton must not rearrange.",
+      "explanation": "A hydride shift needs a cation, and the Appel never makes one, so Br takes the activated oxygen's place on C2. That is the reason to reach for Appel or PBr₃ when a skeleton must not rearrange.",
       "provenance": "scripts/u5_pools.py: Rule S: no cation, so no shift test. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Appel conditions substitute by SN2 at the C-O carbon.",
       "placeholder": true
     },
@@ -3111,18 +4492,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexanol meets CBr₄ and PPh₃. Pick the product.",
+          "prompt": "The Appel on a secondary alcohol, this time cyclohexanol with CBr₄ and PPh₃.",
           "correctOptionId": "br",
           "options": [
             {
               "id": "ene",
               "text": "Cyclohexene",
-              "why": "Bromide is a weak base. With no acid and no strong base, elimination is minor."
+              "why": "Bromide is a weak base. Without acid or a strong base around, elimination stays minor."
             },
             {
               "id": "one",
               "text": "Cyclohexanone",
-              "why": "The O is transferred to phosphorus, not oxidised. The carbon gains Br."
+              "why": "The O moves to phosphorus while the carbon gains Br. Nothing gets oxidised."
             },
             {
               "id": "br",
@@ -3132,12 +4513,52 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Primary or secondary, the Appel gives the alkyl bromide.",
+      "explanation": "Primary and secondary carbons are both open to backside attack, so the Appel turns either kind of alcohol into the alkyl bromide.",
       "provenance": "scripts/u5_pools.py: Rule S: the activated O is swapped for Br at the same carbon. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Appel conditions substitute by SN2 at the C-O carbon.",
       "placeholder": true
     },
   ],
   "u5-swern": [
+    {
+      "id": "u5-sw-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sw-worked",
+          "node": "u5-swern",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Pentan-3-ol meets Dess-Martin periodinane in CH₂Cl₂.",
+          "brief": "First step: count the H atoms on the C-OH carbon, as with PCC.",
+          "correctOptionId": "ket",
+          "options": [
+            {
+              "id": "ket",
+              "text": "Pentan-3-one",
+              "why": "The C-OH carbon has one H, so it can climb one rung, to the ketone. Dess-Martin is a one-rung oxidant."
+            },
+            {
+              "id": "none",
+              "text": "No reaction",
+              "why": "No reaction is the answer for a 3° alcohol. This carbon still carries one H."
+            },
+            {
+              "id": "ene",
+              "text": "Pent-2-ene",
+              "why": "Dess-Martin oxidises. Nothing here removes water to make an alkene."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: count the H on the C-OH carbon. Pentan-3-ol has one. Step 2: Dess-Martin moves that carbon up one rung. Step 3: one H means one rung is all there is, so the product is pentan-3-one, the same ketone PCC would give.",
+      "provenance": "scripts/u5_pools.py: Rule O: a mild oxidant moves a C-OH carbon with an H up one level. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Dess-Martin is a mild one-rung oxidant (course equivalence table, COURSE-OUTLINE-ORGO2 section 6).",
+      "placeholder": true
+    },
     {
       "id": "u5-sw-meet",
       "item": {
@@ -3152,13 +4573,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Butan-1-ol: (COCl)₂ and DMSO at minus 78 °C, then Et₃N. Pick the product.",
+          "prompt": "In a Swern, butan-1-ol sees (COCl)₂ and DMSO at minus 78 °C, then Et₃N.",
           "correctOptionId": "ald",
           "options": [
             {
               "id": "ald",
               "text": "Butanal",
-              "why": "The Swern is a mild oxidation: activated DMSO takes the alcohol's H atoms, and there is no water, so it stops at the aldehyde."
+              "why": "The Swern is a mild oxidation. Activated DMSO takes the alcohol's H atoms, and with no water present it stops at the aldehyde."
             },
             {
               "id": "acid",
@@ -3168,13 +4589,52 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "cl",
               "text": "1-Chlorobutane",
-              "why": "Oxalyl chloride activates DMSO, not the alcohol carbon. The alcohol's carbon is oxidised, not substituted."
+              "why": "Oxalyl chloride only activates DMSO. The alcohol carbon gets oxidised, with nothing substituting on it."
             }
           ]
         }
       },
-      "explanation": "Swern, Dess-Martin and TEMPO all stop a primary alcohol at the aldehyde.",
+      "explanation": "There is no water in a Swern flask, so the aldehyde never forms a hydrate and has no new C-OH to oxidise. It stops at butanal, as it would with Dess-Martin or TEMPO.",
       "provenance": "scripts/u5_pools.py: Rule O: one level for a mild oxidant. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the Swern belongs with the mild oxidants.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-sw-why-same",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sw-why-same",
+          "node": "u5-swern",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A Swern and PCC turn butan-1-ol into the same aldehyde. Pick why.",
+          "correctOptionId": "one",
+          "options": [
+            {
+              "id": "one",
+              "text": "Both move one rung and use no water",
+              "why": "Each is a mild oxidant run dry. With no water there is no hydrate, so both stop at butanal."
+            },
+            {
+              "id": "cr",
+              "text": "Both are chromium reagents",
+              "why": "Only PCC has chromium. A Swern uses DMSO and oxalyl chloride."
+            },
+            {
+              "id": "new",
+              "text": "A Swern is stronger but slower",
+              "why": "Strength would show as going further. Both stop at the aldehyde, one rung up."
+            }
+          ]
+        }
+      },
+      "explanation": "Both are mild, one-rung oxidants used without water. The aldehyde forms and has no water to make a hydrate, so neither goes on to the acid. The choice between them is about conditions and waste, not the product.",
+      "provenance": "scripts/u5_pools.py: Rule O: one level for a mild oxidant. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Swern and PCC are both mild oxidants (course equivalence table, COURSE-OUTLINE-ORGO2 section 6).",
       "placeholder": true
     },
     {
@@ -3191,28 +4651,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexanol meets Dess-Martin periodinane. Pick the product.",
+          "prompt": "Dess-Martin periodinane, a mild reagent, oxidises cyclohexanol.",
           "correctOptionId": "ket",
           "options": [
             {
               "id": "acid",
               "text": "Hexanedioic acid",
-              "why": "Breaking the ring needs a harsh oxidant and heat. Dess-Martin is mild."
+              "why": "Breaking the ring needs a harsh oxidant and heat, whereas Dess-Martin is mild."
             },
             {
               "id": "ket",
               "text": "Cyclohexanone",
-              "why": "A secondary alcohol goes up one level to the ketone, and a ketone has no C-H left on that carbon to oxidise."
+              "why": "A secondary alcohol goes up one level to the ketone. The ketone has no C-H left on that carbon, so it stops."
             },
             {
               "id": "ene",
               "text": "Cyclohexene",
-              "why": "Dess-Martin is an oxidant. It removes H₂, not H₂O."
+              "why": "Dess-Martin is an oxidant. It takes off H₂, leaving the oxygen in place."
             }
           ]
         }
       },
-      "explanation": "Mild oxidants and strong ones agree on a secondary alcohol: the ketone.",
+      "explanation": "Mild oxidants and strong ones agree on a secondary alcohol. Either way it becomes the ketone, since that carbon then has no C-H left to remove.",
       "provenance": "scripts/u5_pools.py: Rule O: one level for a secondary alcohol. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Dess-Martin belongs with the mild oxidants.",
       "placeholder": true
     },
@@ -3230,13 +4690,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Methylbutan-2-ol meets Swern conditions. Pick what happens.",
+          "prompt": "Try Swern conditions on 2-methylbutan-2-ol, a tertiary alcohol.",
           "correctOptionId": "none",
           "options": [
             {
               "id": "ene",
               "text": "2-Methylbut-2-ene",
-              "why": "Swern conditions are basic and cold, not the hot acid that dehydrates a tertiary alcohol."
+              "why": "Dehydrating a tertiary alcohol takes hot acid, the opposite of a cold, basic Swern."
             },
             {
               "id": "none",
@@ -3251,7 +4711,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Tertiary alcohols resist every oxidant on this list.",
+      "explanation": "The C-OH carbon here holds three carbons and the OH, which leaves no place for an H. Without that H the Swern has nothing to remove, so the alcohol comes back as it went in.",
       "provenance": "scripts/u5_pools.py: Rule O: no H on the C-OH carbon, nothing is oxidised. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3269,28 +4729,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the byproducts of a Swern oxidation of butan-1-ol.",
+          "prompt": "Name the byproducts of a Swern oxidation of butan-1-ol.",
           "correctOptionId": "good",
           "options": [
             {
               "id": "sulfone",
-              "text": "Me₂SO₂, CO and Et₃NH⁺Cl⁻",
-              "why": "DMSO is the oxidant, so its S is reduced to Me₂S, not oxidised to a sulfone. The atoms do not balance either."
+              "text": "Me₂SO₂, CO, Et₃NH⁺Cl⁻",
+              "why": "DMSO is the oxidant, so its S drops to Me₂S rather than climbing to a sulfone. The atoms do not balance either."
             },
             {
               "id": "twoco2",
-              "text": "Me₂S, two CO₂ and Et₃NH⁺Cl⁻",
-              "why": "Count oxygens: two CO₂ need one more O than the reagents supply."
+              "text": "Me₂S, two CO₂, Et₃NH⁺Cl⁻",
+              "why": "Two CO₂ need one more O than the reagents supply."
             },
             {
               "id": "good",
-              "text": "Me₂S, CO, CO₂ and Et₃NH⁺Cl⁻",
+              "text": "Me₂S, CO, CO₂, Et₃NH⁺Cl⁻",
               "why": "Atoms balance only this way. Dimethyl sulfide, the famous smell, is DMSO after giving up its O."
             }
           ]
         }
       },
-      "explanation": "The Swern trades DMSO's oxygen for two of the alcohol's H atoms and sheds small gases.",
+      "explanation": "The Swern trades DMSO's oxygen for two of the alcohol's H atoms, which is why Me₂S comes out along with the small gases CO and CO₂.",
       "provenance": "scripts/u5_pools.py: mass balance computed atom by atom and charge over each candidate set. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3308,13 +4768,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Pentan-1-ol: Swern in one flask, Jones in another. Pick the two products.",
+          "prompt": "Pentan-1-ol is split between two flasks, one running a Swern and one with Jones reagent.",
           "correctOptionId": "split",
           "options": [
             {
               "id": "acid",
               "text": "Pentanoic acid from both",
-              "why": "Swern has no water, so no hydrate forms and the aldehyde survives."
+              "why": "Swern has no water, so no hydrate forms. The aldehyde survives."
             },
             {
               "id": "ald",
@@ -3324,12 +4784,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "split",
               "text": "Pentanal, then pentanoic acid",
-              "why": "Swern is dry and mild: aldehyde. Jones has water: the aldehyde hydrate is oxidised again to the acid."
+              "why": "The dry Swern stops at the aldehyde. Jones has water, which turns the aldehyde into a hydrate that oxidises on to the acid."
             }
           ]
         }
       },
-      "explanation": "This is the near miss pair: same alcohol, mild versus strong oxidant, two different answers.",
+      "explanation": "Water is the difference. Jones runs in aqueous acid, so its aldehyde turns into a hydrate and gets oxidised again to pentanoic acid, while the dry Swern leaves pentanal alone.",
       "provenance": "scripts/u5_pools.py: Rule O run twice, mild and strong. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3347,7 +4807,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Phenylethan-1-ol meets TEMPO with NaOCl. Pick the product.",
+          "prompt": "TEMPO and NaOCl oxidise 2-phenylethan-1-ol, which also carries a benzene ring.",
           "correctOptionId": "ald",
           "options": [
             {
@@ -3358,22 +4818,62 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ald",
               "text": "2-Phenylacetaldehyde",
-              "why": "TEMPO is a mild, selective oxidant: the primary CH₂OH becomes CHO and the ring is untouched."
+              "why": "TEMPO is a mild, selective oxidant. The primary CH₂OH becomes CHO, while the ring stays untouched."
             },
             {
               "id": "acid",
               "text": "2-Phenylacetic acid",
-              "why": "Stopping at the aldehyde is the point of the mild reagents. Going on to the acid takes a strong aqueous oxidant."
+              "why": "Chemists reach for the mild reagents because they stop at the aldehyde. Going on to the acid takes a strong aqueous oxidant."
             }
           ]
         }
       },
-      "explanation": "TEMPO joins PCC, Swern and Dess-Martin: primary alcohol to aldehyde.",
+      "explanation": "TEMPO is a mild oxidant like PCC or the Swern, so it takes a primary alcohol to the aldehyde and stops.",
       "provenance": "scripts/u5_pools.py: Rule O: one level for a mild oxidant. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: TEMPO with bleach belongs with the mild oxidants.",
       "placeholder": true
     },
   ],
   "u5-alkoxymerc": [
+    {
+      "id": "u5-am-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-am-worked",
+          "node": "u5-alkoxymerc",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. 3-Methylbut-1-ene: Hg(OAc)₂ in ethanol, then NaBH₄.",
+          "brief": "First step: decide whether a free cation forms. Acid makes one. Mercury does not.",
+          "correctOptionId": "hg",
+          "options": [
+            {
+              "id": "anti",
+              "text": "1-Ethoxy-3-methylbutane",
+              "why": "OEt on the end carbon is the anti-Markovnikov pattern. The alcohol attacks the carbon that holds more + charge."
+            },
+            {
+              "id": "hg",
+              "text": "2-Ethoxy-3-methylbutane",
+              "why": "Mercury bridges the C=C, so no free cation forms and nothing moves. Ethanol attacks the more substituted carbon, C2."
+            },
+            {
+              "id": "acid",
+              "text": "2-Ethoxy-2-methylbutane",
+              "why": "This is the acid route. A free 2° cation takes a hydride from C3 and becomes 3°. The mercury route has no free cation."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: decide whether a free cation forms. Mercury bridges both carbons, so it does not. Step 2: ethanol attacks C2, the more substituted carbon. Step 3: NaBH₄ swaps Hg for H. Step 4: the product is 2-ethoxy-3-methylbutane. Ethanol with H₂SO₄ would shift and give 2-ethoxy-2-methylbutane.",
+      "provenance": "scripts/u5_pools.py: Rule M: OR to the more substituted alkene carbon, no shift; the acid route runs rule C's shift. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-am-meet",
       "item": {
@@ -3388,7 +4888,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Propene: Hg(OAc)₂ in CH₃OH, then NaBH₄. Pick the product.",
+          "prompt": "Propene takes Hg(OAc)₂ in CH₃OH, then NaBH₄. Methanol could bond to either alkene carbon.",
           "correctOptionId": "mark",
           "options": [
             {
@@ -3409,7 +4909,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement.",
+      "explanation": "Alkoxymercuration-demercuration makes a Markovnikov ether with no rearrangement, because the alcohol attacks the mercurinium ion where + charge sits best and no free cation ever forms.",
       "provenance": "scripts/u5_pools.py: Rule M: OR to the alkene carbon with more carbon neighbours, H to the other, no shift. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3427,7 +4927,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Methylpropene: Hg(OAc)₂ in ethanol, then NaBH₄. Pick the product.",
+          "prompt": "2-Methylpropene reacts with Hg(OAc)₂ in ethanol, then NaBH₄.",
           "correctOptionId": "mark",
           "options": [
             {
@@ -3438,7 +4938,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "alc",
               "text": "2-Methylpropan-2-ol",
-              "why": "Ethanol is the nucleophile here, so an ethoxy group adds, not OH."
+              "why": "Ethanol is the nucleophile here, which makes the group that adds ethoxy."
             },
             {
               "id": "mark",
@@ -3448,7 +4948,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "OR goes where H⁺ would put the cation: the more substituted carbon.",
+      "explanation": "The carbon with two methyls holds the partial + charge on the mercurinium ion best, so ethanol bonds there. It is the same carbon H⁺ would have put a cation on.",
       "provenance": "scripts/u5_pools.py: Rule M: OR to the alkene carbon with more carbon neighbours. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3466,7 +4966,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Methylcyclohexene: Hg(OAc)₂ in CH₃OH, then NaBH₄. Pick the product.",
+          "prompt": "Hg(OAc)₂ in CH₃OH, then NaBH₄, on 1-methylcyclohexene this time.",
           "correctOptionId": "mark",
           "options": [
             {
@@ -3477,17 +4977,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "alc",
               "text": "1-Methylcyclohexanol",
-              "why": "That is the oxymercuration product in water. In methanol the ether forms."
+              "why": "Water as the solvent would give this alcohol. In methanol the ether forms."
             },
             {
               "id": "mark",
               "text": "1-Methoxy-1-methylcyclohexane",
-              "why": "C1 carries the methyl and two ring carbons, so it holds + charge best. Methanol bonds there."
+              "why": "C1 carries the methyl plus two ring carbons, so it holds + charge best. Methanol bonds there."
             }
           ]
         }
       },
-      "explanation": "Ring or chain, the same rule: OR to the more substituted carbon.",
+      "explanation": "C1 carries the methyl and two ring carbons, more than C2 has, so it holds + charge best and methanol bonds there. Being in a ring changes nothing.",
       "provenance": "scripts/u5_pools.py: Rule M: OR to the alkene carbon with more carbon neighbours. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3505,7 +5005,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "3,3-Dimethylbut-1-ene: Hg(OAc)₂ in CH₃OH, then NaBH₄. Pick the product.",
+          "prompt": "Run 3,3-dimethylbut-1-ene through Hg(OAc)₂ in CH₃OH, then NaBH₄. Mind the skeleton.",
           "correctOptionId": "plain",
           "options": [
             {
@@ -3516,7 +5016,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "plain",
               "text": "2-Methoxy-3,3-dimethylbutane",
-              "why": "Mercury bridges the two alkene carbons, so no free cation forms and no methyl can shift. OCH₃ lands on C2."
+              "why": "Mercury bridges the two alkene carbons, so no free cation forms for a methyl to shift toward. OCH₃ ends up on C2."
             },
             {
               "id": "shift",
@@ -3526,8 +5026,47 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "No free cation, no rearrangement: the reason to choose mercury.",
+      "explanation": "Mercury bridges both alkene carbons, so there is never a free cation for a methyl to shift toward. The skeleton stays as drawn and OCH₃ goes on C2, which is why chemists choose mercury here.",
       "provenance": "scripts/u5_pools.py: Rule M without a shift (mercurinium bridge). OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the mercurinium ion does not rearrange.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-am-why-noshift",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-am-why-noshift",
+          "node": "u5-alkoxymerc",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Mercury keeps the skeleton of 3,3-dimethylbut-1-ene. Acid would not. Pick why.",
+          "correctOptionId": "bridge",
+          "options": [
+            {
+              "id": "fast",
+              "text": "Methanol adds before H can",
+              "why": "The order of adding is not the reason. Acid also adds methanol, but only after a free cation has shifted."
+            },
+            {
+              "id": "me",
+              "text": "A methyl group can never shift",
+              "why": "A methyl can shift, and does in the acid route. It needs a free cation, which mercury never makes."
+            },
+            {
+              "id": "bridge",
+              "text": "Mercury bridges both carbons, so no free cation",
+              "why": "The mercurinium ion holds both alkene carbons. With no free cation, there is nothing for a methyl to move toward."
+            }
+          ]
+        }
+      },
+      "explanation": "With acid, a free 2° cation forms next to a carbon holding three methyls, and one methyl moves over. Mercury instead bridges the two alkene carbons as a mercurinium ion, so no free cation forms and the skeleton stays as drawn.",
+      "provenance": "scripts/u5_pools.py: Rule M run with and without a free cation; the free cation shifts. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the mercurinium ion is bridged and never becomes a free cation.",
       "placeholder": true
     },
     {
@@ -3544,7 +5083,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "3,3-Dimethylbut-1-ene meets CH₃OH with H₂SO₄. Pick the major product.",
+          "prompt": "Without mercury, 3,3-dimethylbut-1-ene sits in CH₃OH with H₂SO₄.",
           "correctOptionId": "shift",
           "options": [
             {
@@ -3555,17 +5094,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "plain",
               "text": "2-Methoxy-3,3-dimethylbutane",
-              "why": "That is the mercury result. With acid, a real cation forms and shifts before methanol arrives."
+              "why": "Mercury gives this unshifted ether. With acid, a real cation forms and shifts before methanol arrives."
             },
             {
               "id": "anti",
               "text": "1-Methoxy-3,3-dimethylbutane",
-              "why": "Protonation puts H on the CH₂ end, so OR never goes there."
+              "why": "Protonation puts H on the CH₂ end. OR never goes there."
             }
           ]
         }
       },
-      "explanation": "Acid-catalysed ether formation can rearrange; alkoxymercuration cannot.",
+      "explanation": "Acid-catalysed ether formation can rearrange because it makes a free cation. Alkoxymercuration cannot, since the mercurinium ion never becomes one.",
       "provenance": "scripts/u5_pools.py: Rule M with Rule C's shift test. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3583,18 +5122,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Styrene: Hg(OAc)₂ in CH₃OH, then NaBH₄. Pick the product.",
+          "prompt": "One alkene carbon of styrene sits next to the ring. Add Hg(OAc)₂ in CH₃OH, then NaBH₄.",
           "correctOptionId": "mark",
           "options": [
             {
               "id": "alc",
               "text": "1-Phenylethanol",
-              "why": "Methanol is the solvent and the nucleophile, so the product is an ether, not an alcohol."
+              "why": "Methanol, the solvent, is also the nucleophile, which makes the product an ether."
             },
             {
               "id": "mark",
               "text": "(1-Methoxyethyl)benzene",
-              "why": "The carbon next to the ring holds + charge best, so methanol bonds there."
+              "why": "The carbon next to the ring holds + charge best, and that is where methanol bonds."
             },
             {
               "id": "anti",
@@ -3604,12 +5143,52 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The benzylic carbon is the more substituted alkene carbon here.",
+      "explanation": "The benzylic carbon is the more substituted alkene carbon here and holds + charge best, so OCH₃ goes there.",
       "provenance": "scripts/u5_pools.py: Rule M: OR to the alkene carbon with more carbon neighbours. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-cleavage": [
+    {
+      "id": "u5-cl-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-cl-worked",
+          "node": "u5-cleavage",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. 2-Ethoxypropane is heated with one equivalent of HI.",
+          "brief": "First step: check for SN1. Is either carbon on the O 3° or benzylic.",
+          "correctOptionId": "sn2",
+          "options": [
+            {
+              "id": "sn2",
+              "text": "Iodoethane and propan-2-ol",
+              "why": "Neither carbon on the O can hold a cation well, so iodide does SN2 at the less crowded one, the ethyl CH₂."
+            },
+            {
+              "id": "big",
+              "text": "2-Iodopropane and ethanol",
+              "why": "That cuts the bond to the 2° carbon. Without a 3° or benzylic carbon, iodide goes to the less crowded side."
+            },
+            {
+              "id": "both",
+              "text": "Iodoethane and 2-iodopropane",
+              "why": "Two halides need excess HI, which turns the alcohol into a halide as well. Here there is one equivalent."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: HI protonates the ether O. Step 2: check for SN1. Neither carbon is 3° or benzylic. Step 3: so iodide attacks the less crowded carbon, the ethyl CH₂, giving iodoethane and propan-2-ol. Step 4: with excess HI, propan-2-ol would go on to 2-iodopropane.",
+      "provenance": "scripts/u5_pools.py: Rule X: one equivalent cuts the C-O bond to the least substituted carbon when none is tertiary. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: HI cleaves by SN1 at a tertiary carbon and by SN2 at the least substituted one otherwise.",
+      "placeholder": true
+    },
     {
       "id": "u5-cl-meet",
       "item": {
@@ -3624,13 +5203,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Ethoxyethane is heated with excess HI. Pick the organic product.",
+          "prompt": "Heat ethoxyethane with excess HI, more than enough for one cleavage.",
           "correctOptionId": "ei",
           "options": [
             {
               "id": "ei",
               "text": "Iodoethane (two of them)",
-              "why": "HI protonates the O, iodide cuts one C-O bond, and the ethanol made is turned into iodoethane by more HI."
+              "why": "HI protonates the O so iodide can cut one C-O bond. More HI then turns the ethanol made into iodoethane."
             },
             {
               "id": "eoh",
@@ -3640,12 +5219,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "Ethene",
-              "why": "Iodide is an excellent nucleophile and a weak base. It substitutes."
+              "why": "Iodide substitutes, because it is an excellent nucleophile and a weak base."
             }
           ]
         }
       },
-      "explanation": "Excess HX turns every alkyl C-O into C-X.",
+      "explanation": "Excess HX turns every alkyl C-O into C-X, because the alcohol made in the first cleavage reacts again with more HX.",
       "provenance": "scripts/u5_pools.py: Rule X with excess HX: every sp3 C-O cut, alcohols carried on to C-I. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3663,7 +5242,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Methoxybenzene is heated with excess HI. Pick the aromatic product.",
+          "prompt": "Heat methoxybenzene with excess HI. One of its C-O bonds belongs to a ring carbon.",
           "correctOptionId": "phenol",
           "options": [
             {
@@ -3674,7 +5253,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ring",
               "text": "4-Iodoanisole",
-              "why": "HI cleaves ethers; it does not put iodine on the ring."
+              "why": "HI cleaves ethers. It never puts iodine on the ring."
             },
             {
               "id": "phenol",
@@ -3684,8 +5263,47 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Aryl alkyl ethers cleave to a phenol and an alkyl halide, never an aryl halide.",
+      "explanation": "Aryl alkyl ethers cleave to a phenol and an alkyl halide. The aryl halide never forms, because the sp² ring carbon cannot be attacked from behind.",
       "provenance": "scripts/u5_pools.py: Rule X: aryl C-O never cut, the methyl C-O cut. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-cl-why-aryl",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-cl-why-aryl",
+          "node": "u5-cleavage",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "HI cuts methoxybenzene to phenol and CH₃I, never iodobenzene. Pick why.",
+          "correctOptionId": "ring",
+          "options": [
+            {
+              "id": "ring",
+              "text": "Iodide cannot reach a ring carbon from behind",
+              "why": "The ring carbon is sp², flat in the ring. Its back side is inside the ring, so SN2 is impossible, and a phenyl cation does not form."
+            },
+            {
+              "id": "weak",
+              "text": "The ring C-O bond breaks too easily",
+              "why": "The ring C-O bond is the one that never breaks here. The O-CH₃ bond is the one cut."
+            },
+            {
+              "id": "big",
+              "text": "Iodide goes to the larger group",
+              "why": "Size is not the rule. Iodide goes where SN2 or SN1 can happen, and the ring carbon allows neither."
+            }
+          ]
+        }
+      },
+      "explanation": "Iodide can attack the CH₃ from behind, so that C-O bond breaks. The other C-O bond belongs to a flat ring carbon whose back side is inside the ring, and a phenyl cation does not form, so that bond survives and phenol is left.",
+      "provenance": "scripts/u5_pools.py: Rule X: the ring carbon read as aromatic by RDKit; aryl C-O never breaks. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -3702,18 +5320,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Methoxyethane meets one equivalent of HI. Pick the alkyl iodide formed.",
+          "prompt": "Methoxyethane is given one equivalent of HI, enough to cut one C-O bond.",
           "correctOptionId": "mei",
           "options": [
             {
               "id": "eti",
               "text": "Iodoethane",
-              "why": "SN2 favours the least hindered carbon. CH₃ beats CH₂."
+              "why": "SN2 favours the least hindered carbon, and CH₃ is less hindered than CH₂."
             },
             {
               "id": "none",
               "text": "No reaction",
-              "why": "HI is strong enough to protonate the ether, and iodide is an excellent nucleophile. The cleavage goes."
+              "why": "The cleavage does go, because HI is strong enough to protonate the ether and iodide is an excellent nucleophile."
             },
             {
               "id": "mei",
@@ -3723,7 +5341,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "With one equivalent, cleavage follows SN2: iodide to the smaller group.",
+      "explanation": "With one equivalent and no carbon that can hold a stable cation, cleavage follows SN2, so iodide goes to the smaller group.",
       "provenance": "scripts/u5_pools.py: Rule X, one equivalent: no tertiary carbon, so the less substituted C-O is cut. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3741,13 +5359,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "2-Methoxy-2-methylpropane meets one equivalent of HI. Pick the alkyl iodide.",
+          "prompt": "Add one equivalent of HI to 2-methoxy-2-methylpropane. Look at both sides of the oxygen.",
           "correctOptionId": "tbu",
           "options": [
             {
               "id": "tbu",
               "text": "2-Iodo-2-methylpropane",
-              "why": "Protonation lets the tertiary C-O bond break on its own, giving a tertiary cation. Iodide bonds there: SN1."
+              "why": "Protonation lets the tertiary C-O bond break on its own to give a tertiary cation. Iodide bonds there, which is SN1."
             },
             {
               "id": "mei",
@@ -3762,7 +5380,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Check for SN1 first: a tertiary carbon on the ether cleaves by cation.",
+      "explanation": "Once acid protonates the oxygen, the bond to the tertiary carbon can break on its own and leave a tertiary cation. That route is faster than SN2 at the methyl, so iodide ends up on the tertiary carbon.",
       "provenance": "scripts/u5_pools.py: Rule X, one equivalent: the tertiary C-O is cut. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3780,7 +5398,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Oxolane (THF) is heated with excess HBr. Pick the product.",
+          "prompt": "Oxolane (THF) is a ring ether, heated here with excess HBr.",
           "correctOptionId": "di",
           "options": [
             {
@@ -3796,12 +5414,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "mono",
               "text": "1-Bromobutane",
-              "why": "Both ends of the chain held the O, so both end up with Br. No C-H forms."
+              "why": "Both ends of the chain held the O, so both end up with Br. No new C-H forms."
             }
           ]
         }
       },
-      "explanation": "A cyclic ether opens to one chain with a group at each end.",
+      "explanation": "Cutting one ring C-O bond opens THF into a single chain, with Br at one end and OH at the other. Excess HBr then turns that OH into Br too, so both ends that once held the ring O finish as C-Br.",
       "provenance": "scripts/u5_pools.py: Rule X with excess HX on a ring. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3819,7 +5437,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Oxolane (THF) meets one equivalent of HI. Pick the product.",
+          "prompt": "This time oxolane (THF) sees only a single equivalent of HI.",
           "correctOptionId": "one",
           "options": [
             {
@@ -3830,7 +5448,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ene",
               "text": "But-3-en-1-ol",
-              "why": "Iodide substitutes; it is far too weak a base to eliminate."
+              "why": "Iodide substitutes, because it is far too weak a base to eliminate."
             },
             {
               "id": "one",
@@ -3840,12 +5458,52 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "One equivalent opens the ring once: a halo alcohol.",
+      "explanation": "Iodide opens the protonated ring at one CH₂, and the other end keeps the oxygen as an OH. Turning that OH into I would take a second equivalent of HI, so with one you stop at the iodo alcohol.",
       "provenance": "scripts/u5_pools.py: Rule X, one equivalent, on a ring. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-diol-cleave": [
+    {
+      "id": "u5-dc-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-dc-worked",
+          "node": "u5-diol-cleave",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Cyclopentane-1,2-diol meets HIO₄.",
+          "brief": "First step: find the C-C bond whose two carbons both carry OH.",
+          "correctOptionId": "chain",
+          "options": [
+            {
+              "id": "ketone",
+              "text": "Cyclopentanone",
+              "why": "HIO₄ cuts the C-C bond between the OH carbons. A ring that keeps all its bonds has not been cut."
+            },
+            {
+              "id": "diol",
+              "text": "Pentane-1,5-diol",
+              "why": "The two carbons that held OH become C=O. Periodate oxidises, it does not add H."
+            },
+            {
+              "id": "chain",
+              "text": "Pentanedial",
+              "why": "The cut breaks the ring bond between the two C-OH carbons. Each becomes a CHO, and the ring opens to one chain with two ends."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: find the C-C bond whose two carbons both carry OH. Step 2: HIO₄ cuts it. Step 3: each of those carbons becomes C=O, and each had one H, so each is a CHO. Step 4: cutting a ring once opens it, so the product is one molecule, pentanedial.",
+      "provenance": "scripts/u5_pools.py: Rule D: the C-C bond between two C-OH carbons cut, each becomes C=O. OpenStax Organic Chemistry 8.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-dc-meet",
       "item": {
@@ -3860,13 +5518,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Butane-2,3-diol meets HIO₄. Pick the product.",
+          "prompt": "Add HIO₄ to butane-2,3-diol, a 1,2-diol.",
           "correctOptionId": "ald",
           "options": [
             {
               "id": "dione",
               "text": "Butane-2,3-dione",
-              "why": "That oxidises each C-OH but keeps the C-C bond. Periodate breaks that bond."
+              "why": "That oxidises each C-OH but keeps the C-C bond, the one bond periodate breaks."
             },
             {
               "id": "acid",
@@ -3881,7 +5539,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "HIO₄ splits a 1,2-diol into two carbonyls.",
+      "explanation": "Periodate bridges the two OH groups as a cyclic ester, then cuts the C-C bond between them. Each carbon that held an OH comes away as a C=O, so one diol gives two molecules of ethanal.",
       "provenance": "scripts/u5_pools.py: Rule D: the C-C bond between the two C-OH carbons is cut, each C-OH becomes C=O. OpenStax Organic Chemistry 8.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3899,18 +5557,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclohexane-1,2-diol meets HIO₄. Pick the product.",
+          "prompt": "Now the 1,2-diol sits inside a ring. Add HIO₄ to cyclohexane-1,2-diol.",
           "correctOptionId": "dial",
           "options": [
             {
               "id": "dial",
               "text": "Hexanedial",
-              "why": "Cutting the bond inside a ring opens it: one six-carbon chain with CHO at each end."
+              "why": "Cutting the bond inside a ring opens it into one six-carbon chain with CHO at each end."
             },
             {
               "id": "dione",
               "text": "Cyclohexane-1,2-dione",
-              "why": "That keeps the C1-C2 bond. Periodate cleaves it."
+              "why": "That keeps the C1-C2 bond, which periodate cleaves."
             },
             {
               "id": "acid",
@@ -3920,7 +5578,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A ring diol opens to one chain.",
+      "explanation": "The C1-C2 bond periodate cuts is a ring bond, so cutting it opens the ring instead of splitting off two pieces. You get one six-carbon chain with a CHO at each end.",
       "provenance": "scripts/u5_pools.py: Rule D on a ring. OpenStax Organic Chemistry 8.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -3938,7 +5596,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Methylbutane-2,3-diol meets HIO₄. Pick the ketone formed.",
+          "prompt": "HIO₄ cleaves 2-methylbutane-2,3-diol. Follow the half that becomes a ketone.",
           "correctOptionId": "acetone",
           "options": [
             {
@@ -3949,18 +5607,57 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "hk",
               "text": "3-Hydroxy-3-methylbutan-2-one",
-              "why": "Oxidising one OH without the cut is not what periodate does. It cleaves."
+              "why": "Oxidising one OH without the cut is not what periodate does, because periodate cleaves the C-C bond."
             },
             {
               "id": "acetone",
               "text": "Propanone",
-              "why": "C2 carries two methyls and an OH. After the cut it keeps both methyls and becomes C=O: acetone."
+              "why": "C2 carries two methyls plus an OH. After the cut it keeps both methyls as it becomes C=O, which is acetone."
             }
           ]
         }
       },
-      "explanation": "Each carbinol carbon keeps its other groups: two alkyls give a ketone, one gives an aldehyde.",
+      "explanation": "Only the C2-C3 bond breaks, so each carbon keeps everything else it was holding. C2 has two methyls, and a C=O with two alkyl groups is a ketone. A carbon with one alkyl group, like C3, gives an aldehyde.",
       "provenance": "scripts/u5_pools.py: Rule D, products read by SMARTS. OpenStax Organic Chemistry 8.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-dc-why-ketone",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-dc-why-ketone",
+          "node": "u5-diol-cleave",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "HIO₄ cuts 2-methylbutane-2,3-diol into a ketone and an aldehyde. Pick why.",
+          "correctOptionId": "h",
+          "options": [
+            {
+              "id": "h",
+              "text": "One C-OH carbon has an H, the other none",
+              "why": "C3 carries an H, so it becomes CHO. C2 carries two methyls instead, so it becomes a ketone."
+            },
+            {
+              "id": "size",
+              "text": "The bigger half always becomes the ketone",
+              "why": "Size is not the rule. Count H on each C-OH carbon."
+            },
+            {
+              "id": "o",
+              "text": "Only one OH is oxidised",
+              "why": "Both C-OH carbons become C=O. What differs is what else they carry."
+            }
+          ]
+        }
+      },
+      "explanation": "Each C-OH carbon becomes C=O when the bond between them is cut. One that also carries an H ends as an aldehyde. One with two carbon groups instead ends as a ketone.",
+      "provenance": "scripts/u5_pools.py: Rule D: H counted on each C-OH carbon. OpenStax Organic Chemistry 8.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
     {
@@ -3977,18 +5674,18 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "HIO₄ leaves only one of these diols intact. Pick it.",
+          "prompt": "HIO₄ cuts three of these diols and leaves one alone.",
           "correctOptionId": "13",
           "options": [
             {
               "id": "23",
               "text": "Butane-2,3-diol",
-              "why": "A 1,2-diol: it is cut into two acetaldehydes."
+              "why": "A 1,2-diol like this is cut into two acetaldehydes."
             },
             {
               "id": "ring",
               "text": "Cyclohexane-1,2-diol",
-              "why": "A 1,2-diol in a ring: it opens to hexanedial."
+              "why": "This 1,2-diol is in a ring. Cutting it opens the ring to hexanedial."
             },
             {
               "id": "13",
@@ -3998,12 +5695,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "12",
               "text": "Ethane-1,2-diol",
-              "why": "Neighbouring OH groups: it is cut into two formaldehydes."
+              "why": "With its OH groups on neighbouring carbons, it splits into two formaldehydes."
             }
           ]
         }
       },
-      "explanation": "Periodate cleavage needs a 1,2-diol: OH groups on adjacent carbons.",
+      "explanation": "Periodate has to grab both OH groups at once as a cyclic ester, which only works when they sit on neighbouring carbons. In propane-1,3-diol they are on C1 and C3, so it is the one left intact.",
       "provenance": "scripts/u5_pools.py: Rule D: SMARTS test for HO-C-C-OH. OpenStax Organic Chemistry 8.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4021,7 +5718,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "1-Methylcyclohexane-1,2-diol meets HIO₄. Pick the product.",
+          "prompt": "HIO₄ opens 1-methylcyclohexane-1,2-diol, whose two carbinol carbons are not alike.",
           "correctOptionId": "ka",
           "options": [
             {
@@ -4032,17 +5729,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ka",
               "text": "6-Oxoheptanal",
-              "why": "The ring opens. C1, with its methyl, becomes a ketone; C2, with an H, becomes an aldehyde."
+              "why": "The ring opens. C1, with its methyl, becomes a ketone while C2, with an H, becomes an aldehyde."
             },
             {
               "id": "dial",
               "text": "Heptanedial",
-              "why": "C1 carries a methyl, not an H, so it cannot become CHO. It becomes a methyl ketone."
+              "why": "C1 carries a methyl where an aldehyde carbon needs an H, so it cannot become CHO. It becomes a methyl ketone."
             }
           ]
         }
       },
-      "explanation": "Read each carbinol carbon: with an H it becomes CHO, without one a ketone.",
+      "explanation": "C2 has an H, so it comes out of the cut as a CHO. C1 has a methyl in that spot instead and becomes a ketone, which makes the opened ring 6-oxoheptanal.",
       "provenance": "scripts/u5_pools.py: Rule D on a ring. OpenStax Organic Chemistry 8.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4060,28 +5757,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Phenylethane-1,2-diol meets HIO₄. Pick the aromatic product.",
+          "prompt": "1-Phenylethane-1,2-diol is cut by HIO₄. Follow the piece that keeps the ring.",
           "correctOptionId": "bzh",
           "options": [
             {
               "id": "bzoh",
               "text": "Benzoic acid",
-              "why": "Periodate gives the aldehyde, not the acid."
+              "why": "Periodate stops at the aldehyde. It never makes the acid."
             },
             {
               "id": "bzh",
               "text": "Benzaldehyde",
-              "why": "The C-C bond between the two carbinol carbons breaks. The ring side keeps one carbon, now CHO; the other leaves as formaldehyde."
+              "why": "The C-C bond between the two carbinol carbons breaks. The ring side keeps one carbon, now a CHO, while the other leaves as formaldehyde."
             },
             {
               "id": "acph",
               "text": "Acetophenone",
-              "why": "That keeps both carbons together. Periodate cuts between them."
+              "why": "That keeps both carbons together, but periodate cuts between them."
             }
           ]
         }
       },
-      "explanation": "Find the C-C bond between the two OH carbons; everything else rides along.",
+      "explanation": "Find the C-C bond between the two OH carbons. Periodate breaks only that bond, so everything else, the ring included, rides along.",
       "provenance": "scripts/u5_pools.py: Rule D, aromatic piece read by SMARTS. OpenStax Organic Chemistry 8.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4101,13 +5798,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pinacol (2,3-dimethylbutane-2,3-diol) is heated with H₂SO₄. Pick the product.",
+          "prompt": "Heat pinacol (2,3-dimethylbutane-2,3-diol) with H₂SO₄.",
           "correctOptionId": "one",
           "options": [
             {
               "id": "one",
               "text": "3,3-Dimethylbutan-2-one",
-              "why": "One OH leaves as water, a methyl shifts to the cation, and the other C-OH becomes C=O. That is pinacolone."
+              "why": "One OH leaves as water. A methyl shifts to the cation, then the other C-OH becomes C=O, which gives pinacolone."
             },
             {
               "id": "ald",
@@ -4122,8 +5819,47 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Pinacol: lose water, shift a group, gain a C=O.",
+      "explanation": "One OH leaves as water, and a methyl from the next carbon moves over to the cation. The charge now sits on the carbon that still has its OH, where the oxygen's lone pair steadies it, and that carbon ends as the C=O of pinacolone.",
       "provenance": "scripts/u5_pools.py: Rule R: graph edit for the 1,2-shift, both carbons tertiary so either OH may leave. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-pn-why-co",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-pn-why-co",
+          "node": "u5-pinacol",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Pinacol in hot acid ends as a ketone, not a diene. Pick why.",
+          "correctOptionId": "lone",
+          "options": [
+            {
+              "id": "water",
+              "text": "Water adds back to the cation",
+              "why": "Water adding back would give an alcohol, not a ketone. The neighbouring O is already there."
+            },
+            {
+              "id": "ox",
+              "text": "Sulfuric acid oxidises it",
+              "why": "Nothing is oxidised. The O that becomes C=O was in the diol from the start."
+            },
+            {
+              "id": "lone",
+              "text": "The other O's lone pair fills the cation",
+              "why": "After the methyl moves, the cation sits next to the second OH. Its lone pair forms a C=O, and losing H⁺ leaves the ketone."
+            }
+          ]
+        }
+      },
+      "explanation": "The methyl shift leaves the + charge on the carbon that still holds an OH. That oxygen's lone pair is right there, so it forms a C=O and the O-H loses its proton. The cation is caught before it can lose a C-H proton to make an alkene.",
+      "provenance": "scripts/u5_pools.py: Rule R: the product read for a C=O by SMARTS. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the neighbouring OH's lone pair captures the shifted cation.",
       "placeholder": true
     },
     {
@@ -4140,28 +5876,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "In the pinacol rearrangement of pinacol, pick the group that moves.",
+          "prompt": "One group shifts when pinacol rearranges. Check what sits on the carbon next door.",
           "correctOptionId": "me",
           "options": [
             {
               "id": "h",
               "text": "A hydride",
-              "why": "No H is on that carbon: it holds two methyls and the OH, so a hydride cannot move."
+              "why": "No H is on that carbon, only two methyls plus the OH, so a hydride cannot move."
             },
             {
               "id": "oh",
               "text": "The OH group",
-              "why": "The OH stays put and becomes the C=O. Its lone pair is what stabilises the new cation."
+              "why": "The OH stays put to become the C=O. Its lone pair is what stabilises the new cation."
             },
             {
               "id": "me",
               "text": "A methyl group",
-              "why": "The carbon next to the cation carries two methyls and an OH. A methyl moves over with its bonding pair."
+              "why": "The carbon next to the cation carries two methyls besides its OH. A methyl moves over with its bonding pair."
             }
           ]
         }
       },
-      "explanation": "The group that moves comes from the carbon that keeps its OH.",
+      "explanation": "Only the carbon next to the cation can send a group over, and that carbon holds two methyls and an OH. A methyl moves, and the OH it leaves behind uses its lone pair to steady the new cation.",
       "provenance": "scripts/u5_pools.py: Rule R: migrating group read off the graph. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4179,13 +5915,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "2-Methylpropane-1,2-diol is heated with H₂SO₄. Pick the product.",
+          "prompt": "Heat 2-methylpropane-1,2-diol in H₂SO₄.",
           "correctOptionId": "ald",
           "options": [
             {
               "id": "ald",
               "text": "2-Methylpropanal",
-              "why": "The tertiary OH leaves. A hydride moves from the CH₂OH carbon, which becomes CHO."
+              "why": "The tertiary OH leaves, then a hydride moves from the CH₂OH carbon, which becomes CHO."
             },
             {
               "id": "ket",
@@ -4200,7 +5936,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The tertiary OH leaves; what moves is whatever the other carbon has, here H.",
+      "explanation": "Water leaves from the tertiary carbon, since a primary cation would not form. The CH₂OH carbon next door has only H atoms to offer, so a hydride moves over, and that carbon, still holding its O, becomes the CHO.",
       "provenance": "scripts/u5_pools.py: Rule R: the OH on the carbon with more carbon neighbours leaves; only H can move. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4218,7 +5954,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "2-Methylpropane-1,2-diol meets H₂SO₄. Pick the OH that leaves.",
+          "prompt": "In H₂SO₄, only one OH of 2-methylpropane-1,2-diol leaves as water.",
           "correctOptionId": "tert",
           "options": [
             {
@@ -4229,7 +5965,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "both",
               "text": "Both leave together",
-              "why": "One water leaves; the other O stays and ends up as the C=O."
+              "why": "Only one water leaves. The other O stays behind to become the C=O."
             },
             {
               "id": "tert",
@@ -4239,7 +5975,7 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "The leaving OH is the one whose departure makes the better cation.",
+      "explanation": "Losing the tertiary OH leaves a tertiary cation. Losing the CH₂ one would leave a primary cation, which is too unstable to form, so the better cation decides which water goes.",
       "provenance": "scripts/u5_pools.py: Rule R: carbon neighbours of each C-OH carbon compared. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4257,28 +5993,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "1,1'-Bi(cyclopentane)-1,1'-diol is heated with acid. Pick the product.",
+          "prompt": "Heat 1,1'-bi(cyclopentane)-1,1'-diol with acid. Only ring bonds can shift.",
           "correctOptionId": "spiro",
           "options": [
             {
               "id": "spiro",
               "text": "Spiro[4.5]decan-6-one",
-              "why": "A ring C-C bond is the group that shifts. Its ring grows by one carbon, to six, and keeps the C=O."
+              "why": "A ring C-C bond is the group that shifts. Its ring grows from five carbons to six while keeping the C=O."
             },
             {
               "id": "small",
               "text": "Spiro[4.4]nonan-1-one",
-              "why": "That loses a carbon. When a ring bond moves, the ring takes the cation carbon in and grows."
+              "why": "That loses a carbon, but when a ring bond moves, the ring takes the cation carbon in and grows."
             },
             {
               "id": "ene",
-              "text": "Dehydrated, no shift",
+              "text": "Dehydrated without a shift",
               "why": "The shift gives an O-stabilised cation, which wins over losing a ring H."
             }
           ]
         }
       },
-      "explanation": "In a ring, the pinacol shift is a ring expansion.",
+      "explanation": "Besides its OH, the carbon next to the cation carries only ring carbons, so a ring C-C bond does the shifting. That pulls the cation carbon into the ring, and the five-membered ring grows to six with the C=O in it.",
       "provenance": "scripts/u5_pools.py: Rule R: the migrating group is a ring C-C bond; graph edit gives the larger ring. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4296,13 +6032,13 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the functional group pinacol becomes in hot acid.",
+          "prompt": "Name the functional group pinacol becomes in hot acid.",
           "correctOptionId": "ket",
           "options": [
             {
               "id": "ep",
               "text": "An epoxide",
-              "why": "The O ends as a C=O, not a three-membered ring."
+              "why": "The O ends as a C=O, so no three-membered ring forms."
             },
             {
               "id": "ket",
@@ -4312,17 +6048,57 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "ald",
               "text": "An aldehyde",
-              "why": "An aldehyde needs an H on the C=O carbon. That carbon carries two methyls before the shift and one after."
+              "why": "An aldehyde needs an H on the C=O carbon. That carbon carries two methyls before the shift, one after."
             }
           ]
         }
       },
-      "explanation": "Pinacol rearrangements end as carbonyls; what is on the C=O carbon decides which kind.",
+      "explanation": "Every pinacol rearrangement ends at a C=O. The C=O carbon here keeps one methyl and stays bonded to its neighbour, so it has carbon on both sides and is a ketone.",
       "provenance": "scripts/u5_pools.py: Rule R product read by SMARTS. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
   "u5-thiols": [
+    {
+      "id": "u5-th-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-th-worked",
+          "node": "u5-thiols",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Methyl propyl sulfide meets one equivalent of H₂O₂.",
+          "brief": "First step: decide whether S is the nucleophile here or the atom being oxidised.",
+          "correctOptionId": "sox",
+          "options": [
+            {
+              "id": "sone",
+              "text": "The sulfone",
+              "why": "Two S=O need a second equivalent of oxidant. With one, sulfur climbs one step."
+            },
+            {
+              "id": "thiol",
+              "text": "Propane-1-thiol",
+              "why": "H₂O₂ adds O to sulfur. It does not cut the S-CH₃ bond."
+            },
+            {
+              "id": "sox",
+              "text": "The sulfoxide",
+              "why": "One equivalent of oxidant adds one O to sulfur. One S=O is a sulfoxide."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: decide whether S is the nucleophile here or the atom being oxidised. H₂O₂ is an oxidant, so S is oxidised. Step 2: one equivalent adds one O, giving the sulfoxide. Step 3: a second equivalent would add another, giving the sulfone.",
+      "provenance": "scripts/u5_pools.py: S=O bonds counted per oxidation step. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-th-meet",
       "item": {
@@ -4337,33 +6113,33 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Pick the thiol.",
+          "prompt": "Only one of these four is a thiol.",
           "correctOptionId": "thiol",
           "options": [
             {
               "id": "sulfoxide",
               "text": "Dimethyl sulfoxide",
-              "why": "S=O with two carbons: an oxidised sulfide, with no S-H."
+              "why": "S=O with two carbons on sulfur makes this an oxidised sulfide. It has no S-H at all."
             },
             {
               "id": "thiol",
               "text": "Ethanethiol",
-              "why": "S-H on a carbon: the sulfur cousin of an alcohol."
+              "why": "The S-H on a carbon makes it a thiol, the sulfur cousin of an alcohol."
             },
             {
               "id": "sulfide",
               "text": "Diethyl sulfide",
-              "why": "S between two carbons, no S-H: the sulfur cousin of an ether."
+              "why": "Sulfur sits between two carbons with no S-H. This is the sulfur cousin of an ether."
             },
             {
               "id": "alcohol",
               "text": "Ethanol",
-              "why": "O-H, not S-H. Same shape, different element."
+              "why": "It has O-H where a thiol has S-H. The shape is the same but the element differs."
             }
           ]
         }
       },
-      "explanation": "Thiol: R-SH. Sulfide: R-S-R. Sulfoxide and sulfone add one or two S=O.",
+      "explanation": "A thiol is R-SH, the sulfur version of an alcohol, so the thiol is the one with an S-H. A sulfide is R-S-R, and a sulfoxide or sulfone adds one or two S=O.",
       "provenance": "scripts/u5_pools.py: SMARTS test for S-H. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4381,28 +6157,28 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "1-Bromobutane meets NaSH. Pick the product.",
+          "prompt": "Stir NaSH with 1-bromobutane.",
           "correctOptionId": "sh",
           "options": [
             {
               "id": "sh",
               "text": "Butane-1-thiol",
-              "why": "HS⁻ is a strong nucleophile and the carbon is primary: clean SN2, Br out, SH in."
+              "why": "HS⁻ is a strong nucleophile on a primary carbon, which makes for a clean SN2. Br leaves as SH takes its place."
             },
             {
               "id": "oh",
               "text": "Butan-1-ol",
-              "why": "The nucleophile is HS⁻, so sulfur bonds to carbon, not oxygen."
+              "why": "The nucleophile is HS⁻, and sulfur is the atom that bonds to carbon."
             },
             {
               "id": "ene",
               "text": "But-1-ene",
-              "why": "HS⁻ is a weak base and a good nucleophile, so it substitutes at a primary carbon."
+              "why": "HS⁻ is a weak base but a good nucleophile. At a primary carbon it substitutes."
             }
           ]
         }
       },
-      "explanation": "Thiols are made like alcohols would be by SN2, but with HS⁻.",
+      "explanation": "Since HS⁻ is a strong nucleophile and a primary halide carbon is open to attack, SN2 runs cleanly and gives the thiol.",
       "provenance": "scripts/u5_pools.py: Rule S: SH swapped in for Br. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4420,7 +6196,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Sodium ethanethiolate meets iodomethane. Pick the product.",
+          "prompt": "Mix sodium ethanethiolate with iodomethane, and compare it with the Williamson you know.",
           "correctOptionId": "ses",
           "options": [
             {
@@ -4431,17 +6207,17 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "mesh",
               "text": "Methanethiol",
-              "why": "The thiolate brings its ethyl group with it, so the product keeps both carbon groups."
+              "why": "The thiolate brings its ethyl group along. The product keeps both carbon groups."
             },
             {
               "id": "ses",
               "text": "Ethyl methyl sulfide",
-              "why": "Thiolate S attacks the CH₃ carbon and iodide leaves: a sulfur Williamson."
+              "why": "Thiolate S attacks the CH₃ carbon, pushing out iodide. It is a Williamson done with sulfur."
             }
           ]
         }
       },
-      "explanation": "Thiolate plus methyl or primary halide gives a sulfide.",
+      "explanation": "A thiolate runs the Williamson's SN2 with sulfur in place of oxygen, so a methyl or primary halide gives a sulfide.",
       "provenance": "scripts/u5_pools.py: Rule W with sulfur: S onto the halide carbon. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4459,7 +6235,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Diethyl sulfide meets one equivalent of H₂O₂. Pick the product.",
+          "prompt": "One equivalent of H₂O₂ oxidises diethyl sulfide.",
           "correctOptionId": "sox",
           "options": [
             {
@@ -4475,12 +6251,12 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "sox",
               "text": "Diethyl sulfoxide",
-              "why": "One oxidant, one oxygen: the sulfur gains one S=O."
+              "why": "One equivalent of oxidant adds one oxygen, giving the sulfur one S=O."
             }
           ]
         }
       },
-      "explanation": "Sulfide, then sulfoxide, then sulfone: one O at a time.",
+      "explanation": "Sulfide goes to sulfoxide and then sulfone, one O at a time, so one equivalent of H₂O₂ stops at the sulfoxide.",
       "provenance": "scripts/u5_pools.py: one S=O added by graph edit. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: one equivalent of H2O2 stops at the sulfoxide.",
       "placeholder": true
     },
@@ -4498,33 +6274,33 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Pick the sulfone.",
+          "prompt": "One of these four sulfur compounds is a sulfone.",
           "correctOptionId": "sone",
           "options": [
             {
               "id": "sone",
               "text": "Diethyl sulfone",
-              "why": "Two S=O bonds on a sulfur between two carbons: the most oxidised of the four."
+              "why": "Two S=O bonds on a sulfur between two carbons make it the most oxidised of the four."
             },
             {
               "id": "sox",
               "text": "Diethyl sulfoxide",
-              "why": "One S=O: a sulfoxide, one step short of the sulfone."
+              "why": "One S=O makes a sulfoxide, one step short of the sulfone."
             },
             {
               "id": "sulfide",
               "text": "Diethyl sulfide",
-              "why": "No S=O at all: the sulfide, where oxidation starts."
+              "why": "With no S=O at all, this is the sulfide, where oxidation starts."
             },
             {
               "id": "thiol",
               "text": "Ethanethiol",
-              "why": "S-H and no S=O: a thiol."
+              "why": "S-H with no S=O makes it a thiol."
             }
           ]
         }
       },
-      "explanation": "Count the S=O bonds: none sulfide, one sulfoxide, two sulfone.",
+      "explanation": "A sulfone has two S=O bonds on its sulfur, a sulfoxide one and a sulfide none, so counting the S=O bonds is enough to tell them apart.",
       "provenance": "scripts/u5_pools.py: S=O bonds counted on each S. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
@@ -4542,7 +6318,7 @@ export const U5_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Ethanethiol meets Br₂ (a mild oxidant). Pick the product.",
+          "prompt": "Br₂ acts as a mild oxidant toward ethanethiol here.",
           "correctOptionId": "dis",
           "options": [
             {
@@ -4553,7 +6329,7 @@ export const U5_POOLS: UnitPools = {
             {
               "id": "dis",
               "text": "Diethyl disulfide",
-              "why": "Each S loses its H, and the two sulfurs bond to each other. Two thiols become one disulfide."
+              "why": "Each S loses its H, then the two sulfurs bond to each other. Two thiols become one disulfide."
             },
             {
               "id": "sulfide",
@@ -4563,23 +6339,885 @@ export const U5_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Thiols oxidise to disulfides, the S-S link that holds proteins in shape.",
+      "explanation": "Thiols oxidise to disulfides because a mild oxidant takes the H off each S, leaving the two sulfurs to bond. That S-S link is what holds proteins in shape.",
       "provenance": "scripts/u5_pools.py: graph edit: two S-H off, one S-S on. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: mild oxidants such as Br2 or I2 couple thiols to disulfides.",
       "placeholder": true
     },
   ],
-};
-
-/** Ladders and boards drafted for the checkpoint. Nothing plays them yet: see the header. */
-export const U5_UNWIRED: UnitPools = {
-  "u5-exam": [
+  "u5-synthesis": [
+    {
+      "id": "u5-syn-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-syn-worked",
+          "node": "u5-synthesis",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Cyclopentanol to trans-cyclopentane-1,2-diol. Pick the route.",
+          "brief": "First step: look at the target and name the last reaction that could have made it.",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "os",
+              "text": "1. H₂SO₄, heat 2. OsO₄, NMO",
+              "why": "The alkene step is right, but OsO₄ adds both OH on one face. That gives the cis diol, not the trans one."
+            },
+            {
+              "id": "noene",
+              "text": "1. mCPBA 2. H₃O⁺",
+              "why": "mCPBA needs a C=C, and cyclopentanol has none. Nothing happens until the OH is turned into an alkene."
+            },
+            {
+              "id": "right",
+              "text": "1. H₂SO₄, heat 2. mCPBA 3. H₃O⁺",
+              "why": "Dehydration gives cyclopentene, mCPBA puts an O on one face, and water opens it from the other face. The two OH end trans."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example, backwards first. Step 1: two OH on opposite faces is what opening an epoxide gives. Step 2: the epoxide comes from an alkene. Step 3: the alkene comes from the alcohol by dehydration. Step 4: run it forwards, hot H₂SO₄, then mCPBA, then H₃O⁺.",
+      "provenance": "scripts/u5_pools.py: each route run step by step through rules C and E (run_route); only one ends at the trans diol. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-syn-pretest",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-syn-pretest",
+          "node": "u5-synthesis",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Cyclohexanol to cyclohexene oxide in two steps. Pick the order.",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "swap",
+              "text": "1. mCPBA 2. H₂SO₄, heat",
+              "why": "mCPBA finds no C=C in cyclohexanol, so step 1 does nothing. Step 2 then stops at cyclohexene."
+            },
+            {
+              "id": "pcc",
+              "text": "1. PCC 2. mCPBA",
+              "why": "PCC makes cyclohexanone, which has no C=C for mCPBA. The route never reaches an epoxide."
+            },
+            {
+              "id": "right",
+              "text": "1. H₂SO₄, heat 2. mCPBA",
+              "why": "The OH cannot become an epoxide directly. Dehydration first makes the C=C, and mCPBA then adds one O across it."
+            }
+          ]
+        }
+      },
+      "explanation": "An OH cannot leave as it is, so the first step turns it into something that can react, here the alkene. Only then is there a C=C for mCPBA. Work backwards: the epoxide needs an alkene, and the alkene comes from the alcohol.",
+      "provenance": "scripts/u5_pools.py: each order run through rules C, E and O (run_route); only one ends at the epoxide. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-syn-exam-rule",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-syn-exam-rule",
+          "node": "u5-synthesis",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student writes a route with curved arrows for every step. Find the slip.",
+          "correctOptionId": "reagents",
+          "options": [
+            {
+              "id": "reagents",
+              "text": "The exam wants reagents and products, not arrows",
+              "why": "A route answer lists each step's reagents and the product it makes. Mechanisms have their own questions."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip, arrows earn the marks",
+              "why": "Arrows are not what a synthesis question marks. Missing reagents or a missing product costs the points."
+            },
+            {
+              "id": "one",
+              "text": "Only the last product needs drawing",
+              "why": "Every step's product is drawn, so a marker can follow the route. Workup is its own numbered step."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. A synthesis answer lists the reagents and the product of each step, with workup as its own step. It needs no mechanism. Arrows belong to mechanism questions.",
+      "provenance": "scripts/u5_pools.py: the course's synthesis answer format. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the course exam's synthesis questions ask for the reagents and product of each step, with no mechanism (COURSE-OUTLINE-ORGO2 section 6).",
+      "placeholder": true
+    },
+    {
+      "id": "u5-syn-ts-ether",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-syn-ts-ether",
+          "node": "u5-synthesis",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "3-Methylbutan-2-ol to 2-methoxy-3-methylbutane. Pick the route.",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "acid",
+              "text": "Heat it with CH₃OH and H₂SO₄",
+              "why": "Acid makes a 2° cation, which takes a hydride and becomes 3°. The OCH₃ lands on the wrong carbon."
+            },
+            {
+              "id": "right",
+              "text": "Tosylate CH₃OH, then add the 2° alkoxide",
+              "why": "The SN2 carbon is the methyl of methyl tosylate, wide open. The 2° alkoxide attacks it and nothing shifts."
+            },
+            {
+              "id": "ts2",
+              "text": "Tosylate the 2° alcohol, then add NaOCH₃",
+              "why": "Now the SN2 carbon is 2° and methoxide is a strong base, so E2 wins and an alkene forms."
+            }
+          ]
+        }
+      },
+      "explanation": "Two things decide this route. The acid route makes a cation that shifts, so it misses. A Williamson works only when the carbon being attacked is methyl or 1°. So put the leaving group on the methyl, as methyl tosylate, and let the 2° alkoxide attack it.",
+      "provenance": "scripts/u5_pools.py: rule C for the acid route, rule W on each tosylate carbon, rule T for the tosylate. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a strong base on a secondary sulfonate eliminates.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-syn-why-order",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-syn-why-order",
+          "node": "u5-synthesis",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "The route makes the tosylate first and adds the alkoxide second. Pick why.",
+          "correctOptionId": "lg",
+          "options": [
+            {
+              "id": "acid",
+              "text": "The alkoxide needs acid to work",
+              "why": "Acid would protonate the alkoxide and stop it. A Williamson runs without acid."
+            },
+            {
+              "id": "lg",
+              "text": "Until then, the OH would have to leave",
+              "why": "An alkoxide meeting plain CH₃OH would need OH⁻ to leave, and it leaves badly. The tosylate gives it a good leaving group first."
+            },
+            {
+              "id": "inv",
+              "text": "Tosylation inverts the carbon first",
+              "why": "TsCl reacts at the O and never touches the carbon. A methyl has no stereocentre anyway."
+            }
+          ]
+        }
+      },
+      "explanation": "Each step needs what the step before made. SN2 needs a leaving group, and an OH is not one: it would leave as hydroxide, whose conjugate acid, water, is weak. Tosylating first gives a good leaving group, and then the alkoxide can push it out.",
+      "provenance": "scripts/u5_pools.py: the methanol O read as an O-H by RDKit; leaving groups ranked by conjugate acid on the course ladder. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-syn-diol-face",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-syn-diol-face",
+          "node": "u5-synthesis",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Cycloheptanol to cis-cycloheptane-1,2-diol. Pick the route.",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "anti",
+              "text": "1. H₂SO₄, heat 2. mCPBA 3. H₃O⁺",
+              "why": "The epoxide route adds the two OH on opposite faces. That is the trans diol."
+            },
+            {
+              "id": "late",
+              "text": "1. OsO₄, NMO 2. H₂SO₄, heat",
+              "why": "OsO₄ needs a C=C, and the alcohol has none yet. The route ends at cycloheptene."
+            },
+            {
+              "id": "right",
+              "text": "1. H₂SO₄, heat 2. OsO₄, NMO",
+              "why": "Dehydration makes cycloheptene, and OsO₄ adds both OH from one face. Both OH on one face is cis."
+            }
+          ]
+        }
+      },
+      "explanation": "Work backwards from the target. Two OH on the same face is what OsO₄ gives, so the last step is OsO₄. OsO₄ needs an alkene, and the alkene comes from the alcohol by dehydration. Which face the target needs picks the reagent.",
+      "provenance": "scripts/u5_pools.py: each route run step by step through rules C and E (run_route); only one ends at the cis diol. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-syn-ether-two",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-syn-ether-two",
+          "node": "u5-synthesis",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Two routes reach 1-methoxy-1-methylcyclohexane. Pick the one that fails.",
+          "correctOptionId": "bad",
+          "options": [
+            {
+              "id": "bad",
+              "text": "NaOCH₃ on 1-bromo-1-methylcyclohexane",
+              "why": "The C-Br carbon is 3°. Methoxide cannot reach its back side, so it takes an H and gives an alkene."
+            },
+            {
+              "id": "am",
+              "text": "1-Methylcyclohexene: Hg(OAc)₂, CH₃OH, NaBH₄",
+              "why": "This works. Methanol adds to the more substituted carbon of the C=C, with no shift."
+            },
+            {
+              "id": "wl",
+              "text": "The 3° alkoxide with CH₃I",
+              "why": "This works too. The crowded group is on the O, and the carbon attacked is a methyl."
+            }
+          ]
+        }
+      },
+      "explanation": "More than one route can be right. Alkoxymercuration puts OCH₃ on the more substituted carbon, and a Williamson with the crowded group on the O and CH₃I as the partner also works. Only the route that asks methoxide to attack a 3° carbon fails.",
+      "provenance": "scripts/u5_pools.py: rule M on the alkene, rule W on each halide. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-syn-open-ox",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-syn-open-ox",
+          "node": "u5-synthesis",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "But-1-ene: 1. mCPBA 2. NaOCH₃, then H₃O⁺ 3. PCC. Pick the product.",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "stop",
+              "text": "1-Methoxybutan-2-ol",
+              "why": "This is the product after step 2. Step 3, PCC, still oxidises the 2° alcohol."
+            },
+            {
+              "id": "right",
+              "text": "1-Methoxybutan-2-one",
+              "why": "The epoxide opens at its CH₂ under base, which leaves the OH on the inner carbon. PCC turns that 2° alcohol into a ketone."
+            },
+            {
+              "id": "acid",
+              "text": "2-Methoxybutanal",
+              "why": "That needs methoxide on the inner carbon, the acid pattern. Under base it goes to the open CH₂."
+            }
+          ]
+        }
+      },
+      "explanation": "Run it forwards one step at a time. mCPBA makes 2-ethyloxirane. Methoxide opens it at the less crowded CH₂, so after workup the OH sits on C2. PCC then turns that 2° alcohol into the ketone, 1-methoxybutan-2-one.",
+      "provenance": "scripts/u5_pools.py: the route run step by step through rules E and O (run_route). OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-syn-protect",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-syn-protect",
+          "node": "u5-synthesis",
+          "conceptIds": [
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pent-4-yn-1-ol: 1. TBSCl 2. NaNH₂ 3. CH₃CH₂Br 4. TBAF. Pick the product.",
+          "brief": "O-H pKa 16. Alkyne C-H pKa 25.",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "kept",
+              "text": "Still masked",
+              "why": "This is the product before step 4. TBAF cuts the Si-O bond and gives the OH back."
+            },
+            {
+              "id": "bare",
+              "text": "5-Ethoxypent-1-yne",
+              "why": "This is what happens with no TBS. NaNH₂ takes the O-H first, the more acidic H, and the ethyl ends on oxygen."
+            },
+            {
+              "id": "right",
+              "text": "Hept-4-yn-1-ol",
+              "why": "TBS masks the OH, NaNH₂ then takes the alkyne H, the ethyl goes on that carbon, and TBAF unmasks the OH."
+            }
+          ]
+        }
+      },
+      "explanation": "Protect, react, deprotect. The O-H (pKa 16) is more acidic than the alkyne C-H (pKa 25), and 25 − 16 = 9, so it must be masked first. Then NaNH₂ and CH₃CH₂Br add the ethyl to the alkyne, and TBAF frees the OH.",
+      "provenance": "scripts/u5_pools.py: rule T for TBS on and off, the alkyne alkylated by graph edit, acidity from the course pKa ladder. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+  ],
+  "u5-quiz-a": [
+    {
+      "id": "u5-qa-route",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qa-route",
+          "node": "u5-quiz-a",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Turn 2-methylpentan-3-ol into 3-bromo-2-methylpentane. Pick the reagent.",
+          "correctOptionId": "pbr3",
+          "options": [
+            {
+              "id": "pbr3",
+              "text": "PBr₃",
+              "why": "PBr₃ bonds the O to phosphorus, and bromide pushes it out from behind. No cation forms, so Br lands where the OH was."
+            },
+            {
+              "id": "hbr",
+              "text": "HBr",
+              "why": "HBr makes a 2° cation next to a carbon holding an H and three carbons. The H moves over, and Br ends on that 3° carbon."
+            },
+            {
+              "id": "nabr",
+              "text": "NaBr",
+              "why": "Bromide alone would have to push out OH⁻, which leaves badly. With no acid and no P, nothing happens."
+            }
+          ]
+        }
+      },
+      "explanation": "Ask first whether a cation can form. HBr would make a 2° cation that takes an H from its neighbour and becomes 3°, so Br would land one carbon over. PBr₃ never makes a cation, so Br replaces the OH where it sits.",
+      "provenance": "scripts/u5_pools.py: Rule C for HBr (hydride shift to the 3° carbon), rule S for PBr₃ (no cation, no shift). OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qa-two-step",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qa-two-step",
+          "node": "u5-quiz-a",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "cis-3-Methylcyclopentanol: TsCl and pyridine, then NaBr. Pick the drawn product.",
+          "correctOptionId": "trans",
+          "options": [
+            {
+              "id": "trans",
+              "text": "Br trans to CH₃",
+              "why": "TsCl keeps the carbon, so the tosylate is still cis. Bromide then comes in from the far face and flips that carbon, so Br ends trans to the methyl."
+            },
+            {
+              "id": "cis",
+              "text": "Br cis to CH₃",
+              "why": "Cis would mean neither step flipped the carbon. Tosylation keeps it, but the SN2 step inverts it."
+            },
+            {
+              "id": "ene",
+              "text": "4-Methylcyclopentene",
+              "why": "Bromide is a good nucleophile and a weak base, so it substitutes. It does not pull off an H to make an alkene."
+            }
+          ]
+        }
+      },
+      "explanation": "Count the flips. Making the tosylate breaks only O-H, so the carbon keeps its groups. Bromide then attacks from behind and inverts it. One flip in all, so cis becomes trans.",
+      "provenance": "scripts/u5_pools.py: Rule T then rule S in 3D; cis and trans read from the ring faces; R and S read back by OPSIN. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qa-space-u2-keq",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qa-space-u2-keq",
+          "node": "u5-quiz-a",
+          "conceptIds": [
+            "pka_keq_viability"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Unit 2 ranked acids by pKa. Use it to pick the group that leaves carbon more readily.",
+          "brief": "H₃O⁺ pKa −1.7. H₂O pKa 15.7.",
+          "correctOptionId": "h2o",
+          "options": [
+            {
+              "id": "h2o",
+              "text": "H₂O, from the protonated OH",
+              "why": "Water's conjugate acid is H₃O⁺, pKa −1.7, a very strong acid. So water is a very steady leaving group."
+            },
+            {
+              "id": "oh",
+              "text": "OH⁻, from the OH as it is",
+              "why": "Hydroxide's conjugate acid is water, pKa 15.7, a weak acid. So hydroxide is a poor leaving group."
+            },
+            {
+              "id": "same",
+              "text": "Both leave about as well",
+              "why": "Their conjugate acids are 17.4 pKa units apart, a huge gap. The two leave nothing alike."
+            }
+          ]
+        }
+      },
+      "explanation": "A group leaves well when its conjugate acid is strong. H₃O⁺ (pKa −1.7) is far stronger than H₂O (pKa 15.7): 15.7 − (−1.7) = 17.4 pKa units. So water leaves readily and hydroxide does not, which is why the acid comes first.",
+      "provenance": "scripts/u5_pools.py: leaving groups ranked by conjugate acid on the course pKa ladder (packages/curriculum/src/pka.ts); spaced from Unit 2 Stage A (pka_keq_viability). OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qa-e1-vs-e2",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qa-e1-vs-e2",
+          "node": "u5-quiz-a",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "2,2-Dimethylcyclohexanol: hot H₂SO₄ in one flask, POCl₃ in another. Pick the POCl₃ alkene.",
+          "correctOptionId": "e2",
+          "options": [
+            {
+              "id": "exo",
+              "text": "1-Methyl-2-methylidenecyclohexane",
+              "why": "This skeleton has moved, and a move needs a cation. POCl₃ never makes one."
+            },
+            {
+              "id": "e2",
+              "text": "3,3-Dimethylcyclohexene",
+              "why": "POCl₃ makes the O leave as pyridine takes an H in the same step. With no cation nothing moves, and only the CH₂ side has an H."
+            },
+            {
+              "id": "acid",
+              "text": "1,2-Dimethylcyclohexene",
+              "why": "That is the hot H₂SO₄ flask. Acid makes a cation, a methyl moves over, and the C=C forms with four carbons on it."
+            }
+          ]
+        }
+      },
+      "explanation": "Same alcohol, two routes. Hot acid makes a cation, which takes a methyl from its neighbour and becomes 3°, then gives 1,2-dimethylcyclohexene. POCl₃ and pyridine remove the O and an H together, so no cation forms and the only H in reach gives 3,3-dimethylcyclohexene.",
+      "provenance": "scripts/u5_pools.py: POCl₃: beta H loss enumerated from the unshifted carbon; H₂SO₄: rule C methyl shift then E1 products ranked. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Zaitsev: the most substituted alkene is the major acid product.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qa-space-u1-allylic",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qa-space-u1-allylic",
+          "node": "u5-quiz-a",
+          "conceptIds": [
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "But-3-en-2-ol meets HBr. Unit 1's allylic cation decides. Pick every bromide.",
+          "correctOptionId": "both",
+          "options": [
+            {
+              "id": "near",
+              "text": "Only 3-bromobut-1-ene",
+              "why": "Br where the OH was is one product. But the + charge is shared, so the end carbon takes Br too."
+            },
+            {
+              "id": "far",
+              "text": "Only 1-bromobut-2-ene",
+              "why": "Bromide can bond at the far end, but it can also bond where the + charge started."
+            },
+            {
+              "id": "both",
+              "text": "Both bromides",
+              "why": "The cation sits next to the C=C, so its + charge is shared with the end carbon. Bromide bonds at either end."
+            }
+          ]
+        }
+      },
+      "explanation": "Water leaves and a 2° cation forms right beside the C=C. That makes it allylic, as in Unit 1: the + charge is shared between C2 and C4. Bromide bonds at either carbon, so two bromides form.",
+      "provenance": "scripts/u5_pools.py: rule C: cation at the OH carbon, no shift; its allylic partner found by a graph walk across the C=C (Unit 1, allylic cation); spaced from Unit 1 Stages A and B. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qa-why-lg",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qa-why-lg",
+          "node": "u5-quiz-a",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "2-Methylhexan-3-ol needs Br on C3, not C2. Pick why TsCl then NaBr beats HBr.",
+          "correctOptionId": "nocat",
+          "options": [
+            {
+              "id": "weak",
+              "text": "HBr cannot protonate a 2° OH",
+              "why": "HBr protonates the OH easily. The trouble is the cation that forms next, which shifts."
+            },
+            {
+              "id": "nocat",
+              "text": "The tosylate leaves with no cation",
+              "why": "Bromide pushes the tosylate out from behind in one step. With no cation, there is nothing to shift."
+            },
+            {
+              "id": "steady",
+              "text": "TsCl makes the cation steadier",
+              "why": "The tosylate route makes no cation at all. That is why it works here."
+            }
+          ]
+        }
+      },
+      "explanation": "HBr makes a 2° cation beside a carbon that holds an H, and the H moves over to make it 3°, so Br lands on C2. The tosylate route never makes a cation: bromide pushes the tosylate out from behind, so Br lands on C3.",
+      "provenance": "scripts/u5_pools.py: rule C on the HBr route (hydride shift), rules T and S on the tosylate route (no cation). OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qa-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u5-qa-draw",
+          "node": "u5-quiz-a",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Draw the major product of 3-ethylpentan-2-ol with HBr.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 90.0,
+                  "y1": 26.7,
+                  "x2": 70.0,
+                  "y2": 26.7
+                },
+                {
+                  "x1": 70.0,
+                  "y1": 26.7,
+                  "x2": 60.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 44.0,
+                  "x2": 70.0,
+                  "y2": 61.3
+                },
+                {
+                  "x1": 70.0,
+                  "y1": 61.3,
+                  "x2": 90.0,
+                  "y2": 61.3
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 44.0,
+                  "x2": 40.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 40.0,
+                  "y1": 44.0,
+                  "x2": 30.0,
+                  "y2": 26.7
+                },
+                {
+                  "x1": 40.0,
+                  "y1": 44.0,
+                  "x2": 33.0,
+                  "y2": 56.1
+                }
+              ],
+              "labels": [
+                {
+                  "x": 30.0,
+                  "y": 66.3,
+                  "t": "OH",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "3-ethylpentan-2-ol + HBr"
+          },
+          "answer": {
+            "smiles": "CCC(Br)(CC)CC",
+            "inchi": "InChI=1S/C7H15Br/c1-4-7(8,5-2)6-3/h4-6H2,1-3H3",
+            "name": "3-bromo-3-ethylpentane",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 60.0,
+                  "y1": 21.7,
+                  "x2": 70.0,
+                  "y2": 39.0
+                },
+                {
+                  "x1": 70.0,
+                  "y1": 39.0,
+                  "x2": 60.0,
+                  "y2": 56.3
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 56.3,
+                  "x2": 53.0,
+                  "y2": 44.2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 56.3,
+                  "x2": 42.7,
+                  "y2": 66.3
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 66.3,
+                  "x2": 25.4,
+                  "y2": 56.3
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 56.3,
+                  "x2": 77.3,
+                  "y2": 66.3
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 66.3,
+                  "x2": 94.6,
+                  "y2": 56.3
+                }
+              ],
+              "labels": [
+                {
+                  "x": 50.0,
+                  "y": 44.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Water leaves to give a 2° cation. The carbon beside it holds an H and three carbons, so the H moves over and the cation becomes 3°. Bromide bonds there.",
+          "lookAt": "Find the cation, then check its neighbours for an H that can move.",
+          "misses": [
+            {
+              "id": "noshift",
+              "inchi": "InChI=1S/C7H15Br/c1-4-7(5-2)6(3)8/h6-7H,4-5H2,1-3H3",
+              "smiles": "CCC(CC)C(C)Br",
+              "name": "2-bromo-3-ethylpentane",
+              "says": "Br where the OH was needs the cation to stay put. This 2° cation takes an H from its 3° neighbour first."
+            },
+            {
+              "id": "ene",
+              "inchi": "InChI=1S/C7H14/c1-4-7(5-2)6-3/h4H,5-6H2,1-3H3",
+              "smiles": "CC=C(CC)CC",
+              "name": "3-ethylpent-2-ene",
+              "says": "Bromide is a strong nucleophile, so it adds to the cation. No alkene is the main product here."
+            }
+          ]
+        }
+      },
+      "explanation": "Follow the cation. Protonated, the OH leaves as water and leaves a 2° cation. Its neighbour carries three carbons and an H, so a hydride shift makes a 3° cation, and bromide bonds to that carbon: 3-bromo-3-ethylpentane.",
+      "provenance": "scripts/u5_pools.py: Rule C: hydride shift to the 3° carbon, bromide on the final cation carbon. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+  ],
+  "u5-quiz-b": [
+    {
+      "id": "u5-qb-ox-pair",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qb-ox-pair",
+          "node": "u5-quiz-b",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "3-Phenylpropan-1-ol: PCC in one flask, Jones in the other. Pick the PCC product.",
+          "correctOptionId": "ald",
+          "options": [
+            {
+              "id": "ketone",
+              "text": "1-Phenylpropan-1-one",
+              "why": "Oxidation changes only the carbon that holds the OH. The carbon on the ring is never touched."
+            },
+            {
+              "id": "ald",
+              "text": "3-Phenylpropanal",
+              "why": "PCC moves the C-OH carbon up one rung. In dry CH₂Cl₂ no hydrate forms, so it stops at the aldehyde."
+            },
+            {
+              "id": "acid",
+              "text": "3-Phenylpropanoic acid",
+              "why": "That is the Jones flask. Water turns the aldehyde into a hydrate, which Jones oxidises again."
+            }
+          ]
+        }
+      },
+      "explanation": "Count the H on the C-OH carbon: two, so it can climb twice. PCC in dry CH₂Cl₂ climbs once and stops at 3-phenylpropanal. Jones runs in water, makes the hydrate and goes on to 3-phenylpropanoic acid.",
+      "provenance": "scripts/u5_pools.py: Rule O: one level for a mild oxidant, on to the acid for a strong aqueous one. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Jones is a strong aqueous oxidant and PCC a mild one (course equivalence table, COURSE-OUTLINE-ORGO2 section 6).",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qb-wl-route",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qb-wl-route",
+          "node": "u5-quiz-b",
+          "conceptIds": [
+            "pka_keq_viability"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Plan 2-methyl-2-propoxypropane by a Williamson. Pick the partners.",
+          "correctOptionId": "good",
+          "options": [
+            {
+              "id": "good",
+              "text": "Sodium tert-butoxide and 1-bromopropane",
+              "why": "The crowded group sits on the O. The carbon being attacked is a 1° CH₂, so SN2 works."
+            },
+            {
+              "id": "bad",
+              "text": "Sodium propoxide and 2-bromo-2-methylpropane",
+              "why": "The C-Br carbon is 3°. The alkoxide cannot reach its back side, so it takes an H and makes 2-methylpropene."
+            },
+            {
+              "id": "two",
+              "text": "Sodium tert-butoxide and 2-bromopropane",
+              "why": "This pair joins tert-butyl to a 2° carbon, a different ether. A 2° halide with a strong base also eliminates."
+            }
+          ]
+        }
+      },
+      "explanation": "Cut the ether at each C-O bond. One cut needs a 3° halide, which eliminates. The other puts the crowded group on the O and leaves a 1° halide to attack, so choose tert-butoxide and 1-bromopropane.",
+      "provenance": "scripts/u5_pools.py: Rule W: each cut's halide carbon classed by carbon neighbours; each pair's ether built by graph edit. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qb-space-ts",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qb-space-ts",
+          "node": "u5-quiz-b",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "2-Cyclohexylethanol: TsCl and pyridine, then NaOCH₂CH₃. Pick the product.",
+          "correctOptionId": "ether",
+          "options": [
+            {
+              "id": "ts",
+              "text": "The tosylate",
+              "why": "That is where step one stops. Ethoxide then replaces the tosylate."
+            },
+            {
+              "id": "ether",
+              "text": "(2-Ethoxyethyl)cyclohexane",
+              "why": "TsCl turns the OH into a tosylate. Ethoxide then attacks the open 1° CH₂ from behind and pushes the tosylate out, so an ether forms."
+            },
+            {
+              "id": "ene",
+              "text": "Ethenylcyclohexane",
+              "why": "Ethoxide is a strong base, but at an open 1° carbon SN2 wins. Elimination takes over at crowded carbons."
+            }
+          ]
+        }
+      },
+      "explanation": "Two steps from the first section, one target from this one. TsCl makes the OH a good leaving group without touching the carbon. Ethoxide then does SN2 at the 1° carbon and gives the ether: a Williamson with the leaving group on the alcohol's side.",
+      "provenance": "scripts/u5_pools.py: rule T then rule S; the tosylate carbon classed 1° by carbon neighbours (rule W). OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     ladder({
       "id": "u5-ox-ladder",
-      "node": "u5-exam",
+      "node": "u5-quiz-b",
       "problemId": "u5-pool-u5-ox-ladder",
       "topic": "oxidation_and_reduction_ladder",
       "difficulty": 1100,
-      "problemPrompt": "Rank ethanoic acid, ethanal, ethanol and ethane by the oxidation level of C1, most oxidised first.",
+      "problemPrompt": "Rank ethanoic acid, ethanal, ethanol, ethane by the oxidation level of C1, most oxidised first.",
       "criterionText": "most oxidised",
       "items": [
         {
@@ -4606,9 +7244,9 @@ export const U5_UNWIRED: UnitPools = {
         "ane"
       ],
       "solution": {
-        "whatHappened": "Acid, aldehyde, alcohol, alkane.",
-        "why": "Each step up the ladder swaps a C-H for one more bond to O.",
-        "lookAt": "Count bonds to oxygen on C1."
+        "whatHappened": "Acid, then aldehyde, then alcohol, then alkane, since each one down has one fewer bond to O on C1.",
+        "why": "Each step up swaps a C-H for one more bond to O, so C1 is more oxidised at every rung.",
+        "lookAt": "Count bonds to oxygen on C1. That count sets the rung."
       },
       "distractors": [
         {
@@ -4651,10 +7289,10 @@ export const U5_UNWIRED: UnitPools = {
         "criterion": "oxidation_level",
         "direction": "descending",
         "notes": {
-          "acid": "Three bonds to O on C1: the top of the ladder.",
-          "ald": "Two bonds to O and one H on C1.",
-          "alc": "One bond to O and two H on C1.",
-          "ane": "No bonds to O: the bottom of the ladder."
+          "acid": "Three bonds to O on C1 put it at the top of the ladder.",
+          "ald": "Two bonds to O, one H on C1.",
+          "alc": "One bond to O, two H on C1.",
+          "ane": "No bonds to O puts it at the bottom of the ladder."
         }
       },
       "trackEnds": {
@@ -4671,9 +7309,729 @@ export const U5_UNWIRED: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Oxidation level climbs one step per extra bond to oxygen.",
+      "explanation": "Each new bond to oxygen replaces a C-H, and every one of them moves the carbon up a level.",
       "provenance": "scripts/u5_pools.py: carbon oxidation state computed per card. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft."
     }),
+    {
+      "id": "u5-qb-pg",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qb-pg",
+          "node": "u5-quiz-b",
+          "conceptIds": [
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "One end is a TBS ether, the other a benzyl ether. Add H₂ on Pd/C. Pick the product.",
+          "correctOptionId": "bn",
+          "options": [
+            {
+              "id": "both",
+              "text": "Both masks come off",
+              "why": "Each mask comes off with its own reagent. One reagent removes only one of them."
+            },
+            {
+              "id": "bn",
+              "text": "The TBS ether stays",
+              "why": "H₂ on Pd/C cuts the benzyl C-O bond and frees that OH. It does not touch Si-O, so the TBS stays."
+            },
+            {
+              "id": "tbs",
+              "text": "The benzyl ether stays",
+              "why": "That is what TBAF does. Fluoride cuts Si-O; H₂ on Pd/C does not."
+            }
+          ]
+        }
+      },
+      "explanation": "Each mask has its own key. H₂ on Pd/C removes the benzyl group and leaves the TBS ether alone. TBAF would do the reverse, so one OH can be freed while the other stays hidden.",
+      "provenance": "scripts/u5_pools.py: Rule T reversed: H₂ on Pd/C cuts O-CH₂Ph only (benzyl_off), TBAF cuts Si-O only (silyl_off). OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qb-space-shift",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qb-space-shift",
+          "node": "u5-quiz-b",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "3-Methylhexan-2-ol: HBr, then water, then PCC. Pick what is left.",
+          "correctOptionId": "tert",
+          "options": [
+            {
+              "id": "ketone",
+              "text": "3-Methylhexan-2-one",
+              "why": "That needs the OH back on C2. The cation moved to C3 at the HBr step, and it never moves back."
+            },
+            {
+              "id": "br",
+              "text": "3-Bromo-3-methylhexane",
+              "why": "That is the product after HBr. Water then replaces Br at the 3° carbon, giving the alcohol."
+            },
+            {
+              "id": "tert",
+              "text": "3-Methylhexan-3-ol, unchanged",
+              "why": "HBr's cation shifts to C3, so water puts the OH on a 3° carbon. With no H on that carbon, PCC cannot oxidise it."
+            }
+          ]
+        }
+      },
+      "explanation": "Follow the cation first. HBr makes a 2° cation that takes an H from C3 and becomes 3°, so Br, and then water's OH, end on C3. That 3° alcohol has no H on its C-OH carbon, so PCC leaves it as it is.",
+      "provenance": "scripts/u5_pools.py: rule C (hydride shift), SN1 of the 3° bromide in water, then rule O (no H, no oxidation). OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a 3° bromide in water substitutes by SN1 (Orgo I, the u0:subst-elim primer).",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qb-synth",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qb-synth",
+          "node": "u5-quiz-b",
+          "conceptIds": [
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Prop-2-yn-1-ol: 1. TBSCl 2. NaNH₂ 3. CH₃I 4. TBAF. Pick the product.",
+          "brief": "O-H pKa 16. Alkyne C-H pKa 25.",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "bare",
+              "text": "3-Methoxyprop-1-yne",
+              "why": "This is what happens with no TBS. NaNH₂ takes the O-H first, the more acidic H, and the methyl ends on oxygen."
+            },
+            {
+              "id": "right",
+              "text": "But-2-yn-1-ol",
+              "why": "TBS masks the OH, NaNH₂ takes the alkyne H, the methyl goes on that carbon, and TBAF unmasks the OH."
+            },
+            {
+              "id": "kept",
+              "text": "Still masked",
+              "why": "This is the product before step 4. TBAF cuts the Si-O bond and gives the OH back."
+            }
+          ]
+        }
+      },
+      "explanation": "Protect, react, deprotect. The O-H (pKa 16) is more acidic than the alkyne C-H (pKa 25), and 25 − 16 = 9, so it must be masked first. NaNH₂ and CH₃I then add the methyl to the alkyne, and TBAF frees the OH.",
+      "provenance": "scripts/u5_pools.py: rule T for TBS on and off, the alkyne alkylated by graph edit, acidity from the course pKa ladder. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+  ],
+  "u5-quiz-c": [
+    {
+      "id": "u5-qc-am-vs-acid",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qc-am-vs-acid",
+          "node": "u5-quiz-c",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "3-Methylpent-1-ene: Hg(OAc)₂ in CH₃OH, then NaBH₄. Pick the ether.",
+          "correctOptionId": "hg",
+          "options": [
+            {
+              "id": "acid",
+              "text": "3-Methoxy-3-methylpentane",
+              "why": "That is the H₂SO₄ answer. A free 2° cation takes an H from its 3° neighbour, and OCH₃ lands one carbon over."
+            },
+            {
+              "id": "anti",
+              "text": "1-Methoxy-3-methylpentane",
+              "why": "OCH₃ goes to the carbon that carries more of the + charge, the inner one. The end CH₂ gets the H."
+            },
+            {
+              "id": "hg",
+              "text": "2-Methoxy-3-methylpentane",
+              "why": "Mercury bridges the two alkene carbons, so no free cation forms. Methanol opens the bridge at the more substituted carbon, and nothing shifts."
+            }
+          ]
+        }
+      },
+      "explanation": "Decide first whether a free cation forms. With mercury it does not, so OCH₃ goes to the more substituted alkene carbon with no shift. NaBH₄ then swaps Hg for H.",
+      "provenance": "scripts/u5_pools.py: Rule M with no shift; the acid route runs rule C's hydride shift. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the mercury bridge stops any shift.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qc-cleave-set",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qc-cleave-set",
+          "node": "u5-quiz-c",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Heat 1-ethoxybutane with excess HI. Pick every organic product.",
+          "correctOptionId": "two",
+          "options": [
+            {
+              "id": "two",
+              "text": "Iodoethane and 1-iodobutane",
+              "why": "Excess HI cuts the ether once, then turns the alcohol made into an iodide too. Each half ends as an iodide."
+            },
+            {
+              "id": "one",
+              "text": "Iodoethane and butan-1-ol",
+              "why": "That is where one equivalent stops. Excess HI goes on to turn butan-1-ol into 1-iodobutane."
+            },
+            {
+              "id": "single",
+              "text": "1-Iodobutane only",
+              "why": "An open chain ether has two halves, and each leaves as its own product. Only a ring ether gives one."
+            }
+          ]
+        }
+      },
+      "explanation": "An open chain ether has two halves, so it gives two products. The first cut makes an iodide and an alcohol. With excess HI, the alcohol goes on to an iodide as well, so both halves end as iodides.",
+      "provenance": "scripts/u5_pools.py: Rule X with excess HX: every sp3 C-O cut, alcohols carried on to C-I. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qc-ep-geometry",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qc-ep-geometry",
+          "node": "u5-quiz-c",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(Z)-Hex-2-ene meets mCPBA. Pick what forms.",
+          "correctOptionId": "pair",
+          "options": [
+            {
+              "id": "meso",
+              "text": "A cis epoxide, as one meso compound",
+              "why": "Meso needs two matching halves. A methyl and a propyl do not match, so this cis epoxide is chiral."
+            },
+            {
+              "id": "trans",
+              "text": "A trans epoxide, with its mirror image",
+              "why": "A trans epoxide needs a trans alkene. mCPBA adds in one step, so the groups cannot swap sides."
+            },
+            {
+              "id": "pair",
+              "text": "A cis epoxide, with its mirror image",
+              "why": "Both C-O bonds form on one face, so the methyl and propyl stay cis. The ends differ, so there is no mirror plane, and the two faces give mirror images."
+            }
+          ]
+        }
+      },
+      "explanation": "mCPBA adds the O to both carbons at once, on one face, so the cis alkene gives the cis epoxide. Its two ends carry different groups, so it has no mirror plane, and attack on the two faces gives a pair of enantiomers.",
+      "provenance": "scripts/u5_pools.py: O placed on each face of the alkene in 3D; the set read back by mirror comparison and against the (E) alkene's set. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qc-space-wl",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qc-space-wl",
+          "node": "u5-quiz-c",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Two routes aim at 1-ethoxy-1-methylcyclopentane. Pick the verdict.",
+          "correctOptionId": "both",
+          "options": [
+            {
+              "id": "wl",
+              "text": "Only the Williamson",
+              "why": "Mercury sends the alcohol to the more substituted alkene carbon, the one with the methyl. That gives the target."
+            },
+            {
+              "id": "both",
+              "text": "Both routes work",
+              "why": "Mercury puts OEt on the ring carbon with the methyl, with no shift. The Williamson puts the crowded group on the O and attacks a 1° CH₂."
+            },
+            {
+              "id": "hg",
+              "text": "Only the mercury route",
+              "why": "The Williamson works here too. The 3° group is on the O, and bromoethane's CH₂ is open to SN2."
+            }
+          ]
+        }
+      },
+      "explanation": "More than one route can be right. Alkoxymercuration adds OEt to the more substituted alkene carbon with no shift. A Williamson works when the crowded group is on the O and the carbon attacked is 1°, as with bromoethane. Both reach the target.",
+      "provenance": "scripts/u5_pools.py: Rule M on the alkene, rule W on the halide; spaced from the second section (Williamson). OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qc-halohydrin",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qc-halohydrin",
+          "node": "u5-quiz-c",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Both bromohydrins meet NaOH. Pick which one closes to an epoxide.",
+          "correctOptionId": "trans",
+          "options": [
+            {
+              "id": "cis",
+              "text": "Only the cis isomer",
+              "why": "In the cis isomer the O⁻ is on the same face as Br. It cannot reach the back of the C-Br carbon."
+            },
+            {
+              "id": "both",
+              "text": "Both close",
+              "why": "The O⁻ must attack from behind, as in any SN2. Only one isomer lets it reach there."
+            },
+            {
+              "id": "trans",
+              "text": "Only the trans isomer",
+              "why": "In the trans isomer the O⁻ sits on the face opposite the C-Br bond, so it can attack that carbon from behind and push bromide out."
+            }
+          ]
+        }
+      },
+      "explanation": "Closing the ring is an SN2 inside one molecule. The O⁻ must come in from behind the C-Br bond, so OH and Br must sit on opposite faces. Only the trans bromohydrin closes.",
+      "provenance": "scripts/u5_pools.py: cis and trans read from the 3D ring faces; rule S backside attack needs the O⁻ opposite the C-Br bond. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qc-space-ox",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qc-space-ox",
+          "node": "u5-quiz-c",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "2-Methoxybutane: one equivalent of HI, then PCC on the alcohol. Pick the product.",
+          "correctOptionId": "ketone",
+          "options": [
+            {
+              "id": "ketone",
+              "text": "Butan-2-one",
+              "why": "Iodide cuts at the CH₃, leaving butan-2-ol. PCC then turns that 2° alcohol into the ketone."
+            },
+            {
+              "id": "alc",
+              "text": "Butan-2-ol",
+              "why": "That is the product after the HI step. PCC still oxidises the 2° alcohol."
+            },
+            {
+              "id": "iodo",
+              "text": "2-Iodobutane",
+              "why": "With one equivalent, iodide attacks the open CH₃, not the 2° carbon. And PCC finds nothing to oxidise in an iodide."
+            }
+          ]
+        }
+      },
+      "explanation": "Run it one step at a time. Neither carbon on the O is 3°, so iodide attacks the less crowded one, the CH₃, giving CH₃I and butan-2-ol. PCC then oxidises that 2° alcohol to butan-2-one.",
+      "provenance": "scripts/u5_pools.py: Rule X with one equivalent (SN2 at the methyl), then rule O; spaced from the second section. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qc-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qc-draw",
+          "node": "u5-quiz-c",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(E)-Hept-3-ene meets mCPBA. Pick the drawn epoxide (one of a mirror pair).",
+          "correctOptionId": "trans",
+          "options": [
+            {
+              "id": "diol",
+              "text": "A diol",
+              "why": "mCPBA adds one O across the C=C, not two OH. Two OH groups would need OsO₄."
+            },
+            {
+              "id": "trans",
+              "text": "Ethyl and propyl trans",
+              "why": "The two groups start trans, and the O adds to one face in one step, so they stay trans. The other face gives the mirror image."
+            },
+            {
+              "id": "cis",
+              "text": "Ethyl and propyl cis",
+              "why": "Cis comes from (Z)-hept-3-ene. A one-step addition cannot swap the groups."
+            }
+          ]
+        }
+      },
+      "explanation": "mCPBA delivers one O to both carbons at once, so the alkene's geometry carries into the ring. Trans in, trans out. Nothing chiral is around, so both faces react and the epoxide forms with its mirror image.",
+      "provenance": "scripts/u5_pools.py: O placed on each face of the alkene in 3D; the pair read back by mirror comparison; R and S read back by OPSIN. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+  ],
+  "u5-quiz-d": [
+    {
+      "id": "u5-qd-acid-base",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qd-acid-base",
+          "node": "u5-quiz-d",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "2-Methyl-2-propyloxirane meets CH₃OH and H⁺, not NaOCH₃. Pick the product.",
+          "correctOptionId": "acid",
+          "options": [
+            {
+              "id": "base",
+              "text": "1-Methoxy-2-methylpentan-2-ol",
+              "why": "That is the NaOCH₃ product. With no acid, crowding decides and methoxide hits the CH₂."
+            },
+            {
+              "id": "diol",
+              "text": "2-Methylpentane-1,2-diol",
+              "why": "Water is not the nucleophile here. Methanol, the solvent, is."
+            },
+            {
+              "id": "acid",
+              "text": "2-Methoxy-2-methylpentan-1-ol",
+              "why": "Acid protonates the O first. The C-O bond to the 3° carbon stretches, since that carbon holds + charge best, and methanol attacks it."
+            }
+          ]
+        }
+      },
+      "explanation": "Same epoxide, two regimes. In acid, the protonated ring opens toward the 3° carbon, which carries the + charge, so OCH₃ lands there. In base, methoxide attacks the less crowded CH₂ instead.",
+      "provenance": "scripts/u5_pools.py: Rule E: acid to the carbon with more carbon neighbours, base to the one with fewer. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qd-meso",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qd-meso",
+          "node": "u5-quiz-d",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(Z)-Oct-4-ene meets OsO₄, then NMO. Pick what forms.",
+          "correctOptionId": "meso",
+          "options": [
+            {
+              "id": "meso",
+              "text": "One meso compound",
+              "why": "Both OH add to one face of the cis alkene. The two halves match, so the diol has a mirror plane and is one compound."
+            },
+            {
+              "id": "enantiomers",
+              "text": "A pair of enantiomers",
+              "why": "A mirror pair needs a molecule with no mirror plane. This diol has one, so its mirror image is itself."
+            },
+            {
+              "id": "one enantiomer",
+              "text": "A single enantiomer",
+              "why": "Nothing chiral is present, so neither face is preferred. A single enantiomer cannot form here."
+            }
+          ]
+        }
+      },
+      "explanation": "OsO₄ adds both OH from one face. On a cis alkene whose two ends match, that gives a diol with a mirror plane, so it is one meso compound, not a pair.",
+      "provenance": "scripts/u5_pools.py: syn OH placement in 3D on both faces; the set read back by mirror comparison. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qd-anti",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qd-anti",
+          "node": "u5-quiz-d",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(2S)-2-Butyl-2-methyloxirane in CH₃OH with H⁺. Pick the drawn product.",
+          "correctOptionId": "inv",
+          "options": [
+            {
+              "id": "kept",
+              "text": "OCH₃ on the 3° C, carbon kept",
+              "why": "Right carbon, wrong face. The nucleophile arrives opposite the C-O bond it breaks, so the carbon cannot keep its arrangement."
+            },
+            {
+              "id": "base",
+              "text": "OCH₃ on the CH₂",
+              "why": "OCH₃ on the CH₂ is the base answer. In acid the 3° carbon is attacked."
+            },
+            {
+              "id": "inv",
+              "text": "OCH₃ on the 3° C, carbon flipped",
+              "why": "Methanol attacks the 3° carbon, the one acid opens toward, and comes in from behind the breaking C-O bond. That carbon inverts."
+            }
+          ]
+        }
+      },
+      "explanation": "Acid opens the ring at the 3° carbon, and methanol still comes in from behind while the O is attached. So the attacked carbon inverts: one enantiomer in, one enantiomer out, with that stereocentre flipped.",
+      "provenance": "scripts/u5_pools.py: Rule E: methanol placed behind the C-O bond in 3D, configuration read back; the start built from its OPSIN name. OpenStax Organic Chemistry 18.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    match({
+      "beat": {
+        "kind": "match",
+        "id": "u5-exam-match-ox",
+        "node": "u5-quiz-d",
+        "conceptIds": [
+          "oxidation_state_ladder"
+        ],
+        "levels": [
+          1,
+          2
+        ],
+        "presentation": "columns",
+        "prompt": "Match each alcohol and oxidant to its product.",
+        "brief": "Classify the alcohol, then ask if the oxidant stops at one level.",
+        "pairs": [
+          {
+            "id": "p-pcc",
+            "left": "primary alcohol + PCC",
+            "right": "aldehyde",
+            "why": "PCC moves one level, then stops with no water to make the hydrate."
+          },
+          {
+            "id": "p-jones",
+            "left": "primary alcohol + Jones",
+            "right": "carboxylic acid",
+            "why": "Jones runs in water, so the aldehyde goes on to the acid."
+          },
+          {
+            "id": "s-pcc",
+            "left": "secondary alcohol + PCC",
+            "right": "ketone",
+            "why": "With one C-H on the carbinol carbon it goes up one level and stops."
+          },
+          {
+            "id": "t-jones",
+            "left": "tertiary alcohol + Jones",
+            "right": "no reaction",
+            "why": "The carbinol carbon has no C-H, so there is nothing to remove."
+          }
+        ]
+      },
+      "explanation": "A primary alcohol gives the aldehyde with a mild oxidant and the acid with a strong one, since only a strong aqueous oxidant goes on through the hydrate. A secondary alcohol gives the ketone. A tertiary one has no H on its carbinol carbon and does not react.",
+      "provenance": "scripts/u5_pools.py: Rule O applied to each pair, product class read by SMARTS. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft."
+    }),
+    {
+      "id": "u5-qd-space-dh",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qd-space-dh",
+          "node": "u5-quiz-d",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "1-Methylcyclopentanol: hot H₂SO₄, then OsO₄ and NMO. Pick the drawn product.",
+          "correctOptionId": "cis",
+          "options": [
+            {
+              "id": "trans",
+              "text": "OH groups trans",
+              "why": "Trans OH groups come from the epoxide route. OsO₄ adds both from one face."
+            },
+            {
+              "id": "exo",
+              "text": "One OH on a CH₂",
+              "why": "That diol comes from methylidenecyclopentane, the alkene with fewer carbons on the C=C. The ring alkene is the major one."
+            },
+            {
+              "id": "cis",
+              "text": "OH groups cis",
+              "why": "Hot acid gives 1-methylcyclopentene, the alkene with three carbons on the C=C. OsO₄ then adds both OH on one face, so they end cis."
+            }
+          ]
+        }
+      },
+      "explanation": "Two steps from two sections. Dehydration first: the 3° cation loses an H to give the C=C with the most carbons on it, 1-methylcyclopentene. OsO₄ then adds both OH from one face: the cis diol, formed with its mirror image.",
+      "provenance": "scripts/u5_pools.py: the route run step by step through rules C and E (run_route); the syn set read back in 3D. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Zaitsev: the most substituted alkene is the major dehydration product.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qd-space-pg",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qd-space-pg",
+          "node": "u5-quiz-d",
+          "conceptIds": [
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "3-Bromopropan-1-ol to pentane-1,5-diol, with oxirane. Pick the order.",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "right",
+              "text": "TBSCl; Mg; oxirane; H₃O⁺; TBAF",
+              "why": "Mask the OH, make the Grignard, let it open oxirane at a CH₂, add the workup proton, then unmask."
+            },
+            {
+              "id": "bare",
+              "text": "Mg; oxirane; H₃O⁺",
+              "why": "With the OH bare, the Grignard takes that proton at once and is destroyed. It never reaches the oxirane."
+            },
+            {
+              "id": "late",
+              "text": "TBSCl; oxirane; Mg; H₃O⁺; TBAF",
+              "why": "Oxirane needs a strong nucleophile. Before Mg the C-Br carbon is not one, so nothing joins."
+            }
+          ]
+        }
+      },
+      "explanation": "Build it one step at a time. The OH must be masked first, because any O-H proton destroys a Grignard. Mg then makes the Grignard, which opens oxirane at a CH₂ and adds two carbons. H₃O⁺ protonates the new alkoxide, and TBAF unmasks the first OH.",
+      "provenance": "scripts/u5_pools.py: each order run step by step (grignard_route): rule T on and off, rule E base opening at a CH₂. OpenStax Organic Chemistry 17.8 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: any O-H proton destroys a Grignard (the u0:carbon-base primer, UNIT-5-PLAN u5-protecting); an alkyl bromide does not open an epoxide.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qd-matched-pair",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qd-matched-pair",
+          "node": "u5-quiz-d",
+          "conceptIds": [
+            "anti_addition_geometry",
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "1,2-Dimethylcyclohexene: OsO₄, or mCPBA then H₃O⁺. Pick what each gives.",
+          "correctOptionId": "right",
+          "options": [
+            {
+              "id": "same",
+              "text": "Both routes give the same meso diol",
+              "why": "The two routes add on different faces, one syn and one anti, so the diols differ."
+            },
+            {
+              "id": "flip",
+              "text": "OsO₄ a mirror pair; the epoxide route meso",
+              "why": "Syn addition is the OsO₄ route. On this ring it gives the meso diol, with both OH on one face."
+            },
+            {
+              "id": "right",
+              "text": "OsO₄ meso; the epoxide route a mirror pair",
+              "why": "OsO₄ puts both OH on one face, so the ring has a mirror plane through it. Opening the epoxide puts them on opposite faces, which removes that plane."
+            }
+          ]
+        }
+      },
+      "explanation": "A matched pair on one alkene. OsO₄ adds both OH from one face: the cis diol, which has a mirror plane, so one meso compound. mCPBA then H₃O⁺ adds them from opposite faces: the trans diol, chiral, formed with its mirror image.",
+      "provenance": "scripts/u5_pools.py: syn and anti OH placement in 3D on both faces; each set read back by mirror comparison. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-qd-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-qd-draw",
+          "node": "u5-quiz-d",
+          "conceptIds": [
+            "anti_addition_geometry"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "(Z)-Pent-2-ene: mCPBA, then H₃O⁺. Pick the drawn diol (one of a pair).",
+          "correctOptionId": "anti",
+          "options": [
+            {
+              "id": "anti",
+              "text": "(2R,3R)-pentane-2,3-diol",
+              "why": "mCPBA puts the O on one face. Water opens the protonated ring from the other face, so the two OH end anti. Attack at either carbon gives this pair."
+            },
+            {
+              "id": "syn",
+              "text": "(2S,3R)-pentane-2,3-diol",
+              "why": "Both OH on one face is the OsO₄ result. The epoxide route opens from behind, so the OH groups end on opposite faces."
+            },
+            {
+              "id": "ep",
+              "text": "The cis epoxide",
+              "why": "That is where step one stops. H₃O⁺ still has to open the ring."
+            }
+          ]
+        }
+      },
+      "explanation": "mCPBA adds the O to one face. Water then attacks a ring carbon from the opposite face, so the two OH groups end anti. Nothing chiral is present, so the diol forms with its mirror image.",
+      "provenance": "scripts/u5_pools.py: epoxide built in 3D, opened from the back (run_route); compared with anti placement; R and S read back by OPSIN. OpenStax Organic Chemistry 8.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+  ],
+};
+
+/** Ladders and boards drafted for the checkpoint. Nothing plays them yet: see the header. */
+export const U5_UNWIRED: UnitPools = {
+  "u5-exam": [
     ladder({
       "id": "u5-wl-ladder",
       "node": "u5-exam",
@@ -4707,9 +8065,9 @@ export const U5_UNWIRED: UnitPools = {
         "tert"
       ],
       "solution": {
-        "whatHappened": "Methyl, primary, secondary, tertiary.",
-        "why": "SN2 needs the back of the C-Br bond, and each carbon neighbour blocks more of it.",
-        "lookAt": "Count carbon neighbours on the C-Br carbon."
+        "whatHappened": "Methyl first, then primary, secondary, tertiary. Each added carbon neighbour crowds the back side more.",
+        "why": "SN2 needs the back of the C-Br bond, so each carbon neighbour that blocks more of it slows the reaction.",
+        "lookAt": "Count carbon neighbours on the C-Br carbon, since each one crowds the back side."
       },
       "distractors": [
         {
@@ -4723,7 +8081,7 @@ export const U5_UNWIRED: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "The SN1 order.",
-            "why": "Cation stability does not matter in SN2; open access to the back side does.",
+            "why": "Cation stability does not matter in SN2. Open access to the back side does.",
             "lookAt": "Put the methyl first."
           }
         },
@@ -4752,9 +8110,9 @@ export const U5_UNWIRED: UnitPools = {
         "criterion": "sn2_rate",
         "direction": "descending",
         "notes": {
-          "me": "No carbon neighbours: the back of the C-Br bond is wide open.",
-          "prim": "One carbon neighbour: still open, a little slower.",
-          "sec": "Two carbon neighbours crowd the back side: slow, and E2 competes.",
+          "me": "With no carbon neighbours, the back of the C-Br bond is wide open.",
+          "prim": "One carbon neighbour leaves it open but a little slower.",
+          "sec": "Two carbon neighbours crowd the back side, so it reacts slowly while E2 competes.",
           "tert": "Three carbon neighbours block the back side. An alkoxide eliminates instead."
         }
       },
@@ -4772,7 +8130,7 @@ export const U5_UNWIRED: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Williamson works on methyl and primary halides; the rate falls with each carbon neighbour.",
+      "explanation": "Every carbon neighbour on the halide carbon slows SN2, which is why a Williamson works on methyl and primary halides.",
       "provenance": "scripts/u5_pools.py: carbon neighbours of each C-Br carbon counted. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: SN2 rate falls with substitution at the attacked carbon."
     }),
     ladder({
@@ -4781,7 +8139,7 @@ export const U5_UNWIRED: UnitPools = {
       "problemId": "u5-pool-u5-s-ladder",
       "topic": "oxidation_and_reduction_ladder",
       "difficulty": 1100,
-      "problemPrompt": "Rank diethyl sulfone, diethyl sulfoxide and diethyl sulfide by sulfur oxidation level, most oxidised first.",
+      "problemPrompt": "Rank diethyl sulfone, diethyl sulfoxide, diethyl sulfide by sulfur oxidation level, most oxidised first.",
       "criterionText": "most oxidised",
       "items": [
         {
@@ -4803,9 +8161,9 @@ export const U5_UNWIRED: UnitPools = {
         "sulfide"
       ],
       "solution": {
-        "whatHappened": "Sulfone, sulfoxide, sulfide.",
-        "why": "Each oxidation adds one S=O.",
-        "lookAt": "Count S=O bonds on each sulfur."
+        "whatHappened": "Sulfone, then sulfoxide, then sulfide, since each has one S=O fewer than the one before.",
+        "why": "Each oxidation adds one S=O, so more S=O bonds mean a more oxidised sulfur.",
+        "lookAt": "Count S=O bonds on each sulfur. Each one marks a step of oxidation."
       },
       "distractors": [
         {
@@ -4846,9 +8204,9 @@ export const U5_UNWIRED: UnitPools = {
         "criterion": "oxidation_level",
         "direction": "descending",
         "notes": {
-          "sone": "Two S=O: the most oxidised sulfur here.",
-          "sox": "One S=O.",
-          "sulfide": "No S=O: where oxidation starts."
+          "sone": "Two S=O make this the most oxidised sulfur here.",
+          "sox": "One S=O, one step below the sulfone.",
+          "sulfide": "No S=O, so this is where oxidation starts."
         }
       },
       "trackEnds": {
@@ -4865,53 +8223,8 @@ export const U5_UNWIRED: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "Sulfur climbs its own ladder: sulfide, sulfoxide, sulfone.",
+      "explanation": "Each oxidation adds one S=O, so sulfur climbs in steps, from sulfide to sulfoxide to sulfone.",
       "provenance": "scripts/u5_pools.py: S=O bonds counted per card. OpenStax Organic Chemistry 18.8 (CC BY-NC-SA) is the named check, not yet read against this draft."
-    }),
-    match({
-      "beat": {
-        "kind": "match",
-        "id": "u5-exam-match-ox",
-        "node": "u5-exam",
-        "conceptIds": [
-          "oxidation_state_ladder"
-        ],
-        "levels": [
-          1,
-          2
-        ],
-        "presentation": "columns",
-        "prompt": "Match each alcohol and oxidant to its product.",
-        "brief": "Classify the alcohol, then ask if the oxidant stops at one level.",
-        "pairs": [
-          {
-            "id": "p-pcc",
-            "left": "primary alcohol + PCC",
-            "right": "aldehyde",
-            "why": "PCC moves one level and has no water to make the hydrate."
-          },
-          {
-            "id": "p-jones",
-            "left": "primary alcohol + Jones",
-            "right": "carboxylic acid",
-            "why": "Jones runs in water, so the aldehyde goes on to the acid."
-          },
-          {
-            "id": "s-pcc",
-            "left": "secondary alcohol + PCC",
-            "right": "ketone",
-            "why": "One C-H on the carbinol carbon: one level, and it stops."
-          },
-          {
-            "id": "t-jones",
-            "left": "tertiary alcohol + Jones",
-            "right": "no reaction",
-            "why": "No C-H on the carbinol carbon, so nothing to remove."
-          }
-        ]
-      },
-      "explanation": "Primary: aldehyde with a mild oxidant, acid with a strong one. Secondary: ketone. Tertiary: nothing.",
-      "provenance": "scripts/u5_pools.py: Rule O applied to each pair, product class read by SMARTS. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft."
     }),
   ],
 };
@@ -4963,35 +8276,35 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.3,
-          "y1": 69.0,
-          "x2": 77.3,
-          "y2": 49.0
-        },
-        {
-          "x1": 77.3,
-          "y1": 49.0,
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 39.0
+          "y2": 54.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
-          "x2": 60.1,
-          "y2": 19.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1,
           "stereo": "hash"
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
+          "y1": 34.0,
           "x2": 47.9,
-          "y2": 46.0
+          "y2": 27.0
         }
       ],
       "labels": [
         {
           "x": 42.7,
-          "y": 53.9,
+          "y": 29.0,
           "t": "OH",
           "size": 13
         }
@@ -5044,40 +8357,40 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 68.6,
-          "y1": 19.0,
-          "x2": 68.6,
-          "y2": 39.0
+          "x1": 80.0,
+          "y1": 26.6,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.6,
-          "y1": 39.0,
-          "x2": 86.0,
-          "y2": 48.9
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 80.0,
+          "y2": 61.3
         },
         {
-          "x1": 68.6,
-          "y1": 39.0,
-          "x2": 51.4,
-          "y2": 49.0
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.4,
-          "y1": 49.0,
-          "x2": 51.4,
-          "y2": 69.0
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 61.4
         },
         {
-          "x1": 51.4,
-          "y1": 49.0,
-          "x2": 39.2,
-          "y2": 42.0
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 43.0,
+          "y2": 31.9
         }
       ],
       "labels": [
         {
-          "x": 34.0,
-          "y": 44.1,
+          "x": 40.0,
+          "y": 31.7,
           "t": "OH",
           "size": 13
         }
@@ -5090,40 +8403,40 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 68.6,
-          "y1": 19.0,
-          "x2": 68.6,
-          "y2": 39.0
+          "x1": 80.0,
+          "y1": 26.6,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.6,
-          "y1": 39.0,
-          "x2": 86.0,
-          "y2": 48.9
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 80.0,
+          "y2": 61.3
         },
         {
-          "x1": 68.6,
-          "y1": 39.0,
-          "x2": 51.4,
-          "y2": 49.0
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.4,
-          "y1": 49.0,
-          "x2": 51.4,
-          "y2": 69.0
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 61.4
         },
         {
-          "x1": 51.4,
-          "y1": 49.0,
-          "x2": 39.2,
-          "y2": 42.0
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 43.0,
+          "y2": 31.9
         }
       ],
       "labels": [
         {
-          "x": 34.0,
-          "y": 44.1,
+          "x": 40.0,
+          "y": 31.7,
           "t": "OH",
           "size": 13
         }
@@ -5136,40 +8449,40 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 102.0,
-          "y1": 39.2,
-          "x2": 85.2,
-          "y2": 48.9
+          "x1": 100.0,
+          "y1": 61.4,
+          "x2": 80.0,
+          "y2": 61.3
         },
         {
-          "x1": 85.2,
-          "y1": 48.9,
-          "x2": 68.4,
-          "y2": 39.2
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.4,
-          "y1": 39.2,
-          "x2": 51.6,
-          "y2": 48.8
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.6,
-          "y1": 48.8,
-          "x2": 34.8,
-          "y2": 39.1
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
         },
         {
-          "x1": 34.8,
-          "y1": 39.1,
-          "x2": 23.0,
-          "y2": 45.9
+          "x1": 40.0,
+          "y1": 26.7,
+          "x2": 26.0,
+          "y2": 26.7
         }
       ],
       "labels": [
         {
-          "x": 18.0,
-          "y": 53.8,
+          "x": 20.0,
+          "y": 31.6,
           "t": "OH",
           "size": 13
         }
@@ -5182,34 +8495,34 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.3,
-          "y1": 69.0,
-          "x2": 77.3,
-          "y2": 49.0
-        },
-        {
-          "x1": 77.3,
-          "y1": 49.0,
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 39.0
+          "y2": 54.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
-          "x2": 60.1,
-          "y2": 19.0
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
           "x2": 47.9,
-          "y2": 46.0
+          "y2": 27.0
         }
       ],
       "labels": [
         {
           "x": 42.7,
-          "y": 53.9,
+          "y": 29.0,
           "t": "OH",
           "size": 13
         }
@@ -5262,35 +8575,35 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.3,
-          "y1": 69.0,
-          "x2": 77.3,
-          "y2": 49.0
-        },
-        {
-          "x1": 77.3,
-          "y1": 49.0,
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 39.0
+          "y2": 54.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
-          "x2": 60.1,
-          "y2": 19.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1,
           "stereo": "hash"
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
+          "y1": 34.0,
           "x2": 47.9,
-          "y2": 46.0
+          "y2": 27.0
         }
       ],
       "labels": [
         {
           "x": 42.7,
-          "y": 53.9,
+          "y": 29.0,
           "t": "OH",
           "size": 13
         }
@@ -5390,35 +8703,35 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.3,
-          "y1": 69.0,
-          "x2": 77.3,
-          "y2": 49.0
-        },
-        {
-          "x1": 77.3,
-          "y1": 49.0,
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 39.0
+          "y2": 54.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
-          "x2": 60.1,
-          "y2": 19.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1,
           "stereo": "hash"
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
+          "y1": 34.0,
           "x2": 47.9,
-          "y2": 46.0
+          "y2": 27.0
         }
       ],
       "labels": [
         {
           "x": 42.7,
-          "y": 53.9,
+          "y": 29.0,
           "t": "OH",
           "size": 13
         }
@@ -5848,34 +9161,34 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.3,
-          "y1": 69.0,
-          "x2": 77.3,
-          "y2": 49.0
-        },
-        {
-          "x1": 77.3,
-          "y1": 49.0,
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 39.0
+          "y2": 54.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
-          "x2": 60.1,
-          "y2": 19.0
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
           "x2": 47.9,
-          "y2": 46.0
+          "y2": 27.0
         }
       ],
       "labels": [
         {
           "x": 42.7,
-          "y": 53.9,
+          "y": 29.0,
           "t": "OH",
           "size": 13
         }
@@ -6026,34 +9339,34 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.3,
-          "y1": 69.0,
-          "x2": 77.3,
-          "y2": 49.0
-        },
-        {
-          "x1": 77.3,
-          "y1": 49.0,
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 39.0
+          "y2": 54.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
-          "x2": 60.1,
-          "y2": 19.0
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
           "x2": 47.9,
-          "y2": 46.0
+          "y2": 27.0
         }
       ],
       "labels": [
         {
           "x": 42.7,
-          "y": 53.9,
+          "y": 29.0,
           "t": "OH",
           "size": 13
         }
@@ -6106,58 +9419,58 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 68.7,
-          "y1": 21.1,
+          "x1": 89.5,
+          "y1": 31.1,
+          "x2": 77.4,
+          "y2": 24.1
+        },
+        {
+          "x1": 77.4,
+          "y1": 24.1,
           "x2": 60.0,
-          "y2": 26.1
+          "y2": 34.0
         },
         {
           "x1": 60.0,
-          "y1": 26.1,
+          "y1": 34.0,
+          "x2": 42.7,
+          "y2": 24.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 24.0,
+          "x2": 25.4,
+          "y2": 34.0
+        },
+        {
+          "x1": 25.4,
+          "y1": 34.0,
+          "x2": 25.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 25.3,
+          "y1": 54.0,
+          "x2": 42.6,
+          "y2": 64.0
+        },
+        {
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 40.4
+          "y2": 54.0
         },
         {
           "x1": 60.0,
-          "y1": 40.4,
-          "x2": 47.6,
-          "y2": 47.5
-        },
-        {
-          "x1": 47.6,
-          "y1": 47.5,
-          "x2": 47.6,
-          "y2": 61.8
-        },
-        {
-          "x1": 47.6,
-          "y1": 61.8,
-          "x2": 59.9,
-          "y2": 69.0
-        },
-        {
-          "x1": 59.9,
-          "y1": 69.0,
-          "x2": 72.3,
-          "y2": 61.9
-        },
-        {
-          "x1": 72.3,
-          "y1": 61.9,
-          "x2": 72.4,
-          "y2": 47.6
-        },
-        {
-          "x1": 72.4,
-          "y1": 47.6,
+          "y1": 54.0,
           "x2": 60.0,
-          "y2": 40.4
+          "y2": 34.0
         }
       ],
       "labels": [
         {
-          "x": 72.4,
-          "y": 24.0,
+          "x": 94.7,
+          "y": 39.1,
           "t": "OH",
           "size": 13
         }
@@ -6360,46 +9673,46 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 97.0,
-          "y1": 42.1,
-          "x2": 85.2,
-          "y2": 48.9
+          "x1": 94.0,
+          "y1": 61.3,
+          "x2": 80.0,
+          "y2": 61.3
         },
         {
-          "x1": 85.2,
-          "y1": 48.9,
-          "x2": 68.4,
-          "y2": 39.2
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.4,
-          "y1": 39.2,
-          "x2": 51.6,
-          "y2": 48.8
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.6,
-          "y1": 48.8,
-          "x2": 34.8,
-          "y2": 39.1
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
         },
         {
-          "x1": 34.8,
-          "y1": 39.1,
-          "x2": 23.0,
-          "y2": 45.9
+          "x1": 40.0,
+          "y1": 26.7,
+          "x2": 26.0,
+          "y2": 26.7
         }
       ],
       "labels": [
         {
-          "x": 102.0,
-          "y": 44.2,
+          "x": 100.0,
+          "y": 66.4,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 18.0,
-          "y": 53.8,
+          "x": 20.0,
+          "y": 31.6,
           "t": "Br",
           "size": 13
         }
@@ -6479,35 +9792,35 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.3,
-          "y1": 69.0,
-          "x2": 77.3,
-          "y2": 49.0
-        },
-        {
-          "x1": 77.3,
-          "y1": 49.0,
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 39.0
+          "y2": 54.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
-          "x2": 60.1,
-          "y2": 19.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1,
           "stereo": "hash"
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
+          "y1": 34.0,
           "x2": 47.9,
-          "y2": 46.0
+          "y2": 27.0
         }
       ],
       "labels": [
         {
           "x": 42.7,
-          "y": 53.9,
+          "y": 29.0,
           "t": "OH",
           "size": 13
         }
@@ -6560,82 +9873,82 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 18.0,
-          "y1": 40.6,
-          "x2": 30.0,
-          "y2": 47.5
+          "x1": 22.7,
+          "y1": 19.0,
+          "x2": 29.6,
+          "y2": 31.0
         },
         {
-          "x1": 30.0,
-          "y1": 47.5,
-          "x2": 42.0,
-          "y2": 40.6
+          "x1": 29.6,
+          "y1": 31.0,
+          "x2": 43.5,
+          "y2": 31.0
         },
         {
-          "x1": 42.0,
-          "y1": 40.6,
-          "x2": 54.0,
-          "y2": 47.5
+          "x1": 43.5,
+          "y1": 31.0,
+          "x2": 50.5,
+          "y2": 43.1
         },
         {
-          "x1": 54.0,
-          "y1": 47.5,
-          "x2": 62.4,
-          "y2": 42.6
+          "x1": 50.5,
+          "y1": 43.1,
+          "x2": 60.2,
+          "y2": 43.1
         },
         {
-          "x1": 69.6,
-          "y1": 42.6,
-          "x2": 74.4,
-          "y2": 45.4
+          "x1": 66.5,
+          "y1": 46.7,
+          "x2": 69.3,
+          "y2": 51.5
         },
         {
-          "x1": 80.1,
-          "y1": 51.1,
-          "x2": 84.9,
-          "y2": 59.5
+          "x1": 71.4,
+          "y1": 59.3,
+          "x2": 71.4,
+          "y2": 69.0
         },
         {
-          "x1": 75.9,
-          "y1": 51.1,
-          "x2": 71.1,
-          "y2": 59.5
+          "x1": 67.8,
+          "y1": 57.2,
+          "x2": 59.3,
+          "y2": 62.1
         },
         {
-          "x1": 81.6,
-          "y1": 45.4,
-          "x2": 90.0,
-          "y2": 40.5
+          "x1": 75.5,
+          "y1": 55.1,
+          "x2": 85.3,
+          "y2": 55.1
         },
         {
-          "x1": 90.0,
-          "y1": 40.5,
-          "x2": 83.1,
-          "y2": 28.5
+          "x1": 85.3,
+          "y1": 55.1,
+          "x2": 85.3,
+          "y2": 41.2
         },
         {
-          "x1": 90.0,
-          "y1": 40.5,
-          "x2": 96.9,
-          "y2": 28.5
+          "x1": 85.3,
+          "y1": 55.1,
+          "x2": 97.3,
+          "y2": 48.1
         },
         {
-          "x1": 90.0,
-          "y1": 40.5,
-          "x2": 102.0,
-          "y2": 47.5
+          "x1": 85.3,
+          "y1": 55.1,
+          "x2": 92.2,
+          "y2": 67.1
         }
       ],
       "labels": [
         {
-          "x": 66.0,
-          "y": 45.5,
+          "x": 64.4,
+          "y": 48.1,
           "t": "O",
           "size": 13
         },
         {
-          "x": 78.0,
-          "y": 52.5,
+          "x": 71.4,
+          "y": 60.1,
           "t": "Si",
           "size": 13
         }
@@ -6648,46 +9961,46 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 97.0,
-          "y1": 42.1,
-          "x2": 85.2,
-          "y2": 48.9
+          "x1": 94.0,
+          "y1": 61.3,
+          "x2": 80.0,
+          "y2": 61.3
         },
         {
-          "x1": 85.2,
-          "y1": 48.9,
-          "x2": 68.4,
-          "y2": 39.2
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.4,
-          "y1": 39.2,
-          "x2": 51.6,
-          "y2": 48.8
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.6,
-          "y1": 48.8,
-          "x2": 34.8,
-          "y2": 39.1
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
         },
         {
-          "x1": 34.8,
-          "y1": 39.1,
-          "x2": 23.0,
-          "y2": 45.9
+          "x1": 40.0,
+          "y1": 26.7,
+          "x2": 26.0,
+          "y2": 26.7
         }
       ],
       "labels": [
         {
-          "x": 102.0,
-          "y": 44.2,
+          "x": 100.0,
+          "y": 66.4,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 18.0,
-          "y": 53.8,
+          "x": 20.0,
+          "y": 31.6,
           "t": "Br",
           "size": 13
         }
@@ -6758,103 +10071,103 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 56.7,
-          "y1": 69.0,
-          "x2": 63.4,
-          "y2": 65.1,
+          "x1": 18.0,
+          "y1": 61.4,
+          "x2": 30.0,
+          "y2": 68.3,
           "order": 2
         },
         {
-          "x1": 63.4,
-          "y1": 65.1,
-          "x2": 63.4,
-          "y2": 57.5
+          "x1": 30.0,
+          "y1": 68.3,
+          "x2": 42.0,
+          "y2": 61.4
         },
         {
-          "x1": 63.4,
-          "y1": 57.5,
-          "x2": 56.7,
-          "y2": 53.6,
+          "x1": 42.0,
+          "y1": 61.4,
+          "x2": 42.0,
+          "y2": 47.5,
           "order": 2
         },
         {
-          "x1": 56.7,
-          "y1": 53.6,
-          "x2": 56.7,
-          "y2": 45.9
+          "x1": 42.0,
+          "y1": 47.5,
+          "x2": 54.0,
+          "y2": 40.5
         },
         {
-          "x1": 56.7,
-          "y1": 45.9,
-          "x2": 61.3,
-          "y2": 43.2
+          "x1": 54.0,
+          "y1": 40.5,
+          "x2": 62.4,
+          "y2": 45.4
         },
         {
-          "x1": 63.3,
-          "y1": 39.8,
-          "x2": 63.3,
-          "y2": 34.4
+          "x1": 69.6,
+          "y1": 45.4,
+          "x2": 78.0,
+          "y2": 40.5
         },
         {
-          "x1": 63.3,
-          "y1": 34.4,
-          "x2": 56.6,
-          "y2": 30.5
+          "x1": 78.0,
+          "y1": 40.5,
+          "x2": 78.0,
+          "y2": 26.6
         },
         {
-          "x1": 56.6,
-          "y1": 30.5,
-          "x2": 56.6,
-          "y2": 22.9
+          "x1": 78.0,
+          "y1": 26.6,
+          "x2": 90.0,
+          "y2": 19.7
         },
         {
-          "x1": 56.6,
-          "y1": 22.9,
-          "x2": 63.3,
-          "y2": 19.0
+          "x1": 90.0,
+          "y1": 19.7,
+          "x2": 102.0,
+          "y2": 26.6
         },
         {
-          "x1": 63.3,
-          "y1": 19.0,
-          "x2": 69.9,
-          "y2": 22.8
+          "x1": 102.0,
+          "y1": 26.6,
+          "x2": 102.0,
+          "y2": 40.5
         },
         {
-          "x1": 69.9,
-          "y1": 22.8,
-          "x2": 70.0,
-          "y2": 30.5
+          "x1": 102.0,
+          "y1": 40.5,
+          "x2": 90.0,
+          "y2": 47.4
         },
         {
-          "x1": 56.7,
-          "y1": 53.6,
-          "x2": 50.0,
-          "y2": 57.5
+          "x1": 42.0,
+          "y1": 47.5,
+          "x2": 30.0,
+          "y2": 40.6
         },
         {
-          "x1": 50.0,
-          "y1": 57.5,
-          "x2": 50.1,
-          "y2": 65.2,
+          "x1": 30.0,
+          "y1": 40.6,
+          "x2": 18.0,
+          "y2": 47.5,
           "order": 2
         },
         {
-          "x1": 50.1,
-          "y1": 65.2,
-          "x2": 56.7,
-          "y2": 69.0
+          "x1": 18.0,
+          "y1": 47.5,
+          "x2": 18.0,
+          "y2": 61.4
         },
         {
-          "x1": 70.0,
-          "y1": 30.5,
-          "x2": 63.3,
-          "y2": 34.4
+          "x1": 90.0,
+          "y1": 47.4,
+          "x2": 78.0,
+          "y2": 40.5
         }
       ],
       "labels": [
         {
-          "x": 63.3,
-          "y": 47.1,
+          "x": 66.0,
+          "y": 52.5,
           "t": "O",
           "size": 13
         }
@@ -6867,145 +10180,145 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 90.9,
-          "y1": 55.6,
-          "x2": 95.0,
-          "y2": 48.6
+          "x1": 25.4,
+          "y1": 49.6,
+          "x2": 25.4,
+          "y2": 58.1
         },
         {
-          "x1": 95.0,
-          "y1": 48.6,
-          "x2": 99.0,
-          "y2": 55.6
+          "x1": 25.4,
+          "y1": 58.1,
+          "x2": 18.0,
+          "y2": 53.9
         },
         {
-          "x1": 95.0,
-          "y1": 48.6,
-          "x2": 102.0,
-          "y2": 44.6
+          "x1": 25.4,
+          "y1": 58.1,
+          "x2": 21.1,
+          "y2": 65.5
         },
         {
-          "x1": 95.0,
-          "y1": 48.6,
-          "x2": 90.1,
-          "y2": 45.8
+          "x1": 25.4,
+          "y1": 58.1,
+          "x2": 31.3,
+          "y2": 58.1
+        },
+        {
+          "x1": 33.9,
+          "y1": 60.7,
+          "x2": 33.9,
+          "y2": 66.7
+        },
+        {
+          "x1": 36.1,
+          "y1": 59.4,
+          "x2": 41.2,
+          "y2": 62.4
+        },
+        {
+          "x1": 35.2,
+          "y1": 55.9,
+          "x2": 36.9,
+          "y2": 53.0
+        },
+        {
+          "x1": 40.7,
+          "y1": 50.8,
+          "x2": 46.7,
+          "y2": 50.8
+        },
+        {
+          "x1": 46.7,
+          "y1": 50.8,
+          "x2": 50.9,
+          "y2": 43.4
+        },
+        {
+          "x1": 50.9,
+          "y1": 43.4,
+          "x2": 59.4,
+          "y2": 43.4
+        },
+        {
+          "x1": 59.4,
+          "y1": 43.4,
+          "x2": 63.7,
+          "y2": 36.1
+        },
+        {
+          "x1": 63.7,
+          "y1": 36.1,
+          "x2": 69.6,
+          "y2": 36.1
+        },
+        {
+          "x1": 73.5,
+          "y1": 33.9,
+          "x2": 76.5,
+          "y2": 28.7
+        },
+        {
+          "x1": 76.5,
+          "y1": 28.7,
+          "x2": 85.0,
+          "y2": 28.7
+        },
+        {
+          "x1": 85.0,
+          "y1": 28.7,
+          "x2": 89.2,
+          "y2": 36.1,
+          "order": 2
         },
         {
           "x1": 89.2,
-          "y1": 42.5,
-          "x2": 92.0,
-          "y2": 37.6
+          "y1": 36.1,
+          "x2": 97.7,
+          "y2": 36.1
         },
         {
-          "x1": 86.8,
-          "y1": 42.5,
-          "x2": 84.0,
-          "y2": 37.6
-        },
-        {
-          "x1": 85.9,
-          "y1": 45.8,
-          "x2": 83.1,
-          "y2": 47.4
-        },
-        {
-          "x1": 78.9,
-          "y1": 47.4,
-          "x2": 74.0,
-          "y2": 44.6
-        },
-        {
-          "x1": 74.0,
-          "y1": 44.6,
-          "x2": 67.0,
-          "y2": 48.6
-        },
-        {
-          "x1": 67.0,
-          "y1": 48.6,
-          "x2": 60.0,
-          "y2": 44.5
-        },
-        {
-          "x1": 60.0,
-          "y1": 44.5,
-          "x2": 53.0,
-          "y2": 48.6
-        },
-        {
-          "x1": 53.0,
-          "y1": 48.6,
-          "x2": 48.1,
-          "y2": 45.7
-        },
-        {
-          "x1": 43.9,
-          "y1": 45.7,
-          "x2": 39.0,
-          "y2": 48.6
-        },
-        {
-          "x1": 39.0,
-          "y1": 48.6,
-          "x2": 32.0,
-          "y2": 44.5
-        },
-        {
-          "x1": 32.0,
-          "y1": 44.5,
-          "x2": 32.0,
-          "y2": 36.4,
+          "x1": 97.7,
+          "y1": 36.1,
+          "x2": 102.0,
+          "y2": 28.7,
           "order": 2
         },
         {
-          "x1": 32.0,
-          "y1": 36.4,
-          "x2": 25.0,
-          "y2": 32.4
+          "x1": 102.0,
+          "y1": 28.7,
+          "x2": 97.7,
+          "y2": 21.3
         },
         {
-          "x1": 25.0,
-          "y1": 32.4,
-          "x2": 18.0,
-          "y2": 36.4,
+          "x1": 97.7,
+          "y1": 21.3,
+          "x2": 89.2,
+          "y2": 21.3,
           "order": 2
         },
         {
-          "x1": 18.0,
-          "y1": 36.4,
-          "x2": 18.0,
-          "y2": 44.5
-        },
-        {
-          "x1": 18.0,
-          "y1": 44.5,
-          "x2": 25.0,
-          "y2": 48.6,
-          "order": 2
-        },
-        {
-          "x1": 25.0,
-          "y1": 48.6,
-          "x2": 32.0,
-          "y2": 44.5
+          "x1": 89.2,
+          "y1": 21.3,
+          "x2": 85.0,
+          "y2": 28.7
         }
       ],
       "labels": [
         {
-          "x": 88.0,
-          "y": 49.6,
+          "x": 33.9,
+          "y": 63.2,
           "t": "Si",
           "size": 13
         },
         {
-          "x": 81.0,
-          "y": 53.6,
+          "x": 38.1,
+          "y": 55.8,
           "t": "O",
           "size": 13
         },
         {
-          "x": 46.0,
-          "y": 49.5,
+          "x": 72.2,
+          "y": 41.1,
           "t": "O",
           "size": 13
         }
@@ -7293,65 +10606,65 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 96.1,
-          "y1": 44.0,
-          "x2": 81.7,
-          "y2": 52.3,
+          "x1": 18.0,
+          "y1": 60.2,
+          "x2": 27.3,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 81.7,
-          "y1": 52.3,
-          "x2": 81.7,
-          "y2": 69.0
+          "x1": 27.3,
+          "y1": 44.0,
+          "x2": 18.0,
+          "y2": 27.9
         },
         {
-          "x1": 81.7,
-          "y1": 52.3,
-          "x2": 67.2,
+          "x1": 27.3,
+          "y1": 44.0,
+          "x2": 46.0,
           "y2": 44.0
         },
         {
-          "x1": 67.2,
+          "x1": 46.0,
           "y1": 44.0,
-          "x2": 67.2,
-          "y2": 27.3
+          "x2": 55.4,
+          "y2": 60.2
         },
         {
-          "x1": 67.2,
-          "y1": 27.3,
-          "x2": 52.8,
-          "y2": 19.0
+          "x1": 55.4,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 60.1
         },
         {
-          "x1": 52.8,
-          "y1": 19.0,
-          "x2": 38.3,
-          "y2": 27.3,
+          "x1": 74.0,
+          "y1": 60.1,
+          "x2": 83.3,
+          "y2": 44.0,
           "order": 2
         },
         {
-          "x1": 38.3,
-          "y1": 27.3,
-          "x2": 23.9,
-          "y2": 19.0
-        },
-        {
-          "x1": 38.3,
-          "y1": 27.3,
-          "x2": 38.3,
+          "x1": 83.3,
+          "y1": 44.0,
+          "x2": 102.0,
           "y2": 44.0
         },
         {
-          "x1": 38.3,
+          "x1": 83.3,
           "y1": 44.0,
-          "x2": 52.8,
-          "y2": 52.3
+          "x2": 74.0,
+          "y2": 27.8
         },
         {
-          "x1": 52.8,
-          "y1": 52.3,
-          "x2": 67.2,
+          "x1": 74.0,
+          "y1": 27.8,
+          "x2": 55.3,
+          "y2": 27.8
+        },
+        {
+          "x1": 55.3,
+          "y1": 27.8,
+          "x2": 46.0,
           "y2": 44.0
         }
       ]
@@ -7455,84 +10768,84 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 36.2,
-          "y1": 34.9,
-          "x2": 36.2,
-          "y2": 53.2
+          "x1": 69.6,
+          "y1": 19.0,
+          "x2": 50.3,
+          "y2": 19.0
         },
         {
-          "x1": 36.2,
-          "y1": 53.2,
-          "x2": 52.1,
-          "y2": 62.3
+          "x1": 50.3,
+          "y1": 19.0,
+          "x2": 40.7,
+          "y2": 35.7
         },
         {
-          "x1": 52.1,
-          "y1": 62.3,
-          "x2": 67.9,
-          "y2": 53.2
+          "x1": 40.7,
+          "y1": 35.7,
+          "x2": 50.4,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 53.2,
-          "x2": 79.0,
-          "y2": 46.7
+          "x1": 50.4,
+          "y1": 52.3,
+          "x2": 57.1,
+          "y2": 64.0
         },
         {
-          "x1": 79.0,
-          "y1": 41.3,
-          "x2": 67.9,
-          "y2": 34.9
+          "x1": 62.9,
+          "y1": 64.0,
+          "x2": 69.6,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 52.1,
-          "y2": 25.7
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 79.2,
+          "y2": 35.7
         },
         {
-          "x1": 52.1,
-          "y1": 25.7,
-          "x2": 36.2,
-          "y2": 34.9
+          "x1": 79.2,
+          "y1": 35.7,
+          "x2": 69.6,
+          "y2": 19.0
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 67.9,
-          "y2": 53.2
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 50.4,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 53.2,
-          "x2": 74.3,
-          "y2": 64.2,
+          "x1": 50.4,
+          "y1": 52.3,
+          "x2": 38.7,
+          "y2": 59.1,
           "stereo": "wedge"
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 74.3,
-          "y2": 23.8,
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 81.3,
+          "y2": 59.1,
           "stereo": "wedge"
         }
       ],
       "labels": [
         {
-          "x": 83.8,
-          "y": 49.0,
+          "x": 60.0,
+          "y": 74.0,
           "t": "O",
           "size": 13
         },
         {
-          "x": 77.1,
-          "y": 74.0,
+          "x": 33.7,
+          "y": 67.0,
           "t": "H",
           "size": 13
         },
         {
-          "x": 77.1,
-          "y": 24.0,
+          "x": 86.3,
+          "y": 66.9,
           "t": "H",
           "size": 13
         }
@@ -7545,78 +10858,78 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 67.9,
-          "y1": 53.2,
-          "x2": 77.1,
-          "y2": 69.0,
+          "x1": 50.4,
+          "y1": 52.3,
+          "x2": 33.7,
+          "y2": 62.0,
           "stereo": "wedge"
         },
         {
-          "x1": 67.9,
-          "y1": 53.2,
-          "x2": 52.1,
-          "y2": 62.3
+          "x1": 50.4,
+          "y1": 52.3,
+          "x2": 40.7,
+          "y2": 35.7
         },
         {
-          "x1": 52.1,
-          "y1": 62.3,
-          "x2": 36.2,
-          "y2": 53.2
+          "x1": 40.7,
+          "y1": 35.7,
+          "x2": 50.3,
+          "y2": 19.0
         },
         {
-          "x1": 36.2,
-          "y1": 53.2,
-          "x2": 36.2,
-          "y2": 34.9
+          "x1": 50.3,
+          "y1": 19.0,
+          "x2": 69.6,
+          "y2": 19.0
         },
         {
-          "x1": 36.2,
-          "y1": 34.9,
-          "x2": 52.1,
-          "y2": 25.7
+          "x1": 69.6,
+          "y1": 19.0,
+          "x2": 79.2,
+          "y2": 35.7
         },
         {
-          "x1": 52.1,
-          "y1": 25.7,
-          "x2": 67.9,
-          "y2": 34.9
+          "x1": 79.2,
+          "y1": 35.7,
+          "x2": 69.6,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 79.0,
-          "y2": 41.3
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 62.9,
+          "y2": 64.0
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 67.9,
-          "y2": 53.2
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 50.4,
+          "y2": 52.3
         },
         {
-          "x1": 79.0,
-          "y1": 46.7,
-          "x2": 67.9,
-          "y2": 53.2
+          "x1": 57.1,
+          "y1": 64.0,
+          "x2": 50.4,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 74.3,
-          "y2": 23.8,
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 81.3,
+          "y2": 59.1,
           "stereo": "wedge"
         }
       ],
       "labels": [
         {
-          "x": 83.8,
-          "y": 49.0,
+          "x": 60.0,
+          "y": 74.0,
           "t": "O",
           "size": 13
         },
         {
-          "x": 77.1,
-          "y": 24.0,
+          "x": 86.3,
+          "y": 66.9,
           "t": "H",
           "size": 13
         }
@@ -7813,84 +11126,84 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 36.2,
-          "y1": 34.9,
-          "x2": 36.2,
-          "y2": 53.2
+          "x1": 69.6,
+          "y1": 19.0,
+          "x2": 50.3,
+          "y2": 19.0
         },
         {
-          "x1": 36.2,
-          "y1": 53.2,
-          "x2": 52.1,
-          "y2": 62.3
+          "x1": 50.3,
+          "y1": 19.0,
+          "x2": 40.7,
+          "y2": 35.7
         },
         {
-          "x1": 52.1,
-          "y1": 62.3,
-          "x2": 67.9,
-          "y2": 53.2
+          "x1": 40.7,
+          "y1": 35.7,
+          "x2": 50.4,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 53.2,
-          "x2": 79.0,
-          "y2": 46.7
+          "x1": 50.4,
+          "y1": 52.3,
+          "x2": 57.1,
+          "y2": 64.0
         },
         {
-          "x1": 79.0,
-          "y1": 41.3,
-          "x2": 67.9,
-          "y2": 34.9
+          "x1": 62.9,
+          "y1": 64.0,
+          "x2": 69.6,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 52.1,
-          "y2": 25.7
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 79.2,
+          "y2": 35.7
         },
         {
-          "x1": 52.1,
-          "y1": 25.7,
-          "x2": 36.2,
-          "y2": 34.9
+          "x1": 79.2,
+          "y1": 35.7,
+          "x2": 69.6,
+          "y2": 19.0
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 67.9,
-          "y2": 53.2
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 50.4,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 53.2,
-          "x2": 74.3,
-          "y2": 64.2,
+          "x1": 50.4,
+          "y1": 52.3,
+          "x2": 38.7,
+          "y2": 59.1,
           "stereo": "wedge"
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 74.3,
-          "y2": 23.8,
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 81.3,
+          "y2": 59.1,
           "stereo": "wedge"
         }
       ],
       "labels": [
         {
-          "x": 83.8,
-          "y": 49.0,
+          "x": 60.0,
+          "y": 74.0,
           "t": "O",
           "size": 13
         },
         {
-          "x": 77.1,
-          "y": 74.0,
+          "x": 33.7,
+          "y": 67.0,
           "t": "H",
           "size": 13
         },
         {
-          "x": 77.1,
-          "y": 24.0,
+          "x": 86.3,
+          "y": 66.9,
           "t": "H",
           "size": 13
         }
@@ -8030,78 +11343,78 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 67.9,
-          "y1": 53.2,
-          "x2": 77.1,
-          "y2": 69.0,
+          "x1": 50.4,
+          "y1": 52.3,
+          "x2": 33.7,
+          "y2": 62.0,
           "stereo": "wedge"
         },
         {
-          "x1": 67.9,
-          "y1": 53.2,
-          "x2": 52.1,
-          "y2": 62.3
+          "x1": 50.4,
+          "y1": 52.3,
+          "x2": 40.7,
+          "y2": 35.7
         },
         {
-          "x1": 52.1,
-          "y1": 62.3,
-          "x2": 36.2,
-          "y2": 53.2
+          "x1": 40.7,
+          "y1": 35.7,
+          "x2": 50.3,
+          "y2": 19.0
         },
         {
-          "x1": 36.2,
-          "y1": 53.2,
-          "x2": 36.2,
-          "y2": 34.9
+          "x1": 50.3,
+          "y1": 19.0,
+          "x2": 69.6,
+          "y2": 19.0
         },
         {
-          "x1": 36.2,
-          "y1": 34.9,
-          "x2": 52.1,
-          "y2": 25.7
+          "x1": 69.6,
+          "y1": 19.0,
+          "x2": 79.2,
+          "y2": 35.7
         },
         {
-          "x1": 52.1,
-          "y1": 25.7,
-          "x2": 67.9,
-          "y2": 34.9
+          "x1": 79.2,
+          "y1": 35.7,
+          "x2": 69.6,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 79.0,
-          "y2": 41.3
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 62.9,
+          "y2": 64.0
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 67.9,
-          "y2": 53.2
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 50.4,
+          "y2": 52.3
         },
         {
-          "x1": 79.0,
-          "y1": 46.7,
-          "x2": 67.9,
-          "y2": 53.2
+          "x1": 57.1,
+          "y1": 64.0,
+          "x2": 50.4,
+          "y2": 52.3
         },
         {
-          "x1": 67.9,
-          "y1": 34.9,
-          "x2": 74.3,
-          "y2": 23.8,
+          "x1": 69.6,
+          "y1": 52.3,
+          "x2": 81.3,
+          "y2": 59.1,
           "stereo": "wedge"
         }
       ],
       "labels": [
         {
-          "x": 83.8,
-          "y": 49.0,
+          "x": 60.0,
+          "y": 74.0,
           "t": "O",
           "size": 13
         },
         {
-          "x": 77.1,
-          "y": 24.0,
+          "x": 86.3,
+          "y": 66.9,
           "t": "H",
           "size": 13
         }
@@ -8562,35 +11875,35 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.3,
-          "y1": 69.0,
-          "x2": 77.3,
-          "y2": 49.0
-        },
-        {
-          "x1": 77.3,
-          "y1": 49.0,
+          "x1": 42.6,
+          "y1": 64.0,
           "x2": 60.0,
-          "y2": 39.0
+          "y2": 54.0
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
-          "x2": 60.1,
-          "y2": 19.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1,
           "stereo": "hash"
         },
         {
           "x1": 60.0,
-          "y1": 39.0,
+          "y1": 34.0,
           "x2": 47.9,
-          "y2": 46.0
+          "y2": 27.0
         }
       ],
       "labels": [
         {
           "x": 42.7,
-          "y": 53.9,
+          "y": 29.0,
           "t": "OH",
           "size": 13
         }
@@ -8643,40 +11956,40 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 102.0,
-          "y1": 39.2,
-          "x2": 85.2,
-          "y2": 48.9
+          "x1": 100.0,
+          "y1": 61.4,
+          "x2": 80.0,
+          "y2": 61.3
         },
         {
-          "x1": 85.2,
-          "y1": 48.9,
-          "x2": 68.4,
-          "y2": 39.2
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.4,
-          "y1": 39.2,
-          "x2": 51.6,
-          "y2": 48.8
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.6,
-          "y1": 48.8,
-          "x2": 34.8,
-          "y2": 39.1
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
         },
         {
-          "x1": 34.8,
-          "y1": 39.1,
-          "x2": 23.0,
-          "y2": 45.9
+          "x1": 40.0,
+          "y1": 26.7,
+          "x2": 26.0,
+          "y2": 26.7
         }
       ],
       "labels": [
         {
-          "x": 18.0,
-          "y": 53.8,
+          "x": 20.0,
+          "y": 31.6,
           "t": "OH",
           "size": 13
         }
@@ -8689,40 +12002,40 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 68.6,
-          "y1": 19.0,
-          "x2": 68.6,
-          "y2": 39.0
+          "x1": 80.0,
+          "y1": 26.6,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.6,
-          "y1": 39.0,
-          "x2": 86.0,
-          "y2": 48.9
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 80.0,
+          "y2": 61.3
         },
         {
-          "x1": 68.6,
-          "y1": 39.0,
-          "x2": 51.4,
-          "y2": 49.0
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.4,
-          "y1": 49.0,
-          "x2": 51.4,
-          "y2": 69.0
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 61.4
         },
         {
-          "x1": 51.4,
-          "y1": 49.0,
-          "x2": 39.2,
-          "y2": 42.0
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 43.0,
+          "y2": 31.9
         }
       ],
       "labels": [
         {
-          "x": 34.0,
-          "y": 44.1,
+          "x": 40.0,
+          "y": 31.7,
           "t": "OH",
           "size": 13
         }
@@ -8978,40 +12291,40 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 102.0,
-          "y1": 39.2,
-          "x2": 85.2,
-          "y2": 48.9
+          "x1": 100.0,
+          "y1": 61.4,
+          "x2": 80.0,
+          "y2": 61.3
         },
         {
-          "x1": 85.2,
-          "y1": 48.9,
-          "x2": 68.4,
-          "y2": 39.2
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.4,
-          "y1": 39.2,
-          "x2": 51.6,
-          "y2": 48.8
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.6,
-          "y1": 48.8,
-          "x2": 34.8,
-          "y2": 39.1
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
         },
         {
-          "x1": 34.8,
-          "y1": 39.1,
-          "x2": 23.0,
-          "y2": 45.9
+          "x1": 40.0,
+          "y1": 26.7,
+          "x2": 26.0,
+          "y2": 26.7
         }
       ],
       "labels": [
         {
-          "x": 18.0,
-          "y": 53.8,
+          "x": 20.0,
+          "y": 31.6,
           "t": "OH",
           "size": 13
         }
@@ -9613,46 +12926,46 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 86.0,
-          "y1": 48.9,
-          "x2": 68.6,
-          "y2": 39.0
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
         },
         {
-          "x1": 68.6,
-          "y1": 39.0,
-          "x2": 68.6,
-          "y2": 25.0
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 77.0,
+          "y2": 31.8
         },
         {
-          "x1": 68.6,
-          "y1": 39.0,
-          "x2": 51.4,
-          "y2": 49.0
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
         },
         {
-          "x1": 51.4,
-          "y1": 49.0,
-          "x2": 34.0,
-          "y2": 39.1
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
         },
         {
-          "x1": 51.4,
-          "y1": 49.0,
-          "x2": 51.4,
-          "y2": 63.0
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 43.0,
+          "y2": 56.2
         }
       ],
       "labels": [
         {
-          "x": 68.6,
-          "y": 24.0,
+          "x": 80.0,
+          "y": 31.6,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 51.4,
-          "y": 74.0,
+          "x": 40.0,
+          "y": 66.4,
           "t": "OH",
           "size": 13
         }
@@ -9909,79 +13222,79 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 69.7,
-          "y1": 22.3,
-          "x2": 69.6,
-          "y2": 30.1
+          "x1": 96.4,
+          "y1": 60.2,
+          "x2": 83.3,
+          "y2": 60.2
         },
         {
-          "x1": 69.6,
-          "y1": 30.1,
-          "x2": 60.0,
-          "y2": 35.7
+          "x1": 83.3,
+          "y1": 60.2,
+          "x2": 74.0,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 35.7,
-          "x2": 53.3,
-          "y2": 31.8
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 80.6,
+          "y2": 32.7
         },
         {
-          "x1": 60.0,
-          "y1": 35.7,
-          "x2": 60.0,
-          "y2": 46.8
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 55.3,
+          "y2": 44.0
         },
         {
-          "x1": 60.0,
-          "y1": 46.8,
-          "x2": 50.3,
-          "y2": 52.3,
+          "x1": 55.3,
+          "y1": 44.0,
+          "x2": 46.0,
+          "y2": 27.8,
           "order": 2
         },
         {
-          "x1": 50.3,
-          "y1": 52.3,
-          "x2": 50.3,
-          "y2": 63.4
+          "x1": 46.0,
+          "y1": 27.8,
+          "x2": 27.4,
+          "y2": 27.8
         },
         {
-          "x1": 50.3,
-          "y1": 63.4,
-          "x2": 59.9,
-          "y2": 69.0,
+          "x1": 27.4,
+          "y1": 27.8,
+          "x2": 18.0,
+          "y2": 43.9,
           "order": 2
         },
         {
-          "x1": 59.9,
-          "y1": 69.0,
-          "x2": 69.6,
-          "y2": 63.5
+          "x1": 18.0,
+          "y1": 43.9,
+          "x2": 27.3,
+          "y2": 60.1
         },
         {
-          "x1": 69.6,
-          "y1": 63.5,
-          "x2": 69.6,
-          "y2": 52.3,
+          "x1": 27.3,
+          "y1": 60.1,
+          "x2": 46.0,
+          "y2": 60.1,
           "order": 2
         },
         {
-          "x1": 69.6,
-          "y1": 52.3,
-          "x2": 60.0,
-          "y2": 46.8
+          "x1": 46.0,
+          "y1": 60.1,
+          "x2": 55.3,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 69.7,
-          "y": 24.0,
+          "x": 102.0,
+          "y": 65.2,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 50.4,
-          "y": 35.1,
+          "x": 83.4,
+          "y": 32.9,
           "t": "OH",
           "size": 13
         }
@@ -10226,94 +13539,94 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 69.7,
-          "y1": 45.3,
-          "x2": 62.4,
-          "y2": 49.5
-        },
-        {
-          "x1": 62.4,
-          "y1": 49.5,
-          "x2": 57.6,
-          "y2": 38.5
-        },
-        {
-          "x1": 57.6,
-          "y1": 38.5,
-          "x2": 50.3,
-          "y2": 42.7
-        },
-        {
-          "x1": 57.6,
-          "y1": 38.5,
-          "x2": 69.0,
-          "y2": 34.8
-        },
-        {
-          "x1": 69.0,
-          "y1": 34.8,
-          "x2": 69.1,
-          "y2": 22.8
-        },
-        {
-          "x1": 69.1,
-          "y1": 22.8,
-          "x2": 57.6,
-          "y2": 19.0
-        },
-        {
-          "x1": 57.6,
-          "y1": 19.0,
-          "x2": 50.5,
-          "y2": 28.7
-        },
-        {
-          "x1": 62.4,
-          "y1": 49.5,
-          "x2": 51.0,
-          "y2": 53.2
-        },
-        {
-          "x1": 51.0,
-          "y1": 53.2,
+          "x1": 57.8,
+          "y1": 60.2,
           "x2": 50.9,
-          "y2": 65.2
+          "y2": 48.0
         },
         {
           "x1": 50.9,
-          "y1": 65.2,
-          "x2": 62.4,
-          "y2": 69.0
+          "y1": 48.0,
+          "x2": 69.1,
+          "y2": 40.0
         },
         {
-          "x1": 62.4,
-          "y1": 69.0,
-          "x2": 69.5,
-          "y2": 59.3
+          "x1": 69.1,
+          "y1": 40.0,
+          "x2": 62.2,
+          "y2": 27.8
         },
         {
-          "x1": 69.5,
-          "y1": 59.3,
-          "x2": 62.4,
-          "y2": 49.5
+          "x1": 69.1,
+          "y1": 40.0,
+          "x2": 75.3,
+          "y2": 59.0
         },
         {
-          "x1": 50.5,
-          "y1": 28.7,
-          "x2": 57.6,
-          "y2": 38.5
+          "x1": 75.3,
+          "y1": 59.0,
+          "x2": 95.3,
+          "y2": 59.0
+        },
+        {
+          "x1": 95.3,
+          "y1": 59.0,
+          "x2": 101.5,
+          "y2": 40.0
+        },
+        {
+          "x1": 101.5,
+          "y1": 40.0,
+          "x2": 85.4,
+          "y2": 28.2
+        },
+        {
+          "x1": 50.9,
+          "y1": 48.0,
+          "x2": 44.7,
+          "y2": 29.0
+        },
+        {
+          "x1": 44.7,
+          "y1": 29.0,
+          "x2": 24.7,
+          "y2": 29.0
+        },
+        {
+          "x1": 24.7,
+          "y1": 29.0,
+          "x2": 18.5,
+          "y2": 48.0
+        },
+        {
+          "x1": 18.5,
+          "y1": 48.0,
+          "x2": 34.6,
+          "y2": 59.8
+        },
+        {
+          "x1": 34.6,
+          "y1": 59.8,
+          "x2": 50.9,
+          "y2": 48.0
+        },
+        {
+          "x1": 85.4,
+          "y1": 28.2,
+          "x2": 69.1,
+          "y2": 40.0
         }
       ],
       "labels": [
         {
-          "x": 72.9,
-          "y": 48.5,
+          "x": 60.8,
+          "y": 70.4,
           "t": "OH",
           "size": 13
         },
         {
-          "x": 47.1,
-          "y": 49.5,
+          "x": 59.2,
+          "y": 27.6,
           "t": "OH",
           "size": 13
         }
@@ -10619,6 +13932,4683 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ]
     },
     "name": "ethanethiol + Br₂"
+  },
+  "u5-rx-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 59.1,
+          "x2": 42.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 59.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 59.0,
+          "x2": 77.3,
+          "y2": 48.9
+        },
+        {
+          "x1": 77.3,
+          "y1": 48.9,
+          "x2": 94.6,
+          "y2": 58.9,
+          "stereo": "wedge"
+        },
+        {
+          "x1": 77.3,
+          "y1": 48.9,
+          "x2": 77.3,
+          "y2": 34.9
+        }
+      ],
+      "labels": [
+        {
+          "x": 77.3,
+          "y": 33.9,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "(S)-pentan-2-ol + PBr₃"
+  },
+  "u5-ts-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 74.0,
+          "y1": 19.0,
+          "x2": 82.7,
+          "y2": 34.1
+        },
+        {
+          "x1": 82.7,
+          "y1": 34.1,
+          "x2": 91.4,
+          "y2": 19.0
+        },
+        {
+          "x1": 82.7,
+          "y1": 34.1,
+          "x2": 97.8,
+          "y2": 42.9
+        },
+        {
+          "x1": 67.6,
+          "y1": 42.8,
+          "x2": 82.7,
+          "y2": 34.1,
+          "stereo": "wedge"
+        },
+        {
+          "x1": 67.6,
+          "y1": 42.8,
+          "x2": 67.6,
+          "y2": 60.3
+        },
+        {
+          "x1": 67.6,
+          "y1": 60.3,
+          "x2": 52.4,
+          "y2": 69.0
+        },
+        {
+          "x1": 52.4,
+          "y1": 69.0,
+          "x2": 37.3,
+          "y2": 60.3
+        },
+        {
+          "x1": 37.3,
+          "y1": 60.3,
+          "x2": 26.7,
+          "y2": 66.4,
+          "stereo": "wedge"
+        },
+        {
+          "x1": 37.3,
+          "y1": 60.3,
+          "x2": 37.3,
+          "y2": 42.8
+        },
+        {
+          "x1": 37.3,
+          "y1": 42.8,
+          "x2": 52.5,
+          "y2": 34.1
+        },
+        {
+          "x1": 52.5,
+          "y1": 34.1,
+          "x2": 67.6,
+          "y2": 42.8
+        }
+      ],
+      "labels": [
+        {
+          "x": 22.2,
+          "y": 74.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "cis-4-tert-butylcyclohexanol"
+  },
+  "u5-dh-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 47.7,
+          "x2": 77.3,
+          "y2": 57.7
+        },
+        {
+          "x1": 77.3,
+          "y1": 57.7,
+          "x2": 60.0,
+          "y2": 47.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 50.0,
+          "y2": 30.3
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 67.0,
+          "y2": 35.5
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 42.7,
+          "y2": 57.6
+        },
+        {
+          "x1": 42.7,
+          "y1": 57.6,
+          "x2": 25.4,
+          "y2": 47.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 70.0,
+          "y": 35.3,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "3-methylpentan-3-ol, H₂SO₄, heat"
+  },
+  "u5-ox-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 59.0,
+          "x2": 77.3,
+          "y2": 49.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 29.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 59.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 59.0,
+          "x2": 42.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 49.0,
+          "x2": 30.6,
+          "y2": 56.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 25.4,
+          "y": 64.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "3-methylbutan-1-ol + Jones"
+  },
+  "u5-wl-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 59.0,
+          "x2": 42.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 49.0,
+          "x2": 54.8,
+          "y2": 56.0
+        },
+        {
+          "x1": 65.2,
+          "y1": 56.0,
+          "x2": 77.3,
+          "y2": 49.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 94.6,
+          "y2": 59.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 29.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 64.0,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target, 2-ethoxypropane"
+  },
+  "u5-pg-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 29.4,
+          "x2": 85.2,
+          "y2": 29.4,
+          "order": 3
+        },
+        {
+          "x1": 85.2,
+          "y1": 29.4,
+          "x2": 68.4,
+          "y2": 29.4
+        },
+        {
+          "x1": 68.4,
+          "y1": 29.4,
+          "x2": 60.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 44.0,
+          "x2": 43.2,
+          "y2": 44.0
+        },
+        {
+          "x1": 43.2,
+          "y1": 44.0,
+          "x2": 34.8,
+          "y2": 58.6
+        },
+        {
+          "x1": 34.8,
+          "y1": 58.6,
+          "x2": 23.0,
+          "y2": 58.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 63.6,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "hex-5-yn-1-ol, goal hept-5-yn-1-ol"
+  },
+  "u5-ep-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 23.9,
+          "x2": 77.3,
+          "y2": 33.9
+        },
+        {
+          "x1": 77.3,
+          "y1": 33.9,
+          "x2": 77.4,
+          "y2": 53.9
+        },
+        {
+          "x1": 77.4,
+          "y1": 53.9,
+          "x2": 60.1,
+          "y2": 64.0,
+          "order": 2
+        },
+        {
+          "x1": 60.1,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.1
+        },
+        {
+          "x1": 42.7,
+          "y1": 54.1,
+          "x2": 25.4,
+          "y2": 64.1
+        }
+      ]
+    },
+    "name": "(Z)-hex-3-ene + mCPBA"
+  },
+  "u5-ea-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 31.5,
+          "y1": 53.3,
+          "x2": 51.5,
+          "y2": 53.4
+        },
+        {
+          "x1": 51.5,
+          "y1": 53.4,
+          "x2": 63.6,
+          "y2": 60.4
+        },
+        {
+          "x1": 68.8,
+          "y1": 57.4,
+          "x2": 68.8,
+          "y2": 43.4
+        },
+        {
+          "x1": 68.8,
+          "y1": 43.4,
+          "x2": 62.0,
+          "y2": 24.6
+        },
+        {
+          "x1": 68.8,
+          "y1": 43.4,
+          "x2": 88.5,
+          "y2": 40.0
+        },
+        {
+          "x1": 68.8,
+          "y1": 43.4,
+          "x2": 51.5,
+          "y2": 53.4
+        }
+      ],
+      "labels": [
+        {
+          "x": 68.8,
+          "y": 68.4,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2,2,3-trimethyloxirane + CH₃OH, H⁺"
+  },
+  "u5-eb-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 24.0,
+          "y1": 57.7,
+          "x2": 41.3,
+          "y2": 47.7
+        },
+        {
+          "x1": 41.3,
+          "y1": 47.7,
+          "x2": 58.7,
+          "y2": 57.7
+        },
+        {
+          "x1": 76.0,
+          "y1": 47.7,
+          "x2": 58.7,
+          "y2": 57.7,
+          "stereo": "hash"
+        },
+        {
+          "x1": 76.0,
+          "y1": 47.7,
+          "x2": 86.0,
+          "y2": 30.3
+        },
+        {
+          "x1": 86.0,
+          "y1": 30.3,
+          "x2": 93.0,
+          "y2": 42.5
+        },
+        {
+          "x1": 90.0,
+          "y1": 47.7,
+          "x2": 76.0,
+          "y2": 47.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 96.0,
+          "y": 52.7,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "(R)-2-propyloxirane + NaOCH₂CH₃"
+  },
+  "u5-sd-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 72.0,
+          "y1": 57.6,
+          "x2": 52.1,
+          "y2": 59.8,
+          "order": 2
+        },
+        {
+          "x1": 52.1,
+          "y1": 59.8,
+          "x2": 43.9,
+          "y2": 41.6
+        },
+        {
+          "x1": 43.9,
+          "y1": 41.6,
+          "x2": 58.7,
+          "y2": 28.2
+        },
+        {
+          "x1": 58.7,
+          "y1": 28.2,
+          "x2": 76.1,
+          "y2": 38.1
+        },
+        {
+          "x1": 76.1,
+          "y1": 38.1,
+          "x2": 72.0,
+          "y2": 57.6
+        }
+      ]
+    },
+    "name": "cyclopentene + OsO₄, NMO"
+  },
+  "u5-ad-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 72.0,
+          "y1": 57.6,
+          "x2": 52.1,
+          "y2": 59.8,
+          "order": 2
+        },
+        {
+          "x1": 52.1,
+          "y1": 59.8,
+          "x2": 43.9,
+          "y2": 41.6
+        },
+        {
+          "x1": 43.9,
+          "y1": 41.6,
+          "x2": 58.7,
+          "y2": 28.2
+        },
+        {
+          "x1": 58.7,
+          "y1": 28.2,
+          "x2": 76.1,
+          "y2": 38.1
+        },
+        {
+          "x1": 76.1,
+          "y1": 38.1,
+          "x2": 72.0,
+          "y2": 57.6
+        }
+      ]
+    },
+    "name": "cyclopentene, mCPBA, then H₃O⁺"
+  },
+  "u5-ap-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 32.0,
+          "y1": 54.0,
+          "x2": 44.2,
+          "y2": 61.0
+        },
+        {
+          "x1": 44.2,
+          "y1": 61.0,
+          "x2": 61.5,
+          "y2": 51.0
+        },
+        {
+          "x1": 61.5,
+          "y1": 51.0,
+          "x2": 79.8,
+          "y2": 59.2
+        },
+        {
+          "x1": 79.8,
+          "y1": 59.2,
+          "x2": 93.1,
+          "y2": 44.3
+        },
+        {
+          "x1": 93.1,
+          "y1": 44.3,
+          "x2": 83.2,
+          "y2": 27.0
+        },
+        {
+          "x1": 83.2,
+          "y1": 27.0,
+          "x2": 63.6,
+          "y2": 31.1
+        },
+        {
+          "x1": 63.6,
+          "y1": 31.1,
+          "x2": 61.5,
+          "y2": 51.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 26.9,
+          "y": 56.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "cyclopentylmethanol + CBr₄, PPh₃"
+  },
+  "u5-sw-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 59.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 59.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 35.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 59.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 59.0,
+          "x2": 25.4,
+          "y2": 49.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 34.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "pentan-3-ol + Dess-Martin"
+  },
+  "u5-am-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 80.0,
+          "y1": 26.6,
+          "x2": 70.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.1,
+          "y2": 61.4
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
+        }
+      ]
+    },
+    "name": "3-methylbut-1-ene, Hg(OAc)₂, EtOH"
+  },
+  "u5-cl-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 59.0,
+          "x2": 42.7,
+          "y2": 49.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 49.0,
+          "x2": 54.8,
+          "y2": 56.0
+        },
+        {
+          "x1": 65.2,
+          "y1": 56.0,
+          "x2": 77.3,
+          "y2": 49.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 94.6,
+          "y2": 59.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 29.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 64.0,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-ethoxypropane + HI"
+  },
+  "u5-dc-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 42.4,
+          "y1": 59.3,
+          "x2": 51.8,
+          "y2": 49.0
+        },
+        {
+          "x1": 51.8,
+          "y1": 49.0,
+          "x2": 47.8,
+          "y2": 29.4
+        },
+        {
+          "x1": 47.8,
+          "y1": 29.4,
+          "x2": 65.2,
+          "y2": 19.5
+        },
+        {
+          "x1": 65.2,
+          "y1": 19.5,
+          "x2": 79.9,
+          "y2": 32.9
+        },
+        {
+          "x1": 79.9,
+          "y1": 32.9,
+          "x2": 71.7,
+          "y2": 51.2
+        },
+        {
+          "x1": 71.7,
+          "y1": 51.2,
+          "x2": 78.7,
+          "y2": 63.3
+        },
+        {
+          "x1": 71.7,
+          "y1": 51.2,
+          "x2": 51.8,
+          "y2": 49.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 38.4,
+          "y": 68.8,
+          "t": "OH",
+          "size": 13
+        },
+        {
+          "x": 81.6,
+          "y": 73.5,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "cyclopentane-1,2-diol + HIO₄"
+  },
+  "u5-th-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 47.9,
+          "y2": 42.0
+        },
+        {
+          "x1": 37.5,
+          "y1": 42.0,
+          "x2": 25.4,
+          "y2": 49.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 44.0,
+          "t": "S",
+          "size": 13
+        }
+      ]
+    },
+    "name": "methyl propyl sulfide + H₂O₂"
+  },
+  "u5-rx-why-lg": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 50.1,
+          "y1": 30.3,
+          "x2": 60.0,
+          "y2": 47.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 77.3,
+          "y2": 57.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 42.7,
+          "y2": 57.6
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 67.1,
+          "y2": 35.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 70.1,
+          "y": 35.4,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "an alcohol, HBr against NaBr"
+  },
+  "u5-rx-why-shift": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 80.0,
+          "y1": 26.6,
+          "x2": 70.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 80.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 61.4
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 43.0,
+          "y2": 31.9
+        }
+      ],
+      "labels": [
+        {
+          "x": 40.0,
+          "y": 31.7,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "3-methylbutan-2-ol + HBr"
+  },
+  "u5-ts-why-retain": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 42.6,
+          "y1": 64.0,
+          "x2": 60.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 77.4,
+          "y2": 24.1,
+          "stereo": "hash"
+        },
+        {
+          "x1": 60.0,
+          "y1": 34.0,
+          "x2": 47.9,
+          "y2": 27.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 29.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "(R)-butan-2-ol + TsCl, pyridine"
+  },
+  "u5-ts-why-lg": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 51.1,
+          "x2": 28.5,
+          "y2": 57.2
+        },
+        {
+          "x1": 28.5,
+          "y1": 57.2,
+          "x2": 39.0,
+          "y2": 51.0
+        },
+        {
+          "x1": 39.0,
+          "y1": 51.0,
+          "x2": 39.0,
+          "y2": 38.9
+        },
+        {
+          "x1": 63.2,
+          "y1": 49.1,
+          "x2": 70.5,
+          "y2": 44.9
+        },
+        {
+          "x1": 70.5,
+          "y1": 44.9,
+          "x2": 81.1,
+          "y2": 50.9
+        },
+        {
+          "x1": 81.1,
+          "y1": 50.9,
+          "x2": 91.6,
+          "y2": 44.8,
+          "order": 2
+        },
+        {
+          "x1": 91.6,
+          "y1": 44.8,
+          "x2": 91.5,
+          "y2": 32.7
+        },
+        {
+          "x1": 91.5,
+          "y1": 32.7,
+          "x2": 102.0,
+          "y2": 26.5
+        },
+        {
+          "x1": 91.5,
+          "y1": 32.7,
+          "x2": 81.0,
+          "y2": 26.6,
+          "order": 2
+        },
+        {
+          "x1": 81.0,
+          "y1": 26.6,
+          "x2": 70.5,
+          "y2": 32.7
+        },
+        {
+          "x1": 70.5,
+          "y1": 32.7,
+          "x2": 70.5,
+          "y2": 44.9,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 64.5,
+          "y": 56.0,
+          "t": "HO_3S",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "butan-2-yl tosylate"
+  },
+  "u5-dh-why-rate": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 50.1,
+          "y1": 30.3,
+          "x2": 60.0,
+          "y2": 47.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 77.3,
+          "y2": 57.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 42.7,
+          "y2": 57.6
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 67.1,
+          "y2": 35.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 70.1,
+          "y": 35.4,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "three alcohols, hot H₂SO₄"
+  },
+  "u5-dh-why-shift": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.0,
+          "y1": 50.3,
+          "x2": 51.3,
+          "y2": 40.3
+        },
+        {
+          "x1": 51.3,
+          "y1": 40.3,
+          "x2": 51.4,
+          "y2": 26.3
+        },
+        {
+          "x1": 51.3,
+          "y1": 40.3,
+          "x2": 68.6,
+          "y2": 50.3
+        },
+        {
+          "x1": 68.6,
+          "y1": 50.3,
+          "x2": 58.6,
+          "y2": 67.6
+        },
+        {
+          "x1": 68.6,
+          "y1": 50.3,
+          "x2": 78.6,
+          "y2": 67.7
+        },
+        {
+          "x1": 68.6,
+          "y1": 50.3,
+          "x2": 86.0,
+          "y2": 40.4
+        }
+      ],
+      "labels": [
+        {
+          "x": 51.4,
+          "y": 25.3,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "3,3-dimethylbutan-2-ol, H₂SO₄, heat"
+  },
+  "u5-ox-why-tert": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 50.1,
+          "y1": 30.3,
+          "x2": 60.0,
+          "y2": 47.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 77.3,
+          "y2": 57.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 42.7,
+          "y2": 57.6
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 67.1,
+          "y2": 35.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 70.1,
+          "y": 35.4,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-methylpropan-2-ol + Jones"
+  },
+  "u5-ox-why-hydrate": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 39.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 39.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 89.4,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.6,
+          "y": 54.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "butan-1-ol, Jones against PCC"
+  },
+  "u5-wl-why-nah": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 39.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.0,
+          "x2": 47.9,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 54.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "ethanol + NaOH"
+  },
+  "u5-wl-why-e2": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 50.1,
+          "y1": 30.3,
+          "x2": 60.0,
+          "y2": 47.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 77.3,
+          "y2": 57.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 42.7,
+          "y2": 57.6
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 67.1,
+          "y2": 35.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 70.1,
+          "y": 35.4,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-bromo-2-methylpropane + NaOCH₃"
+  },
+  "u5-pg-why-acid": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.0,
+          "y1": 61.3,
+          "x2": 80.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 40.0,
+          "y1": 26.7,
+          "x2": 26.0,
+          "y2": 26.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 100.0,
+          "y": 66.4,
+          "t": "OH",
+          "size": 13
+        },
+        {
+          "x": 20.0,
+          "y": 31.6,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "4-bromobutan-1-ol, Mg"
+  },
+  "u5-ep-why-meso": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 29.0,
+          "x2": 77.3,
+          "y2": 49.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 59.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 59.0,
+          "x2": 42.7,
+          "y2": 49.0
+        }
+      ]
+    },
+    "name": "(Z)-but-2-ene + mCPBA"
+  },
+  "u5-ea-why-more": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 36.3,
+          "y1": 45.7,
+          "x2": 53.6,
+          "y2": 55.7
+        },
+        {
+          "x1": 53.6,
+          "y1": 55.7,
+          "x2": 70.9,
+          "y2": 45.7
+        },
+        {
+          "x1": 70.9,
+          "y1": 45.7,
+          "x2": 83.7,
+          "y2": 61.1
+        },
+        {
+          "x1": 70.9,
+          "y1": 45.7,
+          "x2": 83.7,
+          "y2": 30.4
+        },
+        {
+          "x1": 83.7,
+          "y1": 30.4,
+          "x2": 70.0,
+          "y2": 28.0
+        },
+        {
+          "x1": 66.1,
+          "y1": 32.6,
+          "x2": 70.9,
+          "y2": 45.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 64.0,
+          "y": 31.9,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-ethyl-2-methyloxirane, EtOH, H⁺"
+  },
+  "u5-eb-why-strain": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 41.5,
+          "y1": 39.9,
+          "x2": 61.2,
+          "y2": 43.4
+        },
+        {
+          "x1": 61.2,
+          "y1": 43.4,
+          "x2": 68.0,
+          "y2": 24.6
+        },
+        {
+          "x1": 61.2,
+          "y1": 43.4,
+          "x2": 78.5,
+          "y2": 53.4
+        },
+        {
+          "x1": 78.5,
+          "y1": 53.4,
+          "x2": 66.4,
+          "y2": 60.4
+        },
+        {
+          "x1": 61.2,
+          "y1": 57.4,
+          "x2": 61.2,
+          "y2": 43.4
+        }
+      ],
+      "labels": [
+        {
+          "x": 61.2,
+          "y": 68.4,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2,2-dimethyloxirane and diethyl ether"
+  },
+  "u5-sd-why-syn": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 77.3,
+          "y1": 29.0,
+          "x2": 77.3,
+          "y2": 49.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 59.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 59.0,
+          "x2": 42.7,
+          "y2": 49.0
+        }
+      ]
+    },
+    "name": "(Z)-but-2-ene + OsO₄"
+  },
+  "u5-ad-why-anti": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 42.7,
+          "y1": 54.0,
+          "x2": 42.7,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 42.7,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 24.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 24.0,
+          "x2": 77.3,
+          "y2": 34.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 34.0,
+          "x2": 77.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 54.0,
+          "x2": 60.0,
+          "y2": 64.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 64.0,
+          "x2": 42.7,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "cyclohexene, mCPBA, then H₃O⁺"
+  },
+  "u5-ap-why-po": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 39.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 39.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 89.4,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.6,
+          "y": 54.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "butan-1-ol + CBr₄, PPh₃"
+  },
+  "u5-sw-why-same": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 39.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 39.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 89.4,
+          "y2": 46.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 94.6,
+          "y": 54.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "butan-1-ol, Swern against PCC"
+  },
+  "u5-am-why-noshift": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.0,
+          "y1": 47.7,
+          "x2": 51.3,
+          "y2": 57.7,
+          "order": 2
+        },
+        {
+          "x1": 51.3,
+          "y1": 57.7,
+          "x2": 68.7,
+          "y2": 47.7
+        },
+        {
+          "x1": 68.7,
+          "y1": 47.7,
+          "x2": 58.6,
+          "y2": 30.3
+        },
+        {
+          "x1": 68.7,
+          "y1": 47.7,
+          "x2": 78.6,
+          "y2": 30.3
+        },
+        {
+          "x1": 68.7,
+          "y1": 47.7,
+          "x2": 86.0,
+          "y2": 57.6
+        }
+      ]
+    },
+    "name": "3,3-dimethylbut-1-ene, Hg(OAc)₂, CH₃OH"
+  },
+  "u5-cl-why-aryl": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 54.1,
+          "x2": 37.5,
+          "y2": 61.1
+        },
+        {
+          "x1": 47.9,
+          "y1": 61.0,
+          "x2": 60.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 54.0,
+          "x2": 77.4,
+          "y2": 63.9,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 63.9,
+          "x2": 94.6,
+          "y2": 53.9
+        },
+        {
+          "x1": 94.6,
+          "y1": 53.9,
+          "x2": 94.6,
+          "y2": 33.9,
+          "order": 2
+        },
+        {
+          "x1": 94.6,
+          "y1": 33.9,
+          "x2": 77.2,
+          "y2": 23.9
+        },
+        {
+          "x1": 77.2,
+          "y1": 23.9,
+          "x2": 59.9,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 59.9,
+          "y1": 34.0,
+          "x2": 60.0,
+          "y2": 54.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 42.7,
+          "y": 69.1,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "methoxybenzene + HI"
+  },
+  "u5-dc-why-ketone": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.0,
+          "y1": 50.3,
+          "x2": 51.3,
+          "y2": 40.3
+        },
+        {
+          "x1": 51.3,
+          "y1": 40.3,
+          "x2": 51.4,
+          "y2": 26.3
+        },
+        {
+          "x1": 51.3,
+          "y1": 40.3,
+          "x2": 68.6,
+          "y2": 50.3
+        },
+        {
+          "x1": 68.6,
+          "y1": 50.3,
+          "x2": 78.6,
+          "y2": 67.7
+        },
+        {
+          "x1": 68.6,
+          "y1": 50.3,
+          "x2": 86.0,
+          "y2": 40.4
+        },
+        {
+          "x1": 68.6,
+          "y1": 50.3,
+          "x2": 61.6,
+          "y2": 62.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 51.4,
+          "y": 25.3,
+          "t": "OH",
+          "size": 13
+        },
+        {
+          "x": 58.6,
+          "y": 72.6,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-methylbutane-2,3-diol + HIO₄"
+  },
+  "u5-pn-why-co": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 78.6,
+          "y1": 66.4,
+          "x2": 68.6,
+          "y2": 49.0
+        },
+        {
+          "x1": 68.6,
+          "y1": 49.0,
+          "x2": 86.0,
+          "y2": 39.1
+        },
+        {
+          "x1": 68.6,
+          "y1": 49.0,
+          "x2": 61.6,
+          "y2": 61.1
+        },
+        {
+          "x1": 68.6,
+          "y1": 49.0,
+          "x2": 51.4,
+          "y2": 39.0
+        },
+        {
+          "x1": 51.4,
+          "y1": 39.0,
+          "x2": 41.4,
+          "y2": 21.6
+        },
+        {
+          "x1": 51.4,
+          "y1": 39.0,
+          "x2": 34.0,
+          "y2": 48.9
+        },
+        {
+          "x1": 51.4,
+          "y1": 39.0,
+          "x2": 58.4,
+          "y2": 26.9
+        }
+      ],
+      "labels": [
+        {
+          "x": 58.6,
+          "y": 71.3,
+          "t": "OH",
+          "size": 13
+        },
+        {
+          "x": 61.4,
+          "y": 26.7,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "pinacol, H₂SO₄, heat"
+  },
+  "u5-ts-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 51.8,
+          "y1": 49.0,
+          "x2": 38.4,
+          "y2": 63.8,
+          "stereo": "hash"
+        },
+        {
+          "x1": 51.8,
+          "y1": 49.0,
+          "x2": 47.8,
+          "y2": 29.4
+        },
+        {
+          "x1": 47.8,
+          "y1": 29.4,
+          "x2": 65.2,
+          "y2": 19.5
+        },
+        {
+          "x1": 65.2,
+          "y1": 19.5,
+          "x2": 79.9,
+          "y2": 32.9
+        },
+        {
+          "x1": 79.9,
+          "y1": 32.9,
+          "x2": 71.7,
+          "y2": 51.2
+        },
+        {
+          "x1": 71.7,
+          "y1": 51.2,
+          "x2": 78.7,
+          "y2": 63.3,
+          "stereo": "wedge"
+        },
+        {
+          "x1": 71.7,
+          "y1": 51.2,
+          "x2": 51.8,
+          "y2": 49.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 81.6,
+          "y": 73.5,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "trans-2-methylcyclopentanol"
+  },
+  "u5-ep-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 39.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 39.0,
+          "x2": 60.0,
+          "y2": 49.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 77.3,
+          "y1": 39.0,
+          "x2": 94.6,
+          "y2": 49.0
+        }
+      ]
+    },
+    "name": "(E)-pent-2-ene + mCPBA"
+  },
+  "u5-eb-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 42.1,
+          "y1": 20.1,
+          "x2": 34.0,
+          "y2": 38.4
+        },
+        {
+          "x1": 34.0,
+          "y1": 38.4,
+          "x2": 48.8,
+          "y2": 51.7
+        },
+        {
+          "x1": 48.8,
+          "y1": 51.7,
+          "x2": 61.0,
+          "y2": 58.7
+        },
+        {
+          "x1": 66.2,
+          "y1": 55.7,
+          "x2": 66.1,
+          "y2": 41.7
+        },
+        {
+          "x1": 66.1,
+          "y1": 41.7,
+          "x2": 62.0,
+          "y2": 22.2
+        },
+        {
+          "x1": 62.0,
+          "y1": 22.2,
+          "x2": 42.1,
+          "y2": 20.1
+        },
+        {
+          "x1": 66.1,
+          "y1": 41.7,
+          "x2": 48.8,
+          "y2": 51.7
+        },
+        {
+          "x1": 48.8,
+          "y1": 51.7,
+          "x2": 40.6,
+          "y2": 63.1,
+          "stereo": "hash"
+        },
+        {
+          "x1": 66.1,
+          "y1": 41.7,
+          "x2": 80.1,
+          "y2": 40.2,
+          "stereo": "hash"
+        }
+      ],
+      "labels": [
+        {
+          "x": 66.2,
+          "y": 66.7,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 37.1,
+          "y": 72.9,
+          "t": "H",
+          "size": 13
+        },
+        {
+          "x": 86.0,
+          "y": 44.6,
+          "t": "H",
+          "size": 13
+        }
+      ]
+    },
+    "name": "cyclopentene oxide + NaCN"
+  },
+  "u5-ea-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 48.8,
+          "y1": 51.7,
+          "x2": 37.1,
+          "y2": 67.9,
+          "stereo": "wedge"
+        },
+        {
+          "x1": 48.8,
+          "y1": 51.7,
+          "x2": 34.0,
+          "y2": 38.4
+        },
+        {
+          "x1": 34.0,
+          "y1": 38.4,
+          "x2": 42.1,
+          "y2": 20.1
+        },
+        {
+          "x1": 42.1,
+          "y1": 20.1,
+          "x2": 62.0,
+          "y2": 22.2
+        },
+        {
+          "x1": 62.0,
+          "y1": 22.2,
+          "x2": 66.1,
+          "y2": 41.7
+        },
+        {
+          "x1": 66.1,
+          "y1": 41.7,
+          "x2": 66.2,
+          "y2": 55.7
+        },
+        {
+          "x1": 66.1,
+          "y1": 41.7,
+          "x2": 48.8,
+          "y2": 51.7
+        },
+        {
+          "x1": 61.0,
+          "y1": 58.7,
+          "x2": 48.8,
+          "y2": 51.7
+        },
+        {
+          "x1": 66.1,
+          "y1": 41.7,
+          "x2": 80.1,
+          "y2": 40.2,
+          "stereo": "wedge"
+        }
+      ],
+      "labels": [
+        {
+          "x": 66.2,
+          "y": 66.7,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 86.0,
+          "y": 44.6,
+          "t": "H",
+          "size": 13
+        }
+      ]
+    },
+    "name": "1-methylcyclopentene oxide, CH₃OH, H⁺"
+  },
+  "u5-sd-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 100.0,
+          "y1": 61.4,
+          "x2": 80.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 40.0,
+          "y1": 26.7,
+          "x2": 20.0,
+          "y2": 26.6
+        }
+      ]
+    },
+    "name": "(E)-hex-3-ene + OsO₄"
+  },
+  "u5-ad-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 100.0,
+          "y1": 61.4,
+          "x2": 80.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 80.0,
+          "y1": 61.3,
+          "x2": 70.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 40.0,
+          "y1": 26.7,
+          "x2": 20.0,
+          "y2": 26.6
+        }
+      ]
+    },
+    "name": "(E)-hex-3-ene, mCPBA, then H₃O⁺"
+  },
+  "u5-syn-pretest": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.2,
+            "y1": 61.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 69.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclohexanol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 69.6,
+            "y1": 19.0,
+            "x2": 50.3,
+            "y2": 19.0
+          },
+          {
+            "x1": 50.3,
+            "y1": 19.0,
+            "x2": 40.7,
+            "y2": 35.7
+          },
+          {
+            "x1": 40.7,
+            "y1": 35.7,
+            "x2": 50.4,
+            "y2": 52.3
+          },
+          {
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 57.1,
+            "y2": 64.0
+          },
+          {
+            "x1": 62.9,
+            "y1": 64.0,
+            "x2": 69.6,
+            "y2": 52.3
+          },
+          {
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 79.2,
+            "y2": 35.7
+          },
+          {
+            "x1": 79.2,
+            "y1": 35.7,
+            "x2": 69.6,
+            "y2": 19.0
+          },
+          {
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 50.4,
+            "y2": 52.3
+          },
+          {
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 38.7,
+            "y2": 59.1,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 81.3,
+            "y2": 59.1,
+            "stereo": "wedge"
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 74.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 33.7,
+            "y": 67.0,
+            "t": "H",
+            "size": 13
+          },
+          {
+            "x": 86.3,
+            "y": 66.9,
+            "t": "H",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the target epoxide"
+    }
+  },
+  "u5-syn-worked": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 40.7,
+            "y1": 58.0,
+            "x2": 52.8,
+            "y2": 51.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 51.0,
+            "x2": 71.1,
+            "y2": 59.2
+          },
+          {
+            "x1": 71.1,
+            "y1": 59.2,
+            "x2": 84.5,
+            "y2": 44.3
+          },
+          {
+            "x1": 84.5,
+            "y1": 44.3,
+            "x2": 74.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 74.5,
+            "y1": 27.0,
+            "x2": 54.9,
+            "y2": 31.1
+          },
+          {
+            "x1": 54.9,
+            "y1": 31.1,
+            "x2": 52.8,
+            "y2": 51.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 35.5,
+            "y": 66.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclopentanol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 42.4,
+            "y2": 59.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 47.8,
+            "y2": 29.4
+          },
+          {
+            "x1": 47.8,
+            "y1": 29.4,
+            "x2": 65.2,
+            "y2": 19.5
+          },
+          {
+            "x1": 65.2,
+            "y1": 19.5,
+            "x2": 79.9,
+            "y2": 32.9
+          },
+          {
+            "x1": 79.9,
+            "y1": 32.9,
+            "x2": 71.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 78.7,
+            "y2": 63.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 51.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 38.4,
+            "y": 68.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 81.6,
+            "y": 73.5,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the target, trans diol"
+    }
+  },
+  "u5-syn-exam-rule": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 40.7,
+          "y1": 58.0,
+          "x2": 52.8,
+          "y2": 51.0
+        },
+        {
+          "x1": 52.8,
+          "y1": 51.0,
+          "x2": 71.1,
+          "y2": 59.2
+        },
+        {
+          "x1": 71.1,
+          "y1": 59.2,
+          "x2": 84.5,
+          "y2": 44.3
+        },
+        {
+          "x1": 84.5,
+          "y1": 44.3,
+          "x2": 74.5,
+          "y2": 27.0
+        },
+        {
+          "x1": 74.5,
+          "y1": 27.0,
+          "x2": 54.9,
+          "y2": 31.1
+        },
+        {
+          "x1": 54.9,
+          "y1": 31.1,
+          "x2": 52.8,
+          "y2": 51.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 35.5,
+          "y": 66.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "a route answer"
+  },
+  "u5-syn-ts-ether": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.0,
+            "y": 31.7,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylbutan-2-ol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.0,
+            "y1": 26.7,
+            "x2": 44.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 53.0,
+            "y1": 31.9,
+            "x2": 60.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 90.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 90.0,
+            "y2": 26.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 50.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the target ether"
+    }
+  },
+  "u5-syn-why-order": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 64.0,
+          "y2": 44.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 70.0,
+          "y": 49.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "methanol, before and after TsCl"
+  },
+  "u5-syn-diol-face": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 84.9,
+            "y1": 25.7,
+            "x2": 72.8,
+            "y2": 32.8
+          },
+          {
+            "x1": 72.8,
+            "y1": 32.8,
+            "x2": 56.2,
+            "y2": 21.6
+          },
+          {
+            "x1": 56.2,
+            "y1": 21.6,
+            "x2": 37.1,
+            "y2": 27.6
+          },
+          {
+            "x1": 37.1,
+            "y1": 27.6,
+            "x2": 29.9,
+            "y2": 46.2
+          },
+          {
+            "x1": 29.9,
+            "y1": 46.2,
+            "x2": 40.0,
+            "y2": 63.5
+          },
+          {
+            "x1": 40.0,
+            "y1": 63.5,
+            "x2": 59.8,
+            "y2": 66.4
+          },
+          {
+            "x1": 59.8,
+            "y1": 66.4,
+            "x2": 74.4,
+            "y2": 52.7
+          },
+          {
+            "x1": 74.4,
+            "y1": 52.7,
+            "x2": 72.8,
+            "y2": 32.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 90.1,
+            "y": 27.7,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cycloheptanol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 48.5,
+            "y1": 55.1,
+            "x2": 36.3,
+            "y2": 62.0,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 48.5,
+            "y1": 55.1,
+            "x2": 65.0,
+            "y2": 66.4
+          },
+          {
+            "x1": 65.0,
+            "y1": 66.4,
+            "x2": 84.1,
+            "y2": 60.6
+          },
+          {
+            "x1": 84.1,
+            "y1": 60.6,
+            "x2": 91.5,
+            "y2": 42.0
+          },
+          {
+            "x1": 91.5,
+            "y1": 42.0,
+            "x2": 81.6,
+            "y2": 24.7
+          },
+          {
+            "x1": 81.6,
+            "y1": 24.7,
+            "x2": 61.8,
+            "y2": 21.6
+          },
+          {
+            "x1": 61.8,
+            "y1": 21.6,
+            "x2": 47.1,
+            "y2": 35.1
+          },
+          {
+            "x1": 47.1,
+            "y1": 35.1,
+            "x2": 34.1,
+            "y2": 29.9,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 47.1,
+            "y1": 35.1,
+            "x2": 48.5,
+            "y2": 55.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 31.1,
+            "y": 70.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 28.5,
+            "y": 32.7,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the target, cis diol"
+    }
+  },
+  "u5-syn-ether-two": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 31.6,
+          "y1": 21.3,
+          "x2": 31.6,
+          "y2": 35.3
+        },
+        {
+          "x1": 36.8,
+          "y1": 44.3,
+          "x2": 49.0,
+          "y2": 51.3
+        },
+        {
+          "x1": 49.0,
+          "y1": 51.3,
+          "x2": 36.1,
+          "y2": 66.7
+        },
+        {
+          "x1": 49.0,
+          "y1": 51.3,
+          "x2": 55.8,
+          "y2": 32.5
+        },
+        {
+          "x1": 55.8,
+          "y1": 32.5,
+          "x2": 75.5,
+          "y2": 29.0
+        },
+        {
+          "x1": 75.5,
+          "y1": 29.0,
+          "x2": 88.4,
+          "y2": 44.3
+        },
+        {
+          "x1": 88.4,
+          "y1": 44.3,
+          "x2": 81.5,
+          "y2": 63.1
+        },
+        {
+          "x1": 81.5,
+          "y1": 63.1,
+          "x2": 61.9,
+          "y2": 66.6
+        },
+        {
+          "x1": 61.9,
+          "y1": 66.6,
+          "x2": 49.0,
+          "y2": 51.3
+        }
+      ],
+      "labels": [
+        {
+          "x": 31.6,
+          "y": 46.3,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target ether"
+  },
+  "u5-syn-open-ox": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 39.0,
+          "x2": 68.7,
+          "y2": 49.0,
+          "order": 2
+        },
+        {
+          "x1": 68.7,
+          "y1": 49.0,
+          "x2": 51.3,
+          "y2": 39.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 39.0,
+          "x2": 34.0,
+          "y2": 49.0
+        }
+      ]
+    },
+    "name": "but-1-ene, three steps"
+  },
+  "u5-syn-protect": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 100.0,
+          "y1": 26.6,
+          "x2": 80.0,
+          "y2": 26.7,
+          "order": 3
+        },
+        {
+          "x1": 80.0,
+          "y1": 26.7,
+          "x2": 60.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 26.7,
+          "x2": 50.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 30.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 30.0,
+          "y1": 44.0,
+          "x2": 23.0,
+          "y2": 56.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 20.0,
+          "y": 66.4,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "pent-4-yn-1-ol, four steps"
+  },
+  "u5-qa-route": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.0,
+            "y1": 26.7,
+            "x2": 50.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 50.0,
+            "y1": 26.7,
+            "x2": 60.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 53.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 90.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 90.0,
+            "y2": 26.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 50.0,
+            "y": 66.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-methylpentan-3-ol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.0,
+            "y1": 26.7,
+            "x2": 50.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 50.0,
+            "y1": 26.7,
+            "x2": 60.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 53.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 90.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 90.0,
+            "y2": 26.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 50.0,
+            "y": 66.3,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the target"
+    }
+  },
+  "u5-qa-two-step": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 46.5,
+          "y1": 46.8,
+          "x2": 26.5,
+          "y2": 46.7,
+          "stereo": "wedge"
+        },
+        {
+          "x1": 46.5,
+          "y1": 46.8,
+          "x2": 58.2,
+          "y2": 62.9
+        },
+        {
+          "x1": 58.2,
+          "y1": 62.9,
+          "x2": 77.3,
+          "y2": 56.8
+        },
+        {
+          "x1": 77.3,
+          "y1": 56.8,
+          "x2": 77.3,
+          "y2": 36.8
+        },
+        {
+          "x1": 77.3,
+          "y1": 36.8,
+          "x2": 88.6,
+          "y2": 28.6,
+          "stereo": "wedge"
+        },
+        {
+          "x1": 77.3,
+          "y1": 36.8,
+          "x2": 58.3,
+          "y2": 30.6
+        },
+        {
+          "x1": 58.3,
+          "y1": 30.6,
+          "x2": 46.5,
+          "y2": 46.8
+        }
+      ],
+      "labels": [
+        {
+          "x": 93.5,
+          "y": 30.1,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "cis-3-methylcyclopentanol"
+  },
+  "u5-qa-space-u2-keq": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 47.9,
+            "y2": 27.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 29.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the OH as it is"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 47.9,
+            "y2": 27.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 29.0,
+            "t": "OH_2",
+            "size": 13
+          },
+          {
+            "x": 55.7,
+            "y": 22.5,
+            "t": "+",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the OH after H⁺ adds"
+    }
+  },
+  "u5-qa-e1-vs-e2": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 87.2,
+          "y1": 41.9,
+          "x2": 67.5,
+          "y2": 38.4
+        },
+        {
+          "x1": 67.5,
+          "y1": 38.4,
+          "x2": 74.3,
+          "y2": 19.6
+        },
+        {
+          "x1": 67.5,
+          "y1": 38.4,
+          "x2": 50.2,
+          "y2": 28.4
+        },
+        {
+          "x1": 50.2,
+          "y1": 28.4,
+          "x2": 32.8,
+          "y2": 38.4
+        },
+        {
+          "x1": 32.8,
+          "y1": 38.4,
+          "x2": 32.8,
+          "y2": 58.4
+        },
+        {
+          "x1": 32.8,
+          "y1": 58.4,
+          "x2": 50.1,
+          "y2": 68.4
+        },
+        {
+          "x1": 50.1,
+          "y1": 68.4,
+          "x2": 67.5,
+          "y2": 58.4
+        },
+        {
+          "x1": 67.5,
+          "y1": 58.4,
+          "x2": 79.6,
+          "y2": 65.4
+        },
+        {
+          "x1": 67.5,
+          "y1": 58.4,
+          "x2": 67.5,
+          "y2": 38.4
+        }
+      ],
+      "labels": [
+        {
+          "x": 84.8,
+          "y": 73.4,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2,2-dimethylcyclohexanol, two flasks"
+  },
+  "u5-qa-space-u1-allylic": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 80.0,
+          "y1": 26.6,
+          "x2": 70.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 70.0,
+          "y1": 44.0,
+          "x2": 50.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 40.1,
+          "y2": 61.4
+        },
+        {
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 43.0,
+          "y2": 31.9
+        }
+      ],
+      "labels": [
+        {
+          "x": 40.0,
+          "y": 31.7,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "but-3-en-2-ol + HBr"
+  },
+  "u5-qa-why-lg": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 39.2,
+          "x2": 34.8,
+          "y2": 48.9
+        },
+        {
+          "x1": 34.8,
+          "y1": 48.9,
+          "x2": 51.6,
+          "y2": 39.2
+        },
+        {
+          "x1": 51.6,
+          "y1": 39.2,
+          "x2": 68.4,
+          "y2": 48.9
+        },
+        {
+          "x1": 68.4,
+          "y1": 48.9,
+          "x2": 68.4,
+          "y2": 62.4
+        },
+        {
+          "x1": 68.4,
+          "y1": 48.9,
+          "x2": 85.2,
+          "y2": 39.1
+        },
+        {
+          "x1": 85.2,
+          "y1": 39.1,
+          "x2": 102.0,
+          "y2": 48.8
+        },
+        {
+          "x1": 85.2,
+          "y1": 39.1,
+          "x2": 85.2,
+          "y2": 19.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 68.4,
+          "y": 73.3,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-methylhexan-3-ol"
+  },
+  "u5-qb-ox-pair": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 20.5,
+          "y1": 26.7,
+          "x2": 26.4,
+          "y2": 36.8
+        },
+        {
+          "x1": 26.4,
+          "y1": 36.8,
+          "x2": 43.2,
+          "y2": 36.7
+        },
+        {
+          "x1": 43.2,
+          "y1": 36.7,
+          "x2": 51.7,
+          "y2": 51.2
+        },
+        {
+          "x1": 51.7,
+          "y1": 51.2,
+          "x2": 68.4,
+          "y2": 51.2
+        },
+        {
+          "x1": 68.4,
+          "y1": 51.2,
+          "x2": 76.9,
+          "y2": 65.7,
+          "order": 2
+        },
+        {
+          "x1": 76.9,
+          "y1": 65.7,
+          "x2": 93.7,
+          "y2": 65.6
+        },
+        {
+          "x1": 93.7,
+          "y1": 65.6,
+          "x2": 102.0,
+          "y2": 51.1,
+          "order": 2
+        },
+        {
+          "x1": 102.0,
+          "y1": 51.1,
+          "x2": 93.6,
+          "y2": 36.6
+        },
+        {
+          "x1": 93.6,
+          "y1": 36.6,
+          "x2": 76.8,
+          "y2": 36.6,
+          "order": 2
+        },
+        {
+          "x1": 76.8,
+          "y1": 36.6,
+          "x2": 68.4,
+          "y2": 51.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 27.3,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "3-phenylpropan-1-ol, two flasks"
+  },
+  "u5-qb-wl-route": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 47.5,
+          "x2": 34.8,
+          "y2": 57.2
+        },
+        {
+          "x1": 34.8,
+          "y1": 57.2,
+          "x2": 51.6,
+          "y2": 47.5
+        },
+        {
+          "x1": 51.6,
+          "y1": 47.5,
+          "x2": 63.4,
+          "y2": 54.3
+        },
+        {
+          "x1": 73.4,
+          "y1": 54.3,
+          "x2": 85.2,
+          "y2": 47.5
+        },
+        {
+          "x1": 85.2,
+          "y1": 47.5,
+          "x2": 75.5,
+          "y2": 30.7
+        },
+        {
+          "x1": 85.2,
+          "y1": 47.5,
+          "x2": 94.9,
+          "y2": 30.8
+        },
+        {
+          "x1": 85.2,
+          "y1": 47.5,
+          "x2": 102.0,
+          "y2": 57.3
+        }
+      ],
+      "labels": [
+        {
+          "x": 68.4,
+          "y": 62.2,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the target ether"
+  },
+  "u5-qb-space-ts": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 23.0,
+          "y1": 60.6,
+          "x2": 34.8,
+          "y2": 53.8
+        },
+        {
+          "x1": 34.8,
+          "y1": 53.8,
+          "x2": 51.6,
+          "y2": 63.4
+        },
+        {
+          "x1": 51.6,
+          "y1": 63.4,
+          "x2": 68.4,
+          "y2": 53.6
+        },
+        {
+          "x1": 68.4,
+          "y1": 53.6,
+          "x2": 85.2,
+          "y2": 63.3
+        },
+        {
+          "x1": 85.2,
+          "y1": 63.3,
+          "x2": 102.0,
+          "y2": 53.5
+        },
+        {
+          "x1": 102.0,
+          "y1": 53.5,
+          "x2": 101.9,
+          "y2": 34.1
+        },
+        {
+          "x1": 101.9,
+          "y1": 34.1,
+          "x2": 85.1,
+          "y2": 24.5
+        },
+        {
+          "x1": 85.1,
+          "y1": 24.5,
+          "x2": 68.3,
+          "y2": 34.2
+        },
+        {
+          "x1": 68.3,
+          "y1": 34.2,
+          "x2": 68.4,
+          "y2": 53.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.0,
+          "y": 68.5,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-cyclohexylethanol, two steps"
+  },
+  "u5-qb-pg": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 32.9,
+          "y1": 64.8,
+          "x2": 26.0,
+          "y2": 60.8
+        },
+        {
+          "x1": 26.0,
+          "y1": 60.8,
+          "x2": 26.0,
+          "y2": 68.8
+        },
+        {
+          "x1": 26.0,
+          "y1": 60.8,
+          "x2": 18.0,
+          "y2": 60.8
+        },
+        {
+          "x1": 26.0,
+          "y1": 60.8,
+          "x2": 28.8,
+          "y2": 56.0
+        },
+        {
+          "x1": 27.9,
+          "y1": 52.7,
+          "x2": 23.1,
+          "y2": 49.9
+        },
+        {
+          "x1": 30.0,
+          "y1": 51.5,
+          "x2": 30.0,
+          "y2": 45.9
+        },
+        {
+          "x1": 32.4,
+          "y1": 53.9,
+          "x2": 35.6,
+          "y2": 53.9
+        },
+        {
+          "x1": 39.2,
+          "y1": 51.8,
+          "x2": 42.0,
+          "y2": 46.9
+        },
+        {
+          "x1": 42.0,
+          "y1": 46.9,
+          "x2": 50.0,
+          "y2": 46.9
+        },
+        {
+          "x1": 50.0,
+          "y1": 46.9,
+          "x2": 54.0,
+          "y2": 40.0
+        },
+        {
+          "x1": 54.0,
+          "y1": 40.0,
+          "x2": 62.0,
+          "y2": 40.0
+        },
+        {
+          "x1": 62.0,
+          "y1": 40.0,
+          "x2": 66.0,
+          "y2": 33.1
+        },
+        {
+          "x1": 66.0,
+          "y1": 33.1,
+          "x2": 71.6,
+          "y2": 33.1
+        },
+        {
+          "x1": 75.2,
+          "y1": 31.0,
+          "x2": 78.0,
+          "y2": 26.1
+        },
+        {
+          "x1": 78.0,
+          "y1": 26.1,
+          "x2": 86.0,
+          "y2": 26.1
+        },
+        {
+          "x1": 86.0,
+          "y1": 26.1,
+          "x2": 90.0,
+          "y2": 19.2,
+          "order": 2
+        },
+        {
+          "x1": 90.0,
+          "y1": 19.2,
+          "x2": 98.0,
+          "y2": 19.2
+        },
+        {
+          "x1": 98.0,
+          "y1": 19.2,
+          "x2": 102.0,
+          "y2": 26.1,
+          "order": 2
+        },
+        {
+          "x1": 102.0,
+          "y1": 26.1,
+          "x2": 98.0,
+          "y2": 33.0
+        },
+        {
+          "x1": 98.0,
+          "y1": 33.0,
+          "x2": 90.0,
+          "y2": 33.0,
+          "order": 2
+        },
+        {
+          "x1": 90.0,
+          "y1": 33.0,
+          "x2": 86.0,
+          "y2": 26.1
+        }
+      ],
+      "labels": [
+        {
+          "x": 30.0,
+          "y": 58.9,
+          "t": "Si",
+          "size": 13
+        },
+        {
+          "x": 38.0,
+          "y": 58.9,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 74.0,
+          "y": 38.1,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the two-mask diol + H₂, Pd/C"
+  },
+  "u5-qb-space-shift": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 39.3,
+          "x2": 34.8,
+          "y2": 48.9
+        },
+        {
+          "x1": 34.8,
+          "y1": 48.9,
+          "x2": 51.6,
+          "y2": 39.2
+        },
+        {
+          "x1": 51.6,
+          "y1": 39.2,
+          "x2": 68.4,
+          "y2": 48.9
+        },
+        {
+          "x1": 68.4,
+          "y1": 48.9,
+          "x2": 68.4,
+          "y2": 68.3
+        },
+        {
+          "x1": 68.4,
+          "y1": 48.9,
+          "x2": 85.2,
+          "y2": 39.1
+        },
+        {
+          "x1": 85.2,
+          "y1": 39.1,
+          "x2": 102.0,
+          "y2": 48.8
+        },
+        {
+          "x1": 85.2,
+          "y1": 39.1,
+          "x2": 85.2,
+          "y2": 25.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 85.1,
+          "y": 24.7,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "3-methylhexan-2-ol, three steps"
+  },
+  "u5-qb-synth": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 44.0,
+          "order": 3
+        },
+        {
+          "x1": 68.7,
+          "y1": 44.0,
+          "x2": 51.4,
+          "y2": 54.0
+        },
+        {
+          "x1": 51.4,
+          "y1": 54.0,
+          "x2": 39.2,
+          "y2": 47.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 34.0,
+          "y": 49.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "prop-2-yn-1-ol, four steps"
+  },
+  "u5-qc-am-vs-acid": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 49.0,
+          "x2": 77.3,
+          "y2": 59.0,
+          "order": 2
+        },
+        {
+          "x1": 77.3,
+          "y1": 59.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 29.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 59.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 59.0,
+          "x2": 25.4,
+          "y2": 49.0
+        }
+      ]
+    },
+    "name": "3-methylpent-1-ene, Hg(OAc)₂, CH₃OH"
+  },
+  "u5-qc-cleave-set": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 68.3,
+          "x2": 92.7,
+          "y2": 52.1
+        },
+        {
+          "x1": 92.7,
+          "y1": 52.1,
+          "x2": 74.0,
+          "y2": 52.1
+        },
+        {
+          "x1": 74.0,
+          "y1": 52.1,
+          "x2": 64.7,
+          "y2": 35.9
+        },
+        {
+          "x1": 64.7,
+          "y1": 35.9,
+          "x2": 51.6,
+          "y2": 35.9
+        },
+        {
+          "x1": 43.2,
+          "y1": 31.0,
+          "x2": 36.7,
+          "y2": 19.7
+        },
+        {
+          "x1": 36.7,
+          "y1": 19.7,
+          "x2": 18.0,
+          "y2": 19.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 46.0,
+          "y": 40.9,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "1-ethoxybutane + excess HI, heat"
+  },
+  "u5-qc-ep-geometry": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 28.9,
+          "x2": 94.6,
+          "y2": 48.9
+        },
+        {
+          "x1": 94.6,
+          "y1": 48.9,
+          "x2": 77.4,
+          "y2": 59.0,
+          "order": 2
+        },
+        {
+          "x1": 77.4,
+          "y1": 59.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 59.1
+        },
+        {
+          "x1": 42.7,
+          "y1": 59.1,
+          "x2": 25.4,
+          "y2": 49.2
+        }
+      ]
+    },
+    "name": "(Z)-hex-2-ene + mCPBA"
+  },
+  "u5-qc-space-wl": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 35.5,
+            "y1": 61.0,
+            "x2": 52.8,
+            "y2": 51.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 51.0,
+            "x2": 71.1,
+            "y2": 59.2,
+            "order": 2
+          },
+          {
+            "x1": 71.1,
+            "y1": 59.2,
+            "x2": 84.5,
+            "y2": 44.3
+          },
+          {
+            "x1": 84.5,
+            "y1": 44.3,
+            "x2": 74.5,
+            "y2": 27.0
+          },
+          {
+            "x1": 74.5,
+            "y1": 27.0,
+            "x2": 54.9,
+            "y2": 31.1
+          },
+          {
+            "x1": 54.9,
+            "y1": 31.1,
+            "x2": 52.8,
+            "y2": 51.0
+          }
+        ]
+      },
+      "name": "route 1: Hg(OAc)₂ in EtOH, then NaBH₄"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 55.9,
+            "y1": 19.2,
+            "x2": 55.9,
+            "y2": 39.2
+          },
+          {
+            "x1": 55.9,
+            "y1": 39.2,
+            "x2": 42.0,
+            "y2": 37.8
+          },
+          {
+            "x1": 55.9,
+            "y1": 39.2,
+            "x2": 51.8,
+            "y2": 58.8
+          },
+          {
+            "x1": 51.8,
+            "y1": 58.8,
+            "x2": 69.1,
+            "y2": 68.8
+          },
+          {
+            "x1": 69.1,
+            "y1": 68.8,
+            "x2": 84.0,
+            "y2": 55.4
+          },
+          {
+            "x1": 84.0,
+            "y1": 55.4,
+            "x2": 75.8,
+            "y2": 37.1
+          },
+          {
+            "x1": 75.8,
+            "y1": 37.1,
+            "x2": 55.9,
+            "y2": 39.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.0,
+            "y": 42.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 45.0,
+            "y": 35.6,
+            "t": "−",
+            "size": 13
+          }
+        ]
+      },
+      "name": "route 2: with CH₃CH₂Br"
+    }
+  },
+  "u5-qc-halohydrin": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 42.4,
+            "y2": 59.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 47.8,
+            "y2": 29.4
+          },
+          {
+            "x1": 47.8,
+            "y1": 29.4,
+            "x2": 65.2,
+            "y2": 19.5
+          },
+          {
+            "x1": 65.2,
+            "y1": 19.5,
+            "x2": 79.9,
+            "y2": 32.9
+          },
+          {
+            "x1": 79.9,
+            "y1": 32.9,
+            "x2": 71.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 78.7,
+            "y2": 63.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 51.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 38.4,
+            "y": 68.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 81.6,
+            "y": 73.5,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the trans bromohydrin"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 42.4,
+            "y2": 59.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 47.8,
+            "y2": 29.4
+          },
+          {
+            "x1": 47.8,
+            "y1": 29.4,
+            "x2": 65.2,
+            "y2": 19.5
+          },
+          {
+            "x1": 65.2,
+            "y1": 19.5,
+            "x2": 79.9,
+            "y2": 32.9
+          },
+          {
+            "x1": 79.9,
+            "y1": 32.9,
+            "x2": 71.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 78.7,
+            "y2": 63.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 51.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 38.4,
+            "y": 68.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 81.6,
+            "y": 73.5,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the cis bromohydrin"
+    }
+  },
+  "u5-qc-space-ox": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 25.4,
+          "y1": 49.0,
+          "x2": 42.7,
+          "y2": 59.0
+        },
+        {
+          "x1": 42.7,
+          "y1": 59.0,
+          "x2": 60.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 60.0,
+          "y2": 29.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 49.0,
+          "x2": 72.1,
+          "y2": 56.0
+        },
+        {
+          "x1": 82.5,
+          "y1": 56.0,
+          "x2": 94.6,
+          "y2": 49.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 77.3,
+          "y": 64.0,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-methoxybutane, two steps"
+  },
+  "u5-qc-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 19.7,
+          "x2": 36.7,
+          "y2": 19.7
+        },
+        {
+          "x1": 36.7,
+          "y1": 19.7,
+          "x2": 46.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 46.0,
+          "y1": 35.9,
+          "x2": 64.7,
+          "y2": 35.9,
+          "order": 2
+        },
+        {
+          "x1": 64.7,
+          "y1": 35.9,
+          "x2": 74.0,
+          "y2": 52.1
+        },
+        {
+          "x1": 74.0,
+          "y1": 52.1,
+          "x2": 92.7,
+          "y2": 52.1
+        },
+        {
+          "x1": 92.7,
+          "y1": 52.1,
+          "x2": 102.0,
+          "y2": 68.3
+        }
+      ]
+    },
+    "name": "(E)-hept-3-ene + mCPBA"
+  },
+  "u5-qd-acid-base": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 27.6,
+          "y1": 55.7,
+          "x2": 44.9,
+          "y2": 45.7
+        },
+        {
+          "x1": 44.9,
+          "y1": 45.7,
+          "x2": 62.2,
+          "y2": 55.7
+        },
+        {
+          "x1": 62.2,
+          "y1": 55.7,
+          "x2": 79.6,
+          "y2": 45.7
+        },
+        {
+          "x1": 79.6,
+          "y1": 45.7,
+          "x2": 92.4,
+          "y2": 61.1
+        },
+        {
+          "x1": 79.6,
+          "y1": 45.7,
+          "x2": 92.4,
+          "y2": 30.4
+        },
+        {
+          "x1": 92.4,
+          "y1": 30.4,
+          "x2": 78.6,
+          "y2": 28.0
+        },
+        {
+          "x1": 74.8,
+          "y1": 32.6,
+          "x2": 79.6,
+          "y2": 45.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 72.7,
+          "y": 31.9,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "2-methyl-2-propyloxirane, CH₃OH, H⁺"
+  },
+  "u5-qd-meso": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 29.4,
+          "x2": 93.6,
+          "y2": 44.0
+        },
+        {
+          "x1": 93.6,
+          "y1": 44.0,
+          "x2": 76.8,
+          "y2": 44.0
+        },
+        {
+          "x1": 76.8,
+          "y1": 44.0,
+          "x2": 68.5,
+          "y2": 58.6
+        },
+        {
+          "x1": 68.5,
+          "y1": 58.6,
+          "x2": 51.7,
+          "y2": 58.6,
+          "order": 2
+        },
+        {
+          "x1": 51.7,
+          "y1": 58.6,
+          "x2": 43.2,
+          "y2": 44.1
+        },
+        {
+          "x1": 43.2,
+          "y1": 44.1,
+          "x2": 26.4,
+          "y2": 44.1
+        },
+        {
+          "x1": 26.4,
+          "y1": 44.1,
+          "x2": 18.0,
+          "y2": 29.6
+        }
+      ]
+    },
+    "name": "(Z)-oct-4-ene + OsO₄"
+  },
+  "u5-qd-anti": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.9,
+          "y1": 45.7,
+          "x2": 36.3,
+          "y2": 55.7
+        },
+        {
+          "x1": 36.3,
+          "y1": 55.7,
+          "x2": 53.6,
+          "y2": 45.7
+        },
+        {
+          "x1": 53.6,
+          "y1": 45.7,
+          "x2": 70.9,
+          "y2": 55.7
+        },
+        {
+          "x1": 70.9,
+          "y1": 55.7,
+          "x2": 88.2,
+          "y2": 45.7
+        },
+        {
+          "x1": 88.2,
+          "y1": 45.7,
+          "x2": 101.1,
+          "y2": 61.1,
+          "stereo": "wedge"
+        },
+        {
+          "x1": 88.2,
+          "y1": 45.7,
+          "x2": 101.1,
+          "y2": 30.4
+        },
+        {
+          "x1": 101.1,
+          "y1": 30.4,
+          "x2": 87.3,
+          "y2": 28.0
+        },
+        {
+          "x1": 83.4,
+          "y1": 32.6,
+          "x2": 88.2,
+          "y2": 45.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 81.4,
+          "y": 31.9,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "(2S)-2-butyl-2-methyloxirane, CH₃OH, H⁺"
+  },
+  "u5-qd-space-dh": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 55.9,
+          "y1": 19.2,
+          "x2": 55.9,
+          "y2": 39.2
+        },
+        {
+          "x1": 55.9,
+          "y1": 39.2,
+          "x2": 42.0,
+          "y2": 37.8
+        },
+        {
+          "x1": 55.9,
+          "y1": 39.2,
+          "x2": 51.8,
+          "y2": 58.8
+        },
+        {
+          "x1": 51.8,
+          "y1": 58.8,
+          "x2": 69.1,
+          "y2": 68.8
+        },
+        {
+          "x1": 69.1,
+          "y1": 68.8,
+          "x2": 84.0,
+          "y2": 55.4
+        },
+        {
+          "x1": 84.0,
+          "y1": 55.4,
+          "x2": 75.8,
+          "y2": 37.1
+        },
+        {
+          "x1": 75.8,
+          "y1": 37.1,
+          "x2": 55.9,
+          "y2": 39.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 36.0,
+          "y": 42.1,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "1-methylcyclopentanol, two steps"
+  },
+  "u5-qd-space-pg": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.6,
+            "y1": 46.0,
+            "x2": 42.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 89.4,
+            "y2": 46.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.4,
+            "y": 54.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 54.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-bromopropan-1-ol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.6,
+            "y1": 19.7,
+            "x2": 36.7,
+            "y2": 19.7
+          },
+          {
+            "x1": 36.7,
+            "y1": 19.7,
+            "x2": 46.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
+          },
+          {
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 92.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 99.2,
+            "y2": 63.4
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 24.7,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 73.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "the target"
+    }
+  },
+  "u5-qd-matched-pair": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.0,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 54.0,
+          "x2": 51.4,
+          "y2": 34.0,
+          "order": 2
+        },
+        {
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 34.0,
+          "y2": 24.0
+        },
+        {
+          "x1": 51.4,
+          "y1": 34.0,
+          "x2": 68.7,
+          "y2": 24.0
+        },
+        {
+          "x1": 68.7,
+          "y1": 24.0,
+          "x2": 86.0,
+          "y2": 34.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 34.0,
+          "x2": 86.0,
+          "y2": 54.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 54.0,
+          "x2": 68.6,
+          "y2": 64.0
+        },
+        {
+          "x1": 68.6,
+          "y1": 64.0,
+          "x2": 51.3,
+          "y2": 54.0
+        }
+      ]
+    },
+    "name": "1,2-dimethylcyclohexene, two routes"
+  },
+  "u5-qd-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 86.0,
+          "y1": 29.0,
+          "x2": 86.0,
+          "y2": 49.0
+        },
+        {
+          "x1": 86.0,
+          "y1": 49.0,
+          "x2": 68.7,
+          "y2": 59.0,
+          "order": 2
+        },
+        {
+          "x1": 68.7,
+          "y1": 59.0,
+          "x2": 51.3,
+          "y2": 49.0
+        },
+        {
+          "x1": 51.3,
+          "y1": 49.0,
+          "x2": 34.0,
+          "y2": 59.0
+        }
+      ]
+    },
+    "name": "(Z)-pent-2-ene, mCPBA, then H₃O⁺"
   }
 };
 
@@ -10694,34 +18684,34 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -10735,35 +18725,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1,
             "stereo": "wedge"
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -10775,35 +18765,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1,
             "stereo": "hash"
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -10994,40 +18984,40 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 19.0,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 39.2,
-            "y2": 42.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9
           }
         ],
         "labels": [
           {
-            "x": 34.0,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "Br",
             "size": 13
           }
@@ -11039,29 +19029,29 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
           },
           {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 60.0,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 39.0,
+            "y2": 34.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 42.7,
-            "y2": 48.9
+            "y2": 24.0
           }
         ]
       },
@@ -11073,40 +19063,40 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 19.0,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 39.2,
-            "y2": 42.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9
           }
         ],
         "labels": [
           {
-            "x": 34.0,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "Br",
             "size": 13
           }
@@ -11163,29 +19153,29 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
           },
           {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 60.0,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 39.0,
+            "y2": 34.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 42.7,
-            "y2": 48.9
+            "y2": 24.0
           }
         ]
       },
@@ -11197,40 +19187,40 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 19.0,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 39.2,
-            "y2": 42.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9
           }
         ],
         "labels": [
           {
-            "x": 34.0,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "OH",
             "size": 13
           }
@@ -11242,34 +19232,34 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "OH",
             "size": 13
           }
@@ -11799,35 +19789,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1,
             "stereo": "wedge"
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "Cl",
             "size": 13
           }
@@ -11841,42 +19831,42 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 72.3,
-            "y1": 69.0,
-            "x2": 72.4,
-            "y2": 54.7
+            "x1": 34.0,
+            "y1": 68.9,
+            "x2": 51.3,
+            "y2": 59.0
           },
           {
-            "x1": 72.4,
-            "y1": 54.7,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 51.3,
+            "y1": 59.0,
+            "x2": 51.4,
+            "y2": 39.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 47.6,
-            "y2": 54.7,
+            "x1": 51.4,
+            "y1": 39.0,
+            "x2": 34.0,
+            "y2": 28.9,
             "stereo": "hash"
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 33.3
+            "x1": 51.4,
+            "y1": 39.0,
+            "x2": 68.7,
+            "y2": 29.0
           },
           {
-            "x1": 60.0,
-            "y1": 33.3,
-            "x2": 60.1,
-            "y2": 23.3,
+            "x1": 68.7,
+            "y1": 29.0,
+            "x2": 80.8,
+            "y2": 22.0,
             "order": 3
           }
         ],
         "labels": [
           {
-            "x": 60.1,
-            "y": 24.0,
+            "x": 86.0,
+            "y": 24.1,
             "t": "N",
             "size": 13
           }
@@ -11888,42 +19878,42 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 72.3,
-            "y1": 69.0,
-            "x2": 72.4,
-            "y2": 54.7
+            "x1": 34.0,
+            "y1": 68.9,
+            "x2": 51.3,
+            "y2": 59.0
           },
           {
-            "x1": 72.4,
-            "y1": 54.7,
-            "x2": 60.0,
-            "y2": 47.6
+            "x1": 51.3,
+            "y1": 59.0,
+            "x2": 51.4,
+            "y2": 39.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 47.6,
-            "y2": 54.7,
+            "x1": 51.4,
+            "y1": 39.0,
+            "x2": 34.0,
+            "y2": 28.9,
             "stereo": "wedge"
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 33.3
+            "x1": 51.4,
+            "y1": 39.0,
+            "x2": 68.7,
+            "y2": 29.0
           },
           {
-            "x1": 60.0,
-            "y1": 33.3,
-            "x2": 60.1,
-            "y2": 23.3,
+            "x1": 68.7,
+            "y1": 29.0,
+            "x2": 80.8,
+            "y2": 22.0,
             "order": 3
           }
         ],
         "labels": [
           {
-            "x": 60.1,
-            "y": 24.0,
+            "x": 86.0,
+            "y": 24.1,
             "t": "N",
             "size": 13
           }
@@ -11963,35 +19953,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1,
             "stereo": "wedge"
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -12003,35 +19993,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1,
             "stereo": "hash"
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -12394,94 +20384,94 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 19.0,
-            "x2": 77.4,
-            "y2": 24.0
+            "x1": 102.0,
+            "y1": 36.0,
+            "x2": 102.0,
+            "y2": 52.2
           },
           {
-            "x1": 77.4,
-            "y1": 24.0,
-            "x2": 77.4,
-            "y2": 34.0
+            "x1": 102.0,
+            "y1": 52.2,
+            "x2": 88.0,
+            "y2": 60.2
           },
           {
-            "x1": 77.4,
-            "y1": 34.0,
-            "x2": 68.7,
-            "y2": 39.0
+            "x1": 88.0,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 52.1
           },
           {
-            "x1": 68.7,
-            "y1": 39.0,
-            "x2": 68.7,
-            "y2": 46.0
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 64.2,
+            "y2": 57.7
           },
           {
-            "x1": 66.1,
-            "y1": 50.5,
-            "x2": 60.0,
-            "y2": 54.0
+            "x1": 55.8,
+            "y1": 57.7,
+            "x2": 46.0,
+            "y2": 52.1
           },
           {
-            "x1": 60.0,
-            "y1": 54.0,
-            "x2": 51.3,
-            "y2": 49.0
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 46.0,
+            "y2": 35.9
           },
           {
-            "x1": 51.3,
-            "y1": 49.0,
-            "x2": 42.6,
-            "y2": 54.0
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 32.0,
+            "y2": 27.8
           },
           {
-            "x1": 42.6,
-            "y1": 54.0,
-            "x2": 42.6,
-            "y2": 64.0
+            "x1": 32.0,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 35.8
           },
           {
-            "x1": 42.6,
-            "y1": 64.0,
-            "x2": 51.3,
-            "y2": 69.0
+            "x1": 18.0,
+            "y1": 35.8,
+            "x2": 18.0,
+            "y2": 52.0
           },
           {
-            "x1": 51.3,
-            "y1": 69.0,
-            "x2": 60.0,
-            "y2": 64.0
+            "x1": 18.0,
+            "y1": 52.0,
+            "x2": 32.0,
+            "y2": 60.1
           },
           {
-            "x1": 68.7,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 34.0
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 35.9
           },
           {
-            "x1": 60.0,
-            "y1": 34.0,
-            "x2": 60.0,
-            "y2": 24.0
+            "x1": 74.0,
+            "y1": 35.9,
+            "x2": 88.0,
+            "y2": 27.9
           },
           {
-            "x1": 60.0,
-            "y1": 24.0,
-            "x2": 68.7,
-            "y2": 19.0
+            "x1": 88.0,
+            "y1": 27.9,
+            "x2": 102.0,
+            "y2": 36.0
           },
           {
-            "x1": 60.0,
-            "y1": 64.0,
-            "x2": 60.0,
-            "y2": 54.0
+            "x1": 32.0,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 52.1
           }
         ],
         "labels": [
           {
-            "x": 68.7,
-            "y": 54.0,
+            "x": 60.0,
+            "y": 65.2,
             "t": "O",
             "size": 13
           }
@@ -12495,29 +20485,29 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
           },
           {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 60.0,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 39.0,
+            "y2": 34.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 42.7,
-            "y2": 48.9
+            "y2": 24.0
           }
         ]
       },
@@ -12559,29 +20549,29 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0,
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 42.7,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           }
         ]
       },
@@ -12745,35 +20735,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 19.0,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           }
         ]
       },
@@ -12821,35 +20811,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 19.0,
-            "x2": 68.6,
-            "y2": 39.0,
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
           }
         ]
       },
@@ -12899,35 +20889,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 19.0,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           }
         ]
       },
@@ -12937,35 +20927,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 19.0,
-            "x2": 68.6,
-            "y2": 39.0,
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
           }
         ]
       },
@@ -13016,34 +21006,34 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "OH",
             "size": 13
           }
@@ -13282,41 +21272,41 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 47.9,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.0,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.1,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 42.7,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 60.1,
-            "y": 74.0,
+            "x": 40.1,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -13442,35 +21432,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 47.9,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 42.7,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           }
@@ -13484,35 +21474,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 47.9,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 42.7,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           }
@@ -13564,53 +21554,53 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 25.4,
-            "y1": 49.1,
-            "x2": 42.7,
-            "y2": 39.1
+            "x1": 30.0,
+            "y1": 26.8,
+            "x2": 50.0,
+            "y2": 26.7
           },
           {
-            "x1": 42.7,
-            "y1": 39.1,
+            "x1": 50.0,
+            "y1": 26.7,
             "x2": 60.0,
-            "y2": 49.0
+            "y2": 44.0
           },
           {
             "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.0,
-            "y2": 69.0
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 61.4
           },
           {
             "x1": 60.0,
-            "y1": 49.0,
-            "x2": 77.3,
-            "y2": 39.0
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 44.0
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 77.3,
-            "y2": 25.0,
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 87.0,
+            "y2": 31.8,
             "order": 2
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 89.4,
-            "y2": 46.0
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 87.0,
+            "y2": 56.1
           }
         ],
         "labels": [
           {
-            "x": 77.2,
-            "y": 24.0,
+            "x": 90.0,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 94.6,
-            "y": 53.9,
+            "x": 90.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -13703,47 +21693,47 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 19.0,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 39.2,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 34.0,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -13757,59 +21747,59 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
-            "x2": 60.0,
-            "y2": 26.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.1,
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0
           },
           {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
           },
           {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0
           },
           {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
           },
           {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "O",
             "size": 13
           }
@@ -13821,71 +21811,71 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 51.3,
-            "y1": 21.2,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 68.6,
-            "y2": 21.1
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -14014,58 +22004,58 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "OH",
             "size": 13
           }
@@ -14427,47 +22417,47 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 97.0,
-            "y1": 42.1,
-            "x2": 85.2,
-            "y2": 48.9,
+            "x1": 94.0,
+            "y1": 61.3,
+            "x2": 80.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 102.0,
-            "y": 44.2,
+            "x": 100.0,
+            "y": 66.4,
             "t": "O",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "Br",
             "size": 13
           }
@@ -14601,82 +22591,82 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 40.6,
-            "x2": 30.0,
-            "y2": 47.5
+            "x1": 22.7,
+            "y1": 19.0,
+            "x2": 29.6,
+            "y2": 31.0
           },
           {
-            "x1": 30.0,
-            "y1": 47.5,
-            "x2": 42.0,
-            "y2": 40.6
+            "x1": 29.6,
+            "y1": 31.0,
+            "x2": 43.5,
+            "y2": 31.0
           },
           {
-            "x1": 42.0,
-            "y1": 40.6,
-            "x2": 54.0,
-            "y2": 47.5
+            "x1": 43.5,
+            "y1": 31.0,
+            "x2": 50.5,
+            "y2": 43.1
           },
           {
-            "x1": 54.0,
-            "y1": 47.5,
-            "x2": 62.4,
-            "y2": 42.6
+            "x1": 50.5,
+            "y1": 43.1,
+            "x2": 60.2,
+            "y2": 43.1
           },
           {
-            "x1": 69.6,
-            "y1": 42.6,
-            "x2": 74.4,
-            "y2": 45.4
+            "x1": 66.5,
+            "y1": 46.7,
+            "x2": 69.3,
+            "y2": 51.5
           },
           {
-            "x1": 80.1,
-            "y1": 51.1,
-            "x2": 84.9,
-            "y2": 59.5
+            "x1": 71.4,
+            "y1": 59.3,
+            "x2": 71.4,
+            "y2": 69.0
           },
           {
-            "x1": 75.9,
-            "y1": 51.1,
-            "x2": 71.1,
-            "y2": 59.5
+            "x1": 67.8,
+            "y1": 57.2,
+            "x2": 59.3,
+            "y2": 62.1
           },
           {
-            "x1": 81.6,
-            "y1": 45.4,
-            "x2": 90.0,
-            "y2": 40.5
+            "x1": 75.5,
+            "y1": 55.1,
+            "x2": 85.3,
+            "y2": 55.1
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 83.1,
-            "y2": 28.5
+            "x1": 85.3,
+            "y1": 55.1,
+            "x2": 85.3,
+            "y2": 41.2
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 96.9,
-            "y2": 28.5
+            "x1": 85.3,
+            "y1": 55.1,
+            "x2": 97.3,
+            "y2": 48.1
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 102.0,
-            "y2": 47.5
+            "x1": 85.3,
+            "y1": 55.1,
+            "x2": 92.2,
+            "y2": 67.1
           }
         ],
         "labels": [
           {
-            "x": 66.0,
-            "y": 45.5,
+            "x": 64.4,
+            "y": 48.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 78.0,
-            "y": 52.5,
+            "x": 71.4,
+            "y": 60.1,
             "t": "Si",
             "size": 13
           }
@@ -14846,82 +22836,82 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 40.6,
-            "x2": 30.0,
-            "y2": 47.5
+            "x1": 22.7,
+            "y1": 19.0,
+            "x2": 29.6,
+            "y2": 31.0
           },
           {
-            "x1": 30.0,
-            "y1": 47.5,
-            "x2": 42.0,
-            "y2": 40.6
+            "x1": 29.6,
+            "y1": 31.0,
+            "x2": 43.5,
+            "y2": 31.0
           },
           {
-            "x1": 42.0,
-            "y1": 40.6,
-            "x2": 54.0,
-            "y2": 47.5
+            "x1": 43.5,
+            "y1": 31.0,
+            "x2": 50.5,
+            "y2": 43.1
           },
           {
-            "x1": 54.0,
-            "y1": 47.5,
-            "x2": 62.4,
-            "y2": 42.6
+            "x1": 50.5,
+            "y1": 43.1,
+            "x2": 60.2,
+            "y2": 43.1
           },
           {
-            "x1": 69.6,
-            "y1": 42.6,
-            "x2": 74.4,
-            "y2": 45.4
+            "x1": 66.5,
+            "y1": 46.7,
+            "x2": 69.3,
+            "y2": 51.5
           },
           {
-            "x1": 80.1,
-            "y1": 51.1,
-            "x2": 84.9,
-            "y2": 59.5
+            "x1": 71.4,
+            "y1": 59.3,
+            "x2": 71.4,
+            "y2": 69.0
           },
           {
-            "x1": 75.9,
-            "y1": 51.1,
-            "x2": 71.1,
-            "y2": 59.5
+            "x1": 67.8,
+            "y1": 57.2,
+            "x2": 59.3,
+            "y2": 62.1
           },
           {
-            "x1": 81.6,
-            "y1": 45.4,
-            "x2": 90.0,
-            "y2": 40.5
+            "x1": 75.5,
+            "y1": 55.1,
+            "x2": 85.3,
+            "y2": 55.1
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 83.1,
-            "y2": 28.5
+            "x1": 85.3,
+            "y1": 55.1,
+            "x2": 85.3,
+            "y2": 41.2
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 96.9,
-            "y2": 28.5
+            "x1": 85.3,
+            "y1": 55.1,
+            "x2": 97.3,
+            "y2": 48.1
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 102.0,
-            "y2": 47.5
+            "x1": 85.3,
+            "y1": 55.1,
+            "x2": 92.2,
+            "y2": 67.1
           }
         ],
         "labels": [
           {
-            "x": 66.0,
-            "y": 45.5,
+            "x": 64.4,
+            "y": 48.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 78.0,
-            "y": 52.5,
+            "x": 71.4,
+            "y": 60.1,
             "t": "Si",
             "size": 13
           }
@@ -14935,103 +22925,103 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 56.7,
-            "y1": 69.0,
-            "x2": 63.4,
-            "y2": 65.1,
+            "x1": 18.0,
+            "y1": 61.4,
+            "x2": 30.0,
+            "y2": 68.3,
             "order": 2
           },
           {
-            "x1": 63.4,
-            "y1": 65.1,
-            "x2": 63.4,
-            "y2": 57.5
+            "x1": 30.0,
+            "y1": 68.3,
+            "x2": 42.0,
+            "y2": 61.4
           },
           {
-            "x1": 63.4,
-            "y1": 57.5,
-            "x2": 56.7,
-            "y2": 53.6,
+            "x1": 42.0,
+            "y1": 61.4,
+            "x2": 42.0,
+            "y2": 47.5,
             "order": 2
           },
           {
-            "x1": 56.7,
-            "y1": 53.6,
-            "x2": 56.7,
-            "y2": 45.9
+            "x1": 42.0,
+            "y1": 47.5,
+            "x2": 54.0,
+            "y2": 40.5
           },
           {
-            "x1": 56.7,
-            "y1": 45.9,
-            "x2": 61.3,
-            "y2": 43.2
+            "x1": 54.0,
+            "y1": 40.5,
+            "x2": 62.4,
+            "y2": 45.4
           },
           {
-            "x1": 63.3,
-            "y1": 39.8,
-            "x2": 63.3,
-            "y2": 34.4
+            "x1": 69.6,
+            "y1": 45.4,
+            "x2": 78.0,
+            "y2": 40.5
           },
           {
-            "x1": 63.3,
-            "y1": 34.4,
-            "x2": 56.6,
-            "y2": 30.5
+            "x1": 78.0,
+            "y1": 40.5,
+            "x2": 78.0,
+            "y2": 26.6
           },
           {
-            "x1": 56.6,
-            "y1": 30.5,
-            "x2": 56.6,
-            "y2": 22.9
+            "x1": 78.0,
+            "y1": 26.6,
+            "x2": 90.0,
+            "y2": 19.7
           },
           {
-            "x1": 56.6,
-            "y1": 22.9,
-            "x2": 63.3,
-            "y2": 19.0
+            "x1": 90.0,
+            "y1": 19.7,
+            "x2": 102.0,
+            "y2": 26.6
           },
           {
-            "x1": 63.3,
-            "y1": 19.0,
-            "x2": 69.9,
-            "y2": 22.8
+            "x1": 102.0,
+            "y1": 26.6,
+            "x2": 102.0,
+            "y2": 40.5
           },
           {
-            "x1": 69.9,
-            "y1": 22.8,
-            "x2": 70.0,
-            "y2": 30.5
+            "x1": 102.0,
+            "y1": 40.5,
+            "x2": 90.0,
+            "y2": 47.4
           },
           {
-            "x1": 56.7,
-            "y1": 53.6,
-            "x2": 50.0,
-            "y2": 57.5
+            "x1": 42.0,
+            "y1": 47.5,
+            "x2": 30.0,
+            "y2": 40.6
           },
           {
-            "x1": 50.0,
-            "y1": 57.5,
-            "x2": 50.1,
-            "y2": 65.2,
+            "x1": 30.0,
+            "y1": 40.6,
+            "x2": 18.0,
+            "y2": 47.5,
             "order": 2
           },
           {
-            "x1": 50.1,
-            "y1": 65.2,
-            "x2": 56.7,
-            "y2": 69.0
+            "x1": 18.0,
+            "y1": 47.5,
+            "x2": 18.0,
+            "y2": 61.4
           },
           {
-            "x1": 70.0,
-            "y1": 30.5,
-            "x2": 63.3,
-            "y2": 34.4
+            "x1": 90.0,
+            "y1": 47.4,
+            "x2": 78.0,
+            "y2": 40.5
           }
         ],
         "labels": [
           {
-            "x": 63.3,
-            "y": 47.1,
+            "x": 66.0,
+            "y": 52.5,
             "t": "O",
             "size": 13
           }
@@ -15267,61 +23257,61 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 54.0,
+            "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "OH",
             "size": 13
           }
@@ -15440,97 +23430,97 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 20.8,
-            "y1": 53.1,
-            "x2": 27.3,
-            "y2": 49.3
+            "x1": 21.4,
+            "y1": 24.6,
+            "x2": 29.2,
+            "y2": 24.6
           },
           {
-            "x1": 27.3,
-            "y1": 49.3,
-            "x2": 36.7,
-            "y2": 54.7
+            "x1": 29.2,
+            "y1": 24.6,
+            "x2": 34.8,
+            "y2": 34.3
           },
           {
-            "x1": 36.7,
-            "y1": 54.7,
+            "x1": 34.8,
+            "y1": 34.3,
             "x2": 46.0,
-            "y2": 49.4
+            "y2": 34.3
           },
           {
             "x1": 46.0,
-            "y1": 49.4,
-            "x2": 55.3,
-            "y2": 54.7
+            "y1": 34.3,
+            "x2": 51.6,
+            "y2": 44.0
           },
           {
-            "x1": 55.3,
-            "y1": 54.7,
-            "x2": 61.9,
-            "y2": 51.0
+            "x1": 51.6,
+            "y1": 44.0,
+            "x2": 59.4,
+            "y2": 44.0
           },
           {
-            "x1": 67.5,
-            "y1": 51.0,
-            "x2": 74.0,
-            "y2": 54.8
+            "x1": 64.5,
+            "y1": 46.9,
+            "x2": 68.4,
+            "y2": 53.7
           },
           {
-            "x1": 74.0,
-            "y1": 54.8,
-            "x2": 83.3,
-            "y2": 49.4
+            "x1": 68.4,
+            "y1": 53.7,
+            "x2": 79.6,
+            "y2": 53.7
           },
           {
-            "x1": 83.3,
-            "y1": 49.4,
-            "x2": 92.7,
-            "y2": 54.8,
+            "x1": 79.6,
+            "y1": 53.7,
+            "x2": 85.2,
+            "y2": 63.4,
             "order": 2
           },
           {
-            "x1": 92.7,
-            "y1": 54.8,
+            "x1": 85.2,
+            "y1": 63.4,
+            "x2": 96.4,
+            "y2": 63.4
+          },
+          {
+            "x1": 96.4,
+            "y1": 63.4,
             "x2": 102.0,
-            "y2": 49.4
+            "y2": 53.7,
+            "order": 2
           },
           {
             "x1": 102.0,
-            "y1": 49.4,
-            "x2": 102.0,
-            "y2": 38.6,
+            "y1": 53.7,
+            "x2": 96.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 96.4,
+            "y1": 44.0,
+            "x2": 85.2,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 102.0,
-            "y1": 38.6,
-            "x2": 92.7,
-            "y2": 33.2
-          },
-          {
-            "x1": 92.7,
-            "y1": 33.2,
-            "x2": 83.3,
-            "y2": 38.6,
-            "order": 2
-          },
-          {
-            "x1": 83.3,
-            "y1": 38.6,
-            "x2": 83.3,
-            "y2": 49.4
+            "x1": 85.2,
+            "y1": 44.0,
+            "x2": 79.6,
+            "y2": 53.7
           }
         ],
         "labels": [
           {
             "x": 18.0,
-            "y": 59.7,
+            "y": 29.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 64.7,
-            "y": 54.4,
+            "x": 62.8,
+            "y": 49.0,
             "t": "O",
             "size": 13
           }
@@ -15542,46 +23532,46 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 97.0,
-            "y1": 42.1,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 94.0,
+            "y1": 61.3,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 102.0,
-            "y": 44.2,
+            "x": 100.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           }
@@ -15593,94 +23583,94 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 85.4,
-            "y1": 30.5,
-            "x2": 91.5,
-            "y2": 41.0
+            "x1": 90.6,
+            "y1": 41.3,
+            "x2": 90.6,
+            "y2": 54.5
           },
           {
-            "x1": 91.5,
-            "y1": 41.0,
-            "x2": 97.6,
-            "y2": 30.5
-          },
-          {
-            "x1": 91.5,
-            "y1": 41.0,
+            "x1": 90.6,
+            "y1": 54.5,
             "x2": 102.0,
-            "y2": 47.0
+            "y2": 47.9
           },
           {
-            "x1": 91.5,
-            "y1": 41.0,
-            "x2": 84.1,
-            "y2": 45.2
+            "x1": 90.6,
+            "y1": 54.5,
+            "x2": 97.2,
+            "y2": 65.9
           },
           {
-            "x1": 82.8,
-            "y1": 50.2,
-            "x2": 87.1,
-            "y2": 57.5
+            "x1": 90.6,
+            "y1": 54.5,
+            "x2": 81.3,
+            "y2": 54.5
           },
           {
-            "x1": 79.2,
-            "y1": 50.2,
-            "x2": 74.9,
-            "y2": 57.5
+            "x1": 77.4,
+            "y1": 58.5,
+            "x2": 77.4,
+            "y2": 67.7
           },
           {
-            "x1": 77.8,
-            "y1": 45.2,
-            "x2": 73.6,
-            "y2": 42.8
+            "x1": 74.0,
+            "y1": 56.5,
+            "x2": 66.0,
+            "y2": 61.1
           },
           {
-            "x1": 67.3,
-            "y1": 42.8,
-            "x2": 60.0,
-            "y2": 47.1
+            "x1": 75.4,
+            "y1": 51.1,
+            "x2": 72.8,
+            "y2": 46.5
           },
           {
-            "x1": 60.0,
-            "y1": 47.1,
-            "x2": 49.5,
-            "y2": 41.0
+            "x1": 66.8,
+            "y1": 43.1,
+            "x2": 57.6,
+            "y2": 43.1
           },
           {
-            "x1": 49.5,
-            "y1": 41.0,
-            "x2": 39.0,
-            "y2": 47.1
+            "x1": 57.6,
+            "y1": 43.1,
+            "x2": 51.0,
+            "y2": 31.7
           },
           {
-            "x1": 39.0,
-            "y1": 47.1,
-            "x2": 28.5,
-            "y2": 41.0
+            "x1": 51.0,
+            "y1": 31.7,
+            "x2": 37.8,
+            "y2": 31.7
           },
           {
-            "x1": 28.5,
-            "y1": 41.0,
-            "x2": 21.1,
-            "y2": 45.3
+            "x1": 37.8,
+            "y1": 31.7,
+            "x2": 31.2,
+            "y2": 20.3
+          },
+          {
+            "x1": 31.2,
+            "y1": 20.3,
+            "x2": 22.0,
+            "y2": 20.3
           }
         ],
         "labels": [
           {
-            "x": 81.0,
-            "y": 52.0,
+            "x": 77.4,
+            "y": 59.5,
             "t": "Si",
             "size": 13
           },
           {
-            "x": 70.5,
-            "y": 46.0,
+            "x": 70.8,
+            "y": 48.1,
             "t": "O",
             "size": 13
           },
           {
             "x": 18.0,
-            "y": 52.1,
+            "y": 25.3,
             "t": "OH",
             "size": 13
           }
@@ -15695,81 +23685,81 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 58.0,
-            "x2": 30.0,
-            "y2": 51.0
+            "y1": 26.0,
+            "x2": 32.0,
+            "y2": 25.9
           },
           {
-            "x1": 30.0,
-            "y1": 51.0,
-            "x2": 42.0,
-            "y2": 57.9
+            "x1": 32.0,
+            "y1": 25.9,
+            "x2": 39.0,
+            "y2": 38.0
           },
           {
-            "x1": 42.0,
-            "y1": 57.9,
-            "x2": 54.0,
-            "y2": 50.9
+            "x1": 39.0,
+            "y1": 38.0,
+            "x2": 53.0,
+            "y2": 38.0
           },
           {
-            "x1": 54.0,
-            "y1": 50.9,
-            "x2": 62.4,
-            "y2": 55.8
+            "x1": 53.0,
+            "y1": 38.0,
+            "x2": 57.9,
+            "y2": 46.4
           },
           {
-            "x1": 69.6,
-            "y1": 55.7,
-            "x2": 78.0,
-            "y2": 50.8
+            "x1": 64.2,
+            "y1": 50.0,
+            "x2": 74.0,
+            "y2": 50.0
           },
           {
-            "x1": 78.0,
-            "y1": 50.8,
-            "x2": 77.9,
-            "y2": 37.0
+            "x1": 74.0,
+            "y1": 50.0,
+            "x2": 81.0,
+            "y2": 37.9
           },
           {
-            "x1": 77.9,
-            "y1": 37.0,
-            "x2": 89.9,
-            "y2": 30.0
+            "x1": 81.0,
+            "y1": 37.9,
+            "x2": 95.0,
+            "y2": 37.8
           },
           {
-            "x1": 89.9,
-            "y1": 30.0,
+            "x1": 95.0,
+            "y1": 37.8,
             "x2": 102.0,
-            "y2": 36.9
+            "y2": 49.9
           },
           {
             "x1": 102.0,
-            "y1": 36.9,
-            "x2": 102.0,
-            "y2": 50.8
+            "y1": 49.9,
+            "x2": 95.0,
+            "y2": 62.0
           },
           {
-            "x1": 102.0,
-            "y1": 50.8,
-            "x2": 93.6,
-            "y2": 55.6
+            "x1": 95.0,
+            "y1": 62.0,
+            "x2": 85.3,
+            "y2": 62.1
           },
           {
-            "x1": 86.4,
-            "y1": 55.7,
-            "x2": 78.0,
-            "y2": 50.8
+            "x1": 79.0,
+            "y1": 58.5,
+            "x2": 74.0,
+            "y2": 50.0
           }
         ],
         "labels": [
           {
-            "x": 66.0,
-            "y": 62.8,
+            "x": 60.0,
+            "y": 55.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 90.0,
-            "y": 62.7,
+            "x": 81.1,
+            "y": 67.1,
             "t": "O",
             "size": 13
           }
@@ -15782,81 +23772,81 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 58.0,
-            "x2": 30.0,
-            "y2": 51.0
+            "y1": 26.0,
+            "x2": 32.0,
+            "y2": 25.9
           },
           {
-            "x1": 30.0,
-            "y1": 51.0,
-            "x2": 42.0,
-            "y2": 57.9
+            "x1": 32.0,
+            "y1": 25.9,
+            "x2": 39.0,
+            "y2": 38.0
           },
           {
-            "x1": 42.0,
-            "y1": 57.9,
-            "x2": 54.0,
-            "y2": 50.9
+            "x1": 39.0,
+            "y1": 38.0,
+            "x2": 53.0,
+            "y2": 38.0
           },
           {
-            "x1": 54.0,
-            "y1": 50.9,
-            "x2": 62.4,
-            "y2": 55.8
+            "x1": 53.0,
+            "y1": 38.0,
+            "x2": 57.9,
+            "y2": 46.4
           },
           {
-            "x1": 69.6,
-            "y1": 55.7,
-            "x2": 78.0,
-            "y2": 50.8
+            "x1": 64.2,
+            "y1": 50.0,
+            "x2": 74.0,
+            "y2": 50.0
           },
           {
-            "x1": 78.0,
-            "y1": 50.8,
-            "x2": 90.0,
-            "y2": 57.7
+            "x1": 74.0,
+            "y1": 50.0,
+            "x2": 81.1,
+            "y2": 62.1
           },
           {
-            "x1": 90.0,
-            "y1": 57.7,
+            "x1": 81.1,
+            "y1": 62.1,
+            "x2": 95.0,
+            "y2": 62.0
+          },
+          {
+            "x1": 95.0,
+            "y1": 62.0,
             "x2": 102.0,
-            "y2": 50.8
+            "y2": 49.9
           },
           {
             "x1": 102.0,
-            "y1": 50.8,
-            "x2": 102.0,
-            "y2": 36.9
+            "y1": 49.9,
+            "x2": 97.1,
+            "y2": 41.4
           },
           {
-            "x1": 102.0,
-            "y1": 36.9,
-            "x2": 93.5,
-            "y2": 32.1
+            "x1": 90.8,
+            "y1": 37.8,
+            "x2": 81.0,
+            "y2": 37.9
           },
           {
-            "x1": 86.3,
-            "y1": 32.1,
-            "x2": 77.9,
-            "y2": 37.0
-          },
-          {
-            "x1": 77.9,
-            "y1": 37.0,
-            "x2": 78.0,
-            "y2": 50.8
+            "x1": 81.0,
+            "y1": 37.9,
+            "x2": 74.0,
+            "y2": 50.0
           }
         ],
         "labels": [
           {
-            "x": 66.0,
-            "y": 62.8,
+            "x": 60.0,
+            "y": 55.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 89.9,
-            "y": 35.0,
+            "x": 95.0,
+            "y": 42.8,
             "t": "O",
             "size": 13
           }
@@ -15909,84 +23899,84 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 36.2,
-            "y1": 34.9,
-            "x2": 36.2,
-            "y2": 53.2
+            "x1": 69.6,
+            "y1": 19.0,
+            "x2": 50.3,
+            "y2": 19.0
           },
           {
-            "x1": 36.2,
-            "y1": 53.2,
-            "x2": 52.1,
-            "y2": 62.3
+            "x1": 50.3,
+            "y1": 19.0,
+            "x2": 40.7,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 62.3,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 40.7,
+            "y1": 35.7,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 79.0,
-            "y2": 46.7
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 57.1,
+            "y2": 64.0
           },
           {
-            "x1": 79.0,
-            "y1": 41.3,
-            "x2": 67.9,
-            "y2": 34.9
+            "x1": 62.9,
+            "y1": 64.0,
+            "x2": 69.6,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 52.1,
-            "y2": 25.7
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 79.2,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 25.7,
-            "x2": 36.2,
-            "y2": 34.9
+            "x1": 79.2,
+            "y1": 35.7,
+            "x2": 69.6,
+            "y2": 19.0
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 74.3,
-            "y2": 64.2,
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 38.7,
+            "y2": 59.1,
             "stereo": "wedge"
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 74.3,
-            "y2": 23.8,
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 81.3,
+            "y2": 59.1,
             "stereo": "wedge"
           }
         ],
         "labels": [
           {
-            "x": 83.8,
-            "y": 49.0,
+            "x": 60.0,
+            "y": 74.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 77.1,
-            "y": 74.0,
+            "x": 33.7,
+            "y": 67.0,
             "t": "H",
             "size": 13
           },
           {
-            "x": 77.1,
-            "y": 24.0,
+            "x": 86.3,
+            "y": 66.9,
             "t": "H",
             "size": 13
           }
@@ -16129,42 +24119,42 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 72.5,
-            "y2": 69.0,
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 51.4,
+            "y2": 67.7,
             "stereo": "hash"
           },
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 52.2,
-            "y2": 46.8
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 44.3,
+            "y2": 35.6
           },
           {
-            "x1": 52.2,
-            "y1": 41.3,
-            "x2": 63.3,
-            "y2": 34.9
+            "x1": 47.3,
+            "y1": 30.4,
+            "x2": 61.3,
+            "y2": 30.3
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 72.5,
-            "y2": 19.0,
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 78.7,
+            "y2": 20.3,
             "stereo": "hash"
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 63.3,
-            "y2": 53.2
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 51.4,
+            "y2": 47.7
           }
         ],
         "labels": [
           {
-            "x": 47.5,
-            "y": 49.0,
+            "x": 41.3,
+            "y": 35.4,
             "t": "O",
             "size": 13
           }
@@ -16176,42 +24166,42 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 72.5,
-            "y2": 69.0,
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 51.4,
+            "y2": 67.7,
             "stereo": "hash"
           },
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 52.2,
-            "y2": 46.8
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 44.3,
+            "y2": 35.6
           },
           {
-            "x1": 52.2,
-            "y1": 41.3,
-            "x2": 63.3,
-            "y2": 34.9
+            "x1": 47.3,
+            "y1": 30.4,
+            "x2": 61.3,
+            "y2": 30.3
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 72.5,
-            "y2": 19.0,
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 78.7,
+            "y2": 20.3,
             "stereo": "wedge"
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 63.3,
-            "y2": 53.2
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 51.4,
+            "y2": 47.7
           }
         ],
         "labels": [
           {
-            "x": 47.5,
-            "y": 49.0,
+            "x": 41.3,
+            "y": 35.4,
             "t": "O",
             "size": 13
           }
@@ -16270,42 +24260,42 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 72.5,
-            "y2": 69.0,
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 51.4,
+            "y2": 67.7,
             "stereo": "hash"
           },
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 52.2,
-            "y2": 46.8
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 44.3,
+            "y2": 35.6
           },
           {
-            "x1": 52.2,
-            "y1": 41.3,
-            "x2": 63.3,
-            "y2": 34.9
+            "x1": 47.3,
+            "y1": 30.4,
+            "x2": 61.3,
+            "y2": 30.3
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 72.5,
-            "y2": 19.0,
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 78.7,
+            "y2": 20.3,
             "stereo": "wedge"
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 63.3,
-            "y2": 53.2
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 51.4,
+            "y2": 47.7
           }
         ],
         "labels": [
           {
-            "x": 47.5,
-            "y": 49.0,
+            "x": 41.3,
+            "y": 35.4,
             "t": "O",
             "size": 13
           }
@@ -16317,42 +24307,42 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 72.5,
-            "y2": 69.0,
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 51.4,
+            "y2": 67.7,
             "stereo": "hash"
           },
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 52.2,
-            "y2": 46.8
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 44.3,
+            "y2": 35.6
           },
           {
-            "x1": 52.2,
-            "y1": 41.3,
-            "x2": 63.3,
-            "y2": 34.9
+            "x1": 47.3,
+            "y1": 30.4,
+            "x2": 61.3,
+            "y2": 30.3
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 72.5,
-            "y2": 19.0,
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 78.7,
+            "y2": 20.3,
             "stereo": "hash"
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 63.3,
-            "y2": 53.2
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 51.4,
+            "y2": 47.7
           }
         ],
         "labels": [
           {
-            "x": 47.5,
-            "y": 49.0,
+            "x": 41.3,
+            "y": 35.4,
             "t": "O",
             "size": 13
           }
@@ -16364,35 +24354,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 47.9,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 42.7,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           }
@@ -16406,78 +24396,78 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 77.1,
-            "y2": 69.0,
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 33.7,
+            "y2": 62.0,
             "stereo": "wedge"
           },
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 52.1,
-            "y2": 62.3
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 40.7,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 62.3,
-            "x2": 36.2,
-            "y2": 53.2
+            "x1": 40.7,
+            "y1": 35.7,
+            "x2": 50.3,
+            "y2": 19.0
           },
           {
-            "x1": 36.2,
-            "y1": 53.2,
-            "x2": 36.2,
-            "y2": 34.9
+            "x1": 50.3,
+            "y1": 19.0,
+            "x2": 69.6,
+            "y2": 19.0
           },
           {
-            "x1": 36.2,
-            "y1": 34.9,
-            "x2": 52.1,
-            "y2": 25.7
+            "x1": 69.6,
+            "y1": 19.0,
+            "x2": 79.2,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 25.7,
-            "x2": 67.9,
-            "y2": 34.9
+            "x1": 79.2,
+            "y1": 35.7,
+            "x2": 69.6,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 79.0,
-            "y2": 41.3
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 62.9,
+            "y2": 64.0
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 79.0,
-            "y1": 46.7,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 57.1,
+            "y1": 64.0,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 74.3,
-            "y2": 23.8,
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 81.3,
+            "y2": 59.1,
             "stereo": "wedge"
           }
         ],
         "labels": [
           {
-            "x": 83.8,
-            "y": 49.0,
+            "x": 60.0,
+            "y": 74.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 77.1,
-            "y": 24.0,
+            "x": 86.3,
+            "y": 66.9,
             "t": "H",
             "size": 13
           }
@@ -16632,84 +24622,84 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 36.2,
-            "y1": 34.9,
-            "x2": 36.2,
-            "y2": 53.2
+            "x1": 69.6,
+            "y1": 19.0,
+            "x2": 50.3,
+            "y2": 19.0
           },
           {
-            "x1": 36.2,
-            "y1": 53.2,
-            "x2": 52.1,
-            "y2": 62.3
+            "x1": 50.3,
+            "y1": 19.0,
+            "x2": 40.7,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 62.3,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 40.7,
+            "y1": 35.7,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 79.0,
-            "y2": 46.7
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 57.1,
+            "y2": 64.0
           },
           {
-            "x1": 79.0,
-            "y1": 41.3,
-            "x2": 67.9,
-            "y2": 34.9
+            "x1": 62.9,
+            "y1": 64.0,
+            "x2": 69.6,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 52.1,
-            "y2": 25.7
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 79.2,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 25.7,
-            "x2": 36.2,
-            "y2": 34.9
+            "x1": 79.2,
+            "y1": 35.7,
+            "x2": 69.6,
+            "y2": 19.0
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 74.3,
-            "y2": 64.2,
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 38.7,
+            "y2": 59.1,
             "stereo": "wedge"
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 74.3,
-            "y2": 23.8,
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 81.3,
+            "y2": 59.1,
             "stereo": "wedge"
           }
         ],
         "labels": [
           {
-            "x": 83.8,
-            "y": 49.0,
+            "x": 60.0,
+            "y": 74.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 77.1,
-            "y": 74.0,
+            "x": 33.7,
+            "y": 67.0,
             "t": "H",
             "size": 13
           },
           {
-            "x": 77.1,
-            "y": 24.0,
+            "x": 86.3,
+            "y": 66.9,
             "t": "H",
             "size": 13
           }
@@ -16850,83 +24840,83 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 27.8,
-            "y1": 46.7,
-            "x2": 40.7,
-            "y2": 54.1,
+            "x1": 18.0,
+            "y1": 27.3,
+            "x2": 27.6,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 40.7,
-            "y1": 54.1,
-            "x2": 40.7,
-            "y2": 69.0
+            "x1": 27.6,
+            "y1": 44.0,
+            "x2": 18.0,
+            "y2": 60.6
           },
           {
-            "x1": 40.7,
-            "y1": 54.1,
-            "x2": 53.6,
-            "y2": 46.7
+            "x1": 27.6,
+            "y1": 44.0,
+            "x2": 46.9,
+            "y2": 44.0
           },
           {
-            "x1": 53.6,
-            "y1": 46.7,
-            "x2": 53.6,
-            "y2": 31.8
+            "x1": 46.9,
+            "y1": 44.0,
+            "x2": 56.5,
+            "y2": 27.3
           },
           {
-            "x1": 53.6,
-            "y1": 31.8,
-            "x2": 66.5,
-            "y2": 24.4
+            "x1": 56.5,
+            "y1": 27.3,
+            "x2": 75.7,
+            "y2": 27.4
           },
           {
-            "x1": 66.5,
-            "y1": 24.4,
-            "x2": 79.3,
-            "y2": 31.9
+            "x1": 75.7,
+            "y1": 27.4,
+            "x2": 85.3,
+            "y2": 44.0
           },
           {
-            "x1": 79.3,
-            "y1": 31.9,
-            "x2": 86.8,
-            "y2": 19.0
+            "x1": 85.3,
+            "y1": 44.0,
+            "x2": 102.0,
+            "y2": 34.4
           },
           {
-            "x1": 79.3,
-            "y1": 31.9,
-            "x2": 88.3,
-            "y2": 37.1
+            "x1": 85.3,
+            "y1": 44.0,
+            "x2": 92.1,
+            "y2": 55.7
           },
           {
-            "x1": 88.3,
-            "y1": 41.5,
-            "x2": 79.3,
-            "y2": 46.7
+            "x1": 89.2,
+            "y1": 60.7,
+            "x2": 75.7,
+            "y2": 60.7
           },
           {
-            "x1": 79.3,
-            "y1": 46.7,
-            "x2": 66.4,
-            "y2": 54.2
+            "x1": 75.7,
+            "y1": 60.7,
+            "x2": 56.5,
+            "y2": 60.7
           },
           {
-            "x1": 66.4,
-            "y1": 54.2,
-            "x2": 53.6,
-            "y2": 46.7
+            "x1": 56.5,
+            "y1": 60.7,
+            "x2": 46.9,
+            "y2": 44.0
           },
           {
-            "x1": 79.3,
-            "y1": 46.7,
-            "x2": 79.3,
-            "y2": 31.9
+            "x1": 75.7,
+            "y1": 60.7,
+            "x2": 85.3,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 92.2,
-            "y": 44.3,
+            "x": 94.9,
+            "y": 65.7,
             "t": "O",
             "size": 13
           }
@@ -17026,100 +25016,100 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 46.4,
-            "y1": 19.0,
-            "x2": 41.2,
-            "y2": 33.2
+            "x1": 88.6,
+            "y1": 61.2,
+            "x2": 85.6,
+            "y2": 44.0
           },
           {
-            "x1": 41.2,
-            "y1": 33.2,
-            "x2": 54.3,
-            "y2": 40.8
+            "x1": 85.6,
+            "y1": 44.0,
+            "x2": 68.1,
+            "y2": 44.0
           },
           {
-            "x1": 54.3,
-            "y1": 40.8,
-            "x2": 54.4,
-            "y2": 55.9
+            "x1": 68.1,
+            "y1": 44.0,
+            "x2": 59.4,
+            "y2": 28.9
           },
           {
-            "x1": 54.4,
-            "y1": 55.9,
-            "x2": 67.5,
-            "y2": 63.5
+            "x1": 59.4,
+            "y1": 28.9,
+            "x2": 41.9,
+            "y2": 28.9
           },
           {
-            "x1": 67.5,
-            "y1": 63.5,
-            "x2": 80.6,
-            "y2": 55.9
+            "x1": 41.9,
+            "y1": 28.9,
+            "x2": 33.1,
+            "y2": 44.0
           },
           {
-            "x1": 80.6,
-            "y1": 55.9,
-            "x2": 88.2,
-            "y2": 69.0
+            "x1": 33.1,
+            "y1": 44.0,
+            "x2": 18.0,
+            "y2": 35.3
           },
           {
-            "x1": 80.6,
-            "y1": 55.9,
-            "x2": 89.7,
-            "y2": 50.6
+            "x1": 33.1,
+            "y1": 44.0,
+            "x2": 27.0,
+            "y2": 54.6
           },
           {
-            "x1": 89.7,
-            "y1": 46.1,
-            "x2": 80.6,
-            "y2": 40.8
+            "x1": 29.7,
+            "y1": 59.2,
+            "x2": 41.9,
+            "y2": 59.2
           },
           {
-            "x1": 80.6,
-            "y1": 40.8,
-            "x2": 67.4,
-            "y2": 33.2
+            "x1": 41.9,
+            "y1": 59.2,
+            "x2": 59.4,
+            "y2": 59.2
           },
           {
-            "x1": 41.2,
-            "y1": 33.2,
-            "x2": 26.3,
-            "y2": 30.6
+            "x1": 85.6,
+            "y1": 44.0,
+            "x2": 102.0,
+            "y2": 38.0
           },
           {
-            "x1": 26.3,
-            "y1": 30.6,
-            "x2": 30.0,
-            "y2": 40.6
+            "x1": 102.0,
+            "y1": 38.0,
+            "x2": 92.6,
+            "y2": 30.2
           },
           {
-            "x1": 34.4,
-            "y1": 41.3,
-            "x2": 41.2,
-            "y2": 33.2
+            "x1": 87.7,
+            "y1": 32.0,
+            "x2": 85.6,
+            "y2": 44.0
           },
           {
-            "x1": 67.4,
-            "y1": 33.2,
-            "x2": 54.3,
-            "y2": 40.8
+            "x1": 59.4,
+            "y1": 59.2,
+            "x2": 68.1,
+            "y2": 44.0
           },
           {
-            "x1": 80.6,
-            "y1": 40.8,
-            "x2": 80.6,
-            "y2": 55.9
+            "x1": 41.9,
+            "y1": 59.2,
+            "x2": 33.1,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 93.7,
-            "y": 53.3,
+            "x": 24.4,
+            "y": 64.2,
             "t": "O",
             "size": 13
           },
           {
-            "x": 31.5,
-            "y": 49.8,
+            "x": 88.6,
+            "y": 31.8,
             "t": "O",
             "size": 13
           }
@@ -17740,78 +25730,78 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 28.7,
-            "y1": 46.2,
-            "x2": 39.7,
-            "y2": 52.5
+            "x1": 91.6,
+            "y1": 21.1,
+            "x2": 78.8,
+            "y2": 21.1
           },
           {
-            "x1": 60.0,
-            "y1": 46.1,
-            "x2": 49.1,
-            "y2": 52.5,
+            "x1": 64.1,
+            "y1": 37.1,
+            "x2": 70.5,
+            "y2": 25.9,
             "stereo": "hash"
           },
           {
-            "x1": 60.0,
-            "y1": 46.1,
-            "x2": 60.0,
-            "y2": 28.1
+            "x1": 64.1,
+            "y1": 37.1,
+            "x2": 73.3,
+            "y2": 53.0
           },
           {
-            "x1": 60.0,
-            "y1": 28.1,
-            "x2": 75.6,
-            "y2": 19.0
+            "x1": 73.3,
+            "y1": 53.0,
+            "x2": 64.1,
+            "y2": 69.0
           },
           {
-            "x1": 75.6,
-            "y1": 19.0,
-            "x2": 91.3,
-            "y2": 28.0
+            "x1": 64.1,
+            "y1": 69.0,
+            "x2": 45.7,
+            "y2": 69.0
           },
           {
-            "x1": 91.3,
-            "y1": 28.0,
-            "x2": 91.3,
-            "y2": 46.1
+            "x1": 45.7,
+            "y1": 69.0,
+            "x2": 36.5,
+            "y2": 53.1
           },
           {
-            "x1": 91.3,
-            "y1": 46.1,
-            "x2": 75.7,
-            "y2": 55.1
+            "x1": 36.5,
+            "y1": 53.1,
+            "x2": 45.7,
+            "y2": 37.1
           },
           {
-            "x1": 75.7,
-            "y1": 55.1,
-            "x2": 87.3,
-            "y2": 69.0,
+            "x1": 45.7,
+            "y1": 37.1,
+            "x2": 28.4,
+            "y2": 30.9,
             "stereo": "hash"
           },
           {
-            "x1": 75.7,
-            "y1": 55.1,
-            "x2": 67.6,
-            "y2": 64.8
+            "x1": 45.7,
+            "y1": 37.1,
+            "x2": 47.9,
+            "y2": 24.4
           },
           {
-            "x1": 75.7,
-            "y1": 55.1,
-            "x2": 60.0,
-            "y2": 46.1
+            "x1": 45.7,
+            "y1": 37.1,
+            "x2": 64.1,
+            "y2": 37.1
           }
         ],
         "labels": [
           {
-            "x": 44.4,
-            "y": 60.2,
+            "x": 73.2,
+            "y": 26.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 64.1,
-            "y": 74.0,
+            "x": 48.8,
+            "y": 24.0,
             "t": "OH",
             "size": 13
           }
@@ -17909,63 +25899,63 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 57.3,
-            "x2": 34.8,
-            "y2": 47.6
+            "y1": 28.2,
+            "x2": 37.8,
+            "y2": 28.2
           },
           {
-            "x1": 34.8,
-            "y1": 47.6,
-            "x2": 46.6,
-            "y2": 54.3
+            "x1": 37.8,
+            "y1": 28.2,
+            "x2": 44.8,
+            "y2": 40.2
           },
           {
-            "x1": 56.6,
-            "y1": 54.3,
-            "x2": 68.4,
-            "y2": 47.5
+            "x1": 53.7,
+            "y1": 45.3,
+            "x2": 67.6,
+            "y2": 45.3
           },
           {
-            "x1": 68.4,
-            "y1": 47.5,
-            "x2": 58.7,
-            "y2": 30.7
+            "x1": 67.6,
+            "y1": 45.3,
+            "x2": 67.6,
+            "y2": 25.5
           },
           {
-            "x1": 68.4,
-            "y1": 47.5,
-            "x2": 78.1,
-            "y2": 30.7
+            "x1": 67.6,
+            "y1": 45.3,
+            "x2": 84.8,
+            "y2": 35.4
           },
           {
-            "x1": 78.1,
-            "y1": 30.7,
-            "x2": 97.5,
-            "y2": 30.7
+            "x1": 84.8,
+            "y1": 35.4,
+            "x2": 102.0,
+            "y2": 45.3
           },
           {
-            "x1": 68.4,
-            "y1": 47.5,
-            "x2": 85.2,
-            "y2": 57.2
+            "x1": 67.6,
+            "y1": 45.3,
+            "x2": 77.6,
+            "y2": 62.5
           },
           {
-            "x1": 85.2,
-            "y1": 57.2,
-            "x2": 97.0,
-            "y2": 50.4
+            "x1": 77.6,
+            "y1": 62.5,
+            "x2": 91.5,
+            "y2": 62.5
           }
         ],
         "labels": [
           {
-            "x": 51.6,
-            "y": 62.3,
+            "x": 47.8,
+            "y": 50.3,
             "t": "O",
             "size": 13
           },
           {
-            "x": 102.0,
-            "y": 52.5,
+            "x": 97.4,
+            "y": 67.5,
             "t": "OH",
             "size": 13
           }
@@ -17978,63 +25968,63 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 47.0,
-            "x2": 32.0,
-            "y2": 55.1
+            "y1": 19.8,
+            "x2": 27.3,
+            "y2": 35.9
           },
           {
-            "x1": 32.0,
-            "y1": 55.1,
-            "x2": 41.8,
-            "y2": 49.4
+            "x1": 27.3,
+            "y1": 35.9,
+            "x2": 40.4,
+            "y2": 35.9
           },
           {
-            "x1": 50.2,
-            "y1": 49.4,
-            "x2": 60.0,
-            "y2": 55.0
+            "x1": 48.8,
+            "y1": 40.8,
+            "x2": 55.3,
+            "y2": 52.1
           },
           {
-            "x1": 60.0,
-            "y1": 55.0,
+            "x1": 55.3,
+            "y1": 52.1,
             "x2": 74.0,
-            "y2": 46.9
+            "y2": 52.1
           },
           {
             "x1": 74.0,
-            "y1": 46.9,
-            "x2": 82.1,
-            "y2": 32.9
+            "y1": 52.1,
+            "x2": 90.2,
+            "y2": 42.7
           },
           {
             "x1": 74.0,
-            "y1": 46.9,
-            "x2": 68.3,
-            "y2": 37.2
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 39.0
           },
           {
             "x1": 74.0,
-            "y1": 46.9,
-            "x2": 88.0,
-            "y2": 55.0
+            "y1": 52.1,
+            "x2": 83.3,
+            "y2": 68.2
           },
           {
-            "x1": 88.0,
-            "y1": 55.0,
+            "x1": 83.3,
+            "y1": 68.2,
             "x2": 102.0,
-            "y2": 46.9
+            "y2": 68.2
           }
         ],
         "labels": [
           {
             "x": 46.0,
-            "y": 52.0,
+            "y": 40.9,
             "t": "O",
             "size": 13
           },
           {
-            "x": 65.9,
-            "y": 38.0,
+            "x": 74.0,
+            "y": 38.4,
             "t": "OH",
             "size": 13
           }
@@ -18376,47 +26366,47 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 72.3,
-            "y1": 69.0,
-            "x2": 72.4,
-            "y2": 54.7
-          },
-          {
-            "x1": 72.4,
-            "y1": 54.7,
-            "x2": 60.0,
-            "y2": 47.6
-          },
-          {
-            "x1": 60.0,
-            "y1": 47.6,
+            "x1": 34.0,
+            "y1": 68.9,
             "x2": 51.3,
-            "y2": 52.5
+            "y2": 59.0
           },
           {
-            "x1": 60.0,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 33.3
+            "x1": 51.3,
+            "y1": 59.0,
+            "x2": 51.4,
+            "y2": 39.0
           },
           {
-            "x1": 60.0,
-            "y1": 33.3,
-            "x2": 60.1,
-            "y2": 23.3,
+            "x1": 51.4,
+            "y1": 39.0,
+            "x2": 39.2,
+            "y2": 32.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 39.0,
+            "x2": 68.7,
+            "y2": 29.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 29.0,
+            "x2": 80.8,
+            "y2": 22.0,
             "order": 3
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 59.7,
+            "x": 34.0,
+            "y": 33.9,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 60.1,
-            "y": 24.0,
+            "x": 86.0,
+            "y": 24.1,
             "t": "N",
             "size": 13
           }
@@ -18430,72 +26420,72 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 78.6,
-            "y1": 19.0,
-            "x2": 69.9,
-            "y2": 24.0
+            "x1": 93.6,
+            "y1": 69.0,
+            "x2": 86.9,
+            "y2": 57.3
           },
           {
-            "x1": 66.2,
-            "y1": 40.4,
-            "x2": 66.2,
-            "y2": 30.4,
+            "x1": 64.8,
+            "y1": 52.3,
+            "x2": 78.3,
+            "y2": 52.3,
             "stereo": "hash"
           },
           {
-            "x1": 66.2,
-            "y1": 40.4,
-            "x2": 78.5,
-            "y2": 47.6
+            "x1": 64.8,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 68.9
           },
           {
-            "x1": 78.5,
-            "y1": 47.6,
-            "x2": 78.5,
-            "y2": 61.9
+            "x1": 55.2,
+            "y1": 68.9,
+            "x2": 36.0,
+            "y2": 68.9
           },
           {
-            "x1": 78.5,
-            "y1": 61.9,
-            "x2": 66.1,
-            "y2": 69.0
+            "x1": 36.0,
+            "y1": 68.9,
+            "x2": 26.4,
+            "y2": 52.2
           },
           {
-            "x1": 66.1,
-            "y1": 69.0,
-            "x2": 53.7,
-            "y2": 61.8
+            "x1": 26.4,
+            "y1": 52.2,
+            "x2": 36.0,
+            "y2": 35.6
           },
           {
-            "x1": 53.7,
-            "y1": 61.8,
-            "x2": 53.8,
-            "y2": 47.5
+            "x1": 36.0,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 35.6
           },
           {
-            "x1": 53.8,
-            "y1": 47.5,
-            "x2": 45.1,
-            "y2": 42.5,
+            "x1": 55.2,
+            "y1": 35.6,
+            "x2": 62.0,
+            "y2": 24.0,
             "stereo": "wedge"
           },
           {
-            "x1": 53.8,
-            "y1": 47.5,
-            "x2": 66.2,
-            "y2": 40.4
+            "x1": 55.2,
+            "y1": 35.6,
+            "x2": 64.8,
+            "y2": 52.3
           }
         ],
         "labels": [
           {
-            "x": 66.2,
-            "y": 31.1,
+            "x": 84.0,
+            "y": 57.3,
             "t": "O",
             "size": 13
           },
           {
-            "x": 41.4,
-            "y": 45.4,
+            "x": 64.9,
+            "y": 24.0,
             "t": "OH",
             "size": 13
           }
@@ -18507,72 +26497,72 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 78.6,
-            "y1": 19.0,
-            "x2": 69.9,
-            "y2": 24.0
-          },
-          {
-            "x1": 66.2,
-            "y1": 40.4,
-            "x2": 66.2,
-            "y2": 30.4,
-            "stereo": "hash"
-          },
-          {
-            "x1": 66.2,
-            "y1": 40.4,
-            "x2": 78.5,
-            "y2": 47.6
-          },
-          {
-            "x1": 78.5,
-            "y1": 47.6,
-            "x2": 78.5,
-            "y2": 61.9
-          },
-          {
-            "x1": 78.5,
-            "y1": 61.9,
-            "x2": 66.1,
-            "y2": 69.0
-          },
-          {
-            "x1": 66.1,
+            "x1": 93.6,
             "y1": 69.0,
-            "x2": 53.7,
-            "y2": 61.8
+            "x2": 86.9,
+            "y2": 57.3
           },
           {
-            "x1": 53.7,
-            "y1": 61.8,
-            "x2": 53.8,
-            "y2": 47.5
-          },
-          {
-            "x1": 53.8,
-            "y1": 47.5,
-            "x2": 45.1,
-            "y2": 42.5,
+            "x1": 64.8,
+            "y1": 52.3,
+            "x2": 78.3,
+            "y2": 52.3,
             "stereo": "hash"
           },
           {
-            "x1": 53.8,
-            "y1": 47.5,
-            "x2": 66.2,
-            "y2": 40.4
+            "x1": 64.8,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 68.9
+          },
+          {
+            "x1": 55.2,
+            "y1": 68.9,
+            "x2": 36.0,
+            "y2": 68.9
+          },
+          {
+            "x1": 36.0,
+            "y1": 68.9,
+            "x2": 26.4,
+            "y2": 52.2
+          },
+          {
+            "x1": 26.4,
+            "y1": 52.2,
+            "x2": 36.0,
+            "y2": 35.6
+          },
+          {
+            "x1": 36.0,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 35.6
+          },
+          {
+            "x1": 55.2,
+            "y1": 35.6,
+            "x2": 62.0,
+            "y2": 24.0,
+            "stereo": "hash"
+          },
+          {
+            "x1": 55.2,
+            "y1": 35.6,
+            "x2": 64.8,
+            "y2": 52.3
           }
         ],
         "labels": [
           {
-            "x": 66.2,
-            "y": 31.1,
+            "x": 84.0,
+            "y": 57.3,
             "t": "O",
             "size": 13
           },
           {
-            "x": 41.4,
-            "y": 45.4,
+            "x": 64.9,
+            "y": 24.0,
             "t": "OH",
             "size": 13
           }
@@ -18649,34 +26639,34 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "OH",
             "size": 13
           }
@@ -19051,78 +27041,78 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 28.7,
-            "y1": 46.2,
-            "x2": 39.7,
-            "y2": 52.5
+            "x1": 91.6,
+            "y1": 21.1,
+            "x2": 78.8,
+            "y2": 21.1
           },
           {
-            "x1": 60.0,
-            "y1": 46.1,
-            "x2": 49.1,
-            "y2": 52.5,
+            "x1": 64.1,
+            "y1": 37.1,
+            "x2": 70.5,
+            "y2": 25.9,
             "stereo": "hash"
           },
           {
-            "x1": 60.0,
-            "y1": 46.1,
-            "x2": 60.0,
-            "y2": 28.1
+            "x1": 64.1,
+            "y1": 37.1,
+            "x2": 73.3,
+            "y2": 53.0
           },
           {
-            "x1": 60.0,
-            "y1": 28.1,
-            "x2": 75.6,
-            "y2": 19.0
+            "x1": 73.3,
+            "y1": 53.0,
+            "x2": 64.1,
+            "y2": 69.0
           },
           {
-            "x1": 75.6,
-            "y1": 19.0,
-            "x2": 91.3,
-            "y2": 28.0
+            "x1": 64.1,
+            "y1": 69.0,
+            "x2": 45.7,
+            "y2": 69.0
           },
           {
-            "x1": 91.3,
-            "y1": 28.0,
-            "x2": 91.3,
-            "y2": 46.1
+            "x1": 45.7,
+            "y1": 69.0,
+            "x2": 36.5,
+            "y2": 53.1
           },
           {
-            "x1": 91.3,
-            "y1": 46.1,
-            "x2": 75.7,
-            "y2": 55.1
+            "x1": 36.5,
+            "y1": 53.1,
+            "x2": 45.7,
+            "y2": 37.1
           },
           {
-            "x1": 75.7,
-            "y1": 55.1,
-            "x2": 87.3,
-            "y2": 69.0,
+            "x1": 45.7,
+            "y1": 37.1,
+            "x2": 28.4,
+            "y2": 30.9,
             "stereo": "hash"
           },
           {
-            "x1": 75.7,
-            "y1": 55.1,
-            "x2": 67.6,
-            "y2": 64.8
+            "x1": 45.7,
+            "y1": 37.1,
+            "x2": 47.9,
+            "y2": 24.4
           },
           {
-            "x1": 75.7,
-            "y1": 55.1,
-            "x2": 60.0,
-            "y2": 46.1
+            "x1": 45.7,
+            "y1": 37.1,
+            "x2": 64.1,
+            "y2": 37.1
           }
         ],
         "labels": [
           {
-            "x": 44.4,
-            "y": 60.2,
+            "x": 73.2,
+            "y": 26.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 64.1,
-            "y": 74.0,
+            "x": 48.8,
+            "y": 24.0,
             "t": "OH",
             "size": 13
           }
@@ -19217,78 +27207,78 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 28.7,
-            "y1": 46.2,
-            "x2": 39.7,
-            "y2": 52.5
+            "x1": 91.6,
+            "y1": 21.1,
+            "x2": 78.8,
+            "y2": 21.1
           },
           {
-            "x1": 60.0,
-            "y1": 46.1,
-            "x2": 49.1,
-            "y2": 52.5,
+            "x1": 64.1,
+            "y1": 37.1,
+            "x2": 70.5,
+            "y2": 25.9,
             "stereo": "wedge"
           },
           {
-            "x1": 60.0,
-            "y1": 46.1,
-            "x2": 60.0,
-            "y2": 28.1
+            "x1": 64.1,
+            "y1": 37.1,
+            "x2": 73.3,
+            "y2": 53.0
           },
           {
-            "x1": 60.0,
-            "y1": 28.1,
-            "x2": 75.6,
-            "y2": 19.0
+            "x1": 73.3,
+            "y1": 53.0,
+            "x2": 64.1,
+            "y2": 69.0
           },
           {
-            "x1": 75.6,
-            "y1": 19.0,
-            "x2": 91.3,
-            "y2": 28.0
+            "x1": 64.1,
+            "y1": 69.0,
+            "x2": 45.7,
+            "y2": 69.0
           },
           {
-            "x1": 91.3,
-            "y1": 28.0,
-            "x2": 91.3,
-            "y2": 46.1
+            "x1": 45.7,
+            "y1": 69.0,
+            "x2": 36.5,
+            "y2": 53.1
           },
           {
-            "x1": 91.3,
-            "y1": 46.1,
-            "x2": 75.7,
-            "y2": 55.1
+            "x1": 36.5,
+            "y1": 53.1,
+            "x2": 45.7,
+            "y2": 37.1
           },
           {
-            "x1": 75.7,
-            "y1": 55.1,
-            "x2": 87.3,
-            "y2": 69.0,
+            "x1": 45.7,
+            "y1": 37.1,
+            "x2": 28.4,
+            "y2": 30.9,
             "stereo": "hash"
           },
           {
-            "x1": 75.7,
-            "y1": 55.1,
-            "x2": 67.6,
-            "y2": 64.8
+            "x1": 45.7,
+            "y1": 37.1,
+            "x2": 47.9,
+            "y2": 24.4
           },
           {
-            "x1": 75.7,
-            "y1": 55.1,
-            "x2": 60.0,
-            "y2": 46.1
+            "x1": 45.7,
+            "y1": 37.1,
+            "x2": 64.1,
+            "y2": 37.1
           }
         ],
         "labels": [
           {
-            "x": 44.4,
-            "y": 60.2,
+            "x": 73.2,
+            "y": 26.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 64.1,
-            "y": 74.0,
+            "x": 48.8,
+            "y": 24.0,
             "t": "OH",
             "size": 13
           }
@@ -19444,84 +27434,84 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 36.2,
-            "y1": 34.9,
-            "x2": 36.2,
-            "y2": 53.2
+            "x1": 69.6,
+            "y1": 19.0,
+            "x2": 50.3,
+            "y2": 19.0
           },
           {
-            "x1": 36.2,
-            "y1": 53.2,
-            "x2": 52.1,
-            "y2": 62.3
+            "x1": 50.3,
+            "y1": 19.0,
+            "x2": 40.7,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 62.3,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 40.7,
+            "y1": 35.7,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 79.0,
-            "y2": 46.7
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 57.1,
+            "y2": 64.0
           },
           {
-            "x1": 79.0,
-            "y1": 41.3,
-            "x2": 67.9,
-            "y2": 34.9
+            "x1": 62.9,
+            "y1": 64.0,
+            "x2": 69.6,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 52.1,
-            "y2": 25.7
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 79.2,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 25.7,
-            "x2": 36.2,
-            "y2": 34.9
+            "x1": 79.2,
+            "y1": 35.7,
+            "x2": 69.6,
+            "y2": 19.0
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 74.3,
-            "y2": 64.2,
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 38.7,
+            "y2": 59.1,
             "stereo": "wedge"
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 74.3,
-            "y2": 23.8,
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 81.3,
+            "y2": 59.1,
             "stereo": "wedge"
           }
         ],
         "labels": [
           {
-            "x": 83.8,
-            "y": 49.0,
+            "x": 60.0,
+            "y": 74.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 77.1,
-            "y": 74.0,
+            "x": 33.7,
+            "y": 67.0,
             "t": "H",
             "size": 13
           },
           {
-            "x": 77.1,
-            "y": 24.0,
+            "x": 86.3,
+            "y": 66.9,
             "t": "H",
             "size": 13
           }
@@ -19535,48 +27525,48 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3,
             "stereo": "wedge"
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7,
             "stereo": "hash"
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -19588,48 +27578,48 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3,
             "stereo": "hash"
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7,
             "stereo": "hash"
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -19694,48 +27684,48 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3,
             "stereo": "hash"
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7,
             "stereo": "hash"
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -19747,48 +27737,48 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3,
             "stereo": "wedge"
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7,
             "stereo": "hash"
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -19800,47 +27790,47 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 86.0,
-            "y1": 48.9,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8,
             "order": 2
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -20216,84 +28206,84 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 36.2,
-            "y1": 34.9,
-            "x2": 36.2,
-            "y2": 53.2
+            "x1": 69.6,
+            "y1": 19.0,
+            "x2": 50.3,
+            "y2": 19.0
           },
           {
-            "x1": 36.2,
-            "y1": 53.2,
-            "x2": 52.1,
-            "y2": 62.3
+            "x1": 50.3,
+            "y1": 19.0,
+            "x2": 40.7,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 62.3,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 40.7,
+            "y1": 35.7,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 79.0,
-            "y2": 46.7
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 57.1,
+            "y2": 64.0
           },
           {
-            "x1": 79.0,
-            "y1": 41.3,
-            "x2": 67.9,
-            "y2": 34.9
+            "x1": 62.9,
+            "y1": 64.0,
+            "x2": 69.6,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 52.1,
-            "y2": 25.7
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 79.2,
+            "y2": 35.7
           },
           {
-            "x1": 52.1,
-            "y1": 25.7,
-            "x2": 36.2,
-            "y2": 34.9
+            "x1": 79.2,
+            "y1": 35.7,
+            "x2": 69.6,
+            "y2": 19.0
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 67.9,
-            "y2": 53.2
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 50.4,
+            "y2": 52.3
           },
           {
-            "x1": 67.9,
-            "y1": 53.2,
-            "x2": 74.3,
-            "y2": 64.2,
+            "x1": 50.4,
+            "y1": 52.3,
+            "x2": 38.7,
+            "y2": 59.1,
             "stereo": "wedge"
           },
           {
-            "x1": 67.9,
-            "y1": 34.9,
-            "x2": 74.3,
-            "y2": 23.8,
+            "x1": 69.6,
+            "y1": 52.3,
+            "x2": 81.3,
+            "y2": 59.1,
             "stereo": "wedge"
           }
         ],
         "labels": [
           {
-            "x": 83.8,
-            "y": 49.0,
+            "x": 60.0,
+            "y": 74.0,
             "t": "O",
             "size": 13
           },
           {
-            "x": 77.1,
-            "y": 74.0,
+            "x": 33.7,
+            "y": 67.0,
             "t": "H",
             "size": 13
           },
           {
-            "x": 77.1,
-            "y": 24.0,
+            "x": 86.3,
+            "y": 66.9,
             "t": "H",
             "size": 13
           }
@@ -20307,48 +28297,48 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3,
             "stereo": "hash"
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7,
             "stereo": "hash"
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -20360,48 +28350,48 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3,
             "stereo": "wedge"
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7,
             "stereo": "hash"
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -20413,42 +28403,42 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 72.5,
-            "y2": 69.0,
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 51.4,
+            "y2": 67.7,
             "stereo": "hash"
           },
           {
-            "x1": 63.3,
-            "y1": 53.2,
-            "x2": 52.2,
-            "y2": 46.8
+            "x1": 51.4,
+            "y1": 47.7,
+            "x2": 44.3,
+            "y2": 35.6
           },
           {
-            "x1": 52.2,
-            "y1": 41.3,
-            "x2": 63.3,
-            "y2": 34.9
+            "x1": 47.3,
+            "y1": 30.4,
+            "x2": 61.3,
+            "y2": 30.3
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 72.5,
-            "y2": 19.0,
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 78.7,
+            "y2": 20.3,
             "stereo": "hash"
           },
           {
-            "x1": 63.3,
-            "y1": 34.9,
-            "x2": 63.3,
-            "y2": 53.2
+            "x1": 61.3,
+            "y1": 30.3,
+            "x2": 51.4,
+            "y2": 47.7
           }
         ],
         "labels": [
           {
-            "x": 47.5,
-            "y": 49.0,
+            "x": 41.3,
+            "y": 35.4,
             "t": "O",
             "size": 13
           }
@@ -20462,48 +28452,48 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3,
             "stereo": "wedge"
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7,
             "stereo": "hash"
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -20515,48 +28505,48 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3,
             "stereo": "hash"
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7,
             "stereo": "hash"
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -20907,57 +28897,57 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 47.0,
-            "x2": 28.5,
-            "y2": 40.9
+            "y1": 19.7,
+            "x2": 32.0,
+            "y2": 19.7
           },
           {
-            "x1": 28.5,
-            "y1": 40.9,
+            "x1": 32.0,
+            "y1": 19.7,
             "x2": 39.0,
-            "y2": 47.0
+            "y2": 31.9
           },
           {
             "x1": 39.0,
-            "y1": 47.0,
-            "x2": 49.5,
-            "y2": 41.0
+            "y1": 31.9,
+            "x2": 53.0,
+            "y2": 31.9
           },
           {
-            "x1": 49.5,
-            "y1": 41.0,
-            "x2": 56.9,
-            "y2": 45.2
+            "x1": 53.0,
+            "y1": 31.9,
+            "x2": 57.9,
+            "y2": 40.4
           },
           {
-            "x1": 63.2,
-            "y1": 45.2,
-            "x2": 70.5,
-            "y2": 41.0
+            "x1": 64.2,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 44.0
           },
           {
-            "x1": 70.5,
-            "y1": 41.0,
+            "x1": 74.0,
+            "y1": 44.0,
             "x2": 81.0,
-            "y2": 47.0
+            "y2": 56.1
           },
           {
             "x1": 81.0,
-            "y1": 47.0,
-            "x2": 91.5,
-            "y2": 41.0
+            "y1": 56.1,
+            "x2": 95.0,
+            "y2": 56.2
           },
           {
-            "x1": 91.5,
-            "y1": 41.0,
+            "x1": 95.0,
+            "y1": 56.2,
             "x2": 102.0,
-            "y2": 47.1
+            "y2": 68.3
           }
         ],
         "labels": [
           {
             "x": 60.0,
-            "y": 52.0,
+            "y": 49.0,
             "t": "O",
             "size": 13
           }
@@ -20971,35 +28961,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1,
             "stereo": "wedge"
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -21011,35 +29001,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1,
             "stereo": "hash"
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }
@@ -21079,40 +29069,40 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "Cl",
             "size": 13
           }
@@ -21124,40 +29114,40 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "Br",
             "size": 13
           }
@@ -21169,41 +29159,41 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 48.8,
-            "x2": 85.2,
-            "y2": 39.1
+            "x1": 20.0,
+            "y1": 61.4,
+            "x2": 40.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 39.1,
-            "x2": 68.4,
-            "y2": 48.8
+            "x1": 40.0,
+            "y1": 61.3,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 48.8,
-            "x2": 51.6,
-            "y2": 39.2
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 39.2,
-            "x2": 34.8,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 48.9,
-            "x2": 23.0,
-            "y2": 42.1,
+            "x1": 80.0,
+            "y1": 26.7,
+            "x2": 94.0,
+            "y2": 26.7,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 44.2,
+            "x": 100.0,
+            "y": 31.6,
             "t": "O",
             "size": 13
           }
@@ -21217,40 +29207,40 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.6,
-            "y1": 19.0,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 86.0,
-            "y2": 48.9
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.4
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 39.2,
-            "y2": 42.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9
           }
         ],
         "labels": [
           {
-            "x": 34.0,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "Br",
             "size": 13
           }
@@ -21307,29 +29297,29 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
           },
           {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 60.0,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 39.0,
+            "y2": 34.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 42.7,
-            "y2": 48.9
+            "y2": 24.0
           }
         ]
       },
@@ -21737,84 +29727,84 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 90.0,
-            "y1": 30.8,
-            "x2": 90.0,
-            "y2": 40.5,
+            "x1": 94.0,
+            "y1": 47.7,
+            "x2": 89.0,
+            "y2": 56.5,
             "order": 2
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 98.4,
-            "y2": 45.3
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 94.1,
+            "y2": 65.2
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 78.0,
-            "y2": 47.4
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 74.5,
+            "y2": 56.5
           },
           {
-            "x1": 78.0,
-            "y1": 47.4,
-            "x2": 66.0,
-            "y2": 40.5
+            "x1": 74.5,
+            "y1": 56.5,
+            "x2": 67.2,
+            "y2": 44.0
           },
           {
-            "x1": 66.0,
-            "y1": 40.5,
-            "x2": 54.0,
-            "y2": 47.5
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 52.8,
+            "y2": 44.0
           },
           {
-            "x1": 54.0,
-            "y1": 47.5,
-            "x2": 42.0,
-            "y2": 40.6
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 45.5,
+            "y2": 31.5
           },
           {
-            "x1": 42.0,
-            "y1": 40.6,
-            "x2": 30.0,
-            "y2": 47.5
+            "x1": 45.5,
+            "y1": 31.5,
+            "x2": 31.0,
+            "y2": 31.5
           },
           {
-            "x1": 30.0,
-            "y1": 47.5,
-            "x2": 30.0,
-            "y2": 57.2,
+            "x1": 31.0,
+            "y1": 31.5,
+            "x2": 26.0,
+            "y2": 40.3,
             "order": 2
           },
           {
-            "x1": 30.0,
-            "y1": 47.5,
-            "x2": 21.6,
-            "y2": 42.7
+            "x1": 31.0,
+            "y1": 31.5,
+            "x2": 25.9,
+            "y2": 22.8
           }
         ],
         "labels": [
           {
-            "x": 90.0,
-            "y": 31.6,
+            "x": 96.2,
+            "y": 48.9,
             "t": "O",
             "size": 13
           },
           {
-            "x": 102.0,
-            "y": 52.4,
+            "x": 96.2,
+            "y": 74.0,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 30.0,
-            "y": 66.4,
+            "x": 23.8,
+            "y": 49.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 45.6,
+            "x": 23.8,
+            "y": 24.0,
             "t": "OH",
             "size": 13
           }
@@ -21919,29 +29909,29 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
           },
           {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 60.0,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 39.0,
+            "y2": 34.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 42.7,
-            "y2": 48.9
+            "y2": 24.0
           }
         ]
       },
@@ -22111,68 +30101,68 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 24.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -22186,34 +30176,34 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 55.0
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 54.8,
+            "y2": 57.0
           },
           {
-            "x1": 72.1,
-            "y1": 46.0,
+            "x1": 60.0,
+            "y1": 48.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
             "x2": 42.7,
-            "y2": 48.9
+            "y2": 24.0
           }
         ],
         "labels": [
           {
-            "x": 77.3,
-            "y": 54.0,
+            "x": 60.0,
+            "y": 59.0,
             "t": "O",
             "size": 13
           }
@@ -22442,64 +30432,64 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 32.9,
-            "y1": 52.4,
-            "x2": 43.6,
-            "y2": 58.6
+            "x1": 31.6,
+            "y1": 21.3,
+            "x2": 31.6,
+            "y2": 35.3
           },
           {
-            "x1": 52.9,
-            "y1": 58.6,
-            "x2": 63.6,
-            "y2": 52.3
+            "x1": 36.8,
+            "y1": 44.3,
+            "x2": 49.0,
+            "y2": 51.3
           },
           {
-            "x1": 63.6,
-            "y1": 52.3,
-            "x2": 69.7,
-            "y2": 69.0
+            "x1": 49.0,
+            "y1": 51.3,
+            "x2": 36.1,
+            "y2": 66.7
           },
           {
-            "x1": 63.6,
-            "y1": 52.3,
-            "x2": 52.2,
-            "y2": 38.8
+            "x1": 49.0,
+            "y1": 51.3,
+            "x2": 55.8,
+            "y2": 32.5
           },
           {
-            "x1": 52.2,
-            "y1": 38.8,
-            "x2": 58.2,
-            "y2": 22.1
+            "x1": 55.8,
+            "y1": 32.5,
+            "x2": 75.5,
+            "y2": 29.0
           },
           {
-            "x1": 58.2,
-            "y1": 22.1,
-            "x2": 75.7,
-            "y2": 19.0
+            "x1": 75.5,
+            "y1": 29.0,
+            "x2": 88.4,
+            "y2": 44.3
           },
           {
-            "x1": 75.7,
-            "y1": 19.0,
-            "x2": 87.1,
-            "y2": 32.6
+            "x1": 88.4,
+            "y1": 44.3,
+            "x2": 81.5,
+            "y2": 63.1
           },
           {
-            "x1": 87.1,
-            "y1": 32.6,
-            "x2": 81.1,
-            "y2": 49.2
+            "x1": 81.5,
+            "y1": 63.1,
+            "x2": 61.9,
+            "y2": 66.6
           },
           {
-            "x1": 81.1,
-            "y1": 49.2,
-            "x2": 63.6,
-            "y2": 52.3
+            "x1": 61.9,
+            "y1": 66.6,
+            "x2": 49.0,
+            "y2": 51.3
           }
         ],
         "labels": [
           {
-            "x": 48.3,
-            "y": 66.2,
+            "x": 31.6,
+            "y": 46.3,
             "t": "O",
             "size": 13
           }
@@ -22511,64 +30501,64 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 78.6,
-            "y1": 19.0,
-            "x2": 69.9,
-            "y2": 24.0
-          },
-          {
-            "x1": 66.2,
-            "y1": 30.4,
-            "x2": 66.2,
-            "y2": 40.4
-          },
-          {
-            "x1": 66.2,
-            "y1": 40.4,
-            "x2": 78.5,
-            "y2": 47.6
-          },
-          {
-            "x1": 78.5,
-            "y1": 47.6,
-            "x2": 78.5,
-            "y2": 61.9
-          },
-          {
-            "x1": 78.5,
-            "y1": 61.9,
-            "x2": 66.1,
-            "y2": 69.0
-          },
-          {
-            "x1": 66.1,
+            "x1": 93.6,
             "y1": 69.0,
-            "x2": 53.7,
-            "y2": 61.8
+            "x2": 86.9,
+            "y2": 57.3
           },
           {
-            "x1": 53.7,
-            "y1": 61.8,
-            "x2": 53.8,
-            "y2": 47.5
+            "x1": 78.3,
+            "y1": 52.3,
+            "x2": 64.8,
+            "y2": 52.3
           },
           {
-            "x1": 53.8,
-            "y1": 47.5,
-            "x2": 41.4,
-            "y2": 40.4
+            "x1": 64.8,
+            "y1": 52.3,
+            "x2": 55.2,
+            "y2": 68.9
           },
           {
-            "x1": 53.8,
-            "y1": 47.5,
-            "x2": 66.2,
-            "y2": 40.4
+            "x1": 55.2,
+            "y1": 68.9,
+            "x2": 36.0,
+            "y2": 68.9
+          },
+          {
+            "x1": 36.0,
+            "y1": 68.9,
+            "x2": 26.4,
+            "y2": 52.2
+          },
+          {
+            "x1": 26.4,
+            "y1": 52.2,
+            "x2": 36.0,
+            "y2": 35.6
+          },
+          {
+            "x1": 36.0,
+            "y1": 35.6,
+            "x2": 55.2,
+            "y2": 35.6
+          },
+          {
+            "x1": 55.2,
+            "y1": 35.6,
+            "x2": 64.9,
+            "y2": 19.0
+          },
+          {
+            "x1": 55.2,
+            "y1": 35.6,
+            "x2": 64.8,
+            "y2": 52.3
           }
         ],
         "labels": [
           {
-            "x": 66.2,
-            "y": 31.1,
+            "x": 84.0,
+            "y": 57.3,
             "t": "O",
             "size": 13
           }
@@ -22991,73 +30981,73 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 19.0,
-            "x2": 69.7,
-            "y2": 26.8
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 88.9,
+            "y2": 60.2
           },
           {
-            "x1": 66.8,
-            "y1": 31.8,
-            "x2": 60.0,
-            "y2": 35.7
+            "x1": 80.5,
+            "y1": 55.4,
+            "x2": 74.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 50.4,
-            "y2": 30.1
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 83.4,
+            "y2": 27.9
           },
           {
-            "x1": 60.0,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 52.3,
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 52.3,
-            "x2": 50.3,
-            "y2": 63.4
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
           },
           {
-            "x1": 50.3,
-            "y1": 63.4,
-            "x2": 59.9,
-            "y2": 69.0,
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
             "order": 2
           },
           {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 69.6,
-            "y2": 63.5
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
           },
           {
-            "x1": 69.6,
-            "y1": 63.5,
-            "x2": 69.6,
-            "y2": 52.3,
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 52.3,
-            "x2": 60.0,
-            "y2": 46.8
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 69.6,
-            "y": 35.1,
+            "x": 83.3,
+            "y": 65.2,
             "t": "O",
             "size": 13
           }
@@ -23070,72 +31060,72 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         "bonds": [
           {
             "x1": 18.0,
-            "y1": 52.2,
-            "x2": 27.8,
-            "y2": 57.9
+            "y1": 22.3,
+            "x2": 23.9,
+            "y2": 32.5
           },
           {
-            "x1": 36.2,
-            "y1": 57.8,
-            "x2": 46.0,
-            "y2": 52.1
+            "x1": 31.5,
+            "y1": 36.8,
+            "x2": 43.2,
+            "y2": 36.7
           },
           {
-            "x1": 46.0,
-            "y1": 52.1,
-            "x2": 60.0,
-            "y2": 60.2
+            "x1": 43.2,
+            "y1": 36.7,
+            "x2": 51.7,
+            "y2": 51.2
           },
           {
-            "x1": 60.0,
-            "y1": 60.2,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 51.7,
+            "y1": 51.2,
+            "x2": 68.4,
+            "y2": 51.2
           },
           {
-            "x1": 74.0,
-            "y1": 52.0,
-            "x2": 88.0,
-            "y2": 60.1,
+            "x1": 68.4,
+            "y1": 51.2,
+            "x2": 76.9,
+            "y2": 65.7,
             "order": 2
           },
           {
-            "x1": 88.0,
-            "y1": 60.1,
+            "x1": 76.9,
+            "y1": 65.7,
+            "x2": 93.7,
+            "y2": 65.6
+          },
+          {
+            "x1": 93.7,
+            "y1": 65.6,
             "x2": 102.0,
-            "y2": 51.9
+            "y2": 51.1,
+            "order": 2
           },
           {
             "x1": 102.0,
-            "y1": 51.9,
-            "x2": 101.9,
-            "y2": 35.8,
+            "y1": 51.1,
+            "x2": 93.6,
+            "y2": 36.6
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.6,
+            "x2": 76.8,
+            "y2": 36.6,
             "order": 2
           },
           {
-            "x1": 101.9,
-            "y1": 35.8,
-            "x2": 87.9,
-            "y2": 27.7
-          },
-          {
-            "x1": 87.9,
-            "y1": 27.7,
-            "x2": 73.9,
-            "y2": 35.9,
-            "order": 2
-          },
-          {
-            "x1": 73.9,
-            "y1": 35.9,
-            "x2": 74.0,
-            "y2": 52.0
+            "x1": 76.8,
+            "y1": 36.6,
+            "x2": 68.4,
+            "y2": 51.2
           }
         ],
         "labels": [
           {
-            "x": 32.0,
-            "y": 65.3,
+            "x": 26.4,
+            "y": 41.8,
             "t": "O",
             "size": 13
           }
@@ -23147,67 +31137,67 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 24.0
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
-            "order": 2
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -23411,73 +31401,73 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 69.7,
-            "y1": 69.0,
-            "x2": 62.9,
-            "y2": 65.1
+            "x1": 18.0,
+            "y1": 34.4,
+            "x2": 29.7,
+            "y2": 27.6
           },
           {
-            "x1": 60.0,
-            "y1": 60.1,
-            "x2": 60.0,
-            "y2": 52.3
+            "x1": 39.8,
+            "y1": 27.6,
+            "x2": 51.6,
+            "y2": 34.3
           },
           {
-            "x1": 60.0,
-            "y1": 52.3,
-            "x2": 50.4,
-            "y2": 46.8
+            "x1": 51.6,
+            "y1": 34.3,
+            "x2": 68.3,
+            "y2": 24.6
           },
           {
-            "x1": 50.4,
-            "y1": 46.8,
-            "x2": 50.3,
-            "y2": 35.7,
+            "x1": 68.3,
+            "y1": 24.6,
+            "x2": 85.2,
+            "y2": 34.3,
             "order": 2
           },
           {
-            "x1": 50.3,
-            "y1": 35.7,
-            "x2": 60.0,
-            "y2": 30.1
+            "x1": 85.2,
+            "y1": 34.3,
+            "x2": 85.2,
+            "y2": 53.7
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 59.9,
-            "y2": 22.3
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 97.0,
+            "y2": 60.4
           },
           {
-            "x1": 60.0,
-            "y1": 30.1,
-            "x2": 69.6,
-            "y2": 35.7,
+            "x1": 85.2,
+            "y1": 53.7,
+            "x2": 68.4,
+            "y2": 63.4,
             "order": 2
           },
           {
-            "x1": 69.6,
-            "y1": 35.7,
-            "x2": 69.6,
-            "y2": 46.8
+            "x1": 68.4,
+            "y1": 63.4,
+            "x2": 51.6,
+            "y2": 53.7
           },
           {
-            "x1": 69.6,
-            "y1": 46.8,
-            "x2": 60.0,
-            "y2": 52.3,
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 51.6,
+            "y2": 34.3,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 60.0,
-            "y": 68.5,
+            "x": 34.8,
+            "y": 29.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 59.9,
-            "y": 24.0,
+            "x": 102.0,
+            "y": 68.3,
             "t": "I",
             "size": 13
           }
@@ -23675,46 +31665,46 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 97.0,
-            "y1": 42.1,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 94.0,
+            "y1": 61.3,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 102.0,
-            "y": 44.2,
+            "x": 100.0,
+            "y": 66.4,
             "t": "Br",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "Br",
             "size": 13
           }
@@ -23726,46 +31716,46 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 97.0,
-            "y1": 42.1,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 94.0,
+            "y1": 61.3,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 102.0,
-            "y": 44.2,
+            "x": 100.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "Br",
             "size": 13
           }
@@ -23818,46 +31808,46 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 97.0,
-            "y1": 42.1,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 94.0,
+            "y1": 61.3,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 102.0,
-            "y": 44.2,
+            "x": 100.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "I",
             "size": 13
           }
@@ -23869,46 +31859,46 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 97.0,
-            "y1": 42.1,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 94.0,
+            "y1": 61.3,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 68.4,
-            "y2": 39.2
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.4,
-            "y1": 39.2,
-            "x2": 51.6,
-            "y2": 48.8
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.6,
-            "y1": 48.8,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 23.0,
-            "y2": 45.9
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 26.0,
+            "y2": 26.7
           }
         ],
         "labels": [
           {
-            "x": 102.0,
-            "y": 44.2,
+            "x": 100.0,
+            "y": 66.4,
             "t": "I",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 53.8,
+            "x": 20.0,
+            "y": 31.6,
             "t": "I",
             "size": 13
           }
@@ -23990,48 +31980,48 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 86.0,
-            "y1": 48.9,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0,
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8,
             "order": 2
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "O",
             "size": 13
           }
@@ -24085,60 +32075,60 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 98.4,
-            "y1": 42.6,
-            "x2": 90.0,
-            "y2": 47.5,
+            "x1": 97.4,
+            "y1": 63.9,
+            "x2": 86.7,
+            "y2": 63.9,
             "order": 2
           },
           {
-            "x1": 90.0,
-            "y1": 47.5,
-            "x2": 78.0,
-            "y2": 40.5
+            "x1": 86.7,
+            "y1": 63.9,
+            "x2": 79.1,
+            "y2": 50.6
           },
           {
-            "x1": 78.0,
-            "y1": 40.5,
-            "x2": 66.0,
-            "y2": 47.5
+            "x1": 79.1,
+            "y1": 50.6,
+            "x2": 63.8,
+            "y2": 50.6
           },
           {
-            "x1": 66.0,
-            "y1": 47.5,
-            "x2": 54.0,
-            "y2": 40.5
+            "x1": 63.8,
+            "y1": 50.6,
+            "x2": 56.2,
+            "y2": 37.4
           },
           {
-            "x1": 54.0,
-            "y1": 40.5,
-            "x2": 42.0,
-            "y2": 47.5
+            "x1": 56.2,
+            "y1": 37.4,
+            "x2": 40.9,
+            "y2": 37.4
           },
           {
-            "x1": 42.0,
-            "y1": 47.5,
-            "x2": 30.0,
-            "y2": 40.5
+            "x1": 40.9,
+            "y1": 37.4,
+            "x2": 33.3,
+            "y2": 24.1
           },
           {
-            "x1": 30.0,
-            "y1": 40.5,
-            "x2": 21.6,
-            "y2": 45.4,
+            "x1": 33.3,
+            "y1": 24.1,
+            "x2": 22.6,
+            "y2": 24.1,
             "order": 2
           }
         ],
         "labels": [
           {
             "x": 102.0,
-            "y": 45.6,
+            "y": 68.9,
             "t": "O",
             "size": 13
           },
           {
             "x": 18.0,
-            "y": 52.4,
+            "y": 29.1,
             "t": "O",
             "size": 13
           }
@@ -24221,84 +32211,84 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 90.0,
-            "y1": 30.8,
-            "x2": 90.0,
-            "y2": 40.5,
+            "x1": 94.0,
+            "y1": 47.7,
+            "x2": 89.0,
+            "y2": 56.5,
             "order": 2
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 98.4,
-            "y2": 45.3
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 94.1,
+            "y2": 65.2
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 78.0,
-            "y2": 47.4
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 74.5,
+            "y2": 56.5
           },
           {
-            "x1": 78.0,
-            "y1": 47.4,
-            "x2": 66.0,
-            "y2": 40.5
+            "x1": 74.5,
+            "y1": 56.5,
+            "x2": 67.2,
+            "y2": 44.0
           },
           {
-            "x1": 66.0,
-            "y1": 40.5,
-            "x2": 54.0,
-            "y2": 47.5
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 52.8,
+            "y2": 44.0
           },
           {
-            "x1": 54.0,
-            "y1": 47.5,
-            "x2": 42.0,
-            "y2": 40.6
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 45.5,
+            "y2": 31.5
           },
           {
-            "x1": 42.0,
-            "y1": 40.6,
-            "x2": 30.0,
-            "y2": 47.5
+            "x1": 45.5,
+            "y1": 31.5,
+            "x2": 31.0,
+            "y2": 31.5
           },
           {
-            "x1": 30.0,
-            "y1": 47.5,
-            "x2": 30.0,
-            "y2": 57.2,
+            "x1": 31.0,
+            "y1": 31.5,
+            "x2": 26.0,
+            "y2": 40.3,
             "order": 2
           },
           {
-            "x1": 30.0,
-            "y1": 47.5,
-            "x2": 21.6,
-            "y2": 42.7
+            "x1": 31.0,
+            "y1": 31.5,
+            "x2": 25.9,
+            "y2": 22.8
           }
         ],
         "labels": [
           {
-            "x": 90.0,
-            "y": 31.6,
+            "x": 96.2,
+            "y": 48.9,
             "t": "O",
             "size": 13
           },
           {
-            "x": 102.0,
-            "y": 52.4,
+            "x": 96.2,
+            "y": 74.0,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 30.0,
-            "y": 66.4,
+            "x": 23.8,
+            "y": 49.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 45.6,
+            "x": 23.8,
+            "y": 24.0,
             "t": "OH",
             "size": 13
           }
@@ -24346,35 +32336,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 47.9,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 42.7,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           }
@@ -24530,46 +32520,46 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 86.0,
-            "y1": 48.9,
-            "x2": 68.6,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 68.6,
-            "y2": 25.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.8
           },
           {
-            "x1": 68.6,
-            "y1": 39.0,
-            "x2": 51.4,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 34.0,
-            "y2": 39.1
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 51.4,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 63.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.2
           }
         ],
         "labels": [
           {
-            "x": 68.6,
-            "y": 24.0,
+            "x": 80.0,
+            "y": 31.6,
             "t": "OH",
             "size": 13
           },
           {
-            "x": 51.4,
-            "y": 74.0,
+            "x": 40.0,
+            "y": 66.4,
             "t": "OH",
             "size": 13
           }
@@ -24652,66 +32642,66 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 54.3,
-            "x2": 90.0,
-            "y2": 47.4
+            "x1": 96.2,
+            "y1": 69.0,
+            "x2": 89.0,
+            "y2": 56.5
           },
           {
-            "x1": 90.0,
-            "y1": 47.4,
-            "x2": 90.0,
-            "y2": 37.7,
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 94.0,
+            "y2": 47.7,
             "order": 2
           },
           {
-            "x1": 90.0,
-            "y1": 47.4,
-            "x2": 78.0,
-            "y2": 54.4
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 74.5,
+            "y2": 56.5
           },
           {
-            "x1": 78.0,
-            "y1": 54.4,
-            "x2": 66.0,
-            "y2": 47.5
+            "x1": 74.5,
+            "y1": 56.5,
+            "x2": 67.2,
+            "y2": 44.0
           },
           {
-            "x1": 66.0,
-            "y1": 47.5,
-            "x2": 54.0,
-            "y2": 54.4
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 52.8,
+            "y2": 44.0
           },
           {
-            "x1": 54.0,
-            "y1": 54.4,
-            "x2": 42.0,
-            "y2": 47.5
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 45.5,
+            "y2": 31.5
           },
           {
-            "x1": 42.0,
-            "y1": 47.5,
-            "x2": 30.0,
-            "y2": 54.5
+            "x1": 45.5,
+            "y1": 31.5,
+            "x2": 31.0,
+            "y2": 31.5
           },
           {
-            "x1": 30.0,
-            "y1": 54.5,
-            "x2": 21.6,
-            "y2": 49.6,
+            "x1": 31.0,
+            "y1": 31.5,
+            "x2": 25.9,
+            "y2": 22.8,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 90.0,
-            "y": 38.5,
+            "x": 96.2,
+            "y": 48.9,
             "t": "O",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 52.5,
+            "x": 23.8,
+            "y": 24.0,
             "t": "O",
             "size": 13
           }
@@ -24723,66 +32713,66 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 21.2,
-            "y1": 42.8,
-            "x2": 28.5,
-            "y2": 47.1,
+            "x1": 97.8,
+            "y1": 19.7,
+            "x2": 88.0,
+            "y2": 19.7,
             "order": 2
           },
           {
-            "x1": 28.5,
-            "y1": 47.1,
-            "x2": 39.0,
-            "y2": 41.0
-          },
-          {
-            "x1": 39.0,
-            "y1": 41.0,
-            "x2": 49.5,
-            "y2": 47.0
-          },
-          {
-            "x1": 49.5,
-            "y1": 47.0,
-            "x2": 60.0,
-            "y2": 41.0
-          },
-          {
-            "x1": 60.0,
-            "y1": 41.0,
-            "x2": 70.5,
-            "y2": 47.0
-          },
-          {
-            "x1": 70.5,
-            "y1": 47.0,
+            "x1": 88.0,
+            "y1": 19.7,
             "x2": 81.0,
-            "y2": 41.0
+            "y2": 31.9
           },
           {
             "x1": 81.0,
-            "y1": 41.0,
-            "x2": 91.5,
-            "y2": 47.0
+            "y1": 31.9,
+            "x2": 67.0,
+            "y2": 31.9
           },
           {
-            "x1": 91.5,
-            "y1": 47.0,
-            "x2": 98.9,
-            "y2": 42.8,
+            "x1": 67.0,
+            "y1": 31.9,
+            "x2": 60.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 39.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 39.0,
+            "y1": 56.1,
+            "x2": 25.0,
+            "y2": 56.2
+          },
+          {
+            "x1": 25.0,
+            "y1": 56.2,
+            "x2": 20.1,
+            "y2": 64.7,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 18.0,
-            "y": 46.0,
+            "x": 102.0,
+            "y": 24.7,
             "t": "O",
             "size": 13
           },
           {
-            "x": 102.0,
-            "y": 45.9,
+            "x": 18.0,
+            "y": 73.3,
             "t": "O",
             "size": 13
           }
@@ -24794,78 +32784,78 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 47.4,
-            "x2": 90.0,
-            "y2": 40.5
+            "x1": 96.2,
+            "y1": 69.0,
+            "x2": 89.0,
+            "y2": 56.5
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 90.0,
-            "y2": 30.8,
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 94.0,
+            "y2": 47.7,
             "order": 2
           },
           {
-            "x1": 90.0,
-            "y1": 40.5,
-            "x2": 78.0,
-            "y2": 47.4
+            "x1": 89.0,
+            "y1": 56.5,
+            "x2": 74.5,
+            "y2": 56.5
           },
           {
-            "x1": 78.0,
-            "y1": 47.4,
-            "x2": 66.0,
-            "y2": 40.5
+            "x1": 74.5,
+            "y1": 56.5,
+            "x2": 67.2,
+            "y2": 44.0
           },
           {
-            "x1": 66.0,
-            "y1": 40.5,
-            "x2": 54.0,
-            "y2": 47.5
+            "x1": 67.2,
+            "y1": 44.0,
+            "x2": 52.8,
+            "y2": 44.0
           },
           {
-            "x1": 54.0,
-            "y1": 47.5,
-            "x2": 42.0,
-            "y2": 40.6
+            "x1": 52.8,
+            "y1": 44.0,
+            "x2": 45.5,
+            "y2": 31.5
           },
           {
-            "x1": 42.0,
-            "y1": 40.6,
-            "x2": 30.0,
-            "y2": 47.5
+            "x1": 45.5,
+            "y1": 31.5,
+            "x2": 31.0,
+            "y2": 31.5
           },
           {
-            "x1": 30.0,
-            "y1": 47.5,
-            "x2": 30.0,
-            "y2": 57.2,
+            "x1": 31.0,
+            "y1": 31.5,
+            "x2": 26.0,
+            "y2": 40.3,
             "order": 2
           },
           {
-            "x1": 30.0,
-            "y1": 47.5,
-            "x2": 21.6,
-            "y2": 42.7
+            "x1": 31.0,
+            "y1": 31.5,
+            "x2": 25.9,
+            "y2": 22.8
           }
         ],
         "labels": [
           {
-            "x": 90.0,
-            "y": 31.6,
+            "x": 96.2,
+            "y": 48.9,
             "t": "O",
             "size": 13
           },
           {
-            "x": 30.0,
-            "y": 66.4,
+            "x": 23.8,
+            "y": 49.1,
             "t": "O",
             "size": 13
           },
           {
-            "x": 18.0,
-            "y": 45.6,
+            "x": 23.8,
+            "y": 24.0,
             "t": "OH",
             "size": 13
           }
@@ -24879,62 +32869,62 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 68.7,
-            "y1": 21.1,
+            "x1": 89.5,
+            "y1": 31.1,
+            "x2": 77.4,
+            "y2": 24.1,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 24.1,
             "x2": 60.0,
-            "y2": 26.1,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 24.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 24.0,
+            "x2": 25.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 25.3,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 25.3,
+            "y1": 54.0,
+            "x2": 42.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0,
             "order": 2
           },
           {
             "x1": 60.0,
-            "y1": 26.1,
+            "y1": 54.0,
             "x2": 60.0,
-            "y2": 40.4
-          },
-          {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 47.6,
-            "y2": 47.5,
-            "order": 2
-          },
-          {
-            "x1": 47.6,
-            "y1": 47.5,
-            "x2": 47.6,
-            "y2": 61.8
-          },
-          {
-            "x1": 47.6,
-            "y1": 61.8,
-            "x2": 59.9,
-            "y2": 69.0,
-            "order": 2
-          },
-          {
-            "x1": 59.9,
-            "y1": 69.0,
-            "x2": 72.3,
-            "y2": 61.9
-          },
-          {
-            "x1": 72.3,
-            "y1": 61.9,
-            "x2": 72.4,
-            "y2": 47.6,
-            "order": 2
-          },
-          {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "y2": 34.0
           }
         ],
         "labels": [
           {
-            "x": 72.4,
-            "y": 24.0,
+            "x": 94.7,
+            "y": 39.1,
             "t": "O",
             "size": 13
           }
@@ -24946,68 +32936,68 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 31.1,
-            "y1": 44.0,
-            "x2": 45.5,
-            "y2": 35.7
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 45.5,
-            "y2": 24.0,
-            "order": 2
-          },
-          {
-            "x1": 45.5,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 95.0,
+            "y1": 26.7,
+            "x2": 85.0,
             "y2": 44.0
           },
           {
-            "x1": 60.0,
+            "x1": 85.0,
             "y1": 44.0,
-            "x2": 60.0,
-            "y2": 60.7,
+            "x2": 92.0,
+            "y2": 56.1,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 60.7,
-            "x2": 74.5,
-            "y2": 69.0
-          },
-          {
-            "x1": 74.5,
-            "y1": 69.0,
-            "x2": 88.9,
-            "y2": 60.6,
-            "order": 2
-          },
-          {
-            "x1": 88.9,
-            "y1": 60.6,
-            "x2": 88.9,
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
             "y2": 44.0
           },
           {
-            "x1": 88.9,
+            "x1": 65.0,
             "y1": 44.0,
-            "x2": 74.4,
-            "y2": 35.7,
+            "x2": 55.0,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 74.4,
-            "y1": 35.7,
-            "x2": 60.0,
+            "x1": 55.0,
+            "y1": 26.7,
+            "x2": 35.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 35.0,
+            "y1": 26.7,
+            "x2": 25.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 25.0,
+            "y1": 44.0,
+            "x2": 35.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 35.0,
+            "y1": 61.3,
+            "x2": 55.0,
+            "y2": 61.3,
+            "order": 2
+          },
+          {
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 65.0,
             "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 45.5,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "O",
             "size": 13
           }
@@ -25019,74 +33009,74 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 51.3,
-            "y1": 21.2,
-            "x2": 60.0,
-            "y2": 26.2,
+            "x1": 92.0,
+            "y1": 31.8,
+            "x2": 85.0,
+            "y2": 44.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 68.6,
-            "y2": 21.1
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 92.0,
+            "y2": 56.1
           },
           {
-            "x1": 60.0,
-            "y1": 26.2,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 85.0,
+            "y1": 44.0,
+            "x2": 65.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 40.4,
-            "x2": 72.4,
-            "y2": 47.6,
+            "x1": 65.0,
+            "y1": 44.0,
+            "x2": 55.0,
+            "y2": 61.3,
             "order": 2
           },
           {
-            "x1": 72.4,
-            "y1": 47.6,
-            "x2": 72.4,
-            "y2": 61.8
+            "x1": 55.0,
+            "y1": 61.3,
+            "x2": 35.0,
+            "y2": 61.4
           },
           {
-            "x1": 72.4,
-            "y1": 61.8,
-            "x2": 60.1,
-            "y2": 69.0,
+            "x1": 35.0,
+            "y1": 61.4,
+            "x2": 25.0,
+            "y2": 44.1,
             "order": 2
           },
           {
-            "x1": 60.1,
-            "y1": 69.0,
-            "x2": 47.7,
-            "y2": 61.9
+            "x1": 25.0,
+            "y1": 44.1,
+            "x2": 34.9,
+            "y2": 26.7
           },
           {
-            "x1": 47.7,
-            "y1": 61.9,
-            "x2": 47.6,
-            "y2": 47.6,
+            "x1": 34.9,
+            "y1": 26.7,
+            "x2": 54.9,
+            "y2": 26.7,
             "order": 2
           },
           {
-            "x1": 47.6,
-            "y1": 47.6,
-            "x2": 60.0,
-            "y2": 40.4
+            "x1": 54.9,
+            "y1": 26.7,
+            "x2": 65.0,
+            "y2": 44.0
           }
         ],
         "labels": [
           {
-            "x": 47.6,
-            "y": 24.1,
+            "x": 94.9,
+            "y": 31.6,
             "t": "O",
             "size": 13
           },
           {
-            "x": 72.3,
-            "y": 24.0,
+            "x": 95.0,
+            "y": 66.3,
             "t": "OH",
             "size": 13
           }
@@ -25298,35 +33288,35 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 19.0,
-            "x2": 77.3,
-            "y2": 39.0
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
           },
           {
-            "x1": 77.3,
-            "y1": 39.0,
-            "x2": 60.0,
-            "y2": 49.0
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 60.1,
-            "y2": 69.0
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
           },
           {
-            "x1": 60.0,
-            "y1": 49.0,
-            "x2": 47.9,
-            "y2": 42.0,
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
             "order": 2
           }
         ],
         "labels": [
           {
-            "x": 42.7,
-            "y": 44.1,
+            "x": 40.0,
+            "y": 31.7,
             "t": "O",
             "size": 13
           }
@@ -25550,83 +33540,83 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 71.8,
-            "y1": 51.4,
-            "x2": 63.0,
-            "y2": 51.4
+            "x1": 57.9,
+            "y1": 62.4,
+            "x2": 51.0,
+            "y2": 50.2
           },
           {
-            "x1": 63.0,
-            "y1": 51.4,
-            "x2": 64.3,
-            "y2": 38.9
+            "x1": 51.0,
+            "y1": 50.2,
+            "x2": 69.2,
+            "y2": 42.1
           },
           {
-            "x1": 64.3,
-            "y1": 38.9,
-            "x2": 75.2,
-            "y2": 32.6,
+            "x1": 69.2,
+            "y1": 42.1,
+            "x2": 86.5,
+            "y2": 52.1,
             "order": 2
           },
           {
-            "x1": 75.2,
-            "y1": 32.6,
-            "x2": 72.6,
-            "y2": 20.3
+            "x1": 86.5,
+            "y1": 52.1,
+            "x2": 101.4,
+            "y2": 38.7
           },
           {
-            "x1": 72.6,
-            "y1": 20.3,
-            "x2": 60.1,
-            "y2": 19.0
+            "x1": 101.4,
+            "y1": 38.7,
+            "x2": 93.3,
+            "y2": 20.5
           },
           {
-            "x1": 60.1,
-            "y1": 19.0,
-            "x2": 55.0,
-            "y2": 30.5
+            "x1": 93.3,
+            "y1": 20.5,
+            "x2": 73.4,
+            "y2": 22.5
           },
           {
-            "x1": 63.0,
-            "y1": 51.4,
-            "x2": 50.7,
-            "y2": 48.8
+            "x1": 51.0,
+            "y1": 50.2,
+            "x2": 44.8,
+            "y2": 31.2
           },
           {
-            "x1": 50.7,
-            "y1": 48.8,
-            "x2": 44.4,
-            "y2": 59.7
+            "x1": 44.8,
+            "y1": 31.2,
+            "x2": 24.8,
+            "y2": 31.2
           },
           {
-            "x1": 44.4,
-            "y1": 59.7,
-            "x2": 52.8,
-            "y2": 69.0
+            "x1": 24.8,
+            "y1": 31.2,
+            "x2": 18.6,
+            "y2": 50.2
           },
           {
-            "x1": 52.8,
-            "y1": 69.0,
-            "x2": 64.3,
-            "y2": 63.9
+            "x1": 18.6,
+            "y1": 50.2,
+            "x2": 34.8,
+            "y2": 62.0
           },
           {
-            "x1": 64.3,
-            "y1": 63.9,
-            "x2": 63.0,
-            "y2": 51.4
+            "x1": 34.8,
+            "y1": 62.0,
+            "x2": 51.0,
+            "y2": 50.2
           },
           {
-            "x1": 55.0,
-            "y1": 30.5,
-            "x2": 64.3,
-            "y2": 38.9
+            "x1": 73.4,
+            "y1": 22.5,
+            "x2": 69.2,
+            "y2": 42.1
           }
         ],
         "labels": [
           {
-            "x": 75.6,
-            "y": 56.4,
+            "x": 60.9,
+            "y": 72.5,
             "t": "OH",
             "size": 13
           }
@@ -25914,46 +33904,46 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 73.4,
-            "y2": 42.1
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 73.0,
+            "y2": 49.2
           },
           {
-            "x1": 63.4,
-            "y1": 42.1,
-            "x2": 56.6,
-            "y2": 45.9
+            "x1": 64.0,
+            "y1": 44.0,
+            "x2": 56.0,
+            "y2": 44.0
           },
           {
-            "x1": 46.6,
-            "y1": 45.9,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 47.0,
+            "y1": 38.8,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 18.0,
-            "y2": 48.8
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
           }
         ],
         "labels": [
           {
-            "x": 68.4,
-            "y": 44.2,
+            "x": 70.0,
+            "y": 49.0,
             "t": "S",
             "size": 13
           },
           {
-            "x": 51.6,
-            "y": 53.8,
+            "x": 50.0,
+            "y": 49.0,
             "t": "S",
             "size": 13
           }
@@ -26319,46 +34309,46 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 102.0,
-            "y1": 39.2,
-            "x2": 85.2,
-            "y2": 48.9
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
           },
           {
-            "x1": 85.2,
-            "y1": 48.9,
-            "x2": 73.4,
-            "y2": 42.1
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 73.0,
+            "y2": 49.2
           },
           {
-            "x1": 63.4,
-            "y1": 42.1,
-            "x2": 56.6,
-            "y2": 45.9
+            "x1": 64.0,
+            "y1": 44.0,
+            "x2": 56.0,
+            "y2": 44.0
           },
           {
-            "x1": 46.6,
-            "y1": 45.9,
-            "x2": 34.8,
-            "y2": 39.1
+            "x1": 47.0,
+            "y1": 38.8,
+            "x2": 40.0,
+            "y2": 26.7
           },
           {
-            "x1": 34.8,
-            "y1": 39.1,
-            "x2": 18.0,
-            "y2": 48.8
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
           }
         ],
         "labels": [
           {
-            "x": 68.4,
-            "y": 44.2,
+            "x": 70.0,
+            "y": 49.0,
             "t": "S",
             "size": 13
           },
           {
-            "x": 51.6,
-            "y": 53.8,
+            "x": 50.0,
+            "y": 49.0,
             "t": "S",
             "size": 13
           }
@@ -26431,6 +34421,7067 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ]
       },
       "name": "bromoethane"
+    }
+  },
+  "u5-rx-worked": {
+    "inv": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 48.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 94.6,
+            "y2": 58.9,
+            "stereo": "hash"
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 77.3,
+            "y2": 34.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2R)-2-bromopentane"
+    },
+    "ret": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 48.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 94.6,
+            "y2": 58.9,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 77.3,
+            "y1": 48.9,
+            "x2": 77.3,
+            "y2": 34.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S)-2-bromopentane"
+    },
+    "shift": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 59.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 35.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 34.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-bromopentane"
+    }
+  },
+  "u5-ts-worked": {
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 78.3,
+            "y1": 69.0,
+            "x2": 85.8,
+            "y2": 56.1
+          },
+          {
+            "x1": 85.8,
+            "y1": 56.1,
+            "x2": 93.2,
+            "y2": 69.0
+          },
+          {
+            "x1": 85.8,
+            "y1": 56.1,
+            "x2": 98.6,
+            "y2": 48.7
+          },
+          {
+            "x1": 72.9,
+            "y1": 48.7,
+            "x2": 85.8,
+            "y2": 56.1,
+            "stereo": "hash"
+          },
+          {
+            "x1": 72.9,
+            "y1": 48.7,
+            "x2": 72.9,
+            "y2": 33.8
+          },
+          {
+            "x1": 72.9,
+            "y1": 33.8,
+            "x2": 60.0,
+            "y2": 26.4
+          },
+          {
+            "x1": 60.0,
+            "y1": 26.4,
+            "x2": 47.1,
+            "y2": 33.8
+          },
+          {
+            "x1": 47.1,
+            "y1": 33.8,
+            "x2": 34.2,
+            "y2": 26.4,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 34.2,
+            "y1": 26.4,
+            "x2": 25.2,
+            "y2": 21.2,
+            "order": 3
+          },
+          {
+            "x1": 47.1,
+            "y1": 33.8,
+            "x2": 47.1,
+            "y2": 48.7
+          },
+          {
+            "x1": 47.1,
+            "y1": 48.7,
+            "x2": 60.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 56.1,
+            "x2": 72.9,
+            "y2": 48.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 21.4,
+            "y": 24.0,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "trans-4-tert-butylcyclohexane-1-carbonitrile"
+    },
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 78.3,
+            "y1": 69.0,
+            "x2": 85.8,
+            "y2": 56.1
+          },
+          {
+            "x1": 85.8,
+            "y1": 56.1,
+            "x2": 93.2,
+            "y2": 69.0
+          },
+          {
+            "x1": 85.8,
+            "y1": 56.1,
+            "x2": 98.6,
+            "y2": 48.7
+          },
+          {
+            "x1": 72.9,
+            "y1": 48.7,
+            "x2": 85.8,
+            "y2": 56.1,
+            "stereo": "hash"
+          },
+          {
+            "x1": 72.9,
+            "y1": 48.7,
+            "x2": 72.9,
+            "y2": 33.8
+          },
+          {
+            "x1": 72.9,
+            "y1": 33.8,
+            "x2": 60.0,
+            "y2": 26.4
+          },
+          {
+            "x1": 60.0,
+            "y1": 26.4,
+            "x2": 47.1,
+            "y2": 33.8
+          },
+          {
+            "x1": 47.1,
+            "y1": 33.8,
+            "x2": 34.2,
+            "y2": 26.4,
+            "stereo": "hash"
+          },
+          {
+            "x1": 34.2,
+            "y1": 26.4,
+            "x2": 25.2,
+            "y2": 21.2,
+            "order": 3
+          },
+          {
+            "x1": 47.1,
+            "y1": 33.8,
+            "x2": 47.1,
+            "y2": 48.7
+          },
+          {
+            "x1": 47.1,
+            "y1": 48.7,
+            "x2": 60.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 56.1,
+            "x2": 72.9,
+            "y2": 48.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 21.4,
+            "y": 24.0,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cis-4-tert-butylcyclohexane-1-carbonitrile"
+    },
+    "ene": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 38.7,
+            "y1": 62.7,
+            "x2": 38.6,
+            "y2": 42.8
+          },
+          {
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 21.4,
+            "y2": 52.8
+          },
+          {
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 28.6,
+            "y2": 25.5
+          },
+          {
+            "x1": 38.6,
+            "y1": 42.8,
+            "x2": 58.6,
+            "y2": 42.7
+          },
+          {
+            "x1": 58.6,
+            "y1": 42.7,
+            "x2": 68.7,
+            "y2": 60.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 60.0,
+            "x2": 88.7,
+            "y2": 59.9
+          },
+          {
+            "x1": 88.7,
+            "y1": 59.9,
+            "x2": 98.6,
+            "y2": 42.5,
+            "order": 2
+          },
+          {
+            "x1": 98.6,
+            "y1": 42.5,
+            "x2": 88.6,
+            "y2": 25.3
+          },
+          {
+            "x1": 88.6,
+            "y1": 25.3,
+            "x2": 68.6,
+            "y2": 25.3
+          },
+          {
+            "x1": 68.6,
+            "y1": 25.3,
+            "x2": 58.6,
+            "y2": 42.7
+          }
+        ]
+      },
+      "name": "4-tert-butylcyclohex-1-ene"
+    }
+  },
+  "u5-dh-worked": {
+    "major": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 86.0,
+            "y1": 24.0,
+            "x2": 68.6,
+            "y2": 34.0
+          },
+          {
+            "x1": 68.6,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 68.7,
+            "y1": 54.0,
+            "x2": 86.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 54.0,
+            "x2": 51.3,
+            "y2": 64.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 64.0,
+            "x2": 34.0,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "3-methylpent-2-ene"
+    },
+    "minor": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 60.0,
+            "y1": 29.0,
+            "x2": 60.0,
+            "y2": 49.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 59.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 94.6,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ]
+      },
+      "name": "2-ethylbut-1-ene"
+    },
+    "far": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 59.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 29.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ]
+      },
+      "name": "3-methylpent-1-ene"
+    }
+  },
+  "u5-ox-worked": {
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.0,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 29.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 49.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 35.0,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 89.4,
+            "y2": 56.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 94.6,
+            "y": 64.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylbutanoic acid"
+    },
+    "ald": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 29.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 77.3,
+            "y2": 59.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 29.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 29.0,
+            "x2": 42.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 39.0,
+            "x2": 30.6,
+            "y2": 32.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.4,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylbutanal"
+    },
+    "none": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 59.0,
+            "x2": 77.3,
+            "y2": 49.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 29.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 30.6,
+            "y2": 56.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.4,
+            "y": 64.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylbutan-1-ol"
+    }
+  },
+  "u5-ep-worked": {
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 98.7,
+            "y1": 66.3,
+            "x2": 78.7,
+            "y2": 66.3
+          },
+          {
+            "x1": 68.7,
+            "y1": 49.0,
+            "x2": 78.7,
+            "y2": 66.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 68.7,
+            "y1": 49.0,
+            "x2": 68.7,
+            "y2": 35.0
+          },
+          {
+            "x1": 63.5,
+            "y1": 32.0,
+            "x2": 51.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 39.0,
+            "x2": 31.3,
+            "y2": 39.0,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 31.3,
+            "y1": 39.0,
+            "x2": 21.3,
+            "y2": 21.7
+          },
+          {
+            "x1": 51.3,
+            "y1": 39.0,
+            "x2": 68.7,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 68.7,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2R,3S)-2,3-diethyloxirane"
+    },
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 98.7,
+            "y1": 66.3,
+            "x2": 78.7,
+            "y2": 66.3
+          },
+          {
+            "x1": 68.7,
+            "y1": 49.0,
+            "x2": 78.7,
+            "y2": 66.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 68.7,
+            "y1": 49.0,
+            "x2": 68.7,
+            "y2": 35.0
+          },
+          {
+            "x1": 63.5,
+            "y1": 32.0,
+            "x2": 51.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 39.0,
+            "x2": 31.3,
+            "y2": 39.0,
+            "stereo": "hash"
+          },
+          {
+            "x1": 31.3,
+            "y1": 39.0,
+            "x2": 21.3,
+            "y2": 21.7
+          },
+          {
+            "x1": 51.3,
+            "y1": 39.0,
+            "x2": 68.7,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 68.7,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S,3S)-2,3-diethyloxirane"
+    },
+    "one": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 20.0,
+            "y1": 26.6,
+            "x2": 40.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.9,
+            "order": 2
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 100.0,
+            "y2": 61.4
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "hexan-3-one"
+    }
+  },
+  "u5-ea-worked": {
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 50.4,
+            "x2": 37.5,
+            "y2": 43.4
+          },
+          {
+            "x1": 47.9,
+            "y1": 43.4,
+            "x2": 60.0,
+            "y2": 50.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 50.3,
+            "x2": 70.0,
+            "y2": 67.6
+          },
+          {
+            "x1": 60.0,
+            "y1": 50.3,
+            "x2": 50.0,
+            "y2": 67.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 50.3,
+            "x2": 77.3,
+            "y2": 40.3
+          },
+          {
+            "x1": 77.3,
+            "y1": 40.3,
+            "x2": 94.6,
+            "y2": 50.3
+          },
+          {
+            "x1": 77.3,
+            "y1": 40.3,
+            "x2": 77.3,
+            "y2": 26.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 45.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 77.3,
+            "y": 25.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methoxy-3-methylbutan-2-ol"
+    },
+    "base": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 40.3,
+            "x2": 37.5,
+            "y2": 47.3
+          },
+          {
+            "x1": 47.9,
+            "y1": 47.3,
+            "x2": 60.0,
+            "y2": 40.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 40.3,
+            "x2": 60.0,
+            "y2": 20.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 40.3,
+            "x2": 77.3,
+            "y2": 50.3
+          },
+          {
+            "x1": 77.3,
+            "y1": 50.3,
+            "x2": 87.3,
+            "y2": 67.7
+          },
+          {
+            "x1": 77.3,
+            "y1": 50.3,
+            "x2": 94.6,
+            "y2": 40.4
+          },
+          {
+            "x1": 77.3,
+            "y1": 50.3,
+            "x2": 70.3,
+            "y2": 62.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 55.3,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 67.3,
+            "y": 72.7,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methoxy-2-methylbutan-2-ol"
+    },
+    "diol": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.0,
+            "y1": 50.3,
+            "x2": 51.3,
+            "y2": 40.3
+          },
+          {
+            "x1": 51.3,
+            "y1": 40.3,
+            "x2": 51.4,
+            "y2": 26.3
+          },
+          {
+            "x1": 51.3,
+            "y1": 40.3,
+            "x2": 68.6,
+            "y2": 50.3
+          },
+          {
+            "x1": 68.6,
+            "y1": 50.3,
+            "x2": 78.6,
+            "y2": 67.7
+          },
+          {
+            "x1": 68.6,
+            "y1": 50.3,
+            "x2": 86.0,
+            "y2": 40.4
+          },
+          {
+            "x1": 68.6,
+            "y1": 50.3,
+            "x2": 61.6,
+            "y2": 62.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 51.4,
+            "y": 25.3,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 58.6,
+            "y": 72.6,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-methylbutane-2,3-diol"
+    }
+  },
+  "u5-eb-worked": {
+    "keep": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 63.9,
+            "x2": 33.3,
+            "y2": 63.9
+          },
+          {
+            "x1": 33.3,
+            "y1": 63.9,
+            "x2": 40.9,
+            "y2": 50.6
+          },
+          {
+            "x1": 40.9,
+            "y1": 50.6,
+            "x2": 56.2,
+            "y2": 50.6
+          },
+          {
+            "x1": 56.2,
+            "y1": 50.6,
+            "x2": 61.5,
+            "y2": 59.9,
+            "stereo": "hash"
+          },
+          {
+            "x1": 56.2,
+            "y1": 50.6,
+            "x2": 63.8,
+            "y2": 37.4
+          },
+          {
+            "x1": 63.8,
+            "y1": 37.4,
+            "x2": 74.5,
+            "y2": 37.4
+          },
+          {
+            "x1": 81.4,
+            "y1": 33.4,
+            "x2": 86.7,
+            "y2": 24.1
+          },
+          {
+            "x1": 86.7,
+            "y1": 24.1,
+            "x2": 102.0,
+            "y2": 24.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 63.8,
+            "y": 68.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 79.1,
+            "y": 42.4,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2R)-1-ethoxypentan-2-ol"
+    },
+    "inv": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 63.9,
+            "x2": 33.3,
+            "y2": 63.9
+          },
+          {
+            "x1": 33.3,
+            "y1": 63.9,
+            "x2": 40.9,
+            "y2": 50.6
+          },
+          {
+            "x1": 40.9,
+            "y1": 50.6,
+            "x2": 56.2,
+            "y2": 50.6
+          },
+          {
+            "x1": 56.2,
+            "y1": 50.6,
+            "x2": 61.5,
+            "y2": 59.9,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 56.2,
+            "y1": 50.6,
+            "x2": 63.8,
+            "y2": 37.4
+          },
+          {
+            "x1": 63.8,
+            "y1": 37.4,
+            "x2": 74.5,
+            "y2": 37.4
+          },
+          {
+            "x1": 81.4,
+            "y1": 33.4,
+            "x2": 86.7,
+            "y2": 24.1
+          },
+          {
+            "x1": 86.7,
+            "y1": 24.1,
+            "x2": 102.0,
+            "y2": 24.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 63.8,
+            "y": 68.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 79.1,
+            "y": 42.4,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S)-1-ethoxypentan-2-ol"
+    },
+    "more": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 68.3,
+            "x2": 92.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 74.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 52.1,
+            "stereo": "hash"
+          },
+          {
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 19.8
+          },
+          {
+            "x1": 74.0,
+            "y1": 19.8,
+            "x2": 87.1,
+            "y2": 19.8
+          },
+          {
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 51.6,
+            "y2": 35.9
+          },
+          {
+            "x1": 43.2,
+            "y1": 31.0,
+            "x2": 36.7,
+            "y2": 19.7
+          },
+          {
+            "x1": 36.7,
+            "y1": 19.7,
+            "x2": 18.0,
+            "y2": 19.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 92.7,
+            "y": 24.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 46.0,
+            "y": 40.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S)-2-ethoxypentan-1-ol"
+    }
+  },
+  "u5-sd-worked": {
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 42.4,
+            "y2": 59.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 47.8,
+            "y2": 29.4
+          },
+          {
+            "x1": 47.8,
+            "y1": 29.4,
+            "x2": 65.2,
+            "y2": 19.5
+          },
+          {
+            "x1": 65.2,
+            "y1": 19.5,
+            "x2": 79.9,
+            "y2": 32.9
+          },
+          {
+            "x1": 79.9,
+            "y1": 32.9,
+            "x2": 71.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 78.7,
+            "y2": 63.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 51.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 38.4,
+            "y": 68.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 81.6,
+            "y": 73.5,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,2S)-cyclopentane-1,2-diol"
+    },
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 42.4,
+            "y2": 59.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 47.8,
+            "y2": 29.4
+          },
+          {
+            "x1": 47.8,
+            "y1": 29.4,
+            "x2": 65.2,
+            "y2": 19.5
+          },
+          {
+            "x1": 65.2,
+            "y1": 19.5,
+            "x2": 79.9,
+            "y2": 32.9
+          },
+          {
+            "x1": 79.9,
+            "y1": 32.9,
+            "x2": 71.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 78.7,
+            "y2": 63.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 51.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 38.4,
+            "y": 68.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 81.6,
+            "y": 73.5,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,2R)-cyclopentane-1,2-diol"
+    },
+    "ep": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.1,
+            "y1": 20.1,
+            "x2": 34.0,
+            "y2": 38.4
+          },
+          {
+            "x1": 34.0,
+            "y1": 38.4,
+            "x2": 48.8,
+            "y2": 51.7
+          },
+          {
+            "x1": 48.8,
+            "y1": 51.7,
+            "x2": 61.0,
+            "y2": 58.7
+          },
+          {
+            "x1": 66.2,
+            "y1": 55.7,
+            "x2": 66.1,
+            "y2": 41.7
+          },
+          {
+            "x1": 66.1,
+            "y1": 41.7,
+            "x2": 62.0,
+            "y2": 22.2
+          },
+          {
+            "x1": 62.0,
+            "y1": 22.2,
+            "x2": 42.1,
+            "y2": 20.1
+          },
+          {
+            "x1": 66.1,
+            "y1": 41.7,
+            "x2": 48.8,
+            "y2": 51.7
+          },
+          {
+            "x1": 48.8,
+            "y1": 51.7,
+            "x2": 40.6,
+            "y2": 63.1,
+            "stereo": "hash"
+          },
+          {
+            "x1": 66.1,
+            "y1": 41.7,
+            "x2": 80.1,
+            "y2": 40.2,
+            "stereo": "hash"
+          }
+        ],
+        "labels": [
+          {
+            "x": 66.2,
+            "y": 66.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 37.1,
+            "y": 72.9,
+            "t": "H",
+            "size": 13
+          },
+          {
+            "x": 86.0,
+            "y": 44.6,
+            "t": "H",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,5S)-6-oxabicyclo[3.1.0]hexane"
+    }
+  },
+  "u5-ad-worked": {
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 42.4,
+            "y2": 59.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 47.8,
+            "y2": 29.4
+          },
+          {
+            "x1": 47.8,
+            "y1": 29.4,
+            "x2": 65.2,
+            "y2": 19.5
+          },
+          {
+            "x1": 65.2,
+            "y1": 19.5,
+            "x2": 79.9,
+            "y2": 32.9
+          },
+          {
+            "x1": 79.9,
+            "y1": 32.9,
+            "x2": 71.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 78.7,
+            "y2": 63.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 51.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 38.4,
+            "y": 68.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 81.6,
+            "y": 73.5,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,2R)-cyclopentane-1,2-diol"
+    },
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 42.4,
+            "y2": 59.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 47.8,
+            "y2": 29.4
+          },
+          {
+            "x1": 47.8,
+            "y1": 29.4,
+            "x2": 65.2,
+            "y2": 19.5
+          },
+          {
+            "x1": 65.2,
+            "y1": 19.5,
+            "x2": 79.9,
+            "y2": 32.9
+          },
+          {
+            "x1": 79.9,
+            "y1": 32.9,
+            "x2": 71.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 78.7,
+            "y2": 63.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 51.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 38.4,
+            "y": 68.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 81.6,
+            "y": 73.5,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,2S)-cyclopentane-1,2-diol"
+    },
+    "ep": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.1,
+            "y1": 20.1,
+            "x2": 34.0,
+            "y2": 38.4
+          },
+          {
+            "x1": 34.0,
+            "y1": 38.4,
+            "x2": 48.8,
+            "y2": 51.7
+          },
+          {
+            "x1": 48.8,
+            "y1": 51.7,
+            "x2": 61.0,
+            "y2": 58.7
+          },
+          {
+            "x1": 66.2,
+            "y1": 55.7,
+            "x2": 66.1,
+            "y2": 41.7
+          },
+          {
+            "x1": 66.1,
+            "y1": 41.7,
+            "x2": 62.0,
+            "y2": 22.2
+          },
+          {
+            "x1": 62.0,
+            "y1": 22.2,
+            "x2": 42.1,
+            "y2": 20.1
+          },
+          {
+            "x1": 66.1,
+            "y1": 41.7,
+            "x2": 48.8,
+            "y2": 51.7
+          },
+          {
+            "x1": 48.8,
+            "y1": 51.7,
+            "x2": 40.6,
+            "y2": 63.1,
+            "stereo": "hash"
+          },
+          {
+            "x1": 66.1,
+            "y1": 41.7,
+            "x2": 80.1,
+            "y2": 40.2,
+            "stereo": "hash"
+          }
+        ],
+        "labels": [
+          {
+            "x": 66.2,
+            "y": 66.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 37.1,
+            "y": 72.9,
+            "t": "H",
+            "size": 13
+          },
+          {
+            "x": 86.0,
+            "y": 44.6,
+            "t": "H",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,5S)-6-oxabicyclo[3.1.0]hexane"
+    }
+  },
+  "u5-ap-worked": {
+    "br": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 32.0,
+            "y1": 54.0,
+            "x2": 44.2,
+            "y2": 61.0
+          },
+          {
+            "x1": 44.2,
+            "y1": 61.0,
+            "x2": 61.5,
+            "y2": 51.0
+          },
+          {
+            "x1": 61.5,
+            "y1": 51.0,
+            "x2": 79.8,
+            "y2": 59.2
+          },
+          {
+            "x1": 79.8,
+            "y1": 59.2,
+            "x2": 93.1,
+            "y2": 44.3
+          },
+          {
+            "x1": 93.1,
+            "y1": 44.3,
+            "x2": 83.2,
+            "y2": 27.0
+          },
+          {
+            "x1": 83.2,
+            "y1": 27.0,
+            "x2": 63.6,
+            "y2": 31.1
+          },
+          {
+            "x1": 63.6,
+            "y1": 31.1,
+            "x2": 61.5,
+            "y2": 51.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.9,
+            "y": 56.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(bromomethyl)cyclopentane"
+    },
+    "shift": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 55.9,
+            "y1": 19.2,
+            "x2": 55.9,
+            "y2": 39.2
+          },
+          {
+            "x1": 55.9,
+            "y1": 39.2,
+            "x2": 42.0,
+            "y2": 37.8
+          },
+          {
+            "x1": 55.9,
+            "y1": 39.2,
+            "x2": 51.8,
+            "y2": 58.8
+          },
+          {
+            "x1": 51.8,
+            "y1": 58.8,
+            "x2": 69.1,
+            "y2": 68.8
+          },
+          {
+            "x1": 69.1,
+            "y1": 68.8,
+            "x2": 84.0,
+            "y2": 55.4
+          },
+          {
+            "x1": 84.0,
+            "y1": 55.4,
+            "x2": 75.8,
+            "y2": 37.1
+          },
+          {
+            "x1": 75.8,
+            "y1": 37.1,
+            "x2": 55.9,
+            "y2": 39.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.0,
+            "y": 42.1,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-1-methylcyclopentane"
+    },
+    "ene": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 35.5,
+            "y1": 27.0,
+            "x2": 52.8,
+            "y2": 37.0,
+            "order": 2
+          },
+          {
+            "x1": 52.8,
+            "y1": 37.0,
+            "x2": 71.1,
+            "y2": 28.8
+          },
+          {
+            "x1": 71.1,
+            "y1": 28.8,
+            "x2": 84.5,
+            "y2": 43.7
+          },
+          {
+            "x1": 84.5,
+            "y1": 43.7,
+            "x2": 74.5,
+            "y2": 61.0
+          },
+          {
+            "x1": 74.5,
+            "y1": 61.0,
+            "x2": 54.9,
+            "y2": 56.9
+          },
+          {
+            "x1": 54.9,
+            "y1": 56.9,
+            "x2": 52.8,
+            "y2": 37.0
+          }
+        ]
+      },
+      "name": "methylidenecyclopentane"
+    }
+  },
+  "u5-sw-worked": {
+    "ket": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 59.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 35.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentan-3-one"
+    },
+    "none": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 59.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 35.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 34.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentan-3-ol"
+    },
+    "ene": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 49.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 94.6,
+            "y2": 49.0
+          }
+        ]
+      },
+      "name": "pent-2-ene"
+    }
+  },
+  "u5-am-worked": {
+    "hg": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 39.2,
+            "x2": 34.8,
+            "y2": 48.9
+          },
+          {
+            "x1": 34.8,
+            "y1": 48.9,
+            "x2": 46.6,
+            "y2": 42.1
+          },
+          {
+            "x1": 56.6,
+            "y1": 42.1,
+            "x2": 68.4,
+            "y2": 48.9
+          },
+          {
+            "x1": 68.4,
+            "y1": 48.9,
+            "x2": 68.4,
+            "y2": 68.3
+          },
+          {
+            "x1": 68.4,
+            "y1": 48.9,
+            "x2": 85.2,
+            "y2": 39.1
+          },
+          {
+            "x1": 85.2,
+            "y1": 39.1,
+            "x2": 102.0,
+            "y2": 48.8
+          },
+          {
+            "x1": 85.2,
+            "y1": 39.1,
+            "x2": 85.2,
+            "y2": 19.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 51.6,
+            "y": 44.2,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-ethoxy-3-methylbutane"
+    },
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 20.0,
+            "y1": 28.1,
+            "x2": 40.0,
+            "y2": 28.0
+          },
+          {
+            "x1": 40.0,
+            "y1": 28.0,
+            "x2": 47.0,
+            "y2": 40.2
+          },
+          {
+            "x1": 56.0,
+            "y1": 45.4,
+            "x2": 70.0,
+            "y2": 45.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 70.0,
+            "y2": 25.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 87.3,
+            "y2": 35.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 80.0,
+            "y2": 62.7
+          },
+          {
+            "x1": 80.0,
+            "y1": 62.7,
+            "x2": 100.0,
+            "y2": 62.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 50.0,
+            "y": 50.4,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-ethoxy-2-methylbutane"
+    },
+    "anti": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 19.8,
+            "x2": 36.7,
+            "y2": 19.8
+          },
+          {
+            "x1": 36.7,
+            "y1": 19.8,
+            "x2": 43.2,
+            "y2": 31.1
+          },
+          {
+            "x1": 51.6,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
+          },
+          {
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 92.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 102.0,
+            "y2": 68.2
+          },
+          {
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 102.0,
+            "y2": 35.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 46.0,
+            "y": 40.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-ethoxy-3-methylbutane"
+    }
+  },
+  "u5-dc-worked": {
+    "chain": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 96.4,
+            "y1": 19.7,
+            "x2": 83.3,
+            "y2": 19.7,
+            "order": 2
+          },
+          {
+            "x1": 83.3,
+            "y1": 19.7,
+            "x2": 74.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 35.9,
+            "x2": 55.3,
+            "y2": 35.9
+          },
+          {
+            "x1": 55.3,
+            "y1": 35.9,
+            "x2": 46.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 27.3,
+            "y2": 52.1
+          },
+          {
+            "x1": 27.3,
+            "y1": 52.1,
+            "x2": 20.8,
+            "y2": 63.4,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 102.0,
+            "y": 24.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 18.0,
+            "y": 73.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentanedial"
+    },
+    "ketone": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 40.7,
+            "y1": 30.0,
+            "x2": 52.8,
+            "y2": 37.0,
+            "order": 2
+          },
+          {
+            "x1": 52.8,
+            "y1": 37.0,
+            "x2": 71.1,
+            "y2": 28.8
+          },
+          {
+            "x1": 71.1,
+            "y1": 28.8,
+            "x2": 84.5,
+            "y2": 43.7
+          },
+          {
+            "x1": 84.5,
+            "y1": 43.7,
+            "x2": 74.5,
+            "y2": 61.0
+          },
+          {
+            "x1": 74.5,
+            "y1": 61.0,
+            "x2": 54.9,
+            "y2": 56.9
+          },
+          {
+            "x1": 54.9,
+            "y1": 56.9,
+            "x2": 52.8,
+            "y2": 37.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 35.5,
+            "y": 32.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclopentanone"
+    },
+    "diol": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.6,
+            "y1": 19.7,
+            "x2": 36.7,
+            "y2": 19.7
+          },
+          {
+            "x1": 36.7,
+            "y1": 19.7,
+            "x2": 46.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
+          },
+          {
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 92.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 99.2,
+            "y2": 63.4
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 24.7,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 73.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentane-1,5-diol"
+    }
+  },
+  "u5-th-worked": {
+    "sox": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 59.1,
+            "x2": 42.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 59.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 59.0,
+            "x2": 72.1,
+            "y2": 52.0
+          },
+          {
+            "x1": 82.5,
+            "y1": 51.9,
+            "x2": 94.6,
+            "y2": 58.9
+          },
+          {
+            "x1": 77.3,
+            "y1": 42.9,
+            "x2": 77.3,
+            "y2": 34.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 53.9,
+            "t": "S",
+            "size": 13
+          },
+          {
+            "x": 77.3,
+            "y": 33.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(methylsulfinyl)propane"
+    },
+    "sone": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 54.0,
+            "x2": 42.7,
+            "y2": 44.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 72.1,
+            "y2": 47.0
+          },
+          {
+            "x1": 82.5,
+            "y1": 41.0,
+            "x2": 94.6,
+            "y2": 34.0
+          },
+          {
+            "x1": 74.3,
+            "y1": 38.8,
+            "x2": 70.3,
+            "y2": 31.9,
+            "order": 2
+          },
+          {
+            "x1": 80.3,
+            "y1": 49.2,
+            "x2": 84.3,
+            "y2": 56.1,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 49.0,
+            "t": "S",
+            "size": 13
+          },
+          {
+            "x": 67.3,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 87.3,
+            "y": 66.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(methanesulfonyl)propane"
+    },
+    "thiol": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 86.0,
+            "y1": 39.0,
+            "x2": 68.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 49.0,
+            "x2": 51.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 39.0,
+            "x2": 39.2,
+            "y2": 46.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.0,
+            "y": 54.0,
+            "t": "SH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "propane-1-thiol"
+    }
+  },
+  "u5-ts-draw": {
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 38.4,
+            "y2": 63.8,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 47.8,
+            "y2": 29.4
+          },
+          {
+            "x1": 47.8,
+            "y1": 29.4,
+            "x2": 65.2,
+            "y2": 19.5
+          },
+          {
+            "x1": 65.2,
+            "y1": 19.5,
+            "x2": 79.9,
+            "y2": 32.9
+          },
+          {
+            "x1": 79.9,
+            "y1": 32.9,
+            "x2": 71.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 78.7,
+            "y2": 63.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 51.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 81.6,
+            "y": 73.5,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1S,2R)-1-bromo-2-methylcyclopentane"
+    },
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 38.4,
+            "y2": 63.8,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.8,
+            "y1": 49.0,
+            "x2": 47.8,
+            "y2": 29.4
+          },
+          {
+            "x1": 47.8,
+            "y1": 29.4,
+            "x2": 65.2,
+            "y2": 19.5
+          },
+          {
+            "x1": 65.2,
+            "y1": 19.5,
+            "x2": 79.9,
+            "y2": 32.9
+          },
+          {
+            "x1": 79.9,
+            "y1": 32.9,
+            "x2": 71.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 78.7,
+            "y2": 63.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 71.7,
+            "y1": 51.2,
+            "x2": 51.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 81.6,
+            "y": 73.5,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,2R)-1-bromo-2-methylcyclopentane"
+    },
+    "shift": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 55.9,
+            "y1": 19.2,
+            "x2": 55.9,
+            "y2": 39.2
+          },
+          {
+            "x1": 55.9,
+            "y1": 39.2,
+            "x2": 42.0,
+            "y2": 37.8
+          },
+          {
+            "x1": 55.9,
+            "y1": 39.2,
+            "x2": 51.8,
+            "y2": 58.8
+          },
+          {
+            "x1": 51.8,
+            "y1": 58.8,
+            "x2": 69.1,
+            "y2": 68.8
+          },
+          {
+            "x1": 69.1,
+            "y1": 68.8,
+            "x2": 84.0,
+            "y2": 55.4
+          },
+          {
+            "x1": 84.0,
+            "y1": 55.4,
+            "x2": 75.8,
+            "y2": 37.1
+          },
+          {
+            "x1": 75.8,
+            "y1": 37.1,
+            "x2": 55.9,
+            "y2": 39.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.0,
+            "y": 42.1,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromo-1-methylcyclopentane"
+    }
+  },
+  "u5-ep-draw": {
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 24.0,
+            "y1": 47.7,
+            "x2": 41.3,
+            "y2": 57.7
+          },
+          {
+            "x1": 58.7,
+            "y1": 47.7,
+            "x2": 41.3,
+            "y2": 57.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 58.7,
+            "y1": 47.7,
+            "x2": 65.7,
+            "y2": 35.5
+          },
+          {
+            "x1": 71.7,
+            "y1": 35.5,
+            "x2": 78.7,
+            "y2": 47.7
+          },
+          {
+            "x1": 78.7,
+            "y1": 47.7,
+            "x2": 96.0,
+            "y2": 57.7,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 78.7,
+            "y1": 47.7,
+            "x2": 58.7,
+            "y2": 47.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 68.7,
+            "y": 35.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S,3S)-2-ethyl-3-methyloxirane"
+    },
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 24.0,
+            "y1": 47.7,
+            "x2": 41.3,
+            "y2": 57.7
+          },
+          {
+            "x1": 58.7,
+            "y1": 47.7,
+            "x2": 41.3,
+            "y2": 57.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 58.7,
+            "y1": 47.7,
+            "x2": 65.7,
+            "y2": 35.5
+          },
+          {
+            "x1": 71.7,
+            "y1": 35.5,
+            "x2": 78.7,
+            "y2": 47.7
+          },
+          {
+            "x1": 78.7,
+            "y1": 47.7,
+            "x2": 96.0,
+            "y2": 57.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 78.7,
+            "y1": 47.7,
+            "x2": 58.7,
+            "y2": 47.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 68.7,
+            "y": 35.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S,3R)-2-ethyl-3-methyloxirane"
+    },
+    "one": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "butan-2-one"
+    }
+  },
+  "u5-eb-draw": {
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 31.4,
+            "y1": 53.1,
+            "x2": 45.0,
+            "y2": 53.2,
+            "order": 3
+          },
+          {
+            "x1": 64.5,
+            "y1": 53.2,
+            "x2": 45.0,
+            "y2": 53.2,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 64.5,
+            "y1": 53.2,
+            "x2": 75.9,
+            "y2": 69.0
+          },
+          {
+            "x1": 75.9,
+            "y1": 69.0,
+            "x2": 94.4,
+            "y2": 63.0
+          },
+          {
+            "x1": 94.4,
+            "y1": 63.0,
+            "x2": 94.4,
+            "y2": 43.6
+          },
+          {
+            "x1": 94.4,
+            "y1": 43.6,
+            "x2": 76.0,
+            "y2": 37.5
+          },
+          {
+            "x1": 76.0,
+            "y1": 37.5,
+            "x2": 71.8,
+            "y2": 24.6,
+            "stereo": "hash"
+          },
+          {
+            "x1": 76.0,
+            "y1": 37.5,
+            "x2": 64.5,
+            "y2": 53.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.6,
+            "y": 58.1,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 70.0,
+            "y": 24.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1S,2R)-2-hydroxycyclopentane-1-carbonitrile"
+    },
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 31.4,
+            "y1": 53.1,
+            "x2": 45.0,
+            "y2": 53.2,
+            "order": 3
+          },
+          {
+            "x1": 64.5,
+            "y1": 53.2,
+            "x2": 45.0,
+            "y2": 53.2,
+            "stereo": "hash"
+          },
+          {
+            "x1": 64.5,
+            "y1": 53.2,
+            "x2": 75.9,
+            "y2": 69.0
+          },
+          {
+            "x1": 75.9,
+            "y1": 69.0,
+            "x2": 94.4,
+            "y2": 63.0
+          },
+          {
+            "x1": 94.4,
+            "y1": 63.0,
+            "x2": 94.4,
+            "y2": 43.6
+          },
+          {
+            "x1": 94.4,
+            "y1": 43.6,
+            "x2": 76.0,
+            "y2": 37.5
+          },
+          {
+            "x1": 76.0,
+            "y1": 37.5,
+            "x2": 71.8,
+            "y2": 24.6,
+            "stereo": "hash"
+          },
+          {
+            "x1": 76.0,
+            "y1": 37.5,
+            "x2": 64.5,
+            "y2": 53.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.6,
+            "y": 58.1,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 70.0,
+            "y": 24.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,2R)-2-hydroxycyclopentane-1-carbonitrile"
+    },
+    "lost": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.6,
+            "y1": 44.1,
+            "x2": 44.6,
+            "y2": 44.1,
+            "order": 3
+          },
+          {
+            "x1": 44.6,
+            "y1": 44.1,
+            "x2": 64.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 64.6,
+            "y1": 44.0,
+            "x2": 76.4,
+            "y2": 60.2
+          },
+          {
+            "x1": 76.4,
+            "y1": 60.2,
+            "x2": 95.4,
+            "y2": 54.0
+          },
+          {
+            "x1": 95.4,
+            "y1": 54.0,
+            "x2": 95.4,
+            "y2": 34.0
+          },
+          {
+            "x1": 95.4,
+            "y1": 34.0,
+            "x2": 76.3,
+            "y2": 27.8
+          },
+          {
+            "x1": 76.3,
+            "y1": 27.8,
+            "x2": 64.6,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 24.6,
+            "y": 49.1,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "cyclopentanecarbonitrile"
+    }
+  },
+  "u5-ea-draw": {
+    "right": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.7,
+            "y1": 19.2,
+            "x2": 53.7,
+            "y2": 19.2
+          },
+          {
+            "x1": 62.7,
+            "y1": 24.4,
+            "x2": 69.7,
+            "y2": 36.6
+          },
+          {
+            "x1": 69.7,
+            "y1": 36.6,
+            "x2": 85.9,
+            "y2": 24.8,
+            "stereo": "hash"
+          },
+          {
+            "x1": 69.7,
+            "y1": 36.6,
+            "x2": 83.1,
+            "y2": 51.5
+          },
+          {
+            "x1": 83.1,
+            "y1": 51.5,
+            "x2": 73.1,
+            "y2": 68.8
+          },
+          {
+            "x1": 73.1,
+            "y1": 68.8,
+            "x2": 53.5,
+            "y2": 64.6
+          },
+          {
+            "x1": 53.5,
+            "y1": 64.6,
+            "x2": 51.4,
+            "y2": 44.7
+          },
+          {
+            "x1": 51.4,
+            "y1": 44.7,
+            "x2": 39.3,
+            "y2": 37.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.4,
+            "y1": 44.7,
+            "x2": 69.7,
+            "y2": 36.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 59.7,
+            "y": 24.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 34.1,
+            "y": 39.7,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1S,2S)-2-methoxy-2-methylcyclopentan-1-ol"
+    },
+    "regio": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.5,
+            "y1": 43.2,
+            "x2": 37.6,
+            "y2": 50.2
+          },
+          {
+            "x1": 60.1,
+            "y1": 43.3,
+            "x2": 48.0,
+            "y2": 50.2,
+            "stereo": "hash"
+          },
+          {
+            "x1": 60.1,
+            "y1": 43.3,
+            "x2": 62.3,
+            "y2": 23.4
+          },
+          {
+            "x1": 62.3,
+            "y1": 23.4,
+            "x2": 81.8,
+            "y2": 19.3
+          },
+          {
+            "x1": 81.8,
+            "y1": 19.3,
+            "x2": 91.8,
+            "y2": 36.6
+          },
+          {
+            "x1": 91.8,
+            "y1": 36.6,
+            "x2": 78.4,
+            "y2": 51.4
+          },
+          {
+            "x1": 78.4,
+            "y1": 51.4,
+            "x2": 94.5,
+            "y2": 63.2,
+            "stereo": "hash"
+          },
+          {
+            "x1": 78.4,
+            "y1": 51.4,
+            "x2": 71.3,
+            "y2": 63.5
+          },
+          {
+            "x1": 78.4,
+            "y1": 51.4,
+            "x2": 60.1,
+            "y2": 43.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.8,
+            "y": 58.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 68.3,
+            "y": 73.7,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,2R)-2-methoxy-1-methylcyclopentan-1-ol"
+    },
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 39.7,
+            "y1": 19.2,
+            "x2": 53.7,
+            "y2": 19.2
+          },
+          {
+            "x1": 62.7,
+            "y1": 24.4,
+            "x2": 69.7,
+            "y2": 36.6
+          },
+          {
+            "x1": 69.7,
+            "y1": 36.6,
+            "x2": 85.9,
+            "y2": 24.8,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 69.7,
+            "y1": 36.6,
+            "x2": 83.1,
+            "y2": 51.5
+          },
+          {
+            "x1": 83.1,
+            "y1": 51.5,
+            "x2": 73.1,
+            "y2": 68.8
+          },
+          {
+            "x1": 73.1,
+            "y1": 68.8,
+            "x2": 53.5,
+            "y2": 64.6
+          },
+          {
+            "x1": 53.5,
+            "y1": 64.6,
+            "x2": 51.4,
+            "y2": 44.7
+          },
+          {
+            "x1": 51.4,
+            "y1": 44.7,
+            "x2": 39.3,
+            "y2": 37.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 51.4,
+            "y1": 44.7,
+            "x2": 69.7,
+            "y2": 36.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 59.7,
+            "y": 24.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 34.1,
+            "y": 39.7,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1S,2R)-2-methoxy-2-methylcyclopentan-1-ol"
+    }
+  },
+  "u5-sd-draw": {
+    "chiral": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.9,
+            "stereo": "hash"
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.1,
+            "stereo": "hash"
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.0,
+            "y": 31.7,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 40.0,
+            "y": 66.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(3R,4R)-hexane-3,4-diol"
+    },
+    "meso": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.9,
+            "stereo": "hash"
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.1,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.0,
+            "y": 31.7,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 40.0,
+            "y": 66.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(3R,4S)-hexane-3,4-diol"
+    },
+    "one": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.9,
+            "order": 2
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.1
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 40.0,
+            "y": 66.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-hydroxyhexan-3-one"
+    }
+  },
+  "u5-ad-draw": {
+    "meso": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.9,
+            "stereo": "hash"
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.1,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.0,
+            "y": 31.7,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 40.0,
+            "y": 66.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(3R,4S)-hexane-3,4-diol"
+    },
+    "chiral": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.9,
+            "stereo": "hash"
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 56.1,
+            "stereo": "hash"
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 40.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.0,
+            "y": 31.7,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 40.0,
+            "y": 66.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(3R,4R)-hexane-3,4-diol"
+    },
+    "ep": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 98.7,
+            "y1": 66.3,
+            "x2": 78.7,
+            "y2": 66.3
+          },
+          {
+            "x1": 68.7,
+            "y1": 49.0,
+            "x2": 78.7,
+            "y2": 66.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 68.7,
+            "y1": 49.0,
+            "x2": 68.7,
+            "y2": 35.0
+          },
+          {
+            "x1": 63.5,
+            "y1": 32.0,
+            "x2": 51.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 39.0,
+            "x2": 31.3,
+            "y2": 39.0,
+            "stereo": "hash"
+          },
+          {
+            "x1": 31.3,
+            "y1": 39.0,
+            "x2": 21.3,
+            "y2": 21.7
+          },
+          {
+            "x1": 51.3,
+            "y1": 39.0,
+            "x2": 68.7,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 68.7,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S,3S)-2,3-diethyloxirane"
+    }
+  },
+  "u5-syn-open-ox": {
+    "right": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.9,
+            "order": 2
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 34.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 40.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-methoxybutan-2-one"
+    },
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 77.3,
+            "y1": 24.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 77.3,
+            "y2": 64.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 64.0,
+            "x2": 89.4,
+            "y2": 57.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 47.9,
+            "y2": 61.0
+          },
+          {
+            "x1": 37.5,
+            "y1": 61.0,
+            "x2": 25.4,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 59.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 42.7,
+            "y": 69.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-methoxybutanal"
+    },
+    "stop": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 77.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 34.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 80.0,
+            "y": 31.7,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 40.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-methoxybutan-2-ol"
+    }
+  },
+  "u5-syn-protect": {
+    "right": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 63.8,
+            "x2": 94.4,
+            "y2": 50.6
+          },
+          {
+            "x1": 94.4,
+            "y1": 50.6,
+            "x2": 79.1,
+            "y2": 50.6
+          },
+          {
+            "x1": 79.1,
+            "y1": 50.6,
+            "x2": 63.8,
+            "y2": 50.6,
+            "order": 3
+          },
+          {
+            "x1": 63.8,
+            "y1": 50.6,
+            "x2": 48.6,
+            "y2": 50.6
+          },
+          {
+            "x1": 48.6,
+            "y1": 50.6,
+            "x2": 40.9,
+            "y2": 37.4
+          },
+          {
+            "x1": 40.9,
+            "y1": 37.4,
+            "x2": 25.6,
+            "y2": 37.4
+          },
+          {
+            "x1": 25.6,
+            "y1": 37.4,
+            "x2": 20.3,
+            "y2": 28.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 29.2,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "hept-4-yn-1-ol"
+    },
+    "kept": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 20.5,
+            "x2": 23.2,
+            "y2": 29.6
+          },
+          {
+            "x1": 23.2,
+            "y1": 29.6,
+            "x2": 33.7,
+            "y2": 29.6
+          },
+          {
+            "x1": 33.7,
+            "y1": 29.6,
+            "x2": 44.3,
+            "y2": 29.6,
+            "order": 3
+          },
+          {
+            "x1": 44.3,
+            "y1": 29.6,
+            "x2": 54.8,
+            "y2": 29.7
+          },
+          {
+            "x1": 54.8,
+            "y1": 29.7,
+            "x2": 60.0,
+            "y2": 38.8
+          },
+          {
+            "x1": 60.0,
+            "y1": 38.8,
+            "x2": 70.5,
+            "y2": 38.8
+          },
+          {
+            "x1": 70.5,
+            "y1": 38.8,
+            "x2": 74.2,
+            "y2": 45.1
+          },
+          {
+            "x1": 78.9,
+            "y1": 47.9,
+            "x2": 83.1,
+            "y2": 47.9
+          },
+          {
+            "x1": 89.0,
+            "y1": 46.3,
+            "x2": 95.4,
+            "y2": 42.6
+          },
+          {
+            "x1": 86.3,
+            "y1": 44.7,
+            "x2": 86.3,
+            "y2": 37.4
+          },
+          {
+            "x1": 87.8,
+            "y1": 50.6,
+            "x2": 91.5,
+            "y2": 57.0
+          },
+          {
+            "x1": 91.5,
+            "y1": 57.0,
+            "x2": 82.4,
+            "y2": 62.2
+          },
+          {
+            "x1": 91.5,
+            "y1": 57.0,
+            "x2": 91.5,
+            "y2": 67.5
+          },
+          {
+            "x1": 91.5,
+            "y1": 57.0,
+            "x2": 102.0,
+            "y2": 57.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 75.7,
+            "y": 52.9,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 86.3,
+            "y": 52.9,
+            "t": "Si",
+            "size": 13
+          }
+        ]
+      },
+      "name": "tert-butyl(hept-4-yn-1-yloxy)dimethylsilane"
+    },
+    "bare": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 24.1,
+            "x2": 86.7,
+            "y2": 24.1,
+            "order": 3
+          },
+          {
+            "x1": 86.7,
+            "y1": 24.1,
+            "x2": 71.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 71.4,
+            "y1": 24.1,
+            "x2": 63.8,
+            "y2": 37.4
+          },
+          {
+            "x1": 63.8,
+            "y1": 37.4,
+            "x2": 48.5,
+            "y2": 37.4
+          },
+          {
+            "x1": 48.5,
+            "y1": 37.4,
+            "x2": 43.2,
+            "y2": 46.7
+          },
+          {
+            "x1": 36.3,
+            "y1": 50.6,
+            "x2": 25.6,
+            "y2": 50.6
+          },
+          {
+            "x1": 25.6,
+            "y1": 50.6,
+            "x2": 18.0,
+            "y2": 63.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.9,
+            "y": 55.6,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "5-ethoxypent-1-yne"
+    }
+  },
+  "u5-qa-two-step": {
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 46.5,
+            "y1": 46.8,
+            "x2": 26.5,
+            "y2": 46.7,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 46.5,
+            "y1": 46.8,
+            "x2": 58.2,
+            "y2": 62.9
+          },
+          {
+            "x1": 58.2,
+            "y1": 62.9,
+            "x2": 77.3,
+            "y2": 56.8
+          },
+          {
+            "x1": 77.3,
+            "y1": 56.8,
+            "x2": 77.3,
+            "y2": 36.8
+          },
+          {
+            "x1": 77.3,
+            "y1": 36.8,
+            "x2": 88.6,
+            "y2": 28.6,
+            "stereo": "hash"
+          },
+          {
+            "x1": 77.3,
+            "y1": 36.8,
+            "x2": 58.3,
+            "y2": 30.6
+          },
+          {
+            "x1": 58.3,
+            "y1": 30.6,
+            "x2": 46.5,
+            "y2": 46.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 93.5,
+            "y": 30.1,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,3R)-1-bromo-3-methylcyclopentane"
+    },
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 46.5,
+            "y1": 46.8,
+            "x2": 26.5,
+            "y2": 46.7,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 46.5,
+            "y1": 46.8,
+            "x2": 58.2,
+            "y2": 62.9
+          },
+          {
+            "x1": 58.2,
+            "y1": 62.9,
+            "x2": 77.3,
+            "y2": 56.8
+          },
+          {
+            "x1": 77.3,
+            "y1": 56.8,
+            "x2": 77.3,
+            "y2": 36.8
+          },
+          {
+            "x1": 77.3,
+            "y1": 36.8,
+            "x2": 88.6,
+            "y2": 28.6,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 77.3,
+            "y1": 36.8,
+            "x2": 58.3,
+            "y2": 30.6
+          },
+          {
+            "x1": 58.3,
+            "y1": 30.6,
+            "x2": 46.5,
+            "y2": 46.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 93.5,
+            "y": 30.1,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1S,3R)-1-bromo-3-methylcyclopentane"
+    },
+    "ene": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 35.5,
+            "y1": 61.0,
+            "x2": 52.8,
+            "y2": 51.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 51.0,
+            "x2": 71.1,
+            "y2": 59.2
+          },
+          {
+            "x1": 71.1,
+            "y1": 59.2,
+            "x2": 84.5,
+            "y2": 44.3
+          },
+          {
+            "x1": 84.5,
+            "y1": 44.3,
+            "x2": 74.5,
+            "y2": 27.0,
+            "order": 2
+          },
+          {
+            "x1": 74.5,
+            "y1": 27.0,
+            "x2": 54.9,
+            "y2": 31.1
+          },
+          {
+            "x1": 54.9,
+            "y1": 31.1,
+            "x2": 52.8,
+            "y2": 51.0
+          }
+        ]
+      },
+      "name": "4-methylcyclopent-1-ene"
+    }
+  },
+  "u5-qa-e1-vs-e2": {
+    "e2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 32.8,
+            "y1": 46.1,
+            "x2": 52.5,
+            "y2": 49.6
+          },
+          {
+            "x1": 52.5,
+            "y1": 49.6,
+            "x2": 45.7,
+            "y2": 68.4
+          },
+          {
+            "x1": 52.5,
+            "y1": 49.6,
+            "x2": 52.5,
+            "y2": 29.6
+          },
+          {
+            "x1": 52.5,
+            "y1": 29.6,
+            "x2": 69.9,
+            "y2": 19.6,
+            "order": 2
+          },
+          {
+            "x1": 69.9,
+            "y1": 19.6,
+            "x2": 87.2,
+            "y2": 29.6
+          },
+          {
+            "x1": 87.2,
+            "y1": 29.6,
+            "x2": 87.2,
+            "y2": 49.6
+          },
+          {
+            "x1": 87.2,
+            "y1": 49.6,
+            "x2": 69.8,
+            "y2": 59.6
+          },
+          {
+            "x1": 69.8,
+            "y1": 59.6,
+            "x2": 52.5,
+            "y2": 49.6
+          }
+        ]
+      },
+      "name": "3,3-dimethylcyclohex-1-ene"
+    },
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.0,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 34.0,
+            "y2": 24.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "1,2-dimethylcyclohex-1-ene"
+    },
+    "exo": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.0,
+            "y1": 24.0,
+            "x2": 51.3,
+            "y2": 34.0,
+            "order": 2
+          },
+          {
+            "x1": 51.3,
+            "y1": 34.0,
+            "x2": 68.6,
+            "y2": 24.0
+          },
+          {
+            "x1": 68.6,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.7,
+            "y2": 64.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 64.0,
+            "x2": 51.4,
+            "y2": 54.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 54.0,
+            "x2": 34.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 51.4,
+            "y1": 54.0,
+            "x2": 51.3,
+            "y2": 34.0
+          }
+        ]
+      },
+      "name": "1-methyl-2-methylidenecyclohexane"
+    }
+  },
+  "u5-qa-space-u1-allylic": {
+    "both": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.1,
+            "y1": 59.7,
+            "x2": 18.0,
+            "y2": 47.5,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 47.5,
+            "x2": 25.1,
+            "y2": 35.4
+          },
+          {
+            "x1": 25.1,
+            "y1": 35.4,
+            "x2": 18.0,
+            "y2": 23.2
+          },
+          {
+            "x1": 25.1,
+            "y1": 35.4,
+            "x2": 34.9,
+            "y2": 35.3
+          },
+          {
+            "x1": 102.0,
+            "y1": 40.5,
+            "x2": 95.0,
+            "y2": 52.6
+          },
+          {
+            "x1": 95.0,
+            "y1": 52.6,
+            "x2": 80.9,
+            "y2": 52.6,
+            "order": 2
+          },
+          {
+            "x1": 80.9,
+            "y1": 52.6,
+            "x2": 73.9,
+            "y2": 64.8
+          },
+          {
+            "x1": 73.9,
+            "y1": 64.8,
+            "x2": 64.0,
+            "y2": 64.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 39.1,
+            "y": 40.3,
+            "t": "Br",
+            "size": 13
+          },
+          {
+            "x": 59.8,
+            "y": 69.8,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-bromobut-1-ene and 1-bromobut-2-ene"
+    },
+    "near": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.0,
+            "y": 31.7,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-bromobut-1-ene"
+    },
+    "far": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 49.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 89.4,
+            "y2": 46.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 54.0,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-bromobut-2-ene"
+    }
+  },
+  "u5-qb-ox-pair": {
+    "ald": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 20.5,
+            "y1": 26.7,
+            "x2": 26.4,
+            "y2": 36.8,
+            "order": 2
+          },
+          {
+            "x1": 26.4,
+            "y1": 36.8,
+            "x2": 43.2,
+            "y2": 36.7
+          },
+          {
+            "x1": 43.2,
+            "y1": 36.7,
+            "x2": 51.7,
+            "y2": 51.2
+          },
+          {
+            "x1": 51.7,
+            "y1": 51.2,
+            "x2": 68.4,
+            "y2": 51.2
+          },
+          {
+            "x1": 68.4,
+            "y1": 51.2,
+            "x2": 76.9,
+            "y2": 65.7,
+            "order": 2
+          },
+          {
+            "x1": 76.9,
+            "y1": 65.7,
+            "x2": 93.7,
+            "y2": 65.6
+          },
+          {
+            "x1": 93.7,
+            "y1": 65.6,
+            "x2": 102.0,
+            "y2": 51.1,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 51.1,
+            "x2": 93.6,
+            "y2": 36.6
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.6,
+            "x2": 76.8,
+            "y2": 36.6,
+            "order": 2
+          },
+          {
+            "x1": 76.8,
+            "y1": 36.6,
+            "x2": 68.4,
+            "y2": 51.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 27.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-phenylpropanal"
+    },
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 99.4,
+            "y1": 47.0,
+            "x2": 93.6,
+            "y2": 36.8,
+            "order": 2
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.8,
+            "x2": 99.5,
+            "y2": 26.7
+          },
+          {
+            "x1": 93.6,
+            "y1": 36.8,
+            "x2": 76.8,
+            "y2": 36.7
+          },
+          {
+            "x1": 76.8,
+            "y1": 36.7,
+            "x2": 68.3,
+            "y2": 51.3
+          },
+          {
+            "x1": 68.3,
+            "y1": 51.3,
+            "x2": 51.6,
+            "y2": 51.2
+          },
+          {
+            "x1": 51.6,
+            "y1": 51.2,
+            "x2": 43.1,
+            "y2": 65.7,
+            "order": 2
+          },
+          {
+            "x1": 43.1,
+            "y1": 65.7,
+            "x2": 26.3,
+            "y2": 65.6
+          },
+          {
+            "x1": 26.3,
+            "y1": 65.6,
+            "x2": 18.0,
+            "y2": 51.1,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 51.1,
+            "x2": 26.4,
+            "y2": 36.6
+          },
+          {
+            "x1": 26.4,
+            "y1": 36.6,
+            "x2": 43.2,
+            "y2": 36.6,
+            "order": 2
+          },
+          {
+            "x1": 43.2,
+            "y1": 36.6,
+            "x2": 51.6,
+            "y2": 51.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 101.9,
+            "y": 56.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 27.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-phenylpropanoic acid"
+    },
+    "ketone": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 28.0,
+            "x2": 83.3,
+            "y2": 27.9
+          },
+          {
+            "x1": 83.3,
+            "y1": 27.9,
+            "x2": 74.0,
+            "y2": 44.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 80.4,
+            "y2": 55.4,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.1,
+            "x2": 55.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 45.9,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 45.9,
+            "y1": 60.1,
+            "x2": 27.3,
+            "y2": 60.1
+          },
+          {
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 18.0,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.4,
+            "y2": 27.7
+          },
+          {
+            "x1": 27.4,
+            "y1": 27.7,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 83.2,
+            "y": 65.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-phenylpropan-1-one"
+    }
+  },
+  "u5-qb-space-ts": {
+    "ether": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 26.0,
+            "x2": 32.0,
+            "y2": 25.9
+          },
+          {
+            "x1": 32.0,
+            "y1": 25.9,
+            "x2": 36.9,
+            "y2": 34.4
+          },
+          {
+            "x1": 43.2,
+            "y1": 38.0,
+            "x2": 53.0,
+            "y2": 38.0
+          },
+          {
+            "x1": 53.0,
+            "y1": 38.0,
+            "x2": 60.0,
+            "y2": 50.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 50.0,
+            "x2": 74.0,
+            "y2": 50.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 50.0,
+            "x2": 81.1,
+            "y2": 62.1
+          },
+          {
+            "x1": 81.1,
+            "y1": 62.1,
+            "x2": 95.0,
+            "y2": 62.0
+          },
+          {
+            "x1": 95.0,
+            "y1": 62.0,
+            "x2": 102.0,
+            "y2": 49.9
+          },
+          {
+            "x1": 102.0,
+            "y1": 49.9,
+            "x2": 95.0,
+            "y2": 37.8
+          },
+          {
+            "x1": 95.0,
+            "y1": 37.8,
+            "x2": 81.0,
+            "y2": 37.9
+          },
+          {
+            "x1": 81.0,
+            "y1": 37.9,
+            "x2": 74.0,
+            "y2": 50.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 39.0,
+            "y": 43.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2-ethoxyethyl)cyclohexane"
+    },
+    "ene": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 54.1,
+            "x2": 42.7,
+            "y2": 64.1,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 64.1,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 77.4,
+            "y2": 63.9
+          },
+          {
+            "x1": 77.4,
+            "y1": 63.9,
+            "x2": 94.6,
+            "y2": 53.9
+          },
+          {
+            "x1": 94.6,
+            "y1": 53.9,
+            "x2": 94.6,
+            "y2": 33.9
+          },
+          {
+            "x1": 94.6,
+            "y1": 33.9,
+            "x2": 77.2,
+            "y2": 23.9
+          },
+          {
+            "x1": 77.2,
+            "y1": 23.9,
+            "x2": 59.9,
+            "y2": 34.0
+          },
+          {
+            "x1": 59.9,
+            "y1": 34.0,
+            "x2": 60.0,
+            "y2": 54.0
+          }
+        ]
+      },
+      "name": "ethenylcyclohexane"
+    },
+    "ts": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 32.0,
+            "x2": 92.1,
+            "y2": 32.0
+          },
+          {
+            "x1": 92.1,
+            "y1": 32.0,
+            "x2": 87.2,
+            "y2": 23.4
+          },
+          {
+            "x1": 87.2,
+            "y1": 23.4,
+            "x2": 77.4,
+            "y2": 23.4,
+            "order": 2
+          },
+          {
+            "x1": 77.4,
+            "y1": 23.4,
+            "x2": 72.4,
+            "y2": 31.9
+          },
+          {
+            "x1": 72.4,
+            "y1": 31.9,
+            "x2": 65.5,
+            "y2": 31.9
+          },
+          {
+            "x1": 47.7,
+            "y1": 40.4,
+            "x2": 37.8,
+            "y2": 40.4
+          },
+          {
+            "x1": 37.8,
+            "y1": 40.4,
+            "x2": 32.8,
+            "y2": 48.9
+          },
+          {
+            "x1": 32.8,
+            "y1": 48.9,
+            "x2": 37.7,
+            "y2": 57.5
+          },
+          {
+            "x1": 37.7,
+            "y1": 57.5,
+            "x2": 32.8,
+            "y2": 66.0
+          },
+          {
+            "x1": 32.8,
+            "y1": 66.0,
+            "x2": 22.9,
+            "y2": 65.9
+          },
+          {
+            "x1": 22.9,
+            "y1": 65.9,
+            "x2": 18.0,
+            "y2": 57.4
+          },
+          {
+            "x1": 18.0,
+            "y1": 57.4,
+            "x2": 23.0,
+            "y2": 48.8
+          },
+          {
+            "x1": 72.4,
+            "y1": 31.9,
+            "x2": 77.3,
+            "y2": 40.5,
+            "order": 2
+          },
+          {
+            "x1": 77.3,
+            "y1": 40.5,
+            "x2": 87.2,
+            "y2": 40.5
+          },
+          {
+            "x1": 87.2,
+            "y1": 40.5,
+            "x2": 92.1,
+            "y2": 32.0,
+            "order": 2
+          },
+          {
+            "x1": 23.0,
+            "y1": 48.8,
+            "x2": 32.8,
+            "y2": 48.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 67.0,
+            "y": 36.9,
+            "t": "HO_3S",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "2-cyclohexylethyl 4-methylbenzenesulfonate"
+    }
+  },
+  "u5-qb-pg": {
+    "bn": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 88.8,
+            "y1": 46.6,
+            "x2": 88.8,
+            "y2": 57.8
+          },
+          {
+            "x1": 88.8,
+            "y1": 57.8,
+            "x2": 98.5,
+            "y2": 52.2
+          },
+          {
+            "x1": 88.8,
+            "y1": 57.8,
+            "x2": 94.4,
+            "y2": 67.5
+          },
+          {
+            "x1": 88.8,
+            "y1": 57.8,
+            "x2": 80.9,
+            "y2": 57.8
+          },
+          {
+            "x1": 77.6,
+            "y1": 61.2,
+            "x2": 77.6,
+            "y2": 69.0
+          },
+          {
+            "x1": 74.7,
+            "y1": 59.5,
+            "x2": 67.9,
+            "y2": 63.4
+          },
+          {
+            "x1": 75.9,
+            "y1": 54.9,
+            "x2": 73.7,
+            "y2": 51.0
+          },
+          {
+            "x1": 68.6,
+            "y1": 48.1,
+            "x2": 60.8,
+            "y2": 48.1
+          },
+          {
+            "x1": 60.8,
+            "y1": 48.1,
+            "x2": 55.1,
+            "y2": 38.4
+          },
+          {
+            "x1": 55.1,
+            "y1": 38.4,
+            "x2": 43.9,
+            "y2": 38.4
+          },
+          {
+            "x1": 43.9,
+            "y1": 38.4,
+            "x2": 38.3,
+            "y2": 28.7
+          },
+          {
+            "x1": 38.3,
+            "y1": 28.7,
+            "x2": 27.1,
+            "y2": 28.7
+          },
+          {
+            "x1": 27.1,
+            "y1": 28.7,
+            "x2": 23.2,
+            "y2": 21.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.6,
+            "y": 62.8,
+            "t": "Si",
+            "size": 13
+          },
+          {
+            "x": 72.0,
+            "y": 53.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 21.5,
+            "y": 24.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "5-[(tert-butyldimethylsilyl)oxy]pentan-1-ol"
+    },
+    "tbs": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 19.6,
+            "y1": 24.0,
+            "x2": 23.2,
+            "y2": 30.3
+          },
+          {
+            "x1": 23.2,
+            "y1": 30.3,
+            "x2": 33.7,
+            "y2": 30.3
+          },
+          {
+            "x1": 33.7,
+            "y1": 30.3,
+            "x2": 39.0,
+            "y2": 39.4
+          },
+          {
+            "x1": 39.0,
+            "y1": 39.4,
+            "x2": 49.5,
+            "y2": 39.4
+          },
+          {
+            "x1": 49.5,
+            "y1": 39.4,
+            "x2": 54.7,
+            "y2": 48.5
+          },
+          {
+            "x1": 54.7,
+            "y1": 48.5,
+            "x2": 62.1,
+            "y2": 48.6
+          },
+          {
+            "x1": 66.8,
+            "y1": 51.3,
+            "x2": 70.5,
+            "y2": 57.7
+          },
+          {
+            "x1": 70.5,
+            "y1": 57.7,
+            "x2": 81.0,
+            "y2": 57.7
+          },
+          {
+            "x1": 81.0,
+            "y1": 57.7,
+            "x2": 86.2,
+            "y2": 66.8,
+            "order": 2
+          },
+          {
+            "x1": 86.2,
+            "y1": 66.8,
+            "x2": 96.7,
+            "y2": 66.8
+          },
+          {
+            "x1": 96.7,
+            "y1": 66.8,
+            "x2": 102.0,
+            "y2": 57.7,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 57.7,
+            "x2": 96.8,
+            "y2": 48.6
+          },
+          {
+            "x1": 96.8,
+            "y1": 48.6,
+            "x2": 86.3,
+            "y2": 48.6,
+            "order": 2
+          },
+          {
+            "x1": 86.3,
+            "y1": 48.6,
+            "x2": 81.0,
+            "y2": 57.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 26.2,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 65.2,
+            "y": 53.6,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "5-(benzyloxy)pentan-1-ol"
+    },
+    "both": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.6,
+            "y1": 19.7,
+            "x2": 36.7,
+            "y2": 19.7
+          },
+          {
+            "x1": 36.7,
+            "y1": 19.7,
+            "x2": 46.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 35.9
+          },
+          {
+            "x1": 64.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 92.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 92.7,
+            "y1": 52.1,
+            "x2": 99.2,
+            "y2": 63.4
+          }
+        ],
+        "labels": [
+          {
+            "x": 18.0,
+            "y": 24.7,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 102.0,
+            "y": 73.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentane-1,5-diol"
+    }
+  },
+  "u5-qb-space-shift": {
+    "tert": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 20.0,
+            "y1": 28.1,
+            "x2": 40.0,
+            "y2": 28.0
+          },
+          {
+            "x1": 40.0,
+            "y1": 28.0,
+            "x2": 50.0,
+            "y2": 45.4
+          },
+          {
+            "x1": 50.0,
+            "y1": 45.4,
+            "x2": 70.0,
+            "y2": 45.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 87.3,
+            "y2": 35.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 70.0,
+            "y2": 31.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 80.0,
+            "y2": 62.7
+          },
+          {
+            "x1": 80.0,
+            "y1": 62.7,
+            "x2": 100.0,
+            "y2": 62.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 70.0,
+            "y": 30.3,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylhexan-3-ol"
+    },
+    "ketone": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 39.3,
+            "x2": 34.8,
+            "y2": 48.9
+          },
+          {
+            "x1": 34.8,
+            "y1": 48.9,
+            "x2": 51.6,
+            "y2": 39.2
+          },
+          {
+            "x1": 51.6,
+            "y1": 39.2,
+            "x2": 68.4,
+            "y2": 48.9
+          },
+          {
+            "x1": 68.4,
+            "y1": 48.9,
+            "x2": 68.4,
+            "y2": 68.3
+          },
+          {
+            "x1": 68.4,
+            "y1": 48.9,
+            "x2": 85.2,
+            "y2": 39.1
+          },
+          {
+            "x1": 85.2,
+            "y1": 39.1,
+            "x2": 102.0,
+            "y2": 48.8
+          },
+          {
+            "x1": 85.2,
+            "y1": 39.1,
+            "x2": 85.2,
+            "y2": 25.6,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 85.1,
+            "y": 24.7,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methylhexan-2-one"
+    },
+    "br": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 20.0,
+            "y1": 28.1,
+            "x2": 40.0,
+            "y2": 28.0
+          },
+          {
+            "x1": 40.0,
+            "y1": 28.0,
+            "x2": 50.0,
+            "y2": 45.4
+          },
+          {
+            "x1": 50.0,
+            "y1": 45.4,
+            "x2": 70.0,
+            "y2": 45.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 87.3,
+            "y2": 35.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 70.0,
+            "y2": 31.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 80.0,
+            "y2": 62.7
+          },
+          {
+            "x1": 80.0,
+            "y1": 62.7,
+            "x2": 100.0,
+            "y2": 62.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 70.0,
+            "y": 30.3,
+            "t": "Br",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-bromo-3-methylhexane"
+    }
+  },
+  "u5-qb-synth": {
+    "right": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.3,
+            "y1": 29.1,
+            "x2": 42.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 49.0,
+            "order": 3
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 77.4,
+            "y2": 58.9
+          },
+          {
+            "x1": 77.4,
+            "y1": 58.9,
+            "x2": 89.5,
+            "y2": 51.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.7,
+            "y": 53.9,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "but-2-yn-1-ol"
+    },
+    "kept": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 25.9,
+            "x2": 32.0,
+            "y2": 25.9
+          },
+          {
+            "x1": 32.0,
+            "y1": 25.9,
+            "x2": 46.0,
+            "y2": 25.8,
+            "order": 3
+          },
+          {
+            "x1": 46.0,
+            "y1": 25.8,
+            "x2": 60.0,
+            "y2": 25.8
+          },
+          {
+            "x1": 60.0,
+            "y1": 25.8,
+            "x2": 64.9,
+            "y2": 34.3
+          },
+          {
+            "x1": 71.2,
+            "y1": 38.0,
+            "x2": 76.8,
+            "y2": 37.9
+          },
+          {
+            "x1": 84.6,
+            "y1": 35.8,
+            "x2": 93.1,
+            "y2": 30.9
+          },
+          {
+            "x1": 81.0,
+            "y1": 33.7,
+            "x2": 81.0,
+            "y2": 23.9
+          },
+          {
+            "x1": 83.1,
+            "y1": 41.6,
+            "x2": 88.0,
+            "y2": 50.1
+          },
+          {
+            "x1": 88.0,
+            "y1": 50.1,
+            "x2": 75.9,
+            "y2": 57.1
+          },
+          {
+            "x1": 88.0,
+            "y1": 50.1,
+            "x2": 88.0,
+            "y2": 64.1
+          },
+          {
+            "x1": 88.0,
+            "y1": 50.1,
+            "x2": 102.0,
+            "y2": 50.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 67.0,
+            "y": 43.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 81.0,
+            "y": 42.9,
+            "t": "Si",
+            "size": 13
+          }
+        ]
+      },
+      "name": "tert-butyl(but-2-yn-1-yloxy)dimethylsilane"
+    },
+    "bare": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 34.0,
+            "x2": 42.7,
+            "y2": 44.0,
+            "order": 3
+          },
+          {
+            "x1": 42.7,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 72.1,
+            "y2": 47.0
+          },
+          {
+            "x1": 82.5,
+            "y1": 47.0,
+            "x2": 94.6,
+            "y2": 54.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.3,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methoxyprop-1-yne"
+    }
+  },
+  "u5-qc-am-vs-acid": {
+    "hg": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 100.0,
+            "y1": 61.4,
+            "x2": 80.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 80.0,
+            "y1": 61.3,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.0,
+            "y2": 61.3
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9
+          },
+          {
+            "x1": 34.0,
+            "y1": 26.7,
+            "x2": 20.0,
+            "y2": 26.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-methoxy-3-methylpentane"
+    },
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 56.3,
+            "x2": 42.7,
+            "y2": 66.3
+          },
+          {
+            "x1": 42.7,
+            "y1": 66.3,
+            "x2": 60.0,
+            "y2": 56.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 56.3,
+            "x2": 50.0,
+            "y2": 39.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 56.3,
+            "x2": 77.3,
+            "y2": 66.3
+          },
+          {
+            "x1": 77.3,
+            "y1": 66.3,
+            "x2": 94.6,
+            "y2": 56.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 56.3,
+            "x2": 67.0,
+            "y2": 44.2
+          },
+          {
+            "x1": 67.0,
+            "y1": 33.8,
+            "x2": 60.0,
+            "y2": 21.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 70.0,
+            "y": 44.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-methoxy-3-methylpentane"
+    },
+    "anti": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 68.3,
+            "x2": 83.3,
+            "y2": 68.3
+          },
+          {
+            "x1": 83.3,
+            "y1": 68.3,
+            "x2": 74.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 83.4,
+            "y2": 35.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 52.1,
+            "x2": 55.3,
+            "y2": 52.1
+          },
+          {
+            "x1": 55.3,
+            "y1": 52.1,
+            "x2": 46.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 35.9,
+            "x2": 32.9,
+            "y2": 35.9
+          },
+          {
+            "x1": 24.5,
+            "y1": 31.0,
+            "x2": 18.0,
+            "y2": 19.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 27.3,
+            "y": 40.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-methoxy-3-methylpentane"
+    }
+  },
+  "u5-qc-cleave-set": {
+    "two": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.4,
+            "y1": 56.5,
+            "x2": 41.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 41.6,
+            "y1": 44.0,
+            "x2": 36.6,
+            "y2": 35.3
+          },
+          {
+            "x1": 78.4,
+            "y1": 19.0,
+            "x2": 85.6,
+            "y2": 31.5
+          },
+          {
+            "x1": 85.6,
+            "y1": 31.5,
+            "x2": 78.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 78.4,
+            "y1": 44.0,
+            "x2": 85.6,
+            "y2": 56.5
+          },
+          {
+            "x1": 85.6,
+            "y1": 56.5,
+            "x2": 80.6,
+            "y2": 65.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.4,
+            "y": 36.5,
+            "t": "I",
+            "size": 13
+          },
+          {
+            "x": 78.4,
+            "y": 74.0,
+            "t": "I",
+            "size": 13
+          }
+        ]
+      },
+      "name": "iodoethane and 1-iodobutane"
+    },
+    "one": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 34.4,
+            "y1": 56.5,
+            "x2": 41.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 41.6,
+            "y1": 44.0,
+            "x2": 36.6,
+            "y2": 35.3
+          },
+          {
+            "x1": 78.4,
+            "y1": 19.0,
+            "x2": 85.6,
+            "y2": 31.5
+          },
+          {
+            "x1": 85.6,
+            "y1": 31.5,
+            "x2": 78.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 78.4,
+            "y1": 44.0,
+            "x2": 85.6,
+            "y2": 56.5
+          },
+          {
+            "x1": 85.6,
+            "y1": 56.5,
+            "x2": 80.6,
+            "y2": 65.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 34.4,
+            "y": 36.5,
+            "t": "I",
+            "size": 13
+          },
+          {
+            "x": 78.4,
+            "y": 74.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "iodoethane and butan-1-ol"
+    },
+    "single": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 89.4,
+            "y2": 46.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 94.6,
+            "y": 54.0,
+            "t": "I",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-iodobutane"
+    }
+  },
+  "u5-qc-space-ox": {
+    "ketone": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 80.0,
+            "y1": 26.6,
+            "x2": 70.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 70.0,
+            "y1": 44.0,
+            "x2": 50.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 40.1,
+            "y2": 61.4
+          },
+          {
+            "x1": 50.0,
+            "y1": 44.0,
+            "x2": 43.0,
+            "y2": 31.9,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 40.0,
+            "y": 31.7,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "butan-2-one"
+    },
+    "alc": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 47.9,
+            "y2": 27.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 29.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "butan-2-ol"
+    },
+    "iodo": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 42.6,
+            "y1": 64.0,
+            "x2": 60.0,
+            "y2": 54.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
+            "x2": 47.9,
+            "y2": 27.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 42.7,
+            "y": 29.0,
+            "t": "I",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-iodobutane"
+    }
+  },
+  "u5-qc-draw": {
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 24.7,
+            "x2": 35.3,
+            "y2": 24.7
+          },
+          {
+            "x1": 35.3,
+            "y1": 24.7,
+            "x2": 43.9,
+            "y2": 39.7
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 43.9,
+            "y2": 39.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 71.6,
+            "y2": 33.6
+          },
+          {
+            "x1": 76.1,
+            "y1": 36.2,
+            "x2": 76.1,
+            "y2": 48.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 84.7,
+            "y2": 63.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 84.7,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 63.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 61.2,
+            "y2": 39.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 76.1,
+            "y": 36.1,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S,3S)-2-ethyl-3-propyloxirane"
+    },
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 24.7,
+            "x2": 35.3,
+            "y2": 24.7
+          },
+          {
+            "x1": 35.3,
+            "y1": 24.7,
+            "x2": 43.9,
+            "y2": 39.7
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 43.9,
+            "y2": 39.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 71.6,
+            "y2": 33.6
+          },
+          {
+            "x1": 76.1,
+            "y1": 36.2,
+            "x2": 76.1,
+            "y2": 48.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 84.7,
+            "y2": 63.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 84.7,
+            "y1": 63.3,
+            "x2": 102.0,
+            "y2": 63.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 61.2,
+            "y2": 39.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 76.1,
+            "y": 36.1,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2R,3S)-2-ethyl-3-propyloxirane"
+    },
+    "diol": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 19.7,
+            "x2": 92.7,
+            "y2": 35.9
+          },
+          {
+            "x1": 92.7,
+            "y1": 35.9,
+            "x2": 74.0,
+            "y2": 35.9
+          },
+          {
+            "x1": 74.0,
+            "y1": 35.9,
+            "x2": 64.7,
+            "y2": 52.1
+          },
+          {
+            "x1": 64.7,
+            "y1": 52.1,
+            "x2": 71.2,
+            "y2": 63.4,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 64.7,
+            "y1": 52.1,
+            "x2": 46.0,
+            "y2": 52.1
+          },
+          {
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 39.5,
+            "y2": 40.8,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 46.0,
+            "y1": 52.1,
+            "x2": 36.7,
+            "y2": 68.3
+          },
+          {
+            "x1": 36.7,
+            "y1": 68.3,
+            "x2": 18.0,
+            "y2": 68.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 74.0,
+            "y": 73.3,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 36.6,
+            "y": 40.9,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(3R,4R)-heptane-3,4-diol"
+    }
+  },
+  "u5-qd-acid-base": {
+    "acid": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 28.2,
+            "x2": 37.8,
+            "y2": 28.2
+          },
+          {
+            "x1": 37.8,
+            "y1": 28.2,
+            "x2": 47.8,
+            "y2": 45.3
+          },
+          {
+            "x1": 47.8,
+            "y1": 45.3,
+            "x2": 67.6,
+            "y2": 45.3
+          },
+          {
+            "x1": 67.6,
+            "y1": 45.3,
+            "x2": 67.6,
+            "y2": 25.5
+          },
+          {
+            "x1": 67.6,
+            "y1": 45.3,
+            "x2": 77.6,
+            "y2": 62.5
+          },
+          {
+            "x1": 77.6,
+            "y1": 62.5,
+            "x2": 91.5,
+            "y2": 62.5
+          },
+          {
+            "x1": 67.6,
+            "y1": 45.3,
+            "x2": 79.7,
+            "y2": 38.4
+          },
+          {
+            "x1": 90.0,
+            "y1": 38.4,
+            "x2": 102.0,
+            "y2": 45.3
+          }
+        ],
+        "labels": [
+          {
+            "x": 97.4,
+            "y": 67.5,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 84.8,
+            "y": 40.4,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-methoxy-2-methylpentan-1-ol"
+    },
+    "base": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.8,
+            "y1": 66.5,
+            "x2": 37.1,
+            "y2": 66.5
+          },
+          {
+            "x1": 37.1,
+            "y1": 66.5,
+            "x2": 46.3,
+            "y2": 50.7
+          },
+          {
+            "x1": 46.3,
+            "y1": 50.7,
+            "x2": 64.6,
+            "y2": 50.7
+          },
+          {
+            "x1": 64.6,
+            "y1": 50.7,
+            "x2": 80.4,
+            "y2": 59.9
+          },
+          {
+            "x1": 64.6,
+            "y1": 50.7,
+            "x2": 64.6,
+            "y2": 63.5
+          },
+          {
+            "x1": 64.6,
+            "y1": 50.7,
+            "x2": 73.7,
+            "y2": 34.8
+          },
+          {
+            "x1": 73.7,
+            "y1": 34.8,
+            "x2": 86.6,
+            "y2": 34.8
+          },
+          {
+            "x1": 94.8,
+            "y1": 30.1,
+            "x2": 101.2,
+            "y2": 19.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 64.6,
+            "y": 74.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 92.1,
+            "y": 39.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-methoxy-2-methylpentan-2-ol"
+    },
+    "diol": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 20.0,
+            "y1": 28.1,
+            "x2": 40.0,
+            "y2": 28.0
+          },
+          {
+            "x1": 40.0,
+            "y1": 28.0,
+            "x2": 50.0,
+            "y2": 45.4
+          },
+          {
+            "x1": 50.0,
+            "y1": 45.4,
+            "x2": 70.0,
+            "y2": 45.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 87.3,
+            "y2": 35.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 70.0,
+            "y2": 31.3
+          },
+          {
+            "x1": 70.0,
+            "y1": 45.3,
+            "x2": 80.0,
+            "y2": 62.7
+          },
+          {
+            "x1": 80.0,
+            "y1": 62.7,
+            "x2": 94.0,
+            "y2": 62.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 70.0,
+            "y": 30.3,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 100.0,
+            "y": 67.6,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-methylpentane-1,2-diol"
+    }
+  },
+  "u5-qd-anti": {
+    "inv": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 20.9,
+            "x2": 26.9,
+            "y2": 36.3
+          },
+          {
+            "x1": 26.9,
+            "y1": 36.3,
+            "x2": 44.6,
+            "y2": 36.3
+          },
+          {
+            "x1": 44.6,
+            "y1": 36.3,
+            "x2": 53.5,
+            "y2": 51.7
+          },
+          {
+            "x1": 53.5,
+            "y1": 51.7,
+            "x2": 71.2,
+            "y2": 51.7
+          },
+          {
+            "x1": 71.2,
+            "y1": 51.7,
+            "x2": 71.3,
+            "y2": 33.9,
+            "stereo": "hash"
+          },
+          {
+            "x1": 71.2,
+            "y1": 51.7,
+            "x2": 80.1,
+            "y2": 67.1
+          },
+          {
+            "x1": 80.1,
+            "y1": 67.1,
+            "x2": 92.5,
+            "y2": 67.1
+          },
+          {
+            "x1": 71.2,
+            "y1": 51.7,
+            "x2": 82.0,
+            "y2": 45.5
+          },
+          {
+            "x1": 91.2,
+            "y1": 45.5,
+            "x2": 102.0,
+            "y2": 51.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 97.9,
+            "y": 72.1,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 86.6,
+            "y": 47.8,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2R)-2-methoxy-2-methylhexan-1-ol"
+    },
+    "kept": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 20.9,
+            "x2": 26.9,
+            "y2": 36.3
+          },
+          {
+            "x1": 26.9,
+            "y1": 36.3,
+            "x2": 44.6,
+            "y2": 36.3
+          },
+          {
+            "x1": 44.6,
+            "y1": 36.3,
+            "x2": 53.5,
+            "y2": 51.7
+          },
+          {
+            "x1": 53.5,
+            "y1": 51.7,
+            "x2": 71.2,
+            "y2": 51.7
+          },
+          {
+            "x1": 71.2,
+            "y1": 51.7,
+            "x2": 71.3,
+            "y2": 33.9,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 71.2,
+            "y1": 51.7,
+            "x2": 80.1,
+            "y2": 67.1
+          },
+          {
+            "x1": 80.1,
+            "y1": 67.1,
+            "x2": 92.5,
+            "y2": 67.1
+          },
+          {
+            "x1": 71.2,
+            "y1": 51.7,
+            "x2": 82.0,
+            "y2": 45.5
+          },
+          {
+            "x1": 91.2,
+            "y1": 45.5,
+            "x2": 102.0,
+            "y2": 51.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 97.9,
+            "y": 72.1,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 86.6,
+            "y": 47.8,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S)-2-methoxy-2-methylhexan-1-ol"
+    },
+    "base": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 23.1,
+            "x2": 86.7,
+            "y2": 23.1
+          },
+          {
+            "x1": 86.7,
+            "y1": 23.1,
+            "x2": 79.1,
+            "y2": 36.4
+          },
+          {
+            "x1": 79.1,
+            "y1": 36.4,
+            "x2": 63.8,
+            "y2": 36.4
+          },
+          {
+            "x1": 63.8,
+            "y1": 36.4,
+            "x2": 56.2,
+            "y2": 49.6
+          },
+          {
+            "x1": 56.2,
+            "y1": 49.6,
+            "x2": 56.2,
+            "y2": 64.9,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 56.2,
+            "y1": 49.6,
+            "x2": 65.5,
+            "y2": 54.9
+          },
+          {
+            "x1": 56.2,
+            "y1": 49.6,
+            "x2": 40.9,
+            "y2": 49.6
+          },
+          {
+            "x1": 40.9,
+            "y1": 49.6,
+            "x2": 35.6,
+            "y2": 58.9
+          },
+          {
+            "x1": 28.7,
+            "y1": 62.9,
+            "x2": 18.0,
+            "y2": 62.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 69.4,
+            "y": 62.2,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 33.3,
+            "y": 67.9,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S)-1-methoxy-2-methylhexan-2-ol"
+    }
+  },
+  "u5-qd-space-dh": {
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 64.8,
+            "y1": 49.0,
+            "x2": 66.9,
+            "y2": 68.9,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 64.8,
+            "y1": 49.0,
+            "x2": 78.8,
+            "y2": 49.0
+          },
+          {
+            "x1": 64.8,
+            "y1": 49.0,
+            "x2": 45.2,
+            "y2": 53.2
+          },
+          {
+            "x1": 45.2,
+            "y1": 53.2,
+            "x2": 35.2,
+            "y2": 35.9
+          },
+          {
+            "x1": 35.2,
+            "y1": 35.9,
+            "x2": 48.6,
+            "y2": 21.0
+          },
+          {
+            "x1": 48.6,
+            "y1": 21.0,
+            "x2": 66.8,
+            "y2": 29.1
+          },
+          {
+            "x1": 66.8,
+            "y1": 29.1,
+            "x2": 79.0,
+            "y2": 22.1,
+            "stereo": "hash"
+          },
+          {
+            "x1": 66.8,
+            "y1": 29.1,
+            "x2": 64.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 84.8,
+            "y": 54.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 84.1,
+            "y": 24.1,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,2S)-1-methylcyclopentane-1,2-diol"
+    },
+    "trans": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 64.8,
+            "y1": 49.0,
+            "x2": 66.9,
+            "y2": 68.9,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 64.8,
+            "y1": 49.0,
+            "x2": 78.8,
+            "y2": 49.0
+          },
+          {
+            "x1": 64.8,
+            "y1": 49.0,
+            "x2": 45.2,
+            "y2": 53.2
+          },
+          {
+            "x1": 45.2,
+            "y1": 53.2,
+            "x2": 35.2,
+            "y2": 35.9
+          },
+          {
+            "x1": 35.2,
+            "y1": 35.9,
+            "x2": 48.6,
+            "y2": 21.0
+          },
+          {
+            "x1": 48.6,
+            "y1": 21.0,
+            "x2": 66.8,
+            "y2": 29.1
+          },
+          {
+            "x1": 66.8,
+            "y1": 29.1,
+            "x2": 79.0,
+            "y2": 22.1,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 66.8,
+            "y1": 29.1,
+            "x2": 64.8,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 84.8,
+            "y": 54.0,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 84.1,
+            "y": 24.1,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(1R,2R)-1-methylcyclopentane-1,2-diol"
+    },
+    "exo": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 33.2,
+            "y1": 36.0,
+            "x2": 40.2,
+            "y2": 48.1
+          },
+          {
+            "x1": 40.2,
+            "y1": 48.1,
+            "x2": 60.2,
+            "y2": 48.1
+          },
+          {
+            "x1": 60.2,
+            "y1": 48.1,
+            "x2": 58.8,
+            "y2": 62.0
+          },
+          {
+            "x1": 60.2,
+            "y1": 48.1,
+            "x2": 58.1,
+            "y2": 28.2
+          },
+          {
+            "x1": 58.1,
+            "y1": 28.2,
+            "x2": 76.4,
+            "y2": 20.0
+          },
+          {
+            "x1": 76.4,
+            "y1": 20.0,
+            "x2": 89.8,
+            "y2": 34.9
+          },
+          {
+            "x1": 89.8,
+            "y1": 34.9,
+            "x2": 79.8,
+            "y2": 52.2
+          },
+          {
+            "x1": 79.8,
+            "y1": 52.2,
+            "x2": 60.2,
+            "y2": 48.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 30.2,
+            "y": 35.8,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 58.2,
+            "y": 73.0,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-(hydroxymethyl)cyclopentan-1-ol"
+    }
+  },
+  "u5-qd-draw": {
+    "anti": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.0,
+            "y1": 26.8,
+            "x2": 50.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 50.0,
+            "y1": 26.7,
+            "x2": 60.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 53.0,
+            "y2": 56.2,
+            "stereo": "hash"
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 90.0,
+            "y2": 61.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 87.0,
+            "y2": 31.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 50.0,
+            "y": 66.4,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 90.0,
+            "y": 31.6,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2R,3R)-pentane-2,3-diol"
+    },
+    "syn": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 30.0,
+            "y1": 26.8,
+            "x2": 50.0,
+            "y2": 26.7
+          },
+          {
+            "x1": 50.0,
+            "y1": 26.7,
+            "x2": 60.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 53.0,
+            "y2": 56.2,
+            "stereo": "hash"
+          },
+          {
+            "x1": 60.0,
+            "y1": 44.0,
+            "x2": 80.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 90.0,
+            "y2": 61.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 80.0,
+            "y1": 44.0,
+            "x2": 87.0,
+            "y2": 31.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 50.0,
+            "y": 66.4,
+            "t": "OH",
+            "size": 13
+          },
+          {
+            "x": 90.0,
+            "y": 31.6,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S,3R)-pentane-2,3-diol"
+    },
+    "ep": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 24.0,
+            "y1": 47.7,
+            "x2": 41.3,
+            "y2": 57.7
+          },
+          {
+            "x1": 58.7,
+            "y1": 47.7,
+            "x2": 41.3,
+            "y2": 57.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 58.7,
+            "y1": 47.7,
+            "x2": 65.7,
+            "y2": 35.5
+          },
+          {
+            "x1": 71.7,
+            "y1": 35.5,
+            "x2": 78.7,
+            "y2": 47.7
+          },
+          {
+            "x1": 78.7,
+            "y1": 47.7,
+            "x2": 96.0,
+            "y2": 57.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 78.7,
+            "y1": 47.7,
+            "x2": 58.7,
+            "y2": 47.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 68.7,
+            "y": 35.3,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(2S,3R)-2-ethyl-3-methyloxirane"
     }
   }
 };
@@ -26612,34 +41663,34 @@ export const U5_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 77.3,
-            "y1": 69.0,
-            "x2": 77.3,
-            "y2": 49.0
-          },
-          {
-            "x1": 77.3,
-            "y1": 49.0,
+            "x1": 42.6,
+            "y1": 64.0,
             "x2": 60.0,
-            "y2": 39.0
+            "y2": 54.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
-            "x2": 60.1,
-            "y2": 19.0
+            "y1": 54.0,
+            "x2": 60.0,
+            "y2": 34.0
           },
           {
             "x1": 60.0,
-            "y1": 39.0,
+            "y1": 34.0,
+            "x2": 77.4,
+            "y2": 24.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.0,
             "x2": 47.9,
-            "y2": 46.0
+            "y2": 27.0
           }
         ],
         "labels": [
           {
             "x": 42.7,
-            "y": 53.9,
+            "y": 29.0,
             "t": "Br",
             "size": 13
           }

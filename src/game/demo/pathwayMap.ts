@@ -187,8 +187,11 @@ export const PATHWAY_UNITS: readonly PathwayUnit[] = [
     note: "Three tools first (induction, pKa, resonance), then aromaticity: Hückel, charged rings, annulenes, heterocycles, and the donor/withdrawer review. Unlocks Unit 3.",
     // The u2 checkpoint plays an exam pool (beats/practice/pools.ts), so it says so, as Unit 1's does. Draft copy.
     // Round 3: the checkpoint plays as a whole exam (pools.ts isExamRun), so the blurb says that rule, not "three in a row".
-    examBlurb: "The unit exam: every question once, Hückel, charged rings, annulenes, heterocycles and ring-current NMR mixed. 80% right first time passes it.",
+    examBlurb: "The unit exam: every question once, Hückel, charged rings, annulenes and heterocycles mixed. 80% right first time passes it.",
     nodes: [
+      // 30 Nov 2026 (UNIT-2-PLAN, the plan's proposals built, reversible): Unit 2 is a lesson unit now. The gates are
+      // main-line lessons, the NEW u2-phenol opens the donor/withdrawer section, and u2-nmr is a side quest after
+      // u2-annulene. reactions.test.ts moves its spine pin. History of the gate choice below.
       // Unit 2 DRAFT (2026-10-17). KIND STAYS "gate", as briefed: spine would move the owner's inventory pin in
       // reactions.test.ts (100 spine). An all-gate unit is a checkpoint unit (unitShape.ts isCheckpointUnit), so these
       // playable gates draw as the gate run before the unit check. Whether Unit 2 becomes a spine lesson unit is the owner's call.
@@ -200,22 +203,31 @@ export const PATHWAY_UNITS: readonly PathwayUnit[] = [
       // TOOLS FIRST (29 Oct 2026, reports/Orgo II course comparison.md gaps 1 to 3): induction, the pKa and equilibrium link, and
       // resonance as the reason a ring is stable come BEFORE Hückel, because the later gates quietly lean on all three and
       // the report found none of them taught in Units 0 to 2. Draft pools in content/u2tools (scripts/u2_tools_pools.py).
-      { id: "u2-induction", kind: "gate", role: "video", title: "Induction", blurb: "Electronegative atoms pull charge through bonds. The closer and the more of them, the stronger.", playable: { kind: "beat", id: "u2-induction" } },
-      { id: "u2-keq-pka", kind: "gate", role: "video", title: "pKa and which side wins", blurb: "An equilibrium rests on the weaker acid. Read it from two pKa values.", playable: { kind: "beat", id: "u2-keq-pka" } },
-      { id: "u2-energy", kind: "gate", role: "video", title: "Energy diagrams and Keq", blurb: "Read a diagram, work Keq from pKa, and see which steps run both ways and which are one way doors.", playable: { kind: "beat", id: "u2-energy" } },
-      { id: "u2-resonance", kind: "gate", role: "video", title: "Resonance steadies the ring", blurb: "Unit 1's delocalisation, now round a ring: why benzene's bonds are all equal.", playable: { kind: "beat", id: "u2-resonance" } },
-      { id: "u2-huckel", kind: "gate", role: "video", title: "Hückel 4n+2 classification", blurb: "Aromatic vs antiaromatic vs nonaromatic.", playable: { kind: "beat", id: "u2-huckel" } },
-      { id: "u2-charged", kind: "gate", role: "video", title: "Charged aromatics", blurb: "Cyclopentadienyl anion, tropylium cation.", playable: { kind: "beat", id: "u2-charged" } },
-      { id: "u2-annulene", kind: "gate", role: "video", title: "Annulenes and ring size", blurb: "Why cyclooctatetraene tubs out.", playable: { kind: "beat", id: "u2-annulene" } },
-      { id: "u2-hetero", kind: "gate", role: "video", title: "Heterocycles", blurb: "Pyridine's lone pair sits out; pyrrole's joins in.", playable: { kind: "beat", id: "u2-hetero" } },
+      { id: "u2-induction", kind: "spine", role: "video", title: "Induction", blurb: "Electronegative atoms pull charge through bonds. The closer and the more of them, the stronger.", playable: { kind: "beat", id: "u2-induction" } },
+      { id: "u2-keq-pka", kind: "spine", role: "video", title: "pKa and which side wins", blurb: "An equilibrium rests on the weaker acid. Read it from two pKa values.", playable: { kind: "beat", id: "u2-keq-pka" } },
+      { id: "u2-energy", kind: "spine", role: "video", title: "Energy diagrams and Keq", blurb: "Read a diagram, work Keq from pKa, and see which steps run both ways and which are one way doors.", playable: { kind: "beat", id: "u2-energy" } },
+      // 30 Nov 2026 (UNIT-2-PLAN): the plan's three stage quizzes, each closing its section (pathwaySections.ts SECTION_TITLES).
+      // DRAFT pools: u2-quiz-a in content/u2energy/pools.ts (four items from scripts/u2_tools_pools.py, two energy diagrams),
+      // u2-quiz-b in scripts/u2_pools.py, u2-quiz-c in scripts/u2_tools_pools.py.
+      { id: "u2-quiz-a", kind: "spine", role: "quiz", title: "Acids and equilibria checkpoint", blurb: "Induction, which side wins, and one way doors, mixed.", playable: { kind: "beat", id: "u2-quiz-a" } },
+      { id: "u2-resonance", kind: "spine", role: "video", title: "Resonance steadies the ring", blurb: "Unit 1's delocalisation, now round a ring: why benzene's bonds are all equal.", playable: { kind: "beat", id: "u2-resonance" } },
+      { id: "u2-huckel", kind: "spine", role: "video", title: "Hückel 4n+2 classification", blurb: "Aromatic vs antiaromatic vs nonaromatic.", playable: { kind: "beat", id: "u2-huckel" } },
+      { id: "u2-charged", kind: "spine", role: "video", title: "Charged aromatics", blurb: "Cyclopentadienyl anion, tropylium cation.", playable: { kind: "beat", id: "u2-charged" } },
+      { id: "u2-annulene", kind: "spine", role: "video", title: "Annulenes and ring size", blurb: "Why cyclooctatetraene tubs out.", playable: { kind: "beat", id: "u2-annulene" } },
+      // 30 Nov 2026: a side quest now (spectroscopy is Unit 6); the unit exam still draws two of its items.
+      { id: "u2-nmr", kind: "branch", role: "video", title: "Ring-current NMR signature", blurb: "Deshields outside, shields inside. Links to Unit 6.", playable: { kind: "beat", id: "u2-nmr" }, after: ["u2-annulene"] },
+      { id: "u2-hetero", kind: "spine", role: "video", title: "Heterocycles", blurb: "Pyridine's lone pair sits out; pyrrole's joins in.", playable: { kind: "beat", id: "u2-hetero" } },
+      { id: "u2-quiz-b", kind: "spine", role: "quiz", title: "Aromatic rings checkpoint", blurb: "Classify, count, find the lone pair, and draw the ion.", playable: { kind: "beat", id: "u2-quiz-b" } },
+      // NEW 30 Nov 2026 (UNIT-2-PLAN): phenol acidity, the rubric Unit 3's directing effects reuse. DRAFT pool in scripts/u2_tools_pools.py.
+      { id: "u2-phenol", kind: "spine", role: "video", title: "Phenol acidity", blurb: "A group on the ring can take phenoxide's charge, or push more in. Where it sits decides how.", playable: { kind: "beat", id: "u2-phenol" } },
       // The donor/withdrawer review the owner listed as open (STATUS 28 Oct) and Unit 3 depends on. It needs resonance and induction, so it follows the heterocycles.
-      { id: "u2-ewg-edg", kind: "gate", role: "video", title: "Donors and withdrawers", blurb: "Resonance and induction decide whether a group enriches or drains a ring. Unit 3 starts here.", playable: { kind: "beat", id: "u2-ewg-edg" } },
-      { id: "u2-nmr", kind: "gate", role: "video", title: "Ring-current NMR signature", blurb: "Deshields outside, shields inside. Links to Unit 6.", playable: { kind: "beat", id: "u2-nmr" } },
+      { id: "u2-ewg-edg", kind: "spine", role: "video", title: "Donors and withdrawers", blurb: "Resonance and induction decide whether a group enriches or drains a ring. Unit 3 starts here.", playable: { kind: "beat", id: "u2-ewg-edg" } },
       // NAMING IS MAIN LINE NOW (round 4, 29 Oct 2026). It was two optional side quests, so the highest test-value naming
       // material (suffix priority, lowest locants, when o/m/p stops) could be skipped. Both are gates in the order the
       // lessons assume: o/m/p needs only the ring lessons, priority needs o/m/p. They come last in the unit (after the ring-current lesson) and play as the in-a-row problem set.
-      { id: "u2-nomen", kind: "gate", role: "practice", title: "Naming: ortho, meta, para", blurb: "Why position has names, common parents, and when numbers take over.", playable: { kind: "beat", id: "u2-nomen" } },
-      { id: "u2-nomen-priority", kind: "gate", role: "practice", title: "Naming: priority and locants", blurb: "Which group sets the suffix, lowest numbers, and when ortho, meta and para stop.", playable: { kind: "beat", id: "u2-nomen-priority" } },
+      { id: "u2-nomen", kind: "spine", role: "practice", title: "Naming: ortho, meta, para", blurb: "Why position has names, common parents, and when numbers take over.", playable: { kind: "beat", id: "u2-nomen" } },
+      { id: "u2-nomen-priority", kind: "spine", role: "practice", title: "Naming: priority and locants", blurb: "Which group sets the suffix, lowest numbers, and when ortho, meta and para stop.", playable: { kind: "beat", id: "u2-nomen-priority" } },
+      { id: "u2-quiz-c", kind: "spine", role: "quiz", title: "Groups on the ring checkpoint", blurb: "Phenol acidity, donors and withdrawers, and naming, mixed.", playable: { kind: "beat", id: "u2-quiz-c" } },
     ],
   },
   {
@@ -229,26 +241,39 @@ export const PATHWAY_UNITS: readonly PathwayUnit[] = [
       // Alkylation and benzylic oxidation are on the main line: acylation's payoff needs alkylation's
       // failure first, and sequencing's KMnO4 routes need benzylic oxidation first.
       { id: "u3-directing", kind: "spine", title: "Directing effects", blurb: "o/p vs m; activators vs deactivators; the halogen anomaly.", playable: { kind: "beat", id: "u3-directing" } },
+      // 30 Nov 2026 (UNIT-3-PLAN, the split of directing effects): two new DRAFT lessons from scripts/u3_pools.py,
+      // the rate items moved into u3-activation and the two-group items into u3-two-groups. Order of the rest unchanged.
+      { id: "u3-activation", kind: "spine", title: "Fast rings and slow rings", blurb: "Which ring reacts first: lone-pair donors, then alkyls, benzene, halogens, withdrawers.", playable: { kind: "beat", id: "u3-activation" } },
+      { id: "u3-two-groups", kind: "spine", title: "Two groups on the ring", blurb: "When two groups disagree, the one in the faster tier decides.", playable: { kind: "beat", id: "u3-two-groups" } },
+      // 30 Nov 2026 (UNIT-3-PLAN "Stages"): four stage quizzes in Unit 1's shape, DRAFT pools in scripts/u3_pools.py,
+      // each closing its section. Blocking moved into Stage D, and benzylic bromination and Birch into Stage C.
+      { id: "u3-quiz-a", kind: "spine", role: "quiz", title: "Where the ring attacks checkpoint", blurb: "The sigma complex, fast and slow rings, and two groups at once, mixed.", playable: { kind: "beat", id: "u3-quiz-a" } },
       { id: "u3-halo", kind: "spine", title: "Halogenation", blurb: "Cl₂/FeCl₃; Br₂/FeBr₃; I₂ needs an oxidant.", playable: { kind: "sequence", id: "seq-eas-br" } },
       { id: "u3-nitration", kind: "spine", title: "Nitration", blurb: "HNO₃/H₂SO₄, electrophile NO₂⁺.", playable: { kind: "sequence", id: "seq-eas" } },
       { id: "u3-sulfo", kind: "spine", title: "Sulfonation and desulfonation", blurb: "Reversible, which is what makes it a blocking group.", playable: { kind: "sequence", id: "seq-sulfonation" } },
       { id: "u3-fc-alkyl", kind: "spine", title: "Friedel–Crafts alkylation", blurb: "Taught as a failure mode: rearrangement, polyalkylation.", playable: { kind: "beat", id: "u3-fc-alkyl" } },
       { id: "u3-fc-acyl", kind: "spine", title: "Friedel–Crafts acylation", blurb: "RCOCl/AlCl₃; no rearrangement, self-limiting.", playable: { kind: "sequence", id: "seq-fc-acyl" } },
-      { id: "u3-blocking", kind: "spine", title: "Blocking-group strategy", blurb: "Sulfonate para, react, desulfonate.", playable: { kind: "beat", id: "u3-blocking" } },
+      { id: "u3-quiz-b", kind: "spine", role: "quiz", title: "Making the electrophile checkpoint", blurb: "Reagents, starting rings, shifts and Friedel-Crafts limits, mixed.", playable: { kind: "beat", id: "u3-quiz-b" } },
       { id: "u3-nitro-red", kind: "spine", title: "Nitro reduction", blurb: "H₂/Pd or metal/HCl → aniline. The bridge into Unit 10.", playable: { kind: "beat", id: "u3-nitro-red" } },
       { id: "u3-c-to-ch2", kind: "spine", title: "Carbonyl → CH₂ after acylation", blurb: "Clemmensen or Wolff–Kishner: the unrearranged alkyl chain.", playable: { kind: "reaction", id: "wolff-extrusion" } },
       { id: "u3-benzylic-ox", kind: "spine", title: "Benzylic oxidation", blurb: "KMnO₄ → ArCOOH; t-Bu survives.", playable: { kind: "beat", id: "u3-benzylic-ox" } },
-      { id: "u3-sequencing", kind: "spine", title: "Multistep sequencing logic", blurb: "When to nitrate, reduce, block: order of operations.", playable: { kind: "beat", id: "u3-sequencing" } },
-      // Unit 3 side quests with a DRAFT pool (scripts/u3_pools.py), each hung beside the lesson its
-      // questions lean on: NBS is contrasted with ring bromination (u3-halo), and Birch uses the donor
-      // and withdrawer classes (u3-directing).
-      { id: "u3-benzylic-br", kind: "branch", title: "Benzylic bromination", blurb: "NBS, hν; needs a benzylic H.", playable: { kind: "beat", id: "u3-benzylic-br" }, after: ["u3-halo"] },
-      { id: "u3-birch", kind: "branch", title: "Birch reduction", blurb: "Na/NH₃(l)/ROH → 1,4-cyclohexadiene.", playable: { kind: "beat", id: "u3-birch" }, after: ["u3-directing"] },
-      { id: "u3-gk", kind: "branch", title: "Gattermann–Koch formylation", blurb: "CO, HCl, AlCl₃/CuCl → ArCHO." },
-      { id: "u3-ghh", kind: "branch", title: "Gattermann / Houben–Hoesch", blurb: "HCN or RCN, HCl, ZnCl₂." },
-      { id: "u3-vilsmeier", kind: "branch", title: "Vilsmeier–Haack", blurb: "POCl₃, DMF; activated rings only." },
-      { id: "u3-kolbe", kind: "branch", title: "Kolbe–Schmitt", blurb: "Phenoxide + CO₂ → salicylic acid. Shared with Unit 11." },
-      { id: "u3-reimer", kind: "branch", title: "Reimer–Tiemann", blurb: "CHCl₃/NaOH via dichlorocarbene. Shared with Unit 11." },
+      { id: "u3-quiz-c", kind: "spine", role: "quiz", title: "Changing a group checkpoint", blurb: "Reductions and KMnO₄, and where the next group goes after them.", playable: { kind: "beat", id: "u3-quiz-c" } },
+      { id: "u3-sequencing", kind: "spine", title: "Multistep sequencing logic", blurb: "When to nitrate, reduce or oxidise: order of operations.", playable: { kind: "beat", id: "u3-sequencing" } },
+      // Blocking is a sequencing tactic, so it sits in Stage D (UNIT-3-PLAN); sulfonation, which it needs, is in Stage B.
+      { id: "u3-blocking", kind: "spine", title: "Blocking-group strategy", blurb: "Sulfonate para, react, desulfonate.", playable: { kind: "beat", id: "u3-blocking" } },
+      // 30 Nov 2026 (UNIT-3-PLAN): two new DRAFT lessons that end the unit, the flip routes moved here from u3-sequencing.
+      { id: "u3-seq-flip", kind: "spine", title: "Using a flip on purpose", blurb: "Direct while the group points the right way, then oxidise or reduce it.", playable: { kind: "beat", id: "u3-seq-flip" } },
+      { id: "u3-synthesis", kind: "spine", title: "Build the route", blurb: "From benzene to the target: count the carbons, then order the steps.", playable: { kind: "beat", id: "u3-synthesis" } },
+      { id: "u3-quiz-d", kind: "spine", role: "quiz", title: "Order of operations checkpoint", blurb: "Order, blocking, flips and routes, with three drawn.", playable: { kind: "beat", id: "u3-quiz-d" } },
+      // Unit 3 side quests with a DRAFT pool (scripts/u3_pools.py). Since 30 Nov 2026 (UNIT-3-PLAN) both sit in
+      // Stage C: NBS beside benzylic oxidation (one ring, two reagents), and Birch beside the C=O reduction.
+      { id: "u3-benzylic-br", kind: "branch", title: "Benzylic bromination", blurb: "NBS, hν; needs a benzylic H.", playable: { kind: "beat", id: "u3-benzylic-br" }, after: ["u3-benzylic-ox"] },
+      { id: "u3-birch", kind: "branch", title: "Birch reduction", blurb: "Na/NH₃(l)/ROH → 1,4-cyclohexadiene.", playable: { kind: "beat", id: "u3-birch" }, after: ["u3-c-to-ch2"] },
+      // 30 Nov 2026 (UNIT-3-PLAN, owner questions 17 and 19, the plans' proposals built, reversible): the pyrrole and
+      // pyridine side quest from the extended sigma complex walk, and a small DRAFT pool behind Gattermann-Koch.
+      // u3-ghh and u3-vilsmeier left the map, and Kolbe-Schmitt and Reimer-Tiemann live in Unit 11 only (u11-kolbe, u11-reimer).
+      { id: "u3-hetero-eas", kind: "branch", title: "Where pyrrole and pyridine react", blurb: "The benzene method on a ring with N: draw each attack's forms and check the N.", playable: { kind: "beat", id: "u3-hetero-eas" }, after: ["u3-directing"] },
+      { id: "u3-gk", kind: "branch", title: "Gattermann–Koch formylation", blurb: "CO, HCl, AlCl₃/CuCl → ArCHO.", playable: { kind: "beat", id: "u3-gk" }, after: ["u3-fc-acyl"] },
     ],
   },
   {
@@ -260,15 +285,28 @@ export const PATHWAY_UNITS: readonly PathwayUnit[] = [
     nodes: [
       // Audit 23 Oct, top-25 #6: the full 8-arrow seq-snar played at the end of all three lessons, the first time
       // before u4-meisenheimer taught where the charge goes. Now u4-snar is its lesson alone, u4-meisenheimer
-      // pushes the one ring-to-oxygen step (res-meisenheimer), and seq-snar is u4-lg-order's capstone.
+      // pushes the one ring-to-oxygen step (res-meisenheimer), and seq-snar is u4-mechanism's capstone (since 30 Nov).
       { id: "u4-snar", kind: "spine", title: "SNAr addition–elimination", blurb: "Aryl halide with o/p EWG + a nucleophile.", playable: { kind: "beat", id: "u4-snar" } },
       { id: "u4-meisenheimer", kind: "spine", title: "Meisenheimer complex", blurb: "Drawing the charge onto the nitro oxygen is the exam question.", playable: { kind: "resonance", id: "res-meisenheimer" } },
-      { id: "u4-lg-order", kind: "spine", title: "Reversed leaving-group order", blurb: "F > Cl > Br > I: addition is rate-determining.", playable: { kind: "sequence", id: "seq-snar" } },
-      // Unit 4 side quests with a DRAFT pool (scripts/u4_pools.py): each plays its lesson on the beat route.
-      { id: "u4-benzyne", kind: "branch", title: "Benzyne elimination–addition", blurb: "NaNH₂/NH₃; symmetric addition gives a mixture.", playable: { kind: "beat", id: "u4-benzyne" } },
-      { id: "u4-isotope", kind: "branch", title: "Isotope-labelling proof", blurb: "¹⁴C chlorobenzene, 50:50 products.", playable: { kind: "beat", id: "u4-isotope" } },
-      // Owner 2026-10-20: Dow hangs on u4-snar (hydroxide replacing an aryl Cl, here without the o/p EWG SNAr needs), so no stop carries three.
-      { id: "u4-dow", kind: "branch", title: "Dow phenol process", blurb: "Historical.", playable: { kind: "beat", id: "u4-dow" }, after: ["u4-snar"] },
+      // 30 Nov 2026, UNIT-4-PLAN: six new DRAFT lessons (scripts/u4_pools.py). u4-activation follows the Meisenheimer
+      // lesson because its answer is that picture; seq-snar moves from u4-lg-order to u4-mechanism at the end.
+      // Same day, the plan's three sections, each closed by a DRAFT quiz (u4-quiz-a/b/c, role "quiz", pools in
+      // scripts/u4_pools.py). The plan's proposals, built and reversible: u4-benzyne is promoted to the main line, and
+      // u4-dow moves from u4-snar to u4-bz-regio (three of its items need benzyne mixtures).
+      { id: "u4-activation", kind: "spine", title: "Where the acceptor must sit", blurb: "Only a group ortho or para to the halogen can take the charge. Meta never helps.", playable: { kind: "beat", id: "u4-activation" } },
+      { id: "u4-lg-order", kind: "spine", title: "Reversed leaving-group order", blurb: "F > Cl > Br > I: addition is rate-determining.", playable: { kind: "beat", id: "u4-lg-order" } },
+      { id: "u4-quiz-a", kind: "spine", role: "quiz", title: "SNAr checkpoint", blurb: "Which rings react, where the charge goes, and which halogen leaves.", playable: { kind: "beat", id: "u4-quiz-a" } },
+      { id: "u4-benzyne", kind: "spine", title: "Benzyne elimination–addition", blurb: "NaNH₂/NH₃; symmetric addition gives a mixture.", playable: { kind: "beat", id: "u4-benzyne" } },
+      { id: "u4-isotope", kind: "branch", title: "Isotope-labelling proof", blurb: "¹⁴C chlorobenzene, 50:50 products.", playable: { kind: "beat", id: "u4-isotope" }, after: ["u4-benzyne"] },
+      { id: "u4-bz-regio", kind: "spine", title: "Substituted benzynes give mixtures", blurb: "Each H beside the halogen gives an aryne, and each aryne has two ends.", playable: { kind: "beat", id: "u4-bz-regio" } },
+      // Owner 2026-10-20 hung Dow on u4-snar; the plan's proposal (30 Nov) moves it here, where its mixture items are taught.
+      { id: "u4-dow", kind: "branch", title: "Dow phenol process", blurb: "Historical.", playable: { kind: "beat", id: "u4-dow" }, after: ["u4-bz-regio"] },
+      { id: "u4-route", kind: "spine", title: "SNAr, benzyne, or nothing", blurb: "Check for an acceptor first, then the base, then an H beside the halogen.", playable: { kind: "beat", id: "u4-route" } },
+      { id: "u4-quiz-b", kind: "spine", role: "quiz", title: "Benzyne checkpoint", blurb: "Count the products, spot no reaction, and choose the route.", playable: { kind: "beat", id: "u4-quiz-b" } },
+      { id: "u4-predict", kind: "spine", title: "Predict it three ways", blurb: "Find the product, the reagent or the starting ring with the same rules.", playable: { kind: "beat", id: "u4-predict" } },
+      { id: "u4-synthesis", kind: "spine", title: "Plan a route that ends in SNAr", blurb: "Put the groups on in the order that leaves the acceptor ortho or para to the halogen.", playable: { kind: "beat", id: "u4-synthesis" } },
+      { id: "u4-mechanism", kind: "spine", title: "The full SNAr mechanism", blurb: "Eight arrows in two steps, with the charge drawn on the nitro oxygen.", playable: { kind: "sequence", id: "seq-snar" } },
+      { id: "u4-quiz-c", kind: "spine", role: "quiz", title: "Predict and plan checkpoint", blurb: "Product, reagent, start and route, with the charge drawn on oxygen.", playable: { kind: "beat", id: "u4-quiz-c" } },
     ],
   },
   {
@@ -276,45 +314,78 @@ export const PATHWAY_UNITS: readonly PathwayUnit[] = [
     title: "Unit 5 · Alcohols, Diols, Ethers & Epoxides",
     note: "Highest node count outside Unit 9.",
     nodes: [
+      // 30 Nov 2026 (UNIT-5-PLAN "Stages", the plan's proposals, reversible): four sections, each closed by a DRAFT
+      // section quiz (u5-quiz-a to -d, role "quiz", pools in scripts/u5_quizzes_nov30.py), so the quizzes cut the
+      // sections (pathwaySections.ts SECTION_TITLES). u5-alkoxymerc and u5-cleavage are promoted to the main line,
+      // u5-ep-base moves above u5-ep-acid (plain SN2 first, the acid twist second), and u5-thiols hangs after
+      // u5-williamson (a thiolate is a Williamson nucleophile).
       { id: "u5-roh-rx", kind: "spine", title: "Alcohol → alkyl halide", blurb: "SOCl₂, PBr₃, HX; inversion where it matters.", playable: { kind: "sequence", id: "seq-roh-hbr" } },
+      { id: "u5-appel", kind: "branch", title: "Appel reaction", blurb: "CBr₄/PPh₃, driven by P=O.", playable: { kind: "beat", id: "u5-appel" }, after: ["u5-roh-rx"] },
       { id: "u5-tosylate", kind: "spine", title: "Tosylate / mesylate", blurb: "Bad LG to good LG with retention.", playable: { kind: "sequence", id: "seq-mesylate" } },
       { id: "u5-dehydration", kind: "spine", title: "Dehydration", blurb: "H₂SO₄ Δ (E1, Zaitsev) or POCl₃/pyridine (E2).", playable: { kind: "sequence", id: "seq-acid-dehydration" } },
-      { id: "u5-oxidation", kind: "spine", title: "Oxidation ladder", blurb: "PCC to aldehyde, Jones to acid, 3° no reaction.", playable: { kind: "beat", id: "u5-oxidation" } },
-      { id: "u5-williamson", kind: "spine", title: "Williamson ether synthesis", blurb: "Alkoxide + 1° halide, SN2.", playable: { kind: "reaction", id: "williamson" } },
-      { id: "u5-protecting", kind: "spine", title: "Protecting-group logic", blurb: "Silyl ethers, benzyl, THP: orthogonality.", playable: { kind: "beat", id: "u5-protecting" } },
-      { id: "u5-epoxidation", kind: "spine", title: "Epoxidation", blurb: "mCPBA, syn and stereospecific; or halohydrin + base.", playable: { kind: "reaction", id: "epoxidation" } },
-      { id: "u5-ep-acid", kind: "spine", title: "Epoxide opening, acidic", blurb: "More substituted carbon, anti.", playable: { kind: "reaction", id: "epoxide-acidic" } },
-      { id: "u5-ep-base", kind: "spine", title: "Epoxide opening, basic", blurb: "Less hindered carbon, anti, clean SN2.", playable: { kind: "reaction", id: "epoxide-basic" } },
-      { id: "u5-syn-diol", kind: "spine", title: "Syn-dihydroxylation", blurb: "OsO₄/NMO or cold KMnO₄ → cis-diol.", playable: { kind: "beat", id: "u5-syn-diol" } },
-      { id: "u5-anti-diol", kind: "spine", title: "Anti-dihydroxylation", blurb: "mCPBA then H₃O⁺ → trans-diol. Teach as a pair with syn.", playable: { kind: "reaction", id: "epoxide-acidic" } },
-      // Unit 5 side quests with a DRAFT pool (scripts/u5_pools.py): each plays its lesson on the beat route and hangs beside the lesson it leans on (`after`), at most two per lesson. u5-sharpless has none (see the u5 owner report).
-      { id: "u5-appel", kind: "branch", title: "Appel reaction", blurb: "CBr₄/PPh₃, driven by P=O.", playable: { kind: "beat", id: "u5-appel" }, after: ["u5-roh-rx"] },
-      { id: "u5-swern", kind: "branch", title: "Swern / DMP / TEMPO detail", blurb: "Reagent-selection nuance.", playable: { kind: "beat", id: "u5-swern" }, after: ["u5-oxidation"] },
-      { id: "u5-alkoxymerc", kind: "branch", title: "Alkoxymercuration", blurb: "Hg(OAc)₂/ROH then NaBH₄; Markovnikov ether.", playable: { kind: "beat", id: "u5-alkoxymerc" }, after: ["u5-williamson"] },
-      { id: "u5-cleavage", kind: "branch", title: "Ether cleavage", blurb: "Excess HI/HBr, Δ.", playable: { kind: "beat", id: "u5-cleavage" }, after: ["u5-williamson"] },
-      { id: "u5-sharpless", kind: "branch", title: "Sharpless epoxidation", blurb: "Allylic alcohols, chiral DET. Advanced." },
-      { id: "u5-diol-cleave", kind: "branch", title: "Oxidative cleavage of diols", blurb: "HIO₄ → two carbonyls.", playable: { kind: "beat", id: "u5-diol-cleave" }, after: ["u5-syn-diol"] },
       { id: "u5-pinacol", kind: "branch", title: "Pinacol rearrangement", blurb: "1,2-diol, H⁺, Δ: the 1,2-shift.", playable: { kind: "beat", id: "u5-pinacol" }, after: ["u5-dehydration"] },
-      { id: "u5-thiols", kind: "branch", title: "Thiols and sulfides", blurb: "RSH, R₂S, sulfoxide, sulfone.", playable: { kind: "beat", id: "u5-thiols" }, after: ["u5-oxidation"] },
+      { id: "u5-quiz-a", kind: "spine", role: "quiz", title: "Making OH leave checkpoint", blurb: "HX or PBr₃, a tosylate in two steps, and which alkene, mixed.", playable: { kind: "beat", id: "u5-quiz-a" } },
+      { id: "u5-oxidation", kind: "spine", title: "Oxidation ladder", blurb: "PCC to aldehyde, Jones to acid, 3° no reaction.", playable: { kind: "beat", id: "u5-oxidation" } },
+      { id: "u5-swern", kind: "branch", title: "Swern / DMP / TEMPO detail", blurb: "Reagent-selection nuance.", playable: { kind: "beat", id: "u5-swern" }, after: ["u5-oxidation"] },
+      { id: "u5-williamson", kind: "spine", title: "Williamson ether synthesis", blurb: "Alkoxide + 1° halide, SN2.", playable: { kind: "reaction", id: "williamson" } },
+      { id: "u5-thiols", kind: "branch", title: "Thiols and sulfides", blurb: "RSH, R₂S, sulfoxide, sulfone.", playable: { kind: "beat", id: "u5-thiols" }, after: ["u5-williamson"] },
+      { id: "u5-protecting", kind: "spine", title: "Protecting-group logic", blurb: "Silyl ethers, benzyl, THP: orthogonality.", playable: { kind: "beat", id: "u5-protecting" } },
+      { id: "u5-quiz-b", kind: "spine", role: "quiz", title: "Oxidise, alkylate, mask checkpoint", blurb: "Oxidants, Williamson partners and protecting groups, mixed.", playable: { kind: "beat", id: "u5-quiz-b" } },
+      { id: "u5-alkoxymerc", kind: "spine", title: "Alkoxymercuration", blurb: "Hg(OAc)₂/ROH then NaBH₄; Markovnikov ether.", playable: { kind: "beat", id: "u5-alkoxymerc" } },
+      { id: "u5-cleavage", kind: "spine", title: "Ether cleavage", blurb: "Excess HI/HBr, Δ.", playable: { kind: "beat", id: "u5-cleavage" } },
+      { id: "u5-epoxidation", kind: "spine", title: "Epoxidation", blurb: "mCPBA, syn and stereospecific; or halohydrin + base.", playable: { kind: "reaction", id: "epoxidation" } },
+      // u5-sharpless has no pool (plan ASK: build or drop); it stays where it was, unplayable.
+      { id: "u5-sharpless", kind: "branch", title: "Sharpless epoxidation", blurb: "Allylic alcohols, chiral DET. Advanced." },
+      { id: "u5-quiz-c", kind: "spine", role: "quiz", title: "Ethers and the epoxide checkpoint", blurb: "Mercury or acid, cutting ethers, and epoxide faces, mixed.", playable: { kind: "beat", id: "u5-quiz-c" } },
+      { id: "u5-ep-base", kind: "spine", title: "Epoxide opening, basic", blurb: "Less hindered carbon, anti, clean SN2.", playable: { kind: "reaction", id: "epoxide-basic" } },
+      { id: "u5-ep-acid", kind: "spine", title: "Epoxide opening, acidic", blurb: "More substituted carbon, anti.", playable: { kind: "reaction", id: "epoxide-acidic" } },
+      { id: "u5-syn-diol", kind: "spine", title: "Syn-dihydroxylation", blurb: "OsO₄/NMO or cold KMnO₄ → cis-diol.", playable: { kind: "beat", id: "u5-syn-diol" } },
+      { id: "u5-diol-cleave", kind: "branch", title: "Oxidative cleavage of diols", blurb: "HIO₄ → two carbonyls.", playable: { kind: "beat", id: "u5-diol-cleave" }, after: ["u5-syn-diol"] },
+      { id: "u5-anti-diol", kind: "spine", title: "Anti-dihydroxylation", blurb: "mCPBA then H₃O⁺ → trans-diol. Teach as a pair with syn.", playable: { kind: "reaction", id: "epoxide-acidic" } },
+      // DRAFT (UNIT-5-PLAN u5-synthesis, built 30 Nov 2026): the route lesson that closes the unit's main line; pool in scripts/u5_pools_nov30.py.
+      { id: "u5-synthesis", kind: "spine", title: "Build the route", blurb: "Work back from the target, then run each step forward.", playable: { kind: "beat", id: "u5-synthesis" } },
+      { id: "u5-quiz-d", kind: "spine", role: "quiz", title: "Epoxides and diols checkpoint", blurb: "Acid or base, syn or anti, meso or a pair, and routes, mixed.", playable: { kind: "beat", id: "u5-quiz-d" } },
     ],
   },
   {
     id: "u6",
     title: "Unit 6 · Spectroscopy & Structure Determination",
     note: "Parallel track: one node injected into every downstream problem.",
-    // Audit 23 Oct, top-25 #15: the check plays the four lessons with a pool as one exam (beats/practice/pools.ts EXAM_SOURCES).
-    examBlurb: "The unit exam: every question once, degrees of unsaturation, ¹H NMR, ¹³C and DEPT and mass spectrometry in turn. 80% right first time passes it.",
+    // 30 Nov 2026 (UNIT-6-PLAN, Checkpoints): the check plays the plan's 20-item mix from all three sections as one exam
+    // (U6_EXAM_SOURCES, beats/practice/pools.ts EXAM_SOURCES), ending on a full structure drawing. Draft copy.
+    examBlurb: "The unit exam: every question once, from the formula and IR to reading a ¹H spectrum to a whole structure, ending on one you draw. 80% right first time passes it.",
     nodes: [
       // Unit 6 DRAFT wiring (2026-10-17): each node with a pool from scripts/u6_pools.py plays its lesson on the beat
-      // route; kind stays "gate" as Unit 2 does. u6-ir went live 24 Oct 2026 on the owner's sign-off of its
-      // band numbers (cited from OpenStax in scripts/u6_pools.py): it plays its MCQs and the IR board (boards.ts).
-      { id: "u6-dou", kind: "gate", title: "Degrees of unsaturation", blurb: "Cheapest information in the problem.", playable: { kind: "beat", id: "u6-dou" } },
-      { id: "u6-ir", kind: "gate", title: "IR diagnostics", blurb: "C=O ≈ 1700 and its shifts; O–H broad; C≡N ≈ 2250.", playable: { kind: "beat", id: "u6-ir" } },
-      { id: "u6-hnmr", kind: "gate", title: "¹H NMR", blurb: "Shift, integration, multiplicity, J.", playable: { kind: "beat", id: "u6-hnmr" } },
-      { id: "u6-cnmr", kind: "gate", title: "¹³C and DEPT", blurb: "Count, symmetry, CH₃/CH₂/CH/quaternary.", playable: { kind: "beat", id: "u6-cnmr" } },
-      { id: "u6-ms", kind: "gate", title: "Mass spectrometry", blurb: "Isotope patterns, α-cleavage, McLafferty.", playable: { kind: "beat", id: "u6-ms" } },
-      { id: "u6-2d", kind: "branch", title: "2D NMR", blurb: "COSY, HSQC, HMBC.", playable: { kind: "beat", id: "u6-2d" } },
-      { id: "u6-uv", kind: "branch", title: "UV-Vis and conjugation", blurb: "λmax, Woodward–Fieser. Links to Unit 1.", playable: { kind: "beat", id: "u6-uv" } },
+      // route. u6-ir went live 24 Oct 2026 on the owner's sign-off of its band numbers (cited from OpenStax in
+      // scripts/u6_pools.py): it plays its MCQs and the IR board (boards.ts).
+      // 30 Nov 2026 (UNIT-6-PLAN, owner questions 1 and 3, the plan's proposals built): the five gates are main-line
+      // lessons, so Unit 6 plays as a lesson unit, and seven DRAFT lessons join. The splitting items moved from u6-hnmr
+      // to u6-split. Role "practice" plays the pool as a run (beats/practice/pools.ts), which is the only runner that
+      // plays u6-rxn-spectra's product-from-NMR questions.
+      // 30 Nov 2026, later: the plan's three stages, each closed by a DRAFT stage quiz (scripts/u6_pools.py), so the
+      // quizzes cut the sections (pathwaySections.ts SECTION_TITLES). ¹³C moves ahead of ¹H (the plan's order) and mass
+      // spectrometry becomes a side quest after u6-dou (owner question 2, the plan's proposal built). Where Unit 6
+      // unlocks is unchanged (owner question 9 is open).
+      // STAGE A, what the formula and the bonds say.
+      { id: "u6-dou", kind: "spine", title: "Degrees of unsaturation", blurb: "Cheapest information in the problem.", playable: { kind: "beat", id: "u6-dou" } },
+      { id: "u6-ms", kind: "branch", title: "Mass spectrometry", blurb: "Isotope patterns, α-cleavage, McLafferty.", playable: { kind: "beat", id: "u6-ms" }, after: ["u6-dou"] },
+      { id: "u6-ir", kind: "spine", title: "IR diagnostics", blurb: "C=O ≈ 1700 and its shifts; O–H broad; C≡N ≈ 2250.", playable: { kind: "beat", id: "u6-ir" } },
+      { id: "u6-uv", kind: "branch", title: "UV-Vis and conjugation", blurb: "λmax, Woodward–Fieser. Links to Unit 1.", playable: { kind: "beat", id: "u6-uv" }, after: ["u6-ir"] },
+      { id: "u6-cnmr", kind: "spine", title: "¹³C and DEPT", blurb: "Count, symmetry, CH₃/CH₂/CH/quaternary.", playable: { kind: "beat", id: "u6-cnmr" } },
+      { id: "u6-quiz-a", kind: "spine", role: "quiz", title: "Formula, bonds and carbons checkpoint", blurb: "Degrees, IR bands and ¹³C counts, mixed.", playable: { kind: "beat", id: "u6-quiz-a" } },
+      // STAGE B, reading a ¹H spectrum.
+      { id: "u6-hnmr", kind: "spine", title: "¹H NMR", blurb: "How many kinds of H, and how many of each.", playable: { kind: "beat", id: "u6-hnmr" } },
+      { id: "u6-topicity", kind: "branch", role: "practice", title: "When two H on one carbon differ", blurb: "Swap each H for D: homotopic, enantiotopic or diastereotopic.", playable: { kind: "beat", id: "u6-topicity" }, after: ["u6-hnmr"] },
+      { id: "u6-split", kind: "spine", role: "practice", title: "Splitting, the n + 1 rule", blurb: "The lines in one signal count the H on the carbons next door.", playable: { kind: "beat", id: "u6-split" } },
+      { id: "u6-2d", kind: "branch", title: "2D NMR", blurb: "COSY, HSQC, HMBC.", playable: { kind: "beat", id: "u6-2d" }, after: ["u6-split"] },
+      { id: "u6-shift", kind: "spine", role: "practice", title: "Chemical shift", blurb: "An electronegative neighbour pulls a signal left. Ranges, read in order.", playable: { kind: "beat", id: "u6-shift" } },
+      { id: "u6-quiz-b", kind: "spine", role: "quiz", title: "Proton spectrum checkpoint", blurb: "Counts, ratios, splitting and shift, mixed.", playable: { kind: "beat", id: "u6-quiz-b" } },
+      // STAGE C, structure determination, the last page of every exam.
+      { id: "u6-pieces", kind: "spine", title: "From signals to pieces", blurb: "Ethyl, isopropyl, tert-butyl: read groups straight off the spectrum.", playable: { kind: "beat", id: "u6-pieces" } },
+      { id: "u6-isomers", kind: "spine", role: "practice", title: "One formula, several spectra", blurb: "IR splits the families, then counts and splitting pick the isomer.", playable: { kind: "beat", id: "u6-isomers" } },
+      { id: "u6-solve", kind: "spine", role: "practice", title: "Structure from formula and spectra", blurb: "The exam's last page: degrees first, shift last.", playable: { kind: "beat", id: "u6-solve" } },
+      { id: "u6-rxn-spectra", kind: "spine", role: "practice", title: "Read the product by its spectrum", blurb: "Compare the formulas, then let IR and ¹H show what formed.", playable: { kind: "beat", id: "u6-rxn-spectra" } },
+      { id: "u6-quiz-c", kind: "spine", role: "quiz", title: "Structure determination checkpoint", blurb: "Whole structures from a formula and spectra, two of them drawn.", playable: { kind: "beat", id: "u6-quiz-c" } },
     ],
   },
   {
@@ -322,115 +393,186 @@ export const PATHWAY_UNITS: readonly PathwayUnit[] = [
     title: "Unit 7 · Aldehydes & Ketones: Nucleophilic Addition",
     note: "Gates Units 8, 9, 13, 14.",
     nodes: [
+      // 30 Nov 2026 (UNIT-7-PLAN, Stages): the plan's four sections in its order, each closed by a DRAFT section quiz
+      // (u7-quiz-a to -d, role "quiz", pools in scripts/u7_pools.py), so the quizzes cut the sections (pathwaySections.ts
+      // SECTION_TITLES). Carbon and hydride first, then water and alcohols, then nitrogen (u7-to-ch2 moves here, since the
+      // hydrazone is an imine), then C=C, enones and routes. Side quests re-hang where the plan puts them: cyanohydrin after
+      // hydration, aldehyde to acid after imine, Baeyer-Villiger after 12v14. Each is reversible on the owner's word.
+      // SECTION A, one-way additions: carbon and hydride.
       { id: "u7-mechanism", kind: "spine", title: "Carbonyl polarity and the addition mechanism", blurb: "Nu attacks C, alkoxide forms, workup protonates.", playable: { kind: "reaction", id: "carbonyl-addition" } },
-      { id: "u7-hydration", kind: "spine", title: "Hydration", blurb: "Gem-diol; favored for formaldehyde and chloral.", playable: { kind: "sequence", id: "seq-hydration" } },
-      { id: "u7-acetal", kind: "spine", title: "Hemiacetal and acetal", blurb: "Every arrow reversible, pushed both directions.", playable: { kind: "sequence", id: "seq-hemiacetal" } },
-      { id: "u7-protect", kind: "spine", title: "Acetal as protecting group", blurb: "Dioxolane on, H₃O⁺ off. Load-bearing downstream.", playable: { kind: "beat", id: "u7-protect" } },
-      { id: "u7-imine", kind: "spine", title: "Imine formation", blurb: "1° amine, pH ≈ 4–5; the pH-rate bell curve.", playable: { kind: "reaction", id: "imine-attack" } },
-      { id: "u7-enamine", kind: "spine", title: "Enamine formation", blurb: "2° amine; sets up Stork chemistry in Unit 9.", playable: { kind: "reaction", id: "enamine-attack" } },
+      // NEW 30 Nov (UNIT-7-PLAN, the owner's naming option 1): name to structure for aldehydes and ketones, DRAFT pool.
+      { id: "u7-naming", kind: "spine", title: "Reading a carbonyl name", blurb: "-al, -one and oxo, name to structure.", playable: { kind: "beat", id: "u7-naming" } },
       { id: "u7-grignard", kind: "spine", title: "Grignard and organolithium addition", blurb: "1°/2°/3° alcohol by carbonyl choice.", playable: { kind: "reaction", id: "grignard-methyl" } },
       { id: "u7-hydride", kind: "spine", title: "Hydride reduction", blurb: "NaBH₄ mild, LiAlH₄ strong.", playable: { kind: "reaction", id: "hydride-reduction" } },
-      { id: "u7-wittig", kind: "spine", title: "Wittig olefination", blurb: "Ylide → alkene with unambiguous placement.", playable: { kind: "sequence", id: "seq-wittig" } },
-      { id: "u7-12v14", kind: "spine", title: "1,2 vs 1,4 selectivity on enones", blurb: "Hard 1,2, soft 1,4; the node Unit 9 depends on.", playable: { kind: "reaction", id: "grignard-12" } },
-      { id: "u7-to-ch2", kind: "spine", title: "Reduction to CH₂", blurb: "Clemmensen, Wolff–Kishner, thioacetal/Raney Ni.", playable: { kind: "reaction", id: "wolff-extrusion" } },
-      { id: "u7-cyanohydrin", kind: "branch", title: "Cyanohydrin formation", blurb: "Adds one carbon; nitrile handle for Unit 8.", playable: { kind: "reaction", id: "cyanohydrin" } },
-      // Unit 7 side quests with a DRAFT pool (scripts/u7_pools.py) play their lesson on the beat route beside the lesson they lean on (`after`), at most two per lesson. u7-bisulfite has none (see the u7 owner report).
-      { id: "u7-bisulfite", kind: "branch", title: "Bisulfite adduct", blurb: "Purification trick, reversible." },
-      { id: "u7-thioacetal", kind: "branch", title: "Thioacetal", blurb: "Then Raney Ni desulfurizes.", playable: { kind: "beat", id: "u7-thioacetal" }, after: ["u7-acetal"] },
-      { id: "u7-derivative-tests", kind: "branch", title: "Carbonyl derivative tests", blurb: "Oxime, hydrazone, 2,4-DNP, semicarbazone.", playable: { kind: "beat", id: "u7-derivative-tests" }, after: ["u7-imine"] },
-      { id: "u7-hwe", kind: "branch", title: "Horner–Wadsworth–Emmons", blurb: "E-enoate selectively.", playable: { kind: "beat", id: "u7-hwe" }, after: ["u7-wittig"] },
-      { id: "u7-bv", kind: "branch", title: "Baeyer–Villiger", blurb: "Migratory aptitude 3° > 2° ≈ Ar > 1° > Me.", playable: { kind: "beat", id: "u7-bv" }, after: ["u7-mechanism"] },
-      { id: "u7-ald-to-acid", kind: "branch", title: "Aldehyde → carboxylic acid", blurb: "Tollens, Jones, and the tests.", playable: { kind: "beat", id: "u7-ald-to-acid" }, after: ["u7-hydration"] },
-      { id: "u7-cannizzaro", kind: "branch", title: "Cannizzaro", blurb: "No-α-H aldehyde disproportionates.", playable: { kind: "beat", id: "u7-cannizzaro" }, after: ["u7-hydride"] },
+      // NEW 30 Nov (UNIT-7-PLAN): Re and Si, every label read back from 3-D by scripts/u7_pools.py, DRAFT pool.
+      { id: "u7-faces", kind: "spine", title: "Re and Si faces", blurb: "Which face was hit, and what it makes.", playable: { kind: "beat", id: "u7-faces" } },
       { id: "u7-mpv", kind: "branch", title: "Meerwein–Ponndorf–Verley", blurb: "Reversible with Oppenauer.", playable: { kind: "beat", id: "u7-mpv" }, after: ["u7-hydride"] },
+      { id: "u7-cannizzaro", kind: "branch", title: "Cannizzaro", blurb: "No-α-H aldehyde disproportionates.", playable: { kind: "beat", id: "u7-cannizzaro" }, after: ["u7-hydride"] },
+      { id: "u7-quiz-a", kind: "spine", role: "quiz", title: "Grignards, hydrides and faces checkpoint", blurb: "Which pair, which hydride, which face, mixed.", playable: { kind: "beat", id: "u7-quiz-a" } },
+      // SECTION B, equilibrium additions: water and alcohols.
+      { id: "u7-hydration", kind: "spine", title: "Hydration", blurb: "Gem-diol; favored for formaldehyde and chloral.", playable: { kind: "sequence", id: "seq-hydration" } },
+      { id: "u7-cyanohydrin", kind: "branch", title: "Cyanohydrin formation", blurb: "Adds one carbon; nitrile handle for Unit 8.", playable: { kind: "reaction", id: "cyanohydrin" }, after: ["u7-hydration"] },
+      { id: "u7-acetal", kind: "spine", title: "Hemiacetal and acetal", blurb: "Every arrow reversible, pushed both directions.", playable: { kind: "sequence", id: "seq-hemiacetal" } },
+      { id: "u7-thioacetal", kind: "branch", title: "Thioacetal", blurb: "Then Raney Ni desulfurizes.", playable: { kind: "beat", id: "u7-thioacetal" }, after: ["u7-acetal"] },
+      { id: "u7-protect", kind: "spine", title: "Acetal as protecting group", blurb: "Dioxolane on, H₃O⁺ off. Load-bearing downstream.", playable: { kind: "beat", id: "u7-protect" } },
+      { id: "u7-quiz-b", kind: "spine", role: "quiz", title: "Hydrates and acetals checkpoint", blurb: "Hydrates, acetals on and off, and a protected Grignard.", playable: { kind: "beat", id: "u7-quiz-b" } },
+      // SECTION C, nitrogen nucleophiles.
+      { id: "u7-imine", kind: "spine", title: "Imine formation", blurb: "1° amine, pH ≈ 4–5; the pH-rate bell curve.", playable: { kind: "reaction", id: "imine-attack" } },
+      { id: "u7-derivative-tests", kind: "branch", title: "Carbonyl derivative tests", blurb: "Oxime, hydrazone, 2,4-DNP, semicarbazone.", playable: { kind: "beat", id: "u7-derivative-tests" }, after: ["u7-imine"] },
+      { id: "u7-ald-to-acid", kind: "branch", title: "Aldehyde → carboxylic acid", blurb: "Tollens, Jones, and the tests.", playable: { kind: "beat", id: "u7-ald-to-acid" }, after: ["u7-imine"] },
+      { id: "u7-enamine", kind: "spine", title: "Enamine formation", blurb: "2° amine; sets up Stork chemistry in Unit 9.", playable: { kind: "reaction", id: "enamine-attack" } },
+      { id: "u7-to-ch2", kind: "spine", title: "Reduction to CH₂", blurb: "Clemmensen, Wolff–Kishner, thioacetal/Raney Ni.", playable: { kind: "reaction", id: "wolff-extrusion" } },
+      { id: "u7-quiz-c", kind: "spine", role: "quiz", title: "Imines, enamines and CH₂ checkpoint", blurb: "Which amine, which product, which way to CH₂.", playable: { kind: "beat", id: "u7-quiz-c" } },
+      // SECTION D, new C=C and C-C, then a whole route.
+      { id: "u7-wittig", kind: "spine", title: "Wittig olefination", blurb: "Ylide → alkene with unambiguous placement.", playable: { kind: "sequence", id: "seq-wittig" } },
+      { id: "u7-hwe", kind: "branch", title: "Horner–Wadsworth–Emmons", blurb: "E-enoate selectively.", playable: { kind: "beat", id: "u7-hwe" }, after: ["u7-wittig"] },
+      { id: "u7-12v14", kind: "spine", title: "1,2 vs 1,4 selectivity on enones", blurb: "Hard 1,2, soft 1,4; the node Unit 9 depends on.", playable: { kind: "reaction", id: "grignard-12" } },
+      { id: "u7-bv", kind: "branch", title: "Baeyer–Villiger", blurb: "Migratory aptitude 3° > 2° ≈ Ar > 1° > Me.", playable: { kind: "beat", id: "u7-bv" }, after: ["u7-12v14"] },
+      // NEW 30 Nov (UNIT-7-PLAN): the route lesson, last in the unit, DRAFT pool.
+      { id: "u7-synthesis", kind: "spine", title: "Plan the route", blurb: "Which bond, which reagent, which start.", playable: { kind: "beat", id: "u7-synthesis" } },
+      { id: "u7-quiz-d", kind: "spine", role: "quiz", title: "Wittig, enones and routes checkpoint", blurb: "Alkenes, 1,2 against 1,4, and routes, two of them drawn.", playable: { kind: "beat", id: "u7-quiz-d" } },
+      // Unit 7 side quests with a DRAFT pool (scripts/u7_pools.py) play their lesson on the beat route beside the lesson they lean on (`after`), at most two per lesson. u7-bisulfite has none: on 30 Nov it became a mention only (UNIT-7-PLAN's proposal; the outline does not name it).
+      { id: "u7-bisulfite", kind: "branch", title: "Bisulfite adduct", blurb: "Mentioned only. No lesson.", mentionOnly: true },
     ],
   },
   {
     id: "u8",
     title: "Unit 8 · Carboxylic Acids & Derivatives",
-    note: "The reactivity ladder is the organizing principle.",
+    note: "The reactivity ladder is the organizing principle. Five sections, each closed by its quiz.",
     nodes: [
-      { id: "u8-ladder", kind: "spine", title: "The reactivity ladder", blurb: "Down the ladder free, up only with activation.", playable: { kind: "beat", id: "u8-ladder" } },
+      // 1 Dec 2026 (UNIT-8-PLAN, Stages): the plan's five sections in its order, each closed by a DRAFT section quiz
+      // (u8-quiz-a to -e, role "quiz", pools in scripts/u8_pools.py), so the quizzes cut the sections (pathwaySections.ts
+      // SECTION_TITLES). The acid opens the unit, then tetrahedral, the ladder and naming (the owner's naming choice of
+      // 30 Nov); Fischer moves to its own section after the anhydride; decarb moves to Section D. Side quests re-hang where
+      // the plan puts them: Steglich after acylcl-all, carboxylate alkylation after Fischer. Kolbe and Hunsdiecker stay
+      // after decarb as built. Each move is reversible on the owner's word.
+      // SECTION A, the acid and the ladder.
+      { id: "u8-acidity", kind: "spine", title: "Why the acid is an acid", blurb: "pKa, salts, and which layer it ends in.", playable: { kind: "resonance", id: "res-acetate" } },
       { id: "u8-tetrahedral", kind: "spine", title: "Tetrahedral intermediate mechanism", blurb: "Addition then elimination, under every node here.", playable: { kind: "sequence", id: "seq-acyl" } },
+      { id: "u8-ladder", kind: "spine", title: "The reactivity ladder", blurb: "Down the ladder free, up only with activation.", playable: { kind: "beat", id: "u8-ladder" } },
+      { id: "u8-naming", kind: "spine", title: "Reading an acid derivative's name", blurb: "-oic acid, -oate and -amide, name to structure.", playable: { kind: "beat", id: "u8-naming" } },
+      { id: "u8-quiz-a", kind: "spine", role: "quiz", title: "The acid and the ladder checkpoint", blurb: "Acidity, the ladder and the tetrahedral step, mixed.", playable: { kind: "beat", id: "u8-quiz-a" } },
+      // SECTION B, up the ladder and down.
       { id: "u8-to-acylcl", kind: "spine", title: "Acid → acyl chloride", blurb: "SOCl₂, oxalyl chloride: climbing the ladder.", playable: { kind: "sequence", id: "seq-socl2" } },
-      { id: "u8-to-anhydride", kind: "spine", title: "Acid → anhydride", blurb: "Heat a diacid, or acid + acyl chloride.", playable: { kind: "sequence", id: "seq-anhydride-make" } },
-      { id: "u8-fischer", kind: "spine", title: "Fischer esterification", blurb: "Reversible; drive with excess or remove water.", playable: { kind: "sequence", id: "seq-fischer" } },
       { id: "u8-acylcl-all", kind: "spine", title: "Acyl chloride → everything", blurb: "Ester, amide, anhydride, acid.", playable: { kind: "sequence", id: "seq-acyl" } },
+      { id: "u8-to-anhydride", kind: "spine", title: "Acid → anhydride", blurb: "Heat a diacid, or acid + acyl chloride.", playable: { kind: "sequence", id: "seq-anhydride-make" } },
       { id: "u8-anhydride", kind: "spine", title: "Anhydride → ester/amide/acid", blurb: "Same partners, slower, one acyl wasted.", playable: { kind: "sequence", id: "seq-anhydride" } },
+      { id: "u8-quiz-b", kind: "spine", role: "quiz", title: "Up the ladder and down checkpoint", blurb: "Climb with SOCl₂, walk down, and read the name.", playable: { kind: "beat", id: "u8-quiz-b" } },
+      // SECTION C, esters by equilibrium.
+      { id: "u8-fischer", kind: "spine", title: "Fischer esterification", blurb: "Reversible; drive with excess or remove water.", playable: { kind: "sequence", id: "seq-fischer" } },
       { id: "u8-hydrolysis", kind: "spine", title: "Ester hydrolysis", blurb: "Acidic reversible; saponification irreversible.", playable: { kind: "sequence", id: "seq-sapon" } },
       { id: "u8-transester", kind: "spine", title: "Transesterification", blurb: "Same tetrahedral logic, equilibrium-driven.", playable: { kind: "sequence", id: "seq-transester" } },
+      { id: "u8-quiz-c", kind: "spine", role: "quiz", title: "Esters by equilibrium checkpoint", blurb: "Which way it runs, and what drives it, mixed.", playable: { kind: "beat", id: "u8-quiz-c" } },
+      // SECTION D, amides, nitriles and CO₂.
       { id: "u8-amide-hyd", kind: "spine", title: "Amide hydrolysis", blurb: "Forcing conditions; why amides resist is the concept.", playable: { kind: "sequence", id: "seq-amide-hyd" } },
       { id: "u8-nitrile", kind: "spine", title: "Nitrile chemistry", blurb: "From R–X + CN⁻ or amide dehydration; hydrolysis back.", playable: { kind: "reaction", id: "grignard-nitrile" } },
+      { id: "u8-decarb", kind: "spine", title: "Decarboxylation", blurb: "β-keto acids, 6-membered TS. Load-bearing for Unit 9.", playable: { kind: "reaction", id: "decarboxylation" } },
+      { id: "u8-quiz-d", kind: "spine", role: "quiz", title: "Amides, nitriles and CO₂ checkpoint", blurb: "New carbons, lost CO₂, and slow amides, one drawn.", playable: { kind: "beat", id: "u8-quiz-d" } },
+      // SECTION E, reductions, organometallics and routes.
       { id: "u8-lialh4", kind: "spine", title: "LiAlH₄ reductions", blurb: "Acid/ester → alcohol; amide → amine; nitrile → amine.", playable: { kind: "sequence", id: "seq-lialh4" } },
       { id: "u8-dibal", kind: "spine", title: "DIBAL-H partial reduction", blurb: "One equivalent, cold: stop at the aldehyde.", playable: { kind: "reaction", id: "dibal-ester" } },
       { id: "u8-organomet", kind: "spine", title: "Organometallics on derivatives", blurb: "Two additions on esters; over-addition unavoidable.", playable: { kind: "sequence", id: "seq-grignard-ester" } },
       { id: "u8-gilman", kind: "spine", title: "Gilman + acyl chloride", blurb: "Stops cleanly at the ketone.", playable: { kind: "sequence", id: "seq-gilman" } },
-      { id: "u8-decarb", kind: "spine", title: "Decarboxylation", blurb: "β-keto acids, 6-membered TS. Load-bearing for Unit 9.", playable: { kind: "reaction", id: "decarboxylation" } },
+      { id: "u8-synthesis", kind: "spine", title: "Routes on the ladder", blurb: "Count carbons, climb once, walk down.", playable: { kind: "beat", id: "u8-synthesis" } },
+      { id: "u8-quiz-e", kind: "spine", role: "quiz", title: "Reductions, organometallics and routes checkpoint", blurb: "Which hydride, which metal, which route, two drawn.", playable: { kind: "beat", id: "u8-quiz-e" } },
       // Unit 8 side quests with a DRAFT pool (scripts/u8_pools.py) play their lesson on the beat route beside the lesson they lean on (`after`), at most two per lesson.
-      { id: "u8-steglich", kind: "branch", title: "Steglich esterification", blurb: "DCC/DMAP; returns for peptides.", playable: { kind: "beat", id: "u8-steglich" }, after: ["u8-fischer"] },
-      { id: "u8-diazomethane", kind: "branch", title: "Diazomethane methylation", blurb: "Quantitative and explosive.", playable: { kind: "beat", id: "u8-diazomethane" }, after: ["u8-fischer"] },
-      { id: "u8-carboxylate-alk", kind: "branch", title: "Carboxylate alkylation", blurb: "SN2, 1° halides only.", playable: { kind: "beat", id: "u8-carboxylate-alk" }, after: ["u8-transester"] },
-      { id: "u8-weinreb", kind: "branch", title: "Weinreb amide", blurb: "The chelate stops over-addition.", playable: { kind: "beat", id: "u8-weinreb" }, after: ["u8-organomet"] },
-      { id: "u8-nabh4", kind: "branch", title: "NaBH₄ on derivatives", blurb: "Chemoselectivity node.", playable: { kind: "beat", id: "u8-nabh4" }, after: ["u8-lialh4"] },
       { id: "u8-hvz", kind: "branch", title: "Hell–Volhard–Zelinsky", blurb: "α-bromo acid; mechanistically Unit 9.", playable: { kind: "beat", id: "u8-hvz" }, after: ["u8-to-acylcl"] },
+      { id: "u8-steglich", kind: "branch", title: "Steglich esterification", blurb: "DCC/DMAP; returns for peptides.", playable: { kind: "beat", id: "u8-steglich" }, after: ["u8-acylcl-all"] },
+      { id: "u8-carboxylate-alk", kind: "branch", title: "Carboxylate alkylation", blurb: "SN2, 1° halides only.", playable: { kind: "beat", id: "u8-carboxylate-alk" }, after: ["u8-fischer"] },
+      { id: "u8-diazomethane", kind: "branch", title: "Diazomethane methylation", blurb: "Quantitative and explosive.", playable: { kind: "beat", id: "u8-diazomethane" }, after: ["u8-fischer"] },
       { id: "u8-kolbe-e", kind: "branch", title: "Kolbe electrolysis", blurb: "Radical dimerization.", playable: { kind: "beat", id: "u8-kolbe-e" }, after: ["u8-decarb"] },
       { id: "u8-hunsdiecker", kind: "branch", title: "Hunsdiecker", blurb: "One carbon shorter.", playable: { kind: "beat", id: "u8-hunsdiecker" }, after: ["u8-decarb"] },
+      { id: "u8-nabh4", kind: "branch", title: "NaBH₄ on derivatives", blurb: "Chemoselectivity node.", playable: { kind: "beat", id: "u8-nabh4" }, after: ["u8-lialh4"] },
+      { id: "u8-weinreb", kind: "branch", title: "Weinreb amide", blurb: "The chelate stops over-addition.", playable: { kind: "beat", id: "u8-weinreb" }, after: ["u8-organomet"] },
     ],
   },
   {
     id: "u9",
     title: "Unit 9 · Enols & Enolates: α-Carbon Chemistry",
-    note: "The spine of the spine, split 9a/9b/9c.",
+    note: "Five sections, each closed by its quiz.",
     nodes: [
-      { id: "u9-tautomer", kind: "spine", title: "9a · Keto–enol tautomerism", blurb: "Acid- and base-catalyzed, both directions.", playable: { kind: "sequence", id: "seq-tautomer" } },
-      { id: "u9-pka", kind: "spine", title: "9a · α-proton pKa hierarchy", blurb: "The table that decides which base you need.", playable: { kind: "beat", id: "u9-pka" } },
-      { id: "u9-enolate-res", kind: "spine", title: "9a · Enolate resonance and geometry", blurb: "Ambident: C- vs O-alkylation.", playable: { kind: "resonance", id: "res-enolate" } },
-      { id: "u9-kvt-enolate", kind: "spine", title: "9a · Kinetic vs thermodynamic enolate", blurb: "LDA cold vs NaOEt warm. Callback to Unit 1.", playable: { kind: "beat", id: "u9-kvt-enolate" } },
-      { id: "u9-halo-acid", kind: "spine", title: "9a · α-Halogenation, acid", blurb: "Stops at mono; halogen deactivates the enol.", playable: { kind: "sequence", id: "seq-halo-acid" } },
-      { id: "u9-halo-base", kind: "spine", title: "9a · α-Halogenation, base", blurb: "Runs away: each halogen acidifies the rest.", playable: { kind: "reaction", id: "alpha-bromination" } },
-      { id: "u9-aldol", kind: "spine", title: "9b · Aldol addition", blurb: "β-hydroxy carbonyl; retro-aldol is a real answer.", playable: { kind: "sequence", id: "seq-aldol" } },
-      { id: "u9-aldol-cond", kind: "spine", title: "9b · Aldol condensation", blurb: "E1cb dehydration; conjugation drives it.", playable: { kind: "sequence", id: "seq-condensation" } },
-      { id: "u9-crossed", kind: "spine", title: "9b · Crossed / mixed aldol", blurb: "No-α-H partner, or a preformed enolate.", playable: { kind: "sequence", id: "seq-crossed-aldol" } },
-      { id: "u9-intra", kind: "spine", title: "9b · Intramolecular aldol", blurb: "5- and 6-membered rings win.", playable: { kind: "reaction", id: "intra-aldol" } },
-      { id: "u9-claisen", kind: "spine", title: "9b · Claisen condensation", blurb: "Stoichiometric base pulls the equilibrium.", playable: { kind: "sequence", id: "seq-claisen" } },
-      { id: "u9-dieckmann", kind: "spine", title: "9b · Dieckmann", blurb: "Intramolecular Claisen → cyclic β-ketoester.", playable: { kind: "sequence", id: "seq-dieckmann" } },
-      { id: "u9-crossed-claisen", kind: "spine", title: "9b · Crossed Claisen", blurb: "One ester with no α-H.", playable: { kind: "sequence", id: "seq-claisen" } },
-      { id: "u9-alkylation", kind: "spine", title: "9c · Enolate alkylation", blurb: "Preformed enolate + 1° R–X.", playable: { kind: "reaction", id: "enolate-alkylation" } },
-      { id: "u9-malonic", kind: "spine", title: "9c · Malonic ester synthesis", blurb: "Alkylate, hydrolyze, decarboxylate.", playable: { kind: "sequence", id: "seq-malonic" } },
-      { id: "u9-acetoacetic", kind: "spine", title: "9c · Acetoacetic ester synthesis", blurb: "Same three-step logic; methyl ketone out.", playable: { kind: "reaction", id: "decarboxylation" } },
-      { id: "u9-michael", kind: "spine", title: "9c · Michael addition", blurb: "Soft nucleophile, 1,4.", playable: { kind: "reaction", id: "michael-addition" } },
-      { id: "u9-cuprate", kind: "spine", title: "9c · Conjugate organocuprate", blurb: "Unstabilized alkyl delivered 1,4.", playable: { kind: "sequence", id: "seq-gilman-enone" } },
-      { id: "u9-robinson", kind: "spine", title: "9c · Robinson annulation", blurb: "Michael then intramolecular aldol condensation.", playable: { kind: "sequence", id: "seq-robinson" } },
-      { id: "u9-retro", kind: "spine", title: "9c · Retrosynthetic C–C disconnection", blurb: "The skill the whole unit builds.", playable: { kind: "beat", id: "u9-retro" } },
+      // 30 Nov 2026 (UNIT-9-PLAN, Stages): the plan's five sections in its order, each closed by a DRAFT section quiz
+      // (u9-quiz-a to -e, role "quiz", pools in scripts/u9_pools.py), so the quizzes cut the sections (pathwaySections.ts
+      // SECTION_TITLES). The plan's proposals, each reversible on the owner's word: alkylation, malonic and acetoacetic
+      // move up beside halogenation; u9-stork and u9-directed join the main line; u9-mannich hangs after u9-stork; the
+      // "9a ·", "9b ·" and "9c ·" title prefixes go, since the sections no longer follow them.
+      // SECTION A, enols, enolates and alpha acidity.
+      { id: "u9-tautomer", kind: "spine", title: "Keto–enol tautomerism", blurb: "Acid- and base-catalyzed, both directions.", playable: { kind: "sequence", id: "seq-tautomer" } },
+      { id: "u9-pka", kind: "spine", title: "α-proton pKa hierarchy", blurb: "The table that decides which base you need.", playable: { kind: "beat", id: "u9-pka" } },
+      { id: "u9-enolate-res", kind: "spine", title: "Enolate resonance and geometry", blurb: "Ambident: C- vs O-alkylation.", playable: { kind: "resonance", id: "res-enolate" } },
+      { id: "u9-kvt-enolate", kind: "spine", title: "Kinetic vs thermodynamic enolate", blurb: "LDA cold vs NaOEt warm. Callback to Unit 1.", playable: { kind: "beat", id: "u9-kvt-enolate" } },
+      { id: "u9-quiz-a", kind: "spine", role: "quiz", title: "Enols and enolates checkpoint", blurb: "Which H, which base, which enolate, mixed.", playable: { kind: "beat", id: "u9-quiz-a" } },
+      // SECTION B, alpha substitution: halogens, then alkyl groups.
+      { id: "u9-halo-acid", kind: "spine", title: "α-Halogenation, acid", blurb: "Stops at mono; halogen deactivates the enol.", playable: { kind: "sequence", id: "seq-halo-acid" } },
+      { id: "u9-halo-base", kind: "spine", title: "α-Halogenation, base", blurb: "Runs away: each halogen acidifies the rest.", playable: { kind: "reaction", id: "alpha-bromination" } },
       { id: "u9-haloform", kind: "branch", title: "Haloform reaction", blurb: "Iodoform and its yellow precipitate.", playable: { kind: "beat", id: "u9-haloform" }, after: ["u9-halo-base"] },
-      { id: "u9-stork", kind: "branch", title: "Stork enamine alkylation", blurb: "Softer alternative to enolate alkylation.", playable: { kind: "beat", id: "u9-stork" }, after: ["u9-alkylation"] },
-      { id: "u9-mannich", kind: "branch", title: "Mannich reaction", blurb: "β-amino carbonyl; biosynthesis relevance.", playable: { kind: "beat", id: "u9-mannich" }, after: ["u9-aldol"] },
+      { id: "u9-alkylation", kind: "spine", title: "Enolate alkylation", blurb: "Preformed enolate + 1° R–X.", playable: { kind: "reaction", id: "enolate-alkylation" } },
+      { id: "u9-stork", kind: "spine", title: "Stork enamine alkylation", blurb: "Softer alternative to enolate alkylation.", playable: { kind: "beat", id: "u9-stork" } },
+      { id: "u9-mannich", kind: "branch", title: "Mannich reaction", blurb: "β-amino carbonyl; biosynthesis relevance.", playable: { kind: "beat", id: "u9-mannich" }, after: ["u9-stork"] },
+      { id: "u9-malonic", kind: "spine", title: "Malonic ester synthesis", blurb: "Alkylate, hydrolyze, decarboxylate.", playable: { kind: "sequence", id: "seq-malonic" } },
+      { id: "u9-acetoacetic", kind: "spine", title: "Acetoacetic ester synthesis", blurb: "Same three-step logic; methyl ketone out.", playable: { kind: "reaction", id: "decarboxylation" } },
+      { id: "u9-quiz-b", kind: "spine", role: "quiz", title: "Halogens and alkyl groups checkpoint", blurb: "Acid or base, which halide, which route, two drawn.", playable: { kind: "beat", id: "u9-quiz-b" } },
+      // SECTION C, the aldol.
+      { id: "u9-aldol", kind: "spine", title: "Aldol addition", blurb: "β-hydroxy carbonyl; retro-aldol is a real answer.", playable: { kind: "sequence", id: "seq-aldol" } },
+      { id: "u9-aldol-cond", kind: "spine", title: "Aldol condensation", blurb: "E1cb dehydration; conjugation drives it.", playable: { kind: "sequence", id: "seq-condensation" } },
       { id: "u9-knoevenagel", kind: "branch", title: "Knoevenagel", blurb: "Aldol condensation with a stabilized donor.", playable: { kind: "beat", id: "u9-knoevenagel" }, after: ["u9-aldol-cond"] },
+      { id: "u9-crossed", kind: "spine", title: "Crossed / mixed aldol", blurb: "No-α-H partner, or a preformed enolate.", playable: { kind: "sequence", id: "seq-crossed-aldol" } },
+      { id: "u9-directed", kind: "spine", title: "Directed aldol at low temperature", blurb: "LDA at –78 °C, then the electrophile.", playable: { kind: "beat", id: "u9-directed" } },
+      { id: "u9-intra", kind: "spine", title: "Intramolecular aldol", blurb: "5- and 6-membered rings win.", playable: { kind: "reaction", id: "intra-aldol" } },
+      { id: "u9-quiz-c", kind: "spine", role: "quiz", title: "The aldol checkpoint", blurb: "Which pair, which order, which ring, one drawn.", playable: { kind: "beat", id: "u9-quiz-c" } },
+      // SECTION D, the Claisen, and will it go.
+      { id: "u9-claisen", kind: "spine", title: "Claisen condensation", blurb: "Stoichiometric base pulls the equilibrium.", playable: { kind: "sequence", id: "seq-claisen" } },
       { id: "u9-reformatsky", kind: "branch", title: "Reformatsky", blurb: "Zinc enolate, mild enough not to self-condense.", playable: { kind: "beat", id: "u9-reformatsky" }, after: ["u9-claisen"] },
-      { id: "u9-directed", kind: "branch", title: "Directed aldol at low temperature", blurb: "LDA at –78 °C, then the electrophile.", playable: { kind: "beat", id: "u9-directed" }, after: ["u9-crossed"] },
+      { id: "u9-dieckmann", kind: "spine", title: "Dieckmann", blurb: "Intramolecular Claisen → cyclic β-ketoester.", playable: { kind: "sequence", id: "seq-dieckmann" } },
+      { id: "u9-crossed-claisen", kind: "spine", title: "Crossed Claisen", blurb: "One ester with no α-H.", playable: { kind: "sequence", id: "seq-claisen" } },
+      // NEW 30 Nov 2026 (UNIT-9-PLAN u9-feasible): the feasibility questions, a draft lesson with no trainer.
+      { id: "u9-feasible", kind: "spine", title: "Will it go? Enolate feasibility", blurb: "Count the α-H, then compare the base with it.", playable: { kind: "beat", id: "u9-feasible" } },
+      { id: "u9-quiz-d", kind: "spine", role: "quiz", title: "The Claisen checkpoint", blurb: "Does it go, which base, which donor, one drawn.", playable: { kind: "beat", id: "u9-quiz-d" } },
+      // SECTION E, conjugate addition and the disconnection.
+      { id: "u9-michael", kind: "spine", title: "Michael addition", blurb: "Soft nucleophile, 1,4.", playable: { kind: "reaction", id: "michael-addition" } },
+      { id: "u9-cuprate", kind: "spine", title: "Conjugate organocuprate", blurb: "Unstabilized alkyl delivered 1,4.", playable: { kind: "sequence", id: "seq-gilman-enone" } },
+      { id: "u9-robinson", kind: "spine", title: "Robinson annulation", blurb: "Michael then intramolecular aldol condensation.", playable: { kind: "sequence", id: "seq-robinson" } },
+      { id: "u9-retro", kind: "spine", title: "Retrosynthetic C–C disconnection", blurb: "The skill the whole unit builds.", playable: { kind: "beat", id: "u9-retro" } },
+      { id: "u9-quiz-e", kind: "spine", role: "quiz", title: "Conjugate addition checkpoint", blurb: "1,2 or 1,4, which partners, which route, two drawn.", playable: { kind: "beat", id: "u9-quiz-e" } },
     ],
   },
   {
     id: "u10",
     title: "Unit 10 · Amines",
-    note: "Diazonium chemistry is retroactively load-bearing for Unit 3.",
+    note: "Four sections, each closed by its quiz. Diazonium chemistry is retroactively load-bearing for Unit 3.",
     nodes: [
+      // 1 Dec 2026 (UNIT-10-PLAN, Stages): the plan's four sections in its order, each closed by a DRAFT section quiz
+      // (u10-quiz-a to -d, role "quiz", pools in scripts/u10_pools.py), so the quizzes cut the sections (pathwaySections.ts
+      // SECTION_TITLES). The plan's proposals, each reversible on the owner's word: u10-direct-alk, u10-hofmann-e,
+      // u10-gabriel, u10-azide and u10-hofmann-r join the main line; Hofmann elimination moves up to Section A after
+      // direct alkylation, and the Cope elimination moves with it. Curtius hangs after u10-hofmann-r, azo after u10-diazo-sub.
+      // SECTION A, the nitrogen lone pair: base, nucleophile, leaving group.
       { id: "u10-basicity", kind: "spine", title: "Basicity vs nucleophilicity", blurb: "Aliphatic > aryl > amide; pKaH reasoning.", playable: { kind: "beat", id: "u10-basicity" } },
+      { id: "u10-direct-alk", kind: "spine", title: "Direct alkylation of ammonia", blurb: "The over-alkylation failure mode.", playable: { kind: "beat", id: "u10-direct-alk" } },
+      { id: "u10-hofmann-e", kind: "spine", title: "Hofmann elimination", blurb: "Exhaustive methylation → anti-Zaitsev alkene.", playable: { kind: "beat", id: "u10-hofmann-e" } },
+      { id: "u10-cope", kind: "branch", title: "Cope elimination", blurb: "Amine oxide, syn, intramolecular.", playable: { kind: "beat", id: "u10-cope" }, after: ["u10-hofmann-e"] },
+      { id: "u10-quiz-a", kind: "spine", role: "quiz", title: "The nitrogen lone pair checkpoint", blurb: "Which N, how far it alkylates, which alkene, one drawn.", playable: { kind: "beat", id: "u10-quiz-a" } },
+      // SECTION B, making amines cleanly, and the carbon count.
       { id: "u10-red-amination", kind: "spine", title: "Reductive amination", blurb: "NaBH₃CN reduces the iminium, not the carbonyl.", playable: { kind: "reaction", id: "iminium-reduction" } },
       { id: "u10-amide-red", kind: "spine", title: "Amide reduction", blurb: "LiAlH₄, keeping the substitution pattern.", playable: { kind: "reaction", id: "amide-iminium-reduction" } },
       { id: "u10-nitrile-red", kind: "spine", title: "Nitrile reduction", blurb: "Adds one carbon on the way to the amine.", playable: { kind: "reaction", id: "nitrile-hydride" } },
+      { id: "u10-gabriel", kind: "spine", title: "Gabriel synthesis", blurb: "Phthalimide route to pure 1° amines.", playable: { kind: "beat", id: "u10-gabriel" } },
+      { id: "u10-azide", kind: "spine", title: "Azide route", blurb: "R–N₃ then reduce; cleanest 1° amine.", playable: { kind: "beat", id: "u10-azide" } },
+      { id: "u10-hofmann-r", kind: "spine", title: "Hofmann rearrangement", blurb: "Amide to amine, one carbon shorter.", playable: { kind: "beat", id: "u10-hofmann-r" } },
+      { id: "u10-curtius", kind: "branch", title: "Curtius rearrangement", blurb: "Acyl azide → isocyanate → amine.", playable: { kind: "beat", id: "u10-curtius" }, after: ["u10-hofmann-r"] },
+      { id: "u10-quiz-b", kind: "spine", role: "quiz", title: "Making amines checkpoint", blurb: "Count the carbons, pick the route, two drawn.", playable: { kind: "beat", id: "u10-quiz-b" } },
+      // SECTION C, aniline: from nitro to diazonium.
       { id: "u10-nitro-red", kind: "spine", title: "Nitro reduction", blurb: "The Unit 3 to Unit 10 bridge.", playable: { kind: "beat", id: "u10-nitro-red" } },
       { id: "u10-acyl-protect", kind: "spine", title: "Amine acylation as protection", blurb: "Ac₂O moderates aniline for controlled EAS.", playable: { kind: "sequence", id: "seq-anhydride" } },
       { id: "u10-diazonium", kind: "spine", title: "Diazonium formation", blurb: "NaNO₂/HCl at 0–5 °C, no negotiation on temperature.", playable: { kind: "reaction", id: "diazonium-first" } },
+      { id: "u10-quiz-c", kind: "spine", role: "quiz", title: "Aniline and the diazonium salt checkpoint", blurb: "Protect, order, diazotise, mixed.", playable: { kind: "beat", id: "u10-quiz-c" } },
+      // SECTION D, the diazonium toolkit, and planning.
       { id: "u10-diazo-sub", kind: "spine", title: "Diazonium substitution", blurb: "Sandmeyer and friends; NH₂ as a temporary director.", playable: { kind: "sequence", id: "seq-diazo-sub" } },
-      { id: "u10-direct-alk", kind: "branch", title: "Direct alkylation of ammonia", blurb: "The over-alkylation failure mode.", playable: { kind: "beat", id: "u10-direct-alk" }, after: ["u10-basicity"] },
-      { id: "u10-gabriel", kind: "branch", title: "Gabriel synthesis", blurb: "Phthalimide route to pure 1° amines.", playable: { kind: "beat", id: "u10-gabriel" }, after: ["u10-basicity"] },
-      { id: "u10-azide", kind: "branch", title: "Azide route", blurb: "R–N₃ then reduce; cleanest 1° amine.", playable: { kind: "beat", id: "u10-azide" }, after: ["u10-nitrile-red"] },
-      { id: "u10-hofmann-r", kind: "branch", title: "Hofmann rearrangement", blurb: "Amide to amine, one carbon shorter.", playable: { kind: "beat", id: "u10-hofmann-r" }, after: ["u10-amide-red"] },
-      { id: "u10-curtius", kind: "branch", title: "Curtius rearrangement", blurb: "Acyl azide → isocyanate → amine.", playable: { kind: "beat", id: "u10-curtius" }, after: ["u10-amide-red"] },
-      { id: "u10-hofmann-e", kind: "branch", title: "Hofmann elimination", blurb: "Exhaustive methylation → anti-Zaitsev alkene.", playable: { kind: "beat", id: "u10-hofmann-e" }, after: ["u10-red-amination"] },
-      { id: "u10-cope", kind: "branch", title: "Cope elimination", blurb: "Amine oxide, syn, intramolecular.", playable: { kind: "beat", id: "u10-cope" }, after: ["u10-red-amination"] },
       { id: "u10-azo", kind: "branch", title: "Azo coupling", blurb: "Diazonium as the EAS electrophile: dyes.", playable: { kind: "beat", id: "u10-azo" }, after: ["u10-diazo-sub"] },
+      // NEW 1 Dec 2026 (UNIT-10-PLAN): two draft lessons with no trainer, pools from scripts/u10_pools.py.
+      { id: "u10-diazo-route", kind: "spine", title: "NH₂ as a temporary director", blurb: "Borrow an NH₂ to place a group, then delete it.", playable: { kind: "beat", id: "u10-diazo-route" } },
+      { id: "u10-retro", kind: "spine", title: "Planning a route to an amine", blurb: "Count the carbons, check the class, pick the route.", playable: { kind: "beat", id: "u10-retro" } },
+      { id: "u10-quiz-d", kind: "spine", role: "quiz", title: "The diazonium toolkit checkpoint", blurb: "Which reagent, which order, which route, two drawn.", playable: { kind: "beat", id: "u10-quiz-d" } },
     ],
   },
   {
@@ -465,19 +607,35 @@ export const PATHWAY_UNITS: readonly PathwayUnit[] = [
   {
     id: "u13",
     title: "Unit 13 · Carbohydrates",
-    note: "Branches off Unit 7. Terminal.",
+    note: "Branches off Unit 7. Terminal. Three sections, each closed by its quiz.",
+    // 2 Dec 2026: the check plays the unit exam from Stages B and C (U13_EXAM_SOURCES, beats/practice/pools.ts), so it
+    // carries an exam blurb like Units 1, 2, 4 and 6 (u1Pools.test.ts holds the two together). Draft copy.
+    examBlurb: "The unit exam: every question once, the ring, mutarotation and glycosides, then reduction and oxidation, in turn. 80% right first time passes it.",
     nodes: [
-      { id: "u13-fischer", kind: "branch", title: "Fischer projections and D/L", blurb: "R/S from a Fischer projection." },
-      { id: "u13-anomers", kind: "branch", title: "Cyclization and anomers", blurb: "Pyranose, furanose, α vs β." },
-      { id: "u13-mutarotation", kind: "branch", title: "Mutarotation", blurb: "Through the open chain; Unit 7 chemistry." },
-      { id: "u13-glycoside", kind: "branch", title: "Glycoside formation", blurb: "Acetal locks the anomeric center." },
+      // 1 Dec 2026 (UNIT-13-PLAN): eight spine lessons, draft pools from scripts/u13_pools.py. Sugars are drawn
+      // as wedge structures (owner question 10 open). u13-periodic waits on a cited sugar rule (OpenStax ch. 25 has none, checked 1 Dec), so it is not playable.
+      // u13-fischer, u13-anomers and u13-quiz-a are not playable either: the plan holds them for owner question 10, which has no proposal.
+      // Each section closes on a DRAFT quiz (u13-quiz-a to -c, role "quiz", pools in scripts/u13_pools.py), so the quizzes cut
+      // the sections (pathwaySections.ts SECTION_TITLES). Each side quest stays beside the lesson it follows; quiz-c asks nothing on periodic acid.
+      // SECTION A, the open chain.
+      { id: "u13-fischer", kind: "spine", title: "Fischer projections and D/L", blurb: "R/S at each centre, D or L from the farthest one." },
+      { id: "u13-quiz-a", kind: "spine", role: "quiz", title: "The open chain checkpoint", blurb: "R/S, D or L, and epimers on new sugars." },
+      // SECTION B, the ring is Unit 7's hemiacetal.
+      { id: "u13-hemiacetal", kind: "spine", title: "The ring is a hemiacetal", blurb: "Glucose's own OH adds to its own C=O.", playable: { kind: "beat", id: "u13-hemiacetal" } },
+      { id: "u13-anomers", kind: "spine", title: "Anomers, alpha and beta", blurb: "The new stereocentre at the old C=O carbon." },
+      { id: "u13-mutarotation", kind: "spine", title: "Mutarotation", blurb: "Open to the chain, close the other way.", playable: { kind: "beat", id: "u13-mutarotation" } },
+      { id: "u13-glycoside", kind: "spine", title: "Glycosides", blurb: "The full acetal: C1's OH becomes OR.", playable: { kind: "beat", id: "u13-glycoside" } },
       { id: "u13-protect", kind: "branch", title: "Protecting-group chemistry", blurb: "Permethylation, peracetylation." },
-      { id: "u13-oxidation", kind: "branch", title: "Oxidation", blurb: "Aldonic, aldaric, uronic." },
+      { id: "u13-quiz-b", kind: "spine", role: "quiz", title: "The ring checkpoint", blurb: "Ring size, opening, mutarotation and glycosides, mixed.", playable: { kind: "beat", id: "u13-quiz-b" } },
+      // SECTION C, reactions on the chain.
+      { id: "u13-reduction", kind: "spine", title: "Reduction to alditols", blurb: "NaBH₄ turns the CHO into CH₂OH.", playable: { kind: "beat", id: "u13-reduction" } },
+      { id: "u13-oxidation", kind: "spine", title: "Oxidation and reducing sugars", blurb: "Aldonic and aldaric acids; which sugars can open.", playable: { kind: "beat", id: "u13-oxidation" } },
       { id: "u13-tests", kind: "branch", title: "Reducing-sugar tests", blurb: "Tollens, Benedict, Fehling." },
-      { id: "u13-reduction", kind: "branch", title: "Reduction", blurb: "Alditols." },
+      { id: "u13-periodic", kind: "spine", title: "Periodic acid on a sugar", blurb: "Which bonds periodic acid cuts in a sugar." },
       { id: "u13-kiliani", kind: "branch", title: "Kiliani–Fischer synthesis", blurb: "Chain plus one, epimeric pair." },
       { id: "u13-wohl", kind: "branch", title: "Wohl and Ruff degradation", blurb: "Chain minus one; structure proof partner." },
       { id: "u13-osazone", kind: "branch", title: "Osazone formation", blurb: "C2 epimers converge." },
+      { id: "u13-quiz-c", kind: "spine", role: "quiz", title: "Reactions on the chain checkpoint", blurb: "Reduce, oxidise and test, with the ring in play.", playable: { kind: "beat", id: "u13-quiz-c" } },
     ],
   },
   {

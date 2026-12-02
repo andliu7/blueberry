@@ -206,6 +206,19 @@ def build() -> dict:
         ],
     }
 
+    # 30 Nov 2026 (UNIT-2-PLAN): the NEW phenol lesson. Where the charge reaches comes from the tools script's RDKit test,
+    # and the order is the one it checks against OpenStax 17.2.
+    hbz, phen = "O=Cc1ccc(O)cc1", "Oc1ccccc1"
+    assert tools.reaches_group(hbz) and tools.ref_phenol(hbz) < tools.ref_phenol(phen)
+    ex["u2-phenol"] = {
+        "caption": "A CHO para to the OH takes phenoxide's charge onto its own O by resonance. That steadies the base, so 4-hydroxybenzaldehyde is the stronger acid.",
+        "panels": [
+            focus(named(phen, "Phenol", "charge stays on the ring", hi=("[OX2H1]",))),
+            BREAK,
+            focus(named(hbz, "4-Hydroxybenzaldehyde", "stronger acid", hi=("[CX3H1]=O",))),
+        ],
+    }
+
     hba = "OC(=O)c1ccc(O)cc1"
     assert tools.principal(hba) == "carboxylic acid"
     ex["u2-nomen-priority"] = {

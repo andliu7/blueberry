@@ -12,7 +12,7 @@ import type { GuideExample } from "./types";
 
 export const U5_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
   "u5-roh-rx": {
-    "caption": "PBr₃ never makes a cation: bromide attacks from behind, so R becomes S. HBr goes through a cation, which shifts once to become tertiary.",
+    "caption": "PBr₃ never makes a cation. Bromide attacks from behind, so R becomes S. HBr goes through a cation, which shifts once to become tertiary.",
     "panels": [
       {
         "kind": "mol",
@@ -324,7 +324,7 @@ export const U5_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u5-tosylate": {
-    "caption": "Only the O-H bond reacts, so the tosylate keeps R. Cyanide then attacks from behind: SN2 with inversion.",
+    "caption": "Only the O-H bond reacts, so the tosylate keeps R. Cyanide then attacks from behind, which is SN2 with inversion.",
     "panels": [
       {
         "kind": "mol",
@@ -1352,7 +1352,7 @@ export const U5_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u5-thiols": {
-    "caption": "HS⁻ is a strong nucleophile: Br out, SH in. One equivalent of oxidant adds one S=O.",
+    "caption": "HS⁻ is a strong nucleophile, so Br leaves and SH takes its place. One equivalent of oxidant adds one S=O.",
     "panels": [
       {
         "kind": "mol",
@@ -2018,7 +2018,7 @@ export const U5_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u5-cleavage": {
-    "caption": "Iodide attacks the CH₃ carbon, so the O stays on the ring. A tertiary carbon cleaves by cation: SN1.",
+    "caption": "Iodide attacks the CH₃ carbon, so the O stays on the ring. A tertiary carbon cleaves by cation, which is SN1.",
     "panels": [
       {
         "kind": "mol",
@@ -2326,7 +2326,7 @@ export const U5_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u5-protecting": {
-    "caption": "The alcohol's O bonds to silicon: the OH is masked. Fluoride attacks silicon and the alcohol comes back unchanged.",
+    "caption": "The alcohol's O bonds to silicon, which masks the OH. Fluoride attacks silicon and the alcohol comes back unchanged.",
     "panels": [
       {
         "kind": "mol",
@@ -3333,7 +3333,7 @@ export const U5_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u5-syn-diol": {
-    "caption": "OsO₄ adds both oxygens from one face. On a cis alkene that gives meso; on a ring, both OH on the same face.",
+    "caption": "OsO₄ adds both oxygens from one face. On a cis alkene that gives meso, and on a ring it puts both OH on the same face.",
     "panels": [
       {
         "kind": "mol",
@@ -3565,7 +3565,7 @@ export const U5_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u5-diol-cleave": {
-    "caption": "HIO₄ cuts the C-C bond between the two OH carbons. In a ring the chain opens: C1, with its methyl, becomes a ketone and C2 an aldehyde.",
+    "caption": "HIO₄ cuts the C-C bond between the two OH carbons. In a ring the chain opens, and C1, with its methyl, becomes a ketone while C2 becomes an aldehyde.",
     "panels": [
       {
         "kind": "mol",
@@ -3824,7 +3824,7 @@ export const U5_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u5-anti-diol": {
-    "caption": "Epoxide then acid adds the two OH anti. A trans alkene gives meso; a cis alkene gives the pair of enantiomers.",
+    "caption": "Epoxide then acid adds the two OH anti. A trans alkene gives meso, and a cis alkene gives the pair of enantiomers.",
     "panels": [
       {
         "kind": "mol",
@@ -4074,6 +4074,255 @@ export const U5_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
           ]
         },
         "name": "(2S,3S)",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u5-synthesis": {
+    "caption": "Work back from the target. Two OH on opposite faces come from opening an epoxide, the epoxide from an alkene, and the alkene from the alcohol. Then run it forward.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "OC1CCCC1",
+        "figure": {
+          "w": 81.0,
+          "h": 62.2,
+          "bonds": [
+            {
+              "x1": 22.0,
+              "y1": 44.3,
+              "x2": 35.0,
+              "y2": 36.8
+            },
+            {
+              "x1": 35.0,
+              "y1": 36.8,
+              "x2": 57.0,
+              "y2": 46.6
+            },
+            {
+              "x1": 57.0,
+              "y1": 46.6,
+              "x2": 73.0,
+              "y2": 28.8
+            },
+            {
+              "x1": 73.0,
+              "y1": 28.8,
+              "x2": 61.1,
+              "y2": 8.0
+            },
+            {
+              "x1": 61.1,
+              "y1": 8.0,
+              "x2": 37.6,
+              "y2": 13.0
+            },
+            {
+              "x1": 37.6,
+              "y1": 13.0,
+              "x2": 35.0,
+              "y2": 36.8
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 53.8,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "Cyclopentanol"
+      },
+      {
+        "kind": "arrow",
+        "over": "H₂SO₄",
+        "under": "heat"
+      },
+      {
+        "kind": "mol",
+        "smiles": "C1=CCCC1",
+        "figure": {
+          "w": 54.6,
+          "h": 62.2,
+          "bonds": [
+            {
+              "x1": 41.7,
+              "y1": 47.5,
+              "x2": 17.9,
+              "y2": 50.1,
+              "order": 2,
+              "inner": 1
+            },
+            {
+              "x1": 17.9,
+              "y1": 50.1,
+              "x2": 8.0,
+              "y2": 28.3
+            },
+            {
+              "x1": 8.0,
+              "y1": 28.3,
+              "x2": 25.8,
+              "y2": 12.1
+            },
+            {
+              "x1": 25.8,
+              "y1": 12.1,
+              "x2": 46.6,
+              "y2": 24.0
+            },
+            {
+              "x1": 46.6,
+              "y1": 24.0,
+              "x2": 41.7,
+              "y2": 47.5
+            }
+          ]
+        },
+        "name": "Cyclopentene"
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "arrow",
+        "over": "mCPBA"
+      },
+      {
+        "kind": "mol",
+        "smiles": "C1CC2OC2C1",
+        "figure": {
+          "w": 75.3,
+          "h": 62.2,
+          "bonds": [
+            {
+              "x1": 67.3,
+              "y1": 31.1,
+              "x2": 53.2,
+              "y2": 11.7
+            },
+            {
+              "x1": 53.2,
+              "y1": 11.7,
+              "x2": 30.4,
+              "y2": 19.1
+            },
+            {
+              "x1": 30.4,
+              "y1": 19.1,
+              "x2": 17.4,
+              "y2": 26.6
+            },
+            {
+              "x1": 17.4,
+              "y1": 35.6,
+              "x2": 30.4,
+              "y2": 43.1
+            },
+            {
+              "x1": 30.4,
+              "y1": 43.1,
+              "x2": 53.2,
+              "y2": 50.5
+            },
+            {
+              "x1": 53.2,
+              "y1": 50.5,
+              "x2": 67.3,
+              "y2": 31.1
+            },
+            {
+              "x1": 30.4,
+              "y1": 43.1,
+              "x2": 30.4,
+              "y2": 19.1
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 36.2,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "Cyclopentene oxide"
+      },
+      {
+        "kind": "arrow",
+        "over": "H₃O⁺"
+      },
+      {
+        "kind": "mol",
+        "smiles": "O[C@@H]1CCC[C@H]1O",
+        "figure": {
+          "w": 80.4,
+          "h": 80.3,
+          "bonds": [
+            {
+              "x1": 30.4,
+              "y1": 43.4,
+              "x2": 20.3,
+              "y2": 54.5,
+              "stereo": "hash"
+            },
+            {
+              "x1": 30.4,
+              "y1": 43.4,
+              "x2": 25.5,
+              "y2": 19.9
+            },
+            {
+              "x1": 25.5,
+              "y1": 19.9,
+              "x2": 46.4,
+              "y2": 8.0
+            },
+            {
+              "x1": 46.4,
+              "y1": 8.0,
+              "x2": 64.1,
+              "y2": 24.2
+            },
+            {
+              "x1": 64.1,
+              "y1": 24.2,
+              "x2": 54.2,
+              "y2": 46.0
+            },
+            {
+              "x1": 54.2,
+              "y1": 46.0,
+              "x2": 61.7,
+              "y2": 59.1,
+              "stereo": "wedge"
+            },
+            {
+              "x1": 54.2,
+              "y1": 46.0,
+              "x2": 30.4,
+              "y2": 43.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 14.2,
+              "y": 66.2,
+              "t": "OH",
+              "hi": true
+            },
+            {
+              "x": 66.1,
+              "y": 71.9,
+              "t": "OH",
+              "hi": true
+            }
+          ]
+        },
+        "name": "trans-Cyclopentane-1,2-diol",
         "focus": true
       }
     ],

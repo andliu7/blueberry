@@ -63,7 +63,7 @@ def build() -> dict:
     assert sigma["carbon_forms"] == 3 and not sigma["extra_forms"], sigma
     bromobenzene = only(eas(benzene, "Br"))
     ex["u3-arenium"] = {
-        "caption": "Losing that H⁺ puts its bond pair back into the ring: six pi electrons on six sp² carbons, aromatic again. That is bromobenzene.",
+        "caption": "Losing that H⁺ puts its bond pair back into the ring. With six pi electrons on six sp² carbons the ring is aromatic again, and the product is bromobenzene.",
         "panels": [
             named(benzene, "Benzene"), arrow("Br₂", "FeBr₃"), mol(sigma["base"], "Sigma complex", hi=("[CH+]",)),
             BREAK,
@@ -74,7 +74,7 @@ def build() -> dict:
     tol_br = eas(toluene, "Br")
     nitro_br = only(eas(s("nitrobenzene"), "Br"))
     ex["u3-halo"] = {
-        "caption": "CH₃ directs ortho and para, so both of those form. NO₂ is a meta director.",
+        "caption": "CH₃ directs ortho and para, so both of those form. NO₂ directs meta, because only meta attack keeps the + off the carbon bonded to N⁺.",
         "panels": [
             named(toluene, "Toluene"), arrow("Br₂", "FeBr₃"),
             focus(named(at(toluene, tol_br, "ortho"), "1-Bromo-2-methylbenzene", hi=("Br",))), PLUS,
@@ -87,7 +87,7 @@ def build() -> dict:
     ethyl = s("ethylbenzene")
     assert u3.benzylic_h_count(ethyl) == 2
     ex["u3-benzylic-br"] = {
-        "caption": "Only the CH₂ next to the ring is benzylic. Its radical is stabilised by the ring, so Br goes there.",
+        "caption": "Only the CH₂ next to the ring is benzylic. Br goes there because the ring stabilises its radical.",
         "panels": [named(ethyl, "Ethylbenzene"), arrow("NBS", "light"), focus(named(canon(u3.benzylic_bromination(ethyl)), "(1-Bromoethyl)benzene", hi=("Br",)))],
     }
 
@@ -105,7 +105,7 @@ def build() -> dict:
     bsa = only(eas(benzene, "SO3H"))
     assert canon(u3.desulfonate(bsa)) == benzene
     ex["u3-sulfo"] = {
-        "caption": "Sulfonation puts SO₃H on the ring. Hot dilute acid takes the SO₃H off and puts H back.",
+        "caption": "Sulfonation puts SO₃H on the ring. Because the reaction is reversible, hot dilute acid takes the SO₃H off and puts H back.",
         "panels": [
             named(benzene, "Benzene"), arrow("SO₃", "H₂SO₄"), focus(named(bsa, "Benzenesulfonic acid", hi=("S(=O)(=O)O",))),
             BREAK,
@@ -141,7 +141,7 @@ def build() -> dict:
     anis_br = eas(anisole, "Br")
     methylanisole = s("methylanisole")
     ex["u3-directing"] = {
-        "caption": "When two groups disagree, the stronger activator decides. OMe beats CH₃, so Br goes ortho to the OMe.",
+        "caption": "When two groups disagree, the stronger activator decides. OMe beats CH₃ because a lone pair helps the sigma complex more than an alkyl group does, so Br goes ortho to the OMe.",
         "panels": [
             named(anisole, "Anisole"), arrow("Br₂", "FeBr₃"),
             focus(named(at(anisole, anis_br, "ortho"), "1-Bromo-2-methoxybenzene", hi=("Br",))), PLUS,
@@ -178,7 +178,7 @@ def build() -> dict:
     ortho = canon(u3.desulfonate(blocked_br))
     assert ortho == canon("Cc1ccccc1Br")
     ex["u3-blocking"] = {
-        "caption": "With para blocked, CH₃ sends Br ortho; removing SO₃H at the end gives the pure ortho product.",
+        "caption": "With para blocked, CH₃ sends Br ortho, and removing SO₃H at the end gives the pure ortho product.",
         "panels": [
             named(toluene, "Toluene"), arrow("SO₃", "H₂SO₄"), named(ptsa, "4-Methylbenzenesulfonic acid", hi=("S(=O)(=O)O",)),
             BREAK,
@@ -216,11 +216,80 @@ def build() -> dict:
     assert not u3.route_gives(benzene, ["brominate", "nitrate"], meta_target)
     assert u3.route_gives(benzene, ["brominate", "nitrate"], para_target)
     ex["u3-sequencing"] = {
-        "caption": "Put the group that directs where you need on first: nitrate then brominate for the meta product, brominate then nitrate for the para one.",
+        "caption": "Put the group that directs where you need on first. That means nitrate then brominate for the meta product, and brominate then nitrate for the para one.",
         "panels": [
             named(benzene, "Benzene"), arrow("1. HNO₃, H₂SO₄", "2. Br₂, FeBr₃"), focus(named(meta_target, "1-Bromo-3-nitrobenzene", hi=("Br",))),
             BREAK,
             named(benzene, "Benzene"), arrow("1. Br₂, FeBr₃", "2. HNO₃, H₂SO₄"), focus(named(para_target, "1-Bromo-4-nitrobenzene", hi=("[N+](=O)[O-]",))),
+        ],
+    }
+    # 30 Nov 2026 (UNIT-3-PLAN): the six lessons added that day, each drawn by the pool script's own rules.
+    chlorob = s("chlorobenzene")
+    assert u3.tier_of(benzene) < u3.tier_of(chlorob)
+    ex["u3-activation"] = {
+        "caption": "When two rings compete for one portion of electrophile, the ring in the faster tier reacts. Plain benzene is one tier above a halogen ring, so bromobenzene forms.",
+        "panels": [
+            named(benzene, "Benzene"), PLUS, named(chlorob, "Chlorobenzene"), arrow("Br₂", "FeBr₃"),
+            focus(named(bromobenzene, "Bromobenzene", hi=("Br",))), PLUS, named(chlorob, "Chlorobenzene"),
+        ],
+    }
+
+    mba = canon("Cc1ccc(C(=O)O)cc1")
+    clt = canon("Cc1ccc(Cl)cc1")
+    ex["u3-two-groups"] = {
+        "caption": "When two groups disagree, the group in the faster tier wins, because it lowers the barrier to its own sites the most. When they agree, the new group goes where both point.",
+        "panels": [
+            named(clt, "1-Chloro-4-methylbenzene"), arrow("Br₂", "FeBr₃"),
+            focus(named(only(eas(clt, "Br")), "2-Bromo-4-chloro-1-methylbenzene", hi=("Br",))),
+            BREAK,
+            named(mba, "4-Methylbenzoic acid"), arrow("Br₂", "FeBr₃"),
+            focus(named(only(eas(mba, "Br")), "3-Bromo-4-methylbenzoic acid", hi=("Br",))),
+        ],
+    }
+
+    pyrrole, pyridine = canon("c1cc[nH]c1"), canon("c1ccncc1")
+    c2 = u3.ring_n_sigma_forms(pyrrole, u3.ring_c_at(pyrrole, 2))
+    p3 = u3.ring_n_sigma_forms(pyridine, u3.ring_c_at(pyridine, 3))
+    assert c2["total"] == 3 and p3["n_sextet"] == 0, (c2, p3)
+    ex["u3-hetero-eas"] = {
+        "caption": "Attack at C2 gives a cation with three forms, while C3 gives two. Pyridine reacts at C3, the one attack that keeps the + off its N.",
+        "panels": [
+            named(pyrrole, "Pyrrole"), arrow("Br⁺", "at C2"), mol(c2["forms"][0]["smiles"], "Cation, three forms", hi=("[CH+]",)),
+            BREAK,
+            named(pyridine, "Pyridine"), arrow("Br⁺", "at C3"), mol(p3["forms"][0]["smiles"], "Cation, + never on N", hi=("[CH+]",)),
+        ],
+    }
+
+    tol_cho = eas(toluene, "CHO")
+    ex["u3-gk"] = {
+        "caption": "The ring's group still decides the position. CH₃ is an o/p director, so the CHO lands ortho or para to it.",
+        "panels": [
+            named(toluene, "Toluene"), arrow("CO, HCl", "AlCl₃, CuCl"),
+            focus(named(at(toluene, tol_cho, "ortho"), "2-Methylbenzaldehyde", hi=("[CH]=O",))), PLUS,
+            focus(named(at(toluene, tol_cho, "para"), "4-Methylbenzaldehyde", hi=("[CH]=O",))),
+        ],
+    }
+
+    acid = canon(u3.benzylic_oxidation(toluene))
+    meta_acid = only(eas(acid, "Br"))
+    para_acid = canon(u3.benzylic_oxidation(at(toluene, eas(toluene, "Br"), "para")))
+    assert u3.route_gives(toluene, ["oxidise", "brominate"], meta_acid)
+    assert u3.route_gives(toluene, ["brominate", "oxidise"], para_acid)
+    ex["u3-seq-flip"] = {
+        "caption": "The oxidation comes first, so the bromine meets COOH, a meta director, and goes meta. Brominating first would have given the para acid instead.",
+        "panels": [
+            named(toluene, "Toluene"), arrow("1. KMnO₄, heat", "2. Br₂, FeBr₃"), focus(named(meta_acid, "3-Bromobenzoic acid", hi=("Br",))),
+            BREAK,
+            named(toluene, "Toluene"), arrow("1. Br₂, FeBr₃", "2. KMnO₄, heat"), focus(named(para_acid, "4-Bromobenzoic acid", hi=("Br",))),
+        ],
+    }
+
+    butyl = canon(u3.aldehyde_or_ketone_to_ch2(only(eas(benzene, "PrCO"))))
+    assert butyl == s("butylbenzene")
+    ex["u3-synthesis"] = {
+        "caption": "A straight chain needs acylate, then reduce. The acyl group cannot rearrange on the way in, and the C=O is then taken down to CH₂.",
+        "panels": [
+            named(benzene, "Benzene"), arrow("1. CH₃CH₂CH₂COCl, AlCl₃", "2. Zn(Hg), HCl"), focus(named(butyl, "Butylbenzene", hi=("CCCC",))),
         ],
     }
     assert not u3.FAILURES, u3.FAILURES

@@ -2369,7 +2369,7 @@ export const TRAINER_REACTIONS: readonly TrainerReaction[] = [
     id: "dibal-ester",
     title: "DIBAL-H, the deliberate stop",
     brief: "One hydride onto the ester, and then nothing. The cold tetrahedral intermediate IS the product.",
-    successLine: "The hydride landed and the pi electrons settled on oxygen, and at -78 degrees that is where the story ends: aluminum holds the tetrahedral alkoxide together, so the aldehyde only appears at workup. Partial reduction is a temperature trick, and you just drew it.",
+    successLine: "The hydride landed and the pi electrons settled on oxygen, and at -78 degrees that is where the story ends: aluminum holds the tetrahedral alkoxide together, so the aldehyde only appears at workup.",
     step: DIBAL_ESTER,
     fromHints: {
       hd: { x: -1.4, y: 0.35 },
@@ -2584,7 +2584,7 @@ export const TRAINER_REACTIONS: readonly TrainerReaction[] = [
     id: "grignard-12",
     title: "1,2 on an enone",
     brief: "The hard organometallic hits the carbonyl head-on and keeps the alkene. Compare the cuprate's choice.",
-    successLine: "Straight 1,2: the carbanion took the carbonyl carbon, the charge went to oxygen, and the C=C survived untouched: an allylic alkoxide. Hard nucleophiles read charge and hit the carbonyl; soft ones read orbitals and take the far seat. Same enone, two different products, your choice of reagent.",
+    successLine: "Straight 1,2: the carbanion took the carbonyl carbon, the charge went to oxygen, and the C=C survived untouched: an allylic alkoxide. Hard nucleophiles read charge and hit the carbonyl; soft ones read orbitals and take the far seat.",
     step: GRIGNARD_12,
     fromHints: {
       twg: { x: 2.3, y: 1.15 },
@@ -2607,7 +2607,7 @@ export const TRAINER_REACTIONS: readonly TrainerReaction[] = [
     id: "diazonium-first",
     title: "Diazotization begins",
     brief: "The amine's lone pair takes nitrosonium's nitrogen: the N-N bond every diazonium salt is built on.",
-    successLine: "The lone pair attacked NO+ and the triple bond relaxed onto oxygen: an N-nitrosoammonium ion, the first intermediate of diazotization. Proton hops and a dehydration later, this N-N bond is the diazonium's, and the aryl version is the doorway to the entire Sandmeyer toolbox.",
+    successLine: "The lone pair attacked NO+ and the triple bond relaxed onto oxygen: an N-nitrosoammonium ion, the first intermediate of diazotization. Proton hops and a dehydration later, this N-N bond is the diazonium's, and the aryl version leads to the Sandmeyer reactions.",
     step: DIAZONIUM_FIRST,
     fromHints: {
       dzn: { x: -1.2, y: 0.3 },

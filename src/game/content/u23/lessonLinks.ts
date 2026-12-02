@@ -23,6 +23,7 @@ export const U23_LABELS: Readonly<Record<string, string>> = {
   "u2:ring-size": "Annulenes and ring size",
   "u2:hetero-rings": "Heterocycles and the lone pair",
   "u2:donor-withdrawer": "Donors and withdrawers",
+  "u2:phenol-rubric": "Phenol acidity and the group on the ring",
   "u2:ring-current": "The ring-current signature",
   "u2:opm": "Ortho, meta and para",
   "u2:priority": "Naming priority and lowest locants",
@@ -40,6 +41,13 @@ export const U23_LABELS: Readonly<Record<string, string>> = {
   "u3:sequencing": "Ordering a multistep synthesis",
   "u3:benzylic-br": "Benzylic bromination",
   "u3:birch": "Birch reduction",
+  // 30 Nov 2026 (UNIT-3-PLAN): the six lessons added that day.
+  "u3:activation": "Fast rings and slow rings",
+  "u3:two-groups": "Two groups on the ring",
+  "u3:hetero-eas": "Where pyrrole and pyridine react",
+  "u3:formylation": "Gattermann-Koch formylation",
+  "u3:flip-strategy": "Using a flip on purpose",
+  "u3:synthesis": "Building a full route",
 };
 
 export const U2_LINKS: Readonly<Record<string, LessonLink>> = {
@@ -51,7 +59,9 @@ export const U2_LINKS: Readonly<Record<string, LessonLink>> = {
   "u2-charged": { teaches: ["u2:charged-rings"], assumes: ["u2:huckel", "u2:keq-pka"] },
   "u2-annulene": { teaches: ["u2:ring-size"], assumes: ["u2:huckel", "u2:charged-rings"] },
   "u2-hetero": { teaches: ["u2:hetero-rings"], assumes: ["u2:huckel", "u2:charged-rings"] },
-  "u2-ewg-edg": { teaches: ["u2:donor-withdrawer"], assumes: ["u2:induction", "u2:ring-resonance", "u2:hetero-rings"] },
+  // 30 Nov 2026 (UNIT-2-PLAN): the NEW phenol lesson, and the edge u2-ewg-edg gains from it.
+  "u2-phenol": { teaches: ["u2:phenol-rubric"], assumes: ["u2:induction", "u2:ring-resonance", "u2:keq-pka"] },
+  "u2-ewg-edg": { teaches: ["u2:donor-withdrawer"], assumes: ["u2:induction", "u2:ring-resonance", "u2:hetero-rings", "u2:phenol-rubric"] },
   "u2-nmr": { teaches: ["u2:ring-current"], assumes: ["u2:huckel", "u2:ring-size"] },
   "u2-nomen": { teaches: ["u2:opm"], assumes: ["u2:huckel", "u2:ring-resonance", "u2:donor-withdrawer"] },
   "u2-nomen-priority": { teaches: ["u2:priority"], assumes: ["u2:opm"] },
@@ -65,11 +75,18 @@ export const U3_LINKS: Readonly<Record<string, LessonLink>> = {
   "u3-sulfo": { teaches: ["u3:sulfonation"], assumes: ["u3:arenium", "u3:directing"] },
   "u3-fc-alkyl": { teaches: ["u3:fc-alkyl"], assumes: ["u3:arenium", "u3:directing", "u1:cation-ranking"] },
   "u3-fc-acyl": { teaches: ["u3:fc-acyl"], assumes: ["u3:fc-alkyl", "u3:directing"] },
-  "u3-blocking": { teaches: ["u3:blocking"], assumes: ["u3:sulfonation", "u3:directing"] },
+  // 30 Nov 2026 (UNIT-3-PLAN): blocking moved into Stage D, after sequencing, and assumes it as the plan says.
+  "u3-blocking": { teaches: ["u3:blocking"], assumes: ["u3:sulfonation", "u3:directing", "u3:sequencing"] },
   "u3-nitro-red": { teaches: ["u3:nitro-reduction"], assumes: ["u3:nitration", "u3:directing"] },
   "u3-c-to-ch2": { teaches: ["u3:carbonyl-to-ch2"], assumes: ["u3:fc-acyl", "u3:fc-alkyl"] },
   "u3-benzylic-ox": { teaches: ["u3:benzylic-ox"], assumes: ["u3:directing", "u1:allylic"] },
-  "u3-sequencing": { teaches: ["u3:sequencing"], assumes: ["u3:directing", "u3:blocking", "u3:nitro-reduction", "u3:fc-acyl", "u3:benzylic-ox", "u3:carbonyl-to-ch2"] },
+  "u3-sequencing": { teaches: ["u3:sequencing"], assumes: ["u3:directing", "u3:nitro-reduction", "u3:fc-acyl", "u3:benzylic-ox", "u3:carbonyl-to-ch2"] },
   "u3-benzylic-br": { teaches: ["u3:benzylic-br"], assumes: ["u3:halogenation", "u1:allylic-halogenation", "u0:radical"] },
   "u3-birch": { teaches: ["u3:birch"], assumes: ["u3:directing", "u2:donor-withdrawer"] },
+  "u3-activation": { teaches: ["u3:activation"], assumes: ["u3:directing", "u2:induction", "u2:energy-keq"] },
+  "u3-two-groups": { teaches: ["u3:two-groups"], assumes: ["u3:activation", "u3:directing"] },
+  "u3-hetero-eas": { teaches: ["u3:hetero-eas"], assumes: ["u3:arenium", "u3:directing", "u2:hetero-rings"] },
+  "u3-gk": { teaches: ["u3:formylation"], assumes: ["u3:fc-acyl", "u3:two-groups"] },
+  "u3-seq-flip": { teaches: ["u3:flip-strategy"], assumes: ["u3:sequencing", "u3:nitro-reduction", "u3:benzylic-ox", "u3:carbonyl-to-ch2"] },
+  "u3-synthesis": { teaches: ["u3:synthesis"], assumes: ["u3:sequencing", "u3:flip-strategy", "u3:fc-acyl", "u3:fc-alkyl", "u3:carbonyl-to-ch2"] },
 };

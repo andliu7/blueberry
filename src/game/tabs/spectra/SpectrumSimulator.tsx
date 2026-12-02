@@ -520,7 +520,7 @@ export default function SpectrumSimulator() {
         <section className="sp-card sp-picker" aria-label="Choose a compound">
           <label className="sp-field">
             <span>Find</span>
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="name, formula or SMILES, e.g. butanone" aria-label="Search the library by name, formula or SMILES" />
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="name, formula or SMILES, like butanone" aria-label="Search the library by name, formula or SMILES" />
           </label>
           <div className="sp-grid">
             {matches.map((c) => (
@@ -707,7 +707,7 @@ export default function SpectrumSimulator() {
       <p className="pt-hint">
         {image !== null
           ? "Scroll or use the buttons to zoom your image, drag to move it."
-          : "Drag across the spectrum to select a range; the atoms behind those peaks are ringed on the structure. Scroll to zoom, double-click to clear. A first-order simulation from predicted shifts, so expect differences from a real spectrum."}
+          : "Drag across the spectrum to select a range. The atoms behind those peaks are ringed on the structure. Scroll to zoom, double-click to clear. A first-order simulation from predicted shifts, so expect differences from a real spectrum."}
       </p>
 
       {canSelect ? (

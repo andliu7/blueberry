@@ -160,7 +160,7 @@ export function RangeChart({ mode }: { readonly mode: RangeMode }) {
           <div className="rc-plot" ref={plotRef} style={{ ["--lanes" as string]: laneCount, ["--shift-rows" as string]: shiftRows }}>
             {mode === "ir" ? (
               <div className="rc-fp" style={{ left: pct(fpLeft) }} aria-hidden="true">
-                <span>Fingerprint region, greyed: compare, don’t read</span>
+                <span>Fingerprint region, greyed. Compare it, do not read it.</span>
               </div>
             ) : null}
             {ticks(mode).map((t) => (

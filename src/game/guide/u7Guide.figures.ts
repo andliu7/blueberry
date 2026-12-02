@@ -11,6 +11,457 @@
 import type { GuideExample } from "./types";
 
 export const U7_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
+  "u7-naming": {
+    "caption": "Read the ending first. The C=O takes the lowest number, C2, and the methyl takes what is left, C4.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CC(=O)CC(C)C",
+        "figure": {
+          "w": 99.1,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.4,
+              "x2": 28.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 28.8,
+              "y2": 22.4,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 49.4,
+              "x2": 70.4,
+              "y2": 37.5
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.5,
+              "x2": 91.1,
+              "y2": 49.5
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.5,
+              "x2": 70.4,
+              "y2": 13.5
+            }
+          ],
+          "labels": [
+            {
+              "x": 28.9,
+              "y": 18.4,
+              "t": "O",
+              "hi": true
+            }
+          ]
+        },
+        "name": "4-Methylpentan-2-one",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u7-faces": {
+    "caption": "The C=O is flat, so hydride arrives from either face. Each face gives one mirror image, so both alcohols form.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CCCC(C)=O",
+        "figure": {
+          "w": 99.1,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.5,
+              "x2": 28.8,
+              "y2": 37.5
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.5,
+              "x2": 49.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 49.4,
+              "x2": 70.3,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 91.1,
+              "y2": 49.4
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 70.3,
+              "y2": 22.4,
+              "order": 2
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.3,
+              "y": 18.4,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "Pentan-2-one"
+      },
+      {
+        "kind": "arrow",
+        "over": "NaBH₄",
+        "under": "CH₃OH"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCC[C@@H](C)O",
+        "figure": {
+          "w": 99.1,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.5,
+              "x2": 28.8,
+              "y2": 37.5
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.5,
+              "x2": 49.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 49.4,
+              "stereo": "hash"
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 91.1,
+              "y2": 49.4
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 70.3,
+              "y2": 22.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.3,
+              "y": 18.4,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "one face",
+        "focus": true
+      },
+      {
+        "kind": "plus"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCC[C@H](C)O",
+        "figure": {
+          "w": 99.1,
+          "h": 57.5,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.5,
+              "x2": 28.8,
+              "y2": 37.5
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.5,
+              "x2": 49.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 49.4,
+              "stereo": "wedge"
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 91.1,
+              "y2": 49.4
+            },
+            {
+              "x1": 70.3,
+              "y1": 37.4,
+              "x2": 70.3,
+              "y2": 22.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.3,
+              "y": 18.4,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "other face",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
+  "u7-synthesis": {
+    "caption": "Count carbons: three become six. The Grignard adds the propyl, workup is its own step, and PCC turns the alcohol into the ketone.",
+    "panels": [
+      {
+        "kind": "mol",
+        "smiles": "CCC=O",
+        "figure": {
+          "w": 80.0,
+          "h": 57.4,
+          "bonds": [
+            {
+              "x1": 72.0,
+              "y1": 37.4,
+              "x2": 51.2,
+              "y2": 25.4
+            },
+            {
+              "x1": 51.2,
+              "y1": 25.4,
+              "x2": 30.4,
+              "y2": 37.4
+            },
+            {
+              "x1": 30.4,
+              "y1": 37.4,
+              "x2": 17.4,
+              "y2": 29.9,
+              "order": 2
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.6,
+              "y": 30.4,
+              "t": "O"
+            }
+          ]
+        },
+        "name": "Propanal"
+      },
+      {
+        "kind": "arrow",
+        "over": "1. CH₃CH₂CH₂MgBr",
+        "under": "2. H₃O⁺"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCCC(O)CC",
+        "figure": {
+          "w": 119.9,
+          "h": 57.4,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.3,
+              "x2": 28.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 49.4,
+              "x2": 70.4,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 70.4,
+              "y2": 22.4,
+              "hi": true
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 91.1,
+              "y2": 49.4
+            },
+            {
+              "x1": 91.1,
+              "y1": 49.4,
+              "x2": 111.9,
+              "y2": 37.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.4,
+              "y": 18.4,
+              "t": "OH",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Hexan-3-ol",
+        "focus": true
+      },
+      {
+        "kind": "break"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCCC(O)CC",
+        "figure": {
+          "w": 119.9,
+          "h": 57.4,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.3,
+              "x2": 28.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 49.4,
+              "x2": 70.4,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 70.4,
+              "y2": 22.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 91.1,
+              "y2": 49.4
+            },
+            {
+              "x1": 91.1,
+              "y1": 49.4,
+              "x2": 111.9,
+              "y2": 37.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.4,
+              "y": 18.4,
+              "t": "OH"
+            }
+          ]
+        },
+        "name": "Hexan-3-ol"
+      },
+      {
+        "kind": "arrow",
+        "over": "PCC"
+      },
+      {
+        "kind": "mol",
+        "smiles": "CCCC(=O)CC",
+        "figure": {
+          "w": 119.9,
+          "h": 57.4,
+          "bonds": [
+            {
+              "x1": 8.0,
+              "y1": 49.3,
+              "x2": 28.8,
+              "y2": 37.4
+            },
+            {
+              "x1": 28.8,
+              "y1": 37.4,
+              "x2": 49.6,
+              "y2": 49.4
+            },
+            {
+              "x1": 49.6,
+              "y1": 49.4,
+              "x2": 70.4,
+              "y2": 37.4
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 70.4,
+              "y2": 22.4,
+              "order": 2,
+              "hi": true
+            },
+            {
+              "x1": 70.4,
+              "y1": 37.4,
+              "x2": 91.1,
+              "y2": 49.4
+            },
+            {
+              "x1": 91.1,
+              "y1": 49.4,
+              "x2": 111.9,
+              "y2": 37.4
+            }
+          ],
+          "labels": [
+            {
+              "x": 70.4,
+              "y": 18.4,
+              "t": "O",
+              "hi": true
+            }
+          ]
+        },
+        "name": "Hexan-3-one",
+        "focus": true
+      }
+    ],
+    "placeholder": true
+  },
   "u7-mechanism": {
     "caption": "CH₃MgBr adds to propanone's carbonyl carbon and stops at the alkoxide. Workup with H₃O⁺ is its own step and gives the alcohol.",
     "panels": [

@@ -79,7 +79,7 @@ def build() -> dict:
 
     # STAGE A: basicity and making amines.
     ex["u10-basicity"] = {
-        "caption": "Cyclohexanamine keeps its N lone pair on N, aniline spreads it into the ring, acetamide shares it with the C=O: strongest base to weakest.",
+        "caption": "Cyclohexanamine keeps its N lone pair on N, aniline spreads it into the ring and acetamide shares it with the C=O, which is the order from strongest base to weakest.",
         "panels": [
             focus(named("NC1CCCCC1", "Cyclohexanamine", "strongest base")), {"kind": "break"},
             named("Nc1ccccc1", "Aniline", "pair spread into the ring"), {"kind": "break"},
@@ -94,7 +94,7 @@ def build() -> dict:
     benzylated = only(react("[NH:1](-[CX3:2]=[OX1:3])-[CX3:4]=[OX1:5]>>[N:1](-[C:2]=[O:3])(-[C:4]=[O:5])-C-c1ccccc1", imide))
     freed = keep_fragment(only(react("[CH2:2]-[N:1](-[CX3]=O)-[CX3]=O>>[C:2]-[N:1]", benzylated)), "[NH2]")
     ex["u10-gabriel"] = {
-        "caption": "The phthalimide N takes one alkyl group by SN2, then hydrazine cuts it free: one clean primary amine.",
+        "caption": "The phthalimide N takes one alkyl group by SN2, then hydrazine cuts it free as one clean primary amine.",
         "panels": [
             named(imide, "Phthalimide"), arrow("1. KOH", "2. PhCH₂Br"), focus(named(benzylated, "2-Benzylisoindole-1,3-dione", hi=("N-[CH2]",))),
             {"kind": "break"},
@@ -102,13 +102,13 @@ def build() -> dict:
         ],
     }
     ex["u10-red-amination"] = {
-        "caption": "The amine and ketone make an iminium, and NaBH₃CN delivers H to its carbon: a new C-N single bond.",
+        "caption": "The amine and ketone make an iminium, and NaBH₃CN delivers H to its carbon, which leaves a new C-N single bond.",
         "panels": [named(cyclohexanone, "Cyclohexanone"), arrow("CH₃NH₂", "NaBH₃CN"), focus(named(only(react("[CX3:1]=[OX1]>>[C:1]-N-C", cyclohexanone)), "N-Methylcyclohexanamine", hi=("[CH1]-N",)))],
     }
     amine = "CCCC(C)N"
     salt = alkylate_to_quaternary(amine, "C")
     ex["u10-hofmann-e"] = {
-        "caption": "Exhaustive methylation makes N(CH₃)₃⁺ a leaving group. Hydroxide takes an H from the less hindered CH₃ end, where the bulky group crowds least: the less substituted alkene.",
+        "caption": "Exhaustive methylation makes N(CH₃)₃⁺ a leaving group. Hydroxide takes an H from the less hindered CH₃ end, where the bulky group crowds least, and that gives the less substituted alkene.",
         "panels": [
             named(amine, "Pentan-2-amine"), arrow("excess CH₃I"), focus(named(salt, "N,N,N-Trimethylpentan-2-aminium", hi=("[N+]",))),
             {"kind": "break"},
@@ -118,7 +118,7 @@ def build() -> dict:
     tertiary = "CN(C)C1CCCCC1"
     oxide = only(react("[NX3;H0;+0:1]>>[N+:1]-[O-]", tertiary))
     ex["u10-cope"] = {
-        "caption": "H₂O₂ gives the N-oxide. Heated, its O⁻ takes a β-H and the C-N bond breaks: the alkene, plus a hydroxylamine.",
+        "caption": "H₂O₂ gives the N-oxide. Heated, its O⁻ takes a β-H and the C-N bond breaks, which gives the alkene and a hydroxylamine.",
         "panels": [
             named(tertiary, "N,N-Dimethylcyclohexanamine"), arrow("H₂O₂"), focus(mol(oxide, "The N-oxide", hi=("[N+]-[O-]",))),
             {"kind": "break"},
@@ -126,11 +126,11 @@ def build() -> dict:
         ],
     }
     ex["u10-amide-red"] = {
-        "caption": "LiAlH₄ turns C(=O)N into CH₂N: the acetyl C=O becomes CH₂, so a secondary amide gives a secondary amine.",
+        "caption": "LiAlH₄ turns C(=O)N into CH₂N. The acetyl C=O becomes CH₂, so a secondary amide gives a secondary amine.",
         "panels": [named("CCNC(C)=O", "N-Ethylacetamide"), arrow("1. LiAlH₄", "2. H₂O"), focus(named(only(react("[CX3:1](=[OX1])-[N:3]>>[C:1]-[N:3]", "CCNC(C)=O")), "N-Ethylethanamine", hi=("[CH2]-N",)))],
     }
     ex["u10-hofmann-r"] = {
-        "caption": "The carbonyl carbon is lost and the ring ends bonded straight to N: one carbon shorter.",
+        "caption": "The carbonyl carbon is lost and the ring ends bonded straight to N, which leaves the amine one carbon shorter.",
         "panels": [named("NC(=O)c1ccccc1", "Benzamide"), arrow("Br₂", "NaOH"), focus(named(only(react("[#6:2]-[CX3](=O)-[NH2:3]>>[#6:2]-[N:3]", "NC(=O)c1ccccc1")), "Aniline", hi=("[#6]-[NH2]",)))],
     }
     acyl_azide = only(react("[CX3:1](=[OX1:2])-Cl>>[C:1](=[O:2])-N=[N+]=[N-]", "O=C(Cl)c1ccccc1"))
@@ -144,12 +144,12 @@ def build() -> dict:
     }
     nitrile = only(react("[CH2:1]-Br>>[C:1]-C#N", bromobutane))
     ex["u10-nitrile-red"] = {
-        "caption": "Cyanide adds one carbon by SN2, and LiAlH₄ turns that C≡N into CH₂NH₂: four carbons become five.",
+        "caption": "Cyanide adds one carbon by SN2, and LiAlH₄ turns that C≡N into CH₂NH₂, so four carbons become five.",
         "panels": [named(bromobutane, "1-Bromobutane"), arrow("1. NaCN", "2. LiAlH₄, 3. H₂O"), focus(named(only(react("[C:1]#[N:2]>>[C:1]-[N:2]", nitrile)), "Pentan-1-amine", hi=("[CH2]-[NH2]",)))],
     }
     azide = only(react("[CH2:1]-Br>>[C:1]-N=[N+]=[N-]", bromobutane))
     ex["u10-azide"] = {
-        "caption": "Azide displaces bromide by SN2, then reduction keeps the N on carbon and lets the other two go as N₂: no carbon added.",
+        "caption": "Azide displaces bromide by SN2, then reduction keeps the N on carbon and lets the other two go as N₂, with no carbon added.",
         "panels": [
             named(bromobutane, "1-Bromobutane"), arrow("NaN₃", "SN2"), focus(named(azide, "1-Azidobutane", hi=("N=[N+]=[N-]",))),
             {"kind": "break"},
@@ -159,12 +159,12 @@ def build() -> dict:
 
     # STAGE B: aryl amines and diazonium salts.
     ex["u10-nitro-red"] = {
-        "caption": "Both O atoms leave and the N gains two H; the ring stays aromatic. A meta director becomes an ortho and para one.",
+        "caption": "Both O atoms leave and the N gains two H, while the ring stays aromatic. A meta director becomes an ortho and para one.",
         "panels": [named("O=[N+]([O-])c1ccccc1", "Nitrobenzene"), arrow("Fe, HCl", "then base"), focus(named(only(react("[c:1]-[N+](=O)[O-]>>[c:1]-N", "O=[N+]([O-])c1ccccc1")), "Aniline", hi=("[#6]-[NH2]",)))],
     }
     diazonium = only(react("[c:1]-[NH2]>>[c:1]-[N+]#N", "Nc1ccccc1"))
     ex["u10-diazonium"] = {
-        "caption": "Cold NaNO₂ and HCl turn the NH₂ into N≡N⁺ on the same ring carbon: the diazonium ion.",
+        "caption": "Cold NaNO₂ and HCl turn the NH₂ into N≡N⁺ on the same ring carbon, which is the diazonium ion.",
         "panels": [named("Nc1ccccc1", "Aniline"), arrow("NaNO₂, HCl", "0 to 5 °C"), focus(named(diazonium, "Benzenediazonium", hi=("[N+]#N",)))],
     }
     tolyl = only(react("[c:1]-[NH2]>>[c:1]-[N+]#N", "Cc1ccc(N)cc1"))
@@ -181,7 +181,7 @@ def build() -> dict:
     }
     para = "[OH:6]-[c:7]1:[c:8]:[c:9]:[cH:5]:[c:10]:[c:11]:1"
     ex["u10-azo"] = {
-        "caption": "The diazonium ion is the electrophile. Its terminal N bonds to the ring carbon para to OH, and N=N joins two rings: an azo dye.",
+        "caption": "The diazonium ion is the electrophile. Its terminal N bonds to the ring carbon para to OH, and N=N joins the two rings into an azo dye.",
         "panels": [
             named(diazonium, "Benzenediazonium"), PLUS, named("Oc1ccccc1", "Phenol"), arrow("mild base"),
             focus(named(only(react(f"[c:1]-[N+]#N.{para}>>[c:1]-N=N-[c:5]1:[c:9]:[c:8]:[c:7](-[OH:6]):[c:11]:[c:10]:1", diazonium, "Oc1ccccc1")), "4-(Phenyldiazenyl)phenol", hi=("N=N",))),
@@ -196,6 +196,44 @@ def build() -> dict:
             named(acetanilide, "N-Phenylacetamide"), arrow("Br₂"),
             focus(named(only(react("[CH3:1]-[C:2](=[O:3])-[NH:4]-[c:5]1:[c:6]:[c:7]:[cH:8]:[c:9]:[c:10]:1>>[C:1]-[C:2](=[O:3])-[N:4]-[c:5]1:[c:6]:[c:7]:[c:8](-Br):[c:9]:[c:10]:1", acetanilide)), "N-(4-Bromophenyl)acetamide", hi=("[#6]-Br",))),
         ],
+    }
+
+    # STAGE D (NEW 1 Dec 2026): NH2 as a temporary director, and planning a route.
+    # UNIT-10-PLAN worked example: 3-bromotoluene from 4-methylaniline. Para to
+    # NHAc holds the CH3, so the one Br goes ortho to NHAc (the pool's rule).
+    tol_amide = only(react("[c:1]-[NH2:2]>>[c:1]-[N:2]-C(=O)C", "Cc1ccc(N)cc1"))
+    tol_br = only(react("[CH3:1]-[C:2](=[O:3])-[NH:4]-[c:5]:[cH:6]>>[C:1]-[C:2](=[O:3])-[N:4]-[c:5]:[c:6]-Br", tol_amide))
+    freed_br = only(react("[c:1]-[NH:2]-C(=O)-[CH3]>>[c:1]-[N:2]", tol_br))
+    salt_br = only(react("[c:1]-[NH2]>>[c:1]-[N+]#N", freed_br))
+    deleted = only(react("[c:1]-[N+]#N>>[cH:1]", salt_br))
+    ex["u10-diazo-route"] = {
+        "caption": "CH₃ alone cannot put Br meta to itself. A borrowed NH₂, calmed as NHAc, steers one Br next to N, then leaves as N₂.",
+        "panels": [
+            named("Cc1ccc(N)cc1", "4-Methylaniline"), arrow("1. Ac₂O, 2. Br₂", "3. H₃O⁺, heat"), focus(named(freed_br, "2-Bromo-4-methylaniline", hi=("[#6]-Br",))),
+            {"kind": "break"},
+            named(freed_br, "2-Bromo-4-methylaniline"), arrow("NaNO₂, HCl", "0 to 5 °C"), named(salt_br, "2-Bromo-4-methylbenzenediazonium", label="Ar-N₂⁺"),
+            arrow("H₃PO₂"), focus(named(deleted, "1-Bromo-3-methylbenzene", hi=("[#6]-Br",))),
+        ],
+    }
+    # UNIT-10-PLAN worked example: one amine, five starts, each made by its own template.
+    target = "NCCC1CCCCC1"
+    routes = [
+        ("BrCC1CCCCC1", "(Bromomethyl)cyclohexane", ("1. NaCN", "2. LiAlH₄, 3. H₂O"), "[CH2:1]-Br>>[C:1]-C-N"),
+        ("BrCCC1CCCCC1", "(2-Bromoethyl)cyclohexane", ("1. phthalimide, KOH", "2. N₂H₄"), "[CH2:1]-Br>>[C:1]-N"),
+        ("NC(=O)CCC1CCCCC1", "3-Cyclohexylpropanamide", ("Br₂, NaOH",), "[#6:1]-[CX3](=O)-[NH2:2]>>[#6:1]-[N:2]"),
+        ("O=CCC1CCCCC1", "2-Cyclohexylacetaldehyde", ("NH₃", "NaBH₃CN"), "[CX3H1:1]=O>>[C:1]-N"),
+        ("NC(=O)CC1CCCCC1", "2-Cyclohexylacetamide", ("1. LiAlH₄", "2. H₂O"), "[CX3:1](=O)-[NH2:2]>>[C:1]-[N:2]"),
+    ]
+    panels: list = []
+    for start, name, reagents, smarts in routes:
+        made = only(react(smarts, start))
+        assert Chem.MolToSmiles(Chem.MolFromSmiles(made)) == Chem.MolToSmiles(Chem.MolFromSmiles(target)), (start, made)
+        if panels:
+            panels.append({"kind": "break"})
+        panels += [named(start, name), arrow(*reagents), focus(named(made, "2-Cyclohexylethan-1-amine", hi=("[CH2]-[NH2]",)))]
+    ex["u10-retro"] = {
+        "caption": "One target, five starts. One carbon more than the start is the nitrile route, the same count is Gabriel, reductive amination or LiAlH₄, and one fewer is the Hofmann.",
+        "panels": panels,
     }
     return ex
 

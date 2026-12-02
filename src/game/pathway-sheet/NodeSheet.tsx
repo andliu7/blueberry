@@ -56,6 +56,8 @@ import { pressClassName } from "../app/ui/Press";
 import { browserStorage, nodeOfHref, savedCount } from "../resume/lessonSave";
 import "../resume/resume.css";
 import { plural } from "@/lib/helpers";
+// The practice ladder's mark (gauntlet 1 Dec 2026, piece H): "Got it", or "Revisit due" with a one-tap start.
+import { SkillMarkRow } from "../practice-ladder/SkillSurfaces";
 
 
 /** The commit-on-release activation. See the header note. */
@@ -299,6 +301,7 @@ export function NodeSheet({ node, onClose, onStart, onChallenge, onGuidebook, re
               ) : (
                 <p className="ns-note text-scale-sm">{model.practice.note}</p>
               )}
+              <SkillMarkRow node={node.id} />
             </section>
 
             {/* THE RESTING CHALLENGE CARD IS THE SAME CARD AS PRACTICE. The

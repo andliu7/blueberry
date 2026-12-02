@@ -132,6 +132,46 @@ function match(spec: { readonly beat: MatchBeat; readonly explanation: string; r
 export const U2T_POOLS: UnitPools = {
   "u2-induction": [
     {
+      "id": "u2-ind-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-ind-worked",
+          "node": "u2-induction",
+          "conceptIds": [
+            "u2-induction"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Rank butanoic acid and its 2- and 3-fluoro versions. Pick the strongest acid.",
+          "brief": "First step: draw the base each acid makes, then find the electronegative atom nearest its charge.",
+          "correctOptionId": "two",
+          "options": [
+            {
+              "id": "three",
+              "text": "3-Fluorobutanoic acid",
+              "why": "Its F is one bond farther from the carboxylate than the 2-fluoro acid's. The pull fades over that bond."
+            },
+            {
+              "id": "none",
+              "text": "Butanoic acid",
+              "why": "With no F, nothing extra steadies its carboxylate. It is the weakest of the three."
+            },
+            {
+              "id": "two",
+              "text": "2-Fluorobutanoic acid",
+              "why": "Its F sits on the carbon next to the acid group, the closest of the three. That pull steadies the carboxylate most."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Draw each conjugate base: the charge sits on the same CO2 minus in all three, so resonance is the same. Then look for the electronegative atom. F next to the acid group pulls more than F one carbon farther out, and none pulls least. So 2-fluoro beats 3-fluoro beats butanoic acid.",
+      "provenance": "scripts/u2_tools_pools.py: graph distance from F to the carboxyl carbon: 2-fluoro 2, 3-fluoro 3 bonds; the order follows the distance rule taught in u2t-ind-distance. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
       "id": "u2t-ind-meet-why",
       "item": {
         "kind": "mcq",
@@ -145,29 +185,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Chloroacetic acid is stronger than acetic acid. What does the Cl do.",
+          "prompt": "Chloroacetic acid is stronger than acetic acid. Pick what the Cl does.",
           "brief": "Both are carboxylic acids. Only one atom differs, so the Cl has to explain the gap.",
           "correctOptionId": "pull",
           "options": [
             {
               "id": "pull",
               "text": "Pulls electron density through the bonds",
-              "why": "Cl is more electronegative than C, so it tugs the bonding electrons toward itself. That tug reaches the carboxylate and steadies its negative charge."
+              "why": "Being more electronegative than C, Cl tugs the bonding electrons toward itself. The tug reaches the carboxylate, where it steadies the negative charge."
             },
             {
               "id": "push",
               "text": "Pushes a lone pair into the carboxylate",
-              "why": "Cl has lone pairs, but an sp3 carbon sits between Cl and the acid group. A lone pair cannot cross an sp3 carbon, so no resonance is possible here."
+              "why": "Cl has lone pairs, but an sp3 carbon sits between Cl and the acid group. A lone pair cannot cross an sp3 carbon, so resonance cannot happen here."
             },
             {
               "id": "size",
               "text": "Takes up more room than H",
-              "why": "Size plays no part in the acidity here. The effect is electronic and it travels through the bonds."
+              "why": "Size plays no part in the acidity here. The effect is electronic, carried through the bonds."
             }
           ]
         }
       },
-      "explanation": "Cl is electronegative and pulls electron density along the sigma bonds. That is induction, and it steadies the carboxylate.",
+      "explanation": "Cl is electronegative and pulls electron density along the sigma bonds. That pull, called induction, steadies the carboxylate, so chloroacetic acid gives up its proton more easily.",
       "provenance": "scripts/u2_tools_pools.py: the sp3 CH2 between Cl and the acid group blocks any pi path, so only induction is left. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -185,23 +225,23 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "In a C-Cl bond, which atom holds the shared electrons closer.",
+          "prompt": "In a C-Cl bond, find the atom that holds the shared electrons closer.",
           "correctOptionId": "cl",
           "options": [
             {
               "id": "c",
               "text": "Carbon",
-              "why": "Carbon is less electronegative than chlorine, so it ends up with the smaller share."
+              "why": "Carbon is the less electronegative of the two. It ends up with the smaller share of the pair."
             },
             {
               "id": "cl",
               "text": "Chlorine",
-              "why": "Chlorine is more electronegative than carbon, so the pair sits nearer to it. Carbon is left slightly positive."
+              "why": "Chlorine, the more electronegative atom, draws the pair nearer to itself. Carbon is left slightly positive."
             },
             {
               "id": "eq",
               "text": "Neither, they share evenly",
-              "why": "Equal sharing needs equal electronegativity. C and Cl are different, so the bond is polar."
+              "why": "Equal sharing needs equal electronegativity. C and Cl differ, so the bond is polar."
             }
           ]
         }
@@ -224,30 +264,69 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Each acid has one Cl. Which is the strongest.",
+          "prompt": "Each acid has one Cl. Pick the strongest.",
           "brief": "Count the bonds from Cl to the acid group. Fewer bonds means a stronger pull.",
           "correctOptionId": "a",
           "options": [
             {
               "id": "a",
               "text": "Cl one carbon from the acid group",
-              "why": "The Cl is closest, so its pull on the carboxylate is strongest and the acid is strongest."
+              "why": "With the Cl this close, its pull on the carboxylate is the strongest of the three. This is the strongest acid."
             },
             {
               "id": "b",
               "text": "Cl two carbons from the acid group",
-              "why": "The pull weakens as it passes each extra bond, so this one is weaker than the Cl that sits one carbon away."
+              "why": "The pull weakens as it passes each extra bond. One bond farther out than the first, this Cl gives a weaker acid."
             },
             {
               "id": "c",
               "text": "Cl three carbons from the acid group",
-              "why": "Three bonds of distance leave almost nothing of the pull, so this acid is close to acetic acid."
+              "why": "Three bonds of distance leave almost nothing of the pull. This acid ends up close to acetic acid."
             }
           ]
         }
       },
-      "explanation": "Induction fades with each bond it passes through. The closer the Cl is to the acid group, the stronger the acid.",
+      "explanation": "Induction fades with each bond it passes through. The closer the Cl is to the acid group, the stronger the acid. With fewer bonds in between, less of the pull is lost on the way.",
       "provenance": "scripts/u2_tools_pools.py: graph distance from each Cl to the carboxyl carbon; the nearest Cl is the strongest, and the order matches the textbook pKa values. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-ind-slip-bond",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-ind-slip-bond",
+          "node": "u2-induction",
+          "conceptIds": [
+            "u2-induction"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says F weakens the O-H bond, so the acid is stronger. Find the slip.",
+          "correctOptionId": "base",
+          "options": [
+            {
+              "id": "base",
+              "text": "Judge the base, not the O-H bond",
+              "why": "F's pull reaches the carboxylate and spreads its negative charge. A steadier base is what makes the acid stronger."
+            },
+            {
+              "id": "far",
+              "text": "F is too far away to matter",
+              "why": "F sits on the carbon next to the acid group, close enough for a strong pull."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "The O-H bonds of these acids are much alike. The difference lies in the base each one leaves."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Induction is argued on the conjugate base. The pull spreads the base's negative charge, and a steadier base means a stronger acid.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit: F one bond from the carboxyl carbon, sp3 carbon between, so only induction acts, on the carboxylate. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -264,14 +343,14 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "All three Cl sit on the carbon next to the acid group. Which acid is strongest.",
+          "prompt": "In each acid the Cl sit on the carbon next to the acid group. Pick the strongest acid.",
           "brief": "The Cl are all one carbon from the acid group. Only their number changes.",
           "correctOptionId": "c",
           "options": [
             {
               "id": "c",
               "text": "Three Cl on the carbon",
-              "why": "Three electronegative atoms pull at once and their pulls add up, so the carboxylate is steadied most."
+              "why": "With three electronegative atoms pulling at once, the pulls add up. That steadies the carboxylate more than one or two Cl can."
             },
             {
               "id": "a",
@@ -286,7 +365,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "At the same distance, each extra electronegative atom adds to the pull. Trichloroacetic acid is the strongest of the chlorinated acetic acids.",
+      "explanation": "At the same distance, each extra electronegative atom adds to the pull. Trichloroacetic acid has three, so it is the strongest of the chlorinated acetic acids.",
       "provenance": "scripts/u2_tools_pools.py: count of Cl at the same bond distance; the largest count is strongest, matching the textbook pKa values. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -304,24 +383,24 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Which amine is the weakest base. Its N lone pair is the base.",
-          "brief": "The same rule as for acids, read the other way: what the pull does to the lone pair.",
+          "prompt": "Pick the amine that is the weakest base. Its N lone pair is the base.",
+          "brief": "The same rule as for acids, read the other way. Ask what the pull does to the lone pair.",
           "correctOptionId": "b",
           "options": [
             {
               "id": "b",
               "text": "Cl two bonds from the N",
-              "why": "The Cl is close, so it pulls the lone pair's density away. A lone pair that is pulled on is less willing to take a proton."
+              "why": "The nearby Cl pulls density away from the lone pair, which leaves the pair less willing to take a proton."
             },
             {
               "id": "a",
               "text": "No Cl at all",
-              "why": "With nothing pulling on it, this N keeps the most electron density, so it is the strongest base of the three."
+              "why": "With nothing pulling on it, this N keeps the most electron density. That makes it the strongest base of the three."
             },
             {
               "id": "c",
               "text": "Cl three bonds from the N",
-              "why": "The Cl is there but farther off, so it drains less than the close one."
+              "why": "The Cl is there, but one bond farther off. Over that extra bond the pull fades, leaving the N more density than the close Cl does."
             }
           ]
         }
@@ -344,30 +423,69 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "The halogen sits on the same carbon in each acid. Which acid is strongest.",
-          "brief": "Distance and number are fixed. What is left to compare is the atom itself.",
+          "prompt": "The halogen sits on the same carbon in each acid. Pick the strongest acid.",
+          "brief": "Distance and number stay the same here. What is left to compare is the atom itself.",
           "correctOptionId": "f",
           "options": [
             {
               "id": "br",
               "text": "Bromoacetic acid",
-              "why": "Br is the least electronegative of the three, so it pulls the least."
+              "why": "Br, the least electronegative of the three, pulls the least."
             },
             {
               "id": "f",
               "text": "Fluoroacetic acid",
-              "why": "F is the most electronegative, so at the same distance it pulls hardest and gives the strongest acid."
+              "why": "F is the most electronegative, so at the same distance it pulls hardest. That makes this the strongest acid."
             },
             {
               "id": "cl",
               "text": "Chloroacetic acid",
-              "why": "Cl is in the middle. It pulls harder than Br and less hard than F."
+              "why": "Cl is in the middle. It pulls harder than Br but not as hard as F."
             }
           ]
         }
       },
       "explanation": "Position and count are the same, so the atom's electronegativity decides. F pulls hardest, then Cl, then Br.",
       "provenance": "scripts/u2_tools_pools.py: the halogen with the highest Pauling value gives the strongest acid, matching the textbook pKa values. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only. NEEDS OWNER CHECK: Pauling electronegativities are authored textbook values, not derived by RDKit.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-ind-slip-far",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-ind-slip-far",
+          "node": "u2-induction",
+          "conceptIds": [
+            "u2-induction"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says Cl pulls as hard from three carbons away as from next door. Find the slip.",
+          "correctOptionId": "fade",
+          "options": [
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "The two acids differ, so distance must matter. The near Cl gives the stronger acid."
+            },
+            {
+              "id": "count",
+              "text": "It depends on the number of Cl only",
+              "why": "Each acid has one Cl. Only the distance differs, and it changes the acid."
+            },
+            {
+              "id": "fade",
+              "text": "Each bond weakens the pull",
+              "why": "The pull passes along one sigma bond at a time and loses strength at each. Three carbons out, little is left."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Induction fades with every sigma bond it passes through. A close electronegative atom pulls harder than a far one.",
+      "provenance": "scripts/u2_tools_pools.py: graph distance from Cl to the carboxyl carbon; the order matches the textbook reference pKa values. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -384,28 +502,28 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Which alcohol is the strongest acid. Think about its alkoxide.",
+          "prompt": "Pick the alcohol that is the strongest acid. Think about its alkoxide.",
           "correctOptionId": "b",
           "options": [
             {
               "id": "a",
               "text": "Ethanol",
-              "why": "No electronegative atom nearby, so the alkoxide has nothing to steady it."
+              "why": "No electronegative atom sits nearby to steady the alkoxide."
             },
             {
               "id": "b",
               "text": "2,2,2-Trifluoroethanol",
-              "why": "Three F two bonds from the O pull on the alkoxide together, so it is much steadier than ethoxide and the alcohol is far more acidic."
+              "why": "Three F two bonds from the O pull on the alkoxide together. Because it ends up much steadier than ethoxide, the alcohol is far more acidic."
             },
             {
               "id": "c",
               "text": "3-Fluoropropan-1-ol",
-              "why": "One F three bonds from the O. It helps a little, but nothing like three F close by."
+              "why": "It has one F, three bonds from the O. That helps a little, but nothing like three F close by."
             }
           ]
         }
       },
-      "explanation": "The acidity of an O-H follows the alkoxide it leaves behind. Several F close by steady it far more than one F farther off.",
+      "explanation": "The acidity of an O-H follows the alkoxide it leaves behind. Several F close by steady it far more than one F farther off, because each F adds its own pull and a pull loses strength with every bond.",
       "provenance": "scripts/u2_tools_pools.py: pull scored as halogen count over bond distance to the O; the trifluoro alcohol wins and the reference pKa agrees (about 12 against about 16 for ethanol). OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -423,14 +541,14 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Phenol is a stronger acid than ethanol. Which Unit 0 idea steadies phenoxide.",
+          "prompt": "Phenol is a stronger acid than ethanol. Name the Unit 0 idea that steadies phenoxide.",
           "brief": "Recall from Unit 0. Ask where each anion can put its charge.",
           "correctOptionId": "res",
           "options": [
             {
               "id": "ind",
               "text": "Induction through sigma bonds",
-              "why": "Neither anion has an electronegative atom pulling along sigma bonds, so induction does not separate them."
+              "why": "Neither anion has an electronegative atom pulling along sigma bonds. Induction cannot be what separates them."
             },
             {
               "id": "res",
@@ -440,7 +558,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "chg",
               "text": "A bigger negative charge",
-              "why": "Both anions carry one negative charge. The difference is where it can go, not how much there is."
+              "why": "Both anions carry one negative charge. They differ in where that charge can go."
             }
           ]
         }
@@ -463,14 +581,14 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Which C-H is the most acidic. Think about the carbon's orbital.",
+          "prompt": "Pick the most acidic C-H. Think about the carbon's orbital.",
           "brief": "Recall from Unit 0. Compare the s character of each carbon.",
           "correctOptionId": "yne",
           "options": [
             {
               "id": "ane",
               "text": "The C-H of ethane",
-              "why": "An sp3 carbon is one quarter s, so it holds its anion's pair far from the nucleus. It is the weakest acid of the three."
+              "why": "An sp3 carbon is only one quarter s. Its anion's pair sits far from the nucleus. It is the weakest acid of the three."
             },
             {
               "id": "ene",
@@ -480,12 +598,12 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "yne",
               "text": "The C-H of ethyne",
-              "why": "An sp carbon is half s, and s orbitals sit closer to the nucleus. The anion's pair is held tightly, so this C-H is the most acidic."
+              "why": "An sp carbon is half s. Since s orbitals sit closer to the nucleus, the anion's pair is held tightly. This C-H is the most acidic."
             }
           ]
         }
       },
-      "explanation": "More s character holds the pair closer to the nucleus, which steadies the anion. Hybridisation is a third way to steady a charge, beside resonance and induction, and sp beats sp2 beats sp3.",
+      "explanation": "More s character holds the pair closer to the nucleus, which steadies the anion. Resonance and induction both steady a charge. Hybridisation is a third way, and sp beats sp2 beats sp3.",
       "provenance": "scripts/u2_tools_pools.py: hybridisation of the carbon read from RDKit: sp, sp2 and sp3 carry 50, 33 and 25 percent s character. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -524,7 +642,7 @@ export const U2T_POOLS: UnitPools = {
       "solution": {
         "whatHappened": "Trichloro, dichloro, chloro, then acetic acid.",
         "why": "Each Cl at the same distance adds to the pull on the carboxylate, so more Cl means a steadier base and a stronger acid.",
-        "lookAt": "Count the Cl on the carbon next to the acid group."
+        "lookAt": "Count the Cl on the carbon next to the acid group, since each one adds to the pull."
       },
       "distractors": [
         {
@@ -538,7 +656,7 @@ export const U2T_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "The right ladder read from the other end.",
-            "why": "Every comparison is reasoned correctly but the track wants the strongest acid first.",
+            "why": "Each comparison is right, but this reads from the weakest acid and the track wants the strongest first.",
             "lookAt": "Put the trichloro acid in the first position."
           }
         },
@@ -552,8 +670,8 @@ export const U2T_POOLS: UnitPools = {
             "none"
           ],
           "explanation": {
-            "whatHappened": "Chloroacetic acid is placed above dichloroacetic acid.",
-            "why": "Two Cl pull harder than one at the same distance, so the dichloro acid is the stronger.",
+            "whatHappened": "Chloroacetic acid went in above dichloroacetic acid.",
+            "why": "Two Cl pull harder than one at the same distance. The dichloro acid is the stronger.",
             "lookAt": "Compare the Cl counts of the two middle cards."
           }
         }
@@ -567,10 +685,10 @@ export const U2T_POOLS: UnitPools = {
         "criterion": "acidity",
         "direction": "descending",
         "notes": {
-          "tri": "Three Cl pull on the same carbon, the biggest steadying of the carboxylate.",
-          "di": "Two Cl pull, so it is strong but not as strong as three.",
+          "tri": "Three Cl pulling on the same carbon steady the carboxylate the most.",
+          "di": "Two Cl pull. That makes it strong, though not as strong as three.",
           "mono": "One Cl helps, but less than two.",
-          "none": "No electronegative atom to steady the carboxylate, so it is the weakest of the four."
+          "none": "With no electronegative atom to steady the carboxylate, it is the weakest of the four."
         }
       },
       "trackEnds": {
@@ -587,11 +705,51 @@ export const U2T_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "At the same distance, more electron-withdrawing atoms mean a steadier conjugate base and a stronger acid.",
+      "explanation": "At the same distance, more electron-withdrawing atoms mean a steadier conjugate base, which makes the acid stronger.",
       "provenance": "scripts/u2_tools_pools.py: ranked by Cl count from RDKit; the order matches the textbook pKa values (about 0.7, 1.3, 2.9, 4.8). OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only."
     }),
   ],
   "u2-keq-pka": [
+    {
+      "id": "u2-keq-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-keq-worked",
+          "node": "u2-keq-pka",
+          "conceptIds": [
+            "u2-keq-pka"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Benzoic acid (pKa 5) meets methylamine (methylammonium pKa 10). Pick the favoured side.",
+          "brief": "First step: find the acid on each side of the arrow, the one you start with and the one you would make.",
+          "correctOptionId": "p",
+          "options": [
+            {
+              "id": "r",
+              "text": "The reactants",
+              "why": "The acid on the left is the stronger one. A proton moves away from a stronger acid."
+            },
+            {
+              "id": "p",
+              "text": "The products",
+              "why": "Methylammonium, pKa 10, is the weaker acid, so the equilibrium rests on its side."
+            },
+            {
+              "id": "e",
+              "text": "Neither side",
+              "why": "The two pKa values are 5 units apart. One side clearly wins."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Find the acid on each side: benzoic acid, pKa 5, and methylammonium, pKa 10. The equilibrium rests on the weaker acid, methylammonium, so the products win. Keq ≈ 10^(10 − 5) = 10^5, far past one, so it runs essentially one way.",
+      "provenance": "scripts/u2_tools_pools.py: course pKa table: carboxylic_acid 5.0, ammonium 10.0. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
     {
       "id": "u2t-keq-meet-oh",
       "item": {
@@ -606,29 +764,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Acetic acid meets hydroxide. Which side does the equilibrium favour.",
-          "brief": "Read the two acids in the equilibrium: the one that is used up, and the one that forms.",
+          "prompt": "Acetic acid meets hydroxide (pKa: acetic acid 5, water 15.7). Pick the favoured side.",
+          "brief": "Read the two acids in the equilibrium, the one you start with and the one that forms.",
           "correctOptionId": "products",
           "options": [
             {
               "id": "products",
               "text": "Products",
-              "why": "The acid formed is the weaker of the two, so the proton ends up where it is held more tightly. The equilibrium leans to the products."
+              "why": "The acid formed is the weaker of the two. A weaker acid holds its proton more tightly. That is why the proton ends up on the product side."
             },
             {
               "id": "reactants",
               "text": "Reactants",
-              "why": "The acid consumed is the weaker of the two, so it holds its proton better. The equilibrium stays on the reactant side."
+              "why": "The acid consumed is the weaker of the two. Because it holds its proton better, the equilibrium stays on the reactant side."
             },
             {
               "id": "even",
               "text": "An even mix",
-              "why": "The two acids differ in strength, so the equilibrium is not even. The weaker acid is favoured."
+              "why": "Because the two acids differ in strength, the mix cannot be even. It leans toward the weaker acid."
             }
           ]
         }
       },
-      "explanation": "A proton moves to the side that holds it more tightly: the weaker acid. Water is a far weaker acid than a carboxylic acid, so the products win. Course values: the acid used up is about 5, the acid formed about 15.7.",
+      "explanation": "A proton moves to the side that holds it more tightly, which is the weaker acid. Water is a far weaker acid than a carboxylic acid, so the products win. The acid on the left is acetic acid, pKa 5. The acid on the right is water, pKa 15.7. Water has the higher pKa, so it is the weaker acid. Keq ≈ 10^(15.7 − 5) = 10^10.7, so the reaction goes almost all the way.",
       "provenance": "scripts/u2_tools_pools.py: course pKa from packages/curriculum pka.ts: acid consumed carboxylic_acid 5.0, acid formed water 15.7. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -646,28 +804,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "An equilibrium sits on the side of the weaker acid. Which is weaker.",
+          "prompt": "An equilibrium sits on the side of the weaker acid. Pick the weaker acid.",
+          "brief": "pKa: acetic acid 5, ethanol 16.",
           "correctOptionId": "b",
           "options": [
             {
               "id": "a",
               "text": "Acetic acid",
-              "why": "Acetic acid has the lower pKa, so it is the stronger acid of the two."
+              "why": "With the lower pKa, 5 against 16, acetic acid is the stronger acid of the two."
             },
             {
               "id": "b",
               "text": "Ethanol",
-              "why": "Ethanol has the higher pKa, so it is the weaker acid and the side that holds the proton."
+              "why": "Ethanol has the higher pKa, 16 against 5. It is the weaker acid, the side that holds the proton."
             },
             {
               "id": "c",
               "text": "They are equally strong",
-              "why": "Their pKa values differ a lot, so one of them is clearly weaker."
+              "why": "Their pKa values are 11 units apart. One of them is clearly weaker."
             }
           ]
         }
       },
-      "explanation": "A higher pKa means a weaker acid, and a weaker acid holds its proton more tightly, so that is the side where an equilibrium rests.",
+      "explanation": "A higher pKa means a weaker acid, and a weaker acid holds its proton more tightly, so that is the side where an equilibrium rests. Ethanol is 16 and acetic acid is 5, so ethanol is the weaker acid.",
       "provenance": "scripts/u2_tools_pools.py: course pKa: carboxylic_acid 5.0, alcohol 16.0. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -685,29 +844,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Ethoxide meets phenol. Which side does the equilibrium favour.",
-          "brief": "Which acid is used up, which forms, and which of them is weaker.",
+          "prompt": "Ethoxide meets phenol (pKa: phenol 10, ethanol 16). Pick the favoured side.",
+          "brief": "Find the acid used up and the acid formed, then ask which of them is weaker.",
           "correctOptionId": "products",
           "options": [
             {
               "id": "products",
               "text": "Products",
-              "why": "The acid formed is the weaker of the two, so the proton ends up where it is held more tightly. The equilibrium leans to the products."
+              "why": "The acid formed is the weaker of the two. A weaker acid holds its proton more tightly. That is why the proton ends up on the product side."
             },
             {
               "id": "reactants",
               "text": "Reactants",
-              "why": "The acid consumed is the weaker of the two, so it holds its proton better. The equilibrium stays on the reactant side."
+              "why": "The acid consumed is the weaker of the two. Because it holds its proton better, the equilibrium stays on the reactant side."
             },
             {
               "id": "even",
               "text": "An even mix",
-              "why": "The two acids differ in strength, so the equilibrium is not even. The weaker acid is favoured."
+              "why": "Because the two acids differ in strength, the mix cannot be even. It leans toward the weaker acid."
             }
           ]
         }
       },
-      "explanation": "Phenol is the stronger acid and ethanol the weaker, so the proton moves to ethoxide and the products win. The acid formed is the weaker one. Course values: the acid used up is about 10, the acid formed about 16.",
+      "explanation": "Phenol is the stronger acid and ethanol the weaker, so the proton moves to ethoxide and the products win. The acid formed is the weaker one. The acid on the left is phenol, pKa 10. The acid on the right is ethanol, pKa 16. Ethanol has the higher pKa, so it is the weaker acid. Keq ≈ 10^(16 − 10) = 10^6.",
       "provenance": "scripts/u2_tools_pools.py: course pKa from packages/curriculum pka.ts: acid consumed phenol 10.0, acid formed alcohol 16.0. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -725,29 +884,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Phenoxide meets ethanol. Which side does the equilibrium favour.",
+          "prompt": "Phenoxide meets ethanol (pKa: ethanol 16, phenol 10). Pick the favoured side.",
           "brief": "The same two compounds as before, with the roles swapped. Check the acid formed.",
           "correctOptionId": "reactants",
           "options": [
             {
               "id": "products",
               "text": "Products",
-              "why": "The acid formed is the weaker of the two, so the proton ends up where it is held more tightly. The equilibrium leans to the products."
+              "why": "The acid formed is the weaker of the two. A weaker acid holds its proton more tightly. That is why the proton ends up on the product side."
             },
             {
               "id": "reactants",
               "text": "Reactants",
-              "why": "The acid consumed is the weaker of the two, so it holds its proton better. The equilibrium stays on the reactant side."
+              "why": "The acid consumed is the weaker of the two. Because it holds its proton better, the equilibrium stays on the reactant side."
             },
             {
               "id": "even",
               "text": "An even mix",
-              "why": "The two acids differ in strength, so the equilibrium is not even. The weaker acid is favoured."
+              "why": "Because the two acids differ in strength, the mix cannot be even. It leans toward the weaker acid."
             }
           ]
         }
       },
-      "explanation": "Now the proton would have to move from the weaker acid to the weaker base. It does not: ethanol holds its proton better than phenol does, so the reactants win. Course values: the acid used up is about 16, the acid formed about 10.",
+      "explanation": "Now the proton would have to move from the weaker acid to the weaker base. It does not, because ethanol holds its proton better than phenol does, so the reactants win. The acid on the left is ethanol, pKa 16. The acid on the right is phenol, pKa 10. Ethanol has the higher pKa, so it is the weaker acid. Keq ≈ 10^(10 − 16) = 10^-6.",
       "provenance": "scripts/u2_tools_pools.py: course pKa from packages/curriculum pka.ts: acid consumed alcohol 16.0, acid formed phenol 10.0. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -765,30 +924,70 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Hydroxide meets acetone. Which side does the equilibrium favour.",
+          "prompt": "Hydroxide meets acetone (pKa: acetone α-H 20, water 15.7). Pick the favoured side.",
           "brief": "Compare water with the acid hydrogen next to the C=O.",
           "correctOptionId": "reactants",
           "options": [
             {
               "id": "products",
               "text": "Products",
-              "why": "The acid formed is the weaker of the two, so the proton ends up where it is held more tightly. The equilibrium leans to the products."
+              "why": "The acid formed is the weaker of the two. A weaker acid holds its proton more tightly. That is why the proton ends up on the product side."
             },
             {
               "id": "reactants",
               "text": "Reactants",
-              "why": "The acid consumed is the weaker of the two, so it holds its proton better. The equilibrium stays on the reactant side."
+              "why": "The acid consumed is the weaker of the two. Because it holds its proton better, the equilibrium stays on the reactant side."
             },
             {
               "id": "even",
               "text": "An even mix",
-              "why": "The two acids differ in strength, so the equilibrium is not even. The weaker acid is favoured."
+              "why": "Because the two acids differ in strength, the mix cannot be even. It leans toward the weaker acid."
             }
           ]
         }
       },
-      "explanation": "Water is a stronger acid than a ketone C-H, so the reactants win. A little enolate still forms, and later units use that small amount. Course values: the acid used up is about 20, the acid formed about 15.7.",
+      "explanation": "Water is a stronger acid than a ketone C-H, so the reactants win. A little enolate still forms, and later units use that small amount. The acid on the left is the acetone C-H next to the C=O, pKa 20. The acid on the right is water, pKa 15.7. The C-H has the higher pKa, so it is the weaker acid. Keq ≈ 10^(15.7 − 20) = 10^-4.3: small, but not zero.",
       "provenance": "scripts/u2_tools_pools.py: course pKa from packages/curriculum pka.ts: acid consumed ketone_alpha_ch 20.0, acid formed water 15.7. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-keq-slip-stronger",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-keq-slip-stronger",
+          "node": "u2-keq-pka",
+          "conceptIds": [
+            "u2-keq-pka"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says acetic acid and hydroxide sit on the stronger acid's side. Find the slip.",
+          "brief": "pKa: acetic acid 5, water 15.7.",
+          "correctOptionId": "weaker",
+          "options": [
+            {
+              "id": "weaker",
+              "text": "It rests on the weaker acid",
+              "why": "The proton ends on the base that holds it best. Water, pKa 15.7, is the weaker acid, so the products win."
+            },
+            {
+              "id": "even",
+              "text": "Neither side is favoured",
+              "why": "The pKa values, 5 and 15.7, are far apart. One side wins clearly."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "The stronger acid gives its proton away. Its side is the one that empties."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. An equilibrium rests on the weaker acid. Acetic acid is 5 and water 15.7, so water is the weaker acid and Keq ≈ 10^(15.7 − 5) = 10^10.7.",
+      "provenance": "scripts/u2_tools_pools.py: course pKa table: the acid formed has the higher pKa, so the products win. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -805,29 +1004,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Which base takes the proton off a terminal alkyne and holds it.",
-          "brief": "Check each base's conjugate acid against the alkyne C-H. Pick the one that is weaker.",
+          "prompt": "Pick the base that takes the proton off a terminal alkyne and holds it.",
+          "brief": "pKa: alkyne C-H 25, water 15.7, ethanol 16, ammonia 35. Find the weaker conjugate acid.",
           "correctOptionId": "nh2",
           "options": [
             {
               "id": "oh",
               "text": "Hydroxide",
-              "why": "Its conjugate acid, water, is a stronger acid than the alkyne C-H. The proton stays on the alkyne."
+              "why": "Its conjugate acid, water, pKa 15.7, is a stronger acid than the alkyne C-H at 25. The proton stays on the alkyne."
             },
             {
               "id": "oet",
               "text": "Ethoxide",
-              "why": "Its conjugate acid, ethanol, is a stronger acid than the alkyne C-H, so the equilibrium stays on the reactants."
+              "why": "Ethanol, its conjugate acid, pKa 16, is more acidic than the alkyne C-H at 25. The equilibrium stays on the reactants."
             },
             {
               "id": "nh2",
               "text": "Amide, NH2 minus",
-              "why": "Its conjugate acid, ammonia, is a far weaker acid than the alkyne C-H. The proton goes to N and the products win."
+              "why": "Its conjugate acid, ammonia, pKa 35, is a far weaker acid than the alkyne C-H at 25. The proton moves to N, so the products win."
             }
           ]
         }
       },
-      "explanation": "A base wins when its conjugate acid is weaker than the acid it meets. Only the amide ion has a conjugate acid weaker than an alkyne C-H.",
+      "explanation": "A base wins when its conjugate acid is weaker than the acid it meets. Only the amide ion has a conjugate acid weaker than an alkyne C-H, so it is the only base here that keeps the proton. The alkyne C-H is 25. Water (15.7) and ethanol (16) sit below 25, so they are the stronger acids and hydroxide and ethoxide leave the proton on the alkyne. Ammonia sits at 35, above 25, so it is the weaker acid: Keq ≈ 10^(35 − 25) = 10^10.",
       "provenance": "scripts/u2_tools_pools.py: course pKa: only a conjugate acid with a higher pKa than the alkyne C-H passes. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -845,29 +1044,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Phenol meets bicarbonate. Which side does the equilibrium favour.",
+          "prompt": "Phenol meets bicarbonate (pKa: phenol 10, carbonic acid 6.4). Pick the favoured side.",
           "brief": "Compare the acid consumed with the acid formed, as before.",
           "correctOptionId": "reactants",
           "options": [
             {
               "id": "products",
               "text": "Products",
-              "why": "The acid formed is the weaker of the two, so the proton ends up where it is held more tightly. The equilibrium leans to the products."
+              "why": "The acid formed is the weaker of the two. A weaker acid holds its proton more tightly. That is why the proton ends up on the product side."
             },
             {
               "id": "reactants",
               "text": "Reactants",
-              "why": "The acid consumed is the weaker of the two, so it holds its proton better. The equilibrium stays on the reactant side."
+              "why": "The acid consumed is the weaker of the two. Because it holds its proton better, the equilibrium stays on the reactant side."
             },
             {
               "id": "even",
               "text": "An even mix",
-              "why": "The two acids differ in strength, so the equilibrium is not even. The weaker acid is favoured."
+              "why": "Because the two acids differ in strength, the mix cannot be even. It leans toward the weaker acid."
             }
           ]
         }
       },
-      "explanation": "Carbonic acid is the stronger acid, so bicarbonate cannot take the proton off phenol in any useful amount. This is why a phenol stays in the organic layer in a bicarbonate wash. Course values: the acid used up is about 10, the acid formed about 6.4.",
+      "explanation": "Carbonic acid is the stronger acid, so bicarbonate cannot take the proton off phenol in any useful amount. This is why a phenol stays in the organic layer in a bicarbonate wash. The acid on the left is phenol, pKa 10. The acid on the right is carbonic acid, pKa 6.4. Phenol has the higher pKa, so it is the weaker acid and the reactants win: Keq ≈ 10^(6.4 − 10) = 10^-3.6.",
       "provenance": "scripts/u2_tools_pools.py: course pKa from packages/curriculum pka.ts: acid consumed phenol 10.0, acid formed carbonic_acid 6.4. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -885,14 +1084,14 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Keq compares products with reactants. Keq far above one means what.",
+          "prompt": "Keq compares products with reactants. Choose what a Keq far above one tells you.",
           "brief": "Keq is a ratio. Put the products on top and read how big it is.",
           "correctOptionId": "p",
           "options": [
             {
               "id": "r",
               "text": "The reactants win",
-              "why": "Keq is products over reactants, so a big Keq cannot mean the reactants are favoured."
+              "why": "Keq is products over reactants. A big Keq cannot mean the reactants win."
             },
             {
               "id": "p",
@@ -907,7 +1106,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Keq is products over reactants once the mixture has stopped changing. Far above one, the products win. Far below one, the reactants win.",
+      "explanation": "Keq is products over reactants once the mixture has stopped changing. So a value far above one means the products win and a value far below one means the reactants do.",
       "provenance": "scripts/u2_tools_pools.py: definition of the equilibrium constant, not derived. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -925,14 +1124,14 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Two acids have pKa 5 and 10. How much stronger is the pKa 5 acid.",
-          "brief": "Each unit of pKa is a factor of ten. Count the gap, not the numbers.",
+          "prompt": "Two acids have pKa 5 and 10. Work out how much stronger the pKa 5 acid is.",
+          "brief": "Each unit of pKa is a factor of ten, so count the gap between the two.",
           "correctOptionId": "ten",
           "options": [
             {
               "id": "five",
               "text": "About 5 times",
-              "why": "A gap of 5 units is not 5 times. Each unit is a factor of ten, so the units multiply."
+              "why": "A gap of 5 units is not 5 times. Each unit multiplies Ka by another factor of ten."
             },
             {
               "id": "ten",
@@ -942,7 +1141,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "two",
               "text": "About twice as strong",
-              "why": "pKa is a log scale. A gap of one unit is already ten times, so a gap this big is far more than two."
+              "why": "pKa is a log scale. A gap of one unit is already ten times, while this gap is far bigger than one."
             }
           ]
         }
@@ -965,19 +1164,19 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Acetic acid meets ethoxide. About how big is Keq.",
-          "brief": "Read both pKa values, subtract, and put that many zeros on the Keq.",
+          "prompt": "Acetic acid meets ethoxide (pKa: acetic acid 5, ethanol 16). Estimate Keq.",
+          "brief": "Subtract one pKa from the other, then put that many zeros on the Keq.",
           "correctOptionId": "a",
           "options": [
             {
               "id": "a",
               "text": "Keq near 10¹¹",
-              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 11 units and Keq is above one, so the products are favoured."
+              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 11 units, putting Keq above one, in favour of the products."
             },
             {
               "id": "b",
               "text": "Keq near 10⁻¹¹",
-              "why": "The size is right but the direction is backwards. Keq above one means the acid formed is the weaker one, and Keq below one means it is the stronger one."
+              "why": "The size is right but the direction is backwards. Keq above one means the acid formed is the weaker one. Below one, it is the stronger one."
             },
             {
               "id": "c",
@@ -987,8 +1186,48 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Keq is ten to the power of the pKa gap, so read the gap and count zeros. Here the course values are about 5 for the acid used up and about 16 for the acid formed, a gap of 11, so Keq is near 10¹¹.",
+      "explanation": "Keq is ten to the power of the pKa gap, so read the gap and count zeros. The acid used up is acetic acid, pKa 5. The acid formed is ethanol, pKa 16. Keq ≈ 10^(16 − 5) = 10^11. Ethanol has the higher pKa, so it is the weaker acid and Keq is above one: the products win.",
       "provenance": "scripts/u2_tools_pools.py: gap 16 minus 5 read from the course pKa table; Keq is ten to that power. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-keq-slip-zero",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-keq-slip-zero",
+          "node": "u2-keq-pka",
+          "conceptIds": [
+            "u2-keq-pka"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says Keq near 10⁻⁴ means no enolate forms at all. Find the slip.",
+          "brief": "pKa: acetone α-H 20, water 15.7.",
+          "correctOptionId": "some",
+          "options": [
+            {
+              "id": "big",
+              "text": "That Keq is large",
+              "why": "A negative power of ten is a small number, below one."
+            },
+            {
+              "id": "some",
+              "text": "A small Keq still leaves some product",
+              "why": "Below one means the reactants are favoured, not that nothing forms. A small, steady amount of enolate is always there."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Keq is a ratio. It reaches zero only if no product forms, and it never does here."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Acetone's C-H is 20 and water 15.7, so Keq ≈ 10^(15.7 − 20) = 10^-4.3. That favours the reactants, yet some enolate is always present, and enolate chemistry runs on it.",
+      "provenance": "scripts/u2_tools_pools.py: course pKa table: the gap is read off the ketone alpha C-H and water. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1005,14 +1244,14 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Phenol meets ethoxide. About how big is Keq.",
+          "prompt": "Phenol meets ethoxide (pKa: phenol 10, ethanol 16). Estimate the size of Keq.",
           "brief": "The same ethoxide, a weaker acid. The gap shrinks.",
           "correctOptionId": "c",
           "options": [
             {
               "id": "a",
               "text": "Keq near 10⁻⁶",
-              "why": "The size is right but the direction is backwards. Keq above one means the acid formed is the weaker one, and Keq below one means it is the stronger one."
+              "why": "The size is right but the direction is backwards. Keq above one means the acid formed is the weaker one. Below one, it is the stronger one."
             },
             {
               "id": "b",
@@ -1022,12 +1261,12 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "Keq near 10⁶",
-              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 6 units and Keq is above one, so the products are favoured."
+              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 6 units, putting Keq above one, in favour of the products."
             }
           ]
         }
       },
-      "explanation": "Keq is ten to the power of the pKa gap, so read the gap and count zeros. Here the course values are about 10 for the acid used up and about 16 for the acid formed, a gap of 6, so Keq is near 10⁶.",
+      "explanation": "Keq is ten to the power of the pKa gap, so read the gap and count zeros. The acid used up is phenol, pKa 10. The acid formed is ethanol, pKa 16. Keq ≈ 10^(16 − 10) = 10^6. Ethanol is still the weaker acid, so Keq is above one, but the gap is smaller than with acetic acid.",
       "provenance": "scripts/u2_tools_pools.py: gap 16 minus 10 read from the course pKa table; Keq is ten to that power. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1045,7 +1284,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Ethanol meets phenoxide. About how big is Keq.",
+          "prompt": "Ethanol meets phenoxide (pKa: ethanol 16, phenol 10). Estimate the size of Keq.",
           "brief": "Swap the roles. The size stays and the direction flips.",
           "correctOptionId": "b",
           "options": [
@@ -1057,17 +1296,17 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "b",
               "text": "Keq near 10⁻⁶",
-              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 6 units and Keq is below one, so the reactants are favoured."
+              "why": "Keq is the Ka of the acid used up over the Ka of the acid formed, which is ten to the power of the pKa gap. The gap is 6 units, putting Keq below one, in favour of the reactants."
             },
             {
               "id": "c",
               "text": "Keq near 10⁶",
-              "why": "The size is right but the direction is backwards. Keq above one means the acid formed is the weaker one, and Keq below one means it is the stronger one."
+              "why": "The size is right but the direction is backwards. Keq above one means the acid formed is the weaker one. Below one, it is the stronger one."
             }
           ]
         }
       },
-      "explanation": "Keq is ten to the power of the pKa gap, so read the gap and count zeros. Here the course values are about 16 for the acid used up and about 10 for the acid formed, a gap of 6, so Keq is near 10⁻⁶.",
+      "explanation": "Keq is ten to the power of the pKa gap, so read the gap and count zeros. The acid used up is ethanol, pKa 16. The acid formed is phenol, pKa 10. Keq ≈ 10^(10 − 16) = 10^-6. The acid formed is now the stronger one, so Keq is below one and the reactants win.",
       "provenance": "scripts/u2_tools_pools.py: gap 10 minus 16 read from the course pKa table; Keq is ten to that power. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1085,24 +1324,24 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Orgo I rule: the stronger acid leaves the steadier base. Which anion is steadier.",
+          "prompt": "In Orgo I the stronger acid left the steadier base. Pick the steadier anion.",
           "brief": "Recall from Unit 0. Find each base's acid and ask which is stronger.",
           "correctOptionId": "ac",
           "options": [
             {
               "id": "et",
               "text": "Ethoxide",
-              "why": "Its acid, ethanol, is the weaker one, so ethoxide is the less steady of the two."
+              "why": "Its acid, ethanol, is the weaker one. A weaker acid leaves a less steady base, so ethoxide is the less steady of the two."
             },
             {
               "id": "ac",
               "text": "Acetate",
-              "why": "Its acid, acetic acid, is the stronger one, and resonance across two O steadies acetate."
+              "why": "Its acid, acetic acid, is the stronger one. Resonance across two O steadies acetate."
             },
             {
               "id": "eq",
               "text": "They are equally steady",
-              "why": "Their acids have very different pKa values, so the bases cannot be equally steady."
+              "why": "Their acids have very different pKa values. Bases from two acids that far apart cannot be equally steady."
             }
           ]
         }
@@ -1125,19 +1364,19 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Ethoxide meets acetone, Keq near 10⁻⁴. What does that leave.",
+          "prompt": "Ethoxide meets acetone, Keq near 10⁻⁴. Pick what that leaves.",
           "brief": "Read the size of Keq and say what it means for the amount of enolate.",
           "correctOptionId": "few",
           "options": [
             {
               "id": "all",
               "text": "Almost all the ketone becomes enolate",
-              "why": "A Keq this small points the other way. The ketone is the weaker acid here, so it keeps its proton."
+              "why": "A Keq this small points the other way. The ketone, the weaker acid here, keeps its proton."
             },
             {
               "id": "few",
               "text": "A tiny fraction becomes enolate",
-              "why": "Keq near one in ten thousand means most ketone stays as it is, and a small steady amount of enolate forms. Later units use that small amount."
+              "why": "Keq near one in ten thousand means most ketone stays as it is while a small, steady amount of enolate forms. Later units use that small amount."
             },
             {
               "id": "none",
@@ -1147,7 +1386,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "A Keq of 10⁻⁴ puts the reaction far on the reactant side, yet some enolate is always present. Enolate chemistry works on that small amount.",
+      "explanation": "A Keq of 10⁻⁴ puts the reaction far on the reactant side. A small Keq is still not zero, though, so some enolate is always present, and enolate chemistry works on that small amount.",
       "provenance": "scripts/u2_tools_pools.py: gap read from the course pKa table: ketone alpha C-H against ethanol, Keq near 10⁻⁴. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1165,29 +1404,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Which base gives the largest Keq with a terminal alkyne.",
-          "brief": "Work out the gap for each base. The biggest positive gap wins.",
+          "prompt": "Pick the base that gives the largest Keq with a terminal alkyne.",
+          "brief": "pKa: alkyne C-H 25, ethanol 16, water 15.7, ammonia 35. The biggest positive gap wins.",
           "correctOptionId": "nh2",
           "options": [
             {
               "id": "oet",
               "text": "Ethoxide",
-              "why": "Its acid, ethanol, is far more acidic than the alkyne, so Keq is far below one."
+              "why": "Ethanol, its acid, is pKa 16, far more acidic than the alkyne at 25. Keq ≈ 10^(16 − 25) = 10^-9, far below one."
             },
             {
               "id": "nh2",
               "text": "Amide ion",
-              "why": "Its acid, ammonia, is a much weaker acid than the alkyne, so the gap is positive and large. Keq is the biggest here."
+              "why": "Ammonia, its acid, is pKa 35, a much weaker acid than the alkyne at 25. Keq ≈ 10^(35 − 25) = 10^10, the biggest Keq of the three."
             },
             {
               "id": "oh",
               "text": "Hydroxide",
-              "why": "Its acid, water, is far more acidic than the alkyne, so Keq is far below one."
+              "why": "Water, pKa 15.7, is far more acidic than the alkyne at 25. Keq ≈ 10^(15.7 − 25) = 10^-9.3, far below one."
             }
           ]
         }
       },
-      "explanation": "The larger the gap in favour of the acid formed, the larger Keq. Only the amide ion has a conjugate acid weaker than the alkyne C-H.",
+      "explanation": "The larger the gap in favour of the acid formed, the larger Keq, because each unit of gap is a factor of ten. Only the amide ion has a conjugate acid weaker than the alkyne C-H. Keq is ten to the power of the pKa of the acid formed minus the alkyne's 25. Ethoxide: Keq ≈ 10^(16 − 25) = 10^-9. Hydroxide: Keq ≈ 10^(15.7 − 25) = 10^-9.3. Amide ion: Keq ≈ 10^(35 − 25) = 10^10, the largest.",
       "provenance": "scripts/u2_tools_pools.py: gaps from the course pKa table: {'oh': -9.3, 'oet': -9.0, 'nh2': 10.0}. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1197,7 +1436,7 @@ export const U2T_POOLS: UnitPools = {
       "problemId": "u2t-u2t-keq-ladder",
       "topic": "pka_and_acidity",
       "difficulty": 1100,
-      "problemPrompt": "Rank hydronium, a carboxylic acid, phenol, an alcohol and a ketone alpha C-H by acidity, strongest first.",
+      "problemPrompt": "Rank five sites by acidity, strongest first. They are hydronium, a carboxylic acid, phenol, an alcohol, plus a ketone alpha C-H.",
       "criterionText": "strongest acid",
       "items": [
         {
@@ -1246,7 +1485,7 @@ export const U2T_POOLS: UnitPools = {
           ],
           "explanation": {
             "whatHappened": "The right ladder read from the other end.",
-            "why": "The track wants the strongest acid first, and a low pKa is a strong acid.",
+            "why": "The track wants the strongest acid first. A low pKa means a strong acid.",
             "lookAt": "Put the lowest pKa in the first position."
           }
         },
@@ -1261,8 +1500,8 @@ export const U2T_POOLS: UnitPools = {
             "ket"
           ],
           "explanation": {
-            "whatHappened": "The alcohol is placed above phenol.",
-            "why": "Phenoxide is steadied by resonance with the ring, an alkoxide is not, so phenol is the stronger acid.",
+            "whatHappened": "The alcohol sits above phenol in this order.",
+            "why": "Resonance with the ring steadies phenoxide. An alkoxide gets no such help, so phenol is the stronger acid.",
             "lookAt": "Ask which conjugate base can spread its charge."
           }
         }
@@ -1276,8 +1515,8 @@ export const U2T_POOLS: UnitPools = {
         "criterion": "pka",
         "direction": "descending",
         "notes": {
-          "h3o": "The lowest pKa on this ladder, so it gives up its proton most easily.",
-          "cooh": "pKa about 5. A carboxylate is steadied by resonance across two O.",
+          "h3o": "With the lowest pKa on this ladder, it gives up its proton most easily.",
+          "cooh": "pKa about 5. Resonance spreads a carboxylate's charge across two O.",
           "phoh": "pKa about 10. Resonance with the ring steadies phenoxide, but less than a carboxylate.",
           "roh": "pKa about 16. Nothing spreads the charge of an alkoxide.",
           "ket": "pKa about 20. The enolate spreads its charge onto O, but C-H is a poorer acid than O-H."
@@ -1297,11 +1536,51 @@ export const U2T_POOLS: UnitPools = {
           "cause": "order_adjacent_pair_swapped"
         }
       ],
-      "explanation": "The course pKa table orders these sites, and the conjugate base explains why: resonance, then induction, then nothing.",
+      "explanation": "The course pKa table orders these sites. Why that order? A base that can spread its charge is steadier. Resonance comes first, then induction, then nothing.",
       "provenance": "scripts/u2_tools_pools.py: ranked by the course pKa table read from packages/curriculum/src/pka.ts, sites found by SMARTS. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only."
     }),
   ],
   "u2-resonance": [
+    {
+      "id": "u2-res-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-res-worked",
+          "node": "u2-resonance",
+          "conceptIds": [
+            "u2-resonance"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "The benzyl cation's + sits next to the ring. Count the carbons that share it.",
+          "brief": "First step: find the charge next to the ring's pi bonds, and push the nearest pi pair toward it.",
+          "correctOptionId": "four",
+          "options": [
+            {
+              "id": "one",
+              "text": "1, the CH2 carbon",
+              "why": "The CH2 is next to the ring's pi bonds, as an allylic carbon is. Its charge spreads."
+            },
+            {
+              "id": "four",
+              "text": "4 carbons",
+              "why": "The CH2, both ortho carbons and the para carbon each carry the + in one form."
+            },
+            {
+              "id": "seven",
+              "text": "All 7 carbons",
+              "why": "The + moves two atoms at a time. It skips the meta carbons and the ring carbon holding the CH2."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. The CH2+ sits next to the ring's pi system, like the allyl cation in Unit 1. Push the nearest ring pi pair toward it and the + moves to an ortho carbon, the one next door. Keep pushing: it reaches the para carbon, straight across, and the other ortho carbon. It never lands on meta, one further round. Four carbons share it.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: + on 4 carbons, ring positions ['off', 'ortho', 'para']. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
     {
       "id": "u2t-res-meet-lengths",
       "item": {
@@ -1316,24 +1595,24 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "Benzene can be drawn with two Kekule structures. What are its C-C bonds really like.",
+          "prompt": "Benzene can be drawn with two Kekule structures. Describe its real C-C bonds.",
           "brief": "You met this idea with the allyl cation in Unit 1. The same idea runs round a ring.",
           "correctOptionId": "eq",
           "options": [
             {
               "id": "alt",
               "text": "Alternating, short then long",
-              "why": "That is what one Kekule structure shows, but no such structure exists. Two drawings that differ only in electron placement describe one real molecule."
+              "why": "One Kekule structure shows that, but no such structure exists. Two drawings that differ only in electron placement describe one real molecule."
             },
             {
               "id": "flip",
               "text": "One Kekule form, flipping fast",
-              "why": "Resonance is not flipping between forms. The real molecule is a single blend, not a switch."
+              "why": "The molecule never flips between forms. It is a single blend of them."
             },
             {
               "id": "eq",
               "text": "All six the same length",
-              "why": "The pi electrons are spread evenly round the ring, so every C-C bond is the same length, between a single and a double bond."
+              "why": "With the pi electrons spread evenly round the ring, every C-C bond comes out the same length, between a single and a double bond."
             }
           ]
         }
@@ -1356,13 +1635,13 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "The cyclopentadienyl anion has a negative charge. How many carbons share it.",
+          "prompt": "The cyclopentadienyl anion has a negative charge. Count the carbons that share it.",
           "correctOptionId": "five",
           "options": [
             {
               "id": "one",
               "text": "One carbon holds all of it",
-              "why": "Drawn once, yes, but there are five equivalent contributors that put the charge on each carbon in turn."
+              "why": "One drawing shows it on one carbon, but there are five equivalent contributors that put the charge on each carbon in turn."
             },
             {
               "id": "three",
@@ -1372,13 +1651,52 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "five",
               "text": "All five carbons share it",
-              "why": "Each of the five carbons carries the charge in one contributor, so the real anion spreads it over all five."
+              "why": "Each of the five carbons carries the charge in one contributor. The real anion is the blend, with the charge over all five."
             }
           ]
         }
       },
       "explanation": "A charge next to a double bond spreads, as in the allyl anion. In a ring of five p orbitals it runs all the way round, so all five carbons share it equally.",
       "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: charge reaches 5 ring carbons. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-res-slip-flip",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-res-slip-flip",
+          "node": "u2-resonance",
+          "conceptIds": [
+            "u2-resonance"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says benzene flips back and forth between its two Kekule forms. Find the slip.",
+          "correctOptionId": "blend",
+          "options": [
+            {
+              "id": "blend",
+              "text": "The forms are drawings of one blend",
+              "why": "Benzene is one molecule all the time. All six C-C bonds are the same length, about 1.40 angstroms in a computed geometry."
+            },
+            {
+              "id": "one",
+              "text": "Only one Kekule form is real",
+              "why": "Neither form is real alone. Each puts the double bonds in fixed places, and the real bonds are all the same."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "A flipping molecule would show long and short bonds at any moment. Benzene never does."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Resonance forms are drawings, not states. Benzene is one blend of its two forms, so its six C-C bonds are equal all the time.",
+      "provenance": "scripts/u2_tools_pools.py: MMFF geometry of benzene: ring C-C 1.395 to 1.395 angstroms. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1395,14 +1713,14 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Cyclopentadiene is far more acidic than cyclopentane. Pick the reason.",
+          "prompt": "Cyclopentadiene is far more acidic than cyclopentane. Give the reason.",
           "brief": "Remove one H as a proton and look at where the charge can go.",
           "correctOptionId": "spread",
           "options": [
             {
               "id": "spread",
               "text": "Its anion spreads the charge over five carbons",
-              "why": "The anion is steadied by resonance across all five ring carbons. That makes losing a proton much easier."
+              "why": "Resonance steadies the anion across all five ring carbons. A steadier anion makes losing the proton much easier."
             },
             {
               "id": "stuck",
@@ -1412,12 +1730,12 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "size",
               "text": "Its ring is smaller",
-              "why": "Both are five-membered rings. Ring size is the same, so it cannot explain the gap."
+              "why": "Both are five-membered rings. A size they share cannot explain the gap."
             }
           ]
         }
       },
-      "explanation": "Acidity follows the conjugate base. The cyclopentadienyl anion spreads its charge over five carbons by resonance, while the cyclopentyl anion keeps it on one.",
+      "explanation": "Acidity follows the conjugate base. The cyclopentadienyl anion spreads its charge over five carbons by resonance. The cyclopentyl anion has to keep it on one. With a far steadier base, cyclopentadiene loses a proton much more easily.",
       "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: charge reaches 5 carbons in the cyclopentadienyl anion and 1 in the cyclopentyl anion. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1435,29 +1753,68 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Phenoxide's charge starts on O. How many ring carbons can it reach.",
+          "prompt": "Phenoxide's charge starts on O. Count the ring carbons it can reach.",
           "correctOptionId": "three",
           "options": [
             {
               "id": "three",
-              "text": "Three: both ortho and the para carbon",
+              "text": "Three, both ortho and the para carbon",
               "why": "The pair on O pushes in and moves round the ring one double bond at a time, landing on the two ortho carbons and the para carbon."
             },
             {
               "id": "six",
               "text": "All six ring carbons",
-              "why": "The charge moves one double bond at a time and skips the meta carbons, so it cannot reach all six."
+              "why": "The charge moves one double bond at a time and skips the meta carbons. It never reaches all six."
             },
             {
               "id": "zero",
               "text": "None, it stays on O",
-              "why": "A lone pair on O next to the ring is next to a pi system, so it can spread, as with the allyl anion."
+              "why": "A lone pair on O sits next to the ring's pi system and can spread into it, as the allyl anion's charge does."
             }
           ]
         }
       },
-      "explanation": "A negative charge next to a pi system spreads. In phenoxide it lands on the ortho and para carbons, which is why phenol is a stronger acid than an alcohol.",
+      "explanation": "A negative charge next to a pi system spreads. In phenoxide it lands on the ortho and para carbons. An alkoxide has no ring to share it with, so phenol is a stronger acid than an alcohol.",
       "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: charge reaches 3 ring carbons from the phenoxide O. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-res-slip-every",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-res-slip-every",
+          "node": "u2-resonance",
+          "conceptIds": [
+            "u2-resonance"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says a charge next to a ring reaches every ring carbon. Find the slip.",
+          "correctOptionId": "meta",
+          "options": [
+            {
+              "id": "meta",
+              "text": "It misses the meta carbons",
+              "why": "In the benzyl cation the + lands on the ortho and para carbons only. Each push moves it two atoms, so meta is never reached."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Draw every form of the benzyl cation. No form puts the + on a meta carbon."
+            },
+            {
+              "id": "ring",
+              "text": "It never enters the ring at all",
+              "why": "It does enter, on the ortho and para carbons, through the ring's pi bonds."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. A charge next to a ring reaches every other carbon: ortho and para, never meta. That is why ortho and para matter later.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: benzyl cation + at ['off', 'ortho', 'para']. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1474,19 +1831,19 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Which ring has six equal C-C bonds.",
+          "prompt": "One ring has six equal C-C bonds. Choose it.",
           "brief": "One of these is flat with a continuous loop of p orbitals. The other is not.",
           "correctOptionId": "benz",
           "options": [
             {
               "id": "cot",
               "text": "Cyclooctatetraene",
-              "why": "It is a tub with alternating short and long bonds. The p orbitals do not overlap round the whole ring, so there is no delocalisation to equalise them."
+              "why": "It is a tub with alternating short and long bonds. Its p orbitals do not overlap round the whole ring. Without delocalisation, nothing evens the bonds out."
             },
             {
               "id": "benz",
               "text": "Benzene",
-              "why": "Its p orbitals overlap all the way round a flat ring, so the pi electrons spread and every bond is the same length."
+              "why": "Its p orbitals overlap all the way round a flat ring. The pi electrons spread out, leaving every bond the same length."
             },
             {
               "id": "both",
@@ -1496,7 +1853,7 @@ export const U2T_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Equal bond lengths are the sign of true delocalisation. Benzene has it, and the tub-shaped cyclooctatetraene does not.",
+      "explanation": "Equal bond lengths are the sign of true delocalisation. Benzene has it because its p orbitals overlap all the way round a flat ring, and the tub-shaped cyclooctatetraene does not.",
       "provenance": "scripts/u2_tools_pools.py: MMFF geometry: benzene ring C-C spread 0.000, cyclooctatetraene spread 0.104 angstroms. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1514,28 +1871,28 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Benzene releases less heat on hydrogenation than a localised triene. What does that show.",
+          "prompt": "Benzene releases less heat on hydrogenation than a localised triene. Pick what it shows.",
           "correctOptionId": "stable",
           "options": [
             {
               "id": "stable",
               "text": "Benzene is more stable than a localised triene",
-              "why": "Resonance lowers the energy of benzene before the reaction, so less is released when the ring is saturated."
+              "why": "Resonance lowers benzene's energy before the reaction starts. Starting lower, it has less to release when hydrogen saturates the ring."
             },
             {
               "id": "unstable",
               "text": "Benzene is less stable than a localised triene",
-              "why": "If so it would give off more heat. It gives off less, which means it started lower in energy."
+              "why": "If it were, it would give off more heat. It gives off less, so it started lower in energy."
             },
             {
               "id": "same",
               "text": "Benzene is about as stable as a localised triene",
-              "why": "Then the heats would match. They do not, and the gap is the extra stability from delocalisation."
+              "why": "Then the heats would match. They do not. The gap between them is the extra stability from delocalisation."
             }
           ]
         }
       },
-      "explanation": "Less heat released means a lower starting energy. The gap is the resonance stabilisation of benzene, about 36 kcal per mole.",
+      "explanation": "Less heat out means benzene started lower in energy. The gap is the resonance stabilisation of benzene, about 36 kcal per mole.",
       "provenance": "scripts/u2_tools_pools.py: textbook fact, not derivable from RDKit. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only. NEEDS OWNER CHECK: the hydrogenation heats are a textbook value; confirm the owner wants thermochemistry in Unit 2.",
       "placeholder": true
     },
@@ -1553,39 +1910,79 @@ export const U2T_POOLS: UnitPools = {
         ],
         "presentation": "columns",
         "prompt": "Match each ion to the carbons that share its charge.",
-        "brief": "Draw the contributors in your head: how far does the charge travel round the chain or ring.",
+        "brief": "Draw the contributors in your head and see how far the charge travels round the chain or ring.",
         "pairs": [
           {
             "id": "allyl",
             "left": "Allyl anion",
             "right": "2 carbons",
-            "why": "RDKit finds the charge on 2 carbons across the contributors."
+            "why": "Across all the contributors, the charge shows up on 2 carbons."
           },
           {
             "id": "cp",
             "left": "Cyclopentadienyl anion",
             "right": "5 carbons",
-            "why": "RDKit finds the charge on 5 carbons across the contributors."
+            "why": "Across all the contributors, the charge shows up on 5 carbons."
           },
           {
             "id": "trop",
             "left": "Tropylium cation",
             "right": "7 carbons",
-            "why": "RDKit finds the charge on 7 carbons across the contributors."
+            "why": "Across all the contributors, the charge shows up on 7 carbons."
           },
           {
             "id": "et",
             "left": "Ethyl anion",
             "right": "1 carbon",
-            "why": "RDKit finds the charge on 1 carbon across the contributors."
+            "why": "Across all the contributors, the charge shows up on 1 carbon."
           }
         ]
       },
-      "explanation": "A charge spreads over every atom a loop or chain of p orbitals can reach. The bigger the loop, the more atoms share it.",
+      "explanation": "A charge spreads over every atom a loop or chain of p orbitals can reach. The ethyl anion has no pi system, so its charge stays on one carbon. Tropylium spreads its charge over seven.",
       "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier contributor count for each ion. OpenStax Organic Chemistry 15.1 to 15.2 (CC BY-NC-SA), read as a check only."
     }),
   ],
   "u2-ewg-edg": [
+    {
+      "id": "u2-ewg-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-ewg-worked",
+          "node": "u2-ewg-edg",
+          "conceptIds": [
+            "u2-ewg-edg"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Pick the ring an electrophile attacks faster, benzaldehyde or N,N-dimethylaniline.",
+          "brief": "First step: look at the atom bonded to the ring. A lone pair there donates, a C=O or N=O there withdraws.",
+          "correctOptionId": "dma",
+          "options": [
+            {
+              "id": "dma",
+              "text": "N,N-Dimethylaniline",
+              "why": "The N bonded to the ring has a lone pair. It donates into the ring, putting extra density on the ortho and para carbons."
+            },
+            {
+              "id": "same",
+              "text": "Both at the same rate",
+              "why": "One group gives electrons and the other takes them, so the rates cannot match."
+            },
+            {
+              "id": "bza",
+              "text": "Benzaldehyde",
+              "why": "The CHO's C=O pulls density out of the ring, leaving ortho and para electron poor. This ring is slower."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Look at the atom bonded to each ring. NMe2's N has a lone pair, so it donates by resonance and puts charge on ortho and para. CHO's carbon is in a C=O, so it withdraws by resonance and leaves those carbons poor. An electrophile wants electrons, so the dimethylaniline ring reacts faster than benzene and benzaldehyde slower.",
+      "provenance": "scripts/u2_tools_pools.py: SMARTS class of the atom bonded to the ring: NMe2 res_donor, CHO res_withdrawer. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
     {
       "id": "u2t-ewg-meet-anisole",
       "item": {
@@ -1600,29 +1997,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "OCH3 sits on a ring with a lone pair next to it. Which way does it push electrons.",
+          "prompt": "OCH3 sits on a ring with a lone pair next to it. Choose which way it pushes electrons.",
           "brief": "You saw lone pairs spread in the last lesson. This is the same move, from a substituent.",
           "correctOptionId": "into",
           "options": [
             {
               "id": "into",
               "text": "Into the ring, by resonance",
-              "why": "The lone pair on O is next to the pi system, so it can move into the ring and put negative charge on the ortho and para carbons."
+              "why": "The lone pair on O sits next to the pi system. It can move into the ring, putting negative charge on the ortho and para carbons."
             },
             {
               "id": "out",
               "text": "Out of the ring, by induction only",
-              "why": "O is electronegative, so it also pulls by induction. But the lone pair is the bigger effect, so the net push is into the ring."
+              "why": "Being electronegative, O does pull by induction too. The lone pair is the bigger effect, though, so the net push is into the ring."
             },
             {
               "id": "none",
-              "text": "Neither, it is just a spectator",
+              "text": "Neither, it is a spectator",
               "why": "Any atom with a lone pair next to a pi system can take part. This one does."
             }
           ]
         }
       },
-      "explanation": "A lone pair next to a ring can donate into it by resonance. That is the pattern of an electron-donating group: OH, OR and NR2.",
+      "explanation": "A lone pair next to a ring can donate into it by resonance. Because the pair sits right beside the pi system, a donor such as OH, OR or NR2 can push it in.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS: the atom bonded to the ring is O or N, uncharged, and carries a lone pair. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1640,29 +2037,68 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "NO2 pulls electrons out of the ring. Where does the ring end up positive.",
+          "prompt": "NO2 pulls electrons out of the ring. Show where the ring ends up positive.",
           "correctOptionId": "op",
           "options": [
             {
               "id": "op",
               "text": "At the ortho and para carbons",
-              "why": "The pi bond to N shifts out of the ring, so positive charge lands where the arrows alternate: ortho and para."
+              "why": "As the pi bond to N shifts out of the ring, positive charge lands on the ortho and para carbons, the ones the alternating arrows reach."
             },
             {
               "id": "m",
               "text": "At the meta carbons",
-              "why": "Meta carbons are skipped, because the arrows alternate round the ring."
+              "why": "The arrows alternate round the ring, so they jump straight past the meta carbons."
             },
             {
               "id": "all",
               "text": "At every ring carbon",
-              "why": "The shifts alternate, so they cannot reach every carbon. Meta is skipped."
+              "why": "The shifts alternate, so they cannot reach every carbon. They pass over meta."
             }
           ]
         }
       },
       "explanation": "A group that pulls through the pi system withdraws by resonance and leaves the ortho and para carbons electron poor. That is why electrophiles go meta instead.",
       "provenance": "scripts/u2_tools_pools.py: ring path parity from the carbon holding NO2: charge sites ['ortho', 'para']. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-ewg-slip-both",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-ewg-slip-both",
+          "node": "u2-ewg-edg",
+          "conceptIds": [
+            "u2-ewg-edg"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says Cl pulls by induction, so it cannot donate by resonance. Find the slip.",
+          "correctOptionId": "both",
+          "options": [
+            {
+              "id": "pull",
+              "text": "Cl does not pull at all",
+              "why": "Cl is more electronegative than carbon, so it does pull through the sigma bond."
+            },
+            {
+              "id": "both",
+              "text": "Cl does both at once",
+              "why": "Cl pulls through the sigma bond, and its lone pair still donates into the ring. The pull sets the rate, the donation sends attack ortho and para."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Cl's lone pair sits next to the ring's pi system, so it can donate. Both effects act at once."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. One group can act both ways. A halogen pulls by induction, which slows the ring, and donates by resonance, which still decides where attack goes.",
+      "provenance": "scripts/u2_tools_pools.py: ring path parity: Cl's lone pair reaches ['ortho', 'para']. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only. NEEDS OWNER CHECK: the halogen anomaly (pull wins for rate) is authored, as in u2t-ewg-halogen.",
       "placeholder": true
     },
     {
@@ -1679,13 +2115,13 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "CF3 sits on a ring. How does it pull electrons out of the ring.",
+          "prompt": "CF3 sits on a ring. Pick how it pulls electrons out of the ring.",
           "correctOptionId": "ind",
           "options": [
             {
               "id": "ind",
               "text": "By induction only",
-              "why": "The carbon of CF3 is sp3 with no pi bond to the ring, so there is no resonance path. Three F pull through the sigma bond."
+              "why": "The carbon of CF3 is sp3 with no pi bond to the ring. With no resonance path, the three F can only pull through the sigma bond."
             },
             {
               "id": "res",
@@ -1695,7 +2131,7 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "both",
               "text": "By both",
-              "why": "The sp3 carbon blocks the pi system, so only induction is left."
+              "why": "The sp3 carbon blocks the pi system. Only induction is left."
             }
           ]
         }
@@ -1718,7 +2154,7 @@ export const U2T_POOLS: UnitPools = {
         ],
         "presentation": "columns",
         "prompt": "Match each group on benzene to how it acts on the ring.",
-        "brief": "Ask two things: is there a lone pair or pi bond next to the ring, and is the atom electronegative.",
+        "brief": "Check for two things, a lone pair or pi bond next to the ring and an electronegative atom.",
         "pairs": [
           {
             "id": "och3",
@@ -1730,7 +2166,7 @@ export const U2T_POOLS: UnitPools = {
             "id": "no2",
             "left": "NO2",
             "right": "Withdrawer by resonance",
-            "why": "A pi bond to N leads out of the ring and takes electrons with it."
+            "why": "A pi bond to N leads out of the ring, taking electrons with it."
           },
           {
             "id": "cf3",
@@ -1746,9 +2182,48 @@ export const U2T_POOLS: UnitPools = {
           }
         ]
       },
-      "explanation": "Two routes carry the effect: through sigma bonds (induction) and through the pi system (resonance). Each group is a donor or a withdrawer by one of them.",
+      "explanation": "Two routes carry the effect. One runs through sigma bonds (induction) and the other through the pi system (resonance). Which route a group can use depends on what sits next to the ring, so CF3, with no pi bond or lone pair there, can only use induction.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS classification of the atom bonded to the ring. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only."
     }),
+    {
+      "id": "u2-ewg-slip-on",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-ewg-slip-on",
+          "node": "u2-ewg-edg",
+          "conceptIds": [
+            "u2-ewg-edg"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says NO2 donates because its O atoms have lone pairs. Find the slip.",
+          "correctOptionId": "first",
+          "options": [
+            {
+              "id": "o",
+              "text": "The O pairs reach the ring through N",
+              "why": "They cannot donate through the N, which already has four bonds and a plus. The group pulls instead."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Nitrobenzene's ring is electron poor. A group that donated would make it rich."
+            },
+            {
+              "id": "first",
+              "text": "Only the atom bonded to the ring counts",
+              "why": "The atom bonded to the ring is N, with a plus and no lone pair. Its N=O pulls density out of the ring by resonance."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Only a lone pair on the atom bonded to the ring donates. In NO2 and C=O groups that atom has no pair to give, and the group withdraws.",
+      "provenance": "scripts/u2_tools_pools.py: SMARTS class of the atom bonded to the ring: a charged N, a resonance withdrawer. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
     {
       "id": "u2t-ewg-eas",
       "item": {
@@ -1763,13 +2238,13 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Which ring is attacked faster by an electrophile.",
+          "prompt": "Pick the ring an electrophile attacks faster.",
           "correctOptionId": "a",
           "options": [
             {
               "id": "a",
               "text": "Anisole",
-              "why": "The OCH3 donates into the ring, so the ring is electron rich and meets an electrophile eagerly."
+              "why": "By donating into the ring, OCH3 makes it electron rich, ready to meet an electrophile."
             },
             {
               "id": "b",
@@ -1779,53 +2254,13 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "Both at the same rate",
-              "why": "The two groups act in opposite directions, so the rates cannot match."
+              "why": "The two groups move the ring's density in opposite directions. Their rates cannot match."
             }
           ]
         }
       },
-      "explanation": "An electrophile wants electrons. A donor raises the ring's density and speeds the reaction, and a withdrawer lowers it and slows it.",
+      "explanation": "An electrophile wants electrons. A donor raises the ring's density and speeds the reaction, and a withdrawer lowers it and slows it. So the ring with more electrons to offer is the one attacked faster.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS classification: anisole has a resonance donor, nitrobenzene a resonance withdrawer. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u2t-ewg-nitrophenol",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u2t-ewg-nitrophenol",
-          "node": "u2-ewg-edg",
-          "conceptIds": [
-            "u2-ewg-edg"
-          ],
-          "levels": [
-            2
-          ],
-          "prompt": "Which nitrophenol is the stronger acid.",
-          "brief": "Follow the phenoxide charge round the ring. Where can it go.",
-          "correctOptionId": "p",
-          "options": [
-            {
-              "id": "m",
-              "text": "3-Nitrophenol, the nitro is meta",
-              "why": "Meta is skipped by the resonance path from O, so the NO2 helps only by induction, which is weaker."
-            },
-            {
-              "id": "p",
-              "text": "4-Nitrophenol, the nitro is para",
-              "why": "The phenoxide charge reaches the para carbon, and a para NO2 can take it onto its own O. Resonance and induction both help."
-            },
-            {
-              "id": "e",
-              "text": "They are equally acidic",
-              "why": "The position matters: resonance reaches para but skips meta, so the two differ."
-            }
-          ]
-        }
-      },
-      "explanation": "Resonance only works from ortho and para. A para withdrawer steadies phenoxide by both effects, a meta one by induction alone, so para is the stronger acid.",
-      "provenance": "scripts/u2_tools_pools.py: ring path parity from the phenol O: the para carbon is reached, the meta carbon is not. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1842,13 +2277,13 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Cl has lone pairs next to the ring and is also electronegative. Which wins overall.",
+          "prompt": "Cl has lone pairs next to the ring and is also electronegative. Decide which effect wins.",
           "correctOptionId": "ind",
           "options": [
             {
               "id": "ind",
               "text": "Induction, so the ring is slightly deactivated",
-              "why": "Cl pulls through the sigma bond harder than its lone pair gives back, so the net effect is to slow the reaction."
+              "why": "Cl pulls through the sigma bond harder than its lone pair gives back. The net effect slows the reaction."
             },
             {
               "id": "res",
@@ -1868,7 +2303,724 @@ export const U2T_POOLS: UnitPools = {
       "placeholder": true
     },
   ],
+  "u2-phenol": [
+    {
+      "id": "u2-phen-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-phen-worked",
+          "node": "u2-phenol",
+          "conceptIds": [
+            "u2-phenol"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Two cyanophenols lose H+. Pick the phenoxide whose charge can reach the nitrile N.",
+          "brief": "First step: draw the phenoxide, then ask if the group sits ortho or para to the O, where resonance reaches.",
+          "correctOptionId": "p",
+          "options": [
+            {
+              "id": "m",
+              "text": "3-Cyanophenoxide, CN meta to the O",
+              "why": "Push the pair round and the charge lands on the two ortho carbons and the para carbon. The meta carbon holding CN is never one of them."
+            },
+            {
+              "id": "p",
+              "text": "4-Cyanophenoxide, CN para to the O",
+              "why": "The charge reaches the para carbon, and the CN there can take it onto its N in one more push. A resonance form puts the minus on N."
+            },
+            {
+              "id": "both",
+              "text": "Both of them",
+              "why": "Only one CN sits on a carbon the charge reaches. The meta one is skipped."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Draw each phenoxide, because acidity is argued on the base. Push the O's charge round the ring: it lands ortho and para. A para CN takes it one step further, onto its N. A meta CN cannot, so it helps only by pulling through the bonds. A withdrawing group makes a phenol more acidic either way, but only ortho or para can share the charge.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: a form with the phenoxide O neutral and the minus on N exists for the para phenoxide (True) and not for the meta one (False). OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-phen-meet-why",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-phen-meet-why",
+          "node": "u2-phenol",
+          "conceptIds": [
+            "u2-phenol"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Phenol or cyclohexanol (pKa: phenol 10, alcohol 16). Pick the stronger acid.",
+          "brief": "Lower pKa means the stronger acid. Then ask where each base can put its charge.",
+          "correctOptionId": "ph",
+          "options": [
+            {
+              "id": "chx",
+              "text": "Cyclohexanol",
+              "why": "Its pKa, 16, is the higher one, so it is the weaker acid. Its alkoxide has nowhere to spread the charge."
+            },
+            {
+              "id": "ph",
+              "text": "Phenol",
+              "why": "Its pKa, 10, is lower. Phenoxide spreads its charge into the ring, so phenol lets go of H+ more easily."
+            },
+            {
+              "id": "eq",
+              "text": "They are equally strong",
+              "why": "Both are R-OH, but what the O is bonded to differs. A ring next to the O changes the base."
+            }
+          ]
+        }
+      },
+      "explanation": "Ethanol and phenol are both R-OH. What is bonded to the O decides how acidic it is. The gap is 16 − 10 = 6, so phenol is about 10⁶ times stronger, a million times.",
+      "provenance": "scripts/u2_tools_pools.py: course pKa table: alcohol 16.0, phenol 10.0; the base's charge sites from RDKit. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-phen-meet-reach",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-phen-meet-reach",
+          "node": "u2-phenol",
+          "conceptIds": [
+            "u2-phenol"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Phenoxide's charge spreads into the ring. Pick the ring carbons that carry it.",
+          "correctOptionId": "op",
+          "options": [
+            {
+              "id": "m",
+              "text": "The two meta carbons",
+              "why": "The charge moves one double bond at a time, so it jumps over the meta carbons."
+            },
+            {
+              "id": "all",
+              "text": "All five other ring carbons",
+              "why": "It never lands on meta. Only every other carbon from the O gets it."
+            },
+            {
+              "id": "op",
+              "text": "Both ortho carbons and the para carbon",
+              "why": "Each push moves the charge two atoms along, so it lands next door to the C-O carbon and straight across from it."
+            }
+          ]
+        }
+      },
+      "explanation": "Phenoxide's charge lands on the ortho and para carbons. A group sitting on one of those carbons can share the charge by resonance. A group at meta cannot.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: charged ring carbons sit at ['ortho', 'para'] to the C-O carbon. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-phen-why-base",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-phen-why-base",
+          "node": "u2-phenol",
+          "conceptIds": [
+            "u2-phenol"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Pick the reason phenol's acidity is judged on phenoxide, the base it makes.",
+          "correctOptionId": "base",
+          "options": [
+            {
+              "id": "bond",
+              "text": "Phenol's O-H bond is the weak part",
+              "why": "A common mix-up. The O-H bonds are much alike. What differs is how well the base left behind holds its charge."
+            },
+            {
+              "id": "base",
+              "text": "A steadier base lets the acid give up H+",
+              "why": "Phenoxide spreads its charge onto the ring, so it is steady. The steadier the base an acid makes, the more readily the acid gives up H+."
+            },
+            {
+              "id": "ring",
+              "text": "The ring pulls the H off the O",
+              "why": "The ring does not take the proton. A base does. The ring steadies what is left."
+            }
+          ]
+        }
+      },
+      "explanation": "Acidity is argued on the conjugate base. A group that spreads the base's charge makes the acid stronger, and one that piles charge up makes it weaker.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: phenoxide's charge reaches 3 ring carbons, ethoxide's 0. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-phen-cresol",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-phen-cresol",
+          "node": "u2-phenol",
+          "conceptIds": [
+            "u2-phenol"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A CH3 sits para to phenol's OH. Pick the stronger acid.",
+          "correctOptionId": "ph",
+          "options": [
+            {
+              "id": "cre",
+              "text": "4-Methylphenol",
+              "why": "CH3 pushes a little density into the ring, which piles charge back onto the phenoxide O. That makes this the weaker acid."
+            },
+            {
+              "id": "eq",
+              "text": "They are equally strong",
+              "why": "A CH3 is not a spectator. It pushes density in, and that changes the base."
+            },
+            {
+              "id": "ph",
+              "text": "Phenol",
+              "why": "With no group pushing density back onto the O, phenoxide stays the steadier base. Phenol is the stronger acid."
+            }
+          ]
+        }
+      },
+      "explanation": "Phenols with a donor on the ring are less acidic, because the donor concentrates the base's charge. CH3 is a weak donor, so 4-methylphenol is a little weaker than phenol.",
+      "provenance": "scripts/u2_tools_pools.py: substituent class from RDKit: CH3 is ind_donor; the order matches OpenStax 17.2 Table 17.1. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-phen-ald-para",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-phen-ald-para",
+          "node": "u2-phenol",
+          "conceptIds": [
+            "u2-phenol"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A CHO sits para to phenol's OH. Pick the stronger acid.",
+          "correctOptionId": "hb",
+          "options": [
+            {
+              "id": "hb",
+              "text": "4-Hydroxybenzaldehyde",
+              "why": "The phenoxide charge reaches the para carbon, and the CHO takes it onto its own O. A base that spreads its charge further is steadier."
+            },
+            {
+              "id": "ph",
+              "text": "Phenol",
+              "why": "Phenoxide's charge stops at the ring carbons. The para CHO gives it one more place to go."
+            },
+            {
+              "id": "eq",
+              "text": "They are equally strong",
+              "why": "The CHO is in a place the charge reaches, so it changes the base."
+            }
+          ]
+        }
+      },
+      "explanation": "A withdrawing group at ortho or para can take phenoxide's charge onto itself by resonance. That steadies the base, so 4-hydroxybenzaldehyde is the stronger acid.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: a form puts the minus on the CHO oxygen; the order matches OpenStax 17.2 Worked Example 17.1 and Table 17.1. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-phen-slip-place",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-phen-slip-place",
+          "node": "u2-phenol",
+          "conceptIds": [
+            "u2-phenol"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student says a CHO steadies phenoxide the same way wherever it sits. Find the slip.",
+          "correctOptionId": "reach",
+          "options": [
+            {
+              "id": "never",
+              "text": "A CHO never helps a phenol",
+              "why": "A CHO withdraws. At para it takes the charge onto its O, and 4-hydroxybenzaldehyde is a stronger acid than phenol."
+            },
+            {
+              "id": "reach",
+              "text": "Only ortho or para can take the charge",
+              "why": "At ortho or para a resonance form puts phenoxide's charge on the C=O oxygen. At meta no form does, so only the pull through the bonds is left."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Push the charge round each phenoxide. It reaches a para CHO and misses a meta one."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. A withdrawing group works by two routes. At ortho and para it can take the charge by resonance. At meta only induction, the pull through the bonds, is left.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: the para CHO oxygen takes the minus in one form, the meta one in none. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2t-ewg-nitrophenol",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2t-ewg-nitrophenol",
+          "node": "u2-phenol",
+          "conceptIds": [
+            "u2-phenol"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pick the nitrophenol that is the stronger acid.",
+          "brief": "Follow the phenoxide charge round the ring and see where it can go.",
+          "correctOptionId": "p",
+          "options": [
+            {
+              "id": "m",
+              "text": "3-Nitrophenol, the nitro is meta",
+              "why": "The resonance path from O never reaches meta. Here the NO2 can help only by induction, which is weaker."
+            },
+            {
+              "id": "p",
+              "text": "4-Nitrophenol, the nitro is para",
+              "why": "The phenoxide charge reaches the para carbon, where a para NO2 can take it onto its own O. Resonance helps on top of induction."
+            },
+            {
+              "id": "e",
+              "text": "They are equally acidic",
+              "why": "The position matters, because resonance reaches para but skips meta."
+            }
+          ]
+        }
+      },
+      "explanation": "Resonance only works from ortho and para. A para withdrawer steadies phenoxide by both effects, a meta one by induction alone, so para is the stronger acid.",
+      "provenance": "scripts/u2_tools_pools.py: ring path parity from the phenol O: the para carbon is reached, the meta carbon is not. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    ladder({
+      "id": "u2-phen-ladder",
+      "node": "u2-phenol",
+      "problemId": "u2t-u2-phen-ladder",
+      "topic": "phenols",
+      "difficulty": 1100,
+      "problemPrompt": "Rank 4-nitrophenol, phenol, 4-methylphenol and 4-aminophenol by acidity, strongest first.",
+      "criterionText": "strongest acid",
+      "items": [
+        {
+          "id": "no2",
+          "text": "4-Nitrophenol"
+        },
+        {
+          "id": "ph",
+          "text": "Phenol"
+        },
+        {
+          "id": "me",
+          "text": "4-Methylphenol"
+        },
+        {
+          "id": "nh2",
+          "text": "4-Aminophenol"
+        }
+      ],
+      "order": [
+        "no2",
+        "ph",
+        "me",
+        "nh2"
+      ],
+      "solution": {
+        "whatHappened": "4-Nitrophenol, phenol, 4-methylphenol, then 4-aminophenol.",
+        "why": "A withdrawer spreads the base's charge and strengthens the acid. A donor concentrates it and weakens the acid, and a resonance donor more than CH3.",
+        "lookAt": "Classify each group first: resonance withdrawer, none, weak donor, resonance donor."
+      },
+      "distractors": [
+        {
+          "id": "reversed",
+          "cause": "ordering_is_reversed",
+          "order": [
+            "nh2",
+            "me",
+            "ph",
+            "no2"
+          ],
+          "explanation": {
+            "whatHappened": "The right ladder read from the other end.",
+            "why": "Each step is right, but the track wants the strongest acid first.",
+            "lookAt": "Put 4-nitrophenol in the first position."
+          }
+        },
+        {
+          "id": "swap",
+          "cause": "ordering_one_adjacent_pair_swapped",
+          "order": [
+            "no2",
+            "me",
+            "ph",
+            "nh2"
+          ],
+          "explanation": {
+            "whatHappened": "4-Methylphenol went in above phenol.",
+            "why": "CH3 is a donor. A donor concentrates the base's charge, so 4-methylphenol is the weaker acid.",
+            "lookAt": "Compare phenol with the CH3 one."
+          }
+        }
+      ],
+      "beat": {
+        "conceptIds": [
+          "u2-phenol"
+        ],
+        "prompt": "Rank these phenols, strongest acid first.",
+        "brief": "Ask what each group does to phenoxide's charge: take it, leave it or push more in.",
+        "criterion": "acidity",
+        "direction": "descending",
+        "notes": {
+          "no2": "NO2 para to the O takes the charge onto its own O by resonance, and pulls as well.",
+          "ph": "No group helps or hurts. The ring alone spreads the charge.",
+          "me": "CH3 pushes a little density in through the sigma bond, so the base is a bit less steady.",
+          "nh2": "NH2 pushes its lone pair into the ring by resonance, the strongest push here."
+        }
+      },
+      "trackEnds": {
+        "first": "Strongest acid",
+        "last": "Weakest acid"
+      },
+      "meanings": [
+        {
+          "id": "reversed",
+          "cause": "order_fully_reversed"
+        },
+        {
+          "id": "swap",
+          "cause": "order_adjacent_pair_swapped"
+        }
+      ],
+      "explanation": "Phenols with a withdrawer are more acidic, because the group spreads the negative charge. Phenols with a donor are less acidic, because it concentrates the charge.",
+      "provenance": "scripts/u2_tools_pools.py: group class from RDKit (resonance withdrawer, none, inductive donor, resonance donor); the order matches OpenStax 17.2 Table 17.1. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only."
+    }),
+    {
+      "id": "u2-phen-draw-nitro",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u2-phen-draw-nitro",
+          "node": "u2-phenol",
+          "conceptIds": [
+            "u2-phenol"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Push 4-nitrophenoxide's charge onto the nitro group. Draw that form.",
+          "brief": "The O keeps a double bond to the ring. The ring bonds shift. N ends up with a plus and two O minus.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 96.7,
+                  "y1": 47.0,
+                  "x2": 90.3,
+                  "y2": 50.7,
+                  "order": 2
+                },
+                {
+                  "x1": 85.1,
+                  "y1": 59.7,
+                  "x2": 85.2,
+                  "y2": 67.0
+                },
+                {
+                  "x1": 79.9,
+                  "y1": 50.7,
+                  "x2": 68.4,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 44.0,
+                  "x2": 68.4,
+                  "y2": 24.7
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 24.7,
+                  "x2": 51.6,
+                  "y2": 15.0,
+                  "order": 2
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 15.0,
+                  "x2": 34.9,
+                  "y2": 24.7
+                },
+                {
+                  "x1": 34.9,
+                  "y1": 24.7,
+                  "x2": 23.3,
+                  "y2": 18.0
+                },
+                {
+                  "x1": 34.9,
+                  "y1": 24.7,
+                  "x2": 34.9,
+                  "y2": 44.0,
+                  "order": 2
+                },
+                {
+                  "x1": 34.9,
+                  "y1": 44.0,
+                  "x2": 51.6,
+                  "y2": 53.7
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 53.7,
+                  "x2": 68.4,
+                  "y2": 44.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 101.9,
+                  "y": 49.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 85.1,
+                  "y": 58.7,
+                  "t": "N",
+                  "size": 13
+                },
+                {
+                  "x": 95.1,
+                  "y": 58.2,
+                  "t": "+",
+                  "size": 15
+                },
+                {
+                  "x": 85.2,
+                  "y": 78.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 95.2,
+                  "y": 77.5,
+                  "t": "−",
+                  "size": 15
+                },
+                {
+                  "x": 18.1,
+                  "y": 20.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 28.1,
+                  "y": 19.5,
+                  "t": "−",
+                  "size": 15
+                }
+              ]
+            },
+            "name": "4-nitrophenoxide",
+            "large": true
+          },
+          "answer": {
+            "smiles": "O=C1C=CC(=[N+]([O-])[O-])C=C1",
+            "inchi": "InChI=1S/C6H4NO3/c8-6-3-1-5(2-4-6)7(9)10/h1-4H/q-1",
+            "name": "4-nitrophenoxide, charge on the nitro group",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 85.2,
+                  "y1": 67.0,
+                  "x2": 85.1,
+                  "y2": 59.7
+                },
+                {
+                  "x1": 90.3,
+                  "y1": 50.7,
+                  "x2": 96.7,
+                  "y2": 47.0
+                },
+                {
+                  "x1": 79.9,
+                  "y1": 50.7,
+                  "x2": 68.4,
+                  "y2": 44.0,
+                  "order": 2
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 44.0,
+                  "x2": 68.4,
+                  "y2": 24.7
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 24.7,
+                  "x2": 51.6,
+                  "y2": 15.0,
+                  "order": 2
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 15.0,
+                  "x2": 34.9,
+                  "y2": 24.7
+                },
+                {
+                  "x1": 34.9,
+                  "y1": 24.7,
+                  "x2": 23.3,
+                  "y2": 18.0,
+                  "order": 2
+                },
+                {
+                  "x1": 34.9,
+                  "y1": 24.7,
+                  "x2": 34.9,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 34.9,
+                  "y1": 44.0,
+                  "x2": 51.6,
+                  "y2": 53.7,
+                  "order": 2
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 53.7,
+                  "x2": 68.4,
+                  "y2": 44.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 85.2,
+                  "y": 78.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 95.2,
+                  "y": 77.5,
+                  "t": "−",
+                  "size": 15
+                },
+                {
+                  "x": 85.1,
+                  "y": 58.7,
+                  "t": "N",
+                  "size": 13
+                },
+                {
+                  "x": 95.1,
+                  "y": 58.2,
+                  "t": "+",
+                  "size": 15
+                },
+                {
+                  "x": 101.9,
+                  "y": 49.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 111.9,
+                  "y": 48.5,
+                  "t": "−",
+                  "size": 15
+                },
+                {
+                  "x": 18.1,
+                  "y": 20.0,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The pair on O makes a C=O, each ring double bond shifts one place, and the last push puts the minus on a nitro O.",
+          "lookAt": "Start at the O minus. Push its pair into a C=O, then walk the ring double bonds toward the nitro carbon."
+        }
+      },
+      "explanation": "A para nitro group can take phenoxide's charge onto its own O. That extra form is why 4-nitrophenol is so much more acidic than phenol.",
+      "provenance": "scripts/u2_tools_pools.py: the drawn form is one of RDKit's ResonanceMolSupplier contributors of 4-nitrophenoxide; graded on RDKit's standard InChI; the order with phenol matches OpenStax 17.2 Table 17.1. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+  ],
   "u2-nomen-priority": [
+    {
+      "id": "u2-np-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-np-worked",
+          "node": "u2-nomen-priority",
+          "conceptIds": [
+            "u2-nomen-priority"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Name this compound.",
+          "brief": "First step: find the highest-priority group. It sets the parent and sits at C1.",
+          "correctOptionId": "three",
+          "options": [
+            {
+              "id": "five",
+              "text": "5-Acetylbenzoic acid",
+              "why": "That counts the long way round. The short way gives the acetyl the lower number, 3."
+            },
+            {
+              "id": "four",
+              "text": "4-Acetylbenzoic acid",
+              "why": "C4 is straight across from the acid carbon. Here one carbon sits between the two groups."
+            },
+            {
+              "id": "three",
+              "text": "3-Acetylbenzoic acid",
+              "why": "The acid outranks the ketone, so benzoic acid is the parent and its carbon is C1. The acetyl is two bonds round, at C3."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. The acid beats the ketone in suffix priority, so the parent is benzoic acid. Its carbon is C1. The ketone becomes the prefix acetyl, and the lowest locant reaches it at 3.",
+      "provenance": "scripts/u2_tools_pools.py: SMARTS priority scan finds carboxylic acid; ring path meta; name checked by OPSIN. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
     {
       "id": "u2t-np-meet-why",
       "item": {
@@ -1883,29 +3035,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             0
           ],
-          "prompt": "A benzene has one group. A second group can land in how many different kinds of position.",
-          "brief": "Why these names exist: which position a group takes decides how the ring reacts.",
+          "prompt": "A benzene has one group. Count the kinds of position a second group can take.",
+          "brief": "These names exist because the position a group takes decides how the ring reacts.",
           "correctOptionId": "three",
           "options": [
             {
               "id": "six",
               "text": "Six, one for each ring carbon",
-              "why": "Four of the five free carbons pair up by symmetry: the two next to the group are the same, and so are the next two."
+              "why": "Four of the five free carbons pair up by symmetry. The two next to the group are the same, as are the next two."
             },
             {
               "id": "three",
-              "text": "Three: ortho, meta and para",
-              "why": "The ring is symmetric, so the two ortho carbons are equivalent, as are the two meta carbons. That leaves three kinds, and each gives a different compound."
+              "text": "Three, ortho, meta and para",
+              "why": "Because the ring is symmetric, the two ortho carbons are equivalent, as are the two meta carbons. That leaves three kinds, each giving a different compound."
             },
             {
               "id": "two",
               "text": "Two, near and far",
-              "why": "Near, middle and far are three different places, and the middle one is not the same as either end."
+              "why": "The near spot, the middle one and the far one are three different places. The middle one is not the same as either end."
             }
           ]
         }
       },
-      "explanation": "Three kinds of position exist, and they react differently. That is why ortho, meta and para get their own names: so the position can be told at a glance.",
+      "explanation": "Three kinds of position exist, and they react differently. Each gets its own name, ortho, meta or para, so you can say which position you mean at a glance.",
       "provenance": "scripts/u2_tools_pools.py: RDKit canonical ranks of the five free ring carbons give 3 symmetry classes. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -1923,7 +3075,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "A ring carries three groups. Which naming still works.",
+          "prompt": "A ring carries three groups. Pick the naming that still works.",
           "correctOptionId": "num",
           "options": [
             {
@@ -1934,18 +3086,57 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "num",
               "text": "Numbers for each group",
-              "why": "Numbers can place any number of groups, and the ring is numbered to give the lowest set."
+              "why": "Numbers can place any number of groups, with the ring numbered to give the lowest set."
             },
             {
               "id": "none",
               "text": "No name is possible",
-              "why": "A name is always possible. It just has to use numbers."
+              "why": "A name is always possible. It has to use numbers."
             }
           ]
         }
       },
-      "explanation": "Ortho, meta and para work for two groups. For three or more, number the ring and give the lowest locants.",
+      "explanation": "Each position word describes a single pair, so ortho, meta or para only works for two groups. For three or more, number the ring and give the lowest locants.",
       "provenance": "scripts/u2_tools_pools.py: RDKit ring path: o/m/p is defined only when exactly two groups sit on the ring. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-np-slip-alpha",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-np-slip-alpha",
+          "node": "u2-nomen-priority",
+          "conceptIds": [
+            "u2-nomen-priority"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student calls this bromobenzene, as bromo is first alphabetically. Find the slip.",
+          "correctOptionId": "suffix",
+          "options": [
+            {
+              "id": "suffix",
+              "text": "Suffix priority sets the parent",
+              "why": "The acid outranks every other group here, so the parent is benzoic acid. Alphabetical order only lists the prefixes."
+            },
+            {
+              "id": "bromo",
+              "text": "Bromo outranks the acid",
+              "why": "A halogen is only ever a prefix. It never sets the suffix."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "The acid group takes the suffix, so the name is 4-bromobenzoic acid."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Suffix priority sets the parent name. Alphabetical order only decides the order of the prefixes.",
+      "provenance": "scripts/u2_tools_pools.py: SMARTS priority scan finds carboxylic acid; name checked by OPSIN. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1962,29 +3153,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Which group sets the suffix of the name.",
+          "prompt": "This molecule carries two groups. Decide which one sets the suffix of the name.",
           "brief": "Find each group, then ask which sits highest on the priority list.",
           "correctOptionId": "c",
           "options": [
             {
               "id": "a",
               "text": "The alcohol",
-              "why": "An alcohol is outranked here, so it becomes a prefix."
+              "why": "Something here outranks the alcohol. That leaves the alcohol as a prefix."
             },
             {
               "id": "b",
               "text": "The amine",
-              "why": "An amine sits below the alcohol and the acid, so it becomes a prefix."
+              "why": "An amine is the lowest of these three on the list, so it can only be a prefix."
             },
             {
               "id": "c",
               "text": "The carboxylic acid",
-              "why": "A carboxylic acid outranks every other common group, so it takes the suffix and the OH becomes a prefix, hydroxy."
+              "why": "A carboxylic acid outranks every other common group. It takes the suffix, leaving the OH as a prefix, hydroxy."
             }
           ]
         }
       },
-      "explanation": "Groups are ranked, and the highest takes the suffix. Acid, then ester, amide, nitrile, aldehyde, ketone, alcohol, amine. The rest become prefixes.",
+      "explanation": "Rank the groups, and the highest takes the suffix. The order runs acid, then ester, amide, nitrile, aldehyde, ketone, alcohol, amine, so whichever group here sits highest names the compound and the rest become prefixes.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS priority scan finds carboxylic acid; name 4-hydroxybenzoic acid checked by OPSIN. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2002,7 +3193,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             1
           ],
-          "prompt": "Which group sets the suffix of the name.",
+          "prompt": "This molecule carries two groups. Decide which one sets the suffix of the name.",
           "brief": "Find each group, then ask which sits highest on the priority list.",
           "correctOptionId": "b",
           "options": [
@@ -2019,13 +3210,52 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "The amine",
-              "why": "An amine sits below the alcohol and the acid, so it becomes a prefix."
+              "why": "An amine is the lowest of these three on the list, so it can only be a prefix."
             }
           ]
         }
       },
-      "explanation": "Groups are ranked, and the highest takes the suffix. Acid, then ester, amide, nitrile, aldehyde, ketone, alcohol, amine. The rest become prefixes.",
+      "explanation": "Rank the groups, and the highest takes the suffix. The order runs acid, then ester, amide, nitrile, aldehyde, ketone, alcohol, amine, so whichever group here sits highest names the compound and the rest become prefixes.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS priority scan finds alcohol; name 4-aminophenol checked by OPSIN. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-np-slip-big",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-np-slip-big",
+          "node": "u2-nomen-priority",
+          "conceptIds": [
+            "u2-nomen-priority"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "A student gives the bulky tert-butyl group C1 in 3-tert-butylphenol. Find the slip.",
+          "correctOptionId": "parent",
+          "options": [
+            {
+              "id": "alpha",
+              "text": "Alphabetical order picks C1",
+              "why": "Alphabetical order only breaks ties among prefixes. It never picks the parent's carbon."
+            },
+            {
+              "id": "parent",
+              "text": "The parent group's carbon is C1",
+              "why": "OH names the parent, phenol, so its carbon is C1. The other groups then get the lowest numbers, whatever their size."
+            },
+            {
+              "id": "none",
+              "text": "There is no slip",
+              "why": "Size plays no part in numbering. The OH carbon is C1."
+            }
+          ]
+        }
+      },
+      "explanation": "A common mix-up. Size never sets the numbering. The parent group is C1 and the rest get the lowest set of numbers.",
+      "provenance": "scripts/u2_tools_pools.py: SMARTS priority scan finds alcohol; name checked by OPSIN. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -2042,29 +3272,29 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Which group sets the suffix of the name.",
+          "prompt": "This molecule carries two groups. Decide which one sets the suffix of the name.",
           "brief": "Find each group, then ask which sits highest on the priority list.",
           "correctOptionId": "a",
           "options": [
             {
               "id": "a",
               "text": "The ketone",
-              "why": "A ketone outranks an alcohol, so the C=O sets the suffix and the OH becomes a prefix, hydroxy."
+              "why": "Because a ketone outranks an alcohol, the C=O sets the suffix while the OH becomes a prefix, hydroxy."
             },
             {
               "id": "b",
               "text": "The alcohol",
-              "why": "An alcohol is outranked here, so it becomes a prefix."
+              "why": "Something here outranks the alcohol. That leaves the alcohol as a prefix."
             },
             {
               "id": "c",
               "text": "The amine",
-              "why": "An amine sits below the alcohol and the acid, so it becomes a prefix."
+              "why": "An amine is the lowest of these three on the list, so it can only be a prefix."
             }
           ]
         }
       },
-      "explanation": "Groups are ranked, and the highest takes the suffix. Acid, then ester, amide, nitrile, aldehyde, ketone, alcohol, amine. The rest become prefixes.",
+      "explanation": "Rank the groups, and the highest takes the suffix. The order runs acid, then ester, amide, nitrile, aldehyde, ketone, alcohol, amine, so whichever group here sits highest names the compound and the rest become prefixes.",
       "provenance": "scripts/u2_tools_pools.py: SMARTS priority scan finds ketone; name 1-(4-hydroxyphenyl)ethan-1-one checked by OPSIN. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2094,17 +3324,17 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "a",
               "text": "2,4-dichlorophenol",
-              "why": "Number from the OH round the side that gives the lowest locants: 2 and 4."
+              "why": "Number from the OH round the side that gives the lower locants. That gives 2 and 4."
             },
             {
               "id": "c",
               "text": "3,5-dichlorophenol",
-              "why": "This would put the Cl at 3 and 5, which is a different compound: both Cl meta to the OH."
+              "why": "This would put the Cl at 3 and 5, a different compound with both Cl meta to the OH."
             }
           ]
         }
       },
-      "explanation": "The group with the suffix is carbon 1. Then go whichever way round gives the lowest set of locants to the rest: 2,4 beats 4,6.",
+      "explanation": "The group with the suffix is carbon 1. Then go whichever way round gives the lowest set of locants to the rest. Here 2,4 beats 4,6, so the name is 2,4-dichlorophenol.",
       "provenance": "scripts/u2_tools_pools.py: both directions round the ring scanned; lowest set is 2,4; the name is checked by OPSIN against the drawing. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
@@ -2122,7 +3352,7 @@ export const U2T_POOLS: UnitPools = {
           "levels": [
             2
           ],
-          "prompt": "Both numberings give the set 1,3. Which name is right.",
+          "prompt": "Both numberings give the set 1,3. Pick the right name.",
           "correctOptionId": "a",
           "options": [
             {
@@ -2133,22 +3363,740 @@ export const U2T_POOLS: UnitPools = {
             {
               "id": "c",
               "text": "1-bromo-5-chlorobenzene",
-              "why": "Same molecule, but 1,5 is a higher set than 1,3. Take the lowest set first."
+              "why": "It is the same molecule, but 1,5 is a higher set than 1,3. Take the lowest set first."
             },
             {
               "id": "a",
               "text": "1-bromo-3-chlorobenzene",
-              "why": "Prefixes are alphabetical, and when numberings tie the first prefix gets the lower number: bromo is 1."
+              "why": "Prefixes are alphabetical. When numberings tie, the first prefix gets the lower number. Bromo gets 1."
             }
           ]
         }
       },
-      "explanation": "Lowest locants first. If they tie, the group that comes first alphabetically gets the lower number. Here bromo beats chloro.",
+      "explanation": "Lowest locants first. If they tie, the group that comes first alphabetically gets the lower number. Both directions here give 1,3, so bromo, first in the alphabet, takes carbon 1.",
       "provenance": "scripts/u2_tools_pools.py: OPSIN reads all three names as the same molecule, so only convention separates them; lowest set found by scanning both directions. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
   ],
+  "u2-quiz-c": [
+    ladder({
+      "id": "u2-qc-phen-rank",
+      "node": "u2-quiz-c",
+      "problemId": "u2t-u2-qc-phen-rank",
+      "topic": "phenols",
+      "difficulty": 1100,
+      "problemPrompt": "Rank 4-hydroxybenzaldehyde, phenol, 4-methylphenol and 4-aminophenol by acidity, strongest first.",
+      "criterionText": "strongest acid",
+      "items": [
+        {
+          "id": "cho",
+          "text": "4-Hydroxybenzaldehyde"
+        },
+        {
+          "id": "ph",
+          "text": "Phenol"
+        },
+        {
+          "id": "me",
+          "text": "4-Methylphenol"
+        },
+        {
+          "id": "nh2",
+          "text": "4-Aminophenol"
+        }
+      ],
+      "order": [
+        "cho",
+        "ph",
+        "me",
+        "nh2"
+      ],
+      "solution": {
+        "whatHappened": "4-Hydroxybenzaldehyde, phenol, 4-methylphenol, then 4-aminophenol.",
+        "why": "A withdrawer at para takes the base's charge and strengthens the acid. A donor piles charge back on and weakens it, a resonance donor more than CH3.",
+        "lookAt": "Classify each group: resonance withdrawer, none, weak donor, resonance donor."
+      },
+      "distractors": [
+        {
+          "id": "reversed",
+          "cause": "ordering_is_reversed",
+          "order": [
+            "nh2",
+            "me",
+            "ph",
+            "cho"
+          ],
+          "explanation": {
+            "whatHappened": "The right ladder read from the other end.",
+            "why": "Each step is right, but the track wants the strongest acid first.",
+            "lookAt": "Put 4-hydroxybenzaldehyde first."
+          }
+        },
+        {
+          "id": "swap",
+          "cause": "ordering_one_adjacent_pair_swapped",
+          "order": [
+            "cho",
+            "ph",
+            "nh2",
+            "me"
+          ],
+          "explanation": {
+            "whatHappened": "4-Aminophenol went in above 4-methylphenol.",
+            "why": "NH2 donates a whole lone pair by resonance. CH3 only pushes a little through a sigma bond, so the amino phenol is the weaker acid.",
+            "lookAt": "Compare the two donors."
+          }
+        }
+      ],
+      "beat": {
+        "conceptIds": [
+          "u2-phenol"
+        ],
+        "prompt": "Rank these phenols, strongest acid first.",
+        "brief": "For each group ask what it does to phenoxide's charge: take it, leave it, or push more in.",
+        "criterion": "acidity",
+        "direction": "descending",
+        "notes": {
+          "cho": "A CHO para to the O takes phenoxide's charge onto its own O by resonance.",
+          "ph": "No group helps or hurts. The ring alone spreads the charge.",
+          "me": "CH3 pushes a little density in through the sigma bond, so the base is a bit less steady.",
+          "nh2": "NH2 pushes its lone pair into the ring by resonance, the strongest push of the four."
+        }
+      },
+      "trackEnds": {
+        "first": "Strongest acid",
+        "last": "Weakest acid"
+      },
+      "meanings": [
+        {
+          "id": "reversed",
+          "cause": "order_fully_reversed"
+        },
+        {
+          "id": "swap",
+          "cause": "order_adjacent_pair_swapped"
+        }
+      ],
+      "explanation": "Phenols with a withdrawer at ortho or para are more acidic, because the group takes the negative charge. Phenols with a donor are less acidic, because it piles the charge back on the O.",
+      "provenance": "scripts/u2_tools_pools.py: group class from RDKit (resonance withdrawer, none, inductive donor, resonance donor) and the resonance reach of the para CHO; the order matches OpenStax 17.2 Table 17.1 and Worked Example 17.1. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only."
+    }),
+    {
+      "id": "u2-qc-name",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qc-name",
+          "node": "u2-quiz-c",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Pick m-chloroaniline.",
+          "brief": "Find the parent's carbon first. Ortho is next door, meta one further, para straight across.",
+          "correctOptionId": "m",
+          "options": [
+            {
+              "id": "p",
+              "text": "Cl straight across from the NH2",
+              "why": "Across the ring is para. That ring is p-chloroaniline, 4-chloroaniline."
+            },
+            {
+              "id": "m",
+              "text": "Cl one carbon away from the NH2",
+              "why": "NH2 names the parent, aniline, so its carbon is C1. Meta is one carbon further round, C3."
+            },
+            {
+              "id": "o",
+              "text": "Cl next to the NH2",
+              "why": "Next door is ortho. That ring is o-chloroaniline, 2-chloroaniline."
+            }
+          ]
+        }
+      },
+      "explanation": "Aniline is the parent, so the NH2 carbon is C1. Meta means the two groups have one ring carbon between them, so Cl sits at C3.",
+      "provenance": "scripts/u2_tools_pools.py: OPSIN reads the name; the key is the drawn ring that matches it. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qc-ewg-why",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qc-ewg-why",
+          "node": "u2-quiz-c",
+          "conceptIds": [
+            "u2-ewg-edg",
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Acetophenone's ring reacts with an electrophile more slowly than benzene. Pick why.",
+          "correctOptionId": "pull",
+          "options": [
+            {
+              "id": "pull",
+              "text": "Its C=O pulls ring density onto the O",
+              "why": "The carbon bonded to the ring is in a C=O. Resonance moves ring electrons onto that O, so the ring is poorer, and an electrophile wants electrons."
+            },
+            {
+              "id": "donate",
+              "text": "The C=O oxygen donates its lone pairs",
+              "why": "That O is not bonded to the ring. Only a pair on the atom bonded to the ring can donate."
+            },
+            {
+              "id": "ch3",
+              "text": "Its CH3 pushes density into the ring",
+              "why": "The CH3 sits on the C=O carbon, not on the ring. The group's effect comes from the C=O."
+            }
+          ]
+        }
+      },
+      "explanation": "Look at the atom bonded to the ring. Here it is the C=O carbon, so the group withdraws by resonance and the ring reacts more slowly. It is the same C=O that took phenoxide's charge in 4-hydroxybenzaldehyde.",
+      "provenance": "scripts/u2_tools_pools.py: SMARTS class of the atom bonded to the ring: res_withdrawer. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qc-space-aromatic",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qc-space-aromatic",
+          "node": "u2-quiz-c",
+          "conceptIds": [
+            "aromaticity",
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Phenol and cyclohexa-2,4-dien-1-ol each have an O-H on a six ring. Pick the stronger acid.",
+          "brief": "Take H+ off each O-H. Where can each base put its charge.",
+          "correctOptionId": "ph",
+          "options": [
+            {
+              "id": "di",
+              "text": "The dienol, its ring has two C=C",
+              "why": "The two C=C cannot help. The O sits on an sp3 carbon, so the base's charge has no path into them."
+            },
+            {
+              "id": "ph",
+              "text": "Phenol",
+              "why": "Its O is bonded to an aromatic ring carbon, so phenoxide spreads its charge onto 3 ring carbons. The dienol's base keeps it all on O."
+            },
+            {
+              "id": "di_loss",
+              "text": "The dienol, it has no aromatic ring to lose",
+              "why": "Phenoxide keeps its aromatic ring. The ring is what spreads the charge, so it helps phenol."
+            }
+          ]
+        }
+      },
+      "explanation": "Argue on the base. Phenoxide's O sits on an aromatic ring and resonance spreads its charge round it. The dienol's O sits on an sp3 carbon, which breaks the path, so its alkoxide holds the charge on O alone.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: phenoxide's charge reaches 3 ring carbons, the dienolate's 0; the course pKa table classes them phenol and alcohol. OpenStax Organic Chemistry 17.2, Table 17.1 and Worked Example 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qc-priority",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qc-priority",
+          "node": "u2-quiz-c",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Name this compound.",
+          "correctOptionId": "four",
+          "options": [
+            {
+              "id": "carboxy",
+              "text": "4-Carboxyphenol",
+              "why": "That makes phenol the parent. The acid outranks the OH, so the parent is benzoic acid."
+            },
+            {
+              "id": "two",
+              "text": "2-Hydroxybenzoic acid",
+              "why": "C2 is next door to the acid carbon. Here the OH is straight across, at C4."
+            },
+            {
+              "id": "four",
+              "text": "4-Hydroxybenzoic acid",
+              "why": "The acid sets the parent, benzoic acid, and its carbon is C1. The OH becomes the prefix hydroxy, straight across at C4."
+            }
+          ]
+        }
+      },
+      "explanation": "Suffix priority sets the parent. A carboxylic acid outranks an OH, so this is a benzoic acid with the OH as the prefix hydroxy, at C4.",
+      "provenance": "scripts/u2_tools_pools.py: SMARTS priority scan finds carboxylic acid; ring path para; name checked by OPSIN. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qc-halogen",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qc-halogen",
+          "node": "u2-quiz-c",
+          "conceptIds": [
+            "u2-ewg-edg",
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Bromobenzene meets an electrophile. Pick its speed against benzene, and where it attacks.",
+          "correctOptionId": "slow_op",
+          "options": [
+            {
+              "id": "fast_op",
+              "text": "Faster, at ortho and para",
+              "why": "Br's lone pair does send attack ortho and para, but its pull through the sigma bond wins for speed. The ring is slower."
+            },
+            {
+              "id": "slow_m",
+              "text": "Slower, at meta",
+              "why": "Br is slow like a withdrawer, but its lone pair still donates to ortho and para. Meta gets no help."
+            },
+            {
+              "id": "slow_op",
+              "text": "Slower, at ortho and para",
+              "why": "Br pulls through the sigma bond, which slows the ring. Its lone pair still donates to ortho and para, so attack goes there."
+            }
+          ]
+        }
+      },
+      "explanation": "A halogen does two things at once. Its pull sets the speed, a little slower than benzene. Its lone pair sets the place, ortho and para.",
+      "provenance": "scripts/u2_tools_pools.py: ring path parity: Br's lone pair reaches ['ortho', 'para']. OpenStax Organic Chemistry 16.4 and 16.5 (CC BY-NC-SA), read as a check only. NEEDS OWNER CHECK: the halogen anomaly (pull wins for rate) is authored, as in u2t-ewg-halogen.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qc-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u2-qc-draw",
+          "node": "u2-quiz-c",
+          "conceptIds": [
+            "iupac_nomenclature"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Draw 2-chloro-4-nitrophenol.",
+          "brief": "OH names the parent, phenol, so its carbon is C1. Count round to C2 and C4.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 34.9,
+                  "y1": 58.5,
+                  "x2": 34.9,
+                  "y2": 29.5
+                },
+                {
+                  "x1": 34.9,
+                  "y1": 29.5,
+                  "x2": 60.0,
+                  "y2": 15.0,
+                  "order": 2
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 15.0,
+                  "x2": 85.1,
+                  "y2": 29.5
+                },
+                {
+                  "x1": 85.1,
+                  "y1": 29.5,
+                  "x2": 85.1,
+                  "y2": 58.5,
+                  "order": 2
+                },
+                {
+                  "x1": 85.1,
+                  "y1": 58.5,
+                  "x2": 60.0,
+                  "y2": 73.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 73.0,
+                  "x2": 34.9,
+                  "y2": 58.5,
+                  "order": 2
+                }
+              ]
+            },
+            "name": "benzene, the parent ring",
+            "large": true
+          },
+          "answer": {
+            "smiles": "O=[N+]([O-])c1ccc(O)c(Cl)c1",
+            "inchi": "InChI=1S/C6H4ClNO3/c7-5-3-4(8(10)11)1-2-6(5)9/h1-3,9H",
+            "name": "2-chloro-4-nitrophenol",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 33.8,
+                  "y1": 54.2,
+                  "x2": 35.9,
+                  "y2": 55.5,
+                  "order": 2
+                },
+                {
+                  "x1": 41.1,
+                  "y1": 64.5,
+                  "x2": 41.1,
+                  "y2": 67.0
+                },
+                {
+                  "x1": 46.3,
+                  "y1": 55.5,
+                  "x2": 53.7,
+                  "y2": 51.3
+                },
+                {
+                  "x1": 53.7,
+                  "y1": 51.3,
+                  "x2": 66.3,
+                  "y2": 58.5
+                },
+                {
+                  "x1": 66.3,
+                  "y1": 58.5,
+                  "x2": 78.8,
+                  "y2": 51.3,
+                  "order": 2
+                },
+                {
+                  "x1": 78.8,
+                  "y1": 51.3,
+                  "x2": 78.8,
+                  "y2": 36.8
+                },
+                {
+                  "x1": 78.8,
+                  "y1": 36.8,
+                  "x2": 86.2,
+                  "y2": 32.5
+                },
+                {
+                  "x1": 78.8,
+                  "y1": 36.8,
+                  "x2": 66.3,
+                  "y2": 29.5,
+                  "order": 2
+                },
+                {
+                  "x1": 66.3,
+                  "y1": 29.5,
+                  "x2": 66.3,
+                  "y2": 21.0
+                },
+                {
+                  "x1": 66.3,
+                  "y1": 29.5,
+                  "x2": 53.7,
+                  "y2": 36.7
+                },
+                {
+                  "x1": 53.7,
+                  "y1": 36.7,
+                  "x2": 53.7,
+                  "y2": 51.3,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 28.6,
+                  "y": 56.2,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 41.1,
+                  "y": 63.5,
+                  "t": "N",
+                  "size": 13
+                },
+                {
+                  "x": 51.1,
+                  "y": 63.0,
+                  "t": "+",
+                  "size": 15
+                },
+                {
+                  "x": 41.1,
+                  "y": 78.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 51.1,
+                  "y": 77.5,
+                  "t": "−",
+                  "size": 15
+                },
+                {
+                  "x": 86.9,
+                  "y": 34.5,
+                  "t": "OH",
+                  "size": 13,
+                  "anchor": "start"
+                },
+                {
+                  "x": 66.3,
+                  "y": 20.0,
+                  "t": "Cl",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "OH on the ring makes phenol, and its carbon is C1. Cl goes next door at C2 and NO2 straight across at C4.",
+          "lookAt": "Put the OH on one ring carbon. Put Cl on the carbon beside it, and NO2 on the carbon across from the OH."
+        }
+      },
+      "explanation": "With three groups on the ring, numbers replace ortho, meta and para. The parent group is C1, and the others take the lowest numbers.",
+      "provenance": "scripts/u2_tools_pools.py: name checked by OPSIN; ring positions measured from the OH carbon with RDKit; graded on RDKit's standard InChI. OpenStax Organic Chemistry 15.1 and 17.1 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+  ],
 };
+
+/** Four of the Stage A quiz's items (u2-quiz-a, 30 Nov 2026). Not a pool: content/u2energy/pools.ts puts them in play order beside its two diagram items. */
+export const U2T_QUIZ_A: readonly PoolEntry[] = [
+    ladder({
+      "id": "u2-qa-ind-rank",
+      "node": "u2-quiz-a",
+      "problemId": "u2t-u2-qa-ind-rank",
+      "topic": "pka_and_acidity",
+      "difficulty": 1100,
+      "problemPrompt": "Rank 2-, 3- and 4-chlorobutanoic acid by acidity, strongest first.",
+      "criterionText": "strongest acid",
+      "items": [
+        {
+          "id": "c2",
+          "text": "2-Chlorobutanoic acid"
+        },
+        {
+          "id": "c3",
+          "text": "3-Chlorobutanoic acid"
+        },
+        {
+          "id": "c4",
+          "text": "4-Chlorobutanoic acid"
+        }
+      ],
+      "order": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "solution": {
+        "whatHappened": "2-Chloro, then 3-chloro, then 4-chlorobutanoic acid.",
+        "why": "Induction fades with every sigma bond it passes, so the nearest Cl steadies the carboxylate most.",
+        "lookAt": "Count the bonds from Cl to the acid carbon in each."
+      },
+      "distractors": [
+        {
+          "id": "reversed",
+          "cause": "ordering_is_reversed",
+          "order": [
+            "c4",
+            "c3",
+            "c2"
+          ],
+          "explanation": {
+            "whatHappened": "The right ladder read from the other end.",
+            "why": "Each step is right, but the track wants the strongest acid first.",
+            "lookAt": "Put 2-chlorobutanoic acid first."
+          }
+        },
+        {
+          "id": "swap",
+          "cause": "ordering_one_adjacent_pair_swapped",
+          "order": [
+            "c3",
+            "c2",
+            "c4"
+          ],
+          "explanation": {
+            "whatHappened": "3-Chloro went in above 2-chloro.",
+            "why": "The Cl next to the acid group is closer to the charge, so it pulls harder.",
+            "lookAt": "Compare the two nearest Cl."
+          }
+        }
+      ],
+      "beat": {
+        "conceptIds": [
+          "u2-induction"
+        ],
+        "prompt": "Rank these acids, strongest first.",
+        "brief": "Draw each base. The charge sits on the same CO2 minus each time, so look at where the Cl is.",
+        "criterion": "acidity",
+        "direction": "descending",
+        "notes": {
+          "c2": "Cl sits on the carbon next to the acid group, the closest of the three. Its pull steadies the carboxylate most.",
+          "c3": "Cl is one bond farther out. The pull fades over that bond, so it helps less.",
+          "c4": "Cl is at the far end of the chain. Little of its pull is left by the time it reaches the carboxylate."
+        }
+      },
+      "trackEnds": {
+        "first": "Strongest acid",
+        "last": "Weakest acid"
+      },
+      "meanings": [
+        {
+          "id": "reversed",
+          "cause": "order_fully_reversed"
+        },
+        {
+          "id": "swap",
+          "cause": "order_adjacent_pair_swapped"
+        }
+      ],
+      "explanation": "Acidity is argued on the conjugate base. The charge is the same carboxylate in all three, so the only difference is how far away the Cl is. The closer it sits, the more it steadies the base.",
+      "provenance": "scripts/u2_tools_pools.py: graph distance from Cl to the carboxyl carbon: {'c2': 2, 'c3': 3, 'c4': 4}; the order follows the distance rule taught in u2-induction. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only."
+    }),
+    {
+      "id": "u2-qa-keq-side",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qa-keq-side",
+          "node": "u2-quiz-a",
+          "conceptIds": [
+            "u2-keq-pka"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Ethanol meets the amide ion, NH₂⁻ (pKa: ethanol 16, ammonia 35). Pick the favoured side.",
+          "brief": "Find the acid you start with and the acid you would make. The weaker one holds the proton.",
+          "correctOptionId": "products",
+          "options": [
+            {
+              "id": "products",
+              "text": "Products",
+              "why": "The acid formed is the weaker of the two. A weaker acid holds its proton more tightly. That is why the proton ends up on the product side."
+            },
+            {
+              "id": "reactants",
+              "text": "Reactants",
+              "why": "The acid consumed is the weaker of the two. Because it holds its proton better, the equilibrium stays on the reactant side."
+            },
+            {
+              "id": "even",
+              "text": "An even mix",
+              "why": "Because the two acids differ in strength, the mix cannot be even. It leans toward the weaker acid."
+            }
+          ]
+        }
+      },
+      "explanation": "The acid on the left is ethanol, pKa 16. The acid on the right is ammonia, pKa 35. Ammonia has the higher pKa, so it is the weaker acid and the products win. Keq ≈ 10^(35 − 16) = 10^19, so the step runs one way.",
+      "provenance": "scripts/u2_tools_pools.py: course pKa from packages/curriculum pka.ts: acid consumed alcohol 16.0, acid formed amine_nh 35.0. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qa-space-u1-anion",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qa-space-u1-anion",
+          "node": "u2-quiz-a",
+          "conceptIds": [
+            "conjugate_base_stability_argument",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Propene and propane each have a CH3. Pick the CH3 whose H comes off more easily.",
+          "brief": "Take the H off each CH3 and ask where the base's charge can go.",
+          "correctOptionId": "ene",
+          "options": [
+            {
+              "id": "same",
+              "text": "They are alike, both are sp3 CH3",
+              "why": "The CH3 carbons match, but the bases they leave do not. Judge the base."
+            },
+            {
+              "id": "ene",
+              "text": "Propene's CH3",
+              "why": "Its base is the allyl anion from Unit 1. The charge spreads over 2 carbons through the C=C, so that base is steadier."
+            },
+            {
+              "id": "ane",
+              "text": "Propane's CH3",
+              "why": "Its base keeps the charge on 1 carbon, with no pi bond next door to share it."
+            }
+          ]
+        }
+      },
+      "explanation": "Argue on the base, as in the induction lesson. Taking H+ from propene's CH3 leaves the allyl anion, whose charge resonance spreads over 2 carbons, the Unit 1 allylic picture. Propane's base holds its charge on one carbon. The steadier base belongs to the stronger acid.",
+      "provenance": "scripts/u2_tools_pools.py: RDKit ResonanceMolSupplier: the allyl anion carries the charge on 2 carbons, the propyl anion on 1. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u2-qa-why-cb",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u2-qa-why-cb",
+          "node": "u2-quiz-a",
+          "conceptIds": [
+            "u2-induction",
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "2,2,2-Trifluoroethanol is a stronger acid than ethanol. Pick the reason.",
+          "correctOptionId": "base",
+          "options": [
+            {
+              "id": "bond",
+              "text": "The F atoms weaken the O-H bond",
+              "why": "A common mix-up. The two O-H bonds are much alike. What differs is the base each alcohol leaves."
+            },
+            {
+              "id": "base",
+              "text": "Three F pull on the alkoxide's charge",
+              "why": "Each F sits 3 bonds from the O. Their pull adds up and spreads the alkoxide's negative charge, so that base is steadier."
+            },
+            {
+              "id": "give",
+              "text": "CF3 pushes electrons onto the O",
+              "why": "F is more electronegative than carbon, so CF3 pulls electrons away. A push would make the base less steady."
+            }
+          ]
+        }
+      },
+      "explanation": "Acidity is argued on the conjugate base. Three F close to the O pull charge off the alkoxide, which steadies it. A steadier base means a stronger acid.",
+      "provenance": "scripts/u2_tools_pools.py: graph distance F to O 3 bonds, three F; the order matches the textbook reference values (about 12 against about 16), never shown. OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+];
 
 /** The drawing beside each MCQ, keyed by beat id. */
 export const U2T_VISUALS: Readonly<Record<string, McqVisual>> = {
@@ -4871,6 +6819,953 @@ export const U2T_VISUALS: Readonly<Record<string, McqVisual>> = {
     "name": "chlorobenzene",
     "large": true
   },
+  "u2-phen-worked": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 66.4,
+            "y1": 21.0,
+            "x2": 66.3,
+            "y2": 29.5,
+            "order": 3
+          },
+          {
+            "x1": 66.3,
+            "y1": 29.5,
+            "x2": 66.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 66.3,
+            "y1": 44.0,
+            "x2": 78.9,
+            "y2": 51.3,
+            "order": 2
+          },
+          {
+            "x1": 78.9,
+            "y1": 51.3,
+            "x2": 78.8,
+            "y2": 65.8
+          },
+          {
+            "x1": 78.8,
+            "y1": 65.8,
+            "x2": 66.3,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 66.3,
+            "y1": 73.0,
+            "x2": 53.7,
+            "y2": 65.7
+          },
+          {
+            "x1": 53.7,
+            "y1": 65.7,
+            "x2": 46.3,
+            "y2": 70.0
+          },
+          {
+            "x1": 53.7,
+            "y1": 65.7,
+            "x2": 53.7,
+            "y2": 51.2,
+            "order": 2
+          },
+          {
+            "x1": 53.7,
+            "y1": 51.2,
+            "x2": 66.3,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 66.4,
+            "y": 20.0,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 41.1,
+            "y": 77.9,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 51.1,
+            "y": 77.4,
+            "t": "−",
+            "size": 15
+          }
+        ]
+      },
+      "name": "3-cyanophenoxide"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 17.2,
+            "y1": 19.5,
+            "x2": 31.2,
+            "y2": 27.5,
+            "order": 3
+          },
+          {
+            "x1": 31.2,
+            "y1": 27.5,
+            "x2": 50.4,
+            "y2": 38.4
+          },
+          {
+            "x1": 50.4,
+            "y1": 38.4,
+            "x2": 69.5,
+            "y2": 27.3
+          },
+          {
+            "x1": 69.5,
+            "y1": 27.3,
+            "x2": 88.7,
+            "y2": 38.2,
+            "order": 2
+          },
+          {
+            "x1": 88.7,
+            "y1": 38.2,
+            "x2": 88.8,
+            "y2": 60.3
+          },
+          {
+            "x1": 88.8,
+            "y1": 60.3,
+            "x2": 102.8,
+            "y2": 68.2
+          },
+          {
+            "x1": 88.8,
+            "y1": 60.3,
+            "x2": 69.7,
+            "y2": 71.4,
+            "order": 2
+          },
+          {
+            "x1": 69.7,
+            "y1": 71.4,
+            "x2": 50.5,
+            "y2": 60.5
+          },
+          {
+            "x1": 50.5,
+            "y1": 60.5,
+            "x2": 50.4,
+            "y2": 38.4,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 12.0,
+            "y": 21.6,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 108.0,
+            "y": 76.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 118.0,
+            "y": 75.7,
+            "t": "−",
+            "size": 15
+          }
+        ]
+      },
+      "name": "4-cyanophenoxide"
+    },
+    "large": true
+  },
+  "u2-phen-meet-why": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "phenol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "cyclohexanol"
+    },
+    "large": true
+  },
+  "u2-phen-meet-reach": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 27.5,
+          "y1": 70.0,
+          "x2": 47.4,
+          "y2": 58.5
+        },
+        {
+          "x1": 47.4,
+          "y1": 58.5,
+          "x2": 47.5,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 47.5,
+          "y1": 29.5,
+          "x2": 72.6,
+          "y2": 15.0
+        },
+        {
+          "x1": 72.6,
+          "y1": 15.0,
+          "x2": 97.7,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 97.7,
+          "y1": 29.5,
+          "x2": 97.7,
+          "y2": 58.5
+        },
+        {
+          "x1": 97.7,
+          "y1": 58.5,
+          "x2": 72.5,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 72.5,
+          "y1": 73.0,
+          "x2": 47.4,
+          "y2": 58.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 22.3,
+          "y": 78.0,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 32.3,
+          "y": 77.5,
+          "t": "−",
+          "size": 15
+        }
+      ]
+    },
+    "name": "phenoxide",
+    "large": true
+  },
+  "u2-phen-why-base": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "phenol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 22.3,
+            "y": 78.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 32.3,
+            "y": 77.5,
+            "t": "−",
+            "size": 15
+          }
+        ]
+      },
+      "name": "phenoxide"
+    },
+    "large": true
+  },
+  "u2-phen-cresol": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "phenol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 12.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8
+          },
+          {
+            "x1": 36.0,
+            "y1": 57.8,
+            "x2": 36.0,
+            "y2": 30.1
+          },
+          {
+            "x1": 36.0,
+            "y1": 30.1,
+            "x2": 60.0,
+            "y2": 16.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 16.3,
+            "x2": 84.0,
+            "y2": 30.2
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 102.8,
+            "y2": 19.3
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 84.0,
+            "y2": 57.9,
+            "order": 2
+          },
+          {
+            "x1": 84.0,
+            "y1": 57.9,
+            "x2": 60.0,
+            "y2": 71.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 103.5,
+            "y": 21.3,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "4-methylphenol"
+    },
+    "large": true
+  },
+  "u2-phen-ald-para": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "phenol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 93.5,
+            "y1": 21.0,
+            "x2": 93.5,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 93.5,
+            "y1": 34.3,
+            "x2": 76.7,
+            "y2": 44.0
+          },
+          {
+            "x1": 76.7,
+            "y1": 44.0,
+            "x2": 76.7,
+            "y2": 63.3
+          },
+          {
+            "x1": 76.7,
+            "y1": 63.3,
+            "x2": 60.0,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 73.0,
+            "x2": 43.2,
+            "y2": 63.3
+          },
+          {
+            "x1": 43.2,
+            "y1": 63.3,
+            "x2": 31.7,
+            "y2": 70.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 63.3,
+            "x2": 43.3,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 43.3,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 34.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.3,
+            "x2": 76.7,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 93.5,
+            "y": 20.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 31.0,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "4-hydroxybenzaldehyde"
+    },
+    "large": true
+  },
+  "u2-phen-slip-place": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 76.4,
+            "y1": 18.0,
+            "x2": 67.2,
+            "y2": 23.3,
+            "order": 2
+          },
+          {
+            "x1": 67.2,
+            "y1": 23.3,
+            "x2": 67.2,
+            "y2": 39.8
+          },
+          {
+            "x1": 67.2,
+            "y1": 39.8,
+            "x2": 81.5,
+            "y2": 48.2,
+            "order": 2
+          },
+          {
+            "x1": 81.5,
+            "y1": 48.2,
+            "x2": 81.5,
+            "y2": 64.7
+          },
+          {
+            "x1": 81.5,
+            "y1": 64.7,
+            "x2": 67.1,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 67.1,
+            "y1": 73.0,
+            "x2": 52.8,
+            "y2": 64.7
+          },
+          {
+            "x1": 52.8,
+            "y1": 64.7,
+            "x2": 43.6,
+            "y2": 70.0
+          },
+          {
+            "x1": 52.8,
+            "y1": 64.7,
+            "x2": 52.8,
+            "y2": 48.1,
+            "order": 2
+          },
+          {
+            "x1": 52.8,
+            "y1": 48.1,
+            "x2": 67.2,
+            "y2": 39.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 81.6,
+            "y": 20.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 38.4,
+            "y": 77.9,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 48.4,
+            "y": 77.4,
+            "t": "−",
+            "size": 15
+          }
+        ]
+      },
+      "name": "3-formylphenoxide"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 93.5,
+            "y1": 21.0,
+            "x2": 93.5,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 93.5,
+            "y1": 34.3,
+            "x2": 76.7,
+            "y2": 44.0
+          },
+          {
+            "x1": 76.7,
+            "y1": 44.0,
+            "x2": 76.7,
+            "y2": 63.3
+          },
+          {
+            "x1": 76.7,
+            "y1": 63.3,
+            "x2": 60.0,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 73.0,
+            "x2": 43.2,
+            "y2": 63.3
+          },
+          {
+            "x1": 43.2,
+            "y1": 63.3,
+            "x2": 31.7,
+            "y2": 70.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 63.3,
+            "x2": 43.3,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 43.3,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 34.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.3,
+            "x2": 76.7,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 93.5,
+            "y": 20.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 26.5,
+            "y": 78.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 36.5,
+            "y": 77.5,
+            "t": "−",
+            "size": 15
+          }
+        ]
+      },
+      "name": "4-formylphenoxide"
+    },
+    "large": true
+  },
   "u2t-np-meet-why": {
     "kind": "structure",
     "figure": {
@@ -5428,6 +8323,1943 @@ export const U2T_VISUALS: Readonly<Record<string, McqVisual>> = {
       ]
     },
     "name": "the compound to name",
+    "large": true
+  },
+  "u2-ind-worked": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 12.0,
+            "y1": 64.7,
+            "x2": 36.0,
+            "y2": 50.9
+          },
+          {
+            "x1": 36.0,
+            "y1": 50.9,
+            "x2": 36.1,
+            "y2": 29.1
+          },
+          {
+            "x1": 36.0,
+            "y1": 50.9,
+            "x2": 60.0,
+            "y2": 64.8
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.8,
+            "x2": 84.0,
+            "y2": 51.0
+          },
+          {
+            "x1": 84.0,
+            "y1": 51.0,
+            "x2": 84.1,
+            "y2": 29.2,
+            "order": 2
+          },
+          {
+            "x1": 84.0,
+            "y1": 51.0,
+            "x2": 102.8,
+            "y2": 61.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.1,
+            "y": 28.1,
+            "t": "F",
+            "size": 13
+          },
+          {
+            "x": 84.1,
+            "y": 28.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 103.5,
+            "y": 69.9,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "3-fluorobutanoic acid"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 19.8,
+            "y1": 49.9,
+            "x2": 39.9,
+            "y2": 38.3
+          },
+          {
+            "x1": 39.9,
+            "y1": 38.3,
+            "x2": 60.0,
+            "y2": 49.8
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.8,
+            "x2": 60.0,
+            "y2": 67.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.8,
+            "x2": 80.1,
+            "y2": 38.2
+          },
+          {
+            "x1": 80.1,
+            "y1": 38.2,
+            "x2": 80.0,
+            "y2": 21.0,
+            "order": 2
+          },
+          {
+            "x1": 80.1,
+            "y1": 38.2,
+            "x2": 95.0,
+            "y2": 46.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 78.0,
+            "t": "F",
+            "size": 13
+          },
+          {
+            "x": 80.0,
+            "y": 20.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 95.7,
+            "y": 54.7,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "2-fluorobutanoic acid"
+    },
+    "large": true
+  },
+  "u2-ind-slip-bond": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 32.3,
+            "y1": 67.9,
+            "x2": 60.1,
+            "y2": 52.0
+          },
+          {
+            "x1": 60.1,
+            "y1": 52.0,
+            "x2": 60.2,
+            "y2": 26.0,
+            "order": 2
+          },
+          {
+            "x1": 60.1,
+            "y1": 52.0,
+            "x2": 82.5,
+            "y2": 65.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.2,
+            "y": 25.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 83.2,
+            "y": 73.0,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "acetic acid"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 96.4,
+            "y1": 65.0,
+            "x2": 73.9,
+            "y2": 52.0
+          },
+          {
+            "x1": 73.9,
+            "y1": 52.0,
+            "x2": 73.8,
+            "y2": 26.0,
+            "order": 2
+          },
+          {
+            "x1": 73.9,
+            "y1": 52.0,
+            "x2": 46.1,
+            "y2": 68.0
+          },
+          {
+            "x1": 46.1,
+            "y1": 68.0,
+            "x2": 23.6,
+            "y2": 55.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 97.1,
+            "y": 73.0,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          },
+          {
+            "x": 73.8,
+            "y": 25.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 18.4,
+            "y": 57.0,
+            "t": "F",
+            "size": 13
+          }
+        ]
+      },
+      "name": "fluoroacetic acid"
+    },
+    "large": true
+  },
+  "u2-ind-slip-far": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 96.4,
+            "y1": 65.0,
+            "x2": 73.9,
+            "y2": 52.0
+          },
+          {
+            "x1": 73.9,
+            "y1": 52.0,
+            "x2": 73.8,
+            "y2": 26.0,
+            "order": 2
+          },
+          {
+            "x1": 73.9,
+            "y1": 52.0,
+            "x2": 46.1,
+            "y2": 68.0
+          },
+          {
+            "x1": 46.1,
+            "y1": 68.0,
+            "x2": 23.6,
+            "y2": 55.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 97.1,
+            "y": 73.0,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          },
+          {
+            "x": 73.8,
+            "y": 25.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 18.4,
+            "y": 57.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "chloroacetic acid"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.8,
+            "y1": 57.6,
+            "x2": 88.8,
+            "y2": 49.5
+          },
+          {
+            "x1": 88.8,
+            "y1": 49.5,
+            "x2": 88.8,
+            "y2": 33.4,
+            "order": 2
+          },
+          {
+            "x1": 88.8,
+            "y1": 49.5,
+            "x2": 69.6,
+            "y2": 60.6
+          },
+          {
+            "x1": 69.6,
+            "y1": 60.6,
+            "x2": 50.4,
+            "y2": 49.5
+          },
+          {
+            "x1": 50.4,
+            "y1": 49.5,
+            "x2": 31.2,
+            "y2": 60.6
+          },
+          {
+            "x1": 31.2,
+            "y1": 60.6,
+            "x2": 17.2,
+            "y2": 52.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 103.5,
+            "y": 65.6,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          },
+          {
+            "x": 88.8,
+            "y": 32.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 12.0,
+            "y": 54.6,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-chlorobutanoic acid"
+    },
+    "large": true
+  },
+  "u2-keq-worked": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 50.8,
+            "y1": 18.0,
+            "x2": 60.0,
+            "y2": 23.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 23.3,
+            "x2": 69.1,
+            "y2": 18.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 23.3,
+            "x2": 60.0,
+            "y2": 39.9
+          },
+          {
+            "x1": 60.0,
+            "y1": 39.9,
+            "x2": 74.4,
+            "y2": 48.1,
+            "order": 2
+          },
+          {
+            "x1": 74.4,
+            "y1": 48.1,
+            "x2": 74.4,
+            "y2": 64.7
+          },
+          {
+            "x1": 74.4,
+            "y1": 64.7,
+            "x2": 60.1,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 60.1,
+            "y1": 73.0,
+            "x2": 45.7,
+            "y2": 64.7
+          },
+          {
+            "x1": 45.7,
+            "y1": 64.7,
+            "x2": 45.7,
+            "y2": 48.2,
+            "order": 2
+          },
+          {
+            "x1": 45.7,
+            "y1": 48.2,
+            "x2": 60.0,
+            "y2": 39.9
+          }
+        ],
+        "labels": [
+          {
+            "x": 50.1,
+            "y": 20.1,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 74.3,
+            "y": 20.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzoic acid"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 44.0,
+            "y1": 44.0,
+            "x2": 70.0,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 71.5,
+            "y": 49.0,
+            "t": "NH_2",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "methylamine"
+    },
+    "large": true
+  },
+  "u2-keq-slip-stronger": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 32.3,
+            "y1": 67.9,
+            "x2": 60.1,
+            "y2": 52.0
+          },
+          {
+            "x1": 60.1,
+            "y1": 52.0,
+            "x2": 60.2,
+            "y2": 26.0,
+            "order": 2
+          },
+          {
+            "x1": 60.1,
+            "y1": 52.0,
+            "x2": 82.5,
+            "y2": 65.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.2,
+            "y": 25.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 83.2,
+            "y": 73.0,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "acetic acid"
+    },
+    "b": {
+      "figure": {
+        "bonds": [],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 50.0,
+            "t": "OH⁻",
+            "size": 22
+          }
+        ]
+      },
+      "name": "hydroxide"
+    },
+    "large": true
+  },
+  "u2-keq-slip-zero": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 87.7,
+            "y1": 68.0,
+            "x2": 60.1,
+            "y2": 52.0
+          },
+          {
+            "x1": 60.1,
+            "y1": 52.0,
+            "x2": 32.3,
+            "y2": 67.9
+          },
+          {
+            "x1": 60.1,
+            "y1": 52.0,
+            "x2": 60.2,
+            "y2": 26.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.2,
+            "y": 25.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "acetone"
+    },
+    "b": {
+      "figure": {
+        "bonds": [],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 50.0,
+            "t": "OH⁻",
+            "size": 22
+          }
+        ]
+      },
+      "name": "hydroxide"
+    },
+    "large": true
+  },
+  "u2-res-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 22.3,
+          "y1": 73.0,
+          "x2": 47.4,
+          "y2": 58.5
+        },
+        {
+          "x1": 47.4,
+          "y1": 58.5,
+          "x2": 47.5,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 47.5,
+          "y1": 29.5,
+          "x2": 72.6,
+          "y2": 15.0
+        },
+        {
+          "x1": 72.6,
+          "y1": 15.0,
+          "x2": 97.7,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 97.7,
+          "y1": 29.5,
+          "x2": 97.7,
+          "y2": 58.5
+        },
+        {
+          "x1": 97.7,
+          "y1": 58.5,
+          "x2": 72.5,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 72.5,
+          "y1": 73.0,
+          "x2": 47.4,
+          "y2": 58.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 14.3,
+          "y": 77.2,
+          "t": "+",
+          "size": 15
+        }
+      ]
+    },
+    "name": "benzyl cation",
+    "large": true
+  },
+  "u2-res-slip-flip": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 34.9,
+          "y1": 58.5,
+          "x2": 34.9,
+          "y2": 29.5
+        },
+        {
+          "x1": 34.9,
+          "y1": 29.5,
+          "x2": 60.0,
+          "y2": 15.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 15.0,
+          "x2": 85.1,
+          "y2": 29.5
+        },
+        {
+          "x1": 85.1,
+          "y1": 29.5,
+          "x2": 85.1,
+          "y2": 58.5,
+          "order": 2
+        },
+        {
+          "x1": 85.1,
+          "y1": 58.5,
+          "x2": 60.0,
+          "y2": 73.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 73.0,
+          "x2": 34.9,
+          "y2": 58.5,
+          "order": 2
+        }
+      ]
+    },
+    "name": "benzene",
+    "large": true
+  },
+  "u2-res-slip-every": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 22.3,
+          "y1": 73.0,
+          "x2": 47.4,
+          "y2": 58.5
+        },
+        {
+          "x1": 47.4,
+          "y1": 58.5,
+          "x2": 47.5,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 47.5,
+          "y1": 29.5,
+          "x2": 72.6,
+          "y2": 15.0
+        },
+        {
+          "x1": 72.6,
+          "y1": 15.0,
+          "x2": 97.7,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 97.7,
+          "y1": 29.5,
+          "x2": 97.7,
+          "y2": 58.5
+        },
+        {
+          "x1": 97.7,
+          "y1": 58.5,
+          "x2": 72.5,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 72.5,
+          "y1": 73.0,
+          "x2": 47.4,
+          "y2": 58.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 14.3,
+          "y": 77.2,
+          "t": "+",
+          "size": 15
+        }
+      ]
+    },
+    "name": "benzyl cation",
+    "large": true
+  },
+  "u2-ewg-worked": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 69.2,
+            "y1": 18.0,
+            "x2": 60.0,
+            "y2": 23.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 23.3,
+            "x2": 60.0,
+            "y2": 39.8
+          },
+          {
+            "x1": 60.0,
+            "y1": 39.8,
+            "x2": 45.6,
+            "y2": 48.1,
+            "order": 2
+          },
+          {
+            "x1": 45.6,
+            "y1": 48.1,
+            "x2": 45.6,
+            "y2": 64.7
+          },
+          {
+            "x1": 45.6,
+            "y1": 64.7,
+            "x2": 59.9,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 59.9,
+            "y1": 73.0,
+            "x2": 74.3,
+            "y2": 64.7
+          },
+          {
+            "x1": 74.3,
+            "y1": 64.7,
+            "x2": 74.3,
+            "y2": 48.2,
+            "order": 2
+          },
+          {
+            "x1": 74.3,
+            "y1": 48.2,
+            "x2": 60.0,
+            "y2": 39.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 74.4,
+            "y": 20.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "benzaldehyde"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 45.6,
+            "y1": 72.9,
+            "x2": 54.8,
+            "y2": 67.7
+          },
+          {
+            "x1": 65.2,
+            "y1": 67.7,
+            "x2": 74.3,
+            "y2": 73.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 58.7,
+            "x2": 60.0,
+            "y2": 48.1
+          },
+          {
+            "x1": 60.0,
+            "y1": 48.1,
+            "x2": 74.4,
+            "y2": 39.9,
+            "order": 2
+          },
+          {
+            "x1": 74.4,
+            "y1": 39.9,
+            "x2": 74.4,
+            "y2": 23.3
+          },
+          {
+            "x1": 74.4,
+            "y1": 23.3,
+            "x2": 60.1,
+            "y2": 15.0,
+            "order": 2
+          },
+          {
+            "x1": 60.1,
+            "y1": 15.0,
+            "x2": 45.7,
+            "y2": 23.3
+          },
+          {
+            "x1": 45.7,
+            "y1": 23.3,
+            "x2": 45.7,
+            "y2": 39.8,
+            "order": 2
+          },
+          {
+            "x1": 45.7,
+            "y1": 39.8,
+            "x2": 60.0,
+            "y2": 48.1
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 69.7,
+            "t": "N",
+            "size": 13
+          }
+        ]
+      },
+      "name": "N,N-dimethylaniline"
+    },
+    "large": true
+  },
+  "u2-ewg-slip-both": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 27.5,
+          "y1": 70.0,
+          "x2": 47.4,
+          "y2": 58.5
+        },
+        {
+          "x1": 47.4,
+          "y1": 58.5,
+          "x2": 47.5,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 47.5,
+          "y1": 29.5,
+          "x2": 72.6,
+          "y2": 15.0
+        },
+        {
+          "x1": 72.6,
+          "y1": 15.0,
+          "x2": 97.7,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 97.7,
+          "y1": 29.5,
+          "x2": 97.7,
+          "y2": 58.5
+        },
+        {
+          "x1": 97.7,
+          "y1": 58.5,
+          "x2": 72.5,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 72.5,
+          "y1": 73.0,
+          "x2": 47.4,
+          "y2": 58.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 22.3,
+          "y": 78.0,
+          "t": "Cl",
+          "size": 13
+        }
+      ]
+    },
+    "name": "chlorobenzene",
+    "large": true
+  },
+  "u2-ewg-slip-on": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 50.8,
+          "y1": 18.0,
+          "x2": 54.8,
+          "y2": 20.3
+        },
+        {
+          "x1": 65.2,
+          "y1": 20.3,
+          "x2": 69.1,
+          "y2": 18.0,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 29.3,
+          "x2": 60.0,
+          "y2": 39.9
+        },
+        {
+          "x1": 60.0,
+          "y1": 39.9,
+          "x2": 74.4,
+          "y2": 48.1,
+          "order": 2
+        },
+        {
+          "x1": 74.4,
+          "y1": 48.1,
+          "x2": 74.4,
+          "y2": 64.7
+        },
+        {
+          "x1": 74.4,
+          "y1": 64.7,
+          "x2": 60.1,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 60.1,
+          "y1": 73.0,
+          "x2": 45.7,
+          "y2": 64.7
+        },
+        {
+          "x1": 45.7,
+          "y1": 64.7,
+          "x2": 45.7,
+          "y2": 48.2,
+          "order": 2
+        },
+        {
+          "x1": 45.7,
+          "y1": 48.2,
+          "x2": 60.0,
+          "y2": 39.9
+        }
+      ],
+      "labels": [
+        {
+          "x": 45.6,
+          "y": 20.1,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 55.6,
+          "y": 19.6,
+          "t": "−",
+          "size": 15
+        },
+        {
+          "x": 60.0,
+          "y": 28.3,
+          "t": "N",
+          "size": 13
+        },
+        {
+          "x": 70.0,
+          "y": 27.8,
+          "t": "+",
+          "size": 15
+        },
+        {
+          "x": 74.3,
+          "y": 20.0,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "nitrobenzene",
+    "large": true
+  },
+  "u2-np-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 82.4,
+          "y1": 15.0,
+          "x2": 71.2,
+          "y2": 21.5
+        },
+        {
+          "x1": 71.2,
+          "y1": 21.5,
+          "x2": 65.2,
+          "y2": 18.0,
+          "order": 2
+        },
+        {
+          "x1": 71.2,
+          "y1": 21.5,
+          "x2": 71.2,
+          "y2": 34.4
+        },
+        {
+          "x1": 71.2,
+          "y1": 34.4,
+          "x2": 82.3,
+          "y2": 40.8
+        },
+        {
+          "x1": 82.3,
+          "y1": 40.8,
+          "x2": 82.3,
+          "y2": 53.7,
+          "order": 2
+        },
+        {
+          "x1": 82.3,
+          "y1": 53.7,
+          "x2": 71.1,
+          "y2": 60.1
+        },
+        {
+          "x1": 71.1,
+          "y1": 60.1,
+          "x2": 60.0,
+          "y2": 53.7,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 53.7,
+          "x2": 48.8,
+          "y2": 60.1
+        },
+        {
+          "x1": 48.8,
+          "y1": 60.1,
+          "x2": 42.8,
+          "y2": 56.6,
+          "order": 2
+        },
+        {
+          "x1": 48.8,
+          "y1": 60.1,
+          "x2": 48.8,
+          "y2": 67.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 53.7,
+          "x2": 60.0,
+          "y2": 40.8
+        },
+        {
+          "x1": 60.0,
+          "y1": 40.8,
+          "x2": 71.2,
+          "y2": 34.4,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 60.0,
+          "y": 20.0,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 37.6,
+          "y": 58.6,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 48.8,
+          "y": 78.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the compound to name",
+    "large": true
+  },
+  "u2-np-slip-alpha": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 23.3,
+          "y1": 18.0,
+          "x2": 34.9,
+          "y2": 24.7
+        },
+        {
+          "x1": 34.9,
+          "y1": 24.7,
+          "x2": 51.6,
+          "y2": 15.0
+        },
+        {
+          "x1": 51.6,
+          "y1": 15.0,
+          "x2": 68.4,
+          "y2": 24.7,
+          "order": 2
+        },
+        {
+          "x1": 68.4,
+          "y1": 24.7,
+          "x2": 68.4,
+          "y2": 44.0
+        },
+        {
+          "x1": 68.4,
+          "y1": 44.0,
+          "x2": 85.1,
+          "y2": 53.7
+        },
+        {
+          "x1": 85.1,
+          "y1": 53.7,
+          "x2": 96.7,
+          "y2": 47.0,
+          "order": 2
+        },
+        {
+          "x1": 85.1,
+          "y1": 53.7,
+          "x2": 85.2,
+          "y2": 67.0
+        },
+        {
+          "x1": 68.4,
+          "y1": 44.0,
+          "x2": 51.6,
+          "y2": 53.7,
+          "order": 2
+        },
+        {
+          "x1": 51.6,
+          "y1": 53.7,
+          "x2": 34.9,
+          "y2": 44.0
+        },
+        {
+          "x1": 34.9,
+          "y1": 44.0,
+          "x2": 34.9,
+          "y2": 24.7,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 18.1,
+          "y": 20.0,
+          "t": "Br",
+          "size": 13
+        },
+        {
+          "x": 101.9,
+          "y": 49.0,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 85.2,
+          "y": 78.0,
+          "t": "OH",
+          "size": 13
+        }
+      ]
+    },
+    "name": "the compound to name",
+    "large": true
+  },
+  "u2-np-slip-big": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 76.0,
+          "y1": 72.9,
+          "x2": 86.2,
+          "y2": 55.5
+        },
+        {
+          "x1": 86.2,
+          "y1": 55.5,
+          "x2": 96.2,
+          "y2": 73.0
+        },
+        {
+          "x1": 86.2,
+          "y1": 55.5,
+          "x2": 103.7,
+          "y2": 45.5
+        },
+        {
+          "x1": 86.2,
+          "y1": 55.5,
+          "x2": 68.8,
+          "y2": 45.3
+        },
+        {
+          "x1": 68.8,
+          "y1": 45.3,
+          "x2": 68.8,
+          "y2": 25.2,
+          "order": 2
+        },
+        {
+          "x1": 68.8,
+          "y1": 25.2,
+          "x2": 51.4,
+          "y2": 15.0
+        },
+        {
+          "x1": 51.4,
+          "y1": 15.0,
+          "x2": 33.9,
+          "y2": 25.0,
+          "order": 2
+        },
+        {
+          "x1": 33.9,
+          "y1": 25.0,
+          "x2": 33.8,
+          "y2": 45.2
+        },
+        {
+          "x1": 33.8,
+          "y1": 45.2,
+          "x2": 21.5,
+          "y2": 52.3
+        },
+        {
+          "x1": 33.8,
+          "y1": 45.2,
+          "x2": 51.2,
+          "y2": 55.4,
+          "order": 2
+        },
+        {
+          "x1": 51.2,
+          "y1": 55.4,
+          "x2": 68.8,
+          "y2": 45.3
+        }
+      ],
+      "labels": [
+        {
+          "x": 20.8,
+          "y": 60.2,
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "the compound to name",
+    "large": true
+  },
+  "u2-qa-keq-side": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 87.7,
+            "y1": 52.0,
+            "x2": 60.0,
+            "y2": 36.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 36.0,
+            "x2": 37.5,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.8,
+            "y": 57.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "ethanol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 50.0,
+            "t": "NH₂⁻",
+            "size": 22
+          }
+        ]
+      },
+      "name": "amide ion"
+    },
+    "large": true
+  },
+  "u2-qa-space-u1-anion": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 32.3,
+            "y1": 36.2,
+            "x2": 60.1,
+            "y2": 52.1
+          },
+          {
+            "x1": 60.1,
+            "y1": 52.1,
+            "x2": 87.7,
+            "y2": 35.9,
+            "order": 2
+          }
+        ]
+      },
+      "name": "propene"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 32.3,
+            "y1": 51.8,
+            "x2": 60.1,
+            "y2": 35.9
+          },
+          {
+            "x1": 60.1,
+            "y1": 35.9,
+            "x2": 87.7,
+            "y2": 52.1
+          }
+        ]
+      },
+      "name": "propane"
+    },
+    "large": true
+  },
+  "u2-qa-why-cb": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 87.7,
+            "y1": 52.0,
+            "x2": 60.0,
+            "y2": 36.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 36.0,
+            "x2": 37.5,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.8,
+            "y": 57.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "ethanol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.6,
+            "y1": 52.9,
+            "x2": 46.2,
+            "y2": 65.9
+          },
+          {
+            "x1": 46.2,
+            "y1": 65.9,
+            "x2": 73.8,
+            "y2": 49.8
+          },
+          {
+            "x1": 73.8,
+            "y1": 49.8,
+            "x2": 60.8,
+            "y2": 27.3
+          },
+          {
+            "x1": 73.8,
+            "y1": 49.8,
+            "x2": 86.8,
+            "y2": 27.3
+          },
+          {
+            "x1": 73.8,
+            "y1": 49.8,
+            "x2": 96.4,
+            "y2": 62.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 22.9,
+            "y": 54.9,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 57.8,
+            "y": 27.2,
+            "t": "F",
+            "size": 13
+          },
+          {
+            "x": 89.8,
+            "y": 27.1,
+            "t": "F",
+            "size": 13
+          },
+          {
+            "x": 101.6,
+            "y": 70.8,
+            "t": "F",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2,2,2-trifluoroethanol"
+    },
+    "large": true
+  },
+  "u2-qc-name": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 27.5,
+          "y1": 70.0,
+          "x2": 47.4,
+          "y2": 58.5
+        },
+        {
+          "x1": 47.4,
+          "y1": 58.5,
+          "x2": 47.5,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 47.5,
+          "y1": 29.5,
+          "x2": 72.6,
+          "y2": 15.0
+        },
+        {
+          "x1": 72.6,
+          "y1": 15.0,
+          "x2": 97.7,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 97.7,
+          "y1": 29.5,
+          "x2": 97.7,
+          "y2": 58.5
+        },
+        {
+          "x1": 97.7,
+          "y1": 58.5,
+          "x2": 72.5,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 72.5,
+          "y1": 73.0,
+          "x2": 47.4,
+          "y2": 58.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 26.8,
+          "y": 78.0,
+          "t": "H_2N",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "aniline, the parent",
+    "large": true
+  },
+  "u2-qc-ewg-why": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 26.5,
+          "y1": 44.0,
+          "x2": 43.2,
+          "y2": 34.3
+        },
+        {
+          "x1": 43.2,
+          "y1": 34.3,
+          "x2": 43.2,
+          "y2": 21.0,
+          "order": 2
+        },
+        {
+          "x1": 43.2,
+          "y1": 34.3,
+          "x2": 60.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 44.0,
+          "x2": 60.0,
+          "y2": 63.3,
+          "order": 2
+        },
+        {
+          "x1": 60.0,
+          "y1": 63.3,
+          "x2": 76.8,
+          "y2": 73.0
+        },
+        {
+          "x1": 76.8,
+          "y1": 73.0,
+          "x2": 93.5,
+          "y2": 63.3,
+          "order": 2
+        },
+        {
+          "x1": 93.5,
+          "y1": 63.3,
+          "x2": 93.5,
+          "y2": 44.0
+        },
+        {
+          "x1": 93.5,
+          "y1": 44.0,
+          "x2": 76.7,
+          "y2": 34.3,
+          "order": 2
+        },
+        {
+          "x1": 76.7,
+          "y1": 34.3,
+          "x2": 60.0,
+          "y2": 44.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 43.2,
+          "y": 20.0,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "acetophenone",
+    "large": true
+  },
+  "u2-qc-space-aromatic": {
+    "kind": "pair",
+    "a": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "phenol"
+    },
+    "b": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0,
+            "order": 2
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "cyclohexa-2,4-dien-1-ol"
+    },
+    "large": true
+  },
+  "u2-qc-priority": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 85.2,
+          "y1": 67.0,
+          "x2": 85.1,
+          "y2": 53.7
+        },
+        {
+          "x1": 85.1,
+          "y1": 53.7,
+          "x2": 96.7,
+          "y2": 47.0,
+          "order": 2
+        },
+        {
+          "x1": 85.1,
+          "y1": 53.7,
+          "x2": 68.4,
+          "y2": 44.0
+        },
+        {
+          "x1": 68.4,
+          "y1": 44.0,
+          "x2": 68.4,
+          "y2": 24.7
+        },
+        {
+          "x1": 68.4,
+          "y1": 24.7,
+          "x2": 51.6,
+          "y2": 15.0,
+          "order": 2
+        },
+        {
+          "x1": 51.6,
+          "y1": 15.0,
+          "x2": 34.9,
+          "y2": 24.7
+        },
+        {
+          "x1": 34.9,
+          "y1": 24.7,
+          "x2": 23.3,
+          "y2": 18.0
+        },
+        {
+          "x1": 34.9,
+          "y1": 24.7,
+          "x2": 34.9,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 34.9,
+          "y1": 44.0,
+          "x2": 51.6,
+          "y2": 53.7
+        },
+        {
+          "x1": 51.6,
+          "y1": 53.7,
+          "x2": 68.4,
+          "y2": 44.0,
+          "order": 2
+        }
+      ],
+      "labels": [
+        {
+          "x": 85.2,
+          "y": 78.0,
+          "t": "OH",
+          "size": 13
+        },
+        {
+          "x": 101.9,
+          "y": 49.0,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 22.6,
+          "y": 20.0,
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "the compound to name",
+    "large": true
+  },
+  "u2-qc-halogen": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 27.5,
+          "y1": 70.0,
+          "x2": 47.4,
+          "y2": 58.5
+        },
+        {
+          "x1": 47.4,
+          "y1": 58.5,
+          "x2": 47.5,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 47.5,
+          "y1": 29.5,
+          "x2": 72.6,
+          "y2": 15.0
+        },
+        {
+          "x1": 72.6,
+          "y1": 15.0,
+          "x2": 97.7,
+          "y2": 29.5,
+          "order": 2
+        },
+        {
+          "x1": 97.7,
+          "y1": 29.5,
+          "x2": 97.7,
+          "y2": 58.5
+        },
+        {
+          "x1": 97.7,
+          "y1": 58.5,
+          "x2": 72.5,
+          "y2": 73.0,
+          "order": 2
+        },
+        {
+          "x1": 72.5,
+          "y1": 73.0,
+          "x2": 47.4,
+          "y2": 58.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 22.3,
+          "y": 78.0,
+          "t": "Br",
+          "size": 13
+        }
+      ]
+    },
+    "name": "bromobenzene",
     "large": true
   }
 };
@@ -6231,6 +11063,227 @@ export const U2T_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, N
       },
       "name": "3-fluoropropanol"
     }
+  },
+  "u2-qc-name": {
+    "o": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 97.6,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.6,
+            "y1": 58.5,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 27.6,
+            "y2": 18.0
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "H_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 22.4,
+            "y": 20.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-chloroaniline"
+    },
+    "m": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 40.1,
+            "y1": 70.0,
+            "x2": 51.6,
+            "y2": 63.3
+          },
+          {
+            "x1": 51.6,
+            "y1": 63.3,
+            "x2": 68.4,
+            "y2": 73.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 73.0,
+            "x2": 85.1,
+            "y2": 63.3,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 63.3,
+            "x2": 85.1,
+            "y2": 44.0
+          },
+          {
+            "x1": 85.1,
+            "y1": 44.0,
+            "x2": 68.4,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 34.3,
+            "x2": 68.4,
+            "y2": 21.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 34.3,
+            "x2": 51.6,
+            "y2": 44.0
+          },
+          {
+            "x1": 51.6,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 63.3,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 39.4,
+            "y": 78.0,
+            "t": "H_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 68.4,
+            "y": 20.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "3-chloroaniline"
+    },
+    "p": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 17.2,
+            "y1": 68.7,
+            "x2": 36.0,
+            "y2": 57.8
+          },
+          {
+            "x1": 36.0,
+            "y1": 57.8,
+            "x2": 36.0,
+            "y2": 30.1
+          },
+          {
+            "x1": 36.0,
+            "y1": 30.1,
+            "x2": 60.0,
+            "y2": 16.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 16.3,
+            "x2": 84.0,
+            "y2": 30.2
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 102.8,
+            "y2": 19.3
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 84.0,
+            "y2": 57.9,
+            "order": 2
+          },
+          {
+            "x1": 84.0,
+            "y1": 57.9,
+            "x2": 60.0,
+            "y2": 71.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 16.5,
+            "y": 76.7,
+            "t": "H_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 108.0,
+            "y": 21.3,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-chloroaniline"
+    }
   }
 };
 
@@ -6651,6 +11704,801 @@ export const U2T_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, N
         ]
       },
       "name": "Ketone alpha C-H"
+    }
+  },
+  "u2-phen-ladder": {
+    "no2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 23.3,
+            "y1": 18.0,
+            "x2": 34.9,
+            "y2": 24.7
+          },
+          {
+            "x1": 34.9,
+            "y1": 24.7,
+            "x2": 51.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 51.6,
+            "y1": 15.0,
+            "x2": 68.4,
+            "y2": 24.7,
+            "order": 2
+          },
+          {
+            "x1": 68.4,
+            "y1": 24.7,
+            "x2": 68.4,
+            "y2": 44.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 44.0,
+            "x2": 79.9,
+            "y2": 50.7
+          },
+          {
+            "x1": 90.3,
+            "y1": 50.7,
+            "x2": 96.7,
+            "y2": 47.0,
+            "order": 2
+          },
+          {
+            "x1": 85.1,
+            "y1": 59.7,
+            "x2": 85.2,
+            "y2": 67.0
+          },
+          {
+            "x1": 68.4,
+            "y1": 44.0,
+            "x2": 51.6,
+            "y2": 53.7,
+            "order": 2
+          },
+          {
+            "x1": 51.6,
+            "y1": 53.7,
+            "x2": 34.9,
+            "y2": 44.0
+          },
+          {
+            "x1": 34.9,
+            "y1": 44.0,
+            "x2": 34.9,
+            "y2": 24.7,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 22.6,
+            "y": 20.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 85.1,
+            "y": 58.7,
+            "t": "N",
+            "size": 13
+          },
+          {
+            "x": 95.1,
+            "y": 58.2,
+            "t": "+",
+            "size": 15
+          },
+          {
+            "x": 101.9,
+            "y": 49.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 85.2,
+            "y": 78.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 95.2,
+            "y": 77.5,
+            "t": "−",
+            "size": 15
+          }
+        ]
+      },
+      "name": "4-Nitrophenol"
+    },
+    "ph": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "Phenol"
+    },
+    "me": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 12.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8
+          },
+          {
+            "x1": 36.0,
+            "y1": 57.8,
+            "x2": 36.0,
+            "y2": 30.1
+          },
+          {
+            "x1": 36.0,
+            "y1": 30.1,
+            "x2": 60.0,
+            "y2": 16.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 16.3,
+            "x2": 84.0,
+            "y2": 30.2
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 102.8,
+            "y2": 19.3
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 84.0,
+            "y2": 57.9,
+            "order": 2
+          },
+          {
+            "x1": 84.0,
+            "y1": 57.9,
+            "x2": 60.0,
+            "y2": 71.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 103.5,
+            "y": 21.3,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "4-Methylphenol"
+    },
+    "nh2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 17.2,
+            "y1": 68.7,
+            "x2": 36.0,
+            "y2": 57.8
+          },
+          {
+            "x1": 36.0,
+            "y1": 57.8,
+            "x2": 36.0,
+            "y2": 30.1
+          },
+          {
+            "x1": 36.0,
+            "y1": 30.1,
+            "x2": 60.0,
+            "y2": 16.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 16.3,
+            "x2": 84.0,
+            "y2": 30.2
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 102.8,
+            "y2": 19.3
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 84.0,
+            "y2": 57.9,
+            "order": 2
+          },
+          {
+            "x1": 84.0,
+            "y1": 57.9,
+            "x2": 60.0,
+            "y2": 71.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 16.5,
+            "y": 76.7,
+            "t": "H_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 103.5,
+            "y": 21.3,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "4-Aminophenol"
+    }
+  },
+  "u2-qa-ind-rank": {
+    "c2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 19.8,
+            "y1": 49.9,
+            "x2": 39.9,
+            "y2": 38.3
+          },
+          {
+            "x1": 39.9,
+            "y1": 38.3,
+            "x2": 60.0,
+            "y2": 49.8
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.8,
+            "x2": 60.0,
+            "y2": 67.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.8,
+            "x2": 80.1,
+            "y2": 38.2
+          },
+          {
+            "x1": 80.1,
+            "y1": 38.2,
+            "x2": 80.0,
+            "y2": 21.0,
+            "order": 2
+          },
+          {
+            "x1": 80.1,
+            "y1": 38.2,
+            "x2": 95.0,
+            "y2": 46.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 78.0,
+            "t": "Cl",
+            "size": 13
+          },
+          {
+            "x": 80.0,
+            "y": 20.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 95.7,
+            "y": 54.7,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "2-Chlorobutanoic acid"
+    },
+    "c3": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 12.0,
+            "y1": 64.7,
+            "x2": 36.0,
+            "y2": 50.9
+          },
+          {
+            "x1": 36.0,
+            "y1": 50.9,
+            "x2": 36.1,
+            "y2": 29.1
+          },
+          {
+            "x1": 36.0,
+            "y1": 50.9,
+            "x2": 60.0,
+            "y2": 64.8
+          },
+          {
+            "x1": 60.0,
+            "y1": 64.8,
+            "x2": 84.0,
+            "y2": 51.0
+          },
+          {
+            "x1": 84.0,
+            "y1": 51.0,
+            "x2": 84.1,
+            "y2": 29.2,
+            "order": 2
+          },
+          {
+            "x1": 84.0,
+            "y1": 51.0,
+            "x2": 102.8,
+            "y2": 61.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 36.1,
+            "y": 28.1,
+            "t": "Cl",
+            "size": 13
+          },
+          {
+            "x": 84.1,
+            "y": 28.2,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 103.5,
+            "y": 69.9,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "3-Chlorobutanoic acid"
+    },
+    "c4": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.8,
+            "y1": 57.6,
+            "x2": 88.8,
+            "y2": 49.5
+          },
+          {
+            "x1": 88.8,
+            "y1": 49.5,
+            "x2": 88.8,
+            "y2": 33.4,
+            "order": 2
+          },
+          {
+            "x1": 88.8,
+            "y1": 49.5,
+            "x2": 69.6,
+            "y2": 60.6
+          },
+          {
+            "x1": 69.6,
+            "y1": 60.6,
+            "x2": 50.4,
+            "y2": 49.5
+          },
+          {
+            "x1": 50.4,
+            "y1": 49.5,
+            "x2": 31.2,
+            "y2": 60.6
+          },
+          {
+            "x1": 31.2,
+            "y1": 60.6,
+            "x2": 17.2,
+            "y2": 52.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 103.5,
+            "y": 65.6,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          },
+          {
+            "x": 88.8,
+            "y": 32.4,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 12.0,
+            "y": 54.6,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "4-Chlorobutanoic acid"
+    }
+  },
+  "u2-qc-phen-rank": {
+    "cho": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 93.5,
+            "y1": 21.0,
+            "x2": 93.5,
+            "y2": 34.3,
+            "order": 2
+          },
+          {
+            "x1": 93.5,
+            "y1": 34.3,
+            "x2": 76.7,
+            "y2": 44.0
+          },
+          {
+            "x1": 76.7,
+            "y1": 44.0,
+            "x2": 76.7,
+            "y2": 63.3
+          },
+          {
+            "x1": 76.7,
+            "y1": 63.3,
+            "x2": 60.0,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 73.0,
+            "x2": 43.2,
+            "y2": 63.3
+          },
+          {
+            "x1": 43.2,
+            "y1": 63.3,
+            "x2": 31.7,
+            "y2": 70.0
+          },
+          {
+            "x1": 43.2,
+            "y1": 63.3,
+            "x2": 43.3,
+            "y2": 44.0,
+            "order": 2
+          },
+          {
+            "x1": 43.3,
+            "y1": 44.0,
+            "x2": 60.0,
+            "y2": 34.3
+          },
+          {
+            "x1": 60.0,
+            "y1": 34.3,
+            "x2": 76.7,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 93.5,
+            "y": 20.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 31.0,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "4-Hydroxybenzaldehyde"
+    },
+    "ph": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 27.5,
+            "y1": 70.0,
+            "x2": 47.4,
+            "y2": 58.5
+          },
+          {
+            "x1": 47.4,
+            "y1": 58.5,
+            "x2": 47.5,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 47.5,
+            "y1": 29.5,
+            "x2": 72.6,
+            "y2": 15.0
+          },
+          {
+            "x1": 72.6,
+            "y1": 15.0,
+            "x2": 97.7,
+            "y2": 29.5,
+            "order": 2
+          },
+          {
+            "x1": 97.7,
+            "y1": 29.5,
+            "x2": 97.7,
+            "y2": 58.5
+          },
+          {
+            "x1": 97.7,
+            "y1": 58.5,
+            "x2": 72.5,
+            "y2": 73.0,
+            "order": 2
+          },
+          {
+            "x1": 72.5,
+            "y1": 73.0,
+            "x2": 47.4,
+            "y2": 58.5
+          }
+        ],
+        "labels": [
+          {
+            "x": 26.8,
+            "y": 78.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "Phenol"
+    },
+    "me": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 12.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8
+          },
+          {
+            "x1": 36.0,
+            "y1": 57.8,
+            "x2": 36.0,
+            "y2": 30.1
+          },
+          {
+            "x1": 36.0,
+            "y1": 30.1,
+            "x2": 60.0,
+            "y2": 16.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 16.3,
+            "x2": 84.0,
+            "y2": 30.2
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 102.8,
+            "y2": 19.3
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 84.0,
+            "y2": 57.9,
+            "order": 2
+          },
+          {
+            "x1": 84.0,
+            "y1": 57.9,
+            "x2": 60.0,
+            "y2": 71.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 103.5,
+            "y": 21.3,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "4-Methylphenol"
+    },
+    "nh2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 17.2,
+            "y1": 68.7,
+            "x2": 36.0,
+            "y2": 57.8
+          },
+          {
+            "x1": 36.0,
+            "y1": 57.8,
+            "x2": 36.0,
+            "y2": 30.1
+          },
+          {
+            "x1": 36.0,
+            "y1": 30.1,
+            "x2": 60.0,
+            "y2": 16.3,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 16.3,
+            "x2": 84.0,
+            "y2": 30.2
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 102.8,
+            "y2": 19.3
+          },
+          {
+            "x1": 84.0,
+            "y1": 30.2,
+            "x2": 84.0,
+            "y2": 57.9,
+            "order": 2
+          },
+          {
+            "x1": 84.0,
+            "y1": 57.9,
+            "x2": 60.0,
+            "y2": 71.7
+          },
+          {
+            "x1": 60.0,
+            "y1": 71.7,
+            "x2": 36.0,
+            "y2": 57.8,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 16.5,
+            "y": 76.7,
+            "t": "H_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 103.5,
+            "y": 21.3,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "4-Aminophenol"
     }
   }
 };

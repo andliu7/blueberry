@@ -115,8 +115,8 @@ Chad's Prep comparison, for the judge: 12.5 maps to u5-protecting, 12.6/12.6b to
 u5-tosylate and side quest u5-appel, 12.7 to u5-dehydration and side quest u5-pinacol, 12.8 to
 u5-oxidation and side quest u5-swern, 13.2 to u5-williamson and u5-alkoxymerc, 13.3 to
 u5-cleavage, 13.5 to u5-epoxidation and u5-sharpless, 13.6 to u5-ep-base and u5-ep-acid, 13.7 and
-13.8 to u5-thiols, 12.9 and 13.9 (synthesis) to the stage quizzes and the unit exam's multistep
-items. Not taught here, on purpose: 12.1, 13.1, 13.4 naming (owner rule: nomenclature only where
+13.8 to u5-thiols, 12.9 and 13.9 (synthesis) to u5-synthesis (new, 9 Nov), the stage quizzes and the unit exam's
+multistep items. Not taught here, on purpose: 12.1, 13.1, 13.4 naming (owner rule: nomenclature only where
 it pays off on a test; Unit 2 and Unit 7 hold the naming that does); 12.2 physical properties
 (boiling point, solubility: low exam return; alcohol and phenol acidity is Unit 2); 12.3 and 12.4
 (hydride and Grignard addition to make alcohols: Unit 7); crown ethers from 13.3 (**ASK**). Chad
@@ -135,14 +135,14 @@ wants the course order).
 
 Four stages (8a allows three to five), in dependency order: make the OH leave; use the OH as a
 handle (oxidise, alkylate, mask); make and break ethers, then the strained one; open the strained
-one and make diols. Each has three or four spine lessons and at most two side quests.
+one and make diols. Each has three to five spine lessons and at most two side quests.
 
 | Stage | Topic | Main line (lesson ids in order) | Side quests | Ends on |
 |---|---|---|---|---|
 | A | Making OH leave | u5-roh-rx (video), u5-tosylate, u5-dehydration | u5-appel (after roh-rx), u5-pinacol (after dehydration) | u5-quiz-a, then chest u5-chest-a |
 | B | The O-H as a handle: oxidise it, alkylate it, mask it | u5-oxidation (video), u5-williamson, u5-protecting | u5-swern (after oxidation), u5-thiols (after williamson, *moved* from after oxidation) | u5-quiz-b, then chest u5-chest-b |
 | C | Making and breaking ethers, and the three-membered ring | u5-alkoxymerc (*promoted*, video), u5-cleavage (*promoted*), u5-epoxidation | u5-sharpless (no pool, **ASK** build or drop) | u5-quiz-c, then chest u5-chest-c |
-| D | Opening epoxides, making diols | u5-ep-base (*reordered* before ep-acid, video), u5-ep-acid, u5-syn-diol, u5-anti-diol | u5-diol-cleave (after syn-diol) | u5-quiz-d, then chest u5-chest-d, then unit exam u5-check |
+| D | Opening epoxides, making diols | u5-ep-base (*reordered* before ep-acid, video), u5-ep-acid, u5-syn-diol, u5-anti-diol, u5-synthesis (**NEW**, 9 Nov) | u5-diol-cleave (after syn-diol) | u5-quiz-d, then chest u5-chest-d, then unit exam u5-check |
 
 Changes to the map, all waiting on the owner's yes: `SECTION_ENDS` moves from u5-oxidation /
 u5-epoxidation / u5-anti-diol to u5-dehydration "Making OH leave", u5-protecting "Oxidise,
@@ -159,7 +159,7 @@ concept only a side quest teaches (`u5:appel`, `u5:pinacol`, `u5:mild-oxidants`,
 `u5:sharpless`, `u5:hio4` are assumed by nothing on the spine). u5-cleavage assumes `u5:hx-route`
 (Stage A). u5-protecting assumes `u5:williamson` (benzyl ether) and `u5:alkoxide`. u5-epoxidation's
 halohydrin route assumes `u5:williamson` (intramolecular SN2 by an alkoxide). u5-ep-acid assumes
-`u5:epoxide-base`. u5-anti-diol assumes `u5:epoxide-acid` and `u5:syn-diol`.
+`u5:epoxide-base`. u5-anti-diol assumes `u5:epoxide-acid` and `u5:syn-diol`. u5-synthesis assumes spine concepts only.
 
 ## Lessons
 
@@ -455,7 +455,14 @@ halohydrin route assumes `u5:williamson` (intramolecular SN2 by an alkoxide). u5
 ### u5-protecting: Protecting-group logic
 - Stage / kind / role: B / spine / practice
 - Teaches: u5:protect-oh
-- Assumes: u5:williamson, u5:alkoxide, u2:keq-pka
+- Assumes: u5:williamson, u5:alkoxide, u2:keq-pka, u0:carbon-base (**NEW primer**, added 9 Nov)
+- One part at a time (*added 9 Nov*): this lesson and u5-ep-base use a Grignard reagent two
+  units before Unit 7 teaches one. The outline allows that (D11) through its light
+  `nucleophiles_and_leaving_groups` node, so the plan now names the primer that node needs:
+  u0:carbon-base, one card saying a Grignard is a carbon that acts as a strong base and a
+  nucleophile, and that any O-H proton destroys it. The card teaches no Grignard reaction. The
+  "react" step in u5-pg-synth and u5-qb-synth is a step already cleared in this unit or in
+  Orgo I (a Williamson, an oxidation, an acetylide alkylation), never a carbonyl addition.
 - Primer: big question "How do you run a reaction that your own OH would ruin?"; pretest
   `u5-pg-why`; ideas: (1) the O-H proton (ladder `alcohol` 16) is taken first by any base stronger
   than an alkoxide, and it destroys a Grignard; (2) mask it: TBS (TBSCl, imidazole), removed by
@@ -694,6 +701,10 @@ halohydrin route assumes `u5:williamson` (intramolecular SN2 by an alkoxide). u5
 ### u5-diol-cleave: Periodic acid cleavage (side quest)
 - Stage / kind / role: D / branch (after u5-syn-diol) / practice
 - Teaches: u5:hio4
+- Used later: CHEM 241 Ch 25 examines periodic acid on sugars. Unit 13's u13-periodic teaches
+  its own sugar rule from a cited source rather than this diol-only rule, which misses the cut
+  next to a sugar's C=O. Nothing in Unit 13 waits on this lesson, so it stays a side quest unless
+  overview question 7 promotes it (`UNIT-13-PLAN.md`).
 - Assumes: u5:syn-diol, u5:ox-level
 - Primer: big question "HIO4 cuts a diol in two. Where?"; pretest `u5-dc-which`; ideas: only the
   C-C between two C-OH carbons breaks; each of those carbons becomes C=O; a ring diol opens to one
@@ -737,6 +748,49 @@ halohydrin route assumes `u5:williamson` (intramolecular SN2 by an alkoxide). u5
   2. "Anti addition to (E)-but-2-ene gives a pair of mirror images." Fix: trans plus anti gives
      the meso diol (the pool's u5-ad-e; derived by rule E).
 - Picture: 8e "Spatial: 3-D model", syn and anti side by side.
+- Video slot: n/a
+
+### u5-synthesis: Build the route (**NEW**, added 9 Nov)
+- Stage / kind / role: D / spine / practice (the last lesson before u5-quiz-d)
+- Teaches: u5:synthesis (**NEW** id)
+- Assumes: u5:oh-activation, u5:two-step-sn2, u5:e1-dehydration, u5:ox-reagents, u5:williamson,
+  u5:protect-oh, u5:alkoxymerc, u5:epoxide-formation, u5:epoxide-base, u5:epoxide-acid, u5:syn-diol, u5:anti-diol. Spine
+  concepts only: no route uses a side quest step, and none uses a Grignard, which this unit
+  meets only as the one-card primer.
+- Why it is here: every other reaction unit ends on a route lesson and the outline's
+  `multistep_synthesis` topic had no Unit 5 lesson. The outline also says this unit is "examined
+  almost entirely as embedded steps inside multistep sequences", so the route is the exam's
+  shape for this chemistry. Until 9 Nov routes appeared only in two quiz items.
+- Primer: big question "You have an alcohol and a target two steps away. Which step goes
+  first?"; pretest **NEW u5-syn-pretest** (order L2); ideas: (1) work backwards from the target,
+  one group at a time; (2) an OH cannot leave as it is, so the first step usually turns it into
+  something that can, or into an alkene; (3) write reagents and the product of each step, with
+  workup as its own numbered step and no mechanism; (4) more than one route can be right.
+- Worked example: **NEW**. Cyclopentanol `OC1CCCC1` to trans-cyclopentane-1,2-diol. Steps:
+  (1) the target has two OH on opposite faces, which is what opening an epoxide gives; (2) the
+  epoxide comes from an alkene; (3) the alkene comes from the alcohol by dehydration; (4) so
+  forwards: hot H2SO4, then mCPBA, then H3O⁺. Steps 2 and 3 of the forward route are
+  u5-anti-diol's worked example, already derived (trans diol with its mirror image). The
+  dehydration step is a claim to derive through rule D before the example is written.
+  Figure: the route drawn right to left, then left to right.
+- First step (fade line): "First step: look at the target and name the last reaction that could
+  have made it."
+- Practice (species chosen at generation, none shared with a quiz):
+  - Order: **NEW u5-syn-diol-face** synthesis L2 (alcohol to alkene to a diol, the reagent
+    picked by which face the target needs); **NEW u5-syn-ether-two** synthesis L2 (one ether
+    reached two ways, Williamson and alkoxymercuration, both accepted); **NEW u5-syn-ts-ether**
+    synthesis L2 (alcohol to tosylate to ether, where the direct acid route would shift).
+  - Produce: **NEW u5-syn-open-ox** synthesis L3 typed (alkene to epoxide, opened under base,
+    then the new alcohol oxidised); **NEW u5-syn-protect** synthesis L3 typed (protect, react,
+    deprotect, with a react step from this unit's spine).
+- Why items: **NEW u5-syn-why-order** mcq L2 ("why tosylate before adding the alkoxide, and not
+  after?"), pairs with u5-syn-ts-ether.
+- Say-why mix-ups:
+  1. "A route answer should show the arrows for each step." Fix: the exam forbids mechanism
+     here; it wants the reagents and the product of each step.
+  2. "There is one right route." Fix: the course accepts any route whose every step works and
+     whose product is the target, isomer included.
+- Picture: synthesis board, skeletal target.
 - Video slot: n/a
 
 ## Orgo I callbacks
@@ -885,6 +939,7 @@ trainer.
 | NEW `scripts/u5_worked.py` (or a section of u5_pools.py, **ASK**, as Unit 2 asked) | The 18 worked-example figures: skeletal SVG with wedges; 3-D models (ETKDG + MMFF, plain SVG) for the inversion, the chair, the epoxides, both diols; the energy diagram for 3-methylpentan-3-ol; resonance arrows for the tosylate anion | A worked species appears in its lesson's pool; a SMILES fails to parse; the 3-D read-back (cis/trans, R/S) disagrees with the authored caption |
 | `scripts/guide_u5.py` (exists) | Guide ideas quoted from pool text; chapters re-cut to the four stages | A quote is not found in its source entry |
 | `scripts/section_decks.py` (exists) | u5 section deck, regenerated after the pools, one deck per stage | Tests byte-match fails |
+| NEW `scripts/u5_synthesis_gaps.py`, modelled on `scripts/u3_synthesis_gaps.py` | The six u5-synthesis routes and the worked example, each step run through the `u5_pools.py` rule that owns it, with a `route_gives` check from start to target | A route misses its target, a wrong chip reaches it, a step uses a side quest rule or a Grignard, or a species also sits in a quiz |
 | NEW `test/u5LessonPath.test.ts` with `content/u5/lessonLinks.ts` | The four 3a rules on the concept ids above | Any rule fails |
 
 Round-1 check run (scratchpad, not a generator):
@@ -902,6 +957,9 @@ build stereo in 3-D and read it back, never type it. Worked-example species were
 2-ethyloxirane, 2-methylbutane-2,3-diol, 2-methylpropan-1-ol).
 
 ## Open questions for the owner
+
+Default for every open question in this plan, the list below and the ones inside the lesson blocks, added 9 Nov. Signing off this unit in `CURRICULUM-OVERVIEW.md` approves the stages, lessons and order. It does not answer these. Until Andrew answers one: (1) if the plan writes a proposal beside the question, the builder builds the proposal and lists it in the build report so it can be reversed; (2) if there is no proposal, that part is not built; (3) if the question is a chemical claim RDKit cannot derive, no student sees the claim until a source is cited.
+
 - ASK: Promote u5-alkoxymerc and u5-cleavage from side quests to spine (Stage C)? Ether cleavage
   is the outline's examined ether skill and the 23 Oct audit (item 10) proposed the same. It moves
   the spine count pinned in `reactions.test.ts`. If no, Stage C has one spine lesson and merges
@@ -915,6 +973,10 @@ build stereo in 3-D and read it back, never type it. Worked-example species were
   u5-williamson, u5-s-ladder into u5-thiols, u5-ox-ladder into u5-quiz-b, u5-exam-match-ox into
   u5-quiz-d?
 - ASK: Does the drawing tool grade wedges and hashes? Most L3 items here are stereo drawings.
+- ASK: Add u5-synthesis as Stage D's last lesson (five spine lessons in that stage)? It gives
+  `multistep_synthesis` a Unit 5 lesson, as every other reaction unit has. If no, routes stay
+  in the quizzes only.
+- ASK: Should the unit exam swap one Stage D item for a u5-synthesis route?
 - ASK: Is an order-the-steps sort a produce (L3) item, or must synthesis be typed?
 - ASK: The corpus problems in `packages/curriculum/src/corpus/alcoholsEthersEpoxides.ts` (three
   produce-shaped) are not played by the pathway. Reuse them as the L3 synthesis items, or keep the
@@ -934,3 +996,52 @@ build stereo in 3-D and read it back, never type it. Worked-example species were
 - ASK: Name E and Z in the dehydration worked example's answer (3-methylpent-2-ene), or leave
   geometry out of dehydration entirely?
 - ASK: Crown ethers (Chad 13.3) and 1° alcohol E2 dehydration (Chad 12.7): leave out, as planned?
+
+## Standing-rule check, 9 Nov 2026
+
+Checked against the owner's rules of 29 Sep, 29 Oct and 3 Nov. What broke a rule is fixed above
+and listed here.
+
+| Rule | Result |
+|---|---|
+| Naming must pay off on a test | Holds. Alcohol, ether and epoxide naming is left out on purpose. The open question on E and Z in one worked answer stays open. |
+| Context before ortho, meta, para | Does not apply. The unit has no ring positions. |
+| One part at a time | **Fixed.** Protecting groups and base opening of epoxides used a Grignard with nothing teaching what one is. A u0 primer is now named and the protect, react, deprotect items are held to steps already cleared. The five-step item u5-qd-space-pg sits in quiz D, after every step it orders. The route lesson added on 9 Nov is the last lesson of Stage D and uses spine steps only. |
+| No "too close to call" answer | Holds. |
+| Draw structures | Holds. All 112 MCQs have a figure or drawn options. |
+
+## Built against planned, rechecked 13 Nov 2026
+
+Counted from `src/game/demo/pathwayMap.ts` and `src/game/content/u5/pools.ts` on 13 Nov 2026; the map is unchanged since 4 Nov.
+
+- Built and playable: 18 lessons (11 spine, 7 side quests) with 112 pool items, three ladders
+  and a board held unwired, a guide and a section deck. u5-sharpless is on the map with nothing
+  behind it.
+- Planned and not built: one new lesson, u5-synthesis (the route lesson, added to the plan on
+  9 Nov). Four stages with quizzes and chests (three sections
+  today); u5-alkoxymerc and u5-cleavage promoted to the spine; base opening moved above acid
+  opening; the lesson chain (links, primers, worked examples, say-why mix-ups); the new items
+  listed in each lesson block, most of them why items and drawings.
+
+## Built 30 Nov 2026 (draft)
+
+All in `scripts/u5_pools_nov30.py`, called from `scripts/u5_pools.py`. Built: u5-synthesis (9 items,
+on the map after u5-anti-diol, in the guide); a worked example opening 17 lessons (not u5-pinacol:
+migratory aptitude is open); 22 why items, each after its pair; the six stereo drawings as "pick
+the drawn structure" at L2 (the plan's fallback while question 11 is open). 112 lesson items to 166.
+Not built: u5-th-why-acid (no cited thiol pKa), the non-stereo drawings (u5-rx, dh, ox, am, cl),
+the other NEW non-why items (ts-diol, dh-set, ox-chemo, cl-hcl, cl-benzylic, cl-two, eb-water,
+eb-cascade, ea-spectator), say-why mix-ups except u5-syn-exam-rule, the map reorders and stages.
+
+## Section quizzes and reorder, built 30 Nov 2026 (draft)
+
+All in `scripts/u5_quizzes_nov30.py`, called from `scripts/u5_pools_nov30.py`. The map now runs the plan's four
+sections: A (u5-roh-rx, u5-tosylate, u5-dehydration, u5-quiz-a), B (u5-oxidation, u5-williamson, u5-protecting,
+u5-quiz-b), C (u5-alkoxymerc, u5-cleavage, u5-epoxidation, u5-quiz-c), D (u5-ep-base, u5-ep-acid, u5-syn-diol,
+u5-anti-diol, u5-synthesis, u5-quiz-d). Proposals built, reversible: the two promotions, base opening above acid
+opening, u5-thiols after u5-williamson, u5-ox-ladder into quiz B and u5-exam-match-ox into quiz D. Quiz sizes 7, 7, 7,
+8 with every spaced item listed above. u5-qa-draw is a real drawing (no stereo); u5-qc-draw, u5-qd-draw and u5-qb-synth
+are drawn picks at L2 (question 11 open; no typed synthesis beat). The match board still plays at level 1 (the shared
+match helper builds pool boards there). The guide is re-cut to the four sections with each quiz as its checkpoint.
+Not built: the section chests' new sizes (the app derives chests), the unit exam sources and `U5_EXAM_SIDE_IDS`,
+u5-ex-space-u3-fc, u5-sharpless (no proposal: build or drop).

@@ -76,7 +76,7 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     resonance: {
       exists: false,
-      body: "Check: hydroxide has one negative oxygen with no π bond or positive atom beside it to share the charge with, and bromomethane has only single bonds. There is no second form for either, so the charge stays where it is. Checked, decided, moving on.",
+      body: "Check: hydroxide has one negative oxygen with no π bond or positive atom beside it to share the charge with, and bromomethane has only single bonds. There is no second form for either, so the charge stays where it is.",
       stereo: "Nothing to redraw: with no second form, the shape is the one you already see. The carbon stays tetrahedral.",
       focus: ["c1","br1"],
     },
@@ -109,7 +109,7 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     resonance: {
       exists: false,
-      body: "Check: ammonia has a lone pair but no π bond next to it to delocalise into, and H-Cl has only a single bond. No second form for either. Checked, decided, moving on.",
+      body: "Check: ammonia has a lone pair but no π bond next to it to delocalise into, and H-Cl has only a single bond. No second form for either.",
       stereo: "No second form means no flattening from shared electrons. Nitrogen stays a pyramid until the proton arrives.",
       focus: ["n1","h1","cl1"],
     },
@@ -204,7 +204,7 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     resonance: {
       exists: false,
-      body: "Check: the alkyl halide has only single bonds, and hydroxide has nothing beside its negative oxygen to share the charge with. No second form, so no major or minor contributor to weigh. Checked, decided, moving on. The π bond that forms next is new, not a resonance form of anything here.",
+      body: "Check: the alkyl halide has only single bonds, and hydroxide has nothing beside its negative oxygen to share the charge with. No second form, so no major or minor contributor to weigh. The π bond that forms next is new, not a resonance form of anything here.",
       stereo: "Both carbons are still tetrahedral. They only flatten once the π bond forms in the next move.",
       focus: ["c1","c2","br1"],
     },
@@ -243,7 +243,7 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     resonance: {
       exists: false,
-      body: "Check: methoxide puts its negative charge on an oxygen whose only neighbours are a carbon and hydrogens, with no π bond to share it into. Bromoalkane has only single bonds. No second form. Checked, decided, moving on.",
+      body: "Check: methoxide puts its negative charge on an oxygen whose only neighbours are a carbon and hydrogens, with no π bond to share it into. Bromoalkane has only single bonds. No second form.",
       stereo: "No delocalisation, so the carbon and the oxygen keep their tetrahedral shapes.",
       focus: ["om","c1","br1"],
     },
@@ -297,7 +297,7 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     resonance: {
       exists: false,
-      body: "Check: the epoxide ring has only single bonds, and methoxide has no π bond beside its negative oxygen. No second form on either side. Checked, decided, moving on.",
+      body: "Check: the epoxide ring has only single bonds, and methoxide has no π bond beside its negative oxygen. No second form on either side.",
       stereo: "The ring carbons stay tetrahedral, bent into a strained three-membered ring.",
       focus: ["om","c1","o1"],
     },

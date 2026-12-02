@@ -1102,6 +1102,110 @@ export const U2E_CASES: Readonly<Record<string, GenCase>> = {
     ]
    }
   }
+ },
+ "propanol-hydroxide": {
+  "acidSite": "alcohol",
+  "formedSite": "water",
+  "acid": {
+   "name": "propan-2-ol",
+   "figure": {
+    "bonds": [
+     {
+      "x1": 87.7,
+      "y1": 68.0,
+      "x2": 60.1,
+      "y2": 52.0
+     },
+     {
+      "x1": 60.1,
+      "y1": 52.0,
+      "x2": 32.3,
+      "y2": 67.9
+     },
+     {
+      "x1": 60.1,
+      "y1": 52.0,
+      "x2": 60.2,
+      "y2": 26.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 60.2,
+      "y": 25.0,
+      "t": "OH",
+      "size": 13
+     }
+    ]
+   }
+  },
+  "base": {
+   "name": "hydroxide",
+   "figure": {
+    "bonds": [],
+    "labels": [
+     {
+      "x": 60.0,
+      "y": 50.0,
+      "t": "HO^-",
+      "size": 22
+     }
+    ]
+   }
+  },
+  "conjBase": {
+   "name": "propan-2-olate",
+   "figure": {
+    "bonds": [
+     {
+      "x1": 87.7,
+      "y1": 68.0,
+      "x2": 60.1,
+      "y2": 52.0
+     },
+     {
+      "x1": 60.1,
+      "y1": 52.0,
+      "x2": 32.3,
+      "y2": 67.9
+     },
+     {
+      "x1": 60.1,
+      "y1": 52.0,
+      "x2": 60.2,
+      "y2": 26.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 60.2,
+      "y": 25.0,
+      "t": "O",
+      "size": 13
+     },
+     {
+      "x": 70.2,
+      "y": 24.5,
+      "t": "−",
+      "size": 15
+     }
+    ]
+   }
+  },
+  "conjAcid": {
+   "name": "water",
+   "figure": {
+    "bonds": [],
+    "labels": [
+     {
+      "x": 60.0,
+      "y": 50.0,
+      "t": "H_2O",
+      "size": 22
+     }
+    ]
+   }
+  }
  }
 };
 

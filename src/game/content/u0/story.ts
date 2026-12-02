@@ -135,7 +135,7 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
         { narration: "Match cards pair two things up, like a drawing and its formula.", mood: "focused", tryIt: "match" },
         { narration: "Draw cards hand you a sketchpad. You will build ethanol yourself.", mood: "excited", figure: "ethanol", tryIt: "draw" },
         {
-          narration: "Last tool: the curved arrow. Drag from the electrons to where they go.",
+          narration: "The last tool is the curved arrow. Drag from the electrons to where they go.",
           mood: "cheer",
           figure: "acetate",
           highlights: [F.acetate.atoms.oMinus],
@@ -154,11 +154,11 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
     practiceNode: "u0-bonding",
     primeItem: "u0-prime-ch2",
     bloomIntro: "This page is all about bonds. Guess first, then we will check together.",
-    bloomOutro: "Page two! Formal charge is just bookkeeping.",
+    bloomOutro: "Page two! Formal charge is a count of who owns which electrons.",
     scene: {
       steps: [
         { narration: "Water's O makes two bonds and keeps two lone pairs.", mood: "reading", figure: "water", highlights: [F.water.atoms.o] },
-        { narration: "Formal charge: the electrons an atom brought, minus the ones it owns.", mood: "thinking" },
+        { narration: "Formal charge is the electrons an atom brought, minus the ones it owns.", mood: "thinking" },
         { narration: "In ammonium, N has four bonds and no lone pair. It owns 4 of its 5, so it is +1.", mood: "focused", figure: "ammonium", highlights: [F.ammonium.atoms.n] },
         { narration: "Hydroxide's O owns 7 against the 6 it brought. That is minus 1.", mood: "happy", figure: "hydroxide", highlights: [F.hydroxide.atoms.o] },
         { narration: "Your turn. Pick an atom, then tap its electrons to see who owns each one.", mood: "curious", explore: "shellAtom" },
@@ -174,10 +174,10 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
     practiceNode: "u0-resonance",
     primeItem: "u0-prime-ch3",
     bloomIntro: "This page has two drawings of the same ion. Which one is right? Guess.",
-    bloomOutro: "Page three. Both drawings were right, together.",
+    bloomOutro: "Page three is back. Both drawings were right, and you need them together.",
     scene: {
       steps: [
-        { narration: "Acetate. The minus sits on this O.", mood: "curious", figure: "acetate", highlights: [F.acetate.atoms.oMinus] },
+        { narration: "This is acetate. The minus sits on this O.", mood: "curious", figure: "acetate", highlights: [F.acetate.atoms.oMinus] },
         {
           narration: "Push its lone pair in, and the pi bond's pair steps out onto the other O.",
           mood: "focused",
@@ -188,8 +188,8 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
           ],
           tryIt: "arrow",
         },
-        { narration: "Now the minus is on the other O. Same atoms; only electrons moved.", mood: "excited", figure: "acetateB", highlights: [F.acetateB.atoms.oMinus] },
-        { narration: "The real ion is a blend of both: the charge is shared by both O atoms.", mood: "proud", figure: "acetate", highlights: [F.acetate.atoms.oMinus, F.acetate.atoms.oDouble] },
+        { narration: "Now the minus is on the other O. The atoms are the same, and only electrons moved.", mood: "excited", figure: "acetateB", highlights: [F.acetateB.atoms.oMinus] },
+        { narration: "The real ion is a blend of both, with the charge shared by both O atoms.", mood: "proud", figure: "acetate", highlights: [F.acetate.atoms.oMinus, F.acetate.atoms.oDouble] },
       ],
     },
   },
@@ -202,10 +202,10 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
     practiceNode: "u0-acids",
     primeItem: "u0-prime-ch4",
     bloomIntro: "A page on acids. Which one gives up its H⁺ more easily? Take a guess.",
-    bloomOutro: "Page four. Lower pKa, stronger acid.",
+    bloomOutro: "Page four! A lower pKa means a stronger acid.",
     scene: {
       steps: [
-        { narration: "Acetic acid. An acid gives away an H⁺, and this O-H is the one to go.", mood: "reading", figure: "aceticAcid", highlights: [F.aceticAcid.atoms.oh] },
+        { narration: "This is acetic acid. An acid gives away an H⁺, and this O-H is the one to go.", mood: "reading", figure: "aceticAcid", highlights: [F.aceticAcid.atoms.oh] },
         { narration: "What is left is the conjugate base, acetate. Its O keeps the pair.", mood: "focused", figure: "acetate", highlights: [F.acetate.atoms.oMinus] },
         { narration: "Acetate shares its charge over two O atoms. A steadier base means a stronger acid.", mood: "happy", figure: "acetate", highlights: [F.acetate.atoms.oMinus, F.acetate.atoms.oDouble] },
         { narration: "Water can give one up too, and becomes hydroxide. It holds on much harder.", mood: "thinking", figure: "hydroxide", highlights: [F.hydroxide.atoms.o] },
@@ -220,12 +220,12 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
     sceneNode: "u0-nuc-elec-scene",
     practiceNode: "u0-nuc-elec",
     primeItem: "u0-prime-ch5",
-    bloomIntro: "This page pairs things up: who gives electrons, and who takes them? Guess first.",
-    bloomOutro: "Page five. Every reaction ahead starts with this pairing.",
+    bloomIntro: "This page pairs up who gives electrons with who takes them. Guess first.",
+    bloomOutro: "You found page five. Every reaction ahead starts with this pairing.",
     scene: {
       steps: [
-        { narration: "Hydroxide has lone pairs and a minus. It has a pair to give: a nucleophile.", mood: "curious", figure: "hydroxide", highlights: [F.hydroxide.atoms.o] },
-        { narration: "In bromomethane, Br pulls on the C-Br bond, so the carbon is delta plus: an electrophile.", mood: "focused", figure: "bromomethane", highlights: [F.bromomethane.atoms.deltaPlus] },
+        { narration: "Hydroxide has lone pairs and a minus. With a pair to give, it is a nucleophile.", mood: "curious", figure: "hydroxide", highlights: [F.hydroxide.atoms.o] },
+        { narration: "In bromomethane, Br pulls on the C-Br bond and leaves the carbon delta plus. That makes it an electrophile.", mood: "focused", figure: "bromomethane", highlights: [F.bromomethane.atoms.deltaPlus] },
         { narration: "Electron rich goes to electron poor. Keep that pairing in your pocket.", mood: "happy", figure: "sn2Start", highlights: [F.sn2Start.atoms.nucleophile, F.sn2Start.atoms.carbon] },
       ],
     },
@@ -240,7 +240,7 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
     primeItem: "u0-prime-ch6",
     mechanismStep: "sn2-demo-step",
     bloomIntro: "A page of arrows. Where do you think the first one starts?",
-    bloomOutro: "Page six. Arrows start at electrons, every time.",
+    bloomOutro: "Page six is back. Arrows start at electrons, every time.",
     scene: {
       steps: [
         {
@@ -252,7 +252,7 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
           tryIt: "arrow",
         },
         {
-          narration: "The second starts on the C-Br bond and ends on Br, which leaves with both electrons.",
+          narration: "The second starts on the C-Br bond and ends on Br. Br leaves with both electrons.",
           mood: "focused",
           figure: "sn2Start",
           highlights: [F.sn2Start.atoms.leaving],
@@ -274,17 +274,17 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
     practiceNode: "u0-subst-elim",
     primeItem: "u0-prime-ch7",
     bloomIntro: "This page is a decision chart. Guess which way the first one goes.",
-    bloomOutro: "Page seven. Carbon, reagent, solvent: that is the whole chart.",
+    bloomOutro: "Page seven. To read the chart, look at the carbon first, then the reagent, then the solvent.",
     scene: {
       steps: [
-        { narration: "Count the carbons on the C-Br carbon. Here there are three: a 3° carbon.", mood: "thinking", figure: "tbubr", highlights: [F.tbubr.atoms.carbon] },
-        { narration: "In water, Br leaves first and a 3° cation forms. Water adds to it: SN1.", mood: "focused", figure: "tbuCation", highlights: [F.tbuCation.atoms.carbon] },
-        { narration: "Warm it instead, and the cation can lose an H from next door: E1.", mood: "curious", figure: "tbuCation", highlights: [F.tbuCation.atoms.beta] },
+        { narration: "Count the carbons on the C-Br carbon. Here there are three, so it is a 3° carbon.", mood: "thinking", figure: "tbubr", highlights: [F.tbubr.atoms.carbon] },
+        { narration: "In water, Br leaves first and a 3° cation forms. When water adds to it, the reaction is SN1.", mood: "focused", figure: "tbuCation", highlights: [F.tbuCation.atoms.carbon] },
+        { narration: "Warm it instead, and the cation can lose an H from next door. That is E1.", mood: "curious", figure: "tbuCation", highlights: [F.tbuCation.atoms.beta] },
         { narration: "That makes 2-methylpropene. SN1 and E1 share the cation, so they come together.", mood: "focused", figure: "e1Alkene" },
-        { narration: "Give 2-bromobutane a strong base: it pulls an H off this neighbour as Br leaves. E2.", mood: "focused", figure: "bromobutane2", highlights: [F.bromobutane2.atoms.beta, F.bromobutane2.atoms.carbon] },
-        { narration: "Of the alkenes E2 can make, the more substituted one wins: but-2-ene.", mood: "proud", figure: "but2ene" },
-        { narration: "A methyl carbon is the opposite: open at the back, so a good nucleophile walks in. SN2.", mood: "happy", figure: "bromomethane", highlights: [F.bromomethane.atoms.deltaPlus] },
-        { narration: "Here is the whole chart: the carbon's class down the side, the reagent across the top.", mood: "proud", chart: "sn" },
+        { narration: "Give 2-bromobutane a strong base and it pulls an H off this neighbour as Br leaves. Chemists call that E2.", mood: "focused", figure: "bromobutane2", highlights: [F.bromobutane2.atoms.beta, F.bromobutane2.atoms.carbon] },
+        { narration: "Of the alkenes E2 can make, the more substituted one is the main product. Here that is but-2-ene.", mood: "proud", figure: "but2ene" },
+        { narration: "A methyl carbon is the opposite. It is open at the back, and a good nucleophile walks in by SN2.", mood: "happy", figure: "bromomethane", highlights: [F.bromomethane.atoms.deltaPlus] },
+        { narration: "The whole chart has the carbon's class down the side and the reagent across the top.", mood: "proud", chart: "sn" },
       ],
     },
   },
@@ -297,13 +297,13 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
     practiceNode: "u0-stereo",
     primeItem: "u0-prime-ch8",
     bloomIntro: "The last review page is about shape in 3D. Guess how many stereocentres first.",
-    bloomOutro: "Page eight. The notebook is almost whole.",
+    bloomOutro: "Page eight is back, and the notebook is almost whole.",
     scene: {
       steps: [
-        { narration: "This carbon holds four different groups: a stereocentre.", mood: "curious", figure: "rButanol", highlights: [F.rButanol.atoms.stereocentre] },
-        { narration: "Rank its groups by atomic number: OH first, H last.", mood: "focused", figure: "rButanol", highlights: [F.rButanol.atoms.stereocentre] },
+        { narration: "This carbon holds four different groups, so it is a stereocentre.", mood: "curious", figure: "rButanol", highlights: [F.rButanol.atoms.stereocentre] },
+        { narration: "Rank its groups by atomic number, OH first and H last.", mood: "focused", figure: "rButanol", highlights: [F.rButanol.atoms.stereocentre] },
         { narration: "Point H away from you, then trace 1 to 2 to 3. Clockwise is R, and this one is R.", mood: "focused", figure: "rButanol", highlights: [F.rButanol.atoms.stereocentre] },
-        { narration: "Its mirror image turns the other way: S. The two are enantiomers.", mood: "excited", figure: "sButanol", highlights: [F.sButanol.atoms.stereocentre] },
+        { narration: "Its mirror image turns the other way. That one is S, and the two are enantiomers.", mood: "excited", figure: "sButanol", highlights: [F.sButanol.atoms.stereocentre] },
         { narration: "On an alkene, top groups on opposite sides make E. This is (E)-2-butene.", mood: "happy", figure: "eButene", highlights: [...F.eButene.bonds.alkene] },
       ],
     },
@@ -318,12 +318,12 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
     primeItem: "u0-prime-ch9",
     opensPicker: true,
     bloomIntro: "The last page folds out. It is a map! Which ring do you think is special?",
-    bloomOutro: "The notebook is whole. Pick any unit on the map and let's go.",
+    bloomOutro: "The notebook is whole. Pick any unit on the map to start.",
     scene: {
       steps: [
-        { narration: "Benzene. A flat ring of p orbitals with six pi electrons, and extra stable. Units 2 to 4.", mood: "excited", figure: "benzene" },
-        { narration: "A diene and a C=C close a six-membered ring in one step. That is Unit 1.", mood: "curious", figure: "cyclohexene" },
-        { narration: "Fifteen units in all. Each one starts from a page you just found.", mood: "proud" },
+        { narration: "Benzene is a flat ring of p orbitals with six pi electrons. It is extra stable, and Units 2 to 4 cover it.", mood: "excited", figure: "benzene" },
+        { narration: "A diene and a C=C close a six-membered ring in one step. Unit 1 starts there.", mood: "curious", figure: "cyclohexene" },
+        { narration: "Fifteen units in all. Each one starts from a page you found along the way.", mood: "proud" },
       ],
     },
   },

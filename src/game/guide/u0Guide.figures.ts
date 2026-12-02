@@ -10,7 +10,7 @@ import type { GuideExample } from "./types";
 
 export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
   "u0-controls": {
-    "caption": "Ethanol: two carbons and an O-H. Every control in Unit 0 starts from a drawing like this.",
+    "caption": "Ethanol is two carbons and an O-H. Every control in Unit 0 starts from a drawing like this.",
     "panels": [
       {
         "kind": "mol",
@@ -48,7 +48,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u0-bonding": {
-    "caption": "Ammonia keeps one lone pair; give it an H⁺ and N carries +1.",
+    "caption": "Ammonia keeps one lone pair. Give it an H⁺ and N carries +1.",
     "panels": [
       {
         "kind": "mol",
@@ -94,7 +94,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u0-resonance": {
-    "caption": "Acetate's two contributors: the minus sits on one O, then the other. Only electrons move.",
+    "caption": "Acetate has two contributors. The minus sits on one O, then the other. Only electrons move.",
     "panels": [
       {
         "kind": "mol",
@@ -188,7 +188,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u0-acids": {
-    "caption": "Acetic acid gives up its O-H proton; acetate shares the charge over two O.",
+    "caption": "Acetic acid gives up its O-H proton. Acetate shares the charge over two O.",
     "panels": [
       {
         "kind": "mol",
@@ -285,7 +285,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u0-nuc-elec": {
-    "caption": "Hydroxide's O gives a pair; bromomethane's delta plus carbon takes it.",
+    "caption": "Hydroxide's O gives a pair and bromomethane's delta plus carbon takes it.",
     "panels": [
       {
         "kind": "mol",
@@ -336,7 +336,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u0-arrows": {
-    "caption": "Two arrows, one step: the O lone pair makes a C-O bond as the C-Br bond leaves with Br.",
+    "caption": "Two arrows, one step. The O lone pair makes a C-O bond as the C-Br bond leaves with Br.",
     "panels": [
       {
         "kind": "mol",
@@ -415,7 +415,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u0-subst-elim": {
-    "caption": "A strong bulky base on a 3° bromide: E2 makes the alkene.",
+    "caption": "A strong bulky base on a 3° bromide goes E2 and makes the alkene.",
     "panels": [
       {
         "kind": "mol",
@@ -501,7 +501,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u0-stereo": {
-    "caption": "(R)- and (S)-2-butanol are mirror images: one stereocentre, two labels.",
+    "caption": "(R)- and (S)-2-butanol are mirror images. One stereocentre gets two labels.",
     "panels": [
       {
         "kind": "mol",
@@ -593,7 +593,7 @@ export const U0_GUIDE_EXAMPLES: Readonly<Record<string, GuideExample>> = {
     "placeholder": true
   },
   "u0-preview": {
-    "caption": "A first taste of Unit 1: a diene and a C=C close a six-membered ring.",
+    "caption": "A first taste of Unit 1. A diene and a C=C close a six-membered ring.",
     "panels": [
       {
         "kind": "mol",

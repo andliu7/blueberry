@@ -27,35 +27,75 @@ import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
 import { U3_OPTION_TILES, U3_POOLS, U3_SORT_FIGURES, U3_UNWIRED, U3_VISUALS } from "../content/u3";
-import { checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
+import { PATHWAY_UNITS, checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
 
 /** Fourteen lessons of MCQs. u3-directing gained two entries on 23 Oct: the ladder and the board audit top-25 #14 wires in, and three more on 30 Oct: the reasoning pass (u3-dir-why-nitro, u3-dir-why-fast, u3-dir-bad-count). */
+// CHANGED 30 Nov 2026 (UNIT-3-PLAN): u3-directing split three ways (14 to 9; the rate items to u3-activation, the
+// two-group items to u3-two-groups), the flip routes left u3-sequencing (6 to 4) for u3-seq-flip, and six new pools.
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u3-arenium": 8,
   "u3-halo": 7,
   "u3-nitration": 7,
   "u3-sulfo": 6,
   "u3-fc-acyl": 7,
-  "u3-directing": 14,
+  "u3-gk": 6,
+  "u3-directing": 9,
+  "u3-activation": 8,
+  "u3-two-groups": 6,
+  "u3-hetero-eas": 6,
   "u3-blocking": 6,
   "u3-nitro-red": 6,
   "u3-c-to-ch2": 7,
-  "u3-sequencing": 6,
+  "u3-sequencing": 4,
+  "u3-seq-flip": 7,
+  "u3-synthesis": 7,
   "u3-fc-alkyl": 7,
   "u3-benzylic-br": 6,
   "u3-benzylic-ox": 6,
   "u3-birch": 6,
 };
 
+/**
+ * The four stage quizzes, 30 Nov 2026 (UNIT-3-PLAN "u3-quiz-a" to "u3-quiz-d"): drafts in Unit 1's quiz shape, each a
+ * map node with role "quiz" whose own pool plays as one in-a-row run. Quiz B has 8 of the plan's 9: its trainer item
+ * (u3-qb-mech) is not a pool kind, so it is not built.
+ */
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u3-quiz-a": 8, "u3-quiz-b": 8, "u3-quiz-c": 8, "u3-quiz-d": 9 };
+const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
+  "u3-quiz-a": ["u3-qa-space-u2-pka", "u3-qa-space-u1-cation"],
+  "u3-quiz-b": ["u3-qb-space-directing", "u3-qb-space-u1-shift"],
+  "u3-quiz-c": ["u3-qc-space-fc", "u3-qc-space-directing"],
+  "u3-quiz-d": ["u3-qd-space-sulfo", "u3-qd-space-flip"],
+};
+
 /** Nodes whose map link stays a trainer (sequence or reaction), kept as it was. Their pools play on the lesson route only. */
 const TRAINER_LINKED = ["u3-arenium", "u3-halo", "u3-nitration", "u3-sulfo", "u3-fc-acyl", "u3-c-to-ch2"];
 
 /** The non-MCQ entries a lesson carries, and the plan step that plays each (top-25 #14). */
-const WIRED: Readonly<Record<string, readonly { readonly id: string; readonly kind: "sort" | "match"; readonly step: string }[]>> = {
-  "u3-directing": [
+const WIRED: Readonly<Record<string, readonly { readonly id: string; readonly kind: "sort" | "match" | "draw"; readonly step: string }[]>> = {
+  "u3-directing": [{ id: "u3-dir-match-class", kind: "match", step: "poolMatch" }],
+  // 30 Nov 2026: the rate ladder moved here from u3-directing; drawings play on the produce step.
+  "u3-activation": [
     { id: "u3-dir-ladder-rate", kind: "sort", step: "poolSort" },
-    { id: "u3-dir-match-class", kind: "match", step: "poolMatch" },
+    { id: "u3-act-draw-compete", kind: "draw", step: "draw" },
+  ],
+  "u3-two-groups": [
+    { id: "u3-two-match", kind: "match", step: "poolMatch" },
+    { id: "u3-two-draw-agree", kind: "draw", step: "draw" },
+  ],
+  "u3-hetero-eas": [{ id: "u3-het-match", kind: "match", step: "poolMatch" }],
+  "u3-gk": [
+    { id: "u3-gk-match", kind: "match", step: "poolMatch" },
+    { id: "u3-gk-draw", kind: "draw", step: "draw" },
+  ],
+  "u3-seq-flip": [
+    { id: "u3-exam-match-flip", kind: "match", step: "poolMatch" },
+    { id: "u3-flip-draw-mcba", kind: "draw", step: "draw" },
+  ],
+  "u3-synthesis": [
+    { id: "u3-syn-draw-acylbromo", kind: "draw", step: "draw" },
+    { id: "u3-syn-draw-pentyl", kind: "draw", step: "draw" },
   ],
 };
 
@@ -88,6 +128,7 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
 function conceptIdsOf(entry: PoolEntry): readonly string[] {
   if (entry.item.kind === "mcq") return entry.item.beat.conceptIds;
   if (entry.item.kind === "sort") return entry.item.content.beat.conceptIds;
+  if (entry.item.kind === "draw") return entry.item.beat.conceptIds;
   return [];
 }
 
@@ -108,9 +149,10 @@ function everyFigure(): readonly { readonly where: string; readonly figure: Figu
 describe("u3 draft pools", () => {
   it("covers exactly the authored Unit 3 nodes, at the authored sizes", () => {
     const sizes = Object.fromEntries(Object.entries(U3_POOLS).map(([node, pool]) => [node, pool.length]));
-    expect(sizes).toEqual(EXPECTED_SIZES);
+    expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
     expect(Object.keys(U3_UNWIRED)).toEqual(["u3-exam"]);
-    expect(U3_UNWIRED["u3-exam"]?.length).toBe(3);
+    // 30 Nov 2026: u3-exam-match-flip moved to u3-seq-flip, and u3-dir-ladder-rate2 to u3-quiz-a.
+    expect(U3_UNWIRED["u3-exam"]?.length).toBe(1);
   });
 
   it("marks every entry as a placeholder", () => {
@@ -135,6 +177,8 @@ describe("u3 draft pools", () => {
       expect(entry.explanation.trim(), entry.id).not.toBe("");
       expect(entry.provenance, entry.id).toContain("scripts/u3_pools.py");
       expect(entry.provenance, entry.id).toMatch(/OpenStax Organic Chemistry 16\.\d+ \(CC BY-NC-SA\), read as a check only/);
+      // The pyrrole and pyridine side quest also names the section its site rule was checked against (30 Nov 2026).
+      if (entry.id.startsWith("u3-het-")) expect(entry.provenance, entry.id).toContain("OpenStax Organic Chemistry 24.9");
     }
   });
 
@@ -195,6 +239,7 @@ describe("u3 pools are reachable", () => {
         ...lessonMcqBeats(node).map((beat) => beat.id),
         ...lessonPoolItems(node, "sort").map((entry) => entry.id),
         ...lessonPoolItems(node, "match").map((entry) => entry.id),
+        ...lessonPoolItems(node, "draw").map((entry) => entry.id),
       ]);
       for (const entry of lessonPool(node)) expect(ids.has(entry.id), `${node} drops ${entry.id}`).toBe(true);
       expect(lessonPool(node).length, node).toBe(EXPECTED_SIZES[node]);
@@ -217,8 +262,43 @@ describe("u3 pools are reachable", () => {
 
   it("leaves the Unit 3 checkpoint on its derived mix, so the ladders and boards left unwired reach no student yet", () => {
     expect(practicePool(checkpointNodeId("u3"))).toEqual([]);
-    const played = new Set(LESSON_NODES.flatMap((node) => [...lessonPool(node), ...practicePool(node)].map((entry) => entry.id)));
+    const played = new Set([...LESSON_NODES, ...Object.keys(QUIZ_SIZES)].flatMap((node) => [...lessonPool(node), ...practicePool(node)].map((entry) => entry.id)));
     for (const entry of U3_UNWIRED["u3-exam"] ?? []) expect(played.has(entry.id), entry.id).toBe(false);
+  });
+});
+
+describe("u3 stage quizzes", () => {
+  const order = Object.keys(QUIZ_SIZES);
+
+  it("close each section on the map, in the plan's order, as quiz nodes on the main line", () => {
+    const line = (PATHWAY_UNITS.find((unit) => unit.id === "u3")?.nodes ?? []).filter((node) => node.kind === "spine").map((node) => node.id);
+    expect(line).toEqual([
+      "u3-arenium", "u3-directing", "u3-activation", "u3-two-groups", "u3-quiz-a",
+      "u3-halo", "u3-nitration", "u3-sulfo", "u3-fc-alkyl", "u3-fc-acyl", "u3-quiz-b",
+      "u3-nitro-red", "u3-c-to-ch2", "u3-benzylic-ox", "u3-quiz-c",
+      "u3-sequencing", "u3-blocking", "u3-seq-flip", "u3-synthesis", "u3-quiz-d",
+    ]);
+    for (const id of order) {
+      expect(pathwayNode(id)?.role, id).toBe("quiz");
+      expect(pathwayNode(id)?.playable, id).toEqual({ kind: "beat", id });
+    }
+    // The plan's side quests hang in the stage whose content they use.
+    expect(pathwayNode("u3-benzylic-br")?.after).toEqual(["u3-benzylic-ox"]);
+    expect(pathwayNode("u3-birch")?.after).toEqual(["u3-c-to-ch2"]);
+  });
+
+  it("play their own pool as one run, every item at level 2 or 3, with the plan's spaced items and production last", () => {
+    for (const id of order) {
+      const run = practicePool(id).map((entry) => entry.id);
+      expect([...run].sort(), id).toEqual((U3_POOLS[id] ?? []).map((entry) => entry.id).sort());
+      expect(planLesson(id)?.steps.map((step) => step.beat.kind), id).toEqual(["practice"]);
+      for (const spaced of QUIZ_SPACED[id] ?? []) expect(run, id).toContain(spaced);
+      for (const entry of U3_POOLS[id] ?? []) {
+        const levels = entry.item.kind === "mcq" || entry.item.kind === "draw" ? entry.item.beat.levels : [2];
+        expect(Math.min(...levels), entry.id).toBeGreaterThanOrEqual(2);
+      }
+      expect((U3_POOLS[id] ?? []).at(-1)?.item.kind, id).toBe("draw");
+    }
   });
 });
 

@@ -53,9 +53,24 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u10-hofmann-e": 6,
   "u10-cope": 6,
   "u10-azo": 6,
+  "u10-diazo-route": 7, // NEW 1 Dec 2026 (UNIT-10-PLAN); the typed synthesis u10-dr-synth not built
+  "u10-retro": 7, // NEW 1 Dec 2026 (UNIT-10-PLAN); the typed syntheses u10-re-synth and u10-re-synth2 not built
 };
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
+
+/**
+ * The four section quizzes, 1 Dec 2026 (UNIT-10-PLAN, "u10-quiz-a" to "-d"): drafts in Unit 1's quiz shape, each a
+ * map node with role "quiz" whose own pool plays as one in-a-row run. Sizes and spaced items as the plan lists them;
+ * u10-qb-space-overalk moved to a new amine (the plan's was u10-gb-retro's drawing).
+ */
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u10-quiz-a": 7, "u10-quiz-b": 8, "u10-quiz-c": 7, "u10-quiz-d": 8 };
+const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
+  "u10-quiz-a": ["u10-qa-space-u2-het", "u10-qa-space-u5-zaitsev"],
+  "u10-quiz-b": ["u10-qb-space-overalk", "u10-qb-space-u7-imine"],
+  "u10-quiz-c": ["u10-qc-space-basicity", "u10-qc-space-u3-order"],
+  "u10-quiz-d": ["u10-qd-space-protect", "u10-qd-space-count"],
+};
 
 /** Nodes whose map link was a trainer before this draft. Their link is kept; the lesson embeds the trainer. */
 const TRAINER_LINKED = [
@@ -69,6 +84,7 @@ const POOL_STEPS: Readonly<Record<string, string>> = {
   "u10-basicity": "poolSort",
   "u10-diazo-sub": "poolMatch",
   "u10-acyl-protect": "poolSort",
+  // u10-retro: its match board became a drawn pick on 2 Dec 2026 (structures, not names)
 };
 
 /** Every lesson entry: the contracts below hold for each. */
@@ -112,13 +128,13 @@ function everyFigure(): readonly { readonly where: string; readonly figure: Figu
 describe("u10 draft pools", () => {
   it("covers exactly the authored Unit 10 nodes, at the authored sizes", () => {
     const sizes = Object.fromEntries(Object.entries(U10_POOLS).map(([node, pool]) => [node, pool.length]));
-    expect(sizes).toEqual(EXPECTED_SIZES);
+    expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
   });
 
   it("drafts a pool for every Unit 10 map node", () => {
     const unit = PATHWAY_UNITS.find((entry) => entry.id === "u10");
     expect(unit).toBeDefined();
-    expect(unit!.nodes.map((node) => node.id).sort()).toEqual([...LESSON_NODES].sort());
+    expect(unit!.nodes.map((node) => node.id).sort()).toEqual([...LESSON_NODES, ...Object.keys(QUIZ_SIZES)].sort());
   });
 
   it("opens u10-basicity on amines: its pool sort, never the nitrogen-free nucleophilicity ladder (audit 23 Oct, top-25 #4)", () => {
@@ -250,12 +266,56 @@ describe("u10 pools are reachable", () => {
   });
 });
 
+describe("u10 section quizzes", () => {
+  const order = Object.keys(QUIZ_SIZES);
+
+  it("close each section on the map, in the plan's order, as quiz nodes on the main line", () => {
+    const line = (PATHWAY_UNITS.find((unit) => unit.id === "u10")?.nodes ?? []).filter((node) => node.kind === "spine").map((node) => node.id);
+    expect(line).toEqual([
+      "u10-basicity", "u10-direct-alk", "u10-hofmann-e", "u10-quiz-a",
+      "u10-red-amination", "u10-amide-red", "u10-nitrile-red", "u10-gabriel", "u10-azide", "u10-hofmann-r", "u10-quiz-b",
+      "u10-nitro-red", "u10-acyl-protect", "u10-diazonium", "u10-quiz-c",
+      "u10-diazo-sub", "u10-diazo-route", "u10-retro", "u10-quiz-d",
+    ]);
+    for (const id of order) {
+      expect(pathwayNode(id)?.role, id).toBe("quiz");
+      expect(pathwayNode(id)?.playable, id).toEqual({ kind: "beat", id });
+    }
+    // The plan's side quests hang where their content is taught.
+    expect(pathwayNode("u10-cope")?.after).toEqual(["u10-hofmann-e"]);
+    expect(pathwayNode("u10-curtius")?.after).toEqual(["u10-hofmann-r"]);
+    expect(pathwayNode("u10-azo")?.after).toEqual(["u10-diazo-sub"]);
+  });
+
+  it("play their own pool as one run, every item at level 2 or 3, with the plan's spaced items", () => {
+    for (const id of order) {
+      const run = practicePool(id).map((entry) => entry.id);
+      expect([...run].sort(), id).toEqual((U10_POOLS[id] ?? []).map((entry) => entry.id).sort());
+      expect(planLesson(id)?.steps.map((step) => step.beat.kind), id).toEqual(["practice"]);
+      for (const spaced of QUIZ_SPACED[id] ?? []) expect(run, id).toContain(spaced);
+      for (const entry of U10_POOLS[id] ?? []) {
+        const levels = entry.item.kind === "mcq" || entry.item.kind === "draw" ? entry.item.beat.levels : [2];
+        expect(Math.min(...levels), entry.id).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it("show the pKa values in the question whenever the explanation leans on them", () => {
+    for (const id of order) {
+      for (const entry of U10_POOLS[id] ?? []) {
+        if (entry.item.kind !== "mcq" || !/pKa/.test(entry.explanation)) continue;
+        expect(entry.item.beat.brief ?? "", entry.id).toMatch(/^pKa: /);
+      }
+    }
+  });
+});
+
 describe("u10 boards and ladders", () => {
   const boards = entries.flatMap(([, entry]) => (entry.item.kind === "match" ? [entry.item.board] : []));
   const ladders = entries.flatMap(([, entry]) => (entry.item.kind === "sort" ? [entry.item.content] : []));
 
   it("exist, so this block cannot pass vacuously", () => {
-    expect(boards.length).toBe(2);
+    expect(boards.length).toBe(2); // 2 Dec 2026: u10-re-routes became a drawn pick
     expect(ladders.length).toBe(2);
   });
 

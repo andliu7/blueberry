@@ -31,6 +31,7 @@ describe("the Unit 2 and 3 lesson chain", () => {
     for (const node of NODES) {
       if (node.kind === "branch" && node.playable === undefined) continue; // the empty branch stubs
       if (node.id === "u3-exam") continue;
+      if (node.role === "quiz") continue; // a stage quiz teaches nothing new (Unit 2 since 30 Nov 2026)
       expect(CHAIN_LINKS[node.id], node.id).toBeDefined();
     }
   });
@@ -97,7 +98,7 @@ describe("the Unit 2 and 3 walk-throughs", () => {
 describe("the Unit 2 and 3 read-alongs", () => {
   it("cover every video gate and every Unit 3 main-line lesson, with 3 to 6 short cards", () => {
     for (const node of NODES) {
-      if (node.id === "u3-exam" || (node.role !== "video" && !(node.kind === "spine" && node.id.startsWith("u3")))) continue;
+      if (node.id === "u3-exam" || node.role === "quiz" || (node.role !== "video" && !(node.kind === "spine" && node.id.startsWith("u3")))) continue;
       const ex = U23_EXPLAINERS[node.id];
       expect(ex, node.id).toBeDefined();
       expect(ex!.cards.length, node.id).toBeGreaterThanOrEqual(3);
@@ -175,6 +176,7 @@ describe("the previews", () => {
     for (const node of NODES) {
       if (node.id === "u3-exam" || node.playable === undefined) continue;
       if (node.id === "u2-nomen" || node.id === "u2-nomen-priority") continue;
+      if (node.role === "quiz") continue; // a stage quiz has no primer (Unit 2 since 30 Nov 2026)
       expect(primingFor(node.id), node.id).not.toBeNull();
     }
   });
