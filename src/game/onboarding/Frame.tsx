@@ -35,6 +35,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { Berry } from "../mascot/Berry";
+import { WELCOME_TIMING, WelcomeBloom } from "../mascot/moments/WelcomeBloom";
 import { pressClassName } from "../app/ui/Press";
 import { showDraftMarks } from "../app/flags";
 import { BackIcon, CheckIcon, CloseIcon } from "./icons";
@@ -292,8 +293,11 @@ export function Hero({
   behaviour = "wave",
   mood = "curious",
   bottomAnchored = false,
+  entrance,
   children,
 }: {
+  /** "drop": Bloom's welcome entrance (mascot/moments/WelcomeBloom.tsx). The welcome beat only. */
+  readonly entrance?: "drop";
   readonly line: string;
   readonly reducedMotion: boolean;
   readonly sizePx: number;
@@ -303,17 +307,21 @@ export function Hero({
   readonly bottomAnchored?: boolean;
   readonly children?: ReactNode;
 }) {
-  const style = { "--ob-berry": `${sizePx}px` } as CSSProperties;
+  const style = { "--ob-berry": `${sizePx}px`, ...(entrance === "drop" ? WELCOME_TIMING : null) } as CSSProperties;
   return (
     <div className="ob-welcome" data-hero={bottomAnchored ? "welcome" : "centred"}>
       <div className="ob-welcome__hero" style={style}>
-        <Berry
-          className="ob-welcome__berry"
-          behaviour={behaviour}
-          mood={mood}
-          reducedMotion={reducedMotion}
-          sizePx={sizePx}
-        />
+        {entrance === "drop" ? (
+          <WelcomeBloom className="ob-welcome__berry" mood={mood} reducedMotion={reducedMotion} sizePx={sizePx} />
+        ) : (
+          <Berry
+            className="ob-welcome__berry"
+            behaviour={behaviour}
+            mood={mood}
+            reducedMotion={reducedMotion}
+            sizePx={sizePx}
+          />
+        )}
         <p className="ob-bubble ob-welcome__bubble">{withoutMark(line)}</p>
       </div>
       {children}

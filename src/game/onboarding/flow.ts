@@ -37,19 +37,16 @@ import {
 export const HUMAN_GATE_MARK = "[HUMAN GATE]";
 
 /**
- * The steps, in order. "welcome" and "intro" are the two welcome beats; the
- * rest map one to one onto the record's captures.
+ * The steps, in order. FOUR, since the 19 Nov 2026 team review
+ * (documentation/designs/onboarding-paywall-test.md, 12.1): a student who came
+ * the night before an exam reaches a real question inside 90 seconds.
+ *
+ * What the other four became: "intro" folded into "welcome" (its one line is
+ * the note there), "overview" folded into "start" (the course strip), and
+ * "hear" and "goal" moved to after the first cleared lesson, where an XP goal
+ * means something. Until a goal is picked the economy's default goal applies.
  */
-export const STEP_IDS = [
-  "welcome",
-  "intro",
-  "hear",
-  "why",
-  "placement",
-  "overview",
-  "goal",
-  "start",
-] as const;
+export const STEP_IDS = ["welcome", "why", "placement", "start"] as const;
 
 export type StepId = (typeof STEP_IDS)[number];
 
@@ -62,9 +59,14 @@ export type StepId = (typeof STEP_IDS)[number];
  */
 const LEGACY_STEPS: Readonly<Record<string, StepId>> = Object.freeze({
   quiz: "placement",
-  tutorial: "overview",
-  lesson: "overview",
+  tutorial: "start",
+  lesson: "start",
   paywall: "start",
+  // The eight-step flow's own hashes (until 19 Nov 2026).
+  intro: "welcome",
+  hear: "start",
+  overview: "start",
+  goal: "start",
 });
 
 export function normalizeStep(raw: string): StepId {
@@ -89,8 +91,8 @@ export function nextStep(step: StepId): StepId | null {
   return next ?? null;
 }
 
-/** The only step a student may pass without answering. */
-export const SKIPPABLE_STEPS: readonly StepId[] = Object.freeze(["hear"]);
+/** Steps a student may pass without answering. None: "hear" was the one, and it left the flow. */
+export const SKIPPABLE_STEPS: readonly StepId[] = Object.freeze([]);
 
 export function isSkippable(step: StepId): boolean {
   return SKIPPABLE_STEPS.includes(step);
@@ -104,16 +106,12 @@ export function isSkippable(step: StepId): boolean {
  */
 const STEP_PERCENT: Readonly<Record<StepId, number>> = Object.freeze({
   welcome: 5,
-  intro: 14,
-  hear: 24,
-  why: 34,
-  placement: 42,
-  overview: 80,
-  goal: 90,
-  start: 96,
+  why: 20,
+  placement: 36,
+  start: 92,
 });
 
-const PLACEMENT_BAND_END = 74;
+const PLACEMENT_BAND_END = 84;
 
 export function progressPercent(step: StepId, placementAsked = 0): number {
   const base = STEP_PERCENT[step];
@@ -195,16 +193,12 @@ export function resolveStart(
 
 /** The answers the flow accumulates. Held by the shell, validated here. */
 export interface FlowAnswers {
-  readonly hear: HearChoice | null;
   readonly why: WhyChoice | null;
-  readonly goal: DailyGoalTier | null;
   readonly start: StartChoice | null;
 }
 
 export const EMPTY_ANSWERS: FlowAnswers = Object.freeze({
-  hear: null,
   why: null,
-  goal: null,
   start: null,
 });
 
@@ -215,12 +209,8 @@ export const EMPTY_ANSWERS: FlowAnswers = Object.freeze({
  */
 export function canContinue(step: StepId, answers: FlowAnswers): boolean {
   switch (step) {
-    case "hear":
-      return answers.hear !== null;
     case "why":
       return answers.why !== null;
-    case "goal":
-      return answers.goal !== null;
     case "start":
       return answers.start !== null;
     default:
@@ -466,9 +456,10 @@ export function blockOfTopic(
 /**
  * THE SCREEN THAT ONLY BONDS: "at least one onboarding screen teaches nothing
  * and exists so the mascot is a relationship rather than a UI element".
- * `intro` is that screen and the Bond component in Onboarding.tsx draws it.
+ * `welcome` is that screen since `intro` folded into it: Bloom says hello,
+ * makes one promise, and asks for nothing.
  */
-export const BONDING_STEP: StepId = "intro";
+export const BONDING_STEP: StepId = "welcome";
 
 /**
  * Steps that ask the student to COMMIT something: an account, a payment, or an
@@ -513,13 +504,26 @@ export function commitmentFollowsPersonalising(): boolean {
   return COMMITMENT_STEPS.every((step) => stepIndex(step) > lastPersonalising);
 }
 
+/* ------------------------------------------------------------------ */
+/* The goal, asked in lessons (after the first cleared lesson)         */
+/* ------------------------------------------------------------------ */
+
 /**
- * THE GOAL IS CHOSEN, NOT ASSIGNED, which is the quality that makes a streak
- * feel earned rather than imposed. Nothing preselects a tier: the goal step
- * opens with no pick and CONTINUE is off until the student makes one. This
- * reads the same empty answers the flow really starts from, so it cannot drift
- * away from what the screen does.
+ * "How many lessons a day?" with chips for 1, 2 and 3 lessons (design 12.2).
+ * The goal is asked on the first streak screen, not in onboarding, and nothing
+ * is preselected there. Each chip keeps an existing tier id, so nothing that
+ * reads the stored goal changes.
+ *
+ * NOT YET TRUE TO THE BRIEF, and said here so nobody trusts it blind: the
+ * brief wants the XP target stored as lessons times the simple-lesson payout.
+ * The stored goal is a tier id, and the economy table sets its XP
+ * (DAILY_GOAL_XP, not edited by this piece). Until the owner retunes that
+ * table, `goalLessonsPerDay` above is still the honest lessons-a-day reading
+ * of each tier.
  */
-export function goalIsChosenNotAssigned(): boolean {
-  return EMPTY_ANSWERS.goal === null && !canContinue("goal", EMPTY_ANSWERS);
-}
+export const GOAL_LESSON_CHOICES: readonly { readonly lessons: 1 | 2 | 3; readonly tier: DailyGoalTier }[] =
+  Object.freeze([
+    { lessons: 1, tier: "casual" },
+    { lessons: 2, tier: "regular" },
+    { lessons: 3, tier: "serious" },
+  ]);

@@ -66,17 +66,20 @@ export const WELCOME_START = draft("Get started");
 export const WELCOME_RETURNING = draft("I already have an account");
 
 /*
- * THE BONDING BEAT'S TWO LINES. They teach nothing and they ask nothing, which
- * is the point of the screen (see the Bond component in Onboarding.tsx and the
- * THREE-TEACHERS quality it implements). If the human gate rewrites these, the
- * one thing to preserve is that neither line gives the student a task.
+ * THE BONDING LINE. It teaches nothing and asks nothing. It sat on its own
+ * "intro" screen until 19 Nov 2026 and now sits under the promise on the
+ * welcome screen. Its old partner, "Nothing here is a test.", is cut: a short
+ * quiz follows three taps later, and a coach who says one untrue thing is not
+ * believed about the next. If the human gate rewrites this line, the one thing
+ * to preserve is that it gives the student no task.
  */
 export const INTRO_ASK = draft("I will be right here the whole way.");
-export const INTRO_NOTE = draft("Nothing here is a test.");
 
 export const HEAR_ASK = draft("How did you hear about us?");
 export const HEAR_NOTE = draft("Skip this one if you like.");
 export const HEAR_SKIP = draft("Skip");
+/** The card on the path, after the first cleared lesson. Closing it sends nothing. */
+export const HEAR_CLOSE = draft("Close");
 
 export const HEAR_LABEL: Readonly<Record<HearChoice, string>> = Object.freeze({
   friend: draft("A friend"),
@@ -96,9 +99,27 @@ export const WHY_LABEL: Readonly<Record<WhyChoice, string>> = Object.freeze({
   curious: draft("Curiosity"),
 });
 
+/*
+ * WHAT BLOOM SAYS BACK, one line per pick, in the bubble. Each promises only
+ * what the course does today. None claims to cover an exam, because no table
+ * in the repo backs that (team review, 19 Nov 2026).
+ */
+export const WHY_REPLY: Readonly<Record<WhyChoice, string>> = Object.freeze({
+  orgo2_exam: draft("Then we build it up one idea at a time."),
+  dat_mcat: draft("Then we start with the core ideas."),
+  surviving: draft("Then we take it one lesson at a time."),
+  curious: draft("Then we follow what interests you."),
+});
+
 export const PLACEMENT_INTRO_ASK = draft("A few questions, so I know where to start you.");
+/** Under the intro bubble. It is true: the quiz changes the start point and nothing else. */
+export const PLACEMENT_INTRO_NOTE = draft("This only picks where you start.");
 export const PLACEMENT_START = draft("Start");
-export const PLACEMENT_SKIP_QUESTION = draft("Skip this one");
+/**
+ * A normal answer, not giving up (team review, 19 Nov 2026). It scores as
+ * "not known", so a student who has not met the idea is never placed past it.
+ */
+export const PLACEMENT_SKIP_QUESTION = draft("Not covered yet");
 /**
  * The word that fits in the header pill.
  *
@@ -113,20 +134,36 @@ export const PLACEMENT_CHECK = draft("Check");
 export const PLACEMENT_COUNTER = draft("Question %n of %total");
 /** The second half of a major-product question: the ranking argument. */
 export const PLACEMENT_REASON_ASK = draft("And why does that one win?");
-export const PLACEMENT_DONE_ASK = draft("That is your starting point.");
-export const PLACEMENT_SKIPPED_ASK = draft("We will start you at the beginning.");
+/** The result, worded as a plan. `%lesson` is the lesson's own title, filled by the view. */
+export const PLACEMENT_DONE_ASK = draft("You start at %lesson.");
+export const PLACEMENT_SKIPPED_ASK = draft("You start with lesson one.");
 
 export const OVERVIEW_ASK = draft("Here is your course.");
 export const OVERVIEW_NOTE = draft("You can explore it in any order.");
 /** Beside each act block: what it assumes comes from the outline, not from here. */
 export const OVERVIEW_ASSUMES_LABEL = draft("Assumes");
 export const OVERVIEW_TOPICS_LABEL = draft("topics");
-const OVERVIEW_START_HERE = draft("You start here");
+export const OVERVIEW_START_HERE = draft("You start here");
 /** The tail of a shortened act list. `%n` is filled by the view. */
 export const OVERVIEW_MORE = draft("and %n more");
 
-export const GOAL_ASK = draft("How much chemistry a day?");
-export const GOAL_NOTE = draft("Mistakes never cost you anything.");
+/*
+ * THE GOAL IS ASKED IN LESSONS, on the first streak screen (design 12.2 and
+ * 12.3), not in onboarding. "Mistakes never cost you anything." is cut: a
+ * wrong pick can lose the flawless bonus.
+ *
+ * THERE IS NO GOAL NOTE. The brief's candidate was "You can try a lesson again
+ * any time.", to ship only if a retry is free under the charge rule. It is not:
+ * every lesson entry costs charge (CHARGE_COST in packages/economy/src/rules.ts),
+ * so a student with an empty meter cannot retry "any time". Dropped, as the
+ * brief says, and reported to the owner.
+ */
+export const GOAL_ASK = draft("How many lessons a day?");
+export const GOAL_LESSONS_ONE = draft("1 lesson");
+export const GOAL_LESSONS_MANY = draft("%n lessons");
+/** One quiet button on the first streak screen. It promises no reward. */
+export const SHARE_LABEL = draft("Tell a friend");
+export const SHARE_COPIED = draft("Link copied");
 export const GOAL_LABEL: Readonly<Record<DailyGoalTier, string>> = Object.freeze({
   casual: draft("Casual"),
   regular: draft("Regular"),
@@ -193,7 +230,7 @@ export const GATE_NOTICE = draft("Placeholder copy, pending owner review.");
  * first in the list.
  */
 export function fill(line: string, values: Readonly<Record<string, string | number>>): string {
-  return line.replace(/%(total|cap|n|c)/g, (match, key: string) => {
+  return line.replace(/%(lesson|total|cap|n|c)/g, (match, key: string) => {
     const value = values[key];
     return value === undefined ? match : String(value);
   });
@@ -206,14 +243,15 @@ export const ALL_DRAFT_LINES: readonly string[] = Object.freeze([
   WELCOME_START,
   WELCOME_RETURNING,
   INTRO_ASK,
-  INTRO_NOTE,
   HEAR_ASK,
   HEAR_NOTE,
   HEAR_SKIP,
   ...Object.values(HEAR_LABEL),
   WHY_ASK,
   ...Object.values(WHY_LABEL),
+  ...Object.values(WHY_REPLY),
   PLACEMENT_INTRO_ASK,
+  PLACEMENT_INTRO_NOTE,
   PLACEMENT_START,
   PLACEMENT_SKIP_QUESTION,
   PLACEMENT_SKIP_SHORT,
@@ -229,7 +267,11 @@ export const ALL_DRAFT_LINES: readonly string[] = Object.freeze([
   OVERVIEW_START_HERE,
   OVERVIEW_MORE,
   GOAL_ASK,
-  GOAL_NOTE,
+  GOAL_LESSONS_ONE,
+  GOAL_LESSONS_MANY,
+  SHARE_LABEL,
+  SHARE_COPIED,
+  HEAR_CLOSE,
   ...Object.values(GOAL_LABEL),
   GOAL_XP_LINE,
   GOAL_PACING_ONE,
@@ -277,18 +319,18 @@ export const ALL_DRAFT_LINES: readonly string[] = Object.freeze([
  */
 export const FRAMING_LINES: readonly string[] = Object.freeze([
   INTRO_ASK,
-  INTRO_NOTE,
   HEAR_ASK,
   HEAR_NOTE,
   WHY_ASK,
+  ...Object.values(WHY_REPLY),
   PLACEMENT_INTRO_ASK,
+  PLACEMENT_INTRO_NOTE,
   PLACEMENT_REASON_ASK,
   PLACEMENT_DONE_ASK,
   PLACEMENT_SKIPPED_ASK,
   OVERVIEW_ASK,
   OVERVIEW_NOTE,
   GOAL_ASK,
-  GOAL_NOTE,
   START_ASK,
   START_NOTE,
 ]);

@@ -1,0 +1,160 @@
+/* The asks that follow the first cleared lesson: goal chips and the share
+   button on the streak screen, and the "how did you hear" card on the path. */
+
+/* ------------------------------------------------- on the streak screen -- */
+
+.ac-goal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+.ac-goal__ask {
+  margin: 0;
+  font: 800 1rem var(--font-display);
+  color: inherit;
+}
+.ac-goal__chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 22rem;
+}
+
+/* One chip, flat with a ledge like every Blueberry button. 44px or taller. */
+.ac-chip {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.5rem;
+  border-radius: 0.875rem;
+  border: 2px solid var(--bb-foreground);
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  font: 800 0.9375rem var(--font-display);
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 3px 0 0 var(--bb-foreground);
+  transition:
+    transform 120ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ac-chip:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--bb-foreground);
+}
+.ac-chip[aria-checked="true"] {
+  background: var(--bb-primary);
+  border-color: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  box-shadow: 0 3px 0 0 color-mix(in srgb, var(--bb-primary) 62%, black);
+}
+.ac-chip:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.ac-share {
+  margin-top: 0.125rem;
+}
+/* Read out, not drawn: the label of the button already changes. */
+.ac-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------- on the path -- */
+
+.ac-hear {
+  position: fixed;
+  z-index: 30;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(var(--tabbar-height, 5rem) + 0.75rem);
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 0.875rem 0.875rem 1rem;
+  border-radius: 1.25rem;
+  border: 2px solid var(--bb-foreground);
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  box-shadow: 0 4px 0 0 var(--bb-foreground);
+  animation: ac-rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ac-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+.ac-hear__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.625rem;
+}
+.ac-hear__ask {
+  margin: 0;
+  font: 800 1.0625rem var(--font-display);
+  line-height: 1.25;
+}
+.ac-hear__close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.5rem -0.5rem -0.5rem 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.ac-hear__close:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: -2px;
+}
+.ac-hear__chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.ac-chip--card {
+  width: 100%;
+  border-color: var(--bb-border);
+  box-shadow: 0 3px 0 0 var(--bb-border);
+  font-weight: 700;
+}
+.ac-chip--card:active {
+  box-shadow: 0 1px 0 0 var(--bb-border);
+}
+@media (min-width: 48rem) {
+  /* The bar is a left rail here, so the card sits in the bottom right corner. */
+  .ac-hear {
+    left: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 24rem;
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ac-hear {
+    animation: none;
+  }
+  .ac-chip {
+    transition: none;
+  }
+  .ac-chip:active {
+    transform: none;
+  }
+}

@@ -56,7 +56,7 @@ function update(change: (state: UpsellState) => UpsellState): void {
 function headline(offer: UpsellOffer): string {
   if (offer.firstLesson) return "You finished your first lesson.";
   if (offer.trigger === "streak" && offer.streakDays !== undefined) return `${offer.streakDays} days in a row.`;
-  return "Nice work.";
+  return "Another lesson done.";
 }
 
 function CheckMark({ className = "" }: { readonly className?: string }) {
@@ -212,7 +212,7 @@ export default function UpsellSheet({ offer }: { readonly offer: UpsellOffer }) 
           </>
         ) : (
           <>
-            <p className="charge-line">Pro is coming soon. Nothing is on sale yet.</p>
+            <p className="charge-line">Pro is coming soon. You cannot buy it yet.</p>
             <Press block size="lg" onClick={askToHear} disabled={busy} data-upsell="tell-me" data-track="paywall.tell_me" data-cta>
               Tell me when it opens
             </Press>

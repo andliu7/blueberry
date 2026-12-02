@@ -64,7 +64,7 @@ import {
   canContinue,
   claimedCourseForWhy,
   commitmentFollowsPersonalising,
-  goalIsChosenNotAssigned,
+  GOAL_LESSON_CHOICES,
   goalChargeCost,
   goalFitsOneCharge,
   goalLessonsPerDay,
@@ -114,17 +114,9 @@ function recommendation(course: CourseId, startTopics: readonly TopicId[]): Reco
 /* ------------------------------------------------------------------ */
 
 describe("the step list", () => {
-  it("is the seven step capture mapping, with two welcome beats", () => {
-    expect(STEP_IDS).toEqual([
-      "welcome",
-      "intro",
-      "hear",
-      "why",
-      "placement",
-      "overview",
-      "goal",
-      "start",
-    ]);
+  it("is four steps, so a real question is on screen inside 90 seconds", () => {
+    // documentation/designs/onboarding-paywall-test.md, 12.1 (team review, 19 Nov 2026).
+    expect(STEP_IDS).toEqual(["welcome", "why", "placement", "start"]);
   });
 
   it("round trips every step through the hash", () => {
@@ -134,11 +126,14 @@ describe("the step list", () => {
   it("lands every legacy hash on a real step, so nothing in a history 404s", () => {
     // The flow this replaced handed out these four. CLAUDE.md's amendment:
     // "Every route resolves. A hash in a student's history lands on a page."
-    for (const legacy of ["quiz", "tutorial", "lesson", "paywall"]) {
+    for (const legacy of ["quiz", "tutorial", "lesson", "paywall", "intro", "hear", "overview", "goal"]) {
       expect(STEP_IDS).toContain(normalizeStep(legacy));
     }
     expect(normalizeStep("quiz")).toBe("placement");
     expect(normalizeStep("paywall")).toBe("start");
+    // The eight-step flow's own hashes: intro folded into welcome, the rest land on start.
+    expect(normalizeStep("intro")).toBe("welcome");
+    for (const moved of ["hear", "overview", "goal"]) expect(normalizeStep(moved)).toBe("start");
   });
 
   it("lands anything else on the first step rather than on a blank screen", () => {
@@ -190,7 +185,7 @@ describe("the progress bar", () => {
   });
 
   it("walks its own band inside the placement without ever passing the step after it", () => {
-    const overview = progressPercent("overview");
+    const overview = progressPercent("start");
     let last = -1;
     for (let asked = 0; asked <= QUESTION_CAP; asked += 1) {
       const percent = progressPercent("placement", asked);
@@ -218,31 +213,29 @@ describe("the progress bar", () => {
 
 describe("the CONTINUE gate", () => {
   const answered: FlowAnswers = {
-    hear: "friend",
     why: "orgo2_exam",
-    goal: "regular",
     start: "placement",
   };
 
   it("holds every step that asks a question until it is answered", () => {
-    const asks: readonly StepId[] = ["hear", "why", "goal", "start"];
+    const asks: readonly StepId[] = ["why", "start"];
     for (const step of asks) expect(canContinue(step, EMPTY_ANSWERS)).toBe(false);
     for (const step of asks) expect(canContinue(step, answered)).toBe(true);
   });
 
   it("never holds a step whose only control is CONTINUE", () => {
-    const passes: readonly StepId[] = ["welcome", "intro", "placement", "overview"];
+    const passes: readonly StepId[] = ["welcome", "placement"];
     for (const step of passes) expect(canContinue(step, EMPTY_ANSWERS)).toBe(true);
   });
 
   it("gates each step on its OWN answer and not on the others", () => {
-    expect(canContinue("why", { ...EMPTY_ANSWERS, hear: "search" })).toBe(false);
+    expect(canContinue("why", { ...EMPTY_ANSWERS, start: "beginning" })).toBe(false);
     expect(canContinue("why", { ...EMPTY_ANSWERS, why: "curious" })).toBe(true);
   });
 
-  it("makes how-did-you-hear the only step a student may pass without answering", () => {
-    expect(SKIPPABLE_STEPS).toEqual(["hear"]);
-    for (const step of STEP_IDS) expect(isSkippable(step)).toBe(step === "hear");
+  it("has no step a student may pass without answering, now that how-did-you-hear left the flow", () => {
+    expect(SKIPPABLE_STEPS).toEqual([]);
+    for (const step of STEP_IDS) expect(isSkippable(step)).toBe(false);
   });
 });
 
@@ -689,6 +682,7 @@ describe("the copy, which is all placeholder", () => {
     expect(fill("%n XP a day", { n: 20 })).toBe("20 XP a day");
     expect(fill("%c of %cap charge", { c: 16, cap: 30 })).toBe("16 of 30 charge");
     expect(fill("Question %n of %total", { n: 4, total: 8 })).toBe("Question 4 of 8");
+    expect(fill("You start at %lesson.", { lesson: "Lesson title" })).toBe("You start at Lesson title.");
     // A slot with nothing behind it stays visible rather than becoming
     // "undefined" in front of a student.
     expect(fill("%n of %total", { n: 4 })).toBe("4 of %total");
@@ -747,16 +741,13 @@ describe("the funnel qualities from THREE-TEACHERS", () => {
     }
   });
 
-  it("lets the student choose the daily goal rather than assigning one", () => {
-    // "THE GOAL IS CHOSEN, NOT ASSIGNED. A self-picked daily target is why a
-    // streak feels earned."
-    expect(goalIsChosenNotAssigned()).toBe(true);
-    expect(EMPTY_ANSWERS.goal).toBeNull();
-    // Every offered tier is a real pick that opens the gate, so the choice is
-    // genuine rather than one live option beside two decorative ones.
-    for (const tier of ONBOARDING_GOAL_TIERS) {
-      expect(canContinue("goal", { ...EMPTY_ANSWERS, goal: tier })).toBe(true);
-    }
+  it("asks for no goal inside onboarding, and offers it in lessons afterwards", () => {
+    // "THE GOAL IS CHOSEN, NOT ASSIGNED." It is asked on the first streak
+    // screen, in lessons a day, so onboarding holds no goal answer at all.
+    expect(Object.keys(EMPTY_ANSWERS).sort()).toEqual(["start", "why"]);
+    expect(GOAL_LESSON_CHOICES.map((choice) => choice.lessons)).toEqual([1, 2, 3]);
+    // Each chip keeps an existing tier id, so nothing that reads the stored goal changes.
+    expect(GOAL_LESSON_CHOICES.map((choice) => choice.tier)).toEqual([...ONBOARDING_GOAL_TIERS]);
   });
 
   it("borrows the shape of the funnel and not its length", () => {
@@ -764,7 +755,7 @@ describe("the funnel qualities from THREE-TEACHERS", () => {
     // student is stressed, has an exam, and arrived on purpose. Seven steps
     // stays right." Eight ids, because the record's seven steps open with two
     // welcome beats; the brief names both and counts them as one step.
-    expect(STEP_IDS.length).toBe(8);
+    expect(STEP_IDS.length).toBe(4);
     expect(STEP_IDS.length).toBeLessThan(20);
   });
 });

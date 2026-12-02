@@ -55,7 +55,7 @@ import {
 } from "@blueberry/curriculum";
 import { Berry } from "../mascot/Berry";
 import { ProblemView } from "../lesson/ProblemView";
-import { Action, ChipList, Frame, Hero, TrailingSkip } from "./Frame";
+import { Action, ChipList, Frame, Hero } from "./Frame";
 import { STEM_LONG_CHARS, tileIsDense, twoColumnGrid, progressPercent } from "./flow";
 import { figureFor } from "./figures";
 import { StructureFigure } from "./StructureFigure";
@@ -65,9 +65,9 @@ import {
   PLACEMENT_COUNTER,
   PLACEMENT_DONE_ASK,
   PLACEMENT_INTRO_ASK,
+  PLACEMENT_INTRO_NOTE,
   PLACEMENT_REASON_ASK,
   PLACEMENT_SKIP_QUESTION,
-  PLACEMENT_SKIP_SHORT,
   PLACEMENT_SKIPPED_ASK,
   PLACEMENT_START,
   fill,
@@ -87,25 +87,34 @@ const NOTHING_PICKED: Pick = Object.freeze({ optionId: null, reasonId: null });
 const HERO_BERRY_PX = 132;
 
 /**
- * THE PEEKING BERRY'S SIZE, AND WHY IT IS NOT 168.
+ * BLOOM SITS BESIDE THE QUESTION COUNT, NEVER OVER CHECK.
  *
- * blueberry_r9-onboard-placement draws him rising from behind CHECK, cropped
- * by the right screen edge, overlapping nothing but the button's right end and
- * empty ground. The previous pass drew 168px anchored at the foot's own bottom,
- * which rose 170px into the body and covered the fourth tile's caption: at 390
- * by 844 the words "The secondary amine N-H" were unreadable in the unpicked
- * state. A mascot that occludes an answer is worse than no mascot.
- *
- * 128, anchored at the page's bottom edge, puts his crown about 32px above the
- * top of CHECK, which is where the image puts it, and `.ob[data-peek="true"]
- * .ob__body` reserves exactly that much air under the last row so the overlap
- * can only ever land on empty ground.
+ * He used to rise from behind CHECK at 128px, cropped by the screen edge. Two
+ * blind critics (30 Nov 2026) both read that as a mascot sitting on top of the
+ * button. A mascot that covers the one control a screen is for is worse than a
+ * small mascot, so he is small and at the top now, where a question is asked.
  */
-const PEEK_BERRY_PX = 128;
+const COUNTER_BERRY_PX = 40;
+
+/**
+ * A long stem as two parts: the setup, then the ask. The words and their order
+ * are the corpus's own and none is dropped. Only the last sentence, which is
+ * the question, is set apart so the eye finds it first.
+ */
+export function splitStem(prompt: string): { readonly setup: string; readonly ask: string } {
+  const parts = prompt.match(/[^.?!]+[.?!]+(\s+|$)/g);
+  if (parts === null || parts.length < 2 || parts.join("") !== prompt) return { setup: "", ask: prompt };
+  return { setup: parts.slice(0, -1).join("").trim(), ask: parts[parts.length - 1]!.trim() };
+}
 
 export interface PlacementStepProps {
   readonly claimedCourse: CourseId | null;
   readonly reducedMotion: boolean;
+  /**
+   * The title of the lesson "Take me in" will open, for the result line
+   * ("You start at ..."). Null when the path has no lesson to name.
+   */
+  readonly startLesson: string | null;
   readonly onBack: () => void;
   /**
    * The walk finished. The recommendation may be null when the student skipped
@@ -115,7 +124,9 @@ export interface PlacementStepProps {
   readonly onDone: (recommendation: Recommendation | null) => void;
 }
 
-export function PlacementStep({ claimedCourse, reducedMotion, onBack, onDone }: PlacementStepProps) {
+export function PlacementStep({ claimedCourse, reducedMotion, startLesson, onBack, onDone }: PlacementStepProps) {
+  // The result is worded as a plan: it names the lesson, and it is never a verdict.
+  const placedLine = startLesson === null ? PLACEMENT_SKIPPED_ASK : fill(PLACEMENT_DONE_ASK, { lesson: startLesson });
   const [state, setState] = useState<QuizState | null>(null);
   const [pick, setPick] = useState<Pick>(NOTHING_PICKED);
   const startedAt = useRef<number>(0);
@@ -162,7 +173,9 @@ export function PlacementStep({ claimedCourse, reducedMotion, onBack, onDone }: 
           reducedMotion={reducedMotion}
           sizePx={HERO_BERRY_PX}
           behaviour="idle"
-        />
+        >
+          <p className="ob-note ob-note--centre">{withoutMark(PLACEMENT_INTRO_NOTE)}</p>
+        </Hero>
       </Frame>
     );
   }
@@ -184,7 +197,7 @@ export function PlacementStep({ claimedCourse, reducedMotion, onBack, onDone }: 
             about nothing. The skipped line names what happens instead, plainly
             and without treating the skipping as a failure. */}
         <Hero
-          line={recommendation === null ? PLACEMENT_SKIPPED_ASK : PLACEMENT_DONE_ASK}
+          line={recommendation === null ? PLACEMENT_SKIPPED_ASK : placedLine}
           reducedMotion={reducedMotion}
           sizePx={HERO_BERRY_PX}
           mood="happy"
@@ -205,7 +218,7 @@ export function PlacementStep({ claimedCourse, reducedMotion, onBack, onDone }: 
         foot={<Action label={CONTINUE} onPress={() => onDone(state.recommendation)} />}
       >
         <Hero
-          line={PLACEMENT_DONE_ASK}
+          line={placedLine}
           reducedMotion={reducedMotion}
           sizePx={HERO_BERRY_PX}
           mood="happy"
@@ -275,6 +288,8 @@ function Question({
    * wrong and how the tall tile answers the worry it was built on.
    */
   const tiled = twoColumnGrid(options ?? []);
+  const long = problem.prompt.length > STEM_LONG_CHARS;
+  const stem = useMemo(() => splitStem(problem.prompt), [problem.prompt]);
 
   const ready =
     answer.kind === "multiple_choice"
@@ -308,42 +323,17 @@ function Question({
          the question image's chips run 46 to 344. Same frame, two measured
          column widths, and this is the screen that gets the wider one. */
       column="wide"
-      /* SKIP LIVES IN THE HEADER ROW, because the image's foot holds CHECK
-         alone and its header row draws three elements, not two. */
-      trailing={
-        <TrailingSkip
-          label={PLACEMENT_SKIP_QUESTION}
-          short={PLACEMENT_SKIP_SHORT}
-          onPress={onSkip}
-        />
-      }
-      peek={options !== null}
       foot={
-        options === null ? (
-          /* The handed-off shapes carry their own submit and their own skip
-             inside ProblemView, so the frame's CHECK would be a second control
-             for the same act. It is drawn and switched off rather than removed,
-             which is the same rule the gated CONTINUE follows: a control that
-             disappears teaches nothing about why it was not available. */
-          <Action label={PLACEMENT_CHECK} disabled onPress={check} />
-        ) : (
-          <div className="ob-peek">
-            <Action label={PLACEMENT_CHECK} disabled={!ready} onPress={check} />
-            {/* CROPPED BY THE SCREEN EDGE AND CLAMPED TO THE BUTTON BAND.
-                See PEEK_BERRY_PX: he rises about 32px over CHECK's top, which
-                is where the image puts him, and the body reserves that air. */}
-            <Berry
-              className="ob-peek__berry"
-              behaviour="idle"
-              mood="curious"
-              reducedMotion={reducedMotion}
-              sizePx={PEEK_BERRY_PX}
-            />
-          </div>
-        )
+        /* The handed-off shapes carry their own submit inside ProblemView.
+           A second CHECK that can never be pressed read as a broken screen,
+           so the frame draws none for them. */
+        options === null ? null : <Action label={PLACEMENT_CHECK} disabled={!ready} onPress={check} />
       }
     >
-      <p className="ob-kicker">{withoutMark(counter)}</p>
+      <div className="ob-count">
+        <Berry className="ob-count__berry" behaviour="idle" mood="curious" reducedMotion={reducedMotion} sizePx={COUNTER_BERRY_PX} />
+        <p className="ob-kicker">{withoutMark(counter)}</p>
+      </div>
       {/*
         THE STEM IS SIZED SO THE ANSWER SET IS NEVER WHAT GETS CUT.
 
@@ -362,9 +352,16 @@ function Question({
         words the student can already partly see, never the options they are
         being asked to choose between.
       */}
-      <p className="ob-stem" data-long={problem.prompt.length > STEM_LONG_CHARS ? "true" : "false"}>
-        {problem.prompt}
-      </p>
+      {long && stem.setup !== "" ? (
+        <div className="ob-stem" data-long="true" data-split="true">
+          <p className="ob-stem__setup">{stem.setup}</p>
+          <p className="ob-stem__ask">{stem.ask}</p>
+        </div>
+      ) : (
+        <p className="ob-stem" data-long={long ? "true" : "false"}>
+          {problem.prompt}
+        </p>
+      )}
 
       {options === null ? (
         // Numeric, reagents, structure, ordering and matching. The lesson's own
@@ -389,6 +386,14 @@ function Question({
           ))}
         </ChipList>
       )}
+
+      {/* "NOT COVERED YET" IS AN ANSWER, drawn with the answers on every question
+          shape (team review, 19 Nov 2026). It was a small "Skip" pill in the header,
+          which read as giving up. It scores as not known, and no mark, right or
+          wrong, is shown for any answer while the quiz runs. */}
+      <button type="button" className="ob-notyet" onClick={onSkip}>
+        {withoutMark(PLACEMENT_SKIP_QUESTION)}
+      </button>
 
       {reasons === null || pick.optionId === null ? null : (
         <>
