@@ -1,74 +1,48 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   DashboardNav,
-  VIEW_TITLE,
+  DashboardTabs,
   viewFromRoute,
   viewHref,
   type DashboardView,
 } from "@/components/ui/dashboard-nav";
-import { Panel, useUpdates, loadSeen, SEEN_KEY } from "@/components/Dashboard";
+import { Panel, paneHeading } from "@/components/Dashboard";
 import { SITE_CONTAINER } from "@/components/ui/site-nav";
 import { PageHeader } from "@/components/ui/page-header";
+import { PaneHeader } from "@/components/ui/settings-pane";
 import { useDecks } from "@/lib/useDecks";
 import { cn } from "@/lib/utils";
 
 /**
  * The dashboard, as pages.
  *
- * It was a modal: a centred card with the column inside it and each section
- * rendered as a panel beside that column. Everything about it fought being a
- * place. You could not link to Settings, the back button closed the whole thing
- * rather than stepping back a section, and a full page of content had to live
- * inside `min(88vh, 880px)` and scroll within its own box.
+ * `#/d` is a page and each section is `#/d/<view>`. The nav is real navigation, the
+ * browser's history works, and a section can be as long as it needs to be.
  *
- * Now `#/d` is a page and each section is `#/d/<view>`. The column is real
- * navigation, the browser's history works, and a section can be as long as it
- * needs to be.
- *
- * The modal did not disappear: `Dashboard` is now the drawer that the hub's
- * burger opens, which is only the column. That is the split Andrew asked for -
- * the burger shows you where you can go, and going there is a page.
+ * Owner, 19 Nov: one surface, the way a settings panel looks. From 768px the section
+ * nav is a column on the left of the same card as the pane, split from it by a
+ * hairline; the pane has a title and one line, then rows. It was two cards side by
+ * side, each with its own boxes inside. On a phone the nav is a row of tabs under the
+ * "Me" title that scrolls sideways; it was a Menu button opening a drawer, which hid
+ * where you could go behind a tap.
  */
 export function DashboardPage({ route }: { route: string }) {
   const view = viewFromRoute(route);
   const { decks } = useDecks();
-  const updates = useUpdates();
-  const reduce = useReducedMotion();
 
   const [query, setQuery] = useState("");
-  const [navOpen, setNavOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
-  // Arriving at Notifications is what marks them read, the same rule the modal
-  // had. Kept keyed on the view so navigating away and back does not re-mark.
-  useEffect(() => {
-    if (view !== "notifications") return;
-    try {
-      const seen = loadSeen();
-      for (const u of updates) seen.add(u.id);
-      localStorage.setItem(SEEN_KEY, JSON.stringify([...seen]));
-    } catch {
-      // Private browsing refuses localStorage. Nothing to recover.
-    }
-  }, [view, updates]);
-
-  const unread = updates.filter((u) => !loadSeen().has(u.id)).length;
-
   // Every section change starts at the top of the new section rather than
-  // halfway down it, since the column stays put and only the panel changes.
+  // halfway down it, since the nav stays put and only the pane changes.
   useEffect(() => {
     window.scrollTo(0, 0);
-    setNavOpen(false);
   }, [view]);
 
   /**
-   * The panel still asks for `go` and `onClose`.
-   *
-   * They were a modal's vocabulary: show another section in place, and dismiss.
-   * As pages they become navigation and going home, so every panel keeps
-   * working without being rewritten one by one.
+   * The panel still asks for `go` and `onClose`, a modal's vocabulary. As pages
+   * they become navigation and going home, so every panel keeps working without
+   * being rewritten one by one.
    */
   const go = (next: DashboardView) => {
     window.location.hash = viewHref(next);
@@ -77,49 +51,37 @@ export function DashboardPage({ route }: { route: string }) {
     window.location.hash = "#/home";
   };
 
-  return (
-    <main className="relative min-h-screen text-slate-900 dark:text-stone-100">
-      {/* The title sits above the rail and the panel, so it starts on the page
-          column's left edge like every other page (shell round 4); it used to
-          start right of the 256px rail. */}
-      <div className={cn(SITE_CONTAINER, "relative pb-5")}>
-        {/* No "Home" link here: the header's berry is the way home, and a second
-            one under it was a third navigation on this page (shell round 2).
-            The shared page header (shell round 3): the title comes first, and the
-            phone's "Menu" sits at the right of it instead of above it. */}
-        <PageHeader
-          title={VIEW_TITLE[view]}
-          actions={
-            <button
-              type="button"
-              onClick={() => setNavOpen(true)}
-              aria-label="Open the dashboard menu"
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-700 md:hidden dark:border-stone-700 dark:text-stone-200"
-            >
-              <Menu className="size-4" />
-              Menu
-            </button>
-          }
-        />
+  const heading = paneHeading(view);
 
-        <div className="flex gap-6">
-          {/* The column, permanent from `md` up. Sticky rather than fixed so it
-              scrolls with a long page but stays put for a short one. */}
-          <aside className="hidden w-64 shrink-0 md:block">
-            <div className="sticky top-5 max-h-[calc(100vh-2.5rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white/95 shadow-sm backdrop-blur-sm dark:border-stone-800 dark:bg-stone-950/92">
-              <DashboardNav activeView={view} unread={unread} />
+  return (
+    // Bottom room on a phone (19 Nov): the "Start somewhere" rows were reported under the
+    // fixed bar. The footer is in flow on a phone now with the bar's spacer after it, so
+    // the end of the page always clears the bar; this is room for the safe area on top.
+    <main className="relative pb-[calc(2rem+env(safe-area-inset-bottom))] text-[var(--bb-deep)] md:pb-16">
+      <div className={cn(SITE_CONTAINER, "relative")}>
+        <PageHeader title="Me" className="pb-3 md:pb-8" />
+
+        <DashboardTabs activeView={view} className="mb-4 md:hidden" />
+
+        {/* One surface. `md:flex` puts the nav beside the pane; the aside stretches
+            to the pane's height and its inside sticks under the header, so Sign in
+            stays at the foot of the window while a long pane scrolls. */}
+        <div className="rounded-3xl border-2 border-[var(--site-hairline)] bg-[var(--bb-sheet)] md:flex md:min-h-[34rem]">
+          <aside className="hidden w-60 shrink-0 border-r border-[var(--site-hairline)] md:block">
+            <div className="sticky top-[77px] h-[min(34rem,100%)]">
+              <DashboardNav activeView={view} />
             </div>
           </aside>
 
-          <div className="min-w-0 flex-1">
-            <div className="rounded-3xl border border-slate-200 bg-white/95 p-5 shadow-sm backdrop-blur-sm sm:p-6 dark:border-stone-800 dark:bg-stone-950/92">
+          <div className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
+            <div className="max-w-2xl">
+              <PaneHeader title={heading.title} lead={heading.lead} />
               <Panel
                 view={view}
                 decks={decks}
                 query={query}
                 onQuery={setQuery}
                 searchRef={searchRef}
-                updates={updates}
                 go={go}
                 onClose={leave}
               />
@@ -127,51 +89,6 @@ export function DashboardPage({ route }: { route: string }) {
           </div>
         </div>
       </div>
-
-      {/* Below `md` the column comes over the content, because a 256px rail and
-          a readable panel do not both fit on a phone. */}
-      <AnimatePresence>
-        {navOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setNavOpen(false)}
-              className="fixed inset-0 z-40 bg-slate-950/45 md:hidden"
-              aria-hidden
-            />
-            <motion.aside
-              initial={reduce ? false : { x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={reduce ? undefined : { x: "-100%" }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className={cn(
-                "fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] border-r border-slate-200 bg-white md:hidden dark:border-stone-700 dark:bg-stone-950",
-              )}
-            >
-              <div className="flex justify-end p-2">
-                <button
-                  type="button"
-                  onClick={() => setNavOpen(false)}
-                  aria-label="Close the menu"
-                  className="cursor-pointer rounded-full p-2 text-slate-600 hover:bg-slate-100 dark:text-stone-300 dark:hover:bg-stone-800"
-                >
-                  <X className="size-4" />
-                </button>
-              </div>
-              <div className="h-[calc(100%-3rem)]">
-                <DashboardNav
-                  activeView={view}
-                  unread={unread}
-                  onNavigate={() => setNavOpen(false)}
-                />
-              </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
-
     </main>
   );
 }

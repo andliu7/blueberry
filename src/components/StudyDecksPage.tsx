@@ -144,7 +144,7 @@ function DueToday({ decks, count, deckId }: { decks: Deck[]; count: number; deck
           {count > 0
             ? "The ones you marked Missed or Unsure."
             : firstDeck
-              ? `Nothing due yet. ${firstDeck.short ?? firstDeck.title} is the first deck you have not finished; cards you miss there come back here.`
+              ? `Nothing due yet. ${firstDeck.short ?? firstDeck.title} is the first deck you have not finished. Cards you miss there come back here.`
               : "Nothing marked Missed or Unsure. Rate cards as you go and they come back here."}
         </p>
       </div>

@@ -48,6 +48,35 @@
   box-shadow: inset 0 0 0 2px var(--site-nav-ring);
 }
 
+/* Practice is the app, not a page of the site, so it sits last and wears the brand
+   violet at rest: violet words on a violet tint inside a soft ring, with a small
+   "App" tag in the header. The tint is mixed from --site-nav-line, so it follows
+   the look and the theme. Current and pressed states above and below still apply. */
+.site-nav-item[data-app] {
+  color: var(--site-nav-line);
+}
+.site-nav-item[data-app] .site-nav-face {
+  background-color: color-mix(in srgb, var(--site-nav-line) 12%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--site-nav-line) 32%, transparent);
+}
+@media (hover: hover) {
+  .site-nav-item[data-app]:hover .site-nav-face {
+    background-color: color-mix(in srgb, var(--site-nav-line) 20%, transparent);
+  }
+}
+.site-nav-app {
+  margin-left: 0.125rem;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 999px;
+  background-color: var(--site-nav-line);
+  color: var(--card);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Pressed. Frame 0 (pointer down): the face snaps to the pressed wash with no
    transition at all, so the very first painted frame differs from rest. A 3px sink
    follows in --bb-dur-press (60ms). Release springs back on the rule above.
@@ -266,7 +295,7 @@ html:has(.site-header) {
    mid colour, which the muted ink (#51627b) only survives at about 15%, so by day it was too
    faint to see. Now the day tint is the card's colour mixed into white (34% colour), a pastel
    about as light as the ground, so it can change the hue at full strength without costing
-   contrast: muted ink 4.61:1 on the worst one (Learn), body ink and #5a3fd8 above 4.9:1.
+   contrast: muted ink 4.61:1 on the worst one (Learn), body ink and #2742a5 above 4.9:1.
    S2 round 2: the colour itself is a per-card token, --site-tint-<card> in src/tokens.css,
    one pastel by day and one deep hue by night at a shared lightness (the night half-and-half
    mix with the violet made all four the same navy). The ratios are beside the tokens. */
@@ -332,21 +361,20 @@ html[data-motion="reduced"] .site-wash::after { transition: none; }
 }
 
 /* The footer. In flow by default (no JavaScript, Reduce motion on, or too tall to fit);
-   sticky only when it fits the window (data-fits, measured in site-footer.tsx). On a phone
-   it sticks above the fixed bottom bar, not behind it. */
+   sticky only when it fits the window (data-fits, measured in site-footer.tsx), and only
+   from 768px. On a phone it is always in flow, above the spacer for the fixed bar
+   (19 Nov): stuck under the page, its top (the berry) sat under the page's edge and the
+   seam's shadow for the whole of the reveal, and the owner read both as overlap. */
 .site-footer {
   position: relative;
   z-index: -2;
   background: var(--site-foot);
   color: var(--site-foot-ink);
 }
-html:not([data-motion="reduced"]) .site-footer[data-fits] {
-  position: sticky;
-  bottom: 0;
-}
-@media (max-width: 767.98px) {
+@media (min-width: 768px) {
   html:not([data-motion="reduced"]) .site-footer[data-fits] {
-    bottom: calc(var(--site-bar-h) + env(safe-area-inset-bottom));
+    position: sticky;
+    bottom: 0;
   }
 }
 /* The shell ring is --ring, 2.5:1 on this ground by day. Same rule shape, later, so it wins. */
@@ -383,6 +411,14 @@ html:not([data-motion="reduced"]) .site-footer[data-fits] {
   border-radius: 999px;
   background: radial-gradient(closest-side, var(--site-foot-head) 30%, var(--site-foot-laser) 70%, transparent);
   box-shadow: 0 0 14px 2px color-mix(in srgb, var(--site-foot-laser) 60%, transparent);
+}
+/* Phone: the footer is in flow, nothing slides off it, so there is no edge to cast a
+   shadow from. The shadow was a full-width grey band across the berry (19 Nov); the
+   footer's own top rule is the line between the two now. */
+@media (max-width: 767.98px) {
+  .site-seam {
+    display: none;
+  }
 }
 
 /* Find me: GitHub, LinkedIn, email as icon chips whose word grows out on hover or keyboard

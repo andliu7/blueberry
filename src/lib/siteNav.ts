@@ -25,10 +25,12 @@ export interface Destination {
 
 export const DESTINATIONS: readonly Destination[] = [
   { id: "learn", label: "Learn", href: "#/learn", routes: ["learn", "lessons", "reactions", "unit", "draw"] },
-  { id: "practice", label: "Practice", href: GAME_HREF, routes: ["app"] },
   { id: "review", label: "Review", href: "#/study-decks", routes: ["study-decks", "folder", "deck"] },
   { id: "schedule", label: "Schedule", href: "#/schedule", routes: ["schedule"] },
   { id: "me", label: "Me", href: "#/d", routes: ["d", "workspace", "new-reaction"] },
+  // Last, and in its own colour (site-shell.css `[data-app]`): Practice leaves the
+  // site for the app, the other four are pages of the site (owner, 2026-11-09).
+  { id: "practice", label: "Practice", href: GAME_HREF, routes: ["app"] },
 ];
 
 /** The destination a route sits in, or null (home, contact, terms, a 404). */

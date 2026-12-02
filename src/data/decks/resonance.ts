@@ -15,7 +15,7 @@ export const resonanceDeck: ReferenceDeck = {
   subtitle:
     "13 rows: the three arrow patterns, how to handle cations, anions and neutrals, and the mnemonics worth memorising.",
   blurb:
-    "Where to start the arrow and where to push it, worked through for cations, anions and neutral molecules — plus FONClBrCSIPH, BrINClHOF, and the octet rule.",
+    "Where to start the arrow and where to push it, worked through for cations, anions and neutral molecules, plus FONClBrCSIPH, BrINClHOF, and the octet rule.",
   footNote: "The octet rule RULES. No contributor is worth drawing if it breaks one.",
   about:
     "Arrow pushing, plus the mnemonics Dr. Stocker tells you to write down in week one.\n\nThe rules sort themselves by charge. If there is a positive centre, push electrons toward it. If there is a negative one, push away from it. If the molecule is neutral, find a polar pi bond and make the charges yourself, then treat it like the other two cases.\n\nTwo things override the rest. The octet rule is not negotiable, so a contributor that breaks it is not a contributor. And FONClBrCSIPH tells you which atom the electrons would rather sit on. Get comfortable with this now and the mechanisms later in the course stop being things you memorise.",
@@ -54,11 +54,11 @@ export const resonanceDeck: ReferenceDeck = {
       ],
     },
     {
-      heading: "Dr. Stocker's tricks — write these down NOW",
+      heading: "Dr. Stocker's tricks: write these down NOW",
       items: [
-        { title: "FONClBrCSIPH", description: "Electronegativity order: F > O > N > Cl > Br > C ≈ S > I > P > H — decides where pushed electrons land", badge: "EN ranking", image: "res_electronegativity.svg" },
+        { title: "FONClBrCSIPH", description: "Electronegativity order: F > O > N > Cl > Br > C ≈ S > I > P > H. It decides where pushed electrons land", badge: "EN ranking", image: "res_electronegativity.svg" },
         { title: "BrINClHOF", description: "The elements that exist as diatomic molecules: Br2, I2, N2, Cl2, H2, O2, F2", badge: "diatomics" },
-        { title: "The octet rule RULES!", description: "Never draw a contributor that breaks it — especially (+) on N or O without a full octet", badge: "always", image: "res_octet_example" },
+        { title: "The octet rule RULES!", description: "Never draw a contributor that breaks it, especially (+) on N or O without a full octet", badge: "always", image: "res_octet_example" },
       ],
     },
   ],

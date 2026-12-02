@@ -241,7 +241,7 @@ export default function HomeNewsletter({ onSubscribe }: { onSubscribe: (signup: 
             Hear from me when something changes.
           </h2>
           <p className="hn__lede">
-            One short email when a new lesson or a game update is out. Nothing else, and you can leave any time.
+            One short email when a new lesson or a game update is out. That is all I send, and you can leave any time.
           </p>
 
           <label className="hn__label" htmlFor="hn-email">

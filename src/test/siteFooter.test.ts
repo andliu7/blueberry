@@ -96,9 +96,11 @@ describe("the footer comes up from under the page", () => {
     expect(rule(/#root:has\(> \.site-footer\)/)).toMatch(/isolation:\s*isolate/);
   });
 
-  it("sticks only when it fits and motion is on, and never behind the phone bar", () => {
+  it("sticks only when it fits and motion is on, and only from 768px (19 Nov: in flow on a phone)", () => {
     expect(rule(/html:not\(\[data-motion="reduced"\]\) \.site-footer\[data-fits\]/)).toMatch(/position:\s*sticky/);
-    expect(css).toMatch(/bottom:\s*calc\(var\(--site-bar-h\) \+ env\(safe-area-inset-bottom\)\)/);
+    expect(css).toMatch(/@media \(min-width: 768px\)\s*\{\s*html:not\(\[data-motion="reduced"\]\) \.site-footer\[data-fits\]/);
+    // No shadow band across the berry on a phone.
+    expect(css).toMatch(/@media \(max-width: 767\.98px\)\s*\{\s*\.site-seam\s*\{\s*display:\s*none/);
     // Server render: nothing measured yet, so it starts in flow.
     expect(html).not.toMatch(/data-fits/);
   });

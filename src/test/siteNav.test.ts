@@ -16,7 +16,8 @@ function links(route: string, placement: "header" | "bar" = "header") {
   return [...html.matchAll(/<a ([^>]*)>(.*?)<\/a>/g)].map(([, attrs, inner]) => ({
     href: /href="([^"]*)"/.exec(attrs)?.[1],
     current: /aria-current="page"/.test(attrs),
-    label: inner.replace(/<[^>]+>/g, ""),
+    // The header's small "App" tag on Practice is decoration (aria-hidden), not the label.
+    label: inner.replace(/<span class="site-nav-app"[^>]*>.*?<\/span>/, "").replace(/<[^>]+>/g, ""),
   }));
 }
 
@@ -24,15 +25,16 @@ describe("the site navigation", () => {
   it("draws exactly the five destinations, in order, with their addresses", () => {
     expect(links("")).toEqual([
       { href: "#/learn", current: false, label: "Learn" },
-      { href: GAME_HREF, current: false, label: "Practice" },
       { href: "#/study-decks", current: false, label: "Review" },
       { href: "#/schedule", current: false, label: "Schedule" },
       { href: "#/d", current: false, label: "Me" },
+      // Practice is last and tagged as the app (owner, 2026-11-09).
+      { href: GAME_HREF, current: false, label: "Practice" },
     ]);
   });
 
-  it("draws the same five on the phone bar", () => {
-    expect(links("", "bar").map((l) => l.label)).toEqual(["Learn", "Practice", "Review", "Schedule", "Me"]);
+  it("draws the same five on the phone bar, Practice last", () => {
+    expect(links("", "bar").map((l) => l.label)).toEqual(["Learn", "Review", "Schedule", "Me", "Practice"]);
   });
 
   it("goes to the game through its route helper, never a hand-built hash", () => {

@@ -51,8 +51,8 @@ const COPY = {
     asideAction: "Sign in instead",
     points: [
       "Free, and everything on the site stays free",
-      "Nothing is charged and no card is asked for",
-      "One Google account, no new password",
+      "You are never charged or asked for a card",
+      "One Google account, so there is no new password",
     ],
   },
 } as const;
@@ -82,7 +82,7 @@ export function AuthCard({
       initial={reduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={reduced ? { duration: 0 } : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="relative max-h-[calc(100dvh-3rem)] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-[1.75rem] border border-white/12 bg-[#171327]/80 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl"
+      className="relative max-h-[calc(100dvh-3rem)] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-[1.75rem] border border-white/12 bg-[#111624]/80 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl"
     >
       {/* The hairline along the top edge, as on the staff card. */}
       <div className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
@@ -175,13 +175,13 @@ export function AuthCard({
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-70"
             style={{
-              // The brand ramp's 400 step #9989e2 = rgb(153,137,226), replacing
+              // The brand ramp's 400 step #7992df = rgb(121,146,223), replacing
               // indigo-400 `#818cf8`. A corner glow is decoration: no text sits on
               // it and it draws no boundary, so no floor applies. The two are at
               // luminance parity by construction, so every ratio is unchanged:
               // opaque, 2.99:1 on white against #818cf8's 2.98:1.
               background:
-                "radial-gradient(120% 90% at 80% 10%, rgba(153,137,226,0.28) 0%, transparent 60%)",
+                "radial-gradient(120% 90% at 80% 10%, rgba(121,146,223,0.28) 0%, transparent 60%)",
             }}
           />
 
@@ -238,7 +238,7 @@ export function AuthCard({
                   */}
                   <a
                     href="#/signup"
-                    className="mt-7 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/25 px-5 text-sm font-semibold text-white transition duration-200 hover:border-white/60 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171327] focus-visible:outline-none"
+                    className="mt-7 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/25 px-5 text-sm font-semibold text-white transition duration-200 hover:border-white/60 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111624] focus-visible:outline-none"
                   >
                     {copy.asideAction} <ArrowRight className="size-4" />
                   </a>

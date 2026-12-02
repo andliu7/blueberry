@@ -43,7 +43,7 @@ export const irDeck: ReferenceDeck = {
       ],
     },
     {
-      heading: "The C–H stretch ladder — more s character, higher wavenumber",
+      heading: "The C–H stretch ladder: more s character, higher wavenumber",
       items: [
         { title: "sp C–H", description: "Terminal alkyne H", badge: "3250 cm-1", image: "ir_ch_ladder" },
         { title: "sp2 C–H", description: "Alkene or aryl H", badge: "3050 cm-1", image: "ir_ch_ladder" },
@@ -60,9 +60,9 @@ export const irDeck: ReferenceDeck = {
         { title: "Alkyne", description: "sp C–H plus C≡C", badge: "3250 + 2500–2000", image: "ir_alkyne" },
         { title: "Nitrile", description: "C≡N", badge: "2500–2000 cm-1", image: "ir_nitrile" },
         { title: "Alcohol", description: "O–H, strong and broad", badge: "4000–2500 cm-1", image: "ir_alcohol" },
-        { title: "1° amine", description: "R–NH2 — medium/weak DOUBLE peaks", badge: "4000–2500 cm-1", image: "ir_amine1" },
-        { title: "2° amine", description: "R2NH — medium/weak ONE peak", badge: "4000–2500 cm-1", image: "ir_amine2" },
-        { title: "3° amine", description: "R3N — no N–H peak at all", badge: "nothing!", image: "ir_amine3" },
+        { title: "1° amine", description: "R–NH2, medium/weak DOUBLE peaks", badge: "4000–2500 cm-1", image: "ir_amine1" },
+        { title: "2° amine", description: "R2NH, medium/weak ONE peak", badge: "4000–2500 cm-1", image: "ir_amine2" },
+        { title: "3° amine", description: "R3N, no N–H peak at all", badge: "nothing!", image: "ir_amine3" },
         { title: "Ketone", description: "C=O, strong", badge: "2000–1500 cm-1", image: "ir_ketone" },
         { title: "Aldehyde", description: "C=O plus that 2750 C–H tell", badge: "2000–1500 + 2750", image: "ir_aldehyde" },
         { title: "Carboxylic acid", description: "Strong C=O plus VERY broad O–H", badge: "2000–1500 + 4000–2500", image: "ir_carboxylic" },

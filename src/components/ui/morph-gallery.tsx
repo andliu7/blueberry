@@ -678,7 +678,7 @@ export default function MorphGallery({
 
       <span className="sr-only" aria-live="polite">
         {current ? current.alt ?? "Image " + (active + 1) : ""}
-        {" — "}
+        {", "}
         {active + 1} of {items.length}
       </span>
     </section>

@@ -110,14 +110,14 @@ export default function ReactionDrawPage({ reactionId }: { reactionId: string })
             its lesson, with its sheet open. */}
         <a
           href={reactionHref(reaction.id, reaction.family)}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#472ab4] dark:text-stone-300"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#1d3486] dark:text-stone-300"
         >
           <ChevronLeft className="size-4" />
           {reaction.name}
         </a>
 
-        <header className="mt-5 rounded-3xl border border-[#ccd5ea]/80 bg-white/75 p-6 shadow-sm dark:border-[#9989e2]/20 dark:bg-stone-950/70">
-          <p className="page-title text-sm text-[#5a3fd8] dark:text-[#bbb1eb]">
+        <header className="mt-5 rounded-3xl border border-[#ccd5ea]/80 bg-white/75 p-6 shadow-sm dark:border-[#7992df]/20 dark:bg-stone-950/70">
+          <p className="page-title text-sm text-[#2742a5] dark:text-[#a8b7e9]">
             Draw the product
           </p>
           <h1 className="page-title mt-2 text-4xl leading-none text-[var(--bb-deep)]">{reaction.name}</h1>
@@ -294,7 +294,7 @@ function VerdictNote({ verdict, productLabel }: { verdict: Verdict; productLabel
             </div>
           </dl>
           <p className="mt-2 text-sm">
-            Both are canonical, so they differ as structures and not just as text.
+            Both are canonical, so a difference here is a different structure.
           </p>
         </>
       )}

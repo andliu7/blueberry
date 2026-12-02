@@ -37,7 +37,7 @@
     <!-- Matches the site ground, --site-ground in src/tokens.css, so mobile
          browser chrome does not sit as a different band above the page. -->
     <meta name="theme-color" content="#101827" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#efeaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#e9ebf8" media="(prefers-color-scheme: light)" />
     <script>
       // Applies the saved theme before first paint. Doing this in React instead
       // would show a flash of the light theme on every load for dark users.
@@ -59,7 +59,7 @@
           var key = 'blueberry.ground.v1';
           var look = /[?&]look=(white|lavender|dark)\b/.exec(location.search);
           if (look) {
-            if (look[1] !== 'dark') localStorage.setItem(key, JSON.stringify({ preset: look[1], custom: '#5a3fd8' }));
+            if (look[1] !== 'dark') localStorage.setItem(key, JSON.stringify({ preset: look[1], custom: '#2742a5' }));
             localStorage.setItem('theme', look[1] === 'dark' ? 'dark' : 'light');
             document.documentElement.classList.toggle('dark', look[1] === 'dark');
           }
@@ -69,12 +69,10 @@
             document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = '#cfeaf6'; });
           }
         } catch (e) {}
-        // The game's front door (#boot, in the body) is shown on the way into
-        // #/app. Set before paint on a cold open, so its first frame is the
-        // loader and no other page ever shows a frame of it.
-        if (/^#\/app(?:[\/?]|$)/.test(location.hash)) {
-          document.documentElement.setAttribute('data-boot', '');
-        }
+        // The counting loader (#boot, in the body) covers every cold load of the
+        // site, whatever page it lands on. Set before paint, so its first frame
+        // is the loader. Moving between pages afterwards never shows it again.
+        document.documentElement.setAttribute('data-boot', '');
         // Reduced motion is one attribute (src/tokens.css), read by CSS and by
         // isReducedMotion() in src/lib/motionPref.ts. Set here, before paint, so
         // a hidden entry state never flashes for someone who asked for less motion.
@@ -100,10 +98,10 @@
     <style>
       @font-face { font-family: "Boot Nunito"; font-weight: 900; font-style: normal; font-display: block;
         src: url(data:font/woff2;base64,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) format("woff2"); }
-      :root { --boot-top: #ece4ff; --boot-bottom: #d8e6ff; --boot-glow: rgba(124, 92, 255, 0.22);
-        --boot-ink: #5a3fd8; --boot-lip: #cfc4fb; --boot-name: #4a3f7a; --boot-floor: rgb(58 38 160 / 0.32); }
-      .dark { --boot-top: #1d1747; --boot-bottom: #0f1830; --boot-glow: rgba(109, 90, 224, 0.28);
-        --boot-ink: #ece8ff; --boot-lip: #3a2b9a; --boot-name: #b9b0e8; --boot-floor: rgb(150 128 255 / 0.34); }
+      :root { --boot-top: #e1e7ff; --boot-bottom: #d8e6ff; --boot-glow: rgba(65, 109, 255, 0.22);
+        --boot-ink: #2742a5; --boot-lip: #bccafa; --boot-name: #3a466f; --boot-floor: rgb(31 56 133 / 0.32); }
+      .dark { --boot-top: #131d3b; --boot-bottom: #0f1830; --boot-glow: rgba(65, 103, 219, 0.28);
+        --boot-ink: #e4eaff; --boot-lip: #243a80; --boot-name: #a7b5e5; --boot-floor: rgb(105 140 255 / 0.34); }
       :root[data-look="white"]:not(.dark) { --boot-top: #cfeaf6; --boot-bottom: #fff; --boot-glow: rgb(255 255 255 / 0.8); --boot-name: #1d1d1f; }
       #boot { display: none; }
       html[data-boot] #boot {
@@ -117,7 +115,7 @@
         background-color: var(--boot-bottom);
         background-image: radial-gradient(120% 60% at 50% -10%, var(--boot-glow), transparent 70%),
           linear-gradient(180deg, var(--boot-top), var(--boot-bottom));
-        box-shadow: 0 16px 48px rgb(20 10 70 / 0.28);
+        box-shadow: 0 16px 48px rgb(8 20 56 / 0.28);
       }
       .boot-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin-bottom: 12vh;
         --mark: 128px; --hop: 56px; }
@@ -509,9 +507,6 @@
             setTimeout(fade, 220);
           };
         }
-        function leave() {
-          if (up) close(el.hasAttribute('data-boot'));
-        }
         function step(k) {
           if (!up || got[k] || closing) return;
           got[k] = true; base = seen;
@@ -563,13 +558,12 @@
         };
         window.__blueberryBootRelease = function () { hold = false; reveal(true); };
         if (!entered) document.addEventListener('DOMContentLoaded', function () { entered = true; step('entry'); });
-        var wasApp = APP.test(location.hash);
-        window.addEventListener('hashchange', function () {
-          var isApp = APP.test(location.hash);
-          if (isApp && !wasApp && el.parentNode) open();
-          else if (!isApp) leave();
-          wasApp = isApp;
-        });
+        // Only the game reports its own milestones. On any other page the same two
+        // are true once the page has drawn text and the page loader has gone.
+        var watch = setInterval(function () {
+          if (!up) { clearInterval(watch); return; }
+          if (!APP.test(location.hash) && painted() && !gateUp() && !root.querySelector('[data-route-pending]')) { step('game'); step('ready'); }
+        }, 100);
         // A cold open counts its floor from navigation, not from this line.
         if (d.hasAttribute('data-boot')) { open(); t0 = 0; }
       })();

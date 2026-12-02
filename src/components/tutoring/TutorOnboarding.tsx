@@ -50,7 +50,7 @@ const STEPS = [
           </div>
           <div>
             <dt className="font-bold">Exam date</dt>
-            <dd>In 9 days. Close exams want practice under time; far ones want ideas first.</dd>
+            <dd>In 9 days. Close exams want practice under time. Far ones want ideas first.</dd>
           </div>
           <div>
             <dt className="font-bold">Style</dt>

@@ -26,9 +26,12 @@ type Step = {
 export function VerifyChecklist({
   onNavigate,
   className,
+  bare,
 }: {
   onNavigate?: () => void;
   className?: string;
+  /** No box of its own: Me's Settings pane is already the surface (19 Nov). */
+  bare?: boolean;
 }) {
   const { configured } = useGoogleAuth();
   // Either provider counts as signed in. Reading Google alone meant a
@@ -63,7 +66,7 @@ export function VerifyChecklist({
   return (
     <div
       className={cn(
-        "rounded-xl border border-slate-200 bg-white/70 p-4 dark:border-stone-700 dark:bg-stone-900/50",
+        !bare && "rounded-xl border border-slate-200 bg-white/70 p-4 dark:border-stone-700 dark:bg-stone-900/50",
         className,
       )}
     >
@@ -83,7 +86,7 @@ export function VerifyChecklist({
 
       <ul className="mt-3 space-y-2">
         {steps.map((step) => (
-          <li key={step.id} className="flex items-start gap-3">
+          <li key={step.id} className="flex items-center gap-3">
             {/*
               Two different icons, not one icon recoloured. Colour alone is not
               allowed to carry the meaning, so an unfinished step is a hollow
@@ -120,7 +123,7 @@ export function VerifyChecklist({
               <a
                 href={step.href}
                 onClick={onNavigate}
-                className="shrink-0 cursor-pointer rounded-full border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border border-slate-200 px-3 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
               >
                 {step.action}
               </a>
@@ -132,7 +135,7 @@ export function VerifyChecklist({
       <p className="mt-3 text-xs leading-5 text-slate-400 dark:text-stone-500">
         {all
           ? "That is everything. Your details are still held in this browser until accounts are on the server."
-          : "Neither step costs anything, and nothing here is charged."}
+          : "Neither step costs anything."}
       </p>
     </div>
   );

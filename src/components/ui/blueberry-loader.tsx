@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, animate, usePresence, useReducedMotion } from "motion/react";
 import { BlueberryMark } from "@/components/ui/blueberry-mark";
 import { SITE_NAME } from "@/data/site";
@@ -8,20 +8,20 @@ import { cn } from "@/lib/utils";
 /**
  * The screen that holds the door shut while the page behind it gets ready.
  *
- * 28 Oct, owner: the berry-on-a-bar loader (a purple ball bouncing along a
- * horizontal line, then a violet splat) "looks really ugly" and was removed. In its
- * place: Bloom, hopping on the page ground, and as soon as the shader chunk
- * arrives the liquid-glass logo reveal (ui/liquid-glass-logo-reveal) takes over
- * and plays on a loop until the page is ready. The index.html boot loader (Bloom
- * and the count) is a separate screen and is untouched.
+ * ONE LOADER FAMILY (owner, 9 Nov). A cold load of the site gets Bloom and the
+ * count (index.html, #boot). Everything after that gets this: the same Bloom on
+ * the same ground, doing the same six moves, with no number, because a page
+ * change has nothing honest to count. It draws with index.html's own `.boot-*`
+ * classes and `--boot-*` colours, so the two cannot drift apart: change Bloom's
+ * hop there and it changes here.
  *
- * **The thing that covers the load must not be part of the load.** So Bloom is
- * there at once, drawn from the entry bundle's own mark, and the glass is an
- * upgrade that arrives a moment later. It is never fetched at all with reduced
- * motion or without WebGL2: those get the still Bloom, and a plain fade out.
+ * History: 28 Oct the berry-on-a-bar loader was removed ("looks really ugly");
+ * 9 Nov the liquid-glass logo that replaced it was removed from here too. It was
+ * a second look for the same wait, and a WebGL chunk fetched to cover a fetch.
  *
- * Only transform and opacity are animated (test/blueberryLoader.test.ts reads
- * this file and checks).
+ * Motion lives in index.html's keyframes (transform and opacity only), with
+ * their reduced-motion branches. This file animates opacity alone
+ * (test/blueberryLoader.test.ts reads it and checks).
  */
 
 /** A load that is over inside this reads as instant, so it gets no loader at all. */
@@ -31,39 +31,24 @@ export const FADE_S = 0.18;
 /** Reduced motion, or any move that should not animate. */
 export const INSTANT = { duration: 0 } as const;
 
-/** The site's ground in both themes (src/tokens.css). A canvas cannot read CSS variables. */
-const GROUND_LIGHT = "#efeaf8";
-const GROUND_DARK = "#101827";
+/** The boot loader's ground: its colours are on :root in index.html, in both themes. */
+const GROUND = {
+  backgroundColor: "var(--boot-bottom, #d8e6ff)",
+  backgroundImage:
+    "radial-gradient(120% 60% at 50% -10%, var(--boot-glow, transparent), transparent 70%), linear-gradient(180deg, var(--boot-top, #e1e7ff), var(--boot-bottom, #d8e6ff))",
+} as const;
 
-/** The shader, as its own chunk: fetched only once the loader has been on screen. */
-const GlassReveal = lazy(() =>
-  import("@/components/ui/liquid-glass-logo-reveal").then((m) => ({ default: m.BlueberryGlassReveal })),
-);
-
-/** WebGL2 is there, checked without creating a context unless the browser has the API at all. */
-function hasWebGL2(): boolean {
-  if (typeof WebGL2RenderingContext === "undefined") return false;
-  try {
-    return !!document.createElement("canvas").getContext("webgl2");
-  } catch {
-    return false;
-  }
-}
-
-/** Bloom on the spot: a small hop, or sitting still under reduced motion. */
-function Hopper({ reduced }: { reduced: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reduced) return;
-    const hop = animate(el, { y: [0, -18, 0] }, { duration: 0.9, ease: "easeInOut", repeat: Infinity, repeatDelay: 0.25 });
-    return () => hop.stop();
-  }, [reduced]);
+/** Bloom, hopping on its shadow: the boot loader's stage, minus the count and the wordmark. */
+function BloomStage() {
   return (
-    <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
-      <div ref={ref} className="h-24 w-24">
-        <BlueberryMark eyes mood="curious" className="h-full w-full" />
+    <div className="boot-stage" style={{ marginBottom: 0 }} aria-hidden>
+      <div className="boot-air" />
+      <div className="boot-hop">
+        <div className="boot-mark">
+          <BlueberryMark eyes mood="curious" className="h-full w-full" />
+        </div>
       </div>
+      <div className="boot-floor" />
     </div>
   );
 }
@@ -85,15 +70,6 @@ export function BlueberryLoader({ className }: { className?: string }) {
   useEffect(() => {
     remove.current = safeToRemove;
   });
-
-  const [dark] = useState(() => typeof document !== "undefined" && document.documentElement.classList.contains("dark"));
-  const [white] = useState(() => typeof document !== "undefined" && document.documentElement.getAttribute("data-look") === "white");
-  const ground = dark ? GROUND_DARK : white ? "#ffffff" : GROUND_LIGHT;
-  // The glass is an upgrade: decided once, after mount, so the first paint is just Bloom.
-  const [glass, setGlass] = useState(false);
-  useEffect(() => {
-    if (!reduced && hasWebGL2()) setGlass(true);
-  }, [reduced]);
 
   // A study tip, an app tip or a quote under the tile (owner, 20 Oct). The list is its own
   // chunk, fetched with import() when the loader appears, so the loader itself stays light.
@@ -142,7 +118,7 @@ export function BlueberryLoader({ className }: { className?: string }) {
       // once the fade starts it no longer takes a click, and it is removed
       // from the document the moment the fade ends, so it cannot hold focus.
       className={cn("fixed inset-0 z-[60] flex flex-col items-center justify-center", !isPresent && "pointer-events-none", className)}
-      style={{ backgroundColor: ground }}
+      style={GROUND}
       aria-busy={isPresent}
     >
       <div
@@ -151,29 +127,14 @@ export function BlueberryLoader({ className }: { className?: string }) {
         aria-valuemin={0}
         aria-valuemax={100}
         {...(isPresent ? {} : { "aria-valuenow": 100, "aria-valuetext": "Loaded" })}
-        className="relative h-[min(60vw,260px)] w-[min(60vw,260px)]"
+        className="flex flex-col items-center"
       >
-        <Hopper reduced={reduced} />
-        {glass && (
-          <Suspense fallback={null}>
-            <GlassReveal
-              loop
-              speed={1.4}
-              hold={0.4}
-              look={dark ? "dark" : "light"}
-              background={ground}
-              logoColor={dark ? "#a89bf0" : undefined}
-              plateColor={dark ? "#171f33" : undefined}
-              className="absolute inset-0 h-full w-full"
-              style={{ cursor: "default" }}
-            />
-          </Suspense>
-        )}
+        <BloomStage />
       </div>
 
-      {/* The tip, under the tile. Small and quiet: muted ink, no box. A quote carries its author and source. */}
+      {/* The tip, under Bloom. Small and quiet: the boot loader's ink, no box. A quote carries its author and source. */}
       {tip && (
-        <p ref={tipRef} className="mt-6 w-[min(24rem,calc(100vw-2rem))] text-center text-sm leading-snug text-muted-foreground" style={{ opacity: 0 }}>
+        <p ref={tipRef} className="mt-6 w-[min(24rem,calc(100vw-2rem))] text-center text-sm font-semibold leading-snug" style={{ opacity: 0, color: "var(--boot-name, #3a466f)", fontFamily: "var(--font-display)" }}>
           {tip.kind === "quote" ? `“${tip.text}”` : tip.text}
           {tip.author && (
             <span className="mt-1 block text-xs">
@@ -202,7 +163,9 @@ function Pending({ onChange }: { onChange: (pending: boolean) => void }) {
     onChange(true);
     return () => onChange(false);
   }, [onChange]);
-  return <div className="min-h-screen" />;
+  // The attribute is read by index.html's counting loader, which must not
+  // reveal a page whose chunk is still on its way.
+  return <div className="min-h-screen" data-route-pending="" />;
 }
 
 /**

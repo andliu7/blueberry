@@ -166,7 +166,7 @@ describe("the current tab", () => {
     for (const route of ["schedule", "lessons"]) {
       const html = renderToStaticMarkup(createElement(SiteNavLinks, { route, placement: "bar" }));
       const icons = [...html.matchAll(/<svg [^>]*data-tab-icon="([a-z]+)"[^>]*>/g)].map(([, id]) => id);
-      expect(icons).toEqual(["learn", "practice", "review", "schedule", "me"]);
+      expect(icons).toEqual(["learn", "review", "schedule", "me", "practice"]);
       expect(html).not.toMatch(/lucide/);
     }
     // Round 7 (requirement changed): no outline. Duolingo's bar, measured, rings no glyph;
@@ -251,15 +251,16 @@ describe("the current tab", () => {
       expect(contrast(ring!, card!)).toBeGreaterThanOrEqual(3);
       expect(contrast(ring!, ground!)).toBeGreaterThanOrEqual(3);
       // Round 8: the wash is a quiet tint of the bar it sits on, not a filled chip (critic,
-      // round 7: night's #2f2a5e read as a violet button). Light is 1.13:1 on its ground,
+      // round 7: night's #243051 read as a violet button). Light is 1.13:1 on its ground,
       // Duolingo's night chip 1.22:1; the ring, not the fill, says "current".
       expect(contrast(wash!, ground!), "wash on the bar").toBeLessThanOrEqual(1.3);
       // ...and it is a tint of the wash: the same hue within 15 degrees, not the violet.
       expect(Math.abs(hue(ring!) - hue(wash!))).toBeLessThanOrEqual(15);
-      // One violet, by night too: no sky blue (#aac7ff is hue 218).
+      // One blueberry blue, by night too (29 Nov: the brand moved from violet, hue 251, to
+      // dark blue, hue 227): not the sky blue (#aac7ff is hue 218) and not the old violet.
       for (const c of [ink!]) {
-        expect(hue(c)).toBeGreaterThanOrEqual(240);
-        expect(hue(c)).toBeLessThanOrEqual(275);
+        expect(hue(c)).toBeGreaterThanOrEqual(222);
+        expect(hue(c)).toBeLessThanOrEqual(235);
       }
     });
   }

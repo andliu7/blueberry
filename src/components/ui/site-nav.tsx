@@ -59,6 +59,7 @@ export function SiteNavLinks({ route, placement }: { route: string; placement: "
             key={d.id}
             href={d.href}
             aria-current={here ? "page" : undefined}
+            data-app={d.id === "practice" ? "" : undefined}
             {...PRESS}
             className={cn(
               "site-nav-item",
@@ -74,6 +75,7 @@ export function SiteNavLinks({ route, placement }: { route: string; placement: "
               <span className="site-nav-face inline-flex min-h-11 items-center gap-2 rounded-full pr-4 pl-2">
                 <SiteTabIcon id={d.id} simple className="size-7 shrink-0" />
                 {d.label}
+                {d.id === "practice" && <span className="site-nav-app" aria-hidden>App</span>}
               </span>
             ) : (
               <>
@@ -127,7 +129,7 @@ export function SiteNav({ route, pill, account }: { route: string; pill: ReactNo
               night the face keeps the card colour so the pale wordmark stays legible. */}
           <a
             href="#/"
-            className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl border-2 border-[#2a1d7a] bg-white py-1 pr-3 pl-1.5 shadow-[0_3px_0_#2a1d7a] transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-[0_4px_0_#2a1d7a] active:translate-y-[3px] active:shadow-none dark:border-[#9d8bff] dark:bg-card dark:shadow-[0_3px_0_#9d8bff]"
+            className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl border-2 border-[#182b64] bg-white py-1 pr-3 pl-1.5 shadow-[0_3px_0_#182b64] transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-[0_4px_0_#182b64] active:translate-y-[3px] active:shadow-none dark:border-[#7596ff] dark:bg-card dark:shadow-[0_3px_0_#7596ff]"
           >
             <BlueberryMark eyes className="size-8" />
             <span className="site-wordmark page-title text-xl leading-none text-[var(--bb-deep)]">Blueberry</span>

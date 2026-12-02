@@ -41,15 +41,28 @@ const TITLES: Record<string, string> = {
   "app/glossary": "Glossary",
   "app/naming": "Naming and acid-base",
   "app/shop": "Shop",
+  // The same two screens at the address the rail links to.
+  "app/pathway/shop": "Shop",
+  "app/pathway/challenges": "Challenges",
   "app/mistakes": "Mistakes",
+  "app/pro": "Pro",
   "app/admin": "Lesson Viewer",
   "app/admin/home": "Admin Home",
   "app/admin/tasks": "Admin Tasks",
   "app/admin/stats": "Admin Stats",
   "app/admin/activity": "Admin Activity",
   "app/admin/bloom": "Admin Bloom",
-  "app/focus": "Focus timer",
+  "app/focus": "Focus",
+  "app/focus/sandbox": "Sandbox",
+  "app/pathway/train": "Train",
   "app/spectra": "NMR and IR",
+  "app/sandbox": "Sandbox",
+  // A unit's reaction drill inside Cards (gauntlet 1 Dec, piece F); the unit rides on the prefix below.
+  "app/cards/drill": "Reaction drill",
+  // The practice ladder's revisit (gauntlet 1 Dec, piece H); one skill rides on the prefix below.
+  "app/cards/revisit": "Revisit",
+  // The stereocenter walk preview (gauntlet 30 Nov, piece C), a dev gallery.
+  "app/gallery/stereo-walk": "Stereocenter walk",
   // Dev only, like the page itself (src/App.tsx): in a build #/signoff is a 404 and titles itself so.
   ...(import.meta.env.DEV ? { signoff: "Unit 1 Sign-off" } : {}),
 };
@@ -60,6 +73,10 @@ const PREFIXES: [string, string][] = [
   // Before "app/", so a glossary entry link is not titled "Course".
   ["app/glossary/", "Glossary"],
   ["app/admin/", "Lesson Viewer"],
+  ["app/pro/", "Pro"],
+  ["app/sandbox/", "Sandbox"],
+  ["app/cards/drill/", "Reaction drill"],
+  ["app/cards/revisit/", "Revisit"],
   ["app/", "Course"],
   ["unit/", "Unit"],
   ["lessons/", "Lesson"],

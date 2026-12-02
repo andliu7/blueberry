@@ -67,14 +67,27 @@ const CHANGELOG: ChangelogEntry[] = [
 ];
 
 /**
- * Entries from the last `days` days - and if that window is empty, the most
- * recent day that has any, so the tab never opens onto nothing while the site
- * is being worked on less often.
+ * Entries from the last `days` days, and whether there were any.
+ *
+ * When the window is empty this returns the most recent day that has entries,
+ * with `current: false`, so the tab has something to show while the site is
+ * being worked on less often AND can say that it is not this week's news. Until
+ * 9 Nov the fallback was silent, and the tab headed a September entry "The past
+ * week, in plain English" in November.
  */
+export function changelogWindow(
+  days = 7,
+  now: number = Date.now(),
+  log: readonly ChangelogEntry[] = CHANGELOG,
+): { entries: ChangelogEntry[]; current: boolean } {
+  const cutoff = now - days * 24 * 60 * 60 * 1000;
+  const recent = log.filter((e) => new Date(`${e.date}T12:00:00Z`).getTime() >= cutoff);
+  if (recent.length > 0) return { entries: recent, current: true };
+  const latest = log[0]?.date;
+  return { entries: latest ? log.filter((e) => e.date === latest) : [], current: false };
+}
+
+/** The entries alone, for callers that do not care how old they are. */
 export function recentChangelog(days = 7): ChangelogEntry[] {
-  const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
-  const recent = CHANGELOG.filter((e) => new Date(`${e.date}T12:00:00Z`).getTime() >= cutoff);
-  if (recent.length > 0) return recent;
-  const latest = CHANGELOG[0]?.date;
-  return latest ? CHANGELOG.filter((e) => e.date === latest) : [];
+  return changelogWindow(days).entries;
 }

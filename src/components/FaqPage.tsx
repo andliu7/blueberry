@@ -8,8 +8,8 @@ import SlitTypeFaq, { type FaqItem } from "@/components/ui/slit-type-faq";
  * questions about this site. SiteChrome draws the header and footer around it
  * like any other site page.
  *
- * COLOURS. Light: Blueberry purple #5a3fd8 on the lavender ground (5.67:1).
- * Night: the night nav violet #a99bff on the navy ground (7.46:1). The paper is
+ * COLOURS. Light: Blueberry purple #2742a5 on the lavender ground (5.67:1).
+ * Night: the night nav violet #87a5ff on the navy ground (7.46:1). The paper is
  * transparent so the site's own wash shows through instead of a flat band with
  * hard edges, and the text on the purple flood is the ground colour itself
  * (--site-ground flips with `.dark`), so an open answer reads as a cut-out.
@@ -47,7 +47,7 @@ const ITEMS: FaqItem[] = [
   {
     category: "Cost",
     question: "Is Blueberry free?",
-    answer: "Yes. Nothing is on sale and no price is set. Everything on the site today stays free.",
+    answer: "Yes. Everything on the site today is free and stays free. Pro is not on sale and has no price yet.",
   },
   {
     category: "Cost",
@@ -59,7 +59,7 @@ const ITEMS: FaqItem[] = [
     category: "Chemistry",
     question: "How do you know the chemistry is right?",
     answer:
-      "Structures and answers are worked out by RDKit, an open-source chemistry toolkit, in scripts that check each problem before it is added. Nothing is typed from memory. Textbooks such as OpenStax are read as a second check, not copied.",
+      "Structures and answers are worked out by RDKit, an open-source chemistry toolkit, rather than typed from memory. Scripts check each problem before it is added. Textbooks such as OpenStax are read as a second check and are never copied.",
   },
   {
     category: "Chemistry",
@@ -83,12 +83,12 @@ const ITEMS: FaqItem[] = [
     category: "Account",
     question: "What do you store about me?",
     answerText:
-      "Signing in stores your email address, the name your sign-in provider gives, and a role. Course staff can see that; other students cannot. Ratings, notes, the focus timer and your picture stay in your own browser. Accounts are held by Supabase. The Terms page has the details.",
+      "Signing in stores your email address, the name your sign-in provider gives, and a role. Course staff can see that. Other students cannot. Ratings, notes, the focus timer and your picture stay in your own browser. Accounts are held by Supabase. The Terms page has the details.",
     answer: (
       <>
         <p>
           Signing in stores your email address, the name your sign-in provider gives, and a role.
-          Course staff can see that; other students cannot.
+          Course staff can see that. Other students cannot.
         </p>
         <p>
           Ratings, notes, the focus timer and your picture stay in your own browser. Accounts are
@@ -143,8 +143,8 @@ export function FaqPage() {
           intro="What Blueberry is, what it costs, and how the chemistry is checked."
           categories={CATEGORIES}
           defaultOpen={0}
-          palette={{ paper: "transparent", ink: "#5a3fd8", onInk: "var(--site-ground)" }}
-          darkPalette={{ paper: "transparent", ink: "#a99bff", onInk: "var(--site-ground)" }}
+          palette={{ paper: "transparent", ink: "#2742a5", onInk: "var(--site-ground)" }}
+          darkPalette={{ paper: "transparent", ink: "#87a5ff", onInk: "var(--site-ground)" }}
           theme="auto"
           copyLinks={false}
           syncHash={false}

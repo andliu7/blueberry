@@ -11,14 +11,15 @@
  * documentation/BOOT-LOADER-BLOCKER.md; that doc says what is still the
  * owner's call.
  *
- * ONE LOADER ON EVERY WAY IN. The head script sets html[data-boot] before
- * paint when the URL is #/app, so a cold open paints the loader in its first
- * frame. The body script also opens it on a hashchange INTO #/app from any
- * other page (the home CTA, the funnel, a link), before React hears about the
- * change, so the site's own LoaderGate, its splat and the game's tab skeleton
- * all happen underneath it and are never seen. It opens once per document:
- * after it has revealed the game once, the element is deleted and later
- * visits go straight in (the chunk is cached by then).
+ * THE COUNT IS FOR A COLD LOAD OF THE SITE, ANY PAGE (owner, 2026-11-09: "it
+ * should count when loading the site ... everything else can use the other
+ * loader"). The head script sets html[data-boot] before paint on every
+ * document load, so the first frame is the loader whatever the URL. It plays
+ * once per document: after the reveal the element is deleted. Every later
+ * move between pages, including into #/app from the site, is covered by the
+ * site's LoaderGate (Bloom hopping, no number). On #/app the game reports
+ * `game` and `ready` itself; on any other page index.html's script reports
+ * both once #root has text, no route chunk is pending and LoaderGate is gone.
  *
  * ONE PROGRESS SIGNAL, AND IT IS THE HERO. The count is a huge numeral
  * anchored to the bottom-right corner (31vw, 260 px at most), the way
@@ -107,16 +108,10 @@
  * the same spot. With no mascot on the screen underneath, Bloom shrinks away
  * while the curtain lifts.
  *
- * A REVISIT before the first reveal (leave, then come back) starts the count
- * at what is already known (30 on a warm document), not at 0, so it does not
- * replay a full run for work that is already done.
- *
  * aria-valuenow follows the VISIBLE number (re-read every 400 ms), not the
  * milestone total, so a screen reader never hears 100 while the screen says 70.
  *
- * LEAVING #/app while the field is up removes it at once, with no fade, so the
- * site's own page transition is the only transition: the owner's rule is never
- * two at once. While the field is up, #root is inert and aria-hidden, so
+ * While the field is up, #root is inert and aria-hidden, so
  * neither Tab nor a screen reader can reach the app behind it. The only
  * timer is the 30 s rule above, and it never reveals an empty #root.
  *

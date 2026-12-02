@@ -235,7 +235,7 @@ export function EntryGate() {
                   them itemised under a heading. */}
               <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-[color:var(--sysw-dim)] @xl:text-base @5xl:text-lg">
                 Two quick questions about your course, then you are straight into
-                it. No account, nothing to pay.
+                it. It is free and you do not need an account.
               </p>
 
               {/* The best sentence on the screen, and it used to be filed under
@@ -247,7 +247,7 @@ export function EntryGate() {
                   className="mt-[0.55em] size-1.5 shrink-0 bg-[color:var(--sysw-edge)]"
                 />
                 <span className="min-w-0 flex-1">
-                  Nothing here ever costs you anything for being wrong.
+                  Being wrong never costs you anything here.
                 </span>
               </p>
 

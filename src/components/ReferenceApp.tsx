@@ -200,7 +200,7 @@ export function ReferenceApp({ deck }: { deck: ReferenceDeck }) {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold transition",
                   quizMode
-                    ? "border-[#ccd5ea] bg-[#f1f4fa] text-[#472ab4] dark:border-[#6b51dd]/30 dark:bg-[#9989e2]/15 dark:text-[#bbb1eb]"
+                    ? "border-[#ccd5ea] bg-[#f1f4fa] text-[#1d3486] dark:border-[#3b60d9]/30 dark:bg-[#7992df]/15 dark:text-[#a8b7e9]"
                     : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-white/5",
                 )}
               >
@@ -218,7 +218,7 @@ export function ReferenceApp({ deck }: { deck: ReferenceDeck }) {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold transition",
                   hoverPreview
-                    ? "border-[#ccd5ea] bg-[#f1f4fa] text-[#472ab4] dark:border-[#6b51dd]/30 dark:bg-[#9989e2]/15 dark:text-[#bbb1eb]"
+                    ? "border-[#ccd5ea] bg-[#f1f4fa] text-[#1d3486] dark:border-[#3b60d9]/30 dark:bg-[#7992df]/15 dark:text-[#a8b7e9]"
                     : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-white/5",
                 )}
               >
@@ -240,7 +240,7 @@ export function ReferenceApp({ deck }: { deck: ReferenceDeck }) {
                   className={cn(
                     "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold transition",
                     magnifier
-                      ? "border-[#ccd5ea] bg-[#f1f4fa] text-[#472ab4] dark:border-[#6b51dd]/30 dark:bg-[#9989e2]/15 dark:text-[#bbb1eb]"
+                      ? "border-[#ccd5ea] bg-[#f1f4fa] text-[#1d3486] dark:border-[#3b60d9]/30 dark:bg-[#7992df]/15 dark:text-[#a8b7e9]"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-white/5",
                   )}
                 >
@@ -371,8 +371,7 @@ export function ReferenceApp({ deck }: { deck: ReferenceDeck }) {
               {deck.footNote && <p>{deck.footNote}</p>}
 
               <p className="playful-face mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-stone-300">
-                Built from the class reference sheets. Not a substitute for drawing the arrows
-                yourself.
+                Built from the class reference sheets. Not a substitute for drawing the arrows yourself.
               </p>
             </div>
           </div>

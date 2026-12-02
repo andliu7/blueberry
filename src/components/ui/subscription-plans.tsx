@@ -58,7 +58,7 @@ const PLANS: Plan[] = [
     id: "open",
     icon: <BookOpen />,
     name: "Open site",
-    description: "No account. Everything here works today.",
+    description: "Works today without an account.",
     fallbackPrice: "Free",
     features: [
       "Every study deck",
@@ -128,7 +128,7 @@ const PLANS: Plan[] = [
     name: "Semester pass",
     description: "Everything in Pro for 6 months, paid once. Your account stays after that.",
     features: ["Everything in Pro"],
-    adds: ["One payment, no renewal", "Nothing to remember to cancel"],
+    adds: ["One payment that does not renew", "It ends on its own, so you never have to cancel"],
   },
 ];
 
@@ -150,7 +150,7 @@ const COMING: Plan = {
   // Owner, 2026-10-23: the card is named "Pro is coming soon".
   name: "Pro is coming soon",
   description:
-    "Nothing is on sale yet and no price is set. Everything on the site today stays free.",
+    "Pro is not on sale yet and has no price. Everything on the site today stays free.",
   features: [],
 };
 
@@ -200,7 +200,7 @@ export function SubscriptionPlans({ onNavigate }: { onNavigate?: () => void }) {
       )}
       {returned === "cancelled" && (
         <p className="mb-3 text-sm text-slate-600 dark:text-stone-300">
-          Checkout cancelled. Nothing was charged.
+          Checkout cancelled. You were not charged.
         </p>
       )}
       <div className={`grid gap-3 sm:grid-cols-2 ${columns}`}>

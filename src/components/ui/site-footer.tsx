@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/AuthContext";
 import { adsEnabled } from "@/lib/ads/adsConfig";
 import { clearAdConsent } from "@/lib/ads/consent";
-import { readAnalyticsConsent, setAnalyticsConsent } from "@/lib/analytics";
+import { LOOKS, useLook, useReduceMotionSwitch, useUsageStatsSwitch } from "@/lib/sitePrefs";
 
 /**
  * The foot of the page.
@@ -246,13 +246,22 @@ function FaqCard() {
  * `aria-checked` is what a screen reader announces as "on" or "off".
  */
 function Switch({ label, on, onToggle }: { label: string; on: boolean; onToggle: () => void }) {
+  // Full width of the column, words left and track right, so a label that wraps
+  // ("Share usage stats" on a phone) stays left-aligned beside its own track instead of
+  // centring itself and pushing the track out of line with the one above (19 Nov).
   return (
-    <button type="button" role="switch" aria-checked={on} onClick={onToggle} className={cn(LINK, "cursor-pointer gap-2.5")}>
-      {label}
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      onClick={onToggle}
+      className={cn(LINK, "w-full max-w-56 cursor-pointer justify-between gap-2.5 py-1 text-left")}
+    >
+      <span className="min-w-0">{label}</span>
       <span
         aria-hidden
         className={cn(
-          "flex h-5 w-9 items-center rounded-full border-2 bg-[var(--site-foot-chip)] p-0.5 transition-colors duration-200",
+          "flex h-5 w-9 shrink-0 items-center rounded-full border-2 bg-[var(--site-foot-chip)] p-0.5 transition-colors duration-200",
           // On is tinted, not filled: a filled violet here was a second primary on
           // every page whose footer was in view (Learn round 4). On the dark footer
           // the edge and knob are the footer's ring colour when on (10.28:1 on the
@@ -266,51 +275,13 @@ function Switch({ label, on, onToggle }: { label: string; on: boolean; onToggle:
   );
 }
 
-type Look = "white" | "lavender" | "dark";
-
-const LOOKS: readonly { id: Look; label: string; chip: string }[] = [
-  { id: "white", label: "Clouds", chip: "linear-gradient(180deg, #cfeaf6, #ffffff)" },
-  { id: "lavender", label: "Lavender", chip: "linear-gradient(180deg, #ece4ff, #d8e6ff)" },
-  { id: "dark", label: "Dark", chip: "#101827" },
-];
-
-function currentLook(): Look {
-  if (typeof document === "undefined") return "white";
-  const root = document.documentElement;
-  if (root.classList.contains("dark")) return "dark";
-  return root.getAttribute("data-look") === "white" ? "white" : "lavender";
-}
-
 /**
- * The look shortcuts. The same steps as the theme toggler on the deck pages:
- * crossfade every surface for the swap, set the attributes, and save the choice so
- * index.html's pre-paint script restores it on the next load. Dark leaves the saved
- * page colour alone. It writes the key by hand so the footer does not load the
- * game's settings; `blueberry:look` tells that store if it is already running.
+ * The look shortcuts. The steps (crossfade, attributes, saved key, `blueberry:look`)
+ * live in lib/sitePrefs.ts now, shared with Me's Appearance pane (19 Nov), and the
+ * chosen chip follows the page, so a change made there shows here too.
  */
 function LookShortcuts() {
-  const [look, setLook] = useState(currentLook);
-  const choose = (next: Look) => {
-    const root = document.documentElement;
-    root.classList.add("theme-transition");
-    window.setTimeout(() => root.classList.remove("theme-transition"), 260);
-    root.classList.toggle("dark", next === "dark");
-    if (next !== "dark") {
-      root.toggleAttribute("data-look", next === "white");
-      if (next === "white") root.setAttribute("data-look", "white");
-      document.getElementById("bb-ground-override")?.remove();
-    }
-    setLook(next);
-    try {
-      localStorage.setItem("theme", next === "dark" ? "dark" : "light");
-      if (next !== "dark") {
-        localStorage.setItem("blueberry.ground.v1", JSON.stringify({ preset: next, custom: "#5a3fd8" }));
-      }
-    } catch {
-      /* private mode: the choice lasts until reload */
-    }
-    window.dispatchEvent(new Event("blueberry:look"));
-  };
+  const [look, choose] = useLook();
   return (
     <div role="group" aria-label="Page look" className="flex flex-wrap gap-1.5 py-1.5">
       {LOOKS.map((option) => (
@@ -320,7 +291,8 @@ function LookShortcuts() {
           aria-pressed={look === option.id}
           onClick={() => choose(option.id)}
           className={cn(
-            "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs text-[var(--site-foot-ink)]",
+            // 44px tall on a touch screen, the floor for a thumb; 32px with a mouse.
+            "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs text-[var(--site-foot-ink)] pointer-coarse:min-h-11 pointer-coarse:px-3.5",
             look === option.id ? "border-[var(--site-foot-ring)] font-semibold" : "border-[var(--site-foot-line)]",
           )}
         >
@@ -332,37 +304,15 @@ function LookShortcuts() {
   );
 }
 
-/**
- * Reduce motion on or off. Motion is one attribute, `html[data-motion="reduced"]`
- * (src/lib/motionPref.ts). Saved as "reduced" or "full", so index.html can honour
- * the choice before first paint even when it disagrees with the OS setting.
- */
+/** Reduce motion on or off (lib/sitePrefs.ts: `html[data-motion]`, saved under "motion"). */
 function MotionSwitch() {
-  const [reduced, setReduced] = useState(() => typeof document !== "undefined" && isReducedMotion());
-  const toggle = () => {
-    const next = !reduced;
-    if (next) document.documentElement.setAttribute("data-motion", "reduced");
-    else document.documentElement.removeAttribute("data-motion");
-    setReduced(next);
-    try {
-      localStorage.setItem("motion", next ? "reduced" : "full");
-    } catch {
-      /* private mode: the choice lasts until reload */
-    }
-  };
+  const [reduced, toggle] = useReduceMotionSwitch();
   return <Switch label="Reduce motion" on={reduced} onToggle={toggle} />;
 }
 
-/**
- * Share usage stats on or off (owner, 24 Oct): the opt-in for first-party analytics
- * (src/lib/analytics.ts). Off until switched on; switching off forgets what the device kept.
- */
+/** Share usage stats on or off (owner, 24 Oct; lib/sitePrefs.ts), the analytics opt-in. */
 function UsageStatsSwitch() {
-  const [on, setOn] = useState(() => typeof window !== "undefined" && readAnalyticsConsent() === "granted");
-  const toggle = () => {
-    setAnalyticsConsent(on ? "declined" : "granted");
-    setOn(!on);
-  };
+  const [on, toggle] = useUsageStatsSwitch();
   return <Switch label="Share usage stats" on={on} onToggle={toggle} />;
 }
 

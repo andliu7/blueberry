@@ -84,7 +84,7 @@ export function StickyNote({
           onClick={toggle}
           className="flex items-center gap-2 rounded-full bg-yellow-400 px-4 py-2 font-bold text-yellow-900 shadow-lg transition hover:bg-yellow-300"
         >
-          📝 Notes
+          Notes
         </button>
       </DockSlot>
 

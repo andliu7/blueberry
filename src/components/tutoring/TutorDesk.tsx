@@ -150,7 +150,7 @@ export default function TutorDesk() {
   if (!signedIn) return <DashedCard>The tutor desk uses your Blueberry account. Sign in with it to open it.</DashedCard>;
   if (state === "loading") return <p className="text-sm text-[var(--site-quiet)]">Opening your desk.</p>;
   if (state === "notReady") return <DashedCard>Paid tutoring opens soon. Free office hours are posted from Office hours.</DashedCard>;
-  if (state === "notTutor" || !me) return <DashedCard>You are not set up as a tutor yet; ask the owner.</DashedCard>;
+  if (state === "notTutor" || !me) return <DashedCard>You are not set up as a tutor yet. Ask the owner.</DashedCard>;
 
   // What the grid shows: the unsaved painting, else the saved rules on the template week.
   const savedKeys = hoursFromRules(rules).flatMap(({ weekday, minute }) =>

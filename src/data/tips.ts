@@ -42,7 +42,7 @@ export interface TipLine {
 export const STUDY_TIPS: readonly TipLine[] = [
   { id: "s-draw-by-hand", kind: "study", text: "Draw every mechanism by hand, arrows and all, before you look at the answer." },
   { id: "s-arrows-electrons", kind: "study", text: "Every curved arrow starts at electrons: a lone pair or a bond. If you cannot point to them, redraw the arrow." },
-  { id: "s-mechanism-not-product", kind: "study", text: "Learn the mechanism, not just the product. One mechanism explains a dozen reactions; one memorised product explains one." },
+  { id: "s-mechanism-not-product", kind: "study", text: "Learn the mechanism behind each product. One mechanism explains a dozen reactions, and one memorised product explains one." },
   { id: "s-cover-answer", kind: "study", text: "Work problems with the answer covered. Reading a worked solution feels like learning, and mostly is not." },
   { id: "s-short-often", kind: "study", text: "Twenty minutes a day beats three hours the night before. Short and often is how it sticks." },
   { id: "s-why-wrong", kind: "study", text: "When you miss one, write a single line on why. That line is worth more than the right answer." },
@@ -59,7 +59,7 @@ export const STUDY_TIPS: readonly TipLine[] = [
   { id: "s-charges", kind: "study", text: "Track formal charges at every step. A charge that appears from nowhere means an arrow is missing." },
   { id: "s-reagent-sheet", kind: "study", text: "Keep one page of the reagents you keep mixing up, and rewrite it from memory once a week." },
   { id: "s-office-hours", kind: "study", text: "Bring the exact problem you got stuck on to office hours. A specific question gets a specific answer." },
-  { id: "s-read-ahead", kind: "study", text: "Skim the next lecture's section for ten minutes before class, so the lecture is your second look, not your first." },
+  { id: "s-read-ahead", kind: "study", text: "Skim the next lecture's section for ten minutes before class, so the lecture is your second look at it." },
   { id: "s-one-hint", kind: "study", text: "Stuck for ten minutes? Look at one hint, not the whole answer, then try again." },
   { id: "s-where-electrons", kind: "study", text: "For every step ask two questions: where are the electrons, and where do they want to go?" },
   { id: "s-redo-old", kind: "study", text: "Redo a problem you got wrong last week, with no notes. If it is right now, you learned it." },

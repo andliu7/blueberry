@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { CheckCircle2, AlertTriangle, LogOut, Trash2 } from "lucide-react";
 import { FileUpload, type FileUploadItem } from "@/components/ui/be-ui-file-upload";
 import { AdmitOneTicket } from "@/components/ui/admit-one-ticket";
@@ -127,7 +127,7 @@ export function DeckUploadTicket() {
           href="deck-format.html"
           target="_blank"
           rel="noreferrer"
-          className="font-semibold text-[#6b51dd] underline decoration-dotted underline-offset-4 hover:text-[#5a3fd8] dark:text-[#9989e2] dark:hover:text-[#bbb1eb]"
+          className="font-semibold text-[#3b60d9] underline decoration-dotted underline-offset-4 hover:text-[#2742a5] dark:text-[#7992df] dark:hover:text-[#a8b7e9]"
         >
           How to write one
         </a>
@@ -154,7 +154,7 @@ export function DeckUploadTicket() {
               <button
                 onClick={signIn}
                 disabled={!ready}
-                className="text-xs font-semibold text-[#5a3fd8] underline decoration-dotted underline-offset-4 disabled:opacity-50 dark:text-[#bbb1eb]"
+                className="text-xs font-semibold text-[#2742a5] underline decoration-dotted underline-offset-4 disabled:opacity-50 dark:text-[#a8b7e9]"
               >
                 {ready ? "Or use the one-tap prompt" : "Loading sign-in…"}
               </button>
@@ -193,7 +193,7 @@ export function DeckUploadTicket() {
                   href="deck-format.html"
                   target="_blank"
                   rel="noreferrer"
-                  className="font-semibold text-[#6b51dd] underline decoration-dotted underline-offset-4"
+                  className="font-semibold text-[#3b60d9] underline decoration-dotted underline-offset-4"
                 >
                   Read the guide
                 </a>{" "}
@@ -201,7 +201,7 @@ export function DeckUploadTicket() {
                 <a
                   href="sample-deck.txt"
                   download
-                  className="font-semibold text-[#6b51dd] underline decoration-dotted underline-offset-4"
+                  className="font-semibold text-[#3b60d9] underline decoration-dotted underline-offset-4"
                 >
                   download a sample
                 </a>
@@ -288,7 +288,7 @@ export function DeckUploadTicket() {
                       >
                         <a
                           href={deckHref(deck)}
-                          className="min-w-0 flex-1 text-sm text-slate-700 hover:text-[#5a3fd8] dark:text-stone-300 dark:hover:text-[#bbb1eb]"
+                          className="min-w-0 flex-1 text-sm text-slate-700 hover:text-[#2742a5] dark:text-stone-300 dark:hover:text-[#a8b7e9]"
                         >
                           <span className="block truncate font-semibold">{deck.title}</span>
                           <span className="font-mono text-[0.7rem] text-slate-400 dark:text-stone-500">
@@ -356,7 +356,7 @@ export function DeckUploadTicket() {
             Admin?{" "}
             <a
               href="#/signin"
-              className="font-semibold text-[#5a3fd8] underline decoration-dotted underline-offset-4 hover:text-[#472ab4] dark:text-[#bbb1eb] dark:hover:text-[#ccd5ea]"
+              className="font-semibold text-[#2742a5] underline decoration-dotted underline-offset-4 hover:text-[#1d3486] dark:text-[#a8b7e9] dark:hover:text-[#ccd5ea]"
             >
               Click here to sign in to the workspace
             </a>{" "}

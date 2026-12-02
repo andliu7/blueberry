@@ -129,7 +129,7 @@ export function StartPage({ step: rawStep }: { step: string }) {
             value={answers.course}
             onChange={(e) => set({ course: e.target.value })}
             aria-label="Course"
-            className="mt-3 w-full rounded-2xl border-2 border-slate-300 bg-white/80 px-4 py-3.5 text-lg font-semibold outline-none focus:border-[#6b51dd] dark:border-stone-700 dark:bg-stone-900/60 dark:focus:border-[#9989e2]"
+            className="mt-3 w-full rounded-2xl border-2 border-slate-300 bg-white/80 px-4 py-3.5 text-lg font-semibold outline-none focus:border-[#3b60d9] dark:border-stone-700 dark:bg-stone-900/60 dark:focus:border-[#7992df]"
           />
           <ChipList>
             {COURSE_SUGGESTIONS.map((code) => (
@@ -169,7 +169,7 @@ export function StartPage({ step: rawStep }: { step: string }) {
           <p className="mt-4 text-sm text-slate-600 dark:text-stone-400">
             {examHint(answers.examOn)}
           </p>
-          <label className="mt-3 flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-slate-300 bg-white/80 px-4 py-3.5 focus-within:border-[#6b51dd] dark:border-stone-700 dark:bg-stone-900/60 dark:focus-within:border-[#9989e2]">
+          <label className="mt-3 flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-slate-300 bg-white/80 px-4 py-3.5 focus-within:border-[#3b60d9] dark:border-stone-700 dark:bg-stone-900/60 dark:focus-within:border-[#7992df]">
             <CalendarDays className="size-5 shrink-0 text-slate-500 dark:text-stone-400" />
             <input
               type="date"
@@ -204,7 +204,7 @@ export function StartPage({ step: rawStep }: { step: string }) {
             ))}
           </ChipList>
           <p className="mt-5 text-xs text-slate-500 dark:text-stone-500">
-            Saved on this device. Nothing is sent anywhere yet.
+            Saved on this device only, for now.
           </p>
         </Frame>
       )}
@@ -280,8 +280,8 @@ function Welcome({ percent, onGo }: { percent: number; onGo: () => void }) {
           Let's set this up around your exam.
         </h1>
         <p className="mt-3 max-w-md text-base text-slate-700 dark:text-stone-300">
-          Three questions, and then you are straight into a lesson. No account, nothing to pay, and
-          what you do next is yours to keep.
+          Three questions, and then you are straight into a lesson. It is free and you do not need an
+          account. What you do next is yours to keep.
         </p>
       </Hero>
     </Frame>
@@ -433,7 +433,7 @@ function MiniLesson({
                   className={cn(
                     "flex items-center justify-between rounded-2xl border-2 px-4 py-3.5 text-left text-base font-semibold transition-all",
                     !revealed &&
-                      "bb-press-soft cursor-pointer border-slate-300 bg-white/80 hover:border-[#9989e2] dark:border-stone-700 dark:bg-stone-900/60 dark:hover:border-[#6b51dd]",
+                      "bb-press-soft cursor-pointer border-slate-300 bg-white/80 hover:border-[#7992df] dark:border-stone-700 dark:bg-stone-900/60 dark:hover:border-[#3b60d9]",
                     revealed &&
                       isAnswer &&
                       "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200",
@@ -482,13 +482,13 @@ function MiniLesson({
               real drawing exercise takes over. */}
           <Ask>One more thing. The part you draw yourself.</Ask>
           <p className="mt-5 text-base text-slate-700 dark:text-stone-300">
-            Reading a mechanism is not knowing it. On Blueberry you push the electrons yourself,
+            You do not know a mechanism until you can draw it. On Blueberry you push the electrons yourself,
             arrow by arrow, and get told exactly where a wrong step went wrong. That part lives in
             our trainer while it moves in here.
           </p>
           <a
             href={TRAINER_URL}
-            className="bb-press-soft mt-6 inline-flex items-center gap-2 rounded-2xl border-2 border-slate-300 bg-white/80 px-5 py-3 text-base font-semibold text-slate-800 transition hover:border-[#9989e2] dark:border-stone-600 dark:bg-stone-900/60 dark:text-stone-100"
+            className="bb-press-soft mt-6 inline-flex items-center gap-2 rounded-2xl border-2 border-slate-300 bg-white/80 px-5 py-3 text-base font-semibold text-slate-800 transition hover:border-[#7992df] dark:border-stone-600 dark:bg-stone-900/60 dark:text-stone-100"
           >
             Try the trainer
             <ArrowUpRight className="size-4" />
@@ -547,8 +547,8 @@ function Finish({
           account is what makes it yours instead of this browser's.
         </p>
         <p className="mt-5 max-w-md text-xs text-slate-500 dark:text-stone-500">
-          Free means free. The paid tier is for the parts that cost something to run, and it is
-          explained on the plans, not sprung on you.
+          The free parts stay free. The paid tier is for the parts that cost something to run, and the
+          plans page explains it up front.
         </p>
       </Hero>
     </Frame>

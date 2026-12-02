@@ -33,7 +33,7 @@ const WHAT_YOU_GET = [
   {
     Icon: CalendarDays,
     title: "The course calendar",
-    body: "Exams, deadlines and labs for CHEM241, in one place.",
+    body: "Exams, deadlines and labs for CHEM241 on one calendar.",
   },
   {
     Icon: Users,
@@ -48,7 +48,7 @@ const WHAT_YOU_GET = [
   {
     Icon: PencilLine,
     title: "Editing, if you are staff",
-    body: "Lesson pages, reactions and office hours. Granted by role, not by asking.",
+    body: "Lesson pages, reactions and office hours. Your role on the course roster grants it.",
     staffOnly: true,
   },
 ] as const;
@@ -209,7 +209,7 @@ export function SignInPage({ mode = "signin" }: { mode?: "signin" | "signup" | "
               <div className="mt-4 rounded-2xl border-2 border-[var(--site-border)] bg-card px-4 py-3">
                 <p className="text-sm font-semibold">Blueberry Pro</p>
                 <p className="mt-0.5 text-sm leading-6 text-muted-foreground">
-                  Thinking of going further? Pro is there when you want it.
+                  Pro is there if you want more later.
                 </p>
                 <a
                   href="#/d/subscriptions"
@@ -222,8 +222,8 @@ export function SignInPage({ mode = "signin" }: { mode?: "signin" | "signup" | "
 
             {!session && (
               <p className="mt-4 px-1 text-xs leading-5 text-muted-foreground">
-                Staff access is decided by the server from your account, not by anything this
-                page can be told. Signing in with a university address is enough.
+                The server checks your account for staff access. Signing in with a university
+                address is enough.
               </p>
             )}
           </div>

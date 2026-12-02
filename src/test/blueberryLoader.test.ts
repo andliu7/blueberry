@@ -40,7 +40,7 @@ describe("only transform and opacity move", () => {
     for (const m of SOURCE.matchAll(/animate\([^,]+,\s*\{([^}]*)\}/g)) {
       for (const k of m[1].matchAll(/(\w+)\s*:/g)) keys.push(k[1]);
     }
-    expect(keys.length).toBeGreaterThan(2);
+    expect(keys.length).toBeGreaterThan(1);
     expect(keys.filter((k) => !ALLOWED.has(k))).toEqual([]);
   });
 
@@ -50,11 +50,16 @@ describe("only transform and opacity move", () => {
   });
 });
 
-describe("the shader is never in the first load", () => {
-  it("is reached only through a dynamic import, and only with WebGL2 and motion allowed", () => {
-    expect(SOURCE).toMatch(/lazy\(\(\) =>\s*import\("@\/components\/ui\/liquid-glass-logo-reveal"\)/);
-    expect(SOURCE).not.toMatch(/^import .*liquid-glass-logo-reveal/m);
-    expect(SOURCE).toContain("if (!reduced && hasWebGL2()) setGlass(true);");
+describe("one loader family", () => {
+  it("draws Bloom with the boot loader's own classes, and fetches no shader", () => {
+    for (const cls of ["boot-stage", "boot-hop", "boot-mark", "boot-floor"]) expect(SOURCE, cls).toContain(cls);
+    const code = SOURCE.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(code).not.toMatch(/liquid-glass|WebGL|canvas/i);
+  });
+
+  it("index.html still defines those classes outside the boot scope", () => {
+    const html = readFileSync("index.html", "utf8");
+    for (const rule of [".boot-stage {", ".boot-hop {", ".boot-mark {", ".boot-floor {"]) expect(html, rule).toMatch(new RegExp("^\\s*" + rule.replace(".", "\\."), "m"));
   });
 });
 

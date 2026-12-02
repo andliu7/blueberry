@@ -18,8 +18,8 @@ export function TermsPage() {
     <main className="relative min-h-screen text-slate-900 dark:text-stone-100">
       <div className="mx-auto max-w-3xl px-4 py-5 sm:px-6">
         {/* No "Home" link: the header's berry goes home (shell round 2). */}
-        <header className="bb-glow rounded-3xl border border-[#ccd5ea]/80 bg-white p-6 shadow-sm dark:border-[#9989e2]/20 dark:bg-stone-950">
-          <p className="page-title text-sm text-[#5a3fd8] dark:text-[#bbb1eb]">
+        <header className="bb-glow rounded-3xl border border-[#ccd5ea]/80 bg-white p-6 shadow-sm dark:border-[#7992df]/20 dark:bg-stone-950">
+          <p className="page-title text-sm text-[#2742a5] dark:text-[#a8b7e9]">
             {SITE_NAME}
           </p>
           <h1 className="page-title mt-2 text-4xl leading-none text-[var(--bb-deep)]">Terms &amp; policies</h1>
@@ -41,7 +41,7 @@ export function TermsPage() {
           <Section title="What is stored about you">
             <p>
               Signing in creates a row holding your email address, the name your provider
-              supplies, and a role. Course staff can see that row; other students cannot.
+              supplies, and a role. Course staff can see that row. Other students cannot.
             </p>
             <p>
               Ratings, notes, the focus timer and your display picture are kept in your own
@@ -51,8 +51,8 @@ export function TermsPage() {
 
           <Section title="Who can edit the course content">
             <p>
-              Lessons, reactions and calendar dates can be edited by course staff. Who counts
-              as staff is a list held on the server, not something this page can be told.
+              Lessons, reactions and calendar dates can be edited by course staff. The list of
+              who counts as staff is held on the server.
             </p>
           </Section>
 

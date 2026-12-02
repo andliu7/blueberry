@@ -1031,7 +1031,7 @@ function DateRow({
         )}
         <span className="mt-0.5 block text-xs text-[var(--site-quiet)]">
           {timeOf(item.start)}
-          {item.end && ` – ${timeOf(item.end)}`}
+          {item.end && ` to ${timeOf(item.end)}`}
         </span>
       </span>
     </>
@@ -1112,7 +1112,7 @@ function DateForm({
           onChange={(e) => onChange({ ...value, title: e.target.value })}
           aria-invalid={error !== null}
           aria-describedby={error ? errorId : undefined}
-          placeholder="Midterm 2 — carbonyls through enolates"
+          placeholder="Midterm 2: carbonyls through enolates"
         />
       </Field>
 

@@ -107,7 +107,7 @@ export const TOPICS: Topic[] = [
     name: "Aromaticity",
     unitId: "structure",
     blurb:
-      "Cyclic, planar, fully conjugated, and 4n+2 π electrons. All four, or it is not aromatic — and the exceptions are where the exam questions live.",
+      "Cyclic, planar, fully conjugated, and 4n+2 π electrons. All four, or it is not aromatic, and the exceptions are where the exam questions live.",
     reactionIds: ["huckel", "electrophilic-aromatic-substitution"],
   },
   {
@@ -127,7 +127,7 @@ export const REACTIONS: Reaction[] = [
     topicId: "alkenes",
     summary: "The π bond attacks an electrophile; a nucleophile catches the carbocation that forms.",
     whyThisReagent:
-      "Markovnikov's rule is not a rule so much as a consequence — the electrophile adds where it leaves the more stable carbocation.",
+      "Markovnikov's rule is not a rule so much as a consequence: the electrophile adds where it leaves the more stable carbocation.",
   },
   {
     id: "hydroboration",
@@ -143,7 +143,7 @@ export const REACTIONS: Reaction[] = [
     topicId: "alkenes",
     summary: "Br₂ or Cl₂ adds across the double bond, anti, through a cyclic halonium ion.",
     whyThisReagent:
-      "The halonium bridge is the whole explanation for the anti stereochemistry — the nucleophile can only reach the face the bridge is not on.",
+      "The halonium bridge is the whole explanation for the anti stereochemistry: the nucleophile can only reach the face the bridge is not on.",
   },
   {
     id: "epoxidation",
@@ -190,7 +190,7 @@ export const REACTIONS: Reaction[] = [
     name: "The s-cis requirement",
     topicId: "diels-alder",
     summary:
-      "The diene has to reach s-cis for both ends to touch the dienophile. A diene locked s-trans simply does not react.",
+      "The diene has to reach s-cis for both ends to touch the dienophile. A diene locked s-trans does not react.",
   },
   {
     id: "frontier-orbitals",
@@ -234,7 +234,7 @@ export const REACTIONS: Reaction[] = [
     name: "Nucleophilic acyl substitution",
     topicId: "carbonyls",
     summary:
-      "Addition, then loss of a leaving group — which is why esters and acid chlorides substitute where aldehydes only add.",
+      "Addition, then loss of a leaving group, which is why esters and acid chlorides substitute where aldehydes only add.",
   },
   {
     id: "enolates",

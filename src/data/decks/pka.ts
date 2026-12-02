@@ -41,13 +41,13 @@ export const pkaDeck: ReferenceDeck = {
       items: [
         { title: "Hydroiodic acid", description: "HI", badge: "-10", image: "pka_hi", pkaSheetId: "hi" },
         { title: "Hydrobromic acid", description: "HBr", badge: "-8", image: "pka_hbr", pkaSheetId: "hbr" },
-        { title: "Protonated carbonyl", description: "C=OH+ — first step of acid-catalyzed mechanisms", badge: "-7", image: "pka_protonated_carbonyl", pkaSiteId: "protonated_carbonyl" },
+        { title: "Protonated carbonyl", description: "C=OH+, first step of acid-catalyzed mechanisms", badge: "-7", image: "pka_protonated_carbonyl", pkaSiteId: "protonated_carbonyl" },
         { title: "Hydrochloric acid", description: "HCl", badge: "-7", image: "pka_hcl", pkaSheetId: "hcl" },
         { title: "Sulfuric acid", description: "H2SO4", badge: "-3", image: "pka_sulfuric", pkaSheetId: "h2so4" },
         { title: "Carbocations", description: "H on carbon next to C+", badge: "-3", image: "pka_carbocation", pkaSheetId: "carbocation" },
         { title: "Hydronium / protonated alcohol or ether", description: "H3O+ / R2OH+ (R = C, H)", badge: "~0", image: "pka_hydronium", pkaSiteId: "hydronium", pkaSecondSiteId: "protonated_alcohol" },
         { title: "Nitric acid", description: "HNO3", badge: "~0", image: "pka_nitric", pkaSheetId: "hno3" },
-        { title: "Hydrofluoric acid", description: "HF — the weak one of the HX family", badge: "3", image: "pka_hf", pkaSheetId: "hf" },
+        { title: "Hydrofluoric acid", description: "HF, the weak one of the HX family", badge: "3", image: "pka_hf", pkaSheetId: "hf" },
       ],
     },
     {
@@ -65,13 +65,13 @@ export const pkaDeck: ReferenceDeck = {
       ],
     },
     {
-      heading: "Weak acids — need strong bases to deprotonate",
+      heading: "Weak acids: need strong bases to deprotonate",
       items: [
         { title: "Alpha proton", description: "H on the carbon adjacent to a carbonyl", badge: "20", image: "pka_alpha_proton", pkaSiteId: "ketone_alpha_ch" },
         { title: "Terminal alkyne", description: "R–C≡C–H", badge: "25", image: "pka_terminal_alkyne", pkaSiteId: "terminal_alkyne_ch" },
         { title: "Amine N–H", description: "R2N–H (R = C, H)", badge: "35", image: "pka_amine", pkaSiteId: "amine_nh" },
         { title: "Aryl / vinyl proton", description: "H on benzene ring or C=C", badge: "40", image: "pka_aryl_vinyl", pkaSiteId: "vinylic_or_aromatic_ch" },
-        { title: "Alkane", description: "sp3 C–H — basically never leaves", badge: "50", image: "pka_alkane", pkaSiteId: "alkane_ch" },
+        { title: "Alkane", description: "sp3 C–H, basically never leaves", badge: "50", image: "pka_alkane", pkaSiteId: "alkane_ch" },
       ],
     },
   ],
