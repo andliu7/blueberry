@@ -16,7 +16,7 @@
   flex-direction: column;
   background: var(--bb-background);
   color: var(--bb-foreground);
-  font-family: Nunito, system-ui, sans-serif;
+  font-family: var(--font-display);
 }
 .spage[data-tone="frozen"] {
   --spage-hero: color-mix(in srgb, var(--spage-ice) 16%, var(--bb-background));

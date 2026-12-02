@@ -7,7 +7,7 @@
   flex-direction: column;
   background: var(--bb-background);
   color: var(--bb-foreground);
-  font-family: Nunito, system-ui, sans-serif;
+  font-family: var(--font-display);
 }
 .celeb-chips {
   display: flex;
@@ -218,7 +218,7 @@
 .ch-hex { fill: var(--bb-primary); stroke: var(--bb-primary-ink); stroke-width: 4; stroke-linejoin: round; }
 .ch-hex-in { fill: color-mix(in srgb, #fff 16%, var(--bb-primary)); }
 .ch-badge { animation: ch-pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.2s backwards; }
-.ch-badge-num { fill: #fff; font-size: 66px; font-weight: 900; font-family: Nunito, system-ui, sans-serif; }
+.ch-badge-num { fill: #fff; font-size: 66px; font-weight: 900; font-family: var(--font-display); }
 .ch-lock { animation: ch-unlock 0.9s ease-in-out 0.9s both; }
 .ch-shackle { fill: none; stroke: #8a8aa0; stroke-width: 8; stroke-linecap: round; }
 .ch-lock-body { fill: #a3a3b8; }
@@ -248,7 +248,7 @@
 @keyframes ch-flicker { 50% { transform: scale(1.03, 1.06); } }
 
 .ch-card rect { fill: var(--bb-card); stroke: var(--bb-primary); stroke-width: 3; }
-.ch-card text { fill: var(--bb-primary); font-size: 36px; font-weight: 900; font-family: Nunito, system-ui, sans-serif; }
+.ch-card text { fill: var(--bb-primary); font-size: 36px; font-weight: 900; font-family: var(--font-display); }
 .ch-card { transform: translateY(calc((2 - var(--i)) * -10px)) rotate(calc((var(--i) - 1) * 5deg)); animation: ch-slide 0.6s ease-out calc(0.5s + var(--i) * 0.2s) backwards; }
 @keyframes ch-slide { from { opacity: 0; transform: translateY(60px); } }
 

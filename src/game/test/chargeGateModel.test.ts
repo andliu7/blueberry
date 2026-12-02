@@ -153,7 +153,7 @@ describe("the free state", () => {
   it("says why a review drill is free in the drill's own words", () => {
     const gate = model([], { ...NODE, kind: "review" });
     expect(gate.headline).toBe("Review drills are always free");
-    expect(gate.line).toBe("Nothing that repairs your memory is ever gated.");
+    expect(gate.line).toBe("Review never costs charge.");
   });
 
   it("names the tutorial and the intro lessons rather than saying free twice", () => {

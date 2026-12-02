@@ -14,7 +14,7 @@
   display: block;
   overflow: visible;
 }
-.ca-shadow { fill: #2e2b45; opacity: 0.14; }
+.ca-shadow { fill: #282d3f; opacity: 0.14; }
 .ca-band-dark { fill: #a5520f; }
 .ca-wood { fill: #6b3008; }
 .ca-rim { fill: none; stroke: #f5b82e; }
@@ -23,7 +23,7 @@
 .ca-floor { fill: #5a2a0a; }
 .ca-pile-shade { fill: #8a5208; }
 .ca-twinkle { fill: #fff; }
-/* Coins and stones, in the heap and in the air. */
+/* Coins, in the heap and in the air. Gold only. */
 /* The coin's colours are theme.css's --coin-*, the one palette its two cuts share. */
 .cc-outline { stroke: var(--coin-outline); }
 .cc-edge { fill: var(--coin-edge); }
@@ -54,18 +54,7 @@
 .cc-stop-face-hi { stop-color: var(--coin-face-hi); }
 .cc-stop-face { stop-color: var(--coin-face); }
 .cc-stop-face-lo { stop-color: var(--coin-face-lo); }
-.jw-edge { fill: none; stroke: #2a1536; stroke-opacity: 0.55; }
-.jw-shine { fill: #fff; fill-opacity: 0.75; }
-.jw--ruby .jw-1 { fill: #e11d48; }
-.jw--ruby .jw-2 { fill: #fda4af; }
-.jw--ruby .jw-3 { fill: #be123c; }
-.jw--ruby .jw-4 { fill: #9f1239; }
-.jw--emerald .jw-1 { fill: #10b981; }
-.jw--emerald .jw-2 { fill: #6ee7b7; }
-.jw--emerald .jw-3 { fill: #059669; }
-.jw--emerald .jw-4 { fill: #047857; }
-.coin-art,
-.stone-art { display: block; width: 100%; height: 100%; overflow: visible; }
+.coin-art { display: block; width: 100%; height: 100%; overflow: visible; }
 .ca-lip { fill: #8a420c; }
 /* The lip is the chest's bottom edge, drawn against the card: on the night
    card #8a420c measured 2.19:1 (contrast audit, 21 Oct), so the night lip is

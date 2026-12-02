@@ -846,13 +846,13 @@ function useBloomSize(): number {
 }
 
 const MILESTONE_LINE: Readonly<Record<number, string>> = {
-  7: "A whole week. That is a habit now.",
-  14: "Two weeks straight. Most people never get here.",
-  30: "Thirty days. Bloom has something for you.",
-  60: "Sixty days. Exam prep does not get steadier than this.",
-  100: "One hundred days. Say it out loud.",
-  180: "Half a year of chemistry. Every day.",
-  365: "A year. There is nothing above this.",
+  7: "A whole week of showing up.",
+  14: "Two weeks straight.",
+  30: "Thirty days, and Bloom has something for you.",
+  60: "Sixty days of steady exam prep.",
+  100: "One hundred days in a row.",
+  180: "Half a year of daily chemistry.",
+  365: "A full year. This is the top milestone.",
 };
 
 export function RewardMoment({

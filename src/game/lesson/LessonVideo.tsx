@@ -46,7 +46,7 @@ export function LessonVideo({ title, src, transcript, minutes, onSkip }: LessonV
   );
   const transcriptBody = showTranscript ? (
     <p className="rounded-xl bg-bb-muted p-3 text-scale-sm text-bb-muted-foreground">
-      {transcript ?? "The transcript is stored with the video and arrives with it."}
+      {transcript ?? "The transcript loads with the video."}
     </p>
   ) : null;
 

@@ -111,3 +111,44 @@ describe("pathwayNode", () => {
     }
   });
 });
+
+/* ------------------------------------------------------------------ */
+/* 4. A lesson with parts banks once, with a fixed step count           */
+/*    (documentation/designs/lesson-parts.md, security review 5)        */
+/* ------------------------------------------------------------------ */
+
+describe("a lesson with parts cannot quietly pay more", () => {
+  const runner = read("../beats/practice/PracticeRunner.tsx");
+  const lesson = read("../beats/parts/PartsLesson.tsx");
+
+  it("passes the fixed step count on the lesson path, not the number of questions asked", () => {
+    expect(runner).toMatch(/stepsInOneSitting:\s*lesson !== undefined \? lesson\.fixedSteps : state\.answered/);
+    expect(lesson).toMatch(/fixedSteps:\s*fixedSteps\(parts\)/);
+  });
+
+  it("still calls clearNode and noteLessonClear from the live Practice clear, and from nowhere in the parts screens", () => {
+    expect(runner).toMatch(/progress\.clearNode\(node/);
+    expect(runner).toMatch(/noteLessonClear\(/);
+    for (const file of ["PartsLesson.tsx", "StarterPart.tsx", "LearnPart.tsx", "PartsFrame.tsx", "plan.ts", "pool.ts"]) {
+      const src = read(`../beats/parts/${file}`).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+      expect(src, file).not.toMatch(/clearNode|trackChoice|noteLessonClear/);
+    }
+  });
+
+  it("writes no event for Practice more: the free run returns before anything is banked", () => {
+    const free = runner.indexOf("if (free !== undefined) {");
+    const bank = runner.indexOf("progress.clearNode(node");
+    expect(free).toBeGreaterThan(0);
+    expect(free).toBeLessThan(bank);
+    expect(runner.slice(free, bank)).toMatch(/free\.onEnd\(\);\s*return;/);
+    // And it is the free run "Practice more" opens.
+    expect(lesson).toMatch(/free=\{\{ pool, onEnd/);
+  });
+
+  it("never stores the Practice count in the bookmark", () => {
+    const save = read("../resume/lessonSave.ts");
+    const shape = save.slice(save.indexOf("export interface PartsSave"), save.indexOf("export interface PartsMark"));
+    expect(shape).toMatch(/part: SavedPart/);
+    expect(shape).not.toMatch(/counted|answered|queue|run/);
+  });
+});

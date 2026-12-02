@@ -6,7 +6,7 @@
  * the coins erupt in a tight column, open into a spray, and draw together into one
  * stream that sweeps across the screen into the counter's coin. Each arrival pulses
  * the coin, fills the rail and adds to the number with a clink; the last one slams
- * the total home over the chest. Loose coins and stones hit the ground beside the
+ * the total home over the chest. Loose coins hit the ground beside the
  * box with dust and stay there, shining, and gold stays in the box.
  *
  * Lazy (ChestHost.tsx): nobody downloads this until a chest is opened, which
@@ -47,17 +47,15 @@ import { nextCoinGoal, type CoinGoal } from "../shop/coinGoal";
 import { shelfGoals } from "../shop/shelfGoals";
 import { CoinNumerals, layoutNumerals } from "../app/ui/CoinNumerals";
 import { playCorrect, playGem } from "../sound/gameSound";
-import { CoinArt, StoneArt, type StoneTone } from "./ChestArt";
+import { CoinArt } from "./ChestArt";
 import { ChestFloor, ChestModel, ChestWorld, LID_CLOSED, LID_CRACKED, LID_OPEN, LID_SWING } from "./ChestModel";
 import { CHEST_POINTS } from "./chestPaint";
 import "./chestOpening.css";
 import { TAPS_TO_OPEN, counterSteps, paidHeadline, tapChest, tapHint, type OpenResult, type PlayRequest } from "./chestFlow";
-import { PAYOUT_COIN_MAX, coinFlight, launchDelays, payoutCoinCount, scatterSpot, spillFlight, spillThrowFor, type PayoutStage } from "./payoutPath";
+import { PAYOUT_COIN_MAX, coinFlight, launchDelays, payoutCoinCount, spillFlight, spillRest, spillThrowFor, type PayoutStage } from "./payoutPath";
 
-/** The loose loot that spills out and stays on the ground: decorative, the flying coins are what is counted. */
-const SPILL: readonly ("coin" | StoneTone)[] = Array.from({ length: 26 }, (_unused, i) =>
-  i % 7 === 4 ? "ruby" : i % 11 === 7 ? "emerald" : "coin",
-);
+/** The loose coins that spill out and stay on the ground: decorative, the flying coins are what is counted. Gold only. */
+const SPILL_COUNT = 26;
 
 /** The sparks thrown off by the last landing. */
 const SPARK_COUNT = 14;
@@ -78,27 +76,9 @@ function numberWidthEm(text: string): number {
   return (layoutNumerals(text).boxW + 18) / 100;
 }
 
-/** Counts a number up from 1 to `target` with an ease out. */
-function useCountUp(target: number, run: boolean, duration = 750): number {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (!run || target <= 0) return;
-    const start = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      setValue(Math.max(1, Math.round(target * (1 - (1 - t) ** 3))));
-      if (t < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, run, duration]);
-  return run ? value : 0;
-}
-
 type Phase = "tapping" | "bursting" | "flying" | "done";
 
-/** The finished screen has a line above the hint: the XP, or in words what it paid. */
+/** The finished screen has a line above the hint: in words, the coins it paid. */
 const phaseDoneWithLine = (phase: Phase, headline: string): boolean => phase === "done" && headline !== "";
 
 /** A tap this soon after the chest pays is the opening tap landing twice, not "continue". */
@@ -463,23 +443,20 @@ export default function ChestOpening({
       animate(el, frames, { duration: Math.round(t * 1000), delay: 10 + i * 17, easing: "linear", fill: "forwards" });
     });
 
-    // The spill: loose coins and stones thrown low out of the heap. They hit the
+    // The spill: loose coins thrown low out of the heap. They hit the
     // ground in front of and beside the box, kicking dust, bounce and stay there.
-    const halfBox = rigW * 0.46;
-    const roomX = Math.min(190, w / 2 - 28);
-    // The goal card under the words needs about 80px more of the ground's foot.
-    const roomY = Math.max(46, Math.min(h - groundY - (goalRef.current ? 240 : 158), 134));
+    // Where each comes to rest is spillRest's call: on a short screen the words reach
+    // the box's feet, and the coins go to its sides, never onto the goal card.
+    const spillGround = { w, h, groundY, rigW, rigH, goal: goalRef.current };
     spillRefs.current.forEach((el, i) => {
       if (el === null) return;
-      const spot = scatterSpot(i, SPILL.length, roomX, roomY);
-      // Nothing comes to rest inside the box's feet.
-      const floorY = Math.max(spot.y, Math.abs(spot.x) < halfBox ? 10 + (1 - Math.abs(spot.x) / halfBox) * 14 : -8);
-      const depth = Math.max(0, floorY) / roomY;
-      const scale = (0.74 + 0.5 * depth) * (i % 7 === 0 ? 1.18 : 1);
+      const { x: restX, y: floorY, far, depth } = spillRest(i, SPILL_COUNT, spillGround);
+      // Further back than the box's front edge is further away, so a little smaller.
+      const scale = (0.74 + 0.5 * depth) * (i % 7 === 0 ? 1.18 : 1) * (1 - 0.16 * far);
       const peak = Math.min(190, Math.max(90, mouthY - 90)) * (0.5 + (((i * 53) % 100) / 100) * 0.5);
       const vy = -Math.sqrt(2 * 2600 * peak);
       const floor = groundY - mouthY + floorY;
-      const vx = spillThrowFor(spot.x, vy, floor);
+      const vx = spillThrowFor(restX, vy, floor);
       const spin = (i % 2 === 0 ? -360 : 360) + ((i * 29) % 44) - 22;
       const half = el.offsetWidth / 2;
       const { frames, duration, firstHit } = spillFlight(vx, vy, floor);
@@ -492,7 +469,7 @@ export default function ChestOpening({
         { duration, delay, easing: "linear", fill: "forwards" },
       );
       const hitAt = delay + firstHit * 1000;
-      const hitX = cx + spot.x * 0.84;
+      const hitX = cx + restX * 0.84;
       const hitY = mouthY + floor + half * 0.4;
       puff(hitX, hitY, hitAt, 0.75 + depth * 0.5);
       if (i % 3 === 0) puff(hitX + (i % 2 === 0 ? 14 : -14), hitY + 2, hitAt + 20, 0.6 + depth * 0.4);
@@ -675,7 +652,6 @@ export default function ChestOpening({
   }, [paid, request, snapshot]);
   const goalOn = goal !== null && (phase === "flying" || phase === "done");
   const goalShown = goal === null ? 0 : phase === "done" || !tallyOn ? goal.to : goal.from + tally;
-  const countX = useCountUp(paid?.xp ?? 0, phase === "done" && !reducedMotion);
   // How bright the light behind the box is: grows per tap, full at the burst.
   // It never cuts out: the light eases down to what the gold left in the box still gives.
   const light = phase === "tapping" ? taps * 0.3 : phase === "bursting" ? 1 : phase === "flying" ? 0.82 : 0.58;
@@ -687,12 +663,9 @@ export default function ChestOpening({
         ? "Treasure chest, opening"
         : `Treasure chest. Tap ${TAPS_TO_OPEN - taps} more ${TAPS_TO_OPEN - taps === 1 ? "time" : "times"} to open it`;
 
-  // What the words at the foot still have to say. The tally already says the coins.
-  let headline = "";
-  if (paid !== null) {
-    if (!tallyOn) headline = paidHeadline(paid);
-    else if (paid.xp > 0) headline = `+${countX} XP`;
-  }
+  // What the words at the foot still have to say. The tally already says the coins,
+  // and a chest pays nothing else, so with the tally on there is nothing to add.
+  const headline = paid !== null && !tallyOn ? paidHeadline(paid) : "";
 
   // How much ground the words need under them: see .chest-world__foot.
   const wordsSize = goal !== null && phase !== "tapping" ? "goal" : paid === null || !phaseDoneWithLine(phase, headline) ? "short" : tallyOn ? "line" : "tall";
@@ -734,7 +707,7 @@ export default function ChestOpening({
   const spillEls = useMemo(
     () =>
       hasLoot
-        ? SPILL.map((kind, i) => (
+        ? Array.from({ length: SPILL_COUNT }, (_unused, i) => (
             <span
               key={i}
               ref={(el) => {
@@ -745,7 +718,7 @@ export default function ChestOpening({
               aria-hidden
             >
               <i className="chest-spray__shade" />
-              {kind === "coin" ? <SpinningCoin i={i + 40} /> : <StoneArt tone={kind} />}
+              <SpinningCoin i={i + 40} />
               {i % 2 === 0 ? <i className="chest-spray__shine" style={{ animationDelay: `${(i * 311) % 2400}ms` }} /> : null}
             </span>
           ))
@@ -829,7 +802,8 @@ export default function ChestOpening({
       <div className="chest-open__words">
         {phase === "done" && paid !== null ? (
           <div role="status">
-            <h2 className="chest-open__amount" aria-label={paidHeadline(paid)}>
+            {/* Nothing flew (reduced motion): the words stand above the lid, clear of the box. */}
+            <h2 className={`chest-open__amount${reducedMotion ? " is-over" : ""}`} aria-label={paidHeadline(paid)}>
               <span aria-hidden>{headline}</span>
             </h2>
             {/* With a goal card under it, the card says what matters; the source is still read out. */}

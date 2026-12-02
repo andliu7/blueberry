@@ -215,9 +215,9 @@ const FREE_REASON: Readonly<Record<NodeKind, string>> = Object.freeze({
   reaction: "This one costs no charge.",
   branch: "This one costs no charge.",
   quiz: "This one costs no charge.",
-  review: "Nothing that repairs your memory is ever gated.",
-  tutorial: "So is every intro lesson. What gets you started is never behind a meter.",
-  intro: "So is the tutorial. What gets you started is never behind a meter.",
+  review: "Review never costs charge.",
+  tutorial: "So is every intro lesson. Getting started never costs charge.",
+  intro: "So is the tutorial. Getting started never costs charge.",
 });
 
 /** docs/ECONOMY.md, Charge rule 2. The one sentence this surface exists to carry. */
@@ -308,7 +308,7 @@ function topUpReadout(snapshot: EconomySnapshot): TopUpReadout {
     // just been stopped twice needs a route rather than a verdict.
     note: affordable
       ? `Takes you back to ${snapshot.charge.cap}. You have ${balance} coins.`
-      : `You have ${balance} coins. Clearing nodes and flawless runs earn the rest.`,
+      : `You have ${balance} coins. Clearing lessons and flawless runs earn the rest.`,
   };
 }
 

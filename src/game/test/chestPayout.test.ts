@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { counterSteps } from "../chest/chestFlow";
 import { CHEST_VIEW, LID_DEGREES } from "../chest/chestPaint";
-import { PAYOUT_COIN_MAX, coinFlight, launchDelays, payoutCoinCount, scatterSpot, spillFlight, spillThrowFor, type PayoutStage } from "../chest/payoutPath";
+import { PAYOUT_COIN_MAX, coinFlight, launchDelays, payoutCoinCount, scatterSpot, spillFlight, spillRest, spillThrowFor, SPILL_GOAL_PX, SPILL_WORDS_PX, type PayoutStage } from "../chest/payoutPath";
 
 const stage: PayoutStage = { from: { x: 195, y: 397 }, to: { x: 122, y: 84 }, rise: 250, reach: 151 };
 const source = readFileSync(resolve(__dirname, "../chest/ChestOpening.tsx"), "utf8");
@@ -145,6 +145,47 @@ describe("the spill", () => {
     const vy = -800;
     const vx = spillThrowFor(120, vy, 150);
     expect(spillFlight(vx, vy, 150).frames.at(-1)!.x).toBeCloseTo(120);
+  });
+
+  it("keeps the old heaps in front of the box where the screen has the room", () => {
+    // A phone, 390 by 844: the rig is 288.6 wide and its front edge stands at 523.
+    const ground = { w: 390, h: 844, groundY: 523, rigW: 288.6, rigH: 300.8, goal: true };
+    const rests = Array.from({ length: 26 }, (_unused, i) => spillRest(i, 26, ground));
+    for (const [i, rest] of rests.entries()) {
+      const spot = scatterSpot(i, 26, Math.min(190, 390 / 2 - 28), 844 - 523 - SPILL_GOAL_PX);
+      expect(rest.x).toBe(spot.x);
+      expect(rest.y).toBeGreaterThanOrEqual(spot.y);
+      expect(rest.far).toBe(0);
+      expect(ground.groundY + rest.y).toBeLessThanOrEqual(ground.h - SPILL_GOAL_PX);
+    }
+  });
+
+  it("on a short screen lands beside the box and never on the goal card or the words", () => {
+    // 1164 by 574 (the round 1 miss), a short landscape phone, and the wide layout just over 600 tall.
+    const screens = [
+      { w: 1164, h: 574, groundY: 355.9, rigW: 252.6, rigH: 263.3 },
+      { w: 667, h: 375, groundY: 232.5, rigW: 165, rigH: 172 },
+      { w: 1164, h: 620, groundY: 396.8, rigW: 266.6, rigH: 277.9 },
+    ];
+    for (const screen of screens) {
+      for (const goal of [true, false]) {
+        const ground = { ...screen, goal };
+        const line = ground.h - (goal ? SPILL_GOAL_PX : SPILL_WORDS_PX);
+        const rests = Array.from({ length: 26 }, (_unused, i) => spillRest(i, 26, ground));
+        for (const rest of rests) {
+          // Its centre is above the line the words need, or at the ground line when even that is taken.
+          expect(ground.groundY + rest.y).toBeLessThanOrEqual(Math.max(line, ground.groundY - 1) + 1e-6);
+          // Level with the box or behind its front edge means beside it, clear of its feet.
+          if (rest.y < 10) expect(Math.abs(rest.x)).toBeGreaterThanOrEqual(ground.rigW * 0.46 - 1e-6);
+          expect(Math.abs(rest.x)).toBeLessThanOrEqual(ground.w / 2 - 28 + 1e-6);
+          // Still on the ground: never above the horizon.
+          expect(rest.y).toBeGreaterThanOrEqual(-ground.rigH * 0.295);
+        }
+        // Both sides of the box get some.
+        expect(rests.some((rest) => rest.x < 0)).toBe(true);
+        expect(rests.some((rest) => rest.x > 0)).toBe(true);
+      }
+    }
   });
 
   it("plays for exactly the time its sum took, so gravity stays gravity", () => {

@@ -98,7 +98,7 @@ function HeapCoin({ x, y, r, tilt = 0 }: { readonly x: number; readonly y: numbe
 
 /** Flat treasure chest, open, overflowing with coins. */
 function Chest({ tier = "gem" }: { readonly tier?: "gem" | "rare" | "epic" }) {
-  const inside = tier === "epic" ? "#4c1d95" : tier === "rare" ? "#075985" : "#5b3a1e";
+  const inside = tier === "epic" ? "#1c3291" : tier === "rare" ? "#075985" : "#5b3a1e";
   return (
     <svg viewBox="0 0 220 190" className="gr-chest" aria-hidden focusable="false">
       <ellipse cx="110" cy="176" rx="86" ry="9" fill="#000" fillOpacity={tier === "gem" ? 0.18 : 0.22} />
@@ -385,7 +385,7 @@ function XpScreen(p: GemRewardProps) {
         <span className="gr-unit gr-unit--xp" aria-hidden>XP</span>
       </h1>
       <p className="gr-reason gr-in" style={{ animationDelay: "260ms" }}>
-        Lesson complete. That is a real step forward.
+        {p.accuracy == null ? "That lesson is done." : `${p.accuracy}% right in ${p.timeLabel ?? "2:49"}. Bloom saw every one.`}
       </p>
       <ul className="gr-tiles">
         <Tile tone="xp" label="Total XP" value={String(p.xp ?? 0)} icon={<Bolt className="gr-ti" />} delay={340} />

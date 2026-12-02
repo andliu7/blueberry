@@ -10,13 +10,19 @@
 import { useId, type ReactNode } from "react";
 import { SHOP_MOLECULES, type ShopMolecule } from "./shopMolecules.generated";
 
+/**
+ * A unit's colours: a the bright fill, b its darker edge, c the pale tint, and
+ * d the band a card's white label sits on. d is the only one text touches, so
+ * it is the only one held to 4.5:1 with white (shopStyle.test.ts); white on the
+ * bright fills ran from 1.92:1 to 4.35:1.
+ */
 export const DECK_HUES = [
-  { a: "#7C5CFF", b: "#4A2FC4", c: "#CFC2FF" },
-  { a: "#FF9F43", b: "#E06A12", c: "#FFD9AE" },
-  { a: "#2EC4A6", b: "#12907A", c: "#B5F0E3" },
-  { a: "#FF6B9A", b: "#D93B72", c: "#FFC6DA" },
-  { a: "#3D8BFF", b: "#1F63C9", c: "#BFD8FF" },
-  { a: "#E9B308", b: "#A87A00", c: "#FFE9A3" },
+  { a: "#7C5CFF", b: "#4A2FC4", c: "#CFC2FF", d: "#4A2FC4" },
+  { a: "#FF9F43", b: "#E06A12", c: "#FFD9AE", d: "#B04E08" },
+  { a: "#2EC4A6", b: "#12907A", c: "#B5F0E3", d: "#0C7562" },
+  { a: "#FF6B9A", b: "#D93B72", c: "#FFC6DA", d: "#C02A60" },
+  { a: "#3D8BFF", b: "#1F63C9", c: "#BFD8FF", d: "#1F63C9" },
+  { a: "#E9B308", b: "#A87A00", c: "#FFE9A3", d: "#7A5600" },
 ] as const;
 
 export function IceCrystal({ className = "", glow = true }: { readonly className?: string; readonly glow?: boolean }) {
@@ -141,8 +147,8 @@ function MoleculeCard({
     <g>
       <rect x={x + 1.5} y={y + 3} width={w} height={h} rx="8" fill="#000" opacity="0.22" />
       <rect x={x} y={y} width={w} height={h} rx="8" fill="#fff" stroke={c.b} strokeWidth="2.4" />
-      <path d={`M${x + 8} ${y}h${w - 16}a8 8 0 0 1 8 8v${band - 8}h${-w}v${-(band - 8)}a8 8 0 0 1 8-8Z`} fill={c.a} />
-      <text x={x + w / 2} y={y + band * 0.74} textAnchor="middle" fill="#fff" fontSize={band * 0.7} fontWeight="900" fontFamily="inherit" letterSpacing="0.3">
+      <path d={`M${x + 8} ${y}h${w - 16}a8 8 0 0 1 8 8v${band - 8}h${-w}v${-(band - 8)}a8 8 0 0 1 8-8Z`} fill={c.d} />
+      <text x={x + w / 2} y={y + band * 0.74} textAnchor="middle" fill="#fff" fontSize={band * 0.7} fontWeight="800" style={{ fontFamily: "var(--font-display)" }} letterSpacing="0.3">
         {tag}
       </text>
       {mol === undefined ? null : (
@@ -182,10 +188,11 @@ export function DeckArt({
         <g transform="rotate(-4 60 60)">
           {Array.from({ length: under }, (_, i) => {
             const k = under - i;
-            return <rect key={i} x={16 + k * 2.6} y={8 + k * 2.6} width="84" height="96" rx="8" fill={i % 2 === 0 ? c.b : c.a} stroke="#fff" strokeWidth="1.6" />;
+            return <rect key={i} x={13 + k * 2.6} y={6 + k * 2.6} width="92" height="100" rx="8" fill={i % 2 === 0 ? c.b : c.a} stroke="#fff" strokeWidth="1.6" />;
           })}
-          <MoleculeCard x={16} y={6} w={84} h={96} hue={hue} tag={tag} mol={SHOP_MOLECULES[molKey]} band={19} />
-          <path d="M86 9h10L64 99H52Z" fill="#fff" opacity="0.14" />
+          {/* The card fills the frame, so its structure still reads on a 117px phone tile. */}
+          <MoleculeCard x={13} y={4} w={92} h={100} hue={hue} tag={tag} mol={SHOP_MOLECULES[molKey]} band={19} />
+          <path d="M90 7h10L66 101H54Z" fill="#fff" opacity="0.14" />
         </g>
       </Stage>
     </svg>
@@ -278,11 +285,13 @@ export function UnitChestArt({
     );
   }
 
-  // Four or more: the open gold chest. Six or more: gems, cards spilling out, a gold burst behind.
+  // Four or more: the open gold chest. Six or more: gold studs, cards spilling out, a gold burst behind.
+  // Gold only (owner, 9 Nov: "the treasure chest can just be gold not the rubies and other gemstones").
   const behind = Math.max(0, Math.min(6, decks - 1));
   const grand = tier === 3;
   const trim = "#f2c230";
   const trimDark = "#b8860b";
+  const stud = "#ffe27a";
   const angles = Array.from({ length: behind }, (_, i) => -42 + (84 / Math.max(1, behind - 1)) * i);
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden focusable="false">
@@ -308,13 +317,14 @@ export function UnitChestArt({
           <path d="M26 64v34M94 64v34" stroke={trim} strokeWidth="7" />
           <path d="M26 66v30M94 66v30" stroke={trimDark} strokeWidth="1.6" strokeDasharray="1.6 7" strokeLinecap="round" />
           <path d="M50 66h20v14l-10 8-10-8Z" fill={trim} stroke={trimDark} strokeWidth="1.6" />
-          <circle cx="60" cy="75" r="4" fill={c.a} stroke="#fff" strokeWidth="1.3" />
+          <circle cx="60" cy="74" r="3.4" fill={trimDark} />
+          <path d="M60 74v6" stroke={trimDark} strokeWidth="2.4" strokeLinecap="round" />
           {grand ? (
             <>
-              <circle cx="15" cy="68" r="4" fill="#ff5c8a" stroke="#fff" strokeWidth="1.3" />
-              <circle cx="105" cy="68" r="4" fill="#3ec7ff" stroke="#fff" strokeWidth="1.3" />
-              <circle cx="40" cy="90" r="3" fill="#2fd47a" stroke="#fff" strokeWidth="1.1" />
-              <circle cx="80" cy="90" r="3" fill="#ffc83d" stroke="#fff" strokeWidth="1.1" />
+              <circle cx="15" cy="68" r="4" fill={stud} stroke={trimDark} strokeWidth="1.3" />
+              <circle cx="105" cy="68" r="4" fill={stud} stroke={trimDark} strokeWidth="1.3" />
+              <circle cx="40" cy="90" r="3" fill={stud} stroke={trimDark} strokeWidth="1.1" />
+              <circle cx="80" cy="90" r="3" fill={stud} stroke={trimDark} strokeWidth="1.1" />
             </>
           ) : null}
         </g>

@@ -74,25 +74,25 @@
 }
 /* The lavender look: the same place at a violet hour. */
 :root:not([data-look="white"]):not(.dark) .chest-open {
-  --chest-ground: #efe9ff;
+  --chest-ground: #e6ecff;
   --chest-sky:
     radial-gradient(38% 9% at 18% 14%, rgb(255 255 255 / 0.8), transparent 70%),
     radial-gradient(42% 9% at 80% 10%, rgb(255 255 255 / 0.7), transparent 70%),
-    linear-gradient(180deg, #e8e1ff 0%, #f3efff 34%, #fbf6ff 55%);
-  --chest-hill-far: #c9bcf5;
-  --chest-hill-near: #a896ec;
-  --chest-land-far: #9583e6;
-  --chest-land-near: #5f49c4;
-  --chest-land-foot: #2b1c78;
+    linear-gradient(180deg, #dde4ff 0%, #ecf1ff 34%, #f6f8ff 55%);
+  --chest-hill-far: #b4c3f4;
+  --chest-hill-near: #8a9fea;
+  --chest-land-far: #738ee3;
+  --chest-land-near: #3b58b5;
+  --chest-land-foot: #172964;
   --chest-stripe: rgb(255 255 255 / 0.08);
-  --chest-tuft: #4a36a8;
-  --chest-pebble: #cfc8ee;
-  --chest-pebble-low: #3c2c92;
+  --chest-tuft: #2e4590;
+  --chest-pebble: #c2ccec;
+  --chest-pebble-low: #25397b;
   --chest-flower: #fff4d6;
   --chest-flower-mid: #ffcc33;
   --chest-dust: 236 228 255;
   --chest-shadow: 22 10 70;
-  --chest-quiet: #e6e0ff;
+  --chest-quiet: #dbe3ff;
 }
 
 /* ------------------------------------------------------------ the place -- */
@@ -153,7 +153,7 @@
   z-index: 2;
   background: linear-gradient(to top, var(--chest-land-foot) 0, var(--chest-land-foot) var(--foot), transparent calc(var(--foot) + 4.5rem));
 }
-/* The XP line, or the whole result in words when nothing flew (it can wrap on a phone). */
+/* The coins it paid, in words, when nothing flew (it can wrap on a phone). */
 .chest-open[data-words="line"] .chest-world__foot { --foot: 10.25rem; }
 .chest-open[data-words="tall"] .chest-world__foot { --foot: 13.25rem; }
 
@@ -510,6 +510,26 @@
   60% { transform: scale(1.18); }
   100% { transform: none; }
 }
+/* Reduced motion: nothing flies and no tally stands at the top, so the amount
+   takes the room above the lid. Pinned by its foot to just over the rig's top,
+   so a second line grows upward and never onto the box. A dark plate behind it,
+   the counter's own, holds the gold on a pale sky. */
+.chest-open__amount.is-over {
+  position: fixed;
+  z-index: 77;
+  left: 1rem;
+  right: 1rem;
+  bottom: calc(38vh + 0.915 * var(--rig-h) + 0.75rem);
+  font-size: clamp(1.75rem, 6vh, 2.5rem);
+}
+.chest-open__amount.is-over > span {
+  display: inline-block;
+  padding: 0.3rem 1rem 0.4rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #21130a, #3e2710);
+  box-shadow: 0 0 0 0.1875rem #2a1500, 0 0.1875rem 0 0.1875rem rgb(0 0 0 / 0.2);
+  text-shadow: none;
+}
 .chest-open__detail {
   margin: 0.25rem 0 0;
   color: var(--chest-quiet);
@@ -517,7 +537,7 @@
   font-weight: 700;
 }
 
-/* A coin or stone spilled out of the box, onto the floor beside it. */
+/* A coin spilled out of the box, onto the floor beside it. */
 .chest-spray {
   position: fixed;
   left: 0;
@@ -528,11 +548,6 @@
   perspective: 200px;
   pointer-events: none;
   will-change: transform;
-}
-.chest-spray .stone-art {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 /* At rest it lies flat on the ground: its thick edge shows, and it has a shadow. */
 .chest-spray__shade {
@@ -560,7 +575,6 @@
   transform: translateZ(-0.34rem);
 }
 .chest-spray.is-landed .chest-coin__face { transform: translateZ(0.06rem); }
-.chest-spray.is-landed .stone-art { transform: translateY(14%) scale(0.86); }
 /* The shine that keeps moving over gold lying on the ground, so the end is not dead. */
 .chest-spray__shine {
   position: absolute;
@@ -802,14 +816,14 @@
   box-shadow: 0 4px 0 rgb(29 29 31 / 0.18);
   font-size: 1.125rem;
   font-weight: 900;
-  color: #3a24b0;
+  color: #1e3a91;
 }
 .chest-open__hint.is-continue:not(:empty) {
   width: min(100%, 26rem);
   padding: 0.95rem 1.5rem;
   border-radius: 999px;
-  background: #5a3fd8;
-  box-shadow: 0 4px 0 #3a24b0;
+  background: #2742a5;
+  box-shadow: 0 4px 0 #1e3a91;
   font-size: 1.0625rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -853,6 +867,7 @@
     background: linear-gradient(to top, rgb(var(--chest-shadow) / 0.55) 0, rgb(var(--chest-shadow) / 0.28) 9rem, transparent 17rem);
   }
   .chest-open__words { bottom: calc(env(safe-area-inset-bottom, 0px) + 1.75rem); }
+  .chest-open:not(.gr-pay-world) .chest-open__amount.is-over { bottom: calc(36vh + 0.915 * var(--rig-h) + 0.75rem); }
   .chest-open__payoff,
   .chest-open__payoff-rays { top: calc(env(safe-area-inset-top, 0px) + 4.5rem); }
   .chest-open__payoff-rays { top: calc(env(safe-area-inset-top, 0px) + 4.5rem + 2.625rem); }

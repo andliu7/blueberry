@@ -51,8 +51,8 @@ export const CELEBRATIONS: readonly Celebration[] = [
   },
   {
     id: "perfect", chip: "Perfect", mood: "proud", behaviour: "celebrate", sparkles: true, wash: "gold",
-    title: "Not one slip",
-    line: "Every answer right on the first try.",
+    title: "8 for 8",
+    line: "Not one miss in 2:41. Bloom checked twice.",
     tiles: [
       { label: "Total XP", value: "40", tone: "gold" },
       { label: "Perfect", value: "100%", tone: "green" },
@@ -76,7 +76,7 @@ export const CELEBRATIONS: readonly Celebration[] = [
   {
     id: "comeback", chip: "Comeback", mood: "shy", behaviour: "wave", sparkles: false, wash: "calm",
     title: "Good to see you",
-    line: "Three days away. Your cards kept your place.",
+    line: "3 days away. Bloom saved your spot on the path.",
     tiles: [
       { label: "Cards due", value: "12", tone: "violet" },
       { label: "Streak", value: "1", tone: "gold" },
@@ -88,7 +88,7 @@ export const CELEBRATIONS: readonly Celebration[] = [
   {
     id: "level", chip: "Level up", mood: "cheer", behaviour: "bounce", sparkles: true, wash: "blue",
     title: "Level 6",
-    line: "Your sixth level. Bloom did a small dance.",
+    line: "That lesson tipped you into level 6. Bloom did a small dance.",
     tiles: [
       { label: "Level", value: "6", tone: "violet" },
       { label: "Total XP", value: "600", tone: "gold" },
@@ -100,7 +100,7 @@ export const CELEBRATIONS: readonly Celebration[] = [
   {
     id: "first", chip: "First today", mood: "curious", behaviour: "wideEyed", sparkles: false, wash: "gold",
     title: "First one today",
-    line: "That is today's streak day counted.",
+    line: "Day 12 is counted. Anything else today is extra.",
     tiles: [
       { label: "Streak", value: "12", tone: "gold" },
       { label: "Total XP", value: "20", tone: "gold" },
@@ -112,7 +112,7 @@ export const CELEBRATIONS: readonly Celebration[] = [
   {
     id: "miss", chip: "Missed one", mood: "sad", behaviour: "sigh", sparkles: false, wash: "calm",
     title: "That one was tricky",
-    line: "Most people miss it the first time. It comes back in your review.",
+    line: "5 of 8 on the first try. The 3 you missed come back in your review.",
     tiles: [
       { label: "Total XP", value: "10", tone: "gold" },
       { label: "Got right", value: "5 of 8", tone: "green" },
@@ -124,7 +124,7 @@ export const CELEBRATIONS: readonly Celebration[] = [
   {
     id: "streak", chip: "Streak 30", mood: "proud", behaviour: "celebrate", sparkles: true, wash: "gold",
     title: "30 days in a row",
-    line: "A month of chemistry, one day at a time.",
+    line: "Day 30. Bloom has kept count since day 1.",
     tiles: [
       { label: "Streak", value: "30", tone: "gold" },
       { label: "Total XP", value: "20", tone: "gold" },
@@ -136,7 +136,7 @@ export const CELEBRATIONS: readonly Celebration[] = [
   {
     id: "league", chip: "League", mood: "excited", behaviour: "celebrate", sparkles: true, wash: "blue",
     title: "You moved up a league",
-    line: "Your week of XP put you near the top.",
+    line: "340 XP this week took you from League 1 to League 2.",
     tiles: [
       { label: "League", value: "2", tone: "violet" },
       { label: "This week", value: "340 XP", tone: "gold" },

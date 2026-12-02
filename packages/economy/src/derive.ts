@@ -196,7 +196,7 @@ export interface SavedChest {
 export interface ChestState {
   /** Saved chests, oldest first. They stack; "open all" opens every one. */
   readonly saved: readonly SavedChest[];
-  /** Diamonds and XP that opening every saved chest would pay. */
+  /** Coins that opening every saved chest would pay. Chests pay nothing else. */
   readonly savedReward: ChestReward;
   /** Every local date a daily gift was earned on, sorted. */
   readonly giftDays: readonly string[];
@@ -409,7 +409,7 @@ function questCounts(
     case "cards_reviewed":
       return event.graded >= CARD_RUN_MIN_GRADED ? { card_runs: 1, train_minutes: minutes } : null;
     case "chest_opened":
-      // Chest XP never counts toward a day: not the goal, not the "Earn XP" quest.
+      // Opening a chest is not studying: it moves no quest (and pays no XP).
       return null;
     default:
       // XP from anything else (a resonance find) still moves the "Earn XP" quest.
@@ -463,8 +463,6 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
   const chestsEarned = new Map<string, SavedChest>();
   const giftDays = new Set<string>();
   const questDays = new Map<string, QuestDay>();
-  // XP paid by chests: in the total, never in a day's goal tally.
-  let chestXp = 0;
   // Paid card runs per local day, for CARD_RUNS_PAID_PER_DAY.
   const cardRunsPaid = new Map<string, number>();
   const nodes = new Map<string, NodeMastery>();
@@ -669,11 +667,8 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
         if (earnedChest !== undefined) {
           chestsOpened.add(event.chestId);
           const label = CHEST_LABEL[earnedChest.source];
+          // Coins only: a chest never pays XP (rules.ts, CHEST_REWARD).
           if (earnedChest.reward.diamonds > 0) line.diamonds.push({ label, amount: earnedChest.reward.diamonds });
-          if (earnedChest.reward.xp > 0) {
-            line.xp.push({ label, amount: earnedChest.reward.xp });
-            chestXp += earnedChest.reward.xp;
-          }
         } else if (!isDerivedChestId(event.chestId)) {
           // A pathway chest opened without a chest_earned: every journal
           // written before 2026-10-20. The old rule, unchanged.
@@ -726,7 +721,7 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
     }
 
     let dayXp = xpByDay.get(day) ?? 0;
-    // Chest XP is in the total but never the day's goal tally (rules.ts, CHEST_REWARD).
+    // A chest pays no XP (rules.ts, CHEST_REWARD); the guard keeps it out of the day's tally regardless.
     if (event.kind !== "chest_opened") for (const item of line.xp) dayXp += item.amount;
     xpByDay.set(day, dayXp);
     for (const item of line.diamonds) earned += item.amount;
@@ -813,7 +808,6 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
   const todayGoalXp = DAILY_GOAL_XP[todayGoalTier];
   const todayGoalMet = todayBase >= todayGoalXp && todayBase > 0;
 
-  xpTotal += chestXp;
   const stage = stageFor(xpTotal);
   const xpState: XpState = {
     total: xpTotal,
@@ -1034,7 +1028,6 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
     saved,
     savedReward: {
       diamonds: saved.reduce((sum, chest) => sum + chest.reward.diamonds, 0),
-      xp: saved.reduce((sum, chest) => sum + chest.reward.xp, 0),
     },
     giftDays: [...giftDays].sort(),
     onboardingGiftEarned: chestsEarned.has(ONBOARDING_GIFT_CHEST_ID),

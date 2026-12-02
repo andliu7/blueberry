@@ -46,7 +46,7 @@ describe("XP that visibly moves after a lesson", () => {
     const after = hudModel(store.getSnapshot().economy).stage;
     expect(after.total).toBeGreaterThan(before.total);
     expect(after.barLabel).not.toBe(before.barLabel);
-    expect(after.barLabel).toMatch(/^\d+ XP to the next stage!$/);
+    expect(after.barLabel).toMatch(/^\d+ XP to the next stage$/);
     expect(after.barLabel).not.toMatch(/\//);
   });
 
@@ -84,9 +84,9 @@ describe("the C1 chest: three taps", () => {
   });
 
   it("says what it paid, and never a payout for a chest already open", () => {
-    expect(paidHeadline({ diamonds: 50, xp: 20 })).toBe("+50 coins and +20 XP");
-    expect(paidHeadline({ diamonds: 1, xp: 0 })).toBe("+1 coin");
-    expect(paidHeadline({ diamonds: 0, xp: 0 })).toBe("Already opened");
+    expect(paidHeadline({ diamonds: 50 })).toBe("+50 coins");
+    expect(paidHeadline({ diamonds: 1 })).toBe("+1 coin");
+    expect(paidHeadline({ diamonds: 0 })).toBe("Already opened");
   });
 });
 
@@ -120,7 +120,9 @@ describe("chests are earned and saved", () => {
     store.claimDailyGift();
     const paid = openAll(store);
     expect(paid.diamonds).toBe(CHEST_REWARD.onboarding_gift.diamonds + CHEST_REWARD.daily_gift.diamonds);
-    expect(paid.xp).toBe(CHEST_REWARD.onboarding_gift.xp);
+    // Coins only: opening pays no XP, and the result has nothing but coins in it.
+    expect(paid).toEqual({ diamonds: CHEST_REWARD.onboarding_gift.diamonds + CHEST_REWARD.daily_gift.diamonds });
+    expect(store.getSnapshot().economy.xp.total).toBe(0);
     expect(store.getSnapshot().economy.chests.saved).toHaveLength(0);
   });
 

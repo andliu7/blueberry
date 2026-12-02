@@ -554,13 +554,11 @@ function drawLid(degrees, detail) {
 /* ---------------------------------------------------------- the treasure -- */
 
 const COIN_DEF = `<g id="crc"><path d="M-9 0a9 5.2 0 0 1 18 0v2.6a9 5.2 0 0 1-18 0z" class="cc-edge cc-outline" stroke-width=".9" stroke-linejoin="round"/><ellipse rx="9" ry="5.2" class="cc-rim"/><ellipse cy=".1" rx="6.5" ry="3.6" class="cc-recess"/><ellipse cy=".3" rx="6" ry="3.2" class="cc-face"/><path d="M-5-2.2a6.5 3.4 0 0 1 4-1.6" class="cc-shine" stroke-width="1.2" stroke-linecap="round"/></g>`;
-const FACETS = `<path d="M-7-2.5L-3.6-7H3.6L7-2.5 0 8Z" class="jw-1"/><path d="M-3.6-7H3.6L2.6-2.5H-2.6Z" class="jw-2"/><path d="M-7-2.5H-2.6L0 8Z" class="jw-3"/><path d="M7-2.5H2.6L0 8Z" class="jw-4"/><path d="M-7-2.5L-3.6-7H3.6L7-2.5 0 8Z" class="jw-edge" stroke-width="1.1" stroke-linejoin="round"/><path d="M-2.4-5.6H.6L-.6-3.4H-3.2Z" class="jw-shine"/>`;
 const DEFS =
   COIN_DEF +
-  `<g id="crr" class="jw jw--ruby">${FACETS}</g><g id="cre" class="jw jw--emerald">${FACETS}</g>` +
   `<radialGradient id="cr-mouth" cx=".5" cy=".62" r=".6"><stop offset="0" class="crs-a"/><stop offset=".55" class="crs-b"/><stop offset="1" class="crs-c"/></radialGradient>`;
 
-function drawHoard({ base, height, centerZ, coins, seed, stones }) {
+function drawHoard({ base, height, centerZ, coins, seed }) {
   const layer = new Layer();
   const { halfW: W, halfD: D, wall } = BOX;
   const iW = W - wall - 1;
@@ -593,15 +591,14 @@ function drawHoard({ base, height, centerZ, coins, seed, stones }) {
     const radius = Math.sqrt((i + 0.5) / coins);
     const x = Math.cos(angle) * radius * iW * 0.96;
     const z = centerZ * 0.3 + Math.sin(angle) * radius * iD * 0.96;
-    placed.push({ x, z, y: surface(x, z) + 1.5, kind: "c", turn: (random() - 0.5) * 44, size: 1.32 + random() * 0.34 });
+    placed.push({ x, z, y: surface(x, z) + 1.5, turn: (random() - 0.5) * 44, size: 1.32 + random() * 0.34 });
   }
-  for (const stone of stones) placed.push({ ...stone, y: surface(stone.x, stone.z) + 7, size: 1.5 });
   const sorted = placed.map((p) => ({ ...p, at: project([p.x, p.y, p.z]) })).sort((a, b) => a.at.depth - b.at.depth);
   let out = "";
   for (const p of sorted) {
     note(p.at);
     const scale = round(p.size * p.at.k * 100) / 100;
-    out += `<use href="#${p.kind === "c" ? "crc" : p.kind}" transform="translate(${round(p.at.x)} ${round(p.at.y)})rotate(${round(p.turn)})scale(${scale})"/>`;
+    out += `<use href="#crc" transform="translate(${round(p.at.x)} ${round(p.at.y)})rotate(${round(p.turn)})scale(${scale})"/>`;
   }
   return layer.svg() + out;
 }
@@ -662,14 +659,8 @@ const rimFront = drawRimFront().svg();
 const box = drawBox().svg();
 const plate = drawPlate().svg();
 
-const stones = [
-  { x: -30, z: -6, kind: "crr", turn: -14 },
-  { x: 44, z: 6, kind: "cre", turn: 14 },
-  { x: 8, z: 18, kind: "crr", turn: 20 },
-  { x: -66, z: 10, kind: "cre", turn: -22 },
-];
-const full = drawHoard({ base: 66, height: 56, centerZ: -6, coins: 62, seed: 3, stones });
-const low = drawHoard({ base: 46, height: 37, centerZ: -18, coins: 30, seed: 9, stones: stones.slice(0, 2).map((s) => ({ ...s, z: s.z - 22 })) });
+const full = drawHoard({ base: 66, height: 56, centerZ: -6, coins: 62, seed: 3 });
+const low = drawHoard({ base: 46, height: 37, centerZ: -18, coins: 30, seed: 9 });
 // The mouth, for the glow that lies over the walls and the gold.
 const mouthPoints = [
   [-BOX.halfW + BOX.wall, BOX.h, -BOX.halfD + BOX.wall],

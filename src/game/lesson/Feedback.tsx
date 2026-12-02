@@ -46,13 +46,13 @@ export function feedbackHeadline(result: GradingResult): string {
     case "correct":
       return "That is it.";
     case "matched_distractor":
-      return "Not yet, and this is a common road.";
+      return "Not yet. This is a common wrong turn.";
     case "named_cause":
       return curriculumCause(result.cause).specificity === "notation"
         ? "Right chemistry. The notation slipped."
         : "Close, and there is one idea to check.";
     case "unmatched_wrong":
-      return "Not the answer, and not one we anticipated.";
+      return "Not yet. This answer is new to us.";
     case "indeterminate":
       return "We could not read that answer.";
     default: {
@@ -88,8 +88,7 @@ export function FeedbackBody({ result }: { readonly result: GradingResult }) {
       // student's attention at the exact moment they are already stuck.
       return (
         <p className="text-scale-sm text-bb-muted-foreground">
-          That is useful: it means this exact answer needs its own explanation written, and it
-          has been logged so one gets authored.{" "}
+          We have not written an explanation for this exact answer yet. It is logged, so we can write one.{" "}
           {isFlagOn("chat") ? (
             <>
               Until then,{" "}

@@ -34,7 +34,7 @@ describe("a daily gift", () => {
     expect(snapshot.chests.saved).toEqual([
       { id: dailyGiftChestId(DAY), source: "daily_gift", earnedAt: at(DAY, "08:00"), reward: CHEST_REWARD.daily_gift },
     ]);
-    expect(snapshot.chests.savedReward).toEqual({ diamonds: 5, xp: 0 });
+    expect(snapshot.chests.savedReward).toEqual({ diamonds: 5 });
     expect(snapshot.chests.giftDays).toEqual([DAY]);
     expect(snapshot.diamonds.balance).toBe(0);
   });
@@ -88,14 +88,14 @@ describe("the onboarding gift", () => {
     expect(deriveEconomy([], NOW).chests.onboardingGiftEarned).toBe(false);
   });
 
-  it("pays fixed diamonds and XP, once, and the XP never fills the daily goal", () => {
+  it("pays fixed coins and no XP, once, and never fills the daily goal", () => {
     const journal = [earn("onboarding_gift", "08:00"), open(ONBOARDING_GIFT_CHEST_ID, "08:01"), open(ONBOARDING_GIFT_CHEST_ID, "08:02")];
     const receipt = receiptFor(journal.slice(0, 1), journal[1] as EconomyEvent, NOW);
     expect(receipt.diamonds).toEqual([{ label: "Welcome gift", amount: CHEST_REWARD.onboarding_gift.diamonds }]);
-    expect(receipt.xp).toEqual([{ label: "Welcome gift", amount: CHEST_REWARD.onboarding_gift.xp }]);
+    expect(receipt.xp).toEqual([]);
     const snapshot = deriveEconomy(journal, NOW);
     expect(snapshot.diamonds.balance).toBe(50);
-    expect(snapshot.xp.total).toBe(20);
+    expect(snapshot.xp.total).toBe(0);
     expect(snapshot.xp.today).toBe(0);
     expect(snapshot.xp.goalMet).toBe(false);
     expect(snapshot.streak.todayCounted).toBe(false);
@@ -155,8 +155,9 @@ describe("opening", () => {
       history.push(event);
     }
     const after = deriveEconomy(history, NOW);
-    expect({ diamonds, xp }).toEqual(promised);
-    expect(promised).toEqual({ diamonds: 50 + 5 + DIAMONDS_CHEST, xp: 20 });
+    expect(diamonds).toBe(promised.diamonds);
+    expect(xp).toBe(0);
+    expect(promised).toEqual({ diamonds: 50 + 5 + DIAMONDS_CHEST });
     expect(after.diamonds.balance - before.diamonds.balance).toBe(promised.diamonds);
     expect(after.chests.saved).toEqual([]);
   });
@@ -195,5 +196,31 @@ describe("the journal shape", () => {
     expect(isEconomyEvent({ ...base, entry: "challenge" })).toBe(true);
     expect(isEconomyEvent({ ...base, entry: "final" })).toBe(true);
     expect(isEconomyEvent({ ...base, entry: "free" })).toBe(false);
+  });
+});
+
+describe("a chest pays coins only", () => {
+  it("has no reward but coins in any chest's table", () => {
+    for (const reward of Object.values(CHEST_REWARD)) {
+      expect(Object.keys(reward)).toEqual(["diamonds"]);
+      expect(reward.diamonds).toBeGreaterThan(0);
+    }
+  });
+
+  it("opens every kind of chest without moving XP", () => {
+    const journal = [
+      earn("onboarding_gift", "08:00"),
+      earn("daily_gift", "08:00"),
+      earn("section_final", "10:00", { ref: "u1-chest-a" }),
+    ];
+    const history = [...journal];
+    for (const chest of deriveEconomy(journal, NOW).chests.saved) {
+      const event = open(chest.id, "20:00");
+      const receipt = receiptFor(history, event, NOW);
+      expect(receipt.xp).toEqual([]);
+      expect(receipt.diamonds).toHaveLength(1);
+      history.push(event);
+    }
+    expect(deriveEconomy(history, NOW).xp.total).toBe(0);
   });
 });

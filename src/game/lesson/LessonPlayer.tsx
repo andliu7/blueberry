@@ -350,7 +350,7 @@ export function LessonPlayer({ topic, problems, reducedMotion, onExit, onFinishe
   if (problem === undefined) {
     return (
       <Card>
-        <p className="text-scale-sm text-bb-muted-foreground">No problems are authored for this topic yet.</p>
+        <p className="text-scale-sm text-bb-muted-foreground">No problems are written for this topic yet.</p>
         <Press variant="secondary" className="mt-3" onClick={onExit}>
           Back
         </Press>

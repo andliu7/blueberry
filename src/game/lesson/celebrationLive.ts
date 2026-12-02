@@ -50,6 +50,10 @@ export function formatElapsed(ms: number): string {
   return `${m}:${s < 10 ? "0" : ""}${s}`;
 }
 
+function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
 function base(id: Celebration["id"]): Celebration {
   return CELEBRATIONS.find((c) => c.id === id) as Celebration;
 }
@@ -66,7 +70,7 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     return {
       ...c,
       title: `Level ${stageAfter}`,
-      line: `Your level ${stageAfter}. Bloom did a small dance.`,
+      line: `That lesson tipped you into level ${stageAfter}. Bloom did a small dance.`,
       tiles: [
         { label: "Level", value: String(stageAfter), tone: "violet" },
         { label: "Total XP", value: String(totalXp), tone: "gold" },
@@ -81,7 +85,7 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     return {
       ...c,
       title: `${m.milestone} days in a row`,
-      line: "Every one of those days counted.",
+      line: `Day ${m.milestone}. Bloom has kept count since day 1.`,
       tiles: [
         { label: "Streak", value: String(m.milestone), tone: "gold" },
         { label: "Total XP", value: String(m.xpTotal), tone: "gold" },
@@ -98,7 +102,7 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     return {
       ...c,
       title: next === null ? `Unit ${u.number} is done` : `Unit ${next} is open`,
-      line: next === null ? "That was the last unit on the path so far." : `Unit ${u.number} is done. On to the next one.`,
+      line: next === null ? "That was the last unit on the path so far." : `Unit ${u.number} had ${plural(u.total, "lesson", "lessons")}. You just cleared the last one.`,
       tiles: [
         { label: "Lessons", value: `${u.lessons} of ${u.total}`, tone: "green" },
         { label: "Total XP", value: String(totalXp), tone: "gold" },
@@ -114,7 +118,7 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     const c = base("comeback");
     return {
       ...c,
-      line: `${away} days away. Your place was kept.`,
+      line: `${away} days away. Bloom saved your spot on the path.`,
       tiles: [
         { label: "Away", value: `${away} days`, tone: "violet" },
         { label: "Streak", value: String(receipt.streak.current), tone: "gold" },
@@ -132,8 +136,8 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     return {
       ...c,
       line: queued
-        ? "Most people miss it the first time. It comes back in your review."
-        : "Most people miss it the first time. Try this lesson again whenever you like.",
+        ? `${correct} of ${attempted} on the first try. The ${missedFirst} you missed come back in your review.`
+        : `${correct} of ${attempted} on the first try. This lesson stays open, so you can run it again.`,
       tiles: [
         { label: "Total XP", value: String(m.xpTotal), tone: "gold" },
         { label: "Got right", value: `${correct} of ${attempted}`, tone: "green" },
@@ -148,6 +152,8 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     const c = base("perfect");
     return {
       ...c,
+      title: `${attempted} for ${attempted}`,
+      line: `Not one miss in ${time}. Bloom checked twice.`,
       tiles: [
         { label: "Total XP", value: String(m.xpTotal), tone: "gold" },
         { label: "Perfect", value: "100%", tone: "green" },
@@ -161,6 +167,7 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     const c = base("first");
     return {
       ...c,
+      line: `Day ${receipt.streak.current} is counted. Anything else today is extra.`,
       tiles: [
         { label: "Streak", value: String(receipt.streak.current), tone: "gold" },
         { label: "Total XP", value: String(m.xpTotal), tone: "gold" },
@@ -174,7 +181,12 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
   const c = base("lesson");
   return {
     ...c,
-    line: pct !== null && pct >= 80 ? "Solid work. That one is yours now." : "Done. It sticks a little more each time.",
+    line:
+      pct === null
+        ? `Done in ${time}, and ${m.xpTotal} XP better off.`
+        : pct >= 80
+          ? `${correct} of ${attempted} on the first try. Bloom is taking notes.`
+          : `${correct} of ${attempted} on the first try, and you finished all ${attempted}.`,
     tiles: [
       { label: "Total XP", value: String(m.xpTotal), tone: "gold" },
       ...(pct === null ? [] : [{ label: "Good", value: `${pct}%`, tone: "green" as const }]),

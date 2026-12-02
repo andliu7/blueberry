@@ -9,6 +9,7 @@
 import { describe, expect, it } from "vitest";
 import { deriveEconomy } from "../src/derive.ts";
 import type { EconomyEvent } from "../src/journal.ts";
+import { XP_NODE_FIRST_CLEAR } from "../src/rules.ts";
 import { at, cleared, settings, TZ } from "./helpers.ts";
 
 const DAY = "2026-08-27";
@@ -149,5 +150,24 @@ describe("an empty journal", () => {
     expect(snapshot.mastery.score).toBe(0);
     // Owner 2026-10-20: the meter is 20 (was 30).
     expect(snapshot.charge.current).toBe(20);
+  });
+});
+
+describe("a lesson with parts (documentation/designs/lesson-parts.md)", () => {
+  // A parts lesson reports a FIXED step count: starter steps + clearAt. Simple 2 + 2, hard 3 + 3.
+  it("pays a flawless simple lesson, 4 steps, 10 + 3 x 3 + 5", () => {
+    expect(xpOf([cleared("n1", "concept", DAY, { stepsInOneSitting: 4, flawless: true })])).toBe(24);
+  });
+
+  it("pays a flawless hard lesson, 6 steps, 10 + 5 x 3 + 5", () => {
+    expect(xpOf([cleared("n1", "concept", DAY, { stepsInOneSitting: 6, flawless: true })])).toBe(30);
+  });
+
+  it("pays the lowest parts clear at least the base the daily goal divides by", () => {
+    // onboarding/flow.ts goalLessonsPerDay divides the goal by XP_NODE_FIRST_CLEAR.reaction, so
+    // "about N lessons a day" stays a ceiling while every parts clear pays at least that.
+    const lowest = xpOf([cleared("n1", "concept", DAY, { stepsInOneSitting: 4, flawless: false })]);
+    expect(lowest).toBe(19);
+    expect(lowest).toBeGreaterThanOrEqual(XP_NODE_FIRST_CLEAR.reaction);
   });
 });

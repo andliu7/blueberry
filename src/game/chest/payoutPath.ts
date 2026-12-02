@@ -158,6 +158,62 @@ export function scatterSpot(i: number, _count: number, width: number, depth: num
   return { x: (heap.x + jitterX * 0.3) * width, y: Math.max(0, heap.y + jitterY * 0.34) * depth };
 }
 
+/** The screen the spill lands on, in px. */
+export interface SpillGround {
+  readonly w: number;
+  readonly h: number;
+  /** The line the box's front edge stands on. */
+  readonly groundY: number;
+  readonly rigW: number;
+  readonly rigH: number;
+  /** Whether a goal card stands over the continue cue: it needs about 80px more. */
+  readonly goal: boolean;
+}
+
+export interface SpillRest {
+  /** Where it lies, from the box's middle and from the ground line (down is positive). */
+  readonly x: number;
+  readonly y: number;
+  /** 0 at the ground line or nearer, 1 at the far edge of the ground. */
+  readonly far: number;
+  /** 0 at the ground line or further, 1 at the near edge of the ground. */
+  readonly depth: number;
+}
+
+/** A resting coin's centre stays this far above the foot of the screen, so its edge clears the words. */
+export const SPILL_WORDS_PX = 158;
+export const SPILL_GOAL_PX = 240;
+/** Under this much ground in front of the box, the spill goes to its sides. */
+const SPILL_FRONT_MIN = 46;
+
+/**
+ * Where loose piece `i` comes to rest on this screen. With room in front of the
+ * box the coins heap there. On a short screen the words (and the goal card) reach
+ * up to the box's feet, so the coins land beside the box, level with it or behind
+ * its front edge, and none lies lower than the words' top edge.
+ */
+export function spillRest(i: number, count: number, ground: SpillGround): SpillRest {
+  const halfBox = ground.rigW * 0.46;
+  const frontRoom = ground.h - ground.groundY - (ground.goal ? SPILL_GOAL_PX : SPILL_WORDS_PX);
+  const roomY = Math.max(SPILL_FRONT_MIN, Math.min(frontRoom, 134));
+  if (frontRoom >= SPILL_FRONT_MIN) {
+    const spot = scatterSpot(i, count, Math.min(190, ground.w / 2 - 28), roomY);
+    // Nothing comes to rest inside the box's feet.
+    const y = Math.max(spot.y, Math.abs(spot.x) < halfBox ? 10 + (1 - Math.abs(spot.x) / halfBox) * 14 : -8);
+    return { x: spot.x, y, far: 0, depth: Math.max(0, y) / roomY };
+  }
+  const clearX = halfBox + 18;
+  const roomX = Math.max(clearX, Math.min(ground.w / 2 - 28, Math.max(190, clearX + 132)));
+  // The ground runs back from the box's front edge to the horizon, 0.295 of the rig above it.
+  const top = -Math.min(56, ground.rigH * 0.295 * 0.72);
+  const bottom = Math.max(top, Math.min(frontRoom, SPILL_FRONT_MIN));
+  const spot = scatterSpot(i, count, roomX, 1);
+  const side = spot.x === 0 ? (i % 2 === 0 ? -1 : 1) : Math.sign(spot.x);
+  const x = Math.abs(spot.x) < clearX ? side * (clearX + (Math.abs(spot.x) / clearX) * (roomX - clearX)) : spot.x;
+  const y = top + Math.min(1, spot.y) * (bottom - top);
+  return { x, y, far: top < 0 ? Math.max(0, y / top) : 0, depth: Math.max(0, y) / roomY };
+}
+
 export interface SpillFrame {
   readonly x: number;
   readonly y: number;

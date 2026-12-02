@@ -159,7 +159,7 @@ describe("the unit page says what really happens", () => {
     const before = [...PATHWAY_UNITS.slice(0, EMPTY_AT)].reverse().find(hasContent)!;
     const after = unitOpenedAfter(PATHWAY_UNITS, EMPTY_AT).opens!;
     const note = unitNote(PATHWAY_UNITS, status, EMPTY_AT)!;
-    expect(note.startsWith(`Coming soon. Nothing in ${unitNumber(empty.title)} is written yet`)).toBe(true);
+    expect(note.startsWith(`Coming soon. ${unitNumber(empty.title)} is not written yet`)).toBe(true);
     expect(note).toContain(`${unitNumber(after.title)} opens when you finish ${unitNumber(before.title)}`);
   });
 

@@ -144,7 +144,7 @@ describe("streakScreenModel, the milestone", () => {
   });
 
   it("names the next one rather than repeating the number above it", () => {
-    expect(model.milestone?.line).toContain("The next milestone is 14");
+    expect(model.milestone?.line).toContain("The next one is day 14");
     expect(model.milestone?.line).not.toMatch(/\b7 day\b/);
   });
 

@@ -91,8 +91,7 @@ export function ProblemView({ problem, locked, onSubmit, onSkip }: ProblemViewPr
       return (
         <div className="flex flex-1 flex-col justify-center rounded-2xl border border-dashed border-bb-border p-4 text-scale-sm text-bb-muted-foreground">
           <p>
-            This one asks you to draw a structure. The drawing canvas for structures arrives with
-            the editor route; for now this question is skipped without counting against you.
+            This one asks you to draw a structure. Drawing is not built yet, so skip this question. It will not count against you.
           </p>
           <Press variant="secondary" className="mt-3 self-start" onClick={onSkip} disabled={locked}>
             Skip this one
@@ -435,7 +434,7 @@ function ReagentsInput({
               next[index] = event.currentTarget.value;
               setSteps(next);
             }}
-            placeholder="e.g. NaBH4, MeOH"
+            placeholder="NaBH4, MeOH"
             aria-label={sequence ? `Step ${index + 1} reagents` : "Reagents"}
             className="min-h-12 flex-1 rounded-xl border border-bb-input bg-bb-card px-4 text-scale-base font-mono"
           />

@@ -4,7 +4,12 @@
  * of each tile. Flat fills throughout, no gradient on any surface or key.
  * Page colours come from theme.css tokens. A tile's rarity (read from its
  * price, shopModel.ts rarityFor) sets its colours, its frame shape and its
- * glow. White text is at least 4.5:1 on every ribbon and rarity band.
+ * ring. White text is at least 4.5:1 on every ribbon and rarity band.
+ *
+ * Type: Nunito (--font-display) for every label, name and number, weight 800
+ * like the keys in press.css; the system stack (--font-sans) for sentences.
+ * Motion: only the --bb-ease and --bb-dur tokens. Rings are hard, never blurred.
+ * shopStyle.test.ts measures the pairs and holds the rest.
  */
 
 .shop-page {
@@ -18,13 +23,28 @@
   --shop-key: #ffc83d;
   --shop-key-lip: #b97d00;
   --shop-key-ink: #2b1c00;
-  --shop-deal: #c2255c;
-  --shop-deck: #1f63c9;
-  --shop-boost: #0d7a8c;
+  /* One violet for every ribbon and shelf (owner, 9 Nov: the shop should match the
+     rest of the app). Rarity still colours the tiles; the sections no longer add
+     a crimson, a blue and a teal of their own. */
+  --shop-deal: var(--bb-primary);
+  --shop-deck: var(--bb-primary);
+  --shop-boost: var(--bb-primary);
+  /* The tick on a bought item: white on this is 5.08:1. */
   --shop-ok: #1a7f37;
 }
 .shop-page[data-embedded="true"] {
   min-height: 0;
+}
+
+/* The face golds of the header coin. hud.css declares them on the counter only,
+   so a price coin outside a counter had no face colour and drew a black centre.
+   Same three values as hud.css; shopStyle.test.ts holds them equal. The sheet is
+   named too, so its coins never depend on where the dialog is mounted. */
+.shop-page,
+.shop-sheet {
+  --cc-fill-hi: #ffe45c;
+  --cc-fill: #ffc21a;
+  --cc-fill-lo: #d98a12;
 }
 
 /* ---- standalone header (hidden when embedded under the Path header) ---- */
@@ -60,6 +80,19 @@
 .shop-close:active,
 .shop-sheet-x:active {
   background: var(--bb-muted);
+  transform: translateY(1px);
+}
+@media (hover: hover) {
+  .shop-close:hover,
+  .shop-sheet-x:hover {
+    background: var(--bb-muted);
+    color: var(--bb-foreground);
+  }
+}
+.shop-close:focus-visible,
+.shop-sheet-x:focus-visible {
+  outline: 3px solid var(--bb-ring, var(--bb-primary));
+  outline-offset: 2px;
 }
 .shop-title {
   margin: 0;
@@ -74,6 +107,12 @@
   display: inline-flex;
   align-items: center;
   font-size: 1.25rem;
+  /* The header counter's own weight: the coin is a peer readout there, and
+     hud.css sets a peer's number at 700. The counter's digits inherit this, so
+     the balance is one weight in the header and in the sheet. A price on a key
+     is a key label and stays at the keys' 800. shopStyle.test.ts reads hud.css
+     and holds the two equal. */
+  font-weight: 700;
 }
 .shop-balance .coin-counter {
   --cc-h: 1.75rem;
@@ -103,6 +142,27 @@
   margin: 0 auto;
   padding: 1.25rem 0.75rem 2rem;
 }
+/* On a phone every pixel of the row goes to the three tiles. */
+@media (max-width: 30rem) {
+  .shop-main {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* Inside a Path screen on a phone, the section column (trophy, shop) took 56px
+   off the left and left each tile 88px wide. Here the two section tabs lie in a
+   row above the shop and the shop runs the full width. Above 48rem the app rail
+   carries the sections and the column is already gone. */
+@media (max-width: 47.99rem) {
+  .psec:has(> .psec__page > .shop-page[data-embedded="true"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .psec:has(> .psec__page > .shop-page[data-embedded="true"]) > .psec__rail {
+    position: static;
+    flex-direction: row;
+    padding: 0.75rem 0.5rem 0;
+  }
+}
 
 /* A section is a ribbon over a shelf: no panel border, the shelf is a flat band. */
 .shop-section {
@@ -127,7 +187,7 @@
   text-align: center;
   font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.1;
   letter-spacing: 0.01em;
 }
@@ -150,8 +210,10 @@
   color: var(--bb-foreground);
 }
 .shop-ribbon-sub b {
-  font-weight: 900;
-  color: var(--shop-deal);
+  font-weight: 800;
+  /* The violet that is text in both themes: 8.21:1 by day, 10.36:1 at night.
+     The fill violet was 3.52:1 on the night ground. */
+  color: var(--bb-primary-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -179,6 +241,27 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem 0.75rem;
 }
+/* Narrow: thinner gutters, so a tile is about 117px of a 390px phone. */
+@container (max-width: 43.99rem) {
+  .shop-shelf {
+    gap: 1rem 0.375rem;
+    padding-inline: 0.375rem;
+  }
+  .shop-shelf[data-shelf="sets"] {
+    gap: 1rem 0.625rem;
+  }
+  /* A deal is read by the structure on its card, so its art stands taller here
+     and the card is drawn at the frame's full width. */
+  .shop-shelf[data-shelf="daily"] .shop-art-inner {
+    aspect-ratio: 1 / 1.3;
+  }
+  /* The stamp takes the art's lower right corner, so the pill moves left of it. */
+  .shop-tile-art:has(> .shop-stamp) > .shop-badge {
+    left: 0.125rem;
+    transform: none;
+    max-width: calc(100% - 3rem);
+  }
+}
 @container (min-width: 44rem) {
   .shop-shelf {
     gap: 1.25rem 1rem;
@@ -190,10 +273,10 @@
   }
 }
 
-/* ---- tile: rarity sets the colour, the frame shape and the glow ----
+/* ---- tile: rarity sets the colour, the frame shape and the ring ----
    Common is a plain blue card, rare orange, epic violet with cut corners,
-   legendary gold with a six-sided frame, a glow and a light sweeping across
-   it. Every colour is a flat fill. White text sits on --r-band (at least
+   legendary gold with a six-sided frame, a double ring and a light sweeping
+   across it. Every colour is a flat fill. White text sits on --r-band (at least
    4.5:1); the legendary band is gold, so its text is dark. */
 
 .shop-tile,
@@ -215,12 +298,12 @@
   --r-ink: #96500a;
 }
 :is(.shop-tile, .shop-sheet-body)[data-rarity="epic"] {
-  --r-band: #6a2bb0;
-  --r-art: #7a3fd0;
-  --r-frame: #d6b8ff;
-  --r-tint: #f4ecff;
-  --r-edge: #5a2196;
-  --r-ink: #6a2bb0;
+  --r-band: #2c42b6;
+  --r-art: #3c57cf;
+  --r-frame: #b6c3ff;
+  --r-tint: #ebefff;
+  --r-edge: #23369e;
+  --r-ink: #2c42b6;
 }
 :is(.shop-tile, .shop-sheet-body)[data-rarity="legendary"] {
   --r-band: #f2b705;
@@ -240,27 +323,40 @@
   gap: 0.375rem;
   min-width: 0;
   padding: 0.375rem 0.3125rem 0.4375rem;
-  border: 3px solid var(--r-edge);
+  /* The app's outline (2px) over the keys' 4px ledge, in the rarity's colour. */
+  border: 2px solid var(--r-edge);
   border-bottom-width: 6px;
   border-radius: 1rem;
   background: var(--r-tint);
-  color: var(--bb-foreground);
+  /* The rarity tints are pale in both themes, so the ink on them is dark in both.
+     --bb-foreground turns white at night and the tile names vanished. */
+  color: #161e32;
   text-align: center;
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 90ms ease, border-bottom-width 90ms ease;
+  transition:
+    transform var(--bb-dur-press) var(--bb-ease-ui),
+    border-bottom-width var(--bb-dur-press) var(--bb-ease-ui);
 }
 .shop-tile[data-rarity="epic"] {
-  box-shadow: 0 0 0 3px #e6d5ff;
+  box-shadow: 0 0 0 3px #d3daff;
 }
+/* Legendary wears two hard rings, pale gold then deep gold. No blur: nothing
+   else in the app is lit from behind. */
 .shop-tile[data-rarity="legendary"] {
-  box-shadow: 0 0 0 3px #ffe27a, 0 0 22px 4px rgb(242 183 5 / 0.55);
+  box-shadow: 0 0 0 3px #ffe27a, 0 0 0 5px #b8860b;
 }
+@media (hover: hover) {
+  .shop-tile:hover {
+    transform: translateY(-2px);
+  }
+}
+/* The face lands where the ledge was, like every key (press.css). */
 .shop-tile:active {
-  transform: translateY(3px);
-  border-bottom-width: 3px;
+  transform: translateY(4px);
+  border-bottom-width: 2px;
 }
 .shop-tile:focus-visible {
   outline: 3px solid var(--bb-ring, var(--bb-primary));
@@ -275,11 +371,12 @@
   transform: translateX(-50%);
   padding: 0.125rem 0.5rem;
   border-radius: 999px;
-  background: var(--r-edge);
+  /* --r-ink, not --r-edge: white on the legendary edge was 3.25:1. */
+  background: var(--r-ink);
   color: #fff;
   font-family: var(--font-display);
   font-size: 0.6875rem;
-  font-weight: 900;
+  font-weight: 800;
   white-space: nowrap;
 }
 .shop-tile:has(> .shop-corner) {
@@ -289,31 +386,37 @@
   background: var(--shop-deal);
 }
 
-/* "Best value" / "Most cards": a red stamp tilted over the lower corner of the art. */
+/* "Best value" / "Most cards": a small violet stamp pinned to the lower right
+   corner of the art, hanging over the frame's edge so the structure on the card
+   stays in view. A small key in the app's one action colour. Red stays for delete. */
 .shop-stamp {
   position: absolute;
   z-index: 3;
-  bottom: 0.875rem;
-  right: -0.625rem;
-  transform: rotate(-8deg);
-  max-width: 4.25rem;
-  padding: 0.1875rem 0.4375rem 0.25rem;
+  bottom: -0.375rem;
+  right: -0.5rem;
+  transform: rotate(-6deg);
+  transform-origin: 100% 100%;
+  max-width: 3.25rem;
+  padding: 0.125rem 0.3125rem 0.1875rem;
   border: 2px solid #fff;
   border-radius: 0.5rem;
-  background: #d62839;
-  box-shadow: 0 3px 0 #8f1020;
+  background: var(--bb-primary);
+  box-shadow: 0 3px 0 var(--bb-primary-lip);
   color: #fff;
   font-family: var(--font-display);
-  font-size: 0.5625rem;
-  font-weight: 900;
+  font-size: 0.625rem;
+  font-weight: 800;
   line-height: 1.05;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
+/* The head takes the slack, so the art and the key line up along a shelf
+   whether a name runs to one line or three. */
 .shop-tile-head {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 0.1875rem;
 }
@@ -326,22 +429,21 @@
   color: var(--r-band-ink);
   font-family: var(--font-display);
   font-size: 0.6875rem;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.1;
 }
+/* The whole name, on as many lines as it needs: "Electrophilic Aromatic
+   Substitution" is three on a phone and is never cut to an ellipsis. */
 .shop-tile-name {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  display: block;
   min-height: 2.3em;
   font-family: var(--font-display);
   font-size: 0.75rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.15;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   hyphens: manual;
 }
 .shop-tile-kind {
@@ -398,12 +500,9 @@
   border-radius: 0;
   clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0 50%);
 }
-/* The best value on a shelf wears a second, gold ring. */
+/* The best value on a shelf wears a gold ring and the stamp's violet round it. */
 .shop-tile[data-best="true"] {
-  box-shadow: 0 0 0 3px #ffd84a, 0 0 0 5px #d62839;
-}
-.shop-tile[data-rarity="legendary"][data-best="true"] {
-  box-shadow: 0 0 0 3px #ffd84a, 0 0 0 5px #d62839, 0 0 22px 4px rgb(242 183 5 / 0.55);
+  box-shadow: 0 0 0 3px #ffd84a, 0 0 0 5px var(--bb-primary);
 }
 /* Inside the six-sided frame, the art keeps clear of the slanted sides. */
 :is(.shop-tile, .shop-sheet-body)[data-rarity="legendary"] .shop-art-pic {
@@ -420,7 +519,7 @@
   width: 26%;
   background: rgb(255 255 255 / 0.3);
   transform: translateX(-160%) skewX(-18deg);
-  animation: shop-sweep 3.6s ease-in-out infinite;
+  animation: shop-sweep 3.6s var(--bb-ease-ui) infinite;
   pointer-events: none;
 }
 @keyframes shop-sweep {
@@ -437,7 +536,7 @@
   color: #ffd84a;
   font-family: var(--font-display);
   font-size: 1.125rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   -webkit-text-stroke: 4px #2a1b00;
@@ -473,7 +572,7 @@
   color: var(--bb-foreground);
   font-family: var(--font-display);
   font-size: 0.6875rem;
-  font-weight: 900;
+  font-weight: 800;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -512,7 +611,7 @@
   align-items: center;
   justify-content: center;
   min-height: 2.5rem;
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
   background: var(--shop-key);
   box-shadow: 0 4px 0 var(--shop-key-lip);
   margin-bottom: 4px;
@@ -522,16 +621,22 @@
   flex: none;
   align-items: center;
   gap: 0.25rem;
+  /* A key label, so Nunito at the keys' 800: tabular, with the header counter's
+     thin-space thousands (formatCoins) and the header's coin beside it. */
   font-family: var(--font-display);
   font-size: 1.3125rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--shop-key-ink);
 }
+/* The header's coin inks two thirds of its box, so the box is set a step over
+   the digits and the gap pulled in to match. */
 .shop-price-coin {
-  width: 1.25rem;
-  height: 1.25rem;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 -0.125rem;
 }
 
 /* Short of coins: the key goes grey but keeps a readable price. */
@@ -551,12 +656,13 @@
   gap: 0.25rem;
   min-height: 2.5rem;
   margin-bottom: 4px;
-  border-radius: 0.625rem;
-  background: #dcf3e2;
+  border-radius: 0.75rem;
+  /* The theme's own done pair: 8.57:1 by day, 7.62:1 at night. */
+  background: var(--good-soft);
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 900;
-  color: var(--shop-ok);
+  font-weight: 800;
+  color: var(--good-ink);
 }
 .shop-tick {
   width: 1.25rem;
@@ -568,11 +674,21 @@
   --r-band: #6b7686;
   --r-band-ink: #fff;
   --r-frame: #cfd6e0;
+  --r-ink: #566070;
+  /* The art ground goes slate, not faded: the "Full" or "x11" across it is
+     #ffd84a, 4.59:1 on #566070. It used to fade the whole art box to 0.55,
+     amount included, which left that word at 1.7 to 2.9:1 (owner,
+     2026-11-15: "contrast looks bad on shop"). */
+  --r-art: #566070;
   --r-tint: var(--bb-card);
+  /* A bought tile sits on the card, so its name takes the card's ink. The
+     fixed dark ink of the rarity tints was 1.04:1 on the night card. */
+  color: var(--bb-foreground);
   box-shadow: none;
 }
-.shop-tile[data-offer="owned"] .shop-art-inner,
-.shop-tile[data-offer="full"] .shop-art-inner {
+/* Only the picture greys out; the amount above it keeps full ink. */
+.shop-tile[data-offer="owned"] .shop-art-pic,
+.shop-tile[data-offer="full"] .shop-art-pic {
   filter: saturate(0.15);
   opacity: 0.55;
 }
@@ -612,8 +728,9 @@
     font-size: 0.8125rem;
   }
   .shop-stamp {
-    bottom: 1.75rem;
-    right: -0.875rem;
+    bottom: -0.5rem;
+    right: -0.75rem;
+    padding: 0.1875rem 0.4375rem 0.25rem;
     font-size: 0.8125rem;
     max-width: 7.5rem;
   }
@@ -626,15 +743,15 @@
     font-size: 1.875rem;
   }
   .shop-price-coin {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 2.125rem;
+    height: 2.125rem;
   }
   .shop-shelf[data-shelf="sets"] .shop-price {
     font-size: 1.625rem;
   }
   .shop-shelf[data-shelf="sets"] .shop-price-coin {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.875rem;
+    height: 1.875rem;
   }
   .shop-gone {
     width: 3.5rem;
@@ -653,10 +770,12 @@
   color: var(--bb-muted-foreground);
   text-align: center;
 }
-.shop-note svg {
+.shop-note-coin {
   display: inline-block;
-  margin-right: 0.375rem;
-  vertical-align: -0.25em;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.25rem;
+  vertical-align: -0.4em;
 }
 
 /* ---- the purchase sheet: a bottom sheet on a phone, a centred card wider up ---- */
@@ -679,7 +798,7 @@
   background: rgb(10 12 30 / 0.55);
 }
 .shop-sheet[open] {
-  animation: shop-up 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: shop-up var(--bb-dur-enter) var(--bb-ease-out);
 }
 @keyframes shop-up {
   from {
@@ -694,11 +813,11 @@
     margin: auto;
   }
   .shop-sheet[open] {
-    animation: shop-pop 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: shop-pop var(--bb-dur-enter) var(--bb-ease-spring);
   }
   .shop-sheet .shop-sheet-body {
     border-radius: 1.5rem;
-    border-bottom-width: 6px;
+    border-bottom-width: 2px;
   }
   .shop-grab {
     display: none;
@@ -776,11 +895,8 @@
   padding: 0.125rem 0.75rem;
   font-size: 1rem;
 }
-.shop-sheet-body[data-rarity="legendary"] .shop-tile-art--sheet {
-  filter: drop-shadow(0 0 14px rgb(242 183 5 / 0.6));
-}
 .shop-art-pic[data-done="true"] > svg {
-  animation: shop-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: shop-pop 520ms var(--bb-ease-spring);
 }
 
 .shop-sheet-rarity {
@@ -809,7 +925,8 @@
   gap: 0.625rem;
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 800;
+  /* One weight across the row: "You have" reads with the balance beside it. */
+  font-weight: 700;
 }
 
 .shop-slots {
@@ -888,20 +1005,14 @@
   gap: 0.375rem;
   font-variant-numeric: tabular-nums;
 }
-.shop-decline {
-  min-height: 3rem;
-  border: 0;
-  background: transparent;
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bb-foreground);
-  opacity: 0.85;
-  cursor: pointer;
-  touch-action: manipulation;
+/* The coin on the buy key, sized the way the price coin is on a tile. */
+.shop-buy-coin {
+  flex: none;
+  width: 1.875rem;
+  height: 1.875rem;
+  margin: 0 -0.1875rem;
 }
+/* "No thanks" is the app's flat text key (Press, ghost), not a look of its own. */
 
 /* ---- celebration ---- */
 
@@ -913,7 +1024,7 @@
 }
 .shop-sparkles svg {
   position: absolute;
-  animation: shop-twinkle 1.4s ease-in-out infinite;
+  animation: shop-twinkle 1.4s var(--bb-ease-ui) infinite;
 }
 @keyframes shop-twinkle {
   0%, 100% { transform: scale(0.4); opacity: 0.4; }
@@ -929,7 +1040,7 @@
   position: absolute;
   top: 0;
   border-radius: 2px;
-  animation: shop-fall 2.6s cubic-bezier(0.2, 0.7, 0.4, 1) both;
+  animation: shop-fall 2.6s var(--bb-ease-out) both;
 }
 @keyframes shop-fall {
   from { transform: translate(0, -10px) rotate(0); opacity: 1; }
@@ -951,13 +1062,23 @@
     transition: none;
   }
 }
-.shop-page[data-reduced="true"] .shop-sheet[open],
-.shop-page[data-reduced="true"] .shop-sparkles svg,
-.shop-page[data-reduced="true"] .shop-art-pic > svg,
-.shop-page[data-reduced="true"] .shop-art-inner::after {
+/* The Settings switch as well as the OS: the sheet still opens and the purchase
+   still says "All yours", only the movement goes. */
+:is(.shop-page[data-reduced="true"], html[data-motion="reduced"]) .shop-sheet[open],
+:is(.shop-page[data-reduced="true"], html[data-motion="reduced"]) .shop-sparkles svg,
+:is(.shop-page[data-reduced="true"], html[data-motion="reduced"]) .shop-art-pic > svg,
+:is(.shop-page[data-reduced="true"], html[data-motion="reduced"]) .shop-art-inner::after {
   animation: none;
 }
-.shop-page[data-reduced="true"] .shop-confetti i {
+:is(.shop-page[data-reduced="true"], html[data-motion="reduced"]) .shop-confetti i {
   animation: none;
   opacity: 0;
+}
+:is(.shop-page[data-reduced="true"], html[data-motion="reduced"]) .shop-tile {
+  transition: none;
+}
+@media (hover: hover) {
+  :is(.shop-page[data-reduced="true"], html[data-motion="reduced"]) .shop-tile:hover {
+    transform: none;
+  }
 }

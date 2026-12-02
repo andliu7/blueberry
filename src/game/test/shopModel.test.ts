@@ -31,7 +31,9 @@ describe("shop rules", () => {
   });
   it("lists decks and routes to #/app/shop", () => {
     expect(shopDecks().length).toBeGreaterThan(0);
-    expect(parseHash(hrefForShop()).kind).toBe("shop");
+    // Since 2026-11-09 the shop opens inside the shell, as the Path tab's shop
+    // section, so the rail's Shop item is the one marked current.
+    expect(parseHash(hrefForShop())).toEqual({ kind: "tab", tab: "pathway", rest: ["shop"] });
   });
   it("holds one daily pick all day and turns it at local midnight", () => {
     const shelf = ["a", "b", "c", "d"];

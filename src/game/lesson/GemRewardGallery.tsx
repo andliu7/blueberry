@@ -29,7 +29,7 @@ export default function GemRewardGallery() {
       gems={kind === "streak" ? 20 : 50}
       balance={balance}
       goal={goal}
-      reason="Lesson complete! Nice work."
+      reason="Lesson complete! 93% right."
       xp={23}
       accuracy={93}
       timeLabel="2:49"

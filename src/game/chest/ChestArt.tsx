@@ -1,14 +1,13 @@
 /**
  * The drawings the chest moment is made of, ported from the approved
  * mockup (grignard/reports/wave2-mockups.html, option C1), then given real
- * loot on 29 Oct: coins and cut stones built from shapes.
+ * loot on 29 Oct: coins built from shapes. Gold only since 9 Nov, the owner's
+ * call: nothing in the chest but gold.
  *
  * Colours are classes in chest.css, not hex in JSX: the chest and its coins are
  * gold in both themes, and the token gate counts raw hex in .tsx.
  */
 import "./chest.css";
-
-export type StoneTone = "ruby" | "emerald";
 
 /**
  * A gold coin lying flat in the heap, seen from above at a slant. About 18 wide.
@@ -28,31 +27,9 @@ function Coin({ x, y, tilt = 0 }: { readonly x: number; readonly y: number; read
   );
 }
 
-/** The cut-stone facets, shared by the heap and the loose stone. Centred on 0, 0. */
-function Facets() {
-  return (
-    <>
-      <path d="M-7 -2.5L-3.6 -7H3.6L7 -2.5L0 8Z" className="jw-1" />
-      <path d="M-3.6 -7H3.6L2.6 -2.5H-2.6Z" className="jw-2" />
-      <path d="M-7 -2.5H-2.6L0 8Z" className="jw-3" />
-      <path d="M7 -2.5H2.6L0 8Z" className="jw-4" />
-      <path d="M-7 -2.5L-3.6 -7H3.6L7 -2.5L0 8Z" className="jw-edge" strokeWidth="1.1" strokeLinejoin="round" />
-      <path d="M-2.4 -5.6H0.6L-0.6 -3.4H-3.2Z" className="jw-shine" />
-    </>
-  );
-}
-
-function Jewel({ x, y, tone, turn = 0 }: { readonly x: number; readonly y: number; readonly tone: StoneTone; readonly turn?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${turn})`} className={`jw jw--${tone}`}>
-      <Facets />
-    </g>
-  );
-}
-
 /**
  * The gold chest, viewBox 120 by 104. Closed it is a lidded box. Open, the lid
- * swings up and back behind the box and a heap of coins and stones glows in
+ * swings up and back behind the box and a heap of gold coins glows in
  * it. `empty` takes the heap and the light away, leaving a plain open box:
  * what stays once the loot has gone.
  */
@@ -97,8 +74,8 @@ export function ChestArt({
               <Coin x={34} y={31} tilt={-14} />
               <Coin x={52} y={27} tilt={-4} />
               <Coin x={69} y={26} tilt={7} />
-              <Jewel x={86} y={30} tone="emerald" turn={12} />
-              <Jewel x={60} y={19} tone="ruby" turn={-4} />
+              <Coin x={86} y={30} tilt={12} />
+              <Coin x={60} y={20} tilt={-4} />
               <path
                 d="M24 23l1.6 3.6 3.6 1.6-3.6 1.6L24 34l-1.6-3.6-3.6-1.6 3.6-1.6zM96 18l1.2 2.8 2.8 1.2-2.8 1.2L96 26l-1.2-2.8-2.8-1.2 2.8-1.2z"
                 className="ca-twinkle"
@@ -227,15 +204,6 @@ export function CoinArt({ className = "" }: { readonly className?: string }) {
   return (
     <svg viewBox="0 0 36 36" className={`coin-art ${className}`} aria-hidden>
       <CoinShapes />
-    </svg>
-  );
-}
-
-/** A loose coloured stone for the burst: the heap's cut, in ruby or emerald. */
-export function StoneArt({ tone, className = "" }: { readonly tone: StoneTone; readonly className?: string }) {
-  return (
-    <svg viewBox="-9 -9 18 18" className={`stone-art jw jw--${tone} ${className}`} aria-hidden>
-      <Facets />
     </svg>
   );
 }

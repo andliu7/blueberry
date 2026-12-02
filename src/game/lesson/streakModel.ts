@@ -201,8 +201,10 @@ function lineFor(days: number, saved: StreakSaveInfo | null, exam: StreakExamInf
  */
 function milestoneLine(day: number): string {
   const next = STREAK_MILESTONES.find((candidate) => candidate > day);
-  if (next === undefined) return `Rare air. There is no milestone above this one, and you have all ${STREAK_MILESTONES.length}.`;
-  return `Rare air. The next milestone is ${next}.`;
+  const total = STREAK_MILESTONES.length;
+  if (next === undefined) return `Milestone ${total} of ${total}. Bloom has no bigger badge to give.`;
+  const reached = STREAK_MILESTONES.filter((candidate) => candidate <= day).length;
+  return `Milestone ${reached} of ${total}. The next one is day ${next}.`;
 }
 
 /**

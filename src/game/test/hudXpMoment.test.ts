@@ -36,7 +36,7 @@ describe("the top bar after a lesson", () => {
     root = createRoot(host);
     act(() => root!.render(createElement(Hud)));
     const before = line();
-    expect(before).toMatch(/^\d+ XP to the next stage!/);
+    expect(before).toMatch(/^\d+ XP to the next stage/);
 
     const lesson = PATHWAY_UNITS.flatMap((unit) => unit.nodes).find((node) => node.role !== "quiz")!;
     await act(async () => {
@@ -46,6 +46,6 @@ describe("the top bar after a lesson", () => {
     });
     expect(line()).not.toBe(before);
     const toNext = progress.getSnapshot().economy.xp.toNextStage;
-    expect(line().startsWith(`${toNext} XP to the next stage!`)).toBe(true);
+    expect(line().startsWith(`${toNext} XP to the next stage`)).toBe(true);
   });
 });

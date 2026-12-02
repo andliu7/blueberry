@@ -139,7 +139,7 @@ async function adoptAll(list: readonly ShopDeck[]): Promise<void> {
 function Price({ amount }: { readonly amount: number }) {
   return (
     <span className="shop-price">
-      <DiamondMark className="shop-price-coin" />
+      <DiamondMark heavy className="shop-price-coin" />
       {formatCoins(amount)}
     </span>
   );
@@ -354,7 +354,7 @@ function BuySheet({
             ) : offer.kind === "buy" ? (
               <Press block busy={busy} onClick={() => void buy()}>
                 Buy for
-                <DiamondMark className="h-6 w-6" />
+                <DiamondMark heavy className="shop-buy-coin" />
                 {formatCoins(offer.price)}
               </Press>
             ) : offer.kind === "short" ? (
@@ -366,9 +366,9 @@ function BuySheet({
                 {item.fullLabel}
               </Press>
             )}
-            <button type="button" className="shop-decline" onClick={onClose}>
+            <Press variant="ghost" block onClick={onClose}>
               {done ? "Back to shop" : "No thanks"}
-            </button>
+            </Press>
           </div>
         </div>
       )}
@@ -590,7 +590,7 @@ export default function ShopPage({ reducedMotion, embedded = false }: { readonly
         ) : null}
 
         <p className="shop-note">
-          <DiamondMark className="h-5 w-5" />
+          <DiamondMark heavy className="shop-note-coin" />
           <span>Every price is paid in coins you earn by learning. Nothing here costs real money.</span>
         </p>
       </main>

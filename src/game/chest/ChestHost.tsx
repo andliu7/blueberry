@@ -9,11 +9,14 @@
  * earned on a section final is offered on the way back to the path.
  */
 import { Suspense, lazy, useSyncExternalStore } from "react";
+import { bloomChestOn } from "../app/flags";
 import { useProgress, useReducedMotion } from "../app/hooks";
 import { chestFlow, finishPlay } from "./chestFlow";
 
 const ChestSheet = lazy(() => import("./ChestSheet"));
 const ChestOpening = lazy(() => import("./ChestOpening"));
+// The Bloom chest moment, a preview behind ?flags=bloomchest (app/flags.ts).
+const ChestMoment = lazy(() => import("../mascot/moments/ChestMoment"));
 
 export function ChestHost() {
   const flow = useSyncExternalStore(chestFlow.subscribe, chestFlow.getState, chestFlow.getState);
@@ -26,7 +29,11 @@ export function ChestHost() {
   if (flow.play !== null) {
     return (
       <Suspense fallback={null}>
-        <ChestOpening request={flow.play} reducedMotion={reducedMotion} onClose={finishPlay} />
+        {bloomChestOn() ? (
+          <ChestMoment request={flow.play} reducedMotion={reducedMotion} onClose={finishPlay} />
+        ) : (
+          <ChestOpening request={flow.play} reducedMotion={reducedMotion} onClose={finishPlay} />
+        )}
       </Suspense>
     );
   }

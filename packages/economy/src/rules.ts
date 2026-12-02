@@ -187,33 +187,29 @@ export const DIAMONDS_CHEST = 15;
 
 /* -------------------------------------------------------------- CHESTS ---- */
 
+/** A chest pays coins and nothing else (owner, 15 Nov: "we never removed the non coins from the treasure chest"). */
 export interface ChestReward {
   readonly diamonds: number;
-  readonly xp: number;
 }
 
 /**
  * What a saved chest pays when it is opened, by where it came from. Owner
- * 2026-10-20: chests are EARNED and SAVED, rewards are FIXED (a random-XP
- * chest is held until XP is stored server side), and the onboarding gift pays
- * a fixed diamonds + XP amount.
+ * 2026-10-20: chests are EARNED and SAVED, rewards are FIXED. Owner
+ * 2026-11-15: a chest pays COINS ONLY. The onboarding gift's 20 XP is gone;
+ * its 50 coins are unchanged.
  *
  * The AMOUNTS are this file's proposal, flagged for the owner:
  *   section_final    15, DIAMONDS_CHEST, so a pathway chest pays exactly what
  *                    it always has, and an old journal derives unchanged
  *   daily_quest       5, the "five diamonds fly one by one" chest moment (C1)
  *   daily_gift        5, the same small chest, once a local day
- *   onboarding_gift  50 diamonds + 20 XP, once ever
- *
- * Chest XP counts toward the XP total (and so the stage) but NOT toward the
- * day's goal: opening a gift is not studying, and a chest that met the daily
- * goal would keep a streak alive for opening the app.
+ *   onboarding_gift  50, once ever
  */
 export const CHEST_REWARD: Readonly<Record<ChestSource, ChestReward>> = Object.freeze({
-  section_final: Object.freeze({ diamonds: DIAMONDS_CHEST, xp: 0 }),
-  daily_quest: Object.freeze({ diamonds: 5, xp: 0 }),
-  daily_gift: Object.freeze({ diamonds: 5, xp: 0 }),
-  onboarding_gift: Object.freeze({ diamonds: 50, xp: 20 }),
+  section_final: Object.freeze({ diamonds: DIAMONDS_CHEST }),
+  daily_quest: Object.freeze({ diamonds: 5 }),
+  daily_gift: Object.freeze({ diamonds: 5 }),
+  onboarding_gift: Object.freeze({ diamonds: 50 }),
 });
 
 /** The chest id a daily gift gets, one per local day. */

@@ -331,7 +331,27 @@ function FreezeRow({ model }: { readonly model: StreakScreenModel }) {
 
 /* ---------------------------------------------------------------- the screen */
 
-export function StreakScreen({ receipt, reducedMotion, onContinue, continueLabel = "Continue" }: StreakScreenProps) {
+import { useFirstStreakExtra } from "../onboarding/FirstStreakExtra";
+const StreakMoment = lazy(() => import("../mascot/moments/StreakMoment"));
+
+/**
+ * What every caller mounts on the clear that made today count (BeatRunner,
+ * LessonPlayer, GemReward). Since 19 Nov it plays the full-screen Bloom streak
+ * moment (mascot/moments/StreakMoment.tsx), which reads the same receipt and
+ * the same streakModel. The earlier screen is kept below as
+ * `StreakScreenClassic`, so going back is this one function.
+ */
+export function StreakScreen(props: StreakScreenProps) {
+  // The first streak screen also asks the daily goal (onboarding/FirstStreakExtra.tsx). Undefined after that.
+  const extra = useFirstStreakExtra();
+  return (
+    <Suspense fallback={null}>
+      <StreakMoment {...props} {...(extra === undefined ? {} : { extra })} />
+    </Suspense>
+  );
+}
+
+export function StreakScreenClassic({ receipt, reducedMotion, onContinue, continueLabel = "Continue" }: StreakScreenProps) {
   const snapshot = useProgress();
   const [skipped, setSkipped] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);

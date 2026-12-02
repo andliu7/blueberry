@@ -86,23 +86,18 @@ export function tapHint(taps: number): string {
   return taps === 1 ? "Again!" : "One more!";
 }
 
-/** The headline once it is open: what it paid, never a fraction. */
+/** The headline once it is open: the coins it paid. A chest pays nothing else. */
 export function paidHeadline(paid: OpenResult): string {
-  if (paid.diamonds <= 0 && paid.xp <= 0) return "Already opened";
-  const parts: string[] = [];
-  if (paid.diamonds > 0) parts.push(`+${diamondsLabel(paid.diamonds)}`);
-  if (paid.xp > 0) parts.push(`+${paid.xp} XP`);
-  return parts.join(" and ");
+  return paid.diamonds > 0 ? `+${diamondsLabel(paid.diamonds)}` : "Already opened";
 }
 
 /* ------------------------------------------------------------ the store -- */
 
 import type { CoinGoal } from "../shop/coinGoal";
 
-/** What opening paid. The economy decides it; the screen only animates it. */
+/** What opening paid: coins, and only coins (owner, 15 Nov). The economy decides it; the screen only animates it. */
 export interface OpenResult {
   readonly diamonds: number;
-  readonly xp: number;
 }
 
 /** One request to play C1. `open` does the economy write, on the third tap. */
@@ -170,26 +165,16 @@ export function resetChestFlow(): void {
 
 /* ----------------------------------------------------- economy wiring -- */
 
-/** Sum the XP lines of the store's latest receipt. */
-function lastXp(source: ProgressSource): number {
-  return (source.getSnapshot().lastReceipt?.xp ?? []).reduce((sum, line) => sum + line.amount, 0);
-}
-
-/** Open these saved chests, one event each, and add up what they paid. */
+/** Open these saved chests, one event each, and add up the coins they paid. */
 export function openSaved(source: ProgressSource, ids: readonly string[]): OpenResult {
   let diamonds = 0;
-  let xp = 0;
-  for (const id of ids) {
-    diamonds += source.openChest(id);
-    xp += lastXp(source);
-  }
-  return { diamonds, xp };
+  for (const id of ids) diamonds += source.openChest(id);
+  return { diamonds };
 }
 
 /** "Open all": every saved chest in one go; the economy merges the lines. */
 export function openAll(source: ProgressSource): OpenResult {
-  const diamonds = source.openAllChests();
-  return { diamonds, xp: diamonds > 0 ? lastXp(source) : 0 };
+  return { diamonds: source.openAllChests() };
 }
 
 /**
