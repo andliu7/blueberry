@@ -1,0 +1,159 @@
+/*
+ * The admin on a phone (owner, 1 Dec 2026: "make sure the admin page fits properly on
+ * a phone"). Measured at 390, 360 and 768 wide; the before and after screenshots are
+ * in grignard/reports/admin-phone-dec01.
+ *
+ * Every rule sits inside a max-width query, so the desktop admin is exactly as it was.
+ * Imported once by AdminViewer.tsx, so it covers every admin page, the lazy ones too.
+ *
+ * Selectors open with ".av-page.av-page": the page sheets use ".av-page .x" or a bare
+ * ".x", and some of them load later in lazy chunks. The doubled class outranks both
+ * whatever order the sheets arrive in, without !important.
+ */
+
+/* ------------------------------------------------------------ source info tips
+   The tip under each info mark is absolutely placed and 17rem wide. Hidden, it still
+   counted towards the page width, so Learners scrolled sideways by 159px at 390 and
+   by 183px at 768. Below desktop the tip is not drawn until asked for, and then it
+   docks to the bottom of the screen as a small sheet, inside the thumb's reach. */
+@media (max-width: 899.98px) {
+  .av-page.av-page .ah-info__tip {
+    display: none;
+  }
+  .av-page.av-page .ah-info:hover .ah-info__tip,
+  .av-page.av-page .ah-info:focus-within .ah-info__tip {
+    position: fixed;
+    z-index: 60;
+    top: auto;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    left: 1rem;
+    display: block;
+    width: auto;
+    max-width: none;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    font-size: var(--text-scale-sm);
+  }
+}
+
+/* ------------------------------------------------------------ phone (the lessons list's breakpoint) */
+@media (max-width: 760px) {
+  /* Edit columns toggles Type, Questions, Drafts and Id, and this width hides all four
+     (lessonsList.css), so on a phone the menu could change nothing. */
+  .av-page.av-page .al-cols {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ phone and small tablet
+   Everything below desktop's 900px (the width the admin sidebar appears at), so a
+   768px tablet gets thumb-sized targets too. */
+@media (max-width: 899.98px) {
+  /* Buttons and fields that drew at 28 to 40px: a full 44px on a phone. */
+  .av-page.av-page .ah-outline,
+  .av-page.av-page .al-btn,
+  .av-page.av-page .al-play,
+  .av-page.av-page .al-crumbs__back,
+  .av-page.av-page .al-search,
+  .av-page.av-page .al-chip,
+  .av-page.av-page .pd-pick,
+  .av-page.av-page .tb-start,
+  .av-page.av-page .tb-new-btn,
+  .av-page.av-page .tb-more,
+  .av-page.av-page .pd-rail__btn,
+  .av-page.av-page .al-cols__opt,
+  .av-page.av-page .ts-start,
+  .av-page.av-page .ts-tab,
+  .av-page.av-page .ts-open,
+  .av-page.av-page .ts-more {
+    min-height: 44px;
+  }
+  .av-page.av-page .al-search input,
+  .av-page.av-page .al-chip select,
+  .av-page.av-page .pd-pick select,
+  .av-page.av-page .tb-search input {
+    align-self: stretch;
+    height: auto;
+    min-height: 40px;
+  }
+  .av-page.av-page .al-preview select {
+    min-height: 44px;
+  }
+  .av-page.av-page .al-step {
+    width: 44px;
+    height: 44px;
+  }
+  .av-page.av-page .ah-tabs__tab {
+    min-width: 44px;
+  }
+
+  /* Marks that stay small to the eye but take a 44px hit area: the task board's
+     pointer: coarse rule, applied by width as well, and the same for the info mark and
+     the lesson overview's View and Review links. */
+  .av-page.av-page .ah-info__mark,
+  .av-page.av-page .pd-ov__link,
+  .av-page.av-page .tb-chip,
+  .av-page.av-page .tb-mini,
+  .av-page.av-page .tb-pri,
+  .av-page.av-page .tb-meta,
+  .av-page.av-page .tb-status,
+  .av-page.av-page .tb-plus {
+    position: relative;
+  }
+  .av-page.av-page .ah-info__mark::after,
+  .av-page.av-page .pd-ov__link::after,
+  .av-page.av-page .tb-chip::after,
+  .av-page.av-page .tb-mini::after,
+  .av-page.av-page .tb-pri::after,
+  .av-page.av-page .tb-meta::after,
+  .av-page.av-page .tb-status::after,
+  .av-page.av-page .tb-plus::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 44px);
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Learners: two tiles a row left "Acquisition co...", "Most li..." and "Stay: d...".
+     The label wraps instead, with the info mark and Live after it. */
+  .av-page.av-page .ah-tile-label {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .av-page.av-page .ah-tile-label__text {
+    overflow: visible;
+    white-space: normal;
+  }
+
+  /* Exam seasonality's year switch (the shared bento) grows to 44px on touch screens
+     only; on a phone it does by width too. */
+  .av-page.av-page .ah-learners [role="tablist"] {
+    height: 44px;
+  }
+  .av-page.av-page .ah-learners [role="tablist"] > [role="tab"] {
+    min-width: 44px;
+  }
+
+  /* Activity cards: a long email or lesson name wraps under its label, never past the card. */
+  .av-page.av-page .aa-table td {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .av-page.av-page .aa-table td::before {
+    flex: none;
+    text-align: left;
+  }
+
+  /* Bloom: the gallery's slider and checkbox, thumb-sized. */
+  .av-page.av-page .ab-bloom input[type="range"] {
+    min-height: 44px;
+  }
+  .av-page.av-page .ab-bloom input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+}

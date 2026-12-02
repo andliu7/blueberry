@@ -241,6 +241,27 @@ export function SignInState({ reason, onRetry, title, preview }: { reason: FailR
   );
 }
 
+/**
+ * One card with nothing read, on a page where other cards are live (10 Nov). It is the
+ * sign-in block at card size: the same icon tile, title and sentence, and under them
+ * what will fill the card. No chart frame, no dash, no shape: a card either draws what
+ * was read or says in words that nothing was.
+ */
+export function NoDataBlock({ title, why, source }: { title: string; why: string; source: string }) {
+  return (
+    <div className="ah-nodata" role="group" aria-label={`${title}, no data`} data-testid="no-data-block">
+      <span className="ah-signin__icon ah-nodata__icon" aria-hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+          <path d="M4 19V9M10 19V5M16 19v-7M21 19H3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </span>
+      <h3 className="ah-signin__title ah-nodata__title">{title}</h3>
+      <p className="ah-signin__body">No data yet. {why}</p>
+      <p className="ah-nodata__feed">Fills in from {source}.</p>
+    </div>
+  );
+}
+
 /** A headline figure in the empty layout: its real label, a dash, and what it is compared with. */
 export interface SkelStat {
   id: string;

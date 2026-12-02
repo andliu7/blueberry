@@ -28,6 +28,8 @@ import { LESSON_FILTERS, filterCounts, lessonTable, matchesFilter, scopeRows, ty
 import "./admin.css";
 import "./adminType.css";
 import "./lessonsList.css";
+// Phone fit for every admin page (1 Dec 2026). Width-gated only, so desktop is unchanged.
+import "./adminPhone.css";
 
 export type ViewMode = "admin" | "student";
 
@@ -728,7 +730,24 @@ export default function AdminViewer({ node }: { readonly node: string | null }) 
       ) : node === "activity" ? (
         page("activity", "Loading activity...", <AdminActivity />)
       ) : node === "bloom" ? (
-        page("bloom", "Loading Bloom...", <BerryGallery reducedMotion={prefersReducedMotion()} />)
+        page(
+          "bloom",
+          "Loading Bloom...",
+          // The gallery is the mascot's own page (mascot/BerryGallery.tsx) and brings its own
+          // title, gutter and width. Inside the admin it opens like every other page: the shared
+          // title on the shell's gutter. adminType.css (".ab-bloom") drops the gallery's own head.
+          <section className="ab-bloom" aria-labelledby="ab-bloom-h">
+            <header className="ah-page-head">
+              <h1 id="ab-bloom-h" className="ah-page-title">
+                Bloom
+              </h1>
+            </header>
+            <p className="ab-bloom__sub">Every mood, behaviour, state and costume of the mascot, at the sizes the app draws it.</p>
+            <div className="ab-bloom__body">
+              <BerryGallery reducedMotion={prefersReducedMotion()} />
+            </div>
+          </section>,
+        )
       ) : (
         page("lessons", "Loading the lesson viewer...", lessonViewer)
       )}

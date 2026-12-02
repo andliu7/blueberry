@@ -15,11 +15,10 @@
   border-radius: 1.25rem;
   background: var(--bb-card);
 }
+/* The admin shell (.ah-main) already sets the page width and gutter, as on every other admin page. */
 .tb-page {
   width: 100%;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 1rem 1rem 3rem;
+  min-width: 0;
 }
 .tb-sr {
   position: absolute;
@@ -561,9 +560,8 @@
   transition: none;
 }
 
-.tb-views { display: grid; gap: 0.75rem; }
-.tb-viewtabs { display: inline-flex; gap: 0.25rem; justify-self: start; padding: 0.1875rem; border-radius: 0.75rem; background: var(--bb-muted); }
-.tb-viewtabs .tb-tab { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 0.875rem; }
+/* The page head and its tabs are the shared ones (adminType.css, .ah-page-title and .ah-tabs), which carry their own spacing. */
+.tb-views { display: block; min-width: 0; }
 
 /* ------------------------------------------------------------------ the tasks card on the admin home (TaskSummary) */
 .ts {

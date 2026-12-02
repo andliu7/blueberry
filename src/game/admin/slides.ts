@@ -10,7 +10,9 @@
  */
 import { PATHWAY_UNITS, unitCheckpointNode, type PathwayUnit } from "../demo/pathwayMap";
 import { STORY_UNIT } from "../content/u0/story";
-import { lessonMcqBeats, lessonMeetBeats, lessonPoolItems, planLesson, type ContentSlot } from "../beats/template";
+import { lessonMcqBeats, lessonMeetBeats, lessonPoolItems, lessonStereoItems, planLesson, type ContentSlot } from "../beats/template";
+import { cipLabel, priorities, stereoMolecule, stereocenters } from "../sandbox/stereo";
+import type { StereoPoolEntry } from "../sandbox/stereoWalkSpec";
 import { lessonPool, practicePool } from "../beats/practice/pools";
 import { MATCH_BOARDS } from "../beats/match/boards";
 import { sortContentById } from "../beats/sort/ladders";
@@ -86,12 +88,39 @@ export function lessonIndex(): readonly UnitRow[] {
   });
 }
 
-function poolMeta(entry: PoolEntry) {
+function poolMeta(entry: Pick<PoolEntry, "explanation" | "conditions" | "provenance" | "placeholder">) {
   return {
     explanation: entry.explanation,
     ...(entry.conditions === undefined ? {} : { conditions: entry.conditions }),
     provenance: entry.provenance,
     draft: entry.placeholder,
+  };
+}
+
+/** A stereocenter walk, with RDKit's answers (sandbox/stereo.ts) for the staff view. */
+function stereoSlide(entry: StereoPoolEntry, slot: ContentSlot): Slide {
+  const q = entry.item.question;
+  const mol = stereoMolecule(q.moleculeId);
+  const asks = q.parts.map((p) => (p === "find" ? "find the stereocenter" : p === "rank" ? "rank its four groups by stepping out" : "give R or S")).join(", then ");
+  const centres = mol === null ? [] : q.atom !== undefined ? [q.atom] : stereocenters(mol);
+  const answer =
+    mol === null
+      ? [`Unknown molecule ${q.moleculeId}`]
+      : centres.length === 0
+        ? ["No stereocenter (RDKit FindPotentialStereo)"]
+        : centres.map((c) => {
+            const isCentre = stereocenters(mol).includes(c);
+            if (!isCentre) return `Atom ${c} (${mol.atoms[c]!.el}) is not a stereocenter`;
+            const rank = priorities(mol, c).map((n) => `${mol.atoms[n]!.el}${n}`).join(" > ");
+            return `Atom ${c}: ${rank}, ${cipLabel(mol, c) ?? "hand not set"}`;
+          });
+  return {
+    id: entry.id,
+    kind: "draw",
+    slot,
+    prompt: `${mol?.name ?? q.moleculeId} (${mol?.smiles ?? "?"}): ${asks}.`,
+    answer,
+    ...poolMeta(entry),
   };
 }
 
@@ -244,6 +273,9 @@ export function lessonSlides(node: string): readonly Slide[] {
         break;
       case "poolMatch":
         slides.push(...lessonPoolItems(beat.node, "match").map((entry) => poolEntrySlide(entry, slot)));
+        break;
+      case "poolStereo":
+        slides.push(...lessonStereoItems(beat.node).map((entry) => stereoSlide(entry, slot)));
         break;
       case "poolKeq":
         slides.push(...lessonPoolItems(beat.node, "keqTyped").map((entry) => poolEntrySlide(entry, slot)));

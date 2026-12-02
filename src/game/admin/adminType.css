@@ -168,12 +168,12 @@
   color: var(--bb-foreground);
 }
 .av-page .ah-tabs__tab[aria-selected="true"] {
-  border-bottom-color: var(--bb-primary, #5a3fd8);
-  color: var(--bb-primary, #5a3fd8);
+  border-bottom-color: var(--bb-primary, #2742a5);
+  color: var(--bb-primary, #2742a5);
   font-weight: 600;
 }
 .av-page .ah-tabs__tab:focus-visible {
-  outline: 2px solid var(--bb-primary, #5a3fd8);
+  outline: 2px solid var(--bb-primary, #2742a5);
   outline-offset: 2px;
 }
 
@@ -205,14 +205,14 @@
   gap: 0.625rem;
   margin: 0 0 1.25rem;
   padding: 0.5rem 0.5rem 0.5rem 0.875rem;
-  border: 1px solid color-mix(in oklab, #5a3fd8 20%, var(--bb-border));
+  border: 1px solid color-mix(in oklab, #2742a5 20%, var(--bb-border));
   border-radius: 10px;
-  background: color-mix(in oklab, #5a3fd8 5%, var(--bb-card));
+  background: color-mix(in oklab, #2742a5 5%, var(--bb-card));
   color: var(--bb-foreground);
 }
 .av-page .ah-notice__icon {
   flex: none;
-  color: #5a3fd8;
+  color: #2742a5;
 }
 .av-page .ah-notice__text {
   flex: 1 1 auto;
@@ -230,7 +230,7 @@
   border: 1px solid var(--bb-border);
   border-radius: 8px;
   background: var(--bb-card);
-  color: #5a3fd8;
+  color: #2742a5;
   font: inherit;
   font-size: var(--text-scale-sm);
   font-weight: 500;
@@ -239,7 +239,7 @@
   cursor: pointer;
 }
 .av-page .ah-notice__act:hover {
-  border-color: color-mix(in oklab, #5a3fd8 40%, var(--bb-border));
+  border-color: color-mix(in oklab, #2742a5 40%, var(--bb-border));
 }
 .av-page .ah-notice.is-checking .ah-notice__act {
   display: none;
@@ -346,7 +346,7 @@
   stroke-dasharray: 2 4;
 }
 .av-page .ah-sk-chart__zero {
-  stroke: color-mix(in oklab, #5a3fd8 45%, transparent);
+  stroke: color-mix(in oklab, #2742a5 45%, transparent);
   stroke-width: 2;
 }
 .av-page .ah-sk-chart__axis {
@@ -446,7 +446,7 @@
   padding: 0 0.875rem;
   border: 0;
   border-radius: 8px;
-  background: #5a3fd8;
+  background: #2742a5;
   color: #fff;
   font: inherit;
   font-size: var(--text-scale-sm);
@@ -454,10 +454,10 @@
   cursor: pointer;
 }
 .av-page .ah-primary:hover {
-  background: #4a31c4;
+  background: #2947a5;
 }
 .av-page .ah-primary:focus-visible {
-  outline: 3px solid #5a3fd8;
+  outline: 3px solid #2742a5;
   outline-offset: 2px;
 }
 .av-page .ah-primary:disabled {
@@ -615,9 +615,9 @@
   font-weight: 500;
 }
 .av-page .pd:not(.pd--present) .pd-rail__btn[aria-current="step"] {
-  border-bottom-color: var(--bb-primary, #5a3fd8);
+  border-bottom-color: var(--bb-primary, #2742a5);
   background: none;
-  color: var(--bb-primary, #5a3fd8);
+  color: var(--bb-primary, #2742a5);
   font-weight: 600;
 }
 .av-page .pd:not(.pd--present) .pd-present {
@@ -691,8 +691,8 @@
 
 /* The open lesson in the list: a quiet tint, like the sidebar's current page, not a solid slab. */
 .av-page .av-picker__lesson[aria-current="page"] {
-  background: color-mix(in oklab, var(--bb-primary, #5a3fd8) 10%, var(--bb-card));
-  color: var(--bb-primary, #5a3fd8);
+  background: color-mix(in oklab, var(--bb-primary, #2742a5) 10%, var(--bb-card));
+  color: var(--bb-primary, #2742a5);
   border-radius: 8px;
 }
 .av-page .av-picker__lesson {
@@ -720,14 +720,14 @@
   height: 48px;
   margin-bottom: 1rem;
   border-radius: 12px;
-  background: color-mix(in oklab, #5a3fd8 9%, var(--bb-card));
-  color: #5a3fd8;
+  background: color-mix(in oklab, #2742a5 9%, var(--bb-card));
+  color: #2742a5;
 }
 .av-page .ah-signin__title {
   margin: 0;
   color: var(--bb-foreground);
-  font-size: 1.25rem;
-  font-weight: 650;
+  font-size: var(--text-scale-xl);
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
@@ -814,4 +814,52 @@
   .av-page .ah-signin.is-checking .ah-signin__icon {
     animation: none;
   }
+}
+
+/* ------------------------------------------------------------------ Bloom (10 Nov)
+   The mascot gallery is a page of its own outside the admin, with its own title, a
+   wider gutter and a centred column. Inside the admin it sits on the shell's gutter
+   under the shared page title, so its own title and intro are not drawn twice, and
+   its panel titles land on the 16 step. The type drawn inside the mascot itself (the
+   charge badge, the XP chip) is left as it ships: this page exists to check it. */
+.av-page .ab-bloom {
+  min-width: 0;
+}
+.av-page .ab-bloom__sub {
+  margin: 0 0 1rem;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-sm);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.av-page .ab-bloom__body > div {
+  min-height: 0;
+  padding: 0 0 2rem;
+  background: none;
+}
+.av-page .ab-bloom__body > div > header > :is(h1, p) {
+  display: none;
+}
+.av-page .ab-bloom__body > div > header > label {
+  margin-top: 0;
+  font-weight: 500;
+}
+.av-page .ab-bloom__body > div > :is(header, div) {
+  max-width: none;
+  margin-inline: 0;
+}
+.av-page .ab-bloom__body > div > div {
+  margin-top: 1rem;
+  gap: 1rem;
+}
+.av-page .ab-bloom__body section {
+  border-radius: 12px;
+}
+.av-page .ab-bloom__body section > h2 {
+  font-size: var(--text-scale-base);
+  font-weight: 600;
+}
+.av-page .ab-bloom__body p:is([class~="text-scale-lg"]) {
+  font-size: var(--text-scale-base);
+  font-weight: 600;
 }

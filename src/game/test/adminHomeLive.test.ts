@@ -41,6 +41,8 @@ describe("live builders", () => {
     expect(f[2]!.count).toBeLessThanOrEqual(f[1]!.count);
   });
   it("today counts people active in the last 15 minutes", () => {
+    // 2026-12-02: restored to the committed 14:55 (five minutes before `now`). An uncommitted
+    // edit had moved it to 13 Oct 20:52, which no "last 15 minutes" rule could count.
     const ev = [
       { user_id: "a", kind: "node_started", at: iso(new Date(2026, 9, 29, 14, 55)) },
       { user_id: "b", kind: "node_cleared", at: iso(new Date(2026, 9, 29, 9, 0)) },

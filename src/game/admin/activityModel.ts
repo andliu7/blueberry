@@ -180,3 +180,28 @@ export function classifyLoad(result: {
   if (code === "42501" || result.status === 401 || result.status === 403) return "denied";
   return "error";
 }
+
+/** How long the page waits on the session and the first read before it says so. */
+export const LOAD_TIMEOUT_MS = 8_000;
+
+/**
+ * The promise, or "timeout" if it has not settled in `ms`. A request that never
+ * answers (a dead connection, a paused project) used to leave the page on
+ * "Loading activity..." for good. A rejection reads as "timeout" too: either
+ * way nothing was read, and the page offers a retry.
+ */
+export function withTimeout<T>(work: PromiseLike<T>, ms: number = LOAD_TIMEOUT_MS): Promise<T | "timeout"> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve("timeout"), ms);
+    work.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      () => {
+        clearTimeout(timer);
+        resolve("timeout");
+      },
+    );
+  });
+}

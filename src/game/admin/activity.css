@@ -8,16 +8,14 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  max-width: 64rem;
-  padding: 1rem 1rem 2rem;
-}
-.aa-title {
-  margin: 0;
+  /* The admin shell (.ah-main) already sets the page width and gutter, as on every other admin page. */
+  min-width: 0;
+  padding: 0 0 2.5rem;
 }
 .aa-sub {
-  margin: 0.25rem 0 0;
+  margin: -0.5rem 0 0;
   color: var(--bb-muted-foreground);
-  font-weight: 500;
+  font-size: var(--text-scale-sm);
 }
 
 .aa-controls {

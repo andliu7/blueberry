@@ -54,9 +54,34 @@
    "more this way", and the end padding lets the last item scroll clear of the fade. */
 @media (max-width: 899.98px) {
   .ah-nav {
-    padding-right: 2.5rem;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    gap: 0.125rem;
+    padding-right: 2rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+  }
+  /* 9 Nov. At 390px the strip showed Home, Learners, Activity and then cut Lessons to
+     its first letter. The five pages now show as words only, so all five fit on a
+     390px phone, and Bloom, Settings and Open the app follow as icons. The first of
+     those sits under the fade, which is the cue that the strip scrolls. */
+  .ah-nav__link {
+    padding: 0 0.625rem;
+  }
+  .ah-nav__group.is-pages .ah-icon {
+    display: none;
+  }
+  .ah-nav__group.is-account .ah-nav__link {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0;
+  }
+  /* Still the link's name for a screen reader; only the eye loses it. */
+  .ah-nav__group.is-account .ah-nav__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 .ah-nav__brand,
@@ -976,7 +1001,7 @@ html[data-motion="reduced"] .ah *::before {
 }
 .ah-nc li {
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--ah-line, rgba(90, 63, 216, 0.14));
+  border-bottom: 1px solid var(--ah-line, rgba(39, 66, 165, 0.14));
 }
 .ah-nc li:last-child {
   border-bottom: 0;

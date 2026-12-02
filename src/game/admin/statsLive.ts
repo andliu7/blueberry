@@ -4,13 +4,14 @@
  * Same rule as adminHomeLive.ts: a staff session reads profiles, progress_events and
  * analytics_events through RLS today, and entitlements once the staff-read migration is
  * applied. Everything built here comes from rows a query returned. A part whose query
- * failed or returned nothing is reported as not live, and the board draws it as
- * "No data, example". Nothing here guesses.
+ * failed or returned nothing is reported as not live, and the board draws a no-data
+ * block in its place. Nothing here guesses.
  *
  * Pure builders first (tested in statsLive.test.ts), then the one fetch.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PATHWAY_UNITS } from "../demo/pathwayMap";
+import { withTimeout } from "./activityModel";
 import { fetchAll, termStart } from "./adminHomeLive";
 
 export interface Point {
@@ -205,20 +206,29 @@ export interface LiveStats {
 
 export type StatsResult = { ok: true; data: LiveStats; fetchedAt: Date } | { ok: false; reason: "no-supabase" | "signed-out" | "blocked" | "error" };
 
-export async function fetchStats(supabase: SupabaseClient | null, now: Date): Promise<StatsResult> {
+/**
+ * `timeoutMs` bounds the session check and the reads, each on its own clock (8 seconds
+ * by default, the same wait Activity uses). A request that never answers used to leave
+ * Learners on "Reading the figures" for good; now it reads as "error", and the page
+ * offers Try again.
+ */
+export async function fetchStats(supabase: SupabaseClient | null, now: Date, timeoutMs?: number): Promise<StatsResult> {
   if (supabase === null) return { ok: false, reason: "no-supabase" };
   try {
-    const { data: auth } = await supabase.auth.getUser();
-    if (!auth.user) return { ok: false, reason: "signed-out" };
+    const session = await withTimeout(supabase.auth.getUser(), timeoutMs);
+    if (session === "timeout") return { ok: false, reason: "error" };
+    if (!session.data.user) return { ok: false, reason: "signed-out" };
     const since90 = plus(sod(now), -90).toISOString();
     const since28 = plus(sod(now), -28).toISOString();
-    const [profs, evs, atts, sess, ents] = await Promise.all([
+    const reads = await withTimeout(Promise.all([
       fetchAll<ProfileLite>((a, b) => supabase.from("profiles").select("id,created_at").order("created_at", { ascending: false }).range(a, b)),
       fetchAll<EventLite>((a, b) => supabase.from("progress_events").select("user_id,kind,at").gte("at", since90).order("at", { ascending: false }).range(a, b)),
       fetchAll<{ at: string; node: string | null }>((a, b) => supabase.from("progress_events").select("at,node:event->>nodeId").eq("kind", "attempt").gte("at", plus(sod(now), -120).toISOString()).order("at", { ascending: false }).range(a, b)),
       fetchAll<SessionLite>((a, b) => supabase.from("analytics_events").select("session_id,device,occurred_at").gte("occurred_at", since28).order("occurred_at", { ascending: false }).range(a, b)),
       fetchAll<{ user_id: string; status: string; access_until: string | null }>((a, b) => supabase.from("entitlements").select("user_id,status,access_until").range(a, b)),
-    ]);
+    ]), timeoutMs);
+    if (reads === "timeout") return { ok: false, reason: "error" };
+    const [profs, evs, atts, sess, ents] = reads;
     if (profs.error && evs.error) return { ok: false, reason: "blocked" };
 
     const profileTimes = profs.rows.map((p) => p.created_at);

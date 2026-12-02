@@ -70,14 +70,14 @@ export const COLUMNS: ReadonlyArray<{ id: Column; label: string }> = [
 
 /** Label name to dot colour. A fixed small set keeps the board calm. */
 export const LABELS: ReadonlyArray<{ name: string; color: string }> = [
-  { name: "Lessons", color: "#5a3fd8" },
+  { name: "Lessons", color: "#2742a5" },
   { name: "Rewards", color: "#d98a00" },
   { name: "Design", color: "#d6457a" },
   { name: "Data", color: "#1c8f6a" },
   { name: "Tests", color: "#c2410c" },
   { name: "Money", color: "#0f7fb0" },
   { name: "Admin", color: "#6b7280" },
-  { name: "Mine", color: "#5a3fd8" },
+  { name: "Mine", color: "#2742a5" },
 ];
 const OWNERS = ["Andrew", "Claude"] as const;
 const labelColor = (name: string): string => LABELS.find((l) => l.name === name)?.color ?? "#6b7280";
@@ -119,7 +119,78 @@ export const SEED_TASKS: Task[] = [
   seed(29, "t29", "Energy diagrams, Keq and pKa questions", "Lessons", "todo", "Claude", 2),
   seed(30, "t30", "NMR and IR toolbar: range select, own image, zoom", "Lessons", "todo", "Claude", 2),
   seed(31, "t31", "Difficulty rules (easier or harder next), tested", "Lessons", "todo", "Claude", 2),
+  // 12 Nov: merged with the Jira board (blueberryapp.atlassian.net, project KAN). Each card's id and
+  // title carry its Jira key. KAN-76 to KAN-87 are the owner's own plan, put on Jira the same day.
+  seed(32, "kan-76", "KAN-76 Tab rail: Challenges and Shop on one level", "Design", "doing", "Claude", 2),
+  seed(33, "kan-77", "KAN-77 Shop polish: lit art wells, two overlaps", "Design", "doing", "Claude", 3),
+  seed(34, "kan-78", "KAN-78 Cards tab cleanup: no internal tags, answers fit", "Design", "doing", "Claude", 2),
+  seed(35, "kan-79", "KAN-79 Treasure chest is gold only", "Rewards", "done", "Claude"),
+  seed(36, "kan-80", "KAN-80 Loader: the 0-100 count on a cold load only", "Design", "doing", "Claude", 3),
+  seed(37, "kan-81", "KAN-81 First lesson with no account, sign up after", "Design", "todo", "Claude", 2),
+  seed(38, "kan-82", "KAN-82 Lesson text rewrite, Units 0 to 10", "Lessons", "doing", "Claude", 2),
+  seed(39, "kan-83", "KAN-83 Curriculum for Units 2 to 10: your sign-off", "Lessons", "doing", "Andrew", 2),
+  seed(40, "kan-84", "KAN-84 Unit 1 sign-off (about 179 placeholders)", "Lessons", "todo", "Andrew", 3),
+  seed(41, "kan-85", "KAN-85 Flashcards rebuilt per unit from real orgo decks", "Lessons", "todo", "Claude", 3),
+  seed(42, "kan-86", "KAN-86 Units re-ordered to the CHEM 241 syllabus", "Lessons", "todo", "Claude", 3),
+  seed(43, "kan-87", "KAN-87 Admin: staff see everything unlocked, edit what students see", "Admin", "doing", "Claude", 2),
+  // The team plan's own items, taken on while the owner works alone. Milestone M0, ready to build:
+  seed(44, "kan-71", "KAN-71 Rewrite the loading-screen test for the new loader rule", "Tests", "todo", "Claude", 2),
+  seed(45, "kan-19", "KAN-19 Check builds and tests before merging changes", "Tests", "todo", "Claude", 3),
+  seed(46, "kan-22", "KAN-22 Set up the test backend, prove private database access", "Data", "todo", "Claude", 2),
+  seed(47, "kan-74", "KAN-74 Publish a safe preview site on the test backend", "Data", "todo", "Claude", 3),
+  seed(48, "kan-20", "KAN-20 Agree what the app sends and saves", "Data", "todo", "Andrew", 3),
+  seed(49, "kan-21", "KAN-21 Test the trainer and lesson video on phones", "Tests", "todo", "Andrew", 3),
+  seed(50, "kan-32", "KAN-32 Pick the pilot mechanisms and their objectives", "Lessons", "todo", "Andrew", 2),
+  // Milestone M1, one complete lesson works:
+  seed(51, "kan-27", "KAN-27 Bug: record the answer the student actually submitted", "Data", "todo", "Claude", 2),
+  seed(52, "kan-28", "KAN-28 Check and save each answer, no duplicate credit", "Data", "todo", "Claude", 3),
+  seed(53, "kan-29", "KAN-29 Keep answers safe when the connection drops", "Data", "todo", "Claude", 3),
+  seed(54, "kan-31", "KAN-31 Continue the same progress on a second device", "Data", "todo", "Claude", 3),
+  seed(55, "kan-25", "KAN-25 Keep student data private, protect staff permissions", "Data", "doing", "Claude", 2),
+  seed(56, "kan-33", "KAN-33 Record the first mechanism video and its lesson package", "Lessons", "todo", "Andrew", 3),
+  seed(57, "kan-35", "KAN-35 Play the first video and transcript inside the lesson", "Lessons", "todo", "Claude", 3),
+  seed(58, "kan-34", "KAN-34 Publish each lesson with a revision number", "Data", "todo", "Claude", 4),
+  // Milestone M2, the three that need the owner's word before anything is built:
+  seed(59, "kan-38", "KAN-38 Decide: $10 once, or the Pro and semester pass in the code", "Money", "todo", "Andrew", 2),
+  seed(60, "kan-72", "KAN-72 Decide whether the pilot includes AI, and cap its cost", "Money", "todo", "Andrew", 3),
+  seed(61, "kan-48", "KAN-48 Report a confusing lesson or a technical problem", "Admin", "todo", "Claude", 4),
+  // 2 Dec 2026: brought up to date with the 29 Nov to 2 Dec work. Seeds are added once per browser
+  // (SEEDED_KEY), so a board that already has a card keeps its own column.
+  seed(62, "d1", "Brand colour: violet to blueberry dark blue, site wide", "Design", "done", "Claude"),
+  seed(63, "d2", "Tab title just Blueberry (Orgo II when taking it)", "Design", "done", "Claude"),
+  seed(64, "d3", "Home-screen icon: Bloom on sky blue", "Design", "done", "Claude"),
+  seed(65, "d4", "Loader: Bloom lands on its shadow, count never clipped", "Design", "done", "Claude"),
+  seed(66, "d5", "Coin payouts in the site font", "Design", "done", "Claude"),
+  seed(67, "d6", "Fuller sound, no more hollow chimes", "Design", "done", "Claude"),
+  seed(68, "d7", "Course map names the section you scrolled into", "Design", "done", "Claude"),
+  seed(69, "d8", "Coins, energy and streak open popups, no zoom", "Design", "done", "Claude"),
+  seed(70, "d9", "Admin screens fit a phone", "Admin", "done", "Claude"),
+  seed(71, "d10", "Syllabus import reads the summer McMurry syllabus (112 of 112)", "Data", "done", "Claude"),
+  seed(72, "d11", "Text sweep (humanizer v4) on site and game screens", "Lessons", "done", "Claude"),
+  seed(73, "d12", "Orgo II units 2-10 and 13: lessons, stage quizzes, order", "Lessons", "doing", "Claude", 1),
+  seed(74, "d13", "Gauntlet 3: Focus tab, reaction drill, Cards vs Quizlet, practice ladder", "Design", "doing", "Claude", 2),
+  seed(75, "d14", "Sandbox and stereocenter question: finish the report", "Lessons", "doing", "Claude", 2),
+  seed(76, "d15", "Loading skeletons match each page", "Design", "doing", "Claude", 3),
+  seed(77, "d16", "Native app: Android built, iPhone waits on the Mac build server", "Data", "doing", "Claude", 2),
+  seed(78, "d17", "Sandbox bottom right, side menu, focus circle, slide, swipe-down search", "Design", "todo", "Claude", 2),
+  seed(79, "d18", "Book picker on the syllabus screen", "Data", "todo", "Claude", 3),
+  seed(80, "d19", "Connect app blocking to the Focus tab", "Data", "todo", "Claude", 2),
+  seed(81, "d20", "Text sweep on lessons, cards, focus and sandbox", "Lessons", "todo", "Claude", 3),
+  seed(82, "d21", "Whole test suite green, merge to main, deploy", "Tests", "todo", "Claude", 2),
+  seed(83, "d22", "Decide: push the native branch to the Mac build server", "Data", "todo", "Andrew", 2),
+  seed(84, "d23", "Decide: Google sign-in in the app, Play review route, widget face", "Data", "todo", "Andrew", 3),
+  seed(85, "d24", "Join the Apple developer program for TestFlight and blocking", "Money", "todo", "Andrew", 3),
+  seed(86, "d25", "Save your comments on the loading quotes", "Design", "todo", "Andrew", 4),
 ];
+
+/**
+ * Seed cards a Jira card replaced on 12 Nov, so the same job is not on the board twice. They stay
+ * in SEED_TASKS (older saved boards and tests name them) but no board shows them any more.
+ * t5 red tests -> KAN-71, t7 Unit 1 sign-off -> KAN-84, t9 side tabs -> KAN-76,
+ * t14 feedback feature -> KAN-48, t15 Stripe for the shop -> KAN-38, t27 Units 2 and 3 -> KAN-83.
+ */
+export const RETIRED_SEEDS: ReadonlySet<string> = new Set(["t5", "t7", "t9", "t14", "t15", "t27"]);
+const live = (tasks: readonly Task[]): Task[] => tasks.filter((t) => !RETIRED_SEEDS.has(t.id));
 
 const SEEDED_KEY = "blueberry.admin.tasks.seeded.v1";
 /** Seed cards that existed before seeded ids were tracked; once deleted they stay deleted. */
@@ -129,8 +200,8 @@ const FIRST_SEEDS = 21;
 export function withNewSeeds(tasks: Task[], seeded: readonly string[]): { tasks: Task[]; seeded: string[] } {
   const have = new Set(tasks.map((t) => t.id));
   let n = tasks.reduce((m, t) => Math.max(m, t.num ?? 0), 0);
-  const fresh = SEED_TASKS.filter((t) => !have.has(t.id) && !seeded.includes(t.id)).map((t) => ({ ...t, num: ++n }));
-  return { tasks: [...tasks, ...fresh], seeded: SEED_TASKS.map((t) => t.id) };
+  const fresh = live(SEED_TASKS).filter((t) => !have.has(t.id) && !seeded.includes(t.id)).map((t) => ({ ...t, num: ++n }));
+  return { tasks: [...live(tasks), ...fresh], seeded: SEED_TASKS.map((t) => t.id) };
 }
 function seedCards(tasks: Task[]): Task[] {
   let seeded: string[] = SEED_TASKS.slice(0, FIRST_SEEDS).map((t) => t.id);
@@ -205,12 +276,12 @@ function load(): Task[] {
       const kept = SEED_TASKS.map((t) => (moved.has(t.id) ? { ...t, column: moved.get(t.id)!.column, due: moved.get(t.id)!.due } : t));
       const mine = old.filter((t) => !SEED_TASKS.some((s) => s.id === t.id));
       let n = SEED_TASKS.length;
-      return [...mine.map((t) => ({ ...t, num: ++n, owner: t.owner ?? "Andrew" })), ...kept];
+      return [...mine.map((t) => ({ ...t, num: ++n, owner: t.owner ?? "Andrew" })), ...live(kept)];
     }
   } catch {
     /* blocked or broken: start from the seed */
   }
-  return SEED_TASKS;
+  return live(SEED_TASKS);
 }
 
 const dueText = (k: string): string => fromKey(k).toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -442,8 +513,9 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
   return (
     <section ref={root} className={`tb${embedded ? " tb--embedded" : ""}`} id="ah-tasks" aria-labelledby={`${uid}-h`}>
       <header className="tb-head">
-        <h2 id={`${uid}-h`} className="tb-title">
-          Tasks
+        {/* As a page the title is the shared page head above the tabs (TaskBoard below); here it only names the region. */}
+        <h2 id={`${uid}-h`} className={embedded ? "tb-title" : "tb-sr"}>
+          {embedded ? "Tasks" : "Board"}
         </h2>
         <label className="tb-search">
           <span className="tb-sr">Search tasks</span>
@@ -875,19 +947,30 @@ export function TaskSummary({ limit = 5 }: { limit?: number }) {
   );
 }
 
-/** The board, plus a Projects view for the gauntlet loops. The card on the admin home stays the board alone. */
+/**
+ * The board, plus a Projects view for the gauntlet loops. The card on the admin home stays the board alone.
+ * As a page it opens like every other admin page: the title, then a row of underline tabs.
+ */
+const VIEWS = [
+  ["board", "Board"],
+  ["projects", "Projects"],
+] as const;
+type TaskView = (typeof VIEWS)[number][0];
+
 export default function TaskBoard({ embedded = false, onDueDates }: { embedded?: boolean; onDueDates?: (dates: Date[]) => void }) {
-  const [view, setView] = useState<"board" | "projects">("board");
+  const [view, setView] = useState<TaskView>("board");
   if (embedded) return <TaskBoardCards embedded onDueDates={onDueDates} />;
   return (
     <div className="tb-views">
-      <div className="tb-viewtabs" role="group" aria-label="Task views">
-        <button type="button" className="tb-tab" aria-pressed={view === "board"} onClick={() => setView("board")}>
-          Board
-        </button>
-        <button type="button" className="tb-tab" aria-pressed={view === "projects"} onClick={() => setView("projects")}>
-          Projects
-        </button>
+      <header className="ah-page-head">
+        <h1 className="ah-page-title">Tasks</h1>
+      </header>
+      <div className="ah-tabs" role="tablist" aria-label="Task views">
+        {VIEWS.map(([id, label]) => (
+          <button key={id} type="button" role="tab" className="ah-tabs__tab" aria-selected={view === id} onClick={() => setView(id)}>
+            {label}
+          </button>
+        ))}
       </div>
       {view === "board" ? <TaskBoardCards onDueDates={onDueDates} /> : <TaskProjects />}
     </div>

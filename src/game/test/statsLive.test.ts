@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { attemptsByUnit, bestJoinTime, deviceShare, firstPerSession, medianDaysToFirstLesson, monthlySignups, retentionAt, sessionsByHour, signupSeries } from "../admin/statsLive";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { attemptsByUnit, bestJoinTime, deviceShare, fetchStats, firstPerSession, medianDaysToFirstLesson, monthlySignups, retentionAt, sessionsByHour, signupSeries } from "../admin/statsLive";
 
 const now = new Date(2026, 9, 29, 15, 0);
 const iso = (y: number, m: number, d: number, h = 12) => new Date(y, m, d, h).toISOString();
@@ -63,5 +64,24 @@ describe("stats builders", () => {
     const m = monthlySignups([iso(2026, 0, 5), iso(2026, 0, 6), iso(2025, 0, 6)], 2026);
     expect(m[0]).toBe(2);
     expect(m.reduce((a, b) => a + b, 0)).toBe(2);
+  });
+  // Learners sat on "Reading the figures" for good when a request never answered.
+  it("gives up on a session check that never answers, and says error so the page offers a retry", async () => {
+    const never = new Promise<never>(() => {});
+    const hung = { auth: { getUser: () => never } } as unknown as SupabaseClient;
+    expect(await fetchStats(hung, now, 20)).toEqual({ ok: false, reason: "error" });
+  });
+  it("gives up on reads that never answer", async () => {
+    const never = new Promise<never>(() => {});
+    const chain: Record<string, unknown> = {};
+    for (const k of ["select", "order", "gte", "eq"]) chain[k] = () => chain;
+    chain.range = () => never;
+    const hung = { auth: { getUser: async () => ({ data: { user: { id: "u1" } } }) }, from: () => chain } as unknown as SupabaseClient;
+    expect(await fetchStats(hung, now, 20)).toEqual({ ok: false, reason: "error" });
+  });
+  it("still reports signed out and no database at once", async () => {
+    const out = { auth: { getUser: async () => ({ data: { user: null } }) } } as unknown as SupabaseClient;
+    expect(await fetchStats(out, now, 20)).toEqual({ ok: false, reason: "signed-out" });
+    expect(await fetchStats(null, now)).toEqual({ ok: false, reason: "no-supabase" });
   });
 });

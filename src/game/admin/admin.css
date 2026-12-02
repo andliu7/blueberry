@@ -516,7 +516,8 @@ a.av-bar__lessons {
 }
 .pd-slide__title {
   margin: 0 0 0.75rem;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  /* The admin scale's top two steps (24, 28). Present mode sets its own, larger, below. */
+  font-size: clamp(1.5rem, 3vw, 1.75rem);
   line-height: 1.15;
 }
 .pd-slide__lead {
@@ -530,7 +531,7 @@ a.av-bar__lessons {
   gap: 0.75rem;
   margin: 0;
   padding-left: 1.5rem;
-  font-size: 1.125rem;
+  font-size: var(--text-scale-base);
   font-weight: 600;
   line-height: 1.45;
 }

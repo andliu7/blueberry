@@ -5,9 +5,8 @@
  * AdminGate, so a non-staff visitor never reaches it. Both boards are lazy, so
  * neither is in the #/app entry chunk, and only the tab on screen is fetched.
  *
- * Both show labelled sample data until a staff-only server function exists (the
- * analytics_* views are revoked from the API roles on purpose); each board's
- * header comment documents the contract that function must fill.
+ * Neither prints a figure it did not read. With nothing read, Learners shows one
+ * block that says why (StatsBoard.tsx, LearnersEmpty) and the Growth tab is not drawn.
  */
 import { lazy, Suspense, useState } from "react";
 import type { LiveStats } from "./statsLive";

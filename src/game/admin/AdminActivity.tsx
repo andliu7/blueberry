@@ -15,7 +15,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase";
 import { PATHWAY_UNITS } from "../demo/pathwayMap";
-import { Press } from "../app/ui/Press";
 import {
   activityRows,
   classifyLoad,
@@ -25,7 +24,9 @@ import {
   type EventRow,
   type LoadState,
   type ProfileRow,
+  withTimeout,
 } from "./activityModel";
+import { SignInState, type FailReason, type PreviewLine } from "./honesty";
 import "./activity.css";
 
 const WINDOW_MS = 48 * 60 * 60 * 1000;
@@ -36,7 +37,34 @@ const MIGRATIONS =
   "supabase/migrations/20261023120000_progress_events.sql and 20261024163000_progress_events_staff_read.sql";
 
 /** Everything the screen can be showing, besides the table itself. */
-export type Notice = LoadState | "no-supabase" | "loading" | "empty" | "own-only";
+export type Notice = LoadState | "no-supabase" | "signed-out" | "timeout" | "loading" | "empty" | "own-only";
+
+/** What the page shows once it can read, listed in the sign-in block so the empty page still says what it is for. */
+export const ACTIVITY_PREVIEW: readonly PreviewLine[] = [
+  { id: "runs", label: "Lesson runs", detail: "Who opened which lesson in the last 48 hours, newest first" },
+  { id: "status", label: "Status", detail: "Cleared, in progress, or left after 30 minutes of silence" },
+  { id: "first", label: "First try", detail: "Questions right on the first attempt, out of those answered" },
+  { id: "accounts", label: "Accounts", detail: "Pick the accounts to watch, such as a TA's test accounts" },
+];
+
+/**
+ * The states with nothing read and nothing to pick: no session, no Supabase, a read that never
+ * answered, and the first check. They take the whole page, the same block Learners draws, so
+ * the picker and the refresh row are not offered when they could only fail.
+ */
+export function gateReason(notice: Notice): FailReason | null | undefined {
+  if (notice === "loading") return null;
+  if (notice === "signed-out" || notice === "no-supabase") return notice;
+  if (notice === "timeout") return "error";
+  return undefined;
+}
+
+/** The whole-page block for those states. Exported for the markup test. */
+export function ActivityGate({ notice, onRetry }: { readonly notice: Notice; readonly onRetry?: () => void }) {
+  const reason = gateReason(notice);
+  if (reason === undefined) return null;
+  return <SignInState reason={reason} onRetry={onRetry} title="Sign in to see lesson activity" preview={ACTIVITY_PREVIEW} />;
+}
 
 const titles = new Map(PATHWAY_UNITS.flatMap((unit) => unit.nodes.map((node) => [node.id, node.title] as const)));
 const titleFor = (id: string) => titles.get(id) ?? null;
@@ -73,6 +101,14 @@ export function ActivityNotice({ notice }: { readonly notice: Notice }) {
       return <p className="aa-note">Loading activity...</p>;
     case "no-supabase":
       return <p className="aa-note">Supabase is not configured in this build, so there is no account activity to read.</p>;
+    case "signed-out":
+      return <p className="aa-note">No staff session, so there is no activity to read. Sign in with a staff account.</p>;
+    case "timeout":
+      return (
+        <p className="aa-note aa-note--warn" role="alert">
+          The read did not answer in time. Nothing is shown until it succeeds.
+        </p>
+      );
     case "not-applied":
       return (
         <p className="aa-note aa-note--warn" role="alert">
@@ -213,11 +249,31 @@ export default function AdminActivity() {
   };
 
   const refresh = useCallback(async () => {
-    const supabase: SupabaseClient | null = await getSupabase();
+    // Every wait is bounded: a session check or a read that never answers ends in a
+    // state with a retry, not in "Loading activity..." for good (critic, 9 Nov).
+    const supabase = await withTimeout<SupabaseClient | null>(getSupabase());
+    if (supabase === "timeout") {
+      setNotice("timeout");
+      return;
+    }
     if (supabase === null) {
       setNotice("no-supabase");
       return;
     }
+    // The session first: signed out, RLS answers with zero rows and no error, which
+    // used to read as "no activity". getSession reads local storage, no request.
+    const session = await withTimeout(supabase.auth.getSession());
+    if (session === "timeout") {
+      setNotice("timeout");
+      return;
+    }
+    const user = session.data.session?.user ?? null;
+    if (user === null) {
+      setMe(null);
+      setNotice("signed-out");
+      return;
+    }
+    setMe(user.id);
     let query = supabase
       .from("progress_events")
       .select("user_id,id,kind,at,event")
@@ -226,7 +282,11 @@ export default function AdminActivity() {
       .order("seq", { ascending: false })
       .limit(LIMIT);
     if (picked.length > 0) query = query.in("user_id", picked);
-    const result = await query;
+    const result = await withTimeout(query);
+    if (result === "timeout") {
+      setNotice("timeout");
+      return;
+    }
     const state = classifyLoad(result);
     setUpdated(new Date().toISOString());
     if (state !== "ok") {
@@ -242,21 +302,20 @@ export default function AdminActivity() {
     setNotice(ownOnly ? "own-only" : data.length === 0 ? "empty" : "ok");
   }, [picked, me]);
 
-  // Profiles and the viewer's own id, once: the picker's list, and the names in the table.
+  // Profiles, once a session is known: the picker's list, and the names in the table.
   useEffect(() => {
+    if (me === null) return;
     let live = true;
     void (async () => {
       const supabase = await getSupabase();
       if (supabase === null || !live) return;
-      const { data: auth } = await supabase.auth.getUser();
-      if (live) setMe(auth.user?.id ?? null);
       const { data } = await supabase.from("profiles").select("id,full_name,email").order("full_name");
       if (live && data) setProfiles(data as ProfileRow[]);
     })();
     return () => {
       live = false;
     };
-  }, []);
+  }, [me]);
 
   // Polling in a useEffect: the interval is created when the picked accounts
   // change and cleared in the cleanup, so there is never more than one timer.
@@ -281,28 +340,44 @@ export default function AdminActivity() {
     [rows, profiles, updated, picked],
   );
 
+  const gated = gateReason(notice) !== undefined;
   return (
     <section className="aa-page" aria-label="Lesson activity">
-      <header className="aa-head">
-        <h1 className="bb-h1 aa-title">Lesson activity</h1>
-        <p className="aa-sub">
-          Lesson runs in the last 48 hours, newest first. Refreshes every 15 seconds while this tab is open.
-        </p>
+      {/* The shared admin page head: the title, with the page's one action beside it. */}
+      <header className="ah-page-head">
+        <h1 className="ah-page-title">Activity</h1>
+        {gated ? null : (
+          <div className="aa-refresh">
+            <span className="aa-updated" aria-live="polite">
+              {updated === null ? "Not loaded yet" : `Last updated ${new Date(updated).toLocaleTimeString()}`}
+            </span>
+            <button type="button" className="ah-primary" onClick={() => void refresh()}>
+              Refresh now
+            </button>
+          </div>
+        )}
       </header>
-      <div className="aa-controls">
-        <AccountPicker profiles={profiles} picked={picked} onChange={choose} />
-        <div className="aa-refresh">
-          <Press variant="secondary" size="sm" onClick={() => void refresh()}>
-            Refresh now
-          </Press>
-          <span className="aa-updated" aria-live="polite">
-            {updated === null ? "Not loaded yet" : `Last updated ${new Date(updated).toLocaleTimeString()}`}
-          </span>
-        </div>
-      </div>
-      {/* Rows can load and still hold no lesson runs (only chests or spends): that reads as empty too. */}
-      <ActivityNotice notice={notice === "ok" && runs.length === 0 ? "empty" : notice} />
-      {notice === "ok" || notice === "own-only" ? <ActivityTable rows={runs} /> : null}
+      {gated ? (
+        <ActivityGate
+          notice={notice}
+          onRetry={() => {
+            setNotice("loading");
+            void refresh();
+          }}
+        />
+      ) : (
+        <>
+          <p className="aa-sub">
+            Lesson runs in the last 48 hours, newest first. Refreshes every 15 seconds while this tab is open.
+          </p>
+          <div className="aa-controls">
+            <AccountPicker profiles={profiles} picked={picked} onChange={choose} />
+          </div>
+          {/* Rows can load and still hold no lesson runs (only chests or spends): that reads as empty too. */}
+          <ActivityNotice notice={notice === "ok" && runs.length === 0 ? "empty" : notice} />
+          {notice === "ok" || notice === "own-only" ? <ActivityTable rows={runs} /> : null}
+        </>
+      )}
     </section>
   );
 }

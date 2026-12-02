@@ -93,6 +93,7 @@ const STEP_LABEL: Readonly<Record<string, string>> = {
   sort: "Ordering ladder",
   poolSort: "Ordering ladder (pool)",
   poolKeq: "Typed pKa to Keq (pool)",
+  poolStereo: "Stereocenter walk (pool)",
   synthesis: "Synthesis gap",
   mechanism: "Mechanism trainer",
   resonance: "Resonance trainer",

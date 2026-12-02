@@ -31,7 +31,7 @@ describe("task board ordering", () => {
   });
 });
 
-import { withNewSeeds } from "../admin/TaskBoard";
+import { RETIRED_SEEDS, withNewSeeds } from "../admin/TaskBoard";
 import { PROJECTS, nodeStatus, projectProgress } from "../admin/gauntletProjects";
 
 describe("new seed cards", () => {
@@ -40,8 +40,19 @@ describe("new seed cards", () => {
     const seen = SEED_TASKS.slice(0, 21).map((t) => t.id);
     const out = withNewSeeds(old, seen);
     expect(out.tasks.some((t) => t.id === "t5")).toBe(false);
-    expect(out.tasks.filter((t) => t.id > "t21" && /^t(2[2-9]|3\d)$/.test(t.id))).toHaveLength(10);
+    // t27 is retired (KAN-83 replaced it on 12 Nov), so nine of t22 to t31 arrive.
+    expect(out.tasks.filter((t) => t.id > "t21" && /^t(2[2-9]|3\d)$/.test(t.id))).toHaveLength(9);
     expect(new Set(out.tasks.map((t) => t.num)).size).toBe(out.tasks.length);
+  });
+  it("puts the Jira cards on a saved board once and takes the cards they replaced off it", () => {
+    const saved = SEED_TASKS.filter((t) => /^t\d+$/.test(t.id));
+    const out = withNewSeeds(saved, saved.map((t) => t.id));
+    expect(out.tasks.filter((t) => t.id.startsWith("kan-"))).toHaveLength(30);
+    expect(out.tasks.every((t) => !t.id.startsWith("kan-") || t.title.startsWith(t.id.toUpperCase() + " "))).toBe(true);
+    expect(out.tasks.some((t) => RETIRED_SEEDS.has(t.id))).toBe(false);
+    // A Jira card he deleted stays deleted.
+    const again = withNewSeeds(out.tasks.filter((t) => t.id !== "kan-79"), out.seeded);
+    expect(again.tasks.some((t) => t.id === "kan-79")).toBe(false);
   });
 });
 

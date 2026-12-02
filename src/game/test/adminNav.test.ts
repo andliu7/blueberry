@@ -40,7 +40,20 @@ describe("admin navigation", () => {
   it("mounts every sidebar page inside the shell that holds Home", () => {
     const viewer = read("../admin/AdminViewer.tsx");
     for (const node of ["stats", "activity", "bloom", "lessons"]) {
-      expect(viewer).toContain(`page("${node}",`);
+      expect(viewer).toMatch(new RegExp(`page\\(\\s*"${node}",`));
     }
+  });
+
+  it("opens Tasks, Activity and Bloom with the shared page title, like Home, Learners and Lessons", () => {
+    const title = /<h1[^>]*className="ah-page-title"/;
+    expect(read("../admin/TaskBoard.tsx")).toMatch(title);
+    expect(read("../admin/AdminActivity.tsx")).toMatch(title);
+    // Bloom's gallery brings its own head; the admin draws the shared one and hides that.
+    const viewer = read("../admin/AdminViewer.tsx");
+    expect(viewer).toMatch(/className="ab-bloom"[\s\S]*?className="ah-page-title"[\s\S]*?<BerryGallery/);
+    expect(read("../admin/adminType.css")).toMatch(/\.ab-bloom__body > div > header > :is\(h1, p\) \{\s*display: none;/);
+    // Tasks: the title comes before its tabs, and the tabs are the shared underline row.
+    const tasks = read("../admin/TaskBoard.tsx");
+    expect(tasks.indexOf('className="ah-page-title"')).toBeLessThan(tasks.indexOf('className="ah-tabs"'));
   });
 });

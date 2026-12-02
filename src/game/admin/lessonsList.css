@@ -142,7 +142,7 @@
   padding: 0 0.5rem;
   border: 0;
   background: none;
-  color: var(--bb-primary-ink, #472ab4);
+  color: var(--bb-primary-ink, #1d3486);
   font-size: var(--text-scale-xs);
   font-weight: 600;
   cursor: pointer;
@@ -251,8 +251,8 @@
   color: #05690d;
 }
 .av-page .al-pill--pro {
-  background: #ebe7fb;
-  color: #472ab4;
+  background: #e4e9fb;
+  color: #1d3486;
 }
 .av-page .al-pill--warn {
   background: #fcedb9;
@@ -273,7 +273,7 @@
   align-items: center;
   gap: 0.25rem;
   min-height: 32px;
-  color: var(--bb-primary-ink, #472ab4);
+  color: var(--bb-primary-ink, #1d3486);
   font-weight: 600;
   text-decoration: none;
 }
@@ -557,7 +557,8 @@
 }
 .av-page .al-dmeta__id {
   align-self: center;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* One family in the admin (adminType.css). An id reads as an id from its place and tabular figures. */
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-scale-xs);
 }
 .av-page .al-narrow {

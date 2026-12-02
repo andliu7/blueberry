@@ -19,6 +19,7 @@
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
 import { getSupabase } from "@/lib/supabase";
+import { useAuth } from "@/lib/AuthContext";
 import type { DateRange } from "@/components/ui/calendar";
 import { hrefForAdmin, hrefForSettingsFromAdmin, hrefForTab } from "../app/routes";
 import {
@@ -221,8 +222,9 @@ export function SideNav({ current = "home", onPage: onPageIds }: { current?: str
     document.getElementById(id.replace("#", ""))?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
   };
 
-  const group = (label: string, items: NavItem[]) => (
-    <div className="ah-nav__group">
+  // `kind` is for the phone strip: pages show as words, account links as icons (adminHome.css).
+  const group = (label: string, items: NavItem[], kind: "pages" | "jumps" | "account") => (
+    <div className={`ah-nav__group is-${kind}`}>
       <p className="ah-nav__label">{label}</p>
       <ul>
         {items.map((it) => (
@@ -256,9 +258,9 @@ export function SideNav({ current = "home", onPage: onPageIds }: { current?: str
         </span>
         <span className="ah-nav__text ah-nav__name">Blueberry admin</span>
       </div>
-      {group("Overview", overview)}
-      {current === "home" && onPage.length > 0 ? group("On this page", onPage) : null}
-      {group("Account", account)}
+      {group("Overview", overview, "pages")}
+      {current === "home" && onPage.length > 0 ? group("On this page", onPage, "jumps") : null}
+      {group("Account", account, "account")}
       <button type="button" className="ah-nav__hide" aria-pressed={collapsed} onClick={toggle}>
         <Icon name="chevrons" />
         <span className="ah-nav__text">{collapsed ? "Show menu" : "Hide menu"}</span>
@@ -816,6 +818,10 @@ function PeriodBar({ period, preset, now, onPreset, onRange }: { period: Period;
 const REFRESH_MS = 30_000;
 
 export default function AdminHome({ data: injected }: { readonly data?: AdminHomeData }) {
+  // The greeting names whoever is signed in (profiles.display name), not a fixed person:
+  // two more staff are on the roster. With no name read it is just the greeting.
+  const { profileName } = useAuth();
+  const firstName = profileName?.trim().split(/\s+/)[0] ?? "";
   const [now, setNow] = useState(() => new Date());
   const [period, setPeriod] = useState<Period>(() => presetPeriod("30", new Date()));
   const [preset, setPreset] = useState<PresetId | null>("30");
@@ -860,7 +866,7 @@ export default function AdminHome({ data: injected }: { readonly data?: AdminHom
       <main className="ah-main" id="ah-main">
         <header className="ah-hello">
           <div>
-            <h1 className="ah-hello__title">{greeting()}, Andrew</h1>
+            <h1 className="ah-hello__title">{firstName === "" ? greeting() : `${greeting()}, ${firstName}`}</h1>
             <p className="ah-muted" id="ah-today">
               {isLive(data, "today")
                 ? `${data.today.learningNow.toLocaleString("en-US")} learning right now, ${data.today.activeToday.toLocaleString("en-US")} active today. `
