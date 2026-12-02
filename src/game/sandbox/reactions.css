@@ -1,0 +1,273 @@
+/*
+ * The sandbox's reaction mode (ReactionMode.tsx). Builds on sandbox.css
+ * (cards, chips, keys, views, sheet) and theme.css tokens only. Primary is
+ * --bb-primary (#2742a5); bonds forming are the primary, bonds breaking warn.
+ */
+.rxn {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 24px;
+}
+.rxn-how {
+  display: flex;
+  align-self: center;
+}
+.rxn-help {
+  margin: -4px 2px 0;
+  font-size: 0.85rem;
+  color: var(--bb-muted-foreground);
+}
+.rxn-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rxn-pick .sbx-chips {
+  min-width: 0;
+  flex: 1;
+}
+.rxn-pick__label {
+  flex: none;
+  width: 72px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--bb-muted-foreground);
+}
+.sbx-chip.is-quiet:not(.is-on) {
+  opacity: 0.55;
+}
+
+.rxn-result {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rxn-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.rxn-eq__op {
+  color: var(--bb-muted-foreground);
+}
+.rxn-eq__mol--q {
+  min-width: 2.2em;
+  text-align: center;
+  padding: 2px 10px;
+  border-radius: 10px;
+  border: 2px dashed color-mix(in srgb, var(--bb-border) 70%, transparent);
+  color: var(--bb-muted-foreground);
+}
+.rxn-eq__by {
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+.rxn-eq__arrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--bb-primary-ink);
+  line-height: 1.1;
+}
+.rxn-eq__over,
+.rxn-eq__under {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+  white-space: nowrap;
+}
+.rxn-eq__under {
+  color: var(--bb-primary-ink);
+}
+.rxn-outcomes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rxn-morph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.rxn-svg {
+  width: 100%;
+  max-width: 720px;
+  max-height: 320px;
+  overflow: visible;
+}
+.rxn-svg.is-fade {
+  animation: rxn-fade 200ms ease-out;
+}
+@keyframes rxn-fade {
+  from {
+    opacity: 0;
+  }
+}
+.rxn-svg__bond {
+  stroke: var(--bb-foreground);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  fill: none;
+}
+.rxn-svg__bond line {
+  stroke: inherit;
+}
+.rxn-svg__bond.is-forming {
+  stroke: var(--bb-primary-bright);
+  stroke-width: 3;
+}
+.rxn-svg__bond.is-breaking {
+  stroke: var(--warn);
+  stroke-dasharray: 3 4;
+}
+.rxn-svg__wedge {
+  fill: var(--bb-foreground);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.rxn-svg__label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  fill: var(--bb-foreground);
+  paint-order: stroke;
+  stroke: var(--bb-card);
+  stroke-width: 6px;
+}
+/* An ion's charge: smaller and raised beside its letters, so it never reads as a bond. */
+.rxn-svg__charge {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 12px;
+  fill: var(--bb-foreground);
+  paint-order: stroke;
+  stroke: var(--bb-card);
+  stroke-width: 4px;
+}
+.rxn-svg__hand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 13px;
+  fill: var(--bb-primary-ink);
+  paint-order: stroke;
+  stroke: var(--bb-card);
+  stroke-width: 5px;
+}
+.rxn-svg__plus {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  fill: var(--bb-muted-foreground);
+}
+
+.rxn-explain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bb-muted);
+}
+.rxn-explain p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.rxn-explain__why {
+  font-weight: 700;
+}
+.rxn-explain__stereo {
+  color: var(--bb-primary-ink);
+  font-weight: 700;
+}
+
+.rxn-models {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.rxn-models__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.rxn-models__side {
+  display: flex;
+}
+.rxn-models__labels {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.rxn-none,
+.rxn-push {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rxn-none h2,
+.rxn-push h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.rxn-none p,
+.rxn-push p {
+  margin: 0;
+}
+.rxn-push__way {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.rxn-push__way p {
+  flex: 1 1 240px;
+}
+.rxn-push > .sbx-key {
+  align-self: flex-start;
+}
+.rxn-trainer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bb-background);
+}
+.rxn-wait {
+  position: fixed;
+  inset: auto 0 24px;
+  text-align: center;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .rxn {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .rxn > .rxn-how,
+  .rxn > .sbx-bar,
+  .rxn > .rxn-none {
+    grid-column: 1 / -1;
+  }
+}

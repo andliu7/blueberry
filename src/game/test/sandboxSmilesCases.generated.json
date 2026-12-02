@@ -1,0 +1,2054 @@
+{
+ "rdkit": "2026.03.5",
+ "cases": [
+  {
+   "smiles": "O[C@H](C)CC",
+   "from": "butan-2-ol-a",
+   "form": "self",
+   "expect": {
+    "id": "butan-2-ol-a",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C[C@@H](O)CC",
+   "from": "butan-2-ol-a",
+   "form": "self",
+   "expect": {
+    "id": "butan-2-ol-a",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@H](CC)(C)O",
+   "from": "butan-2-ol-a",
+   "form": "self",
+   "expect": {
+    "id": "butan-2-ol-a",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C)[C@H](O)C",
+   "from": "butan-2-ol-a",
+   "form": "self",
+   "expect": {
+    "id": "butan-2-ol-a",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@H](C)(O)CC",
+   "from": "butan-2-ol-a",
+   "form": "self",
+   "expect": {
+    "id": "butan-2-ol-a",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC[C@@H](C)O",
+   "from": "butan-2-ol-a",
+   "form": "self",
+   "expect": {
+    "id": "butan-2-ol-a",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "O[C@@H](C)CC",
+   "from": "butan-2-ol-a",
+   "form": "mirror",
+   "expect": {
+    "id": "butan-2-ol-b",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C[C@H](O)CC",
+   "from": "butan-2-ol-a",
+   "form": "mirror",
+   "expect": {
+    "id": "butan-2-ol-b",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@@H](CC)(C)O",
+   "from": "butan-2-ol-a",
+   "form": "mirror",
+   "expect": {
+    "id": "butan-2-ol-b",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C)[C@@H](O)C",
+   "from": "butan-2-ol-a",
+   "form": "mirror",
+   "expect": {
+    "id": "butan-2-ol-b",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@@H](C)(O)CC",
+   "from": "butan-2-ol-a",
+   "form": "mirror",
+   "expect": {
+    "id": "butan-2-ol-b",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC[C@H](C)O",
+   "from": "butan-2-ol-a",
+   "form": "mirror",
+   "expect": {
+    "id": "butan-2-ol-b",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "OC(C)CC",
+   "from": "butan-2-ol-a",
+   "form": "flat",
+   "expect": {
+    "id": "butan-2-ol-flat",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC(O)CC",
+   "from": "butan-2-ol-a",
+   "form": "flat",
+   "expect": {
+    "id": "butan-2-ol-flat",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(CC)(C)O",
+   "from": "butan-2-ol-a",
+   "form": "flat",
+   "expect": {
+    "id": "butan-2-ol-flat",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C)C(O)C",
+   "from": "butan-2-ol-a",
+   "form": "flat",
+   "expect": {
+    "id": "butan-2-ol-flat",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C)(O)CC",
+   "from": "butan-2-ol-a",
+   "form": "flat",
+   "expect": {
+    "id": "butan-2-ol-flat",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CCC(C)O",
+   "from": "butan-2-ol-a",
+   "form": "flat",
+   "expect": {
+    "id": "butan-2-ol-flat",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "N[C@H](C(=O)O)C",
+   "from": "alanine",
+   "form": "self",
+   "expect": {
+    "id": "alanine",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@H](C)(C(=O)O)N",
+   "from": "alanine",
+   "form": "self",
+   "expect": {
+    "id": "alanine",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "OC(=O)[C@@H](N)C",
+   "from": "alanine",
+   "form": "self",
+   "expect": {
+    "id": "alanine",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(O)(=O)[C@@H](N)C",
+   "from": "alanine",
+   "form": "self",
+   "expect": {
+    "id": "alanine",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "O=C([C@H](C)N)O",
+   "from": "alanine",
+   "form": "self",
+   "expect": {
+    "id": "alanine",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C[C@H](N)C(=O)O",
+   "from": "alanine",
+   "form": "self",
+   "expect": {
+    "id": "alanine",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "N[C@@H](C(=O)O)C",
+   "from": "alanine",
+   "form": "mirror",
+   "expect": {
+    "id": "alanine",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "[C@@H](C)(C(=O)O)N",
+   "from": "alanine",
+   "form": "mirror",
+   "expect": {
+    "id": "alanine",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "OC(=O)[C@H](N)C",
+   "from": "alanine",
+   "form": "mirror",
+   "expect": {
+    "id": "alanine",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C(O)(=O)[C@H](N)C",
+   "from": "alanine",
+   "form": "mirror",
+   "expect": {
+    "id": "alanine",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "O=C([C@@H](C)N)O",
+   "from": "alanine",
+   "form": "mirror",
+   "expect": {
+    "id": "alanine",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C[C@@H](N)C(=O)O",
+   "from": "alanine",
+   "form": "mirror",
+   "expect": {
+    "id": "alanine",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "NC(C(=O)O)C",
+   "from": "alanine",
+   "form": "flat",
+   "expect": {
+    "id": "alanine",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(C)(C(=O)O)N",
+   "from": "alanine",
+   "form": "flat",
+   "expect": {
+    "id": "alanine",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "OC(=O)C(N)C",
+   "from": "alanine",
+   "form": "flat",
+   "expect": {
+    "id": "alanine",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(O)(=O)C(N)C",
+   "from": "alanine",
+   "form": "flat",
+   "expect": {
+    "id": "alanine",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "O=C(C(C)N)O",
+   "from": "alanine",
+   "form": "flat",
+   "expect": {
+    "id": "alanine",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC(N)C(=O)O",
+   "from": "alanine",
+   "form": "flat",
+   "expect": {
+    "id": "alanine",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "Br[C@H](C)CC",
+   "from": "bromobutane",
+   "form": "self",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C[C@@H](Br)CC",
+   "from": "bromobutane",
+   "form": "self",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@H](CC)(C)Br",
+   "from": "bromobutane",
+   "form": "self",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C)[C@H](Br)C",
+   "from": "bromobutane",
+   "form": "self",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@H](C)(Br)CC",
+   "from": "bromobutane",
+   "form": "self",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC[C@@H](C)Br",
+   "from": "bromobutane",
+   "form": "self",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "Br[C@@H](C)CC",
+   "from": "bromobutane",
+   "form": "mirror",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C[C@H](Br)CC",
+   "from": "bromobutane",
+   "form": "mirror",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "[C@@H](CC)(C)Br",
+   "from": "bromobutane",
+   "form": "mirror",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C(C)[C@@H](Br)C",
+   "from": "bromobutane",
+   "form": "mirror",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "[C@@H](C)(Br)CC",
+   "from": "bromobutane",
+   "form": "mirror",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CC[C@H](C)Br",
+   "from": "bromobutane",
+   "form": "mirror",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "BrC(C)CC",
+   "from": "bromobutane",
+   "form": "flat",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC(Br)CC",
+   "from": "bromobutane",
+   "form": "flat",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(CC)(C)Br",
+   "from": "bromobutane",
+   "form": "flat",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(C)C(Br)C",
+   "from": "bromobutane",
+   "form": "flat",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(C)(Br)CC",
+   "from": "bromobutane",
+   "form": "flat",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CCC(C)Br",
+   "from": "bromobutane",
+   "form": "flat",
+   "expect": {
+    "id": "bromobutane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CCC[C@H](CC)C",
+   "from": "methylhexane",
+   "form": "self",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C)C[C@@H](C)CC",
+   "from": "methylhexane",
+   "form": "self",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C[C@H](CC)C)C",
+   "from": "methylhexane",
+   "form": "self",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C[C@H](CCC)CC",
+   "from": "methylhexane",
+   "form": "self",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@@H](C)(CCC)CC",
+   "from": "methylhexane",
+   "form": "self",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CCC[C@@H](C)CC",
+   "from": "methylhexane",
+   "form": "self",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CCC[C@@H](CC)C",
+   "from": "methylhexane",
+   "form": "mirror",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C(C)C[C@H](C)CC",
+   "from": "methylhexane",
+   "form": "mirror",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C(C[C@@H](CC)C)C",
+   "from": "methylhexane",
+   "form": "mirror",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C[C@@H](CCC)CC",
+   "from": "methylhexane",
+   "form": "mirror",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "[C@H](C)(CCC)CC",
+   "from": "methylhexane",
+   "form": "mirror",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CCC[C@H](C)CC",
+   "from": "methylhexane",
+   "form": "mirror",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CCCC(CC)C",
+   "from": "methylhexane",
+   "form": "flat",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(C)CC(C)CC",
+   "from": "methylhexane",
+   "form": "flat",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(CC(CC)C)C",
+   "from": "methylhexane",
+   "form": "flat",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC(CCC)CC",
+   "from": "methylhexane",
+   "form": "flat",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(C)(CCC)CC",
+   "from": "methylhexane",
+   "form": "flat",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CCCC(C)CC",
+   "from": "methylhexane",
+   "form": "flat",
+   "expect": {
+    "id": "methylhexane",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "OC[C@@H](O)C=O",
+   "from": "glyceraldehyde",
+   "form": "self",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C([C@H](C=O)O)O",
+   "from": "glyceraldehyde",
+   "form": "self",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "O=C[C@@H](CO)O",
+   "from": "glyceraldehyde",
+   "form": "self",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "O[C@@H](C=O)CO",
+   "from": "glyceraldehyde",
+   "form": "self",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C([C@H](O)CO)=O",
+   "from": "glyceraldehyde",
+   "form": "self",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "O=C[C@H](O)CO",
+   "from": "glyceraldehyde",
+   "form": "self",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "OC[C@H](O)C=O",
+   "from": "glyceraldehyde",
+   "form": "mirror",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C([C@@H](C=O)O)O",
+   "from": "glyceraldehyde",
+   "form": "mirror",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "O=C[C@H](CO)O",
+   "from": "glyceraldehyde",
+   "form": "mirror",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "O[C@H](C=O)CO",
+   "from": "glyceraldehyde",
+   "form": "mirror",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C([C@@H](O)CO)=O",
+   "from": "glyceraldehyde",
+   "form": "mirror",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "O=C[C@@H](O)CO",
+   "from": "glyceraldehyde",
+   "form": "mirror",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "OCC(O)C=O",
+   "from": "glyceraldehyde",
+   "form": "flat",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(C(C=O)O)O",
+   "from": "glyceraldehyde",
+   "form": "flat",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "O=CC(CO)O",
+   "from": "glyceraldehyde",
+   "form": "flat",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "OC(C=O)CO",
+   "from": "glyceraldehyde",
+   "form": "flat",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(C(O)CO)=O",
+   "from": "glyceraldehyde",
+   "form": "flat",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "O=CC(O)CO",
+   "from": "glyceraldehyde",
+   "form": "flat",
+   "expect": {
+    "id": "glyceraldehyde",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C[C@H](C(=O)O)O",
+   "from": "lactic-acid",
+   "form": "self",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@H](O)(C(=O)O)C",
+   "from": "lactic-acid",
+   "form": "self",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "OC(=O)[C@@H](C)O",
+   "from": "lactic-acid",
+   "form": "self",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(O)(=O)[C@@H](C)O",
+   "from": "lactic-acid",
+   "form": "self",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "O=C([C@H](O)C)O",
+   "from": "lactic-acid",
+   "form": "self",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C[C@@H](O)C(=O)O",
+   "from": "lactic-acid",
+   "form": "self",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C[C@@H](C(=O)O)O",
+   "from": "lactic-acid",
+   "form": "mirror",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "[C@@H](O)(C(=O)O)C",
+   "from": "lactic-acid",
+   "form": "mirror",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "OC(=O)[C@H](C)O",
+   "from": "lactic-acid",
+   "form": "mirror",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C(O)(=O)[C@H](C)O",
+   "from": "lactic-acid",
+   "form": "mirror",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "O=C([C@@H](O)C)O",
+   "from": "lactic-acid",
+   "form": "mirror",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C[C@H](O)C(=O)O",
+   "from": "lactic-acid",
+   "form": "mirror",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CC(C(=O)O)O",
+   "from": "lactic-acid",
+   "form": "flat",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(O)(C(=O)O)C",
+   "from": "lactic-acid",
+   "form": "flat",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "OC(=O)C(C)O",
+   "from": "lactic-acid",
+   "form": "flat",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(O)(=O)C(C)O",
+   "from": "lactic-acid",
+   "form": "flat",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "O=C(C(O)C)O",
+   "from": "lactic-acid",
+   "form": "flat",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC(O)C(=O)O",
+   "from": "lactic-acid",
+   "form": "flat",
+   "expect": {
+    "id": "lactic-acid",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "O=C1CCC[C@@H](C)C1",
+   "from": "methylcyclohexanone",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1(=O)C[C@H](C)CCC1",
+   "from": "methylcyclohexanone",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C[C@H]1CC(CCC1)=O",
+   "from": "methylcyclohexanone",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1[C@@H](CCCC1=O)C",
+   "from": "methylcyclohexanone",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1C(C[C@@H](CC1)C)=O",
+   "from": "methylcyclohexanone",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C[C@@H]1CCCC(=O)C1",
+   "from": "methylcyclohexanone",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "O=C1CCC[C@H](C)C1",
+   "from": "methylcyclohexanone",
+   "form": "mirror",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1(=O)C[C@@H](C)CCC1",
+   "from": "methylcyclohexanone",
+   "form": "mirror",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C[C@@H]1CC(CCC1)=O",
+   "from": "methylcyclohexanone",
+   "form": "mirror",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1[C@H](CCCC1=O)C",
+   "from": "methylcyclohexanone",
+   "form": "mirror",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1C(C[C@H](CC1)C)=O",
+   "from": "methylcyclohexanone",
+   "form": "mirror",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C[C@H]1CCCC(=O)C1",
+   "from": "methylcyclohexanone",
+   "form": "mirror",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "O=C1CCCC(C)C1",
+   "from": "methylcyclohexanone",
+   "form": "flat",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1(=O)CC(C)CCC1",
+   "from": "methylcyclohexanone",
+   "form": "flat",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC1CC(CCC1)=O",
+   "from": "methylcyclohexanone",
+   "form": "flat",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1C(CCCC1=O)C",
+   "from": "methylcyclohexanone",
+   "form": "flat",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1C(CC(CC1)C)=O",
+   "from": "methylcyclohexanone",
+   "form": "flat",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC1CCCC(=O)C1",
+   "from": "methylcyclohexanone",
+   "form": "flat",
+   "expect": {
+    "id": "methylcyclohexanone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC1CCCCC1",
+   "from": "methylcyclohexane",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1CC(C)CCC1",
+   "from": "methylcyclohexane",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1CC(CCC1)C",
+   "from": "methylcyclohexane",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1CCC(CC1)C",
+   "from": "methylcyclohexane",
+   "form": "self",
+   "expect": {
+    "id": "methylcyclohexane",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC(O)C",
+   "from": "propan-2-ol",
+   "form": "self",
+   "expect": {
+    "id": "propan-2-ol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "OC(C)C",
+   "from": "propan-2-ol",
+   "form": "self",
+   "expect": {
+    "id": "propan-2-ol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC(C)O",
+   "from": "propan-2-ol",
+   "form": "self",
+   "expect": {
+    "id": "propan-2-ol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CCC(O)CC",
+   "from": "pentan-3-ol",
+   "form": "self",
+   "expect": {
+    "id": "pentan-3-ol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C(CC)O)C",
+   "from": "pentan-3-ol",
+   "form": "self",
+   "expect": {
+    "id": "pentan-3-ol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CCC(CC)O",
+   "from": "pentan-3-ol",
+   "form": "self",
+   "expect": {
+    "id": "pentan-3-ol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "OC(CC)CC",
+   "from": "pentan-3-ol",
+   "form": "self",
+   "expect": {
+    "id": "pentan-3-ol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C(O)CC)C",
+   "from": "pentan-3-ol",
+   "form": "self",
+   "expect": {
+    "id": "pentan-3-ol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(=O)(O)[C@@H](c1ccc(CC(C)C)cc1)C",
+   "from": "ibuprofen",
+   "form": "self",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@@H](c1ccc(CC(C)C)cc1)(C(=O)O)C",
+   "from": "ibuprofen",
+   "form": "self",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "c1([C@@H](C)C(O)=O)ccc(cc1)CC(C)C",
+   "from": "ibuprofen",
+   "form": "self",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "c1(CC(C)C)ccc([C@H](C(=O)O)C)cc1",
+   "from": "ibuprofen",
+   "form": "self",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "c1c([C@H](C(=O)O)C)ccc(c1)CC(C)C",
+   "from": "ibuprofen",
+   "form": "self",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "c1c(ccc(c1)CC(C)C)[C@@H](C)C(O)=O",
+   "from": "ibuprofen",
+   "form": "self",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC(C)Cc1ccc([C@@H](C)C(=O)O)cc1",
+   "from": "ibuprofen",
+   "form": "self",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC(C)CC1=CC=C([C@@H](C)C(=O)O)C=C1",
+   "from": "ibuprofen",
+   "form": "self",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(=O)(O)[C@H](c1ccc(CC(C)C)cc1)C",
+   "from": "ibuprofen",
+   "form": "mirror",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "[C@H](c1ccc(CC(C)C)cc1)(C(=O)O)C",
+   "from": "ibuprofen",
+   "form": "mirror",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "c1([C@H](C)C(O)=O)ccc(cc1)CC(C)C",
+   "from": "ibuprofen",
+   "form": "mirror",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "c1(CC(C)C)ccc([C@@H](C(=O)O)C)cc1",
+   "from": "ibuprofen",
+   "form": "mirror",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "c1c([C@@H](C(=O)O)C)ccc(c1)CC(C)C",
+   "from": "ibuprofen",
+   "form": "mirror",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "c1c(ccc(c1)CC(C)C)[C@H](C)C(O)=O",
+   "from": "ibuprofen",
+   "form": "mirror",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CC(C)Cc1ccc([C@H](C)C(=O)O)cc1",
+   "from": "ibuprofen",
+   "form": "mirror",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CC(C)CC1=CC=C([C@H](C)C(=O)O)C=C1",
+   "from": "ibuprofen",
+   "form": "mirror",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C(=O)(O)C(c1ccc(CC(C)C)cc1)C",
+   "from": "ibuprofen",
+   "form": "flat",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(c1ccc(CC(C)C)cc1)(C(=O)O)C",
+   "from": "ibuprofen",
+   "form": "flat",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "c1(C(C)C(O)=O)ccc(cc1)CC(C)C",
+   "from": "ibuprofen",
+   "form": "flat",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "c1(CC(C)C)ccc(C(C(=O)O)C)cc1",
+   "from": "ibuprofen",
+   "form": "flat",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "c1c(C(C(=O)O)C)ccc(c1)CC(C)C",
+   "from": "ibuprofen",
+   "form": "flat",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "c1c(ccc(c1)CC(C)C)C(C)C(O)=O",
+   "from": "ibuprofen",
+   "form": "flat",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+   "from": "ibuprofen",
+   "form": "flat",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC(C)CC1=CC=C(C(C)C(=O)O)C=C1",
+   "from": "ibuprofen",
+   "form": "flat",
+   "expect": {
+    "id": "ibuprofen",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1[C@H](C[C@H]([C@@H](C1)C(C)C)O)C",
+   "from": "menthol",
+   "form": "self",
+   "expect": {
+    "id": "menthol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C)([C@@H]1CC[C@@H](C)C[C@H]1O)C",
+   "from": "menthol",
+   "form": "self",
+   "expect": {
+    "id": "menthol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "O[C@@H]1C[C@H](C)CC[C@H]1C(C)C",
+   "from": "menthol",
+   "form": "self",
+   "expect": {
+    "id": "menthol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1[C@H](C)CC[C@H]([C@@H]1O)C(C)C",
+   "from": "menthol",
+   "form": "self",
+   "expect": {
+    "id": "menthol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@@H]1([C@@H](CC[C@@H](C)C1)C(C)C)O",
+   "from": "menthol",
+   "form": "self",
+   "expect": {
+    "id": "menthol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "O[C@H]1[C@@H](CC[C@H](C1)C)C(C)C",
+   "from": "menthol",
+   "form": "self",
+   "expect": {
+    "id": "menthol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@H]1O",
+   "from": "menthol",
+   "form": "self",
+   "expect": {
+    "id": "menthol",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1[C@@H](C[C@@H]([C@H](C1)C(C)C)O)C",
+   "from": "menthol",
+   "form": "mirror",
+   "expect": {
+    "id": "menthol",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C(C)([C@H]1CC[C@H](C)C[C@@H]1O)C",
+   "from": "menthol",
+   "form": "mirror",
+   "expect": {
+    "id": "menthol",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "O[C@H]1C[C@@H](C)CC[C@@H]1C(C)C",
+   "from": "menthol",
+   "form": "mirror",
+   "expect": {
+    "id": "menthol",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1[C@@H](C)CC[C@@H]([C@H]1O)C(C)C",
+   "from": "menthol",
+   "form": "mirror",
+   "expect": {
+    "id": "menthol",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "[C@H]1([C@H](CC[C@H](C)C1)C(C)C)O",
+   "from": "menthol",
+   "form": "mirror",
+   "expect": {
+    "id": "menthol",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "O[C@@H]1[C@H](CC[C@@H](C1)C)C(C)C",
+   "from": "menthol",
+   "form": "mirror",
+   "expect": {
+    "id": "menthol",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CC(C)[C@H]1CC[C@H](C)C[C@@H]1O",
+   "from": "menthol",
+   "form": "mirror",
+   "expect": {
+    "id": "menthol",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1C(CC(C(C1)C(C)C)O)C",
+   "from": "menthol",
+   "form": "flat",
+   "expect": {
+    "id": "menthol",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(C)(C1CCC(C)CC1O)C",
+   "from": "menthol",
+   "form": "flat",
+   "expect": {
+    "id": "menthol",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "OC1CC(C)CCC1C(C)C",
+   "from": "menthol",
+   "form": "flat",
+   "expect": {
+    "id": "menthol",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1C(C)CCC(C1O)C(C)C",
+   "from": "menthol",
+   "form": "flat",
+   "expect": {
+    "id": "menthol",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1(C(CCC(C)C1)C(C)C)O",
+   "from": "menthol",
+   "form": "flat",
+   "expect": {
+    "id": "menthol",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "OC1C(CCC(C1)C)C(C)C",
+   "from": "menthol",
+   "form": "flat",
+   "expect": {
+    "id": "menthol",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC1CCC(C(C)C)C(O)C1",
+   "from": "menthol",
+   "form": "flat",
+   "expect": {
+    "id": "menthol",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1C[C@H](C(C)=C)CCC=1C",
+   "from": "limonene",
+   "form": "self",
+   "expect": {
+    "id": "limonene",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1(=CC[C@@H](CC1)C(C)=C)C",
+   "from": "limonene",
+   "form": "self",
+   "expect": {
+    "id": "limonene",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC([C@H]1CC=C(C)CC1)=C",
+   "from": "limonene",
+   "form": "self",
+   "expect": {
+    "id": "limonene",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC1=CC[C@H](C(=C)C)CC1",
+   "from": "limonene",
+   "form": "self",
+   "expect": {
+    "id": "limonene",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "[C@H]1(C(=C)C)CC=C(C)CC1",
+   "from": "limonene",
+   "form": "self",
+   "expect": {
+    "id": "limonene",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1C=C(CC[C@H]1C(=C)C)C",
+   "from": "limonene",
+   "form": "self",
+   "expect": {
+    "id": "limonene",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C=C(C)[C@H]1CC=C(C)CC1",
+   "from": "limonene",
+   "form": "self",
+   "expect": {
+    "id": "limonene",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1C[C@@H](C(C)=C)CCC=1C",
+   "from": "limonene",
+   "form": "mirror",
+   "expect": {
+    "id": "limonene",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1(=CC[C@H](CC1)C(C)=C)C",
+   "from": "limonene",
+   "form": "mirror",
+   "expect": {
+    "id": "limonene",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CC([C@@H]1CC=C(C)CC1)=C",
+   "from": "limonene",
+   "form": "mirror",
+   "expect": {
+    "id": "limonene",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CC1=CC[C@@H](C(=C)C)CC1",
+   "from": "limonene",
+   "form": "mirror",
+   "expect": {
+    "id": "limonene",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "[C@@H]1(C(=C)C)CC=C(C)CC1",
+   "from": "limonene",
+   "form": "mirror",
+   "expect": {
+    "id": "limonene",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1C=C(CC[C@@H]1C(=C)C)C",
+   "from": "limonene",
+   "form": "mirror",
+   "expect": {
+    "id": "limonene",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C=C(C)[C@@H]1CC=C(C)CC1",
+   "from": "limonene",
+   "form": "mirror",
+   "expect": {
+    "id": "limonene",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1CC(C(C)=C)CCC=1C",
+   "from": "limonene",
+   "form": "flat",
+   "expect": {
+    "id": "limonene",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1(=CCC(CC1)C(C)=C)C",
+   "from": "limonene",
+   "form": "flat",
+   "expect": {
+    "id": "limonene",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC(C1CC=C(C)CC1)=C",
+   "from": "limonene",
+   "form": "flat",
+   "expect": {
+    "id": "limonene",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC1=CCC(C(=C)C)CC1",
+   "from": "limonene",
+   "form": "flat",
+   "expect": {
+    "id": "limonene",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1(C(=C)C)CC=C(C)CC1",
+   "from": "limonene",
+   "form": "flat",
+   "expect": {
+    "id": "limonene",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1C=C(CCC1C(=C)C)C",
+   "from": "limonene",
+   "form": "flat",
+   "expect": {
+    "id": "limonene",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C=C(C)C1CC=C(C)CC1",
+   "from": "limonene",
+   "form": "flat",
+   "expect": {
+    "id": "limonene",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1C(C(=CC[C@@H]1C(C)=C)C)=O",
+   "from": "carvone",
+   "form": "self",
+   "expect": {
+    "id": "carvone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1(=CC[C@H](C(=C)C)CC1=O)C",
+   "from": "carvone",
+   "form": "self",
+   "expect": {
+    "id": "carvone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC([C@H]1CC=C(C)C(C1)=O)=C",
+   "from": "carvone",
+   "form": "self",
+   "expect": {
+    "id": "carvone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C(C)(=C)[C@H]1CC=C(C)C(C1)=O",
+   "from": "carvone",
+   "form": "self",
+   "expect": {
+    "id": "carvone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C=C([C@@H]1CC(=O)C(=CC1)C)C",
+   "from": "carvone",
+   "form": "self",
+   "expect": {
+    "id": "carvone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "CC([C@@H]1CC(=O)C(=CC1)C)=C",
+   "from": "carvone",
+   "form": "self",
+   "expect": {
+    "id": "carvone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C=C(C)[C@H]1CC=C(C)C(=O)C1",
+   "from": "carvone",
+   "form": "self",
+   "expect": {
+    "id": "carvone",
+    "relation": "same"
+   }
+  },
+  {
+   "smiles": "C1C(C(=CC[C@H]1C(C)=C)C)=O",
+   "from": "carvone",
+   "form": "mirror",
+   "expect": {
+    "id": "carvone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1(=CC[C@@H](C(=C)C)CC1=O)C",
+   "from": "carvone",
+   "form": "mirror",
+   "expect": {
+    "id": "carvone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CC([C@@H]1CC=C(C)C(C1)=O)=C",
+   "from": "carvone",
+   "form": "mirror",
+   "expect": {
+    "id": "carvone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C(C)(=C)[C@@H]1CC=C(C)C(C1)=O",
+   "from": "carvone",
+   "form": "mirror",
+   "expect": {
+    "id": "carvone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C=C([C@H]1CC(=O)C(=CC1)C)C",
+   "from": "carvone",
+   "form": "mirror",
+   "expect": {
+    "id": "carvone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "CC([C@H]1CC(=O)C(=CC1)C)=C",
+   "from": "carvone",
+   "form": "mirror",
+   "expect": {
+    "id": "carvone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C=C(C)[C@@H]1CC=C(C)C(=O)C1",
+   "from": "carvone",
+   "form": "mirror",
+   "expect": {
+    "id": "carvone",
+    "relation": "mirror"
+   }
+  },
+  {
+   "smiles": "C1C(C(=CCC1C(C)=C)C)=O",
+   "from": "carvone",
+   "form": "flat",
+   "expect": {
+    "id": "carvone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C1(=CCC(C(=C)C)CC1=O)C",
+   "from": "carvone",
+   "form": "flat",
+   "expect": {
+    "id": "carvone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC(C1CC=C(C)C(C1)=O)=C",
+   "from": "carvone",
+   "form": "flat",
+   "expect": {
+    "id": "carvone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C(C)(=C)C1CC=C(C)C(C1)=O",
+   "from": "carvone",
+   "form": "flat",
+   "expect": {
+    "id": "carvone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C=C(C1CC(=O)C(=CC1)C)C",
+   "from": "carvone",
+   "form": "flat",
+   "expect": {
+    "id": "carvone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CC(C1CC(=O)C(=CC1)C)=C",
+   "from": "carvone",
+   "form": "flat",
+   "expect": {
+    "id": "carvone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "C=C(C)C1CC=C(C)C(=O)C1",
+   "from": "carvone",
+   "form": "flat",
+   "expect": {
+    "id": "carvone",
+    "relation": "other"
+   }
+  },
+  {
+   "smiles": "CCO",
+   "from": null,
+   "form": "absent",
+   "expect": null
+  },
+  {
+   "smiles": "c1ccccc1",
+   "from": null,
+   "form": "absent",
+   "expect": null
+  },
+  {
+   "smiles": "CC(=O)O",
+   "from": null,
+   "form": "absent",
+   "expect": null
+  },
+  {
+   "smiles": "C[C@H](N)CC",
+   "from": null,
+   "form": "absent",
+   "expect": null
+  }
+ ]
+}

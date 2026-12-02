@@ -1,0 +1,275 @@
+/*
+ * The stereocenter walk question (StereoWalkQuestion.tsx). It reuses the
+ * sandbox's drawing and model (sandbox.css), so the atom colours and rings
+ * are set here the same way `.sbx` sets them. Tokens from theme.css only.
+ */
+.swq {
+  --sbx-o: #c2412f;
+  --sbx-n: var(--bb-primary-bright);
+  --sbx-br: #9a4a24;
+  --sbx-cl: #2f7d4f;
+  --sbx-f: #4f8a5b;
+  --sbx-s: #b88a12;
+  --sbx-right: var(--good);
+  --sbx-wrong: var(--bb-destructive);
+  --sbx-walk: var(--warn);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--bb-foreground);
+  font-family: var(--font-sans);
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+.dark .swq {
+  --sbx-o: #f07a68;
+  --sbx-br: #d98b5f;
+  --sbx-cl: #6fcf97;
+  --sbx-f: #8fd19e;
+  --sbx-s: #f0c94a;
+}
+
+.swq__name {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.swq__prompt {
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.swq__views {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bb-muted);
+}
+.swq__views button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--bb-muted-foreground);
+}
+.swq__views button[aria-selected="true"] {
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  box-shadow: 0 1px 0 var(--bb-border);
+}
+
+.swq__stage {
+  display: flex;
+  justify-content: center;
+  border: 2px solid var(--bb-border);
+  border-radius: 20px;
+  background: var(--bb-card);
+  padding: 8px;
+  min-height: 180px;
+}
+.swq__stage .sbx-2d {
+  max-height: min(260px, 38dvh);
+}
+.swq__model {
+  position: relative;
+  width: 100%;
+  max-width: min(360px, 46dvh);
+}
+.swq__model .sbx-3d {
+  display: block;
+  max-width: none;
+}
+.swq__arrow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.swq__arrow .swq__turn {
+  fill: none;
+  stroke: var(--bb-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: swq-draw 700ms ease-out forwards;
+}
+.swq__arrow marker path {
+  fill: var(--bb-primary);
+}
+
+/* The sets compared, side by side */
+.swq__sets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.swq__sets-head {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+.swq__sets-foot {
+  font-size: 0.8125rem;
+  color: var(--bb-muted-foreground);
+}
+.swq__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.swq-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 2px solid var(--sbx-walk);
+  background: color-mix(in srgb, var(--sbx-walk) 10%, var(--bb-card));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  animation: swq-in 220ms ease-out both;
+}
+.swq-chip--pick {
+  cursor: pointer;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--sbx-walk) 60%, var(--bb-border));
+}
+.swq-chip--pick:hover {
+  background: color-mix(in srgb, var(--sbx-walk) 18%, var(--bb-card));
+}
+.swq-chip--pick:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+.swq-chip--pick:focus-visible {
+  outline: 3px solid var(--bb-primary);
+  outline-offset: 2px;
+}
+
+.swq__note {
+  min-height: 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.swq__note--right {
+  color: var(--good);
+}
+.swq__note--wrong {
+  color: var(--bb-destructive);
+}
+.swq__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.swq__keys:empty {
+  display: none;
+}
+
+@keyframes swq-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes swq-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.swq--still .swq-chip,
+.swq--still .swq__turn {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .swq-chip,
+  .swq__turn {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The preview at #/app/gallery/stereo-walk (StereoWalkGallery.tsx). Development only. */
+.swg {
+  min-height: 100dvh;
+  background: var(--bb-background);
+  color: var(--bb-foreground);
+  font-family: var(--font-sans);
+  padding: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.swg__sub {
+  color: var(--bb-muted-foreground);
+  font-size: 0.9375rem;
+}
+.swg__picks {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-top: 8px;
+}
+.swg__pick {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--bb-border);
+  background: var(--bb-card);
+  font-weight: 800;
+  font-size: 0.875rem;
+}
+.swg__pick[aria-selected="true"] {
+  border-color: var(--bb-primary);
+  color: var(--bb-primary-ink);
+}
+.swg__parts {
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--bb-muted-foreground);
+}
+.swg__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+.swg__meta {
+  font-size: 0.8125rem;
+  color: var(--bb-muted-foreground);
+}
+.swg__again {
+  text-decoration: underline;
+  font-weight: 700;
+  color: var(--bb-primary-ink);
+}
+
+/* A tapped atom keeps its ring; the browser's square focus box shows for the keyboard only. */
+.swq .sbx-2d__atom:focus:not(:focus-visible),
+.swq .sbx-3d:focus:not(:focus-visible) {
+  outline: none;
+}
+.swq .sbx-2d__atom:focus-visible {
+  outline: 3px solid var(--bb-primary);
+  outline-offset: 2px;
+}
