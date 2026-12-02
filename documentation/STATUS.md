@@ -1,5 +1,54 @@
 # Status
 
+## 30 Nov (closed 2 Dec): Orgo II units built, uncommitted
+
+Owner, 30 Nov: finish the missing lessons, section quizzes, sections and reorders, naming
+lessons in Units 7 and 8, and Unit 13. Done as drafts, nothing committed (the seven 1 Dec commits
+on top of ab2aadd are other work). Playable lessons in Units 2-10 and 13 went from 142 to 177,
+and section quizzes from 0 to 37. Unit 13 has 5 lessons, 2 quizzes and an exam; its Fischer,
+anomers and quiz A wait on question 10. Every generator reruns byte for byte; tsc clean.
+Red tests caused by this work: testOuts and u1Pools (Unit 13 now has questions and an exam),
+nodeDifficulty (NODE_MOVES for u10-retro and the held u13 nodes), shopModel (no art for
+section-u4-3), berryCostume (mascot list lacks the u6 quizzes). Owner report, with every
+assumption to reverse and the URLs, is meant for `grignard/reports/units-nov30/REPORT.md`
+(handed to the run lead to save). Per-unit counts:
+`documentation/unit-plans/CURRICULUM-OVERVIEW.md`, "Built (30 Nov)".
+
+## 29 Nov: brand colour is dark blue, and the 19 Nov gauntlet is running again
+
+Owner, 29 Nov: "change the purple color to like a blueberry dark-blue color", "across the site".
+Done, uncommitted: `--bb-primary` is `#2742a5` (was `#5a3fd8`), ink `#1d3486`, edge `#142361`, lip
+`#1a2e75`. Every other violet in `src/` moved to the same blue at the same brightness (about 1,550
+replacements, 152 files) with `grignard/reports/gauntlet-nov19/blueberry_blue.py`; rerun it after
+the gauntlet, since builders may add violet. Left alone on purpose: periodic table colours, the
+mascot mark, the 3-D bot, shop art, confetti. Open: dark theme not looked at; the page colour named
+"Lavender" is now pale blue.
+
+The 19 Nov gauntlet (lesson parts, Unit 1 text, Bloom moments, onboarding + localhost test paywall)
+died mid-build on the usage limit. Restarted 29 Nov as wf_cf72bbfc-4ce; working files and the
+report live in `grignard/reports/gauntlet-nov19/`. Finished 30 Nov: Unit 1 text WON blind both
+orders; lessons, Bloom moments and onboarding did not win after 2 rounds (fresh unjudged pairs in
+`pairs/`). Security: no must-fix. Open owner questions and next-round targets are in REPORT.md there.
+
+## Jira and the gauntlet, 12 Nov
+
+The plan is on Jira too: https://blueberryapp.atlassian.net/jira/software/projects/KAN/list
+(project KAN). The owner's own work is KAN-76 to KAN-87 (tab rail, shop, cards, chest, loader,
+first lesson with no account, lesson text, curriculum, Unit 1 sign-off, flashcards, CHEM 241
+order, admin). The admin task board (`#/app/admin/tasks`, `SEED_TASKS` in
+`src/game/admin/TaskBoard.tsx`) carries the same cards by Jira key, plus the team plan's M0 and M1
+items the owner took on while he works alone. Six older cards a Jira card replaced are retired
+(`RETIRED_SEEDS`). When a piece changes state, change it in three places: here, the Jira issue,
+the seed card.
+
+9 Nov run (wf_5983cc9b-134, nothing committed): chest won. Tabs, shop, cards, admin, Units 0 to 2
+text and the curriculum lost after 3 rounds. Units 3 to 10 text and app copy never ran (agent
+cap). Unit 2 lost 7 premade flashcards when guide colons were removed. 12 Nov run
+(wf_e1b7903f-b44) continues all eleven from their gaps; results go here when it ends.
+
+Not decided, blocks payment work: Jira says $10 once (KAN-38, KAN-39); the code has Pro and a
+semester pass.
+
 ## Gauntlet run, 3 Nov
 
 Six pieces, four rounds each. One won. Work is committed locally, not pushed.

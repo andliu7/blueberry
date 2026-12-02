@@ -1,0 +1,39 @@
+# Security checklist
+
+Andrew's list of attacks to check Blueberry against (2026-11-13, first written for andliu.dev).
+Each item says what the attack is, whether it can reach Blueberry, and where to look. Nothing
+here has been tested yet: this is the list to work through, not a report.
+
+Blueberry's surface, for reference: a Vite/React app on static hosting, Supabase for auth
+(Google OAuth), Postgres with row-level security (`supabase/migrations`, `supabase/rls-tests`),
+edge functions (`supabase/functions`) and Apps Script (`apps-script/`).
+
+**Rule for testing:** test against a local Supabase (`supabase start`) or a branch, never the
+production project, and never with real students' data.
+
+| # | Attack | What it is | Applies to Blueberry? | Where to look |
+|---|---|---|---|---|
+| 1 | HTTP/2 rapid reset | Opening and instantly cancelling thousands of streams to overload a server | Handled by the host and Supabase's edge, not app code | Nothing to do in the repo |
+| 2 | 52-character username | The 2024 Okta bug: a login cache keyed on bcrypt(user ID + username + password); bcrypt ignores bytes past 72, so a long username meant the password was never checked | Only if any code hashes a combined string with bcrypt. Supabase Auth with Google does not | Grep for `bcrypt` in functions and Apps Script |
+| 3 | SAML bypass | Forged or re-wrapped single-sign-on assertions get accepted | Not unless SAML SSO is turned on in Supabase | `supabase/config.toml` |
+| 4 | No auth | An endpoint or table anyone can call without signing in | **Yes.** Every edge function and every table reachable with the anon key | Each function's first lines check the user's JWT; every table has RLS enabled |
+| 5 | Email spoofing | Mail sent as someone else, or form input that injects mail headers | If any function or Apps Script sends email built from user input | Apps Script `MailApp`/`GmailApp` calls; SPF, DKIM and DMARC on the sending domain |
+| 6 | GraphQL aliases | One request with hundreds of aliased operations to dodge rate limits | Only if `pg_graphql` is exposed. Supabase enables it by default | Disable the GraphQL endpoint if unused, or rate-limit it |
+| 7 | 2FA cold replay | A used or expired one-time code still works | Only if MFA is turned on | Supabase Auth MFA settings |
+| 8 | ReDoS | A regular expression that takes exponential time on crafted input | **Yes**, wherever user text meets a regex (answer checking, SMILES and name parsing, validators) | `packages/validators`, `packages/chem-core`; look for nested quantifiers like `(a+)+` |
+| 9 | JWT algorithm confusion | A server trusts the token's own `alg` field, so it accepts an unsigned token or one signed with the public key | Only in code that verifies JWTs by hand | Edge functions should use `supabase.auth.getUser()`, never decode the token themselves |
+| 10 | Request smuggling | The front and back servers disagree on where a request ends, so a hidden second request slips through | Handled by the host and Supabase | Nothing to do in the repo |
+| 11 | Cache poisoning | A cache stores an attacker's response and serves it to everyone | If a function sets public cache headers on per-user data | `Cache-Control` in `supabase/functions` |
+| 12 | Spoofed IP header | A rate limit trusts `X-Forwarded-For`, which the client can fake | If any function rate-limits by IP | Use the platform's real client IP header, not `X-Forwarded-For` |
+| 13 | RLS bypass | Row-level security skipped through views (they run as their owner), `security definer` functions, or the service-role key in the browser | **Yes, the most important one here** | Every `create view` needs `security_invoker = true`; every `security definer` function checks `auth.uid()` and sets `search_path`; grep `src/` for `service_role`; run `supabase/rls-tests` |
+| 14 | `Math.random` for tokens | It is predictable, so tokens made with it can be guessed | Check it is only used for visuals | `Math.random` appears in `Confetti.tsx`, `heart-burst.tsx`, `particle-button.tsx`, `quiz/simulate.ts`: all look visual or simulation, confirm none makes an ID or code. Use `crypto.randomUUID()` for anything secret |
+| 15 | Timing attack | Comparing a secret with `===` returns faster on an early mismatch and leaks it | Only where a function compares a secret (webhook signature, shared key) | Use a constant-time compare |
+| 16 | Padding oracle | Different errors for bad encryption padding let an attacker decrypt data | Only if the app encrypts with CBC itself | Grep for `AES-CBC`, `createDecipher` |
+| 17 | Prototype pollution | JSON containing `__proto__` gets merged into objects and changes behaviour everywhere | If user JSON (saved progress, authoring content, imports) is deep-merged | Deep-merge helpers, `Object.assign` on parsed input |
+| 18 | Template injection | User text interpreted as code or markup | **Yes** for markup: any `dangerouslySetInnerHTML`, SVG built from user text, or HTML email | Grep `dangerouslySetInnerHTML`, `innerHTML`; the molecule SVG renderer if it takes labels from input |
+| 19 | XXE file read | An XML parser follows external entities and reads server files | Only if something parses XML (CML or MOL imports) on a server | Import code |
+| 20 | WebSocket hijacking | Another site opens a socket using the visitor's session | If Supabase Realtime is used: channels must be authorised, not public | Realtime policies |
+| 21 | Unicode usernames (the Spotify bug) | Lookalike Unicode names normalise to an existing account's name | If display names or roster matching compare names | `roster_sync` migration: compare by user ID or lower-cased email, never by display name |
+
+**Start with:** 13 (RLS), 4 (no auth), 18 (injection) and 8 (ReDoS). They are the four that touch
+real student data or user input in Blueberry.

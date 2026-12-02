@@ -46,7 +46,7 @@ leaderboard.
 | Replay of a cleared node | 5 | Deliberately low. See the flat-rate constraint |
 | Challenge passed | 12 | PROPOSED 2026-09-30, owner to confirm. Priced as a review drill; see `XP_CHALLENGE_PASSED` in rules.ts |
 | Flashcard review run completed | 5 | Owner 2026-10-20: every lesson, quiz, practice run and review clear awards XP, and a card run was the one review that paid none. Same completed-run rules and daily cap as its diamonds. 5 is the replay rate, proposed. `XP_CARD_RUN` |
-| Chest opened | 0, or the chest's fixed XP | Only the onboarding gift pays XP (20). Chest XP counts toward the total and the stage, never toward the day's goal or the "Earn XP" quest. See Chests |
+| Chest opened | 0 | A chest pays coins only (owner 2026-11-15). The onboarding gift's 20 XP was removed. See Chests |
 
 Every clear path pays XP (owner 2026-10-20, checked in `test/xp-stage.test.ts`): a lesson's first
 clear or replay of every kind, a review drill, a quiz pass, a Challenge pass and a completed card
@@ -216,15 +216,15 @@ No rewarded ads in v1.
 
 Chests are EARNED and SAVED. Completing a task drops a chest right away, with "Open now" and
 "Save for later"; saved chests stack in an inventory and open one by one or all at once. Every
-reward is FIXED: a random-XP chest is held until XP is stored server side. The amounts are the
-builder's proposal except where the owner set them; `CHEST_REWARD` in rules.ts.
+reward is FIXED and is COINS ONLY (owner 2026-11-15): no chest pays XP or anything else. The
+amounts are the builder's proposal except where the owner set them; `CHEST_REWARD` in rules.ts.
 
 | Chest | Earned by | Opens for | Notes |
 |---|---|---|---|
 | Section final | Clearing a section final or unit checkpoint (`chest_earned`, `source: "section_final"`, `ref` = the pathway chest id) | 15 diamonds | `DIAMONDS_CHEST`, the pathway chest's price since before 2026-10-20, so an old journal derives the same balance |
 | Daily quest | Completing a daily quest (derived, never journalled) | 5 diamonds | The C1 chest: five diamonds fly to the counter |
 | Daily gift | The first open of the app in a local day (`chest_earned`, `source: "daily_gift"`) | 5 diamonds | One per local day, read in the zone the student was in |
-| Onboarding gift | The first visit (`chest_earned`, `source: "onboarding_gift"`) | 50 diamonds + 20 XP | Once, ever. The owner set "fixed"; the amounts are proposed |
+| Onboarding gift | The first visit (`chest_earned`, `source: "onboarding_gift"`) | 50 diamonds | Once, ever. The owner set "fixed"; the amount is proposed. Paid 20 XP as well until 2026-11-15 |
 
 Rules the derivation enforces, so no client can mint a chest:
 
@@ -235,8 +235,8 @@ Rules the derivation enforces, so no client can mint a chest:
   earned pays nothing and stays openable.
 - A pathway chest opened with no `chest_earned` (every journal before 2026-10-20) keeps the old
   rule: 15 diamonds once per id.
-- Chest XP is in the total and the stage, never in the day's goal, so opening a gift cannot keep
-  a streak alive.
+- A chest pays no XP, so opening a gift never moves the total, the stage, the day's goal or a
+  streak.
 
 ## Daily quests (owner 2026-10-20)
 

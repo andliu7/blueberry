@@ -43,6 +43,20 @@ sections (friends activity) render an honest not-open state until their servers 
 flagged-surface rule below; its client-derivable sections (daily quests over the local journal)
 may ship live.
 
+**The desktop rail carries two more, at the same level (owner, 2026-11-09).** His words:
+"challenges and shop should go on the same tablist level as the others. on an app it would jus
+tbe train cards feed and me." So above 768px the left rail reads Path, Train, Cards, Feed,
+Challenges, Shop, Me, and all seven are drawn alike: same size, indent, icon box, label type and
+`aria-current="page"` tile, on a 60px pitch with 32px icons (the phone bar keeps 40px). This replaces the 2026-11-03 grouping, where the two sat indented
+under Path. They are still not `nav` placements and `NAV_TABS` is still five: the phone bottom
+bar does not gain them, and on a phone they stay the slim icon column on the Path screens
+(`src/game/tabs/pathway/PathwaySideTabs.tsx`). Both render inside the Path screen
+(`#/app/pathway/challenges`, `#/app/pathway/shop`; `#/app/shop` resolves to the second), so on
+a phone Path is the lit bar item while either is open. On the rail the open one is the only
+current item: Path carries no `aria-current` there, and the page header and the browser tab
+title read "Challenges" or "Shop", not "Path". Whether Path itself stays in the phone
+bar is open: his list of four leaves it out, and nothing has been removed on that reading.
+
 **Open direction:** Train eventually leaves the bar, back to four (Path, Cards, Feed, Me), but
 only once its surfaces (Puzzle Sprint, practice modes, the Daily Mechanism) have a named home,
 because a surface without a destination is a deleted surface and nothing here gets deleted. The

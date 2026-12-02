@@ -1,8 +1,9 @@
 # Blueberry
 
-Interactive study guides for the CHEM 242 lab LCTAs, built as a single-page
-web app. It started as one deck for the Grignard lab and now carries eight: four
-lab decks and four reference decks.
+An organic chemistry study site with a learning game inside it, built as one
+single-page web app. It started as one deck for the CHEM 242 Grignard lab LCTA.
+It now carries lab and reference decks, lesson pages, a schedule, and at `#/app`
+a game with a lesson path, a mechanism trainer, flashcards and accounts.
 
 Named for the fruit, in the manner of a certain computer company, and it happens
 to be the colour the site was already wearing. The repository has been renamed to
@@ -10,22 +11,15 @@ match; GitHub redirects the old `grignard_LCTA` links.
 
 **Live site:** https://andliu7.github.io/blueberry/
 
-| Deck | Cards | Route |
-| --- | --- | --- |
-| [CHEM 242] Lab 3: Epoxidation | 43 | `#/deck/epoxidation` |
-| [CHEM 242] Lab 4: Iodination of Salicylamide | 51 | `#/deck/iodination` |
-| [CHEM 242] Lab 6: Grignard Addition | 44 | `#/` |
-
-> Four reading modes, self-rating with saved progress, light and dark themes,
-> and a great deal of animation work. React, TypeScript, Vite, Tailwind.
+> React 19, TypeScript, Vite 8, Tailwind 4 and Supabase. Every push to `main`
+> is tested and deployed by GitHub Actions.
 
 **Contents**
 [Why this exists](#why-this-exists) ·
-[Features](#features) ·
+[What is on the site](#what-is-on-the-site) ·
+[Where things are](#where-things-are) ·
+[Routing](#routing) ·
 [Adding a deck](#adding-a-deck) ·
-[The hub](#the-hub) ·
-[Every element, in order](#every-element-in-order) ·
-[Every animation](#every-animation) ·
 [How it was built](#how-it-was-built) ·
 [Every bug, and what it turned out to be](#every-bug-and-what-it-turned-out-to-be) ·
 [Takeaways](#takeaways) ·
@@ -42,13 +36,14 @@ Each deck lives in one page that loads fast and works on a phone. Answers stay
 hidden until you ask for them, so you can quiz yourself on the bus, in the car,
 or in the ten minutes before walking into lab.
 
-Ratings and notes save automatically, so you pick up where you left off. The
-Needs Review filter narrows the set to whatever you have not locked in yet, which
-means a short session is still a useful one.
+Ratings save automatically, so you pick up where you left off. The Learn mode
+narrows the set to whatever you have not locked in yet, which means a short
+session is still a useful one.
 
 The question set and the features around it came out of talking to classmates
-about what they actually wanted while revising. The Needs Review filter, the
-shuffle, and the carousel all exist because people asked for them.
+about what they actually wanted while revising. The Needs Review filter (Learn's
+ancestor), the shuffle, and the carousel all started because people asked for
+them.
 
 ### Learning web development and UI/UX
 
@@ -63,63 +58,140 @@ section, because that is where nearly all of the learning actually happened.
 
 ---
 
-## Features
+## What is on the site
 
-**The hub**
+The bare URL is the home page. The site header has five destinations, listed in
+`src/lib/siteNav.ts`:
 
-- An animated opening: particles fly in from off screen to spell WELCOME, scatter,
-  and re-form into TO and then the site's name, over a drifting aurora
-- A cursor-following spotlight across the hub and the folder pages, tuned
-  separately for the light and dark surfaces
-- A heading that resolves out of random letters, then pops letter by letter
-- Folder cards where the whole card opens the folder, with the decks inside drawn
-  as a fanned hand you can hover
-- About is a card that opens over whatever you are looking at; Contact is its own
-  page with a form
+| Destination | Route | What it holds |
+|---|---|---|
+| Learn | `#/learn` | Lesson pages by topic (`#/lessons/<section>`, a reaction sheet at `#/lessons/<section>/<reaction>`) and units (`#/unit/<id>`) |
+| Practice | `#/app` | The game, below |
+| Review | `#/study-decks` | The decks, in folders (`#/folder/<group>`, `#/deck/<id>`) |
+| Schedule | `#/schedule` | Calendar and office hours. `#/tutors` books a paid session |
+| Me | `#/d` | The dashboard and its settings pages (`#/d/settings` and friends) |
 
-**Studying**
+Outside the header: `#/start/<step>` is the onboarding funnel, `#/signin`,
+`#/signup` and `#/staff` are sign-in, and `#/contact`, `#/faq` and `#/terms` are
+what they say. About is a card that opens over the current page and has no
+route of its own.
 
-- Three decks, one per lab, chosen from a hub at `#/home`
-- Each deck opens with one panel and three tabs: what the experiment is for, what
-  you need in your head before the LCTA, and an aside
-- Questions covering each experiment end to end, from setup and reagent roles
-  through workup, purification, and IR and NMR interpretation
-- Expandable answers, so you can test yourself before revealing
-- Multiple choice with instant right and wrong feedback, including
-  select-all-that-apply questions that grade on a Check button
-- Self-rating: mark each question Review, Almost, or Got It, tracked by a counter
-  and progress bar
-- Needs Review filter hides anything already marked green
-- Sort by question number, hardest first, or easiest first
-- Shuffle and unshuffle with one button
-- Expand All and Collapse All, which merge into one another as they become
-  redundant
-- Draggable sticky notes that persist between sessions
-- Progress saved automatically to the browser, **per deck**, so decks never
-  overwrite each other
+**Look.** Clouds is the default for everyone who has not saved a choice: light
+sky blue fading to white (`--site-sky` in `src/tokens.css`). Lavender and Dark
+are in Settings and the footer, and `?look=white|lavender|dark` sets one from a
+link. An inline script in `index.html` applies the choice before first paint.
+Titles are Nunito; the primary colour is `#5a3fd8`.
 
-**Four reading modes**, cycled from a single control:
+**Boot loader.** Every cold load shows a counting loader drawn as static markup
+in `index.html` (`#boot`), so it paints before any JavaScript runs.
 
-| Mode | Best for |
+### The decks
+
+Eight hand-written decks in `src/data/decks/` (four lab decks, four reference
+decks) plus the Carbonyls folder in `src/data/decks/carbonyls/`, which is
+generated by `scripts/make_flashcards.py` in the sibling `mechanism_trainer`
+repository. Do not hand-edit the Carbonyls files; change the generator.
+
+A deck page (`src/components/review/DeckPage.tsx`) opens on its first card, in
+the shape of a Quizlet set page: a compact title, the study card, a row of study
+modes (Flashcards, Learn, Test, Match, Write), then every card as a term list
+with a star on each row. Ratings stay in the browser, one key per deck. Decks
+with reaction cards have a switch that hides the reagents. Reference decks
+render through `src/components/ReferenceApp.tsx` instead. Staff can upload a
+deck through an Apps Script web app (`apps-script/`); published decks load
+alongside the built-in ones.
+
+### The game, at `#/app`
+
+All of it lives in `src/game/`. A signed-out visitor is sent to `#/signin`
+first and brought back afterwards (`src/components/AppGate.tsx`); the game chunk
+is lazy, so nobody downloads it until they go there.
+
+- **Five tabs**: Path, Train, Cards, Feed, Me, in that order. Five is the
+  ceiling, and a sixth joins only if one leaves.
+- **Header tools**, reachable from every screen and inside a lesson: the
+  periodic table, reaction search, a focus timer, and an NMR and IR reference.
+- **Path** has side sections for Challenges and the Shop
+  (`src/game/tabs/pathway/PathwaySideTabs.tsx`). A daily chest pays out coins
+  (`src/game/chest/`). Balances are still stored under `diamonds` keys, so old
+  saves survive the rename.
+- **Full-screen routes**: a lesson at `#/app/lesson/<node>` (add `?challenge=1`
+  for its harder run), onboarding at `#/app/start/<step>`, the glossary, the
+  naming and acid-base reference, and saved mistakes.
+- **Admin**: staff only. `#/app/admin` opens on `#/app/admin/home`, with
+  `tasks` and `stats` beside it and a lesson viewer at `#/app/admin/<node>`. A
+  non-staff visitor who types the hash lands on the path.
+- **Behind a flag** (`src/game/app/flags.ts`): leaderboards, the chat and
+  messages. Courses is routable but not in the bar while there is one course.
+
+The course is Organic Chemistry II, Units 0 to 10, in `src/game/content/u0` to
+`u10`. Question pools are written by `scripts/u*_pools.py`, which derive every
+structure with RDKit; edit the script, never the `pools.ts` it writes. Every
+built item in Units 2 to 10 is still marked draft. The plans for those units
+are in `documentation/unit-plans/`.
+
+The engine is a set of workspace packages in `packages/`: `chem-core`,
+`interaction`, `curriculum`, `economy`, `feedback` and `validators`.
+
+### Accounts and money
+
+Sign-in is Supabase auth with Google. Roles come from the `staff_roster` table:
+`owner` and `admin` are staff, everyone else is a student. Row level security is
+on every user table.
+
+Billing is four Supabase Edge Functions in `supabase/functions/`
+(`stripe-prices`, `stripe-checkout`, `stripe-webhook`, `stripe-portal`). They
+are deployed, but no Stripe products or secrets exist yet, so nothing is on
+sale. `documentation/STRIPE.md` is the setup walkthrough. No price is ever typed
+in the browser; the client only sends a plan key.
+
+Ads are Google AdSense, and only when `VITE_ADSENSE_CLIENT` and
+`VITE_ADSENSE_SLOT` are both set. Leave either empty and the site has no ads and
+never fetches the ad script.
+
+---
+
+## Where things are
+
+| You want | Read |
 |---|---|
-| **List** | Scanning everything at once (default) |
-| **Carousel** | Focused drilling, one question at a time, drag or swipe |
-| **Scroll** | Relaxed read-through with cards animating into focus |
-| **Stack** | A rolling deck where each card pins in the same place as you scroll |
+| Current state and the work queue | `documentation/STATUS.md`, the live index. Start there |
+| The game's rulebook | `documentation/CLAUDE-blueberry-game.md`. Big; Grep the heading you need |
+| How to start a new feature, table, route or Edge Function | `documentation/DESIGN-FIRST.md`. Design specs go in `documentation/designs/` |
+| What each unit teaches | `documentation/unit-plans/CURRICULUM-OVERVIEW.md`, then `UNIT-2-PLAN.md` to `UNIT-10-PLAN.md` |
+| The Organic Chemistry II outline | `documentation/COURSE-OUTLINE-ORGO2.md` |
+| How lesson text should read | `documentation/UNIT-STYLE-GUIDE.md` |
+| Why a test is red on purpose | `documentation/BOOT-LOADER-BLOCKER.md` |
+| Rules for agents working in this repo | `AGENTS.md` |
 
-**Chemistry rendering.** Formulas are written in LaTeX and rendered by MathJax,
-so `CaCl_2` and `Mg(OH)X` display properly instead of as raw text.
+Prose goes in `documentation/`. `docs/` is gitignored and holds old build
+output; anything written there is lost.
 
-**Themes.** Dark by default, with a light theme one click away. The choice is
-remembered and applied before the first paint.
+---
+
+## Routing
+
+Hash routing throughout, because GitHub Pages serves files and rewrites nothing:
+`/learn` would 404 on refresh, while `#/learn` never leaves `index.html`.
+
+There are two routers. `src/App.tsx` owns the site and hands every hash under
+`#/app` to the game. The game's routes are data in `src/game/app/routes.ts`,
+which strips the `app` prefix on the way in and adds it on the way out. Build
+game links with its `hrefFor*` helpers, never by hand: a hand-built hash misses
+`#/app` and lands on the site's 404. A new route also needs a row in
+`src/lib/useDocumentTitle.ts`.
+
+Retired addresses redirect through `src/lib/redirects.ts`, checked before any
+live route so a retired address can never be shadowed. An unknown deck id gets a
+404 that says so, rather than a silent swap to the hub.
 
 ---
 
 ## Adding a deck
 
-Two steps. Nothing else in the app needs to change.
+Two steps.
 
-**1. Write the deck.** Copy any file in `src/data/decks/` and edit it:
+**1. Write the deck.** Copy a file in `src/data/decks/` and edit it. The fields:
 
 ```ts
 import type { Deck } from "@/data/types";
@@ -127,14 +199,16 @@ import type { Deck } from "@/data/types";
 export const distillationDeck: Deck = {
   id: "distillation",                          // becomes #/deck/distillation
   title: "[CHEM 242] Lab 5: Distillation",     // hub card
-  short: "Distillation",                       // nav pill, since the title is long
-  titleLines: ["DISTILLATION", "MASTER LIST"], // title screen, one line per entry
+  short: "Distillation",                       // short label, since the title is long
+  group: "lab",                                // which folder it sits in
+  titleLines: ["DISTILLATION", "MASTER LIST"],
   subtitle: "40 questions for the lab LCTA. Hide the answers, ...",
   blurb: "Fractional versus simple, and reading a distillation curve.",
   footNote: "Ready for the LCTA!",             // optional parting line
-  purpose: "The purpose of this experiment is ...",  // lab-manual framing
-  funFact: "Distillation is mostly waiting.",  // aside, shown on its own
-  motif: "reflux",                             // see the motif list below
+  purpose: "The purpose of this experiment is ...",
+  funFact: "Distillation is mostly waiting.",
+  about: "What the lab is and what you will be asked.",
+  motif: "reflux",                             // see Artwork below
   from: "#0f766e",
   to: "#0e7490",
   questions: [
@@ -144,16 +218,13 @@ export const distillationDeck: Deck = {
 };
 ```
 
-**2. Register it** in `src/data/decks/index.ts`:
+**2. Register it** in the `DECKS` array in `src/data/decks/index.ts`. It then
+appears in its folder, in search and at `#/deck/distillation`, with its own saved
+progress.
 
-```ts
-import { distillationDeck } from "./distillation";
-
-export const DECKS: Deck[] = [epoxidationDeck, iodinationDeck, distillationDeck, grignardDeck];
-```
-
-It now appears on the hub, in the navigation pill, and at `#/deck/distillation`,
-with its own title screen, artwork and saved progress.
+Progress keys are per deck. Grignard keeps the original
+`grignard_lcta_progress_v1`; every other deck gets
+`grignard_lcta_progress_<id>_v1`. Anyone mid-revision keeps their ratings.
 
 ### Card formats
 
@@ -199,168 +270,17 @@ before you had finished choosing.
 }
 ```
 
-Ticked-but-unchecked options show indigo, which is deliberately neither of the
-grading colours. Green and red only appear once the answer has been checked.
-
 ### Artwork
 
-`motif` picks an illustration from `src/data/testimonialArt.ts`, used on both the
-hub card and the deck's title screen: `erlenmeyer`, `benzene`, `reflux`,
-`sepfunnel`, `ir`, `nmr`, `attack`, `mascot`.
+`motif` picks an illustration from `src/data/testimonialArt.ts` (the names are
+the `ArtMotif` type there). They are plain SVG paths held as strings, so the
+cards render offline and with no request that can 404 out from under the
+layout. Adding your own means adding an entry to `MOTIFS` and its name to
+`ArtMotif`. Keep to the `0 0 240 320` viewBox and use `#fff` for strokes;
+`motifMarkup()` swaps that for whatever colour the caller needs, which is how
+one drawing works on a dark card and on pale paper.
 
-They are plain SVG paths held as strings, so adding your own means adding an
-entry to `MOTIFS` and its name to `ArtMotif`. Keep to the `0 0 240 320` viewBox
-and use `#fff` for strokes; `motifMarkup()` swaps that for whatever colour the
-caller needs, which is how one drawing works on a dark card and on pale paper.
-
-### Routing
-
-Decks live at `#/deck/<id>` and the hub at `#/home`, with one deliberate
-exception: **Grignard also answers at the bare `#/`**. It was the only deck for
-months and that is the link classmates already have, so `deckHref()` in
-`src/data/types.ts` lets a deck override its own URL rather than breaking every
-shared bookmark. An unknown deck id falls back to the hub instead of erroring.
-
-Progress keys work the same way. Grignard keeps the original
-`grignard_lcta_progress_v1`; every other deck gets
-`grignard_lcta_progress_<id>_v1`. Anyone mid-revision keeps their ratings.
-
----
-
-## The hub
-
-`src/components/HomePage.tsx`, `src/components/HomeIntro.tsx`
-
-The hub at `#/home` is the front door. It opens with a sequence, then settles
-into the folders and the deck cards.
-
-### The opening
-
-A swarm of particles flies in from off screen and spells WELCOME, scatters, and
-gathers again into TO and then BLUEBERRY. Only once that last word is standing
-still does the shader fade up behind it and the scroll cue appear.
-
-The words used to be a scrambling `<h1>`. Particles replace it because the
-hand-off between words is the point: one cloud re-forms into the next word, so
-the three read as one thing changing rather than three headings swapped in and
-out. The last word comes from `SITE_NAME` in `src/data/site.ts`, which also
-supplies the deck footer's sign-off.
-
-The sequence runs on the particle canvas's own clock rather than a chain of
-`setTimeout` calls, so a tab left in the background pauses the whole thing
-instead of letting the phase timers race ahead of an animation Chrome has
-stopped giving frames to. It does not move the page for you. Skip is on screen
-from the first frame, and the descent to the decks is yours to make.
-
-### Backdrops
-
-An aurora drifts behind the opening, so scrolling past the words has something
-to move against instead of black on black. It renders at 40% of the display size
-and CSS stretches it back up, which on an image made entirely of soft gradients
-looks the same and costs about a sixth as much.
-
-Below that, a spotlight follows the cursor across the hub and the folder pages,
-lighting the background between the cards. It has to do opposite things in the
-two themes: on the dark surface it adds a pale violet glow, and on the near-white
-surface adding light does nothing you can see, so it tints with a deeper
-blue-violet instead. Both live in `src/lib/hubSurface.ts` alongside the page
-surface, since a folder is the hub with one group open and should not look like a
-different site.
-
-The deck pages get neither. Those are for reading, and a light following the
-cursor across a wall of questions is a distraction from the one thing that screen
-is for.
-
-Behind the last word, the shader opens outward through a clip path as you scroll.
-Its cycle is set in seconds rather than as a fixed step per frame, which is what
-lets the duration mean what it says and stops the pattern running at double speed
-on a 120Hz display. It spends part of every pass nearly black, so the cycle is
-short: a long one reads as the screen having gone dark rather than as motion.
-
-### About and contact
-
-`src/components/SiteActions.tsx`, `src/components/ContactPage.tsx`
-
-These were one link to one page that ran both together, which buried the reason
-to get in touch underneath a biography. They are different kinds of thing and now
-behave differently. About is a soft-shadowed card that comes up over whatever you
-were already looking at, because it is a paragraph you read and dismiss rather
-than somewhere you go. Contact is its own page at `#/contact`, because it holds a
-form. `#/about` still lands on the contact page rather than 404ing, since that was
-the old address.
-
-The card is portaled to the body so no transformed or z-indexed ancestor can trap
-it: the hub alone has a fixed spotlight canvas, a stacking context on `main` and a
-floating feedback button to sit above. It closes on Escape, on the backdrop and on
-its own button, locks the page behind it, and moves focus in and back out again.
-
-Its avatar is the flask mascot drawn from `testimonialArt`, not a photograph and
-not a remote image, so it cannot 404 like everything else on the site. GitHub and
-LinkedIn appear as the same expanding pills the deck toolbars use, rendered as
-real anchors rather than buttons that call `window.open`, so they can be
-middle-clicked and are announced as links. lucide dropped its brand icons, so
-those two marks are drawn inline in `src/components/ui/brand-marks.tsx`.
-
-### The heading
-
-STUDY DECKS resolves out of random letters the first time it comes into view,
-then pops letter by letter the way the deck titles do when you hover them. The
-pop plays itself once, because there is no cursor anywhere near the words to set
-it off. Two components rather than one: `TextScramble` swaps the whole string on
-a timer, and `BoldOnHover` needs every character to be its own animated box, so
-they hand over at the moment the scramble lands.
-
-### Folder cards
-
-The whole card opens the folder, not just the two links on it. Most of a folder
-card is the fanned deck art and the space around it, and clicking that used to do
-nothing, which reads as a broken card rather than a decorative one. Anything that
-is already a link keeps its own destination, so the deck cards in the fan still
-go to their decks.
-
----
-
-## Every element, in order
-
-This section walks a deck page from top to bottom, then covers the controls that
-float above it. Each entry names the file it lives in.
-
-### 1. Hero title page
-
-`src/components/ui/hero-title.tsx`
-
-A full-viewport opening scene that holds the title alone, so a deck introduces
-itself before showing its cards. It is `sticky`, so the content below scrolls up
-over it rather than pushing it away, which gives the transition into the question
-list without a scroll library.
-
-- **Left aligned rather than centred.** Centring read as a splash screen; setting
-  the title against the left margin, on the same left edge the cards below use,
-  made the two halves of the page feel like one document.
-- **`variant="art"`** draws faint chemistry line art behind the title.
-  `variant="ghost"` is the alternative, kept reachable, which stamps oversized
-  translucent words instead.
-- **`align`**, the title lines, the subtitle and the backdrop `motif` are all
-  props, so the arrangement is data rather than markup. That is what lets each
-  deck bring its own title screen without a second component.
-- A small **scroll cue** sits under the subtitle rather than centred on the
-  viewport, so it belongs to the title block instead of floating loose.
-
-### 2. Reaction line art
-
-`src/data/testimonialArt.ts`
-
-Every illustration in the project is a hand-written SVG stored as a data URI, so
-the cards render offline, on GitHub Pages, and with no request that can 404 out
-from under the layout. There are eight motifs: an Erlenmeyer flask, a benzene
-ring, a reflux condenser, a separatory funnel, an IR trace, an NMR spectrum, the
-reaction itself, and a smiling flask mascot.
-
-`motifMarkup()` swaps the baked-in white for a caller-supplied colour, because
-the cards draw these on a saturated wash where white reads well, while the hero
-draws them on pale paper where white would be invisible.
-
-The reaction motif went through several rounds:
+The reaction motif (`attack`) went through several rounds:
 
 1. A benzene ring, which had nothing to do with a carbonyl addition.
 2. A Grignard attacking a carbonyl, with R groups.
@@ -374,181 +294,16 @@ The reaction motif went through several rounds:
    degrees off the C=O rather than one hanging straight down, and each fragment
    given its own small rotation so the two read as drifting past one another.
 
-### 3. Sticky header toolbar
-
-`src/App.tsx`, `src/components/ui/floating-action-button.tsx`
-
-A single rounded pill, modelled on the header in a notes app: a compact strip of
-status and controls that stays put while everything scrolls beneath it.
-
-- **Progress cluster:** three coloured dots with counts, an `n / 44 reviewed`
-  readout, and a progress bar along the bottom edge.
-- **Show filter:** All or Needs Review.
-- **Order select:** Number, Hardest first, Easiest first.
-- **Expandable tool cluster** on the right, holding Expand All, Collapse All,
-  Shuffle, the view-mode cycler, Jump to bottom, and Hold to reset.
-- **Theme toggle** pinned to the far right.
-
-The cluster's actions drop into an **overlay panel** below the header rather than
-laying out inline. This is deliberate: an inline row changed the header's height
-when it opened, which shoved the whole page down. The panel floats, so the header
-stays a fixed 82px whatever the state.
-
-### 4. Question cards
-
-`src/components/QuestionCard.tsx`
-
-One card definition serves all four view modes. A card is a button that toggles
-its own answer, a status colour drawn from the rating, and a rating row.
-
-- Multiple choice options highlight green or red the moment one is chosen, and
-  the written explanation appears underneath afterwards.
-- Cards get a **spotlight glow in light mode** and a **3D tilt in dark mode**.
-  This is not decoration for its own sake: a soft indigo glow reads beautifully
-  on pale paper and vanishes entirely on a near-black card, so the dark theme
-  needed a different effect rather than the same one dimmed.
-- Open state is owned by the parent, not the card, which is what makes Expand All
-  possible at all.
-
-### 5. The four view modes
-
-| Mode | File | Mechanism |
-|---|---|---|
-| List | `src/App.tsx` | Plain column |
-| Carousel | `src/components/ui/snap-carousel.tsx` | Drag, swipe, arrows, dots |
-| Scroll | `src/components/ui/scroll-tilted-grid.tsx` | Scroll-linked blur, depth, tilt |
-| Stack | `src/components/ui/stacked-cards.tsx` | Rolling sticky deck |
-
-**Carousel** supports mouse drag and touch swipe, with arrows and a counter below
-and dots above. With 44 questions a full dot strip ran about 700px wide and was
-useless, so the dots are windowed to four either side of the current one, scaling
-and fading toward the edges. The track edges are masked so neighbouring cards
-peek rather than being cut off.
-
-**Scroll** drives each card's blur, opacity, depth and tilt from its own position
-in the viewport, so cards resolve into focus as they arrive and soften as they
-leave.
-
-**Stack** pins every card at the same line near the top of the viewport, so the
-newest card is always in the same place. As the next one rides up over it, the
-cards already stacked recede ten pixels each, and the one that has fallen five
-places back fades out. The visible deck is therefore always about five cards
-deep, wherever you are in the list, and the whole deck releases together at the
-bottom and scrolls away into the testimonials.
-
-Its pin points are **measured rather than assumed**, which is the whole trick.
-See the [bug log](#every-bug-and-what-it-turned-out-to-be) for why the obvious
-version does not work.
-
-### 6. Testimonial fan
-
-`src/components/ui/card-fan-carousel.tsx`, `src/App.tsx`
-
-A 3D fan of illustrated cards built with GSAP, advancing on its own, pausing on
-hover, and stopping for good once you take control. The active card's quote is
-rendered below it in a `figure` and `blockquote` with an avatar, name and role.
-
-An oversized serif quote mark sits on the card's top border, cut in half by it,
-so it reads as popping out of the edge. It is a sibling of the tilt wrapper
-rather than a child, because that wrapper clips with `overflow-hidden` and would
-otherwise slice off everything above the edge.
-
-### 7. Footer
-
-`src/App.tsx`
-
-A closing message, a reminder line, and a GitHub link whose underline sweeps in
-as a gradient while its arrow flies outward.
-
-### 8. Floating controls
-
-| Control | File | What it does |
-|---|---|---|
-| Sticky notes | `src/components/StickyNote.tsx` | A scratch pad you can drag anywhere on the page. Position and open state persist separately from study progress |
-| Feedback | `src/components/ui/feedback-widget.tsx` | A form that saves locally and optionally POSTs to a private Google Sheet |
-| Scroll to top | `src/components/ui/scroll-to-top.tsx` | Appears past the last card |
-| Liquid glass | `src/components/ui/liquid-glass-button.tsx` | Layered highlight and refraction, used on the feedback button only |
-
----
-
-## Every animation
-
-Grouped by what drives them.
-
-### Pointer-driven
-
-| Effect | Where | How |
-|---|---|---|
-| **Magnetic pull** | `+` toolbar toggle | The button drifts toward the cursor on a spring, released when the pointer leaves |
-| **Spotlight** | Cards, light mode | A radial indigo gradient tracks the cursor across the card |
-| **3D tilt** | Cards in dark mode, testimonial quote in both | Rotation on two axes from cursor offset, sprung, with a glare sweep. The glare is white on dark cards and indigo on pale ones, since white washes out on paper |
-| **Expanding pills** | Every toolbar action | A 36px circle widens into a labelled pill on hover, the icon scaling to zero as the label scales in behind a 150ms delay, with a 45 degree gradient fill and a blurred glow beneath |
-| **Press depth** | Rating buttons | The button depresses and tilts toward the exact point you clicked |
-| **Link sweep** | Footer GitHub link | A gradient underline draws in while the arrow flies out along the diagonal |
-| **Title hover** | Hero title | Each letter scales, lifts and thickens in a staggered wave |
-
-### Click-driven
-
-| Effect | Where | How |
-|---|---|---|
-| **Particle burst** | `+` toggle and the view-mode button | Fourteen glowing dots thrown outward in a full circle, portaled to `document.body` |
-| **Idle sparkle** | `+` toggle | A gentler five-dot burst every 2.8 seconds, retiring permanently after the first click |
-| **Gooey droplet merge** | Expand All and Collapse All | Described below |
-| **Toolbar unfurl** | Tool cluster | Actions scale and blur out of the trigger, staggered 45ms apart, the one nearest the trigger leading so the row unfurls outward |
-| **Trigger rotation** | `+` toggle | Springs 45 degrees into an `×` |
-| **Theme morph** | Theme toggle | A sun morphs into a crescent moon, the crescent carved by an animated SVG mask |
-| **Theme crossfade** | Whole page | Every surface transitions together for 260ms |
-| **Hold to reset** | Reset button | Requires a 1.2 second hold with a fill showing progress. Releasing early cancels |
-| **Confetti** | On completion | Fires once when every question in the deck has been reviewed |
-
-### Scroll-driven
-
-| Effect | Where | How |
-|---|---|---|
-| **Hero hand-off** | Title page | The hero is sticky, so the content below rides up over it |
-| **Hub seam** | Between the opening and the decks | The deck surface fades in over the 220px above its own top edge, so the aurora dissolves into it rather than being covered by a hard rounded line |
-| **Card choreography** | Scroll mode | Blur, opacity, depth and tilt all interpolated from each card's viewport position |
-| **Rolling stack** | Stack mode | Every card's depth in the deck comes from one shared motion value: the continuous index of the card currently arriving at the pin line |
-| **Scroll to top** | Bottom of page | Fades in past the last card |
-
-### The gooey droplet merge
-
-`src/components/ui/gooey-toggle-pair.tsx`
-
-Expand All and Collapse All are not always both useful. When every card is
-already open, Expand All does nothing. Rather than grey it out, it dissolves into
-its sibling like a droplet being absorbed, and separates back out when the state
-becomes mixed again.
-
-Three things make it work:
-
-1. **Visibility is derived from the cards, never from the buttons.** Opening the
-   last collapsed card by hand retires Expand All exactly as clicking it would,
-   and changing the filter can change which cards count with neither button
-   touched. All three states (`expand`, `collapse`, `both`) are computed from the
-   open map every render.
-2. **An SVG gooey filter** over the pair. Blurring both shapes and then hard
-   thresholding the alpha channel makes their edges fuse as they approach, and
-   `feComposite atop` lays the untouched original back over the blob so labels
-   and icons stay crisp.
-3. **Choreography.** The exiting button springs toward its sibling while scaling
-   through 0.55 to zero, staying opaque most of the way across so the filter has
-   two solid shapes to fuse. The survivor gets a jelly squash, scaling through
-   1.15, 0.95 and 1.03, delayed 300ms so it lands as the droplet arrives.
-
-The filter is only worn during the merge. Left on permanently it fuses the two
-resting buttons into a single peanut, because an 8px gap is well inside a 5px
-blur radius.
-
-The fallbacks are real, not decorative. Safari and iOS Chrome render SVG filters
-over HTML unreliably and stutter on animated blur, so they get a plain elastic
-shrink. `prefers-reduced-motion` skips the choreography entirely. And if the
-focused button is the one animating out, focus moves to the survivor rather than
-falling to the body.
-
 ---
 
 ## How it was built
+
+This section, the bug log and the takeaways come from building the deck site,
+up to September 2026. Several components they name have since been replaced:
+the particle opening on the hub, the four reading modes (list, carousel, scroll,
+stack), the gooey Expand All and Collapse All pair, the testimonial fan and the
+sticky notes. The README as of commit `3f0b01b` (24 Sep 2026) walks every one of
+them element by element and animation by animation. The lessons still hold.
 
 ### React
 
@@ -626,16 +381,21 @@ deliberately when that happens.
 
 The theme is applied by a small inline script in `index.html` that runs before
 first paint. Doing it in React instead means a flash of the wrong theme on every
-load. It reads a stored choice and otherwise defaults to dark. The operating
-system preference is deliberately not consulted, so the first impression is the
-same for everyone.
+load. It reads a stored choice and otherwise uses the light Clouds look (it
+defaulted to dark until November 2026). The operating system preference is
+deliberately not consulted, so the first impression is the same for everyone.
 
 ### Stack
 
-React 19, TypeScript, Vite 8, Tailwind CSS 4, Motion, GSAP, MathJax 3, and
-lucide-react. **No dependency was added at any point during the interface work.**
-Every component described here was either written from scratch or adapted onto
-what was already installed.
+At the time: React 19, TypeScript, Vite 8, Tailwind CSS 4, Motion, GSAP,
+MathJax 3, and lucide-react. **No dependency was added at any point during the
+deck interface work.** Every component described here was either written from
+scratch or adapted onto what was already installed.
+
+Today `package.json` has no GSAP. The game brought three.js with
+`@react-three/fiber`, `@supabase/supabase-js`, Ketcher for drawing molecules
+(kept behind `React.lazy`, since it is several megabytes), Recharts and a few
+Radix primitives. MathJax 3 loads from a CDN on the pages that need it.
 
 ---
 
@@ -987,21 +747,50 @@ at a TypeScript file no browser can run.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # type-check and build to dist/
-npm run preview  # serve the production build locally
-npm run lint     # oxlint
+npm run dev             # http://localhost:5173, and only 5173
+npm run build           # build:packages, then tsc -b, then vite build to dist/
+npm run preview         # serve the production build locally
+npm run lint            # oxlint
+npm test                # vitest run, the whole suite
+npm run build:packages  # compile the engine packages to their dist/
+npm run test:packages   # each workspace package's own tests
+npm run hit:targets     # measurements/hit-targets.mjs
+npm run contrast:audit  # measurements/contrast-audit.mjs
 ```
+
+**The port is fixed.** Google sign-in only accepts origins on its authorised
+list, and that list holds `http://localhost:5173`, so `vite.config.ts` sets
+`strictPort` and the dev server refuses to start if the port is taken. Free the
+port rather than moving. If `localhost:5173` serves the wrong project, two vite
+servers are splitting IPv4 and IPv6 (one on `127.0.0.1`, one on `[::1]`, both
+started clean). Check with `Get-NetTCPConnection -LocalPort 5173 -State Listen`
+in PowerShell.
+
+**Rebuild the packages after editing them.** `chem-core` and `feedback` load
+from their compiled `dist/`, so after editing either, run
+`npm run build:packages` or dev and tests run the old code.
+
+**Tests.** Iterate on one file with `npx vitest run <path>`, and run the full
+`npm test` once before calling something done. Some tests rerun the unit
+generator scripts byte for byte, so they need Python with RDKit and py2opsin
+(which runs on Java); CI pins the versions in `.github/workflows/deploy.yml`.
+`src/game/test/bootLoader.test.ts` is red on purpose and CI excludes it;
+`documentation/BOOT-LOADER-BLOCKER.md` says why. `packages/validators/tests/` is
+in no vitest config, so `npm test` skips it.
+
+**Environment.** Copy `.env.example` to `.env.local` (gitignored). Every
+variable in it is optional and each is explained there. Anything named `VITE_*`
+is compiled into the public bundle, so no secret ever goes in one. Stripe's
+secret key and price ids are Edge Function secrets, set with
+`npx supabase secrets set`.
 
 ## Feedback collection
 
 The feedback form always keeps a copy in the visitor's browser under
-`grignard_lcta_feedback_v1`. When `VITE_FEEDBACK_ENDPOINT` is set, it also POSTs
-each submission to a Google Apps Script web app that appends a row to a private
-Google Sheet.
-
-Copy `.env.example` to `.env.local` (gitignored) and set the URL. With it unset,
-nothing is transmitted anywhere.
+`grignard_lcta_feedback_v1`. One Google Apps Script web app receives feedback,
+the contact form and deck uploads, routing on a `type` field
+(`apps-script/grignard.gs`). Set `VITE_APPS_SCRIPT_ENDPOINT` to its URL. With it
+unset, nothing is transmitted anywhere.
 
 The endpoint is compiled into the client bundle and is therefore public on the
 deployed site. It grants write access to the script only, never read access to
@@ -1009,25 +798,22 @@ the sheet.
 
 ## Deployment
 
-GitHub Pages serves the **`main` branch, `/docs` folder**:
+Push to `main` and `.github/workflows/deploy.yml` does the rest. It runs
+`npm ci`, `npm run build`, then `npm test` (minus the boot loader test), and
+publishes `dist/` to GitHub Pages from the build artifact. A failing test fails
+the job and nothing deploys. It can also be rerun by hand from the Actions tab.
 
-```bash
-npm run publish:site
-git add -A
-git commit -m "Publish"
-git push
-```
+The built site never enters git. `docs/` used to hold a committed copy, and each
+publish rewrote about 28MB of hashed filenames until the folder reached 132MB and
+a push failed outright. `npm run publish:site` and `scripts/publish.mjs` still
+copy `dist/` into `docs/` locally, but nothing serves that folder any more.
 
-`publish:site` builds and copies the output into `docs/`. It runs through Node
-rather than as a shell one-liner because `rm -rf`, `cp -r` and `touch` do not
-exist in Windows PowerShell, and PowerShell 5.1 rejects `&&` as a statement
-separator, so the shell version failed on the machine this is developed on.
+`VITE_*` values are compiled in at build time, so CI reads them from repository
+secrets of the same names. A secret that is not set builds as empty, and the
+feature behind it is switched off.
 
-Note that `VITE_*` values are compiled into the bundle at build time. Whatever
-is in `.env.local` when `npm run build` runs is what the deployed site uses, and
-a build on a machine without that file produces a version with those features
-switched off.
+A second workflow, `keepalive.yml`, makes one request to Supabase every third
+day. Free projects pause after seven quiet days, and exam traffic leaves gaps
+that long.
 
-`.nojekyll` stops Pages running the output through Jekyll, and `vite.config.ts`
-sets `base: './'` so the build works from a subpath. A `gh-pages` branch carries
-an identical copy.
+`vite.config.ts` sets `base: './'` so the build works from a subpath.

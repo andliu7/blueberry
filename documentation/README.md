@@ -3,12 +3,29 @@
 Written documentation lives here rather than in `docs/`, and that is not a
 preference.
 
-`docs/` is GitHub Pages' publish target. `scripts/publish.mjs` does an `rmSync`
-on it and then copies `dist/` in, so anything written there survives exactly
-until the next `npm run publish:site`. It is also in `.gitignore`, which means a
-file put there is not tracked and disappears without a diff to show for it.
+`docs/` was GitHub Pages' publish target. The site now deploys from a GitHub
+Actions build (`.github/workflows/deploy.yml`) and nothing serves `docs/`, but
+`scripts/publish.mjs` still does an `rmSync` on it and copies `dist/` in, so
+anything written there survives only until the next `npm run publish:site`. It
+is also in `.gitignore`, which means a file put there is not tracked and
+disappears without a diff to show for it.
 
-So: build output goes to `docs/`, prose goes here.
+So prose goes here, never in `docs/`.
+
+## Where to start
+
+- `STATUS.md` is the live index: current state and the work queue.
+- `CLAUDE-blueberry-game.md` is the game's rulebook (below).
+- `DESIGN-FIRST.md` is the process for a new feature, table, route or Edge
+  Function; the specs it produces go in `designs/`.
+- `unit-plans/` holds the plans for Units 2 to 10, with
+  `CURRICULUM-OVERVIEW.md` as their summary. `COURSE-OUTLINE-ORGO2.md` is the
+  course outline and `UNIT-STYLE-GUIDE.md` says how a unit is shaped.
+- `STRIPE.md` is the billing setup walkthrough.
+
+The large files (`TRAINER-INVENTORY.md`, `COURSE-OUTLINE-ORGO2.md`,
+`CLAUDE-blueberry-game.md`) are read by section: find the heading, read that
+range.
 
 ## Where this came from
 
