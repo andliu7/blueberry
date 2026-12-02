@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { Eye, Music, Pause, PictureInPicture2, Play, RotateCcw, Timer, X } from "lucide-react";
-import { askForNotifications, EYE_OFF, formatClock, useFocusTimer, type TimerPhase } from "@/lib/useFocusTimer";
+import { alertState, EYE_OFF, formatClock, setAlerts, useFocusTimer, type TimerPhase } from "@/lib/useFocusTimer";
 import { END_SOUND_LABEL, SOUND_LABEL, useAmbience, type EndSound, type Sound } from "@/lib/ambience";
 import { sharedContext } from "@/lib/sounds";
+import { useFocusSession } from "@/lib/focusSession";
 import "./focus-timer.css";
 
 /**
@@ -76,10 +77,13 @@ function key(look: Look, kind: "primary" | "secondary" | "ghost") {
   return look === "game" ? `btn3d btn3d--sm btn3d--${kind}` : `ft-key ft-key--${kind}`;
 }
 
-/** Start focus from a click: the click is what lets sound and notifications through. */
+/**
+ * Start focus from a click: the click is what lets sound through. It does not ask for
+ * notification permission any more; the "Tell me when a session ends" switch in Settings
+ * does, where a label says what the browser is about to ask for.
+ */
 function startFocus(t: TimerState) {
   sharedContext();
-  askForNotifications();
   t.start("focus");
 }
 
@@ -91,6 +95,8 @@ function Face({ t, sound, look, onChooseSound, onPopOut }: { t: TimerState; soun
   // With no sound chosen, Play opens the settings where the choice is.
   const onPlay = sound.sound === "off" ? onChooseSound : sound.toggle;
   const eyeOn = t.settings.eyeEveryMinutes < EYE_OFF;
+  // A strict session (game Focus tab, 1 Dec) has no pause and no quick reset anywhere: it ends with a hold on the Focus tab.
+  const strictRun = useFocusSession().active?.strict === true && t.phase !== "break";
   return (
     <>
       <div className="ft-top">
@@ -137,6 +143,8 @@ function Face({ t, sound, look, onChooseSound, onPopOut }: { t: TimerState; soun
             <Play size={16} aria-hidden />
             Start focus
           </button>
+        ) : strictRun ? (
+          <p className="ft-note">Strict session. Hold to end it on the Focus tab.</p>
         ) : (
           <button type="button" className={key(look, "secondary")} onClick={t.pause}>
             <Pause size={16} aria-hidden />
@@ -159,9 +167,11 @@ function Face({ t, sound, look, onChooseSound, onPopOut }: { t: TimerState; soun
             Take a break
           </button>
         )}
-        <button type="button" className="ft-icon" aria-label="Reset the timer" title="Reset" onClick={t.reset}>
-          <RotateCcw size={16} aria-hidden />
-        </button>
+        {strictRun ? null : (
+          <button type="button" className="ft-icon" aria-label="Reset the timer" title="Reset" onClick={t.reset}>
+            <RotateCcw size={16} aria-hidden />
+          </button>
+        )}
       </div>
     </>
   );
@@ -174,6 +184,10 @@ function Settings({ t, sound, open, onToggle }: { t: TimerState; sound: Ambience
     if (Number.isFinite(n) && n > 0) t.setSettings({ [field]: n });
   };
   const eyeOn = t.settings.eyeEveryMinutes < EYE_OFF;
+  // Read on every render: the browser's answer is not React state, and `setAlerts` writes
+  // a setting, which re-renders this through the store once the prompt is answered.
+  const [, answered] = useState(0);
+  const alerts = alertState();
   return (
     <details className="ft-settings" open={open}>
       <summary
@@ -230,6 +244,26 @@ function Settings({ t, sound, open, onToggle }: { t: TimerState; sound: Ambience
               ))}
             </select>
           </label>
+          {alerts !== "unsupported" && (
+            <label className="ft-check">
+              <input
+                type="checkbox"
+                checked={alerts === "on"}
+                disabled={alerts === "blocked"}
+                onChange={(event) => void setAlerts(event.target.checked).then(() => answered((n) => n + 1))}
+              />
+              Tell me when a session ends
+            </label>
+          )}
+          {alerts !== "unsupported" && (
+            <p className="ft-note">
+              {alerts === "blocked"
+                ? "Notifications are blocked for this site. Allow them in your browser's site settings, then tick this."
+                : alerts === "on"
+                  ? "A notification shows when focus or a break ends while you are in another tab."
+                  : "Your browser will ask once. The notification only shows when you are in another tab."}
+            </p>
+          )}
           <p className="ft-note">Rests taken this session: {t.restsTaken}</p>
         </div>
       )}
@@ -265,6 +299,20 @@ function PipPortal({ pip, t, sound, look }: { pip: Window; t: TimerState; sound:
   );
 }
 
+/** True on the game's own Focus tab (#/app/focus), where the full timer is the page and the corner button would repeat it. */
+function useOnFocusTab(enabled: boolean): boolean {
+  const read = () => enabled && typeof window !== "undefined" && /^#\/app\/focus(\/|\?|$)/.test(window.location.hash);
+  const [on, setOn] = useState(read);
+  useEffect(() => {
+    if (!enabled) return;
+    const update = () => setOn(read());
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled]);
+  return on;
+}
+
 /** The timer as a button with a dropdown card. */
 export function FocusTimer({ placement = "site" }: { placement?: Look }) {
   const t = useFocusTimer();
@@ -277,6 +325,7 @@ export function FocusTimer({ placement = "site" }: { placement?: Look }) {
   const lastMinute = useRef(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const onFocusTab = useOnFocusTab(placement === "game");
 
   // Reopen on the three moments worth interrupting for.
   useEffect(() => {
@@ -284,13 +333,16 @@ export function FocusTimer({ placement = "site" }: { placement?: Look }) {
     const from = lastPhase.current;
     lastPhase.current = t.phase;
     // Into any running phase, or a break ending. A press that pauses focus is not news.
-    if (t.phase !== "idle" || from === "break") setOpen(true);
+    // On the game's Focus tab the page already shows it, so the card stays shut and does
+    // not spring open over the next tab the student visits (1 Dec).
+    if ((t.phase !== "idle" || from === "break") && !onFocusTab) setOpen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [t.phase]);
   useEffect(() => {
     const inLastMinute = t.phase !== "idle" && t.phase !== "eyeRest" && t.remainingMs > 0 && t.remainingMs <= 60_000;
-    if (inLastMinute && !lastMinute.current) setOpen(true);
+    if (inLastMinute && !lastMinute.current && !onFocusTab) setOpen(true);
     lastMinute.current = inLastMinute;
-  }, [t.phase, t.remainingMs]);
+  }, [t.phase, t.remainingMs, onFocusTab]);
   // Anything on the site can ask for the card: the Schedule page's Focus tile, search results.
   useEffect(() => {
     if (placement !== "site") return;
@@ -325,8 +377,8 @@ export function FocusTimer({ placement = "site" }: { placement?: Look }) {
     if (!settingsOpen) toggleSettings();
   };
 
-  // In the game the corner button is only there while it has something to say.
-  if (placement === "game" && !running && !open) return null;
+  // In the game the corner button is only there while it has something to say, and never on the Focus tab itself.
+  if (placement === "game" && ((!running && !open) || onFocusTab)) return null;
 
   return (
     <section

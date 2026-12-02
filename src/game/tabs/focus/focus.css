@@ -1,5 +1,430 @@
-/* The study timer's page in the game (FocusTab.tsx). The card itself is styled by
- * components/focus-timer.css, shared with the site. Tokens only. */
+/* The centre tab, Focus + Sandbox (FocusTab.tsx), its strict-mode lock card
+ * (StrictGate.tsx) and Bloom's welcome-back note (FocusProvider.tsx).
+ * Tokens only: theme.css colours, --bb-ease-* and --bb-dur-* for motion. */
 
-.focus-tab { display: grid; gap: 12px; justify-items: center; padding: 8px 16px 28px; }
-.focus-tab__bloom { width: 96px; height: 96px; }
+.focus-tab {
+  display: grid;
+  gap: 16px;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 12px 16px 16px;
+}
+@media (min-width: 48rem) {
+  .focus-tab { padding-bottom: 32px; }
+}
+
+/* Timer | Sandbox: a two-way switch, the selected half a white card on the muted track. */
+.focus-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-muted);
+}
+.focus-switch__item {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-scale-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bb-muted-foreground);
+  text-decoration: none;
+}
+.focus-switch__item[aria-current="page"] {
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  box-shadow: 0 2px 0 var(--bb-border);
+}
+.focus-switch__item:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
+
+.focus-timer-screen { display: grid; gap: 16px; justify-items: center; }
+
+/* The line from LOADING-QUOTES.md, quiet, above the ring. */
+.focus-quote {
+  margin: 0;
+  min-height: 2.75rem;
+  max-width: 26rem;
+  text-align: center;
+  color: var(--bb-muted-foreground);
+}
+.focus-quote blockquote { margin: 0; font-family: var(--font-sans); font-size: var(--text-scale-sm); line-height: 1.4; }
+.focus-quote figcaption { margin-top: 2px; font-family: var(--font-display); font-weight: 700; font-size: var(--text-scale-xs); }
+
+/* Bloom in the ring. The ring empties as the session runs (Forest's ring, without the tree). */
+/* Capped by the viewport height too, so the clock and Start share a short laptop screen. */
+.focus-ring { position: relative; width: min(64vw, 15rem, 30dvh); aspect-ratio: 1; }
+.focus-ring__svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.focus-ring__track { fill: var(--bb-card); stroke: var(--bb-muted); stroke-width: 9; }
+.focus-ring__fill {
+  fill: none;
+  stroke: var(--bb-primary);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--bb-dur-ui) var(--bb-ease-ui);
+}
+/* The knob at the end of the arc: a dot that moves, so draining reads at a glance. */
+.focus-ring__knob { fill: var(--bb-card); stroke: var(--bb-primary); stroke-width: 4; }
+/* The minute ring: thin, inside the main one, empties once a minute while the clock runs. */
+.focus-ring__minute-track { fill: none; stroke: var(--bb-muted); stroke-width: 3; }
+.focus-ring__minute { fill: none; stroke: var(--bb-primary-bright); stroke-width: 3; stroke-linecap: round; }
+[data-phase="break"] .focus-ring__fill { stroke: var(--good); }
+[data-phase="break"] .focus-ring__knob { stroke: var(--good); }
+[data-phase="break"] .focus-ring__minute { stroke: var(--good); }
+[data-phase="eyeRest"] .focus-ring__fill { stroke: var(--bb-primary-bright); }
+[data-phase="eyeRest"] .focus-ring__knob { stroke: var(--bb-primary-bright); }
+.focus-ring__bloom {
+  position: absolute;
+  inset: 22%;
+  transition: transform var(--bb-dur-ui) var(--bb-ease-spring);
+}
+.focus-ring__bloom[data-mood="happy"] { transform: translateY(-4px) scale(1.04); }
+.focus-ring[data-reduced="on"] .focus-ring__fill,
+.focus-ring[data-reduced="on"] .focus-ring__bloom { transition: none; }
+.focus-ring[data-reduced="on"] .focus-ring__bloom[data-mood="happy"] { transform: none; }
+
+.focus-clock { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.focus-clock__phase {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-scale-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bb-primary-ink);
+}
+.focus-clock__time {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.75rem, 12vw, 3.5rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--bb-foreground);
+}
+.focus-clock__note { font-size: var(--text-scale-sm); color: var(--bb-muted-foreground); max-width: 24rem; }
+
+/* Presets: one tap for the common lengths, Custom for the rest (Opal's chips over its ruler). */
+.focus-presets { display: grid; gap: 10px; width: 100%; justify-items: center; }
+.focus-presets__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.focus-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-scale-sm);
+}
+.focus-chip[aria-checked="true"] {
+  border-color: var(--bb-primary-lip);
+  background: var(--tab-active, var(--bb-muted));
+  color: var(--bb-primary-ink);
+}
+.focus-chip:focus-visible,
+.focus-day:focus-visible,
+.focus-row:focus-visible,
+.focus-row:focus-within,
+.focus-link:focus-visible,
+.focus-card:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
+
+.focus-custom { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; color: var(--bb-foreground); }
+.focus-custom input { width: 6rem; }
+.focus-custom input,
+.focus-time {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--bb-input);
+  border-radius: 12px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font: inherit;
+}
+
+/* Settings rows: each says its state, the way "Block Apps: Yes" does under Opal's Start. */
+.focus-rows {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 2px solid var(--bb-border);
+  border-radius: 16px;
+  background: var(--bb-card);
+  overflow: hidden;
+}
+.focus-rows > li + li { border-top: 2px solid var(--bb-muted); }
+.focus-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--bb-foreground);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.focus-row:hover { background: var(--bb-muted); }
+.focus-row__text { display: grid; flex: 1; min-width: 0; }
+.focus-row__label { flex: 1; font-family: var(--font-display); font-weight: 800; }
+.focus-row__hint { font-size: var(--text-scale-xs); color: var(--bb-muted-foreground); }
+.focus-row__value { font-family: var(--font-display); font-weight: 700; color: var(--bb-primary-ink); }
+.focus-row__chev { color: var(--bb-muted-foreground); }
+
+/* A switch drawn from a checkbox: the track and its knob. */
+.focus-switch-input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-muted);
+  cursor: pointer;
+  transition: background-color var(--bb-dur-ui) var(--bb-ease-ui);
+}
+.focus-switch-input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bb-card);
+  box-shadow: 0 1px 0 var(--bb-border);
+  transition: transform var(--bb-dur-ui) var(--bb-ease-ui);
+}
+.focus-switch-input:checked { background: var(--bb-primary); border-color: var(--bb-primary-lip); }
+.focus-switch-input:checked::after { transform: translateX(20px); }
+.focus-switch-input:disabled { opacity: 0.5; cursor: not-allowed; }
+html[data-motion="reduced"] .focus-switch-input,
+html[data-motion="reduced"] .focus-switch-input::after { transition: none; }
+
+/* Allowed work while a session runs. */
+.focus-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.focus-link {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 8px;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.focus-summary {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--bb-border);
+  border-radius: 16px;
+  background: var(--good-soft, var(--bb-card));
+  color: var(--bb-foreground);
+}
+/* Brought into view clear of the sticky dock and the tab bar under it. */
+.focus-summary { scroll-margin-bottom: calc(var(--tabbar-height, 0px) + 6.5rem); }
+.focus-summary p { margin: 0; font-family: var(--font-display); font-weight: 800; text-align: center; }
+
+/* The one primary key, anchored at the bottom above the tab bar. */
+.focus-dock {
+  position: sticky;
+  bottom: var(--tabbar-height, 0px);
+  z-index: 5;
+  width: 100%;
+  padding: 8px 0 12px;
+}
+/* On the phone the dock is a card strip sitting on the tab bar, so rows scrolled under it are covered, not peeking round Start. */
+@media (max-width: 47.99rem) {
+  .focus-dock {
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding: 10px 16px 12px;
+    border-top: 2px solid var(--tabbar-line, var(--bb-border));
+    background: var(--bb-card);
+  }
+}
+.focus-dock__row { display: flex; gap: 10px; }
+.focus-dock__row > * { flex: 1; min-width: 0; }
+/* Two keys share a phone's width: less side padding keeps "Take a break" on one line. */
+.focus-dock__row > .btn3d--lg { padding-inline: 0.75rem; letter-spacing: 0.02em; }
+
+/* Hold to end: the face fills left to right while held. */
+.focus-hold { position: relative; overflow: hidden; }
+.focus-hold__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--bb-muted);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.focus-hold.is-holding .focus-hold__fill {
+  transform: scaleX(1);
+  transition: transform var(--hold-ms, 2000ms) var(--bb-ease-ui);
+}
+.focus-hold__label { position: relative; }
+html[data-motion="reduced"] .focus-hold.is-holding .focus-hold__fill { transition: none; transform: scaleX(0); }
+
+/* Sheets: bottom sheet on the phone, a centred card from 48rem. */
+.focus-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  align-items: end;
+  background: color-mix(in srgb, var(--bb-foreground) 40%, transparent);
+}
+.focus-sheet__panel {
+  display: grid;
+  gap: 12px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  border: 2px solid var(--bb-border);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  animation: focus-sheet-in var(--bb-dur-enter, 280ms) var(--bb-ease-sheet, var(--bb-ease-out));
+}
+.focus-sheet__panel:focus { outline: none; }
+@keyframes focus-sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+html[data-motion="reduced"] .focus-sheet__panel { animation: none; }
+@media (prefers-reduced-motion: reduce) { .focus-sheet__panel { animation: none; } }
+@media (min-width: 48rem) {
+  .focus-sheet { align-items: center; justify-items: center; }
+  .focus-sheet__panel { width: 30rem; border-bottom: 2px solid var(--bb-border); border-radius: 24px; }
+}
+.focus-sheet__grip { justify-self: center; width: 40px; height: 5px; border-radius: 999px; background: var(--bb-muted); }
+.focus-sheet__head { display: flex; align-items: center; justify-content: space-between; }
+.focus-sheet__title { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: var(--text-scale-xl); }
+.focus-sheet__sub { margin: 4px 0 0; font-family: var(--font-display); font-weight: 800; font-size: var(--text-scale-base); }
+.focus-sheet__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+}
+.focus-sheet__note { margin: 0; font-size: var(--text-scale-sm); color: var(--bb-muted-foreground); }
+
+.focus-rules { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.focus-rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 2px solid var(--bb-border);
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.focus-form { display: grid; gap: 10px; }
+.focus-form__label { display: grid; gap: 6px; font-family: var(--font-display); font-weight: 800; }
+.focus-time { justify-self: start; width: 10rem; }
+.focus-days { display: flex; gap: 4px; flex-wrap: wrap; }
+.focus-day {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 50%;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.focus-day[aria-pressed="true"] { background: var(--bb-primary); border-color: var(--bb-primary-lip); color: var(--bb-primary-foreground); }
+
+/* The Sandbox half: two cards, one tap into the full-screen sandbox. */
+.focus-sandbox { display: grid; gap: 12px; }
+.focus-sandbox__lead { margin: 0; text-align: center; color: var(--bb-muted-foreground); }
+.focus-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 20px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  text-decoration: none;
+}
+.focus-card:hover { background: var(--bb-muted); }
+.focus-card__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+}
+.focus-card__text { display: grid; gap: 2px; }
+.focus-card__title { font-family: var(--font-display); font-weight: 900; font-size: var(--text-scale-lg); }
+.focus-card__body { font-size: var(--text-scale-sm); color: var(--bb-muted-foreground); }
+
+/* Strict mode's lock card, in place of a switched-off surface. */
+.focus-lock {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 24rem;
+  margin: 48px auto;
+  padding: 24px 16px;
+  border: 2px solid var(--bb-border);
+  border-radius: 24px;
+  background: var(--bb-card);
+  text-align: center;
+}
+.focus-lock__bloom { width: 88px; height: 88px; }
+.focus-lock__title { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: var(--text-scale-xl); color: var(--bb-foreground); }
+.focus-lock__body { margin: 0; color: var(--bb-muted-foreground); }
+
+/* Bloom's welcome back, over any tab, above the bar. */
+.focus-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-height, 0px) + 16px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(calc(100vw - 32px), 26rem);
+  padding: 8px 8px 8px 10px;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 18px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  transform: translateX(-50%);
+  animation: focus-toast-in var(--bb-dur-enter, 280ms) var(--bb-ease-spring);
+}
+@keyframes focus-toast-in { from { transform: translate(-50%, 16px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+html[data-motion="reduced"] .focus-toast { animation: none; }
+@media (prefers-reduced-motion: reduce) { .focus-toast { animation: none; } }
+.focus-toast__bloom { flex: none; width: 40px; height: 40px; }
+.focus-toast__text { flex: 1; font-family: var(--font-display); font-weight: 800; font-size: var(--text-scale-sm); }
+.focus-toast__close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--bb-muted-foreground); }

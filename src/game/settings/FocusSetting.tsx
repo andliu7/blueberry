@@ -24,8 +24,12 @@ export function FocusSetting() {
           {focusMinutes} min focus, {breakMinutes} min break, {eye}
         </span>
       </span>
+      {/* The same drawn chevron as every other settings row. A "›" text glyph
+          rendered at body size and read as a speck beside them (19 Nov). */}
       <span className="me-row-chevron" aria-hidden>
-        {"›"}
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden className="me-chev">
+          <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </span>
     </a>
   );

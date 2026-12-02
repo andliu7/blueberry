@@ -38,6 +38,11 @@ export interface TimerSettings {
   /** How often the eye rest fires during focus. The rule says twenty; EYE_OFF turns it off. */
   eyeEveryMinutes: number;
   eyeRestSeconds: number;
+  /**
+   * The student's own switch for the system notification. It only has an effect once the
+   * browser has also said yes, so "on" here plus "not asked yet" in the browser is still off.
+   */
+  alerts: boolean;
 }
 
 /** "Eye rests off" is an interval no session reaches. The game's Settings row wrote this value before, so it stays. */
@@ -48,6 +53,7 @@ export const DEFAULT_SETTINGS: TimerSettings = {
   breakMinutes: 5,
   eyeEveryMinutes: 20,
   eyeRestSeconds: 20,
+  alerts: true,
 };
 
 interface Persisted {
@@ -275,6 +281,11 @@ export function onPhaseChange(listener: (from: TimerPhase, to: TimerPhase, ranOu
   };
 }
 
+/** Any change to the clock, outside React (focusSession.ts). Returns the unsubscribe. */
+export function subscribeFocusTimer(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
 /** Tests only: forget the in-memory clock so the next read comes from localStorage again. */
 export function resetFocusStoreForTests() {
   if (ticker !== null) clearInterval(ticker);
@@ -292,7 +303,7 @@ export function resetFocusStoreForTests() {
  */
 let restoreTitle: (() => void) | null = null;
 
-function flashTitle(message: string) {
+export function flashTitle(message: string) {
   if (restoreTitle) return;
   const original = document.title;
   let on = true;
@@ -315,7 +326,7 @@ function announce(title: string, body: string) {
   if (typeof document === "undefined" || !document.hidden) return;
   flashTitle(title);
   try {
-    if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+    if (alertState() === "on") {
       const note = new Notification(title, { body, tag: "blueberry-focus" });
       note.onclick = () => {
         window.focus();
@@ -328,23 +339,64 @@ function announce(title: string, body: string) {
 }
 
 onPhaseChange((from, to) => {
-  if (from === "focus" && to === "break") announce("Focus session done", "Time for a break. You earned it.");
-  else if (from === "break" && to === "idle") announce("Break over", "Ready for another round?");
+  if (from === "focus" && to === "break") announce("Focus session done", "Time for a break.");
+  else if (from === "break" && to === "idle") announce("Break over", "Start the next session when you are ready.");
   else if (to === "eyeRest") announce("Look away", "Look at something 20 feet away for 20 seconds.");
 });
 
-/** Ask once for notification permission. Call from the Start click: browsers want a gesture. */
-export function askForNotifications() {
-  try {
-    if (typeof Notification !== "undefined" && Notification.permission === "default") void Notification.requestPermission();
-  } catch {
-    /* older browsers throw on the promise form */
+/**
+ * Whether the system notification will actually fire, and if not, why.
+ *
+ *  - "unsupported": this browser has no Notification API, so there is nothing to offer;
+ *  - "blocked": the student (or their browser) said no; only the browser's own site
+ *    settings can undo that, a page cannot ask twice;
+ *  - "off": never asked, or the student turned the timer's own switch off;
+ *  - "on": allowed by the browser and by the switch.
+ */
+export type AlertState = "unsupported" | "blocked" | "off" | "on";
+
+export function alertState(): AlertState {
+  if (typeof Notification === "undefined") return "unsupported";
+  if (Notification.permission === "denied") return "blocked";
+  if (Notification.permission !== "granted") return "off";
+  return current().state.settings.alerts === false ? "off" : "on";
+}
+
+/**
+ * The timer's "tell me when it ends" switch.
+ *
+ * Until 9 Nov the browser's permission prompt fired on the first Start click, with
+ * nothing on screen saying what it was for and no way to change the answer later. Now
+ * the only thing that asks is this switch, which sits under a label that says what the
+ * notification is. Turning it on asks the browser the first time; turning it off is a
+ * stored setting, since a page cannot hand a permission back. Still needs a click: the
+ * browser refuses a prompt that no gesture started.
+ */
+export async function setAlerts(on: boolean): Promise<AlertState> {
+  setSettings({ alerts: on });
+  if (on && typeof Notification !== "undefined" && Notification.permission === "default") {
+    try {
+      await Notification.requestPermission();
+    } catch {
+      /* older browsers throw on the promise form; the state below says what happened */
+    }
   }
+  return alertState();
 }
 
 /* --------------------------------------------------------------- the hook -- */
 
 const actions = { start: (phase: TimerPhase = "focus") => start(phase), pause: () => pause(), reset, beginEyeRest, endEyeRest: () => endEyeRest(), setSettings };
+
+/**
+ * The clock's current values outside React (focusSession.ts reads it from a phase listener).
+ * Same shape as the hook minus the actions.
+ */
+export function readFocusTimer() {
+  const snap = { state: current().state, now: Date.now() };
+  const d = derive(snap);
+  return { phase: snap.state.phase, settings: snap.state.settings, remainingMs: d.remainingMs, totalMs: d.totalMs, focusedMs: d.focusedMs };
+}
 
 export function useFocusTimer() {
   const snap = useSyncExternalStore(subscribe, current, current);
