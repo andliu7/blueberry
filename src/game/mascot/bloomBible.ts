@@ -13,8 +13,9 @@ import type { BerryBehaviour } from "./berryBehaviour";
 import type { BerryCostume } from "./berryCostume";
 import type { BerryMood } from "./berryMood";
 import type { BerryState } from "./berryState";
+import { TRANSITIONS, TRANSITION_IDS } from "./transitions/bloomTransitions";
 
-export type BibleSection = "A. Ambient" | "B. Answer reactions" | "C. Progression" | "D. Chemical" | "E. Costumes";
+export type BibleSection = "A. Ambient" | "B. Answer reactions" | "C. Progression" | "D. Chemical" | "E. Costumes" | "F. In-between beats";
 
 export interface BibleDemo {
   readonly mood?: BerryMood;
@@ -90,4 +91,16 @@ export const BIBLE_ROWS: readonly BibleRow[] = Object.freeze([
   row("E. Costumes", "Cape", "The leaderboard, only when the student places.", { mood: "proud", costume: "cape" }),
   row("E. Costumes", "Nightcap", "Notification art only, never in app.", { mood: "sleepy", costume: "nightcap" }),
   parked("E. Costumes", "Seasonal skins", "No cosmetic shop or inventory exists yet."),
+
+  // The in-between beats (transitions/bloomTransitions.ts), one row each, drawn on their first face.
+  // The moments gallery plays them: #/app/gallery/moments?m=t-all.
+  ...TRANSITION_IDS.map((id) => {
+    const t = TRANSITIONS[id];
+    const first = t.faces[0];
+    return row("F. In-between beats", t.title, t.where, {
+      mood: first?.mood,
+      ...(first?.behaviour === undefined ? {} : { behaviour: first.behaviour }),
+      ...(t.costume === undefined ? {} : { costume: t.costume }),
+    });
+  }),
 ]);

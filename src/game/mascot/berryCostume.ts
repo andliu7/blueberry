@@ -187,6 +187,19 @@ export const SPECTROSCOPY_NODES: ReadonlySet<string> = new Set([
   "u6-ms",
   "u6-2d",
   "u6-uv",
+  // Unit 6's rebuilt road (Orgo II units run, 30 Nov): its practice lessons and
+  // three checkpoints are all spectrum reading. A checkpoint that is a graded
+  // final still dresses as the referee, because surfaceForNode checks that first.
+  "u6-quiz-a",
+  "u6-topicity",
+  "u6-split",
+  "u6-shift",
+  "u6-quiz-b",
+  "u6-pieces",
+  "u6-isomers",
+  "u6-solve",
+  "u6-rxn-spectra",
+  "u6-quiz-c",
 ]);
 
 /**

@@ -195,7 +195,7 @@ describe("the gallery shows everything", () => {
     // Owner, 3 Nov: "can't go back on Bloom". The sidebar opens it at #/app/admin/bloom,
     // and the viewer mounts the gallery inside AdminShell, whose sidebar holds Home.
     expect(read("../admin/AdminHome.tsx")).toMatch(/id: "bloom", label: "Bloom", icon: "star", href: hrefForAdmin\("bloom"\)/);
-    expect(read("../admin/AdminViewer.tsx")).toMatch(/node === "bloom" \? \(\s*page\("bloom",[^\n]*<BerryGallery/);
+    expect(read("../admin/AdminViewer.tsx")).toMatch(/node === "bloom" \? \(\s*page\(\s*"bloom",[\s\S]{0,1200}?<BerryGallery/);
   });
 });
 

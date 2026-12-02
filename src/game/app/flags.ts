@@ -59,7 +59,16 @@ const BETA_IDS: readonly BetaId[] = ["unlockall", "infinitecharge"];
  */
 const REVIEW_ID = "drafts";
 
-const ALL_IDS: readonly string[] = [...FLAG_IDS, ...BETA_IDS, REVIEW_ID];
+/**
+ * The PREVIEW flag for one screen: ?flags=bloomchest opens a chest with the
+ * Bloom chest moment (mascot/moments/ChestMoment.tsx) in place of the opening
+ * the owner picked on 31 Oct (chest/ChestOpening.tsx, the chest alone). Off
+ * everywhere by default, so the owner's pick stays live until he changes it.
+ * Same economy write either way; this only decides which animation plays.
+ */
+const BLOOM_CHEST_ID = "bloomchest";
+
+const ALL_IDS: readonly string[] = [...FLAG_IDS, ...BETA_IDS, REVIEW_ID, BLOOM_CHEST_ID];
 
 const STORAGE_KEY = "blueberry.flags";
 
@@ -129,6 +138,11 @@ export function isFlagOn(flag: FlagId): boolean {
 /** A beta exploration flag. Never an entitlement; see the note above. */
 export function isBetaOn(beta: BetaId): boolean {
   return ON.has(beta);
+}
+
+/** True only under ?flags=bloomchest: a chest opens with the Bloom chest moment. */
+export function bloomChestOn(): boolean {
+  return ON.has(BLOOM_CHEST_ID);
 }
 
 /** True only under ?flags=drafts: paint the human gate's draft marks. */

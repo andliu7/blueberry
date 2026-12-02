@@ -64,7 +64,7 @@ const OUTCOMES: readonly { readonly outcome: ReactionOutcome; readonly label: st
   { outcome: "nearMiss", label: "Near miss" },
 ];
 
-const SECTIONS: readonly BibleSection[] = ["A. Ambient", "B. Answer reactions", "C. Progression", "D. Chemical", "E. Costumes"];
+const SECTIONS: readonly BibleSection[] = ["A. Ambient", "B. Answer reactions", "C. Progression", "D. Chemical", "E. Costumes", "F. In-between beats"];
 
 const BUTTON = "press min-h-11 rounded-xl border border-bb-border bg-bb-card px-4 text-scale-sm font-semibold text-bb-foreground";
 

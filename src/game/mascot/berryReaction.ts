@@ -271,9 +271,9 @@ export function confettiPieces(count: number): readonly ConfettiPiece[] {
  */
 export function comboLine(count: number, topicLabel: string): string {
   const topic = topicLabel.trim() === "" ? "this topic" : topicLabel.trim();
-  if (count >= 8) return `Eight in a row. That is exam pace on ${topic}, and you set it.`;
-  if (count >= 5) return `Five straight on ${topic}. This is starting to look like something you own.`;
-  return `Three in a row on ${topic}. You are not guessing at these, you are reading them.`;
+  if (count >= 8) return `Eight in a row on ${topic}. That is exam pace.`;
+  if (count >= 5) return `Five straight on ${topic}. You know this.`;
+  return `Three in a row on ${topic}. You can read these now.`;
 }
 
 /** The small caption on the strip when the berry chars. Comic, and on the student's side. */

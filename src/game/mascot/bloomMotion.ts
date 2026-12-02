@@ -203,3 +203,169 @@ export const EXCITED_STATE = /* @__PURE__ */ Object.freeze({
 export const SOLVATED_ORBIT = /* @__PURE__ */ Object.freeze({
   turnMs: 9000,
 });
+
+/* ------------------------------------------------ full-screen moments -- */
+
+/**
+ * The full-screen Bloom moments (mascot/moments/). One order for all of them
+ * (documentation/designs/onboarding-paywall-test.md, section 8): Bloom and the
+ * headline, then the reason, then the reward moves to its counter and the
+ * counter ticks, then the button rises. `buttonAtMs` is the latest the button
+ * may start to rise in any moment; a tap before `settledMs` jumps to the end.
+ */
+export const MOMENT = /* @__PURE__ */ Object.freeze({
+  headlineAtMs: 120,
+  riseMs: 360,
+  risePx: 14,
+  buttonAtMs: 1000,
+  buttonRiseMs: 200,
+  /** A lone-pair dot popping outward from Bloom and coming to rest. */
+  pairPopMs: 520,
+  pairStaggerMs: 45,
+  /** One reward dot flying from Bloom to its counter. */
+  flyMs: 420,
+  /** A counter, badge or lid popping as something lands on it. */
+  popMs: 280,
+  /** The counter ticking up once its reward lands. */
+  tickMs: 380,
+});
+
+/** Lesson cleared: Bloom rolls in from the left edge and pops upright. */
+export const MOMENT_LESSON = /* @__PURE__ */ Object.freeze({
+  rollMs: 520,
+  rollTurns: 1,
+  landAtMs: 520,
+  smileAtMs: 620,
+  reasonAtMs: 420,
+  pairsAtMs: 600,
+  flyAtMs: 640,
+  tickAtMs: 1040,
+  /** The earned XP leaves the card for the total at the top, one lone pair at a time. */
+  bankAtMs: 1400,
+  bankStaggerMs: 100,
+  bankPairs: 5,
+  /** The level bar fills as the last pair lands. */
+  barMs: 420,
+  settledMs: 2400,
+});
+
+/** Unit cleared: the unit's colour rises from the bottom edge and Bloom rides it up. */
+export const MOMENT_UNIT = /* @__PURE__ */ Object.freeze({
+  floodMs: 560,
+  landAtMs: 560,
+  titleAtMs: 400,
+  reasonAtMs: 600,
+  orbitAtMs: 620,
+  orbitMs: 760,
+  badgeAtMs: 1340,
+  /** What the unit came to, on a card, once the badge has turned. */
+  cardAtMs: 900,
+  settledMs: 1900,
+});
+
+/** Streak: the count rolls from yesterday to today, Bloom bounces on the tick, today ripens. */
+export const MOMENT_STREAK = /* @__PURE__ */ Object.freeze({
+  dropMs: 380,
+  rollAtMs: 480,
+  rollMs: 400,
+  ripenMs: 520,
+  reasonAtMs: 640,
+  /** Today's lone pair leaves Bloom on the tick and lands on today's mark, which ripens. */
+  markFlyAtMs: 880,
+  settledMs: 1900,
+});
+
+/** Chest: slides up, rocks twice, Bloom peeks over the lid, the lid pops, coins arc to the counter. */
+export const MOMENT_CHEST = /* @__PURE__ */ Object.freeze({
+  slideMs: 380,
+  rockAtMs: 380,
+  rockMs: 150,
+  rocks: 2,
+  rockDeg: 5,
+  peekAtMs: 420,
+  lidAtMs: 720,
+  reasonAtMs: 760,
+  coinsAtMs: 800,
+  coinStaggerMs: 110,
+  coins: 5,
+  settledMs: 1800,
+});
+
+/** Onboarding welcome: Bloom drops in, lands with one squash, opens the smile, waves, leans in once. */
+export const MOMENT_WELCOME = /* @__PURE__ */ Object.freeze({
+  dropMs: 460,
+  landAtMs: 460,
+  eyesOpenAtMs: 800,
+  waveAtMs: 880,
+  bubbleAtMs: 940,
+  bubblePopMs: 320,
+  leanAtMs: 2200,
+  settledMs: 3200,
+});
+
+/* ------------------------------------------------------ in-between beats -- */
+
+/**
+ * The Bloom beats BETWEEN moments (mascot/transitions/). Gauntlet 30 Nov,
+ * piece D, round 2. Three layouts:
+ *
+ *   takeover  rare, big moments only (a lesson opening, a unit opening). It
+ *             covers the screen for at most `takeoverMaxMs`, over a see-through
+ *             scrim, so the real next screen shows behind a big Bloom.
+ *   cue       frequent moves (next part, fresh try, leaving, a reaction
+ *             running). It NEVER blocks: a small card with Bloom docks at the
+ *             screen's edge, says something useful, and leaves on its own.
+ *             Taps go straight through it. Its motion is under `cueMotionMs`.
+ *   inline    sits in place (the tab glance, the loading wait).
+ *
+ * `outMs` is a closing fade that ends exactly on `totalMs`. Face changes blend
+ * over `blendMs` (the old face fades out over the new one), never a hard cut.
+ */
+export const TRANSITION = /* @__PURE__ */ Object.freeze({
+  /** No blocking beat runs longer than this. The judges asked for "near 400 ms". */
+  takeoverMaxMs: 400,
+  /** Kept for callers that read it: the longest anything but a cue's stay may run. */
+  maxMs: 400,
+  /** A cue's slide in or out stays under this, so motion over content is never long. */
+  cueMotionMs: 300,
+  outMs: 120,
+  /** How long an old face fades out over a new one. */
+  blendMs: 140,
+  /** The squash-and-settle the old and new face share on a change, so it reads as one motion. */
+  morphMs: 280,
+  /** Lesson start (takeover): Bloom leaps up, lands with a big squash, opens a book. */
+  startTotalMs: 400,
+  startLandAtMs: 190,
+  startReadyAtMs: 250,
+  /** Unit open (takeover): the lock drops, the shackle pops, Bloom jumps. */
+  unlockTotalMs: 400,
+  unlockSeeAtMs: 120,
+  unlockPopAtMs: 170,
+  unlockCheerAtMs: 230,
+  /** Next part (cue): Bloom hops in holding the part's number, then settles to work. */
+  partTotalMs: 2400,
+  partNodAtMs: 200,
+  partOnAtMs: 520,
+  /** Fresh try (cue): a think, then a lean in with a pencil. */
+  retryTotalMs: 2600,
+  retryLeanAtMs: 220,
+  retryReadyAtMs: 560,
+  /** Leaving a lesson (cue): one wave, then a calm face. No sad frame. */
+  quitTotalMs: 1600,
+  quitCalmAtMs: 460,
+  /** Sandbox reaction (cue, over the result area): goggles down, bubbles, wide-eyed as the product forms. */
+  reactTotalMs: 2200,
+  reactFormAtMs: 620,
+  bubbleStaggerMs: 110,
+  /** One bubble's rise. The last of four ends before the close fade. */
+  bubbleMs: 420,
+  /** A cue's slide in, and its slide out at the end. */
+  cueInMs: 240,
+  /** Tab glance (inline): the header Bloom looks toward the new tab and gives one small hop. */
+  tabTotalMs: 520,
+  tabHopAtMs: 180,
+  tabBackAtMs: 360,
+  /** A wait: hidden for `waitShowAfterMs` (a fast chunk shows nothing), then the face swaps every `waitSwapMs`. */
+  waitShowAfterMs: 200,
+  waitSwapMs: 1400,
+});

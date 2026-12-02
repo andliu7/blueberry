@@ -112,6 +112,8 @@ describe("stateForNode", () => {
       if (pathwayNode(id)?.playable?.kind === "beat") reached.add(state);
     }
     const galleryOnly = [...new Set(Object.values(NODE_STATE))].filter((s) => !reached.has(s)).sort();
+    // 1 Dec 2026: u13-fischer became a beat lesson, so "enantiomers" was reached. 2 Dec 2026: u13-fischer is held
+    // for owner question 10 (UNIT-13-PLAN), so "enantiomers" is gallery-only again until it is built.
     expect(galleryOnly).toEqual(["enantiomers", "solvated"]);
   });
 });

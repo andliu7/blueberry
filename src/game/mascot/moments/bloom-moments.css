@@ -1,0 +1,472 @@
+/*
+ * The full-screen Bloom moments. Loaded with the moments themselves (lazy
+ * chunks), never on the first paint.
+ *
+ * RULES THIS FILE KEEPS (onboarding-paywall-test.md, section 8):
+ *   one flat ground per moment, from the theme tokens, edge to edge
+ *   flat fills, the ledge only on the button, no gradient behind text
+ *   lone pairs are the only particle
+ *   every duration arrives as a custom property from bloomMotion.ts
+ *   only the --bb-ease-* curves
+ *
+ * THE SETTLED FRAME IS THE BASE STYLE. Every keyframe below animates FROM
+ * somewhere TO the base, so "no animation" (reduced motion) and "animation
+ * cut short" (a tap) both land on the same frame.
+ */
+
+.bm {
+  --bm-ground: var(--chip-face);
+  --bm-ink: var(--chip-ink);
+  --bm-dot: var(--bb-primary);
+  --bm-shade: color-mix(in srgb, var(--bm-ink) 16%, var(--bm-ground));
+  --bm-pale: color-mix(in srgb, var(--bb-card) 46%, var(--bm-ground));
+  --bm-floor: color-mix(in srgb, var(--bb-card) 26%, var(--bm-ground));
+  --bm-track: color-mix(in srgb, var(--bm-ground) 34%, var(--bb-card));
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  overflow: hidden;
+  background: var(--bm-ground);
+  color: var(--bm-ink);
+  font-family: var(--font-display);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.bm[data-ground="green"] { --bm-ground: var(--progress); --bm-ink: var(--progress-mark); --bm-dot: var(--progress-mark); }
+.bm[data-ground="gold"] { --bm-ground: var(--btn-warn); --bm-ink: var(--btn-warn-ink); --bm-dot: var(--bb-primary); }
+.bm[data-ground="sky"] { --bm-ground: color-mix(in srgb, var(--bb-primary-bright) 34%, var(--bb-card)); --bm-ink: var(--bb-foreground); --bm-dot: var(--bb-primary); }
+
+.bm-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 26rem;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- stage -- */
+
+.bm-stage {
+  /* The free height splits evenly above Bloom and above the button, so the
+     moment sits in the middle of whatever screen it is on. */
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.25rem;
+}
+.bm-bloom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* The ground Bloom stands on: one paler flat tone with a gently curved top
+   edge, running off the bottom of the screen, so the lower half of the moment
+   is a place and not a blank. Text on it only gains contrast. */
+.bm-floor {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(100% - 1.75rem);
+  width: 220vw;
+  height: 130vh;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--bm-floor);
+}
+/* Bloom's flat shadow on the ground: a darker tone of the ground, never a blur. */
+.bm-shadow {
+  width: 62%;
+  height: 0.75rem;
+  margin-top: 0.125rem;
+  border-radius: 50%;
+  background: var(--bm-shade);
+}
+
+/* ----------------------------------------------------------------- copy -- */
+
+.bm-title {
+  margin: 0;
+  font-size: var(--h-display, 2rem);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.bm-reason {
+  margin: 0.5rem 0 0;
+  max-width: 20rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.bm-reward { margin-top: 1rem; min-height: 3rem; width: 100%; display: flex; justify-content: center; }
+.bm-extra { margin-top: 0.75rem; width: 100%; }
+.bm-foot { width: 100%; margin-top: auto; padding-top: 1.5rem; }
+
+/* Switched on by the clock. Hidden, not removed, so nothing reflows. */
+.bm-in[data-on="0"],
+.bm-foot[data-on="0"],
+.bm-counter[data-on="0"] { visibility: hidden; }
+.bm-in[data-on="1"] { animation: bm-rise var(--bm-rise-ms) var(--bb-ease-out) both; }
+.bm-foot[data-on="1"] { animation: bm-rise var(--bm-button-ms) var(--bb-ease-out) both; }
+@keyframes bm-rise {
+  from { opacity: 0; transform: translateY(var(--bm-rise-px)); }
+}
+
+/* -------------------------------------------------------------- counter -- */
+
+.bm-counter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  margin: 0;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.bm-counter[data-on="1"] { animation: bm-rise var(--bm-rise-ms) var(--bb-ease-out) both; }
+.bm-counter[data-landed="1"] .bm-counter-value { animation: bm-pop var(--bm-pop-ms) var(--bb-ease-spring) both; }
+/* The number a card leads with, and the running total in the top corner. */
+.bm-counter[data-size="big"] {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: var(--bb-primary-ink);
+  font-size: 2.75rem;
+  line-height: 1.1;
+  animation: none;
+}
+.bm-counter[data-size="wallet"] { min-height: 2.75rem; font-size: 1.125rem; animation: none; }
+.bm-wallet { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 1.25rem; }
+.bm-counter-icon { display: inline-flex; width: 1.5rem; height: 1.5rem; }
+.bm-counter-icon > svg { width: 100%; height: 100%; }
+.bm-counter-value { display: inline-block; }
+@keyframes bm-pop {
+  from { transform: scale(1.22); }
+}
+
+/* The reward on its way: one lone pair from Bloom to the counter. X and Y run
+   on two elements with two curves, which bends the path into an arc. */
+.bm-fly { position: absolute; left: 50%; top: 0; opacity: 0; pointer-events: none; }
+.bm-fly[data-on="1"] { animation: bm-fly-x var(--bm-fly-ms) var(--bb-ease-out) both; }
+.bm-fly[data-on="1"] .bm-fly-y { display: block; animation: bm-fly-y var(--bm-fly-ms) var(--bb-ease-wipe) both; }
+@keyframes bm-fly-x {
+  from { opacity: 1; transform: translateX(var(--bm-fly-x, 3.5rem)); }
+  85% { opacity: 1; }
+  to { opacity: 0; transform: translateX(0); }
+}
+@keyframes bm-fly-y {
+  from { transform: translateY(var(--bm-fly-y, -11rem)); }
+  to { transform: translateY(0); }
+}
+
+/* ----------------------------------------------------------------- card -- */
+
+/* What was earned, on one flat card that fills the width under the words. */
+.bm-card {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
+  border-radius: 1.5rem;
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+}
+.bm-level { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.25rem 0.625rem; width: 100%; text-align: left; }
+.bm-level-name { font-size: 0.9375rem; font-weight: 900; }
+.bm-level-next { grid-column: 1 / -1; font-size: 0.875rem; font-weight: 700; }
+.bm-bar { display: block; height: 0.875rem; border-radius: 999px; background: var(--bm-track); overflow: hidden; }
+/* The fill slides in from the left inside the clipped track, so its round end stays round. */
+.bm-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--bb-primary);
+  transform: translateX(calc((var(--to) - 1) * 100%));
+}
+.bm-level[data-on="0"] .bm-bar-fill { transform: translateX(calc((var(--from) - 1) * 100%)); }
+.bm-level[data-on="1"] .bm-bar-fill { animation: bm-bar var(--bm-bar-ms) var(--bb-ease-out) both; }
+@keyframes bm-bar {
+  from { transform: translateX(calc((var(--from) - 1) * 100%)); }
+}
+.bm-stats { display: flex; width: 100%; margin: 0; padding: 0; list-style: none; }
+.bm-stat { flex: 1 1 0; display: flex; flex-direction: column; gap: 0.125rem; padding: 0.125rem 0.25rem; }
+.bm-stat + .bm-stat { border-left: 2px solid var(--bm-track); }
+.bm-stat-value { font-size: 1.375rem; line-height: 1.15; font-weight: 900; font-variant-numeric: tabular-nums; }
+.bm-stat-label { font-size: 0.875rem; font-weight: 700; }
+
+/* ----------------------------------------------------------- lone pairs -- */
+
+.bm-pair-dots { display: inline-flex; gap: 0.3125rem; }
+.bm-pair-dots > i {
+  display: block;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 50%;
+  background: var(--bm-dot);
+}
+.bm-pairs { position: absolute; left: 50%; top: 46%; width: 0; height: 0; pointer-events: none; }
+.bm-pair {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* Out along its own angle, then turned back so the two dots sit across the ray. */
+  transform: rotate(var(--a)) translateX(var(--r)) rotate(90deg);
+}
+.bm-pair .bm-pair-dots { transform: translate(-50%, -50%); }
+/* The outer ring of the full burst: bigger pairs, every other one in the pale tone. */
+.bm-pair[data-size="big"] .bm-pair-dots { gap: 0.4375rem; }
+.bm-pair[data-size="big"] .bm-pair-dots > i { width: 0.8125rem; height: 0.8125rem; }
+.bm-pair[data-tone="pale"] .bm-pair-dots > i { background: var(--bb-card); }
+.bm-pairs[data-on="0"] .bm-pair { visibility: hidden; }
+.bm-pairs[data-on="1"] .bm-pair {
+  animation: bm-pair-pop var(--bm-pair-ms) var(--bb-ease-spring) both;
+  animation-delay: calc(var(--i) * var(--bm-pair-stagger));
+}
+@keyframes bm-pair-pop {
+  from { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--r) * 0.35)) rotate(90deg) scale(0.2); }
+  30% { opacity: 1; }
+}
+
+/* ------------------------------------------------------- lesson cleared -- */
+
+/* Bloom rolls in from the left edge: the outer box travels, the inner one
+   turns. Both slow down on the same keyframes, so the turn stays matched to
+   the ground covered and it reads as rolling, not sliding. */
+.bm-roll { animation: bm-roll-x var(--bm-roll-ms) linear both; }
+.bm-roll-turn { animation: bm-roll-turn var(--bm-roll-ms) linear both; }
+@keyframes bm-roll-x {
+  from { transform: translateX(-78vw); }
+  40% { transform: translateX(-34vw); }
+  72% { transform: translateX(-9vw); }
+}
+@keyframes bm-roll-turn {
+  from { transform: rotate(var(--bm-roll-from, -360deg)); }
+  40% { transform: rotate(calc(var(--bm-roll-from, -360deg) * 0.436)); }
+  72% { transform: rotate(calc(var(--bm-roll-from, -360deg) * 0.115)); }
+}
+
+/* --------------------------------------------------------- unit cleared -- */
+
+/* The unit's colour rises from the bottom edge. It reaches Bloom's feet at
+   62 percent and carries on to the top; Bloom rides the edge up to that point. */
+.bm[data-bloom-moment="unit"] { background: var(--bb-background); }
+.bm-flood { position: absolute; inset: 0; background: var(--bm-ground); }
+.bm-flood[data-play="1"] { animation: bm-flood var(--bm-flood-ms) linear both; }
+.bm-ride[data-play="1"] { animation: bm-ride var(--bm-flood-ms) linear both; }
+@keyframes bm-flood {
+  from { transform: translateY(100%); animation-timing-function: var(--bb-ease-out); }
+  62% { transform: translateY(var(--bm-rest, 40%)); animation-timing-function: var(--bb-ease-ui); }
+}
+@keyframes bm-ride {
+  from { transform: translateY(var(--bm-drop, 60vh)); animation-timing-function: var(--bb-ease-out); }
+  62% { transform: translateY(0); }
+}
+.bm-badge {
+  position: absolute;
+  right: -1.5rem;
+  bottom: 0.5rem;
+  width: 4.5rem;
+  height: 5rem;
+}
+.bm-badge > svg { width: 100%; height: 100%; overflow: visible; }
+.bm-badge-hex { fill: var(--bb-card); stroke: var(--bm-ink); stroke-width: 5; stroke-linejoin: round; }
+.bm-badge-num { fill: var(--bm-ink); font: 900 34px var(--font-display); }
+.bm-badge[data-landed="1"] { animation: bm-pop var(--bm-pop-ms) var(--bb-ease-spring) both; }
+/* Lone pairs circle the badge once and settle into it. Gone on the settled frame. */
+.bm-orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.bm-orbit .bm-pair { opacity: 0; transform: rotate(calc(var(--a) + 360deg)) translateX(0) rotate(90deg); }
+.bm-orbit[data-on="1"] .bm-pair { animation: bm-orbit var(--bm-orbit-ms) linear both; }
+@keyframes bm-orbit {
+  from { opacity: 0; transform: rotate(var(--a)) translateX(var(--r)) rotate(90deg) scale(0.2); }
+  12% { opacity: 1; transform: rotate(calc(var(--a) + 43deg)) translateX(var(--r)) rotate(90deg) scale(1); }
+  70% { opacity: 1; transform: rotate(calc(var(--a) + 252deg)) translateX(var(--r)) rotate(90deg) scale(1); animation-timing-function: var(--bb-ease-ui); }
+  to { opacity: 1; transform: rotate(calc(var(--a) + 360deg)) translateX(0) rotate(90deg) scale(0.6); }
+}
+
+/* --------------------------------------------------------------- streak -- */
+
+.bm-drop { animation: bm-drop var(--bm-drop-ms) var(--bb-ease-out) both; }
+@keyframes bm-drop {
+  from { opacity: 0; transform: translateY(-2.5rem); }
+}
+/* The day count: yesterday's number rolls up and out, today's rolls in under it. */
+.bm-count {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  font-size: 6.5rem;
+  line-height: 1;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.bm-count-reel { display: flex; flex-direction: column; transform: translateY(-1em); }
+.bm-count-reel > span { display: block; height: 1em; }
+.bm-count[data-rolled="0"] .bm-count-reel { transform: translateY(0); }
+.bm-count[data-rolled="1"] .bm-count-reel { animation: bm-count-roll var(--bm-roll-ms) var(--bb-ease-spring) both; }
+@keyframes bm-count-roll {
+  from { transform: translateY(0); }
+}
+.bm-count-unit { display: block; margin-top: 0.125rem; font-size: 1.375rem; font-weight: 900; }
+.bm-week { display: flex; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.bm-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 50%;
+  background: var(--bm-pale);
+  color: var(--bm-ink);
+  font-size: 0.9375rem;
+  font-weight: 900;
+}
+.bm-day[data-kind="counted"] { background: var(--bb-primary); color: var(--bb-primary-foreground); }
+.bm-day[data-kind="rest"],
+.bm-day[data-kind="freeze"] { box-shadow: inset 0 0 0 3px var(--bb-primary); }
+/* Today ripens from pale to full blue on the tick. */
+.bm-day[data-today="1"][data-ripe="0"] { background: var(--bm-pale); color: var(--bm-ink); }
+.bm-day[data-today="1"][data-ripe="1"] { animation: bm-ripen var(--bm-ripen-ms) var(--bb-ease-ui) both; }
+@keyframes bm-ripen {
+  from { background: var(--bm-track); color: var(--bb-card-foreground); transform: scale(0.8); }
+  55% { transform: scale(1.28); }
+}
+/* The day just earned: a lone pair lands on it and it throws a small ring of
+   dots as it ripens. The ring is gone on the settled frame. */
+.bm-day { position: relative; }
+.bm-day-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.bm-day-burst > i {
+  position: absolute;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin: -0.21875rem;
+  border-radius: 50%;
+  background: var(--bb-primary);
+  opacity: 0;
+  transform: rotate(var(--a)) translateX(2.25rem);
+}
+.bm-day-burst[data-on="1"] > i { animation: bm-day-burst var(--bm-pair-ms) var(--bb-ease-out) both; }
+@keyframes bm-day-burst {
+  from { opacity: 1; transform: rotate(var(--a)) translateX(0.75rem) scale(1.3); }
+  65% { opacity: 1; }
+}
+.bm-card .bm-day { background: var(--bm-track); color: var(--bb-card-foreground); }
+.bm-card .bm-day[data-kind="counted"] { background: var(--bb-primary); color: var(--bb-primary-foreground); }
+.bm-card .bm-day[data-today="1"][data-ripe="0"] { background: var(--bm-track); color: var(--bb-card-foreground); }
+.bm-card .bm-week { width: 100%; justify-content: space-between; gap: 0.25rem; }
+.bm-quiet {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--bm-ink);
+  font: 800 1rem var(--font-display);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.bm-quiet:focus-visible { outline: 3px solid var(--bm-ink); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- chest -- */
+
+.bm-chest-wrap { position: relative; width: 15.5rem; }
+.bm-chest-wrap .bm-pairs { top: 30%; }
+.bm-chest { position: relative; z-index: 1; display: block; }
+.bm-chest > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bm-chest[data-play="1"] { animation: bm-chest-slide var(--bm-slide-ms) var(--bb-ease-spring) both; }
+.bm-chest-rock[data-play="1"] {
+  transform-origin: 50% 92%;
+  animation: bm-chest-rock var(--bm-rock-ms) var(--bb-ease-ui) var(--bm-rock-at) var(--bm-rocks) alternate both;
+}
+@keyframes bm-chest-slide {
+  from { transform: translateY(70vh); }
+}
+@keyframes bm-chest-rock {
+  from { transform: rotate(calc(var(--bm-rock-deg) * -1)); }
+  to { transform: rotate(var(--bm-rock-deg)); }
+}
+.bm-chest-rock[data-open="1"] { animation: bm-lid-pop var(--bm-pop-ms) var(--bb-ease-spring) both; }
+@keyframes bm-lid-pop {
+  from { transform: translateY(0.625rem); }
+}
+/* Bloom stands behind the chest and looks over the lid. */
+.bm-peek { position: absolute; z-index: 0; left: 50%; bottom: 68%; transform: translateX(-50%); }
+.bm-peek[data-on="0"] { visibility: hidden; }
+/* Once the lid is back, Bloom comes up to look over it. */
+.bm-peek { transition: transform var(--bm-pop-ms) var(--bb-ease-spring); }
+.bm-peek[data-up="1"] { transform: translateX(-50%) translateY(-1.5rem); }
+/* Coins arc from the chest to the counter, one tick per landing. */
+.bm-coin { position: absolute; left: 50%; top: 50%; width: 1.5rem; height: 1.5rem; margin: -0.75rem; opacity: 0; pointer-events: none; }
+.bm-coin > span { display: block; width: 100%; height: 100%; }
+.bm-coin svg { width: 100%; height: 100%; }
+.bm-coin[data-on="1"] { animation: bm-fly-x var(--bm-fly-ms) var(--bb-ease-out) both; animation-delay: calc(var(--i) * var(--bm-coin-stagger)); }
+.bm-coin[data-on="1"] > span { animation: bm-fly-y var(--bm-fly-ms) var(--bb-ease-wipe) both; animation-delay: calc(var(--i) * var(--bm-coin-stagger)); }
+
+/* A lone pair in flight is drawn the same way a coin is. */
+.bm-coin--pair { width: auto; height: auto; margin: 0; }
+.bm-coin--pair > span { transform-origin: center; }
+.bm-coin--pair .bm-pair-dots { transform: translate(-50%, -50%); }
+.bm-coin--pair .bm-pair-dots { gap: 0.4375rem; }
+.bm-coin--pair .bm-pair-dots > i { width: 0.9375rem; height: 0.9375rem; }
+
+/* -------------------------------------------------------------- welcome -- */
+
+/* Bloom drops in from above. Gravity is drawn with keyframes, not a curve. */
+.bm-welcome { position: relative; }
+.bm-welcome[data-play="1"][data-drop="1"] { animation: bm-welcome-drop var(--bm-drop-ms) linear both; }
+@keyframes bm-welcome-drop {
+  from { transform: translateY(-80vh); }
+  40% { transform: translateY(-67vh); }
+  70% { transform: translateY(-41vh); }
+  86% { transform: translateY(-21vh); }
+}
+/* The greeting pops from Bloom's shoulder: it grows from its tail corner. */
+.bm-welcome[data-bubble="0"] ~ .ob-bubble { visibility: hidden; }
+.bm-welcome[data-bubble="1"][data-play="1"] ~ .ob-bubble {
+  transform-origin: 0 100%;
+  animation: bm-bubble-pop var(--bm-bubble-ms) var(--bb-ease-spring) both;
+}
+@keyframes bm-bubble-pop {
+  from { opacity: 0; transform: scale(0.4); }
+}
+
+/* -------------------------------------------- a tap, and reduced motion -- */
+
+/* A tap jumps to the settled frame: whatever is still running ends now. */
+.bm[data-settled="1"] *,
+.bm[data-settled="1"] *::before {
+  animation-delay: 0s !important;
+  animation-duration: 1ms !important;
+}
+
+/* Reduced motion: the settled frame fades in. Nothing moves. */
+.bm[data-rm="1"] { animation: bm-fade var(--bm-fade-ms) linear both; }
+.bm[data-rm="1"] *,
+.bm[data-rm="1"] *::before { animation: none !important; transition: none !important; }
+.bm-welcome[data-rm="1"],
+.bm-welcome[data-rm="1"] ~ .ob-bubble { animation: bm-fade var(--bm-fade-ms) linear both; }
+html[data-motion="reduced"] .bm { animation: bm-fade var(--bm-fade-ms) linear both; }
+html[data-motion="reduced"] .bm *,
+html[data-motion="reduced"] .bm *::before { animation: none !important; transition: none !important; }
+@keyframes bm-fade {
+  from { opacity: 0; }
+}

@@ -1,0 +1,497 @@
+/*
+ * Bloom's in-between beats (BloomTransition.tsx), round 2. Every duration and
+ * delay is a custom property set from bloomMotion.ts TRANSITION; this file
+ * types none. Curves are the four --bb-ease-* tokens. Flat paint: no gradient,
+ * no blur.
+ *
+ * Layouts: "takeover" (rare, big, over a see-through scrim), "cue" (docked at
+ * the top edge, never blocks: pointer-events none), "inline" (in place).
+ *
+ * --btx-hold shifts every animation back by that much; with data-hold every
+ * animation is paused, so the gallery can freeze a beat on any moment.
+ */
+
+.btx {
+  --btx-hold-neg: calc(-1 * var(--btx-hold));
+  font-family: var(--font-display);
+  color: var(--bb-foreground);
+}
+
+/* --------------------------------------------------------------- takeover -- */
+
+.btx[data-layout="takeover"] {
+  position: fixed;
+  inset: 0;
+  z-index: 520;
+  display: grid;
+  place-items: center;
+  /* See-through: the real next screen is already there behind Bloom. */
+  background: color-mix(in srgb, var(--bb-background) 76%, transparent);
+  cursor: pointer;
+  overflow: hidden;
+  animation: btx-fade-out var(--btx-out-ms) var(--bb-ease-ui) calc(var(--btx-out-at) - var(--btx-hold)) both;
+}
+.btx[data-layout="takeover"][data-contained="1"] {
+  position: absolute;
+}
+
+/* The words sit on a card, so they read cleanly over the screen behind. */
+.btx[data-layout="takeover"] .btx-words {
+  background: var(--bb-card);
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 20px;
+  padding: 0.75rem 1.1rem;
+}
+
+/* -------------------------------------------------------------------- cue -- */
+
+.btx[data-layout="cue"] {
+  /*
+   * Round 3 (judges): the corner card covered the close X and the progress bar.
+   * It is now a pill docked UNDER the top chrome: BloomTransition measures the
+   * lowest of the X, the bar and any [data-cue-dock] and sets `top` inline; this
+   * is only the fallback for a screen with no chrome yet (a part still loading).
+   */
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
+  z-index: 520;
+  max-width: min(26rem, calc(100% - 2rem));
+  /* Never in the way: every tap lands on the screen under it. */
+  pointer-events: none;
+  background: var(--bb-card);
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 28px;
+  padding: 0.3rem 1.1rem 0.3rem 0.6rem;
+  animation:
+    btx-cue-in var(--btx-in-ms) var(--bb-ease-spring) var(--btx-hold-neg) both,
+    btx-cue-out var(--btx-in-ms) var(--bb-ease-wipe) calc(var(--btx-cue-out-at) - var(--btx-hold)) forwards;
+}
+.btx[data-layout="cue"][data-contained="1"] {
+  position: absolute;
+}
+.btx[data-layout="cue"] .btx-col {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+}
+/* Room for the prop Bloom holds out to his right, so it never sits on the words. */
+.btx[data-layout="cue"] .btx-stage {
+  margin-right: calc(var(--btx-size) * 0.34);
+}
+.btx[data-layout="cue"] .btx-words {
+  text-align: left;
+  gap: 0;
+}
+.btx[data-layout="cue"] .btx-line {
+  font-size: 0.98rem;
+  text-align: left;
+}
+.btx[data-layout="cue"] .btx-sub {
+  text-align: left;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+/* ----------------------------------------------------------------- inline -- */
+
+.btx[data-layout="inline"] {
+  display: inline-grid;
+  place-items: center;
+}
+
+/* ----------------------------------------------------------------- shared -- */
+
+.btx-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0 1rem;
+}
+
+.btx-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.btx-body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--btx-size);
+  height: var(--btx-size);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.btx-face {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+/* The old face, fading out over the new one: a blend, not a cut. */
+.btx-ghost {
+  animation:
+    btx-fade-out var(--btx-blend-ms) linear forwards,
+    btx-morph-a var(--btx-morph-ms) var(--bb-ease-out) both;
+  pointer-events: none;
+}
+/* The new face takes the same squash-and-settle as the old one fading out, so a
+   face change is one motion. a and b are the same frames under two names, so
+   flipping between them restarts the animation. */
+.btx-face[data-morph="a"] {
+  animation: btx-morph-a var(--btx-morph-ms) var(--bb-ease-out) both;
+}
+.btx-face[data-morph="b"] {
+  animation: btx-morph-b var(--btx-morph-ms) var(--bb-ease-out) both;
+}
+
+.btx-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: 34ch;
+  text-align: center;
+}
+
+.btx-line {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--bb-foreground);
+  animation: btx-line-in var(--btx-pop) var(--bb-ease-out) var(--btx-hold-neg) both;
+}
+.btx-sub {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--bb-muted-foreground);
+}
+.btx[data-layout="inline"] .btx-line {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* ------------------------------------------------------------------ props -- */
+
+.btx-prop {
+  position: absolute;
+  right: -20%;
+  bottom: 4%;
+  width: 48%;
+  height: auto;
+  transform-origin: 20% 90%;
+  animation: btx-prop-in var(--btx-pop) var(--bb-ease-spring) calc(var(--btx-a) - var(--btx-hold)) both;
+}
+.btx-ink { fill: var(--bb-primary); stroke: var(--bb-primary-ink); stroke-width: 2; stroke-linejoin: round; }
+.btx-paper { fill: var(--bb-card); stroke: var(--bb-primary-ink); stroke-width: 2; stroke-linejoin: round; }
+.btx-accent { fill: var(--bb-primary-bright); stroke: var(--bb-primary-ink); stroke-width: 2; stroke-linejoin: round; }
+.btx-line-ink { fill: none; stroke: var(--bb-primary-bright); stroke-width: 2; stroke-linecap: round; }
+
+/* A book, held low and opening as Bloom lands. */
+.btx-prop[data-prop="book"] {
+  right: auto;
+  left: 50%;
+  bottom: -6%;
+  width: 62%;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+}
+
+/* The part's number on a little sign, held up by its stick. */
+.btx-sign {
+  width: 52%;
+  bottom: 16%;
+  right: -34%;
+}
+.btx-sign__card {
+  fill: var(--bb-primary-foreground);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+}
+.btx-stick { fill: var(--bb-primary-ink); }
+
+/* Bloom's own arm and hand on every prop (round 3: "held", not "stuck on"). */
+.btx-prop,
+.btx-flask {
+  overflow: visible;
+}
+.btx-arm {
+  fill: none;
+  stroke: var(--bb-primary-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btx-hand {
+  fill: var(--bb-primary);
+  stroke: var(--bb-primary-ink);
+  stroke-width: 1.6;
+}
+
+/* The lock: drops in, the shackle pops open. */
+.btx-lock {
+  right: -30%;
+  top: -6%;
+  bottom: auto;
+  width: 40%;
+}
+/* Only the lock itself drops; the arm is already up to catch it. */
+.btx-lock__body {
+  transform-box: fill-box;
+  animation: btx-drop var(--btx-a) var(--bb-ease-spring) var(--btx-hold-neg) both;
+}
+.btx-lock .btx-shackle {
+  fill: none;
+  stroke: var(--bb-primary-ink);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  animation: btx-shackle var(--btx-pop) var(--bb-ease-spring) calc(var(--btx-c) - var(--btx-hold)) both;
+}
+
+/* The flask: bubbles rise out of its neck, a spark as the product forms. */
+.btx-flask-wrap {
+  display: block;
+  width: 50%;
+  right: -26%;
+}
+.btx-flask {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.btx-bubbles {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: -10%;
+  height: 60%;
+  pointer-events: none;
+}
+.btx-bubble {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--i) * 25%);
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 2px solid var(--bb-primary-ink);
+  background: var(--bb-primary-bright);
+  opacity: 0;
+  animation: btx-bubble var(--btx-bubble-ms) var(--bb-ease-out) calc(var(--i) * var(--btx-bubble) - var(--btx-hold)) infinite;
+}
+.btx-spark {
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 40%;
+  aspect-ratio: 1;
+  background: var(--bb-primary);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: btx-pop-in var(--btx-pop) var(--bb-ease-spring) calc(var(--btx-a) - var(--btx-hold)) both;
+}
+
+/* ------------------------------------------------------------ whole body -- */
+
+/* Lesson start: a leap up with a stretch, a big squash on landing, settle. */
+.btx[data-btx="lessonStart"] .btx-body {
+  animation: btx-leap var(--btx-out-at) var(--bb-ease-out) var(--btx-hold-neg) both;
+}
+/* Unit open: a jump with a stretch, a squash, a bounce. */
+.btx[data-btx="unitUnlock"] .btx-body {
+  animation: btx-jump var(--btx-out-at) var(--bb-ease-out) var(--btx-hold-neg) both;
+}
+/* Next part: hop in sideways, land with a squash, a small nod. */
+.btx[data-btx="nextPart"] .btx-body {
+  animation: btx-hop-in var(--btx-b) var(--bb-ease-out) var(--btx-hold-neg) both;
+}
+/* Fresh try: rock back thinking, then lean in at the problem and hold the lean. */
+.btx[data-btx="retry"] .btx-body {
+  animation: btx-lean var(--btx-b) var(--bb-ease-spring) var(--btx-hold-neg) both;
+}
+/* See you: a sway with the wave. */
+.btx[data-btx="quit"] .btx-body {
+  animation: btx-sway var(--btx-a) var(--bb-ease-ui) var(--btx-hold-neg) both;
+}
+/* Reaction running: a jolt as the product forms. */
+.btx[data-btx="reacting"] .btx-body {
+  animation: btx-jolt var(--btx-pop) var(--bb-ease-spring) calc(var(--btx-a) - var(--btx-hold)) both;
+}
+/* Tab glance: a small lean toward the new tab and back. */
+.btx[data-btx="tabGlance"] .btx-body {
+  animation: btx-nudge var(--btx-ms) var(--bb-ease-ui) var(--btx-hold-neg) both;
+}
+
+/* A wait: hidden at first, so a fast load never flashes Bloom. */
+.btx[data-btx="wait"] {
+  display: grid;
+  min-height: 14rem;
+  width: 100%;
+  animation: btx-fade-in var(--btx-out-ms) var(--bb-ease-ui) calc(var(--btx-show) - var(--btx-hold)) both;
+}
+
+/* ---------------------------------------------------------- the frames -- */
+
+@keyframes btx-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes btx-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes btx-line-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+/* A cue drops out from under the top chrome and tucks back up when it leaves. */
+@keyframes btx-cue-in {
+  from { transform: translateY(-0.9rem) scale(0.92); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes btx-cue-out {
+  from { transform: none; opacity: 1; }
+  to { transform: translateY(-0.9rem) scale(0.92); opacity: 0; visibility: hidden; }
+}
+@keyframes btx-morph-a {
+  0% { transform: translateY(3%) scale(1.07, 0.9); }
+  55% { transform: translateY(-1%) scale(0.97, 1.04); }
+  100% { transform: none; }
+}
+@keyframes btx-morph-b {
+  0% { transform: translateY(3%) scale(1.07, 0.9); }
+  55% { transform: translateY(-1%) scale(0.97, 1.04); }
+  100% { transform: none; }
+}
+@keyframes btx-leap {
+  0% { transform: translateY(26vh) scale(0.8, 1.25); opacity: 0; }
+  18% { opacity: 1; }
+  58% { transform: translateY(-4vh) scale(0.9, 1.14); }
+  72% { transform: translateY(0) scale(1.24, 0.78); }
+  88% { transform: translateY(0) scale(0.95, 1.06); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes btx-jump {
+  0% { transform: translateY(6vh) scale(1.15, 0.85); }
+  35% { transform: translateY(-9vh) scale(0.86, 1.2); }
+  62% { transform: translateY(0) scale(1.22, 0.8); }
+  82% { transform: translateY(-2vh) scale(0.96, 1.05); }
+  100% { transform: none; }
+}
+@keyframes btx-hop-in {
+  0% { transform: translate(40%, -30%) scale(0.85, 1.2) rotate(12deg); }
+  50% { transform: translate(0, 0) scale(1.2, 0.8) rotate(0deg); }
+  70% { transform: scale(0.94, 1.08) rotate(-6deg); }
+  100% { transform: rotate(-3deg); }
+}
+@keyframes btx-lean {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(9deg) translateX(4%); }
+  70% { transform: rotate(-14deg) translateX(-8%) scale(1.04, 0.96); }
+  100% { transform: rotate(-10deg) translateX(-6%); }
+}
+@keyframes btx-sway {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(-8deg); }
+  65% { transform: rotate(6deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes btx-jolt {
+  0% { transform: none; }
+  40% { transform: translateY(-10%) scale(0.9, 1.14); }
+  70% { transform: scale(1.12, 0.9); }
+  100% { transform: none; }
+}
+@keyframes btx-drop {
+  from { transform: translateY(-120%) rotate(-12deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes btx-shackle {
+  from { transform: none; }
+  to { transform: translateY(-22%); }
+}
+@keyframes btx-nudge {
+  0% { transform: none; }
+  35% { transform: translateX(calc(var(--btx-dir) * 6px)) rotate(calc(var(--btx-dir) * 4deg)); }
+  100% { transform: none; }
+}
+@keyframes btx-prop-in {
+  0% { opacity: 0; transform: translateY(20%) scale(0.5) rotate(-20deg); }
+  100% { opacity: 1; transform: rotate(-6deg); }
+}
+@keyframes btx-bubble {
+  0% { opacity: 0; transform: translateY(0) scale(0.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-160%) scale(1); }
+}
+@keyframes btx-pop-in {
+  0% { opacity: 0; transform: scale(0.2) rotate(-30deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------- holding -- */
+
+.btx[data-hold="1"],
+.btx[data-hold="1"] * {
+  animation-play-state: paused !important;
+}
+.btx[data-hold="1"] {
+  cursor: default;
+}
+
+/* ------------------------------------------------------- reduced motion -- */
+
+/* Nothing travels; a takeover crossfades out to the screen under it, a cue just sits. */
+.btx[data-rm="1"] *,
+.btx[data-rm="1"] *::before {
+  animation: none !important;
+  transition: none !important;
+}
+.btx[data-rm="1"][data-layout="takeover"] {
+  animation: btx-fade-out var(--btx-fade-ms) linear both;
+}
+.btx[data-rm="1"][data-layout="cue"],
+.btx[data-rm="1"][data-btx="wait"] {
+  animation: none;
+}
+html[data-motion="reduced"] .btx *,
+html[data-motion="reduced"] .btx *::before {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-motion="reduced"] .btx[data-layout="takeover"] {
+  animation: btx-fade-out var(--btx-fade-ms) linear both;
+  pointer-events: none;
+}
+html[data-motion="reduced"] .btx[data-layout="cue"] {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btx *,
+  .btx *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .btx[data-layout="takeover"] {
+    animation: btx-fade-out var(--btx-fade-ms) linear both;
+    pointer-events: none;
+  }
+  .btx[data-layout="cue"] {
+    animation: none;
+  }
+}
