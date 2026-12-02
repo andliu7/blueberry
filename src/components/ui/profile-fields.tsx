@@ -185,7 +185,7 @@ export function ProfileFields({
           id="blueberry-level"
           value={draft.level}
           onChange={(e) => set("level", e.target.value as StudentLevel | "")}
-          className="min-h-11 w-full cursor-pointer appearance-none bg-transparent pt-5 pr-3 pb-1.5 pl-10 text-sm text-white outline-none [&>option]:bg-[#171327]"
+          className="min-h-11 w-full cursor-pointer appearance-none bg-transparent pt-5 pr-3 pb-1.5 pl-10 text-sm text-white outline-none [&>option]:bg-[#111624]"
         >
           <option value="">Choose one</option>
           {STUDENT_LEVELS.map((level) => (
@@ -199,7 +199,7 @@ export function ProfileFields({
       <button
         type="submit"
         disabled={!ready}
-        className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/25 px-4 text-sm font-semibold text-white transition duration-200 hover:border-white/60 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171327] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-45"
+        className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/25 px-4 text-sm font-semibold text-white transition duration-200 hover:border-white/60 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111624] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-45"
       >
         {justSaved ? (
           <>

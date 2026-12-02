@@ -30,7 +30,7 @@ export interface GroundChoice {
 }
 
 /** Clouds, the "white" preset, is the default (owner, 1 Nov). tokens.css paints it. */
-export const DEFAULT_GROUND: GroundChoice = Object.freeze({ preset: "white", custom: "#5a3fd8" });
+export const DEFAULT_GROUND: GroundChoice = Object.freeze({ preset: "white", custom: "#2742a5" });
 
 export const GROUND_KEY = "blueberry.ground.v1";
 

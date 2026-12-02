@@ -10,9 +10,9 @@
   --ft-quiet: var(--muted-foreground);
   --ft-surface: var(--card);
   --ft-line: var(--site-border, var(--border));
-  --ft-brand: var(--site-nav-line, #5a3fd8);
-  --ft-face: #5a3fd8;
-  --ft-lip: #3d27a3;
+  --ft-brand: var(--site-nav-line, #2742a5);
+  --ft-face: #2742a5;
+  --ft-lip: #1a2e75;
   --ft-phase: var(--ft-brand);
   --ft-type: var(--site-display, inherit);
   position: relative;
@@ -20,8 +20,8 @@
   color: var(--ft-ink);
 }
 .dark .focus-timer {
-  --ft-face: #6d5ae0;
-  --ft-lip: #4433b5;
+  --ft-face: #4167db;
+  --ft-lip: #2a4596;
 }
 .focus-timer.ft-look-game {
   --ft-surface: var(--bb-card, var(--card));
@@ -105,7 +105,7 @@
   border-radius: 18px;
   background: var(--ft-surface);
   color: var(--ft-ink);
-  box-shadow: 0 18px 40px -18px rgb(20 12 60 / 0.35);
+  box-shadow: 0 18px 40px -18px rgb(9 19 47 / 0.35);
   text-align: left;
 }
 /* Settings open: wider so the fields fit. Anchored by the right edge, so widening grows it

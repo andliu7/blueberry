@@ -38,16 +38,16 @@ function Scheme({ reactionId }: { readonly reactionId: string }) {
       <div className="flex items-center justify-center gap-1 overflow-x-auto rounded-2xl bg-white px-1 py-1">
         <Thumb file={example.art.start_thumb_light ?? example.art.start_light} alt={`Structure of ${example.reactant_labels.join(" and ")}`} />
         {/* Capped width: on a wide card a flex-1 arrow stretched to ~290px and left the reagents tiny beside it. */}
-        <span className="flex w-24 shrink-0 flex-col items-center gap-0.5 text-[#1d1b3a] md:w-32">
+        <span className="flex w-24 shrink-0 flex-col items-center gap-0.5 text-[#171f32] md:w-32">
           {steps.map((step, index) => (
             <span key={step.label} className="text-center text-[0.8125rem] leading-tight font-bold md:text-sm">
               {steps.length > 1 ? `${index + 1}. ` : ""}
-              <ReagentFormula label={step.label} className="!text-[#1d1b3a]" />
+              <ReagentFormula label={step.label} className="!text-[#171f32]" />
             </span>
           ))}
           <span aria-label="gives" role="img" className="flex w-full items-center">
-            <span className="h-0.5 flex-1 bg-[#1d1b3a]" />
-            <span className="size-0 border-y-[6px] border-l-[9px] border-y-transparent border-l-[#1d1b3a]" />
+            <span className="h-0.5 flex-1 bg-[#171f32]" />
+            <span className="size-0 border-y-[6px] border-l-[9px] border-y-transparent border-l-[#171f32]" />
           </span>
         </span>
         <Thumb file={example.art.product_thumb_light ?? example.art.product_light} alt={`Structure of ${example.product_label}`} />

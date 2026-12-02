@@ -342,7 +342,7 @@
 .fp-liked-avatar { width: 24px; height: 24px; }
 .fp-banner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 120px; padding: 16px 18px; border-radius: 20px; overflow: hidden; }
 .fp-banner--flame { background: linear-gradient(135deg, #ff9f2e, #ff7a1a); }
-.fp-banner--tip { background: linear-gradient(135deg, #5a3fd8, #7a63ee); align-items: flex-start; }
+.fp-banner--tip { background: linear-gradient(135deg, #2742a5, #4a71eb); align-items: flex-start; }
 .fp-flame { width: 64px; height: 64px; flex: none; }
 .fp-checks { display: flex; gap: 6px; }
 .fp-check { width: 30px; height: 30px; }
@@ -377,14 +377,14 @@
 .fp-kudos { min-height: 44px; min-width: 72px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border-radius: 16px; border: 0; border-bottom: 4px solid #b3254b; background: #d6304f; color: #fff; font-weight: 900; font-size: 1.0625rem; cursor: pointer; }
 .fp-kudos[data-on="true"] { background: #e8456a; }
 .fp-kudos:active { transform: translateY(3px); border-bottom-width: 1px; }
-.fp-act--blue { color: var(--bb-primary-ink, #3a24b0); border-color: var(--bb-primary); }
-.fp-banner--friends { min-height: 0; padding: 14px 16px; background: linear-gradient(135deg, #5a3fd8, #7a63ee); color: #fff; margin-bottom: 4px; }
+.fp-act--blue { color: var(--bb-primary-ink, #1e3a91); border-color: var(--bb-primary); }
+.fp-banner--friends { min-height: 0; padding: 14px 16px; background: linear-gradient(135deg, #2742a5, #4a71eb); color: #fff; margin-bottom: 4px; }
 .fp-banner-people { display: inline-flex; margin-left: auto; }
 .fp-banner-people .fp-person { width: 48px; height: 48px; border-radius: 999px; border: 3px solid #fff; margin-left: -12px; }
 .fp-preview { list-style: none; display: flex; align-items: center; gap: 8px; padding: 10px 14px; margin-top: 6px; border-radius: 14px; background: color-mix(in srgb, var(--bb-primary) 10%, transparent); color: var(--bb-muted-foreground); font-size: 0.8125rem; font-weight: 800; }
 .fp-preview-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--bb-primary); flex: none; }
-.fp-bubble { position: relative; flex: 1; min-width: 0; margin: 0; padding: 14px 16px; border-radius: 20px 20px 20px 6px; background: var(--bb-muted, #eceaf7); color: var(--bb-foreground); font-weight: 800; font-size: 1.1875rem; line-height: 1.3; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-.fp-pill { padding: 4px 12px; border-radius: 999px; color: #1b1330; font-size: 0.8125rem; font-weight: 900; }
+.fp-bubble { position: relative; flex: 1; min-width: 0; margin: 0; padding: 14px 16px; border-radius: 20px 20px 20px 6px; background: var(--bb-muted, #e8ebf6); color: var(--bb-foreground); font-weight: 800; font-size: 1.1875rem; line-height: 1.3; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.fp-pill { padding: 4px 12px; border-radius: 999px; color: #11172c; font-size: 0.8125rem; font-weight: 900; }
 .fp-stand { width: 84px; height: 96px; flex: none; position: relative; display: flex; align-items: flex-end; }
 .fp-stand::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -2px; height: 10px; border-radius: 50%; background: rgb(0 0 0 / 0.12); }
 .fp-stand .fp-person { position: relative; z-index: 1; height: 96px; }
@@ -399,7 +399,7 @@
 .fp-streak-n { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; font-size: 1.125rem; color: var(--bb-muted-foreground); }
 .fp-streak-n[data-hot="true"] { color: #d94a06; }
 .fp-streak-n svg { width: 22px; height: 22px; }
-.fp-sheet-scrim { position: fixed; inset: 0; z-index: 60; background: rgb(10 8 30 / 0.5); display: flex; align-items: flex-end; justify-content: center; }
+.fp-sheet-scrim { position: fixed; inset: 0; z-index: 60; background: rgb(6 11 23 / 0.5); display: flex; align-items: flex-end; justify-content: center; }
 .fp-sheet { width: min(100%, 520px); max-height: 70vh; display: flex; flex-direction: column; gap: 10px; padding: 8px 16px 16px; border-radius: 24px 24px 0 0; background: var(--bb-card); }
 .fp-sheet-handle { align-self: center; width: 56px; min-height: 44px; border: 0; background: transparent; position: relative; cursor: pointer; }
 .fp-sheet-handle::after { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 5px; border-radius: 3px; background: var(--bb-muted-foreground); opacity: 0.5; }
@@ -428,7 +428,7 @@
 .fp-card--friend { background: var(--bb-card, #fff); }
 .fp-hero { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; min-height: 148px; padding: 16px 8px 0 16px; border-radius: 16px; overflow: hidden; }
 .fp-hero-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 16px; align-self: center; }
-.fp-hero-pill { padding: 4px 12px; border-radius: 999px; background: rgb(255 255 255 / 0.92); color: #1b1330; font-size: 0.8125rem; font-weight: 900; letter-spacing: 0.02em; }
+.fp-hero-pill { padding: 4px 12px; border-radius: 999px; background: rgb(255 255 255 / 0.92); color: #11172c; font-size: 0.8125rem; font-weight: 900; letter-spacing: 0.02em; }
 .fp-hero-text { margin: 0; font-family: var(--font-display, inherit); font-weight: 900; font-size: 1.4375rem; line-height: 1.15; }
 .fp-hero .fp-stand::after { background: rgb(0 0 0 / 0.18); }
 .fp-kudos { min-height: 48px; min-width: 88px; font-size: 1.25rem; box-shadow: 0 4px 12px -4px rgb(214 48 79 / 0.6); }
@@ -485,7 +485,7 @@
 .fp-wd-disc svg { width: 20px; height: 20px; fill: none; stroke: #d94a06; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .fp-wd[data-kind="freeze"] .fp-wd-disc svg { fill: #4a9de0; stroke: none; }
 .fp-stats { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.fp-stats li { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 14px; background: var(--bb-muted, rgba(90, 63, 216, 0.08)); }
+.fp-stats li { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 14px; background: var(--bb-muted, rgba(39, 66, 165, 0.08)); }
 .fp-stats b { font-size: 1.75rem; font-weight: 900; line-height: 1; color: var(--bb-foreground); font-variant-numeric: tabular-nums; }
 .fp-stats span { font-size: 0.8125rem; font-weight: 800; color: var(--bb-muted-foreground); }
 
@@ -494,5 +494,5 @@
 .fp-race-fill { display: block; height: 100%; min-width: 6px; border-radius: 999px; background: var(--progress); }
 
 /* Clouds look (light mode, owner 2 Nov: no purple gradients): the violet banners are one flat
-   brand fill. White ink on #5a3fd8 is 6.9:1. */
-:root[data-look="white"]:not(.dark) :is(.fp-banner--tip, .fp-banner--friends) { background: #5a3fd8; }
+   brand fill. White ink on #2742a5 is 6.9:1. */
+:root[data-look="white"]:not(.dark) :is(.fp-banner--tip, .fp-banner--friends) { background: #2742a5; }

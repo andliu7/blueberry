@@ -20,7 +20,7 @@ type AntiVisual = Extract<Visual, { kind: "anti" }>;
 type BondsVisual = Extract<Visual, { kind: "bonds" }>;
 
 const INK = "var(--bond-stroke, currentColor)";
-const ACCENT = "var(--bb-primary, #5a3fd8)";
+const ACCENT = "var(--bb-primary, #2742a5)";
 
 /* ------------------------------------------------------------------ */
 
@@ -122,7 +122,7 @@ export function PyramidFigure({ visual }: { visual: PyramidVisual }) {
           value={pct}
           onChange={(e) => setPct(Number(e.target.value))}
           aria-valuetext={`${stage}. ${note}`}
-          className="h-11 w-full accent-[#5a3fd8]"
+          className="h-11 w-full accent-[#2742a5]"
         />
       </label>
       <figcaption className="m-0 text-scale-sm text-bb-muted-foreground" aria-live="polite">
@@ -200,7 +200,7 @@ export function AntiFigure({ visual }: { visual: AntiVisual }) {
           value={deg}
           onChange={(e) => setDeg(Number(e.target.value))}
           aria-valuetext={note}
-          className="h-11 w-full accent-[#5a3fd8]"
+          className="h-11 w-full accent-[#2742a5]"
         />
       </label>
       <figcaption className="m-0 text-scale-sm text-bb-muted-foreground" aria-live="polite">

@@ -38,7 +38,7 @@ const ELEMENT_FILL: Record<string, string> = {
   S: "#a16207",
   P: "#c2410c",
   F: "#0e7490",
-  I: "#6d28d9",
+  I: "#2646d8",
 };
 
 export function fillFor(element: string): string {

@@ -27,7 +27,7 @@ export function WorkspaceRoute() {
   if (!auth.user) {
     // Blank rather than a spinner while the session resolves: it is a few
     // hundred milliseconds, and a spinner that brief reads as a flicker.
-    if (!auth.ready && auth.configured) return <div className="min-h-screen bg-[#171327]" />;
+    if (!auth.ready && auth.configured) return <div className="min-h-screen bg-[#111624]" />;
     return <SignInPage mode="staff" />;
   }
 

@@ -32,8 +32,8 @@
   height: 32px;
   margin-bottom: 0.25rem;
   border-radius: 8px;
-  background: color-mix(in oklab, #5a3fd8 9%, var(--bb-card));
-  color: #4a31c4;
+  background: color-mix(in oklab, #2742a5 9%, var(--bb-card));
+  color: #2947a5;
 }
 .av-page .ahd-note__title {
   margin: 0;
@@ -93,11 +93,11 @@
   cursor: pointer;
 }
 .av-page .ah-outline:hover {
-  border-color: color-mix(in oklab, #5a3fd8 40%, var(--bb-border));
-  color: #4a31c4;
+  border-color: color-mix(in oklab, #2742a5 40%, var(--bb-border));
+  color: #2947a5;
 }
 .av-page .ah-outline:focus-visible {
-  outline: 3px solid #5a3fd8;
+  outline: 3px solid #2742a5;
   outline-offset: 2px;
 }
 

@@ -44,7 +44,7 @@ type Layer = [string, string, string];
 const VARIANTS: Record<AuroraVariant, Layer[]> = {
   custom: [],
   default: [
-    ["hsla(260, 70%, 60%, 0.4)", "hsla(280, 60%, 50%, 0.2)", "transparent"],
+    ["hsla(228, 70%, 60%, 0.4)", "hsla(280, 60%, 50%, 0.2)", "transparent"],
     ["hsla(320, 80%, 70%, 0.3)", "transparent", "transparent"],
   ],
   ember: [
@@ -60,8 +60,8 @@ const VARIANTS: Record<AuroraVariant, Layer[]> = {
     ["hsla(180, 65%, 80%, 0.35)", "transparent", "transparent"],
   ],
   lavender: [
-    ["hsla(263, 70%, 62%, 0.45)", "hsla(275, 60%, 52%, 0.25)", "transparent"],
-    ["hsla(252, 75%, 68%, 0.35)", "transparent", "transparent"],
+    ["hsla(229, 70%, 62%, 0.45)", "hsla(232, 60%, 52%, 0.25)", "transparent"],
+    ["hsla(226, 75%, 68%, 0.35)", "transparent", "transparent"],
   ],
   ocean: [
     ["hsla(195, 80%, 50%, 0.45)", "hsla(220, 70%, 45%, 0.25)", "transparent"],

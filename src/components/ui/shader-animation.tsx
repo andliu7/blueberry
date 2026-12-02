@@ -223,7 +223,7 @@ export function ShaderAnimation({
         className={cn("h-full w-full", className)}
         style={{
           background:
-            "radial-gradient(120% 90% at 50% 40%, #1e1b4b 0%, #0b1026 45%, #000 100%)",
+            "radial-gradient(120% 90% at 50% 40%, #16213d 0%, #0b1026 45%, #000 100%)",
         }}
       />
     );

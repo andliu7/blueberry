@@ -23,15 +23,15 @@
                        the sheet. It was a 40 percent --bb-muted-foreground
                        neutral, the highest contrast mark in the sheet's top
                        30 px, which pulled the eye above the title
-     START face        (SUPERSEDED A2 r2: START is .btn3d now) #8276d8 (470,850) and #8174dd (513,832), a SOFT
+     START face        (SUPERSEDED A2 r2: START is .btn3d now) #6480d3 (470,850) and #617ed8 (513,832), a SOFT
                        periwinkle-violet, sampled again at the pill's left
                        (440,851) and right (590,851) edges to prove it is flat
                        -> --ns-start-face, measured (128,113,220). The build
-                       drew var(--bb-primary) #6d3fd4, 55 points darker in green
-     START lip         #6f63b5  (513,874)  -> the existing --bb-primary mixed
+                       drew var(--bb-primary) #3453d1, 55 points darker in green
+     START lip         #566caf  (513,874)  -> the existing --bb-primary mixed
                        toward --chip-ink, and there is NO stroke on the pill:
                        a scan across the pill's edge finds fill, then lip, and
-                       no third value. The 2 px #4c2ba0 ring the build drew
+                       no third value. The 2 px #273d91 ring the build drew
                        was the loudest line on the sheet
      pip filled        #978b7b (466,796) and #9a8e80 (497,796): a WARM brown
                        grey. The build drew #85807f, a cool neutral
@@ -64,10 +64,10 @@
                        hard tan bands and one cut a diagonal across a heading
      figure card       PURE WHITE #ffffff (200,500)
      worked example    PURE WHITE #ffffff (400,900). See divergence 4
-     callout           #e8e5f6 (600,660)  -> var(--tab-active), no stroke
+     callout           #e2e6f5 (600,660)  -> var(--tab-active), no stroke
      KEY IDEA cap      #504966 to #524b61, a muted dark plum barely lifted off
                        the body ink -> --gb-cap-ink, measured (72,71,94). The
-                       build drew --bb-primary-ink #5b2fc0, which made the label
+                       build drew --bb-primary-ink #2b46b0, which made the label
                        louder than the sentence it labels
      closing block     the page ends on a MASCOT block: a leafed berry beside
                        its own heading (body x 134..178, y 1038..1086, leaf
@@ -275,7 +275,7 @@ body:has(.ns-sheet[open]) .path-start {
    scrim there sets the panel apart; the phone keeps the reference's none. */
 @media (min-width: 48rem) {
   .ns-sheet::backdrop {
-    background: rgba(18, 14, 48, 0.5);
+    background: rgba(12, 18, 39, 0.5);
   }
 }
 /* Full bleed, flush to the sheet's bottom, rounded top corners only. The
@@ -330,7 +330,7 @@ body:has(.ns-sheet[open]) .path-start {
     border-radius: 1.5rem;
     padding-top: 1.125rem;
     max-height: calc(100dvh - 6rem);
-    box-shadow: 0 0.5rem 2rem rgba(18, 14, 48, 0.28);
+    box-shadow: 0 0.5rem 2rem rgba(12, 18, 39, 0.28);
   }
 }
 
@@ -1177,7 +1177,7 @@ html[data-motion="reduced"] .path-unitmenu > li {
 
 /* NO BORDER. A column scan of the reference at x 500 crosses the callout's
    top edge at y 582 with a six-point soft transition and no dark stroke: it
-   is a soft lavender fill (#e8e5f6) and nothing else. --tab-active is the
+   is a soft lavender fill (#e2e6f5) and nothing else. --tab-active is the
    measured match for that fill and --bb-foreground on it is one of theme.css's
    measured pairs. */
 .gb-callout {
@@ -1191,7 +1191,7 @@ html[data-motion="reduced"] .path-unitmenu > li {
    A QUIET LABEL, NOT THE LOUDEST THING IN THE CARD. The reference's caption
    glyphs sample #504966 to #524b61: a muted dark plum barely lifted off the
    body ink beneath it, so the eye reads the sentence and the label only names
-   it. The build drew --bb-primary-ink #5b2fc0, a saturated brand violet, which
+   it. The build drew --bb-primary-ink #2b46b0, a saturated brand violet, which
    inverted that hierarchy inside the one card whose whole job is to carry one
    idea.
 

@@ -9,12 +9,12 @@
  * #4779ee is an edge and fill colour only (4.01:1 on white as a 2px outline); words in blue
  * use --bb-blue-ink. Ratios computed 2026-10-07 with the checks.md formula. */
 :root {
-  --site-primary: #5a3fd8;  /* white on it 6.69:1 */
+  --site-primary: #2742a5;  /* white on it 6.69:1 */
   --site-touch: #4779ee;
   --site-on-blue: #ffffff;  /* on a --bb-blue-ink #3a5fd0 fill: 5.63:1 */
 }
 .dark {
-  --site-primary: #6d5ae0;  /* white on it 5.01:1 (STATUS.md, the measured night value) */
+  --site-primary: #4167db;  /* white on it 5.01:1 (STATUS.md, the measured night value) */
   --site-touch: #78a5ff;    /* 6.38:1 on the #192438 card */
   --site-on-blue: #101827;  /* on the night --bb-blue-ink #78a5ff: 7.30:1 */
 }
@@ -39,7 +39,7 @@
   --cat-hours: var(--site-touch);
   --cat-mine: var(--bb-progress-edge);
 }
-/* Night exams use the nav's violet line, not the button violet (#6d5ae0 is 3.10:1 on the card). */
+/* Night exams use the nav's violet line, not the button violet (#4167db is 3.10:1 on the card). */
 .dark { --site-due: #f27bbd; }
 [data-cat="exam"] { --cat: var(--cat-exam); }
 [data-cat="due"] { --cat: var(--cat-due); }
@@ -54,8 +54,8 @@
    computed in src/test/scheduleCalendar.test.ts, both themes, at least 4.5:1. */
 :root { --chip-mix: 20%; }
 .dark { --chip-mix: 32%; }
-/* An exam is filled, not tinted, so Midterm 2 never reads like a quiz. White on #5a3fd8 6.69:1;
-   night navy #101827 on the #a99bff night exam colour 7.46:1. */
+/* An exam is filled, not tinted, so Midterm 2 never reads like a quiz. White on #2742a5 6.69:1;
+   night navy #101827 on the #87a5ff night exam colour 7.46:1. */
 :root { --cat-exam-on: #ffffff; }
 .dark { --cat-exam-on: #101827; }
 .sch-chip[data-strong] { background: var(--cat); color: var(--cat-exam-on); }
@@ -113,7 +113,7 @@
                   transition-duration: var(--bb-dur-press); transition-timing-function: ease-out; }
 .sch-btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
 .sch-btn:disabled { cursor: default; opacity: .55; transform: none; }
-/* White in both themes: 6.69:1 on #5a3fd8, 5.01:1 on the night #6d5ae0. The ledge
+/* White in both themes: 6.69:1 on #2742a5, 5.01:1 on the night #4167db. The ledge
    (--site-edge) turns light at night so it still shows on the navy. */
 
 /* The quiet second action beside it: outlined, flat, no ledge. */

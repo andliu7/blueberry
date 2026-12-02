@@ -63,7 +63,7 @@
      at, because it is the same state of the same object. Violet, because the
      rank a student HOLDS is an identity object: DESIGN-GOALS, "Green says 'you
      moved', violet says 'this is Blueberry'". */
-  --rank-glow: rgb(139 92 246 / 0.5);
+  --rank-glow: rgb(78 112 245 / 0.5);
 
   position: relative;
   display: inline-block;
@@ -306,7 +306,7 @@
 
    Computed on the token values in theme.css, and the contrast audit on the
    BUILT app is still the arbiter rather than this comment: --bb-foreground #2a2a42
-   on --tab-active #e3e1f4 is about 11.9:1, --bb-muted-foreground #394153 on it
+   on --tab-active #dde3f3 is about 11.9:1, --bb-muted-foreground #394153 on it
    about 7.6:1, and at night --bb-muted-foreground #a8a7c4 on #2f3557 about 5.1:1.
    All three clear the 4.5 body floor.
 */

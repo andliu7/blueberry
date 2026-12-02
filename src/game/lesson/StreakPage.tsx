@@ -58,35 +58,35 @@ export function PageBerry({ mood, className = "" }: { readonly mood: "proud" | "
     <svg viewBox="0 0 160 170" className={className} aria-hidden focusable="false" data-mood={mood}>
       <defs>
         <radialGradient id={`m${id}`} cx="0.35" cy="0.3" r="0.9">
-          <stop offset="0" stopColor="#8b72ff" />
-          <stop offset="0.6" stopColor="#5a3fd8" />
-          <stop offset="1" stopColor="#3d27a8" />
+          <stop offset="0" stopColor="#5980ff" />
+          <stop offset="0.6" stopColor="#2742a5" />
+          <stop offset="1" stopColor="#213a8c" />
         </radialGradient>
       </defs>
       <ellipse cx="80" cy="160" rx="44" ry="7" fill="#000" opacity="0.14" />
       {mood === "proud" ? (
         <>
-          <path d="M26 100q-16-18-6-34" fill="none" stroke="#33218f" strokeWidth="9" strokeLinecap="round" />
-          <path d="M134 100q16-18 6-34" fill="none" stroke="#33218f" strokeWidth="9" strokeLinecap="round" />
+          <path d="M26 100q-16-18-6-34" fill="none" stroke="#1b3177" strokeWidth="9" strokeLinecap="round" />
+          <path d="M134 100q16-18 6-34" fill="none" stroke="#1b3177" strokeWidth="9" strokeLinecap="round" />
         </>
       ) : null}
       <path d="M80 10l5 11 12-2-6 10 10 7-12 3 0 12-9-8-9 8 0-12-12-3 10-7-6-10 12 2z" fill="#3fbf6a" stroke="#2a8f4d" strokeWidth="2" strokeLinejoin="round" />
-      <circle cx="80" cy="96" r="58" fill={`url(#m${id})`} stroke="#33218f" strokeWidth="3" />
+      <circle cx="80" cy="96" r="58" fill={`url(#m${id})`} stroke="#1b3177" strokeWidth="3" />
       <ellipse cx="56" cy="68" rx="14" ry="8" fill="#fff" opacity="0.28" transform="rotate(-30 56 68)" />
       <ellipse cx="62" cy="96" rx="12" ry="14" fill="#fff" />
       <ellipse cx="98" cy="96" rx="12" ry="14" fill="#fff" />
-      <circle cx={chilly ? 60 : 64} cy={chilly ? 100 : 97} r="6" fill="#1d1450" />
-      <circle cx={chilly ? 96 : 100} cy={chilly ? 100 : 97} r="6" fill="#1d1450" />
+      <circle cx={chilly ? 60 : 64} cy={chilly ? 100 : 97} r="6" fill="#111c42" />
+      <circle cx={chilly ? 96 : 100} cy={chilly ? 100 : 97} r="6" fill="#111c42" />
       <circle cx="66" cy="94" r="2" fill="#fff" />
       <circle cx="102" cy="94" r="2" fill="#fff" />
       <circle cx="42" cy="116" r="8" fill="#ff7aa8" opacity="0.55" />
       <circle cx="118" cy="116" r="8" fill="#ff7aa8" opacity="0.55" />
-      {mood === "proud" ? <path d="M64 120q16 20 32 0z" fill="#1d1450" stroke="#1d1450" strokeWidth="3" strokeLinejoin="round" /> : null}
-      {mood === "hello" ? <path d="M66 120q14 14 28 0" fill="none" stroke="#1d1450" strokeWidth="4" strokeLinecap="round" /> : null}
+      {mood === "proud" ? <path d="M64 120q16 20 32 0z" fill="#111c42" stroke="#111c42" strokeWidth="3" strokeLinejoin="round" /> : null}
+      {mood === "hello" ? <path d="M66 120q14 14 28 0" fill="none" stroke="#111c42" strokeWidth="4" strokeLinecap="round" /> : null}
       {chilly ? (
         <>
-          <path d="M66 128q14-10 28 0" fill="none" stroke="#1d1450" strokeWidth="4" strokeLinecap="round" />
-          <path d="M48 76l16 6M112 76l-16 6" stroke="#1d1450" strokeWidth="4" strokeLinecap="round" />
+          <path d="M66 128q14-10 28 0" fill="none" stroke="#111c42" strokeWidth="4" strokeLinecap="round" />
+          <path d="M48 76l16 6M112 76l-16 6" stroke="#111c42" strokeWidth="4" strokeLinecap="round" />
           <path d="M34 142q46 18 92 0l-6-16q-40 14-80 0z" fill="#bfe3ff" stroke="#4a9de0" strokeWidth="3" strokeLinejoin="round" />
         </>
       ) : null}

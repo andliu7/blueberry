@@ -38,7 +38,7 @@ function Splash({ onDone }: { onDone: () => void }) {
         position: "fixed",
         inset: 0,
         zIndex: 2147483000,
-        background: "#efeaf8",
+        background: "#e9ebf8",
         opacity: leaving ? 0 : 1,
         transition: `opacity ${FADE_MS}ms ease-out`,
         touchAction: "manipulation",

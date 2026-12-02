@@ -13,7 +13,7 @@
  */
 
 .sr {
-  --sr-on-bright: #1d1640;
+  --sr-on-bright: #131b37;
   width: 100%;
   max-width: 40rem;
   margin: 0 auto;
@@ -159,7 +159,7 @@
   transition: transform 90ms ease, box-shadow 90ms ease, filter 160ms ease;
 }
 .sr-chip--class { --chip-face: var(--ic-green); --chip-lip: var(--ic-green-lip); }
-/* The primary face, not --ic-purple: white on #7c5cff measured 4.35:1, under
+/* The primary face, not --ic-purple: white on #416dff measured 4.35:1, under
    the 4.5 floor. White on --bb-primary is 6.7:1 light and 5.0:1 dark. */
 .sr-chip--name { --chip-face: var(--bb-primary); --chip-lip: var(--bb-primary-lip); }
 .sr-chip--name { color: #ffffff; }

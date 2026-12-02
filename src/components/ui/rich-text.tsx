@@ -36,7 +36,7 @@ function Anchor({ href, children }: { href: string; children: ReactNode }) {
     <a
       href={href}
       {...(internal ? {} : { target: "_blank", rel: "noreferrer noopener" })}
-      className="font-semibold text-[#472ab4] underline decoration-[#9989e2] underline-offset-2 hover:decoration-2 dark:text-[#bbb1eb]"
+      className="font-semibold text-[#1d3486] underline decoration-[#7992df] underline-offset-2 hover:decoration-2 dark:text-[#a8b7e9]"
     >
       {children}
     </a>

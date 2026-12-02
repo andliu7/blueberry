@@ -48,9 +48,9 @@ const VARIANTS: Record<
   },
   encourage: {
     icon: PartyPopper,
-    ring: "border-[#ccd5ea] dark:border-[#9989e2]/25",
-    disc: "bg-[#e5eaf5] text-[#5a3fd8] dark:bg-[#9989e2]/15 dark:text-[#bbb1eb]",
-    text: "text-[#472ab4] dark:text-[#bbb1eb]",
+    ring: "border-[#ccd5ea] dark:border-[#7992df]/25",
+    disc: "bg-[#e5eaf5] text-[#2742a5] dark:bg-[#7992df]/15 dark:text-[#a8b7e9]",
+    text: "text-[#1d3486] dark:text-[#a8b7e9]",
   },
 };
 

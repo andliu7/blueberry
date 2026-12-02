@@ -2,9 +2,9 @@
   --elx-1: #f25cc9;
   --elx-2: #c92aa8;
   --elx-hi: #ffb3ee;
-  --elx-ink: #3a1156;
-  --elx-line: #e9d5ff;
-  --elx-edge: #6f3d9a;
+  --elx-ink: #131e63;
+  --elx-line: #d5dcff;
+  --elx-edge: #404ea0;
   --elx-glow: rgba(242, 92, 201, 0.55);
 }
 .elx-vial { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -35,7 +35,7 @@
 .elx-bar { display: flex; align-items: center; width: min(460px, 100%); }
 .elx-bar-track {
   position: relative; flex: 1; height: 46px; border-radius: 999px; overflow: hidden;
-  background: #2a0d45; border: 4px solid var(--elx-line);
+  background: #0e174a; border: 4px solid var(--elx-line);
   box-shadow: 0 5px 0 var(--elx-edge), inset 0 5px 10px rgba(0, 0, 0, 0.55), 0 0 22px var(--elx-glow);
 }
 .elx-bar-fill {
@@ -71,8 +71,8 @@
 .elx-stage {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px;
   padding: 28px 20px 24px; width: min(640px, 100%); border-radius: 28px; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 100%, #4b1f8a 0%, #2a1260 55%, #1d0b45 100%);
-  border: 3px solid #5b3a9e; box-shadow: 0 6px 0 #140733;
+  background: radial-gradient(ellipse at 50% 100%, #1f3189 0%, #101f57 55%, #0a143e 100%);
+  border: 3px solid #374994; box-shadow: 0 6px 0 #060e2c;
 }
 .elx-row { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 36px; flex-wrap: wrap; }
 .elx-bloom { position: relative; display: grid; place-items: center; }
@@ -87,7 +87,7 @@
 .elx-bloom[data-lid="empty"] .berry-face { transform: translateY(8%) rotate(-8deg); }
 .elx-bloom[data-lid]::before {
   content: ""; position: absolute; left: 50%; bottom: 8%; width: 46%; height: 9%; margin-left: -23%; border-radius: 50%;
-  background: rgba(20, 7, 51, 0.28); filter: blur(4px); z-index: -1;
+  background: rgba(6, 14, 44, 0.28); filter: blur(4px); z-index: -1;
 }
 .elx-bloom[data-tired="yes"]::after {
   content: ""; position: absolute; top: 24%; right: 14%; width: 11px; height: 16px;
@@ -96,7 +96,7 @@
 }
 :is(.elx-stage, .elx-sheet-elixir)[data-motion="still"] .elx-bloom[data-tired="yes"]::after, .elx-bloom[data-tired="yes"][data-still]::after { animation: none; }
 @keyframes elx-sweat { 0% { transform: translateY(-4px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
-.elx-zzz { position: absolute; top: 0; right: -6px; font-weight: 900; font-size: 1.9rem; color: #fff; text-shadow: 0 2px 0 #140733, 0 0 10px #b99cff; pointer-events: none; }
+.elx-zzz { position: absolute; top: 0; right: -6px; font-weight: 900; font-size: 1.9rem; color: #fff; text-shadow: 0 2px 0 #060e2c, 0 0 10px #92a8ff; pointer-events: none; }
 .elx-zzz i { position: absolute; font-style: normal; opacity: 0; animation: elx-z 3s ease-in-out infinite; }
 .elx-zzz i:nth-child(2) { animation-delay: 1s; }
 .elx-zzz i:nth-child(3) { animation-delay: 2s; }
@@ -166,9 +166,9 @@
   text-shadow: 0 1px 0 var(--elx-ink);
 }
 .elx-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--elx-edge); }
-.elx-btn[data-quiet] { background: #fff; color: #3a1156; text-shadow: none; }
+.elx-btn[data-quiet] { background: #fff; color: #131e63; text-shadow: none; }
 .elx-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.elx-note { margin: 0; min-height: 1.6em; text-align: center; max-width: 36ch; color: #fff; font-weight: 800; font-size: 1.15rem; line-height: 1.4; text-shadow: 0 1px 0 rgba(20, 7, 51, 0.7); }
+.elx-note { margin: 0; min-height: 1.6em; text-align: center; max-width: 36ch; color: #fff; font-weight: 800; font-size: 1.15rem; line-height: 1.4; text-shadow: 0 1px 0 rgba(6, 14, 44, 0.7); }
 
 /* Compact bar: sheets and small headers. */
 .elx-bar--compact { width: 100%; }
@@ -178,6 +178,6 @@
 .elx-bar--compact .elx-bar-cap svg { width: 20px; height: 20px; }
 .elx-sheet-elixir { display: grid; justify-items: center; gap: 4px; width: 100%; padding: 6px 4px 0; }
 .elx-sheet-elixir .elx-bloom { margin-bottom: -4px; }
-.elx-sheet-elixir { --elx-1: #f25cc9; --elx-2: #c92aa8; --elx-hi: #ffb3ee; --elx-ink: #3a1156; --elx-line: #e9d5ff; --elx-edge: #6f3d9a; --elx-glow: rgba(242,92,201,.45); }
+.elx-sheet-elixir { --elx-1: #f25cc9; --elx-2: #c92aa8; --elx-hi: #ffb3ee; --elx-ink: #131e63; --elx-line: #d5dcff; --elx-edge: #404ea0; --elx-glow: rgba(242,92,201,.45); }
 /* In the charge sheet the corner Bloom is tired, not bouncing. */
 .start-pop .sp-bloom:has([data-tired="yes"]) { animation: none; }

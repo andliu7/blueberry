@@ -229,7 +229,7 @@ html[data-motion="reduced"] .rv-tilt { transition: none; }
   /* The study mode row: one segmented switch with a pill that slides to the chosen mode
      (effect #12). --n is the number of modes and --i the chosen one, set by ModeSwitch.
      The pill is the --site-nav-wash chip in its ring, the same "current" as the site nav;
-     #472ab4-family ink on it is 6.95:1 (tokens.css). */
+     #1d3486-family ink on it is 6.95:1 (tokens.css). */
   .rv-modes {
     position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     padding: 4px; border-radius: 16px; background: var(--card); border: 2px solid var(--site-border);

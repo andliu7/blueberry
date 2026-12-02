@@ -141,12 +141,12 @@ export function parseDeckText(text: string): ParseResult {
       blurb: header.blurb?.trim() || `${questions.length} questions, uploaded from a text file.`,
       motif,
       // The fallback card gradient when an upload names no colours. --bb-primary-edge
-      // to --bb-primary-ink, replacing indigo-700 `#4338ca` and violet-700 `#6d28d9`.
+      // to --bb-primary-ink, replacing indigo-700 `#2c4ca5` and violet-700 `#2646d8`.
       // The deck title is painted WHITE over this art, so both stops owe 4.5:1:
-      // white on #33208c is 12.17:1 and on #472ab4 is 9.30:1, up from 7.90:1 and
+      // white on #142361 is 12.17:1 and on #1d3486 is 9.30:1, up from 7.90:1 and
       // 7.10:1. Dark stop first, the direction every hand-written deck already uses.
-      from: header.from?.trim() || "#33208c",
-      to: header.to?.trim() || "#472ab4",
+      from: header.from?.trim() || "#142361",
+      to: header.to?.trim() || "#1d3486",
       questions,
     },
     errors,

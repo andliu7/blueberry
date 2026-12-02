@@ -41,7 +41,7 @@ const GooeyLoader = React.forwardRef<HTMLDivElement, GooeyLoaderProps>(
       // --bb-primary's hue (H 251.0) lightened so the blob clears the 3:1 a
       // meaningful graphic asks for on either ground a loader can sit on:
       // 3.85:1 on cream, 4.04:1 on the dark ground. Was `#6366f1`, indigo.
-      "--gooey-primary-color": primaryColor ?? "#7e67e4",
+      "--gooey-primary-color": primaryColor ?? "#5374e1",
       "--gooey-secondary-color": secondaryColor ?? "#d946ef",
       "--gooey-border-color": borderColor ?? "rgba(148, 163, 184, 0.35)",
       "--gooey-filter": `url(#${filterId})`,

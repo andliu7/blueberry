@@ -295,7 +295,7 @@
      color-mix() form computed to color(srgb ...), which automated contrast
      checks misread as near black and reported 1.44:1. --chip-ink #23264a on
      this measures about 13:1 in both themes. */
-  background: #e4e0ff;
+  background: #dae3ff;
 }
 
 .course-row:disabled .course-row__mark {

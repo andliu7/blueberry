@@ -159,7 +159,7 @@ const CSS = `.fpb{font-family:var(--font-display),ui-sans-serif,system-ui,-apple
 .fpb .tip .r span{display:inline-flex;align-items:center;gap:6px;color:var(--t2)}
 .fpb .tip i{width:7px;height:7px;border-radius:50%}
 .fpb .tip b{font:500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.fpb .vb-badge{--vb-on:#6a5cff;display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 12px 0 11px;border-radius:17px;background:#111113;border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font:600 13px/1 var(--font-display),ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;box-shadow:0 8px 24px -14px rgba(0,0,0,.25);transition:border-color .25s}
+.fpb .vb-badge{--vb-on:#3468ff;display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 12px 0 11px;border-radius:17px;background:#111113;border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font:600 13px/1 var(--font-display),ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;box-shadow:0 8px 24px -14px rgba(0,0,0,.25);transition:border-color .25s}
 .fpb .vb-badge:hover{border-color:color-mix(in oklab,var(--vb-on) 45%,transparent)}
 .fpb .vb-mark{display:grid;grid-template-columns:repeat(5,3px);grid-template-rows:repeat(3,3px);gap:2px}
 .fpb .vb-mark i{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .3s}
@@ -248,7 +248,7 @@ const total=p=>p.free+p.ad+p.pro;
 /* ---------- helpers ---------- */
 function bg({top,base,bottom,core}){return `<div class="g" style="background:linear-gradient(180deg,${top} 0%,${base} 36%,${base} 74%,${bottom} 100%)"></div><div class="core" style="background:${core}"></div>`}
 const GR={
-  blue:{top:'#b9a6ff',base:'#2e43ff',bottom:'#6d7dff',core:'#05082a'},
+  blue:{top:'#98afff',base:'#2e43ff',bottom:'#6d7dff',core:'#05082a'},
   graph:{top:'#9a9aa8',base:'#3a3a44',bottom:'#55555f',core:'#060608'},
   pink:{top:'#ffb3d6',base:'#ff2a85',bottom:'#ff6aa8',core:'#3a031c'},
   copper:{top:'#f6bf96',base:'#c2683a',bottom:'#dc8a5c',core:'#1d0b05'},

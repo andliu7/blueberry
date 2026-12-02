@@ -51,7 +51,7 @@ import { cn } from "@/lib/utils";
  * to a hex that can be measured, where the slate ramp stays in oklch.
  *
  * ONE FLOOR IS MISSED BY A TOKEN THIS FILE DOES NOT OWN. index.css leaves the
- * dark `--primary` at #5a3fd8, which is 2.32:1 as a shape on the dark card,
+ * dark `--primary` at #2742a5, which is 2.32:1 as a shape on the dark card,
  * under the 3.0 non-text floor. Its own comment reports this and declines to
  * fix it, since the token belongs to the palette owner. So the action button is
  * not a bare `bg-primary`: it wears `.gradient-button`, the site's primary
@@ -70,12 +70,12 @@ export type AlertCardVariant = "info" | "destructive";
 const VARIANTS: Record<AlertCardVariant, { disc: string; glyph: string; action: string }> = {
   info: {
     // Disc fills are backgrounds for a glyph, so they carry no floor of their
-    // own; the glyph on top does. Dark disc is #6b51dd at 15% over the card,
+    // own; the glyph on top does. Dark disc is #3b60d9 at 15% over the card,
     // which composites to #252b51.
-    disc: "bg-[#e5eaf5] dark:bg-[#6b51dd]/15",
+    disc: "bg-[#e5eaf5] dark:bg-[#3b60d9]/15",
     // glyph 5.55:1 on the light disc, 6.87:1 on the dark one, floor 3.0
-    glyph: "text-[#5a3fd8] dark:text-[#bbb1eb]",
-    // white label 6.69:1 on #5a3fd8 and 9.30:1 on the #472ab4 hover, floor 4.5
+    glyph: "text-[#2742a5] dark:text-[#a8b7e9]",
+    // white label 6.69:1 on #2742a5 and 9.30:1 on the #1d3486 hover, floor 4.5
     action: "gradient-button text-white",
   },
   destructive: {

@@ -100,7 +100,7 @@
   padding: 0 0.75rem;
   border-radius: 999px;
   background: #ffffff;
-  color: #472ab4; /* the light-theme primary ink: the chip is white in both themes */
+  color: #1d3486; /* the light-theme primary ink: the chip is white in both themes */
   font-family: var(--font-display);
   font-size: 0.8125rem;
   font-weight: 900;
@@ -159,8 +159,8 @@
    so it reads as the banner's one action rather than a dark hole in it. */
 .social-banner .btn3d {
   --b3-face: #ffffff;
-  --b3-lip: #2a1880;
-  --b3-ink: #472ab4;
+  --b3-lip: #142869;
+  --b3-ink: #1d3486;
   --b3-rim: transparent;
 }
 .social-banner--orange .btn3d {

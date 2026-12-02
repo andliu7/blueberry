@@ -1095,8 +1095,8 @@ export default GlassIconReveal
  *
  * The Blueberry silhouette (the berry and its calyx; the shader only reads
  * the alpha, so the gradients and the face are not needed) fed to the generic
- * engine above. Colours are the site tokens: --site-ground #efeaf8 behind it
- * and --primary #5a3fd8 for the mark. They are literals because a canvas
+ * engine above. Colours are the site tokens: --site-ground #e9ebf8 behind it
+ * and --primary #2742a5 for the mark. They are literals because a canvas
  * cannot read CSS variables; keep them in step with src/tokens.css.
  * ------------------------------------------------------------------ */
 const PETAL = "M0 -11 C2.8 -6.7 3.7 -2.8 2.6 0 C1.6 2.2 -1.6 2.2 -2.6 0 C-3.7 -2.8 -2.8 -6.7 0 -11 Z"
@@ -1104,8 +1104,8 @@ export const BLUEBERRY_SILHOUETTE = `<svg xmlns="http://www.w3.org/2000/svg" vie
   .map((a) => `<path d="${PETAL}" transform="rotate(${a})"/>`)
   .join("")}</g></svg>`
 
-export const SITE_GROUND = "#efeaf8"
-export const SITE_PRIMARY = "#5a3fd8"
+export const SITE_GROUND = "#e9ebf8"
+export const SITE_PRIMARY = "#2742a5"
 
 export type BlueberryGlassRevealProps = Omit<GlassIconRevealProps, "logo">
 

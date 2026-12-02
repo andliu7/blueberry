@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
  */
 
 const FIELD =
-  "min-h-11 w-full rounded-xl border-2 border-[var(--site-border)] bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-[#9989e2] focus-visible:ring-2 focus-visible:ring-[#6b51dd]/40";
+  "min-h-11 w-full rounded-xl border-2 border-[var(--site-border)] bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-[#7992df] focus-visible:ring-2 focus-visible:ring-[#3b60d9]/40";
 
 export function SupabaseAuth({ signup }: { signup: boolean }) {
   const [email, setEmail] = useState("");

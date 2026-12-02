@@ -36,17 +36,17 @@
  */
 
 /** Pale violet glass. Identical to FeedTab.tsx's GLASS_TINT. */
-const GLASS = "#eceaff";
+const GLASS = "#e6ecff";
 /** The liquid. Identical to FeedTab.tsx's LIQUID. */
-const LIQUID = "#917bf5";
+const LIQUID = "#6787f3";
 /** The rim and the outline. Identical to FeedTab.tsx's LIQUID_DEEP. */
-const DEEP = "#6944d2";
+const DEEP = "#3556ce";
 /**
  * The face. Deep enough on the liquid to be a face rather than a smudge: the
  * eyes and the mouth are the only marks on this object that have to READ at
  * 28px, and DEEP on LIQUID is 2.0:1, which is a shadow and not a feature.
  */
-const FACE = "#2e1b63";
+const FACE = "#182558";
 
 /**
  * The silhouette. One path, used three times: as the glass fill, as the clip
@@ -70,7 +70,7 @@ export function CourseFlask({ className = "" }: { readonly className?: string })
       </defs>
 
       {/* The glass, carrying the rim too: the outline below is a separate
-          mark, and the glass alone is #eceaff on a white bar (1.2:1). Its own
+          mark, and the glass alone is #e6ecff on a white bar (1.2:1). Its own
           DEEP edge is what makes it one identifiable shape (the contrast
           audit's fill-and-stroke rule); the outline drawn last still covers it. */}
       <path d={FLASK} fill={GLASS} stroke={DEEP} strokeWidth="1.5" strokeLinejoin="round" />

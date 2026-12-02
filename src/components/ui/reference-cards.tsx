@@ -78,7 +78,7 @@ function RowCard({
       frontContent={
         <Face>
           {row.heading && (
-            <span className="font-mono text-[0.65rem] tracking-wider text-[#6b51dd] uppercase dark:text-[#bbb1eb]">
+            <span className="font-mono text-[0.65rem] tracking-wider text-[#3b60d9] uppercase dark:text-[#a8b7e9]">
               {row.heading}
             </span>
           )}
@@ -111,7 +111,7 @@ function RowCard({
           <span className="font-mono text-[0.65rem] tracking-wider text-slate-400 uppercase dark:text-stone-500">
             {row.title}
           </span>
-          <p className="mt-1 text-3xl leading-none font-bold text-[#5a3fd8] dark:text-[#bbb1eb]">
+          <p className="mt-1 text-3xl leading-none font-bold text-[#2742a5] dark:text-[#a8b7e9]">
             {row.badge}
           </p>
 

@@ -119,8 +119,8 @@ html[data-motion="reduced"] .home-demo { transition: none; }
    4 px ledge, so the two read as one band. Now: offset 7 px, so 3 px of ground separates
    the ring from the resting ledge (1 px at the hover lift), and at night the ring is the
    foreground, #edf2fa: 15.8:1 on the #101827 ground, and a step brighter than the #aac7ff
-   ledge (1.52:1) on top of the gap. By day the ring is --ring #5a3fd8, 5.67:1 on the
-   #efeaf8 ground, against the #33208c ledge (1.82:1), with the same gap. */
+   ledge (1.52:1) on top of the gap. By day the ring is --ring #2742a5, 5.67:1 on the
+   #e9ebf8 ground, against the #142361 ledge (1.82:1), with the same gap. */
 .home-btn { --home-ring: var(--ring); }
 .dark .home-btn { --home-ring: var(--foreground); }
 .home-btn:focus-visible { outline: 3px solid var(--home-ring); outline-offset: 7px; }

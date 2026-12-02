@@ -67,7 +67,7 @@ export function DeckAbout({
   const shown = content[active] ? active : available[0]!.id;
 
   return (
-    <section className="mb-6 rounded-2xl border border-[#e5eaf5] bg-[#f1f4fa]/60 p-5 dark:border-[#6b51dd]/20 dark:bg-[#9989e2]/5">
+    <section className="mb-6 rounded-2xl border border-[#e5eaf5] bg-[#f1f4fa]/60 p-5 dark:border-[#3b60d9]/20 dark:bg-[#7992df]/5">
       {available.length > 1 && (
         <div role="tablist" aria-label="About this deck" className="mb-4 flex flex-wrap gap-1.5">
           {available.map(({ id, label, icon: Icon }) => {
@@ -81,10 +81,10 @@ export function DeckAbout({
                 onClick={() => setActive(id)}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[0.7rem] font-bold tracking-wider uppercase transition-colors outline-none",
-                  "focus-visible:ring-2 focus-visible:ring-[#9989e2]",
+                  "focus-visible:ring-2 focus-visible:ring-[#7992df]",
                   selected
-                    ? "bg-[#5a3fd8] text-white dark:bg-[#6b51dd]"
-                    : "text-accent-foreground hover:bg-[#e5eaf5]/70 dark:hover:bg-[#9989e2]/10",
+                    ? "bg-[#2742a5] text-white dark:bg-[#3b60d9]"
+                    : "text-accent-foreground hover:bg-[#e5eaf5]/70 dark:hover:bg-[#7992df]/10",
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />

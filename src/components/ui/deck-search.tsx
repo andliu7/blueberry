@@ -76,7 +76,7 @@ export function DeckSearch({
           onChange={(e) => onChange(e.target.value)}
           placeholder={`Search every deck…${keyHint ? "  (press /)" : ""}`}
           aria-label="Search decks"
-          className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-10 pl-10 text-sm text-slate-800 shadow-sm outline-none placeholder:text-slate-400 focus-visible:border-[#9989e2] focus-visible:ring-2 focus-visible:ring-[#9989e2]/40 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 dark:placeholder:text-stone-500"
+          className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-10 pl-10 text-sm text-slate-800 shadow-sm outline-none placeholder:text-slate-400 focus-visible:border-[#7992df] focus-visible:ring-2 focus-visible:ring-[#7992df]/40 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 dark:placeholder:text-stone-500"
         />
         {value && (
           <button
@@ -137,9 +137,9 @@ export function SearchResults({
             <a
               href={hit.href}
               onClick={onPick}
-              className="block px-4 py-3 transition-colors hover:bg-[#f1f4fa] dark:hover:bg-[#9989e2]/10"
+              className="block px-4 py-3 transition-colors hover:bg-[#f1f4fa] dark:hover:bg-[#7992df]/10"
             >
-              <div className="flex items-center gap-1.5 font-mono text-[0.65rem] text-[#5a3fd8] dark:text-[#bbb1eb]">
+              <div className="flex items-center gap-1.5 font-mono text-[0.65rem] text-[#2742a5] dark:text-[#a8b7e9]">
                 {KIND_ICON[hit.kind]}
                 {hit.label}
               </div>

@@ -12,7 +12,7 @@
   justify-content: center;
   gap: 1.25rem;
   padding: 1.5rem 1rem;
-  background: var(--site-ground, #eeeaf8);
+  background: var(--site-ground, #e8ecf7);
 }
 
 .phone-page__device {
@@ -25,7 +25,7 @@
   background: #1b1b1f;
   box-shadow:
     0 0 0 2px #3a3a40,
-    0 30px 70px rgba(42, 29, 122, 0.22);
+    0 30px 70px rgba(24, 43, 100, 0.22);
 }
 
 .phone-page__screen {
@@ -65,8 +65,8 @@
   justify-content: center;
   gap: 0.5rem 0.75rem;
   margin: 0;
-  /* #4f4a6b is about 7:1 on the lavender ground; the site's own muted grey is 4.2:1 there. */
-  color: #4f4a6b;
+  /* #464d65 is about 7:1 on the lavender ground; the site's own muted grey is 4.2:1 there. */
+  color: #464d65;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: default;
@@ -88,7 +88,7 @@
 .phone-page__soon {
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: rgba(90, 63, 216, 0.08);
+  background: rgba(39, 66, 165, 0.08);
   font-weight: 500;
 }
 

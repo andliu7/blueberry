@@ -32,7 +32,7 @@ type Turn = { readonly id: number; readonly from: "me"; readonly text: string } 
 const TYPING_MS = 600;
 
 /** The colour band down the side of each starter tile, so the four read as four different kinds of question. */
-const STARTER_TONES = ["#5a3fd8", "#2f7d33", "#c2410c", "#be185d"] as const;
+const STARTER_TONES = ["#2742a5", "#2f7d33", "#c2410c", "#be185d"] as const;
 
 function linkHref(to: AskLink): string {
   return hrefForTab(to);
@@ -241,11 +241,11 @@ export default function ChatTab() {
         <section className="social-banner flex flex-col gap-3">
           <h2 className="!text-xl">What Bloom knows</h2>
           <ul className="grid grid-cols-2 gap-2">
-            <li className="flex flex-col rounded-2xl bg-white px-3 py-2 text-[#472ab4]">
+            <li className="flex flex-col rounded-2xl bg-white px-3 py-2 text-[#1d3486]">
               <span className="font-display text-2xl font-black tabular-nums">{REACTIONS.length}</span>
               <span className="text-xs font-extrabold tracking-wide uppercase">reactions</span>
             </li>
-            <li className="flex flex-col rounded-2xl bg-white px-3 py-2 text-[#472ab4]">
+            <li className="flex flex-col rounded-2xl bg-white px-3 py-2 text-[#1d3486]">
               <span className="font-display text-2xl font-black tabular-nums">{study.input.cardsDue}</span>
               <span className="text-xs font-extrabold tracking-wide uppercase">{study.input.cardsDue === 1 ? "card due" : "cards due"}</span>
             </li>

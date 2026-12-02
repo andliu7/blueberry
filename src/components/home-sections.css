@@ -11,8 +11,8 @@
    the right; stacked and centred on a phone. The band rises in with the figure's block rise
    (app/sections/hero.css:213), then Bloom hops once: the portfolio mascot's hop
    (components/mascot/mascot.tsx:141-151), the same keyframes HomeHero plays on press, here
-   as CSS so it can wait for the band. Light: the #5a3fd8 button on the white card 6.69:1.
-   Night: #6d5ae0 on the #192438 card 3.10:1, over the 3:1 floor for a component. */
+   as CSS so it can wait for the band. Light: the #2742a5 button on the white card 6.69:1.
+   Night: #4167db on the #192438 card 3.10:1, over the 3:1 floor for a component. */
 .home-close { max-width: 72rem; margin: 0 auto; padding: 16px 16px 40px; }
 .home-close__band {
   display: grid; justify-items: center; gap: 16px; padding: 24px 20px 28px; text-align: center;

@@ -70,7 +70,7 @@ export function NotFoundPage({
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
             href={NOT_FOUND_ACTIONS.primary.href}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#5a3fd8] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#6b51dd] focus-visible:ring-2 focus-visible:ring-[#9989e2] focus-visible:outline-none"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#2742a5] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#3b60d9] focus-visible:ring-2 focus-visible:ring-[#7992df] focus-visible:outline-none"
           >
             <Home className="h-4 w-4" />
             {NOT_FOUND_ACTIONS.primary.label}

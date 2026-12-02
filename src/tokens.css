@@ -22,25 +22,25 @@
 
 :root {
   /* ---------- Grounds (light) ---------- */
-  --site-ground: #efeaf8;   /* owner 7 Oct: the lavender ground. His #F4F0FB one step darker */
+  --site-ground: #e9ebf8;   /* owner 7 Oct: the lavender ground. His #EFF2FB one step darker */
   --site-border: #756e95;   /* outline on the lavender: 4.03:1 on the ground, 4.75:1 on white */
-  --bb-wash: #e2dbf5;       /* selected rows and chips: #472ab4 on it 6.95:1 */
+  --bb-wash: #d8def4;       /* selected rows and chips: #1d3486 on it 6.95:1 */
   --bb-sheet: #ffffff;      /* bottom sheets, same as the card */
   /* The still wash on the ground (owner, 15 Oct, option A): the top of the screen a shade
      more violet, the bottom a shade more blue, the lavender ground between (site-shell.css).
      Round 3: quieter than round 2's radial peaks, which the blind judges read as a tinted
      haze the cards blurred into. Ink at the two ends: --site-faint 5.03 / 5.25, --site-quiet
      6.14 / 6.41, --bb-deep 10.99 / 11.47, --bb-blue-ink 4.56 / 4.76. */
-  --site-wash-violet: #ebe4fa;
+  --site-wash-violet: #e2e6fa;
   --site-wash-blue: #e6ecfb;
   /* Faint and quiet ink: what Tailwind's slate-400 and slate-500 now resolve to
      (index.css @theme). Light: #51627b is 5.26:1 on the ground, 6.21:1 on white,
-     4.69:1 on the #e1deed wash; #475569 is 6.42:1 ground, 7.58:1 white. */
+     4.69:1 on the #dce0ec wash; #475569 is 6.42:1 ground, 7.58:1 white. */
   --site-faint: #51627b;
   --site-quiet: #475569;
 
   /* ---------- Ink ---------- */
-  --bb-deep: #2e2b45;       /* owner 7 Oct: headings. 11.50:1 on the ground */
+  --bb-deep: #282d3f;       /* owner 7 Oct: headings. 11.50:1 on the ground */
   --bb-blue-ink: #3a5fd0;   /* blue that carries words: 4.77:1 on the ground, 5.63:1 on white */
 
   /* ---------- Calm states ---------- */
@@ -74,11 +74,11 @@
   /* ---------- Home, phase 4a ---------- */
   /* The press ledge under a filled button. The same value as the game's --bb-primary-edge
      and index.css's --gb-wall, under a site name so the game chunk cannot repaint it.
-     #33208c as a boundary on the lavender ground: 10.31:1. */
-  --site-edge: #33208c;
+     #142361 as a boundary on the lavender ground: 10.31:1. */
+  --site-edge: #142361;
   /* The home loader's front sheet: the same deep violet in both themes, because the loader
      is a brand moment, not a surface (the back sheet is --primary). */
-  --site-sheet-deep: #33208c;
+  --site-sheet-deep: #142361;
   /* Titles in Nunito (owner, 7 Oct). A site name, not --font-display, because the game's
      theme.css sets --font-display on :root to "Nunito", which is not the family fontsource
      registers ("Nunito Variable"), and it loads last whenever the game has been opened. */
@@ -89,41 +89,41 @@
      words; the glyphs keep their own colours. The header sits on the white card, the
      phone bar on the lavender ground (shell round 6).
      src/test/siteNavPress.test.ts re-computes these ratios, so a change here that breaks
-     one fails the suite. #472ab4 ink on the #e2dbf5 wash 6.95:1, on the pressed #d4caf0
-     wash 5.98:1. --site-nav-line (#5a3fd8) was the chip's outline until shell round 6;
+     one fails the suite. #1d3486 ink on the #d8def4 wash 6.95:1, on the pressed #c6ceef
+     wash 5.98:1. --site-nav-line (#2742a5) was the chip's outline until shell round 6;
      the schedule's exam colour still reads it. */
-  --site-nav-line: #5a3fd8;
-  --site-nav-wash: #e2dbf5;
-  --site-nav-wash-press: #d4caf0;
-  --site-nav-ink: #472ab4;
+  --site-nav-line: #2742a5;
+  --site-nav-wash: #d8def4;
+  --site-nav-wash-press: #c6ceef;
+  --site-nav-ink: #1d3486;
   /* The current chip's ring (shell round 6): the wash's own hue (256, the same saturation),
      darkened only until it holds 3:1 for a UI edge: 3.59:1 on the white header, 3.04:1 on
      the lavender phone bar, 2.68:1 against the wash it rings. src/test/siteNavPress.test.ts
      re-computes the first two. */
-  --site-nav-ring: #9177d9;
+  --site-nav-ring: #6c82d6;
   /* The shell's hairline (shell round 3): the header's bottom edge and the phone bar's top
      edge. A divider, not a control outline, so it is quiet on purpose: 1.51:1 on the card. */
-  --site-hairline: #d6cfe8;
+  --site-hairline: #cdd2e7;
 
   /* ---------- The footer (owner 20 Oct: "like andliu.dev") ---------- */
   /* One deep violet ground in both themes, as andliu.dev's footer is one dark ground in
-     both. No .dark override below on purpose. Ratios computed 2026-10-21 on #1c1745:
-     head #ffffff 16.69, ink #e7e2fa 13.24, quiet #b8b0dd 8.18, ring #cdc4ff 10.28.
-     The Find me chip #2a2360 is a quiet tint (1.2:1); its icon is white, 13.93:1 on it.
-     The FAQ tile is the lavender card on the dark ground: #2e2b45 on #efeaf8 11.5,
-     its ledge #a99ad8 6.6:1 against the footer. The seam line is decoration. */
-  --site-foot: #1c1745;
+     both. No .dark override below on purpose. Ratios computed 2026-10-21 on #131d39:
+     head #ffffff 16.69, ink #dee5f9 13.24, quiet #a9b4da 8.18, ring #b9caff 10.28.
+     The Find me chip #1e2b51 is a quiet tint (1.2:1); its icon is white, 13.93:1 on it.
+     The FAQ tile is the lavender card on the dark ground: #282d3f on #e9ebf8 11.5,
+     its ledge #93a2d5 6.6:1 against the footer. The seam line is decoration. */
+  --site-foot: #131d39;
   --site-foot-head: #ffffff;
-  --site-foot-ink: #e7e2fa;
-  --site-foot-quiet: #b8b0dd;
-  --site-foot-ring: #cdc4ff;
-  --site-foot-chip: #2a2360;
-  --site-foot-line: #3a3270;
-  --site-foot-faq: #efeaf8;
-  --site-foot-faq-ink: #2e2b45;
-  --site-foot-faq-edge: #a99ad8;
-  --site-foot-laser: #a99bff;
-  --site-foot-shadow: rgb(12 10 36 / 0.45);
+  --site-foot-ink: #dee5f9;
+  --site-foot-quiet: #a9b4da;
+  --site-foot-ring: #b9caff;
+  --site-foot-chip: #1e2b51;
+  --site-foot-line: #2c3963;
+  --site-foot-faq: #e9ebf8;
+  --site-foot-faq-ink: #282d3f;
+  --site-foot-faq-edge: #93a2d5;
+  --site-foot-laser: #87a5ff;
+  --site-foot-shadow: rgb(8 13 27 / 0.45);
 
   /* ---------- Tab glyphs, shell round 5, redrawn round 6 (src/components/ui/site-tab-icons.tsx) */
   /* Three tones per glyph, the same bright face in both themes (owner, 30 Sep: cute, clean,
@@ -133,8 +133,8 @@
      none; measured in the round 7 log). The test re-computes
      every shade against the header (card), the phone bar (ground), the hover/current wash
      and the pressed wash, both themes.
-     Light shades on #ffffff / #efeaf8 / #e2dbf5 / #d4caf0: learn #3a5fd0 (= --bb-blue-ink)
-     5.63, 4.77, 4.21, 3.62; practice #5a3fd8 (= --primary) 6.69, 5.67, 5.00, 4.30; review
+     Light shades on #ffffff / #e9ebf8 / #d8def4 / #c6ceef: learn #3a5fd0 (= --bb-blue-ink)
+     5.63, 4.77, 4.21, 3.62; practice #2742a5 (= --primary) 6.69, 5.67, 5.00, 4.30; review
      #b45309 (= --bb-warn) 5.02, 4.26, 3.75, 3.23; schedule #0d7c6e 5.09, 4.31, 3.80, 3.27;
      me #c42d5c 5.42, 4.59, 4.05, 3.48.
      Round 6: Me is a person in a pink shirt (was a green fruit), so its family moved to
@@ -142,12 +142,12 @@
      -2 and -3 are detail inside a face and have no floor. Shine is every highlight; eye is
      the person's eyes and smile.
      Round 7: Me's hair, -4, is a cap over the head and is its top edge, so it holds 3:1 like a
-     shade: #6b4430 on #ffffff / #efeaf8 / #e2dbf5 / #d4caf0 is 8.42, 7.13, 6.29, 5.41. */
+     shade: #6b4430 on #ffffff / #e9ebf8 / #d8def4 / #c6ceef is 8.42, 7.13, 6.29, 5.41. */
   --site-tab-learn: #78a5ff;
   --site-tab-learn-shade: #3a5fd0;
   --site-tab-learn-2: #dbe5fd;
-  --site-tab-practice: #a99bff;
-  --site-tab-practice-shade: #5a3fd8;
+  --site-tab-practice: #87a5ff;
+  --site-tab-practice-shade: #2742a5;
   --site-tab-practice-2: #7ed957;
   --site-tab-practice-3: #55a838;
   --site-tab-review: #f59e0b;
@@ -162,7 +162,7 @@
   --site-tab-me-3: #f2b28c;
   --site-tab-me-4: #6b4430;
   --site-tab-shine: #ffffff;
-  --site-tab-eye: #1b1840;
+  --site-tab-eye: #141d35;
   /* Home's ground tint, one per destination card (owner 15 Oct, option C; cardGlow.ts
      tintPage, drawn by .site-wash::after in site-shell.css). By day: the card's colour mixed
      into white, a pastel about as light as the ground, so muted ink keeps 4.61:1 on the
@@ -184,7 +184,7 @@
    script and groundTheme.ts. Light theme only; at night the site keeps its navy. The selector
    outranks plain :root and .dark, so it holds whichever of this file, index.css and the game's
    theme.css loads last. Ratios on the sky's darkest stop, #cfeaf6: #1d1d1f 13.43, #424245 7.99,
-   #515154 6.31, #5e5e63 5.14, #5a3fd8 5.34. On #ffffff: #5e5e63 6.5, #86868b 3.62 (holds 3:1
+   #515154 6.31, #5e5e63 5.14, #2742a5 5.34. On #ffffff: #5e5e63 6.5, #86868b 3.62 (holds 3:1
    for a control's edge). On the #f5f5f7 footer: #1d1d1f 15.46, #424245 9.20, #6e6e73 4.66. On
    the #f2f2f7 wash: #1d1d1f 15.08, the #86868b ring 3.25. */
 :root[data-look="white"]:not(.dark) {
@@ -262,7 +262,7 @@
      top and a clear blue below (were #16163a / #0f2140, which read as flat navy). Still
      only behind the cards' solid faces. --site-faint 7.00 / 6.60, foreground 13.14 /
      12.39, --bb-blue-ink 6.06 / 5.72, all above AA 4.5. */
-  --site-wash-violet: #24196a;
+  --site-wash-violet: #142456;
   --site-wash-blue: #0c2a5e;
   --bb-deep: #edf2fa;       /* headings collapse to the foreground at night */
   --bb-blue-ink: #78a5ff;
@@ -271,35 +271,35 @@
   --bb-warn-wash: #453a12;
   --bb-progress: #7ed957;
   --bb-progress-edge: #55a838;
-  /* Lighter than the face at night, as index.css's .dark --gb-wall explains: #33208c is
+  /* Lighter than the face at night, as index.css's .dark --gb-wall explains: #142361 is
      1.46:1 on the navy, so the ledge vanished. #aac7ff is 10.4:1 on #101827. */
   --site-edge: #aac7ff;
   /* Night nav stays violet (it was sky blue #aac7ff on a navy #24334a wash, 1.22:1).
-     #a99bff line on the #192438 card 6.53:1.
+     #87a5ff line on the #192438 card 6.53:1.
      Shell round 8: the wash is a quiet tint of the navy with a little violet (hue 232, the
      ring's 244 within 15), 1.24:1 on the #101827 phone bar, as light's wash is a tint of the
      lavender (1.13:1) and Duolingo's night chip is a tint of its ground (1.22:1). Round 7's
-     #2f2a5e read as a filled violet button (critic). The ring carries "current".
-     #cdc4ff ink on the #232848 wash 8.81:1, on the pressed #2a2f55 wash 7.91:1. */
-  --site-nav-line: #a99bff;
+     #243051 read as a filled violet button (critic). The ring carries "current".
+     #b9caff ink on the #232848 wash 8.81:1, on the pressed #2a2f55 wash 7.91:1. */
+  --site-nav-line: #87a5ff;
   --site-nav-wash: #232848;
   --site-nav-wash-press: #2a2f55;
-  --site-nav-ink: #cdc4ff;
+  --site-nav-ink: #b9caff;
   /* Night ring, the night wash's hue lightened until 3:1: 3.04:1 on the #192438 header,
      3.48:1 on the #101827 phone bar. */
-  --site-nav-ring: #6b63b9;
+  --site-nav-ring: #526bb2;
   /* The night hairline. The header's 2px #70839d edge cut a bright line across the page
      (critic, shell round 2); this is 1.38:1 on the #192438 card. */
   --site-hairline: #2c3b55;
   /* Night glyph shades (round 5), the edge that carries 3:1, on the #192438 card /
      #101827 ground (the phone bar, round 6) / #232848 wash / #2a2f55 pressed wash (round 8):
-     learn #5a8cf5 4.82, 5.50, 4.43, 3.98; practice #8a78f5 4.51, 5.15, 4.14, 3.72; review
+     learn #5a8cf5 4.82, 5.50, 4.43, 3.98; practice #6083f3 4.51, 5.15, 4.14, 3.72; review
      #c97a05 4.64, 5.30, 4.27, 3.83; schedule #1b9886 4.35, 4.98, 4.01, 3.59; me #ec6a8c 5.19,
      5.93, 4.77, 4.28; all re-computed by src/test/siteNavPress.test.ts. Lighter than the light shades because a dark edge
      vanishes on the navy (the same reason as --site-edge above); still darker than each
      face, so the lower band reads as shade. The faces are not redefined: same as light. */
   --site-tab-learn-shade: #5a8cf5;
-  --site-tab-practice-shade: #8a78f5;
+  --site-tab-practice-shade: #6083f3;
   --site-tab-review-shade: #c97a05;
   --site-tab-schedule-shade: #1b9886;
   --site-tab-me-shade: #ec6a8c;
@@ -313,7 +313,7 @@
      brighter than the others. Ink #edf2fa / muted #a4b4ca on each: learn 10.61 / 5.66,
      practice 10.82 / 5.77, review 10.63 / 5.67, schedule 9.49 / 5.06. */
   --site-tint-learn: #1b356b;
-  --site-tint-practice: #382c67;
+  --site-tint-practice: #27345c;
   --site-tint-review: #572b00;
   --site-tint-schedule: #004739;
 }

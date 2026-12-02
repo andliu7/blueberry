@@ -144,8 +144,8 @@ function drawBlueberry(
   );
   body.addColorStop(0, "#7dd3fc");
   body.addColorStop(0.28, "#4f86f7");
-  body.addColorStop(0.66, "#6d3fe0");
-  body.addColorStop(1, "#3b1d8f");
+  body.addColorStop(0.66, "#2f54dd");
+  body.addColorStop(1, "#1a2f7f");
 
   ctx.fillStyle = body;
   ctx.beginPath();

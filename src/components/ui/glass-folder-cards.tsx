@@ -42,22 +42,22 @@ export type ArtRecipe = {
 };
 
 /**
- * The presets, in Blueberry's palette: lavender ground #efeaf8 and its washes, the
- * #5a3fd8 purple, the #4779ee blue and the deep #2e2b45 ink. The original's five
+ * The presets, in Blueberry's palette: lavender ground #e9ebf8 and its washes, the
+ * #2742a5 purple, the #4779ee blue and the deep #282d3f ink. The original's five
  * (aurora, ember, dusk, glacier, verdant) were cream, red, orange and green; the
  * recipes' shapes are kept and only the colours changed, so each one is renamed.
  */
 export const ART_PRESETS = {
   /** Pale lavender streaks, nearly white. The quietest; the original's glacier. */
-  lavender: { style: "streak", colors: ["#f7f5fd", "#e2dbf5", "#c9bdf2", "#efeaf8", "#d6dff8", "#ffffff"], scale: 0.7, warp: 1.6, angle: 0.35, gloss: 0.25, veins: 0 },
+  lavender: { style: "streak", colors: ["#f4f5fd", "#d8def4", "#b6c3f1", "#e9ebf8", "#d6dff8", "#ffffff"], scale: 0.7, warp: 1.6, angle: 0.35, gloss: 0.25, veins: 0 },
   /** Lavender into purple and blue streaks, the original's aurora. */
-  tide: { style: "streak", colors: ["#f4f0fb", "#c9d6fa", "#4779ee", "#2e2b45", "#5a3fd8", "#9db6f5", "#eef1fb"], scale: 0.7, warp: 1.4, angle: -0.62, gloss: 0.18, veins: 0 },
+  tide: { style: "streak", colors: ["#eff2fb", "#c9d6fa", "#4779ee", "#282d3f", "#2742a5", "#9db6f5", "#eef1fb"], scale: 0.7, warp: 1.4, angle: -0.62, gloss: 0.18, veins: 0 },
   /** Deep ink marbled with purple, the original's ember. */
-  iris: { style: "marble", colors: ["#1d1b2e", "#2e2b45", "#463a8c", "#241f3d", "#5a3fd8", "#8f7cf0", "#e2dbf5"], scale: 0.62, warp: 3.2, angle: -0.5, gloss: 0.55, veins: 0.6 },
+  iris: { style: "marble", colors: ["#181d2a", "#282d3f", "#32447a", "#1c2237", "#2742a5", "#6888ee", "#d8def4"], scale: 0.62, warp: 3.2, angle: -0.5, gloss: 0.55, veins: 0.6 },
   /** Purple marbled with blue, the original's dusk. */
-  berry: { style: "marble", colors: ["#1d1b2e", "#3d3370", "#7a68e0", "#2e2b45", "#4779ee", "#b9c8f7", "#f4f0fb"], scale: 0.75, warp: 3.6, angle: 0.8, gloss: 0.5, veins: 0.5 },
+  berry: { style: "marble", colors: ["#181d2a", "#2e3a64", "#5274dc", "#282d3f", "#4779ee", "#b9c8f7", "#eff2fb"], scale: 0.75, warp: 3.6, angle: 0.8, gloss: 0.5, veins: 0.5 },
   /** Blue marbled into lavender, the original's verdant. */
-  night: { style: "marble", colors: ["#141a33", "#22305e", "#4779ee", "#1d1b2e", "#6f5ae0", "#c9bdf2", "#f7f5fd"], scale: 0.7, warp: 3.4, angle: 2.1, gloss: 0.5, veins: 0.5 },
+  night: { style: "marble", colors: ["#141a33", "#22305e", "#4779ee", "#181d2a", "#4368dc", "#b6c3f1", "#f4f5fd"], scale: 0.7, warp: 3.4, angle: 2.1, gloss: 0.5, veins: 0.5 },
 } satisfies Record<string, ArtRecipe>;
 
 export type ArtPreset = keyof typeof ART_PRESETS;

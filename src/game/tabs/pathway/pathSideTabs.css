@@ -126,7 +126,7 @@
   inset: 0 auto 0 0;
   min-width: 0.5rem;
   border-radius: 999px;
-  background: #8b6df2;
+  background: #5a7bf0;
 }
 .pq__row[data-done="true"] .pbar__fill {
   background: #7ed957;
@@ -148,8 +148,8 @@
   padding: 1rem;
   margin-bottom: 0.5rem;
   border-radius: 1rem;
-  background: #8b6df2;
-  box-shadow: 0 5px 0 #6d4fd6;
+  background: #5a7bf0;
+  box-shadow: 0 5px 0 #3d5ed2;
   color: #fff;
   font-size: 0.875rem;
 }
@@ -172,7 +172,7 @@
 }
 .pnext .pbar__text {
   color: #fff;
-  text-shadow: 0 0 3px #4a32a8;
+  text-shadow: 0 0 3px #2b4291;
 }
 .pchal__road {
   list-style: none;
@@ -199,8 +199,8 @@
   font-weight: 900;
   font-size: 1.25rem;
   color: #fff;
-  background: #8b6df2;
-  box-shadow: 0 6px 0 #6d4fd6;
+  background: #5a7bf0;
+  box-shadow: 0 6px 0 #3d5ed2;
 }
 .pchal__row[data-challenge-state="done"] .pchal__chip,
 .pchal__row--prize[data-challenge-state="done"] .pchal__cup {

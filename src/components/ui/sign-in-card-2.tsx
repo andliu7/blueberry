@@ -35,7 +35,7 @@ export function SignInCard({
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28, ease: "easeOut" }}
-      className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-white/12 bg-[#171327]/80 p-7 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl"
+      className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-white/12 bg-[#111624]/80 p-7 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl"
     >
       <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
       <div className="flex flex-col items-center text-center">

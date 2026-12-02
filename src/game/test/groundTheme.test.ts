@@ -28,20 +28,20 @@ describe("page colour", () => {
   });
 
   it("writes nothing for lavender, so it is the theme.css look", () => {
-    expect(groundCss({ preset: "lavender", custom: "#5a3fd8" })).toBe("");
+    expect(groundCss({ preset: "lavender", custom: "#2742a5" })).toBe("");
   });
 
   it("paints deep blue in both themes without !important", () => {
-    const css = groundCss({ preset: "deepblue", custom: "#5a3fd8" });
+    const css = groundCss({ preset: "deepblue", custom: "#2742a5" });
     expect(css).toContain(`hsl(${DEEP_BLUE_HUE} 100% 93%)`);
     expect(css).toContain("html.dark:root");
     expect(css).not.toContain("!important");
   });
 
   it("keeps white as a saved choice that writes no hue; tokens.css paints it", () => {
-    expect(groundCss({ preset: "white", custom: "#5a3fd8" })).toBe("");
+    expect(groundCss({ preset: "white", custom: "#2742a5" })).toBe("");
     const storage = memory();
-    createGround(storage).set({ preset: "white", custom: "#5a3fd8" });
+    createGround(storage).set({ preset: "white", custom: "#2742a5" });
     expect(createGround(storage).getSnapshot().preset).toBe("white");
   });
 

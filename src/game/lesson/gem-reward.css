@@ -24,7 +24,7 @@
 .gr--white { background: #fff; }
 .gr--orange { background: #d94a06; color: #fff; }
 .gr--rare { background: #0b73b8; color: #fff; }
-.gr--epic { background: #6d28d9; color: #fff; }
+.gr--epic { background: #2646d8; color: #fff; }
 
 .gr-head {
   margin: 0;
@@ -117,7 +117,7 @@
 .gr-dots { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
 .gr-updot { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(255 255 255 / 0.22); color: #fff; font-size: 1.4rem; font-weight: 900; }
 .gr-updot--on { background: #fff; color: #0b73b8; transform: translateY(-4px); box-shadow: 0 4px 0 rgb(0 0 0 / 0.2); }
-.gr--epic .gr-updot--on { color: #6d28d9; }
+.gr--epic .gr-updot--on { color: #2646d8; }
 .gr-cap { margin: 1rem 0 0; font-size: 1.25rem; font-weight: 800; color: #fff; }
 .gr--rare .gr-foot .btn3d, .gr--epic .gr-foot .btn3d { --b3-face: #fff; --b3-ink: #1f2230; --b3-lip: rgb(0 0 0 / 0.25); }
 
@@ -133,14 +133,14 @@
 
 /* ---- Round 2: one field, one button, a mascot, a burst, a counting number ---- */
 .gr--field {
-  --gr-field: #5a3fd8;
+  --gr-field: #2742a5;
   background: var(--gr-field);
   color: #fff;
   --gr-ink: #fff;
   isolation: isolate;
 }
 .gr--field.gr--rare { --gr-field: #2f6fe0; }
-.gr--field.gr--epic { --gr-field: #7a2fd0; }
+.gr--field.gr--epic { --gr-field: #344dd1; }
 .gr--field::before {
   content: "";
   position: absolute;
@@ -151,8 +151,8 @@
 /* One button treatment across the set: white face, violet ink, soft lip. */
 .gr--field .gr-foot .btn3d {
   --b3-face: #fff;
-  --b3-ink: #3a24b0;
-  --b3-lip: #c9bffa;
+  --b3-ink: #1e3a91;
+  --b3-lip: #b4c5f9;
   --b3-rim: transparent;
   font-size: 1.1875rem;
   min-height: 3.75rem;
@@ -170,7 +170,7 @@
   line-height: 0.95;
   color: #fff;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 6px 0 rgb(20 8 90 / 0.4);
+  text-shadow: 0 6px 0 rgb(6 22 71 / 0.4);
 }
 .gr-num--xp { color: #ffe27a; }
 .gr-unit { display: inline-flex; align-items: center; gap: 0.4rem; font-size: clamp(2rem, 10vw, 2.75rem); font-weight: 900; color: #8ff0e8; }
@@ -185,7 +185,7 @@
 .gr-mascot { position: relative; width: var(--m); height: var(--m); display: grid; place-items: center; }
 .gr-glow { position: absolute; inset: -14%; border-radius: 50%; background: rgb(255 255 255 / 0.9); z-index: 0; }
 .gr-mascot > :not(.gr-glow) { position: relative; z-index: 1; }
-.gr-bolt-badge { position: absolute; right: -2.25rem; top: -0.5rem; width: 4rem; height: 4rem; transform: rotate(10deg); filter: drop-shadow(0 4px 0 rgb(20 8 90 / 0.35)); z-index: 2; }
+.gr-bolt-badge { position: absolute; right: -2.25rem; top: -0.5rem; width: 4rem; height: 4rem; transform: rotate(10deg); filter: drop-shadow(0 4px 0 rgb(6 22 71 / 0.35)); z-index: 2; }
 
 .gr-burst { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .gr-rays {
@@ -204,16 +204,16 @@
 .gr-bit--coin { background: #ffd45c; border-radius: 50%; box-shadow: inset 0 0 0 2px #b57a00; }
 .gr-bit--star { background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
 .gr-stage--streak { margin-top: clamp(1.25rem, 5vh, 2.5rem); }
-.gr--field .gr-flame { width: 9.5rem; margin-top: 0; position: relative; z-index: 1; filter: drop-shadow(0 8px 0 rgb(20 8 90 / 0.3)); }
+.gr--field .gr-flame { width: 9.5rem; margin-top: 0; position: relative; z-index: 1; filter: drop-shadow(0 8px 0 rgb(6 22 71 / 0.3)); }
 
-.gr--field .gr-big { font-size: clamp(8rem, 44vw, 11rem); margin-top: 0; color: #ffe27a; text-shadow: 0 8px 0 rgb(20 8 90 / 0.4); font-variant-numeric: tabular-nums; }
+.gr--field .gr-big { font-size: clamp(8rem, 44vw, 11rem); margin-top: 0; color: #ffe27a; text-shadow: 0 8px 0 rgb(6 22 71 / 0.4); font-variant-numeric: tabular-nums; }
 .gr--field .gr-streak-label { font-size: 2rem; }
 .gr--field .gr-week { gap: 0.3rem; margin-top: 1.25rem; }
 .gr--field .gr-day { width: 2.9rem; }
 .gr--field .gr-day-name { font-size: 1rem; }
-.gr--field .gr-day-dot { width: 2.6rem; height: 2.6rem; background: rgb(20 8 90 / 0.35); color: transparent; font-size: 1.2rem; }
-.gr--field .gr-day--done .gr-day-dot { background: #ffe27a; color: #5a3fd8; }
-.gr--field .gr-day--today .gr-day-dot { background: #fff; color: #5a3fd8; }
+.gr--field .gr-day-dot { width: 2.6rem; height: 2.6rem; background: rgb(6 22 71 / 0.35); color: transparent; font-size: 1.2rem; }
+.gr--field .gr-day--done .gr-day-dot { background: #ffe27a; color: #2742a5; }
+.gr--field .gr-day--today .gr-day-dot { background: #fff; color: #2742a5; }
 .gr--field .gr-btn-icon { width: 1.6rem; height: 1.6rem; margin-right: 0.35rem; }
 .gr--field .gr-quiet { font-size: 1.125rem; }
 
@@ -365,7 +365,7 @@
 }
 /* Focus lands here on arrival; the hint pill shows it, not a ring round the screen. */
 .gr-pay-tap:focus { outline: none; }
-.gr--pay:has(.gr-pay-tap:focus-visible) .gr-pay-hint { box-shadow: 0 0 0 3px #5a3fd8, 0 4px 0 rgb(29 29 31 / 0.18); }
+.gr--pay:has(.gr-pay-tap:focus-visible) .gr-pay-hint { box-shadow: 0 0 0 3px #2742a5, 0 4px 0 rgb(29 29 31 / 0.18); }
 .gr-pay-top {
   display: flex;
   flex-direction: column;
@@ -399,7 +399,7 @@
   box-shadow: 0 4px 0 rgb(29 29 31 / 0.18);
   font-size: 1.125rem;
   font-weight: 900;
-  color: #3a24b0;
+  color: #1e3a91;
 }
 .gr--pay[data-phase="opening"] .gr-pay-cta { visibility: hidden; }
 
@@ -545,9 +545,9 @@ html[data-motion="reduced"] .gr--pay .gr-pay-tick { animation: none !important; 
 :root[data-look="white"]:not(.dark) .gr--field[data-reward="xp"] .gr-bit--star { background: #ffc21a; }
 :root[data-look="white"]:not(.dark) .gr--field[data-reward="xp"] .gr-tile { box-shadow: 0 4px 0 rgb(29 29 31 / 0.12); }
 :root[data-look="white"]:not(.dark) .gr--field[data-reward="xp"] .gr-foot .btn3d {
-  --b3-face: #5a3fd8;
+  --b3-face: #2742a5;
   --b3-ink: #ffffff;
-  --b3-lip: #3a24b0;
+  --b3-lip: #1e3a91;
 }
 
 /* The XP screen on a wide screen (reward gauntlet, Nov): the group sits in the

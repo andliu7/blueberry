@@ -185,7 +185,7 @@
 /* for a 16px bold label. DESIGN-GOALS says the contrast gate is the    */
 /* arbiter, so the face is DARKENED WITHIN ITS OWN HUE rather than      */
 /* swapped for the violet --bb-primary the build shipped before: the sheet */
-/* deliberately separates `start` (violet #9b84ee) from `check`         */
+/* deliberately separates `start` (violet #7590ec) from `check`         */
 /* (periwinkle #8991e4) and collapsing the two loses a distinction the  */
 /* sheet exists to draw. --check-face composes to #6473a4 in light and  */
 /* #5863b8 in dark; white measures 4.63:1 and 5.38:1 on those.          */

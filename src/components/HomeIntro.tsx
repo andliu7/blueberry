@@ -77,11 +77,11 @@ const SITE_WORD = SITE_NAME.toUpperCase();
  * the flourish is the mascot arriving and bursting into the page.
  */
 const INTRO_WORDS: ParticleWord[] = [
-  // `#9d89f5` is --bb-primary's own hue (H 251.1 against the token's H 250.6) at
+  // `#7794f4` is --bb-primary's own hue (H 251.1 against the token's H 250.6) at
   // the lightness the old `#818cf8` had (L 0.749 vs 0.739), so the swarm reads as
   // the app's blue-violet rather than the indigo it used to be. 6.33:1 on this
-  // beat's dark ground `#171327`, where `#818cf8` measured 6.07:1.
-  { text: SITE_NAME, from: "#9d89f5", to: "#f0abfc", shape: "blueberry", eyes: "open", holdMs: 900 },
+  // beat's dark ground `#111624`, where `#818cf8` measured 6.07:1.
+  { text: SITE_NAME, from: "#7794f4", to: "#f0abfc", shape: "blueberry", eyes: "open", holdMs: 900 },
 ];
 
 /**
@@ -98,7 +98,7 @@ const INTRO_WORDS: ParticleWord[] = [
  */
 const INTRO_WORDS_LIGHT: ParticleWord[] = [
   // Indigo-700 to fuchsia-700, not the -300s this used to be. `#a5b4fc` and
-  // `#f5d0fe` are pastels, and the opening's light background is `#f7eaff`,
+  // `#f5d0fe` are pastels, and the opening's light background is `#ebedff`,
   // which is also a pastel: the wordmark was one pale lilac on another and the
   // name was barely there. Reading the site's own name should not require
   // squinting, so the particles are now dark enough to carry the contrast
@@ -111,9 +111,9 @@ const INTRO_WORDS_LIGHT: ParticleWord[] = [
     // --bb-primary itself. The old `#4f46e5` was indigo-600 (H 243.4); the token
     // is H 250.6, and the name of the site should open in the app's own colour
     // rather than a neighbour of it. 5.79:1 on the opening's light ground
-    // `#f7eaff`, where `#4f46e5` measured 5.44:1, so the swap also gains a
+    // `#ebedff`, where `#4f46e5` measured 5.44:1, so the swap also gains a
     // little contrast rather than spending any.
-    from: "#5a3fd8",
+    from: "#2742a5",
     to: "#c026d3",
     shape: "blueberry",
     vivid: 1.25,
@@ -201,7 +201,7 @@ function IntroStage({
      */
     <ContainerScroll className="h-[165vh]">
       <ContainerSticky
-        className={cn(isDark ? "bg-[#171327]" : "bg-[#f7eaff]")}
+        className={cn(isDark ? "bg-[#111624]" : "bg-[#ebedff]")}
       >
       <div className="absolute inset-0">
         {/* The pastel wash, under everything, in light mode only. The dark
@@ -243,7 +243,7 @@ function IntroStage({
           transition={{ duration: 1.1, ease: "easeOut" }}
           style={{
             background: isDark
-              ? "radial-gradient(64% 52% at 50% 48%, rgba(6,5,14,0.78) 0%, rgba(6,5,14,0.42) 58%, rgba(6,5,14,0) 100%)"
+              ? "radial-gradient(64% 52% at 50% 48%, rgba(4,6,11,0.78) 0%, rgba(4,6,11,0.42) 58%, rgba(4,6,11,0) 100%)"
               : // A deep violet wash rather than white. The berry is lit from its
                 // upper left and its own highlight is near-white, so a white
                 // centre was hiding exactly the part that gives it form. Tinted
@@ -251,7 +251,7 @@ function IntroStage({
                 // Lighter than it was, now that the particles carry their own
                 // contrast. A dark wash behind dark type is two things fighting
                 // for the same job and leaves the frame muddy.
-                "radial-gradient(64% 52% at 50% 48%, rgba(49,29,94,0.34) 0%, rgba(76,45,130,0.18) 58%, rgba(124,58,237,0) 100%)",
+                "radial-gradient(64% 52% at 50% 48%, rgba(26,38,86,0.34) 0%, rgba(43,59,125,0.18) 58%, rgba(52,86,236,0) 100%)",
           }}
         />
 
@@ -397,7 +397,7 @@ function IntroStage({
           // verdict from looking at it was a berry sitting in smoke. If type
           // legibility suffers on a bright frame, brighten the bands in
           // `PageBackground`, do not thicken this back up.
-          backgroundColor: isDark ? "rgba(9,7,18,0.44)" : "rgba(250,249,255,0.55)",
+          backgroundColor: isDark ? "rgba(6,8,16,0.44)" : "rgba(248,250,255,0.55)",
         }}
       />
 
@@ -415,8 +415,8 @@ function IntroStage({
         transition={{ duration: 0.9, ease: "easeOut" }}
         style={{
           background: isDark
-            ? "linear-gradient(100deg, rgba(9,7,18,0.72) 0%, rgba(9,7,18,0.5) 42%, rgba(9,7,18,0) 68%)"
-            : "linear-gradient(100deg, rgba(250,249,255,0.8) 0%, rgba(250,249,255,0.5) 42%, rgba(250,249,255,0) 68%)",
+            ? "linear-gradient(100deg, rgba(6,8,16,0.72) 0%, rgba(6,8,16,0.5) 42%, rgba(6,8,16,0) 68%)"
+            : "linear-gradient(100deg, rgba(248,250,255,0.8) 0%, rgba(248,250,255,0.5) 42%, rgba(248,250,255,0) 68%)",
         }}
       />
 

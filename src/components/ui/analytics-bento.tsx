@@ -610,11 +610,11 @@ function VasnevBadge({ className = "" }: { className?: string }) {
         <path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <style>{`
-.vb-badge{--vb-bg:#fff;--vb-line:rgba(0,0,0,.08);--vb-fg:#0b0b0c;--vb-mut:rgba(0,0,0,.45);--vb-off:rgba(0,0,0,.14);--vb-on:#3c2cff;
+.vb-badge{--vb-bg:#fff;--vb-line:rgba(0,0,0,.08);--vb-fg:#0b0b0c;--vb-mut:rgba(0,0,0,.45);--vb-off:rgba(0,0,0,.14);--vb-on:#003ff2;
   display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 12px 0 11px;border-radius:17px;background:var(--vb-bg);border:1px solid var(--vb-line);
   color:var(--vb-fg);text-decoration:none;font:500 13px/1 system-ui,sans-serif;font-family:inherit;letter-spacing:-.02em;
   box-shadow:0 8px 24px -14px rgba(0,0,0,.25);transition:border-color .25s,transform .25s cubic-bezier(.2,.9,.25,1)}
-.dark .vb-badge{--vb-bg:#111113;--vb-line:rgba(255,255,255,.1);--vb-fg:#fff;--vb-mut:rgba(255,255,255,.5);--vb-off:rgba(255,255,255,.16);--vb-on:#6a5cff;
+.dark .vb-badge{--vb-bg:#111113;--vb-line:rgba(255,255,255,.1);--vb-fg:#fff;--vb-mut:rgba(255,255,255,.5);--vb-off:rgba(255,255,255,.16);--vb-on:#3468ff;
   box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 24px -12px rgba(0,0,0,.6)}
 .vb-badge:hover{border-color:color-mix(in oklab,var(--vb-on) 45%,transparent)}
 .vb-badge:active{transform:scale(.97)}
@@ -659,7 +659,7 @@ export function AnalyticsBento({
 
   const c = {
     revenue: colors.revenue ?? ["var(--ab-rev-a)", "var(--ab-rev-b)"],
-    desktop: colors.desktop ?? ["#22D3EE", "#3c2cff"],
+    desktop: colors.desktop ?? ["#22D3EE", "#003ff2"],
     mobile: colors.mobile ?? ["#FFB800", "#FF3DA5"],
     radar: colors.radar ?? "var(--ab-radar)",
   } as const;

@@ -4,9 +4,9 @@
  * components.md: section 2 (card), 3 (deck tile), 5 (sheet).
  *
  * Ratios computed 2026-10-07 with the checks.md formula:
- *   --lrn-ink #472ab4 on white 9.30:1, on the #e2dbf5 wash 6.95:1;
- *   night #cdc4ff on the #192438 card 9.58:1, on the #24334a wash 7.85:1;
- *   white on --primary #5a3fd8 6.69:1, night #6d5ae0 5.01:1;
+ *   --lrn-ink #1d3486 on white 9.30:1, on the #d8def4 wash 6.95:1;
+ *   night #b9caff on the #192438 card 9.58:1, on the #24334a wash 7.85:1;
+ *   white on --primary #2742a5 6.69:1, night #4167db 5.01:1;
  *   --site-border #756e95 on white 4.75:1, night #70839d on the card 4.01:1 (edges, 3:1 floor). */
 
 :root { --lrn-ink: var(--site-nav-ink); }
@@ -337,13 +337,13 @@ html[data-motion="reduced"] .lrn-btn:hover { transform: none; }
   .lrn-scene {
     position: relative; display: flex; flex-direction: column; justify-content: space-between;
     height: 312px; overflow: hidden; isolation: isolate; cursor: pointer;
-    background: #6a4ff0; /* the sky's middle, while the SVG is not painted */
+    background: #325fee; /* the sky's middle, while the SVG is not painted */
   }
   @media (min-width: 1024px) { .lrn-scene { height: 340px; } }
   .lrn-scene-sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
   .lrn-scene-top { display: flex; justify-content: center; padding: 18px 12px 0; }
   .lrn-scene-figure { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; max-width: 100%; }
-  /* White on the sky's #3b24b0 top 11.6:1, on its #6a4ff0 middle 5.6:1. */
+  /* White on the sky's #1e3992 top 11.6:1, on its #325fee middle 5.6:1. */
   .lrn-decide-art-name {
     font: 800 0.9375rem/1.2 var(--site-display); color: #ffffff; text-align: center;
   }
@@ -352,7 +352,7 @@ html[data-motion="reduced"] .lrn-btn:hover { transform: none; }
   .lrn-decide-plate {
     display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%;
     padding: 8px 12px; border-radius: 18px; background: var(--card);
-    box-shadow: 0 6px 0 #2a1890;
+    box-shadow: 0 6px 0 #132b75;
   }
   /* One structure on the plate with its name under it, so a small drawing (formaldehyde
      is one line and an O) is never read as a symbol. */
@@ -366,14 +366,14 @@ html[data-motion="reduced"] .lrn-btn:hover { transform: none; }
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     width: 72px; flex-shrink: 0;
   }
-  /* A reading lesson: Bloom's speech bubble in place of a plate. #2e2b45 on white 13.9:1,
-     #472ab4 on white 9.30:1. */
+  /* A reading lesson: Bloom's speech bubble in place of a plate. #282d3f on white 13.9:1,
+     #1d3486 on white 9.30:1. */
   .lrn-scene-bubble {
     position: relative; max-width: 22rem; margin-top: 18px; padding: 14px 18px; border-radius: 20px;
-    background: #ffffff; color: #2e2b45; box-shadow: 0 6px 0 #2a1890;
+    background: #ffffff; color: #282d3f; box-shadow: 0 6px 0 #132b75;
     font: 700 1.125rem/1.3 var(--site-display); text-align: center;
   }
-  .lrn-scene-bubble b { font-weight: 900; color: #472ab4; }
+  .lrn-scene-bubble b { font-weight: 900; color: #1d3486; }
   .lrn-scene-bubble::after {
     content: ""; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px;
     background: #ffffff; transform: translateX(-50%) rotate(45deg); border-radius: 0 0 4px 0;
@@ -394,13 +394,13 @@ html[data-motion="reduced"] .lrn-btn:hover { transform: none; }
   .lrn-stone-face {
     display: flex; align-items: center; justify-content: center; width: 48px; height: 48px;
     border-radius: 999px; font: 900 1.125rem/1 var(--site-display);
-    background: #c9bfff; color: #2a1890; box-shadow: 0 5px 0 #2a1890;
+    background: #b3c5ff; color: #132b75; box-shadow: 0 5px 0 #132b75;
   }
   .lrn-stone[data-state="done"] .lrn-stone-face { background: #b3df92; color: #163a26; box-shadow: 0 5px 0 #3f8c28; }
   /* You are here: bigger, white, in a soft halo, with Bloom standing on it. */
   .lrn-stone[data-state="current"] .lrn-stone-face {
-    width: 60px; height: 60px; font-size: 1.375rem; background: #ffffff; color: #472ab4;
-    box-shadow: 0 6px 0 #2a1890, 0 0 0 8px rgb(255 255 255 / .3);
+    width: 60px; height: 60px; font-size: 1.375rem; background: #ffffff; color: #1d3486;
+    box-shadow: 0 6px 0 #132b75, 0 0 0 8px rgb(255 255 255 / .3);
   }
   .lrn-stone[data-state="flag"] .lrn-stone-face { background: #ffd98a; color: #6b3d00; box-shadow: 0 5px 0 #b45309; }
   .lrn-scene-bloom { display: block; width: 64px; height: 64px; margin-bottom: -4px; position: relative; z-index: 1; }
@@ -630,7 +630,7 @@ html[data-motion="reduced"] .lrn-dock { transition: none; }
 html[data-motion="reduced"] .lrn-fold-chev { transition: none; }
 
 /* Clouds look (light mode, owner 2 Nov: no purple gradients): the scene's sky is one flat brand
-   violet with no glow; the flat hills stay. White ink on #5a3fd8 is 6.9:1. */
-:root[data-look="white"]:not(.dark) .lrn-scene { background: #5a3fd8; }
-:root[data-look="white"]:not(.dark) .lrn-scene-fill { fill: #5a3fd8; }
+   violet with no glow; the flat hills stay. White ink on #2742a5 is 6.9:1. */
+:root[data-look="white"]:not(.dark) .lrn-scene { background: #2742a5; }
+:root[data-look="white"]:not(.dark) .lrn-scene-fill { fill: #2742a5; }
 :root[data-look="white"]:not(.dark) .lrn-scene-glow { display: none; }

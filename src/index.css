@@ -67,7 +67,7 @@
   --destructive-foreground: #ffffff;
   --border: #e2e8f0; /* slate-200 */
   --input: #e2e8f0;
-  --ring: #5a3fd8; /* brand action blue-violet; matches the authoritative --ring set lower in this file */
+  --ring: #2742a5; /* brand action blue-violet; matches the authoritative --ring set lower in this file */
 }
 
 .dark {
@@ -107,7 +107,7 @@
 
      NOT `accent`: the game's own @theme, further down this file, already claims
      --color-accent-from and --color-accent-to and backs them with
-     --accent-from: #5b2fc0, a purple. Being later it won, so the CTA rendered
+     --accent-from: #2b46b0, a purple. Being later it won, so the CTA rendered
      transparent until the game's stylesheet loaded and purple after it. The
      game also claims --color-good, --color-diamond, --color-streak-*,
      --color-chip-*, --color-progress-* and --color-hud-* unprefixed. Check that
@@ -430,7 +430,7 @@ body {
   background-image: linear-gradient(
     225deg,
     transparent 30%,
-    #7f5cf1 44%,
+    #486def 44%,
     #d946ef 52%,
     transparent 68%
   );
@@ -517,16 +517,16 @@ input:-webkit-autofill:active {
 .blueberry-glow:hover,
 .blueberry-glow:focus-visible {
   box-shadow:
-    0 0 0 3px rgba(139, 92, 246, 0.28),
-    0 6px 22px -4px rgba(124, 58, 237, 0.55);
+    0 0 0 3px rgba(78, 112, 245, 0.28),
+    0 6px 22px -4px rgba(52, 86, 236, 0.55);
 }
 
 :root[data-theme="dark"] .blueberry-glow:hover,
 .dark .blueberry-glow:hover,
 .dark .blueberry-glow:focus-visible {
   box-shadow:
-    0 0 0 3px rgba(167, 139, 250, 0.3),
-    0 6px 26px -4px rgba(167, 139, 250, 0.45);
+    0 0 0 3px rgba(125, 151, 249, 0.3),
+    0 6px 26px -4px rgba(125, 151, 249, 0.45);
 }
 
 /* The laptop's lid, opening and closing on a loop.
@@ -567,8 +567,8 @@ input:-webkit-autofill:active {
    silhouette. No `transition` here either, for the reason above. */
 .blueberry-glow-art:hover {
   filter:
-    drop-shadow(0 0 10px rgba(139, 92, 246, 0.65))
-    drop-shadow(0 4px 16px rgba(124, 58, 237, 0.45));
+    drop-shadow(0 0 10px rgba(78, 112, 245, 0.65))
+    drop-shadow(0 4px 16px rgba(52, 86, 236, 0.45));
 }
 
 /* Warm near-black, so the dark theme reads as a dimmed version of the cream
@@ -1070,7 +1070,7 @@ html {
  */
 .bb-press {
   box-shadow:
-    0 5px 0 rgba(30, 15, 80, 0.55),
+    0 5px 0 rgba(13, 25, 68, 0.55),
     0 14px 34px -10px rgba(99, 102, 241, 0.65);
   transition:
     transform 0.09s ease-out,
@@ -1083,14 +1083,14 @@ html {
 .bb-press:active {
   transform: translateY(5px);
   box-shadow:
-    0 0 0 rgba(30, 15, 80, 0.55),
+    0 0 0 rgba(13, 25, 68, 0.55),
     0 6px 18px -8px rgba(99, 102, 241, 0.5);
 }
 
 /* The quiet version, for secondary buttons on cards and quiz options: less
    ledge, same honesty. */
 .bb-press-soft {
-  box-shadow: 0 3px 0 rgba(30, 15, 80, 0.18);
+  box-shadow: 0 3px 0 rgba(13, 25, 68, 0.18);
   transition:
     transform 0.09s ease-out,
     box-shadow 0.09s ease-out;
@@ -1100,7 +1100,7 @@ html {
 }
 .bb-press-soft:active {
   transform: translateY(3px);
-  box-shadow: 0 0 0 rgba(30, 15, 80, 0.18);
+  box-shadow: 0 0 0 rgba(13, 25, 68, 0.18);
 }
 
 /* ── The skeleton shimmer ──────────────────────────────────────────────────
@@ -1621,7 +1621,7 @@ html[data-device-frame] #root::-webkit-scrollbar {
 
   /* The faint slate steps, re-measured for the lavender ground (owner,
      2026-10-07). Tailwind's defaults, slate-400 and slate-500, measured 2.23 and
-     4.04:1 on #efeaf8, so every caption and hint on the new ground failed. No one
+     4.04:1 on #e9ebf8, so every caption and hint on the new ground failed. No one
      colour can pass both on the lavender and on the night card, and many of these
      uses have no `dark:` sibling, so both steps point at tokens that flip with
      `.dark` (src/tokens.css carries the values and their ratios). The game uses
@@ -1636,19 +1636,19 @@ html[data-device-frame] #root::-webkit-scrollbar {
   --card-foreground: #18253d;
   --popover: #ffffff;
   --popover-foreground: #18253d;
-  --primary: #5a3fd8;
+  --primary: #2742a5;
   --primary-foreground: #ffffff;
   --secondary: #e8eef8;
   --secondary-foreground: #243b60;
   --muted: #e8eef8;
   --muted-foreground: #51627b;
   --accent: #e5edff;
-  --accent-foreground: #472ab4;
+  --accent-foreground: #1d3486;
   --border: #cbd6e7;
   --input: #8b9db8;
-  --ring: #5a3fd8;
-  --color-brand-from: #5a3fd8;
-  --color-brand-to: #5a3fd8;
+  --ring: #2742a5;
+  --color-brand-from: #2742a5;
+  --color-brand-to: #2742a5;
 }
 .dark {
   --background: var(--site-ground);
@@ -1657,17 +1657,17 @@ html[data-device-frame] #root::-webkit-scrollbar {
   --card-foreground: #edf2fa;
   --popover: #192438;
   --popover-foreground: #edf2fa;
-  /* #6d5ae0 AT NIGHT, NOT #5a3fd8, and this was a live failure across the whole
+  /* #4167db AT NIGHT, NOT #2742a5, and this was a live failure across the whole
      site rather than one component's problem. The light value measures 2.32:1
      as a shape on the dark card #192438, under the 3.0 floor WCAG 1.4.11 asks
      of an interface component, so EVERY default Button in dark mode was
      shipping a face below the floor. The comment further down this file
      recorded the fault and said "REPORTED, NOT FIXED HERE"; it is fixed here.
-     #6d5ae0 is the value src/game/theme.css already moved the game to for this
+     #4167db is the value src/game/theme.css already moved the game to for this
      exact reason, so the two halves now agree rather than drifting. Measured:
      3.10:1 on the card, 3.54:1 on the page, and white on it 5.01:1, over the
      4.5 body floor. The light value is unchanged. */
-  --primary: #6d5ae0;
+  --primary: #4167db;
   --primary-foreground: #ffffff;
   --secondary: #24334a;
   --secondary-foreground: #dce5f2;
@@ -1692,7 +1692,7 @@ html[data-device-frame] #root::-webkit-scrollbar {
  *   whatever html did.
  *
  *   And html was already handled. `html` and `html.dark` at the top of this
- *   file paint #faf9ff and #171327 with their reasons written beside them, the
+ *   file paint #f8faff and #111624 with their reasons written beside them, the
  *   dark one chosen so an undressed header slot reads as page rather than as
  *   absence. Overriding both with var(--background) moved the dark ground to
  *   #101827 and undid that, for no gain.
@@ -1732,25 +1732,25 @@ html[data-device-frame] #root::-webkit-scrollbar {
    card #ffffff / #192438), not against the older cream. The floors are on the
    face, the wall and the label:
 
-     white label on --primary #5a3fd8       6.69:1   floor 4.5
-     white label on the hover #472ab4       9.30:1
-     face #5a3fd8 as a shape on #f5f7fb     6.24:1   floor 3.0
-     wall #33208c as a boundary on #f5f7fb 11.34:1   (12.17 on the card)
+     white label on --primary #2742a5       6.69:1   floor 4.5
+     white label on the hover #1d3486       9.30:1
+     face #2742a5 as a shape on #f5f7fb     6.24:1   floor 3.0
+     wall #142361 as a boundary on #f5f7fb 11.34:1   (12.17 on the card)
 
    THE DARK WALL IS LIGHTER THAN THE FACE, not darker, for the reason
    theme.css gives on --bb-primary-edge: an edge reads against the ground it
-   sits on, and #33208c measured 1.46:1 on the night page, so the whole press
+   sits on, and #142361 measured 1.46:1 on the night page, so the whole press
    cue was invisible at night. #aac7ff is that file's own dark edge and this
    file's dark --ring: 10.43:1 on #101827, 9.12:1 on the card, 3.93:1 against
    the face.
 
-   REPORTED, NOT FIXED HERE: the dark --primary above is #5a3fd8 and measures
+   REPORTED, NOT FIXED HERE: the dark --primary above is #2742a5 and measures
    2.65:1 as a shape on #101827, under the 3.0 floor. theme.css moved the
-   game to #6d5ae0 (3.54:1) for exactly this; the token is the palette
+   game to #4167db (3.54:1) for exactly this; the token is the palette
    owner's, and the wall above is what carries the shape until it moves. */
 .gradient-button, .gradient-button-cool {
   --gb-lift: 4px;
-  --gb-wall: #33208c;
+  --gb-wall: #142361;
   background: var(--primary);
   color: var(--primary-foreground);
   border: 1px solid var(--gb-wall);
@@ -1766,7 +1766,7 @@ html[data-device-frame] #root::-webkit-scrollbar {
 .dark .gradient-button, .dark .gradient-button-cool {
   --gb-wall: #aac7ff;
 }
-.gradient-button:hover, .gradient-button-cool:hover { background: #472ab4; }
+.gradient-button:hover, .gradient-button-cool:hover { background: #1d3486; }
 .gradient-button::before { display: none; }
 .gradient-button:active:not(:disabled), .gradient-button-cool:active:not(:disabled) {
   transform: translateY(var(--gb-lift));

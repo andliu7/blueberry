@@ -111,10 +111,10 @@ const classPattern = () =>
  * old indigo regime, as the owner named them.
  */
 const LAVENDER_HEXES = [
-  "#a5b4fc", "#c4b5fd", "#ddd6fe", "#ede9fe", "#818cf8",
-  "#6366f1", "#8b5cf6", "#a78bfa", "#4f46e5", "#4338ca",
-  "#3730a3", "#312e81", "#eef2ff", "#e0e7ff", "#c7d2fe",
-  "#f5f3ff",
+  "#a5b4fc", "#aabcfd", "#d0dafe", "#e6ebfe", "#818cf8",
+  "#6366f1", "#4e70f5", "#7d97f9", "#4f46e5", "#2c4ca5",
+  "#263e82", "#312e81", "#eef2ff", "#e0e7ff", "#c7d2fe",
+  "#f1f4ff",
 ];
 
 /**
@@ -123,7 +123,7 @@ const LAVENDER_HEXES = [
  */
 const HEX_EXCEPTIONS: Record<string, string> = {
   "src/game/tabs/periodic/PeriodicTab.tsx":
-    "noble/gas #ddd6fe is H 250.5, --bb-primary's own hue at wash lightness, carries PERIODIC_INK at 10.03:1, and is a categorical scale where moving further collides with nonmetal #bfdbfe",
+    "noble/gas #d0dafe is H 250.5, --bb-primary's own hue at wash lightness, carries PERIODIC_INK at 10.03:1, and is a categorical scale where moving further collides with nonmetal #bfdbfe",
   "src/game/tokens.css":
     "a v2 token file nothing imports yet; its --purple-* ramp is dead until it is wired in, and it was swept separately",
   "src/data/decks/carbonyls/all.ts":
@@ -131,7 +131,7 @@ const HEX_EXCEPTIONS: Record<string, string> = {
   // NOT judged, only deferred: these two are owned by another session. Their
   // lavenders are real and reported to the owner. Delete the rows when they land.
   "src/index.css":
-    "OWNED BY ANOTHER SESSION. Real lavender at :397, :398 (indigo-600), :534, :572, :622 (violet-500), :535, :573, :623 (#7c3aed), :580, :581 (violet-400), :1173, :1398, :1411 (indigo-500), :1328 (#faf9ff)",
+    "OWNED BY ANOTHER SESSION. Real lavender at :397, :398 (indigo-600), :534, :572, :622 (violet-500), :535, :573, :623 (#3456ec), :580, :581 (violet-400), :1173, :1398, :1411 (indigo-500), :1328 (#f8faff)",
 };
 
 /**
@@ -205,10 +205,10 @@ const GROUNDS = {
   cream: "#fbf3e6",
   white: "#ffffff",
   ground: "#f5f7fb",
-  // The site's page ground from 2026-10-07 (owner: "page ground lavender #efeaf8"),
+  // The site's page ground from 2026-10-07 (owner: "page ground lavender #e9ebf8"),
   // --site-ground in src/tokens.css. Added as an input so every light-ink check
   // below also runs against the ground the site now paints.
-  siteGround: "#efeaf8",
+  siteGround: "#e9ebf8",
   night: "#171a2e",
   nightCard: "#232741",
   stone900: "#1c1917",
@@ -238,14 +238,14 @@ const RAMP = {
   50: "#f1f4fa",
   100: "#e5eaf5",
   200: "#ccd5ea",
-  300: "#bbb1eb",
-  400: "#9989e2",
-  500: "#6b51dd",
-  600: "#5a3fd8",
-  700: "#472ab4",
-  800: "#3d2599",
-  900: "#33208c",
-  950: "#1f1456",
+  300: "#a8b7e9",
+  400: "#7992df",
+  500: "#3b60d9",
+  600: "#2742a5",
+  700: "#1d3486",
+  800: "#203784",
+  900: "#142361",
+  950: "#111e47",
 } as const;
 
 describe("the brand ramp measures what its comments claim", () => {
@@ -253,9 +253,9 @@ describe("the brand ramp measures what its comments claim", () => {
     // These three are --bb-primary, --bb-primary-ink and --bb-primary-edge. If a
     // future edit moves them, it moves the tokens, and that is a decision rather
     // than a sweep.
-    expect(RAMP[600]).toBe("#5a3fd8");
-    expect(RAMP[700]).toBe("#472ab4");
-    expect(RAMP[900]).toBe("#33208c");
+    expect(RAMP[600]).toBe("#2742a5");
+    expect(RAMP[700]).toBe("#1d3486");
+    expect(RAMP[900]).toBe("#142361");
   });
 
   it("carries body text at 4.5:1 on every light ground it is used as ink on", () => {
@@ -294,8 +294,8 @@ describe("the brand ramp measures what its comments claim", () => {
     // against a dark ground is a pairing the code never makes.
     const replaced: Record<number, string> = {
       50: "#eef2ff", 100: "#e0e7ff", 200: "#c7d2fe", 300: "#a5b4fc", 400: "#818cf8",
-      500: "#6366f1", 600: "#4f46e5", 700: "#4338ca", 800: "#3730a3", 900: "#312e81",
-      950: "#1e1b4b",
+      500: "#6366f1", 600: "#4f46e5", 700: "#2c4ca5", 800: "#263e82", 900: "#312e81",
+      950: "#16213d",
     };
     const light = [GROUNDS.cream, GROUNDS.white, GROUNDS.ground];
     const dark = [GROUNDS.night, GROUNDS.nightCard, GROUNDS.stone900];

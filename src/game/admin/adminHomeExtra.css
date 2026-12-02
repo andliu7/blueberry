@@ -366,15 +366,15 @@
   --bb-foreground: #1d1d1f;
   --bb-card: #ffffff;
   --bb-card-foreground: #1d1d1f;
-  --bb-primary: #5a3fd8;
-  --bb-primary-ink: #472ab4;
+  --bb-primary: #2742a5;
+  --bb-primary-ink: #1d3486;
   --bb-primary-foreground: #ffffff;
   --bb-muted: #ececf0;
   --bb-muted-foreground: #515154;
   --bb-border: #c7c7cc;
   --btn-line: #d2d2d7;
   --btn-secondary-face: #ffffff;
-  --bb-ring: #5a3fd8;
+  --bb-ring: #2742a5;
   --good: #065f46;
   --good-ink: #064e3b;
   --good-soft: #d1fae5;
@@ -561,9 +561,9 @@
   gap: 0.75rem 1rem;
   margin: 0 0 1.25rem;
   padding: 1rem 1.25rem;
-  border: 1px solid color-mix(in oklab, #5a3fd8 22%, var(--bb-border));
+  border: 1px solid color-mix(in oklab, #2742a5 22%, var(--bb-border));
   border-radius: 16px;
-  background: color-mix(in oklab, #5a3fd8 5%, var(--bb-card));
+  background: color-mix(in oklab, #2742a5 5%, var(--bb-card));
 }
 .ah-connect__icon {
   display: grid;
@@ -572,8 +572,8 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 12px;
-  background: color-mix(in oklab, #5a3fd8 12%, var(--bb-card));
-  color: #5a3fd8;
+  background: color-mix(in oklab, #2742a5 12%, var(--bb-card));
+  color: #2742a5;
 }
 .ah-connect__text {
   flex: 1 1 22rem;
@@ -602,7 +602,7 @@
   padding: 0 1rem;
   border: 0;
   border-radius: 10px;
-  background: #5a3fd8;
+  background: #2742a5;
   color: #fff;
   font: inherit;
   font-size: var(--text-scale-sm);
@@ -611,10 +611,10 @@
   cursor: pointer;
 }
 .ah-connect__act:hover {
-  background: #4a31c4;
+  background: #2947a5;
 }
 .ah-connect__act:focus-visible {
-  outline: 3px solid #5a3fd8;
+  outline: 3px solid #2742a5;
   outline-offset: 3px;
 }
 @media (max-width: 560px) {
@@ -655,7 +655,7 @@
   background: color-mix(in oklab, var(--bb-foreground) 7%, transparent);
 }
 .ah-info__mark:focus-visible {
-  outline: 2px solid #5a3fd8;
+  outline: 2px solid #2742a5;
   outline-offset: 1px;
 }
 .ah-info__tip {

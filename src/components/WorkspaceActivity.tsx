@@ -36,8 +36,8 @@ const chartConfig = {
   // meaningful graphic on two grounds and needs 3:1 on each: it measures 4.24:1
   // on the light card's white and 4.12:1 on stone-900. `#818cf8` was 2.98:1 on
   // white, under the floor, so this fixes the light side as well as the hue.
-  feedback: { label: "Feedback in", color: "#7e67e4" },
-  tasks: { label: "Tasks added", color: "#c084fc" },
+  feedback: { label: "Feedback in", color: "#5374e1" },
+  tasks: { label: "Tasks added", color: "#8699fc" },
 } satisfies ChartConfig;
 
 const RANGES = {
@@ -147,7 +147,7 @@ export function WorkspaceActivity({
         <select
           value={range}
           onChange={(e) => setRange(e.target.value as RangeKey)}
-          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 outline-none focus-visible:ring-2 focus-visible:ring-[#9989e2] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
+          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 outline-none focus-visible:ring-2 focus-visible:ring-[#7992df] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
         >
           {Object.entries(RANGES).map(([key, r]) => (
             <option key={key} value={key}>

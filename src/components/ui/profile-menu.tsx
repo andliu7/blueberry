@@ -121,7 +121,7 @@ export function ProfileMenu({
                 className={cn(
                   "shrink-0 rounded-md border px-1.5 py-0.5 text-[0.65rem] font-semibold tracking-wide uppercase",
                   item.tone === "role" && staff
-                    ? "border-[#6b51dd]/20 bg-[#f1f4fa] text-[#5a3fd8] dark:bg-[#6b51dd]/10 dark:text-[#bbb1eb]"
+                    ? "border-[#3b60d9]/20 bg-[#f1f4fa] text-[#2742a5] dark:bg-[#3b60d9]/10 dark:text-[#a8b7e9]"
                     : "border-slate-500/15 bg-slate-100 text-slate-600 dark:bg-stone-800 dark:text-stone-300",
                 )}
               >

@@ -183,9 +183,9 @@ function SceneSky() {
     <svg className="lrn-scene-sky" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" aria-hidden>
       <defs>
         <linearGradient id="lrn-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3b24b0" />
-          <stop offset=".6" stopColor="#6a4ff0" />
-          <stop offset="1" stopColor="#9d8cff" />
+          <stop offset="0" stopColor="#1e3992" />
+          <stop offset=".6" stopColor="#325fee" />
+          <stop offset="1" stopColor="#7597ff" />
         </linearGradient>
         <radialGradient id="lrn-glow" cx=".78" cy=".2" r=".45">
           <stop offset="0" stopColor="#ffffff" stopOpacity=".38" />
@@ -211,8 +211,8 @@ function SceneSky() {
         />
       ))}
       {/* Far hill, near hill, then the ground band the stones sit on. */}
-      <path d="M0 250 C120 205 230 200 340 228 S560 196 800 222 V320 H0Z" fill="#8a76f5" />
-      <path d="M0 278 C150 246 300 252 430 266 S660 250 800 262 V320 H0Z" fill="#4c33c9" />
+      <path d="M0 250 C120 205 230 200 340 228 S560 196 800 222 V320 H0Z" fill="#5f83f3" />
+      <path d="M0 278 C150 246 300 252 430 266 S660 250 800 262 V320 H0Z" fill="#2b49a9" />
     </svg>
   );
 }

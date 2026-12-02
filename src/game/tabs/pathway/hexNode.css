@@ -144,12 +144,12 @@
  * side quest on its white open face.
  */
 .path-side .path-node.hx-node:not(.path-node--done):not(.path-node--review) {
-  --node-face: #e4dcff;
-  --node-face-press: #d6cbff;
-  --node-edge: #b9a8f5;
-  --node-line: #8b6df2;
-  --node-glyph: #4a2aa8;
-  --node-engrave: #4a2aa8;
+  --node-face: #d7e0ff;
+  --node-face-press: #c3d1ff;
+  --node-edge: #9db1f4;
+  --node-line: #5a7bf0;
+  --node-glyph: #253d95;
+  --node-engrave: #253d95;
 }
 .path-side .path-node.hx-node.path-node--locked:not(.path-node--done):not(.path-node--review) {
   --node-face: #e5e5e5;
@@ -160,12 +160,12 @@
   --node-engrave: #7a7a7a;
 }
 .dark .path-side .path-node.hx-node:not(.path-node--done):not(.path-node--review) {
-  --node-face: #3a3070;
-  --node-face-press: #43387e;
-  --node-edge: #241c4f;
-  --node-line: #a98ffc;
-  --node-glyph: #e4dcff;
-  --node-engrave: #e4dcff;
+  --node-face: #2a3762;
+  --node-face-press: #324070;
+  --node-edge: #182244;
+  --node-line: #809bfc;
+  --node-glyph: #d7e0ff;
+  --node-engrave: #d7e0ff;
 }
 .dark .path-side .path-node.hx-node.path-node--locked:not(.path-node--done):not(.path-node--review) {
   --node-face: #5d6884;
@@ -228,15 +228,15 @@
 /* The key: white on the violet card, violet ink, a lilac lip. */
 .hx-pop__start.btn3d {
   --b3-face: #ffffff;
-  --b3-lip: #c9bcf7;
+  --b3-lip: #b4c3f6;
   --b3-ink: var(--bb-primary);
   --b3-rim: transparent;
   width: 100%;
   min-height: 3rem;
 }
 .dark .hx-pop__start.btn3d {
-  --b3-face: #f4f0ff;
-  --b3-lip: #8f7ad6;
+  --b3-face: #edf1ff;
+  --b3-lip: #6e85d2;
 }
 .hx-pop__start.btn3d:focus-visible {
   outline-color: #ffffff;

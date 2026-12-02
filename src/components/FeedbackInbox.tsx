@@ -47,11 +47,11 @@ const STATE_CHIP: Record<Exclude<FeedbackState, "new">, { label: string; cls: st
   },
   idea: {
     label: "In Ideas",
-    cls: "bg-[#e5eaf5] text-[#472ab4] dark:bg-[#9989e2]/15 dark:text-[#bbb1eb]",
+    cls: "bg-[#e5eaf5] text-[#1d3486] dark:bg-[#7992df]/15 dark:text-[#a8b7e9]",
   },
   todo: {
     label: "In To do",
-    cls: "bg-[#e5eaf5] text-[#472ab4] dark:bg-[#a091e4]/15 dark:text-[#c2b8ed]",
+    cls: "bg-[#e5eaf5] text-[#1d3486] dark:bg-[#8499e1]/15 dark:text-[#b0beeb]",
   },
 };
 
@@ -104,12 +104,12 @@ export function FeedbackInbox({
           A workspace whose controls are all unlabelled icons needs to introduce
           itself once rather than be discovered by clicking things. */}
       {!welcomed && (
-        <div className="border-b border-[#e5eaf5] bg-[#f1f4fa]/70 p-3 dark:border-[#9989e2]/20 dark:bg-[#9989e2]/10">
-          <p className="flex items-center gap-1.5 text-sm font-bold text-[#33208c] dark:text-[#ccd5ea]">
+        <div className="border-b border-[#e5eaf5] bg-[#f1f4fa]/70 p-3 dark:border-[#7992df]/20 dark:bg-[#7992df]/10">
+          <p className="flex items-center gap-1.5 text-sm font-bold text-[#142361] dark:text-[#ccd5ea]">
             <Sparkles className="h-3.5 w-3.5" />
             Welcome to the workspace
           </p>
-          <ul className="mt-2 space-y-1 text-xs leading-relaxed text-[#33208c]/80 dark:text-[#ccd5ea]/80">
+          <ul className="mt-2 space-y-1 text-xs leading-relaxed text-[#142361]/80 dark:text-[#ccd5ea]/80">
             <li>
               <strong>This bell</strong> collects every piece of feedback from the study
               pages, labelled positive or needs-attention from the words in it.
@@ -140,7 +140,7 @@ export function FeedbackInbox({
               }
               setWelcomed(true);
             }}
-            className="mt-2 text-xs font-bold text-[#472ab4] underline decoration-dotted underline-offset-4 dark:text-[#bbb1eb]"
+            className="mt-2 text-xs font-bold text-[#1d3486] underline decoration-dotted underline-offset-4 dark:text-[#a8b7e9]"
           >
             Got it
           </button>
@@ -229,7 +229,7 @@ export function FeedbackInbox({
                             }
                             disabled={busy === note.id}
                             aria-label="Add to Ideas"
-                            className="rounded p-1 text-slate-400 transition hover:bg-[#f1f4fa] hover:text-[#5a3fd8] disabled:opacity-40 dark:hover:bg-[#9989e2]/10 dark:hover:text-[#bbb1eb]"
+                            className="rounded p-1 text-slate-400 transition hover:bg-[#f1f4fa] hover:text-[#2742a5] disabled:opacity-40 dark:hover:bg-[#7992df]/10 dark:hover:text-[#a8b7e9]"
                           >
                             <Lightbulb className="h-3.5 w-3.5" />
                           </button>
@@ -246,7 +246,7 @@ export function FeedbackInbox({
                             }
                             disabled={busy === note.id}
                             aria-label="Add to To do"
-                            className="rounded p-1 text-slate-400 transition hover:bg-[#f1f4fa] hover:text-[#5a3fd8] disabled:opacity-40 dark:hover:bg-[#a091e4]/10 dark:hover:text-[#c2b8ed]"
+                            className="rounded p-1 text-slate-400 transition hover:bg-[#f1f4fa] hover:text-[#2742a5] disabled:opacity-40 dark:hover:bg-[#8499e1]/10 dark:hover:text-[#b0beeb]"
                           >
                             <ListTodo className="h-3.5 w-3.5" />
                           </button>

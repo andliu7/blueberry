@@ -250,7 +250,7 @@ export function FeatureSearch({
                         className={cn(
                           "flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors",
                           i === cursor
-                            ? "bg-[#f1f4fa] dark:bg-[#6b51dd]/15"
+                            ? "bg-[#f1f4fa] dark:bg-[#3b60d9]/15"
                             : "hover:bg-slate-50 dark:hover:bg-stone-900",
                         )}
                       >
@@ -258,7 +258,7 @@ export function FeatureSearch({
                           className={cn(
                             "size-4 shrink-0",
                             i === cursor
-                              ? "text-[#5a3fd8] dark:text-[#bbb1eb]"
+                              ? "text-[#2742a5] dark:text-[#a8b7e9]"
                               : "text-slate-400 dark:text-stone-500",
                           )}
                         />
@@ -272,7 +272,7 @@ export function FeatureSearch({
                           {KIND_LABEL[f.kind]}
                         </span>
                         {i === cursor && (
-                          <CornerDownLeft className="size-3.5 shrink-0 text-[#6b51dd]" />
+                          <CornerDownLeft className="size-3.5 shrink-0 text-[#3b60d9]" />
                         )}
                       </button>
                     </li>
