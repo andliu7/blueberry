@@ -67,10 +67,12 @@ describe("admin home honesty", () => {
     expect(live).toContain("ah-strip");
     expect(live).not.toContain("empty-layout");
   });
-  it("does not repeat Tasks under On this page: the sidebar's Tasks item already goes there", () => {
+  // CHANGED 2 Dec 2026: the owner removed the "On this page" jump list ("it clutters and is
+  // confusing when it disappears"), so neither the empty nor the live home shows it.
+  it("has no On this page jump list, empty or live", () => {
     expect(html).not.toContain("On this page");
+    expect(live).not.toContain("On this page");
     expect(html).not.toContain('href="#ah-tasks"');
-    expect(live).toContain("On this page");
     expect(live).not.toContain('href="#ah-tasks"');
   });
   it("puts New task beside the title as an outline button, leaving Start as the one filled action", () => {

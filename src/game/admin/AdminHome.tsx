@@ -172,7 +172,7 @@ interface NavItem {
   jump?: boolean;
 }
 
-export function SideNav({ current = "home", onPage: onPageIds }: { current?: string; onPage?: readonly string[] }) {
+export function SideNav({ current = "home" }: { current?: string; onPage?: readonly string[] }) {
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem("bb-admin-nav") === "collapsed";
@@ -198,14 +198,6 @@ export function SideNav({ current = "home", onPage: onPageIds }: { current?: str
     { id: "lessons", label: "Lessons", icon: "book", href: hrefForAdmin("lessons") },
     { id: "tasks", label: "Tasks", icon: "check", href: hrefForAdmin("tasks") },
   ];
-  const allOnPage: NavItem[] = [
-    { id: "ah-today", label: "Today", icon: "pulse", href: "#ah-today", jump: true },
-    { id: "ah-funnel", label: "Funnel", icon: "funnel", href: "#ah-funnel", jump: true },
-    { id: "ah-system", label: "Coming later", icon: "server", href: "#ah-system", jump: true },
-    { id: "ah-billing", label: "Billing", icon: "card", href: "#ah-billing", jump: true },
-  ];
-  // Only jumps to sections that are on the page. Tasks is not one: it repeats the Tasks item above.
-  const onPage = onPageIds ? allOnPage.filter((n) => onPageIds.includes(n.id)) : allOnPage;
   // Owner, 3 Nov: "can't go back on Bloom" and "can't go back to the admin from the settings
   // page". Bloom opens inside this shell (#/app/admin/bloom) so the sidebar stays on screen,
   // and Settings carries ?from=admin so its back key returns here rather than to Me.
@@ -259,7 +251,7 @@ export function SideNav({ current = "home", onPage: onPageIds }: { current?: str
         <span className="ah-nav__text ah-nav__name">Blueberry admin</span>
       </div>
       {group("Overview", overview, "pages")}
-      {current === "home" && onPage.length > 0 ? group("On this page", onPage, "jumps") : null}
+      {/* "On this page" jumps removed (owner, 2 Dec 2026): "it clutters and is confusing when it disappears". */}
       {group("Account", account, "account")}
       <button type="button" className="ah-nav__hide" aria-pressed={collapsed} onClick={toggle}>
         <Icon name="chevrons" />
