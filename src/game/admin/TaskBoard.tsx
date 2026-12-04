@@ -168,20 +168,52 @@ export const SEED_TASKS: Task[] = [
   seed(71, "d10", "Syllabus import reads the summer McMurry syllabus (112 of 112)", "Data", "done", "Claude"),
   seed(72, "d11", "Text sweep (humanizer v4) on site and game screens", "Lessons", "done", "Claude"),
   seed(73, "d12", "Orgo II units 2-10 and 13: lessons, stage quizzes, order", "Lessons", "doing", "Claude", 1),
-  seed(74, "d13", "Gauntlet 3: Focus tab, reaction drill, Cards vs Quizlet, practice ladder", "Design", "doing", "Claude", 2),
-  seed(75, "d14", "Sandbox and stereocenter question: finish the report", "Lessons", "doing", "Claude", 2),
-  seed(76, "d15", "Loading skeletons match each page", "Design", "doing", "Claude", 3),
+  seed(74, "d13", "Gauntlet 3: Focus tab, reaction drill, Cards vs Quizlet, practice ladder", "Design", "done", "Claude"),
+  seed(75, "d14", "Sandbox and stereocenter question: finish the report", "Lessons", "done", "Claude"),
+  seed(76, "d15", "Loading skeletons match each page", "Design", "done", "Claude"),
   seed(77, "d16", "Native app: Android built, iPhone waits on the Mac build server", "Data", "doing", "Claude", 2),
-  seed(78, "d17", "Sandbox bottom right, side menu, focus circle, slide, swipe-down search", "Design", "todo", "Claude", 2),
+  seed(78, "d17", "Sandbox bottom right, side menu, focus circle, slide, swipe-down search", "Design", "done", "Claude"),
   seed(79, "d18", "Book picker on the syllabus screen", "Data", "todo", "Claude", 3),
-  seed(80, "d19", "Connect app blocking to the Focus tab", "Data", "todo", "Claude", 2),
+  seed(80, "d19", "Connect app blocking to the Focus tab", "Data", "done", "Claude"),
   seed(81, "d20", "Text sweep on lessons, cards, focus and sandbox", "Lessons", "todo", "Claude", 3),
-  seed(82, "d21", "Whole test suite green, merge to main, deploy", "Tests", "todo", "Claude", 2),
+  seed(82, "d21", "Whole test suite green, merge to main, deploy", "Tests", "done", "Claude"),
   seed(83, "d22", "Decide: push the native branch to the Mac build server", "Data", "todo", "Andrew", 2),
   seed(84, "d23", "Decide: Google sign-in in the app, Play review route, widget face", "Data", "todo", "Andrew", 3),
   seed(85, "d24", "Join the Apple developer program for TestFlight and blocking", "Money", "todo", "Andrew", 3),
   seed(86, "d25", "Save your comments on the loading quotes", "Design", "todo", "Andrew", 4),
+  // 3 Dec 2026: the reaction wheel run and the plan after it.
+  seed(87, "d26", "Reaction wheel: aldehydes and ketones, tap a path, animated mechanisms", "Lessons", "doing", "Claude", 2),
+  seed(88, "d27", "Reaction maps: alkenes, alkynes, SN1/SN2/E1/E2 flowchart, radicals, oxidation, carbonyls", "Lessons", "todo", "Claude", 2),
+  seed(89, "d28", "Close the Orgo II gaps: unit exams, worked examples, drawings, typed synthesis", "Lessons", "todo", "Claude", 2),
+  seed(90, "d29", "Gauntlet every unit against Chad's Prep", "Lessons", "todo", "Claude", 3),
+  seed(91, "d30", "Orgo I skeleton from the Units A to J outline", "Lessons", "todo", "Claude", 3),
+  seed(92, "d31", "Tab icon: the loading Bloom", "Design", "done", "Claude"),
+  seed(93, "d32", "Re-add the home-screen app to get the Bloom icon", "Design", "todo", "Andrew", 4),
 ];
+
+/**
+ * Status updates from Claude as work lands. Seeds are added once per browser, so a later column
+ * change in the seed never reaches a board that already has the card. Each move here is applied
+ * once per browser (MOVED_KEY), then the owner's own drags win again.
+ */
+export const SEED_MOVES: readonly { key: string; id: string; column: Column }[] = [
+  // 3 Dec 2026: shipped to main 2-3 Dec.
+  { key: "m1", id: "d13", column: "done" },
+  { key: "m2", id: "d14", column: "done" },
+  { key: "m3", id: "d15", column: "done" },
+  { key: "m4", id: "d17", column: "done" },
+  { key: "m5", id: "d19", column: "done" },
+  { key: "m6", id: "d21", column: "done" },
+];
+const MOVED_KEY = "blueberry.admin.tasks.moved.v1";
+
+/** Apply the moves this browser has not had yet. */
+export function withMoves(tasks: Task[], applied: readonly string[]): { tasks: Task[]; applied: string[] } {
+  const todo = SEED_MOVES.filter((m) => !applied.includes(m.key));
+  let out = tasks;
+  for (const m of todo) out = out.map((t) => (t.id === m.id ? { ...t, column: m.column } : t));
+  return { tasks: out, applied: SEED_MOVES.map((m) => m.key) };
+}
 
 /**
  * Seed cards a Jira card replaced on 12 Nov, so the same job is not on the board twice. They stay
@@ -212,12 +244,21 @@ function seedCards(tasks: Task[]): Task[] {
     /* use the default */
   }
   const out = withNewSeeds(tasks, seeded);
+  let applied: string[] = [];
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(MOVED_KEY) ?? "null") as unknown;
+    if (Array.isArray(raw)) applied = raw.filter((x): x is string => typeof x === "string");
+  } catch {
+    /* none applied yet */
+  }
+  const moved = withMoves(out.tasks, applied);
   try {
     window.localStorage.setItem(SEEDED_KEY, JSON.stringify(out.seeded));
+    window.localStorage.setItem(MOVED_KEY, JSON.stringify(moved.applied));
   } catch {
     /* blocked: the cards still show for this visit */
   }
-  return out.tasks;
+  return moved.tasks;
 }
 
 export function moveTask(tasks: readonly Task[], id: string, to: Column): Task[] {

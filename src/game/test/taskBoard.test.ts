@@ -84,3 +84,19 @@ describe("topTasks, the admin home's short list", () => {
     expect(topTasks(all, "done", 5).map((x) => x.id)).toEqual(["g", "f"]);
   });
 });
+
+import { SEED_MOVES, withMoves } from "../admin/TaskBoard";
+
+describe("status moves from Claude", () => {
+  it("applies each move once, then leaves the owner's own drags alone", () => {
+    const m = SEED_MOVES[0]!;
+    const board = SEED_TASKS.map((t) => (t.id === m.id ? { ...t, column: "todo" as const } : t));
+    const first = withMoves(board, []);
+    expect(first.tasks.find((t) => t.id === m.id)!.column).toBe(m.column);
+    const dragged = first.tasks.map((t) => (t.id === m.id ? { ...t, column: "doing" as const } : t));
+    expect(withMoves(dragged, first.applied).tasks.find((t) => t.id === m.id)!.column).toBe("doing");
+  });
+  it("every move names a real seed card", () => {
+    expect(SEED_MOVES.every((m) => SEED_TASKS.some((t) => t.id === m.id))).toBe(true);
+  });
+});
