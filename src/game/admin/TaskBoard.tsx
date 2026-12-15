@@ -1,5 +1,5 @@
 /**
- * The admin task board: To do, Doing, Done. Page: "#/app/admin/tasks"; also a card on the admin home.
+ * The admin task board: To do, In progress, Done. Page: "#/app/admin/tasks"; also a card on the admin home.
  *
  * Built to the Linear board view: quiet columns with a status icon, a name and a count; white
  * cards with an ID, a bold title and one row of small chips (label dot, date) with the owner
@@ -14,7 +14,7 @@
  *   Left / Right       jump to the neighbouring column
  *   Shift + Left/Right move the card to another column
  *   Alt + Up / Down    move the card up or down inside its column
- *   1  2  3            set To do, Doing, Done
+ *   1  2  3            set To do, In progress, Done
  *   P                  cycle priority
  *   Enter              rename      D  set a date      Delete  remove
  *   /                  search      C  new card in the focused column
@@ -64,7 +64,7 @@ export function nextTask(tasks: readonly Task[]): Task | null {
 
 export const COLUMNS: ReadonlyArray<{ id: Column; label: string }> = [
   { id: "todo", label: "To do" },
-  { id: "doing", label: "Doing" },
+  { id: "doing", label: "In progress" },
   { id: "done", label: "Done" },
 ];
 
@@ -198,25 +198,24 @@ export const SEED_TASKS: Task[] = [
   seed(99, "d38", "Shared admin board for Andrew and Ryan (saved online, not per browser)", "Admin", "doing", "Claude", 2),
   seed(100, "d39", "Lesson intro: today you will learn, how it works, keep in mind", "Lessons", "doing", "Claude", 2),
   seed(101, "d40", "Stripe test mode: products, price ids, webhook, one test checkout", "Money", "todo", "Andrew", 2),
-  // 13-15 Dec 2026: the Unit 13 (carbohydrates) pass and the rules it set for every lesson.
+  // BOARD-SYNC:CARDS-START (written by scripts/board_sync.py from documentation/board-tracker.json; edit the tracker, not these lines)
   seed(102, "d41", "Unit 13: questions asked as questions, carbonyl wording, American spelling", "Lessons", "done", "Claude", 2),
   seed(103, "d42", "Unit 13 drawings: even label spacing, blue carbon numbers", "Lessons", "done", "Claude", 2),
   seed(104, "d43", "Tap the atom: pick the OH or carbon on the molecule itself", "Lessons", "done", "Claude", 2),
   seed(105, "d44", "Number answers as tap chips, no Check button", "Lessons", "done", "Claude", 2),
   seed(106, "d45", "Molecule whiteboard: draw on the question's molecule, save as a tab", "Lessons", "done", "Claude", 2),
   seed(107, "d46", "Ring-closing hint: reworded question, then an animation with all lone pairs", "Lessons", "doing", "Claude", 2),
-  seed(108, "d47", "Bloom comes alive: curious eyes, blinks, poke, wave, reactions (gauntlet)", "Design", "doing", "Claude", 2),
+  seed(108, "d47", "Bloom reactions: open curious eyes that look around, blinks, poke, spin, wave (gauntlet round 6)", "Design", "doing", "Claude", 2),
   seed(109, "d48", "Sandbox: two-finger slide, molecules from your recent lessons", "Design", "done", "Claude", 2),
   seed(110, "d49", "Gift box when you buy something in the shop", "Design", "done", "Claude", 2),
   seed(111, "d50", "Plain labels across the site (titles, status lines, cards)", "Design", "done", "Claude", 2),
-  seed(112, "d51", "Resume card redesign to match the lesson intro", "Design", "doing", "Claude", 2),
-  seed(113, "d52", "HCI report: research, personas, heuristic eval, SUS survey, security review", "Admin", "doing", "Claude", 2),
+  seed(112, "d51", "Resume card redesigned to match the lesson intro; Start over freeze fixed", "Design", "done", "Claude", 2),
+  seed(113, "d52", "HCI report: research, personas, 3 heuristic evals, Human-AI, simulated student, security (final PDF)", "Admin", "doing", "Claude", 2),
   seed(114, "d53", "Carry the Unit 13 lesson rules to every unit", "Lessons", "todo", "Claude", 2),
   seed(115, "d54", "Continue as guest on sign in and register", "Design", "todo", "Claude", 2),
   seed(116, "d55", "Email updates: opt-in checkbox at sign up (off by default)", "Admin", "todo", "Claude", 3),
   seed(117, "d56", "Where am I: a placement check and study suggestions per student", "Lessons", "todo", "Claude", 3),
   seed(118, "d57", "Three-star finish; 3D, lone pair and hydrogen toggles", "Lessons", "todo", "Claude", 3),
-  // 15 Dec 2026: the rest of the open work from the chat and the saved queue, sorted with Jev.
   seed(119, "d58", "Admin redesign: settings, phone dock, calendar view, move-to menu (your feedback)", "Admin", "doing", "Claude", 2),
   seed(120, "d59", "Unit 12 lessons: draft, needs your review", "Lessons", "doing", "Claude", 3),
   seed(121, "d60", "Units 8-9: fix the NaCN on a secondary bromide question", "Lessons", "todo", "Claude", 2),
@@ -226,7 +225,7 @@ export const SEED_TASKS: Task[] = [
   seed(125, "d64", "Leaving the app: a done-for-today takeaway card", "Lessons", "todo", "Claude", 3),
   seed(126, "d65", "Vote on the onboarding references, then build onboarding and tutorial mode", "Design", "todo", "Andrew", 2),
   seed(127, "d66", "Marketing research: tutors, tutoring companies, professors", "Admin", "done", "Claude", 3),
-  seed(128, "d67", "Research findings and pitch ideas document", "Admin", "doing", "Claude", 2),
+  seed(128, "d67", "Research findings and pitch ideas document (with student voice)", "Admin", "done", "Claude", 2),
   seed(129, "d68", "Check Confirm email is on in the live Supabase project", "Admin", "todo", "Andrew", 2),
   seed(130, "d69", "Safe deck HTML cleaner and owner-only admin invites", "Admin", "todo", "Claude", 2),
   seed(131, "d70", "Limit the AI chat per user and cap the spend", "Admin", "todo", "Claude", 2),
@@ -246,8 +245,24 @@ export const SEED_TASKS: Task[] = [
   seed(145, "d84", "Open a lesson's molecule in the sandbox from the lesson", "Lessons", "todo", "Claude", 3),
   seed(146, "d85", "Real user test: tutorial plus the SUS survey", "Tests", "todo", "Andrew", 2),
   seed(147, "d86", "Mechanism animations: all lone pairs, colour roles, count first", "Lessons", "doing", "Claude", 2),
-  seed(148, "d87", "Bloom's eyes and arm matched to the reference video", "Design", "doing", "Claude", 2),
+  seed(148, "d87", "Bloom's eyes much larger and wider, a real arm for the wave (your call, 15 Dec)", "Design", "doing", "Claude", 2),
   seed(149, "d88", "Sandbox: real names for 21 lesson molecules", "Lessons", "todo", "Claude", 4),
+  seed(150, "d89", "Coin and energy math: 20,000-day replay fixed (5 ms, numbers unchanged)", "Tests", "done", "Claude", 3),
+  seed(151, "d90", "Number answers wait for Check like every other question", "Lessons", "todo", "Claude", 2),
+  seed(152, "d91", "Questions that give the answer away (option names, earlier feedback)", "Lessons", "todo", "Claude", 2),
+  seed(153, "d92", "Leaving a Unit 1 lesson loses answers and shows a false done tick", "Lessons", "todo", "Claude", 2),
+  seed(154, "d93", "Save whiteboard drawings across visits", "Lessons", "todo", "Claude", 3),
+  seed(155, "d94", "Mistakes page and My mistakes deck disagree", "Lessons", "todo", "Claude", 2),
+  seed(156, "d95", "The question flag button sends nothing", "Lessons", "todo", "Claude", 2),
+  seed(157, "d96", "One name for the study limit (Charge vs energy)", "Design", "todo", "Claude", 3),
+  seed(158, "d97", "Developer notes showing in Focus quotes", "Design", "todo", "Claude", 2),
+  seed(159, "d98", "Shop: no Today only or rarity pressure on learning decks", "Design", "todo", "Andrew", 3),
+  seed(160, "d99", "Site and app as one product: names, menus, two Me pages", "Design", "todo", "Claude", 3),
+  seed(161, "d100", "Google sign-in shows the supabase.co address: set the app name", "Admin", "todo", "Andrew", 2),
+  seed(162, "d101", "Contrast fixes: sign-in code link, dark TEST OUT, answered labels", "Design", "todo", "Claude", 3),
+  seed(163, "d102", "Screen-reader text for molecule drawings", "Design", "todo", "Claude", 3),
+  seed(164, "d103", "Label the AI chat as AI and give it its own name", "Admin", "todo", "Claude", 2),
+  // BOARD-SYNC:CARDS-END
 ];
 
 /**
@@ -265,6 +280,10 @@ export const SEED_MOVES: readonly { key: string; id: string; column: Column }[] 
   { key: "m6", id: "d21", column: "done" },
   // 4 Dec 2026: started.
   { key: "m7", id: "d28", column: "doing" },
+  // BOARD-SYNC:MOVES-START (written by scripts/board_sync.py)
+  { key: "m8", id: "d51", column: "done" },
+  { key: "m9", id: "d67", column: "done" },
+  // BOARD-SYNC:MOVES-END
 ];
 const MOVED_KEY = "blueberry.admin.tasks.moved.v1";
 
@@ -899,7 +918,7 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
 
 /**
  * The few cards the admin home shows (gauntlet, 4 Nov): To do by priority (the Next up card
- * is left out, it has its own strip), Doing in board order, Done newest first.
+ * is left out, it has its own strip), In progress in board order, Done newest first.
  */
 export function topTasks(tasks: readonly Task[], col: Column, n: number, skip: string | null = null): Task[] {
   const inCol = tasks.filter((t) => t.column === col && t.id !== skip);

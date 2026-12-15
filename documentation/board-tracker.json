@@ -1,0 +1,635 @@
+{
+  "_about": "Source of truth for the Claude-managed admin board cards (d41 on). Edit status here, then run python scripts/board_sync.py --stage. 'synced' is the status the live board last received; the script adds a move when they differ.",
+  "cards": [
+    {
+      "num": 102,
+      "id": "d41",
+      "title": "Unit 13: questions asked as questions, carbonyl wording, American spelling",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 103,
+      "id": "d42",
+      "title": "Unit 13 drawings: even label spacing, blue carbon numbers",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 104,
+      "id": "d43",
+      "title": "Tap the atom: pick the OH or carbon on the molecule itself",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 105,
+      "id": "d44",
+      "title": "Number answers as tap chips, no Check button",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 106,
+      "id": "d45",
+      "title": "Molecule whiteboard: draw on the question's molecule, save as a tab",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 107,
+      "id": "d46",
+      "title": "Ring-closing hint: reworded question, then an animation with all lone pairs",
+      "label": "Lessons",
+      "status": "doing",
+      "owner": "Claude",
+      "synced": "doing",
+      "pri": 2
+    },
+    {
+      "num": 108,
+      "id": "d47",
+      "title": "Bloom reactions: open curious eyes that look around, blinks, poke, spin, wave (gauntlet round 6)",
+      "label": "Design",
+      "status": "doing",
+      "owner": "Claude",
+      "synced": "doing",
+      "pri": 2
+    },
+    {
+      "num": 109,
+      "id": "d48",
+      "title": "Sandbox: two-finger slide, molecules from your recent lessons",
+      "label": "Design",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 110,
+      "id": "d49",
+      "title": "Gift box when you buy something in the shop",
+      "label": "Design",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 111,
+      "id": "d50",
+      "title": "Plain labels across the site (titles, status lines, cards)",
+      "label": "Design",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 112,
+      "id": "d51",
+      "title": "Resume card redesigned to match the lesson intro; Start over freeze fixed",
+      "label": "Design",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 113,
+      "id": "d52",
+      "title": "HCI report: research, personas, 3 heuristic evals, Human-AI, simulated student, security (final PDF)",
+      "label": "Admin",
+      "status": "doing",
+      "owner": "Claude",
+      "synced": "doing",
+      "pri": 2
+    },
+    {
+      "num": 114,
+      "id": "d53",
+      "title": "Carry the Unit 13 lesson rules to every unit",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 115,
+      "id": "d54",
+      "title": "Continue as guest on sign in and register",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 116,
+      "id": "d55",
+      "title": "Email updates: opt-in checkbox at sign up (off by default)",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 117,
+      "id": "d56",
+      "title": "Where am I: a placement check and study suggestions per student",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 118,
+      "id": "d57",
+      "title": "Three-star finish; 3D, lone pair and hydrogen toggles",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 119,
+      "id": "d58",
+      "title": "Admin redesign: settings, phone dock, calendar view, move-to menu (your feedback)",
+      "label": "Admin",
+      "status": "doing",
+      "owner": "Claude",
+      "synced": "doing",
+      "pri": 2
+    },
+    {
+      "num": 120,
+      "id": "d59",
+      "title": "Unit 12 lessons: draft, needs your review",
+      "label": "Lessons",
+      "status": "doing",
+      "owner": "Claude",
+      "synced": "doing",
+      "pri": 3
+    },
+    {
+      "num": 121,
+      "id": "d60",
+      "title": "Units 8-9: fix the NaCN on a secondary bromide question",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 122,
+      "id": "d61",
+      "title": "Units 4-5 contradiction fixed",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 3
+    },
+    {
+      "num": 123,
+      "id": "d62",
+      "title": "Answer the lesson-shape spec's open questions",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Andrew",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 124,
+      "id": "d63",
+      "title": "Takeaway card at the end of each lesson",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 125,
+      "id": "d64",
+      "title": "Leaving the app: a done-for-today takeaway card",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 126,
+      "id": "d65",
+      "title": "Vote on the onboarding references, then build onboarding and tutorial mode",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Andrew",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 127,
+      "id": "d66",
+      "title": "Marketing research: tutors, tutoring companies, professors",
+      "label": "Admin",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 3
+    },
+    {
+      "num": 128,
+      "id": "d67",
+      "title": "Research findings and pitch ideas document (with student voice)",
+      "label": "Admin",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 2
+    },
+    {
+      "num": 129,
+      "id": "d68",
+      "title": "Check Confirm email is on in the live Supabase project",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Andrew",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 130,
+      "id": "d69",
+      "title": "Safe deck HTML cleaner and owner-only admin invites",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 131,
+      "id": "d70",
+      "title": "Limit the AI chat per user and cap the spend",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 132,
+      "id": "d71",
+      "title": "Delete my account: button and server function",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 133,
+      "id": "d72",
+      "title": "Remove staff emails from the public site",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 134,
+      "id": "d73",
+      "title": "Plain-English comments through the code",
+      "label": "Tests",
+      "status": "doing",
+      "owner": "Claude",
+      "synced": "doing",
+      "pri": 4
+    },
+    {
+      "num": 135,
+      "id": "d74",
+      "title": "Coin, streak and energy counts in one font",
+      "label": "Design",
+      "status": "done",
+      "owner": "Claude",
+      "synced": "done",
+      "pri": 4
+    },
+    {
+      "num": 136,
+      "id": "d75",
+      "title": "Copyright: OpenStax content licence (NC-SA)",
+      "label": "Money",
+      "status": "todo",
+      "owner": "Andrew",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 137,
+      "id": "d76",
+      "title": "Apply the shared admin board migration",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Andrew",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 138,
+      "id": "d77",
+      "title": "Energy: stricter for free users, strictest for guests",
+      "label": "Money",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 4
+    },
+    {
+      "num": 139,
+      "id": "d78",
+      "title": "Professor tools: join codes, assignments, due dates, gradebook export",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 140,
+      "id": "d79",
+      "title": "Paid plan for professors, a fair price for students",
+      "label": "Money",
+      "status": "todo",
+      "owner": "Andrew",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 141,
+      "id": "d80",
+      "title": "Review bubbles with real student quotes, beta chip",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 4
+    },
+    {
+      "num": 142,
+      "id": "d81",
+      "title": "Sign-up page with a live preview card",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 4
+    },
+    {
+      "num": 143,
+      "id": "d82",
+      "title": "Glass checkout look and saved-card folder (with Stripe)",
+      "label": "Money",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 4
+    },
+    {
+      "num": 144,
+      "id": "d83",
+      "title": "Whiteboard: arrows over a faint molecule, drag bonds and check",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 145,
+      "id": "d84",
+      "title": "Open a lesson's molecule in the sandbox from the lesson",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 3
+    },
+    {
+      "num": 146,
+      "id": "d85",
+      "title": "Real user test: tutorial plus the SUS survey",
+      "label": "Tests",
+      "status": "todo",
+      "owner": "Andrew",
+      "synced": "todo",
+      "pri": 2
+    },
+    {
+      "num": 147,
+      "id": "d86",
+      "title": "Mechanism animations: all lone pairs, colour roles, count first",
+      "label": "Lessons",
+      "status": "doing",
+      "owner": "Claude",
+      "synced": "doing",
+      "pri": 2
+    },
+    {
+      "num": 148,
+      "id": "d87",
+      "title": "Bloom's eyes much larger and wider, a real arm for the wave (your call, 15 Dec)",
+      "label": "Design",
+      "status": "doing",
+      "owner": "Claude",
+      "synced": "doing",
+      "pri": 2
+    },
+    {
+      "num": 149,
+      "id": "d88",
+      "title": "Sandbox: real names for 21 lesson molecules",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "synced": "todo",
+      "pri": 4
+    },
+    {
+      "num": 150,
+      "id": "d89",
+      "title": "Coin and energy math: 20,000-day replay fixed (5 ms, numbers unchanged)",
+      "label": "Tests",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "done"
+    },
+    {
+      "num": 151,
+      "id": "d90",
+      "title": "Number answers wait for Check like every other question",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "todo"
+    },
+    {
+      "num": 152,
+      "id": "d91",
+      "title": "Questions that give the answer away (option names, earlier feedback)",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "todo"
+    },
+    {
+      "num": 153,
+      "id": "d92",
+      "title": "Leaving a Unit 1 lesson loses answers and shows a false done tick",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "todo"
+    },
+    {
+      "num": 154,
+      "id": "d93",
+      "title": "Save whiteboard drawings across visits",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "todo"
+    },
+    {
+      "num": 155,
+      "id": "d94",
+      "title": "Mistakes page and My mistakes deck disagree",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "todo"
+    },
+    {
+      "num": 156,
+      "id": "d95",
+      "title": "The question flag button sends nothing",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "todo"
+    },
+    {
+      "num": 157,
+      "id": "d96",
+      "title": "One name for the study limit (Charge vs energy)",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "todo"
+    },
+    {
+      "num": 158,
+      "id": "d97",
+      "title": "Developer notes showing in Focus quotes",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "todo"
+    },
+    {
+      "num": 159,
+      "id": "d98",
+      "title": "Shop: no Today only or rarity pressure on learning decks",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Andrew",
+      "pri": 3,
+      "synced": "todo"
+    },
+    {
+      "num": 160,
+      "id": "d99",
+      "title": "Site and app as one product: names, menus, two Me pages",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "todo"
+    },
+    {
+      "num": 161,
+      "id": "d100",
+      "title": "Google sign-in shows the supabase.co address: set the app name",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Andrew",
+      "pri": 2,
+      "synced": "todo"
+    },
+    {
+      "num": 162,
+      "id": "d101",
+      "title": "Contrast fixes: sign-in code link, dark TEST OUT, answered labels",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "todo"
+    },
+    {
+      "num": 163,
+      "id": "d102",
+      "title": "Screen-reader text for molecule drawings",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "todo"
+    },
+    {
+      "num": 164,
+      "id": "d103",
+      "title": "Label the AI chat as AI and give it its own name",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "todo"
+    }
+  ]
+}

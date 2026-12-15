@@ -8,7 +8,7 @@
  */
 export type PieceStatus = "todo" | "doing" | "done" | "stuck";
 export const PIECE_STATUSES: readonly PieceStatus[] = ["todo", "doing", "done", "stuck"];
-export const STATUS_LABEL: Record<PieceStatus, string> = { todo: "To do", doing: "Doing", done: "Won", stuck: "Open gap" };
+export const STATUS_LABEL: Record<PieceStatus, string> = { todo: "To do", doing: "In progress", done: "Won", stuck: "Open gap" };
 
 export interface Piece {
   id: string;
