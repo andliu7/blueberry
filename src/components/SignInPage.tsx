@@ -8,7 +8,9 @@ import { SupabaseAuth } from "@/components/ui/supabase-auth";
 import { StaffSignInNotice } from "@/components/ui/staff-signin-notice";
 import { useSession } from "@/lib/useSession";
 import { supabaseConfigured } from "@/lib/supabase";
-import { peekReturn } from "@/lib/returnTo";
+import { consumeReturn, peekReturn } from "@/lib/returnTo";
+import { chooseGuest } from "@/lib/guest";
+import { FIRST_LESSON_URL } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -114,7 +116,7 @@ export function SignInPage({ mode = "signin" }: { mode?: "signin" | "signup" | "
 
             <p className="mt-7 text-sm leading-6 text-muted-foreground">
               {forGame
-                ? "The practice app keeps your lessons, streak and XP on your account, so sign in first. Decks and lessons on the site stay open without one."
+                ? "Sign in to keep your lessons, streak and XP on your account. As a guest they stay on this device."
                 : "Decks and lessons are readable without an account. Signing in is for the things that belong to you."}
             </p>
           </div>
@@ -198,6 +200,12 @@ export function SignInPage({ mode = "signin" }: { mode?: "signin" | "signup" | "
                       <SupabaseAuth signup={signup} />
                     </motion.div>
                   </AnimatePresence>
+
+                  {/* Owner, 16 Dec: signing in is suggested, never forced, on the way
+                      into the practice app. Grey and below the sign-in buttons so it
+                      reads as the second choice. Outside the crossfade above, so it
+                      stays put on both tabs. */}
+                  {forGame && <ContinueAsGuest />}
                 </>
               )}
             </div>
@@ -230,6 +238,28 @@ export function SignInPage({ mode = "signin" }: { mode?: "signin" | "signup" | "
         </div>
       </div>
     </main>
+  );
+}
+
+/**
+ * "Continue as guest": remember the choice on this device (guest.ts), then go
+ * where the visitor was headed. The game gate lets a guest in from then on.
+ */
+function ContinueAsGuest() {
+  const enter = () => {
+    chooseGuest();
+    // The remembered game address, or the first lesson if it was lost.
+    if (!consumeReturn()) window.location.hash = FIRST_LESSON_URL;
+  };
+  return (
+    <button
+      type="button"
+      onClick={enter}
+      data-guest
+      className="mt-3 flex min-h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-muted px-4 text-sm font-semibold text-muted-foreground transition hover:text-foreground"
+    >
+      Continue as guest
+    </button>
   );
 }
 

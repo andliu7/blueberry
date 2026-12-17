@@ -368,7 +368,7 @@ export function Profile({ joined, course }: { readonly joined: string | null; re
     // A blank save would wipe the name with no way to tell it happened, so it
     // is refused with a reason instead. Cancel keeps the old name.
     if (clean === "") {
-      setError("Type a name to save, or press Cancel to keep the old one.");
+      setError("Type a name to save.");
       return;
     }
     setSaving(true);
@@ -445,7 +445,7 @@ export function Profile({ joined, course }: { readonly joined: string | null; re
         ) : askSignIn ? (
           <div className="me-name-form" role="group" aria-labelledby="me-signin-note">
             <p id="me-signin-note" className="me-signin-note">
-              Sign in to save your name. It and your lessons follow you to every device.
+              Sign in to save your name and lessons on every device.
             </p>
             <a href="#/signin" className="btn3d btn3d--primary" onClick={() => rememberReturn(window.location.hash)}>
               Sign in
@@ -480,6 +480,17 @@ export function Profile({ joined, course }: { readonly joined: string | null; re
           {course === null ? null : <span className="me-meta-course">{course}</span>}
         </p>
         {signedIn && syncNote !== null ? <p className="me-meta m-0">{syncNote}</p> : null}
+        {/* Signed out, including a guest (owner, 16 Dec): a quiet way to sign in
+            later. Lessons are on this device; the first account to sign in here
+            takes them over (app/progressSync.ts). */}
+        {signedIn ? null : (
+          <p className="me-meta m-0" data-me-signin>
+            <span>Saved on this device.</span>{" "}
+            <a href="#/signin" onClick={() => rememberReturn(window.location.hash)}>
+              Sign in
+            </a>
+          </p>
+        )}
       </div>
     </section>
   );

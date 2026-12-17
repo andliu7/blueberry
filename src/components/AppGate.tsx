@@ -2,6 +2,7 @@ import { lazy, useEffect } from "react";
 import { LoaderGate } from "@/components/ui/blueberry-loader";
 import { useAuth } from "@/lib/AuthContext";
 import { appGateFor, isLocalHost } from "@/lib/appGate";
+import { isGuest } from "@/lib/guest";
 import { rememberReturn } from "@/lib/returnTo";
 import { supabaseConfigured } from "@/lib/supabase";
 
@@ -21,6 +22,10 @@ const GamePage = lazy(loadGamePage);
  * visitor goes to #/signin, which suggests Pro, and returnTo.ts brings them
  * back here once a session appears. It sits at the site router, one level
  * above the game, so the game itself never has to know about signing in.
+ *
+ * Owner, 16 Dec: the sign-in page only suggests an account. Its grey
+ * "Continue as guest" button lets the visitor in, and the device remembers
+ * that, so a returning guest goes straight to the game.
  *
  * Three states (appGate.ts):
  * - wait: a stored session is restoring. The berry covers it, nothing in the
@@ -43,6 +48,8 @@ export function AppGate() {
     loading,
     signedIn: user !== null,
     localHost: isLocalHost(window.location.hostname),
+    // Chose "Continue as guest" on the sign-in page before (guest.ts).
+    guest: isGuest(),
   });
 
   // Effects run after render, never during it, so the navigation below cannot

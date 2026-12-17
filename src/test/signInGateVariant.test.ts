@@ -27,7 +27,7 @@ describe("SignInPage gate variant", () => {
   it("headed to #/app: says why, and links Pro to the plans page", () => {
     rememberReturn("#/app");
     const html = render();
-    expect(html).toContain("The practice app keeps your lessons, streak and XP on your account");
+    expect(html).toContain("Sign in to keep your lessons, streak and XP on your account");
     expect(html).toContain("Blueberry Pro");
     expect(html).toContain('href="#/d/subscriptions"');
     expect(html).not.toContain(ORIGINAL);

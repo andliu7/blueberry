@@ -12,6 +12,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
+import { rememberReturn } from "@/lib/returnTo";
 import { CHECKOUT_REFUSALS, startCheckout, useEntitlements, usePlanPrices } from "@/lib/billing";
 import { getSupabase } from "@/lib/supabase";
 import { localDate } from "@blueberry/economy";
@@ -193,6 +194,25 @@ export default function UpsellSheet({ offer }: { readonly offer: UpsellOffer }) 
             </p>
             <Press block size="lg" onClick={closeUpsell} data-upsell="done">
               Done
+            </Press>
+          </>
+        ) : buyable && auth.user === null ? (
+          <>
+            {/* Signed out or a guest (owner, 16 Dec): buying needs an account, so
+                offer the sign-in instead of a checkout the server would refuse. */}
+            <a
+              href="#/signin"
+              className="btn3d btn3d--primary"
+              data-upsell="signin"
+              onClick={() => {
+                settled.current = true;
+                rememberReturn(window.location.hash);
+              }}
+            >
+              Sign in to get Pro
+            </a>
+            <Press block variant="ghost" onClick={dismiss} data-upsell="not-now" data-track="paywall.not_now">
+              Not now
             </Press>
           </>
         ) : buyable ? (
