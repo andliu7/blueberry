@@ -1881,3 +1881,24 @@ html[data-motion="reduced"] .ct-peek[open] .ct-peek__panel {
 @media (max-width: 47.99rem) {
   body:has(.ct-setpage) [data-app-header] { position: static; }
 }
+
+/* Reaction types (wheel gauntlet 3 Dec, piece D; ReactionTypes.tsx). The picker page's
+   header is the wheel screen's (wheel.css .rxw-head), copied because wheel.css ships
+   with the lazy wheel chunk. A group's wheel gets the wide column (.rxw is 1180px). */
+.ct-root.ct-wide { max-width: calc(1180px + 2rem); }
+.ct-rxtypes__head { display: flex; align-items: center; gap: 10px; }
+.ct-rxtypes__back {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--bb-primary-ink);
+  cursor: pointer;
+}
+.ct-rxtypes__back:hover { background: var(--btn-ghost-hover, var(--bb-muted)); }
+.ct-rxtypes__back:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
+.ct-rxtypes h1 { margin: 0; }

@@ -2,13 +2,15 @@
  * The sandbox's turnable 3-D model. Same idea as beats/Model3DView.tsx (plain
  * SVG, its `place` maths, no 3-D library) at sandbox size, with what the
  * sandbox needs on top: tap an atom, zoom (wheel, pinch, + and -), priority
- * badges, highlights, and a mirror flip that slides the atoms through the
+ * badges, highlights, sliding the view sideways (two fingers on a screen or
+ * touchpad, or Shift and drag with a mouse) so one atom can be brought to the
+ * middle and zoomed into without turning the model, and a mirror flip that slides the atoms through the
  * mirror plane instead of jumping. Coordinates are RDKit's (ETKDGv3 + MMFF).
  *
  * Reduced motion: the mirror flip and the "turn 4 to the back" turn jump
  * straight to the end. Nothing ever turns on its own.
  */
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type WheelEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
 import { place } from "../beats/model3d";
 import type { Point3 } from "./sandboxModel";
@@ -90,11 +92,36 @@ export function SandboxModel3D({
   const radius = useMemo(() => Math.max(1, ...atoms.map((a) => Math.hypot(a.x, a.y, a.z))) + 0.35, [atoms]);
   const scale = ((SIZE / 2 - 8) / radius) * zoom;
   const placed = place({ smiles: "", labels: [], atoms: shown, bonds: [] }, turn.yaw, turn.pitch);
-  const xy = (i: number) => ({ x: SIZE / 2 + placed[i]!.sx * scale, y: SIZE / 2 + placed[i]!.sy * scale });
+  // How far the view has been slid sideways, in the model's own units so the
+  // spot in the middle stays in the middle while zooming. Back to the centre
+  // whenever a different molecule arrives.
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  useEffect(() => setPan({ x: 0, y: 0 }), [atoms]);
+  const clampPan = (p: { x: number; y: number }) => ({
+    // Never further than the molecule's own size, so it cannot be lost off the edge.
+    x: Math.max(-radius, Math.min(radius, p.x)),
+    y: Math.max(-radius, Math.min(radius, p.y)),
+  });
+  const xy = (i: number) => ({ x: SIZE / 2 + (placed[i]!.sx + pan.x) * scale, y: SIZE / 2 + (placed[i]!.sy + pan.y) * scale });
   const visible = (i: number) => showH || atoms[i]!.el !== "H" || marks.has(i) || badges.has(i);
 
   const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const gesture = useRef<{ x: number; y: number; turn: Turn; moved: boolean; pinch: number | null; zoom: number } | null>(null);
+  // One gesture from first finger down to last finger up. `pinch` is the
+  // starting distance between two fingers; `mid` is where their midpoint
+  // started and `pan` the slide at that moment; `slide` is a Shift-drag.
+  const gesture = useRef<{
+    x: number;
+    y: number;
+    turn: Turn;
+    moved: boolean;
+    pinch: number | null;
+    zoom: number;
+    mid: { x: number; y: number };
+    pan: { x: number; y: number };
+    slide: boolean;
+  } | null>(null);
+  // Screen pixels to model units: the drawing is SIZE units wide whatever its size on screen.
+  const perPixel = () => SIZE / (svg.current?.getBoundingClientRect().width || SIZE) / scale;
   const svg = useRef<SVGSVGElement | null>(null);
 
   const toLocal = (clientX: number, clientY: number) => {
@@ -105,10 +132,11 @@ export function SandboxModel3D({
   const onDown = (e: PointerEvent<SVGSVGElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.current.size === 1) gesture.current = { x: e.clientX, y: e.clientY, turn, moved: false, pinch: null, zoom };
+    if (pointers.current.size === 1)
+      gesture.current = { x: e.clientX, y: e.clientY, turn, moved: false, pinch: null, zoom, mid: { x: e.clientX, y: e.clientY }, pan, slide: e.shiftKey || e.button === 1 || e.button === 2 };
     else if (pointers.current.size === 2 && gesture.current !== null) {
       const [p, q] = [...pointers.current.values()] as [{ x: number; y: number }, { x: number; y: number }];
-      gesture.current = { ...gesture.current, moved: true, pinch: Math.hypot(p.x - q.x, p.y - q.y), zoom };
+      gesture.current = { ...gesture.current, moved: true, pinch: Math.hypot(p.x - q.x, p.y - q.y), zoom, mid: { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }, pan };
     }
   };
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
@@ -118,12 +146,21 @@ export function SandboxModel3D({
     if (g.pinch !== null && pointers.current.size >= 2) {
       const [p, q] = [...pointers.current.values()] as [{ x: number; y: number }, { x: number; y: number }];
       onZoom(clampZoom((g.zoom * Math.hypot(p.x - q.x, p.y - q.y)) / g.pinch));
+      // Two fingers moving together slide the view; spreading them zooms. Both at once is fine.
+      const k = perPixel();
+      setPan(clampPan({ x: g.pan.x + ((p.x + q.x) / 2 - g.mid.x) * k, y: g.pan.y + ((p.y + q.y) / 2 - g.mid.y) * k }));
       return;
     }
     const dx = e.clientX - g.x;
     const dy = e.clientY - g.y;
     if (!g.moved && Math.hypot(dx, dy) < TAP_SLOP) return;
     g.moved = true;
+    if (g.slide) {
+      // Mouse: Shift and drag (or the middle or right button) slides instead of turning.
+      const k = perPixel();
+      setPan(clampPan({ x: g.pan.x + dx * k, y: g.pan.y + dy * k }));
+      return;
+    }
     onTurn({ yaw: g.turn.yaw + dx * 0.012, pitch: Math.max(-1.55, Math.min(1.55, g.turn.pitch + dy * 0.012)) });
   };
   const onUp = (e: PointerEvent<SVGSVGElement>) => {
@@ -147,14 +184,35 @@ export function SandboxModel3D({
     });
     if (best >= 0) onAtomTap(best);
   };
-  const onWheel = (e: WheelEvent<SVGSVGElement>) => {
-    onZoom(clampZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1)));
+  // The wheel event carries three different gestures. A touchpad pinch arrives
+  // with ctrlKey set: zoom. A mouse wheel arrives as whole notches straight up
+  // or down: zoom. Anything else is two fingers sliding on a touchpad: slide
+  // the view. Listened to natively (below) because React's wheel listener is
+  // passive and could not stop the page scrolling underneath.
+  const wheel = useRef<(e: globalThis.WheelEvent) => void>(() => {});
+  wheel.current = (e) => {
+    e.preventDefault();
+    const notch = e.deltaMode !== 0 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+    if (e.ctrlKey) onZoom(clampZoom(zoom * Math.exp(-e.deltaY * 0.01)));
+    else if (notch) onZoom(clampZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1)));
+    else {
+      const k = perPixel();
+      setPan((p) => clampPan({ x: p.x - e.deltaX * k, y: p.y - e.deltaY * k }));
+    }
   };
+  useEffect(() => {
+    const el = svg.current;
+    if (el === null) return;
+    const on = (e: globalThis.WheelEvent) => wheel.current(e);
+    el.addEventListener("wheel", on, { passive: false });
+    return () => el.removeEventListener("wheel", on);
+  }, []);
   const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
     const step = 0.2;
     const move: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
     if (e.key === "+" || e.key === "=") onZoom(clampZoom(zoom * 1.15));
     else if (e.key === "-") onZoom(clampZoom(zoom / 1.15));
+    else if (e.key === "0") setPan({ x: 0, y: 0 }); // back to the middle
     else if (move[e.key] !== undefined) {
       const [dy, dp] = move[e.key]!;
       onTurn({ yaw: turn.yaw + dy, pitch: Math.max(-1.55, Math.min(1.55, turn.pitch + dp)) });
@@ -175,13 +233,14 @@ export function SandboxModel3D({
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       className="sbx-3d"
       role="img"
-      aria-label={`${name}, 3-D model. Drag to turn, pinch or scroll to zoom, tap an atom to pick it. Arrow keys turn it, plus and minus zoom.`}
+      aria-label={`${name}, 3-D model. Drag to turn, pinch or scroll to zoom, slide with two fingers or Shift and drag to move across it, tap an atom to pick it. Arrow keys turn it, plus and minus zoom, zero re-centers.`}
       tabIndex={0}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
-      onWheel={onWheel}
+      onContextMenu={(e) => e.preventDefault()}
+      onDoubleClick={() => setPan({ x: 0, y: 0 })}
       onKeyDown={onKey}
     >
       <defs>
@@ -245,5 +304,5 @@ export function SandboxModel3D({
 }
 
 export function clampZoom(z: number): number {
-  return Math.max(0.6, Math.min(3, z));
+  return Math.max(0.6, Math.min(5, z)); // up to 5x, enough to fill the view with one atom
 }

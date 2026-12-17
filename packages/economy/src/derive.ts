@@ -103,7 +103,6 @@ import {
 import {
   MS_PER_DAY,
   addDays,
-  dateRange,
   daysBetween,
   endOfLocalDayMs,
   isoWeekKey,
@@ -785,15 +784,30 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
 
   /* ------------------------------------------- pass two: over the calendar --- */
 
+  // The calendar runs from the first event's day to today, or is today alone
+  // when the clock reads earlier than the journal.
+  //
+  // WHY THE WALKS BELOW SKIP DAYS. Walking every date in that range one by one
+  // was the whole cost of a derivation once a journal reached far back: the
+  // unlock-all flag dates its events 1970-01-01, so every derive walked about
+  // 20,000 days, each doing time zone lookups, and took seconds. Each walk now
+  // visits only the days that can change its answer and jumps over the rest.
+  // Every jump is argued next to it, and the recorded snapshots in
+  // test/day-walk.test.ts pin the results to what the full walk gave.
   const firstDay = entries.length === 0 ? today : localDate((entries[0] as Entry).ms, (entries[0] as Entry).event.tz);
-  const days = daysBetween(firstDay, today) < 0 ? [today] : dateRange(firstDay, today);
+  const startDay = daysBetween(firstDay, today) < 0 ? today : firstDay;
+  const inRange = (date: string): boolean => date >= startDay && date <= today;
 
   const goalFor = (date: string): DailyGoalTier => settingsAt(settingsTimeline, endOfLocalDayMs(date, tz)).goal;
   const examFor = (date: string): boolean => inExamWindow(date, settingsAt(settingsTimeline, endOfLocalDayMs(date, tz)).examDate);
 
+  // XP and the counted days. A day with no event has no XP, so its goal is not
+  // met, and the exam window only counts a day that has an event, so a day
+  // without one adds nothing here. Only event days are visited.
+  const eventDays = [...new Set([...dayHasEvent, ...xpByDay.keys()])].filter(inRange).sort();
   let xpTotal = 0;
   const counted = new Set<string>();
-  for (const date of days) {
+  for (const date of eventDays) {
     const base = xpByDay.get(date) ?? 0;
     const goalXp = DAILY_GOAL_XP[goalFor(date)];
     const met = base >= goalXp && base > 0;
@@ -838,7 +852,9 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
   let pendingSave: StreakSave | null = null;
   let bridgedBy: StreakSave | null = null;
 
-  for (const date of days) {
+  // One day of the streak walk. Kept as the same rules the full walk ran;
+  // `return` ends the day where the full walk said `continue`.
+  const streakDay = (date: string): void => {
     const bought = freezesBoughtOn.get(date) ?? 0;
     if (bought > 0) freezes = Math.min(STREAK_FREEZE_MAX_HELD, freezes + bought);
 
@@ -852,14 +868,14 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
         milestonesEver.add(current);
         if (date === today) milestoneToday = current;
       }
-      continue;
+      return;
     }
 
     if (date === today) {
       // Today is not over. An unmet goal at 09:00 is not a broken streak, and
       // rendering it as one is the anxiety loop ECONOMY.md's mitigations exist
       // to avoid. Protections are spent when the day ends, not while it runs.
-      continue;
+      return;
     }
 
     // Order: the free weekly rest day first, then a held freeze, then a repair.
@@ -869,12 +885,12 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
     if (current > 0 && restDaysLeft > 0) {
       restDayUsed.set(week, date);
       pendingSave = "rest_day";
-      continue;
+      return;
     }
     if (current > 0 && freezes > 0) {
       freezes -= 1;
       pendingSave = "freeze";
-      continue;
+      return;
     }
 
     // Out of free protection. A repair bought inside the window buys the streak
@@ -890,11 +906,38 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
     if (current > 0 && repair !== undefined) {
       repairsSpent.add(repair.ms);
       repairsUsedByMonth.set(monthKey(repair.date), (repairsUsedByMonth.get(monthKey(repair.date)) ?? 0) + 1);
-      continue;
+      return;
     }
 
     current = 0;
     pendingSave = null;
+  };
+
+  // The walk itself. While a streak is alive every day matters, because a
+  // missed day spends a rest day, a freeze or a repair, or breaks it. Once the
+  // streak is 0 a day with no count and no freeze bought changes nothing: the
+  // protections above all need a live streak, and `pendingSave` is already
+  // null whenever the streak is 0. So from a dead streak the walk jumps
+  // straight to the next day that counts, buys a freeze, or is today.
+  //
+  // The live stretch is short: a missed day spends a protection or ends the
+  // streak, and there are only so many protections (one rest day a week, at
+  // most STREAK_FREEZE_MAX_HELD freezes, a repair a month).
+  const streakKeyDays = [...new Set([...counted, ...freezesBoughtOn.keys()])].filter(inRange);
+  streakKeyDays.push(today);
+  streakKeyDays.sort();
+  let keyCursor = 0;
+  for (let date = startDay; ; ) {
+    streakDay(date);
+    if (date === today) break;
+    if (current > 0) {
+      date = addDays(date, 1);
+      continue;
+    }
+    // The first key day after this one. Today is always a key day and lies
+    // ahead, so this always finds one.
+    while ((streakKeyDays[keyCursor] as string) <= date) keyCursor += 1;
+    date = streakKeyDays[keyCursor] as string;
   }
 
   const thisWeek = isoWeekKey(today);
@@ -965,9 +1008,9 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
   let previousDayEnd: number | null = null;
   const score = modelScoreAt(nowMs);
   let cursor = 0;
-  for (let i = 0; i < days.length; i += 1) {
-    const date = days[i] as string;
-    const dayEnd = i === days.length - 1 ? nowMs : Math.min(endOfLocalDayMs(date, tz), nowMs);
+  for (let date = startDay; ; ) {
+    const isLast = date === today;
+    const dayEnd = isLast ? nowMs : Math.min(endOfLocalDayMs(date, tz), nowMs);
     const samples: number[] = [];
     while (cursor < sampleTimes.length && (sampleTimes[cursor] as number) <= dayEnd) {
       samples.push(sampleTimes[cursor] as number);
@@ -982,6 +1025,34 @@ function run(journal: readonly EconomyEvent[], now: string, options: DeriveOptio
       if (visible > floorScore) floorScore = visible;
     }
     previousDayEnd = visible;
+    if (isLast) break;
+
+    let next = addDays(date, 1);
+    // Jumping a quiet stretch. On a day with no event the only sample is the
+    // day's end, and the score there is max(model, yesterday - cap). Once the
+    // visible score is below the cap, yesterday - cap is negative and the model
+    // never is, so the day reads the model exactly. The model only decays
+    // while nothing happens, so the next day is below the cap too, and so on to
+    // the end of the stretch: every quiet day just reads the model, none can
+    // raise the floor, and the last one is all the next day needs. So the walk
+    // reads the model once at the end of the stretch instead of once a day.
+    // Half the cap, not the cap, leaves room for rounding in the model's sum.
+    if (visible < MASTERY_VISIBLE_DIP_CAP / 2) {
+      // The stretch ends the day before the next event's day, or before today.
+      const nextEventDay = cursor < sampleTimes.length ? localDate(sampleTimes[cursor] as number, tz) : today;
+      const lastQuietDay = addDays(nextEventDay < today ? nextEventDay : today, -1);
+      if (lastQuietDay > date) {
+        const quietEnd = Math.min(endOfLocalDayMs(lastQuietDay, tz), nowMs);
+        // Checked rather than assumed: no event may fall inside the stretch.
+        if (cursor >= sampleTimes.length || (sampleTimes[cursor] as number) > quietEnd) {
+          visible = modelScoreAt(quietEnd);
+          if (visible > floorScore) floorScore = visible;
+          previousDayEnd = visible;
+          next = addDays(lastQuietDay, 1);
+        }
+      }
+    }
+    date = next;
   }
 
   const cracking: string[] = [];

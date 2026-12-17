@@ -14,6 +14,21 @@
  *
  * Lazy (App.tsx), and App.tsx only mounts it for a staff role, so a student
  * never downloads this chunk.
+ *
+ * Points to: slides.ts (every lesson's questions as slides), lessonTable.ts (the list's rows
+ * and filters), planView.ts (what a Member can open), PathwayDeck.tsx (the slideshow frame),
+ * ../app/routes.ts (links), and the pages it fetches on demand: AdminHome, TaskBoardPage,
+ * AdminSettings, BoardsPage, AdminActivity and the mascot gallery.
+ * Used by: src/game/App.tsx, inside AdminGate. PathwayDeck.tsx takes the ViewMode type, and
+ * a few tests take pieces of this file.
+ * Stored in: nothing. The filters and the preview choice reset on reload.
+ *
+ * Which address shows what (the part after #/app/admin/):
+ *   home       the admin home          tasks      the task board
+ *   settings   admin settings          stats      the learner boards
+ *   activity   the activity view       bloom      the mascot gallery
+ *   lessons    the lessons list        any other  that lesson's slides
+ *   (nothing)  sends you to home
  */
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { hrefForAdmin, hrefForChallenge, hrefForLesson } from "../app/routes";
@@ -31,6 +46,7 @@ import "./lessonsList.css";
 // Phone fit for every admin page (1 Dec 2026). Width-gated only, so desktop is unchanged.
 import "./adminPhone.css";
 
+/** Who the lesson is drawn for: staff see the answers, a student does not. */
 export type ViewMode = "admin" | "student";
 
 // The activity view (#/app/admin/activity) reads Supabase, so it is its own
@@ -42,11 +58,14 @@ const BoardsPage = lazy(() => import("./BoardsPage"));
 const AdminHome = lazy(() => import("./AdminHome"));
 // The task board (#/app/admin/tasks), lazy like the rest.
 const TaskBoardPage = lazy(() => import("./TaskBoardPage"));
+// Admin settings (10 Dec): the owner's Corbel reference, inside the shell. Lazy like every page.
+const AdminSettings = lazy(() => import("./AdminSettings"));
 // Bloom, the mascot gallery, opened inside the admin frame (#/app/admin/bloom) so the
 // sidebar and its Home link stay on screen (owner, 3 Nov: "can't go back on Bloom").
 const BerryGallery = lazy(() => import("../mascot/BerryGallery"));
 const AdminShell = lazy(() => import("./AdminHome").then((m) => ({ default: m.AdminShell })));
 
+// The name shown over each kind of slide.
 const KIND_LABEL: Readonly<Record<Slide["kind"], string>> = {
   mcq: "Multiple choice",
   sort: "Sort",
@@ -58,6 +77,7 @@ const KIND_LABEL: Readonly<Record<Slide["kind"], string>> = {
 
 /* ------------------------------------------------------------ preview -- */
 
+// The reminder attached to the preview control.
 const PREVIEW_NOTE = "A preview: switching it changes what this page draws, never your account.";
 
 /** View and plan as one choice: the four ways a lesson can be drawn. */
@@ -78,6 +98,7 @@ const PREVIEWS: readonly { readonly group: string; readonly options: readonly (r
   },
 ];
 
+/** The "Preview as" drop-down. It reports the view and plan picked and keeps nothing itself. */
 function PreviewAs({
   view,
   plan,
@@ -231,6 +252,10 @@ export function SlideCard({
 
 /* ---------------------------------------------------------- slideshow -- */
 
+/**
+ * A lesson's slides inside the shared deck frame (PathwayDeck.tsx). Each slide is drawn by
+ * SlideCard above.
+ */
 function Slideshow({
   lesson,
   unit,
@@ -274,6 +299,7 @@ function Slideshow({
 
 /* --------------------------------------------------------------- icons -- */
 
+// A small line icon, drawn by passing in one path shape.
 function Icon({ d }: { readonly d: string }) {
   return (
     <svg className="al-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -291,6 +317,7 @@ const ICON_COLUMNS = "M2.75 2.75h10.5v10.5H2.75zM6.25 2.75v10.5M9.75 2.75v10.5";
 
 /* ---------------------------------------------------------------- pills -- */
 
+// The Free or Pro only tag on a lesson.
 function AccessPill({ access }: { readonly access: LessonTableRow["access"] }) {
   return access === "open" ? (
     <span className="al-pill al-pill--free">Free</span>
@@ -312,6 +339,7 @@ const COLUMNS: readonly (readonly [LessonColumn, string])[] = [
 // Drafts start hidden: nearly every lesson has them, so the column mostly repeats Questions.
 export const DEFAULT_COLUMNS: readonly LessonColumn[] = ["type", "questions", "id"];
 
+// One CSV cell. Text with a comma, a quote or a line break is wrapped in quotes.
 const csvCell = (value: string | number) => {
   const text = String(value);
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
@@ -326,6 +354,7 @@ export function lessonsCsv(rows: readonly LessonTableRow[]): string {
   return [head.join(","), ...body].join("\n");
 }
 
+// Hand the CSV to the browser as a file download named blueberry-lessons.csv.
 function downloadCsv(rows: readonly LessonTableRow[]) {
   const blob = new Blob([lessonsCsv(rows)], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -360,6 +389,8 @@ export function LessonsList({
   readonly columns?: readonly LessonColumn[];
   readonly onColumns?: (next: readonly LessonColumn[]) => void;
 }) {
+  // Narrow the rows in two steps: first by unit and search text (the tab counts use this),
+  // then by the chosen tab.
   const scoped = scopeRows(rows, unitId, query);
   const counts = filterCounts(scoped);
   const shown = scoped.filter((row) => matchesFilter(row, filter));
@@ -545,6 +576,10 @@ export function LessonsList({
 
 /* --------------------------------------------------------------- detail -- */
 
+/**
+ * One lesson's page: the breadcrumb with previous and next, the title, the Preview as
+ * control, Present, Play, and the slideshow.
+ */
 function LessonDetail({
   rows,
   node,
@@ -573,6 +608,7 @@ function LessonDetail({
   useEffect(() => setPresent(false), [node]);
   const prev = at > 0 ? rows[at - 1] : undefined;
   const next = at >= 0 && at < rows.length - 1 ? rows[at + 1] : undefined;
+  // A previous or next arrow. With no lesson that way it is greyed out and is not a link.
   const step = (target: LessonTableRow | undefined, label: string, d: string) =>
     target === undefined ? (
       <span className="al-step is-off" aria-hidden="true">
@@ -657,10 +693,15 @@ function LessonDetail({
 
 /* --------------------------------------------------------------- page -- */
 
+// True when the system is set to reduce motion. Passed to the mascot gallery.
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 }
 
+/**
+ * The admin's page switch. `node` is the part of the address after /admin/ (App.tsx passes
+ * it in). It picks which page to show and wraps all but Home in the shared sidebar frame.
+ */
 export default function AdminViewer({ node }: { readonly node: string | null }) {
   const [view, setView] = useState<ViewMode>("admin");
   const [plan, setPlan] = useState<PlanView>("pro");
@@ -679,10 +720,12 @@ export default function AdminViewer({ node }: { readonly node: string | null }) 
   // Built once per mount: every lesson's slides, for the list's counts.
   const units = useMemo(() => lessonIndex(), []);
   const rows = useMemo(() => lessonTable(units, lessonSlides), [units]);
+  // Find the lesson named in the address, the unit it sits in, and its slides.
   const unit = lessonNode === null ? null : (units.find((u) => u.lessons.some((l) => l.id === lessonNode)) ?? null);
   const lesson = unit?.lessons.find((l) => l.id === lessonNode) ?? null;
   const slides = useMemo(() => (lessonNode === null ? [] : lessonSlides(lessonNode)), [lessonNode]);
 
+  // The Lessons area: the list, or one lesson when the address names one.
   const lessonViewer =
     lessonNode === null ? (
       <LessonsList
@@ -711,6 +754,7 @@ export default function AdminViewer({ node }: { readonly node: string | null }) 
       />
     );
 
+  // Wrap a page in the admin frame (sidebar plus content), with a loading line while it is fetched.
   const page = (current: string, fallback: string, body: React.ReactNode) => (
     <Suspense fallback={<p className="av-empty">{fallback}</p>}>
       <AdminShell current={current}>{body}</AdminShell>
@@ -725,6 +769,8 @@ export default function AdminViewer({ node }: { readonly node: string | null }) 
         </Suspense>
       ) : node === "tasks" ? (
         page("tasks", "Loading the task board...", <TaskBoardPage />)
+      ) : node === "settings" ? (
+        page("settings", "Loading settings...", <AdminSettings />)
       ) : node === "stats" ? (
         page("stats", "Loading the boards...", <BoardsPage />)
       ) : node === "activity" ? (

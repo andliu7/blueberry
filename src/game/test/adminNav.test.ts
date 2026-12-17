@@ -34,12 +34,15 @@ describe("admin navigation", () => {
     const home = read("../admin/AdminHome.tsx");
     expect(home.match(/>\s*Open the app\s*</g) ?? []).toHaveLength(0);
     expect(home.match(/label: "Open the app"/g) ?? []).toHaveLength(1);
-    expect(home).toMatch(/label: "Settings", icon: "gear", href: hrefForSettingsFromAdmin\(\)/);
+    // 10 Dec: the sidebar's Settings is the admin's own page; the app settings are its link,
+    // still carrying ?from=admin, so the round trip back to the admin stays one tap.
+    expect(home).toMatch(/label: "Settings", icon: "gear", href: hrefForAdmin\("settings"\)/);
+    expect(read("../admin/AdminSettings.tsx")).toMatch(/href=\{hrefForSettingsFromAdmin\(\)\}/);
   });
 
   it("mounts every sidebar page inside the shell that holds Home", () => {
     const viewer = read("../admin/AdminViewer.tsx");
-    for (const node of ["stats", "activity", "bloom", "lessons"]) {
+    for (const node of ["stats", "activity", "bloom", "lessons", "settings"]) {
       expect(viewer).toMatch(new RegExp(`page\\(\\s*"${node}",`));
     }
   });

@@ -1,0 +1,104 @@
+/*
+ * The gift box shown in the buy sheet after a purchase (PurchaseReveal.tsx)
+ * and the ring of cards that circles it (GiftOrbit.tsx). This file loads
+ * with those two, on demand, so none of it is in the shop's first paint.
+ *
+ * The box itself is styled by its own component in src/components/ui. What
+ * is here is only the dark panel it stands on, the card the bought item
+ * rises out on, and the ring. Colours are theme.css tokens. Nothing here
+ * animates on its own: the box runs its own timeline and the ring is moved
+ * frame by frame from GiftOrbit.tsx, which is not mounted at all under
+ * reduced motion.
+ */
+
+/* The panel the box stands on: flat deep blue, so the light from the box reads on it. */
+.gift-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: none;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: var(--bb-primary-edge);
+  overflow: hidden;
+}
+
+/* The box sits between the two copies of the ring. */
+.gift-stage .gift-box {
+  flex: none;
+  z-index: 1;
+}
+
+/* The app's 3px focus ring, in white so it shows on the deep blue panel (12.9:1). */
+.gift-stage .gr-button:focus-visible {
+  outline: 3px solid var(--bb-primary-foreground);
+  outline-offset: 2px;
+}
+
+/* The bought item's picture, on a plain outlined card, rising out of the box. */
+.gift-item {
+  display: block;
+  box-sizing: border-box;
+  width: calc(var(--gr-size) * 0.88);
+  padding: 0.25rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 0.875rem;
+  background: var(--bb-card);
+}
+.gift-item-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- the ring ---- */
+
+/* A point at the middle of the box. Everything in the ring is placed around it. */
+.gift-orbit {
+  position: absolute;
+  left: 50%;
+  bottom: calc(0.75rem + var(--gift-size) * 0.72);
+  width: 0;
+  height: 0;
+  perspective: calc(var(--gift-size) * 6);
+  pointer-events: none;
+}
+/* One copy passes behind the box and one in front of it. */
+.gift-orbit[data-layer="back"] {
+  z-index: 0;
+}
+.gift-orbit[data-layer="front"] {
+  z-index: 2;
+}
+/* The circle is tipped toward the viewer, the same way the box is seen from a little above. */
+.gift-orbit-tilt,
+.gift-orbit-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+}
+.gift-orbit-tilt {
+  transform: rotateX(-26deg);
+}
+/* One small card. It starts unseen; GiftOrbit.tsx sets where it is and how bright on every frame. */
+.gift-orbit-card {
+  position: absolute;
+  box-sizing: border-box;
+  width: calc(var(--gift-size) * 0.3);
+  left: calc(var(--gift-size) * -0.15);
+  top: calc(var(--gift-size) * -0.15);
+  padding: 2px;
+  border: 2px solid var(--bb-border);
+  border-radius: 0.5rem;
+  background: var(--bb-card);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.gift-orbit-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}

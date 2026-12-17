@@ -16,13 +16,30 @@
  * Every right answer is RDKit's, read through the stereo core (stereo.ts) and
  * sandboxModel.ts. Lazy (App.tsx): this module and its data never join the
  * first paint, and the drawing board (Ketcher) loads only when "Draw" opens.
+ *
+ * The chip row leads with "From your lessons" (owner, 13 Dec): molecules from
+ * the lessons and cards the student met most recently. The rule and the
+ * per-unit data files are in lessonMolecules.ts; a student with no history
+ * sees the fixed row alone.
  */
-import { lazy, Suspense, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
+import { progress } from "../app/progress";
 import { pressClassName } from "../app/ui/Press";
 import { hashParam, hrefForSandbox, hrefForTab, type SandboxMode } from "../app/routes";
 import { navigate } from "../app/useHashRoute";
 import type { DrawReader } from "../beats/draw/DrawEditor";
+import { decks } from "../cards/store";
+import {
+  distinctLabels,
+  fromYourLessons,
+  isLessonMolecule,
+  lessonMoleculeName,
+  lessonsSeenInCards,
+  lessonsSeenInJournal,
+  loadedLessonMolecule,
+  loadLessonMolecule,
+} from "./lessonMolecules";
 import {
   answerHand,
   chipLabels,
@@ -68,8 +85,40 @@ const TOOLS: readonly { id: Tool; label: string; tip: string }[] = [
   { id: "wedge", label: "Wedges", tip: "Flip wedges and dashes" },
 ];
 
+/**
+ * The lesson molecule the route names, fetched on demand.
+ *
+ * Returns the molecule once its unit file is in memory, "loading" while the
+ * file is on its way, and null when `id` is not a lesson molecule or its file
+ * could not be fetched (the page then falls back to the default molecule).
+ * Pass null to ask for nothing (the route named a fixed molecule or none).
+ */
+function useLessonMolecule(id: string | null): StereoMolecule | "loading" | null {
+  // The id whose fetch failed, so a failure shows the default instead of loading forever.
+  const [failed, setFailed] = useState<string | null>(null);
+  // Bumped when a fetch lands, to draw again now that the molecule is in memory.
+  const [, setLanded] = useState(0);
+  const wanted = id !== null && isLessonMolecule(id) ? id : null;
+  const ready = wanted === null ? null : loadedLessonMolecule(wanted);
+  useEffect(() => {
+    if (wanted === null || ready !== null) return;
+    let live = true;
+    loadLessonMolecule(wanted).then(
+      () => live && setLanded((n) => n + 1),
+      () => live && setFailed(wanted),
+    );
+    return () => {
+      live = false;
+    };
+  }, [wanted, ready]);
+  if (wanted === null || failed === wanted) return null;
+  return ready ?? "loading";
+}
+
 export default function SandboxPage({ mode, id, reducedMotion }: { readonly mode: SandboxMode; readonly id: string | null; readonly reducedMotion: boolean }) {
-  const mol = stereoMolecule(id ?? DEFAULT_ID) ?? stereoMolecule(DEFAULT_ID)!;
+  const fixed = id === null ? null : stereoMolecule(id);
+  const lesson = useLessonMolecule(fixed === null ? id : null);
+  const mol = fixed ?? (lesson === "loading" ? null : lesson) ?? stereoMolecule(DEFAULT_ID)!;
   const mirror = hashParam(HAND_PARAM) === "mirror";
   return (
     <div className="sbx">
@@ -93,6 +142,10 @@ export default function SandboxPage({ mode, id, reducedMotion }: { readonly mode
         <Suspense fallback={<p className="sbx-note" role="status">Loading reactions</p>}>
           <ReactionMode id={id} reducedMotion={reducedMotion} />
         </Suspense>
+      ) : lesson === "loading" ? (
+        <p className="sbx-note" role="status">
+          Loading molecule
+        </p>
       ) : (
         <MoleculeMode key={`${mol.id}:${mirror ? "m" : "n"}`} mol={mol} mirror={mirror} reducedMotion={reducedMotion} />
       )}
@@ -400,11 +453,27 @@ function MoleculeMode({ mol, mirror, reducedMotion }: { readonly mol: StereoMole
 // Picking a molecule: chips, typing, drawing
 // ---------------------------------------------------------------------------
 
+/** The journal as the progress store holds it now. The store hands back the same list until something is added. */
+function readJournal() {
+  return progress.getSnapshot().journal;
+}
+
 function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; readonly onNote: (n: string | null) => void }) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(false);
   const labels = useMemo(() => chipLabels(stereoMolecules()), []);
+  // What the student has met, read from the two stores that already record it:
+  // the progress journal (app/progress.ts) and the card deck (cards/store.ts).
+  // The third argument is the same read, for a render with no browser (tests).
+  const journal = useSyncExternalStore(progress.subscribe, readJournal, readJournal);
+  const deck = useSyncExternalStore(decks.subscribe, decks.getSnapshot, decks.getSnapshot);
+  const lessonChips = useMemo(() => {
+    const refs = fromYourLessons([...lessonsSeenInJournal(journal), ...lessonsSeenInCards(deck)]);
+    // A lesson can show one of the fixed molecules; that one keeps its fixed-row label.
+    const text = distinctLabels(refs.map((r) => lessonMoleculeName(r.id) ?? labels.get(r.id) ?? r.id));
+    return refs.map((r, i) => ({ id: r.id, label: text[i]! }));
+  }, [journal, deck, labels]);
 
   const say = (m: SmilesMatch) => {
     const name = stereoMolecule(m.id)!.name;
@@ -469,6 +538,30 @@ function MoleculeBar({ current, onNote }: { readonly current: StereoMolecule; re
         </p>
       )}
       <div className="sbx-chips" role="list" aria-label="Molecules">
+        {lessonChips.length > 0 && (
+          <>
+            <span className="sbx-chips__label" aria-hidden>
+              From your lessons
+            </span>
+            {lessonChips.map((chip) => (
+              <button
+                key={`lesson:${chip.id}`}
+                type="button"
+                role="listitem"
+                className={`sbx-chip${chip.id === current.id ? " is-on" : ""}`}
+                aria-current={chip.id === current.id ? "true" : undefined}
+                aria-label={`${chip.label}, from your lessons`}
+                onClick={() => {
+                  onNote(null);
+                  openMolecule(chip.id);
+                }}
+              >
+                {chip.label}
+              </button>
+            ))}
+            <span className="sbx-chips__rule" aria-hidden />
+          </>
+        )}
         {stereoMolecules().map((m) => (
           <button
             key={m.id}

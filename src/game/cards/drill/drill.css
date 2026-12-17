@@ -12,6 +12,7 @@
   --dr-cl: #2f7d4f;
   --dr-f: #4f8a5b;
   --dr-s: #b88a12;
+  width: 100%;
   max-width: 880px;
   margin: 0 auto;
   padding: 12px 0 24px;
@@ -158,10 +159,40 @@
   font-size: 0.85rem;
   color: var(--bb-muted-foreground);
 }
+.dr-bank__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 0 10px 0 6px;
+}
 .dr-bank__all {
   display: flex;
   gap: 4px;
-  padding: 0 10px;
+}
+.dr-bank__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--bb-muted-foreground);
+}
+.dr-bank__sort select {
+  min-height: 36px;
+  padding: 0 28px 0 10px;
+  border: 2px solid var(--bb-border);
+  border-radius: 10px;
+  background: var(--bb-card)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 9px center / 11px 8px;
+  color: var(--bb-primary-ink);
+  font: inherit;
+  font-weight: 800;
+  appearance: none;
+  cursor: pointer;
 }
 .dr-link {
   min-height: 36px;
@@ -178,51 +209,83 @@
 .dr-link:hover {
   background: var(--bb-muted);
 }
+/* One long list, one row per reaction type: name and count left, the switch right. */
 .dr-bank__list {
   list-style: none;
-  margin: 0;
-  padding: 4px 12px 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.dr-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 4px 14px 4px 8px;
-  border-radius: 999px;
+  margin: 6px 12px 12px;
+  padding: 0;
   border: 2px solid var(--bb-border);
-  border-bottom-width: 4px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.dr-bank__list li + li {
+  border-top: 1.5px solid var(--bb-border);
+}
+.dr-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 0;
   background: var(--bb-card);
   color: var(--bb-foreground);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.9rem;
+  text-align: left;
   cursor: pointer;
-  transition: transform 60ms var(--bb-ease-out, ease-out);
+  transition: background-color var(--bb-dur-ui, 200ms) var(--bb-ease-out, ease-out);
 }
-.dr-chip:active {
-  transform: translateY(2px);
+@media (hover: hover) and (pointer: fine) {
+  .dr-row:hover {
+    background: var(--bb-muted);
+  }
 }
-.dr-chip__box {
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 7px;
-  border: 2px solid var(--bb-border);
+.dr-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.dr-row__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.dr-row__meta {
   font-size: 0.8rem;
-  font-weight: 900;
-}
-.dr-chip.is-on .dr-chip__box {
-  background: var(--bb-primary-bright);
-  border-color: var(--bb-primary-bright);
-  color: var(--bb-primary-foreground);
-}
-.dr-chip:not(.is-on) {
   color: var(--bb-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.dr-row:not(.is-on) .dr-row__name {
+  color: var(--bb-muted-foreground);
+}
+.dr-row__switch {
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--bb-border);
+  transition: background-color var(--bb-dur-ui, 200ms) var(--bb-ease-out, ease-out);
+}
+.dr-row__switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bb-card);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--bb-foreground) 25%, transparent);
+  transition: transform var(--bb-dur-ui, 200ms) var(--bb-ease-out, ease-out);
+}
+.dr-row.is-on .dr-row__switch {
+  background: var(--bb-primary-bright);
+}
+.dr-row.is-on .dr-row__switch::after {
+  transform: translateX(18px);
 }
 
 /* The problem: reactant(s), arrow with staged reagents, the ? box */
@@ -408,22 +471,20 @@
   margin: 0;
   font-weight: 600;
 }
+/* The four choices: one vertical list, a letter then the drawing. */
 .dr-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-@media (min-width: 768px) {
-  .dr-options {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .dr-option {
   position: relative;
   display: grid;
-  place-items: center;
-  min-height: 120px;
-  padding: 18px 6px 8px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  min-height: 96px;
+  padding: 6px 12px 6px 6px;
   border-radius: 16px;
   border: 2px solid var(--bb-border);
   border-bottom-width: 4px;
@@ -445,9 +506,11 @@
   background: color-mix(in srgb, var(--bb-primary-bright) 8%, var(--bb-card));
 }
 .dr-option__tag {
-  position: absolute;
-  top: 6px;
-  left: 8px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  justify-self: stretch;
+  border-right: 1.5px solid var(--bb-border);
   font-family: var(--font-display);
   font-weight: 900;
   font-size: 0.8rem;
@@ -461,6 +524,115 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+}
+
+/* Draw it: the pen pad (SketchPad.tsx), paper-white in both themes' card colour */
+.dr-pen {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dr-pen__tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.dr-pen__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.dr-pen__tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.dr-pen__board {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  align-self: center;
+  aspect-ratio: 4 / 3;
+  border: 2px solid var(--bb-border);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--bb-foreground) 14%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px,
+    var(--bb-card);
+  overflow: hidden;
+}
+.dr-pen__pad {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* a finger on the pad draws and does not scroll the page */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: crosshair;
+  fill: var(--bb-foreground);
+}
+.dr-pen__hint {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 12px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--bb-muted-foreground);
+  pointer-events: none;
+}
+.dr-pen__view {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  max-height: 130px;
+  fill: var(--bb-foreground);
+}
+.dr-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.dr-compare__cell {
+  margin: 0;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 16px;
+  border: 2px solid var(--bb-border);
+  background: var(--bb-card);
+}
+.dr-compare__cell--answer {
+  background: var(--tray-good-bg);
+  border-color: var(--tray-good-line);
+  animation: dr-arrive var(--bb-dur-ui, 200ms) var(--bb-ease-out, ease-out);
+}
+.dr-compare__cell figcaption {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--bb-muted-foreground);
+}
+.dr-result__sketch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--bb-card);
+  color: var(--bb-muted-foreground);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.dr-result__sketch .dr-pen__view {
+  max-width: 120px;
+  max-height: 80px;
 }
 
 /* After Check */
@@ -543,6 +715,10 @@
   flex: 1;
   max-width: 360px;
 }
+.dr-dock__half {
+  flex: 1;
+  max-width: 220px;
+}
 
 /* The drawing board sheet */
 .dr-sheet {
@@ -583,30 +759,40 @@
 }
 
 .dr-back:focus-visible,
-.dr-chip:focus-visible,
 .dr-link:focus-visible,
 .dr-option:focus-visible,
 .dr-switch button:focus-visible,
-.dr-bank__head:focus-visible {
+.dr-bank__head:focus-visible,
+.dr-bank__sort select:focus-visible {
   outline: 3px solid var(--bb-ring);
   outline-offset: 2px;
 }
+.dr-row:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: -3px;
+}
 
-html[data-motion="reduced"] .dr-chip,
+html[data-motion="reduced"] .dr-row,
+html[data-motion="reduced"] .dr-row__switch,
+html[data-motion="reduced"] .dr-row__switch::after,
 html[data-motion="reduced"] .dr-option,
 html[data-motion="reduced"] .dr-bank__head::after {
   transition: none;
 }
-html[data-motion="reduced"] .dr-scheme__mol--answer {
+html[data-motion="reduced"] .dr-scheme__mol--answer,
+html[data-motion="reduced"] .dr-compare__cell--answer {
   animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .dr-chip,
+  .dr-row,
+  .dr-row__switch,
+  .dr-row__switch::after,
   .dr-option,
   .dr-bank__head::after {
     transition: none;
   }
-  .dr-scheme__mol--answer {
+  .dr-scheme__mol--answer,
+  .dr-compare__cell--answer {
     animation: none;
   }
 }

@@ -1,0 +1,358 @@
+/*
+ * The task board's Calendar view (BoardCalendar.tsx) and the per-card Move to menu
+ * (MoveToMenu.tsx). Game tokens only. Status colours: To do is the muted ink, Doing the
+ * primary, Done a quiet green, the same meanings the board's status icons carry.
+ *
+ * Where you see it: #/app/admin/tasks. The menu shows in the Board and Calendar tabs, the
+ * calendar only in the Calendar tab.
+ * Used by: BoardCalendar.tsx and MoveToMenu.tsx (both import this file). Classes starting
+ * "bc" are the calendar, "mt" the menu.
+ * Points to: one rule reaches into the board's cards, a class that belongs to taskBoard.css.
+ */
+
+/* ---------------------------------------------------------------- Move to menu */
+
+.mt-wrap {
+  position: relative;
+  display: inline-flex;
+}
+/* The board's action row is translated, so it is its own stacking context and the cards below
+   would paint over an open menu. Lift the whole card while its menu is open. */
+.tb-li:has(.mt-menu),
+.tb-card:has(.mt-menu) {
+  position: relative;
+  z-index: 30;
+}
+.mt-menu {
+  position: absolute;
+  z-index: 25;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  min-width: 10rem;
+  padding: 0.25rem;
+  border: 1px solid var(--bb-border);
+  border-radius: 0.75rem;
+  background: var(--bb-card);
+  box-shadow: 0 8px 24px rgb(16 24 39 / 0.14);
+  cursor: default;
+}
+.mt-menu__head {
+  margin: 0;
+  padding: 0.375rem 0.625rem 0.25rem;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 700;
+}
+.mt-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--bb-foreground);
+  font: inherit;
+  font-size: var(--text-scale-sm);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.mt-menu__item:hover,
+.mt-menu__item:focus-visible {
+  outline: none;
+  background: var(--bb-muted);
+}
+.mt-menu__item[aria-checked="true"] {
+  color: var(--bb-primary-ink);
+}
+.mt-menu__item:active {
+  background: color-mix(in oklab, var(--bb-primary) 14%, var(--bb-card));
+}
+.mt-menu__tick {
+  width: 1rem;
+  text-align: center;
+}
+@media (pointer: coarse) {
+  .mt-menu__item {
+    min-height: 44px;
+  }
+}
+
+/* ---------------------------------------------------------------- calendar */
+
+.bc {
+  display: grid;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+}
+/* The header: month name with previous and next arrows, the counts, and the Today button. */
+.bc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.bc-head__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.bc-title {
+  min-width: 10rem;
+  margin: 0;
+  font-size: var(--text-scale-lg);
+  font-weight: 700;
+  text-align: center;
+}
+.bc-icon,
+.bc-today {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--bb-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+.bc-icon:hover,
+.bc-today:hover {
+  background: var(--bb-muted);
+}
+.bc-icon:active,
+.bc-today:active {
+  transform: scale(0.95);
+}
+.bc-today {
+  margin-left: 0.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--bb-border);
+  font-size: var(--text-scale-sm);
+  font-weight: 700;
+}
+.bc-meta {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-sm);
+  font-weight: 500;
+}
+
+/* The weekday names and the day squares share one seven column layout. */
+.bc-week,
+.bc-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.bc-week span {
+  padding: 0 0.375rem;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 700;
+}
+/* One day square. */
+.bc-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  min-height: 6.5rem;
+  padding: 0.375rem;
+  border: 1px solid var(--bb-border);
+  border-radius: 0.625rem;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms, background-color 120ms;
+}
+.bc-day:hover {
+  border-color: color-mix(in oklab, var(--bb-primary) 40%, var(--bb-border));
+}
+.bc-day:active {
+  background: var(--bb-muted);
+}
+.bc-day.is-out {
+  background: transparent;
+  color: var(--bb-muted-foreground);
+}
+.bc-day.is-picked {
+  border: 2px solid var(--bb-primary);
+  padding: calc(0.375rem - 1px);
+}
+.bc-day:focus-visible,
+.bc-icon:focus-visible,
+.bc-today:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.bc-day__n {
+  font-size: var(--text-scale-sm);
+  font-weight: 700;
+}
+.bc-day.is-today .bc-day__n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+}
+.bc-day__chips {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+/* A card's title inside a day square (desktop only). */
+.bc-chip {
+  overflow: hidden;
+  padding: 1px 0.375rem;
+  border-left: 3px solid var(--bb-muted-foreground);
+  border-radius: 0.25rem;
+  background: var(--bb-muted);
+  font-size: var(--text-scale-xs);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bc-chip.is-doing {
+  border-left-color: var(--bb-primary);
+}
+.bc-chip.is-done {
+  border-left-color: #1c8f6a;
+  color: var(--bb-muted-foreground);
+  text-decoration: line-through;
+}
+.bc-day.is-late .bc-day__n {
+  color: #c2410c;
+}
+.bc-more {
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 700;
+}
+.bc-day__dot {
+  display: none;
+}
+
+/* A phone: the cells are too narrow for titles, so each shows a count; the list carries the titles. */
+@media (max-width: 719.98px) {
+  .bc-day {
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0.25rem 0;
+  }
+  .bc-day.is-picked {
+    padding: calc(0.25rem - 1px) 0;
+  }
+  .bc-day__chips {
+    display: none;
+  }
+  .bc-day__dot {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--bb-primary) 16%, var(--bb-card));
+    color: var(--bb-primary-ink);
+    font-size: 0.6875rem;
+    font-weight: 800;
+  }
+  .bc-week span {
+    padding: 0;
+    text-align: center;
+  }
+  .bc-title {
+    min-width: 8.5rem;
+  }
+}
+
+/* The picked day's cards, listed under the month. */
+.bc-list {
+  padding: 0.75rem;
+  border: 1px solid var(--bb-border);
+  border-radius: 1rem;
+  background: var(--bb-card);
+}
+.bc-list__title {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-scale-base, 1rem);
+  font-weight: 700;
+}
+.bc-list ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0 0.25rem 0 0.5rem;
+  border-left: 3px solid var(--bb-muted-foreground);
+  border-radius: 0.375rem;
+}
+.bc-row.is-doing {
+  border-left-color: var(--bb-primary);
+}
+.bc-row.is-done {
+  border-left-color: #1c8f6a;
+}
+.bc-row__status {
+  flex: none;
+  width: 3.25rem;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 700;
+}
+.bc-row__title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.bc-row.is-done .bc-row__title {
+  color: var(--bb-muted-foreground);
+  text-decoration: line-through;
+}
+.bc-row__owner {
+  flex: none;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 600;
+}
+.bc-empty {
+  margin: 0;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-sm);
+  font-weight: 500;
+}
+
+/* Reduce motion: no easing and no press effect. */
+@media (prefers-reduced-motion: reduce) {
+  .bc-day,
+  .bc-icon,
+  .bc-today {
+    transition: none;
+  }
+  .bc-icon:active,
+  .bc-today:active {
+    transform: none;
+  }
+}

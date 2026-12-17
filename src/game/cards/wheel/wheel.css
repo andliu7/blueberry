@@ -1,0 +1,602 @@
+/*
+ * The reaction wheel (ReactionWheel.tsx, WheelScreen.tsx). Every class is
+ * rxw- prefixed. Tokens from src/game/theme.css; the brand primary is kept for
+ * the screen's one main control (house rule in drill.css), so no family uses it.
+ *
+ * Family colours live here, never in the data (PLAN.md section 3): one custom
+ * property per family id, --rxw-fam-<id>. Each passes 4.5:1 as text on the
+ * clouds ground #faf9f7 and on white (light), and on #0c0a09 (dark), measured
+ * with the WCAG formula in PLAN section 3. A family that has no colour here
+ * falls back to the ink, so a new group still draws.
+ *
+ * Structures are monochrome ink at rest, the way an exam page draws them, so
+ * heteroatom colours never compete with the family colours; the highlighted
+ * path turns its family colour.
+ *
+ * Motion: opacity and transform only, 180-200 ms on --ease-out, and only under
+ * prefers-reduced-motion: no-preference. Reduced motion (the OS setting, the
+ * in-app html[data-motion="reduced"] and the rxw--still class) makes the
+ * highlight instant. Pinned by reactionWheelMotion.test.ts.
+ */
+.rxw {
+  --rxw-fam-add-hc: #0f766e;
+  --rxw-fam-add-o: #6d28d9;
+  --rxw-fam-add-n: #0369a1;
+  --rxw-fam-olefin: #4d7c0f;
+  --rxw-fam-deoxy: #be185d;
+  --rxw-fam-oxidation: #c2410c;
+  --rxw-fam-alpha: #a16207;
+  --rxw-ink: var(--bb-foreground);
+  /* width 100%: inside a flex column (Cards' .ct-root) an auto margin would otherwise shrink the screen to its
+     content before the wheel has measured, and the wheel sizes itself from that width. */
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--bb-foreground);
+  font-family: var(--font-sans);
+}
+.dark .rxw {
+  --rxw-fam-add-hc: #5eead4;
+  --rxw-fam-add-o: #c4b5fd;
+  --rxw-fam-add-n: #7dd3fc;
+  --rxw-fam-olefin: #bef264;
+  --rxw-fam-deoxy: #f9a8d4;
+  --rxw-fam-oxidation: #fdba74;
+  --rxw-fam-alpha: #fde047;
+}
+
+/* Header, like the drill's */
+.rxw-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rxw-back,
+.rxw-close {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--bb-primary-ink);
+  cursor: pointer;
+}
+.rxw-back:hover,
+.rxw-close:hover {
+  background: var(--btn-ghost-hover, var(--bb-muted));
+}
+.rxw-head__eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--bb-muted-foreground);
+}
+.rxw-head__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--bb-primary-ink);
+}
+.rxw-wait {
+  color: var(--bb-muted-foreground);
+}
+
+/* The two switches: substrate (H) and ring */
+.rxw-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rxw-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.rxw-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bb-muted);
+}
+.rxw-switch button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rxw-switch button[aria-pressed="true"] {
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  box-shadow: 0 2px 0 var(--bb-border);
+}
+.rxw-switch__mark {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* Wheel and side column: stacked on a phone, side by side from 1000 px */
+.rxw-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rxw-stage {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.rxw-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+@media (min-width: 1000px) {
+  .rxw-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+  .rxw-side {
+    position: sticky;
+    top: 12px;
+  }
+}
+.rxw-hint {
+  margin: 0;
+  color: var(--bb-muted-foreground);
+  font-weight: 600;
+}
+
+/* The SVG */
+.rxw-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.rxw-hit {
+  fill: transparent;
+  stroke: none;
+  cursor: pointer;
+  outline: none;
+}
+.rxw-hit:focus-visible {
+  stroke: var(--bb-ring);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.rxw-ink {
+  pointer-events: none;
+}
+.rxw-tap {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.rxw-spoke {
+  opacity: 1;
+}
+.rxw-spoke.is-dim {
+  opacity: 0.3;
+}
+/* A partner of the lit path: half faded, grey arrow and reagents, no frame, so the eye stays on the picked path. */
+.rxw-spoke.is-related {
+  opacity: 0.55;
+}
+.rxw-spoke.is-related .rxw-arrow {
+  stroke: var(--bb-muted-foreground);
+}
+.rxw-spoke.is-related .rxw-tip,
+.rxw-spoke.is-related .rxw-dot {
+  fill: var(--bb-muted-foreground);
+}
+/* The picked product is drawn again on top, on its plate (.rxw-lifted); its place in the ring stays empty under it. */
+.rxw-spoke.is-lifted .rxw-end {
+  opacity: 0;
+}
+
+.rxw-arrow {
+  stroke: var(--fam);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.rxw-tip,
+.rxw-dot {
+  fill: var(--fam);
+}
+/* The lit arrow thickens; liftOf trims it so it runs plate edge to plate edge. */
+.rxw-spoke.is-on .rxw-arrow {
+  stroke-width: 3.4;
+}
+.rxw-spoke.is-lifted .rxw-dot {
+  display: none;
+}
+/* Reagents wear their arrow's family colour (each passes 4.5:1 as text), so two neighbouring labels never read as one. */
+.rxw-reagent {
+  fill: var(--fam);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bb-background);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.rxw-lifted .rxw-reagent {
+  font-weight: 800;
+  stroke-width: 4px;
+}
+.rxw-spoke.is-related .rxw-reagent {
+  fill: var(--bb-muted-foreground);
+}
+/* "R = Ph": the spoke starts from something other than the drawn centre. */
+.rxw-rim {
+  fill: var(--bb-muted-foreground);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+.rxw-lifted .rxw-rim {
+  fill: var(--fam);
+}
+.rxw-none {
+  fill: var(--bb-card);
+  stroke: var(--bb-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.rxw-none__text {
+  fill: var(--bb-muted-foreground);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 12px;
+}
+.rxw-lifted .rxw-none__text {
+  fill: var(--fam);
+}
+
+/* The lift: the picked product and the centre sit on a card-coloured plate with a family-colour outline and grow
+   (--k, from liftOf: about 1.3 for the product, 1.2 for the centre). */
+.rxw-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(var(--k, 1.3));
+}
+.rxw-plate {
+  fill: var(--bb-card);
+  stroke: var(--fam);
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 0 var(--bb-border));
+}
+.rxw-pop .rxw-mol__label {
+  stroke: var(--bb-card);
+}
+
+/* Structures: monochrome at rest, the family colour when lit */
+.rxw-mol .dr-mol__bond,
+.rxw-mol .dr-mol__bond line {
+  stroke: var(--rxw-mol-ink, var(--rxw-ink));
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  fill: none;
+}
+.rxw-mol .dr-mol__wedge {
+  fill: var(--rxw-mol-ink, var(--rxw-ink));
+  stroke: var(--rxw-mol-ink, var(--rxw-ink));
+  stroke-width: 1;
+}
+.rxw-mol__label {
+  fill: var(--rxw-mol-ink, var(--rxw-ink));
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  paint-order: stroke;
+  stroke: var(--bb-background);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.rxw-card .rxw-mol__label {
+  stroke: var(--bb-card);
+}
+.rxw-card--path .rxw-scheme .rxw-pathmol:first-child .rxw-mol,
+.rxw-scheme__products > .rxw-pathmol .rxw-mol,
+.rxw-lifted .rxw-mol,
+.rxw-centre.is-on .rxw-mol {
+  --rxw-mol-ink: var(--fam);
+}
+.rxw-lifted .rxw-mol .dr-mol__bond,
+.rxw-lifted .rxw-mol .dr-mol__bond line,
+.rxw-centre.is-on .rxw-mol .dr-mol__bond,
+.rxw-centre.is-on .rxw-mol .dr-mol__bond line {
+  stroke-width: 2.2;
+}
+
+/* Legend chips: a family's mark, colour and name. Pressing one lights the family. */
+.rxw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rxw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.rxw-chip:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  margin-bottom: 2px;
+}
+.rxw-chip[aria-pressed="true"] {
+  border-color: var(--fam);
+  color: var(--fam);
+}
+.rxw-chip__mark {
+  flex: none;
+  overflow: visible;
+}
+
+/* The path card */
+.rxw-card {
+  background: var(--bb-card);
+  color: var(--bb-card-foreground, var(--bb-foreground));
+  border: 2px solid var(--bb-border);
+  border-radius: 20px;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rxw-card p {
+  margin: 0;
+}
+.rxw-card--path {
+  border-color: var(--fam);
+  border-left-width: 6px;
+}
+.rxw-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px -8px -4px 0;
+}
+.rxw-card__family {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fam);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.rxw-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--bb-primary-ink);
+}
+.rxw-scheme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.rxw-pathmol {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.rxw-scheme__arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1 1 96px;
+  min-width: 96px;
+  max-width: 200px;
+  color: var(--fam);
+}
+.rxw-scheme__reagents {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.rxw-scheme__line {
+  width: 100%;
+  height: 12px;
+}
+.rxw-scheme__line line {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+.rxw-scheme__line polygon {
+  fill: currentColor;
+}
+/* Product and its "+ byproduct"s wrap as one group, so a byproduct never lands on the reactant's side of the arrow. */
+.rxw-scheme__products {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+  min-width: 0;
+  /* When the group wraps onto its own line it sits under the arrowhead, on the product side. */
+  margin-left: auto;
+}
+.rxw-scheme__by {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rxw-scheme__by > span[aria-hidden] {
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+.rxw-scheme__none {
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+.rxw-card__via {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--bb-muted-foreground);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.rxw-card__note {
+  font-weight: 600;
+}
+.rxw-card__blurb,
+.rxw-card__related {
+  color: var(--bb-muted-foreground);
+  font-size: 0.95rem;
+}
+.rxw-card__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.rxw-linkbtn {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bb-primary-ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.rxw-mech {
+  align-self: flex-start;
+}
+
+.rxw-switch button:focus-visible,
+.rxw-chip:focus-visible,
+.rxw-back:focus-visible,
+.rxw-close:focus-visible,
+.rxw-linkbtn:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+
+/* Motion: the rest fades over 180 ms and the lift grows from 1x to --k over 200 ms, only when motion is welcome.
+   The lift is an animation, not a transition: the plate mounts with the pick, so there is no "before" to transition from. */
+@media (prefers-reduced-motion: no-preference) {
+  .rxw-spoke {
+    transition: opacity 180ms var(--ease-out);
+  }
+  .rxw-pop {
+    animation: rxw-pop 200ms var(--ease-out) both;
+  }
+  @keyframes rxw-pop {
+    from {
+      transform: scale(1);
+    }
+  }
+  .rxw-card--path {
+    animation: rxw-card-in 180ms var(--ease-out);
+  }
+  @keyframes rxw-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.rxw--still .rxw-spoke,
+html[data-motion="reduced"] .rxw-spoke {
+  transition: none;
+}
+.rxw--still .rxw-pop,
+html[data-motion="reduced"] .rxw-pop {
+  animation: none;
+}
+.rxw--still .rxw-card--path,
+html[data-motion="reduced"] .rxw-card--path {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rxw-card--path,
+  .rxw-pop {
+    animation: none;
+  }
+  .rxw-spoke {
+    transition: none;
+  }
+}
+
+/* Phone: the path card's place in the flow (WheelScreen PathCard). When that place is off the bottom of the screen,
+   the card docks to the bottom edge as a sheet, so a pick never scrolls the page and the wheel stays put. */
+.rxw-mark-place {
+  height: 0;
+  margin-bottom: -12px;
+}
+.rxw-card--path.is-docked {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 4px 0 var(--bb-border), 0 12px 32px rgb(0 0 0 / 0.14);
+}
+
+/* Phone: the wheel is a full screen task (the tab bar already steps away), so the app header with its scores steps
+   away too and gives the wheel its ~64px. The wheel's own back arrow leads out. Only while the wheel is on screen. */
+@media (max-width: 999px) {
+  body:has(.rxw-body) [data-app-header] {
+    display: none;
+  }
+  .rxw {
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  }
+}

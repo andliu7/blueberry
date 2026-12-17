@@ -1,0 +1,422 @@
+/*
+ * Admin settings (AdminSettings.tsx). Game tokens only, so both themes come free.
+ * Outlines not shadows, one filled primary per screen (the Save button, and only while
+ * there is something to save). Every control is at least 44px to the finger.
+ *
+ * Where you see it: #/app/admin/settings.
+ * Used by: AdminSettings.tsx only (it imports this file). Every class here starts with "as".
+ * Points to: the colour and size variables the game theme sets (the ones starting --bb).
+ */
+
+.as {
+  padding-bottom: 6rem;
+}
+.as-sub {
+  margin: -0.25rem 0 1.25rem;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-sm);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- layout: tabs on a phone, a column on desktop */
+
+.as-layout {
+  display: grid;
+  gap: 1rem;
+  max-width: 60rem;
+}
+.as-nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 3;
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 calc(-1 * var(--ah-pad, 1rem));
+  padding: 0.375rem var(--ah-pad, 1rem);
+  overflow-x: auto;
+  background: var(--bb-background);
+  border-bottom: 1px solid var(--bb-border);
+  scrollbar-width: none;
+}
+.as-nav::-webkit-scrollbar {
+  display: none;
+}
+.as-nav__tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms, color 160ms;
+}
+.as-nav__tab:hover {
+  background: var(--bb-muted);
+  color: var(--bb-foreground);
+}
+.as-nav__tab[aria-selected="true"] {
+  background: color-mix(in oklab, var(--bb-primary) 12%, var(--bb-card));
+  color: var(--bb-primary-ink);
+}
+.as-nav__tab:active {
+  transform: scale(0.97);
+}
+
+/* Desktop: the section tabs become a column on the left, with the settings beside it. */
+@media (min-width: 900px) {
+  .as-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .as-nav {
+    top: 1rem;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+  }
+  .as-nav__tab {
+    border-radius: 0.75rem;
+  }
+}
+
+/* ---------------------------------------------------------------- groups and rows */
+
+.as-panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.as-panel:focus-visible {
+  outline: none;
+}
+.as-group {
+  border: 2px solid var(--bb-border);
+  border-radius: 1rem;
+  background: var(--bb-card);
+  overflow: hidden;
+}
+.as-group__head {
+  padding: 1rem 1rem 0.5rem;
+}
+.as-group__head h3 {
+  margin: 0;
+  font-size: var(--text-scale-lg);
+  font-weight: 700;
+}
+.as-group__head p {
+  margin: 0.125rem 0 0;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-sm);
+  font-weight: 500;
+}
+.as-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 0.625rem 1rem;
+  border-top: 1px solid var(--bb-border);
+  color: inherit;
+  text-decoration: none;
+}
+.as-group__head + .as-group__rows > .as-row:first-child {
+  border-top: 0;
+}
+.as-row__text {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.as-row__label {
+  font-weight: 600;
+}
+.as-row__help {
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-sm);
+  font-weight: 500;
+}
+.as-row__control {
+  flex: none;
+}
+.as-row--link {
+  transition: background-color 160ms;
+}
+.as-row--link:hover {
+  background: var(--bb-muted);
+}
+.as-row--link:active {
+  background: color-mix(in oklab, var(--bb-primary) 10%, var(--bb-card));
+}
+.as-row__chev {
+  flex: none;
+  color: var(--bb-muted-foreground);
+}
+/* A phone: a segmented choice wraps under its label rather than squeezing it. */
+@media (max-width: 559.98px) {
+  .as-row:has(.as-seg) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .as-row:has(.as-seg) .as-seg {
+    width: 100%;
+  }
+  .as-row:has(.as-seg) .as-seg button {
+    flex: 1;
+  }
+}
+.as-empty {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-sm);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- profile */
+
+.as-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1rem 1rem;
+}
+.as-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.as-profile__text {
+  min-width: 0;
+  flex: 1;
+}
+.as-profile__name,
+.as-profile__email {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.as-profile__name {
+  font-weight: 700;
+}
+.as-profile__email {
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-sm);
+}
+.as-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 0.625rem;
+  border: 1px solid var(--bb-border);
+  border-radius: 999px;
+  color: var(--bb-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- controls */
+
+/* The on/off switch. */
+.as-switch {
+  position: relative;
+  width: 52px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-muted);
+  cursor: pointer;
+  transition: background-color 160ms, border-color 160ms;
+}
+/* The track is 32px tall; the finger gets 44. */
+.as-switch::before {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+.as-switch__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--bb-card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: transform 180ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.as-switch[aria-checked="true"] {
+  border-color: var(--bb-primary);
+  background: var(--bb-primary);
+}
+.as-switch[aria-checked="true"] .as-switch__knob {
+  transform: translateX(20px);
+}
+.as-switch:active .as-switch__knob {
+  width: 28px;
+}
+.as-switch[aria-checked="true"]:active .as-switch__knob {
+  transform: translateX(16px);
+}
+
+/* The row of buttons where one is chosen. */
+.as-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-muted);
+}
+.as-seg button {
+  min-height: 38px;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  font: inherit;
+  font-size: var(--text-scale-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.as-seg button[aria-pressed="true"] {
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  box-shadow: 0 0 0 1px var(--bb-border);
+}
+.as-seg button:active {
+  transform: scale(0.96);
+}
+
+.as-switch:focus-visible,
+.as-seg button:focus-visible,
+.as-nav__tab:focus-visible,
+.as-row--link:focus-visible,
+.as-btn:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- save bar and toast */
+
+/* The bar that sits at the bottom of the screen while there are unsaved changes. */
+.as-savebar {
+  position: fixed;
+  z-index: 40;
+  right: 0.75rem;
+  bottom: calc(var(--ah-dock-h, 0px) + 0.75rem + env(safe-area-inset-bottom, 0px));
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.625rem 0.625rem 1rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 1rem;
+  background: var(--bb-card);
+  box-shadow: 0 8px 24px rgb(16 24 39 / 0.12);
+}
+/* Desktop: the save bar is a narrower box in the bottom right corner. */
+@media (min-width: 900px) {
+  .as-savebar {
+    right: 1.5rem;
+    bottom: 1.5rem;
+    left: auto;
+    width: min(32rem, calc(100vw - 300px));
+  }
+}
+.as-savebar__text {
+  margin: 0;
+  font-weight: 600;
+}
+.as-savebar__acts {
+  display: flex;
+  gap: 0.5rem;
+}
+/* The Save and Discard buttons. */
+.as-btn {
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 100ms, background-color 160ms;
+}
+.as-btn:active {
+  transform: translateY(2px);
+}
+.as-btn--ghost {
+  border-color: var(--bb-border);
+  background: transparent;
+  color: var(--bb-foreground);
+}
+.as-btn--ghost:hover {
+  background: var(--bb-muted);
+}
+.as-btn--primary {
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--bb-primary) 70%, black);
+}
+.as-btn--primary:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--bb-primary) 70%, black);
+}
+
+/* Where the "Settings saved" message appears. */
+.as-toast-slot {
+  position: fixed;
+  z-index: 41;
+  top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.as-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.625rem 1rem;
+  border-radius: 999px;
+  background: var(--bb-foreground);
+  color: var(--bb-background);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Reduce motion (system setting, then the site's own switch): nothing eases or slides. */
+@media (prefers-reduced-motion: reduce) {
+  .as-switch__knob,
+  .as-nav__tab,
+  .as-btn {
+    transition: none;
+  }
+}
+html[data-motion="reduced"] .as-switch__knob {
+  transition: none;
+}

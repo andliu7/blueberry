@@ -27,6 +27,8 @@ import { splitSegments } from "./studyModel";
 import { plural } from "@/lib/helpers";
 // Skills due for a revisit (gauntlet 1 Dec 2026, piece H), under the card count.
 import { RevisitHeroRow } from "../../practice-ladder/SkillSurfaces";
+// The way into the reaction wheel (wheel gauntlet 3 Dec, piece D): only built groups, from the registry.
+import { ReactionTypeShelf } from "./ReactionTypes";
 
 // React.lazy: the premade section decks list (SectionDecks.tsx) is fetched
 // after the shelf draws, so it never slows the review hero above it.
@@ -82,7 +84,7 @@ export function CardsShelf({
               Today's review
             </h2>
             <p className="ct-hero__num">{hero.due}</p>
-            <p className="ct-hero__sub">{hero.due === 0 ? "Nothing to review today. The days ahead are below." : hero.subline}</p>
+            <p className="ct-hero__sub">{hero.due === 0 ? "Nothing to review today." : hero.subline}</p>
           </div>
           <Berry mood={hero.due === 0 ? "cheer" : "curious"} sizePx={72} reducedMotion={reducedMotion} className="ct-hero__berry" />
         </div>
@@ -132,6 +134,8 @@ export function CardsShelf({
           <ul className="ct-deck-list">{lessons.map(row)}</ul>
         </section>
       )}
+
+      <ReactionTypeShelf />
 
       <Suspense fallback={null}>
         <SectionShelf />
@@ -236,7 +240,7 @@ function ImportCard({ source, onOpenDeck }: { readonly source: DeckSource; reado
         setImportedId(deckId);
       }
     } catch {
-      setResult({ cards: [], message: "That file could not be opened.", notes: ["Try choosing it again, or export it from the other app once more."], refused: true });
+      setResult({ cards: [], message: "That file could not be opened.", notes: ["Choose it again, or export it again."], refused: true });
     } finally {
       setBusy(false);
     }
@@ -245,8 +249,8 @@ function ImportCard({ source, onOpenDeck }: { readonly source: DeckSource; reado
   return (
     <section className="ct-import">
       <div>
-        <p className="ct-import__title">Bring a deck you already have</p>
-        <p className="ct-import__body">A CSV, an Anki text export, or a Blueberry JSON export. It arrives as its own deck.</p>
+        <p className="ct-import__title">Import a deck</p>
+        <p className="ct-import__body">CSV, Anki text export, or Blueberry JSON. Imports as its own deck.</p>
       </div>
       <input
         ref={input}

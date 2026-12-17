@@ -9,6 +9,18 @@
  *
  * Each unit's file is its own lazy chunk: only DRILL_UNITS (counts) ships with
  * the Cards shelf.
+ *
+ * Where you see it: #/app/cards/drill/<unit>. This file has no screen of its own; it is the
+ * rules behind DrillScreen.tsx.
+ * Points to: ../../sandbox/gradeInchi.ts (grades a drawing), types.ts (the row shapes),
+ * units.ts (which units have a drill), and the u<N>.generated.ts data files.
+ * Used by: DrillScreen.tsx, and the tests reactionDrill, drillPenAndBank and cardsChoices
+ * in src/game/test.
+ * Stored in: this browser's localStorage. Nothing goes to the server.
+ *   "blueberry_drill_bank_v1:<unit>"    reaction types switched off
+ *   "blueberry_drill_missed_v1:<unit>"  misses per reaction type
+ *   "blueberry_drill_mode_v1"           Pick, Draw it or Board
+ *   "blueberry_drill_bank_sort_v1"      the bank's sort order
  */
 import { gradeInchi, type DrawVerdict } from "../../sandbox/gradeInchi";
 import type { DistractorWhy, DrillItem, DrillMol, DrillUnitData } from "./types";
@@ -20,6 +32,8 @@ export { drillCount, drillUnits, hasDrill } from "./units";
 /* Units and loading                                                    */
 /* ------------------------------------------------------------------ */
 
+// One loader per unit that has a drill. Each fetches that unit's data file only when asked,
+// so none of them is downloaded up front. A new unit needs a line here.
 const LOADERS: Readonly<Record<string, () => Promise<DrillUnitData>>> = {
   u0: () => import("./u0.generated").then((m) => m.DRILL),
   u1: () => import("./u1.generated").then((m) => m.DRILL),
@@ -33,6 +47,10 @@ const LOADERS: Readonly<Record<string, () => Promise<DrillUnitData>>> = {
   u13: () => import("./u13.generated").then((m) => m.DRILL),
 };
 
+/**
+ * One reaction type (the code calls it a "family"), such as nitration: its name, its
+ * reagents, the one line on how it works, and how many problems it has.
+ */
 export interface DrillFamily {
   readonly id: string;
   readonly name: string;
@@ -41,6 +59,7 @@ export interface DrillFamily {
   readonly count: number;
 }
 
+/** A whole unit, ready to use: its reaction types and its problems. */
 export interface DrillUnit {
   readonly unit: string;
   readonly families: readonly DrillFamily[];
@@ -85,8 +104,10 @@ export function hydrate(data: DrillUnitData): DrillUnit {
   };
 }
 
+// Units already loaded, or loading, so a second visit does not fetch again.
 const cache = new Map<string, Promise<DrillUnit>>();
 
+/** Load a unit's drill. Null when the unit has none. Called by DrillScreen.tsx. */
 export function loadDrill(unit: string): Promise<DrillUnit> | null {
   const loader = LOADERS[unit];
   if (loader === undefined) return null;
@@ -110,14 +131,20 @@ export function loadDrill(unit: string): Promise<DrillUnit> | null {
 export const UP_AFTER = 2;
 export type Level = 1 | 2 | 3;
 
+/**
+ * Where the student is on the ladder: the level, right answers in a row at that level, and
+ * whether the top level has been held.
+ */
 export interface Ladder {
   readonly level: Level;
   readonly streak: number;
   readonly gotIt: boolean;
 }
 
+/** Everyone starts at level 1. */
 export const START_LADDER: Ladder = { level: 1, streak: 0, gotIt: false };
 
+/** The ladder after one answer. `top` is the highest level the chosen problems have. */
 export function climb(state: Ladder, right: boolean, top: Level): Ladder {
   if (!right) return { level: Math.max(1, state.level - 1) as Level, streak: 0, gotIt: state.gotIt };
   const streak = state.streak + 1;
@@ -139,11 +166,14 @@ export function topLevel(items: readonly DrillItem[]): Level {
  */
 export function pickNext(items: readonly DrillItem[], ladder: Ladder, seen: ReadonlySet<string>, last: string | null, rand: () => number): DrillItem | null {
   if (items.length === 0) return null;
+  // Levels to try, in order: the ladder's level, then lower ones from the nearest down, then higher ones.
   const order: Level[] = [ladder.level, ...([1, 2, 3] as Level[]).filter((l) => l < ladder.level).reverse(), ...([1, 2, 3] as Level[]).filter((l) => l > ladder.level)];
   // Interleave: a different reaction type from the one just shown, whenever the bank has one.
   const lastFamily = last === null ? null : (items.find((it) => it.id === last)?.family ?? null);
   const fresh = items.filter((it) => !seen.has(it.id) && it.id !== last);
   const other = (pool: readonly DrillItem[]) => pool.filter((it) => it.family !== lastFamily);
+  // Four pools, strictest first: unseen and a different type, any unseen, any other type,
+  // then anything except the problem just shown.
   for (const pool of [other(fresh), fresh, other(items.filter((it) => it.id !== last)), items.filter((it) => it.id !== last)]) {
     for (const level of order) {
       const at = pool.filter((it) => it.level === level);
@@ -180,6 +210,7 @@ export interface DrillOption {
 /** The answer (the first accepted product) and the three wrong choices, shuffled by the item id so a replay shows the same order. */
 export function optionsFor(item: DrillItem): readonly DrillOption[] {
   const all: DrillOption[] = [{ key: item.products[0]!.id, mol: item.products[0]!, why: null, from: null }, ...item.distractors.map((d) => ({ key: d.species.id, mol: d.species, why: d.why, from: d.from }))];
+  // Turn the item id into a number and seed the shuffle with it. Same item, same order.
   let h = 0;
   for (const c of item.id) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0;
   const rand = seeded(h);
@@ -190,8 +221,13 @@ export function optionsFor(item: DrillItem): readonly DrillOption[] {
   return all;
 }
 
+/** The possible results of an answer. The same list the sandbox grader uses. */
 export type Verdict = DrawVerdict;
 
+/**
+ * Grade a picked drawing by its id. No chemistry runs here: the data file already says why
+ * each wrong choice is wrong.
+ */
 export function gradePick(item: DrillItem, key: string): Verdict {
   if (item.products.some((p) => p.id === key)) return "right";
   const d = item.distractors.find((x) => x.species.id === key);
@@ -236,16 +272,18 @@ export function whyWrong(item: DrillItem, why: DistractorWhy | null, from: strin
   }
 }
 
+// The hint for a product at the wrong position, worded per reaction type.
 function regioHint(item: DrillItem): string {
   const f = item.family;
   if (f === "eas-bromination" || f === "nitration" || f === "friedel-crafts-acylation") return "Right reaction, other ring position. The group already on the ring picks the spot: check if it directs ortho/para or meta.";
   if (f === "sandbox:hx" || f === "sandbox:hydration") return "Right atoms, other end of the C=C. The new group goes to the carbon with more carbons on it.";
   if (f === "epoxide-opening-base") return "That's where acid would open it. Methoxide hits the less crowded carbon.";
   if (f === "ether-cleavage") return "Other C–O bond. Br⁻ breaks the bond at a 3° carbon or a methyl. It never breaks a ring C–O.";
-  if (f === "michael-addition") return "That's addition to the C=O. The enolate adds to the far end of the C=C instead.";
+  if (f === "michael-addition") return "That's addition to the carbonyl. The enolate adds to the far end of the C=C instead.";
   return "Right reaction, other site. Check which atom the reagent attacks.";
 }
 
+// The hint for a product with the wrong 3-D arrangement, worded per reaction type.
 function stereoHint(item: DrillItem): string {
   const f = item.family;
   if (f === "alcohol-pbr3" || f === "sandbox:sn2") return "Right atoms, wrong hand. The attack comes from the back, so the carbon turns inside out.";
@@ -275,6 +313,7 @@ export function stereoLine(item: DrillItem): string | null {
   }
 }
 
+/** The headline shown for each result. */
 export const VERDICT_WORDS: Readonly<Record<Verdict, string>> = {
   right: "That's the product.",
   rightFlat: "Right atoms. Now show the stereo with a wedge or a dash.",
@@ -284,10 +323,14 @@ export const VERDICT_WORDS: Readonly<Record<Verdict, string>> = {
   wrong: "Not this one.",
 };
 
+/** The title after a sketch the student marked. */
+export const SELF_WORDS = { right: "Got it.", wrong: "Not yet. Compare the two again." } as const;
+
 /* ------------------------------------------------------------------ */
 /* The bank: which reaction types are on, per unit, per device          */
 /* ------------------------------------------------------------------ */
 
+// The localStorage key for one unit's bank.
 const BANK_KEY = (unit: string) => `blueberry_drill_bank_v1:${unit}`;
 
 /** The families switched OFF (so a new family arrives switched on). Null storage or bad data reads as all on. */
@@ -302,6 +345,7 @@ export function readBankOff(unit: string): ReadonlySet<string> {
   }
 }
 
+/** Save the switched-off reaction types for a unit. */
 export function writeBankOff(unit: string, off: ReadonlySet<string>): void {
   try {
     window.localStorage.setItem(BANK_KEY(unit), JSON.stringify([...off]));
@@ -319,6 +363,10 @@ export function inBank(unit: DrillUnit, off: ReadonlySet<string>): readonly Dril
 /* The running tally                                                    */
 /* ------------------------------------------------------------------ */
 
+/**
+ * The run's score: tried, right, the current streak and the best streak. Kept in memory
+ * only, so a reload starts over.
+ */
 export interface Tally {
   readonly tried: number;
   readonly right: number;
@@ -332,4 +380,136 @@ export const EMPTY_TALLY: Tally = { tried: 0, right: 0, streak: 0, best: 0 };
 export function tallyAfter(t: Tally, right: boolean): Tally {
   const streak = right ? t.streak + 1 : 0;
   return { tried: t.tried + 1, right: t.right + (right ? 1 : 0), streak, best: Math.max(t.best, streak) };
+}
+
+/** The tally and the ladder together, so one answer updates both at once. */
+export interface Score {
+  readonly tally: Tally;
+  readonly ladder: Ladder;
+}
+
+/** One answer, however it was given (a pick, the board, or a sketch marked by the student), applied to the run. "Show me" is never right. */
+export function scoreAnswer(s: Score, verdict: Verdict, gaveUp: boolean, top: Level): Score {
+  const right = verdict === "right" && !gaveUp;
+  return { tally: tallyAfter(s.tally, right), ladder: climb(s.ladder, right, top) };
+}
+
+/* ------------------------------------------------------------------ */
+/* How the student answers: Pick, Draw it (pen), or the drawing board   */
+/* ------------------------------------------------------------------ */
+
+/** The three ways to answer. */
+export type AnswerMode = "pick" | "pen" | "board";
+const MODE_KEY = "blueberry_drill_mode_v1";
+const MODES: readonly AnswerMode[] = ["pick", "pen", "board"];
+
+/** The last way the student chose to answer, on this device. Pick when unset or unreadable. */
+export function readMode(): AnswerMode {
+  try {
+    const raw = window.localStorage.getItem(MODE_KEY);
+    return MODES.includes(raw as AnswerMode) ? (raw as AnswerMode) : "pick";
+  } catch {
+    return "pick";
+  }
+}
+
+/** Remember the way the student chose to answer. */
+export function writeMode(mode: AnswerMode): void {
+  try {
+    window.localStorage.setItem(MODE_KEY, mode);
+  } catch {
+    /* private mode: the choice resets next visit */
+  }
+}
+
+/**
+ * A sketch is not graded by the app: the student sees the real product beside
+ * it and marks it. "Got it" counts as a right answer and "Not yet" as a wrong
+ * one, in the tally, the level and the misses alike.
+ */
+export function selfVerdict(gotIt: boolean): Verdict {
+  return gotIt ? "right" : "wrong";
+}
+
+/* ------------------------------------------------------------------ */
+/* The bank's list: misses per reaction type, and the sort orders       */
+/* ------------------------------------------------------------------ */
+
+/** Misses per reaction type id, for the "Most missed" sort. */
+export type Missed = Readonly<Record<string, number>>;
+const MISSED_KEY = (unit: string) => `blueberry_drill_missed_v1:${unit}`;
+
+/** Read a unit's miss counts. Missing or broken data reads as no misses. */
+export function readMissed(unit: string): Missed {
+  try {
+    const raw = window.localStorage.getItem(MISSED_KEY(unit));
+    if (raw === null) return {};
+    const obj: unknown = JSON.parse(raw);
+    if (obj === null || typeof obj !== "object" || Array.isArray(obj)) return {};
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(obj)) if (typeof v === "number" && v > 0) out[k] = Math.floor(v);
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/** Save a unit's miss counts. */
+export function writeMissed(unit: string, missed: Missed): void {
+  try {
+    window.localStorage.setItem(MISSED_KEY(unit), JSON.stringify(missed));
+  } catch {
+    /* private mode: misses reset next visit */
+  }
+}
+
+/** A miss (or "Show me") adds one to the reaction type; a right answer leaves the count alone. */
+export function missedAfter(missed: Missed, family: string, right: boolean): Missed {
+  return right ? missed : { ...missed, [family]: (missed[family] ?? 0) + 1 };
+}
+
+/** The four orders the bank list can be shown in. */
+export type BankSort = "course" | "az" | "missed" | "size";
+export const BANK_SORTS: readonly { readonly id: BankSort; readonly label: string }[] = [
+  { id: "course", label: "Course order" },
+  { id: "az", label: "A to Z" },
+  { id: "missed", label: "Most missed" },
+  { id: "size", label: "Most problems" },
+];
+const SORT_KEY = "blueberry_drill_bank_sort_v1";
+
+/** The sort order last chosen on this device. Course order when unset. */
+export function readSort(): BankSort {
+  try {
+    const raw = window.localStorage.getItem(SORT_KEY);
+    return BANK_SORTS.some((s) => s.id === raw) ? (raw as BankSort) : "course";
+  } catch {
+    return "course";
+  }
+}
+
+/** Remember the sort order. */
+export function writeSort(sort: BankSort): void {
+  try {
+    window.localStorage.setItem(SORT_KEY, sort);
+  } catch {
+    /* private mode */
+  }
+}
+
+/** The bank's rows in the chosen order. Ties keep course order, so the list never shuffles between renders. */
+export function sortFamilies(families: readonly DrillFamily[], sort: BankSort, missed: Missed = {}): readonly DrillFamily[] {
+  const rank = new Map(families.map((f, i) => [f.id, i]));
+  const course = (a: DrillFamily, b: DrillFamily) => rank.get(a.id)! - rank.get(b.id)!;
+  const list = [...families];
+  switch (sort) {
+    case "az":
+      return list.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }) || course(a, b));
+    case "missed":
+      return list.sort((a, b) => (missed[b.id] ?? 0) - (missed[a.id] ?? 0) || course(a, b));
+    case "size":
+      return list.sort((a, b) => b.count - a.count || course(a, b));
+    default:
+      return list;
+  }
 }

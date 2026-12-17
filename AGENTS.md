@@ -12,6 +12,9 @@ need, not the file. Working with Andrew and the shell load from
 - New feature, table, route or Edge Function: design before code. Follow
   `documentation/DESIGN-FIRST.md` (Elephant-Goldfish process, `/egm:` skills).
   EGM artifact directory: documentation/designs
+- How code gets written (any change): `documentation/coding-system/SKILL.md`,
+  the merged Karpathy + pstack + Elephant-Goldfish rulebook. This file and
+  `CLAUDE-blueberry-game.md` win where they disagree
 - Big docs by section: Grep the heading, Read that range.
   `TRAINER-INVENTORY.md` ~1,900 lines, `COURSE-OUTLINE-ORGO2.md` ~770
 - Never open `docs/`, `dist/` or `.gauntlet/`: build output and

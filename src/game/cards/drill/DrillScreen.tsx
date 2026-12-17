@@ -4,11 +4,15 @@
  * dealer] for each of the units, built in with the flashcards."
  *
  * The loop the bar has, plus the part it lacks:
- *   Reaction bank   the unit's reaction types as chips, all on to start,
- *                   remembered per unit on this device
+ *   Reaction bank   the unit's reaction types as one sortable list (course
+ *                   order, A to Z, most missed, most problems), all on to
+ *                   start, remembered per unit on this device
  *   New problem     a substrate RDKit has already checked, with the reagents
  *                   over the arrow (and a second reactant drawn when there is one)
- *   Answer first    pick one of four drawings, or draw it on the board
+ *   Answer first    pick one of four drawings, sketch it with a pen ("Draw it",
+ *                   Andrew 3 Dec: compare with the real product, mark it
+ *                   yourself, and the mark counts like a pick), or draw it on
+ *                   the board. The way chosen is remembered on this device
  *   Check           grades it, says why a wrong one is wrong, draws the product
  *   Tally           right of tried, the streak, and the level: two right in a
  *                   row moves up a level, a miss moves down one
@@ -16,6 +20,16 @@
  * Every structure is a row the build script made (drill.ts says how). This
  * screen is lazy (CardsTab imports it on demand), the unit's data is its own
  * chunk, and the drawing board (Ketcher) loads only when Draw is opened.
+ *
+ * Points to: drill.ts (all the rules, and the localStorage reads and writes),
+ * DrillMolecule.tsx (draws a structure), SketchPad.tsx and sketch.ts (the pen),
+ * sandboxLink.ts (the "Open in Sandbox" link), ../reactionCard.ts and ../store.ts (saving
+ * a card to the student's deck), ../../beats/draw/DrawEditor.tsx (the drawing board),
+ * ../../demo/pathwayMap.ts (unit names), ../../app/routes.ts (links), drill.css (the look).
+ * Used by: src/game/tabs/cards/CardsTab.tsx, which shows it when the address is
+ * #/app/cards/drill/<unit>. The tests drillPenAndBank and cardsChoices also use parts of it.
+ * Stored in: localStorage, through drill.ts (its header lists the key names). The score is
+ * memory only. "Save the card" writes to the student's own deck through ../store.ts.
  */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 
@@ -26,41 +40,66 @@ import { PATHWAY_UNITS } from "../../demo/pathwayMap";
 import { drawCardFor } from "../reactionCard";
 import { decks, PERSONAL_DECK_ID } from "../store";
 import {
-  climb,
+  BANK_SORTS,
   EMPTY_TALLY,
   gradeDraw,
   gradePick,
   inBank,
   loadDrill,
+  missedAfter,
   optionsFor,
   pickNext,
   readBankOff,
+  readMissed,
+  readMode,
+  readSort,
   rightLine,
+  scoreAnswer,
+  SELF_WORDS,
+  selfVerdict,
+  sortFamilies,
   START_LADDER,
   stereoLine,
-  tallyAfter,
   topLevel,
   VERDICT_WORDS,
   whyWrong,
   writeBankOff,
+  writeMissed,
+  writeMode,
+  writeSort,
+  type AnswerMode,
+  type BankSort,
   type DrillItem,
   type DrillUnit,
   type Ladder,
+  type Missed,
+  type Score,
   type Tally,
   type Verdict,
 } from "./drill";
 import { DrillMolecule } from "./DrillMolecule";
 import { loadSandboxPair } from "./sandboxLink";
+import type { InkStroke } from "./sketch";
+import { SketchPad, SketchView } from "./SketchPad";
 import "./drill.css";
 
+// The drawing board is large, so it is fetched only when the student opens it.
 const DrawEditor = lazy(() => import("../../beats/draw/DrawEditor"));
 
+/**
+ * The small heading over "Reaction drill": the unit's name from the course map
+ * (pathwayMap.ts), or "Orgo I review" for unit 0.
+ */
 export function drillTitle(unit: string): string {
   if (unit === "u0") return "Orgo I review";
   const title = PATHWAY_UNITS.find((u) => u.id === unit)?.title;
   return title === undefined ? "Reaction drill" : title.split(" · ")[0]!;
 }
 
+/**
+ * The page. `unit` comes from the address (CardsTab.tsx reads it). It loads that unit's data,
+ * then shows the drill, a loading line, or a "no drill yet" card.
+ */
 export default function DrillScreen({ unit }: { readonly unit: string }) {
   const [data, setData] = useState<DrillUnit | null>(null);
   const [failed, setFailed] = useState(false);
@@ -76,6 +115,7 @@ export default function DrillScreen({ unit }: { readonly unit: string }) {
       live = false;
     };
   }, [unit]);
+  // Back goes to where the student came from, or to the Cards tab if this page was opened directly.
   const back = () => (window.history.length > 1 ? window.history.back() : navigate(hrefForTab("cards")));
   return (
     <div className="dr">
@@ -108,41 +148,77 @@ export default function DrillScreen({ unit }: { readonly unit: string }) {
   );
 }
 
-type Mode = "pick" | "draw";
+// The three tabs over the answer area.
+const MODE_TABS: readonly { readonly id: AnswerMode; readonly label: string }[] = [
+  { id: "pick", label: "Pick" },
+  { id: "pen", label: "Draw it" },
+  { id: "board", label: "Board" },
+];
 
+// What the student did on the current problem, once they have answered.
 interface Answered {
   readonly verdict: Verdict;
-  /** The pick's key, or null for a drawing or "show me". */
+  /** The pick's key, or null for a drawing, a sketch or "show me". */
   readonly picked: string | null;
   readonly gaveUp: boolean;
+  /** A sketch the student marked "Got it" or "Not yet" themselves. */
+  readonly self?: boolean;
 }
 
+/**
+ * The drill itself, once the data is loaded. It holds everything for one sitting: the bank,
+ * the score, the current problem and the answer in progress.
+ */
 function Drill({ data }: { readonly data: DrillUnit }) {
+  // `off` is the set of reaction types switched off in the bank. `items` are the problems still
+  // in play, and `top` is the highest level among them.
   const [off, setOff] = useState<ReadonlySet<string>>(() => readBankOff(data.unit));
   const items = useMemo(() => inBank(data, off), [data, off]);
   const top = useMemo(() => topLevel(items), [items]);
-  const [ladder, setLadder] = useState<Ladder>(START_LADDER);
-  const [tally, setTally] = useState<Tally>(EMPTY_TALLY);
+  const [score, setScore] = useState<Score>({ tally: EMPTY_TALLY, ladder: START_LADDER });
+  const { tally, ladder } = score;
+  const [missed, setMissed] = useState<Missed>(() => readMissed(data.unit));
+  const [sort, setSortState] = useState<BankSort>(readSort);
+  // Problems already shown this sitting, so none repeats until the bank runs out.
   const seen = useRef(new Set<string>());
   const rand = useRef(Math.random);
   const [item, setItem] = useState<DrillItem | null>(() => pickNext(items, START_LADDER, seen.current, null, Math.random));
-  const [mode, setMode] = useState<Mode>("pick");
+  const [mode, setModeState] = useState<AnswerMode>(readMode);
   const [choice, setChoice] = useState<string | null>(null);
   const [answered, setAnswered] = useState<Answered | null>(null);
   const [drawing, setDrawing] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [strokes, setStrokes] = useState<readonly InkStroke[]>([]);
+  const [comparing, setComparing] = useState(false);
   const dock = useRef<HTMLDivElement>(null);
+
+  // These two change the screen and also save the choice to localStorage (through drill.ts).
+  const setMode = (m: AnswerMode) => {
+    setModeState(m);
+    writeMode(m);
+  };
+  const setSort = (s: BankSort) => {
+    setSortState(s);
+    writeSort(s);
+  };
+  // Clear the answer area for a new problem.
+  const resetAnswer = () => {
+    setChoice(null);
+    setAnswered(null);
+    setStrokes([]);
+    setComparing(false);
+  };
 
   // A bank change that leaves the current problem out draws a new one.
   useEffect(() => {
     if (item === null || off.has(item.family)) {
       setItem(pickNext(items, ladder, seen.current, null, rand.current));
-      setChoice(null);
-      setAnswered(null);
+      resetAnswer();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
 
+  // Switch one reaction type on or off in the bank, and save it.
   const toggle = (family: string) => {
     const next = new Set(off);
     if (next.has(family)) next.delete(family);
@@ -150,28 +226,36 @@ function Drill({ data }: { readonly data: DrillUnit }) {
     setOff(next);
     writeBankOff(data.unit, next);
   };
+  // The All on and All off links.
   const setAll = (on: boolean) => {
     const next = new Set(on ? [] : data.families.map((f) => f.id));
     setOff(next);
     writeBankOff(data.unit, next);
   };
 
-  const finish = (verdict: Verdict, picked: string | null, gaveUp = false) => {
+  // An answer is in, however it was given. Record it, update the score and the miss counts,
+  // and show the result. It runs once per problem.
+  const finish = (verdict: Verdict, picked: string | null, gaveUp = false, self = false) => {
     if (item === null || answered !== null) return;
     const right = verdict === "right" && !gaveUp;
-    setAnswered({ verdict, picked, gaveUp });
-    setTally((t) => tallyAfter(t, right));
-    setLadder((l) => climb(l, right, top));
+    setAnswered({ verdict, picked, gaveUp, self });
+    setScore((s) => scoreAnswer(s, verdict, gaveUp, top));
+    const m = missedAfter(missed, item.family, right);
+    if (m !== missed) {
+      setMissed(m);
+      writeMissed(data.unit, m);
+    }
+    setComparing(false);
     seen.current.add(item.id);
     setSaved(false);
   };
 
+  // New problem: pick one, clear the answer area, and scroll to the top.
   const next = () => {
     const n = pickNext(items, ladder, seen.current, item?.id ?? null, rand.current);
     if (n !== null && items.every((it) => seen.current.has(it.id))) seen.current.clear();
     setItem(n);
-    setChoice(null);
-    setAnswered(null);
+    resetAnswer();
     setSaved(false);
     window.scrollTo({ top: 0 });
   };
@@ -189,6 +273,9 @@ function Drill({ data }: { readonly data: DrillUnit }) {
     };
   }, [isAnswered, item]);
 
+  // Values worked out for drawing: the current reaction type, the four choices, whether the
+  // answer was right, and whether a card can be saved (only after a miss, and not for the
+  // reaction types that come from the sandbox).
   const fam = item === null ? null : data.families.find((f) => f.id === item.family) ?? null;
   const options = useMemo(() => (item === null ? [] : optionsFor(item)), [item]);
   const right = answered !== null && answered.verdict === "right" && !answered.gaveUp;
@@ -197,10 +284,10 @@ function Drill({ data }: { readonly data: DrillUnit }) {
   return (
     <>
       <Tallies tally={tally} ladder={ladder} top={top} />
-      <Bank data={data} off={off} onToggle={toggle} onAll={setAll} />
+      <Bank data={data} off={off} missed={missed} sort={sort} onSort={setSort} onToggle={toggle} onAll={setAll} />
       {item === null || fam === null ? (
         <section className="dr-card dr-empty">
-          <p>Your bank is empty. Turn on at least one reaction above.</p>
+          <p>Turn on at least one reaction above.</p>
         </section>
       ) : (
         <>
@@ -255,15 +342,28 @@ function Drill({ data }: { readonly data: DrillUnit }) {
 
           {answered === null ? (
             <section className="dr-card dr-answer" aria-label="Your answer">
-              <div className="dr-switch" role="tablist" aria-label="How to answer">
-                <button type="button" role="tab" aria-selected={mode === "pick"} onClick={() => setMode("pick")}>
-                  Pick
-                </button>
-                <button type="button" role="tab" aria-selected={mode === "draw"} onClick={() => setMode("draw")}>
-                  Draw
-                </button>
-              </div>
-              {mode === "pick" ? (
+              {!comparing && (
+                <div className="dr-switch" role="tablist" aria-label="How to answer">
+                  {MODE_TABS.map((t) => (
+                    <button key={t.id} type="button" role="tab" aria-selected={mode === t.id} onClick={() => setMode(t.id)}>
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {mode === "pen" ? (
+                comparing ? (
+                  <>
+                    <p className="dr-ask">Does yours match? It counts like a pick.</p>
+                    <SketchCompare item={item} strokes={strokes} />
+                  </>
+                ) : (
+                  <>
+                    <p className="dr-ask">Sketch the main product, then check it.</p>
+                    <SketchPad strokes={strokes} onStrokes={setStrokes} />
+                  </>
+                )
+              ) : mode === "pick" ? (
                 <>
                   <p className="dr-ask">Pick the main product.</p>
                   <div className="dr-options" role="radiogroup" aria-label="Choices">
@@ -292,7 +392,7 @@ function Drill({ data }: { readonly data: DrillUnit }) {
               )}
             </section>
           ) : (
-            <Result item={item} answered={answered} options={options} saved={saved} canSave={canSave} sandboxPair={sandboxPair} onSave={() => {
+            <Result item={item} answered={answered} options={options} saved={saved} canSave={canSave} sandboxPair={sandboxPair} sketch={answered.self ? strokes : undefined} onSave={() => {
               const card = drawCardFor(item.family, new Date());
               if (card !== null) {
                 decks.saveCard(card, PERSONAL_DECK_ID);
@@ -302,12 +402,25 @@ function Drill({ data }: { readonly data: DrillUnit }) {
           )}
 
           <div className="dr-dock" ref={dock}>
-            {answered === null ? (
+            {answered === null && mode === "pen" && comparing ? (
+              <>
+                <button type="button" className="ct-btn ct-btn--white dr-dock__half" onClick={() => finish(selfVerdict(false), null, false, true)}>
+                  Not yet
+                </button>
+                <button type="button" className="ct-btn ct-btn--good dr-dock__half" onClick={() => finish(selfVerdict(true), null, false, true)}>
+                  Got it
+                </button>
+              </>
+            ) : answered === null ? (
               <>
                 <button type="button" className="ct-btn ct-btn--ghost" onClick={() => finish("wrong", null, true)}>
                   Show me
                 </button>
-                {mode === "pick" ? (
+                {mode === "pen" ? (
+                  <button type="button" className="ct-btn dr-dock__main" disabled={strokes.length === 0} onClick={() => setComparing(true)}>
+                    Check
+                  </button>
+                ) : mode === "pick" ? (
                   <button type="button" className="ct-btn dr-dock__main" disabled={choice === null} onClick={() => choice !== null && finish(gradePick(item, choice), choice)}>
                     Check
                   </button>
@@ -338,6 +451,7 @@ function Drill({ data }: { readonly data: DrillUnit }) {
   );
 }
 
+/** The three numbers at the top: right of tried, the streak, and the level. */
 function Tallies({ tally, ladder, top }: { readonly tally: Tally; readonly ladder: Ladder; readonly top: number }) {
   return (
     <section className="dr-tally" aria-label="Your run">
@@ -363,40 +477,104 @@ function Tallies({ tally, ladder, top }: { readonly tally: Tally; readonly ladde
   );
 }
 
-function Bank({ data, off, onToggle, onAll }: { readonly data: DrillUnit; readonly off: ReadonlySet<string>; readonly onToggle: (id: string) => void; readonly onAll: (on: boolean) => void }) {
-  const on = data.families.length - data.families.filter((f) => off.has(f.id)).length;
+/** The sketch and the real product side by side, for the student to mark. */
+function SketchCompare({ item, strokes }: { readonly item: DrillItem; readonly strokes: readonly InkStroke[] }) {
   return (
-    <details className="dr-card dr-bank" open={typeof window !== "undefined" && window.matchMedia?.("(min-width: 768px)").matches}>
+    <div className="dr-compare">
+      <figure className="dr-compare__cell">
+        <SketchView strokes={strokes} />
+        <figcaption>Yours</figcaption>
+      </figure>
+      <figure className="dr-compare__cell dr-compare__cell--answer">
+        <DrillMolecule mol={item.products[0]!} label="the product" />
+        <figcaption>The product</figcaption>
+      </figure>
+    </div>
+  );
+}
+
+/**
+ * The reaction bank: a fold-out list of the unit's reaction types, each with an on/off
+ * switch. Exported so a test can draw it alone.
+ */
+export function Bank({
+  data,
+  off,
+  missed,
+  sort,
+  onSort,
+  onToggle,
+  onAll,
+  open,
+}: {
+  readonly data: DrillUnit;
+  readonly off: ReadonlySet<string>;
+  readonly missed: Missed;
+  readonly sort: BankSort;
+  readonly onSort: (s: BankSort) => void;
+  readonly onToggle: (id: string) => void;
+  readonly onAll: (on: boolean) => void;
+  /** Start open; by default it opens on a wide screen and stays folded on a phone. */
+  readonly open?: boolean;
+}) {
+  const on = data.families.length - data.families.filter((f) => off.has(f.id)).length;
+  const rows = sortFamilies(data.families, sort, missed);
+  return (
+    <details className="dr-card dr-bank" open={open ?? (typeof window !== "undefined" && window.matchMedia?.("(min-width: 768px)").matches)}>
       <summary className="dr-bank__head">
         <span className="dr-bank__title">Reaction bank</span>
         <span className="dr-bank__count">
           {on} of {data.families.length} on
         </span>
       </summary>
-      <div className="dr-bank__all">
-        <button type="button" className="dr-link" onClick={() => onAll(true)}>
-          All on
-        </button>
-        <button type="button" className="dr-link" onClick={() => onAll(false)}>
-          All off
-        </button>
+      <div className="dr-bank__bar">
+        <div className="dr-bank__all">
+          <button type="button" className="dr-link" onClick={() => onAll(true)}>
+            All on
+          </button>
+          <button type="button" className="dr-link" onClick={() => onAll(false)}>
+            All off
+          </button>
+        </div>
+        <label className="dr-bank__sort">
+          <span>Sort</span>
+          <select value={sort} onChange={(e) => onSort(e.target.value as BankSort)}>
+            {BANK_SORTS.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
-      <ul className="dr-bank__list">
-        {data.families.map((f) => (
-          <li key={f.id}>
-            <button type="button" className={`dr-chip${off.has(f.id) ? "" : " is-on"}`} aria-pressed={!off.has(f.id)} onClick={() => onToggle(f.id)}>
-              <span className="dr-chip__box" aria-hidden="true">
-                {off.has(f.id) ? "" : "✓"}
-              </span>
-              {f.name}
-            </button>
-          </li>
-        ))}
+      <ul className="dr-bank__list" aria-label="Reaction types">
+        {rows.map((f) => {
+          const isOn = !off.has(f.id);
+          const miss = missed[f.id] ?? 0;
+          return (
+            <li key={f.id}>
+              <button type="button" className={`dr-row${isOn ? " is-on" : ""}`} aria-pressed={isOn} onClick={() => onToggle(f.id)}>
+                <span className="dr-row__text">
+                  <span className="dr-row__name">{f.name}</span>
+                  <span className="dr-row__meta">
+                    {f.count} {f.count === 1 ? "problem" : "problems"}
+                    {miss > 0 && ` · missed ${miss}`}
+                  </span>
+                </span>
+                <span className="dr-row__switch" aria-hidden="true" />
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </details>
   );
 }
 
+/**
+ * The card shown after an answer: the headline, why a wrong pick was wrong, the product, and
+ * the Save and Sandbox buttons. Exported for the tests.
+ */
 export function Result({
   item,
   answered,
@@ -404,8 +582,11 @@ export function Result({
   saved,
   canSave,
   sandboxPair = null,
+  sketch,
   onSave,
 }: {
+  /** The student's sketch, shown small beside the verdict after a self-marked "Draw it". */
+  readonly sketch?: readonly InkStroke[];
   readonly item: DrillItem;
   readonly answered: Answered;
   readonly options: ReturnType<typeof optionsFor>;
@@ -420,9 +601,15 @@ export function Result({
   const stereo = stereoLine(item);
   return (
     <section className={`dr-card dr-result ${right ? "is-right" : "is-wrong"}`} aria-live="polite">
-      <h2 className="dr-result__title">{answered.gaveUp ? "Here it is." : VERDICT_WORDS[answered.verdict]}</h2>
+      <h2 className="dr-result__title">{answered.gaveUp ? "Here it is." : answered.self === true ? SELF_WORDS[right ? "right" : "wrong"] : VERDICT_WORDS[answered.verdict]}</h2>
       {!right && picked !== null && picked.why !== null && <p className="dr-result__why">{whyWrong(item, picked.why, picked.from)}</p>}
-      {!right && answered.picked === null && !answered.gaveUp && answered.verdict === "wrong" && <p className="dr-result__why">Look again at which bonds break and form.</p>}
+      {!right && answered.picked === null && !answered.gaveUp && answered.verdict === "wrong" && answered.self !== true && <p className="dr-result__why">Look again at which bonds break and form.</p>}
+      {sketch !== undefined && sketch.length > 0 && (
+        <div className="dr-result__sketch">
+          <SketchView strokes={sketch} />
+          <span>Your sketch</span>
+        </div>
+      )}
       <p>{rightLine(item)}</p>
       {stereo !== null && <p className="dr-result__stereo">{stereo}</p>}
       {item.products.length > 1 && (
@@ -458,11 +645,16 @@ export function Result({
   );
 }
 
+/**
+ * The full-screen drawing board. "Check my product" reads the drawing as an InChI (a text
+ * code for a molecule) and hands it back to be graded.
+ */
 function DrawSheet({ onClose, onInchi }: { readonly onClose: () => void; readonly onInchi: (inchi: string) => void }) {
   const reader = useRef<DrawReader | null>(null);
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  // Read the drawing. An empty board or an unreadable drawing gets a message, not a grade.
   const use = async () => {
     if (reader.current === null) return;
     setBusy(true);
@@ -470,7 +662,7 @@ function DrawSheet({ onClose, onInchi }: { readonly onClose: () => void; readonl
     const inchi = await reader.current.inchi();
     setBusy(false);
     if (inchi === "") return setMsg("Draw a molecule first.");
-    if (inchi === null) return setMsg("I can't read that drawing. Check every atom has the right bonds.");
+    if (inchi === null) return setMsg("Could not read that drawing. Check every atom has the right bonds.");
     onInchi(inchi);
   };
   return (

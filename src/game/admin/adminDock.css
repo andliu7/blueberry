@@ -1,0 +1,163 @@
+/*
+ * The admin's phone dock and More sheet (AdminDock.tsx). Phone only: from 900px the
+ * sidebar takes over and none of this draws. On a phone the old top strip is hidden,
+ * since the dock carries every link it had.
+ *
+ * Where you see it: any #/app/admin/... page on a screen narrower than 900px.
+ * Used by: AdminDock.tsx only (it imports this file). Its own classes start with "ad".
+ * Points to: it also restyles three classes that belong to adminHome.css (the page frame,
+ * the sidebar and the main area), so the dock has room and the old strip goes away.
+ */
+
+/* Off by default. The phone rules below switch these three on. */
+.ad-dock,
+.ad-scrim,
+.ad-sheet {
+  display: none;
+}
+
+@media (max-width: 899.98px) {
+  .ah {
+    --ah-dock-h: 64px;
+  }
+  /* The top strip's links all live in the dock now. */
+  .ah > .ah-nav {
+    display: none;
+  }
+  .ah-main {
+    padding-bottom: calc(var(--ah-dock-h) + 1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* The dock: a bar pinned to the bottom edge. */
+  .ad-dock {
+    position: fixed;
+    z-index: 30;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: calc(var(--ah-dock-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0 0.25rem env(safe-area-inset-bottom, 0px);
+    border-top: 2px solid var(--bb-border);
+    background: var(--bb-background);
+    font-family: var(--font-display);
+  }
+  .ad-dock__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--bb-muted-foreground);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ad-dock__item svg {
+    padding: 2px 14px;
+    width: 52px;
+    height: 28px;
+    border-radius: 999px;
+    box-sizing: border-box;
+    transition: background-color 160ms;
+  }
+  .ad-dock__item:active svg {
+    transform: scale(0.92);
+  }
+  .ad-dock__item[aria-current="page"],
+  .ad-dock__item[data-current="true"],
+  .ad-dock__item[aria-expanded="true"] {
+    color: var(--bb-primary-ink);
+  }
+  .ad-dock__item[aria-current="page"] svg,
+  .ad-dock__item[data-current="true"] svg,
+  .ad-dock__item[aria-expanded="true"] svg {
+    background: color-mix(in oklab, var(--bb-primary) 14%, var(--bb-background));
+  }
+  .ad-dock__item:focus-visible,
+  .ad-sheet__link:focus-visible,
+  .ad-sheet__close:focus-visible {
+    outline: 3px solid var(--bb-ring);
+    outline-offset: -3px;
+    border-radius: 0.75rem;
+  }
+
+  /* The dimmed layer behind the More sheet. A tap on it closes the sheet. */
+  .ad-scrim {
+    position: fixed;
+    z-index: 44;
+    inset: 0;
+    display: block;
+    background: rgb(16 24 39 / 0.35);
+  }
+  /* The More sheet, which rises from the bottom edge. */
+  .ad-sheet {
+    position: fixed;
+    z-index: 45;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    padding: 0.5rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border: 2px solid var(--bb-border);
+    border-bottom: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--bb-card);
+    font-family: var(--font-display);
+  }
+  .ad-sheet__grip {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 0.5rem;
+    border-radius: 999px;
+    background: var(--bb-border);
+  }
+  .ad-sheet ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ad-sheet__link {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 52px;
+    padding: 0 0.75rem;
+    border-radius: 0.75rem;
+    color: var(--bb-foreground);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ad-sheet__link:active,
+  .ad-sheet__link[aria-current="page"] {
+    background: color-mix(in oklab, var(--bb-primary) 12%, var(--bb-card));
+    color: var(--bb-primary-ink);
+  }
+  .ad-sheet__close {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 0.5rem;
+    border: 2px solid var(--bb-border);
+    border-radius: 0.75rem;
+    background: transparent;
+    color: var(--bb-foreground);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-dock__item svg {
+    transition: none;
+  }
+}

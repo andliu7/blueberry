@@ -1,0 +1,503 @@
+/**
+ * The mechanism player (PLAN.md piece C): opened from the "Mechanism" button
+ * on a highlighted wheel path. Default export so the wheel loads it with
+ * React.lazy; nothing here is in the wheel's first chunk.
+ *
+ * Works for every reaction in a group file: it reads `variants[variant]` and
+ * plays whatever `mechanism` says. Steps come from the generator (RDKit states
+ * and derived arrows); a condition switch appears when a spoke has more than
+ * one condition set (acid and base); an `unknown` mechanism shows its one
+ * honest line; a variant with no reaction shows its `none` line.
+ *
+ * Structure, for whoever reads this next:
+ *   - playerModel.ts is the clock (pure). This file runs requestAnimationFrame
+ *     and hands the model real milliseconds; every control is a model call.
+ *   - skeletalScene.ts is the drawing (pure). SkeletalStep renders one frame.
+ *   - useElementSize measures the canvas so the drawing is laid out in real
+ *     pixels (text stays at least 12 px on a 390 px phone).
+ */
+
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+// The house .ct-btn keys. CardsTab already loads this sheet; importing it here keeps the
+// player styled wherever it mounts (the dev preview, a later route), and Vite dedupes it.
+import "../../tabs/cards/cardsTab.css";
+import "./mechanism.css";
+import {
+  buildTimeline,
+  displayProgress,
+  frameAt,
+  goToStep,
+  hasResonance,
+  inLead,
+  initialPlayer,
+  LEAD_MS,
+  nextStep,
+  prevStep,
+  seek,
+  setSpeed,
+  SPEEDS,
+  tick,
+  togglePlay,
+  type PlayerState,
+} from "./playerModel";
+import { buildMechanismScenes, lerpBox, medianBondLength, padBox, PHASE, playerCamera, staticScene, type Box, type SkeletalScene } from "./skeletalScene";
+import { SkeletalStep } from "./SkeletalStep";
+import type { ResonanceForm, WheelGroup, WheelMechanism, WheelVariant } from "./types";
+import { smoothstep } from "../../render/layout/vec";
+
+export interface MechanismPlayerProps {
+  readonly group: WheelGroup;
+  readonly reactionId: string;
+  readonly variantId: string;
+  readonly reducedMotion: boolean;
+  readonly onClose: () => void;
+}
+
+/** Plain words for each step kind, shown above the caption. */
+const KIND_WORDS: Readonly<Record<string, string>> = {
+  nucleophilic_attack: "Attack",
+  proton_transfer: "Proton transfer",
+  leaving_group_departure: "Leaving group leaves",
+  ring_closure: "Ring closes",
+  ring_opening: "Ring opens",
+  electron_delocalisation: "Electrons shift",
+  pericyclic_step: "One concerted step",
+  concerted_substitution: "Concerted substitution",
+  concerted_elimination: "Concerted elimination",
+  hydride_shift: "Hydride shift",
+  alkyl_shift: "Group shift",
+  pi_bond_attack: "Pi bond attacks",
+  tautomerisation: "Tautomer shift",
+};
+
+export function kindWords(kind: string): string {
+  return KIND_WORDS[kind] ?? kind.replace(/_/g, " ");
+}
+
+const CONTRIBUTES: Readonly<Record<ResonanceForm["contributes"], string>> = {
+  major: "Major",
+  minor: "Minor",
+  none: "Doesn't count",
+};
+
+function useElementSize<T extends HTMLElement>(fallback: { w: number; h: number }) {
+  const ref = useRef<T | null>(null);
+  const [size, setSize] = useState(fallback);
+  useEffect(() => {
+    const el = ref.current;
+    if (el === null) return;
+    const read = () => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) setSize({ w: Math.round(r.width), h: Math.round(r.height) });
+    };
+    read();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, size] as const;
+}
+
+function isVariant(v: unknown): v is WheelVariant {
+  return typeof v === "object" && v !== null && "mechanism" in v;
+}
+
+export default function MechanismPlayer({ group, reactionId, variantId, reducedMotion, onClose }: MechanismPlayerProps) {
+  const reaction = group.reactions.find((r) => r.id === reactionId);
+  const variantDef = group.variants.find((v) => v.id === variantId);
+  const variant = reaction?.variants[variantId];
+  const conditions: readonly WheelMechanism[] =
+    isVariant(variant) && "conditions" in variant.mechanism ? variant.mechanism.conditions : [];
+  const [condIndex, setCondIndex] = useState(0);
+  const mech = conditions[Math.min(condIndex, conditions.length - 1)];
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        // Capture phase and stop: Esc closes the player only, the wheel keeps its highlighted path.
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onClose]);
+
+  let body: ReactNode;
+  if (reaction === undefined || variant === undefined) {
+    body = <p className="rxw-mp-honest">This reaction is not in this group.</p>;
+  } else if (!isVariant(variant)) {
+    body = <p className="rxw-mp-honest">{variant.none}</p>;
+  } else if ("unknown" in variant.mechanism) {
+    body = <p className="rxw-mp-honest">{variant.mechanism.unknown}</p>;
+  } else if ("pending" in variant.mechanism || mech === undefined) {
+    body = <p className="rxw-mp-honest">The steps for this reaction are not drawn yet.</p>;
+  } else {
+    body = (
+      <>
+        {conditions.length > 1 ? (
+          <div className="rxw-mp-conds" role="tablist" aria-label="Conditions">
+            {conditions.map((c, i) => (
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                aria-selected={i === condIndex}
+                className="rxw-mp-cond"
+                onClick={() => setCondIndex(i)}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        <MechanismTimeline key={`${reactionId}:${variantId}:${mech.id}`} mech={mech} reducedMotion={reducedMotion} />
+      </>
+    );
+  }
+
+  const style = { "--rxw-mp-accent": `var(--rxw-mp-fam)` } as CSSProperties;
+  return (
+    <div className="rxw-mp" data-family={reaction?.family} role="dialog" aria-modal="true" aria-labelledby="rxw-mp-title" style={style}>
+      <div className="rxw-mp__inner">
+        <header className="rxw-mp-head">
+          <div className="rxw-mp-head__text">
+            <p className="rxw-mp-head__eyebrow">
+              Mechanism{variantDef !== undefined ? ` · ${variantDef.label}` : ""}
+              {mech !== undefined && conditions.length === 1 ? ` · ${mech.label}` : ""}
+            </p>
+            <h2 id="rxw-mp-title" className="rxw-mp-head__title">
+              {reaction?.name ?? "Mechanism"}
+            </h2>
+          </div>
+          <button ref={closeRef} type="button" className="rxw-mp-close" aria-label="Close mechanism" onClick={onClose}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+              <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+            </svg>
+          </button>
+        </header>
+        {body}
+      </div>
+    </div>
+  );
+}
+
+export { MIN_READABLE_BOND_PX } from "./skeletalScene";
+
+export function MechanismTimeline({ mech, reducedMotion }: { readonly mech: WheelMechanism; readonly reducedMotion: boolean }) {
+  const steps = mech.steps;
+  const startForms = mech.startForms !== undefined && mech.startForms.length > 1 ? mech.startForms : null;
+  const tl = useMemo(() => buildTimeline(steps, startForms === null ? 0 : LEAD_MS), [steps, startForms]);
+  // Each molecule moves as little as it can between steps (no turning or swapping sides mid-glide), and a
+  // by-product that has left (a spent water) fades out instead of lingering.
+  const scenes = useMemo(() => buildMechanismScenes(steps), [steps]);
+  const [state, setState] = useState<PlayerState>(() => initialPlayer(reducedMotion));
+  const [canvasRef, size] = useElementSize<HTMLDivElement>({ w: 358, h: 300 });
+  // The camera. The whole step when it fits at a readable size; otherwise (a phone, a step with
+  // a spare reagent across the bench) only the species the arrows touch, bystanders cut at the edge.
+  const cam = useMemo(() => playerCamera(scenes, size.w), [scenes, size.w]);
+  const boxes = cam.boxes;
+
+  // The clock: requestAnimationFrame while playing, handing the model real milliseconds.
+  useEffect(() => {
+    if (!state.playing) return;
+    let raf = 0;
+    let last = performance.now();
+    const loop = (now: number) => {
+      const dt = now - last;
+      last = now;
+      setState((s) => tick(tl, s, dt));
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [state.playing, tl]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (e.key === " " && tag !== "BUTTON" && tag !== "INPUT") {
+        e.preventDefault();
+        setState((s) => togglePlay(tl, s));
+      } else if (e.key === "ArrowRight" && tag !== "INPUT") {
+        e.preventDefault();
+        setState((s) => nextStep(tl, s));
+      } else if (e.key === "ArrowLeft" && tag !== "INPUT") {
+        e.preventDefault();
+        setState((s) => prevStep(tl, s));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [tl]);
+
+  // One canvas height for the whole mechanism, from its tallest step, so nothing below it jumps between steps.
+  const maxBond = cam.maxBondPx;
+  const canvasH = cam.heightPx;
+
+  const frame = frameAt(tl, state.t);
+  const step = steps[frame.index]!;
+  const lead = inLead(tl, state.t);
+  const shownProgress = displayProgress(frame.progress, reducedMotion, lead);
+  // The camera moves on a still picture, before the arrows start to draw (PHASE.drawFrom).
+  const camera: Box =
+    reducedMotion || frame.index === 0
+      ? boxes[frame.index]!
+      : lerpBox(boxes[frame.index - 1]!, boxes[frame.index]!, smoothstep(0, PHASE.drawFrom, frame.progress));
+  // The start forms card shows in the lead and through step 1, and comes back whenever step 1 is replayed.
+  const showStart = startForms !== null && frame.index === 0 && (lead || frame.progress < 1);
+  const atEnd = frame.progress >= 1;
+  const showForms = atEnd && hasResonance(step);
+  const atTotalEnd = state.t >= tl.total;
+
+  return (
+    <>
+      <div className="rxw-mp-stage">
+        <div className="rxw-mp-canvas" ref={canvasRef} style={{ height: canvasH }}>
+          <SkeletalStep
+            scene={scenes[frame.index]!}
+            progress={shownProgress}
+            reducedMotion={reducedMotion}
+            box={camera}
+            widthPx={size.w}
+            heightPx={canvasH}
+            maxBondPx={maxBond}
+            label={lead ? `Before step 1: ${mech.startCaption ?? ""}` : `Step ${frame.index + 1}: ${step.caption}`}
+          />
+        </div>
+        <div className="rxw-mp-caption" aria-live="polite">
+          {lead ? (
+            <>
+              <p className="rxw-mp-caption__kicker">Before step 1 · Resonance forms</p>
+              <p className="rxw-mp-caption__text">{mech.startCaption}</p>
+            </>
+          ) : (
+            <>
+              <p className="rxw-mp-caption__kicker">
+                Step {frame.index + 1} of {steps.length} · {kindWords(step.kind)}
+              </p>
+              <p className="rxw-mp-caption__text">{step.caption}</p>
+            </>
+          )}
+        </div>
+        {mech.note !== undefined ? <p className="rxw-mp-note">{mech.note}</p> : null}
+      </div>
+
+      <div className="rxw-mp-controls">
+        <input
+          className="rxw-mp-scrub"
+          type="range"
+          min={0}
+          max={tl.total}
+          step={10}
+          value={Math.round(state.t)}
+          aria-label="Scrub through the mechanism"
+          aria-valuetext={`Step ${frame.index + 1} of ${steps.length}`}
+          onChange={(e) => {
+            // Read now: the event's target is gone by the time a state updater runs.
+            const t = Number(e.currentTarget.value);
+            setState((s) => seek(tl, s, t));
+          }}
+        />
+        <div className="rxw-mp-steps" role="group" aria-label="Steps">
+          {startForms !== null ? (
+            <button
+              type="button"
+              className="rxw-mp-formsdot"
+              aria-current={lead ? "step" : undefined}
+              aria-label="Before step 1: resonance forms"
+              onClick={() => setState((st) => seek(tl, st, 0))}
+            >
+              Forms
+            </button>
+          ) : null}
+          {steps.map((s, i) => (
+            <button
+              key={s.id}
+              type="button"
+              className="rxw-mp-stepdot"
+              aria-current={i === frame.index && !lead ? "step" : undefined}
+              data-done={i < frame.index || (i === frame.index && atEnd) ? "" : undefined}
+              aria-label={`Step ${i + 1}: ${kindWords(s.kind)}`}
+              onClick={() => setState((st) => goToStep(tl, st, i))}
+            >
+              {i + 1}
+            </button>
+          ))}
+        </div>
+        <div className="rxw-mp-keys">
+          <button type="button" className="ct-btn ct-btn--white rxw-mp-key" aria-label="Previous step" onClick={() => setState((s) => prevStep(tl, s))}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+              <path d="M6 5 V19 M19 5 L9 12 L19 19 Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="ct-btn rxw-mp-key rxw-mp-key--main"
+            aria-label={state.playing ? "Pause" : atTotalEnd ? "Play again" : "Play"}
+            onClick={() => setState((s) => togglePlay(tl, s))}
+          >
+            {state.playing ? (
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+                <path d="M7 5 H10 V19 H7 Z M14 5 H17 V19 H14 Z" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+                <path d="M7 4.5 L19 12 L7 19.5 Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+              </svg>
+            )}
+            <span>{state.playing ? "Pause" : atTotalEnd ? "Again" : "Play"}</span>
+          </button>
+          <button type="button" className="ct-btn ct-btn--white rxw-mp-key" aria-label="Next step" onClick={() => setState((s) => nextStep(tl, s))}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+              <path d="M18 5 V19 M5 5 L15 12 L5 19 Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <div className="rxw-mp-speed" role="group" aria-label="Speed">
+            {SPEEDS.map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                className="rxw-mp-speed__opt"
+                aria-pressed={state.speed === sp}
+                onClick={() => setState((s) => setSpeed(s, sp))}
+              >
+                {sp === 0.5 ? "½×" : `${sp}×`}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {showStart ? <ResonancePanel key="start" forms={startForms} title="Before step 1: resonance forms" /> : null}
+      {showForms && step.resonance !== undefined ? <ResonancePanel key={step.id} forms={step.resonance} /> : null}
+      {!showForms && !showStart && hasResonance(step) ? (
+        <p className="rxw-mp-later">Resonance forms appear when this step ends.</p>
+      ) : null}
+    </>
+  );
+}
+
+/** Forms of each species, side by side with resonance arrows, each with its chip and its why. */
+export function ResonancePanel({ forms, title = "Resonance forms" }: { readonly forms: readonly ResonanceForm[]; readonly title?: string }) {
+  const groups = useMemo(() => {
+    const m = new Map<string, ResonanceForm[]>();
+    for (const f of forms) {
+      const l = m.get(f.species.id);
+      if (l === undefined) m.set(f.species.id, [f]);
+      else l.push(f);
+    }
+    return [...m.values()].filter((g) => g.length > 1);
+  }, [forms]);
+  return (
+    <section className="rxw-mp-res" aria-label="Resonance forms">
+      <h3 className="rxw-mp-res__title">{title}</h3>
+      {groups.map((g) => (
+        <ResonanceGroup key={g[0]!.species.id} forms={g} />
+      ))}
+    </section>
+  );
+}
+
+const CARD_H = 150;
+
+/**
+ * One resonance form, drawn at the card's real width. Measuring (rather than
+ * scaling a fixed-size SVG with CSS) keeps every form in a row at the same
+ * bond length and keeps atom letters at 12 px or more on a 390 px phone.
+ */
+function FormDrawing({
+  scene,
+  progress,
+  box,
+  label,
+  bondPx,
+  onWidth,
+}: {
+  readonly scene: SkeletalScene;
+  readonly progress: number;
+  readonly box: Box;
+  readonly label: string;
+  /** The group's shared bond length, so every form in a row is drawn at one size. */
+  readonly bondPx: number;
+  readonly onWidth: (w: number) => void;
+}) {
+  const [ref, size] = useElementSize<HTMLDivElement>({ w: 160, h: CARD_H });
+  useEffect(() => onWidth(size.w), [size.w, onWidth]);
+  return (
+    <div ref={ref} className="rxw-mp-res__draw">
+      <SkeletalStep scene={scene} progress={progress} reducedMotion box={box} widthPx={size.w} heightPx={CARD_H} maxBondPx={bondPx} label={label} className="rxw-mp-res__svg" />
+    </div>
+  );
+}
+
+function ResonanceGroup({ forms }: { readonly forms: readonly ResonanceForm[] }) {
+  // The arrows on the first (drawn) form are the ones that lead to the selected form.
+  const [selected, setSelected] = useState(1);
+  const target = forms[Math.min(selected, forms.length - 1)]!;
+  const unit = useMemo(() => medianBondLength(forms.map((f) => ({ species: [f.species] }))), [forms]);
+  const box = useMemo(() => {
+    const scenes = forms.map((f) => staticScene(f.species, [], unit));
+    const b = scenes.reduce((acc, sc) => ({
+      minX: Math.min(acc.minX, sc.box.minX),
+      maxX: Math.max(acc.maxX, sc.box.maxX),
+      minY: Math.min(acc.minY, sc.box.minY),
+      maxY: Math.max(acc.maxY, sc.box.maxY),
+    }), scenes[0]!.box);
+    return padBox(b, 0.7);
+  }, [forms, unit]);
+  // One bond length for the whole row: the narrowest card's fit. A card that also holds the resonance
+  // arrow is narrower, and drawing each at its own fit made the minor form look smaller than the major.
+  const [widths, setWidths] = useState<Readonly<Record<number, number>>>({});
+  const reporters = useMemo(
+    () => forms.map((_, i) => (w: number) => setWidths((m) => (m[i] === w ? m : { ...m, [i]: w }))),
+    [forms],
+  );
+  const bw = Math.max(box.maxX - box.minX, 0.5);
+  const bh = Math.max(box.maxY - box.minY, 0.5);
+  const known = Object.values(widths);
+  const bondPx = Math.min(40, CARD_H / bh, ...(known.length > 0 ? known.map((w) => w / bw) : [40]));
+  return (
+    <div className="rxw-mp-res__row">
+      {forms.map((f, i) => (
+        <div key={i} className="rxw-mp-res__item">
+          {i > 0 ? (
+            <svg className="rxw-mp-res__arrow" viewBox="0 0 40 16" width="40" height="16" aria-label="resonance arrow">
+              <path d="M4 8 H36 M4 8 L10 3 M4 8 L10 13 M36 8 L30 3 M36 8 L30 13" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          ) : null}
+          <button
+            type="button"
+            className="rxw-mp-res__card"
+            data-contributes={f.contributes}
+            aria-pressed={i === 0 ? undefined : i === selected}
+            disabled={i === 0}
+            onClick={() => setSelected(i)}
+          >
+            <FormDrawing
+              scene={i === 0 ? staticScene(f.species, target.arrows, unit) : staticScene(f.species, [], unit)}
+              progress={i === 0 && target.arrows.length > 0 ? PHASE.still : 1}
+              box={box}
+              label={`${CONTRIBUTES[f.contributes]} resonance form`}
+              bondPx={bondPx}
+              onWidth={reporters[i]!}
+            />
+            <span className="rxw-mp-chip" data-contributes={f.contributes}>
+              {CONTRIBUTES[f.contributes]}
+            </span>
+            <span className="rxw-mp-res__why">{f.why}</span>
+            {i === 0 ? <span className="rxw-mp-res__hint">Drawn above. Arrows lead to the form you pick.</span> : null}
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+

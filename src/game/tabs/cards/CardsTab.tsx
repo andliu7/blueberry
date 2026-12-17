@@ -19,6 +19,10 @@
  *   #/app/cards/section/<unit>/<key>/<mode>
  *                                     a premade section deck (SectionDecks.tsx,
  *                                     cards/sections/sectionRoute.ts)
+ *   #/app/cards/wheel[/<group>[/<reactionId>]]
+ *                                     the reaction types picker, one group's
+ *                                     wheel, a lit path (ReactionTypes.tsx; the
+ *                                     wheel and its data are lazy chunks)
  * The review run (cards/ui Run.tsx) is an overlay over whichever screen
  * started it, as before.
  *
@@ -45,10 +49,11 @@ import { Run } from "../../cards/ui/Run";
 import { useDeckSnapshot } from "../../cards/ui/useDeck";
 import { useReducedMotion } from "../../app/hooks";
 import { progress } from "../../app/progress";
-import { hrefForTab, parseDrillRoute, parseRevisitRoute } from "../../app/routes";
+import { hrefForTab, parseDrillRoute, parseRevisitRoute, parseWheelRoute } from "../../app/routes";
 import { navigate, useHashRoute } from "../../app/useHashRoute";
 import { loadMistakes } from "../trainer/mistakes";
 import { CardsShelf } from "./CardsShelf";
+import { ReactionTypePicker, ReactionTypeView } from "./ReactionTypes";
 import { DeckSet } from "./DeckSet";
 import { isStudyMode, type StudyMode } from "./studyModel";
 import { creditLearn } from "./learnModel";
@@ -73,6 +78,8 @@ const STUDY_MODES_FULL_SCREEN: ReadonlySet<string> = new Set(["learn", "test", "
 /** True on a deck's or section deck's study mode, and on a drill: the screens with answer controls at the bottom. */
 export function isStudying(rest: readonly string[]): boolean {
   if (parseDrillRoute(rest) !== null) return true;
+  // A group's wheel is a full screen task too: its path card docks to the bottom edge on a phone.
+  if (parseWheelRoute(rest)?.group != null) return true;
   const section = parseSectionRoute(rest);
   if (section !== null) return section.mode !== undefined && STUDY_MODES_FULL_SCREEN.has(section.mode);
   return rest[0] === "deck" && rest[1] !== undefined && rest[2] !== undefined && STUDY_MODES_FULL_SCREEN.has(rest[2]);
@@ -85,7 +92,7 @@ export function isStudying(rest: readonly string[]): boolean {
  * shelf keeps it: that is where the student checks them.
  */
 export function isSetPage(rest: readonly string[]): boolean {
-  if (parseDrillRoute(rest) !== null || parseSectionRoute(rest) !== null) return true;
+  if (parseDrillRoute(rest) !== null || parseSectionRoute(rest) !== null || parseWheelRoute(rest) !== null) return true;
   return rest[0] === "deck" && rest[1] !== undefined;
 }
 
@@ -128,8 +135,16 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
   const section = parseSectionRoute(rest);
   const drillUnit = parseDrillRoute(rest);
   const revisit = parseRevisitRoute(rest);
+  const wheel = parseWheelRoute(rest);
   let body;
-  if (revisit !== null) {
+  if (wheel !== null) {
+    body =
+      wheel.group === null ? (
+        <ReactionTypePicker />
+      ) : (
+        <ReactionTypeView key={wheel.group} groupId={wheel.group} reactionId={wheel.reactionId} reducedMotion={reducedMotion} />
+      );
+  } else if (revisit !== null) {
     body = (
       <Suspense fallback={null}>
         <RevisitScreen key={revisit} skill={revisit === "" ? null : revisit} reducedMotion={reducedMotion} />
@@ -211,7 +226,7 @@ export default function CardsTab({ onImmersiveChange }: CardsTabProps) {
   }
 
   return (
-    <div className={`ct-root${studying ? " ct-study" : ""}${isSetPage(rest) ? " ct-setpage" : ""}`}>
+    <div className={`ct-root${studying ? " ct-study" : ""}${isSetPage(rest) ? " ct-setpage" : ""}${wheel?.group != null ? " ct-wide" : ""}`}>
       {body}
       {run !== null && (
         <Run cards={run} source={source} journal={journal} onExit={() => setRun(null)} credit={(graded) => progress.finishCardRun(graded)} reducedMotion={reducedMotion} />

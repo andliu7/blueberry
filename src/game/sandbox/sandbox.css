@@ -152,6 +152,23 @@
   color: var(--bb-foreground);
   cursor: pointer;
 }
+/* "From your lessons": the words that open the row, and the thin line that ends the group. */
+.sbx-chips__label {
+  flex: none;
+  align-self: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+  padding-right: 2px;
+}
+.sbx-chips__rule {
+  flex: none;
+  align-self: stretch;
+  width: 2px;
+  margin: 4px 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--bb-border) 50%, transparent);
+}
 .sbx-chip:hover {
   background: var(--bb-muted);
 }

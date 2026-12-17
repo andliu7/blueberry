@@ -15,6 +15,17 @@
  * a figure shows only for a part read from the database.
  *
  * The tasks card shows Next up and the top five; the full board is #/app/admin/tasks.
+ *
+ * Points to: adminHomeLive.ts (reads the figures from Supabase), adminHomeData.ts (their
+ * shape and formatting), honesty.tsx (the Live badge, source notes and empty states),
+ * TaskBoard.tsx (the Tasks card), AdminDock.tsx (phone navigation), ../app/routes.ts (links),
+ * src/lib/AuthContext.tsx (the name in the greeting), and the three stylesheets adminHome.css,
+ * adminHomeExtra.css and adminHomeDesk.css.
+ * Used by: AdminViewer.tsx. It shows this page at /home, and wraps every other admin page in
+ * AdminShell (at the bottom of this file) so they all share the sidebar.
+ * Stored in: localStorage "bb-admin-nav" (sidebar open or collapsed). The figures are read
+ * from the Supabase tables profiles, progress_events, analytics_events and entitlements
+ * (in adminHomeLive.ts) and are never written from here.
  */
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
@@ -22,6 +33,7 @@ import { getSupabase } from "@/lib/supabase";
 import { useAuth } from "@/lib/AuthContext";
 import type { DateRange } from "@/components/ui/calendar";
 import { hrefForAdmin, hrefForSettingsFromAdmin, hrefForTab } from "../app/routes";
+import { AdminDock } from "./AdminDock";
 import {
   formatMoney,
   linePath,
@@ -38,6 +50,7 @@ import "./adminHome.css";
 import "./adminHomeExtra.css";
 import "./adminHomeDesk.css";
 
+// The date picker and the Tasks card are fetched only when they are needed.
 const Calendar = lazy(() => import("@/components/ui/calendar").then((m) => ({ default: m.Calendar })));
 const TaskSummary = lazy(() => import("./TaskBoard").then((m) => ({ default: m.TaskSummary })));
 /** Fired by the page's New task button; TaskBoard opens its composer on it. */
@@ -55,6 +68,7 @@ function SampleTag({ data, part }: { data: AdminHomeData; part: string }) {
 
 /* ------------------------------------------------------------------ helpers */
 
+// True when the person asked for less motion, in the site's own setting or in their system settings.
 function reducedMotion(): boolean {
   if (typeof document === "undefined") return true;
   if (document.documentElement.dataset.motion === "reduced") return true;
@@ -82,6 +96,7 @@ function useCountUp(target: number, ms = 800): number {
   return value;
 }
 
+// The small up or down change beside a number, as a percent or in points.
 function Delta({ value, unit = "%", digits = 1 }: { value: number | null; unit?: "%" | "pt"; digits?: number }) {
   // No earlier data to compare with: say so instead of inventing a percentage.
   if (value === null) return <span className="ah-muted">No earlier data</span>;
@@ -99,6 +114,7 @@ function Delta({ value, unit = "%", digits = 1 }: { value: number | null; unit?:
   );
 }
 
+// A tiny line graph with no axes, for a stat cell.
 function Sparkline({ points, label }: { points: number[]; label: string }) {
   if (points.length < 2) return null;
   const w = 96;
@@ -115,6 +131,7 @@ function Sparkline({ points, label }: { points: number[]; label: string }) {
   );
 }
 
+// Every icon on the page, drawn by name from one list of path shapes.
 function Icon({ name }: { name: string }) {
   const paths: Record<string, string> = {
     home: "M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
@@ -144,6 +161,7 @@ function Icon({ name }: { name: string }) {
   );
 }
 
+// The frame every section sits in: a title, an optional note and side link, then the content.
 function Card({ title, info, aside, children, className = "", id }: { title: string; info?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string; id?: string }) {
   const hid = useId();
   return (
@@ -162,6 +180,7 @@ function Card({ title, info, aside, children, className = "", id }: { title: str
 
 /* ------------------------------------------------------------------ side navigation */
 
+// One link in the sidebar.
 interface NavItem {
   id: string;
   label: string;
@@ -172,6 +191,10 @@ interface NavItem {
   jump?: boolean;
 }
 
+/**
+ * The sidebar on the left of every admin page, plus the phone dock (AdminDock.tsx).
+ * `current` is the id of the page being shown. `onPage` is accepted but nothing reads it.
+ */
 export function SideNav({ current = "home" }: { current?: string; onPage?: readonly string[] }) {
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
@@ -180,6 +203,19 @@ export function SideNav({ current = "home" }: { current?: string; onPage?: reado
       return false;
     }
   });
+  // Admin settings (AdminSettings.tsx) can save a new start state; follow it without a reload.
+  useEffect(() => {
+    const onPref = () => {
+      try {
+        setCollapsed(window.localStorage.getItem("bb-admin-nav") === "collapsed");
+      } catch {
+        /* blocked storage: keep what is shown */
+      }
+    };
+    window.addEventListener("bb-admin-nav-change", onPref);
+    return () => window.removeEventListener("bb-admin-nav-change", onPref);
+  }, []);
+  // The Hide menu button: flip the sidebar and remember the choice in localStorage.
   const toggle = () => {
     setCollapsed((c) => {
       try {
@@ -201,10 +237,12 @@ export function SideNav({ current = "home" }: { current?: string; onPage?: reado
   // Owner, 3 Nov: "can't go back on Bloom" and "can't go back to the admin from the settings
   // page". Bloom opens inside this shell (#/app/admin/bloom) so the sidebar stays on screen,
   // and Settings carries ?from=admin so its back key returns here rather than to Me.
+  // 10 Dec: Settings is now the admin's own page (AdminSettings.tsx, the owner's Corbel
+  // reference); the app settings are its first link, still with ?from=admin.
   // "Open the app" lives here once; the home header no longer repeats it.
   const account: NavItem[] = [
     { id: "bloom", label: "Bloom", icon: "star", href: hrefForAdmin("bloom") },
-    { id: "settings", label: "Settings", icon: "gear", href: hrefForSettingsFromAdmin() },
+    { id: "settings", label: "Settings", icon: "gear", href: hrefForAdmin("settings") },
     { id: "app", label: "Open the app", icon: "back", href: hrefForTab("pathway") },
   ];
 
@@ -243,6 +281,7 @@ export function SideNav({ current = "home" }: { current?: string; onPage?: reado
   );
 
   return (
+    <>
     <nav className={`ah-nav${collapsed ? " is-collapsed" : ""}`} aria-label="Admin">
       <div className="ah-nav__brand">
         <span className="ah-nav__mark" aria-hidden>
@@ -258,13 +297,19 @@ export function SideNav({ current = "home" }: { current?: string; onPage?: reado
         <span className="ah-nav__text">{collapsed ? "Show menu" : "Hide menu"}</span>
       </button>
     </nav>
+    {/* Phone only (adminDock.css): a bottom dock and a More sheet replace the top strip. */}
+    <AdminDock current={current} />
+    </>
   );
 }
 
 /* ------------------------------------------------------------------ stat strip */
 
+// Which source note each stat cell shows.
 const STAT_SOURCE: Record<string, string> = { active: SOURCES.active, signups: SOURCES.signups, paying: SOURCES.paying };
 
+// One cell of the top strip: a label, the number, its change and a small graph. When the
+// number was not read from the database it shows a dash, and the graph is marked as an example.
 function StatCellView({ cell, live }: { cell: StatCell; live: boolean }) {
   const shown = useCountUp(cell.kind === "money" ? Math.round(cell.value) : cell.value);
   const text = cell.kind === "money" ? formatMoney(shown * 100) : shown.toLocaleString("en-US");
@@ -302,6 +347,8 @@ function StatCellView({ cell, live }: { cell: StatCell; live: boolean }) {
 
 /* ------------------------------------------------------------------ growth chart */
 
+// The big sign-ups chart: this period as a solid line, the period before as a dotted one.
+// Hover, or use the arrow keys, to read a single day.
 function GrowthChart({ data }: { data: AdminHomeData }) {
   const [hover, setHover] = useState<number | null>(null);
   // A single day has one point; draw it as two so the line has a start and an end.
@@ -314,6 +361,8 @@ function GrowthChart({ data }: { data: AdminHomeData }) {
   const shown = useCountUp(total, 600);
   const live = isLive(data, "growth");
 
+  // The chart is drawn in a 600 by 220 box and stretched to fit. `xy` turns a list of daily
+  // counts into points in that box.
   const W = 600;
   const H = 220;
   const max = Math.max(...cur, ...prev, 1) * 1.15;
@@ -322,6 +371,7 @@ function GrowthChart({ data }: { data: AdminHomeData }) {
   const prevPts = xy(prev);
   const ref = useRef<HTMLDivElement>(null);
 
+  // Which day the pointer is over, from how far across the chart it is.
   const idxFromX = (clientX: number) => {
     const r = ref.current?.getBoundingClientRect();
     if (!r || r.width === 0) return null;
@@ -414,6 +464,7 @@ function GrowthChart({ data }: { data: AdminHomeData }) {
 
 /* ------------------------------------------------------------------ funnel */
 
+// One step of the funnel: its count, a bar sized against the first step, and the share kept from the step before.
 function FunnelRow({ label, count, top, rate, delta, index, last }: { label: string; count: number; top: number; rate: number; delta: number; index: number; last: boolean }) {
   const shown = useCountUp(count, 700);
   const pct = Math.max(4, (count / top) * 100);
@@ -434,6 +485,7 @@ function FunnelRow({ label, count, top, rate, delta, index, last }: { label: str
   );
 }
 
+// The name of the step that keeps the smallest share of the people from the step before.
 function worstStep(f: AdminHomeData["funnel"]): string {
   let worst = f[1] ?? f[0]!;
   let low = 2;
@@ -447,6 +499,7 @@ function worstStep(f: AdminHomeData["funnel"]): string {
   return worst.label;
 }
 
+// The learner funnel card: visited, signed up, first lesson, paid.
 function Funnel({ data }: { data: AdminHomeData }) {
   const live = isLive(data, "funnel");
   const top = data.funnel[0]!.count;
@@ -491,6 +544,7 @@ function Funnel({ data }: { data: AdminHomeData }) {
 
 /* ------------------------------------------------------------------ activity feed */
 
+// The icon and colour tone for each kind of activity line.
 const FEED_ICON: Record<FeedKind, { icon: string; tone: string }> = {
   signup: { icon: "plus", tone: "violet" },
   lesson: { icon: "book", tone: "blue" },
@@ -499,6 +553,7 @@ const FEED_ICON: Record<FeedKind, { icon: string; tone: string }> = {
   streak: { icon: "flame", tone: "amber" },
 };
 
+// The recent activity list, newest first.
 function Feed({ data }: { data: AdminHomeData }) {
   const live = isLive(data, "feed");
   return (
@@ -525,6 +580,7 @@ function Feed({ data }: { data: AdminHomeData }) {
 
 /* ------------------------------------------------------------------ the desk, when nothing is read */
 
+// A small right arrow used on buttons and links.
 const ARROW = (
   <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden focusable="false">
     <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -608,6 +664,7 @@ function EmptyDesk({ reason, onRetry }: { reason: FailReason | "ok" | null; onRe
 
 /* ------------------------------------------------------------------ system status */
 
+// The parts with no data source yet, and the sentence shown for each.
 const NOT_CONNECTED: Array<{ id: string; title: string; what: string; source: string }> = [
   { id: "revenue", title: "Revenue", what: "Billing is off for now, on purpose. Money in shows here once Stripe is switched on.", source: SOURCES.money },
   { id: "payouts", title: "Payouts", what: "What Stripe sends to the bank, once billing is on.", source: SOURCES.money },
@@ -635,8 +692,10 @@ function NotConnected() {
 
 /* ------------------------------------------------------------------ billing */
 
+// Friendlier names for plan ids. Empty for now, so the plan id itself is shown.
 const PLAN_LABEL: Record<string, string> = {};
 
+// The purchases table. Plan and status only; the amounts stay with Stripe.
 function Billing({ data }: { data: AdminHomeData }) {
   const live = isLive(data, "billing");
   return (
@@ -680,6 +739,7 @@ function Billing({ data }: { data: AdminHomeData }) {
 
 /* ------------------------------------------------------------------ needs you */
 
+// One thing that needs the owner: its text, and where its link jumps to.
 interface Attention {
   id: string;
   icon: string;
@@ -699,6 +759,7 @@ function attentionItems(data: AdminHomeData): Attention[] {
   return out;
 }
 
+// The "needs you" strip. It is drawn only when the activity feed was read from the database.
 function NeedsYou({ data }: { data: AdminHomeData }) {
   const items = attentionItems(data);
   const checked = isLive(data, "feed");
@@ -735,6 +796,7 @@ function NeedsYou({ data }: { data: AdminHomeData }) {
 
 /* ------------------------------------------------------------------ page */
 
+// A greeting for the time of day.
 function greeting(): string {
   const h = new Date().getHours();
   return h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
@@ -742,6 +804,7 @@ function greeting(): string {
 
 /* ------------------------------------------------------------------ date selector */
 
+// The date controls: quick presets, and a button that opens a calendar to pick any range.
 function PeriodBar({ period, preset, now, onPreset, onRange }: { period: Period; preset: PresetId | null; now: Date; onPreset: (id: PresetId) => void; onRange: (p: Period) => void }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<DateRange>({ from: period.from, to: period.to });
@@ -754,6 +817,7 @@ function PeriodBar({ period, preset, now, onPreset, onRange }: { period: Period;
     document.addEventListener("keydown", away);
     return () => document.removeEventListener("keydown", away);
   }, [open]);
+  // A day was clicked in the calendar. Once both ends are picked, apply the range and close.
   const choose = (r: DateRange) => {
     setDraft(r);
     if (r.from && r.to) {
@@ -807,8 +871,10 @@ function PeriodBar({ period, preset, now, onPreset, onRange }: { period: Period;
 
 /* ------------------------------------------------------------------ page */
 
+// How often the figures are read again: every 30 seconds.
 const REFRESH_MS = 30_000;
 
+/** The page. `data` is only passed in by tests; normally the figures are read live. */
 export default function AdminHome({ data: injected }: { readonly data?: AdminHomeData }) {
   // The greeting names whoever is signed in (profiles.display name), not a fixed person:
   // two more staff are on the roster. With no name read it is just the greeting.
@@ -820,9 +886,13 @@ export default function AdminHome({ data: injected }: { readonly data?: AdminHom
   const [reason, setReason] = useState<FailReason | "ok" | null>(null);
   const [live, setLive] = useState<AdminHomeData | null>(null);
 
+  // What to draw, in order of preference: data handed in by a test, live data, or an empty
+  // example so the layout still shows.
   const sample = useMemo(() => sampleView(emptyAdminHome, period, now), [period, now]);
   const data = injected ?? live ?? sample;
 
+  // Read the figures from Supabase for the chosen period. On failure, keep the reason so the
+  // page can say why.
   const load = useCallback(async () => {
     if (injected) return;
     const at = new Date();
@@ -838,6 +908,7 @@ export default function AdminHome({ data: injected }: { readonly data?: AdminHom
   }, [period, injected]);
 
   useEffect(() => {
+    // Read once now, then again every 30 seconds.
     void load();
     if (injected) return;
     const id = window.setInterval(() => void load(), REFRESH_MS);

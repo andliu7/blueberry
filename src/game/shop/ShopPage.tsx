@@ -12,7 +12,7 @@
  * sheet confirms the purchase.
  */
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Component, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { deriveEconomy, type EconomyEvent } from "@blueberry/economy";
 import { useProgress } from "../app/hooks";
 import { economyOptions, progress } from "../app/progress";
@@ -54,6 +54,30 @@ import {
 import { Confetti, DeckArt, EnergyCell, FreezeArt, FreezePair, IceCrystal, Sparkles, UnitChestArt } from "./ShopArt";
 import "./shop.css";
 
+/**
+ * The gift box that opens after a purchase (PurchaseReveal.tsx). It is fetched
+ * on demand, so its code and the box's stylesheet are not in the shop's first
+ * paint. `loadReveal` is also called when a buyable item's sheet opens, so the
+ * file has usually arrived before the student presses Buy.
+ */
+const loadReveal = () => import("./PurchaseReveal");
+const PurchaseReveal = lazy(loadReveal);
+
+/**
+ * Shows `fallback` if anything inside it fails to load or draw. Wrapped round
+ * the gift box so a dropped connection after a purchase falls back to the
+ * sheet's plain "All yours" body instead of a blank sheet.
+ */
+class RevealBoundary extends Component<{ readonly fallback: ReactNode; readonly children: ReactNode }, { readonly failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
 /* ------------------------------------------------------------------ icons -- */
 
 function CloseIcon() {
@@ -92,6 +116,12 @@ interface Item {
   /** The art frame's fill: deck-0 to deck-5, ice, energy. */
   readonly tone: string;
   readonly art: (className: string) => ReactNode;
+  /**
+   * A picture for each part of what is bought (one deck, each deck of a set,
+   * the boost itself). After the purchase these circle the gift box as it
+   * opens (GiftOrbit.tsx); giftRevealModel.ts decides how they fill the ring.
+   */
+  readonly ring: readonly ((className: string) => ReactNode)[];
   /** Printed across the top of the art, the way a bundle shows its amount: "x12". */
   readonly qty?: string;
   /** The pill under the art. */
@@ -266,6 +296,9 @@ function BuySheet({
   const ref = useRef<HTMLDialogElement>(null);
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
+  // The item exactly as it was when Buy was pressed. Once the purchase lands the shelf
+  // redraws it as owned (a set loses its list of decks to buy), so the gift box keeps this copy.
+  const [bought, setBought] = useState<Item | null>(null);
   const open = item !== null;
 
   useEffect(() => {
@@ -274,104 +307,157 @@ function BuySheet({
     if (open && !dialog.open) {
       setDone(false);
       setBusy(false);
+      setBought(null);
       dialog.showModal();
     }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  // Fetch the gift box while the student is still reading the sheet, so it is ready when they buy.
+  const canBuy = item !== null && item.offer.kind === "buy";
+  useEffect(() => {
+    if (canBuy) void loadReveal().catch(() => undefined);
+  }, [canBuy]);
+
   const buy = async () => {
     if (item === null || item.offer.kind !== "buy" || busy) return;
     setBusy(true);
+    // The purchase is written to the journal (and to storage) inside this call.
+    // The gift box below is only shown after it, so nothing it does can lose the item.
     await item.buy();
     setBusy(false);
+    setBought(item);
     setDone(true);
   };
 
   const offer = item?.offer ?? null;
   const rarity = item === null ? "common" : rarityFor(item.price);
 
-  return (
-    <dialog ref={ref} className="shop-sheet" onClose={onClose} onClick={closeOnBackdrop(ref, onClose)} aria-label={item === null ? "Shop item" : item.name}>
-      {item === null || offer === null ? null : (
-        <div className="shop-sheet-body" data-rarity={rarity}>
-          <span className="shop-grab" aria-hidden />
-          <div className="shop-sheet-top">
-            <h2 className="shop-ribbon shop-ribbon--sheet" data-tone="sheet">
-              <span>{done ? "All yours" : item.name}</span>
-            </h2>
-            <button type="button" className="shop-sheet-x" onClick={onClose} aria-label="Close">
-              <CloseIcon />
-            </button>
-          </div>
+  if (item === null || offer === null) {
+    return <dialog ref={ref} className="shop-sheet" onClose={onClose} onClick={closeOnBackdrop(ref, onClose)} aria-label="Shop item" />;
+  }
 
-          <div className="shop-sheet-stage" data-rarity={rarity}>
-            <span className="shop-tile-rarity shop-tile-rarity--sheet">{RARITY_LABEL[rarity]}</span>
-            <ArtFrame item={item} sheet done={done} />
-          </div>
+  // The sheet's top row: the ribbon heading and the close button. The gift box draws it too, with its own heading.
+  const top = (title: string) => (
+    <div className="shop-sheet-top">
+      <h2 className="shop-ribbon shop-ribbon--sheet" data-tone="sheet">
+        <span>{title}</span>
+      </h2>
+      <button type="button" className="shop-sheet-x" onClick={onClose} aria-label="Close">
+        <CloseIcon />
+      </button>
+    </div>
+  );
 
-          <p className="shop-sheet-rarity">{item.kind}</p>
-          <p className="shop-sheet-title">{done ? item.doneText : item.blurb}</p>
+  // The balance. After a purchase it counts down to the new total, under the gift box as well.
+  const wallet = (
+    <div className="shop-sheet-wallet">
+      <span>You have</span>
+      <span className="shop-balance" role="img" aria-label={`${balance} coins`}>
+        <CoinCounter value={balance} reducedMotion={reducedMotion} mark={<DiamondMark heavy className="h-full w-full" />} />
+      </span>
+    </div>
+  );
 
-          {item.slots ? (
-            <div className="shop-slots" role="img" aria-label={`${held} of ${STREAK_FREEZE_MAX_HELD} freezes held`}>
-              {Array.from({ length: STREAK_FREEZE_MAX_HELD }, (_, i) => (
-                <span key={i} className="shop-slot" data-held={i < held ? "true" : "false"}>
-                  <IceCrystal className="h-full w-full" glow={false} />
-                </span>
-              ))}
-            </div>
-          ) : null}
-
-          <div className="shop-sheet-wallet">
-            <span>You have</span>
-            <span className="shop-balance" role="img" aria-label={`${balance} coins`}>
-              <CoinCounter value={balance} reducedMotion={reducedMotion} mark={<DiamondMark heavy className="h-full w-full" />} />
-            </span>
-          </div>
-
-          {offer.kind === "buy" && !done ? <p className="shop-after">After this you will have {formatCoins(offer.left)} coins.</p> : null}
-          {offer.kind === "short" ? (
-            <div className="shop-short" role="status">
-              <span className="shop-meter" aria-hidden>
-                <span style={{ width: `${Math.round(progressToward(balance, offer.price) * 100)}%` }} />
-              </span>
-              <span>{formatCoins(offer.need)} more coins to go. Clearing a lesson earns them.</span>
-            </div>
-          ) : null}
-          {(offer.kind === "full" || offer.kind === "owned") && !done ? <p className="shop-after">{item.fullNote}</p> : null}
-
-          <div className="shop-actions">
-            {done ? (
-              item.toCards ? (
-                <a href={hrefForTab("cards")} className={pressClassName({ block: true })}>
-                  Open my cards
-                </a>
-              ) : (
-                <Press block onClick={onClose}>
-                  Done
-                </Press>
-              )
-            ) : offer.kind === "buy" ? (
-              <Press block busy={busy} onClick={() => void buy()}>
-                Buy for
-                <DiamondMark heavy className="shop-buy-coin" />
-                {formatCoins(offer.price)}
-              </Press>
-            ) : offer.kind === "short" ? (
-              <a href={hrefForTab("pathway")} className={pressClassName({ block: true })}>
-                Earn coins
-              </a>
-            ) : (
-              <Press block disabled>
-                {item.fullLabel}
-              </Press>
-            )}
-            <Press variant="ghost" block onClick={onClose}>
-              {done ? "Back to shop" : "No thanks"}
-            </Press>
-          </div>
-        </div>
+  // The keys at the foot of the sheet, the same ones before and after a purchase and under the gift box.
+  const actions = (
+    <div className="shop-actions">
+      {done ? (
+        item.toCards ? (
+          <a href={hrefForTab("cards")} className={pressClassName({ block: true })}>
+            Open my cards
+          </a>
+        ) : (
+          <Press block onClick={onClose}>
+            Done
+          </Press>
+        )
+      ) : offer.kind === "buy" ? (
+        <Press block busy={busy} onClick={() => void buy()}>
+          Buy for
+          <DiamondMark heavy className="shop-buy-coin" />
+          {formatCoins(offer.price)}
+        </Press>
+      ) : offer.kind === "short" ? (
+        <a href={hrefForTab("pathway")} className={pressClassName({ block: true })}>
+          Earn coins
+        </a>
+      ) : (
+        <Press block disabled>
+          {item.fullLabel}
+        </Press>
       )}
+      <Press variant="ghost" block onClick={onClose}>
+        {done ? "Back to shop" : "No thanks"}
+      </Press>
+    </div>
+  );
+
+  // The sheet without the gift box: what it shows before a purchase, and after one
+  // while the gift box is still loading or if it could not be loaded.
+  const plain = (
+    <>
+      {top(done ? "All yours" : item.name)}
+
+      <div className="shop-sheet-stage" data-rarity={rarity}>
+        <span className="shop-tile-rarity shop-tile-rarity--sheet">{RARITY_LABEL[rarity]}</span>
+        <ArtFrame item={item} sheet done={done} />
+      </div>
+
+      <p className="shop-sheet-rarity">{item.kind}</p>
+      <p className="shop-sheet-title">{done ? item.doneText : item.blurb}</p>
+
+      {item.slots ? (
+        <div className="shop-slots" role="img" aria-label={`${held} of ${STREAK_FREEZE_MAX_HELD} freezes held`}>
+          {Array.from({ length: STREAK_FREEZE_MAX_HELD }, (_, i) => (
+            <span key={i} className="shop-slot" data-held={i < held ? "true" : "false"}>
+              <IceCrystal className="h-full w-full" glow={false} />
+            </span>
+          ))}
+        </div>
+      ) : null}
+
+      {wallet}
+
+      {offer.kind === "buy" && !done ? <p className="shop-after">After this you will have {formatCoins(offer.left)} coins.</p> : null}
+      {offer.kind === "short" ? (
+        <div className="shop-short" role="status">
+          <span className="shop-meter" aria-hidden>
+            <span style={{ width: `${Math.round(progressToward(balance, offer.price) * 100)}%` }} />
+          </span>
+          <span>{formatCoins(offer.need)} more coins to go. Clearing a lesson earns them.</span>
+        </div>
+      ) : null}
+      {(offer.kind === "full" || offer.kind === "owned") && !done ? <p className="shop-after">{item.fullNote}</p> : null}
+
+      {actions}
+    </>
+  );
+
+  return (
+    <dialog ref={ref} className="shop-sheet" onClose={onClose} onClick={closeOnBackdrop(ref, onClose)} aria-label={item.name}>
+      <div className="shop-sheet-body" data-rarity={done && bought !== null ? rarityFor(bought.price) : rarity}>
+        <span className="shop-grab" aria-hidden />
+        {done && bought !== null ? (
+          <RevealBoundary fallback={plain}>
+            <Suspense fallback={plain}>
+              <PurchaseReveal
+                item={{ name: bought.name, rarity: rarityFor(bought.price), doneText: bought.doneText, art: bought.art, ring: bought.ring }}
+                reducedMotion={reducedMotion}
+                top={top}
+                actions={
+                  <>
+                    {wallet}
+                    {actions}
+                  </>
+                }
+              />
+            </Suspense>
+          </RevealBoundary>
+        ) : (
+          plain
+        )}
+      </div>
     </dialog>
   );
 }
@@ -408,6 +494,7 @@ export default function ShopPage({ reducedMotion, embedded = false }: { readonly
     art: (cls) => (
       <DeckArt hue={unitHue(deck.ref.unitId)} tag={`${deck.unitLabel.replace("Unit ", "U")} · ${sectionTag(deck)}`} molKey={deck.id} cards={deck.cards} shine={index === dealBest} className={cls} />
     ),
+    ring: [(cls) => <DeckArt hue={unitHue(deck.ref.unitId)} tag={sectionTag(deck)} molKey={deck.id} cards={deck.cards} className={cls} />],
     qty: `x${deck.cards}`,
     badge: "1 deck",
     corner: "Today only",
@@ -436,6 +523,8 @@ export default function ShopPage({ reducedMotion, embedded = false }: { readonly
       kind: `${set.unitLabel} set`,
       tone: `deck-${unitHue(set.unitId) % 6}`,
       art: (cls) => <UnitChestArt hue={unitHue(set.unitId)} decks={set.decks.length} tag={set.unitLabel} molKey={set.id} className={cls} />,
+      // One card per deck this purchase adds, each with that deck's own structure on it.
+      ring: toBuy.map((deck) => (cls: string) => <DeckArt hue={unitHue(set.unitId)} tag={sectionTag(deck)} molKey={deck.id} cards={deck.cards} className={cls} />),
       qty: `x${set.cards}`,
       badge: `${set.decks.length} ${set.decks.length === 1 ? "deck" : "decks"}`,
       corner: have > 0 && toBuy.length > 0 ? `${have}/${set.decks.length} owned` : undefined,
@@ -467,14 +556,15 @@ export default function ShopPage({ reducedMotion, embedded = false }: { readonly
       kind: "Boost",
       tone: "energy",
       art: (cls) => <EnergyCell className={cls} />,
+      ring: [(cls) => <EnergyCell className={cls} />],
       qty: charge.examWindow || missing === 0 ? "Full" : `+${missing}`,
       badge: `${charge.current}/${charge.cap}`,
       offer: energyOffer(balance, charge.current, charge.cap, charge.examWindow),
       price: ENERGY_PRICE,
       fullLabel: "Full",
       blurb: `Fills your energy back to ${charge.cap}, so the next lesson can start now.`,
-      fullNote: charge.examWindow ? "Energy is off in the two weeks before your exam. Study as much as you like." : "Your energy is already full.",
-      doneText: "Energy full. Go learn something.",
+      fullNote: charge.examWindow ? "Energy is off in the two weeks before your exam." : "Your energy is already full.",
+      doneText: "Energy full.",
       toCards: false,
       slots: false,
       buy: async () => {
@@ -487,15 +577,16 @@ export default function ShopPage({ reducedMotion, embedded = false }: { readonly
       kind: "Boost",
       tone: "ice",
       art: (cls) => <FreezeArt className={cls} />,
+      ring: [(cls) => <IceCrystal className={cls} glow={false} />],
       qty: "x1",
       badge: `${held}/${STREAK_FREEZE_MAX_HELD} held`,
       corner: `${STREAK_FREEZE_MAX_HELD - held}/${STREAK_FREEZE_MAX_HELD} left`,
       offer: freezeOffer(balance, held),
       price: STREAK_FREEZE_COST,
       fullLabel: "Full",
-      blurb: "Miss a day and keep your streak. One freeze covers one missed day.",
+      blurb: "One freeze covers one missed day.",
       fullNote: "Both freezes are ready. Each one is used on its own.",
-      doneText: "Freeze ready. Your streak has a safety net.",
+      doneText: "Freeze ready.",
       toCards: false,
       slots: true,
       buy: async () => {
@@ -508,6 +599,7 @@ export default function ShopPage({ reducedMotion, embedded = false }: { readonly
       kind: "Boost",
       tone: "ice",
       art: (cls) => <FreezePair className={cls} />,
+      ring: [(cls) => <IceCrystal className={cls} glow={false} />],
       qty: `x${STREAK_FREEZE_MAX_HELD}`,
       badge: "2 slots",
       offer: freezePairOffer(balance, held),
@@ -515,7 +607,7 @@ export default function ShopPage({ reducedMotion, embedded = false }: { readonly
       fullLabel: held >= STREAK_FREEZE_MAX_HELD ? "Full" : "No room",
       blurb: `Two freezes at once, ${STREAK_FREEZE_COST} coins each. Two missed days covered.`,
       fullNote: held >= STREAK_FREEZE_MAX_HELD ? "Both freezes are ready. Each one is used on its own." : "You hold one already, so only one more fits. Buy a single freeze instead.",
-      doneText: "Both slots full. Your streak has two safety nets.",
+      doneText: "Both slots full.",
       toCards: false,
       slots: true,
       buy: async () => {
@@ -591,7 +683,7 @@ export default function ShopPage({ reducedMotion, embedded = false }: { readonly
 
         <p className="shop-note">
           <DiamondMark heavy className="shop-note-coin" />
-          <span>Every price is paid in coins you earn by learning. Nothing here costs real money.</span>
+          <span>Everything here costs coins you earn by learning, not real money.</span>
         </p>
       </main>
 
