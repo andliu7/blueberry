@@ -78,9 +78,9 @@
       "id": "d47",
       "title": "Bloom reacts to taps, gauntlet round 7",
       "label": "Design",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
-      "synced": "doing",
+      "synced": "done",
       "pri": 2,
       "note": "Bloom looks around, blinks and reacts when poked, so the mascot feels alive.",
       "synced_title": "Bloom reacts to taps, gauntlet round 7"
@@ -162,9 +162,9 @@
       "id": "d54",
       "title": "KAN-81 Continue as guest, sign up later",
       "label": "Design",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
-      "synced": "doing",
+      "synced": "done",
       "pri": 2,
       "note": "A visitor can try a first lesson with no account and sign up after putting in some work.",
       "synced_title": "KAN-81 Continue as guest, sign up later"
@@ -558,9 +558,9 @@
       "id": "d87",
       "title": "Bigger Bloom eyes and a real waving arm",
       "label": "Design",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
-      "synced": "doing",
+      "synced": "done",
       "pri": 2,
       "note": "Andrew's 15 Dec call, so Bloom reads as friendly at a glance.",
       "synced_title": "Bigger Bloom eyes and a real waving arm"
@@ -882,10 +882,10 @@
       "id": "d114",
       "title": "Draw stereocenters with wedge and dash",
       "label": "Lessons",
-      "status": "todo",
+      "status": "doing",
       "owner": "Claude",
       "pri": 2,
-      "synced": "todo",
+      "synced": "doing",
       "note": "Show both bonds, H on a dash and OH on a wedge, the way exams draw them.",
       "synced_title": "Draw stereocenters with wedge and dash"
     },
@@ -894,24 +894,24 @@
       "id": "d116",
       "title": "Sandbox reaction trainer for every Orgo II reaction",
       "label": "Lessons",
-      "status": "todo",
+      "status": "doing",
       "owner": "Claude",
       "pri": 2,
       "note": "Students draw every mechanism arrow themselves, from negative to positive, one step at a time for reactions like SN1, then replay it at 0.25x to 1.5x. The Sandbox is Blueberry's biggest selling point.",
       "synced_title": "Sandbox reaction trainer for every Orgo II reaction",
-      "synced": "todo"
+      "synced": "doing"
     },
     {
       "num": 178,
       "id": "d117",
       "title": "Replace reward chests with gift-box presents",
       "label": "Rewards",
-      "status": "todo",
+      "status": "doing",
       "owner": "Claude",
       "pri": 2,
       "note": "Andrew prefers the gift box he chose for the shop, so lesson and streak rewards open as presents with the same animation. What is inside, and how often, stays the same.",
       "synced_title": "Replace reward chests with gift-box presents",
-      "synced": "todo"
+      "synced": "doing"
     },
     {
       "num": 179,
@@ -919,9 +919,9 @@
       "title": "Classrooms for professors and TAs",
       "label": "Money",
       "status": "todo",
-      "owner": "Andrew",
+      "owner": "Claude",
       "pri": 3,
-      "note": "Teachers create a class, assign lessons and Sandbox reactions, set their own pKa values, and recommend study guides, flashcards and game modes. This is what Blueberry sells to professors.",
+      "note": "Teachers and tutors add students with a code. Each class gets a chat, assigned reactions, its own pKa values, units with due dates, and closed-book quizzes where the teacher picks what students may use.",
       "synced_title": "Classrooms for professors and TAs",
       "synced": "todo"
     },
@@ -930,24 +930,24 @@
       "id": "d119",
       "title": "Push the finished work to the website",
       "label": "Admin",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
       "pri": 2,
       "note": "Students get the Unit 13 changes and every fix marked Done, live on the site.",
       "synced_title": "Push the finished work to the website",
-      "synced": "doing"
+      "synced": "done"
     },
     {
       "num": 223,
       "id": "d120",
       "title": "Streak line on the lesson end screen",
       "label": "Rewards",
-      "status": "todo",
+      "status": "done",
       "owner": "Claude",
       "pri": 3,
       "note": "Shows \"19 of 20 XP today. One more lesson counts today for your streak.\" so students finish the day.",
       "synced_title": "Streak line on the lesson end screen",
-      "synced": "todo"
+      "synced": "done"
     },
     {
       "num": 224,
@@ -960,6 +960,90 @@
       "note": "Students review every mistake from their lessons in one deck.",
       "synced_title": "Lesson mistakes row in Cards",
       "synced": "done"
+    },
+    {
+      "num": 225,
+      "id": "d122",
+      "title": "Focus on one screen, no scrolling",
+      "label": "Design",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Students start a focus session without distractions: the timer first and one main button, with room for app blocking later.",
+      "synced": "doing",
+      "synced_title": "Focus on one screen, no scrolling"
+    },
+    {
+      "num": 226,
+      "id": "d123",
+      "title": "Stretchy sliding toggle",
+      "label": "Design",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 3,
+      "note": "Switches in Focus and Settings slide with a stretch, the leading edge first and the back edge after.",
+      "synced": "doing",
+      "synced_title": "Stretchy sliding toggle"
+    },
+    {
+      "num": 227,
+      "id": "d124",
+      "title": "KAN-88 First tap stalls while the click sound starts",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Ryan",
+      "pri": 2,
+      "note": "The first press on a fresh page freezes for 98 to 230 ms while the audio starts up, in src/lib/clickSound.ts.",
+      "synced": "todo",
+      "synced_title": "KAN-88 First tap stalls while the click sound starts"
+    },
+    {
+      "num": 228,
+      "id": "d125",
+      "title": "Admin as a side panel on the real site",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "note": "Admins see the site the way students do, with a side panel for the stats and extra controls.",
+      "synced": "todo",
+      "synced_title": "Admin as a side panel on the real site"
+    },
+    {
+      "num": 229,
+      "id": "d126",
+      "title": "The new Bloom in the feed and Focus",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "note": "Every Bloom and berry with eyes matches the current model.",
+      "synced": "todo",
+      "synced_title": "The new Bloom in the feed and Focus"
+    },
+    {
+      "num": 230,
+      "id": "d127",
+      "title": "Cmd+K command bar in the app",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "note": "Students search and jump anywhere in the app from the keyboard.",
+      "synced": "todo",
+      "synced_title": "Cmd+K command bar in the app"
+    },
+    {
+      "num": 231,
+      "id": "d128",
+      "title": "Arrow keys through popups",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "note": "Menus, answer choices and sheets work with arrow keys, Enter and number keys.",
+      "synced": "todo",
+      "synced_title": "Arrow keys through popups"
     }
   ]
 }

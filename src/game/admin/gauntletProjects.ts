@@ -40,6 +40,67 @@ const p = (id: string, title: string, goal: string, bar: string, status: PieceSt
 
 export const PROJECTS: Project[] = [
   {
+    id: "builds-dec-17",
+    title: "Building now, 17 Dec",
+    summary: "Four builders working side by side on separate parts of the app. Each piece is checked in a real browser and by its tests before it ships.",
+    started: "2026-12-17",
+    nodes: [
+      {
+        id: "running",
+        title: "Running",
+        detail: "Started 17 Dec from Andrew's list. Nothing here is on the site until he reviews it.",
+        pieces: [
+          p("sandbox-trainer", "Sandbox reaction trainer: SN2, SN1, E1, E2", "Draw the arrows step by step, with a player that replays the mechanism at several speeds. Charges always coloured: +, −, δ+, δ−.", "Arrow Pusher and The Organic Chemistry Tutor mechanism videos", "doing"),
+          p("stereo-rule", "Wedge and dash at every stereocentre", "H on a dash means the OH goes on the wedge, drawn the way exams draw it, fixed once in the shared drawing code.", "Klein and exam drawings", "doing"),
+          p("gift-box", "Chests become gift-box presents", "Rewards open with the 21st.dev gift reveal Andrew chose. What is inside, and how often, stays the same.", "The fancy gift reveal from 21st.dev", "doing"),
+          p("focus-page", "Focus on one screen", "No scrolling, no distractions, the timer first, one main button. Room left for app blocking later, like Opal.", "Opal and Structured focus screens on Mobbin", "doing"),
+          p("stretch-toggle", "Stretchy sliding toggle", "The knob's leading edge stretches first and the back edge follows, in one smooth flow.", "The toggles in Andrew's UI libraries guide", "doing"),
+        ],
+      },
+    ],
+  },
+  {
+    id: "bloom-motion",
+    title: "Bloom's motion",
+    summary: "Make Bloom feel alive: open, curious eyes, blinking, waving with a real arm. Judged blind against the notch-app blob reel, twice with the order swapped.",
+    started: "2026-12-14",
+    nodes: [
+      {
+        id: "rounds",
+        title: "Rounds 1 to 11",
+        detail: "Round 11 is on the site (5c2bf0d). Waiting on Andrew's look before the next round.",
+        pieces: [
+          p("bloom-eyes", "Eyes", "A dark pill with a lighter amber glow at the bottom and a glint up and to the left.", "The notch-app blob reel", "doing", { rounds: 11, gap: "Andrew's call on the glint and the glow" }),
+          p("bloom-arm", "Waving arm", "A longer, slimmer arm in three parts that trail each other, so the wave flows.", "The notch-app blob reel", "doing", { rounds: 11, gap: "May bend too much at small sizes" }),
+          p("bloom-reactions", "Reactions and hand-offs", "Nod, dizzy, leave and return, with no blink right after a reaction.", "The notch-app blob reel", "done", { rounds: 11 }),
+          p("bloom-streak", "Streak line on the end screen", "\"19 of 20 XP today. One more lesson counts today for your streak.\"", "Duolingo's end screen", "done"),
+        ],
+      },
+    ],
+  },
+  {
+    id: "queued-dec-17",
+    title: "Queued next",
+    summary: "Asked for and waiting their turn, in rough order. Each becomes a builder and critic loop when it starts.",
+    started: "2026-12-17",
+    nodes: [
+      {
+        id: "queue",
+        title: "Up next",
+        detail: "Classrooms starts with a design for Andrew to approve, because it needs server-side rules.",
+        pieces: [
+          p("classrooms", "Classrooms", "Teachers and tutors add students with a code. Class chat, assigned reactions, pKa values and units with due dates, and closed-book quizzes where the teacher picks what is allowed.", "Google Classroom and Sapling assignments"),
+          p("admin-side-panel", "Admin as a side panel on the real site", "Admins see the site as students do, plus a side panel with the stats and extra controls.", "Stripe Dashboard and the Vercel toolbar"),
+          p("new-bloom-everywhere", "The new Bloom in the feed and Focus", "Every Bloom and berry with eyes uses the current model.", "Bloom round 11"),
+          p("command-bar", "Cmd+K command bar in the app", "Search and jump anywhere from the keyboard.", "Linear's command menu"),
+          p("arrow-keys", "Arrow keys through popups", "Menus, answer choices and sheets move with arrow keys, Enter and number keys.", "Linear and Raycast"),
+          p("unit13-rules", "Unit 13 rules in every unit", "One question per step, no giveaways, tap the atom, number chips.", "Chad's Prep and Khan Academy"),
+          p("three-stars", "Three-star finish and view toggles", "Stars at the end of a lesson; 3-D, lone pair and hydrogen toggles.", "Duolingo lesson end and Brilliant"),
+        ],
+      },
+    ],
+  },
+  {
     id: "overnight-units",
     title: "Overnight run: Units 1 to 3, admin and spectra",
     summary: "Audit the whole site, then eight pieces, each judged blind by two critics with the order swapped. Ours has to win both.",
@@ -99,7 +160,7 @@ export const PROJECTS: Project[] = [
       {
         id: "shipped",
         title: "Shipped (854fa89)",
-        detail: "On ui/cta-and-background. Not merged to main, so not deployed.",
+        detail: "On the site since the December pushes.",
         pieces: [
           p("s-admin", "Admin home, task board, calendar", "Behind the staff gate, labelled sample data.", "Stripe Dashboard", "done"),
           p("s-local", "Sign-in skipped on localhost", "The deployed site is unchanged.", "n/a", "done"),

@@ -65,10 +65,10 @@ describe("gauntlet projects", () => {
     expect(projectProgress(run, st).total).toBe(15);
   });
   it("marks a node doing once any piece starts, stuck on an open gap, done when all won", () => {
-    const [audit, , , ] = PROJECTS[0]!.nodes;
+    const [audit, , , ] = PROJECTS.find((p) => p.id === "overnight-units")!.nodes;
     expect(nodeStatus(audit!, st)).toBe("doing");
     expect(nodeStatus({ ...audit!, pieces: audit!.pieces.map((p) => ({ ...p, status: "done" as const })) }, st)).toBe("done");
-    expect(nodeStatus(PROJECTS[1]!.nodes[1]!, st)).toBe("stuck");
+    expect(nodeStatus(PROJECTS.find((p) => p.id === "owner-rules-oct-29")!.nodes[1]!, st)).toBe("stuck");
   });
 });
 
