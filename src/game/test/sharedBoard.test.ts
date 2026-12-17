@@ -406,7 +406,9 @@ describe("the shared store", () => {
     const n = tables.admin_board_cards.size;
     expect(n).toBe(SEED_TASKS.length - RETIRED_SEEDS.size);
     expect(tables.admin_board_moves.size).toBe(new Set(SEED_MOVES.map((m) => m.key)).size);
-    for (const m of SEED_MOVES) expect(tables.admin_board_cards.get(m.id)!.col).toBe(m.column);
+    // A card moved more than once ends in the column of its last move.
+    const lastMove = new Map(SEED_MOVES.map((m) => [m.id, m.column]));
+    for (const [id, col] of lastMove) expect(tables.admin_board_cards.get(id)!.col).toBe(col);
     // Ryan drags a moved card back; Andrew's second browser must not move it again.
     const m = SEED_MOVES[0]!;
     tables.admin_board_cards.get(m.id)!.col = "todo";
