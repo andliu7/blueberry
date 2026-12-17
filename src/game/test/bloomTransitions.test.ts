@@ -28,7 +28,7 @@ import { REDUCED_CROSSFADE_MS, TRANSITION } from "../mascot/bloomMotion";
 import { BIBLE_ROWS } from "../mascot/bloomBible";
 import { BloomTransition, BloomWait, CUE_DOCK_BELOW, cueDockTop } from "../mascot/transitions/BloomTransition";
 import { TRANSITIONS, TRANSITION_IDS, blocks, faceAt, lookFor, settledFace, type TransitionId } from "../mascot/transitions/bloomTransitions";
-import { HOOK_MAX, beatForScreen, partOrder, partWords, retryWords, ruleHook, startWords, wrapReport } from "../mascot/transitions/lessonBeats";
+import { HOOK_MAX, beatForScreen, dailyGoalLine, partOrder, partWords, retryWords, ruleHook, startWords, wrapReport } from "../mascot/transitions/lessonBeats";
 import { keyFrameMs, sampleWords } from "../mascot/transitions/TransitionsGallery";
 import { takeoverSizePx } from "../mascot/transitions/BloomTransition";
 import { U1_LESSON_PARTS } from "../content/u1/lessonParts";
@@ -407,6 +407,22 @@ describe("round 3: what the judges asked for", () => {
       // A prefix of the takeaway itself: nothing is reworded.
       expect(p.takeaway.text.startsWith(hook.slice(0, -1))).toBe(true);
     }
+  });
+
+  it("a day short of the daily XP goal says so on the end screen, with the real numbers", () => {
+    // The owner's approved wording, for the case that prompted it: one slip in a Unit 1 lesson pays 19 against a goal of 20.
+    expect(dailyGoalLine({ xpToday: 19, goalXp: 20 })).toBe("19 of 20 XP today. One more lesson counts today for your streak.");
+    // The numbers are the live ones, whatever the goal is set to.
+    expect(dailyGoalLine({ xpToday: 34, goalXp: 50 })).toBe("34 of 50 XP today. One more lesson counts today for your streak.");
+    expect(dailyGoalLine({ xpToday: 0, goalXp: 10 })).toBe("0 of 10 XP today. One more lesson counts today for your streak.");
+    // Goal met or passed: nothing new, the streak screen already shows it.
+    expect(dailyGoalLine({ xpToday: 20, goalXp: 20 })).toBeNull();
+    expect(dailyGoalLine({ xpToday: 34, goalXp: 20 })).toBeNull();
+    // No goal to fall short of, or numbers that are not numbers: no line rather than a wrong one.
+    expect(dailyGoalLine({ xpToday: 5, goalXp: 0 })).toBeNull();
+    expect(dailyGoalLine({ xpToday: Number.NaN, goalXp: 20 })).toBeNull();
+    // Part XP never rounds up into a met goal.
+    expect(dailyGoalLine({ xpToday: 19.9, goalXp: 20 })).toBe("19 of 20 XP today. One more lesson counts today for your streak.");
   });
 
   it("the end screen reports the learning, by how the clear went", () => {

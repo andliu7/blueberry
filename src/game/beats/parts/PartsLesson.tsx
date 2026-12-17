@@ -32,7 +32,7 @@ import { daysSince, liveCelebration } from "../../lesson/celebrationLive";
 import { Berry } from "../../mascot/Berry";
 import { costumeForNode } from "../../mascot/berryCostume";
 import { BloomTransition, BloomWait } from "../../mascot/transitions/BloomTransition";
-import { beatForScreen, partWords, retryWords, startWords, wrapReport, type BeatWords } from "../../mascot/transitions/lessonBeats";
+import { beatForScreen, dailyGoalLine, partWords, retryWords, startWords, wrapReport, type BeatWords } from "../../mascot/transitions/lessonBeats";
 import { BloomLessonComplete } from "../../mascot/progression/BloomLessonComplete";
 import { browserStorage, clearSave, loadParts, saveParts } from "../../resume/lessonSave";
 import { ChipPress } from "../ChipPress";
@@ -66,6 +66,25 @@ interface ClearNote {
   /** The receipt, when this clear made today count for the first time. */
   readonly streak: Receipt | null;
   readonly celebration: Celebration | null;
+  /** Today's XP with this lesson's pay in it, and the student's daily goal, as the store has them after the clear. */
+  readonly xpToday: number;
+  readonly goalXp: number;
+}
+
+/**
+ * The line under the receipt on a day still short of the daily goal: "19 of
+ * 20 XP today. One more lesson counts today for your streak." A lesson can be
+ * cleared and the streak not move (one slip in a Unit 1 lesson pays 19 against
+ * a goal of 20), and this is the only place that says why. Nothing is drawn
+ * once the goal is met: the streak screen tells that story.
+ */
+export function DailyGoalNote({ xpToday, goalXp }: { readonly xpToday: number; readonly goalXp: number }) {
+  const line = dailyGoalLine({ xpToday, goalXp });
+  return line === null ? null : (
+    <p className="parts-end__next" data-daily-goal role="status">
+      {line}
+    </p>
+  );
 }
 
 export interface PartsLessonProps {
@@ -183,6 +202,8 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
           coins: diamonds,
           seconds: Math.max(1, Math.round((performance.now() - startedAt.current) / 1000)),
           streak: firstToday ? receipt : null,
+          xpToday: after.economy.xp.today,
+          goalXp: after.economy.xp.goalXp,
           celebration:
             receipt === null
               ? null
@@ -388,6 +409,8 @@ function PartsLessonBody({ node, parts, pace, reducedMotion, onExit, onScreen }:
             </li>
           </ul>
         ) : null}
+        {/* Under the XP line, only on a day still short of the goal: why the streak has not moved yet. */}
+        {note !== null ? <DailyGoalNote xpToday={note.xpToday} goalXp={note.goalXp} /> : null}
         <ul className="parts-report" aria-label="How it went">
           {report.lines.map((line) => (
             <li key={line}>{line}</li>

@@ -19,9 +19,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { progress } from "../app/progress";
 import { BeatRunner } from "../beats/BeatRunner";
+import { DailyGoalNote } from "../beats/parts/PartsLesson";
 import { fixedSteps, partsFor } from "../beats/parts/plan";
 import { partsPool } from "../beats/parts/pool";
 import { introFor, markPrimed } from "../beats/priming";
+import { dailyGoalLine } from "../mascot/transitions/lessonBeats";
 import { saveKey } from "../resume/lessonSave";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -256,6 +258,21 @@ describe("a bookmark is a claim and never banks", () => {
   }
 });
 
+describe("the end screen's streak line (owner, 16 Dec 2026)", () => {
+  it("renders the line with the live numbers on a day short of the goal", () => {
+    act(() => root.render(createElement(DailyGoalNote, { xpToday: 19, goalXp: 20 })));
+    expect(said(host.querySelector("[data-daily-goal]")!)).toBe("19 of 20 XP today. One more lesson counts today for your streak.");
+    act(() => root.render(createElement(DailyGoalNote, { xpToday: 7, goalXp: 30 })));
+    expect(said(host.querySelector("[data-daily-goal]")!)).toBe("7 of 30 XP today. One more lesson counts today for your streak.");
+  });
+
+  it("renders nothing once the goal is met", () => {
+    act(() => root.render(createElement(DailyGoalNote, { xpToday: 20, goalXp: 20 })));
+    expect(host.querySelector("[data-daily-goal]")).toBeNull();
+    expect(text()).toBe("");
+  });
+});
+
 describe("Practice ends when it is cleared", () => {
   it("2 right in a simple lesson reaches Wrap and writes one clear with the fixed step count", async () => {
     bookmark({ part: "practice", starterDone: true, flawlessLost: false, hintsUsed: 0 });
@@ -274,6 +291,10 @@ describe("Practice ends when it is cleared", () => {
     expect(currentPart()).toBe("Wrap");
     expect(text()).toContain(PARTS.takeaway.text);
     for (const label of ["Next lesson", "Back to path", "Practice more"]) expect(button(label), label).toBeDefined();
+    // The streak line is on Wrap exactly when today is still short of the goal, in the store's own numbers.
+    const day = progress.getSnapshot().economy.xp;
+    const goalNote = host.querySelector("[data-daily-goal]");
+    expect(goalNote === null ? null : said(goalNote)).toBe(dailyGoalLine({ xpToday: day.today, goalXp: day.goalXp }));
     const banked = clears();
     expect(banked.length).toBe(1);
     expect(banked[0]).toMatchObject({ stepsInOneSitting: fixedSteps(PARTS), flawless: true });

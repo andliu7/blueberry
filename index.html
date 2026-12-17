@@ -314,7 +314,7 @@
         var d = document.documentElement, el = document.getElementById('boot'), root = document.getElementById('root');
         if (!el || !root) return;
         var APP = /^#\/app(?:[\/?]|$)/, P = window.performance;
-        var MIN_MS = 900, CAP_MS = 15000, HOLD_MS = 200, FLY_MS = 640, LIFT_AT = 90, LIFT_MS = 520, ROW = 1;
+        var MIN_MS = 900, CAP_MS = 15000, HOLD_MS = 200, FLY_MS = 560, LIFT_AT = 90, LIFT_MS = 520, ROW = 1;
         // A load whose app was ready inside FAST_MS gets a shorter reveal: settle, run to 100,
         // hold and fade all shrink, Bloom's flight stays. On good wifi the full ceremony
         // was longer than the load itself (owner picked this, 2026-10-16).
@@ -418,7 +418,8 @@
           clearInterval(ariaTimer); clearTimeout(capTimer);
           d.removeAttribute('data-boot'); el.removeAttribute('data-boot'); el.removeAttribute('data-carried'); el.removeAttribute('data-quick'); el.removeAttribute('data-lift');
           var hop = el.querySelector('.boot-hop'), mark = document.getElementById('boot-mark');
-          hop.style.animation = hop.style.transform = mark.style.animation = mark.style.transform = mark.style.filter = '';
+          hop.style.animation = hop.style.transform = mark.style.animation = mark.style.transform = mark.style.filter = mark.style.visibility = '';
+          if (mark.getAnimations) mark.getAnimations().forEach(function (a) { a.cancel(); });
           if (stand) { stand.style.opacity = ''; stand = null; }
           free();
           if (shown && el.parentNode) el.parentNode.removeChild(el);
@@ -448,11 +449,11 @@
           return best;
         }
         function body(node) {
-          var c = node.querySelector('circle[r="23"][fill^="url"]'), was = node.style.transform;
+          var was = node.style.transform;
           node.style.transform = 'none';
-          var r = (c || node).getBoundingClientRect();
+          var r = node.getBoundingClientRect();
           node.style.transform = was;
-          return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: c ? r.width : r.width * 46 / 64 };
+          return { x: r.left + r.width / 2, y: r.top + r.height * 34 / 64, d: r.width * 46 / 64 };
         }
         var home = null, stand = null;
         function carry(target) {
@@ -466,30 +467,40 @@
           var t = body(target), s = t.d / home.b.d;
           var x = t.x - home.cx - s * (home.b.x - home.cx), y = t.y - home.cy - s * (home.b.y - home.cy);
           var end = 'translate(' + x + 'px, ' + y + 'px) scale(' + s + ')';
-          var peak = Math.min(0, y) - Math.max(56, innerHeight * 0.1);
           hop.style.transform = end;
           // The real mascot waits out of sight until Bloom lands on it, or the lift shows two.
           stand = target; target.style.opacity = '0';
           var ring = getComputedStyle(target).filter;
           mark.style.filter = ring === 'none' ? '' : ring.replace(/(-?[\d.]+)px/g, function (m, n) { return n / s + 'px'; });
           mark.animate([{ transform: markNow === 'none' ? 'none' : markNow }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
-          return hop.animate([
-            { transform: hopNow === 'none' ? 'none' : hopNow, easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)' },
-            { offset: 0.42, transform: 'translate(' + x * 0.4 + 'px, ' + peak + 'px) scale(' + (1 + s) / 2 + ') rotate(-8deg)', easing: 'cubic-bezier(0.55, 0, 0.85, 0.35)' },
-            { transform: end },
-          ], { duration: FLY_MS });
+          // One flight, no stop: a single curve that comes down onto the slot from above.
+          var m0 = new DOMMatrixReadOnly(hopNow === 'none' ? '' : hopNow), a0 = Math.atan2(m0.b, m0.a) * 180 / Math.PI, k0 = Math.hypot(m0.a, m0.b) || 1;
+          var high = Math.max(0, Math.min(130, t.y - home.b.d * (1 + s) / 4 - 8));
+          var p1x = m0.e + (x - m0.e) * 0.6, p1y = Math.min(m0.f, y) - high * 0.6, p2y = y - high, keys = [], N = 28;
+          for (var i = 0; i <= N; i++) {
+            var q = i / N, u = q < 0.4 ? q * q / 0.64 : (2 * q - 0.4) / 1.6, v = 1 - u;
+            var px = v * v * v * m0.e + 3 * v * v * u * p1x + 3 * v * u * u * x + u * u * u * x;
+            var py = v * v * v * m0.f + 3 * v * v * u * p1y + 3 * v * u * u * p2y + u * u * u * y;
+            keys.push({ offset: q, transform: 'translate(' + px.toFixed(2) + 'px, ' + py.toFixed(2) + 'px) scale(' + (k0 * Math.pow(s / k0, Math.pow(u, 0.6))).toFixed(4) + ') rotate(' + (a0 * v * v - 7 * Math.sin(Math.PI * u)).toFixed(2) + 'deg)' });
+          }
+          keys[N].transform = end + ' rotate(0deg)';
+          return hop.animate(keys, { duration: FLY_MS });
         }
         function land() {
           document.getElementById('boot-mark').animate(
-            [{ transform: 'scale(1.14, 0.84)' }, { transform: 'scale(0.96, 1.05)', offset: 0.5 }, { transform: 'none' }],
-            { duration: 220, easing: 'ease-out' });
+            [{ transform: 'scale(1.14, 0.84)' }, { transform: 'none' }],
+            { duration: 220, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' });
         }
         function handoff(mine) {
           if (run !== mine) return;
           free();
           function fade() {
             if (run !== mine) return;
-            if (stand) { stand.style.opacity = ''; stand = null; }
+            if (stand) {
+              stand.style.opacity = ''; stand = null;
+              var gone = document.getElementById('boot-mark');
+              gone.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'linear', fill: 'forwards' }).onfinish = function () { gone.style.visibility = 'hidden'; };
+            }
             el.setAttribute('data-boot', 'out');
             setTimeout(function () { if (run === mine) close(true); }, (reduced ? 160 : quick ? 160 : 200) + 20);
           }

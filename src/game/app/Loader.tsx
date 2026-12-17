@@ -93,20 +93,56 @@
  *
  * THE HANDOFF: BLOOM JUMPS, THE CURTAIN LIFTS, BLOOM LANDS (owner,
  * 2026-10-17). The count, the wordmark and the floor shadow fade (140 ms).
- * Bloom jumps up and over in an arc (640 ms, a Web Animation with a peak
- * keyframe) and drops, smaller, onto the biggest visible mascot on the screen
- * underneath (any `.berry-origin` 36 px or wider: the path's Bloom beside the
- * current lesson, the welcome screen's greeter), then squashes once as it
- * lands. 90 ms into the jump the ground lifts off the top like a curtain
+ * Bloom jumps up and over in one curve (560 ms) and drops, smaller, onto the
+ * biggest visible mascot on the screen underneath (any `.berry-origin` 36 px
+ * or wider: the path's Bloom beside the current lesson, the welcome screen's
+ * greeter), then squashes once as it lands.
+ *
+ * ONE FLIGHT, NO STOP (17 Dec 2026, mascot round 11). The jump used to be two
+ * legs through a peak keyframe: up to a point above the page, where it eased
+ * to a stop and hung for 130 to 200 ms on the blank ground, then a second leg
+ * down and across, which carried it over the lesson's speech bubble and its
+ * label on the way (critic, round 10). Now it is a single curve, drawn as 28
+ * short straight pieces. It leaves slowly (the first two fifths of the time
+ * are the pick-up), then moves at a steady speed all the way and arrives
+ * still moving, so the squash on landing is the first time it stops. The
+ * curve ends coming straight down onto the slot from above it, and Bloom
+ * shrinks early in the flight, so by the time the curtain has uncovered the
+ * page it is already small and above the slot: it never crosses the bubble
+ * beside it. How high the curve goes is worked out from where the slot is, so
+ * it stays inside the window. The landing is one squash and back, with no
+ * stretch after it.
+ *
+ * 90 ms into the jump the ground lifts off the top like a curtain
  * (520 ms): the ground is drawn on #boot::before, so it can move while Bloom,
  * a child of #boot, stays free. Because the page underneath has already
  * reported ready and settled, the lift uncovers a finished screen, never bare
  * gradient (that was why an earlier curtain was dropped). The landing aims
- * body circle onto body circle (the r=23 circle both drawings share), measured
- * with the target's own wave switched off for that one read, and copies the
- * target's outline filter. Then Bloom fades (200 ms) over the real mascot in
- * the same spot. With no mascot on the screen underneath, Bloom shrinks away
- * while the curtain lifts.
+ * body onto body and copies the target's outline filter.
+ *
+ * THE LANDING IS TO THE PIXEL (17 Dec 2026, mascot round 10). Both bodies are
+ * worked out from each berry's own box with its transform switched off for
+ * that one read: the body is 46 of the box's 64 units across and its middle
+ * is 34 of 64 down. It used to be read off the body circle inside each
+ * drawing, and that circle was wherever the berry's idle pose had it at that
+ * moment (mid-breath, mid-lean), so the flying Bloom landed 60 px wide on a
+ * 56 px berry and 3 px off. Two more things hold the match: the flying berry
+ * drops its idle pose and stands at rest from the moment it is carried
+ * (Berry.tsx reads the carried mark on the boot layer), and the real berry
+ * under the loader stands exactly at rest too, with no breath yet.
+ *
+ * THEN ONE FACE BECOMES THE OTHER. The loader's Bloom wears the older face
+ * (oval eyes with a catchlight) and the game's wears the newer one (tall
+ * capsule eyes). The real berry is shown at once, underneath, and the flying
+ * one fades out over it across 130 ms, four frames at 30 a second. The two
+ * bodies are the same size in the same place, so the body does not flicker and
+ * all a student sees is the eyes settling into their game shape. Before that
+ * the flying one was taken away on a single frame, and the face swapped with
+ * a 4 px jump (critic, round 9); before that it faded for 200 ms over a berry
+ * of a different size, which read as two berries. What is left of the loader
+ * fades over the same moment (200 ms). The game berry's hello wave then waits
+ * a beat after the landing and its arm grows out over five frames. With no
+ * mascot on the screen underneath, Bloom shrinks away while the curtain lifts.
  *
  * aria-valuenow follows the VISIBLE number (re-read every 400 ms), not the
  * milestone total, so a screen reader never hears 100 while the screen says 70.

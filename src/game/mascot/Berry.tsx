@@ -112,17 +112,66 @@
  *   for its dice each time the berry appears, looks that lead straight to
  *   other looks, and the pointer as one place among the others.
  * - The body's follow runs a third past where it is going and settles back.
+ *
+ * ROUND 8, 16 Dec 2026, after the critic's seventh pass (2 wins, 4 ties, 6 losses).
+ * - The face stays square. The loop writes one more value, only on the frames
+ *   it is needed: the transform that undoes the body's stretch and jelly lean
+ *   for the face alone (bloomVivid.ts, faceSquare), so a face turning inside a
+ *   stretched body, or sitting on a leaning one, is never sheared.
+ * - The status tint is drawn inside the berry's drawing, under the crown and
+ *   the face (BlueberryMark.tsx), not as a layer over them.
+ * - No blink hides a face change any more. A reaction's faces are cuts.
+ * - The explorer keeps a short memory of where it has looked (no spot more
+ *   than twice in thirty seconds), looks somewhere inside a thing and not
+ *   always at its middle, and when a look brings a blink the lids go first and
+ *   the eyes move as they open. Each follow of the body has its own spring.
+ *
+ * ROUND 9, 17 Dec 2026, after the critic's eighth pass (3 wins, 7 ties, 4 losses).
+ * - A poke stands upright: the lean left over from the last look is dropped
+ *   on the frame of the hit, so the hit is a squash and nothing else.
+ * - Everything else this round is in the timing table and the drawing: one
+ *   spiral at every size, a sad face for a miss, a breath out after the cross
+ *   face, a wave that stays on its spot, a slower twist, and a nod.
+ *
+ * ROUND 10, 17 Dec 2026, after the critic's ninth pass (0 wins, 8 ties, 6 losses).
+ * - The numbers a reaction changes every frame (the eyes' slide, the colour's
+ *   strength, the badge's size, the turn) are written on the one or two
+ *   elements that read them, not on the berry's outer element. Written there,
+ *   every element inside the berry was restyled on every frame of a reaction
+ *   (about 150 elements a frame for the gallery's pair, 14 to 20 ms of style
+ *   work on a loaded machine); now it is a handful.
+ * - The drawing is remembered between renders, so the render a reaction
+ *   causes no longer rebuilds the whole face on the frame it fires.
+ * - A berry under the boot loader stands exactly at rest until the loader
+ *   lifts, so the loader's berry can land on it to the pixel; its breath
+ *   eases in afterwards, and its hello wave waits a beat after the landing.
+ * - The mouth and blush fade through a turn instead of popping.
+ *
+ * ROUND 11, 17 Dec 2026, after the critic's tenth pass (3 wins, 7 ties, 4 losses).
+ * - Blinks keep out of a reaction's way. None starts while a reaction that
+ *   comes and goes is playing, for 1.2 s after it ends, or within 1.5 s of
+ *   the last blink; one that falls due then is put off by a rolled wait
+ *   (bloomExplorer.ts, deferBlink). A blink a held pose asks for (thinking)
+ *   is left out when the clock has just blinked.
+ * - The mouth and the blush ease from one face to the next. The loop writes
+ *   the mouth's shape and the blush's strength from the timing table on the
+ *   frames they change (bloomVivid.ts, faceLookAt), on those two elements.
+ * - The breath and drift are written every frame, and never move the body
+ *   more than a quarter of a percent in one write, however late the frame.
+ * - The status tint turns with the face in a spin.
  */
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import "./bloom-motion.css";
 import "./bloom-vivid.css";
 import {
   STATUS_LOOK,
   VIVID,
   VIVID_BLEND_MS,
+  VIVID_BLINK,
   VIVID_COLOUR,
   VIVID_EXPLORE,
+  VIVID_FACE,
   VIVID_GAZE,
   VIVID_IDLE,
   VIVID_LIFE,
@@ -130,16 +179,14 @@ import {
   VIVID_SMALL,
   badgeLevel,
   VIVID_ARM,
-  asideCandidates,
   blendVivid,
   blinkPhaseAt,
-  octantOf,
   helloScreenKey,
-  swapBlinks,
+  faceSquare,
+  gazeSpring,
   leanInAt,
   lifeAt,
   needsHello,
-  pickExplore,
   gazeUnitsAt,
   gazeBody,
   gazeFollowAt,
@@ -149,9 +196,11 @@ import {
   sampleVividStill,
   statusForMood,
   swapTimes,
+  turnFaceAt,
   vividForBehaviour,
   type EyeSize,
   type GazeOctant,
+  type GazeSpring,
   type VividEyes,
   type VividLid,
   type VividReaction,
@@ -168,7 +217,22 @@ import {
 } from "./berryBehaviour";
 import { resolveLook, type BerryLook, type BerryMood } from "./berryMood";
 import { frameGlance, startGlance, type GlanceClock } from "./berryGlance";
-import { blinkNow, cueExplore, startBlink, startExplore, stepBlink, stepExplore, type BlinkClock as VividBlinkClock, type ExploreClock, type LookTarget } from "./bloomExplorer";
+import {
+  blinkNow,
+  cueExplore,
+  deferBlink,
+  planLook,
+  rememberSpot,
+  startBlink,
+  startExplore,
+  stepBlink,
+  stepExplore,
+  type BlinkClock as VividBlinkClock,
+  type ExploreClock,
+  type LookSpot,
+  type LookThing,
+  type LookTarget,
+} from "./bloomExplorer";
 import { GLANCE } from "./bloomMotion";
 import {
   STATE_LABEL,
@@ -250,11 +314,27 @@ function writeUnsquash(node: HTMLElement, written: Written, scale: { readonly x:
   const badgeShown = status !== undefined && STATUS_LOOK[status].badge !== null;
   const ux = !badgeShown || scale.x === 0 ? 1 : 1 / scale.x;
   const uy = !badgeShown || scale.y === 0 ? 1 : 1 / scale.y;
+  const parts = partsFor(node, written);
   if (Math.abs(ux - written.unsquashX) < 0.0005 && Math.abs(uy - written.unsquashY) < 0.0005) return;
   written.unsquashX = ux;
   written.unsquashY = uy;
-  node.style.setProperty("--vivid-unsquash-x", ux.toFixed(4));
-  node.style.setProperty("--vivid-unsquash-y", uy.toFixed(4));
+  // Only the badge reads these, so they are written on the badge.
+  parts.badge?.style.setProperty("--vivid-unsquash-x", ux.toFixed(4));
+  parts.badge?.style.setProperty("--vivid-unsquash-y", uy.toFixed(4));
+}
+
+/**
+ * Keep the face square on this frame (bloomVivid.ts, faceSquare): write the
+ * transform that undoes the body's stretch and jelly lean for the face, or
+ * take it away. Written only when it changes, and on nearly every frame
+ * there is nothing to undo, so it costs nothing between reactions.
+ */
+function writeFaceSquare(node: HTMLElement, written: Written, sample: VividSample | null, scale: { readonly x: number; readonly y: number }): void {
+  const fix = sample === null ? null : faceSquare(sample.spin + sample.tilt, sample.skew, scale.x, scale.y);
+  const parts = partsFor(node, written);
+  if (fix === written.faceFix) return;
+  written.faceFix = fix;
+  putOn(parts.squares, "--vivid-face-fix", fix);
 }
 
 /**
@@ -308,6 +388,7 @@ interface Written {
   opacity: number;
   hand: number;
   handDeg: number;
+  handTip: number;
   spin: number;
   /** The badge's own size, 1 is normal (a pulse while a face is held). */
   mark: number;
@@ -318,9 +399,104 @@ interface Written {
   /** The inverse of the body's stretch, which the badge is scaled by. */
   unsquashX: number;
   unsquashY: number;
+  /** The transform that keeps the face square (faceSquare), null when none is written, undefined when not known. */
+  faceFix: string | null | undefined;
+  /** True while the face is well round in a full turn, and is drawn as its two eyes alone. */
+  turning: boolean;
+  /** How strongly the mouth and blush show in a turn, 0 to 1 (turnFaceAt). */
+  turnFace: number;
+  /** The mouth's height and width and the blush's strength as last written, or a null mouth when the mood's own are showing. */
+  mouth: number | null;
+  mouthX: number;
+  blush: number;
+  /** The elements the numbers are written on, or null when they must be found again (after a render). */
+  parts: BerryParts | null;
 }
 
-const NOTHING_WRITTEN = (): Written => ({ eyes: null, status: "none", eyeX: 0, eyeY: 0, opacity: 1, hand: 0, handDeg: 0, spin: 0, mark: 1, level: -1, badge: -1, unsquashX: 1, unsquashY: 1 });
+const NOTHING_WRITTEN = (): Written => ({ eyes: null, status: "none", eyeX: 0, eyeY: 0, opacity: 1, hand: 0, handDeg: 0, handTip: 0, spin: 0, mark: 1, level: -1, badge: -1, unsquashX: 1, unsquashY: 1, faceFix: null, turning: false, turnFace: 1, mouth: null, mouthX: 1, blush: 0, parts: null });
+
+/**
+ * The elements inside a berry that read the numbers a reaction changes from
+ * frame to frame (round 10). Each number is written on the element that uses
+ * it. They used to be written on the berry's outer element, and because a
+ * custom property is handed down to everything inside, every element of the
+ * drawing was restyled on every frame a reaction ran.
+ *
+ * Found with one query per kind after a render, never inside a frame's hot
+ * path twice: a render can replace the drawing (a state that splits the
+ * berry in two draws the face twice), so the list is dropped on each render
+ * and found again on the next write. Finding them reads no layout.
+ */
+interface BerryParts {
+  /** The face groups: the eyes' slide and the turn's fade are read here. One per copy of the drawing. */
+  readonly faces: readonly SVGElement[];
+  /** The colour wash inside each drawing, and the glow behind the body. */
+  readonly washes: readonly (SVGElement | HTMLElement)[];
+  /** The badge. */
+  readonly badge: HTMLElement | null;
+  /** Everything that turns in a spin: the face and crown layer of each drawing, the badge's layer, and the badge itself (which turns back). */
+  readonly turns: readonly (SVGElement | HTMLElement)[];
+  /** The layer that keeps each face square. */
+  readonly squares: readonly SVGElement[];
+  /** The mouths and the blushes, which ease from one face to the next. */
+  readonly mouths: readonly SVGElement[];
+  readonly blushes: readonly SVGElement[];
+}
+
+function findParts(node: HTMLElement): BerryParts {
+  const badge = node.querySelector<HTMLElement>(".berry-vivid-badge");
+  return {
+    faces: Array.from(node.querySelectorAll<SVGElement>(".berry-stack .bb-eyes")),
+    washes: Array.from(node.querySelectorAll<SVGElement | HTMLElement>(".berry-vivid-tint, .berry-vivid-glow")),
+    badge,
+    // The status tint turns with the face too (round 11), so the colour stays under the chin all the way round.
+    turns: Array.from(node.querySelectorAll<SVGElement | HTMLElement>(".bb-turn, .berry-vivid-tint, .berry-vivid-badge-turn, .berry-vivid-badge")),
+    squares: Array.from(node.querySelectorAll<SVGElement>(".bb-face-square")),
+    mouths: Array.from(node.querySelectorAll<SVGElement>(".berry-stack .bb-smile")),
+    blushes: Array.from(node.querySelectorAll<SVGElement>(".berry-stack .bb-blush")),
+  };
+}
+
+/** The berry's parts, found again if a render has happened since they were last found. Then every number is owed a fresh write. */
+function partsFor(node: HTMLElement, written: Written): BerryParts {
+  if (written.parts === null) {
+    written.parts = findParts(node);
+    written.level = -1;
+    written.badge = -1;
+    written.eyeX = NaN;
+    written.eyeY = NaN;
+    written.mark = NaN;
+    written.spin = NaN;
+    written.unsquashX = NaN;
+    written.unsquashY = NaN;
+    written.turnFace = NaN;
+    written.faceFix = undefined;
+    if (written.mouth !== null) written.mouth = NaN;
+    written.mouthX = NaN;
+    written.blush = NaN;
+  }
+  return written.parts;
+}
+
+/** Write one custom property on each of a few elements, or take it away with null. */
+function putOn(elements: readonly (SVGElement | HTMLElement)[], name: string, value: string | null): void {
+  for (const el of elements) {
+    if (value === null) el.style.removeProperty(name);
+    else el.style.setProperty(name, value);
+  }
+}
+
+/** Take every number a reaction wrote off a berry's parts, for a gallery cell about to draw something else. */
+function wipeParts(node: HTMLElement): void {
+  const parts = findParts(node);
+  for (const name of ["--vivid-eye-x", "--vivid-eye-y", "--vivid-turn-face"]) putOn(parts.faces, name, null);
+  putOn(parts.washes, "--vivid-level", null);
+  putOn(parts.turns, "--vivid-spin", null);
+  putOn(parts.squares, "--vivid-face-fix", null);
+  for (const name of ["--vivid-mouth", "--vivid-mouth-x"]) putOn(parts.mouths, name, null);
+  putOn(parts.blushes, "--vivid-blush", null);
+  if (parts.badge !== null) for (const name of ["--vivid-badge-level", "--vivid-unsquash-x", "--vivid-unsquash-y", "--vivid-mark"]) parts.badge.style.removeProperty(name);
+}
 
 /**
  * Put a reaction's face, colour, eye offset, arm and stars onto the element.
@@ -335,6 +511,7 @@ function writeVivid(
   sample: VividSample | null,
   colour: ShownColour,
 ): VividStatus {
+  const parts = partsFor(node, written);
   const eyes = sample?.eyes ?? null;
   if (eyes !== written.eyes) {
     written.eyes = eyes;
@@ -351,22 +528,47 @@ function writeVivid(
   const level = Math.round(Math.max(0, Math.min(1, colour.level)) * 1000) / 1000;
   if (level !== written.level) {
     written.level = level;
-    node.style.setProperty("--vivid-level", level.toFixed(3));
+    putOn(parts.washes, "--vivid-level", level.toFixed(3));
   }
   // The badge's own strength: it leaves over the first half of the colour's
   // fade, so it is gone when the face changes back (bloomVivid.ts, badgeLevel).
   const badge = Math.round(Math.max(0, Math.min(1, colour.badge)) * 1000) / 1000;
   if (badge !== written.badge) {
     written.badge = badge;
-    node.style.setProperty("--vivid-badge-level", badge.toFixed(3));
+    parts.badge?.style.setProperty("--vivid-badge-level", badge.toFixed(3));
   }
   const eyeX = sample?.eyeX ?? 0;
   const eyeY = sample?.eyeY ?? 0;
   if (eyeX !== written.eyeX || eyeY !== written.eyeY) {
     written.eyeX = eyeX;
     written.eyeY = eyeY;
-    node.style.setProperty("--vivid-eye-x", eyeX.toFixed(3));
-    node.style.setProperty("--vivid-eye-y", eyeY.toFixed(3));
+    putOn(parts.faces, "--vivid-eye-x", eyeX.toFixed(3));
+    putOn(parts.faces, "--vivid-eye-y", eyeY.toFixed(3));
+  }
+  // The mouth and the blush, eased from one face to the next (bloomVivid.ts, faceLookAt). With no
+  // reaction face up, or with motion reduced, the attribute comes off and the stylesheet's own
+  // faces stand.
+  const mouth = sample?.mouth ?? null;
+  if (mouth === null || sample === null) {
+    if (written.mouth !== null) {
+      written.mouth = null;
+      delete node.dataset.mouth;
+    }
+  } else {
+    const tall = Math.round(mouth * 100) / 100;
+    const wide = Math.round(sample.mouthX * 100) / 100;
+    const blush = Math.round(sample.blush * 100) / 100;
+    if (written.mouth === null) node.dataset.mouth = "";
+    if (tall !== written.mouth || wide !== written.mouthX) {
+      written.mouth = tall;
+      written.mouthX = wide;
+      putOn(parts.mouths, "--vivid-mouth", tall.toFixed(2));
+      putOn(parts.mouths, "--vivid-mouth-x", wide.toFixed(2));
+    }
+    if (blush !== written.blush) {
+      written.blush = blush;
+      putOn(parts.blushes, "--vivid-blush", blush.toFixed(2));
+    }
   }
   const opacity = sample?.opacity ?? 1;
   if (opacity !== written.opacity) {
@@ -376,47 +578,91 @@ function writeVivid(
   }
   const hand = sample?.hand ?? 0;
   const handDeg = sample?.handDeg ?? 0;
-  if (arm instanceof SVGSVGElement && (hand !== written.hand || handDeg !== written.handDeg)) {
+  const handTip = sample?.handTip ?? 0;
+  if (arm instanceof SVGSVGElement && (hand !== written.hand || handDeg !== written.handDeg || handTip !== written.handTip)) {
     written.hand = hand;
     written.handDeg = handDeg;
-    writeArm(arm, hand, handDeg);
+    written.handTip = handTip;
+    writeArm(arm, hand, handDeg, sample?.handMid ?? handDeg, handTip);
   }
   // The badge's pulse while a face is held: its size, which the stylesheet multiplies into the badge's scale.
   const mark = Math.round((sample?.mark ?? 1) * 1000) / 1000;
   if (mark !== written.mark) {
     written.mark = mark;
-    if (mark === 1) node.style.removeProperty("--vivid-mark");
-    else node.style.setProperty("--vivid-mark", mark.toFixed(3));
+    if (mark === 1) parts.badge?.style.removeProperty("--vivid-mark");
+    else parts.badge?.style.setProperty("--vivid-mark", mark.toFixed(3));
   }
   // The face and crown turn by the spin plus their own small tilt.
   const spin = (sample?.spin ?? 0) + (sample?.tilt ?? 0);
   if (spin !== written.spin) {
     written.spin = spin;
-    // The angle the face and crown turn to. Only that inner layer reads it,
-    // so the stars, the light and the colour wash never turn.
-    if (spin === 0) node.style.removeProperty("--vivid-spin");
-    else node.style.setProperty("--vivid-spin", spin.toFixed(2));
+    // The angle the face and crown turn to. Only the turning layers read it
+    // (and the badge, which turns back to stay upright), so the stars, the
+    // light and the colour wash never turn.
+    putOn(parts.turns, "--vivid-spin", spin === 0 ? null : spin.toFixed(2));
+    // Well round in a full turn, the face is its two eyes and nothing else:
+    // three marks tumbling together read as a scribble, two arches read as a
+    // face turning. The mouth and blush fade out as it goes round and back in
+    // as it comes upright (turnFaceAt); the stylesheet reads the strength.
+    const turnFace = Math.round(turnFaceAt(sample?.spin ?? 0) * 100) / 100;
+    if (turnFace !== written.turnFace) {
+      written.turnFace = turnFace;
+      putOn(parts.faces, "--vivid-turn-face", turnFace === 1 ? null : turnFace.toFixed(2));
+    }
+    const turning = turnFace < 1;
+    if (turning !== written.turning) {
+      written.turning = turning;
+      if (turning) node.dataset.turning = "";
+      else delete node.dataset.turning;
+    }
   }
   return status;
 }
 
 /**
  * Pose the two parts of the waving arm (VIVID_ARM) for one frame. `hand` is
- * how far it is out (0 tucked away, a little over 1 at the elastic pop) and
- * `handDeg` its angle above level. The capsule grows along its length from
- * its pivot at the body's side, and is a little thinner while it is a stub,
- * so it reads as something growing out of the body rather than appearing.
+ * how far it is out (0 tucked away, a little over 1 at the elastic pop).
+ * `handDeg`, `handMid` and `handTip` are the angles above level of its three
+ * pieces, shoulder to tip (round 11): each piece follows the one before it a
+ * moment later, so the arm bends and the wave travels down it. The three are
+ * drawn as one smooth curve under a round-ended line, which grows along its
+ * length from the body's side and is a little thinner while it is a stub, so
+ * it reads as something growing out of the body rather than appearing.
  * The round hand on the other side pops a beat ahead of it, hugging the body
  * at first and moving out as it reaches full size, and bobs with the swing.
+ * Three attribute writes on three paths; nothing is read.
  */
-function writeArm(arm: SVGSVGElement, hand: number, handDeg: number): void {
+function writeArm(arm: SVGSVGElement, hand: number, handDeg: number, handMid: number, handTip: number): void {
   const near = arm.querySelector<SVGGElement>(".berry-arm-near");
   const far = arm.querySelector<SVGGElement>(".berry-arm-far");
-  const { pivotX, pivotY, farX, farY, farR, farOut, farBob, high, low } = VIVID_ARM;
+  const { pivotX, pivotY, farX, farY, farR, farOut, farBob, high, low, length, thick } = VIVID_ARM;
   if (near !== null) {
-    const thick = hand <= 0 ? 0 : Math.min(1, 0.6 + 0.4 * hand);
-    near.style.transformOrigin = `${pivotX}px ${pivotY}px`;
-    near.style.transform = hand <= 0 ? "scale(0)" : `rotate(${(-handDeg).toFixed(1)}deg) scale(${hand.toFixed(3)}, ${thick.toFixed(3)})`;
+    if (hand <= 0) {
+      near.style.transform = "scale(0)";
+    } else {
+      const wide = thick * Math.min(1, 0.6 + 0.4 * hand);
+      // The line's round ends reach half its width past each end, so the curve itself is that much shorter.
+      const piece = Math.max(0.01, (length * hand - wide) / 3);
+      const rad = Math.PI / 180;
+      let x = pivotX + (wide / 2) * Math.cos(handDeg * rad);
+      let y = pivotY - (wide / 2) * Math.sin(handDeg * rad);
+      const points: [number, number][] = [[x, y]];
+      for (const deg of [handDeg, handMid, handTip]) {
+        x += piece * Math.cos(deg * rad);
+        y -= piece * Math.sin(deg * rad);
+        points.push([x, y]);
+      }
+      // A smooth curve through the three pieces: straight to the middle of the first, round each joint, straight out of the last.
+      const p = (i: number) => `${(points[i]?.[0] ?? 0).toFixed(2)} ${(points[i]?.[1] ?? 0).toFixed(2)}`;
+      const mid = (i: number) => `${(((points[i]?.[0] ?? 0) + (points[i + 1]?.[0] ?? 0)) / 2).toFixed(2)} ${(((points[i]?.[1] ?? 0) + (points[i + 1]?.[1] ?? 0)) / 2).toFixed(2)}`;
+      const d = `M${p(0)} L${mid(0)} Q${p(1)} ${mid(1)} Q${p(2)} ${mid(2)} L${p(3)}`;
+      near.style.transform = "none";
+      for (const path of near.querySelectorAll("path")) {
+        path.setAttribute("d", d);
+        if (path.dataset.part === "rim") path.setAttribute("stroke-width", (wide + 1).toFixed(2));
+        else if (path.dataset.part === "body") path.setAttribute("stroke-width", wide.toFixed(2));
+      }
+    }
   }
   if (far !== null) {
     const grow = Math.max(0, Math.min(1, hand * 1.7));
@@ -629,6 +875,12 @@ export function Berry({
   const armRef = useRef<SVGSVGElement>(null);
   // The arm's colour, its own per berry, for the same reason the mark's ids are (BlueberryMark.tsx).
   const armGradientId = `bb-arm${useId()}`;
+  // A render may have replaced the drawing, so the elements the loop writes on are found again
+  // on its next write. First among the effects, so anything written later in this same commit
+  // already lands on the new elements.
+  useLayoutEffect(() => {
+    writtenRef.current.parts = null;
+  });
   // True for the boot loader's berry, which keeps the classic face; found before the first paint.
   const [onBoot, setOnBoot] = useState(false);
   useLayoutEffect(() => {
@@ -808,9 +1060,9 @@ export function Berry({
     const units = gazeUnitsAt(sizePx);
     node.style.setProperty("--bloom-gaze-face", `${units.face.toFixed(3)}px`);
     node.style.setProperty("--bloom-gaze-pupil", `${units.pupil.toFixed(3)}px`);
-    // Up and down as far as sideways (round 6; the old 1 and 1.6 units were the critic's invisible vertical look).
-    node.style.setProperty("--bloom-gaze-face-y", `${units.face.toFixed(3)}px`);
-    node.style.setProperty("--bloom-gaze-pupil-y", `${units.pupil.toFixed(3)}px`);
+    // Up and down is a smaller move than sideways (round 10: as far as sideways put the eyes on the mouth line, critic).
+    node.style.setProperty("--bloom-gaze-face-y", `${units.faceY.toFixed(3)}px`);
+    node.style.setProperty("--bloom-gaze-pupil-y", `${units.pupilY.toFixed(3)}px`);
     node.style.setProperty("--bloom-glance-move", `${VIVID_GAZE.moveMs}ms`);
     node.style.setProperty("--bloom-glance-lead", `${VIVID_GAZE.faceDelayMs}ms`);
   }, [sizePx]);
@@ -836,16 +1088,16 @@ export function Berry({
       // A gallery cell can be reused for another reaction, so wipe what the
       // last one wrote before drawing this one; otherwise its badge lingers.
       delete node.dataset.eyes;
+      delete node.dataset.mouth;
       delete node.dataset.vividStatus;
-      node.style.removeProperty("--vivid-spin");
-      node.style.removeProperty("--vivid-mark");
-      node.style.removeProperty("--vivid-unsquash-x");
-      node.style.removeProperty("--vivid-unsquash-y");
+      wipeParts(node);
+      delete node.dataset.turning;
       node.style.removeProperty("opacity");
       writtenRef.current = NOTHING_WRITTEN();
       const colour = colourOf(sample, baseStatusRef.current);
       writeVivid(node, armRef.current, writtenRef.current, sample, colour);
       writeUnsquash(node, writtenRef.current, bodyScale(REST, 0, sample));
+      writeFaceSquare(node, writtenRef.current, reducedMotion ? null : sample, bodyScale(REST, 0, sample));
       // How long the status showing has been up, for the badge's pop: from
       // the key that put it up, not the key that started its fade.
       let statusSince = 0;
@@ -859,8 +1111,7 @@ export function Berry({
       node.style.setProperty("--vivid-freeze", `${-(frozenAtMs - statusSince)}ms`);
       node.style.setProperty("--vivid-star-freeze", `${-frozenAtMs}ms`);
       // The lids at that moment: the idle berry part way through an ordinary
-      // blink, or a reaction's own blink (one it asks for, or the one that hides
-      // a face change). The same frames the live berry draws.
+      // blink, or a blink the reaction asks for. The same frames the live berry draws.
       const lid: VividLid = reducedMotion ? "open" : vivid === undefined ? blinkPhaseAt(frozenAtMs) : (sample?.lid ?? "open");
       if (lid === "open") delete node.dataset.blink;
       else node.dataset.blink = lid === "shut" ? "closed" : "half";
@@ -893,7 +1144,12 @@ export function Berry({
     // change slows the breath without jumping its phase.
     let breathMs = 0;
     let lastNow: number | null = null;
-    const onLoader = nodeRef.current?.closest("#boot") != null;
+    // The boot layer this berry is inside, when it is the loader's own berry.
+    const bootLayer = nodeRef.current?.closest("#boot") ?? null;
+    const onLoader = bootLayer !== null;
+    // True from the frame the loader's berry is carried to the screen's own berry (index.html marks
+    // the boot layer). From then on it stands at rest, so it lands on the real one to the pixel.
+    let carried = false;
     // The boot loader's berry is not part of the vivid pass: it keeps the
     // blink rate and the idle lean it has always had. A game berry blinks on
     // its own clock (bloomExplorer.ts).
@@ -911,12 +1167,24 @@ export function Berry({
     let followFromY = 0;
     let followToY = 0;
     let followY = 0;
+    // This follow's own springs (how long, how far past): new ones for every look, one for the
+    // lean (sized to how far the eyes went sideways) and one for the rise or sink (how far up or down).
+    let followSpring: GazeSpring | undefined;
+    let followSpringY: GazeSpring | undefined;
+    // Where the eyes have rested lately, so no spot is looked at more than twice in thirty seconds.
+    let spots: LookSpot[] = [];
+    // A look that came with a blink: the lids go first, and the eyes move when this falls due.
+    let pendingLook: { readonly x: number; readonly y: number; readonly label: string; readonly at: number; readonly roll: number } | null = null;
     // A game berry's two clocks between reactions (bloomExplorer.ts): where it looks and when it blinks.
-    // Null until the first frame, so they count from it. The face last drawn, to blink through a face change.
+    // Null until the first frame, so they count from it.
     let explore: ExploreClock | null = null;
     let blinker: VividBlinkClock | null = null;
-    let lastFace: VividEyes | null = null;
     let lastLid: VividLid = "open";
+    // When blinks may start again after a reaction, when the last blink ended, and whether the blink
+    // a held pose is asking for right now is being drawn or left out (round 11).
+    let lidsQuietUntil = -Infinity;
+    let lastBlinkEndAt = -Infinity;
+    let ownBlink: "none" | "drawn" | "skipped" = "none";
     // The body's transform as last written, so an unchanged frame writes nothing.
     let lastTransform = "";
     // The breath and drift (VIVID_LIFE): the layer they are written on, when
@@ -925,6 +1193,13 @@ export function Berry({
     const lifeLayer = onLoader ? null : (nodeRef.current?.querySelector<HTMLElement>(".berry-stack") ?? null);
     let lifeWrittenAt = -Infinity;
     let lifeShown = false;
+    // The breath and drift as last written, so one write never moves the body far (VIVID_LIFE.maxStep).
+    let lifeSx = 1;
+    let lifeSy = 1;
+    let lifeDeg = 0;
+    let lifeText = "";
+    // When the breath began, so it eases in from rest over its first moments. Null until it has.
+    let lifeSince: number | null = null;
     const lifePhase = Math.random() * VIVID_LIFE.breathMs * VIVID_LIFE.driftMs;
     const lifeSmall = sizePx < VIVID_SMALL.belowPx;
     // The status colour as last drawn, a colour still fading out after
@@ -1019,7 +1294,8 @@ export function Berry({
      * before the measure has landed waits for it, a frame or two at most.
      * (A profiler caught the frame-time version at up to 10 ms on a lesson.)
      */
-    type Place = { el: Element | null; place: string; weight: number; look: { x: number; y: number }; dir: GazeOctant; kind: "place" | "aside" };
+    /** A real thing on the page: its kind and weight, and its middle from the berry's and its size, in screen px. */
+    type Place = { readonly el: Element; readonly place: string; readonly weight: number; readonly dx: number; readonly dy: number; readonly w: number; readonly h: number };
     type Measured = { readonly cx: number; readonly cy: number; readonly found: Place[] };
     let places: Measured | null = null;
     let measureAsked = false;
@@ -1039,9 +1315,7 @@ export function Berry({
           if (node.contains(el) || found.length >= 24) continue;
           const r = el.getBoundingClientRect();
           if (r.width === 0 || r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) continue;
-          const look = gazeToward(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
-          if (look === null) continue;
-          found.push({ el, place: place.name, weight: place.weight, look, dir: octantOf(look), kind: "place" });
+          found.push({ el, place: place.name, weight: place.weight, dx: r.left + r.width / 2 - cx, dy: r.top + r.height / 2 - cy, w: r.width, h: r.height });
         }
       }
       return { cx, cy, found };
@@ -1066,35 +1340,28 @@ export function Berry({
     window.addEventListener("scroll", dropPlaces, { passive: true, capture: true });
     window.addEventListener("hashchange", dropPlaces);
     const lookTarget = (measured: Measured, roll: number, recent: readonly GazeOctant[]): LookTarget | null => {
-      const found = [...measured.found];
+      const now = performance.now();
+      // The page's things as measured in idle time (no layout is read here), each with whether its kind has been looked at.
+      const things: LookThing[] = measured.found.map((c) => ({ place: c.place, weight: c.weight, seen: seen.has(c.el), dx: c.dx, dy: c.dy, w: c.w, h: c.h }));
       // The pointer, if it moved lately, is one more place: a likely one, but not the only one (round 6 stared at it).
-      if (pointer !== null && performance.now() - pointer.at < VIVID_GAZE.pointerFreshMs) {
-        const pointerLook = gazeToward(pointer.x - measured.cx, pointer.y - measured.cy);
-        if (pointerLook !== null) found.push({ el: null, place: "pointer", weight: VIVID_EXPLORE.pointerWeight, look: pointerLook, dir: octantOf(pointerLook), kind: "place" });
+      if (pointer !== null && now - pointer.at < VIVID_GAZE.pointerFreshMs) {
+        things.push({ place: "pointer", weight: VIVID_EXPLORE.pointerWeight, seen: true, dx: pointer.x - measured.cx, dy: pointer.y - measured.cy, w: 0, h: 0 });
       }
-      // A second number out of the same roll, for how far an aside reaches: between asideReachMin and a whole look.
-      const second = (roll * 97.13) % 1;
-      const reach = VIVID_EXPLORE.asideReachMin + (1 - VIVID_EXPLORE.asideReachMin) * second;
-      for (const aside of asideCandidates(found.map((c) => c.dir), recent)) {
-        found.push({ el: null, place: `aside-${aside.dir}`, weight: VIVID_EXPLORE.asideWeight, look: { x: aside.look.x * reach, y: aside.look.y * reach }, dir: aside.dir, kind: "aside" });
-      }
-      const pick = pickExplore(
-        found.map((c) => ({ place: c.place, weight: c.weight, seen: c.el === null || seen.has(c.el), dir: c.dir })),
-        roll,
-        lastPlace,
-        recent,
-      );
-      const chosen = found[pick];
-      if (chosen === undefined) return null;
+      // Where to look (bloomExplorer.ts, planLook): somewhere inside a thing, or a glance aside, and no spot more than twice in thirty seconds.
+      const chosen = planLook(things, roll, recent, lastPlace, spots, now);
+      if (chosen === null) return null;
       // Every element of the same kind counts as seen, so a set of options is one new thing, not four.
-      for (const c of found) if (c.place === chosen.place && c.el !== null) seen.add(c.el);
-      lastPlace = chosen.place;
-      return { ...chosen.look, kind: chosen.kind, label: chosen.place };
+      for (const c of measured.found) if (c.place === chosen.label) seen.add(c.el);
+      lastPlace = chosen.label;
+      spots = rememberSpot(spots, chosen, now);
+      return { x: chosen.x, y: chosen.y, kind: chosen.kind, label: chosen.label };
     };
     const tick = (now: number) => {
       const node = nodeRef.current;
       if (node === null) return;
-      if (drawn && !onLoader && document.documentElement.hasAttribute("data-boot")) {
+      // One attribute read on the html element; no layout.
+      const underBoot = !onLoader && document.documentElement.hasAttribute("data-boot");
+      if (drawn && underBoot) {
         covered = true;
         frameRef.current = requestAnimationFrame(tick);
         return;
@@ -1102,6 +1369,15 @@ export function Berry({
       if (covered) {
         // Blend from the frozen pose, as any new behaviour does, so nothing snaps.
         covered = false;
+        fromPoseRef.current = lastPoseRef.current;
+        startedAtRef.current = now;
+        // The loader's berry has just landed on this one. Its hello waits a beat after the landing
+        // (round 10: it fired on the landing frame, and the arms seemed to appear with the swap).
+        if (helloAt !== null && helloAt > 0) helloAt = now + VIVID_EXPLORE.helloAfterBootMs;
+      }
+      if (onLoader && !carried && bootLayer.hasAttribute("data-carried")) {
+        // The flight has begun: melt whatever pose the idle had into rest.
+        carried = true;
         fromPoseRef.current = lastPoseRef.current;
         startedAtRef.current = now;
       }
@@ -1156,6 +1432,13 @@ export function Berry({
         const into = now - run.startedAt;
         if (into < VIVID_RETRIGGER_MS) sample = blendVivid(run.from, sample, into / VIVID_RETRIGGER_MS);
       }
+      // A reaction that cuts in on another keeps that one's face until its own first face lands, a
+      // frame or two later (round 9). A second poke used to show open eyes for a frame between the
+      // squeeze and the cross face, and a third for up to three between the cross face and the spirals.
+      if (sample !== null && run !== null && run.from !== null && sample.eyes === null && run.from.eyes !== null) {
+        const firstFaceAt = VIVID[run.name].eyes[0]?.[0] ?? 0;
+        if (now - run.startedAt < firstFaceAt) sample = { ...sample, eyes: run.from.eyes };
+      }
       lastSampleRef.current = sample;
       // The colour. A reaction's own colour comes with its strength from the
       // table, and the mood's (thinking) rises over the same fade in. Then one
@@ -1193,9 +1476,9 @@ export function Berry({
       const gain = Math.min(GAIN_MAX, 1 + GAIN_STEP * gainIndexRef.current);
       let target = gained(poseAt(name, progress), gain);
       let blend = Math.min(1, elapsed / Math.max(1, config.blendMs));
-      if (run !== null || holdStill) {
-        // A reaction owns the body (or the status says hold still): the old
-        // pose melts to rest in two frames and the reaction's numbers do the rest.
+      if (run !== null || holdStill || carried) {
+        // A reaction owns the body (or the status says hold still, or the loader's berry is in
+        // flight): the old pose melts to rest in two frames and the reaction's numbers do the rest.
         target = REST;
         blend = run === null ? blend : Math.min(1, (now - run.startedAt) / VIVID_BLEND_MS);
       } else if (name === "idle" && !onLoader) {
@@ -1211,7 +1494,7 @@ export function Berry({
       breathMs += (now - (lastNow ?? now)) * (live.pace ?? 1);
       lastNow = now;
       const breathe =
-        run !== null || holdStill
+        run !== null || holdStill || carried
           ? 0
           : Math.sin((breathMs / MODIFIERS.breathing.periodMs) * Math.PI * 2) *
             (MODIFIERS.breathing.amplitude / 2) *
@@ -1222,12 +1505,18 @@ export function Berry({
       const amplitude = live.jitterPx * (sizePx / 96);
       const noise = amplitude === 0 ? NO_NOISE : jitterAt(now);
       // The body follows the eyes a moment after a look (never on the loader, never with motion reduced).
-      follow = onLoader || appStill ? 0 : gazeFollowAt(followFrom, followTo, now - followSince);
-      followY = onLoader || appStill ? 0 : gazeFollowAt(followFromY, followToY, now - followSince);
+      follow = onLoader || appStill ? 0 : gazeFollowAt(followFrom, followTo, now - followSince, followSpring);
+      followY = onLoader || appStill ? 0 : gazeFollowAt(followFromY, followToY, now - followSince, followSpringY);
       // The lean in after Check, until the grade's reaction starts (or it gives up waiting).
       if (run !== null) leanInSince = null;
       const leanIn = leanInSince === null || onLoader || appStill ? 0 : leanInAt(now - leanInSince);
-      const followBody = follow === 0 && followY === 0 ? NO_FOLLOW : gazeBody(follow, sizePx, followY);
+      let followBody = follow === 0 && followY === 0 ? NO_FOLLOW : gazeBody(follow, sizePx, followY);
+      // A poke is a squash and nothing else (round 9): whatever lean the body had from following the
+      // eyes is dropped on the frame of the hit, where the squash hides it, and stays off until it is
+      // over. (Eased out over three frames it was still on screen with the squash: 4.8 degrees measured.)
+      if (run !== null && followBody.leanDeg !== 0 && VIVID[run.name].upright === true) {
+        followBody = { leanDeg: 0, xPx: followBody.xPx, yPx: followBody.yPx };
+      }
       const transform = transformFor(
         pose,
         breathe,
@@ -1243,22 +1532,44 @@ export function Berry({
         lastTransform = transform;
         node.style.transform = transform;
       }
-      writeUnsquash(node, writtenRef.current, bodyScale(pose, breathe, sample));
+      const stretch = bodyScale(pose, breathe, sample);
+      writeUnsquash(node, writtenRef.current, stretch);
+      // The face stays square whatever the body does around it. Nothing to undo with motion reduced: nothing travels.
+      writeFaceSquare(node, writtenRef.current, appStill ? null : sample, stretch);
 
       // The breath and drift under everything, twenty times a second (VIVID_LIFE). Not with motion reduced.
       if (lifeLayer !== null) {
         if (appStill) {
           if (lifeShown) {
             lifeShown = false;
+            lifeSx = 1;
+            lifeSy = 1;
+            lifeDeg = 0;
+            lifeText = "";
             lifeLayer.style.removeProperty("transform");
           }
-        } else if (now - lifeWrittenAt >= VIVID_LIFE.stepMs) {
+        } else if (!underBoot && now - lifeWrittenAt >= VIVID_LIFE.stepMs) {
+          // Not under the boot loader: there the berry stands exactly at rest, so the loader's berry
+          // lands on it to the pixel. The breath then eases in from rest, never starting part way through.
+          if (lifeSince === null) lifeSince = now;
           lifeWrittenAt = now;
           lifeShown = true;
           const life = lifeAt(now + lifePhase, lifeSmall);
+          const into = Math.min(1, (now - lifeSince) / VIVID_LIFE.easeInMs);
+          const ease = into * into * (3 - 2 * into);
           // A state that pins the sway (an aromatic berry does not lean) pins the drift with it.
-          const drift = live.swayOverride === null ? life.deg : life.deg * clamp01(live.swayOverride);
-          lifeLayer.style.transform = `rotate(${drift.toFixed(2)}deg) scale(${life.sx.toFixed(4)}, ${life.sy.toFixed(4)})`;
+          const drift = (live.swayOverride === null ? life.deg : life.deg * clamp01(live.swayOverride)) * ease;
+          // Never far in one write (round 11): a frame that arrives late does not make the body jump to
+          // where the breath has got to; it catches up over the next few frames.
+          const near = (from: number, to: number, most: number) => from + Math.max(-most, Math.min(most, to - from));
+          lifeSx = near(lifeSx, 1 + (life.sx - 1) * ease, VIVID_LIFE.maxStep);
+          lifeSy = near(lifeSy, 1 + (life.sy - 1) * ease, VIVID_LIFE.maxStep);
+          lifeDeg = near(lifeDeg, drift, VIVID_LIFE.maxTurn);
+          const text = `rotate(${lifeDeg.toFixed(2)}deg) scale(${lifeSx.toFixed(4)}, ${lifeSy.toFixed(4)})`;
+          if (text !== lifeText) {
+            lifeText = text;
+            lifeLayer.style.transform = text;
+          }
         }
       }
 
@@ -1312,6 +1623,8 @@ export function Berry({
           followFrom = follow;
           followTo = 0;
           followSince = now;
+          followSpring = undefined;
+          followSpringY = undefined;
           glanceRef.current = glance;
           node.style.setProperty("--berry-glance-x", glance.x.toFixed(3));
           node.style.setProperty("--berry-glance-y", glance.y.toFixed(3));
@@ -1325,6 +1638,19 @@ export function Berry({
         // Each berry starts its dice somewhere new, so no two visits (and no two berries) look around in the same order.
         if (explore === null) explore = startExplore(now, (Math.random() * 4294967296) >>> 0);
         if (blinker === null) blinker = startBlink(now, (Math.random() * 4294967296) >>> 0);
+        // Blinks keep out of a reaction's way (round 11). While a reaction that comes and goes is
+        // playing, and for a while after it ends, no blink starts; nor within a second and a half
+        // of the last one. A blink that falls due in that time is put off by a rolled wait, so it
+        // never lands on the first free frame (critic: 31 to 34 ms after a spin, a poke, the wave).
+        // A held pose (thinking, resting) is not a passing reaction: it blinks as usual.
+        const passing = run !== null && !VIVID[run.name].holdEnd;
+        if (passing) {
+          lidsQuietUntil = now + VIVID_BLINK.afterReactionMs;
+          // A blink caught half way by a reaction is dropped, not finished over the reaction's face.
+          if (blinker.began) blinker = { ...blinker, began: false };
+        }
+        const blinkNotBefore = Math.max(lidsQuietUntil, lastBlinkEndAt + VIVID_BLINK.minApartMs);
+        if (now < blinkNotBefore) blinker = deferBlink(blinker, blinkNotBefore);
         // A look that is due before its places are measured waits a frame or two for them.
         const waiting = free && now >= explore.nextAt && places === null;
         const measured = places;
@@ -1344,36 +1670,46 @@ export function Berry({
         if (next !== explore) {
           const moved = next.x !== explore.x || next.y !== explore.y;
           // Only now and then does a look bring a blink with it (VIVID_EXPLORE.blinkWithLook).
-          if (next.blink && next.looks !== explore.looks) blinker = blinkNow(blinker, now);
+          // Then the lids go first and the eyes move as they open, as the reel's do.
+          const blinkLed = next.blink && next.looks !== explore.looks && now >= blinkNotBefore;
+          if (blinkLed) blinker = blinkNow(blinker, now);
           // A look was taken: measure afresh for the next one, since the page may have changed (a new question, a tray).
           if (next.looks !== explore.looks) places = null;
           explore = next;
-          if (moved) {
-            // The body sets off after the eyes, from wherever its follow is now.
-            followFrom = follow;
-            followFromY = followY;
-            followTo = next.x;
-            followToY = next.y;
-            followSince = now;
-            node.style.setProperty("--berry-glance-x", next.x.toFixed(3));
-            node.style.setProperty("--berry-glance-y", next.y.toFixed(3));
-            node.dataset.look = next.label;
-          }
+          // One number per look, out of the explorer's own dice, for this follow's spring.
+          if (moved) pendingLook = { x: next.x, y: next.y, label: next.label, at: blinkLed ? now + VIVID_EXPLORE.blinkLeadMs : now, roll: (next.seed >>> 8) / 16777216 };
         }
-        // Then the lids: the reaction's own blink if it has one (one it asks
-        // for, or the one that hides a face change), else the blink clock. A
-        // face change the table does not know about (a reaction cut short, the
-        // last frame of one) still goes through a blink: the new face shows
-        // first on a shut frame, never beside the old one.
+        if (pendingLook !== null && now >= pendingLook.at) {
+          // The body sets off after the eyes, from wherever its follow is now, on springs sized to how
+          // far the eyes just went: a small sideways move gets a short lean that barely swings past, a
+          // look right across the face a slower one with a real swing.
+          followSpring = gazeSpring(Math.abs(pendingLook.x - followTo), pendingLook.roll);
+          followSpringY = gazeSpring(Math.abs(pendingLook.y - followToY), pendingLook.roll);
+          followFrom = follow;
+          followFromY = followY;
+          followTo = pendingLook.x;
+          followToY = pendingLook.y;
+          followSince = now;
+          node.style.setProperty("--berry-glance-x", pendingLook.x.toFixed(3));
+          node.style.setProperty("--berry-glance-y", pendingLook.y.toFixed(3));
+          node.dataset.look = pendingLook.label;
+          pendingLook = null;
+        }
+        // Then the lids: a blink the reaction asks for, else the blink clock.
+        // A face change is a cut, on one frame; no blink hides it (round 8).
         const face = sample?.eyes ?? null;
-        if (swapBlinks(lastFace, face)) blinker = blinkNow(blinker, now);
-        lastFace = face;
-        const eyesFree = (face === null || face === "open" || face === "down") && STATUS_LOOK[status].blinks;
-        const stepped = stepBlink(blinker, now, eyesFree);
+        const eyesFree = !passing && (face === null || face === "open" || face === "down") && STATUS_LOOK[status].blinks;
+        // A blink the held pose asks for is drawn only if the lids are open and have been for a
+        // second and a half; otherwise it is left out whole (thinking used to blink twice 184 ms apart).
+        const asked = sample?.lid ?? "open";
+        if (asked === "open") ownBlink = "none";
+        else if (ownBlink === "none") ownBlink = lastLid === "open" && now - lastBlinkEndAt >= VIVID_BLINK.minApartMs ? "drawn" : "skipped";
+        const own: VividLid = ownBlink === "drawn" ? asked : "open";
+        const stepped = stepBlink(blinker, now, eyesFree && own === "open");
         blinker = stepped.clock;
-        const own = sample?.lid ?? "open";
-        const lidNow: VividLid = own !== "open" ? own : stepped.lid;
+        const lidNow: VividLid = own !== "open" ? own : passing ? "open" : stepped.lid;
         if (lidNow !== lastLid) {
+          if (lidNow === "open") lastBlinkEndAt = now;
           lastLid = lidNow;
           node.dataset.blink = lidNow === "shut" ? "closed" : lidNow;
         }
@@ -1490,17 +1826,23 @@ export function Berry({
     "--berry-darken": shape.darken,
   } as CSSProperties;
 
-  const face = (
-    <BlueberryMark
-      eyes
-      mood={impliedMood}
-      costume={costume}
-      goggles={working ? "down" : "up"}
-      vivid
-      face={onBoot ? "classic" : "reel"}
-      eyeSize={eyeSize}
-      className="h-full w-full drop-shadow-md"
-    />
+  // The drawing, remembered between renders (round 10). It only depends on these five things, and
+  // a reaction changes none of them, so the render a reaction causes hands React the same drawing
+  // back and none of its eighty-odd elements are compared again on the frame the reaction fires.
+  const face = useMemo(
+    () => (
+      <BlueberryMark
+        eyes
+        mood={impliedMood}
+        costume={costume}
+        goggles={working ? "down" : "up"}
+        vivid
+        face={onBoot ? "classic" : "reel"}
+        eyeSize={eyeSize}
+        className="h-full w-full drop-shadow-md"
+      />
+    ),
+    [impliedMood, costume, working, onBoot, eyeSize],
   );
 
   return (
@@ -1520,6 +1862,8 @@ export function Berry({
       data-vivid-frozen={frozen ? "" : undefined}
       // A small berry puts its badge above and to the right, off its face.
       data-vivid-small={sizePx < VIVID_SMALL.belowPx ? "" : undefined}
+      // A very small berry's eye is the plain dark pill and one glint: no warm glow, no second glint.
+      data-eye-plain={sizePx < VIVID_FACE.eye.plainBelowPx ? "" : undefined}
       // The character is Bloom; Blueberry is the product (documentation/MASCOT.md).
       aria-label={`Bloom, looking ${impliedMood}${STATE_LABEL[state]}`}
       role="img"
@@ -1546,8 +1890,7 @@ export function Berry({
           <span className="berry-face">{face}</span>
         )}
         {shape.ghostCount === 2 ? <span className="berry-ghost">{face}</span> : null}
-        {/* The status tint, over the body's bottom third. */}
-        <span className="berry-vivid-tint" aria-hidden />
+        {/* The status tint is inside the drawing now, under the crown and the face (BlueberryMark.tsx). */}
       </span>
 
       {/* The waving arm and the small round hand, in front of the body, drawn in
@@ -1560,32 +1903,24 @@ export function Berry({
               <stop offset="45%" stopColor="#4a76ea" />
               <stop offset="100%" stopColor="#2f58cf" />
             </linearGradient>
+            {/* The arm's own blue, laid across the space it swings in, lighter above: a bending line has no box of its own to shade by. */}
+            <linearGradient id={`${armGradientId}-near`} gradientUnits="userSpaceOnUse" x1="0" y1={VIVID_ARM.pivotY - 17} x2="0" y2={VIVID_ARM.pivotY + 5}>
+              <stop offset="0%" stopColor="#8fb0ff" />
+              <stop offset="50%" stopColor="#4a76ea" />
+              <stop offset="100%" stopColor="#2f58cf" />
+            </linearGradient>
           </defs>
           <g className="berry-arm-far">
             <circle cx={VIVID_ARM.farX} cy={VIVID_ARM.farY} r={VIVID_ARM.farR} fill={`url(#${armGradientId})`} stroke="#a9c2ff" strokeOpacity="0.55" strokeWidth="0.5" />
             {/* The same soft light as the body's, top left. */}
             <ellipse cx={VIVID_ARM.farX - VIVID_ARM.farR * 0.3} cy={VIVID_ARM.farY - VIVID_ARM.farR * 0.38} rx={VIVID_ARM.farR * 0.36} ry={VIVID_ARM.farR * 0.24} fill="#ffffff" opacity="0.3" />
           </g>
-          <g className="berry-arm-near">
-            <rect
-              x={VIVID_ARM.pivotX}
-              y={VIVID_ARM.pivotY - VIVID_ARM.thick / 2}
-              width={VIVID_ARM.length}
-              height={VIVID_ARM.thick}
-              rx={VIVID_ARM.thick / 2}
-              fill={`url(#${armGradientId})`}
-              stroke="#a9c2ff"
-              strokeOpacity="0.55"
-              strokeWidth="0.5"
-            />
-            {/* A soft light along the top edge, as on the body. */}
-            <path
-              d={`M${VIVID_ARM.pivotX + 3.2} ${VIVID_ARM.pivotY - VIVID_ARM.thick * 0.22} H${VIVID_ARM.pivotX + VIVID_ARM.length - 3.4}`}
-              stroke="#e3ecff"
-              strokeWidth="1.3"
-              strokeLinecap="round"
-              opacity="0.55"
-            />
+          {/* The arm (round 11): one curve drawn three times over, a pale rim, the blue itself, and a
+              soft light along its upper side. The loop writes the curve each frame, so the arm bends. */}
+          <g className="berry-arm-near" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path data-part="rim" stroke="#a9c2ff" strokeOpacity="0.55" strokeWidth={VIVID_ARM.thick + 1} />
+            <path data-part="body" stroke={`url(#${armGradientId}-near)`} strokeWidth={VIVID_ARM.thick} />
+            <path data-part="light" stroke="#e3ecff" strokeWidth="1.3" opacity="0.5" transform={`translate(-0.4 ${(-VIVID_ARM.thick * 0.24).toFixed(2)})`} />
           </g>
         </svg>
       ) : null}

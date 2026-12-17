@@ -109,3 +109,24 @@ export function wrapReport(parts: LessonParts, how: { readonly tries: number; re
   if (words.length > 0) lines.push(`Covered: ${words.join(", ")}.`);
   return { headline, lines };
 }
+
+/**
+ * The end screen's line for a day that is still short of the daily XP goal
+ * (owner approved, 16 Dec; reports/mistakes-streaks-dec15.md, finding 6).
+ *
+ * Why it exists. A day counts for the streak only once today's XP reaches the
+ * goal. A Unit 1 lesson with one slip pays 19 XP against a goal of 20, so the
+ * student clears a lesson and the streak does not move, and until now nothing
+ * on the end screen said why. This line says it with the real numbers, under
+ * the XP line. Once the goal is met it returns null: the streak screen already
+ * tells that story.
+ *
+ * `xpToday` is today's XP with this lesson's pay already in it; `goalXp` is
+ * the student's live daily goal. Neither number is decided here.
+ */
+export function dailyGoalLine(day: { readonly xpToday: number; readonly goalXp: number }): string | null {
+  const goal = Math.floor(day.goalXp);
+  const today = Math.max(0, Math.floor(day.xpToday));
+  if (!Number.isFinite(goal) || !Number.isFinite(today) || goal <= 0 || today >= goal) return null;
+  return `${today} of ${goal} XP today. One more lesson counts today for your streak.`;
+}

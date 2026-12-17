@@ -13,6 +13,77 @@
  * eye swaps and the colours stay under all three.
  */
 
+/* ---------------------------------------------------------------- numbers -- */
+
+/*
+ * The numbers the berry's loop writes while a reaction plays (round 10). Each
+ * is written on the element that reads it and is declared here as not handed
+ * down to the elements inside, so changing one restyles that element alone.
+ * Left as ordinary custom properties they were inherited, and a change on
+ * every frame restyled the whole drawing on every frame. A browser that does
+ * not know these declarations still draws the same; it only does more work.
+ */
+@property --vivid-eye-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --vivid-eye-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --vivid-level {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --vivid-badge-level {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --vivid-unsquash-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --vivid-unsquash-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --vivid-mark {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --vivid-spin {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --vivid-face-fix {
+  syntax: "*";
+  inherits: false;
+}
+/* The mouth's height and width and the blush's strength, eased from one face to the next (round 11). */
+@property --vivid-mouth {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --vivid-mouth-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --vivid-blush {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 /* ------------------------------------------------------------------ faces -- */
 
 /*
@@ -41,7 +112,9 @@
   opacity: 0;
 }
 .berry-origin[data-eyes="open"] .berry-stack .bb-eyes .bb-eye-open,
-.berry-origin[data-eyes="down"] .berry-stack .bb-eyes .bb-eye-open {
+.berry-origin[data-eyes="down"] .berry-stack .bb-eyes .bb-eye-open,
+.berry-origin[data-eyes="sad"] .berry-stack .bb-eyes .bb-eye-open,
+.berry-origin[data-eyes="lidded"] .berry-stack .bb-eyes .bb-eye-open {
   opacity: 1;
 }
 .berry-origin[data-eyes="arch"] .berry-stack .bb-eyes .bb-eye-kind {
@@ -51,9 +124,32 @@
 .berry-origin[data-eyes="shut"] .berry-stack .bb-eye-shut,
 .berry-origin[data-eyes="squeeze"] .berry-stack .bb-eye-squeeze,
 .berry-origin[data-eyes="grumpy"] .berry-stack .bb-eye-grumpy,
-.berry-origin[data-eyes="spiral"] .berry-stack .bb-eye-spiral,
-.berry-origin[data-eyes="cross"] .berry-stack .bb-eye-cross {
+.berry-origin[data-eyes="spiral"] .berry-stack svg:not([data-face="reel"]) .bb-eye-spiral,
+.berry-origin[data-eyes="cross"] .berry-stack .bb-eye-cross,
+.berry-origin[data-eyes="sad"] .berry-stack .bb-eye-brow {
   opacity: 1;
+}
+/*
+ * The dizzy spiral (round 9): one spiral at every size. Round 10: one and a
+ * half turns at every size, under a line that is at least 1.2 px on screen.
+ * Under 64 px the same spiral is drawn wider under a heavier line, because
+ * the full one's line there is under a pixel and the eyes were grey smudges
+ * (critic). Round 8 swapped in two crosses on a small berry, so one reaction
+ * had two different faces.
+ */
+.berry-origin[data-eyes="spiral"]:not([data-vivid-small]) .berry-stack svg[data-face="reel"] .bb-eye-spiral--full,
+.berry-origin[data-eyes="spiral"][data-vivid-small] .berry-stack svg[data-face="reel"] .bb-eye-spiral--small {
+  opacity: 1;
+}
+/*
+ * Half-closed eyes (round 9), the breath out after the cross face: the open
+ * eyes at half their height, about their own middle.
+ */
+.berry-origin[data-eyes="lidded"] .berry-stack .bb-eyes .bb-eye-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0.5);
+  transition: none;
 }
 
 /*
@@ -79,15 +175,39 @@
   opacity: 0;
 }
 
-/* Looking down: the open eyes drop a little inside the face. */
+/* Looking down: the open eyes drop a little inside the face. The sad face looks down the same way. */
 .berry-origin[data-eyes="down"] .berry-stack .bb-eye-open > ellipse,
-.berry-origin[data-eyes="down"] .berry-stack .bb-eye-open > rect {
+.berry-origin[data-eyes="down"] .berry-stack .bb-eye-open > rect,
+.berry-origin[data-eyes="sad"] .berry-stack .bb-eye-open > ellipse,
+.berry-origin[data-eyes="sad"] .berry-stack .bb-eye-open > rect {
   translate: 0 3.6px;
   transition: none;
 }
 /* The game face's taller eyes drop less, so they stop above the smile; the whole face already bows with the flinch. */
-.berry-origin[data-eyes="down"] .berry-stack svg[data-face="reel"] .bb-eye-open > rect {
+.berry-origin[data-eyes="down"] .berry-stack svg[data-face="reel"] .bb-eye-open > rect,
+.berry-origin[data-eyes="down"] .berry-stack svg[data-face="reel"] .bb-eye-open > circle,
+.berry-origin[data-eyes="sad"] .berry-stack svg[data-face="reel"] .bb-eye-open > rect,
+.berry-origin[data-eyes="sad"] .berry-stack svg[data-face="reel"] .bb-eye-open > circle {
   translate: 0 1.2px;
+}
+
+/*
+ * The glints in the eye (round 11). The game face's open eye is one dark pill
+ * with a warm glow along its bottom edge and a white glint top left (and a
+ * tiny second one lower right). The glints belong to the light, not to the
+ * pupil: when Bloom looks at something the pill slides a little inside the
+ * face, and the glints do not slide with it. Under 48 px the glow is dropped
+ * (a third of a 5 px eye is a smear) and so is the tiny glint: there the eye
+ * is the plain dark pill and the one glint.
+ */
+.berry-origin .berry-stack svg[data-face="reel"] .bb-eye-open > .bb-eye-glint {
+  translate: none;
+}
+.berry-origin[data-eye-plain] .berry-stack svg[data-face="reel"] .bb-eye-open > rect {
+  fill: #0b0b14;
+}
+.berry-origin[data-eye-plain] .berry-stack svg[data-face="reel"] .bb-eye-open > .bb-eye-glint--small {
+  display: none;
 }
 
 /* The mouth that goes with each face. */
@@ -98,9 +218,20 @@
 .berry-origin[data-eyes="open"] .berry-stack .bb-eyes .bb-smile {
   transform: scaleY(0.8);
 }
-.berry-origin[data-eyes="down"] .berry-stack .bb-eyes .bb-smile,
 .berry-origin[data-eyes="squeeze"] .berry-stack .bb-eyes .bb-smile {
   transform: scaleY(0.3);
+}
+/*
+ * After a wrong answer (round 9): a flat mouth while the eyes drop and while
+ * they lift again, and a mouth that turns down a little under the sad brows.
+ * No smile until the eyes are back up. Half-closed eyes get a flat mouth too.
+ */
+.berry-origin[data-eyes="down"] .berry-stack .bb-eyes .bb-smile,
+.berry-origin[data-eyes="lidded"] .berry-stack .bb-eyes .bb-smile {
+  transform: scaleY(0.1);
+}
+.berry-origin[data-eyes="sad"] .berry-stack .bb-eyes .bb-smile {
+  transform: scaleY(-0.5);
 }
 .berry-origin[data-eyes="grumpy"] .berry-stack .bb-eyes .bb-smile {
   transform: scaleY(-0.45);
@@ -121,9 +252,34 @@
 }
 .berry-origin[data-eyes="open"] .berry-stack .bb-eyes .bb-blush,
 .berry-origin[data-eyes="down"] .berry-stack .bb-eyes .bb-blush,
+.berry-origin[data-eyes="sad"] .berry-stack .bb-eyes .bb-blush,
+.berry-origin[data-eyes="lidded"] .berry-stack .bb-eyes .bb-blush,
 .berry-origin[data-eyes="squeeze"] .berry-stack .bb-eyes .bb-blush,
 .berry-origin[data-eyes="grumpy"] .berry-stack .bb-eyes .bb-blush {
   opacity: 0;
+}
+
+/*
+ * The mouth and the blush ease from one face to the next (round 11). The
+ * eyes change in one frame, as the reel's do, but the mouth used to jump
+ * with them (a frown to a smile in a single frame after a miss) and the
+ * blush cut out on the frame a smile ended (critic). While a reaction's face
+ * is up and motion is on, the berry writes the mouth's height and width and
+ * the blush's strength each frame they change, from the timing table, and
+ * these two rules draw them in place of the whole swaps above. The same
+ * numbers draw a contact sheet's frame, so a sheet shows the ease too.
+ */
+.berry-origin[data-mouth] .berry-stack .bb-eyes .bb-smile {
+  transform: scale(var(--vivid-mouth-x, 1), var(--vivid-mouth, 1));
+  transition: none;
+}
+.berry-origin[data-mouth] .berry-stack .bb-eyes .bb-blush {
+  opacity: var(--vivid-blush, 0);
+  transition: none;
+}
+/* When the face is handed back to the mood, a blush the mood wears comes back softly, never in one frame. */
+.berry-origin:not([data-mouth]):not(#boot .berry-origin) .berry-stack .bb-eyes .bb-blush {
+  transition: opacity 130ms linear;
 }
 
 /*
@@ -139,9 +295,13 @@
   transition: none;
 }
 
-/* The spirals turn the whole time they are up. Each turns about its own centre. */
+/*
+ * The spirals turn the whole time they are up, each about its own centre:
+ * once every 830 ms, in step with the body's sway (the timing table's
+ * spiral turn). Round 8 turned them every 620 ms, out of step with it.
+ */
 .berry-origin[data-eyes="spiral"] .berry-stack .bb-eye-spiral > path {
-  animation: bloom-vivid-turn 620ms linear infinite;
+  animation: bloom-vivid-turn 830ms linear infinite;
   animation-delay: var(--vivid-freeze, 0ms);
 }
 .bb-eye-spiral > path:first-child {
@@ -149,6 +309,13 @@
 }
 .bb-eye-spiral > path:last-child {
   transform-origin: 40.5px 33px;
+}
+/*
+ * The game face's second spiral is the mirror image of the first (round 11),
+ * so it turns the other way round and the pair stays symmetrical.
+ */
+.berry-origin[data-eyes="spiral"] .berry-stack svg[data-face="reel"] .bb-eye-spiral > path:last-child {
+  animation-direction: reverse;
 }
 /* The game berry's face (round 6) puts each spiral's turning point on its own eye, in the drawing itself, since the eyes come in several sizes. */
 
@@ -176,6 +343,7 @@
 .berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-squeeze,
 .berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-grumpy,
 .berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-spiral,
+.berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-brow,
 .berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-cross {
   opacity: 0;
   transform: none;
@@ -198,6 +366,38 @@
 .berry-origin .bb-turn {
   transform-origin: 32px 34px;
   rotate: calc(var(--vivid-spin, 0) * 1deg);
+}
+
+/*
+ * Well round in a full turn the face is its two eyes alone (round 8). Two
+ * arches turning read as a face; with the mouth and blush tumbling beside
+ * them they read as a scribble. Round 10: the mouth and the blush fade out
+ * over two frames as the face goes round and back in over two as it comes
+ * upright. They went and came back in one frame each, and the critic saw the
+ * mouth pop. The berry writes how strongly they show, 0 to 1, from the angle.
+ */
+.berry-origin[data-turning] .berry-stack .bb-eyes .bb-smile {
+  opacity: var(--vivid-turn-face, 0);
+}
+.berry-origin[data-turning] .berry-stack .bb-eyes .bb-blush {
+  opacity: calc(0.45 * var(--vivid-turn-face, 0));
+}
+.berry-origin[data-turning][data-mouth] .berry-stack .bb-eyes .bb-blush {
+  opacity: calc(var(--vivid-blush, 0) * var(--vivid-turn-face, 0));
+}
+
+/*
+ * The face stays square (round 8). The body's squash and its jelly lean are
+ * drawn on the whole berry, so a face turning inside a stretched body came
+ * out sheared, and a face on a leaning body came out slanted. On the frames that
+ * would happen, the berry writes here the transform that undoes both for the
+ * face alone, about the body's centre. With nothing written the face is
+ * drawn as it always was.
+ */
+.berry-origin .bb-face-square {
+  transform-box: view-box;
+  transform-origin: 32px 34px;
+  transform: var(--vivid-face-fix, none);
 }
 
 /* -------------------------------------------------------------------- life -- */
@@ -242,20 +442,21 @@
 
 /*
  * The tint: a wash of the status colour that fills the bottom third of the
- * body. It is a circle the exact size and place of the body (71.9 percent of
- * the box, centred at 50 by 53.1 percent), so it squashes with it. It does
- * not turn in a spin: the colour stays at the bottom, where the light puts it.
+ * body. Round 8: it is part of the berry's own drawing now, a circle the
+ * exact size and place of the body, drawn straight after the body and before
+ * the crown and the face, so nothing of the face is ever under it. (It was a
+ * layer over the whole berry, and washed out the lower half of the eyes and
+ * the mouth.) It squashes with the body. Round 11: it turns with the face in
+ * a spin, about the body's centre, by the angle the berry writes. It used to
+ * stay at the bottom of the screen while the face went round above it, so
+ * half way round the colour sat on the crown (critic).
  */
 .berry-vivid-tint {
-  position: absolute;
-  left: 14.06%;
-  top: 17.19%;
-  width: 71.88%;
-  height: 71.88%;
-  border-radius: 999px;
-  background: linear-gradient(to top, var(--vivid-hue) 0%, color-mix(in srgb, var(--vivid-hue) 50%, transparent) 16%, transparent 38%);
   opacity: 0;
   pointer-events: none;
+  transform-box: view-box;
+  transform-origin: 32px 34px;
+  rotate: calc(var(--vivid-spin, 0) * 1deg);
 }
 
 /* The glow: a soft halo of the same colour behind the body, reaching about 0.4 of a body past its edge. */
@@ -283,6 +484,22 @@
 .berry-origin[data-vivid-status]:not([data-vivid-status="rest"]) .berry-vivid-glow {
   opacity: calc(0.4 * var(--vivid-level, 1));
 }
+/*
+ * The two warm colours (a hint's amber, a wrong answer's peach) are light,
+ * not paint (round 8). Painted over the body's blue they mixed to a muddy
+ * olive band. Now the wash adds its light to the blue instead of covering it,
+ * so the foot of the body glows warm and never goes brown, and most of the
+ * colour is carried by the glow behind the body, which touches no blue at all.
+ */
+.berry-origin[data-vivid-status="hint"] .berry-vivid-tint,
+.berry-origin[data-vivid-status="wrong"] .berry-vivid-tint {
+  mix-blend-mode: screen;
+  opacity: calc(0.7 * var(--vivid-level, 1));
+}
+.berry-origin[data-vivid-status="hint"] .berry-vivid-glow,
+.berry-origin[data-vivid-status="wrong"] .berry-vivid-glow {
+  opacity: calc(0.62 * var(--vivid-level, 1));
+}
 
 /* ------------------------------------------------------------------- badge -- */
 
@@ -295,8 +512,9 @@
 .berry-vivid-badge {
   --vivid-badge: max(14px, calc(var(--berry-size, 96px) * 0.21));
   position: absolute;
-  left: 13%;
-  top: 16%;
+  /* Round 8: a little further up and out on the shoulder, so the wider eyes never sit under it. */
+  left: 10%;
+  top: 12.5%;
   width: var(--vivid-badge);
   height: var(--vivid-badge);
   /* On a small berry the 14 px floor makes the disc bigger than its slot, so it is pulled back onto the shoulder. */
@@ -337,6 +555,15 @@
 }
 .berry-origin[data-vivid-small] .berry-vivid-badge-turn {
   rotate: none;
+}
+/*
+ * The mark on the badge stays upright while the badge rides round (round 10).
+ * It turned with the layer, so half way round the tick lay on its side and
+ * read as noise (critic). The badge turns back by exactly the angle its layer
+ * turns by. A small berry's layer does not turn, so nor does its badge.
+ */
+.berry-origin:not([data-vivid-small]) .berry-vivid-badge {
+  rotate: calc(var(--vivid-spin, 0) * -1deg);
 }
 .berry-origin[data-vivid-status="think"] .berry-vivid-badge,
 .berry-origin[data-vivid-status="right"] .berry-vivid-badge,
@@ -407,11 +634,17 @@
   content: "?";
 }
 
-/* The second poke: the mark moves to the other shoulder and shows a huff, three short puffs of breath. */
+/*
+ * The second poke: the mark moves to the other shoulder and shows the anger
+ * vein, four curved corners around a cross shaped gap, the mark every comic
+ * uses for cross. Round 7 drew three pink slashes, which read as blush or
+ * sweat (critic). Red with a dark edge, so it reads on the body and off it.
+ */
 .berry-origin[data-vivid-status="huff"] .berry-vivid-badge {
+  --vivid-badge: max(16px, calc(var(--berry-size, 96px) * 0.25));
   left: auto;
-  right: 8%;
-  top: 10%;
+  right: 6%;
+  top: 8%;
   translate: none;
   background: transparent;
   box-shadow: none;
@@ -420,12 +653,8 @@
   content: "";
   width: 100%;
   height: 100%;
-  background:
-    linear-gradient(#ff5d7a, #ff5d7a) 20% 30% / 18% 46% no-repeat,
-    linear-gradient(#ff5d7a, #ff5d7a) 52% 10% / 18% 62% no-repeat,
-    linear-gradient(#ff5d7a, #ff5d7a) 84% 30% / 18% 46% no-repeat;
-  border-radius: 20%;
-  transform: rotate(24deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round'%3E%3Cg stroke='%2343101f' stroke-width='5.6'%3E%3Cpath d='M4 9.2Q9.2 9.2 9.2 4'/%3E%3Cpath d='M14.8 4Q14.8 9.2 20 9.2'/%3E%3Cpath d='M20 14.8Q14.8 14.8 14.8 20'/%3E%3Cpath d='M9.2 20Q9.2 14.8 4 14.8'/%3E%3C/g%3E%3Cg stroke='%23ff4d6d' stroke-width='3.2'%3E%3Cpath d='M4 9.2Q9.2 9.2 9.2 4'/%3E%3Cpath d='M14.8 4Q14.8 9.2 20 9.2'/%3E%3Cpath d='M20 14.8Q14.8 14.8 14.8 20'/%3E%3Cpath d='M9.2 20Q9.2 14.8 4 14.8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(12deg);
 }
 
 /*
@@ -448,6 +677,10 @@
   box-shadow: 0 0 0 0.5px #0b1026;
 }
 .berry-origin[data-vivid-small][data-vivid-status="huff"] .berry-vivid-badge {
+  /* The anger vein is line work, so on a small berry it is a little bigger than a disc would be: 11 px on the 36 px berry. */
+  --vivid-badge: max(11px, calc(var(--berry-size, 96px) * 0.3));
+  left: 68%;
+  top: 0%;
   box-shadow: none;
 }
 /* The three thinking dots, sized to fit the smaller disc. */
@@ -572,10 +805,19 @@ html[data-motion="reduced"] .berry-origin .berry-vivid-dot {
   opacity: 1;
 }
 .berry-origin[data-motion="still"] .bb-turn,
+.berry-origin[data-motion="still"] .berry-vivid-tint,
 .berry-origin[data-motion="still"] .berry-vivid-badge-turn,
+.berry-origin[data-motion="still"] .berry-vivid-badge,
 html[data-motion="reduced"] .berry-origin .bb-turn,
-html[data-motion="reduced"] .berry-origin .berry-vivid-badge-turn {
+html[data-motion="reduced"] .berry-origin .berry-vivid-tint,
+html[data-motion="reduced"] .berry-origin .berry-vivid-badge-turn,
+html[data-motion="reduced"] .berry-origin .berry-vivid-badge {
   rotate: none;
+}
+/* Held still, nothing stretches or leans, so there is nothing for the face to be kept square against. */
+.berry-origin[data-motion="still"] .bb-face-square,
+html[data-motion="reduced"] .berry-origin .bb-face-square {
+  transform: none;
 }
 /* Held still, the layer inside the berry neither breathes nor drifts, even if the loop left a pose on it as the switch flipped. */
 .berry-origin[data-motion="still"] .berry-stack,
@@ -608,8 +850,13 @@ html[data-motion="reduced"] .berry-origin .berry-vivid-arm {
     opacity: 1;
   }
   .berry-origin .bb-turn,
-  .berry-origin .berry-vivid-badge-turn {
+  .berry-origin .berry-vivid-tint,
+  .berry-origin .berry-vivid-badge-turn,
+  .berry-origin .berry-vivid-badge {
     rotate: none;
+  }
+  .berry-origin .bb-face-square {
+    transform: none;
   }
   .berry-origin .berry-stack {
     transform: none !important;
@@ -627,6 +874,7 @@ html[data-motion="reduced"] .berry-origin .berry-vivid-arm {
 .berry-origin[data-vivid-frozen] .berry-vivid-tint,
 .berry-origin[data-vivid-frozen] .berry-vivid-glow,
 .berry-origin[data-vivid-frozen] .berry-vivid-badge,
+.berry-origin[data-vivid-frozen] .berry-stack .bb-eyes .bb-blush,
 .berry-origin[data-vivid-frozen] .berry-stack .bb-eyes .bb-smile {
   /* A frozen frame is a photograph: no fade between one cell and the next. */
   transition: none !important;

@@ -117,7 +117,8 @@ export function LessonPreview({ node, priming, intro, strip, reducedMotion, onSt
       >
         <section className="lesson-preview__body" aria-labelledby="lesson-preview-idea">
           <div className="lesson-preview__coach">
-            <Berry mood="curious" behaviour="idle" sizePx={phase === "intro" ? 44 : 56} reducedMotion={reducedMotion} />
+            {/* Locking in a guess gets a small nod: nothing is graded yet, so no colour (mascot/bloomVivid.ts, nod). */}
+            <Berry mood="curious" behaviour="idle" vivid={phase === "locked" ? "nod" : undefined} sizePx={phase === "intro" ? 44 : 56} reducedMotion={reducedMotion} />
             <div className="lesson-preview__bubble">
               {/* r3 (critic r2): on the intro the lesson's name is the heading, not small grey text. */}
               {phase === "intro" ? (
