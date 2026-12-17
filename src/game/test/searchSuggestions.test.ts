@@ -1,6 +1,6 @@
 /**
  * Every suggestion chip on the search screen must find something, and must
- * find it on the axis its group claims. A chip under "A reagent you saw" that
+ * find it on the axis its group claims. A chip under "Reagent" that
  * only matches by name would teach the wrong thing about how search works.
  */
 

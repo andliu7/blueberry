@@ -230,7 +230,7 @@ export default function PeriodicTab({ selected }: { readonly selected: string | 
             className="pt-btn pt-btn--toggle"
             aria-pressed={filtersShown && byCategory}
             disabled={!byCategory}
-            title={byCategory ? undefined : "Highlight filters work with the Category colours"}
+            title={byCategory ? undefined : "Highlight filters work with the Category colors"}
             onClick={toggleFilters}
           >
             <span className="pt-btn-check" aria-hidden>

@@ -1,64 +1,52 @@
-/* The resume screen (ResumePrompt.tsx). One centred card under the lesson bar,
-   two keys in the lesson footer. Tokens only, so both themes follow. */
+/* The resume screen (ResumePrompt.tsx). It borrows the intro's frame from
+   preview.css (the bubble heading, the picture, the section label) and adds
+   only what is its own: the list of the lesson's parts and the quiet count.
+   Tokens only, so both themes follow. */
 
-.resume-prompt__stage {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* Calm on purpose: the intro's bubble pops in, this doorway does not. */
+.resume-prompt .lesson-preview__bubble {
+  animation: none;
 }
 
-.resume-prompt__card {
-  /* Sized to its content and centred: a card stretched to the stage's height is a box of nothing. */
-  flex: 0 0 auto;
+/* The lesson's parts, one row each, read like the intro's bullet list. */
+.resume-steps {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  width: 100%;
-  max-width: 36rem;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem;
-  border: 2px solid var(--bb-border);
-  border-bottom-width: 4px;
-  border-radius: 16px;
-  background: var(--bb-card);
-  text-align: center;
-}
-
-.resume-prompt__lesson {
+  gap: 0.4rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.resume-steps__row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--bb-foreground);
+}
+.resume-steps__mark {
+  flex: none;
+}
+/* The part they stopped in carries the weight; the parts ahead step back. */
+.resume-steps__row[data-state="current"] {
   font-weight: 800;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--bb-primary-ink);
+}
+.resume-steps__row[data-state="todo"] {
   color: var(--bb-muted-foreground);
 }
 
-.resume-prompt__title {
-  margin: 0;
-  font-size: clamp(1.35rem, 5vw, 1.65rem);
-  line-height: 1.2;
-  font-weight: 800;
-  color: var(--bb-foreground);
-  text-wrap: balance;
-}
-
+/* The count under the parts: same face, regular weight, muted. No pill, no icon. */
 .resume-prompt__saved {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   margin: 0.25rem 0 0;
-  padding: 0.4rem 0.85rem;
-  border-radius: 9999px;
-  background: var(--bb-primary-soft);
-  color: var(--bb-foreground);
-  font-weight: 700;
+  color: var(--bb-muted-foreground);
+  font-weight: 500;
   font-size: 0.95rem;
-}
-
-.resume-prompt__mark {
-  flex: none;
-  color: var(--bb-primary);
 }
 
 /* The same receipt in the pathway's node sheet, above CONTINUE (NodeSheet.tsx). */

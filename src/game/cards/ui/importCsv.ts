@@ -326,15 +326,15 @@ export function importCsv(text: string, options: ImportOptions): ImportReport {
 
 /** The honest statement about .apkg, quoted by the UI rather than paraphrased. */
 export const APKG_IMPORT_NOTE =
-  "An .apkg file is not read yet. Inside it is a zipped SQLite collection, so opening one needs a SQLite engine in the browser, and the note fields are HTML with cloze markup and media links that all have to be rewritten before they are cards. In Anki: File, Export, Notes in Plain Text, tick include tags, and bring that file here.";
+  ".apkg files are not supported yet. In Anki: File, Export, Notes in Plain Text, tick include tags, and bring that file here.";
 
 /** The one line summary of an import, in the coach voice, specific about counts. */
 export function importSummary(report: ImportReport): string {
   const count = report.cards.length;
   const cards = plural(count, "card", "cards");
-  if (report.skipped.length === 0) return `${cards} read, all of them clean.`;
+  if (report.skipped.length === 0) return `${cards} read.`;
   const bad = plural(report.skipped.length, "row", "rows");
-  return `${cards} read. ${bad} had no question or no answer, listed below so you can check the file.`;
+  return `${cards} read. ${bad} had no question or no answer, listed below.`;
 }
 
 /** Said before the student imports, not discovered afterwards. */

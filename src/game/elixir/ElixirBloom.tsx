@@ -119,13 +119,13 @@ export function ElixirBloom({
       </span>
       <p className="elx-note" role="status">
         {phase === "asleep"
-          ? "Bloom is asleep. Tap anywhere to wake it."
+          ? "Tap to wake Bloom."
           : phase === "drinking"
             ? "Ahh. Back to full."
             : tier === "empty"
               ? "Out of elixir. It refills over time."
               : tier === "low"
-                ? "Running low. Bloom is a little tired."
+                ? "Running low."
                 : ""}
       </p>
     </div>

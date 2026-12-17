@@ -13,7 +13,7 @@ import type { Card } from "../types";
 import { hrefForTab } from "../../app/routes";
 
 /** Units with a guidebook, so with premade decks (scripts/section_decks.py). */
-export const SECTION_DECK_UNITS: ReadonlySet<string> = new Set(["u0", "u1", "u2", "u3", "u4", "u5", "u6", "u7", "u8", "u9", "u10"]);
+export const SECTION_DECK_UNITS: ReadonlySet<string> = new Set(["u0", "u1", "u2", "u3", "u4", "u5", "u6", "u7", "u8", "u9", "u10", "u13"]);
 
 export function sectionDeckId(unitId: string, key: string): string {
   return `section-${unitId}-${key}`;

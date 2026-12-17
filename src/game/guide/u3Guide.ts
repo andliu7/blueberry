@@ -20,7 +20,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "a",
     label: "Stage A",
-    title: "Why the ring attacks, and where",
+    title: "Mechanism and directing effects",
     optional: false,
     checkpoint: "u3-quiz-a",
     lessons: [
@@ -198,7 +198,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "b",
     label: "Stage B",
-    title: "Making the electrophile",
+    title: "Electrophiles",
     optional: false,
     checkpoint: "u3-quiz-b",
     lessons: [
@@ -371,7 +371,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "c",
     label: "Stage C",
-    title: "Changing a group once it is on",
+    title: "Group conversions",
     optional: false,
     checkpoint: "u3-quiz-c",
     lessons: [

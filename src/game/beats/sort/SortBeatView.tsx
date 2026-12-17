@@ -574,7 +574,7 @@ export function SortBeatView({
       {judged && judgement !== null && judgement.status === "judged" ? (
         <AnswerTray
           tone={cleared ? "right" : "wrong"}
-          title={cleared ? "Nice!" : "Not quite"}
+          title={cleared ? "Nice" : "Not quite"}
           mascot={<BloomVerdictBerry bloom={bloom} {...bloomLook} reducedMotion={reducedMotion} />}
           actionLabel={cleared ? "Keep going" : "Try again"}
           onAction={cleared ? onContinue : adjust}
@@ -609,7 +609,7 @@ export function SortBeatView({
               )}
             </>
           )}
-          {!canFail(level) ? <p>This is your first time seeing it, so it is not graded.</p> : null}
+          {!canFail(level) ? <p>First time, not graded.</p> : null}
         </AnswerTray>
       ) : (
         <div className="sort-beat__actions foot-bleed">
@@ -617,7 +617,7 @@ export function SortBeatView({
             Check
           </ChipPress>
           {!canFail(level) ? (
-            <span className="sort-beat__how">This is your first time seeing it, so it is not graded.</span>
+            <span className="sort-beat__how">First time, not graded.</span>
           ) : null}
         </div>
       )}

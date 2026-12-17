@@ -630,4 +630,86 @@
       height: 849px;
     }
   }
+
+  /* ---- The reaction wheel (cards/wheel/wheel.css .rxw) ------------------------ */
+  /* Standalone (the Shell's fallback while the Cards tab loads) it carries .ct-root's padding and width;
+     inside .ct-root (CardsTab's own fallback, WheelScreen's data wait) only .rxw's own. */
+  .sk-wheel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: calc(1180px + 2rem);
+    margin: 0 auto;
+    padding: calc(1rem + 12px) 1rem 24px;
+  }
+  .ct-root .sk-wheel {
+    max-width: 1180px;
+    padding: 12px 0 24px;
+  }
+  .sk-wheel__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sk-wheel__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .sk-wheel__switch {
+    height: 50px;
+    max-width: 100%;
+    border-radius: 999px;
+  }
+  .sk-wheel__layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sk-wheel__stage {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+  }
+  /* WheelScreen's size rule: the column's width on a phone; from 560px max(560, min(width, window - 150, 820)). */
+  .sk-wheel__disc {
+    width: min(100%, max(560px, min(100dvh - 150px, 820px)));
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  /* Under 560px of column (592px of window, less .ct-root's 1rem sides) the wheel is wheelModel's PHONE_ASPECT tall. */
+  @media (max-width: 591.98px) {
+    .sk-wheel__disc {
+      aspect-ratio: 1 / 1.28;
+    }
+  }
+  .sk-wheel__side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .sk-wheel__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sk-wheel__chip {
+    height: 44px;
+    border-radius: 999px;
+  }
+  .sk-wheel__wrap {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    .sk-wheel__wrap {
+      display: flex;
+    }
+    .sk-wheel__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      align-items: start;
+    }
+  }
 }

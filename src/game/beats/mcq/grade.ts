@@ -169,7 +169,7 @@ export function gradeMcq(attempt: McqAttempt): McqReveal {
 export function revealHeading(reveal: McqReveal): string {
   if (reveal.matchedAnswer) return "That is it.";
   if (reveal.firstMeeting) return "Now you have seen it. This one did not count.";
-  return "Not yet. This is a common wrong turn.";
+  return "Not yet. A common mistake.";
 }
 
 /** Beats authored for this node that are allowed at this rung. */

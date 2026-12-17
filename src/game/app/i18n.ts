@@ -157,7 +157,7 @@ const EN: Readonly<Record<StringKey, string>> = Object.freeze({
   "action.skip": "Skip",
   "language.title": "Choose your language",
   "language.note":
-    "This sets the app's buttons and menus. Lessons and chemistry stay in English for now, because a translation nobody has checked is worse than none.",
+    "This sets the app's buttons and menus. Lessons and chemistry stay in English for now.",
   "leaderboard.today": "Today",
   "leaderboard.week": "This week",
   "leaderboard.month": "This month",

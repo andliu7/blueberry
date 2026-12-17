@@ -44,6 +44,14 @@ describe("liveCelebration", () => {
     expect(plain.line).not.toContain("review");
     expect(plain.tiles[2]!.label).toBe("Missed");
   });
+  // 15 Dec, played on the dev build: 3 of 6 first try, 1 more right after a hint, 2 saved to Mistakes.
+  // The page said "The 3 you missed come back in your review" while the Mistakes page held 2.
+  it("promises review for exactly the misses that were saved, not the hinted answers too", () => {
+    const c = liveCelebration({ ...base, correct: 3, attempted: 6, receipt: receipt(), missesQueued: true, missesSaved: 2 });
+    expect(c.line).toContain("The 2 you missed come back");
+    expect(c.tiles[2]).toMatchObject({ label: "To review", value: "2" });
+    expect(c.count.to).toBe(2);
+  });
   it("counts days between dates", () => { expect(daysSince("2026-10-01", "2026-10-05")).toBe(4); });
   it("level up uses real stage numbers", () => {
     const c = liveCelebration({ ...base, receipt: receipt(), stageAfter: 3 })!;

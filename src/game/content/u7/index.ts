@@ -11,6 +11,7 @@
  * beats/mcq/mcqFigures.ts (the question drawings and drawn options) and
  * beats/PoolItemsStep.tsx (the sort card drawings), each through one
  * fallback after the earlier units' tables. Every Unit 7 pool is a lesson
- * pool; there is no unwired exam set.
+ * pool; there is no unwired exam set. U7_EXAM_SOURCES (5 Dec 2026) is the unit
+ * exam's chosen 20, read by beats/practice/pools.ts EXAM_SOURCES.
  */
-export { U7_OPTION_TILES, U7_POOLS, U7_SORT_FIGURES, U7_VISUALS } from "./pools";
+export { U7_EXAM_SOURCES, U7_OPTION_TILES, U7_POOLS, U7_SORT_FIGURES, U7_VISUALS } from "./pools";

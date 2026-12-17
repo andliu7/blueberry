@@ -89,7 +89,7 @@ export function TestOutRun({ id, onExit, reducedMotion = false }: { readonly id:
   if (test === null || pool.length === 0) {
     return (
       <div className="beat-runner beat-runner--empty" role="status">
-        <p>This test-out has no questions yet. Pick another stop and come back.</p>
+        <p>This test-out has no questions yet.</p>
         <ChipPress onClick={onExit}>Back to the pathway</ChipPress>
       </div>
     );

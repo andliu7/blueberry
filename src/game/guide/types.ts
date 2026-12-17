@@ -141,6 +141,11 @@ export interface GuideStage {
 export interface UnitGuide {
   readonly unitId: string;
   readonly intro: string;
+  /**
+   * A link out from the guide's header to a page that sums up the unit, such as
+   * Unit 7's reaction wheel (5 Dec 2026). `href` comes from app/routes.ts.
+   */
+  readonly also?: { readonly href: string; readonly label: string };
   readonly stages: readonly GuideStage[];
   readonly examples: Readonly<Record<string, GuideExample>>;
   readonly placeholder: true;

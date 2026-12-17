@@ -19,7 +19,7 @@ const draft = (text: string): Takeaway => ({ text, placeholder: true });
 
 export const TAKEAWAYS: Readonly<Record<string, Takeaway>> = Object.freeze({
   "u1-allylic": draft(
-    "An allylic cation, radical or anion is shared between C1 and C3 through the neighbouring π bond. Resonance moves electrons, never atoms, and more contributors means more stable.",
+    "An allylic cation, radical or anion is shared between C1 and C3 through the neighboring π bond. Resonance moves electrons, never atoms, and more contributors means more stable.",
   ),
   "u1-rank-cation": draft(
     "Substitution and resonance both stabilize a cation: 3° > 2° > 1° > methyl, and a 1° allylic cation is about as stable as a 2° alkyl one. Count both effects.",

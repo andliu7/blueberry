@@ -281,11 +281,7 @@ export function NodeSheet({ node, onClose, onStart, onChallenge, onGuidebook, re
               {model.practice.enabled && saved !== null ? (
                 // Saved progress is said before the tap, and the key says what it does.
                 <p className="resume-prompt__saved ns-saved">
-                  <svg className="resume-prompt__mark" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
-                    <circle cx="10" cy="10" r="9" fill="currentColor" />
-                    <path d="M5.8 10.4l2.7 2.7 5.7-5.9" fill="none" stroke="var(--bb-card)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span>{`${plural(saved, "question", "questions")} done and saved`}</span>
+                  <span>{`${plural(saved, "question", "questions")} completed`}</span>
                 </p>
               ) : null}
               {model.practice.enabled ? (

@@ -40,6 +40,8 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import type { BerryBehaviour } from "../../mascot/berryBehaviour";
 import { LOOK_AHEAD, type BerryLook, type BerryMood } from "../../mascot/berryMood";
 import { useIdleInput } from "../../mascot/useIdleInput";
+import type { VividReaction } from "../../mascot/bloomVivid";
+import { useBloomVivid } from "../../mascot/useBloomVivid";
 import "./path-mascot.css";
 
 /** What Bloom says, in turn. Short, plain, friendly. */
@@ -59,7 +61,7 @@ const NO_CHAIN: readonly BerryBehaviour[] = Object.freeze([]);
 
 /** The line for the nth tap, counting from 1. Pure, so the test can read it. */
 export function bloomLineFor(tap: number): string {
-  return BLOOM_LINES[(tap - 1) % BLOOM_LINES.length] ?? "Keep going!";
+  return BLOOM_LINES[(tap - 1) % BLOOM_LINES.length] ?? "Keep going.";
 }
 
 /** What PathMascot hands its child Berry: which move to play and when to replay it. */
@@ -74,6 +76,13 @@ export interface BloomMove {
   readonly mood?: BerryMood;
   /** (0, 0) once bored: he looks out at the student. Undefined lets the glance run. */
   readonly lookAt: BerryLook | undefined;
+  /**
+   * The vivid reaction to play (mascot/bloomVivid.ts): the pop in when the
+   * path opens, the wave on the first open of the day, and the poke when he is
+   * tapped. Optional, so a caller that builds a move by hand need not pass it.
+   */
+  readonly vivid?: VividReaction | undefined;
+  readonly vividKey?: number;
 }
 
 /** True on the row whose chip just unlocked. Provided by PathwayTab's row. */
@@ -103,6 +112,8 @@ export function PathMascot({ children }: { readonly children: (move: BloomMove) 
   const [beat, setBeat] = useState<PathBeat>(() => (unlocked ? "unlock" : "rest"));
   const [beatKey, setBeatKey] = useState(0);
   const idle = useIdleInput("ambient");
+  // Pops in on mount, waves once a day, and takes the pokes below.
+  const lively = useBloomVivid({ greet: true });
 
   // An unlock that lands after this row's Bloom has mounted (the celebration
   // is read on the path's mount, so it can arrive a render later) still hops.
@@ -140,6 +151,10 @@ export function PathMascot({ children }: { readonly children: (move: BloomMove) 
         type="button"
         className="path-mascot__btn"
         aria-label="Bloom, your blueberry. Say hi"
+        // The poke (squash, knock, rebound; three quick ones and he is dizzy)
+        // starts on press and is only a picture. The line and the hop below
+        // are what a tap commits, and they stay on the click.
+        {...lively.pokeHandlers}
         onClick={() => {
           const next = taps + 1;
           setTaps(next);
@@ -148,7 +163,7 @@ export function PathMascot({ children }: { readonly children: (move: BloomMove) 
           setBeatKey((k) => k + 1);
         }}
       >
-        {children({ ...pathMoveFor(beat), behaviourKey: beatKey })}
+        {children({ ...pathMoveFor(beat), behaviourKey: beatKey, ...lively.berry })}
       </button>
       {/* The live region is always in the DOM, so it exists before it speaks;
           the bubble inside it comes and goes with the line. */}

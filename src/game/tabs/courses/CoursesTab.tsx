@@ -87,7 +87,7 @@ function CourseList() {
       <div className="flex flex-col gap-1">
         <h1 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">Courses</h1>
         <p className="text-scale-sm text-bb-muted-foreground">
-          One is open. The other five are planned, and they arrive in the order below.
+          One is open. The other five arrive in the order below.
         </p>
       </div>
 

@@ -3,7 +3,7 @@
  * UI round 2 Dec 2026, the practice ladder's judges' list: the tier count left
  * the question header, a why follows every graded question, "Not really" opens
  * one simpler explanation when the item has one, and the endings name the
- * skill, the misses, when it comes back, and a Practise key.
+ * skill, the misses, when it comes back, and a Practice key.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -184,7 +184,7 @@ describe("the endings", () => {
     });
     const climbing = runVerdict({ skill: "Rank cations", gotIt: false, rung: 2, top: 3, back: null, misses: 2 });
     expect(climbing.status).toBe("Rank cations: you reached level 2 of 3.");
-    expect(climbing.when).toMatch(/^Practise it again/);
+    expect(climbing.when).toMatch(/^Practice it again/);
     // Not got yet still says when it comes back; the wording is held to the real first gap.
     expect(climbing.when).toMatch(/about a week later/);
     expect(REVISIT_DAYS[0]).toBeGreaterThanOrEqual(6);
@@ -217,18 +217,18 @@ describe("placement", () => {
     expect(runner).not.toMatch(/for \$\{next\.name\}/);
   });
 
-  it("the why screen sits in the laddered run and in the revisit, and both endings carry a Practise key", () => {
+  it("the why screen sits in the laddered run and in the revisit, and both endings carry a Practice key", () => {
     const runner = read("beats/practice/PracticeRunner.tsx");
     expect(runner).toContain("<WhyStep");
-    expect(runner).toContain("Practise again");
+    expect(runner).toContain("Practice again");
     expect(runner).toContain("<LadderVerdict");
     const revisit = read("practice-ladder/RevisitScreen.tsx");
     expect(revisit).toContain("<WhyStep");
     expect(revisit).toContain('result !== "clean"');
-    expect(revisit).toContain("Practise");
+    expect(revisit).toContain("Practice");
   });
 
-  it("verifier, 2 Dec: Practise again charges a fresh entry, and Stop on the why screen keeps the held answer", () => {
+  it("verifier, 2 Dec: Practice again charges a fresh entry, and Stop on the why screen keeps the held answer", () => {
     const runner = read("beats/practice/PracticeRunner.tsx");
     // A free restart would skip node_started, the event that spends charge (charge/ChargeGate.tsx).
     expect(runner).not.toMatch(/onClick=\{onAgain\}/);

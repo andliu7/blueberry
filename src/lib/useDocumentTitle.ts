@@ -52,6 +52,7 @@ const TITLES: Record<string, string> = {
   "app/admin/stats": "Admin Stats",
   "app/admin/activity": "Admin Activity",
   "app/admin/bloom": "Admin Bloom",
+  "app/admin/settings": "Admin Settings",
   "app/focus": "Focus",
   "app/focus/sandbox": "Sandbox",
   "app/pathway/train": "Train",
@@ -61,8 +62,12 @@ const TITLES: Record<string, string> = {
   "app/cards/drill": "Reaction drill",
   // The practice ladder's revisit (gauntlet 1 Dec, piece H); one skill rides on the prefix below.
   "app/cards/revisit": "Revisit",
+  // The reaction types picker in Cards (wheel gauntlet 3 Dec, piece D); a group and a lit path ride on the prefix below.
+  "app/cards/wheel": "Reaction types",
   // The stereocenter walk preview (gauntlet 30 Nov, piece C), a dev gallery.
   "app/gallery/stereo-walk": "Stereocenter walk",
+  // Bloom's vivid reactions and their contact sheets (gauntlet 14 Dec), a dev gallery.
+  "app/gallery/bloom-motion": "Bloom in motion",
   // Dev only, like the page itself (src/App.tsx): in a build #/signoff is a 404 and titles itself so.
   ...(import.meta.env.DEV ? { signoff: "Unit 1 Sign-off" } : {}),
 };
@@ -77,6 +82,7 @@ const PREFIXES: [string, string][] = [
   ["app/sandbox/", "Sandbox"],
   ["app/cards/drill/", "Reaction drill"],
   ["app/cards/revisit/", "Revisit"],
+  ["app/cards/wheel/", "Reaction types"],
   ["app/", "Course"],
   ["unit/", "Unit"],
   ["lessons/", "Lesson"],

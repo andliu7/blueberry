@@ -87,6 +87,7 @@ import { ChipPress } from "./ChipPress";
 import { Press } from "../app/ui/Press";
 import { ExitMark, GemMark } from "./chromeIcons";
 import { RecipeStrip } from "./RecipeStrip";
+import { LessonBar } from "./LessonBar";
 import { LessonPreview } from "./LessonPreview";
 import { fadeFirst } from "../content/u1/workedFade";
 import { U1_POOLS } from "../content/u1";
@@ -96,7 +97,7 @@ import { PoolItemsStep } from "./PoolItemsStep";
 import { hasReactionLesson } from "../reactionLessons/ids";
 // Straight from story.ts, as demo/pathwayMap.ts does, so the U0 pools never join this chunk.
 import { sceneChapterFor } from "../content/u0/story";
-import { markPrimed, opensOnPreview, primedThisSession, primingFor } from "./priming";
+import { introFor, markPrimed, opensOnPreview, primedThisSession, primingFor } from "./priming";
 import {
   challengeable,
   challengeOutcome,
@@ -113,6 +114,7 @@ import {
   missedPoolIdsOf,
   planLesson,
   recipeProgress,
+  lessonQuestionTotal,
   recipeSegments,
   recycleBeatsFor,
   recyclePoolEntriesFor,
@@ -220,12 +222,41 @@ export function BeatRunner(props: BeatRunnerProps) {
   const parts = props.challenge === true || asBefore ? null : partsFor(props.node);
   if (parts !== null) {
     return (
-      <Suspense fallback={<p role="status">Loading the lesson.</p>}>
-        <PartsLesson key={props.node} node={props.node} parts={parts} pace={props.pace ?? 0} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit} />
-      </Suspense>
+      <PartsIntro key={props.node} node={props.node} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit}>
+        <Suspense fallback={<p role="status">Loading the lesson.</p>}>
+          <PartsLesson key={props.node} node={props.node} parts={parts} pace={props.pace ?? 0} reducedMotion={props.reducedMotion ?? false} onExit={props.onExit} />
+        </Suspense>
+      </PartsIntro>
     );
   }
   return <SlotRunner {...props} />;
+}
+
+/**
+ * The intro screen in front of a lesson with parts (owner, 4 Dec 2026: every
+ * Orgo II lesson opens on "Today you'll learn"). The parts design cut the
+ * guess and the map, so this is the intro alone, under the same rule as the
+ * slot runner's preview: once per node per session, never on a Challenge
+ * (a parts lesson is never a Challenge: that plays the slot runner).
+ */
+function PartsIntro({ node, reducedMotion, onExit, children }: { readonly node: string; readonly reducedMotion: boolean; readonly onExit: () => void; readonly children: ReactNode }) {
+  const [open, setOpen] = useState(() => opensOnPreview(node, { challenge: false, seenThisSession: primedThisSession(node) }));
+  const intro = introFor(node);
+  if (!open || intro === null) return <>{children}</>;
+  return (
+    <LessonPreview
+      node={node}
+      priming={null}
+      intro={intro}
+      strip={<LessonBar fraction={0} label="Lesson progress" reducedMotion={reducedMotion} />}
+      reducedMotion={reducedMotion}
+      onExit={onExit}
+      onStart={() => {
+        markPrimed(node);
+        setOpen(false);
+      }}
+    />
+  );
 }
 
 function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge = false, pace: paceProp = 0 }: BeatRunnerProps) {
@@ -291,6 +322,12 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   const [streakOpen, setStreakOpen] = useState(false);
   /** Which node this runner has already banked, so a re-render cannot double pay. */
   const bankedFor = useRef<string | null>(null);
+  /**
+   * The mistakes this visit to the lesson has already saved, so saving as
+   * the student goes never counts one miss twice. Emptied when the runner
+   * moves to another node; filled on CONTINUE with what the earlier visit saved.
+   */
+  const savedMisses = useRef(new Set<string>());
 
   /**
    * The mistake-to-card offer this run is currently showing, or null. The
@@ -378,6 +415,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
     setRestoredAt(null);
     poolSave.current = null;
     setRestoredPool(null);
+    savedMisses.current = new Set();
   }
 
   /**
@@ -402,6 +440,16 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
       // The lesson bar's fill, so the path can draw the half-done node's ring.
       bar: recipeProgress(recipeSegments(r), mcqSave.current?.fraction ?? 0),
     });
+    // SAVE THE MISSES SO FAR to Mistakes, at the same moment as the bookmark
+    // (15 Dec). Before, they were saved only on the reward screen, so leaving
+    // half way left Mistakes empty. The open step's answers count too, because
+    // a quick-questions step tells the run about its misses only at its end.
+    const openResults = mcqSave.current?.results ?? [];
+    const openDraws = [...(poolSave.current?.missed ?? []), ...(drawsDone?.missed ?? [])];
+    const recorded = savedMisses.current;
+    void import("../mistakes/saveLessonMistakes").then(({ missedSoFar, recordNewMisses }) =>
+      recordNewMisses(missedSoFar(r, node, openResults, openDraws), recorded),
+    );
   };
 
   // Write the position whenever the run moves (a step done, the recycle pass
@@ -443,7 +491,10 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
     // EVALUATE AND SAVE THE LESSON'S MISTAKES, whatever the mode. The run
     // already keeps the first-try misses (missedMcqIds, missedPoolIds); this
     // is the one place they are written to the bank, once per lesson.
-    void import("../mistakes/saveLessonMistakes").then(({ saveLessonMistakes }) => saveLessonMistakes(run, node));
+    // Most were saved already as the student went (writePosition); this saves
+    // whatever was not, and never counts one twice.
+    const recorded = savedMisses.current;
+    void import("../mistakes/saveLessonMistakes").then(({ missedFromRun, recordNewMisses }) => recordNewMisses(missedFromRun(run, node), recorded));
     // A CHALLENGE NEVER BANKS A CLEAR. The node is already cleared, and a
     // second node_cleared would pay the replay row on top of the pass. A pass
     // journals `challenge_passed`, whose price the economy owns; a fail
@@ -503,6 +554,8 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
           firstToday,
           daysAway,
           missesQueued: missedFromRun(run, node).length > 0,
+          // The count the Mistakes page will show for this lesson, not first-try misses plus hinted answers.
+          missesSaved: missedFromRun(run, node).length,
         });
         setClearNote({
           xp: receipt.xp.reduce((sum, line) => sum + line.amount, 0),
@@ -533,12 +586,22 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   // THE RESUME SCREEN comes first when this lesson has a saved position.
   if (resume !== null) {
     const answered = resume.answered;
+    // The first pass's question count, so the screen can say "2 of 9". The recycle
+    // pass can carry the count past it, so the done side never shows more than the whole.
+    const total = lessonQuestionTotal(resume.run.plan);
+    const resumeIntro = introFor(node);
     return (
       <ResumePrompt
         node={node}
         title={pathwayNode(node)?.title ?? ""}
-        detail={`${plural(answered, "question", "questions")} done and saved`}
+        detail={
+          total > 0
+            ? `${Math.min(answered, total)} of ${plural(total, "question", "questions")} completed`
+            : `${plural(answered, "question", "questions")} completed`
+        }
         saved={`${answered} saved ${answered === 1 ? "question" : "questions"}`}
+        {...(resumeIntro?.pic !== undefined ? { pic: resumeIntro.pic } : {})}
+        steps={recipeSegments(resume.run)}
         bar={
           <RecipeStrip
             segments={recipeSegments(resume.run)}
@@ -583,6 +646,16 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
             markPrimed(node);
             setPrimed({ guess: resume.primedGuess });
           }
+          // The misses this saved run holds were saved to Mistakes on the earlier
+          // visit; mark them so this visit does not count them again. Registered
+          // before setRun, so it runs before the first save of this visit.
+          const recorded = savedMisses.current;
+          const savedRun = resume.run;
+          const savedResults = resume.mcq?.results ?? [];
+          const savedDraws = [...(open.pool?.missed ?? []), ...(drawsHere ? drawsDone.missed : [])];
+          void import("../mistakes/saveLessonMistakes").then(({ markAlreadySaved, missedSoFar }) =>
+            markAlreadySaved(missedSoFar(savedRun, node, savedResults, savedDraws), recorded),
+          );
           setNeedsPreview(false);
           setRun(resume.run);
           setResume(null);
@@ -591,15 +664,18 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
     );
   }
 
-  // THE PRIMING PREVIEW comes before any question, for a seven-slot lesson
-  // and for a practice run alike. START remembers it for the session and
-  // drops straight into the plan below.
+  // THE PREVIEW comes before any question, for a seven-slot lesson and for a
+  // practice run alike: the guess (Units 1 to 3, when the lesson has a priming
+  // row), then the intro every Orgo II lesson has (owner, 4 Dec 2026). START
+  // remembers it for the session and drops straight into the plan below.
   const priming = primingFor(node);
-  if (needsPreview && !practiceSavedAtOpen && priming !== null && plan !== null) {
+  const intro = introFor(node);
+  if (needsPreview && !practiceSavedAtOpen && intro !== null && plan !== null) {
     return (
       <LessonPreview
         node={node}
         priming={priming}
+        intro={intro}
         strip={<RecipeStrip segments={recipeSegments(startRun(plan, mode))} reducedMotion={reducedMotion} />}
         reducedMotion={reducedMotion}
         onExit={onExit}
@@ -687,7 +763,7 @@ function SlotRunner({ node, level = 1, onExit, reducedMotion = false, challenge 
   if (plan === null || run === null) {
     return (
       <div className="beat-runner beat-runner--empty" role="status">
-        <p>This lesson is still being written. Pick another lesson and come back.</p>
+        <p>This lesson is not written yet.</p>
         <Press onClick={onExit}>
           Back to the pathway
         </Press>
@@ -1135,7 +1211,7 @@ function TrainerBeat({
     if (mindBlown) markResonanceSeen(browserStorage());
   }, [mindBlown]);
   if (question === null) {
-    return <p role="status">This mechanism is not written yet. Pick another lesson and come back.</p>;
+    return <p role="status">This mechanism is not written yet.</p>;
   }
   return (
     <TrainerScreen
@@ -1265,7 +1341,7 @@ function RewardSlot({
           ) : null}
           {outcome === "failed" ? (
             <p className="text-scale-sm text-bb-muted-foreground">
-              This lesson is still cleared, and Practice is open whenever you want another look.
+              This lesson is still cleared. Practice is open.
             </p>
           ) : null}
         </div>

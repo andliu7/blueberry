@@ -358,7 +358,7 @@ function streakReadout(snapshot: EconomySnapshot): StreakReadout {
       label: "Streak, no days yet",
       eyebrow: "Streak",
       headline: "No streak yet",
-      line: "Hit today's daily goal and day one is yours.",
+      line: "Hit today's goal to start one.",
       days: 0,
       lit: false,
       atRisk,
@@ -440,7 +440,7 @@ function chargeReadout(snapshot: EconomySnapshot): ChargeReadout {
       headline: `No limits, exam ${whenExam(daysLeft)}`,
       // ECONOMY.md: "This is the whole ethical argument for the mechanic in one
       // gesture."
-      line: "Charge is switched off until your exam. Take on as much as you want.",
+      line: "Charge is off until your exam.",
       fraction: 1,
       current: cap,
       cap,

@@ -84,6 +84,7 @@ const LOADERS: Readonly<Record<string, () => Promise<readonly SectionCardSeed[]>
   u8: () => import("./u8.generated").then((m) => m.SECTION_CARDS),
   u9: () => import("./u9.generated").then((m) => m.SECTION_CARDS),
   u10: () => import("./u10.generated").then((m) => m.SECTION_CARDS),
+  u13: () => import("./u13.generated").then((m) => m.SECTION_CARDS),
 };
 
 /** A unit's premade cards, fetched once per unit as its own small file. */

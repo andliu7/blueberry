@@ -38,10 +38,10 @@ export interface NudgeInput {
 
 /** Bloom's opening run for today: a greeting and three facts, in that order. */
 export function bloomNudges(input: NudgeInput): readonly string[] {
-  const lines: string[] = [input.name ? `Hi ${input.name}! Here is where you are today.` : "Hi! Here is where you are today."];
+  const lines: string[] = [input.name ? `Hi ${input.name}. Here is where you are today.` : "Hi. Here is where you are today."];
 
   if (input.streak === 0) lines.push("No streak yet. One lesson starts it.");
-  else if (input.todayCounted) lines.push(`Day ${input.streak} of your streak is done. Anything else today is extra.`);
+  else if (input.todayCounted) lines.push(`Day ${input.streak} of your streak is done.`);
   else lines.push(`Your streak is at ${plural(input.streak, "day", "days")}. One lesson today keeps it going.`);
 
   lines.push(
@@ -50,7 +50,7 @@ export function bloomNudges(input: NudgeInput): readonly string[] {
       : `${plural(input.cardsDue, "card is", "cards are")} due for review today.`,
   );
 
-  if (!input.hasCourse) lines.push("Pick a course on the Path tab and I will point you at your first lesson.");
+  if (!input.hasCourse) lines.push("Pick a course on the Path tab to get your first lesson.");
   else if (input.nextLesson === null) lines.push("You have cleared every lesson on your path so far.");
   else lines.push(`Next up on your path: ${input.nextLesson}.`);
 

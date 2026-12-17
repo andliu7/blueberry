@@ -16,6 +16,7 @@
  * scripts/guide_u7.py. This file is loaded only when a student opens the
  * Unit 7 guide (index.ts).
  */
+import { hrefForWheel } from "../app/routes";
 import type { GuideStage, UnitGuide } from "./types";
 import { U7_GUIDE_EXAMPLES } from "./u7Guide.figures";
 
@@ -754,6 +755,8 @@ export const U7_GUIDE: UnitGuide = {
   unitId: "u7",
   intro:
     "What a nucleophile does to an aldehyde or ketone C=O, and everything built on it: acetals, imines and enamines, Grignards and hydrides, and the reactions that turn C=O into C=C or CH₂. Read a stage before its lessons, or come back when one trips you up.",
+  // 5 Dec 2026 (orgo2-dec04, piece units-6-7): the aldehyde and ketone reaction wheel (cards/wheel) sums up this unit.
+  also: { href: hrefForWheel("aldehydes-ketones"), label: "See every reaction on the aldehyde and ketone wheel" },
   stages: STAGES,
   examples: U7_GUIDE_EXAMPLES,
   placeholder: true,

@@ -57,6 +57,7 @@
  */
 
 import type { Figure, FigureBond, FigureLabel } from "../../onboarding/figures";
+import type { DrawnSpectra, WorkedStep } from "./spectraPlot";
 import {
   KEKULE,
   benzene,
@@ -78,6 +79,7 @@ import { U8_OPTION_TILES, U8_VISUALS } from "../../content/u8";
 import { U9_OPTION_TILES, U9_VISUALS } from "../../content/u9";
 import { U10_OPTION_TILES, U10_VISUALS } from "../../content/u10";
 // Unit 13 (carbohydrates) draft drawings, scripts/u13_pools.py (ADDED 1 Dec 2026).
+import { U12_OPTION_TILES, U12_VISUALS } from "../../content/u12";
 import { U13_OPTION_TILES, U13_VISUALS } from "../../content/u13";
 // Unit 0 ("Start here") draft drawings, scripts/u0_pools.py (ADDED 2026-10-17).
 import { U0_OPTION_TILES, U0_VISUALS } from "../../content/u0";
@@ -97,8 +99,48 @@ export interface NamedFigure {
 export type McqVisual =
   | { readonly kind: "scheme"; readonly scheme: Scheme }
   // `large` (Unit 2 draft, 2026-10-17) draws the figure big enough to work on; unset keeps every other figure as it was.
-  | ({ readonly kind: "structure"; readonly large?: boolean } & NamedFigure)
-  | { readonly kind: "pair"; readonly a: NamedFigure; readonly b: NamedFigure; readonly large?: boolean };
+  | ({ readonly kind: "structure"; readonly large?: boolean } & NamedFigure & SpectraExtras & AtomExtras)
+  | ({ readonly kind: "pair"; readonly a: NamedFigure; readonly b: NamedFigure; readonly large?: boolean } & SpectraExtras);
+
+/**
+ * One atom a student can tap on a drawing (14 Dec 2026, the tap-the-atom
+ * question). Written by a unit's generator from its own RDKit layout, never
+ * typed by hand (scripts/u13_pools.py tap_visual).
+ */
+export interface AtomTarget {
+  /** Where the atom is drawn, in the figure's own units (the same space as its bonds and labels). */
+  readonly x: number;
+  readonly y: number;
+  readonly element: "C" | "O";
+  /**
+   * A carbon's own number in the chain, or for an O the number of the carbon
+   * its OH hangs on. Absent for the O inside a ring, which has no number.
+   */
+  readonly carbon?: number;
+}
+
+/**
+ * Optional extras on a single structure (14 Dec 2026): the atoms to tap, keyed
+ * by the OPTION ID each one answers with, and one line on how the carbons are
+ * numbered. A question is a tap-the-atom question exactly when every one of
+ * its options has an atom here (atomPick.ts atomChoices decides); the screen
+ * then draws a marker on each atom instead of a list of options.
+ */
+export interface AtomExtras {
+  readonly atoms?: Readonly<Record<string, AtomTarget>>;
+  /** Shown small under the drawing, for example why C1 is where it is. */
+  readonly numbering?: string;
+}
+
+/**
+ * Optional extras (5 Dec 2026, Unit 6): drawn spectra in place of the figure,
+ * and a worked example's steps shown before the answer. McqVisualCard hands a
+ * visual carrying either to SpectraCard; every other reader still has the figure.
+ */
+export interface SpectraExtras {
+  readonly spectra?: DrawnSpectra;
+  readonly steps?: readonly WorkedStep[];
+}
 
 /* ------------------------------------------------------------------ */
 /* Shared fragments                                                     */
@@ -721,7 +763,7 @@ export function mcqVisualFor(beatId: string): McqVisual | null {
   // Unit 1's draft pools carry their own drawings (content/u1), keyed by
   // their own beat ids; the keys below stay this table's, which the suite
   // holds to MCQ_BEATS. test/u1Pools.test.ts holds the pool tables.
-  return VISUALS[beatId] ?? U1_VISUALS[beatId] ?? U2_VISUALS[beatId] ?? U2T_VISUALS[beatId] ?? U3_VISUALS[beatId] ?? U4_VISUALS[beatId] ?? U5_VISUALS[beatId] ?? U6_VISUALS[beatId] ?? U7_VISUALS[beatId] ?? U8_VISUALS[beatId] ?? U9_VISUALS[beatId] ?? U10_VISUALS[beatId] ?? U13_VISUALS[beatId] ?? U0_VISUALS[beatId] ?? null;
+  return VISUALS[beatId] ?? U1_VISUALS[beatId] ?? U2_VISUALS[beatId] ?? U2T_VISUALS[beatId] ?? U3_VISUALS[beatId] ?? U4_VISUALS[beatId] ?? U5_VISUALS[beatId] ?? U6_VISUALS[beatId] ?? U7_VISUALS[beatId] ?? U8_VISUALS[beatId] ?? U9_VISUALS[beatId] ?? U10_VISUALS[beatId] ?? U13_VISUALS[beatId] ?? U12_VISUALS[beatId] ?? U0_VISUALS[beatId] ?? null;
 }
 
 /** Every beat id the table draws, for the suite. */
@@ -869,7 +911,7 @@ export function mcqOptionTiles(
   // A paired say-why step is a real question, so its tiles draw; a rule step's options are rules, never tiles.
   if (beatId.startsWith(WHY_RULE)) return null;
   if (beatId.startsWith(WHY_PAIRED)) return mcqOptionTiles(sayWhyTarget(beatId), optionIds);
-  const table = OPTION_FIGURES[beatId] ?? U1_OPTION_TILES[beatId] ?? U2_OPTION_TILES[beatId] ?? U2T_OPTION_TILES[beatId] ?? U3_OPTION_TILES[beatId] ?? U4_OPTION_TILES[beatId] ?? U5_OPTION_TILES[beatId] ?? U6_OPTION_TILES[beatId] ?? U7_OPTION_TILES[beatId] ?? U8_OPTION_TILES[beatId] ?? U9_OPTION_TILES[beatId] ?? U10_OPTION_TILES[beatId] ?? U13_OPTION_TILES[beatId] ?? U0_OPTION_TILES[beatId];
+  const table = OPTION_FIGURES[beatId] ?? U1_OPTION_TILES[beatId] ?? U2_OPTION_TILES[beatId] ?? U2T_OPTION_TILES[beatId] ?? U3_OPTION_TILES[beatId] ?? U4_OPTION_TILES[beatId] ?? U5_OPTION_TILES[beatId] ?? U6_OPTION_TILES[beatId] ?? U7_OPTION_TILES[beatId] ?? U8_OPTION_TILES[beatId] ?? U9_OPTION_TILES[beatId] ?? U10_OPTION_TILES[beatId] ?? U13_OPTION_TILES[beatId] ?? U12_OPTION_TILES[beatId] ?? U0_OPTION_TILES[beatId];
   if (table === undefined) return null;
   return optionIds.every((id) => table[id] !== undefined) ? table : null;
 }

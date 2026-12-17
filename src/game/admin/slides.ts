@@ -203,6 +203,20 @@ export function poolEntrySlide(entry: PoolEntry, slot: ContentSlot): Slide {
       ...poolMeta(entry),
     };
   }
+  if (item.kind === "route") {
+    // Route questions (5 Dec 2026): the staff slide shows the taught route and how many routes the table accepts.
+    const r = item.spec;
+    const text = new Map(r.reagents.map((one) => [one.id, one.text]));
+    return {
+      id: entry.id,
+      kind: "draw",
+      slot,
+      prompt: r.prompt,
+      brief: r.brief,
+      answer: [r.intended.map((id, i) => `${i + 1}. ${text.get(id) ?? id}`).join("  "), `${r.solutions.length} accepted route${r.solutions.length === 1 ? "" : "s"}`],
+      ...poolMeta(entry),
+    };
+  }
   const beat = item.beat;
   return {
     id: entry.id,

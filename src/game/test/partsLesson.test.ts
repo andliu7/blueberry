@@ -21,6 +21,7 @@ import { progress } from "../app/progress";
 import { BeatRunner } from "../beats/BeatRunner";
 import { fixedSteps, partsFor } from "../beats/parts/plan";
 import { partsPool } from "../beats/parts/pool";
+import { introFor, markPrimed } from "../beats/priming";
 import { saveKey } from "../resume/lessonSave";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -56,6 +57,10 @@ beforeEach(() => {
     this.open = false;
   };
   window.localStorage.clear();
+  // The intro screen (4 Dec 2026) shows once per session; these tests start past it.
+  // "opens on the intro first" below clears this to see it.
+  window.sessionStorage.clear();
+  markPrimed(NODE);
   clearsBefore = allClears().length;
   host = document.createElement("div");
   document.body.appendChild(host);
@@ -139,6 +144,20 @@ async function answer(right: boolean): Promise<boolean> {
   }
   return true;
 }
+
+describe("a lesson with parts opens on the intro first (owner, 4 Dec 2026)", () => {
+  it("shows today's list with no guess and no map, then START hands on to the parts", async () => {
+    window.sessionStorage.clear();
+    mount();
+    expect(host.querySelector(`[data-preview="${NODE}"]`)).not.toBeNull();
+    expect(text()).toContain("Today you'll learn");
+    for (const item of introFor(NODE)!.learn) expect(text()).toContain(item);
+    for (const gone of ["Guess first", "Still agree", "The map of this lesson"]) expect(text(), gone).not.toContain(gone);
+    await press("Start lesson");
+    await settle(() => text().includes("The takeaway"));
+    expect(host.querySelector("[data-preview]")).toBeNull();
+  });
+});
 
 describe("a lesson with parts opens on its named parts", () => {
   it("shows Learn first for the unit's first lesson, with the takeaway and no old wrapper", async () => {

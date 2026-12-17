@@ -292,7 +292,9 @@ function matchBoardsForNode(node: string) {
  * own step (U1-P3, 2026-10-17: before this only pool MCQs reached a lesson).
  */
 export function lessonPoolItems(node: string, kind: "sort" | "match" | "draw" | "keqTyped"): readonly PoolEntry[] {
-  return lessonPool(node).filter((entry) => entry.item.kind === kind);
+  // 5 Dec 2026 (owner default Q12): a route question is produce work like a drawing, so it plays in the
+  // drawing step, in authored order beside the drawings, rather than adding a slot the template does not have.
+  return lessonPool(node).filter((entry) => entry.item.kind === kind || (kind === "draw" && entry.item.kind === "route"));
 }
 
 /**
@@ -805,7 +807,7 @@ export const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = Object.freeze({
   mechanism: "Push the electrons",
   resonance: "Find the resonance form",
   practice: "Answer in a row",
-  recycle: "The ones that got away",
+  recycle: "Missed questions",
   reward: "Collect the lesson",
   reagents: "Supply the reagents",
   product: "Predict the product",
@@ -880,6 +882,58 @@ export function recipeSegments(run: LessonRun): readonly RecipeSegment[] {
     label: BADGE_LABEL.reward,
   });
   return segments;
+}
+
+/**
+ * How many questions a lesson asks on its first pass, counted the way the
+ * resume screen's "2 of 9" counts what is done (BeatRunner's saved count).
+ *
+ * Each step counts what the runner plays for it: the first-meeting questions,
+ * the graded quick questions, every pool item (ladder, board, drawing, typed
+ * number, stereocenter walk), one for a single board or synthesis, and one for
+ * a trainer plus the drawings that come before it. The recycle pass is left
+ * out on purpose: it only exists after a miss, so it is not part of the plan.
+ * A practice run has its own counter and returns 0 here.
+ */
+export function lessonQuestionTotal(plan: LessonPlan): number {
+  let total = 0;
+  for (const { beat } of plan.steps) {
+    switch (beat.kind) {
+      case "meet":
+        total += lessonMeetBeats(beat.node).length;
+        break;
+      case "mcq":
+        total += stepRecogniseBeats(beat).length;
+        break;
+      case "poolSort":
+        total += lessonPoolItems(beat.node, "sort").length;
+        break;
+      case "poolMatch":
+        total += lessonPoolItems(beat.node, "match").length;
+        break;
+      case "draw":
+        total += lessonPoolItems(beat.node, "draw").length;
+        break;
+      case "poolKeq":
+        total += lessonPoolItems(beat.node, "keqTyped").length;
+        break;
+      case "poolStereo":
+        total += lessonStereoItems(beat.node).length;
+        break;
+      case "match":
+      case "sort":
+      case "synthesis":
+        total += 1;
+        break;
+      case "mechanism":
+      case "resonance":
+        total += 1 + (beat.draws === undefined ? 0 : lessonPoolItems(beat.draws, "draw").length);
+        break;
+      case "practice":
+        break;
+    }
+  }
+  return total;
 }
 
 /**

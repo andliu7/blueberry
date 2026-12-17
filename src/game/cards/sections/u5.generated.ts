@@ -705,6 +705,45 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "Both C-O bonds form in the same instant, so there is no moment when the old C=C could rotate."
   },
   {
+    "id": "sec:u5-sharpless:rx0",
+    "lesson": "u5-sharpless",
+    "kind": "reaction",
+    "front": "Geraniol, with Ti(OiPr)₄, TBHP, (+)-DET: what forms?",
+    "back": "Epoxy alcohol",
+    "why": "Sharpless epoxidation reacts only with the allylic C=C, the one next to the OH. The other C=C stays.",
+    "fig": 0,
+    "reactants": [
+      "CC(C)=CCC/C(C)=C/CO"
+    ],
+    "products": [
+      "CC(C)=CCCC1(C)OC1CO"
+    ]
+  },
+  {
+    "id": "sec:u5-sharpless:idea:u5-sh-meet",
+    "lesson": "u5-sharpless",
+    "kind": "idea",
+    "front": "Sharpless epoxidation needs an ____: an OH on the carbon right next to a C=C.",
+    "back": "allylic alcohol",
+    "why": "Sharpless epoxidation works on allylic alcohols: an OH on the carbon right next to a C=C."
+  },
+  {
+    "id": "sec:u5-sharpless:idea:u5-sh-geraniol",
+    "lesson": "u5-sharpless",
+    "kind": "idea",
+    "front": "The OH holds the titanium, so ____",
+    "back": "only the C=C next to the OH takes the O. A far C=C is left alone.",
+    "why": "Sharpless epoxidation reacts only with the allylic C=C, the one next to the OH, because the OH holds the titanium beside it."
+  },
+  {
+    "id": "sec:u5-sharpless:idea:u5-sh-vs-mcpba",
+    "lesson": "u5-sharpless",
+    "kind": "idea",
+    "front": "mCPBA gives both mirror images 50:50. The chiral tartrate makes one face react faster, so ____.",
+    "back": "one mirror image wins",
+    "why": "The chiral tartrate makes one face react much faster, so one mirror image dominates."
+  },
+  {
     "id": "sec:u5-ep-base:rx0",
     "lesson": "u5-ep-base",
     "kind": "reaction",

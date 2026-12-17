@@ -140,14 +140,18 @@ describe("the Unit 2 checkpoint", () => {
   });
 
   // CHANGED 2026-11-30: four ring lessons feed the exam now (u2-nmr is a side quest), so the first four interleave.
+  // CHANGED 2026-12-05 (orgo2-dec04): the exam draws from every stage (UNIT-2-PLAN's chosen 20), so the home is
+  // read with poolHomeOf, which knows the tools pools as well as U2_POOLS.
   it("interleaves the topics: the first four problems come from four different lessons", () => {
-    const home = (id: string) => Object.keys(U2_POOLS).find((node) => (U2_POOLS[node] ?? []).some((entry) => entry.id === id));
-    expect(new Set(ids.slice(0, 4).map(home)).size).toBe(4);
+    expect(new Set(ids.slice(0, 4).map((id) => poolHomeOf(id))).size).toBe(4);
   });
 
-  it("never draws from the nomenclature side quest", () => {
-    const nomen = new Set((U2_POOLS["u2-nomen"] ?? []).map((entry) => entry.id));
-    for (const id of ids) expect(nomen.has(id), id).toBe(false);
+  // CHANGED 2026-12-05 (orgo2-dec04): u2-nomen is a main-line practice lesson in Stage C since 30 Nov, not a side
+  // quest, and UNIT-2-PLAN's chosen exam names u2-nom-chlorotoluene. What still holds: no side quest item is in the base
+  // list (u2-nmr lends only through EXAM_LENDS).
+  it("never draws from a side quest", () => {
+    const side = new Set(u2.nodes.filter((node) => node.kind === "branch").flatMap((node) => (U2_POOLS[node.id] ?? []).map((entry) => entry.id)));
+    for (const id of U2_EXAM_IDS) expect(side.has(id), id).toBe(false);
   });
 });
 
@@ -205,11 +209,13 @@ describe("the Unit 2 checkpoint is a whole exam", () => {
     const below = play((id, seen) => !oneMore.has(id) || seen > 1);
     expect(firstTimeRight(below)).toBe(mark - 1);
     expect(cleared(below)).toBe(false);
-    expect(endSaid(below)).toContain("passes it");
+    expect(endSaid(below)).toContain(`${mark} passes.`);
   });
 
   it("can report every exam problem by the lesson it came from", () => {
-    for (const id of ids) expect(["u2-huckel", "u2-charged", "u2-annulene", "u2-hetero", "u2-nmr"], id).toContain(poolHomeOf(id));
+    // CHANGED 2026-12-05 (orgo2-dec04): every stage feeds the exam now, so every home is a Unit 2 node.
+    const nodes = u2.nodes.map((node) => node.id);
+    for (const id of ids) expect(nodes, id).toContain(poolHomeOf(id));
   });
 });
 
@@ -256,7 +262,8 @@ describe("drafts stay drafts", () => {
  */
 describe("the Unit 2 stage quizzes", () => {
   // CHANGED 2026-11-30 (review): u2-quiz-b 7 -> 6, u2-qb-space-ind held until a cited pKa table backs its order.
-  const QUIZ_SIZES: Readonly<Record<string, number>> = { "u2-quiz-a": 6, "u2-quiz-b": 6, "u2-quiz-c": 7 };
+  // CHANGED 2026-12-05 (orgo2-dec04): u2-quiz-b 6 -> 8 (u2-qb-space-ind unheld, u2-qb-space-keq built), u2-quiz-c 7 -> 8 (u2-qc-space-pyr).
+  const QUIZ_SIZES: Readonly<Record<string, number>> = { "u2-quiz-a": 6, "u2-quiz-b": 8, "u2-quiz-c": 8 };
   const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
     "u2-quiz-a": ["u2-qa-space-u1-anion", "u2-qa-space-u1-kvt"],
     "u2-quiz-b": [],
@@ -299,7 +306,8 @@ describe("the Unit 2 stage quizzes", () => {
     for (const id of order) {
       for (const entry of practicePool(id)) {
         expect(lessonIds.has(entry.id), entry.id).toBe(false);
-        expect(U2_EXAM_IDS.includes(entry.id), entry.id).toBe(false);
+        // CHANGED 2026-12-05 (orgo2-dec04): UNIT-2-PLAN's exam names one spaced quiz item, u2-qa-space-u1-anion.
+        if (entry.id !== "u2-qa-space-u1-anion") expect(U2_EXAM_IDS.includes(entry.id), entry.id).toBe(false);
       }
     }
   });

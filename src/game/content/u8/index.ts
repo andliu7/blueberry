@@ -15,4 +15,5 @@
  * the order step). U8_TEST_ONLY holds held-out twins that only test-outs draw
  * (beats/practice/pools.ts testOnlyPool).
  */
-export { U8_OPTION_TILES, U8_POOLS, U8_SORT_FIGURES, U8_TEST_ONLY, U8_VISUALS } from "./pools";
+// U8_EXAM_SOURCES (5 Dec 2026, scripts/u8_dec04.py): the unit exam's chosen 20, read by beats/practice/pools.ts EXAM_SOURCES.
+export { U8_EXAM_SOURCES, U8_OPTION_TILES, U8_POOLS, U8_SORT_FIGURES, U8_TEST_ONLY, U8_VISUALS } from "./pools";

@@ -117,9 +117,9 @@ export function RealReactions() {
     shown === "right"
       ? "Yes."
       : shown === "flipped"
-        ? "The size is right and the sign is turned round. Take the pKa of the acid formed minus the acid used up."
+        ? "Right size, sign flipped. Take the pKa of the acid formed minus the acid used up."
         : shown === "wrong"
-          ? "Not yet. Keq is ten to the power of (pKa formed minus pKa used up). Check both numbers and try again."
+          ? "Not yet. Keq is ten to the power of (pKa formed minus pKa used up). Check both numbers."
           : "";
   return (
     <div>
@@ -289,7 +289,7 @@ export function WorkItOut() {
   const check1 = () => {
     const r = checkExponent(parseExponent(gapText), c.gap);
     if (r === "right") advance("Yes. That gap is the power of ten.");
-    else setNote(r === "flipped" ? "Right size, sign turned round. Acid formed minus acid used up." : "Not yet. Subtract the pKa of the acid used up from the pKa of the acid formed.");
+    else setNote(r === "flipped" ? "Right size, sign flipped. Acid formed minus acid used up." : "Not yet. Subtract the pKa of the acid used up from the pKa of the acid formed.");
   };
   const check2 = () => {
     const r = checkSciKeq(parseMantissa(mText), parseWholeExponent(eText), c.gap);
@@ -354,7 +354,7 @@ export function WorkItOut() {
           </div>
         </div>
       ) : null}
-      <p className="mt-1 text-scale-sm text-bb-muted-foreground">Use your own calculator. There is not one built in.</p>
+      <p className="mt-1 text-scale-sm text-bb-muted-foreground">Use your own calculator.</p>
       <p aria-live="polite" className="mt-1 min-h-[1.5rem] text-scale-sm font-semibold">{note}</p>
       {part === 4 ? (
         <div className="mt-2">

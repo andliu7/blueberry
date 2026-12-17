@@ -19,6 +19,15 @@
  *      put a full width CHECK under the options, and in the how_to capture it
  *      is visibly inactive because nothing is picked yet. A tap selects; the
  *      button commits. Selecting is free and changeable.
+ *      THE ONE EXCEPTION (owner, 13 Dec 2026): a question whose options are
+ *      all bare numbers draws one row of big round number chips, and a tap on
+ *      a chip picks and grades at once, with no Check. The rule and the
+ *      reason it is safe live in session.ts (isTapToGrade).
+ *      AND ONE OTHER SHAPE THAT KEEPS THE RULE (owner, 14 Dec 2026): a
+ *      tap-the-atom question draws no option list at all. Its options are
+ *      glass markers on the atoms of the molecule (AtomPickCard.tsx), a tap
+ *      on one selects it, a line under the question names it, and Check
+ *      commits. session.ts isAtomPick decides which questions these are.
  *
  *   2. THE BUTTON DOES NOT MOVE. "short explanation.png" puts CONTINUE in the
  *      same full bleed slot at the bottom of the sheet that CHECK occupied,
@@ -37,6 +46,18 @@
  *      The flag is not cut, because a student who meets a confusing authored
  *      beat still needs a way to say so; it moves to the foot of the
  *      question, where it says what it does in words.
+ *
+ * NO STANDING HOW-TO LINE (owner, 13 Dec 2026). A boxed line used to sit
+ * above every first-meeting question saying how to answer, and a second one
+ * after the answer. Both are gone. What is left is one line of small grey
+ * text under the question, shown only after the student has sat idle on an
+ * unanswered question (useIdleInput, 15s). Its row is always there and always
+ * the same height, so nothing moves when the words arrive. The wording is
+ * session.ts idleNudge.
+ *
+ * A QUESTION THAT CAME BACK SAYS SO. The lesson's recycle pass serves a missed
+ * question again, and it then carries a small label above the stem
+ * (session.ts RETRY_LABEL), the way the reference tags a previous mistake.
  *
  * GREEN RIGHT, RED WRONG (A2 round 4, owner direction 2026-10-15 item 2).
  * This screen used to have no red at all; the owner reversed that. The answer
@@ -106,7 +127,11 @@ import { AnswerTray, TrayWhy } from "../AnswerTray";
 import { BloomVerdictBerry } from "../BloomVerdictBerry";
 import { OptionMark } from "./OptionMark";
 import { EnergyVisualCard } from "../../energy/EnergyVisualCard";
-import type { McqProgress } from "./session";
+import { RETRY_LABEL, idleNudge, type McqProgress } from "./session";
+import { AtomPickCard } from "./AtomPickCard";
+import { HintAnimationSheet } from "./HintAnimationSheet";
+import { hintLadderFor, type HintRung } from "./hint";
+import { atomChoices, atomLabel } from "./atomPick";
 import { U1_BEAT_MODELS } from "../../content/u1/beatModels";
 import "../beat-chrome.css";
 import "../../lesson/scheme.css";
@@ -139,10 +164,22 @@ export interface McqHintView {
   readonly onHint: () => void;
   /** Non-zero puts Bloom's hint ring on the key (BloomHintRing). */
   readonly ringKey: number;
+  /**
+   * Where the question stands on its hint ladder (hint.ts hintRung). "words"
+   * and "shown" turn the key into "Show me", which opens the animation.
+   * Absent means a one-press hint, as before the ladder existed.
+   */
+  readonly rung?: HintRung;
+  /** The "Show me" press: open the question's animation. */
+  readonly onShowMe?: () => void;
+  /** The animation open in the sheet right now, or null. */
+  readonly animation?: string | null;
+  readonly onCloseAnimation?: () => void;
 }
 
 export interface McqBeatViewProps {
   readonly beat: McqBeat;
+  /** The rung this question is graded at. Kept for callers; nothing on screen reads it now. */
   readonly level: MasteryLevel;
   /** The option under the finger. Not yet an answer. Null before the first tap. */
   readonly selectedId: string | null;
@@ -163,11 +200,18 @@ export interface McqBeatViewProps {
   /** Whether this beat has already been flagged, so the bar can say it landed. */
   readonly reported: boolean;
   /**
-   * The one line how to strip, in the shape of the reference capture where a
-   * mascot says what this kind of question wants. Defaults to on at L0, the
-   * first meeting and the only rung where it is news.
+   * Whether the idle nudge may appear: one line of small grey text under the
+   * question once the student has been idle on it. On unless this is false.
+   * (It used to switch a boxed how-to line that was always on screen.)
    */
   readonly showHowTo?: boolean;
+  /**
+   * A number-chip question (session.ts isTapToGrade): the options draw as one
+   * row of round chips, `onSelect` grades on the tap, and no Check is drawn.
+   */
+  readonly tapToGrade?: boolean;
+  /** This question was missed earlier and is being served again: label it. */
+  readonly retry?: boolean;
   readonly reducedMotion?: boolean;
   /** Right answers in a row, this one included, for the green tray's combo chip. */
   readonly combo?: number;
@@ -192,15 +236,22 @@ export interface McqBeatViewProps {
   readonly costume?: BerryCostume;
 }
 
-const HOW_TO_PICKING = "Pick one, then press Check. You can change your mind as many times as you like first.";
-const HOW_TO_REVEALED = "Read the reason, then press Continue. Take your time.";
-
 /** A small bulb, the Hint key's glyph. Decorative: the key says "Hint" in words. */
 function HintMark() {
   return (
     <svg className="mcq-hint__mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden>
       <path d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.2V12h4v-1.1c0-.5.2-.9.6-1.2A4.5 4.5 0 0 0 8 1.5Z" fill="currentColor" />
       <path d="M6 13.5h4M6.8 15h2.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Two arrows chasing each other, beside the "again" label. Decorative. */
+function RetryMark() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+      <path d="M13 8a5 5 0 0 1-8.6 3.5M3 8a5 5 0 0 1 8.6-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M11.2 1.8v3h-3M4.8 14.2v-3h3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -217,7 +268,6 @@ function OutMark() {
 
 export function McqBeatView({
   beat,
-  level,
   selectedId,
   reveal,
   progress,
@@ -229,6 +279,8 @@ export function McqBeatView({
   onReport,
   reported,
   showHowTo,
+  tapToGrade = false,
+  retry = false,
   reducedMotion = false,
   progressSlot,
   combo,
@@ -247,8 +299,22 @@ export function McqBeatView({
   // answer), so the bar berry wears it too; otherwise the topic's state.
   const charred = bloom?.berry.state === "charred";
   const berryState: BerryState = charred ? "charred" : topicState;
-  const howTo = showHowTo ?? level === 0;
+  // The idle nudge: only while the question is open, only once the quiet
+  // clock has run out, and never when the caller switched it off.
+  // The question's drawing, and its atom markers when this is a tap-the-atom
+  // question (atomPick.ts): null for every other question.
+  const visual = mcqVisualFor(beat.id);
+  const atoms = atomChoices(beat, visual);
+  const nudge = showHowTo !== false && !answered && idle === "thinking" ? idleNudge(beat, atoms !== null) : null;
+  // The atom under the student's finger, for the line under the question.
+  const pickedAtom = atoms?.find((choice) => choice.optionId === selectedId)?.target;
+  const pickedLabel = pickedAtom === undefined ? null : atomLabel(pickedAtom);
   const ruledOut = answered ? null : (hint?.ruledOutId ?? null);
+  // THE HINT LADDER (hint.ts). On a question that has one, the first press shows the question in other words
+  // (and greys out one wrong option, as on any question) and the key then reads "Show me"; that second press opens the animation in a sheet over the question.
+  const onLadder = hintLadderFor(beat.id) !== null;
+  const showMe = hint !== undefined && (hint.rung === "words" || hint.rung === "shown") && hint.onShowMe !== undefined;
+  const hintSpent = hint !== undefined && hint.used && !showMe;
   const choose = (optionId: string) => {
     if (answered || optionId === ruledOut) return;
     onSelect(optionId);
@@ -277,7 +343,6 @@ export function McqBeatView({
     scroller.scrollBy({ top: Math.min(overlap, Math.max(0, roomAbove)), behavior: reducedMotion ? "auto" : "smooth" });
   }, [answered, reducedMotion]);
 
-  const visual = mcqVisualFor(beat.id);
   const tiles = mcqOptionTiles(
     beat.id,
     beat.options.map((option) => option.id),
@@ -334,21 +399,8 @@ export function McqBeatView({
             data-notice="flagged"
             className="fade-in pointer-events-none fixed inset-x-4 bottom-28 z-40 mx-auto max-w-md rounded-2xl border border-bb-border bg-bb-muted px-3 py-2 text-scale-sm text-bb-muted-foreground shadow-md"
           >
-            Thanks, this one is flagged for review. Carry on when you are ready.
+            Flagged for review.
           </p>
-        ) : null}
-
-        {howTo ? (
-          // Rendered at every stage rather than unmounted on answer. Unmounting
-          // it was pulling the option list up under the student's finger at the
-          // exact frame they tapped; the line changes, the row stays. No berry
-          // of its own: the bar berry or the tray's verdict berry is always in
-          // this frame, and the moment has one Bloom (BLOOM-STATES-SPEC.md, 4).
-          <div className="flex items-center gap-3">
-            <p className="flex min-h-13 items-center rounded-2xl border border-bb-border bg-bb-card px-3 py-2 text-scale-sm text-bb-muted-foreground">
-              {answered ? HOW_TO_REVEALED : HOW_TO_PICKING}
-            </p>
-          </div>
         ) : null}
 
         {/* THE FRAME OPENS ON THE QUESTION. Neither r9 lesson frame has
@@ -371,17 +423,75 @@ export function McqBeatView({
             the last option under the Check bar. It is still the largest text
             on the screen. */}
         <div>
+          {/* A missed question, back for its second go. Present from the
+              first frame of the question, so it never pushes anything. */}
+          {retry ? (
+            <p className="bb-eyebrow mcq-retry">
+              <RetryMark />
+              {RETRY_LABEL}
+            </p>
+          ) : null}
           <h1 className="bb-h2 text-bb-foreground">{beat.prompt}</h1>
           {beat.brief !== undefined ? (
             <p className="mt-2 text-scale-sm text-bb-muted-foreground">{beat.brief}</p>
           ) : null}
+          {/* THE SELECTED ATOM, on a tap-the-atom question only: "Carbon 5",
+              "The OH on carbon 4". The row is always there at one height, so
+              nothing moves when the first atom is tapped. The number is its
+              own element keyed on its value: when the selection moves to
+              another atom React swaps that element for a new one, which is
+              what replays the short flip (atomPick.css). A polite status, so
+              a screen reader hears each selection. */}
+          {atoms !== null ? (
+            <p className="atom-label" role="status" data-still={reducedMotion ? "true" : undefined}>
+              {pickedLabel === null ? null : (
+                <>
+                  {pickedLabel.lead}
+                  {pickedLabel.number === null ? null : (
+                    <span key={pickedLabel.number} className="atom-label__number">
+                      {pickedLabel.number}
+                    </span>
+                  )}
+                </>
+              )}
+            </p>
+          ) : null}
+          {/* THE IDLE NUDGE'S ROW. Always rendered and a fixed height, empty
+              until the student has been idle, so the pictures underneath do
+              not move when the words fade in. A polite status, so a screen
+              reader hears the line when it arrives. After the answer the row
+              stays and is empty again: no line then, and still no jump. */}
+          <p className="mcq-nudge" role="status" data-shown={nudge !== null ? "true" : undefined}>
+            {nudge}
+          </p>
         </div>
 
         {/* THE VISUAL. Null only for a beat the figure table has not met, in
             which case the question falls back to its words and
             test/mcqFigures.test.ts fails; see mcqFigures.ts for why that
             fallback exists and what stops a student ever seeing it. */}
-        {visual === null ? <EnergyVisualCard beatId={beat.id} /> : <McqVisualCard visual={visual} />}
+        {atoms !== null && visual !== null && visual.kind === "structure" ? (
+          // TAP THE ATOM. The molecule IS the answer list: a marker on each
+          // atom, in the group the option rows would have been, so there is
+          // nothing under the drawing but the foot row.
+          <AtomPickCard
+            figure={visual.figure}
+            name={visual.name}
+            numbering={visual.numbering}
+            choices={atoms}
+            selectedId={selectedId}
+            answered={answered}
+            correctId={beat.correctOptionId}
+            ruledOutId={ruledOut}
+            onSelect={choose}
+            drawKey={beat.id}
+            reducedMotion={reducedMotion}
+          />
+        ) : visual === null ? (
+          <EnergyVisualCard beatId={beat.id} />
+        ) : (
+          <McqVisualCard visual={visual} drawKey={beat.id} />
+        )}
 
         {/* A group of aria-pressed buttons rather than a radiogroup: a real
             radiogroup needs roving tabindex and arrow key handling, and this
@@ -409,7 +519,36 @@ export function McqBeatView({
             group shorter than its own rows, and the rows then drew on top
             of the tools and the report link underneath (measured at 375 by
             667 on u1-hx-dienes). Without it the column scrolls instead. */}
-        {tiles !== null ? (
+        {atoms !== null ? null : tapToGrade ? (
+          // NUMBER CHIPS. Every option is a bare number, so the options are
+          // one row of big round chips and a tap grades at once (session.ts
+          // isTapToGrade has the rule and why a mis-tap is unlikely here: the
+          // chips are large and the row does not scroll). They wear the same
+          // four looks as the word rows, so right is still green with a tick
+          // and a wrong pick red with a cross.
+          <div role="group" aria-label="Answer options" className="number-chips shrink-0">
+            {beat.options.map((option) => {
+              const isAnswer = option.id === beat.correctOptionId;
+              const isSelected = selectedId === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => choose(option.id)}
+                  aria-disabled={answered || option.id === ruledOut || undefined}
+                  aria-pressed={isSelected}
+                  data-state={optionState(answered, isAnswer, isSelected)}
+                  data-out={option.id === ruledOut ? "true" : undefined}
+                  className="option-card number-chip"
+                >
+                  <span>{option.text.trim()}</span>
+                  {option.id === ruledOut ? <OutMark /> : null}
+                  <OptionMark state={optionState(answered, isAnswer, isSelected)} />
+                </button>
+              );
+            })}
+          </div>
+        ) : tiles !== null ? (
           // `shrink-0`, and NO growth clause. The tiles carry their own aspect
           // ratio now, so growing the grid could never make them bigger; what
           // it did instead was let flexbox SHRINK the grid below its rows'
@@ -521,7 +660,7 @@ export function McqBeatView({
       {reveal !== null ? (
         <AnswerTray
           tone={reveal.matchedAnswer ? "right" : "wrong"}
-          title={reveal.matchedAnswer ? "Nice!" : "Not quite"}
+          title={reveal.matchedAnswer ? "Nice" : "Not quite"}
           combo={combo}
           badge={!reveal.matchedAnswer && reveal.firstMeeting ? "First tries don't count" : undefined}
           actionLabel={primaryLabel}
@@ -583,8 +722,19 @@ export function McqBeatView({
               />
             </BloomStage>
           </span>
+          {/* ON A NUMBER-CHIP QUESTION THERE IS NO CHECK, because the tap
+              grades. The key is still laid out, hidden and inert, so the bar
+              is exactly the height it is on every other question and the
+              bottom of the screen does not jump from one question to the
+              next. A hidden key is out of the tab order and unseen by a
+              screen reader. */}
           {hint === undefined ? (
-            <ChipPress className="w-full" disabled={!primaryEnabled} onClick={onPrimary}>
+            <ChipPress
+              className={tapToGrade ? "invisible w-full" : "w-full"}
+              disabled={tapToGrade || !primaryEnabled}
+              aria-hidden={tapToGrade || undefined}
+              onClick={tapToGrade ? undefined : onPrimary}
+            >
               {primaryLabel}
             </ChipPress>
           ) : (
@@ -604,22 +754,42 @@ export function McqBeatView({
                   variant="quiet"
                   block={false}
                   className="mcq-hint__key"
-                  aria-label={hint.used ? "Hint used" : "Hint: one line of help, and one wrong option greyed out"}
-                  aria-disabled={hint.used || undefined}
-                  data-used={hint.used ? "true" : undefined}
-                  onClick={hint.used ? undefined : hint.onHint}
+                  aria-label={
+                    showMe
+                      ? "Show me: an animation of the ring forming"
+                      : hint.used
+                        ? "Hint used"
+                        : onLadder
+                          ? "Hint: the question in other words, and one wrong option grayed out"
+                          : "Hint: one line of help, and one wrong option grayed out"
+                  }
+                  aria-haspopup={showMe ? "dialog" : undefined}
+                  aria-disabled={hintSpent || undefined}
+                  data-used={hintSpent ? "true" : undefined}
+                  data-rung={hint.rung}
+                  onClick={showMe ? hint.onShowMe : hint.used ? undefined : hint.onHint}
                 >
                   <HintMark />
-                  {hint.used ? "Used" : "Hint"}
+                  {showMe ? "Show me" : hint.used ? "Used" : "Hint"}
                   <BloomHintRing ringKey={hint.ringKey} reducedMotion={reducedMotion} />
                 </ChipPress>
-                <ChipPress className="mcq-hint__check" disabled={!primaryEnabled} onClick={onPrimary}>
+                <ChipPress
+                  className={tapToGrade ? "mcq-hint__check invisible" : "mcq-hint__check"}
+                  disabled={tapToGrade || !primaryEnabled}
+                  aria-hidden={tapToGrade || undefined}
+                  onClick={tapToGrade ? undefined : onPrimary}
+                >
                   {primaryLabel}
                 </ChipPress>
               </div>
             </>
           )}
         </div>
+      )}
+      {/* The hint animation's sheet. Always mounted beside a Hint key (shut until "Show me"), so opening it
+          never remounts the question underneath. */}
+      {hint === undefined || hint.onCloseAnimation === undefined ? null : (
+        <HintAnimationSheet animation={answered ? null : (hint.animation ?? null)} reducedMotion={reducedMotion} onClose={hint.onCloseAnimation} />
       )}
     </div>
   );

@@ -132,7 +132,7 @@ export function NmrProductQuestion({ question, level = 1, onResult, onContinue, 
       {checked ? (
         <AnswerTray
           tone={picked === question.answer ? "right" : "wrong"}
-          title={picked === question.answer ? "Nice!" : "Not this one"}
+          title={picked === question.answer ? "Nice" : "Not this one"}
           actionLabel="Continue"
           onAction={onContinue}
           actionDisabled={onContinue === undefined}

@@ -24,7 +24,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "a",
     label: "Stage A",
-    title: "Addition, then elimination",
+    title: "SNAr",
     optional: false,
     checkpoint: "u4-quiz-a",
     lessons: [
@@ -169,7 +169,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "b",
     label: "Stage B",
-    title: "Benzyne, and choosing the route",
+    title: "Benzyne and route choice",
     optional: false,
     checkpoint: "u4-quiz-b",
     lessons: [
@@ -333,7 +333,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "c",
     label: "Stage C",
-    title: "Predict, plan, push arrows",
+    title: "Prediction, routes and mechanism",
     optional: false,
     checkpoint: "u4-quiz-c",
     lessons: [

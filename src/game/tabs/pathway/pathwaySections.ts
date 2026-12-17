@@ -44,25 +44,25 @@ export const CHUNK = 5;
  */
 export const SECTION_TITLES: Readonly<Record<string, string>> = Object.freeze({
   "u1-quiz-a": "Resonance and stability",
-  "u1-quiz-b": "Adding HX and X₂ to dienes",
-  "u1-review-d": "Meet the Diels-Alder",
+  "u1-quiz-b": "HX and X₂ addition to dienes",
+  "u1-review-d": "Diels-Alder basics",
   "u1-quiz-d": "Diels-Alder products",
   // Unit 6's three stage quizzes (UNIT-6-PLAN, 30 Nov 2026): the plan's section names.
   "u6-quiz-a": "Formula, bonds and carbons",
-  "u6-quiz-b": "Reading a proton spectrum",
+  "u6-quiz-b": "Proton spectrum",
   "u6-quiz-c": "Structure determination",
   // Unit 4's three section quizzes (UNIT-4-PLAN, 30 Nov 2026): the guide's stage titles.
-  "u4-quiz-a": "Addition, then elimination",
-  "u4-quiz-b": "Benzyne, and choosing the route",
-  "u4-quiz-c": "Predict, plan, push arrows",
+  "u4-quiz-a": "SNAr",
+  "u4-quiz-b": "Benzyne and route choice",
+  "u4-quiz-c": "Prediction, routes and mechanism",
   // Unit 2's three stage quizzes (UNIT-2-PLAN, 30 Nov 2026): the plan's stage names.
-  "u2-quiz-a": "Steady charges and which side wins",
-  "u2-quiz-b": "Rings that share electrons",
-  "u2-quiz-c": "What a group does, then its name",
+  "u2-quiz-a": "Acids and equilibria",
+  "u2-quiz-b": "Aromatic rings",
+  "u2-quiz-c": "Groups on the ring",
   // Unit 3's four stage quizzes (UNIT-3-PLAN, 30 Nov 2026): the plan's stage topics.
-  "u3-quiz-a": "Why the ring attacks, and where",
-  "u3-quiz-b": "Making the electrophile",
-  "u3-quiz-c": "Changing a group once it is on",
+  "u3-quiz-a": "Mechanism and directing effects",
+  "u3-quiz-b": "Electrophiles",
+  "u3-quiz-c": "Group conversions",
   "u3-quiz-d": "Order of operations",
   // Unit 7's four section quizzes (UNIT-7-PLAN, 30 Nov 2026): the plan's section names.
   "u7-quiz-a": "Grignards, hydrides and faces",
@@ -71,30 +71,30 @@ export const SECTION_TITLES: Readonly<Record<string, string>> = Object.freeze({
   "u7-quiz-d": "Wittig, enones and routes",
   // Unit 9's five section quizzes (UNIT-9-PLAN, 30 Nov 2026): the plan's section names.
   "u9-quiz-a": "Enols and enolates",
-  "u9-quiz-b": "Halogens and alkyl groups",
-  "u9-quiz-c": "The aldol",
-  "u9-quiz-d": "The Claisen, and will it go?",
+  "u9-quiz-b": "Halogenation and alkylation",
+  "u9-quiz-c": "Aldol",
+  "u9-quiz-d": "Claisen and feasibility",
   "u9-quiz-e": "Conjugate addition and annulation",
   // Unit 5's four section quizzes (UNIT-5-PLAN, 30 Nov 2026): the plan's section names.
-  "u5-quiz-a": "Making OH leave",
-  "u5-quiz-b": "Oxidise, alkylate, mask",
-  "u5-quiz-c": "Ethers and the epoxide",
-  "u5-quiz-d": "Opening epoxides, making diols",
+  "u5-quiz-a": "OH activation",
+  "u5-quiz-b": "Oxidation, ethers and protection",
+  "u5-quiz-c": "Ethers and epoxidation",
+  "u5-quiz-d": "Epoxides and diols",
   // Unit 8's five section quizzes (UNIT-8-PLAN, 1 Dec 2026): the plan's section names.
-  "u8-quiz-a": "The acid and the ladder",
-  "u8-quiz-b": "Up the ladder and down",
+  "u8-quiz-a": "Acidity and reactivity",
+  "u8-quiz-b": "Acyl chlorides and anhydrides",
   "u8-quiz-c": "Esters by equilibrium",
   "u8-quiz-d": "Amides, nitriles and CO₂",
   "u8-quiz-e": "Reductions, organometallics and routes",
   // Unit 13's three section quizzes (UNIT-13-PLAN, 1 Dec 2026): the plan's stage names.
-  "u13-quiz-a": "The open chain",
-  "u13-quiz-b": "The ring is a hemiacetal",
-  "u13-quiz-c": "Reactions on the chain",
+  "u13-quiz-a": "Open chain",
+  "u13-quiz-b": "Hemiacetal",
+  "u13-quiz-c": "Open-chain reactions",
   // Unit 10's four section quizzes (UNIT-10-PLAN, 1 Dec 2026): the plan's section names.
-  "u10-quiz-a": "The nitrogen lone pair",
-  "u10-quiz-b": "Making amines",
-  "u10-quiz-c": "Aniline and the diazonium salt",
-  "u10-quiz-d": "The diazonium toolkit, and planning",
+  "u10-quiz-a": "Nitrogen lone pair",
+  "u10-quiz-b": "Amine synthesis",
+  "u10-quiz-c": "Aniline and diazonium salts",
+  "u10-quiz-d": "Diazonium reactions and routes",
 });
 
 /**

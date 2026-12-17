@@ -107,7 +107,7 @@ export function heroModel(
     return {
       due,
       title: "Due today",
-      subline: "Everything is holding. Come back when a card starts to fade.",
+      subline: "No cards due.",
       buttonLabel: "All clear",
       buttonDisabled: true,
     };

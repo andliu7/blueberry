@@ -145,6 +145,11 @@ SPECIES: dict[str, tuple[str, bool, str, str]] = {
     "imidazole": ("C1=CN=CN1", True, "flat pentagon", "ring"),
     "ann18": ("C1=CC=CC=CC=CC=CC=CC=CC=CC=C1", True, "large enough to hold its six inner H without a clash", "ring"),
     "ann10": ("C1=CC=CC=CC=CC=C1", False, "inner H clash: flat [10]annulene puts two inside H atoms on top of each other, so it twists", "ring"),
+    # Added 5 Dec 2026 (the u2-annulene worked example). Authored from a cited measurement, not recalled: L. Sweeting,
+    # "NMR Evidence for Aromaticity" (Towson University handout) gives [14]annulene at -60 C inside H 0.0 ppm (4 H)
+    # and outside H 7.6 ppm (10 H), the ring current of an aromatic ring, and says the flat form is offset by
+    # crowding inside the ring. So: close enough to flat to count, and the worked example says it is not perfectly flat.
+    "ann14": ("C1=CC=CC=CC=CC=CC=CC=C1", True, "not perfectly flat, since four inner H crowd it, but flat enough to keep a ring current: at -60 C its inner H read 0.0 ppm and outer H 7.6 ppm (Sweeting, Towson NMR handout)", "ring"),
     "naphthalene": ("C1=CC=C2C=CC=CC2=C1", True, "flat fused rings", "system"),
     "azulene": ("C1=CC2=CC=CC=CC2=C1", True, "flat fused rings", "system"),
     "chd13": ("C1=CCCC=C1", True, "near flat; it fails on the two sp3 CH2 groups first", "ring"),
@@ -819,7 +824,7 @@ def annulene_figure(name: str, mark_inner: bool = False) -> dict:
     CH). Double bonds alternate round the perimeter. Outer H are not drawn
     (skeletal convention).
     """
-    host = {"ann10": "c1ccc2ccccc2c1", "ann18": "c1cc2ccc3ccc4ccc5ccc6ccc1c1c2c3c4c5c61"}[name]
+    host = {"ann10": "c1ccc2ccccc2c1", "ann14": "c1cc2ccc3cccc4ccc(c1)c2c34", "ann18": "c1cc2ccc3ccc4ccc5ccc6ccc1c1c2c3c4c5c61"}[name]
     m = mol(host)
     rdDepictor.Compute2DCoords(m)
     conf = m.GetConformer()
@@ -857,7 +862,7 @@ def annulene_figure(name: str, mark_inner: bool = False) -> dict:
     while len(cycle) < len(perimeter):
         nxt = [n for n in nbr[cycle[-1]] if n not in cycle]
         cycle.append(nxt[0])
-    if len(cycle) != {"ann10": 10, "ann18": 18}[name]:
+    if len(cycle) != {"ann10": 10, "ann14": 14, "ann18": 18}[name]:
         fail(f"{name}: perimeter has {len(cycle)} carbons")
     xs = [pts[i][0] for i in cycle]
     ys = [pts[i][1] for i in cycle]
@@ -886,10 +891,10 @@ def annulene_figure(name: str, mark_inner: bool = False) -> dict:
         # [18]: each inner H points at the ring's centre, on a drawn bond.
         ux, uy = tx - x, ty - y
         hx, hy = x + ux * reach, y + uy * reach
-        if name == "ann18":
+        if name in ("ann14", "ann18"):
             bonds.append({"x1": r1(x + ux * 0.08), "y1": r1(y + uy * 0.08), "x2": r1(x + ux * (reach - 0.2)), "y2": r1(y + uy * (reach - 0.2))})
         labels.append({"x": r1(hx), "y": r1(hy + 3.5), "t": "H", "size": 10})
-        if mark_inner and name == "ann18":
+        if mark_inner and name in ("ann14", "ann18"):
             rings.append({"x": r1(hx), "y": r1(hy), "r": 6})
     if mark_inner and name == "ann10":
         (x, y), (tx, ty) = at(fusion[0]), at(fusion[1])
@@ -902,7 +907,7 @@ def annulene_figure(name: str, mark_inner: bool = False) -> dict:
 
 
 def fig_of(name: str, **kw) -> dict:
-    if name in ("ann10", "ann18"):
+    if name in ("ann10", "ann14", "ann18"):
         return annulene_figure(name, **kw)
     return figure(SPECIES[name][0], **kw)
 
@@ -3298,7 +3303,8 @@ def worked_and_mixups() -> None:
 # ---------------------------------------------------------------------------
 
 QB = "u2-quiz-b"
-QB_SPACE_IND_SOURCE: str | None = None
+# 5 Dec 2026: a source is cited (Williams page 25: pyridinium 5.17, 3-chloropyridinium 2.84), so the item plays.
+QB_SPACE_IND_SOURCE: str | None = "pKa Data Compiled by R. Williams (ACS Organic Division, updated 7 Apr 2022), page 25, Substituted Pyridines"
 HELD_FOR_SOURCE: list[str] = []
 OS_2_8 = "OpenStax Organic Chemistry 2.8 and 2.9 (CC BY-NC-SA), read as a check only"
 CLASS_SCHEME = {
@@ -3374,9 +3380,9 @@ def quiz_b() -> None:
         [("cl_res", "3-Chloropyridine, Cl's pair feeds N", "Cl sits meta to the N. A pair beside the ring reaches every other ring atom, and the N is not one of them."),
          ("py", "Pyridine, with nothing pulling on N", "Nothing pulls on its N's pair. In 3-chloropyridine the Cl pulls density away through the sigma bonds, so that pair is less ready to take H+."),
          ("cl_more", "3-Chloropyridine, it has more atoms", "Size is not the test. Ask what the extra atom does to the N's pair: Cl pulls, so the pair is poorer.")],
-        "py" if pull_only else None, "py",
-        "Induction works on bases too, as on amines in the induction lesson. An electronegative atom near the basic N pulls density from its pair, so the base is weaker. At meta, Cl's own pair cannot reach the N by resonance, so only the pull acts.",
-        f"{SCRIPT}: ring path N to the C-Cl carbon is {ring_steps} bonds (meta), so resonance from Cl misses N and only induction acts; the order follows the induction rule taught in u2-induction (u2t-ind-amine). No measured pKa is shown. {OS_2_8}; {OS_15_5}. NEEDS OWNER CHECK: no measured pKa of the conjugate acids is cited.",
+        "py" if pull_only and williams_pyridinium(pyr) > williams_pyridinium(clp) else None, "py",
+        f"Induction works on bases too, as on amines in the induction lesson. An electronegative atom near the basic N pulls density from its pair, so the base is weaker. At meta, Cl's own pair cannot reach the N by resonance, so only the pull acts. Measured: pyridinium pKa {williams_pyridinium(pyr)}, 3-chloropyridinium {williams_pyridinium(clp)}.",
+        f"{SCRIPT}: ring path N to the C-Cl carbon is {ring_steps} bonds (meta), so resonance from Cl misses N and only induction acts; the order follows the induction rule taught in u2-induction (u2t-ind-amine) and matches the conjugate-acid pKa values in {QB_SPACE_IND_SOURCE} (pyridinium {williams_pyridinium(pyr)}, 3-chloropyridinium {williams_pyridinium(clp)}). {OS_2_8}; {OS_15_5}.",
         {"kind": "pair", "a": smi_named(pyr, "pyridine", "u2-qb-space-ind::a"), "b": smi_named(clp, "3-chloropyridine", "u2-qb-space-ind::b"), "large": True},
         [], brief="Same rule as for acids, read on the base. What does Cl do to the N's lone pair.", level=L2,
         concepts=("aromaticity", "ewg_edg_rubric"))
@@ -3465,6 +3471,167 @@ def quiz_b() -> None:
     POOLS[node][-1]["item"]["beat"]["levels"] = [3]
 
 
+# ---------------------------------------------------------------------------
+# 5 Dec 2026 (orgo2-dec04, piece units-2-3): the plan's missing Stage B items.
+# The [14]annulene worked example (planarity from a cited measurement, see
+# SPECIES), four why items the plan names, and the two quiz B items that waited
+# on a source. Both pKa sources were read for this run and their pages are kept
+# in reports/orgo2-dec04/units-2-3/sources/. DRAFT, like every entry here.
+# ---------------------------------------------------------------------------
+
+WILLIAMS = ("pKa Data Compiled by R. Williams (ACS Organic Division, updated 7 Apr 2022), "
+            "page 25, Substituted Pyridines (water)")
+# Conjugate-acid pKa values, read off that page. Keyed by the base's canonical SMILES.
+WILLIAMS_PYRIDINIUM = {"c1ccncc1": 5.17, "Clc1cccnc1": 2.84}
+SWEETING = "L. Sweeting, NMR Evidence for Aromaticity (Towson University teaching handout), [14]annulene row"
+PKA_TS = REPO / "packages" / "curriculum" / "src" / "pka.ts"
+
+
+def williams_pyridinium(smi: str) -> float:
+    key = canon(smi)
+    for k, v in WILLIAMS_PYRIDINIUM.items():
+        if canon(k) == key:
+            return v
+    fail(f"no Williams page 25 value for {smi}")
+    return 0.0
+
+
+def course_pka_of(site: str) -> float:
+    import re as _re
+    text = PKA_TS.read_text(encoding="utf-8")
+    for m in _re.finditer(r'id:\s*"([a-z_]+)",[^{}]*?pka:\s*(-?[0-9.]+)', text, _re.S):
+        if m.group(1) == site:
+            return float(m.group(2))
+    fail(f"course pKa table has no {site}")
+    return 0.0
+
+
+def place_before(node: str, id: str, before: str) -> None:
+    """Move entry `id` to sit just before `before` (a why item before the harder question it pairs with)."""
+    pool = POOLS[node]
+    hit = [e for e in pool if e.get("id") == id]
+    at = [i for i, e in enumerate(pool) if e.get("id") == before]
+    if len(hit) != 1 or len(at) != 1:
+        fail(f"place_before: {id} or {before} not in {node}")
+        return
+    pool.remove(hit[0])
+    at = [i for i, e in enumerate(pool) if e.get("id") == before][0]
+    pool.insert(at, hit[0])
+
+
+def place_after(node: str, id: str, after: str) -> None:
+    pool = POOLS[node]
+    hit = [e for e in pool if e.get("id") == id]
+    if len(hit) != 1:
+        fail(f"place_after: {id} not in {node}")
+        return
+    pool.remove(hit[0])
+    at = [i for i, e in enumerate(pool) if e.get("id") == after]
+    if len(at) != 1:
+        fail(f"place_after: {after} not in {node}")
+        return
+    pool.insert(at[0] + 1, hit[0])
+
+
+def dec04_stage_b() -> None:
+    # ---- u2-huckel: why item u2-huckel-why-n, pairs with u2-huckel-n-cot ----
+    cot, bz = H("cot"), H("benzene")
+    mcq("u2-huckel", "u2-huckel-why-n",
+        f"Benzene gives n = {n_text(bz['n'])[4:]}. Cyclooctatetraene gives {n_text(cot['n'])}. Pick what that tells you.",
+        [("half", "The ring is only half aromatic", "There is no half class. A count either fits 4n + 2 or it does not."),
+         ("fit", "Its count does not fit 4n + 2", f"n must be a whole number. {n_text(cot['n'])} means 8 is not 4n + 2, so this ring cannot be aromatic."),
+         ("more", "It needs more p orbitals", "Every carbon already has a p orbital. The count itself is what fails.")],
+        "fit" if cot["n"] != int(cot["n"]) and bz["n"] == int(bz["n"]) else None, "fit",
+        "Take 2 off the count and divide by 4. A whole number means the count fits 4n + 2. A fraction means it does not, and the ring is not aromatic, whatever else it passes.",
+        prov(f"Huckel counter: benzene n = {bz['n']:g}, cyclooctatetraene n = {cot['n']:g}", OS_15_3, ["benzene", "cot"]),
+        pair_visual(("benzene", "benzene"), ("cot", "cyclooctatetraene, drawn flat")), ["benzene", "cot"],
+        brief="n is only a test of the count. A whole number passes, a fraction fails.", level=1)
+    place_before("u2-huckel", "u2-huckel-why-n", "u2-huckel-anthracene")
+
+    # ---- u2-charged: why item u2-chg-why-bromide, pairs with u2-chg-bromide ----
+    trop = H("tropylium")
+    br7 = "BrC1C=CC=CC=C1"
+    left = cation_from(br7)
+    if canon(left) != canon(SPECIES["tropylium"][0]):
+        fail("u2-chg-why-bromide: Br off the seven ring is not tropylium")
+    mcq("u2-charged", "u2-chg-why-bromide",
+        "7-Bromocyclohepta-1,3,5-triene loses Br⁻ easily. Pick the reason.",
+        [("bond", "Its C-Br bond is unusually weak", "It is an ordinary C-Br bond on an sp3 carbon. What differs is what is left behind."),
+         ("arom", "The cation left behind is aromatic", f"With Br gone, that carbon has an empty p orbital, and the ring holds {pi_of('tropylium')} pi electrons on seven p orbitals. Tropylium is aromatic, so it forms easily."),
+         ("minus", "The ring takes a minus charge", "Bromide leaves with the bonding pair, so the ring is left with a plus, not a minus.")],
+        "arom" if trop["klass"] == "aromatic" else None, "arom",
+        "Judge a leaving group's ring by the ion it leaves. Losing Br⁻ here leaves tropylium, an aromatic cation, so the bromide ionises far more easily than an ordinary alkyl bromide.",
+        prov("Br removed with RDKit gives tropylium; Huckel counter: tropylium aromatic", OS_15_4, ["tropylium"]),
+        {"kind": "structure", "figure": figure(br7), "name": "7-bromocyclohepta-1,3,5-triene", "large": True},
+        ["tropylium"], brief="Take the Br off and classify the cation that is left.", level=1)
+    check_name(br7, "7-bromocyclohepta-1,3,5-triene", "u2-chg-why-bromide")
+    place_before("u2-charged", "u2-chg-why-bromide", "u2-chg-bromide")
+
+    # ---- u2-annulene: the worked example ([14]annulene) and u2-ann-why-10 ----
+    a14, a10 = H("ann14"), H("ann10")
+    mcq("u2-annulene", "u2-ann-worked",
+        "Run the four tests on [14]annulene.",
+        class_options("ann14", {
+            "aromatic": f"Each carbon is in a C=C, the ring is close enough to flat, and {a14['pi']} pi electrons fit 4n + 2 with {nn('ann14')}.",
+            "antiaromatic": f"Antiaromatic needs a 4n count. {a14['pi']} is not 4n: take 2 off and divide by 4 and you get a whole number.",
+            "nonaromatic": "Its four inner H crowd it, so it is not perfectly flat. It still stays flat enough: its spectrum shows the ring current of an aromatic ring.",
+        }),
+        a14["klass"], "aromatic",
+        f"Worked example. (1) Every carbon sits in a C=C, so each has a p orbital. (2) For an annulene the pi count is the ring size, {a14['pi']}. (3) {a14['pi']} = 4(3) + 2, so n = 3, a whole number. (4) Flat: four H point inside and crowd each other, so it is not perfectly flat. Measured spectra show it keeps the ring current only an aromatic ring has, so it counts as aromatic, a weak one.",
+        prov("Huckel counter: 14 pi, n = 3; planarity authored from a cited measurement (inner H 0.0 ppm, outer H 7.6 ppm at -60 C)", f"{SWEETING}; the 4n+2 rule as in {OS_15_3}", ["ann14"]),
+        struct_visual("ann14", "[14]annulene, inner H drawn"), ["ann14"],
+        brief="First step: count the ring's pi electrons. For an annulene it equals the ring size.", level=0)
+    place("u2-annulene", "u2-ann-worked", 0)
+    mcq("u2-annulene", "u2-ann-why-10",
+        "[10]Annulene has 10 pi electrons, a 4n + 2 count. It is nonaromatic. Pick why.",
+        [("flat", "It cannot lie flat", "Lying flat would push two inner H into each other. The ring twists, so its p orbitals no longer line up all the way round."),
+         ("count", "10 is a 4n number", f"Take 2 off and divide by 4 to get {nn('ann10')}, a whole number. 10 fits 4n + 2."),
+         ("sp3", "One carbon is sp3", "Every carbon sits in a C=C. All ten have a p orbital.")],
+        "flat" if a10["gate"] == "planar" else None, "flat",
+        "A 4n + 2 count is only one of the tests. The ring must also be flat, and [10]annulene twists to keep its inner H apart. It passes the count and fails flatness, so it is nonaromatic.",
+        prov("Huckel counter: 10 pi, n = 2, gate fails on the authored planarity; OpenStax 15.3 says cyclodecapentaene meets one criterion and not the other", OS_15_3, ["ann10"]),
+        struct_visual("ann10", "[10]annulene, drawn flat", mark_inner=True), ["ann10"],
+        brief="It passes the count. Look for the test it fails.", level=1)
+    place_before("u2-annulene", "u2-ann-why-10", "u2-ann-10")
+
+    # ---- u2-hetero: why item u2-het-why-pyrrole, pairs with u2-het-imid-base ----
+    pyr, pyrH = H("pyrrole"), H("pyrrolium")
+    n_pyr = hetero_index("pyrrole", "N", True)
+    mcq("u2-hetero", "u2-het-why-pyrrole",
+        "Pyrrole's N has a lone pair, yet it is a very weak base. Pick the reason.",
+        [("en", "N is too electronegative to share", "Pyridine's N is just as electronegative and is a fair base. The difference is where the pair sits."),
+         ("six", "Its pair is part of the aromatic six", f"The N's pair fills its p orbital and is counted in the ring's {pyr['pi']} pi electrons. Putting H+ on it takes the pair out of the ring, and the ring stops being aromatic."),
+         ("nh", "The N-H already carries a plus", "Neutral pyrrole has no charge on N. It has a pair, but that pair is busy.")],
+        "six" if pyr["home"].get(n_pyr) == "p" and pyrH["klass"] != "aromatic" else None, "six",
+        "A lone pair that is counted in the aromatic six is not free to take H+. Using it would cost the ring its aromaticity, so pyrrole's N is a very weak base, unlike pyridine's.",
+        prov(f"Huckel counter: pyrrole N pair {pyr['home'].get(n_pyr)}; N-protonated pyrrole {pyrH['klass']}", OS_15_5, ["pyrrole", "pyrrolium"]),
+        struct_visual("pyrrole", "pyrrole, lone pair drawn", pairs=True), ["pyrrole", "pyrrolium"],
+        brief="Find the N's pair: in the ring's pi system, or in the plane.", level=1)
+    place_before("u2-hetero", "u2-het-why-pyrrole", "u2-het-imid-base")
+
+
+def dec04_quiz_b() -> None:
+    """The two quiz B spaced items that waited on a source: base strength by induction, and which side wins."""
+    node = QB
+    # u2-qb-space-keq (plan: Stage A Keq). Cyclopentadiene's pKa has no cited table here, so the item uses a ring
+    # base whose conjugate acid has one: pyridinium (Williams page 25) against the course table's phenol.
+    ph = course_pka_of("phenol")
+    pyh = williams_pyridinium("c1ccncc1")
+    gap = round(ph - pyh, 1)
+    derived = "react" if pyh < ph else None
+    mcq(node, "u2-qb-space-keq",
+        f"Phenol (pKa {ph:g}) meets pyridine (pyridinium pKa {pyh:.1f}). Pick the favoured side.",
+        [("prod", "Phenoxide and pyridinium", f"Pyridinium, pKa {pyh:.1f}, is the stronger acid of the two. An equilibrium rests on the weaker acid's side."),
+         ("react", "Phenol and pyridine", f"Phenol, pKa {ph:g}, is the weaker acid, so the proton stays on it. Pyridine is too weak a base to take it."),
+         ("even", "Neither side", f"The two pKa values are {gap:g} units apart. One side clearly wins.")],
+        derived, "react",
+        f"Find the acid on each side: phenol, pKa {ph:g}, and pyridinium, pKa {pyh:.1f}. The equilibrium rests on the weaker acid, phenol, so the reactants win. Keq is about 10 to the power {pyh:.1f} − {ph:g}, near 10⁻⁵.",
+        f"{SCRIPT}: course pKa table phenol {ph:g} (packages/curriculum/src/pka.ts); pyridinium {pyh} from {WILLIAMS}. The plan's cyclopentadiene version waits on a cited pKa, so this spaced Keq item uses pyridine. Pyridine's lone pair as in {OS_15_5}.",
+        {"kind": "pair", "a": smi_named("Oc1ccccc1", "phenol", "u2-qb-space-keq::a"), "b": smi_named("c1ccncc1", "pyridine", "u2-qb-space-keq::b"), "large": True},
+        [], brief="Find the acid on each side of the arrow. The equilibrium rests on the weaker one.", level=L2,
+        concepts=("aromaticity", "pka_keq_viability"))
+
+
 RUN_NODES = ("u2-charged", "u2-annulene", "u2-hetero")
 # Round 2b: 2, 5, 8, 11 left a fourth item at 11, past a flawless run's stop at 10, so the spread is tighter.
 SPREAD_AT = (2, 4, 6, 8)
@@ -3498,25 +3665,26 @@ def spread_kinds() -> None:
 # Exam, build, report, emit
 # ---------------------------------------------------------------------------
 
-EXAM_IDS = [
-    "u2-huckel-n-cot",
-    "u2-huckel-cbd",
-    "u2-huckel-naph",
-    "u2-chg-tropylium",
-    "u2-chg-acid-why",
-    "u2-chg-ladder-anion",
-    "u2-ann-cot",
-    "u2-ann-10",
-    "u2-ann-tell",
-    "u2-het-pyrrole-pair",
-    "u2-het-imid-base",
-    "u2-het-protonate",
+# 5 Dec 2026 (orgo2-dec04, piece units-2-3): the plan's chosen 20-question exam (UNIT-2-PLAN "Unit exam sources"),
+# drawn from every section, not the old 12 from the four ring lessons. Four lists, so the run interleaves them:
+# Stage A, Stage B part 1 (Huckel, charged), Stage B part 2 (annulenes, heterocycles), Stage C. Stage C is the
+# longest list, so the run ends on its drawing. Items from the other two Unit 2 generators are named by id here
+# and checked against every pool by u2Pools.test.ts. Plan changes, each reversible:
+#   - u2-phen-ome-meta is built (its source, Williams page 9, is now cited), so it stays;
+#   - the plan's two NMR items stay lent by the side quest (EXAM_LENDS), so they come on top of the 20 only for a
+#     syllabus that covers u2-nmr;
+#   - two Stage C items fill the 20 in their place: u2-ewg-rank (new sort) and u2-phen-draw-nitro (the drawing).
+EXAM_SOURCES = [
+    ["u2t-ind-ladder", "u2t-keq-alkyne-base", "u2t-keq-estimate-enolate", "u2e-no-return", "u2-qa-space-u1-anion"],
+    ["u2-huckel-n-cot", "u2-huckel-cbd", "u2-chg-tropylium", "u2-chg-ladder-anion"],
+    ["u2-chg-acid-why", "u2-ann-10", "u2-het-pyrrole-pair", "u2-het-protonate"],
+    ["u2-phen-ladder", "u2-phen-ome-meta", "u2t-ewg-halogen", "u2-ewg-rank", "u2-nom-chlorotoluene", "u2t-np-ketone", "u2-phen-draw-nitro"],
 ]
+EXAM_IDS = [x for group in EXAM_SOURCES for x in group]
 # 30 Nov 2026 (UNIT-2-PLAN): u2-nmr is a side quest, and no unit exam asks a side quest unless the student's syllabus
 # covers it. Its two exam items are named apart, as the plan says, and lent through EXAM_LENDS (beats/practice/pools.ts).
 EXAM_NMR_IDS = ["u2-nmr-cot", "u2-nmr-shielded"]
-# 12 is the owner's floor for Prodigy (run.ts POOL_SLACK); it was 14 with the two NMR items in.
-EXAM_SIZE = 12
+EXAM_SIZE = 20
 
 
 TALLY: dict[str, dict] = {}
@@ -3576,8 +3744,11 @@ def build() -> list[tuple[str, str, str, str]]:
     node_nomen()
     round2()
     worked_and_mixups()
+    dec04_stage_b()
     spread_kinds()
     quiz_b()
+    dec04_quiz_b()
+    place(QB, "u2-qb-draw", -1)
     build_tally()
     check_names()
     # The report's ruling list is built from USES and the provenance strings
@@ -3600,10 +3771,10 @@ def build() -> list[tuple[str, str, str, str]]:
     for x in EXAM_IDS:
         if x in nmr:
             fail(f"exam id {x} is from the u2-nmr side quest")
-        if x not in IDS:
+        # Ids written by u2_tools_pools.py and u2_energy_figures.py are checked against the generated pools by
+        # u2Pools.test.ts; this script can only check its own.
+        if x.startswith(("u2-huckel", "u2-chg", "u2-ann", "u2-het", "u2-nom-", "u2-qb")) and x not in IDS:
             fail(f"exam id {x} is not an entry")
-        if x in nomen:
-            fail(f"exam id {x} is from the u2-nomen branch")
     if CORRECT_INDEX:
         for idx in set(CORRECT_INDEX):
             if CORRECT_INDEX.count(idx) > len(CORRECT_INDEX) / 2:
@@ -3874,8 +4045,10 @@ def emit() -> str:
     out.append("export const U2_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, NamedFigure>>>> = " + ts(SORT_FIGURES) + ";\n")
     out.append("/** The Huckel counter's per atom output for every species, drawn. Data for production beats; nothing renders it yet. */")
     out.append("export const U2_PI_TALLY: Readonly<Record<string, PiTally>> = " + ts(TALLY) + ";\n")
-    out.append("/** Twelve entries set aside for the Unit 2 exam, three from each ring lesson, never naming and never the u2-nmr side quest. */")
+    out.append("/** The Unit 2 exam's 20 chosen entries (UNIT-2-PLAN, 5 Dec 2026), every section, never the u2-nmr side quest. */")
     out.append("export const U2_EXAM_IDS: readonly string[] = Object.freeze(" + ts(EXAM_IDS) + ");\n")
+    out.append("/** The same 20 in four lists (Stage A, Stage B Huckel and charged, Stage B annulenes and heterocycles, Stage C), so the exam run interleaves them and ends on the drawing. */")
+    out.append("export const U2_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze(" + ts(EXAM_SOURCES) + ");\n")
     out.append("/** The two u2-nmr items the unit exam asks when the student's syllabus covers that side quest (30 Nov 2026). */")
     out.append("export const U2_EXAM_NMR_IDS: readonly string[] = Object.freeze(" + ts(EXAM_NMR_IDS) + ");\n")
     return "\n".join(out)

@@ -111,7 +111,7 @@ function readOwnExport(parsed: unknown, options: ImportFileOptions): ImportResul
   }
   if (carriedSchedule > 0) {
     notes.push(
-      "This file carries review dates. They start fresh here: bringing a schedule back in needs a source that accepts one, and ours does not yet.",
+      "Review dates in this file are not imported. Cards start fresh.",
     );
   }
 
@@ -149,7 +149,7 @@ export function readDeckFile(filename: string, text: string, options: ImportFile
   const report = importCsv(text, { deckName: options.deckName, importedAt: options.importedAt });
   const notes = report.skipped.map((row) => `Line ${row.line}: ${row.reason}.`);
   if (!report.usedHeader) {
-    notes.unshift("No header row was found, so the first column was read as the question and the second as the answer.");
+    notes.unshift("No header row found. Column 1 was read as the question, column 2 as the answer.");
   }
   return {
     cards: report.cards,

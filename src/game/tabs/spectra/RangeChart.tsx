@@ -37,8 +37,8 @@ import "./rangeChart.css";
 const CARD_PX = 92;
 const DEFAULT_PICK: Record<RangeMode, string> = { ir: "ir-oh", h1: "h-ar", c13: "c-ketone" };
 const SHIFT_KIND: Record<RangeShift["kind"], string> = {
-  ewg: "Withdrawing neighbour",
-  edg: "Donating neighbour",
+  ewg: "Withdrawing neighbor",
+  edg: "Donating neighbor",
   conj: "Conjugation",
   strain: "Ring strain",
   hbond: "Less hydrogen bonding",
@@ -160,7 +160,7 @@ export function RangeChart({ mode }: { readonly mode: RangeMode }) {
           <div className="rc-plot" ref={plotRef} style={{ ["--lanes" as string]: laneCount, ["--shift-rows" as string]: shiftRows }}>
             {mode === "ir" ? (
               <div className="rc-fp" style={{ left: pct(fpLeft) }} aria-hidden="true">
-                <span>Fingerprint region, greyed. Compare it, do not read it.</span>
+                <span>Fingerprint region, grayed. Compare it, do not read it.</span>
               </div>
             ) : null}
             {ticks(mode).map((t) => (
@@ -228,7 +228,7 @@ export function RangeChart({ mode }: { readonly mode: RangeMode }) {
               })}
             </div>
 
-            <div className="rc-shifts" data-family={selected.family} aria-label="How neighbours move the selected range">
+            <div className="rc-shifts" data-family={selected.family} aria-label="How neighbors move the selected range">
               {selected.shifts.length === 0 ? (
                 <p className="rc-shift-empty" style={{ left: pct(Math.min(Math.max(fracOf(mode, sel.hi), 0.02), 0.6)) }}>
                   {selected.label}: no common neighbour moves this range much.

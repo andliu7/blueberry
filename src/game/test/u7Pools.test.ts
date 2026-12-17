@@ -33,7 +33,8 @@ import { lessonPool, practicePool } from "../beats/practice/pools";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
-import { U7_OPTION_TILES, U7_POOLS, U7_SORT_FIGURES, U7_VISUALS } from "../content/u7";
+import { U7_EXAM_SOURCES, U7_OPTION_TILES, U7_POOLS, U7_SORT_FIGURES, U7_VISUALS } from "../content/u7";
+import { gradeRoute } from "../beats/route/grade";
 import { PATHWAY_UNITS, checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
 import { roadOf } from "../tabs/pathway/unitShape";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
@@ -62,8 +63,11 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u7-mpv": 6,
   // NEW 30 Nov (UNIT-7-PLAN): three spine lessons, each a beat lesson with no trainer.
   "u7-naming": 6,
-  "u7-faces": 6,
-  "u7-synthesis": 6,
+  // 5 Dec 2026 (orgo2-dec04, piece units-6-7): the faces worked example and the Re-face drawing (a pick, owner Q11),
+  // and three route questions in u7-synthesis (owner Q12).
+  "u7-faces": 8,
+  // Round 3 (10 Dec 2026): Chad's Wittig and imine retrosyntheses as two more routes.
+  "u7-synthesis": 14,
 };
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
@@ -119,6 +123,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route): three in u7-synthesis since 5 Dec 2026 (scripts/u7_dec04.py)
+      return { id: entry.item.spec.id, node: entry.item.spec.node };
     case "draw":
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -268,8 +274,100 @@ describe("u7 pools are reachable", () => {
     }
   });
 
-  it("leaves the Unit 7 checkpoint on its derived mix", () => {
-    expect(practicePool(checkpointNodeId("u7"))).toEqual([]);
+  // CHANGED 5 Dec 2026 (orgo2-dec04, piece units-6-7): the checkpoint plays the plan's chosen 20 (U7_EXAM_SOURCES).
+  it("plays the plan's chosen 20 as the Unit 7 exam, every stage, no side quest, ending on a route question", () => {
+    const exam = practicePool(checkpointNodeId("u7")).map((entry) => entry.id);
+    expect([...exam].sort()).toEqual(U7_EXAM_SOURCES.flat().slice().sort());
+    expect(U7_EXAM_SOURCES.flat()).toHaveLength(20);
+    expect(U7_EXAM_SOURCES.map((list) => list.length)).toEqual([5, 5, 5, 5]);
+    const home = new Map(entries.map(([node, entry]) => [entry.id, node] as const));
+    const side = new Set(["u7-mpv", "u7-cannizzaro", "u7-cyanohydrin", "u7-thioacetal", "u7-derivative-tests", "u7-ald-to-acid", "u7-hwe", "u7-bv"]);
+    for (const id of exam) expect(side.has(home.get(id) ?? ""), id).toBe(false);
+    const last = entries.find(([, entry]) => entry.id === U7_EXAM_SOURCES[3]!.at(-1))?.[1];
+    expect(last?.item.kind).toBe("route");
+  });
+
+  it("route questions: the taught route is accepted and graded right step by step, and a wrong first step stops the walk", () => {
+    const routes = entries.flatMap(([, entry]) => (entry.item.kind === "route" ? [entry.item.spec] : []));
+    expect(routes.map((spec) => spec.id)).toEqual([
+      "u7-sy-route-grignard", "u7-sy-route-ketone", "u7-sy-route-protect",
+      // 10 Dec 2026 (critic): cross-chapter routes that start from an alkene, benzene and an alcohol.
+      "u7-sy-route-ozone", "u7-sy-route-wittig", "u7-sy-route-aryl", "u7-sy-route-butanol", "u7-sy-route-imine",
+    ]);
+    // Progressively harder: never fewer taught steps than the one before.
+    expect(routes.map((spec) => spec.intended.length)).toEqual([2, 3, 3, 3, 3, 4, 4, 4]);
+    // Round 3 (critic): open length. No count is shown, one spare step is allowed, every route in that many accepted.
+    for (const spec of routes) {
+      expect(spec.open, spec.id).toBe(true);
+      expect(spec.steps, spec.id).toBe(spec.intended.length + 1);
+      expect(spec.prompt, spec.id).not.toMatch(/(two|three|four|five) steps/i);
+      for (const s of spec.solutions) expect(gradeRoute(spec, s).reached, `${spec.id} ${s.join(" ")}`).toBe(true);
+    }
+    const byId = Object.fromEntries(routes.map((spec) => [spec.id, spec]));
+    // An alkoxide takes the acetyl: O3, LiAlH4, CH3COCl is accepted as well as the NaBH4 route.
+    const ozone = byId["u7-sy-route-ozone"]!;
+    expect(ozone.solutions.map((s) => s.join(" "))).toEqual(expect.arrayContaining(["o3 nabh4 accl", "o3 lah accl", "o3 lah h3o accl"]));
+    // A Wittig then ozonolysis can mask the ketone; an imine cannot, because LiAlH4 reduces its C=N.
+    const protectRoutes = byId["u7-sy-route-protect"]!.solutions.map((s) => s.join(" "));
+    expect(protectRoutes).toContain("ylide lah h3o o3");
+    expect(protectRoutes.some((s) => s.startsWith("mea"))).toBe(false);
+    expect(byId["u7-sy-route-wittig"]!.intended).toEqual(["hyd", "pcc", "ylide4"]);
+    expect(byId["u7-sy-route-imine"]!.intended).toEqual(["etm", "h3o", "pcc", "mea"]);
+    // Stopping short is not wrong, just not there yet.
+    const short = gradeRoute(ozone, ["o3", "nabh4"]);
+    expect(short.firstWrong).toBeNull();
+    expect(short.reached).toBe(false);
+    for (const spec of routes) {
+      expect(spec.solutions.map((s) => s.join(" ")), spec.id).toContain(spec.intended.join(" "));
+      const graded = gradeRoute(spec, spec.intended);
+      expect(graded.reached, spec.id).toBe(true);
+      expect(graded.steps.every((step) => step.ok), spec.id).toBe(true);
+      expect(spec.noun, spec.id).toBe("molecule");
+      // Every stored move out of a state carries a note when it makes nothing, so no ring wording from Unit 3 reaches a student.
+      for (const moves of Object.values(spec.moves)) for (const move of Object.values(moves)) if (move.to.length === 0) expect(move.note, spec.id).toBeTruthy();
+      const wrong = spec.reagents.find((r) => !spec.solutions.some((s) => s[0] === r.id))!;
+      const bad = gradeRoute(spec, [wrong.id, ...spec.intended.slice(1)]);
+      expect(bad.firstWrong, spec.id).toBe(0);
+      expect(bad.steps.slice(1).every((step) => !step.checked), spec.id).toBe(true);
+    }
+    // Round 2 (critic, 5 Dec): with the ketone hidden the ester is still there, so a Grignard says it adds to
+    // the ester, and Wolff-Kishner's hot KOH is refused on the keto ester rather than shown leaving the ester.
+    const protect = routes[2]!;
+    const acetal = Object.entries(protect.states).find(([, st]) => st.smiles === "COC(=O)CCC1(C)OCCO1")?.[0];
+    expect(acetal).toBeDefined();
+    expect(protect.moves[acetal!]?.["mem"]?.note).toMatch(/ester/);
+    expect(protect.moves[acetal!]?.["mem"]?.to).toEqual([]);
+    expect(protect.moves[protect.start]?.["wk"]?.to).toEqual([]);
+    expect(protect.moves[protect.start]?.["wk"]?.note).toMatch(/KOH/);
+    // Workup is its own step: the Grignard alone does not reach the alcohol in two.
+    const grignard = routes[0]!;
+    expect(gradeRoute(grignard, ["etm", "pcc"]).reached).toBe(false);
+    // The aryl route makes its own Grignard with Mg in ether, and acid on that Grignard is refused.
+    const aryl = byId["u7-sy-route-aryl"]!;
+    expect(aryl.intended).toEqual(["br2", "mg", "acetone", "h3o"]);
+    const rmgbr = Object.entries(aryl.states).find(([, st]) => st.smiles.includes("Mg"))?.[0];
+    expect(rmgbr).toBeDefined();
+    expect(aryl.moves[rmgbr!]?.["h3o"]?.to).toEqual([]);
+    expect(aryl.moves[rmgbr!]?.["h3o"]?.note).toMatch(/alkane/);
+    expect(gradeRoute(aryl, ["mg", "br2", "acetone", "h3o"]).firstWrong).toBe(0);
+    // The protection brief no longer hands over the plan.
+    const protectEntry = entries.find(([, e]) => e.item.kind === "route" && e.item.spec.id === "u7-sy-route-protect")?.[1];
+    expect(protectEntry?.item.kind === "route" ? protectEntry.item.spec.brief : "").not.toMatch(/hide|protect|back at the end/i);
+  });
+});
+
+describe("u7 open-length route view (round 3, 10 Dec 2026)", () => {
+  it("shows no step count: one empty step to fill, and the count appears nowhere", async () => {
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { RouteQuestion } = await import("../beats/route/RouteQuestion");
+    const routes = entries.flatMap(([, entry]) => (entry.item.kind === "route" ? [entry.item.spec] : []));
+    for (const spec of routes) {
+      const html = renderToStaticMarkup(createElement(RouteQuestion, { spec, explanation: "x" }));
+      expect(html.match(/data-route-step=/g)?.length, spec.id).toBe(1);
+      expect(html, spec.id).toContain("Your route<");
+      expect(html, spec.id).not.toMatch(/Your route, \d/);
+    }
   });
 });
 

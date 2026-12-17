@@ -180,6 +180,13 @@ export interface TaperedArrowInput {
   readonly width?: Partial<ArrowWidthProfile>;
   /** Keep this much clear around `to`, trimmed off the head end. Default 0. */
   readonly sinkRadiusPx?: number;
+  /**
+   * Shortest chord drawn as a full ribbon, for a caller that bows a short
+   * arrow less than the 18 px floor on purpose (a bond's pair falling back
+   * onto its own atom). Default MIN_CHORD_PX. Below MIN_CHORD_PX the profile
+   * is scaled as if the chord were MIN_CHORD_PX, so the head stays readable.
+   */
+  readonly minChordPx?: number;
 }
 
 export interface TaperedArrowGeometry {
@@ -556,7 +563,8 @@ export function taperedArrowGeometry(input: TaperedArrowInput): TaperedArrowGeom
 
   const control = bowControlPoint(from, to, input.away, magnitude);
   const bowPx = cappedBow(magnitude, chord);
-  const profile = profileForChord(requested, chord);
+  const minChord = input.minChordPx ?? MIN_CHORD_PX;
+  const profile = profileForChord(requested, minChord < MIN_CHORD_PX ? Math.max(chord, MIN_CHORD_PX) : chord);
 
   // Trim the head end back out of the sink. Walking backwards is correct
   // because distance to the endpoint only decreases over the last stretch of
@@ -601,7 +609,7 @@ export function taperedArrowGeometry(input: TaperedArrowInput): TaperedArrowGeom
   // is under MIN_CHORD_PX (an 18 px bow would out-travel it) or because the
   // sink trim ate the shaft. The head is drawn alone, scaled to what is
   // there.
-  if (chord < MIN_CHORD_PX || totalLength <= profile.headLengthPx) {
+  if (chord < minChord || totalLength <= profile.headLengthPx) {
     return headOnlyGeometry(from, tipFrame.p, profile, control, bowPx);
   }
 

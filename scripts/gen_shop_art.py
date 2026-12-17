@@ -38,6 +38,9 @@ ART: dict[str, tuple[str, str, str]] = {
     "set:u8": ("OC(=O)c1ccccc1", "[CX3](=O)[OX2H1]", "carboxylic acid"),
     "set:u9": ("CC(=O)CC(C)=O", "[CX3](=O)[CH2][CX3](=O)", "beta-dicarbonyl"),
     "set:u10": ("CCN(CC)CC", "[NX3;H0;!$(NC=O)]([#6])([#6])[#6]", "tertiary amine"),
+    # 10 Dec 2026 (orgo2-dec04, units-10-13): Unit 13 has section decks now. Each SMILES is copied from the
+    # RDKit-derived products in src/game/cards/sections/u13.generated.ts (scripts/u13_pools.py, names read by OPSIN).
+    "set:u13": ("OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O", "[OX2H][CX4;R][OX2;R]", "cyclic hemiacetal (beta-D-glucopyranose)"),
     # Section decks.
     "section-u1-1": ("C=C[CH2+]", "[CH2+]C=C", "allyl cation"),
     "section-u1-2": ("BrCC=CCBr", "BrCC=C", "allylic bromide"),
@@ -97,6 +100,10 @@ ART: dict[str, tuple[str, str, str]] = {
     "section-u10-3": ("N#[N+]c1ccccc1", "c[N+]#N", "diazonium"),
     "section-u10-4": ("Brc1cc(Br)cc(Br)c1", "Brc1cc(Br)cc(Br)c1", "1,3,5-tribromobenzene (aniline, then the diazonium removed)"),
     "section-u10-side": ("CC(=O)Nc1ccccc1", "[CX3](=O)[NH]c", "anilide"),
+    "section-u13-1": ("O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO", "[CX3H1](=O)[CX4][OX2H]", "aldose, open chain (D-glucose)"),
+    "section-u13-2": ("CO[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O", "[CH3][OX2][CX4;R][OX2;R]", "glycoside (methyl beta-D-glucopyranoside)"),
+    "section-u13-3": ("OC[C@@H](O)[C@@H](O)[C@H](O)[C@@H](O)CO", "[CH2]([OX2H])[CX4]([OX2H])", "alditol (D-glucitol)"),
+    "section-u13-side": ("OC[C@@H](O)[C@@H](O)[C@H](O)C(C=NNc1ccccc1)=NNc1ccccc1", "[CX3](=N[NH]c)[CX3]=N[NH]c", "osazone (from D-glucose)"),
 }
 
 PATH_RE = re.compile(r"<path (?:class='([^']*)' )?d='([^']*)' (?:style='([^']*)'|fill='([^']*)')", re.S)

@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { TabSkeleton, skeletonVariantFor, type SkeletonVariant } from "../app/ui/Skeleton";
 import { parseHash } from "../app/routes";
 
-const VARIANTS: readonly SkeletonVariant[] = ["page", "path", "path-shop", "shop", "lesson", "quiz", "feed", "me", "glossary", "spectra", "periodic", "admin"];
+const VARIANTS: readonly SkeletonVariant[] = ["page", "path", "path-shop", "shop", "lesson", "quiz", "feed", "me", "glossary", "spectra", "periodic", "admin", "wheel"];
 
 describe("page skeletons", () => {
   it.each(VARIANTS)("%s keeps the Loading status and hides every block", (variant) => {

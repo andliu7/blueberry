@@ -97,7 +97,7 @@ export function ReviewRun({ id, onExit, reducedMotion = false }: { readonly id: 
   if (review === null || pool.length === 0) {
     return (
       <div className="beat-runner beat-runner--empty" role="status">
-        <p>This review has no problems yet. Pick another stop and come back.</p>
+        <p>This review has no problems yet.</p>
         <ChipPress onClick={onExit}>Back to the pathway</ChipPress>
       </div>
     );
@@ -129,7 +129,7 @@ export function ReviewRun({ id, onExit, reducedMotion = false }: { readonly id: 
               <h2 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">{passed ? "Concept check cleared!" : "Not cleared yet"}</h2>
               <p className="text-scale-base text-bb-foreground">
                 {passed
-                  ? `${target} in a row on mixed problems. The next lesson is open, and there is a chest waiting on the path.`
+                  ? `${target} in a row on mixed problems. The next lesson is open and a chest is on the path.`
                   : `Not ${target} in a row this time. Try again and each lesson opens on a different question.`}
               </p>
               {banked !== null && banked > 0 ? (

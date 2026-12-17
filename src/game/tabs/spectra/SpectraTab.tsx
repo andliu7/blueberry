@@ -54,7 +54,7 @@ export default function SpectraTab() {
     <div className="pt-root sp-root">
       <div className="rc-top">
         <div>
-          <h2 className="rc-title">Where peaks land, and why</h2>
+          <h2 className="rc-title">Peak ranges</h2>
           <p className="rc-sub">{SUB[mode]}</p>
         </div>
         <div className="pt-toolbar">

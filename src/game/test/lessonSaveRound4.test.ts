@@ -100,7 +100,7 @@ describe("the resume screen's X leaves at once", () => {
             createElement(ResumePrompt, {
               node: NODE.id,
               title: NODE.title,
-              detail: "3 questions done and saved",
+              detail: "3 questions completed",
               saved: "3 saved questions",
               bar: null,
               reducedMotion: true,
@@ -122,7 +122,7 @@ describe("the resume screen's X leaves at once", () => {
 
 describe("the leave sheet is honest about rewards", () => {
   it("says XP, coins and streak land on finishing, and drops coins on a replay", () => {
-    expect(leaveRewardLine(false)).toBe("Your XP, coins and streak credit land when you finish it.");
+    expect(leaveRewardLine(false)).toBe("XP, coins and streak credit land when you finish.");
     expect(leaveRewardLine(true)).not.toContain("coins");
     expect(leaveRewardLine(true)).toContain("XP");
   });

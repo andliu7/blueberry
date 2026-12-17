@@ -194,6 +194,19 @@ def build() -> dict:
         ],
     }
 
+    # u5-sharpless (5 Dec 2026, owner default Q17): the allylic C=C of geraniol, found by u5_dec04's SMARTS. Drawn flat:
+    # which mirror image a tartrate gives is cited in the lesson, never drawn here.
+    import u5_dec04 as dec04
+    dec04._bind(u5)
+    ger_ep = dec04.allylic_epoxide_flat(dec04.GERANIOL)
+    ex["u5-sharpless"] = {
+        "caption": "Sharpless epoxidation reacts only with the allylic C=C, the one next to the OH. The other C=C stays.",
+        "panels": [
+            named(canon(dec04.GERANIOL), "(2E)-3,7-Dimethylocta-2,6-dien-1-ol", label="Geraniol"), arrow("Ti(OiPr)₄, TBHP", "(+)-DET"),
+            focus(named(ger_ep, "[3-Methyl-3-(4-methylpent-3-en-1-yl)oxiran-2-yl]methanol", label="Epoxy alcohol", hi=("C1OC1",))),
+        ],
+    }
+
     dmox = S["dmox"]
     acid_open = only(u5.open_epoxide(dmox, True, "OC"))
     trans_set = u5.open_epoxide(chox, True, "O")

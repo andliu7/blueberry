@@ -7,36 +7,42 @@
  *      guess in. It does NOT show the answer: the lesson teaches it, and when
  *      the question comes up there the student meets it as a real attempt.
  *      The verdict comes at the end of the lesson (LessonRecap.tsx).
- *   2. MAP. The shape of the lesson as a small concept map: the last lesson on
- *      the path at the top, then each idea as a node with the joining words on
- *      the link between them. It is read here, in a few seconds. The student
- *      rebuilds it from chips at the end, once they know the ideas.
+ *   2. INTRO (owner, 4 Dec 2026, replacing the concept-map "how the lesson
+ *      will go" screen): the lesson's name, one skeletal scheme of its
+ *      reaction (IntroScheme.tsx, r3), "Today you'll learn" with two or three items, one or
+ *      two lines on how it works, and a "Keep in mind" row of the background
+ *      ideas the lesson leans on (resonance, electronegativity, sterics...).
+ *      Each of those is a chip: a tap shows its one-line refresher under the
+ *      row. One screen, no scroll, on a 390 by 844 phone.
  *
+ * Every Orgo II lesson has an intro (beats/priming.ts introFor, rows generated
+ * by scripts/gen_lesson_intro.py). Only lessons with a priming row (Units 1
+ * to 3) have the guess before it; the rest open straight on the intro.
  * Skippable at every point: SKIP passes the guess, START is always live.
- * Content and the no-new-chemistry rule live in content/u1/priming.ts.
+ * The guess content and its no-new-chemistry rule live in content/u1/priming.ts.
  *
  * It reuses the lesson chrome: the same X, the lesson bar (at zero), the
  * question screen's option cards and tiles, and the docked footer with the
  * same keys as CHECK and CONTINUE.
  */
-import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Berry } from "../mascot/Berry";
 import { pathwayNode } from "../demo/pathwayMap";
 import { ChipPress } from "./ChipPress";
 import { ExitMark } from "./chromeIcons";
-import { GuessOptions, LockMark, MapChain, focusWhenLive, halogenSubscripts } from "./primerParts";
-import { guessFor, type LessonPriming } from "./priming";
+import { GuessOptions, LockMark, focusWhenLive, halogenSubscripts } from "./primerParts";
+import { IntroScheme } from "./IntroScheme";
+import { guessFor, type LessonIntro, type LessonPriming } from "./priming";
 import "./beat-chrome.css";
 import "./preview.css";
 
-// Lazy: the walk-through prose stays out of the entry chunk (LessonHelp.tsx).
-const LessonHelp = lazy(() => import("./LessonHelp"));
-const DrawnLesson = lazy(() => import("./LessonHelp").then((m) => ({ default: m.DrawnLesson })));
-
 export interface LessonPreviewProps {
   readonly node: string;
-  readonly priming: LessonPriming;
+  /** The guess's lesson question; null for a lesson with no priming row (no guess). */
+  readonly priming: LessonPriming | null;
+  /** The intro screen's content. */
+  readonly intro: LessonIntro;
   /** The lesson bar, at zero. */
   readonly strip: ReactNode;
   readonly reducedMotion: boolean;
@@ -45,13 +51,15 @@ export interface LessonPreviewProps {
   readonly onExit: () => void;
 }
 
-type Phase = "guess" | "locked" | "map";
+type Phase = "guess" | "locked" | "intro";
 
-export function LessonPreview({ node, priming, strip, reducedMotion, onStart, onExit }: LessonPreviewProps) {
+export function LessonPreview({ node, priming, intro, strip, reducedMotion, onStart, onExit }: LessonPreviewProps) {
   const title = pathwayNode(node)?.title ?? "";
-  const guess = guessFor(node);
+  const guess = priming === null ? null : guessFor(node);
 
-  const [phase, setPhase] = useState<Phase>(guess === null ? "map" : "guess");
+  const [phase, setPhase] = useState<Phase>(guess === null ? "intro" : "guess");
+  // The "Keep in mind" chip whose refresher is open, or null.
+  const [openKeep, setOpenKeep] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   // Whether the guess was locked in with CHECK (a skip leaves it null at START).
   const [lockedIn, setLockedIn] = useState(false);
@@ -81,9 +89,9 @@ export function LessonPreview({ node, priming, strip, reducedMotion, onStart, on
     stageRef.current?.scrollTo({ top: 0 });
   }, [phase]);
 
-  // On the map, START is the only thing to do: put the keyboard on it.
+  // On the intro, START is the main thing to do: put the keyboard on it.
   useEffect(() => {
-    if (phase !== "map") return;
+    if (phase !== "intro") return;
     return focusWhenLive(startRef.current);
   }, [phase]);
 
@@ -109,16 +117,25 @@ export function LessonPreview({ node, priming, strip, reducedMotion, onStart, on
       >
         <section className="lesson-preview__body" aria-labelledby="lesson-preview-idea">
           <div className="lesson-preview__coach">
-            <Berry mood="curious" behaviour="idle" sizePx={56} reducedMotion={reducedMotion} />
+            <Berry mood="curious" behaviour="idle" sizePx={phase === "intro" ? 44 : 56} reducedMotion={reducedMotion} />
             <div className="lesson-preview__bubble">
-              <p className="lesson-preview__lesson">{title}</p>
-              <h2 id="lesson-preview-idea" className="bb-title-face lesson-preview__idea">
-                {priming.bigIdea}
-              </h2>
+              {/* r3 (critic r2): on the intro the lesson's name is the heading, not small grey text. */}
+              {phase === "intro" ? (
+                <h2 id="lesson-preview-idea" className="bb-title-face lesson-preview__idea">
+                  {title}
+                </h2>
+              ) : (
+                <>
+                  <p className="lesson-preview__lesson">{title}</p>
+                  <h2 id="lesson-preview-idea" className="bb-title-face lesson-preview__idea">
+                    {priming === null ? title : priming.bigIdea}
+                  </h2>
+                </>
+              )}
             </div>
           </div>
 
-          {guess !== null && phase !== "map" ? (
+          {guess !== null && phase !== "intro" ? (
             <section className="primer-guess" aria-labelledby="primer-guess-q">
               <p className="lesson-preview__label">Guess first. This one won't count.</p>
               <h3 id="primer-guess-q" className="primer-guess__q">
@@ -145,19 +162,51 @@ export function LessonPreview({ node, priming, strip, reducedMotion, onStart, on
             </section>
           ) : null}
 
-          {phase === "map" ? (
-            <section className="primer-map" aria-labelledby="primer-map-label">
-              <h3 id="primer-map-label" className="lesson-preview__label">
-                The map of this lesson
-              </h3>
-              <MapChain priming={priming} shown={priming.ideas.length} gaps={false} openingVia="This lesson starts with" />
-              <p className="primer-map__later">At the end you rebuild this map from memory.</p>
-              <Suspense fallback={null}>
-                <div className="mt-3 flex flex-col gap-3">
-                  <DrawnLesson node={node} />
-                  <LessonHelp node={node} skipExplainer />
+          {phase === "intro" ? (
+            <section className="lesson-intro" aria-label="About this lesson">
+              {intro.pic === undefined ? null : <IntroScheme node={node} pic={intro.pic} />}
+              <div className="lesson-intro__part">
+                <h3 id="lesson-intro-learn" className="lesson-preview__label">
+                  Today you'll learn
+                </h3>
+                <ul className="lesson-intro__learn" aria-labelledby="lesson-intro-learn">
+                  {intro.learn.map((item) => (
+                    <li key={item}>{halogenSubscripts(item)}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="lesson-intro__part">
+                <h3 className="lesson-preview__label">How it works</h3>
+                <p className="lesson-intro__how">{halogenSubscripts(intro.how)}</p>
+              </div>
+
+              {intro.keep.length > 0 ? (
+                <div className="lesson-intro__part">
+                  <h3 id="lesson-intro-keep" className="lesson-preview__label">
+                    Keep in mind
+                  </h3>
+                  <div className="lesson-intro__keep" role="group" aria-labelledby="lesson-intro-keep">
+                    {intro.keep.map((idea) => (
+                      <button
+                        key={idea.id}
+                        type="button"
+                        className="lesson-intro__chip"
+                        aria-pressed={openKeep === idea.id}
+                        aria-controls="lesson-intro-refresher"
+                        data-keep={idea.id}
+                        onClick={() => setOpenKeep(openKeep === idea.id ? null : idea.id)}
+                      >
+                        {idea.label}
+                      </button>
+                    ))}
+                  </div>
+                  {/* One refresher line at a time, under the row; polite so a screen reader hears it. */}
+                  <p id="lesson-intro-refresher" className="lesson-intro__refresher" aria-live="polite" data-open={openKeep === null ? undefined : "true"}>
+                    {openKeep === null ? "Tap one for a quick refresher." : intro.keep.find((idea) => idea.id === openKeep)?.line}
+                  </p>
                 </div>
-              </Suspense>
+              ) : null}
             </section>
           ) : null}
         </section>
@@ -169,7 +218,7 @@ export function LessonPreview({ node, priming, strip, reducedMotion, onStart, on
             answer rows' edges exactly (round 3: they overhung by 24px). */}
         {phase === "guess" ? (
           <div className="primer-foot mx-auto flex w-full max-w-[33rem] gap-3">
-            <ChipPress variant="quiet" className="primer-foot__skip" onClick={() => setPhase("map")}>
+            <ChipPress variant="quiet" className="primer-foot__skip" onClick={() => setPhase("intro")}>
               Skip
             </ChipPress>
             <ChipPress
@@ -185,7 +234,7 @@ export function LessonPreview({ node, priming, strip, reducedMotion, onStart, on
           </div>
         ) : phase === "locked" ? (
           <div className="mx-auto w-full max-w-[33rem]">
-            <ChipPress className="w-full" onClick={() => setPhase("map")}>
+            <ChipPress className="w-full" onClick={() => setPhase("intro")}>
               Continue
             </ChipPress>
           </div>

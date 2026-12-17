@@ -222,7 +222,7 @@ export function summaryLine(summary: SessionSummary, change: ScheduleChange): st
   const all = change.longer + change.sooner + change.same;
   if (all === 0) return `${cards} reviewed.`;
   if (change.longer === all) return `${cards} reviewed. Those intervals just got longer.`;
-  if (change.sooner === all) return `${cards} reviewed. They come back sooner, which is the point.`;
+  if (change.sooner === all) return `${cards} reviewed. They come back sooner.`;
   if (change.same === all) return `${cards} reviewed. Their schedules did not change.`;
   const parts = [
     change.longer > 0 ? `${change.longer} now ${change.longer === 1 ? "waits" : "wait"} longer` : null,

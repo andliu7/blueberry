@@ -13,4 +13,5 @@
  * fallback after the earlier units' tables. Every pool in U10_POOLS is a
  * lesson pool.
  */
-export { U10_OPTION_TILES, U10_POOLS, U10_SORT_FIGURES, U10_VISUALS } from "./pools";
+// U10_EXAM_SOURCES (5 Dec 2026): the unit exam's chosen 20, read by beats/practice/pools.ts EXAM_SOURCES.
+export { U10_EXAM_SOURCES, U10_OPTION_TILES, U10_POOLS, U10_SORT_FIGURES, U10_VISUALS } from "./pools";

@@ -26,12 +26,15 @@ import { describe, expect, it } from "vitest";
 import { CONCEPTS, TOPICS } from "@blueberry/curriculum";
 import { mcqAuthoringViolations } from "../beats/mcq/authoring";
 import { figuresOf, mcqOptionTiles, mcqVisualFor } from "../beats/mcq/mcqFigures";
-import { hasHardRecognise, lessonMcqBeats, planLesson } from "../beats/template";
+import { hasHardRecognise, lessonMcqBeats, lessonPoolItems, planLesson } from "../beats/template";
 import { lessonPool, practicePool } from "../beats/practice/pools";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
-import { U9_OPTION_TILES, U9_POOLS, U9_SORT_FIGURES, U9_VISUALS } from "../content/u9";
+import { U9_EXAM_SOURCES, U9_OPTION_TILES, U9_POOLS, U9_SORT_FIGURES, U9_VISUALS } from "../content/u9";
+import { isExamRun } from "../beats/practice/pools";
+import { gradeDrawing, hintFor, namedMiss } from "../beats/draw/grade";
+import { gradeRoute } from "../beats/route/grade";
 import { PATHWAY_UNITS, checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
 import { roadOf } from "../tabs/pathway/unitShape";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
@@ -41,7 +44,7 @@ import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures"
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u9-tautomer": 8,
   "u9-pka": 8,
-  "u9-enolate-res": 8,
+  "u9-enolate-res": 10, // CHANGED 5 Dec 2026 (piece units-8-9): u9-res-worked and u9-res-draw (scripts/u9_dec04.py)
   "u9-kvt-enolate": 7,
   "u9-halo-acid": 8,
   "u9-halo-base": 8,
@@ -53,11 +56,11 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u9-dieckmann": 8,
   "u9-crossed-claisen": 7,
   "u9-feasible": 7, // NEW 30 Nov 2026 (UNIT-9-PLAN); u9-fe-draw not built
-  "u9-alkylation": 8,
+  "u9-alkylation": 10, // CHANGED 10 Dec 2026 (orgo2-dec04, piece units-8-9): two route questions (scripts/u9_dec04.py)
   "u9-malonic": 8,
   "u9-acetoacetic": 8,
   "u9-michael": 9, // 30 Nov 2026: u9-st-mvk moved here from u9-stork (UNIT-9-PLAN)
-  "u9-cuprate": 8,
+  "u9-cuprate": 9, // CHANGED 10 Dec 2026 (orgo2-dec04, piece units-8-9): one route question (scripts/u9_dec04.py)
   "u9-robinson": 7,
   "u9-retro": 8,
   "u9-haloform": 6,
@@ -65,7 +68,7 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u9-mannich": 6,
   "u9-knoevenagel": 6,
   "u9-reformatsky": 6,
-  "u9-directed": 6,
+  "u9-directed": 7, // CHANGED 5 Dec 2026 (piece units-8-9): u9-di-draw
 };
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
@@ -131,6 +134,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route; 10 Dec 2026, scripts/u9_dec04.py) end u9-alkylation and u9-cuprate
+      return { id: entry.item.spec.id, node: entry.item.spec.node };
     case "draw":
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -297,8 +302,19 @@ describe("u9 pools are reachable", () => {
     }
   });
 
-  it("leaves the Unit 9 checkpoint on its derived mix", () => {
-    expect(practicePool(checkpointNodeId("u9"))).toEqual([]);
+  // CHANGED 5 Dec 2026 (orgo2-dec04, piece units-8-9): the checkpoint plays the plan's chosen 20 (U9_EXAM_SOURCES).
+  it("plays the plan's chosen 20 as the Unit 9 exam, opening on pKa and feasibility, no side quest, ending on a drawing", () => {
+    const check = checkpointNodeId("u9");
+    const exam = practicePool(check).map((entry) => entry.id);
+    expect([...exam].sort()).toEqual(U9_EXAM_SOURCES.flat().slice().sort());
+    expect(U9_EXAM_SOURCES.flat()).toHaveLength(20);
+    expect(isExamRun(check)).toBe(true);
+    expect(exam.slice(0, 2)).toEqual(["u9-pka-first", "u9-fe-self"]);
+    const all = Object.entries(U9_POOLS).flatMap(([node, pool]) => pool.map((entry) => [node, entry] as const));
+    const home = new Map(all.map(([node, entry]) => [entry.id, node] as const));
+    const side = new Set(["u9-haloform", "u9-mannich", "u9-knoevenagel", "u9-reformatsky"]);
+    for (const id of exam) expect(side.has(home.get(id) ?? ""), id).toBe(false);
+    expect(all.find(([, entry]) => entry.id === exam.at(-1))?.[1].item.kind).toBe("draw");
   });
 });
 
@@ -423,5 +439,91 @@ describe("u9 drawings", () => {
         expect((caption ?? "").toLowerCase().includes(right), `${beat.id}: caption "${caption}" names the answer`).toBe(false);
       }
     }
+  });
+});
+
+// ADDED 5 Dec 2026 (orgo2-dec04, piece units-8-9; owner default Q11): a charged drawing stays a pick unless a test
+// proves the grader checks charges. This is that test, on the real item and the real grader (beats/draw/grade.ts).
+describe("u9-res-draw: the enolate drawing is graded on charge and on where the charge sits", () => {
+  const entry = (U9_POOLS["u9-enolate-res"] ?? []).find((e) => e.id === "u9-res-draw");
+  const beat = entry?.item.kind === "draw" ? entry.item.beat : undefined;
+
+  it("is the last item of its lesson, at level 3, and asks for the carbon contributor with its minus charge", () => {
+    expect(beat).toBeDefined();
+    expect((U9_POOLS["u9-enolate-res"] ?? []).at(-1)?.id).toBe("u9-res-draw");
+    expect(beat!.levels).toEqual([3]);
+    expect(beat!.answer.inchi).toMatch(/\/q-1$/);
+    expect(beat!.stereo).toBe(false);
+  });
+
+  it("marks the answer right and every named miss wrong, each miss recognised by name", () => {
+    const answer = beat!.answer.inchi;
+    expect(gradeDrawing(answer, answer, false)).toBe("right");
+    expect(beat!.misses?.map((m) => m.id)).toEqual(["oform", "far", "enol", "neutral"]);
+    for (const miss of beat!.misses ?? []) {
+      expect(gradeDrawing(miss.inchi, answer, false), miss.id).toBe("wrong");
+      expect(namedMiss(miss.inchi, beat!.misses, false)?.id, miss.id).toBe(miss.id);
+    }
+  });
+
+  it("tells a drawing with no charge that the answer carries a minus charge", () => {
+    const neutral = beat!.misses!.find((m) => m.id === "neutral")!;
+    expect(hintFor(neutral.inchi, beat!.answer.inchi)).toContain("− charge");
+  });
+});
+
+// 10 Dec 2026 (critic, units-8-9 round 1): Unit 9 had no route question. Three now end u9-alkylation and u9-cuprate
+// (u9-retro's produce slot is its synthesis gap, so a route there would never play), modelled on Chad's Prep 21.10,
+// on the Unit 8 table builder (scripts/route_table.py).
+describe("u9 route questions", () => {
+  const homes = ["u9-alkylation", "u9-cuprate"];
+  const routes = homes.flatMap((node) => (U9_POOLS[node] ?? []).flatMap((entry) => (entry.item.kind === "route" ? [entry.item.spec] : [])));
+
+  it("end their lessons, easier first, each asking for exactly the shortest route", () => {
+    expect(routes.map((spec) => spec.id)).toEqual(["u9-syn-route-methyl", "u9-syn-route-acetyl", "u9-syn-route-ethyl"]);
+    expect(routes.map((spec) => spec.steps)).toEqual([2, 3, 4]);
+    expect((U9_POOLS["u9-alkylation"] ?? []).map((entry) => idAndNode(entry).id).slice(-2)).toEqual(["u9-syn-route-methyl", "u9-syn-route-acetyl"]);
+    expect((U9_POOLS["u9-cuprate"] ?? []).map((entry) => idAndNode(entry).id).at(-1)).toBe("u9-syn-route-ethyl");
+    for (const spec of routes) {
+      expect(spec.toGoal[spec.start], spec.id).toBe(spec.steps);
+      expect(spec.solutions.map((s) => s.join(" ")), spec.id).toContain(spec.intended.join(" "));
+      for (const route of spec.solutions) expect(gradeRoute(spec, route).reached, `${spec.id} ${route.join(",")}`).toBe(true);
+      for (const moves of Object.values(spec.moves)) for (const move of Object.values(moves)) if (move.to.length === 0) expect(move.note, spec.id).toBeTruthy();
+    }
+  });
+
+  it("play in their lessons: the produce step carries the node's routes before the mechanism", () => {
+    for (const node of homes) {
+      const produce = planLesson(node)?.steps.find((step) => step.slot === "produce")?.beat as { readonly draws?: string } | undefined;
+      expect(produce?.draws, node).toBe(node);
+      expect(lessonPoolItems(node, "draw").some((entry) => entry.item.kind === "route"), node).toBe(true);
+    }
+  });
+
+  it("grade the key mistakes at the step that breaks, with the unit's reason", () => {
+    const [methyl, acetyl, ethyl] = routes;
+    // NaOEt is not the base for alkylating a ketone.
+    const naoet = gradeRoute(methyl!, ["naoet", "mei"]);
+    expect(naoet.firstWrong).toBe(0);
+    expect(naoet.steps[0]!.note).toMatch(/LDA/);
+    // An alkyl halide on the neutral ketone does nothing.
+    expect(gradeRoute(methyl!, ["mei", "lda"]).firstWrong).toBe(0);
+    // Both oxidants count; LDA on the alcohol only takes the O-H proton.
+    expect(gradeRoute(acetyl!, ["jones", "lda", "accl"]).reached).toBe(true);
+    expect(gradeRoute(acetyl!, ["lda", "pcc", "accl"]).steps[0]!.note).toMatch(/O-H/);
+    // Grignard adds 1,2 and LDA then CH3CH2Br puts the ethyl on C2: both strand the route.
+    expect(gradeRoute(ethyl!, ["br2", "pyr", "etmgbr", "h3o"]).firstWrong).toBe(2);
+    expect(gradeRoute(ethyl!, ["lda", "etbr", "br2", "pyr"]).firstWrong).toBe(0);
+    // Workup is its own step: the cuprate leaves an enolate.
+    expect(gradeRoute(ethyl!, ["br2", "pyr", "cuprate", "h3o"]).reached).toBe(true);
+    expect(gradeRoute(ethyl!, ["br2", "pyr", "cuprate", "pyr"]).firstWrong).toBe(3);
+  });
+
+  it("store the structures RDKit made: the enone, the cuprate's enolate and the target", () => {
+    const ethyl = routes[2]!;
+    const smiles = new Set(Object.values(ethyl.states).map((st) => st.smiles));
+    for (const smi of ["O=C1C=CCCC1", "CCC1C=C([O-])CCC1", "CCC1CCCC(=O)C1"]) expect(smiles.has(smi), smi).toBe(true);
+    expect(ethyl.states[ethyl.goal]!.name).toBe("3-ethylcyclohexan-1-one");
+    for (const spec of routes) for (const moves of Object.values(spec.moves)) for (const move of Object.values(moves)) expect(move.note ?? "", spec.id).not.toMatch(/ring/);
   });
 });

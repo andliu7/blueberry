@@ -5,8 +5,11 @@
  * and in its pattern. The hint ring and sparkle replays live in
  * useBerryReactions.test.ts and the late diamond catch in bloomLateCatch.test.ts.
  *
- * 1. Rung 0 (or showHowTo) still puts one Bloom in the frame: the how-to row
- *    has no berry of its own beside the bar berry or the tray's verdict berry.
+ * 1. Rung 0 (or showHowTo) still puts one Bloom in the frame: nothing above
+ *    the question draws a berry of its own beside the bar berry or the tray's
+ *    verdict berry. The boxed how-to line that used to sit there is gone
+ *    (owner, 13 Dec 2026); an idle student gets one line of small grey text
+ *    under the question instead, and nothing after the answer.
  * 2. The gallery says what the app does: the trainer's peek face, and rows
  *    for the streak rest-day save and the Charged state.
  * 3. PathwayTab hands Path Bloom the unlock through PathUnlockContext, and
@@ -18,10 +21,11 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { MCQ_BEATS } from "../beats/mcq";
 import { McqRunner } from "../beats/mcq/McqRunner";
+import { isTapToGrade } from "../beats/mcq/session";
 import type { McqBeat } from "../beats/types";
 import { BIBLE_ROWS } from "../mascot/bloomBible";
 import { trainerOpening } from "../tabs/trainer/engine/TrainerScreen";
@@ -51,11 +55,14 @@ function mountElement(element: ReturnType<typeof createElement>): { container: H
   return { container, root };
 }
 
+/** The one line an idle student is shown (session.ts idleNudge). */
+const IDLE_LINE = "Pick an answer, then press Check.";
+
 /** Every Bloom on screen is a Berry root ([data-state]) with a face (.bb-eyes[data-mood]). */
 const blooms = (root: ParentNode) => [...root.querySelectorAll("[data-state] .bb-eyes")];
 
 const wordBeatAt = (level: 0 | 1): McqBeat => {
-  const found = MCQ_BEATS.find((beat) => beat.levels.includes(level) && beat.options.every((o) => o.text.length > 0));
+  const found = MCQ_BEATS.find((beat) => beat.levels.includes(level) && beat.options.every((o) => o.text.length > 0) && !isTapToGrade(beat));
   if (found === undefined) throw new Error(`no rung-${level} word MCQ beat`);
   return found;
 };
@@ -88,15 +95,68 @@ describe("the how-to line never adds a second Bloom", () => {
           ...(c.showHowTo === undefined ? {} : { showHowTo: c.showHowTo }),
         }),
       );
-      // The how-to line is up, so this is the frame the critic counted two Blooms in.
-      expect(container.textContent).toContain("Pick one, then press Check.");
+      // This is the frame the critic counted two Blooms in. The old boxed
+      // how-to line is gone from it, and no line stands there by default.
+      expect(container.textContent).not.toContain("Pick one, then press Check.");
+      expect(container.textContent).not.toContain("change your mind");
+      expect(container.textContent).not.toContain(IDLE_LINE);
       expect(blooms(container)).toHaveLength(1);
       answerRight(container, beat);
-      expect(container.textContent).toContain("Read the reason, then press Continue.");
+      expect(container.textContent).not.toContain("Read the reason, then press Continue.");
+      expect(container.textContent).not.toContain(IDLE_LINE);
       expect(blooms(container)).toHaveLength(1);
       expect(blooms(container.querySelector("[data-answer-tray]")!)).toHaveLength(1);
     });
   }
+});
+
+describe("the idle nudge under the question", () => {
+  afterEach(() => vi.useRealTimers());
+
+  const mountBeat = (showHowTo?: boolean) => {
+    const beat = wordBeatAt(1);
+    const { container } = mountElement(
+      createElement(McqRunner, {
+        node: beat.node,
+        level: 1,
+        beats: [beat],
+        onExit: () => undefined,
+        reducedMotion: true,
+        ...(showHowTo === undefined ? {} : { showHowTo }),
+      }),
+    );
+    return { beat, container };
+  };
+  /** The nudge's row: a status line directly under the question's heading. */
+  const row = (container: HTMLElement) => container.querySelector("h1")!.parentElement!.querySelector('[role="status"]');
+
+  it("is an empty row at first, and fills after 15s with no input, without adding a node", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
+    const { container } = mountBeat();
+    const before = row(container);
+    expect(before).not.toBeNull();
+    expect(before!.textContent).toBe("");
+    act(() => vi.advanceTimersByTime(15_100));
+    // The same element, now with words: the row was reserved, so nothing below it moved.
+    expect(row(container)).toBe(before);
+    expect(before!.textContent).toBe(IDLE_LINE);
+    expect(blooms(container)).toHaveLength(1);
+  });
+
+  it("is gone once the answer is in", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
+    const { beat, container } = mountBeat();
+    act(() => vi.advanceTimersByTime(15_100));
+    answerRight(container, beat);
+    expect(container.textContent).not.toContain(IDLE_LINE);
+  });
+
+  it("never appears when the caller switches it off", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
+    const { container } = mountBeat(false);
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(container.textContent).not.toContain(IDLE_LINE);
+  });
 });
 
 /* ----------------------------------------------- 2. gallery truth -- */

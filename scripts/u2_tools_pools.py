@@ -1843,6 +1843,272 @@ def quiz_c() -> None:
                3, ("iupac_nomenclature",))
 
 
+# ---------------------------------------------------------------------------
+# 5 Dec 2026 (orgo2-dec04, piece units-2-3): the plan's missing items for the
+# lessons this script writes. Five why items, two drawings, two new lesson items
+# (u2-ewg-acyl, u2-ewg-rank) and the phenol items that waited on a source. The
+# meta-phenol and methoxypyridine values are read from a cited table, kept in
+# reports/orgo2-dec04/units-2-3/sources/; the EAS rate order from OpenStax 16.4.
+# DRAFT, like every entry here.
+# ---------------------------------------------------------------------------
+
+WILLIAMS_P9 = "pKa Data Compiled by R. Williams (ACS Organic Division, updated 7 Apr 2022), page 9, Phenols (o, m, p table)"
+WILLIAMS_P25 = "pKa Data Compiled by R. Williams (ACS Organic Division, updated 7 Apr 2022), page 25, Substituted Pyridines"
+# Read off page 9 (phenols, water) and page 25 (conjugate acids of pyridines, water). Keyed by SMILES.
+WILLIAMS_PHENOL = {"Oc1ccccc1": 9.95, "COc1cccc(O)c1": 9.65, "COc1ccc(O)cc1": 10.20,
+                   "N#Cc1cccc(O)c1": 8.61, "N#Cc1ccc(O)cc1": 7.95, "O=Cc1cccc(O)c1": 8.00, "O=Cc1ccc(O)cc1": 7.66}
+WILLIAMS_PYR = {"c1ccncc1": 5.17, "COc1cccnc1": 4.88, "COc1ccncc1": 6.62}
+OS_16_RATE = ("OpenStax Organic Chemistry 16.4 (CC BY-NC-SA), the relative rates of nitration figure (nitrobenzene, "
+              "chlorobenzene, benzene, phenol in order of increasing reactivity) and Figure 16.12, read as a check only")
+
+
+def williams(table: dict[str, float], smi: str, where: str) -> float:
+    key = Chem.MolToSmiles(u.mol(smi))
+    for k, v in table.items():
+        if Chem.MolToSmiles(u.mol(k)) == key:
+            return v
+    fail(f"{where}: no Williams value for {smi}")
+    return 0.0
+
+
+def place_rel(node: str, id: str, other: str, after: bool) -> None:
+    pool = POOLS[node]
+    hit = [x for x in pool if x.get("id") == id]
+    if len(hit) != 1:
+        fail(f"place_rel: {id} not in {node}")
+        return
+    pool.remove(hit[0])
+    at = [i for i, x in enumerate(pool) if (x.get("id") or x.get("beat", {}).get("id")) == other]
+    if len(at) != 1:
+        fail(f"place_rel: {other} not in {node}")
+        return
+    pool.insert(at[0] + (1 if after else 0), hit[0])
+
+
+def entry_id(e: dict) -> str:
+    return e.get("id") or e.get("beat", {}).get("id")
+
+
+def dec04_additions() -> None:
+    phenol = "Oc1ccccc1"
+
+    # ---- u2-induction: u2-ind-why-base, pairs with u2t-ind-ladder ----
+    ca, aa = "OC(=O)CCl", "CC(=O)O"
+    d = halogen_distance(ca)
+    mcq("u2-induction", "u2-ind-why-base",
+        "Chloroacetic acid is a stronger acid than acetic acid. Pick the reason.",
+        [("bond", "Cl weakens the O-H bond", "A common mix-up. Cl is three bonds from that H. What Cl changes is the base left after the H leaves."),
+         ("base", "Cl's pull steadies the carboxylate", "After H+ leaves, the minus sits on the CO2 group. Cl, two bonds away, pulls some of that charge toward itself, so the base is steadier."),
+         ("more", "Cl gives the acid a second H to lose", "Cl brings no extra acidic H. Both acids lose the same one O-H proton.")],
+        "base" if d is not None and ref(ca) < ref(aa) else None, "base",
+        "Argue acidity on the conjugate base. An electronegative atom near the CO2 minus pulls charge through the sigma bonds, which spreads it and steadies the base. A steadier base means a stronger acid.",
+        pv(f"graph distance from Cl to the carboxyl carbon {d} bonds; the order matches the textbook reference pKa values ({ref(ca)} against {ref(aa)})", OS_2),
+        P(aa, "acetic acid", ca, "chloroacetic acid"), level=1,
+        brief="Argue on the base the acid leaves behind.")
+    place_rel("u2-induction", "u2-ind-why-base", "u2t-ind-ladder", after=False)
+
+    # ---- u2-keq-pka: u2-keq-why-equal (the Keq = 1 case), pairs with u2t-keq-size-reverse ----
+    bzo = "[O-]C(=O)c1ccccc1"
+    ac = pka_of("CC(=O)O")
+    bz = pka_of(conj_acid(bzo))
+    mcq("u2-keq-pka", "u2-keq-why-equal",
+        f"Acetic acid meets benzoate. Both acids have pKa {g(ac)} on the course table. Pick the outcome.",
+        [("prod", "The products win", f"That needs the acid formed to be weaker. Benzoic acid is {g(bz)}, the same as acetic acid."),
+         ("even", "Neither side wins", f"Keq is 10 to the power ({g(bz)} − {g(ac)}), which is 10⁰ = 1. Equal pKa values mean the proton is shared evenly."),
+         ("react", "The reactants win", "That needs the acid you start with to be the weaker one. Here neither is weaker.")],
+        "even" if favoured("CC(=O)O", bzo) == "even" else None, "even",
+        "The equilibrium rests on the weaker acid. When both acids have the same pKa, neither is weaker, so Keq is 1 and both sides are present in about equal amounts.",
+        pv(f"course pKa table: carboxylic acid {ac} for both acids, gap 0", OS_2),
+        P("CC(=O)O", "acetic acid", bzo, "benzoate"), level=1,
+        brief="Keq comes from the pKa gap. Here the gap is zero.")
+    place_rel("u2-keq-pka", "u2-keq-why-equal", "u2t-keq-size-reverse", after=True)
+
+    # ---- u2-resonance: u2-res-why-meta and the drawing u2-res-draw-benzyl ----
+    bzc = "[CH2+]c1ccccc1"
+    pos = ring_relation_of(bzc, "[CH2+]c", charge_carriers(bzc))
+    mcq("u2-resonance", "u2-res-why-meta",
+        "In the benzyl cation the + never lands on a meta carbon. Pick why.",
+        [("far", "Meta is too far from the CH2", "Para is even farther, and the + reaches it. Distance is not the rule."),
+         ("two", "Each push moves the + two atoms on", "Pushing a pi pair toward the + shifts it from one carbon to the carbon two along. From the CH2 that gives ortho, then para, then the other ortho."),
+         ("porb", "Meta carbons have no p orbital", "Every ring carbon is sp2 with a p orbital. The + just never arrives there.")],
+        "two" if {"ortho", "para"} <= pos and "meta" not in pos else None, "two",
+        "A charge beside a ring moves by pushing one pi pair at a time, and each push moves it two atoms along. Starting next to the ring, it lands ortho and para and skips meta.",
+        pv(f"RDKit ResonanceMolSupplier: benzyl cation + at {sorted(pos)}", OS_15),
+        S(bzc, "benzyl cation"), level=1,
+        brief="Follow one push at a time from the CH2.")
+    place_rel("u2-resonance", "u2-res-why-meta", "u2-res-slip-every", after=True)
+    draw_form("u2-resonance", "u2-res-draw-benzyl",
+              "Push the benzyl cation's + onto the para carbon. Draw that form.",
+              "The CH2 gains a C=C to the ring. Two ring double bonds shift, and the + ends straight across.",
+              S(bzc, "benzyl cation"),
+              bzc, "C=C1C=C[CH+]C=C1", "benzyl cation, + on the para carbon",
+              "Each push moves the + two atoms on. Two pushes from the CH2 put it on the para carbon, and the CH2 is now a C=C.",
+              "Push a ring pi pair into the CH2+, then push the next ring pi pair toward the carbon that just became +.",
+              "The para form is one of the four forms that share the benzyl cation's +. It is why groups at para feel a charge next to the ring.",
+              pv("the drawn form is one of RDKit's ResonanceMolSupplier contributors of the benzyl cation; graded on RDKit's standard InChI", OS_15),
+              3)
+
+    # ---- u2-phenol: the cyano order in the worked example, why-meta, the methoxy items ----
+    p_cn, m_cn = "N#Cc1ccc(O)cc1", "N#Cc1cccc(O)c1"
+    wp, wm, wph = williams(WILLIAMS_PHENOL, p_cn, "u2-phen-worked"), williams(WILLIAMS_PHENOL, m_cn, "u2-phen-worked"), williams(WILLIAMS_PHENOL, phenol, "u2-phen-worked")
+    if not (reaches_group(p_cn) and not reaches_group(m_cn) and wp < wm < wph):
+        fail("u2-phen-worked: the cited order 4-CN > 3-CN > phenol disagrees with the resonance reach")
+    worked = [x for x in POOLS["u2-phenol"] if x.get("id") == "u2-phen-worked"][0]
+    worked["explanation"] += " So 4-cyanophenol is the strongest acid, then 3-cyanophenol, then phenol."
+    worked["provenance"] += f" Order 4-CN > 3-CN > phenol matches {WILLIAMS_P9} (pKa {wp}, {wm}, {wph})."
+
+    hb, m_hb = "O=Cc1ccc(O)cc1", "O=Cc1cccc(O)c1"
+    vp, vm = williams(WILLIAMS_PHENOL, hb, "u2-phen-why-meta"), williams(WILLIAMS_PHENOL, m_hb, "u2-phen-why-meta")
+    mcq("u2-phenol", "u2-phen-why-meta",
+        "A CHO at meta strengthens phenol less than a CHO at para. Pick why.",
+        [("reach", "Only the pull reaches a meta CHO", "At para a resonance form puts phenoxide's charge on the C=O oxygen. At meta no form does, so the group helps only by pulling through the bonds."),
+         ("far", "The meta CHO is farther from the O", "Para is farther from the O than meta. Distance is not what decides it here."),
+         ("donor", "At meta the CHO becomes a donor", "The CHO still pulls at meta. It just loses its resonance route to the charge.")],
+        "reach" if reaches_group(hb) and not reaches_group(m_hb) and vp < vm < wph else None, "reach",
+        f"A withdrawing group helps two ways: resonance at ortho and para, induction at any position. A meta CHO has only the pull, so 3-hydroxybenzaldehyde (pKa {vm}) is a weaker acid than 4-hydroxybenzaldehyde ({vp}), though both beat phenol ({wph}).",
+        pv(f"RDKit ResonanceMolSupplier: para CHO oxygen takes the minus, meta none; order matches {WILLIAMS_P9}: 4-CHO {vp}, 3-CHO {vm}, phenol {wph}", OS_17),
+        P(phenoxide(m_hb), "3-formylphenoxide", phenoxide(hb), "4-formylphenoxide"), level=1,
+        brief="Push phenoxide's charge round. Does it reach the C=O oxygen in each one.")
+    place_rel("u2-phenol", "u2-phen-why-meta", "u2-phen-ald-para", after=True)
+
+    mo, po = "COc1cccc(O)c1", "COc1ccc(O)cc1"
+    km, kp, kph = williams(WILLIAMS_PHENOL, mo, "u2-phen-ome-meta"), williams(WILLIAMS_PHENOL, po, "u2-phen-ome-meta"), wph
+    rel_m, rel_p = u.relation(mo), u.relation(po)
+    # The O's pair donates to the carbons ortho and para to the OCH3 (ring path parity); at meta that misses the C-O carbon.
+    pushes_m = rel_m in ("ortho", "para")  # the pair reaches the C-OH carbon only when it is ortho or para to the OCH3
+    order_ok = km < kph < kp and rel_m == "meta" and rel_p == "para" and not pushes_m
+    mcq("u2-phenol", "u2-phen-slip-ome",
+        "A student says OCH3 donates, so any methoxyphenol is weaker than phenol. Find the slip.",
+        [("meta", "At meta OCH3 can only pull", "OCH3's pair reaches the carbons ortho and para to itself. At meta to the OH that misses the C-O carbon, so only its O pulling through the bonds is left."),
+         ("never", "OCH3 never donates", "It does donate at ortho and para. 4-Methoxyphenol is the weaker acid for that reason."),
+         ("none", "There is no slip", f"Measured, 3-methoxyphenol (pKa {km}) is a slightly stronger acid than phenol ({kph}).")],
+        "meta" if order_ok else None, "meta",
+        f"A common mix-up. OCH3 donates by resonance only at ortho and para. At meta its electronegative O just pulls, so 3-methoxyphenol (pKa {km}) is a little more acidic than phenol ({kph}), and 4-methoxyphenol ({kp}) a little less.",
+        pv(f"ring path: OCH3 {rel_m} and {rel_p} to the OH; order matches {WILLIAMS_P9}: 3-OMe {km}, phenol {kph}, 4-OMe {kp}", OS_17),
+        P(mo, "OCH₃ meta to the OH", po, "OCH₃ para to the OH"), level=1)
+    place_rel("u2-phenol", "u2-phen-slip-ome", "u2-phen-slip-place", after=True)
+
+    mcq("u2-phenol", "u2-phen-ome-meta",
+        "Phenol, 3-methoxyphenol and 4-methoxyphenol. Pick the strongest acid.",
+        [("ph", "Phenol", f"No group helps phenol's base, but no group hurts it either. One of the others has a group that helps a little."),
+         ("p", "4-Methoxyphenol", "At para, OCH3's pair pushes charge back toward the phenoxide O. That makes it the weakest acid of the three."),
+         ("m", "3-Methoxyphenol", "At meta, OCH3 cannot push its pair onto the C-O carbon. Its O only pulls, which steadies the base a little.")],
+        "m" if order_ok else None, "m",
+        f"Ask resonance or induction, then where. At para OCH3 donates by resonance and weakens the acid. At meta only induction acts, and O pulls, so 3-methoxyphenol is the strongest of the three: pKa {km}, against phenol {kph} and 4-methoxyphenol {kp}.",
+        pv(f"ring path: OCH3 {rel_m} or {rel_p} to the OH; order matches {WILLIAMS_P9}: 3-OMe {km}, phenol {kph}, 4-OMe {kp}", OS_17),
+        P(mo, "OCH₃ meta to the OH", po, "OCH₃ para to the OH"), level=2,
+        brief="Decide for each one: resonance or only the pull. Then compare with plain phenol.")
+    place_rel("u2-phenol", "u2-phen-ome-meta", "u2t-ewg-nitrophenol", after=True)
+
+    # ---- u2-ewg-edg: u2-ewg-acyl, u2-ewg-why-halogen, u2-ewg-rank ----
+    acp, tol = "CC(=O)c1ccccc1", "Cc1ccccc1"
+    ka, kt = substituent_kind(acp), substituent_kind(tol)
+    mcq("u2-ewg-edg", "u2-ewg-acyl",
+        "Acetophenone and toluene each carry a carbon group. Pick the ring whose group withdraws.",
+        [("tol", "Toluene, with CH3", "CH3 has only C-H bonds. It pushes a little density into the ring."),
+         ("acp", "Acetophenone, with C(=O)CH3", "The carbon bonded to the ring is in a C=O. The O pulls density out of the ring by resonance."),
+         ("both", "Both withdraw", "Only one of these carbons sits in a C=O. The other is a plain alkyl carbon.")],
+        "acp" if ka == "res_withdrawer" and kt == "ind_donor" else None, "acp",
+        "Look at the atom bonded to the ring. In an acyl group it is a C=O carbon, so the group withdraws. In an alkyl group it has only single bonds to C and H, so the group donates a little.",
+        pv(f"SMARTS class of the atom bonded to the ring: acetyl {ka}, methyl {kt}", OS_16),
+        P(tol, "toluene", acp, "acetophenone"), level=1,
+        brief="Look only at the carbon bonded to the ring.")
+    place_rel("u2-ewg-edg", "u2-ewg-acyl", "u2t-ewg-cf3", after=True)
+
+    clb = "Clc1ccccc1"
+    sites = u.charge_sites(clb, "[Cl]c")
+    mcq("u2-ewg-edg", "u2-ewg-why-halogen",
+        "Cl slows EAS on its ring, yet sends the electrophile ortho and para. Pick why.",
+        [("both", "Its pull sets the rate, its pair the place", "Cl's pull through the sigma bond makes the ring poorer, so it is slower. Its lone pair still feeds the ortho and para carbons, so attack goes there."),
+         ("pair", "Its lone pair speeds the ring up", "The pair does donate, but the pull is stronger. Chlorobenzene is slower than benzene."),
+         ("meta", "It really sends attack meta", "Meta is where withdrawers with a C=O or N=O send it. Cl's pair reaches ortho and para.")],
+        "both" if substituent_kind(clb) == "halogen" and sites == {"ortho", "para"} else None, "both",
+        "A halogen does two things at once. The pull through the sigma bond wins for rate, so the ring is slower than benzene. The lone pair still reaches ortho and para, so that is where attack goes.",
+        pv(f"ring path parity: Cl's lone pair reaches {sorted(sites)}; deactivating but ortho and para directing is stated in the caption of OpenStax 16.4 Figure 16.12", OS_16_RATE),
+        S(clb, "chlorobenzene"), level=1,
+        brief="Cl acts two ways at once. Match each effect to what it decides.")
+    place_rel("u2-ewg-edg", "u2-ewg-why-halogen", "u2t-ewg-eas", after=False)
+
+    cards = {"ph": phenol, "bz": "c1ccccc1", "cl": clb, "no2": "[O-][N+](=O)c1ccccc1"}
+    score = {"res_donor": 0, "none": 1, "halogen": 2, "res_withdrawer": 3}
+    kinds = {k: (substituent_kind(v) if k != "bz" else "none") for k, v in cards.items()}
+    derived = sorted(cards, key=lambda k: score[kinds[k]])
+    cited = ["ph", "bz", "cl", "no2"]  # OpenStax 16.4 relative rates of nitration, fastest first
+    if derived != cited:
+        fail(f"u2-ewg-rank: rubric order {derived} disagrees with OpenStax 16.4 {cited}")
+    ladder("u2-ewg-edg", "u2-ewg-rank",
+           [("ph", "Phenol", cards["ph"], "OH's lone pair donates into the ring by resonance, so the ring is the richest of the four."),
+            ("bz", "Benzene", cards["bz"], "No group gives or takes. It is the yardstick."),
+            ("cl", "Chlorobenzene", cards["cl"], "Cl's pull beats its lone pair donation, so the ring is a little poorer than benzene."),
+            ("no2", "Nitrobenzene", cards["no2"], "The N=O pulls density out of the ring by resonance, so the ring is the poorest of the four.")],
+           derived,
+           "Rank these rings by how fast an electrophile attacks, fastest first.",
+           "Ask what the group does to the ring's electrons: gives them, nothing, pulls a little, or pulls hard.",
+           "ring_activation", ("Fastest", "Slowest"),
+           "Rank phenol, benzene, chlorobenzene and nitrobenzene by rate of electrophilic attack, fastest first.",
+           ("Phenol, benzene, chlorobenzene, then nitrobenzene.", "A resonance donor makes the ring richer and faster. A halogen pulls more than it gives, and a resonance withdrawer pulls hardest.", "Classify each group: resonance donor, none, halogen, resonance withdrawer."),
+           [("reversed", ["no2", "cl", "bz", "ph"], "ordering_is_reversed", ("The right ladder read from the other end.", "Each step is right, but the track wants the fastest ring first.", "Put phenol first.")),
+            ("swap", ["ph", "cl", "bz", "no2"], "ordering_one_adjacent_pair_swapped", ("Chlorobenzene went in above benzene.", "Cl's pull is stronger than its donation, so its ring is slower than benzene.", "Compare chlorobenzene with benzene."))],
+           "Donors make a ring richer and faster toward an electrophile, and withdrawers make it poorer and slower. A halogen sits just below benzene, because its pull beats its donation.",
+           pv("group class from RDKit (resonance donor, none, halogen, resonance withdrawer); the order matches the relative rates of nitration in OpenStax 16.4", OS_16_RATE),
+           ("u2-ewg-edg",))
+
+    # ---- u2-nomen-priority: u2-np-why-parent and the drawing u2-np-draw ----
+    aba4 = "CC(=O)c1ccc(C(=O)O)cc1"
+    u.check_name(aba4, "4-acetylbenzoic acid", "u2-np-why-parent")
+    mcq("u2-nomen-priority", "u2-np-why-parent",
+        "This compound is named 4-acetylbenzoic acid. Pick why the parent is benzoic acid.",
+        [("acid", "The acid outranks the ketone", "In suffix priority a carboxylic acid beats a ketone, so the acid names the parent and the ketone becomes the prefix acetyl."),
+         ("alpha", "Benzoic comes first in the alphabet", "Alphabetical order only sets the order of prefixes. It never picks the parent."),
+         ("size", "The acid group is bigger", "Size plays no part. Suffix priority picks the parent.")],
+        "acid" if principal(aba4) == "carboxylic acid" else None, "acid",
+        "The highest-priority group names the parent and takes C1. A carboxylic acid outranks a ketone, so this is a benzoic acid with an acetyl prefix at C4.",
+        pv(f"SMARTS priority scan finds {principal(aba4)}; name checked by OPSIN", OS_NAME),
+        S(aba4, "4-acetylbenzoic acid"), level=1,
+        brief="Find the group with the highest suffix priority.")
+    place_rel("u2-nomen-priority", "u2-np-why-parent", "u2t-np-ketone", after=False)
+    hba = "OC(=O)c1ccc(O)cc1"
+    if principal(hba) != "carboxylic acid":
+        fail("u2-np-draw: the acid is not the principal group of 4-hydroxybenzoic acid")
+    u.draw_smi("u2-nomen-priority", "u2-np-draw",
+               "Draw 4-hydroxybenzoic acid.",
+               "The acid outranks the OH, so COOH sits on C1. Count three ring bonds round for C4.",
+               {"kind": "structure", "figure": u.figure("c1ccccc1"), "name": "benzene, the parent ring", "large": True},
+               hba, "4-hydroxybenzoic acid",
+               "COOH names the parent, benzoic acid, so its carbon is C1. The OH is a prefix, hydroxy, on C4, straight across.",
+               "Put COOH on one ring carbon and OH on the carbon straight across from it.",
+               "Name to structure: the suffix group sits at C1 and the numbers count ring bonds from there. Here the acid beats the OH, so OH becomes the prefix hydroxy at C4.",
+               pv(f"SMARTS priority scan finds {principal(hba)}; name checked by OPSIN; graded on RDKit's standard InChI", OS_NAME),
+               3, ("u2-nomen-priority",))
+
+    # ---- u2-quiz-c: the spaced Stage B item, with a cited source (replaces the unbuilt u2-qc-space-pyrrole) ----
+    py, m3, m4 = "c1ccncc1", "COc1cccnc1", "COc1ccncc1"
+    b3, b4, bp = williams(WILLIAMS_PYR, m3, "u2-qc-space-pyr"), williams(WILLIAMS_PYR, m4, "u2-qc-space-pyr"), williams(WILLIAMS_PYR, py, "u2-qc-space-pyr")
+
+    def ring_path_to_n(smi: str) -> int:
+        m = u.mol(smi)
+        n = [a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() == "N"][0]
+        o = [a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() == "O"][0]
+        c = [x.GetIdx() for x in m.GetAtomWithIdx(o).GetNeighbors() if x.GetIsAromatic()][0]
+        return len(Chem.GetShortestPath(m, c, n)) - 1
+
+    d3, d4 = ring_path_to_n(m3), ring_path_to_n(m4)
+    # A pair beside the ring reaches the ring atoms an odd number of bonds away (u2-resonance): 3 bonds reaches N, 2 misses it.
+    ok = d4 % 2 == 1 and d3 % 2 == 0 and b4 > bp > b3
+    mcq(QC, "u2-qc-space-pyr",
+        "Pyridine, 3-methoxypyridine and 4-methoxypyridine take H+ on N. Pick the strongest base.",
+        [("m3", "3-Methoxypyridine", "At this position OCH3's pair cannot reach the N, so only its O pulls. That N is a slightly weaker base than pyridine's."),
+         ("py", "Pyridine", "Nothing helps or hurts its N. One of the others has a group that pushes charge onto N."),
+         ("m4", "4-Methoxypyridine", "OCH3 sits straight across from the N. Its pair can push charge onto the N by resonance, so the N holds H+ best.")],
+        "m4" if ok else None, "m4",
+        f"The donor rubric, read on a ring N. A pair three ring bonds from the N can push charge onto it, so 4-methoxypyridine is the strongest base. At the 3-position only the pull acts. Measured conjugate acids: 4-OMe {b4}, pyridine {bp}, 3-OMe {b3}.",
+        pv(f"ring path from the OCH3 carbon to N: 4-OMe {d4} bonds, 3-OMe {d3} bonds (odd reaches by resonance); order matches {WILLIAMS_P25}: 4-OMe {b4}, pyridine {bp}, 3-OMe {b3}. The plan's pyrrol-1-yl item has no cited source, so this item stands in for it", OS_16),
+        P(m3, "OCH₃ two ring bonds from N", m4, "OCH₃ straight across from N"), level=2,
+        brief="Ask where the OCH₃ pair can push charge. Does it reach the N.",
+        concepts=("u2-hetero", "u2-phenol"))
+    place_rel(QC, "u2-qc-space-pyr", "u2-qc-draw", after=False)
+
+
 QUIZ_A: list[dict] = []
 
 
@@ -1931,6 +2197,7 @@ def main() -> int:
     move_nitrophenol()
     quiz_a()
     quiz_c()
+    dec04_additions()
     # u2-quiz-a is assembled in content/u2energy/pools.ts, so its entries leave the pool map here.
     QUIZ_A.extend(POOLS.pop(QA, []))
     u.check_names()

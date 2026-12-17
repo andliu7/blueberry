@@ -2165,6 +2165,256 @@ def multiplet_visual(lines: int, caption: str) -> dict:
     return {"kind": "structure", "figure": fig, "name": caption}
 
 
+# ---------------------------------------------------------------------------
+# Drawn spectra (5 Dec 2026, orgo2-dec04 units-6-7 round 2). The data card's
+# lines become plots: beats/mcq/spectraPlot.ts draws exactly what this writes.
+#   1H: the shift of each C-H set from gen_spectra's additive predictor (the
+#       same number rule 8 already checks orders against), the H count and the
+#       n + 1 lines from rules 2 and 3, Pascal heights (math.comb); an O-H or
+#       N-H as gen_spectra's exchangeable broad singlet. The lines are drawn
+#       wide (J shown at SPREAD ppm per Hz) so a phone shows the splitting; a
+#       plot whose signals would touch is refused.
+#   13C: one stick per RDKit equivalence class at gen_spectra's shift, which
+#       must give rule 4's count; a carbon with no H is drawn shorter, as it is
+#       on a real spectrum.
+#   IR: gen_spectra's band list; the C=O placed at the cited band (co_band)
+#       when the unit has one; only the C=O and O-H dips carry a number.
+# 10 Dec 2026 (round 2, the critic's gap): the additive predictor put
+# pinacolone's quaternary C at 56 ppm (measured 44.3, inside the C-O range).
+# Every plotted shift is now a MEASURED one from NMRShiftDB2
+# (scripts/u6_nmr_reference.py writes u6_nmr_reference.json):
+#   13C: a stick without a measured shift is refused.
+#   1H: measured, from NMRShiftDB2, or for the three molecules it has no 1H
+#       for (methyl propanoate, 2,2-dimethylpropanal, propiophenone) from the
+#       CDCl3 pages u6_nmr_reference.SUPPLEMENT_1H cites. A molecule with no
+#       measured 1H may plot the predictor only inside its environment's cited
+#       range (h_env), captioned "estimated". Round 3 (10 Dec): 1H comes from CDCl3
+#       spectra only (u6_nmr_reference.TIERS_1H); 2-methoxypropane has none and is
+#       now plotted as estimated (its "Unreported" entry put the CH3 at 0.93).
+#   An O-H or N-H hump stays at the predictor's place, gated inside the cited
+#       O-H range, because it moves with concentration; the caption says so.
+#   Gate: a measured shift further than SHIFT_TOL from the predictor is
+#       refused as a likely misassignment in the database (it caught
+#       cyclopentanol's swapped CH and OH), so no plotted number goes unchecked.
+# ---------------------------------------------------------------------------
+
+SPREAD = 0.017  # display ppm per Hz of J on a 10 ppm axis, scaled with the axis
+SIM_CAPTION = "Simulated from the structure."  # SpectraCard adds "Splitting drawn wide." on the 1H tab only
+MEASURED_CAPTION = "Measured shifts."  # NMRShiftDB2, or the CDCl3 pages u6_nmr_reference cites
+ESTIMATED_CAPTION = "Shifts estimated from the structure."
+NMR_REF = json.loads((Path(__file__).resolve().parent / "u6_nmr_reference.json").read_text(encoding="utf-8"))["molecules"]
+SHIFT_TOL = {"1H": 0.7, "13C": 15.0}  # round 3: tighter fails on right values (tert-butyl bromide 1.82, measured, is 0.6 off); the CDCl3-only rule caught the bad 1H
+SHIFT_LOG: dict[str, list[tuple[str, float, float]]] = {}  # smi -> (what, predicted, plotted), printed by main()
+_ESTIMATED: set[str] = set()
+_EXCH: set[str] = set()
+EXCH_NOTE = " The O-H moves with concentration."
+
+
+def measured(smi: str, nucleus: str, atoms: list[int], pred: float) -> float | None:
+    """The NMRShiftDB2 shift for these equivalent atoms, gated against the predictor (SHIFT_TOL)."""
+    e = NMR_REF.get(smi, {}).get(nucleus)
+    vals = [e["shifts"].get(str(a)) for a in atoms] if e else [None]
+    if any(v is None for v in vals):
+        return None
+    v = round(sum(vals) / len(vals), 2)
+    if abs(v - pred) > SHIFT_TOL[nucleus]:
+        fail(f"{smi}: measured {nucleus} {v} at atoms {atoms} is {abs(v - pred):.1f} ppm from the predictor's {pred}; check the assignment")
+    SHIFT_LOG.setdefault(smi, []).append((f"{nucleus} {atoms}", pred, v))
+    return v
+
+
+def h_shift_plotted(smi: str, c: int) -> float:
+    """1H shift for the H on carbon c: measured, else the predictor inside the cited range."""
+    pred = predicted(smi, c)
+    v = measured(smi, "1H", [c], pred)
+    if v is not None:
+        return v
+    env, lo, hi = h_env(smi, c)
+    if not lo <= pred <= hi:
+        fail(f"{smi}: no measured 1H for atom {c}, and the predictor's {pred} is outside the cited {env} range {lo} to {hi}")
+    _ESTIMATED.add(smi)
+    SHIFT_LOG.setdefault(smi, []).append((f"1H [{c}] estimated, cited {lo}-{hi}", pred, pred))
+    return pred
+
+
+def h1_panel(smi: str, exch: bool = True) -> dict:
+    m = mol(smi)
+    sets = h_sets(smi)
+    sigs, ring = [], []
+    for n_h, _, c in sets:
+        n = neighbours_h(smi, c)
+        one = {"at": h_shift_plotted(smi, c), "nH": n_h, "tree": [(n, 7.0)] if n else []}
+        (ring if m.GetAtomWithIdx(c).GetIsAromatic() else sigs).append(one)
+    # Ring H whose shifts lie within 0.35 ppm overlap on a real spectrum too: one cluster, its H counts summed.
+    ring.sort(key=lambda x: x["at"])
+    groups: list[list[dict]] = []
+    for r in ring:
+        if groups and r["at"] - groups[-1][-1]["at"] <= 0.35:
+            groups[-1].append(r)
+        else:
+            groups.append([r])
+    for grp in groups:
+        n_h = sum(x["nH"] for x in grp)
+        sigs.append({"at": sum(x["at"] * x["nH"] for x in grp) / n_h, "nH": n_h, "parts": grp} if len(grp) > 1 else grp[0])
+    if exch:
+        for peak in gen_spectra.predict(m)[0]:
+            if peak["exch"]:
+                # An O-H or N-H moves with concentration, so no one measured value is right; the
+                # predictor's place stands, gated inside the cited range, and the caption says so.
+                box = "h-acid" if "acid" in str(peak["env"]).lower() else "h-oh"
+                lo, hi, _ = _range(box)
+                if not lo <= peak["shift"] <= hi:
+                    fail(f"{smi}: the exchangeable H at {peak['shift']} is outside the cited {box} range {lo} to {hi}")
+                _EXCH.add(smi)
+                sigs.append({"at": peak["shift"], "nH": peak["nH"], "broad": True})
+    return peak_labels(h1_from(sigs, smi), "signals", 0.75, 1)
+
+
+# Round 3 (10 Dec 2026, critic: "no peak numbers"): each 13C stick and each 1H signal carries
+# its plotted shift as a label, the way a worked spectrum in a textbook is marked. Two labels
+# closer than `gap` ppm would print on top of each other, so the right one of the pair is
+# lifted a row; three in a row that close are refused. An O-H hump gets no number (it moves).
+def peak_labels(panel: dict, key: str, gap: float, digits: int) -> dict:
+    items = sorted((x for x in panel[key] if not x.get("broad")), key=lambda x: -x["at"])
+    prev = None
+    for x in items:
+        x["label"] = f"{x['at']:.{digits}f}"
+        if prev is not None and prev["at"] - x["at"] < gap:
+            if prev.get("lift"):
+                fail(f"three peak labels within {gap} ppm near {x['at']}: they cannot all be read")
+            x["lift"] = True
+        prev = x
+    return panel
+
+
+def h1_from(sigs: list[dict], what: str) -> dict:
+    """sigs: {at, nH, tree: [(n equivalent neighbours, J Hz), ...]} or {at, nH, broad}. Lines by Pascal per coupling."""
+    top = max(s["at"] for s in sigs)
+    axis = 10 if top < 9.4 else 13
+    biggest = max(s["nH"] for s in sigs)
+    for factor in (1.0, 0.8, 0.6, 0.45, 0.35):
+        out = []
+        for s in sigs:
+            if s.get("broad"):
+                out.append({"at": round(s["at"], 2), "nH": s["nH"], "lines": [], "broad": True})
+                continue
+            lines = []
+            for part in s.get("parts", [s]):
+                pl = [(part["at"] - s["at"], 1.0)]
+                for n, j in part.get("tree", []):
+                    step = j * SPREAD * axis / 10 * factor
+                    new: dict[float, float] = {}
+                    for x, w in pl:
+                        for k in range(n + 1):
+                            key = round(x + (k - n / 2) * step, 4)
+                            new[key] = new.get(key, 0.0) + w * math.comb(n, k)
+                    pl = sorted(new.items())
+                total = sum(w for _, w in pl)
+                lines += [(x, w * part["nH"] / total) for x, w in pl]
+            merged: dict[float, float] = {}
+            for x, w in lines:
+                merged[round(x, 3)] = merged.get(round(x, 3), 0.0) + w
+            lines = sorted(merged.items())
+            tall = max(w for _, w in lines)
+            size = 0.55 + 0.45 * s["nH"] / biggest
+            out.append({"at": round(s["at"], 2), "nH": s["nH"],
+                        "lines": [[round(s["at"] + x, 3), round(size * max(w / tall, 0.1), 3)] for x, w in lines]})
+        spans = sorted(((x["at"] + 0.3, x["at"] - 0.3) if x.get("broad") else (max(l[0] for l in x["lines"]), min(l[0] for l in x["lines"])))
+                       for x in out)
+        if all(a[0] + 0.12 < b[1] for a, b in zip(spans, spans[1:])):
+            return {"kind": "h1", "max": axis, "signals": out}
+    fail(f"{what}: 1H signals overlap on the plot ({[round(s['at'], 2) for s in sigs]})")
+    return {"kind": "h1", "max": axis, "signals": []}
+
+
+def c13_panel(smi: str) -> dict:
+    m = mol(smi)
+    peaks = gen_spectra.predict(m)[1]
+    if len(peaks) != c_signals(smi):
+        fail(f"{smi}: gen_spectra gives {len(peaks)} 13C signals, rule 4 gives {c_signals(smi)}")
+    out = []
+    for p in peaks:
+        bare = all(m.GetAtomWithIdx(a).GetTotalNumHs() == 0 for a in p["atoms"])
+        at = measured(smi, "13C", p["atoms"], p["shift"])
+        if at is None:
+            fail(f"{smi}: no measured 13C shift for atoms {p['atoms']}; add it to scripts/u6_nmr_reference.py PLOTTED and rerun that")
+            at = p["shift"]
+        out.append({"at": round(at, 1), "h": 0.45 if bare else 0.9})
+    xs = sorted(p["at"] for p in out)
+    if any(b - a < 1.5 for a, b in zip(xs, xs[1:])):
+        fail(f"{smi}: two 13C sticks within 1.5 ppm, drawn as one")
+    return peak_labels({"kind": "c13", "max": 220, "peaks": out}, "peaks", 13.0, 0)
+
+
+def ir_panel(smi: str) -> dict:
+    m = mol(smi)
+    bands = []
+    has_co = "C=O" in ir_bands(smi)
+    cited = None
+    if has_co:
+        hit = [b for _, sma, b in CO_BAND if m.HasSubstructMatch(Chem.MolFromSmarts(sma))]
+        cited = hit[0] if hit else None
+    drawn_co = drawn_oh = False
+    for b in gen_spectra.ir_bands(m):
+        lo, hi = min(b["lo"], b["hi"]), max(b["lo"], b["hi"])
+        centre, half = (lo + hi) / 2, (hi - lo) / 2
+        depth = {"strong": 0.85, "medium": 0.5, "weak": 0.25}[b["strength"]]
+        label = None
+        if b["label"] == "C=O stretch":
+            drawn_co = True
+            centre, half, label = (cited or centre), 14, str(cited or round(centre / 5) * 5)
+        elif b["label"].startswith("O-H"):
+            drawn_oh = True
+            half = max(half * 0.6, 150)
+            label = str(round(centre / 50) * 50)
+        elif b["broad"]:
+            half = max(half * 0.6, 120)
+        else:
+            half = min(max(half * 0.5, 12), 60)
+        if any(abs(x["at"] - centre) < 1 for x in bands):
+            continue  # an ester's C-O and an ether's C-O are one band
+        bands.append({"at": centre, "half": half, "depth": depth, **({"label": label} if label else {})})
+    if drawn_co != has_co or drawn_oh != (has_oh(smi) or "acid O-H" in ir_bands(smi)):
+        fail(f"{smi}: the drawn IR disagrees with the unit's band rules (C=O {drawn_co}, O-H {drawn_oh})")
+    return {"kind": "ir", "bands": bands}
+
+
+def spectra_visual(smi: str, kinds: tuple[str, ...] = ("ir", "c13", "h1"), caption: str = "the spectra",
+                   formula: bool = True, card: list[str] | None = None, steps: list[tuple[str, str | None]] | None = None,
+                   exch: bool = True) -> dict:
+    """A drawn-spectra visual for smi. `card` is the old data card, kept as the figure for readers that draw no spectra."""
+    panels = []
+    _ESTIMATED.discard(smi)
+    _EXCH.discard(smi)
+    for k in kinds:
+        panels.append(ir_panel(smi) if k == "ir" else c13_panel(smi) if k == "c13" else h1_panel(smi, exch))
+    base = data_visual(card, caption) if card else formula_visual(smi, caption)
+    nmr = any(k in ("c13", "h1") for k in kinds)
+    cap = SIM_CAPTION if not nmr else ESTIMATED_CAPTION if smi in _ESTIMATED else MEASURED_CAPTION
+    if nmr and "h1" in kinds and smi in _EXCH:
+        cap += EXCH_NOTE
+    spectra = {"panels": panels, "caption": cap}
+    # Round 3 rerun (10 Dec 2026): one caption read wrong on the other tabs ("Measured shifts." under a
+    # simulated IR; "estimated" or the O-H note under a measured 13C), so each tab gets its own line.
+    if nmr:
+        caps = {"ir": SIM_CAPTION, "c13": MEASURED_CAPTION, "h1": cap}
+        spectra["captions"] = {k: caps[k] for k in kinds}
+    if formula:
+        spectra["formula"] = fig_formula(smi)
+    out = {**base, "spectra": spectra}
+    if steps:
+        out["steps"] = steps_out(steps)
+    return out
+
+
+def steps_out(steps: list[tuple[str, str | None]]) -> list[dict]:
+    out = []
+    for text, panel in steps:
+        lint_copy("worked step", text, CAPS["why"])
+        out.append({"text": text, **({"panel": panel} if panel else {})})
+    return out
+
+
 def formula_named(smi: str) -> dict:
     fig = {"bonds": [], "labels": [{"x": 60.0, "y": 50.0, "t": fig_formula(smi), "size": 20}]}
     check_bounds(fig, smi)
@@ -2246,7 +2496,7 @@ def node_split() -> None:
     key = "CC(C)(C)Br"
     draw(node, "u6-split-draw-tbubr", "C₄H₉Br shows one ¹H signal, a 9 H singlet. Draw it.",
          "Nine H in one set need a lot of symmetry, with no H next door.",
-         data_visual(["C_4H_9Br", "one ¹H signal", "9 H, singlet"], "the data"),
+         spectra_visual(key, ('h1',), "the data", card=["C_4H_9Br", "one ¹H signal", "9 H, singlet"]),
          key, "2-bromo-2-methylpropane",
          "Three CH₃ groups on one carbon make all nine H one set. The carbon they share carries Br and no H, so the signal is a singlet.",
          "Count the sets first. One signal of 9 H means three matching CH₃ groups with no H on the carbon between them.",
@@ -2344,7 +2594,7 @@ def node_shift() -> None:
     draw(node, "u6-shift-draw-ester",
          f"A C₄H₈O₂ ester: 3 H singlet, 3 H triplet, 2 H quartet at {fmt(ester_o[0])} to {fmt(ester_o[1])} ppm. Draw it.",
          "The quartet's shift says what its carbon is bonded to.",
-         data_visual(["C_4H_8O_2", "3 H, singlet", "3 H, triplet", "2 H, quartet"], "the ¹H signals"),
+         spectra_visual(key, ('h1',), "the ¹H signals", card=["C_4H_8O_2", "3 H, singlet", "3 H, triplet", "2 H, quartet"]),
          key, "ethyl acetate",
          f"The 2 H quartet at {fmt(ester_o[0])} to {fmt(ester_o[1])} ppm is a CH₂ on the ester O, so the ethyl sits on the O. The CH₃ singlet then sits on the C=O: ethyl acetate.",
          "Splitting gives a lone CH₃ and an ethyl either way. Ask what the quartet's carbon is bonded to, an O or a C=O.",
@@ -2528,7 +2778,7 @@ def node_pieces() -> None:
     key = "CCOCC"
     draw(node, "u6-pc-draw-ether", "C₄H₁₀O, no O-H band. ¹H: a 6 H triplet and a 4 H quartet. Draw it.",
          "Scale the pieces up: the counts are double one ethyl's.",
-         data_visual(["C_4H_{10}O", "no O-H band", "6 H, triplet", "4 H, quartet"], "the data"),
+         spectra_visual(key, ('ir', 'h1'), "the data", card=["C_4H_{10}O", "no O-H band", "6 H, triplet", "4 H, quartet"]),
          key, "ethoxyethane",
          "A 6 H triplet and a 4 H quartet are two matching ethyls. Two ethyls hold four C and ten H, so the O joins them: ethoxyethane.",
          "No O-H band means an ether. Read the triplet and quartet as ethyls, then count how many the H allow.",
@@ -2593,7 +2843,7 @@ def node_isomers() -> None:
         hits[0] if len(hits) == 1 else None, "mb",
         "Turn the signals into pieces: a 6 H doublet with a 1 H septet is an isopropyl, a 3 H singlet a CH₃ with no H next door. Only one C₅H₁₀O ketone is built from those.",
         prov("rules 2 and 3 on each C5H10O ketone", sec, N1),
-        data_visual(["6 H, doublet", "3 H, singlet", "1 H, septet"], "the ¹H signals"),
+        spectra_visual(opts["mb"], ('ir', 'h1'), "the ¹H signals", card=["6 H, doublet", "3 H, singlet", "1 H, septet"]),
         tiles={"mb": tile(opts["mb"], "3-methylbutan-2-one"), "p2": tile(opts["p2"], "pentan-2-one"), "p3": tile(opts["p3"], "pentan-3-one")},
         level=2, concepts=ST_C, convention=N1)
 
@@ -2615,7 +2865,7 @@ def node_isomers() -> None:
         hits[0] if len(hits) == 1 else None, "mp",
         "When two isomers share a splitting pattern, shift settles it. A CH₃ on an ester O sits further left than a CH₃ on a C=O.",
         prov("rules 2 and 3 for the pattern, rule 8 for the singlet's cited range", sec, PAVIA),
-        data_visual(["3 H, singlet", "2 H, quartet", "3 H, triplet"], "the ¹H signals"),
+        spectra_visual(opts["mp"], ('h1',), "the ¹H signals", card=["3 H, singlet", "2 H, quartet", "3 H, triplet"]),
         tiles={"mp": tile(opts["mp"], "methyl propanoate"), "ea": tile(opts["ea"], "ethyl acetate"), "pf": tile(opts["pf"], "propyl formate")},
         level=2, concepts=ST_C, convention=PAVIA)
 
@@ -2632,7 +2882,7 @@ def node_isomers() -> None:
     key = "CC(C)O"
     draw(node, "u6-iso-draw", "C₃H₈O with a broad band at 3400 to 3650. C-H: 6 H doublet, 1 H septet. Draw it.",
          "IR names the family first, then the splitting names the piece.",
-         data_visual(["C_3H_8O", "O-H band", "6 H, doublet", "1 H, septet"], "the data"),
+         spectra_visual(key, ('ir', 'h1'), "the data", card=["C_3H_8O", "O-H band", "6 H, doublet", "1 H, septet"]),
          key, "propan-2-ol",
          "The O-H band makes it an alcohol. A 6 H doublet with a 1 H septet is an isopropyl, so the OH sits on the middle carbon: propan-2-ol.",
          "Read the IR band as an alcohol, then turn the doublet and septet into a piece.",
@@ -2711,7 +2961,7 @@ def node_solve() -> None:
     key = "CC(C)(C)O"
     draw(node, "u6-solve-tbuoh", "C₄H₁₀O with a broad band at 3400 to 3650. One C-H signal, 9 H singlet. Draw it.",
          "Degrees first, then the IR band, then the piece.",
-         data_visual(["C_4H_{10}O", "O-H band", "9 H, singlet"], "the data"),
+         spectra_visual(key, ('ir', 'h1'), "the data", card=["C_4H_{10}O", "O-H band", "9 H, singlet"]),
          key, "2-methylpropan-2-ol",
          "Zero degrees and an O-H band make it an alcohol. A 9 H singlet is a tert-butyl, and the OH takes the last bond: 2-methylpropan-2-ol.",
          "The 9 H singlet is one piece. Find the alcohol whose C-H all sit in it.",
@@ -2724,7 +2974,7 @@ def node_solve() -> None:
     lo, hi, _ = _range("h-ar")
     draw(node, "u6-solve-cumene", f"C₉H₁₂: 5 H at {fmt(lo)} to {fmt(hi)} ppm, a 1 H septet, a 6 H doublet. Draw it.",
          f"{WORD[dou(key)]} degrees of unsaturation point to a benzene ring.",
-         data_visual(["C_9H_{12}", "5 ring H", "1 H, septet", "6 H, doublet"], "the data"),
+         spectra_visual(key, ('h1',), "the data", card=["C_9H_{12}", "5 ring H", "1 H, septet", "6 H, doublet"]),
          key, "propan-2-ylbenzene",
          f"{WORD[dou(key)]} degrees and five H at {fmt(lo)} to {fmt(hi)} ppm make a benzene ring with one group. The septet and doublet are an isopropyl, and C₆H₅ plus C₃H₇ is C₉H₁₂.",
          "Five ring H means one group on the ring. Turn the septet and doublet into that group.",
@@ -2930,14 +3180,14 @@ def quiz_a() -> None:
         hits[0] if len(hits) == 1 else None, "cp",
         "Read each spectrum for what it rules out. One degree of unsaturation with no C=O means a ring. IR names the alcohol, and the ¹³C count picks the ring.",
         ir_prov("each option's groups by RDKit substructure match, read against the cited bands; carbon classes by rule 2"),
-        data_visual(["C_5H_{10}O", "O-H band", "no C=O band", "3 ¹³C signals"], "the data"),
+        spectra_visual(opts["cp"], ('ir', 'c13'), "the data", card=["C_5H_{10}O", "O-H band", "no C=O band", "3 ¹³C signals"]),
         tiles={"cp": tile(opts["cp"], "cyclopentanol"), "cb": tile(opts["cb"], "cyclobutylmethanol"), "one": tile(opts["one"], "pentan-3-one")},
         level=2, concepts=IR_C + NMR_C, convention=IR_SOURCE)
 
     key = "CC(C)(C)O"
     draw(node, "u6-qa-draw", "C₄H₁₀O with an O-H band and two ¹³C signals. Draw it.",
          None,
-         data_visual(["C_4H_{10}O", "O-H band", "two ¹³C signals"], "the data"),
+         spectra_visual(key, ('ir', 'c13'), "the data", card=["C_4H_{10}O", "O-H band", "two ¹³C signals"]),
          key, "2-methylpropan-2-ol",
          "The O-H band makes it an alcohol. Two ¹³C signals for four carbons means three matching CH₃ groups on one carbon, which carries the OH.",
          "Find the alcohol whose carbons fall into just two sets.",
@@ -3028,7 +3278,7 @@ def quiz_b() -> None:
     key = "BrCCCBr"
     draw(node, "u6-qb-draw", "C₃H₆Br₂: a 4 H triplet and a 2 H quintet. Draw it.",
          None,
-         data_visual(["C_3H_6Br_2", "4 H, triplet", "2 H, quintet"], "the ¹H signals"),
+         spectra_visual(key, ('h1',), "the ¹H signals", card=["C_3H_6Br_2", "4 H, triplet", "2 H, quintet"]),
          key, "1,3-dibromopropane",
          "Four matching H mean two matching CH₂ groups. Each sees two H next door, a triplet, and the 2 H between them sees four, a quintet: BrCH₂CH₂CH₂Br.",
          "Put the two Br where they make the end CH₂ groups match.",
@@ -3064,7 +3314,7 @@ def quiz_c() -> None:
         hits[0] if len(hits) == 1 and c_ok else None, "tbm",
         "Turn each signal into a piece, add the pieces up and compare with the formula. The O is what is left over, and it joins the two pieces.",
         prov("rule 11 pieces against rules 2 and 3 on the target, carbons checked against the RDKit formula", sec, PIECE),
-        data_visual(["C_5H_{12}O", "no O-H band", "9 H, singlet", "3 H, singlet"], "the data"),
+        spectra_visual(t, ('ir', 'h1'), "the data", card=["C_5H_{12}O", "no O-H band", "9 H, singlet", "3 H, singlet"]),
         level=2, concepts=ST_C, convention=PIECE)
 
     acid, ester = "CCCC(=O)O", "CCOC(C)=O"
@@ -3088,7 +3338,7 @@ def quiz_c() -> None:
         hits[0] if len(hits) == 1 else None, "mp",
         "No O-H band makes it an ether. Then the pieces: an isopropyl and a CH₃ with no H next door, joined through the O.",
         ir_prov("rules 2 and 3 on each C4H10O ether, with the cited alcohol O-H band"),
-        data_visual(["6 H, doublet", "3 H, singlet", "1 H, septet"], "the ¹H signals"),
+        spectra_visual(opts["mp"], ('ir', 'h1'), "the ¹H signals", card=["6 H, doublet", "3 H, singlet", "1 H, septet"]),
         tiles={k: tile(s, n) for k, s, n in (("mp", opts["mp"], "2-methoxypropane"), ("ee", opts["ee"], "ethoxyethane"), ("mpr", opts["mpr"], "1-methoxypropane"))},
         level=2, concepts=ST_C, convention=N1)
 
@@ -3111,7 +3361,7 @@ def quiz_c() -> None:
 
     draw(node, "u6-qc-draw-aryl", "C₉H₁₀O: a C=O band at 1690, 5 ring H, a 2 H quartet, a 3 H triplet. Draw it.",
          None,
-         data_visual(["C_9H_{10}O", "C=O band 1690", "5 ring H", "2 H, quartet", "3 H, triplet"], "the data"),
+         spectra_visual(key, ('ir', 'h1'), "the data", card=["C_9H_{10}O", "C=O band 1690", "5 ring H", "2 H, quartet", "3 H, triplet"]),
          key, "1-phenylpropan-1-one",
          f"{WORD[dou(key)]} degrees are a benzene ring and a C=O. Five ring H leave one group, the quartet and triplet are an ethyl, and the band at 1690 puts the C=O on the ring.",
          "Five ring H means one group. Build it from an ethyl and the C=O.",
@@ -3234,6 +3484,9 @@ def build() -> None:
     node_isomers()
     node_solve()
     node_rxn()
+    # 5 Dec 2026 (orgo2-dec04, piece units-6-7): worked examples, the ppm-range board, the topicity drawing.
+    import u6_dec04
+    u6_dec04.build_all(sys.modules[__name__])
     quiz_a()
     quiz_b()
     quiz_c()
@@ -3328,6 +3581,7 @@ def emit() -> str:
 
 
 def reset() -> None:
+    SHIFT_LOG.clear()
     for table in (POOLS, VISUALS, TILES, SORT_FIGURES, CONVENTIONS):
         table.clear()
     for seq in (CORRECT_INDEX, NAME_CHECKS, FAILURES, NOTES):
@@ -3366,6 +3620,9 @@ def main() -> int:
     print("entries resting on an authored convention:")
     for k, v in CONVENTIONS.items():
         print(f"  {k}: {v}")
+    print("plotted NMR shifts (predicted -> plotted):")
+    for smi_, rows in SHIFT_LOG.items():
+        print(f"  {smi_}: " + "; ".join(sorted({f'{w} {p} -> {v}' for w, p, v in rows})))
     print(f"wrote {OUT.relative_to(REPO)}")
     return 0
 

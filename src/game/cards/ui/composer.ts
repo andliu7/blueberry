@@ -90,8 +90,8 @@ export function setSide(
  */
 export function draftProblems(sides: ReactionSides): readonly string[] {
   const problems: string[] = [];
-  if (sides.setup.trim().length === 0) problems.push("Add a setup so the card can ask something.");
-  if (sides.product.trim().length === 0) problems.push("Add the product so the card can answer.");
+  if (sides.setup.trim().length === 0) problems.push("Add a setup.");
+  if (sides.product.trim().length === 0) problems.push("Add the product.");
   if (sides.conditions.trim().length === 0)
     problems.push("Add the conditions, even just heat or a catalyst.");
   return problems;
@@ -241,8 +241,8 @@ export const EMPTY_QUESTION: QuestionDraft = Object.freeze({ front: "", back: ""
 
 export function questionProblems(draft: QuestionDraft): readonly string[] {
   const problems: string[] = [];
-  if (draft.front.trim().length === 0) problems.push("Write the question so the card can ask something.");
-  if (draft.back.trim().length === 0) problems.push("Add the answer so the card can check you.");
+  if (draft.front.trim().length === 0) problems.push("Write the question.");
+  if (draft.back.trim().length === 0) problems.push("Add the answer.");
   return problems;
 }
 
@@ -334,14 +334,14 @@ function filledOptions(draft: QuizDraft): { text: string; at: number }[] {
 
 export function quizProblems(draft: QuizDraft): readonly string[] {
   const problems: string[] = [];
-  if (draft.question.trim().length === 0) problems.push("Write the question so the card can ask something.");
+  if (draft.question.trim().length === 0) problems.push("Write the question.");
   if (isChoice(draft.kind)) {
     const filled = filledOptions(draft);
     if (filled.length < 2) problems.push("Add at least two options.");
     const marked = filled.filter((o) => draft.correct.includes(o.at)).length;
     if (filled.length >= 2 && marked === 0) problems.push(draft.kind === "mcq" ? "Tap the circle beside the right option." : "Tick every right option.");
   } else if (draft.kind === "short" && draft.answer.trim().length === 0) {
-    problems.push("Add the answer so the card can check you.");
+    problems.push("Add the answer.");
   }
   return problems;
 }
@@ -395,5 +395,5 @@ export function newDeckId(title: string): DeckId {
 
 /** A deck title is one line of the student's own words. Only emptiness fails. */
 export function deckTitleProblem(title: string): string | null {
-  return title.trim().length === 0 ? "Give the deck a name so you can find it again." : null;
+  return title.trim().length === 0 ? "Name the deck." : null;
 }

@@ -4320,12 +4320,16 @@ def build() -> None:
     node_organomet()
     node_gilman()
     node_synthesis()
+    # 5 Dec 2026 (orgo2-dec04, piece units-8-9): route questions in u8-synthesis and the chosen exam (scripts/u8_dec04.py).
+    import u8_dec04
+    u8_dec04.build_all(sys.modules[__name__])
     node_nabh4()
     node_weinreb()
     quiz_e()
     node_held()
     acyl_sort_figures()
     check_quizzes()
+    u8_dec04.finish(sys.modules[__name__])
     check_names()
     for node, entries in lesson_pools().items():
         if not 6 <= len(entries) <= 12:
@@ -4425,6 +4429,9 @@ def emit() -> str:
     out += emit_table("U8_POOLS", lesson_pools(), "/** Lesson pools keyed by map node id (beats/practice/pools.ts). */")
     out += emit_table("U8_TEST_ONLY", held_pools(),
                       "/** Held-out twins keyed by the lesson they twin: test-outs only (tabs/pathway/testOutPool.ts), never a lesson. */")
+    import u8_dec04
+    out.append("/** The unit exam's sources, one list per stage, in lists beats/practice/pools.ts interleaves (UNIT-8-PLAN; scripts/u8_dec04.py). */")
+    out.append("export const U8_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze(" + ts(u8_dec04.EXAM_SOURCES) + ");" + chr(10))
     out.append("/** The drawing beside each MCQ, keyed by beat id. */")
     out.append("export const U8_VISUALS: Readonly<Record<string, McqVisual>> = " + ts(VISUALS) + ";\n")
     out.append("/** Drawn options, keyed by beat id then option id. All or nothing per beat. */")

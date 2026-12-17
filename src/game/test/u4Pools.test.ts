@@ -10,7 +10,9 @@
  * activation ladder plays in u4-activation, the route board in u4-route and
  * the regio board in u4-bz-regio; the halogen ladder and the two held CF3
  * items left in U4_UNWIRED are pinned well formed and, honestly, unplayed.
- * The checkpoint still plays the three first spine lessons (#15).
+ * CHANGED 2026-12-05 (orgo2-dec04, piece units-4-5): the checkpoint plays the plan's chosen 20 (U4_EXAM_SOURCES);
+ * the CF3 items and the 3,5-dinitro item play again (one rewritten to ask only what the model derives, one cited);
+ * u4-snar, u4-lg-order and u4-benzyne gain the plan's drawings, and u4-synthesis its two route questions.
  *
  * WHAT IS NOT. The chemistry. scripts/u4_pools.py derives it (an acceptor
  * test, ring path relations, a Meisenheimer resonance walk, aryne edits and
@@ -28,9 +30,11 @@ import { isExamRun, lessonPool, poolHomeOf, practicePool } from "../beats/practi
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
-import { U4_OPTION_TILES, U4_POOLS, U4_SORT_FIGURES, U4_UNWIRED, U4_VISUALS } from "../content/u4";
+import { U4_EXAM_SOURCES, U4_OPTION_TILES, U4_POOLS, U4_SORT_FIGURES, U4_UNWIRED, U4_VISUALS } from "../content/u4";
 import { checkpointNodeId, pathwayNode, PATHWAY_UNITS } from "../demo/pathwayMap";
+import { lessonTrainerFor } from "../content/u1/lessonTrainers";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
+import { gradeRoute } from "../beats/route/grade";
 
 /**
  * Twelve lessons since 30 Nov 2026 (UNIT-4-PLAN): the six built before, now with the plan's moves (activation
@@ -38,17 +42,19 @@ import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures"
  * new items that keep each of them at six or more, plus the six new lessons.
  */
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
-  "u4-snar": 7,
+  // CHANGED 2026-12-05 (orgo2-dec04): + u4-snar-draw-ome, u4-lg-draw, u4-bz-draw-tbu; u4-act-cf3 and
+  // u4-act-dinitro-meta back in u4-activation, u4-route-cf3 in u4-route; two route questions in u4-synthesis.
+  "u4-snar": 8,
   "u4-meisenheimer": 7,
-  "u4-activation": 10,
-  "u4-lg-order": 6,
-  "u4-benzyne": 6,
+  "u4-activation": 12,
+  "u4-lg-order": 7,
+  "u4-benzyne": 7,
   "u4-isotope": 6,
   "u4-bz-regio": 8,
   "u4-dow": 6,
-  "u4-route": 6,
+  "u4-route": 7,
   "u4-predict": 7,
-  "u4-synthesis": 6,
+  "u4-synthesis": 8,
   "u4-mechanism": 6,
 };
 
@@ -71,6 +77,8 @@ const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
 const TRAINER_LINKED: Readonly<Record<string, { readonly kind: string; readonly id: string }>> = {
   "u4-meisenheimer": { kind: "resonance", id: "res-meisenheimer" },
   "u4-mechanism": { kind: "sequence", id: "seq-snar" },
+  // 10 Dec 2026 round 3: u4-benzyne left this list. Its map link is a beat again and the lesson ends on seq-benzyne
+  // through content/u1/lessonTrainers.ts (pinned below), so START plays the lesson, the drawing, then the trainer.
 };
 
 /** The one ladder or board a lesson carries, and the plan step that plays it (top-25 #14; moved 30 Nov). */
@@ -81,7 +89,11 @@ const WIRED: Readonly<Record<string, { readonly id: string; readonly kind: "sort
 };
 
 /** Lessons whose produce step is a drawing (30 Nov): a "draw" step, or drawn inside the trainer step. */
-const DRAWN: ReadonlySet<string> = new Set(["u4-activation", "u4-bz-regio", "u4-route", "u4-predict", "u4-synthesis"]);
+// CHANGED 2026-12-05: + u4-snar, u4-lg-order, u4-benzyne (the plan's three drawings).
+const DRAWN: ReadonlySet<string> = new Set(["u4-snar", "u4-activation", "u4-lg-order", "u4-benzyne", "u4-bz-regio", "u4-route", "u4-predict", "u4-synthesis"]);
+
+/** Route questions (owner default Q12, 5 Dec 2026): they play on the drawing step (template.ts lessonPoolItems). */
+const ROUTES: Readonly<Record<string, readonly string[]>> = { "u4-synthesis": ["u4-syn-route-nitroanisole", "u4-syn-route-anisidine"] };
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
 
@@ -104,6 +116,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route); Unit 4's synthesis lesson since 5 Dec 2026 (scripts/u4_dec04.py)
+      return { id: entry.item.spec.id, node: entry.item.spec.node };
     case "draw": // pool kind added by U1-P3 (2026-10-17); Unit 4 writes five since 30 Nov
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -113,6 +127,7 @@ function conceptIdsOf(entry: PoolEntry): readonly string[] {
   if (entry.item.kind === "mcq") return entry.item.beat.conceptIds;
   if (entry.item.kind === "sort") return entry.item.content.beat.conceptIds;
   if (entry.item.kind === "draw") return entry.item.beat.conceptIds;
+  if (entry.item.kind === "route") return entry.item.spec.conceptIds;
   return [];
 }
 
@@ -135,8 +150,8 @@ describe("u4 draft pools", () => {
     const sizes = Object.fromEntries(Object.entries(U4_POOLS).map(([node, pool]) => [node, pool.length]));
     expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
     expect(Object.keys(U4_UNWIRED)).toEqual(["u4-exam"]);
-    // The halogen ladder, the two CF3 items held until a rate source is cited, and the 3,5-dinitro item held until a source settles nitro displacement (30 Nov).
-    expect(U4_UNWIRED["u4-exam"]?.map((entry) => entry.id).sort()).toEqual(["u4-act-cf3", "u4-act-dinitro-meta", "u4-lg-ladder", "u4-route-cf3"]);
+    // CHANGED 2026-12-05: the halogen ladder alone. The CF3 and 3,5-dinitro items play again (see the header).
+    expect(U4_UNWIRED["u4-exam"]?.map((entry) => entry.id).sort()).toEqual(["u4-lg-ladder"]);
   });
 
   it("marks every entry as a placeholder", () => {
@@ -174,7 +189,8 @@ describe("u4 draft pools", () => {
       const pool = U4_POOLS[node] ?? [];
       const wired = WIRED[node];
       for (const entry of pool) {
-        const allowed = entry.id === wired?.id ? wired.kind : entry.item.kind === "draw" && DRAWN.has(node) ? "draw" : "mcq";
+        const allowed = entry.id === wired?.id ? wired.kind : entry.item.kind === "draw" && DRAWN.has(node) ? "draw"
+          : (ROUTES[node] ?? []).includes(entry.id) ? "route" : "mcq";
         expect(entry.item.kind, entry.id).toBe(allowed);
       }
       expect(pool.filter((entry) => entry.item.kind === "draw").length, node).toBe(DRAWN.has(node) ? 1 : 0);
@@ -233,8 +249,24 @@ describe("u4 pools are reachable", () => {
       expect(kinds.includes("mcq") || kinds.includes("meet"), `${node} plan ${kinds.join(",")}`).toBe(true);
       const wired = WIRED[node];
       if (wired !== undefined) expect(kinds, `${node} plan ${kinds.join(",")}`).toContain(wired.step);
-      if (DRAWN.has(node)) expect(kinds, `${node} plan ${kinds.join(",")}`).toContain("draw");
+      if (DRAWN.has(node)) {
+        // 10 Dec 2026: a trainer-linked lesson (u4-benzyne) draws inside its mechanism step, drawings first.
+        const produce = (planLesson(node)?.steps ?? []).find((step) => step.slot === "produce")?.beat;
+        const drawn = produce?.kind === "draw" || (produce !== undefined && "draws" in produce && produce.draws === node);
+        expect(drawn, `${node} plan ${kinds.join(",")}`).toBe(true);
+      }
     }
+  });
+
+  // 10 Dec 2026 round 3: round 2 linked the map straight to seq-benzyne, which skipped the lesson and the drawing.
+  it("keeps u4-benzyne a lesson on the map that ends on seq-benzyne, drawings first", () => {
+    expect(pathwayNode("u4-benzyne")?.playable).toEqual({ kind: "beat", id: "u4-benzyne" });
+    expect(lessonTrainerFor("u4-benzyne")).toEqual({ kind: "sequence", id: "seq-benzyne" });
+    const steps = planLesson("u4-benzyne")?.steps ?? [];
+    const last = steps.at(-1);
+    expect(last?.slot).toBe("produce");
+    expect(last?.beat).toMatchObject({ kind: "mechanism", play: { kind: "sequence", id: "seq-benzyne" }, draws: "u4-benzyne" });
+    expect(steps.length).toBeGreaterThan(1);
   });
 
   it("opens the lesson from the map for every node whose link is not a kept trainer", () => {
@@ -249,15 +281,21 @@ describe("u4 pools are reachable", () => {
     }
   });
 
-  it("plays every spine lesson's graded entries on the Unit 4 checkpoint, interleaved, scored as a whole set", () => {
+  // CHANGED 2026-12-05 (orgo2-dec04): the checkpoint plays the plan's chosen 20 (U4_EXAM_SOURCES), one list per stage.
+  it("plays the plan's chosen 20 on the Unit 4 checkpoint, interleaved by stage, scored as a whole set, no side quest", () => {
     const check = checkpointNodeId("u4");
     const exam = practicePool(check);
-    const spine = ["u4-snar", "u4-meisenheimer", "u4-lg-order"];
-    const graded = (node: string) =>
-      (U4_POOLS[node] ?? []).filter((entry) => entry.item.kind !== "mcq" || entry.item.beat.levels.some((level) => level > 0));
-    expect(exam.map((entry) => entry.id).sort()).toEqual(spine.flatMap((node) => graded(node).map((entry) => entry.id)).sort());
-    // Interleaved: the first three questions come from the three lessons, in teaching order.
-    expect(exam.slice(0, 3).map((entry) => poolHomeOf(entry.id))).toEqual(spine);
+    const ids = U4_EXAM_SOURCES.flat();
+    expect(ids.length).toBe(20);
+    expect(new Set(ids).size).toBe(20);
+    expect(exam.map((entry) => entry.id).sort()).toEqual([...ids].sort());
+    expect(exam.slice(0, U4_EXAM_SOURCES.length).map((entry) => entry.id)).toEqual(U4_EXAM_SOURCES.map((list) => list[0]));
+    for (const id of ids) expect(["u4-isotope", "u4-dow", "u4-exam"], id).not.toContain(poolHomeOf(id));
+    // Every stage list ends on produce work: a drawing or a route question.
+    for (const list of U4_EXAM_SOURCES) {
+      const last = exam.find((entry) => entry.id === list.at(-1));
+      expect(["draw", "route"], list.at(-1)).toContain(last?.item.kind);
+    }
     expect(isExamRun(check)).toBe(true);
     expect(planLesson(check)?.steps.map((step) => step.beat.kind)).toEqual(["practice"]);
   });
@@ -398,6 +436,19 @@ describe("u4 drawings", () => {
       for (const caption of captions) {
         expect((caption ?? "").toLowerCase().includes(right), `${beat.id}: caption "${caption}" names the answer`).toBe(false);
       }
+    }
+  });
+
+  it("explains the nitrate-first trap on the route questions (critic round 2, 6 Dec 2026)", () => {
+    // Nitrating first sends Cl meta, and a meta NO2 cannot switch the swap on. The note must say both.
+    for (const id of ["u4-syn-route-nitroanisole", "u4-syn-route-anisidine"]) {
+      const entry = U4_POOLS["u4-synthesis"]?.find((e) => e.id === id);
+      expect(entry?.item.kind, id).toBe("route");
+      if (entry?.item.kind !== "route") continue;
+      const step = gradeRoute(entry.item.spec, ["no2", "cl", "ome"]).steps[0];
+      expect(step?.ok, id).toBe(false);
+      expect(step?.note, id).toMatch(/NO₂ sends groups meta/);
+      expect(step?.note, id).toMatch(/Methoxide swaps a ring halogen only when an acceptor sits ortho or para/);
     }
   });
 });

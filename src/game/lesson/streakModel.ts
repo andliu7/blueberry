@@ -185,12 +185,12 @@ function lineFor(days: number, saved: StreakSaveInfo | null, exam: StreakExamInf
     return `${saved.weekday} was covered by a freeze. Streak safe at ${days}.`;
   }
   if (exam !== null) {
-    return "While your exam is close, opening the app is enough to keep the day.";
+    return "Near your exam, opening the app keeps your streak.";
   }
   if (days === 1) {
     return "Day one. Meet your daily goal tomorrow and it becomes two.";
   }
-  return "Every day you meet your goal adds one. A free rest day each week is already yours.";
+  return "Each day you meet your goal adds one. You get one free rest day a week.";
 }
 
 /**
@@ -202,7 +202,7 @@ function lineFor(days: number, saved: StreakSaveInfo | null, exam: StreakExamInf
 function milestoneLine(day: number): string {
   const next = STREAK_MILESTONES.find((candidate) => candidate > day);
   const total = STREAK_MILESTONES.length;
-  if (next === undefined) return `Milestone ${total} of ${total}. Bloom has no bigger badge to give.`;
+  if (next === undefined) return `Milestone ${total} of ${total}. The last one.`;
   const reached = STREAK_MILESTONES.filter((candidate) => candidate <= day).length;
   return `Milestone ${reached} of ${total}. The next one is day ${next}.`;
 }

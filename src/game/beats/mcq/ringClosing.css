@@ -1,0 +1,225 @@
+/*
+ * The ring-closing hint animation (RingClosingPlayer.tsx) and the sheet it
+ * opens in (HintAnimationSheet.tsx).
+ *
+ * Nothing in this file animates. Every movement in the film is an SVG
+ * position, length or scale set by the player from one clock, so there is no
+ * transition or keyframe rule here to disagree with it.
+ *
+ * Colours: the molecule is drawn in the card's own ink on the card's own
+ * paper. Green is the product's "right" green, used as a fill. The blue of a
+ * carbon number comes from onboarding/structureFigure.css.
+ */
+
+/* The sheet's body: room round the film, and the film centred in it. */
+.hint-sheet__body {
+  padding: 0 1rem 1rem;
+  overflow-y: auto;
+}
+
+.ring-film {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  color: var(--bb-foreground);
+}
+
+/* The drawing's frame. It takes the shape of the drawing itself (the custom
+   property is set by the player), so the picture fills it with no bars. */
+.ring-film__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ring-ratio, 4 / 3);
+  max-height: 46dvh;
+  border: 2px solid var(--bb-border);
+  border-radius: 1rem;
+  background: var(--bb-card);
+  overflow: hidden;
+}
+
+.ring-film__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* An atom's letter. It carries a rim in the paper's own colour, so a letter
+   always sits in front of any bond it passes over. That matters for the one
+   group that swings over the top of its carbon while the chain curls. */
+.ring-film__letter {
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: var(--bb-card);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* The color roles of a reaction film (render/mechanismColors.ts holds the
+   values and their measured contrast). The player puts each role's day and
+   night value on the film's root; here the theme picks one. */
+.ring-film {
+  --mech-lone-pair: var(--mech-lonePair-light);
+  --mech-poor: var(--mech-electronPoor-light);
+  --mech-target: var(--mech-target-light);
+}
+.dark .ring-film {
+  --mech-lone-pair: var(--mech-lonePair-dark);
+  --mech-poor: var(--mech-electronPoor-dark);
+  --mech-target: var(--mech-target-dark);
+}
+
+/* Lone pair dots, in the lone pair color, and the circled charges: the
+   mechanism player's look. */
+.ring-film__pair circle {
+  fill: var(--mech-lone-pair);
+}
+
+/* The ripple of electrons running along the carbonyl toward its O: the lone
+   pair color, because it is electrons that move. */
+.ring-film__ripple {
+  stroke: var(--mech-lone-pair);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* The target carbon: a solid yellow disc behind its corner. */
+.ring-film__target {
+  fill: var(--mech-target);
+}
+
+/* The electron-poor carbon: an orange ring around it, and its δ+. */
+.ring-film__poor {
+  fill: none;
+  stroke: var(--mech-poor);
+  stroke-width: 1.8;
+}
+.ring-film__partial {
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: var(--bb-card);
+  stroke-width: 2.5px;
+}
+.ring-film__partial--poor {
+  fill: var(--mech-poor);
+}
+
+/* A carbon number keeps a rim of paper, so it reads over a bond or a ring. */
+.ring-film__number {
+  paint-order: stroke;
+  stroke: var(--bb-card);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+.ring-film__charge circle {
+  fill: var(--bb-card);
+  stroke: currentColor;
+  stroke-width: 0.9;
+}
+.ring-film__charge path {
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* The green dot of the count. On a carbon it is a solid dot; on the ring O it
+   is a pale disc with a green rim, so the letter on top of it still reads. */
+.ring-film__dot {
+  fill: var(--good);
+}
+.ring-film__dot--letter {
+  fill: color-mix(in srgb, var(--good) 22%, var(--bb-card));
+  stroke: var(--good);
+  stroke-width: 1.4;
+}
+
+/* The running count, top right of the frame. Hidden until the count starts,
+   but always laid out, so the frame never changes size. */
+.ring-film__tally {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--good-soft);
+  color: var(--good-ink);
+  font-size: var(--text-scale-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  visibility: hidden;
+}
+.ring-film__tally[data-on] {
+  visibility: visible;
+}
+
+/* One sentence under the drawing. Two lines of room are always kept, so the
+   controls below do not move when a longer sentence arrives. */
+.ring-film__caption {
+  min-height: 2.8em;
+  margin: 0;
+  font-size: var(--text-scale-base);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.ring-film__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Each control is at least 44px square, the touch target the app keeps. */
+.ring-film__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-weight: 700;
+}
+.ring-film__key--main {
+  min-width: 6.5rem;
+}
+.ring-film__key:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ring-film__step {
+  min-width: 6.5rem;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The scrubber takes the product's primary colour and a tall touch area. */
+.ring-film__scrub {
+  width: 100%;
+  height: 2rem;
+  accent-color: var(--bb-primary);
+}
+
+.ring-film__missing {
+  margin: 1rem;
+  text-align: center;
+}
+
+/* What the sheet shows for the moment the film is still being fetched: the
+   frame's own shape, empty, so the sheet does not jump when it arrives. */
+.hint-sheet__loading {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  aspect-ratio: 4 / 3;
+  max-height: 46dvh;
+  border: 2px solid var(--bb-border);
+  border-radius: 1rem;
+  background: var(--bb-card);
+}

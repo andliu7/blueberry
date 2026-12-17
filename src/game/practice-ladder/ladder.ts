@@ -123,6 +123,8 @@ export function entryDifficulty(entry: PoolEntry): Rung {
       return 2;
     case "nmrProduct":
       return 1;
+    case "route":
+      return rungOfLevel(declaredLevel(item.spec.levels));
     default:
       return 1;
   }

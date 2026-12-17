@@ -124,7 +124,7 @@ export function Flashcards({
       {ended ? (
         <div className="ct-flash__end" role="status">
           <h2 className="ct-done__title">{order.length === 1 ? "That is the one card." : `That is all ${order.length}.`}</h2>
-          <p>Flipping through does not change your schedule. Learn is the mode that does.</p>
+          <p>Flipping does not change your schedule. Learn does.</p>
           <div className="ct-done__actions">
             <button type="button" className={`ct-btn ${onLearn === undefined ? "" : "ct-btn--outline"}`} autoFocus={onLearn === undefined} onClick={restart}>
               Back to the first card

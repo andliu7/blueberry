@@ -96,7 +96,7 @@ export function runHeadline(summary: SessionSummary, stats: RunStats): string {
   const missed = stats.predicted - stats.called;
   if (missed === 1) return "One call to learn from";
   if (missed > 1) return `${missed} calls to learn from`;
-  if (stats.predicted > 0 && summary.cameBack === 0 && summary.reviewed > 0) return "Every call right, straight through";
+  if (stats.predicted > 0 && summary.cameBack === 0 && summary.reviewed > 0) return "Every call right";
   return summaryHeadline(summary);
 }
 

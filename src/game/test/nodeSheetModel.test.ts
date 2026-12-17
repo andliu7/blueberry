@@ -56,7 +56,7 @@ describe("practice availability", () => {
     for (const state of STATES) {
       const model = nodeSheetModel(node({ state, practiceHref: null }));
       expect(model.practice.enabled, state).toBe(false);
-      expect(model.practice.note.toLowerCase(), state).toContain("writing");
+      expect(model.practice.note.toLowerCase(), state).toContain("not written");
       expect(model.practice.note.toLowerCase(), state).not.toContain("lock");
       expect(model.practice.note.toLowerCase(), state).not.toContain("unit");
     }

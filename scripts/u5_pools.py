@@ -380,7 +380,17 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
             x, y = at(i)
             hs = a.GetTotalNumHs()
             t = sym + ("H" if hs else "") + (f"_{hs}" if hs > 1 else "")
-            labels.append({"x": r1(x), "y": r1(y + 5), "t": t, "size": 13})
+            # A side bond into a centred "OH" ran through the letters (critic, 5 Dec 2026: it read like
+            # a theta). On a one-bond OH or NH2 the heteroatom letter sits on the atom, and the H is
+            # written on the side away from the bond, as Unit 1's condensed NO2 already is.
+            dx = x - at(a.GetNeighbors()[0].GetIdx())[0] if hs and a.GetDegree() == 1 else 0.0
+            if dx > 3:
+                labels.append({"x": r1(x - 4.5), "y": r1(y + 5), "t": t, "size": 13, "anchor": "start"})
+            elif dx < -3:
+                left = "H" + (f"_{hs}" if hs > 1 else "") + sym
+                labels.append({"x": r1(x + 4.5), "y": r1(y + 5), "t": left, "size": 13, "anchor": "end"})
+            else:
+                labels.append({"x": r1(x), "y": r1(y + 5), "t": t, "size": 13})
         mark = "+" if a.GetFormalCharge() > 0 else MINUS if a.GetFormalCharge() < 0 else None
         if mark is not None:
             if sym == "C":
@@ -3236,6 +3246,9 @@ def build() -> None:
     # 30 Nov 2026: worked examples, why items, stereo picks and u5-synthesis (scripts/u5_pools_nov30.py).
     import u5_pools_nov30
     u5_pools_nov30.build_all(sys.modules[__name__])
+    # 5 Dec 2026 (orgo2-dec04, piece units-4-5): the pinacol worked example, Sharpless (Q17), the chosen exam.
+    import u5_dec04
+    u5_dec04.build_all(sys.modules[__name__])
     check_names()
     for node, entries in POOLS.items():
         if node != "u5-exam" and not 6 <= len(entries) <= 12:
@@ -3322,6 +3335,9 @@ def emit() -> str:
     lessons = [n for n in POOLS if n != "u5-exam"]
     out += emit_table("U5_POOLS", lessons, "/** Lesson pools keyed by map node id. Each lesson plays its MCQs (beats/practice/pools.ts). */")
     out += emit_table("U5_UNWIRED", ["u5-exam"], "/** Ladders and boards drafted for the checkpoint. Nothing plays them yet: see the header. */")
+    import u5_dec04
+    out.append("/** The Unit 5 exam's 20 chosen entries (UNIT-5-PLAN, 5 Dec 2026), one list per stage, never a side quest. */")
+    out.append("export const U5_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze(" + ts(u5_dec04.EXAM_SOURCES) + ");" + chr(10))
     out.append("/** The drawing beside each MCQ, keyed by beat id. */")
     out.append("export const U5_VISUALS: Readonly<Record<string, McqVisual>> = " + ts(VISUALS) + ";\n")
     out.append("/** Drawn options, keyed by beat id then option id. All or nothing per beat. */")

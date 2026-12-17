@@ -101,7 +101,7 @@ export function wrapReport(parts: LessonParts, how: { readonly tries: number; re
   const clean = how.tries === 0 && !how.flawlessLost;
   const headline = clean ? "No misses" : how.tries > 0 ? `Took ${how.tries + 1} tries` : "One slip on the way";
   const lines: string[] = [];
-  if (clean) lines.push("Every first pick right. Nothing to look over.");
+  if (clean) lines.push("Every first pick right.");
   else if (how.tries > 0) lines.push(`You missed an idea on try ${how.tries}, then got it. Read the takeaway once more.`);
   else lines.push("You missed a pick or took a hint, then cleared. Read the takeaway once more.");
   if (how.hintsUsed > 0) lines.push(`Hints used: ${how.hintsUsed}.`);

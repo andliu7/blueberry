@@ -1,5 +1,5 @@
 /**
- * "Your progress is saved." The sheet the lesson's X opens when there is
+ * "Progress saved." The sheet the lesson's X opens when there is
  * something saved to keep.
  *
  * WHY IT EXISTS. Save-as-you-go worked from round 1, but the moment a student
@@ -25,12 +25,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { pathwayNode } from "../demo/pathwayMap";
 import { Berry } from "../mascot/Berry";
 import { closeOnBackdrop } from "../app/ui/dismiss";
 import { Press } from "../app/ui/Press";
 import { browserStorage, savedCount } from "./lessonSave";
-import { SavedMark } from "./ResumePrompt";
 import { LeaveNow } from "./leaveNow";
 import { leaveRewardLine } from "./restartCopy";
 import { progress } from "../app/progress";
@@ -68,7 +66,6 @@ export function LessonLeave({ node, saves, reducedMotion, onLeave, children }: L
     else setSaved(count);
   };
   const stay = () => setSaved(null);
-  const title = pathwayNode(node)?.title ?? "";
 
   return (
     <>
@@ -85,19 +82,16 @@ export function LessonLeave({ node, saves, reducedMotion, onLeave, children }: L
           <div className="charge-panel">
             <span className="charge-grabber" aria-hidden />
             <Berry mood="happy" behaviour="idle" sizePx={72} reducedMotion={reducedMotion} />
-            {title !== "" ? <p className="charge-title">{title}</p> : null}
-            <h2 id="leave-sheet-title" className="charge-headline">
-              Your progress is saved
+            {/* One heading and one quiet line (owner, 13 Dec): what is kept, then what is
+                still owed. The lesson's name, the check mark and the "open it again"
+                sentence only restated these two. */}
+            <h2 id="leave-sheet-title" className="bb-title-face charge-headline">
+              Progress saved
             </h2>
             <p className="resume-prompt__saved" data-leave="saved">
-              <SavedMark />
               <span>
-                {plural(saved, "question", "questions")} done and saved
+                {plural(saved, "question", "questions")} completed. <span data-leave="rewards">{leaveRewardLine(progress.getSnapshot().economy.firstClears[node] === true)}</span>
               </span>
-            </p>
-            <p className="charge-line">Open this lesson again and you pick up right where you stopped.</p>
-            <p className="charge-line" data-leave="rewards">
-              {leaveRewardLine(progress.getSnapshot().economy.firstClears[node] === true)}
             </p>
             <Press block size="lg" onClick={stay} data-leave="stay">
               Keep going

@@ -52,6 +52,7 @@ const McqRunner = lazy(() => import("../beats/mcq/McqRunner").then((m) => ({ def
 const SortBeatView = lazy(() => import("../beats/sort/SortBeatView").then((m) => ({ default: m.SortBeatView })));
 const KeqTypedQuestion = lazy(() => import("../energy/KeqTypedQuestion").then((m) => ({ default: m.KeqTypedQuestion })));
 const NmrProductQuestion = lazy(() => import("../tabs/spectra/NmrProductQuestion").then((m) => ({ default: m.NmrProductQuestion })));
+const RouteQuestion = lazy(() => import("../beats/route/RouteQuestion").then((m) => ({ default: m.RouteQuestion })));
 const MatchBoard = lazy(() => import("../beats/match/MatchBoard").then((m) => ({ default: m.Board })));
 const DrawBeatView = lazy(() => import("../beats/draw/DrawBeatView").then((m) => ({ default: m.DrawBeatView })));
 
@@ -333,6 +334,9 @@ function ItemStage({ item, replayKey, onReplay }: { readonly item: ReviewItem; r
       break;
     case "nmrProduct":
       view = <NmrProductQuestion key={replayKey} question={pool.question} onResult={noop} onContinue={onReplay} />;
+      break;
+    case "route":
+      view = <RouteQuestion key={replayKey} spec={pool.spec} explanation="" onResult={noop} onContinue={onReplay} />;
       break;
     default: {
       // A new PoolItem kind with no view here fails the typecheck on this line.

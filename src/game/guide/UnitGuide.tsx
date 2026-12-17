@@ -238,6 +238,11 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
               <Reveal text={unitName} still={reducedMotion} />
             </h1>
             <p className="ug-intro">{guide.intro}</p>
+            {guide.also !== undefined ? (
+              <a className="ug-also" href={guide.also.href}>
+                {guide.also.label} →
+              </a>
+            ) : null}
             {guide.placeholder && showDraftMarks() ? <p className="ug-draft">{HUMAN_GATE_MARK}</p> : null}
           </div>
           <div className="ug-hero__bloom" aria-hidden>

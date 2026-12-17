@@ -80,6 +80,7 @@ CHECKED AGAINST, never adapted (licensed problems are a check only):
 from __future__ import annotations
 
 import json
+from collections import Counter
 import math
 import os
 import re
@@ -392,6 +393,7 @@ def sigma_forms(smi: str, attack: int, e: str = "Br") -> dict:
         x["smiles"] = Chem.MolToSmiles(fm)
     return {
         "base": Chem.MolToSmiles(base),
+        "form_smiles": {f["plus"]: f["smiles"] for f in carbon_forms},
         "attack": attack,
         "plus_carbons": plus_atoms,
         "carbon_forms": len(carbon_forms),
@@ -738,7 +740,7 @@ def fc_cation_carbon(rcl: str) -> tuple[str, int, str]:
     return (Chem.MolToSmiles(alkyl, rootedAtAtom=best[1]), best[2], DEG_WORD[best[0]])
 
 
-DEG_WORD = {1: "primary", 2: "secondary", 3: "tertiary"}
+DEG_WORD = {0: "methyl", 1: "primary", 2: "secondary", 3: "tertiary"}  # 0: CH3Cl, the one-carbon cation (5 Dec 2026)
 
 
 def fc_alkylation(arene: str, rcl: str, rearrange: bool = True) -> str:
@@ -3583,7 +3585,7 @@ def quiz_a() -> None:
          ("pull", "CHO pulls the + away from its carbon", "A group does not move the +. Which carbon was attacked fixes where the + can sit.")],
         derived, "reach",
         "In any attack the + sits on the carbons ortho and para to the attacked carbon. The group's carbon is meta to a meta attack, so the + never sits beside the C=O. That is why meta is the least bad site for a withdrawer.",
-        prov(f"sigma complex walk on benzaldehyde, meta attack: + carbons {rels}, the CHO carbon never among them", sec),
+        prov(f"sigma complex walk on benzaldehyde, meta attack: + carbons {sorted(rels)}, the CHO carbon never among them", sec),
         structure(bzh, N("benzaldehyde"), "benzaldehyde, meta attack", marks=[r]), level=2)
 
     # u3-qa-two-groups: a donor against a halogen, on a ring no lesson draws.
@@ -4064,6 +4066,537 @@ def quiz_d() -> None:
 # Build, emit
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# Route questions (5 Dec 2026, orgo2-dec04 piece units-2-3; owner default Q12).
+# A route question is an ordered list of steps. Each step is one pick from one
+# long vertical list of reagents, graded step by step, and ANY route that
+# reaches the target is accepted. Nothing here is a typed answer key: every
+# reagent's product on every ring the student can reach is run through this
+# script's own model (eas_major, the reaction edits, Friedel-Crafts failing on
+# a withdrawer ring), canonicalised by RDKit, and the accepted routes are every
+# sequence of reagents the model says reaches the target. The client only
+# looks steps up in the table written here (beats/route/grade.ts).
+#
+# Three authored conventions the model cannot check, named in each provenance:
+#   - a ring with a free NH2 is not put through EAS here (it over-reacts, and
+#     Friedel-Crafts fails on it: OpenStax 16.3 and 24.8);
+#   - KMnO4 is not used on a ring with a free NH2 (it attacks the amine);
+#   - NO2 is reduced only with Sn, HCl, then NaOH; Zn(Hg), HCl (no base step) is not
+#     used on a ring with a NO2, since it would leave the anilinium salt.
+# Each one only ever makes a step "not used in these routes"; none makes a
+# wrong route right.
+# ---------------------------------------------------------------------------
+
+ROUTE_REAGENTS = [
+    ("br", "Br₂, FeBr₃", "ring"),
+    ("cl", "Cl₂, FeCl₃", "ring"),
+    ("no2", "HNO₃, H₂SO₄", "ring"),
+    ("so3", "SO₃, H₂SO₄", "ring"),
+    ("ac", "CH₃COCl, AlCl₃", "ring"),
+    ("etco", "CH₃CH₂COCl, AlCl₃", "ring"),
+    ("mecl", "CH₃Cl, AlCl₃", "ring"),
+    ("prcl", "CH₃CH₂CH₂Cl, AlCl₃", "ring"),
+    ("sn", "Sn, HCl, then NaOH", "change"),
+    ("zn", "Zn(Hg), HCl", "change"),
+    ("kmno4", "KMnO₄, heat", "change"),
+    ("nbs", "NBS, hν", "change"),
+    ("desulf", "Dilute H₂SO₄, heat", "change"),
+]
+ROUTE_CONV = ("a ring with a free NH2 is not put through EAS or KMnO4 in these routes, and NO2 is reduced only with "
+              "Sn, HCl, then NaOH, so Zn(Hg), HCl is not used on a ring with NO2 (OpenStax 16.3 and 24.8); each only marks a step as not used")
+FREE_NH2 = Chem.MolFromSmarts("c[NX3;H2,H1;!$(NC=O)]")
+RING_NO2 = Chem.MolFromSmarts("c[N+](=O)[O-]")
+
+
+# The only refusals major_sites() makes, and the note each one becomes. Any other refusal, and any
+# exception, is a model fault: it fails the generator instead of becoming a chemistry claim.
+ROUTE_REFUSALS = (
+    ("the leading groups disagree on every site", "The groups on this ring pull different ways, so routes here do not use this step."),
+    ("a major site sits between two groups", "One seat these groups favour sits between them, so routes here do not use this step."),
+)
+
+
+# Why each ring step is kept off a ring with a free NH2 (10 Dec 2026, critic round 3: the old shared note said
+# bromination "fails" on aniline; it goes, fast, to 2,4,6-tribromoaniline). One note per reagent, each true of
+# that reagent on that ring (OpenStax 24.8: aniline brominates at every o/p seat with no catalyst; nitric acid
+# oxidises it; strong acid protonates it; the NH2 bonds AlCl3, so Friedel-Crafts fails).
+_FC_AMINE = "The NH₂ bonds to the AlCl₃ and shuts the ring down, so Friedel-Crafts fails on it. Routes put the NH₂ on last."
+AMINE_NOTE = {
+    "br": "A free NH₂ makes the ring so reactive that Br₂ adds at every ortho and para seat at once. Routes put the NH₂ on last.",
+    "cl": "A free NH₂ makes the ring so reactive that Cl₂ adds at more than one ortho or para seat. Routes put the NH₂ on last.",
+    "no2": "Nitric acid attacks a free NH₂ itself, so routes put the NH₂ on last.",
+    "so3": "Strong acid turns a free NH₂ into NH₃⁺ first, so routes put the NH₂ on last.",
+    "ac": _FC_AMINE, "etco": _FC_AMINE, "mecl": _FC_AMINE, "prcl": _FC_AMINE,
+}
+
+
+def _ruled(s: str, rid: str, fn) -> tuple[list[str], str | None]:
+    """Run one model step. A known refusal becomes its note; anything else stops the build."""
+    before = len(FAILURES)
+    try:
+        out = fn()
+    except Exception as exc:  # a crash is never a reason shown to a student
+        del FAILURES[before:]
+        raise RuntimeError(f"route_step({s!r}, {rid!r}): model raised {exc!r}") from exc
+    msgs = FAILURES[before:]
+    del FAILURES[before:]
+    if msgs:
+        notes = {why for key, why in ROUTE_REFUSALS for m in msgs if key in m}
+        known = all(any(key in m for key, _ in ROUTE_REFUSALS) for m in msgs)
+        if not known or len(notes) != 1:
+            raise RuntimeError(f"route_step({s!r}, {rid!r}): unmapped model refusal {msgs}")
+        return [], notes.pop()
+    if not out:
+        raise RuntimeError(f"route_step({s!r}, {rid!r}): model gave no product and no refusal")
+    return sorted({canon(x) for x in out}), None
+
+
+def route_step(s: str, rid: str) -> tuple[list[str], str | None]:
+    """(products, note). No products means the step does nothing useful here; the note says why."""
+    m = mol(s)
+    amine, nitro = m.HasSubstructMatch(FREE_NH2), m.HasSubstructMatch(RING_NO2)
+    ring_e = {"br": "Br", "cl": "Cl", "no2": "NO2", "so3": "SO3H"}
+    fc_acyl = {"ac": "Ac", "etco": "EtCO"}
+    fc_alk = {"mecl": "CCl", "prcl": "CCCCl"}
+    if rid in ring_e or rid in fc_acyl or rid in fc_alk:
+        if amine:
+            return [], AMINE_NOTE[rid]
+        if (rid in fc_acyl or rid in fc_alk) and eas_fails(s):
+            return [], "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+        if rid in ring_e:
+            return _ruled(s, rid, lambda: eas_major(s, ring_e[rid]))
+        if rid in fc_acyl:
+            return _ruled(s, rid, lambda: eas_major(s, fc_acyl[rid]))
+        # CH3Cl on benzene gives toluene (the u3-alk-poly item); the extra methylations it also
+        # makes are the polyalkylation problem, which these routes do not grade.
+        return _ruled(s, rid, lambda: fc_on(s, fc_alk[rid]))
+    if rid == "sn":
+        if not nitro:
+            return [], "Sn and HCl reduce a NO₂ group, and this ring has none."
+        return [canon(reduce_nitro(s))], None
+    if rid == "zn":
+        if nitro:
+            return [], "Routes here turn NO₂ into NH₂ with Sn, HCl, then NaOH. Zn(Hg), HCl has no base step, so it would stop at the NH₃⁺ salt."
+        out = canon(aldehyde_or_ketone_to_ch2(s))
+        return ([out], None) if out != canon(s) else ([], "Zn(Hg) and HCl turn a C=O beside the ring into CH₂, and this ring has none.")
+    if rid == "kmno4":
+        if amine:
+            return [], "KMnO₄ would attack the NH₂ too, so routes oxidise before the amine is made."
+        if not benzylic_carbons(s):
+            return [], "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+        return [canon(benzylic_oxidation(s))], None
+    if rid == "nbs":
+        out = benzylic_bromination(s)
+        return ([canon(out)], None) if out else ([], "NBS needs one carbon with an H next to the ring.")
+    if rid == "desulf":
+        out = canon(desulfonate(s))
+        return ([out], None) if out != canon(s) else ([], "Dilute acid and heat take off an SO₃H group, and this ring has none.")
+    fail(f"route_step: unknown reagent {rid}")
+    return [], None
+
+
+# ---------------------------------------------------------------------------
+# Look-ahead notes (5 Dec 2026, critic round 2): when a step works but leaves a ring the target
+# cannot be reached from, the note names the rule the next taught step breaks on that ring, read
+# off route_step itself (a refusal, or the director that sends the next group to the wrong seat).
+# Nothing here is a new chemistry claim: every sentence restates a route_step result.
+# ---------------------------------------------------------------------------
+
+GROUP_TEXT = {canon(k): v for k, v in {
+    "*[N+](=O)[O-]": "NO₂", "*Br": "Br", "*Cl": "Cl", "*S(=O)(=O)O": "SO₃H", "*C(C)=O": "acetyl group",
+    "*C(=O)CC": "propanoyl group", "*C": "CH₃", "*CC": "ethyl group", "*CCC": "propyl group",
+    "*C(C)C": "isopropyl group", "*N": "NH₂", "*C(=O)O": "COOH", "*CBr": "CH₂Br",
+}.items()}
+DIRECT_TEXT = {"op": "ortho and para", "m": "meta"}
+NAME_OF = {canon(smi): name for smi, name in C.values()}
+
+
+def ring_groups(s: str) -> list[tuple[int, str, str]]:
+    """(ring atom, label, class) for each group on the ring; label None when GROUP_TEXT has no entry."""
+    m = mol(s)
+    out = []
+    for r, x, klass in substituents(s):
+        frag = Chem.RWMol(m)
+        frag.RemoveBond(r, x)
+        frag.GetAtomWithIdx(r).SetNoImplicit(False)
+        pieces = Chem.GetMolFrags(frag.GetMol(), asMols=False, sanitizeFrags=False)
+        side = next(p for p in pieces if x in p)
+        em = Chem.RWMol()
+        idx = {}
+        dummy = em.AddAtom(Chem.Atom(0))
+        for a in side:
+            at = m.GetAtomWithIdx(a)
+            na = Chem.Atom(at.GetAtomicNum())
+            na.SetFormalCharge(at.GetFormalCharge())
+            idx[a] = em.AddAtom(na)
+        for b in m.GetBonds():
+            i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+            if i in idx and j in idx:
+                em.AddBond(idx[i], idx[j], b.GetBondType())
+        em.AddBond(dummy, idx[x], Chem.BondType.SINGLE)
+        g = em.GetMol()
+        Chem.SanitizeMol(g)
+        out.append((r, GROUP_TEXT.get(Chem.MolToSmiles(g)), klass))
+    return out
+
+
+def with_article(label: str) -> str:
+    return (("an " if label[0] in "aeiou" else "a ") + label) if label.endswith("group") else label
+
+
+def ring_name(s: str) -> str:
+    if canon(s) in NAME_OF:
+        return NAME_OF[canon(s)]
+    labels = sorted(lab for _, lab, _ in ring_groups(s) if lab)
+    return "a ring carrying " + " and ".join(labels) if labels else "this ring"
+
+
+def pair_relations(s: str, a: str, b: str) -> set[str]:
+    """How groups labelled a and b sit on ring s (empty when either is missing)."""
+    m = mol(s)
+    gs = ring_groups(s)
+    return {relation(m, ra, rb) for ra, la, _ in gs for rb, lb, _ in gs if la == a and lb == b and ra != rb}
+
+
+def words(rels: set[str]) -> str:
+    order = ["ortho", "meta", "para"]
+    return " or ".join(r for r in order if r in rels)
+
+
+def lookahead_note(p: str, remaining: list[str], goal: str, path_states: list[str], made_by: str | None = None) -> str | None:
+    """Why ring p is a dead end, from the first remaining taught step that goes wrong on it."""
+    labels_p = {lab for _, lab, _ in ring_groups(p)}
+    labels_g = {lab for _, lab, _ in ring_groups(goal)}
+    for lab in ("Br", "Cl"):
+        if lab in labels_p and lab not in labels_g:
+            return f"That puts {lab} on the ring, and the target has no {lab}. No reagent in the list takes it off again."
+    on_route = set(labels_g).union(*({lab for _, lab, _ in ring_groups(st)} for st in path_states))
+    foreign = sorted(lab for lab in labels_p if lab and lab not in on_route)
+    if made_by == "prcl" and "isopropyl group" in foreign and "propyl group" in on_route:
+        # fc_cation_carbon's own shift: the 1-propyl cation becomes the 2-propyl one before it bonds.
+        return ("The propyl cation shifts to a 2° cation before it bonds, so that puts an isopropyl group on the ring. "
+                "The target needs a straight propyl group.")
+    if foreign:
+        return f"That leaves {with_article(foreign[0])} on the ring, and neither the target nor any ring on the way to it has one."
+    count_p = Counter(lab for _, lab, _ in ring_groups(p) if lab)
+    most = Counter()
+    for st in path_states + [goal]:
+        most |= Counter(lab for _, lab, _ in ring_groups(st) if lab)
+    extra = sorted(lab for lab, n in count_p.items() if n > most[lab])
+    if extra and most[extra[0]] == 1 and extra[0] != "SO₃H":
+        return f"That puts a second {extra[0]} on the ring, and the target has only one. No reagent in the list takes it off again."
+    if extra == ["SO₃H"] and most["SO₃H"] == 1:
+        # The blocker can come off, so this one is not a dead end in itself: it costs the move the route needs.
+        return "That puts a second SO₃H on the ring. One already blocks the seat it is there to block, so this spends a step the route needs."
+    text = {r: t for r, t, _ in ROUTE_REAGENTS}
+    ring_e = {"br": "Br", "cl": "Cl", "no2": "NO2", "so3": "SO3H"}
+    for q in remaining:
+        prods, why = route_step(p, q)
+        tail = ""
+        if why and q in ring_e and mol(p).HasSubstructMatch(FREE_NH2):
+            # The ring still reacts (10 Dec 2026, critic round 3): say where the NH2 sends the group,
+            # then why routes keep the step off a free NH2.
+            prods, _ = _ruled(p, q, lambda: eas_major(p, ring_e[q]))
+            tail, why = " " + why, None
+        if why:
+            return f"That makes {ring_name(p)}, and the step still needed, {text[q]}, then fails on it. {why}"
+        new_label = None
+        for prod in prods:
+            extra = [lab for _, lab, _ in ring_groups(prod)]
+            for lab in labels_p:
+                if lab in extra:
+                    extra.remove(lab)
+            if len(extra) == 1 and extra[0]:
+                new_label = extra[0]
+        if not new_label:
+            continue
+        gs = ring_groups(p)
+        best = min(TIER[k] for _, _, k in gs) if gs else None
+        leaders = [(lab, k) for _, lab, k in gs if TIER[k] == best and lab]
+        if len(leaders) != 1:
+            continue
+        lead, klass = leaders[0]
+        got = set().union(*(pair_relations(prod, lead, new_label) for prod in prods))
+        want: set[str] = set()
+        for st in path_states + [goal]:
+            want |= pair_relations(st, lead, new_label)
+        if not got or not want or got & want:
+            continue
+        return (f"That makes {ring_name(p)}. Its {lead} sends groups {DIRECT_TEXT[DIRECTS[klass]]}, so the {new_label} "
+                f"would land {words(got)}, and the target needs it {words(want)}.{tail}")
+    return None
+
+
+LAST_STEP_NOTE = "That was the last step, and the ring it makes is not the target."
+MIX_NOTE ="That gives two rings at once, and this target has to come out pure. Routes here use only steps that give one product."
+
+
+def pure_step(s: str, rid: str) -> tuple[list[str], str | None]:
+    """route_step for a pure target: SO3H goes para on a one-group o/p ring; any other mix is not used."""
+    prods, why = route_step(s, rid)
+    if len(prods) < 2:
+        return prods, why
+    if rid == "so3" and len(substituents(s)) == 1:
+        para = canon(para_seat(s, E_FRAG["SO3H"]))
+        if para in prods:
+            return [para], None
+    return [], MIX_NOTE
+
+
+def route(node: str, id: str, prompt: str, brief: str, start: tuple[str, str], goal: tuple[str, ...],
+          steps: int, intended: list[str], explanation: str, provenance: str, level: int,
+          concepts: tuple[str, ...] = ("ewg_edg_rubric",), pure: bool = False) -> None:
+    """A route question. `intended` is the route the lesson teaches; it must be among the routes the model accepts.
+
+    pure (10 Dec 2026, the blocking route): the target must come out as the only product, so a step that
+    gives two rings at once is not used (MIX_NOTE), and SO3H on a one-group o/p ring takes the para seat
+    alone (PARA_CONV, the same convention u3-qd-block and u3-qd-draw use)."""
+    if id in IDS:
+        fail(f"duplicate id {id}")
+    IDS.add(id)
+    lint_copy(f"{id} prompt", prompt, CAPS["prompt"])
+    lint_copy(f"{id} brief", brief, CAPS["brief"])
+    lint_copy(f"{id} explanation", explanation)
+    s0, g = canon(start[0]), canon(goal[0])
+    check_name(s0, start[1], f"{id} start")
+    check_name(g, goal[-1], f"{id} goal")  # a third item is the IUPAC name OPSIN checks when the label is a trivial one
+    rids = [r for r, _, _ in ROUTE_REAGENTS]
+    if COLLECT:
+        return
+    # Forward: every state within `steps`, and every move out of it.
+    depth = {s0: 0}
+    edges: dict[str, dict[str, tuple[list[str], str | None]]] = {}
+    frontier = [s0]
+    for d in range(steps):
+        nxt = []
+        for s in frontier:
+            edges[s] = {r: (pure_step(s, r) if pure else route_step(s, r)) for r in rids}
+            for prods, _ in edges[s].values():
+                for p in prods:
+                    if p not in depth:
+                        depth[p] = d + 1
+                        nxt.append(p)
+        frontier = sorted(nxt)
+    # Backward: how many steps each state is from the goal (only through states seen above).
+    dist = {g: 0} if g in depth else {}
+    for _ in range(steps):
+        for s, moves in edges.items():
+            for prods, _ in moves.values():
+                for p in prods:
+                    if p in dist and dist.get(s, 99) > dist[p] + 1:
+                        dist[s] = dist[p] + 1
+    if s0 not in dist or dist[s0] > steps:
+        fail(f"{id}: the model reaches no route to the target in {steps} steps")
+        return
+    # Every accepted route: reagent sequences of exactly `steps` picks whose products keep a branch on the way.
+    sols: list[list[str]] = []
+
+    def walk(s: str, left: int, path: list[str]) -> None:
+        if s == g and left == 0:
+            sols.append(list(path))
+            return
+        if left == 0 or s not in edges:
+            return
+        for r in rids:
+            for p in edges[s][r][0]:
+                if dist.get(p, 99) <= left - 1:
+                    walk(p, left - 1, path + [r])
+                    break
+    walk(s0, steps, [])
+    if intended not in sols:
+        fail(f"{id}: the taught route {intended} is not one the model accepts ({sols})")
+    # Store only what a student can meet: the states on some accepted route (with all their moves),
+    # and the products of a first wrong step out of them (grading stops there).
+    on_path = {s for s in edges if dist.get(s, 99) + depth[s] <= steps}
+    # The taught route's rings, so a dead end can be explained by the taught step it breaks.
+    taught = [s0]
+    for i, r in enumerate(intended):
+        nxt_s = [p for p in edges[taught[-1]][r][0] if dist.get(p, 99) <= steps - i - 1]
+        taught.append(nxt_s[0])
+    keep = set(on_path) | {g}
+    moves_out: dict[str, dict] = {}
+    for s in sorted(on_path):
+        moves_out[s] = {}
+        for r in rids:
+            prods, why = edges[s][r]
+            keep |= set(prods)
+            mv: dict = {"to": prods}
+            if why:
+                lint_copy(f"{id} note {r}", why, CAPS["why"])
+                mv["note"] = why
+            elif prods and all(dist.get(p, 99) > steps - depth[s] - 1 for p in prods) and s in taught[:-1]:
+                k = taught.index(s)
+                remaining = list(intended[k:])
+                if r in remaining:
+                    remaining.remove(r)
+                # Every ring the step makes must break the same way, or the note would be true of one only.
+                notes = {lookahead_note(pr, remaining, g, taught[1:-1], r) for pr in prods}
+                ahead = notes.pop() if len(notes) == 1 else None
+                if not ahead and r == "desulf" and len(prods) == 1 and prods[0] in taught[:k + 1]:
+                    ahead = f"That takes the SO₃H off before the step it was blocking for, so the ring is back to {ring_name(prods[0])}."
+                if not ahead and depth[s] == steps - 1:
+                    ahead = LAST_STEP_NOTE
+                if ahead:
+                    lint_copy(f"{id} ahead {r}", ahead, CAPS["why"])
+                    mv["ahead"] = ahead
+            moves_out[s][r] = mv
+    order = sorted(keep, key=lambda x: (depth.get(x, 99), x))
+    key = {smi: f"s{i}" for i, smi in enumerate(order)}
+    spec = {
+        "kind": "route", "id": id, "node": node, "conceptIds": list(concepts), "levels": [level],
+        "prompt": prompt, "brief": brief,
+        "start": key[s0], "goal": key[g], "steps": steps,
+        "reagents": [{"id": r, "text": t, "group": grp} for r, t, grp in ROUTE_REAGENTS],
+        "states": {key[smi]: {"smiles": smi, "figure": figure(smi), **({"name": start[1]} if smi == s0 else {"name": goal[1]} if smi == g else {})} for smi in order},
+        "moves": {key[s]: {r: {**mv, "to": [key[p] for p in mv["to"]]} for r, mv in rs.items()} for s, rs in moves_out.items()},
+        "toGoal": {key[s]: dist[s] for s in order if s in dist},
+        "solutions": sols,
+        "intended": intended,
+    }
+    POOLS.setdefault(node, []).append({
+        "id": id, "item": {"kind": "route", "spec": spec}, "explanation": explanation,
+        "provenance": provenance + f" Accepted routes found by the model: {len(sols)}.", "placeholder": True,
+    })
+
+
+def synthesis_routes() -> None:
+    """The plan's three u3-synthesis gaps plus three more (10 Dec), as route questions (Q12). Easier first: the two-step routes, then the three-step ones."""
+    node, sec = "u3-synthesis", "16.11"
+    route(node, "u3-syn-route-acylnitro",
+          "Make 3-nitroacetophenone from benzene in two steps. Pick each step's reagents.",
+          "The acetyl group is meta to the NO₂. Ask which group must go on first.",
+          (S("benzene"), N("benzene")), ("CC(=O)c1cccc([N+](=O)[O-])c1", "3-nitroacetophenone", "1-(3-nitrophenyl)ethan-1-one"),
+          2, ["ac", "no2"],
+          "Acylate first, then nitrate. The acetyl group is a meta director, so the NO₂ lands meta to it. Nitrating first fails, since Friedel-Crafts does not work on nitrobenzene.",
+          prov("every step run through Rules 1, 2 and 4 and the Friedel-Crafts failure convention", sec, ROUTE_CONV), 2)
+    route(node, "u3-syn-route-nitroacid",
+          "Make 4-nitrobenzoic acid from toluene in two steps. Pick each step's reagents.",
+          "The NO₂ is para to the COOH, and COOH sends groups meta. Direct while the group is still CH₃.",
+          (S("toluene"), N("toluene")), ("O=C(O)c1ccc([N+](=O)[O-])cc1", "4-nitrobenzoic acid"),
+          2, ["no2", "kmno4"],
+          "Nitrate while the CH₃ still sends groups ortho and para, take the para product, then oxidise the CH₃ to COOH with KMnO₄. Oxidising first gives benzoic acid, which sends the NO₂ meta.",
+          prov("every step run through Rules 1 and 2 and the benzylic oxidation edit; para taken from the o/p pair", sec, ROUTE_CONV), 2)
+    # 10 Dec 2026 (critic round 3: three routes against Chad's Prep 18.7's worked set): a cation shift to dodge,
+    # a meta director that has to come off, and a blocking group for a pure ortho product.
+    route(node, "u3-syn-route-propyl",
+          "Make propylbenzene from benzene in two steps. Pick each step's reagents.",
+          "A propyl cation shifts before it bonds. An acyl cation does not.",
+          (S("benzene"), N("benzene")), ("CCCc1ccccc1", "propylbenzene"),
+          2, ["etco", "zn"],
+          "Acylate with CH₃CH₂COCl and AlCl₃, then turn the C=O into CH₂ with Zn(Hg) and HCl. The acyl cation cannot shift, so the chain stays straight. CH₃CH₂CH₂Cl would shift to a 2° cation and give isopropylbenzene.",
+          prov("every step run through Rule 4 (Friedel-Crafts with one shift) and the C=O to CH2 edit", sec, ROUTE_CONV), 2)
+    route(node, "u3-syn-route-bromoaniline",
+          "Make 3-bromoaniline from benzene in three steps. Pick each step's reagents.",
+          "Br is meta to the NH₂, and NH₂ sends groups ortho and para. Which group points meta first.",
+          (S("benzene"), N("benzene")), ("Nc1cccc(Br)c1", "3-bromoaniline"),
+          3, ["no2", "br", "sn"],
+          "Nitrate, brominate while the NO₂ still sends Br meta, then reduce the NO₂ to NH₂. The amine goes on last, because it would steer every step after it toward ortho and para.",
+          prov("every step run through Rules 1 and 2 and the nitro reduction edit", sec, ROUTE_CONV), 3)
+    route(node, "u3-syn-route-bromopropyl",
+          "Make 1-bromo-3-propylbenzene from benzene in three steps. Pick each step's reagents.",
+          "Br is meta to the propyl group, and a propyl group sends groups ortho and para.",
+          (S("benzene"), N("benzene")), ("CCCc1cccc(Br)c1", "1-bromo-3-propylbenzene"),
+          3, ["etco", "br", "zn"],
+          "Acylate, brominate while the C=O still sends Br meta, then turn the C=O into CH₂ with Zn(Hg) and HCl. Reducing before brominating leaves a propyl group, which sends Br ortho and para.",
+          prov("every step run through Rules 1, 2 and 4 and the C=O to CH2 edit", sec, ROUTE_CONV), 3)
+    route(node, "u3-syn-route-block",
+          "Make pure 2-bromotoluene from toluene in three steps. Pick each step's reagents.",
+          "Br₂ alone gives ortho and para together. Hold the para seat with a group that comes off.",
+          (S("toluene"), N("toluene")), ("Cc1ccccc1Br", "2-bromotoluene", "1-bromo-2-methylbenzene"),
+          3, ["so3", "br", "desulf"],
+          "Sulfonate, so SO₃H takes the para seat. Brominate, and both groups send Br to the seat beside the CH₃. Then hot dilute acid takes the SO₃H off, leaving only the ortho product.",
+          prov("every step run through Rules 1, 2 and 4 and desulfonation; a step giving two rings is not used", sec, ROUTE_CONV + "; " + PARA_CONV),
+          3, concepts=("protecting_group_strategy",), pure=True)
+    # Produce order, easier first: the two-step drawing, the three routes, then the three-step drawing last.
+    pool = POOLS[node]
+    routes = [e for e in pool if e["item"]["kind"] == "route"]
+    for e in routes:
+        pool.remove(e)
+    at = [i for i, e in enumerate(pool) if e.get("id") == "u3-syn-draw-pentyl"]
+    if len(at) != 1:
+        fail("synthesis_routes: u3-syn-draw-pentyl not found")
+        return
+    pool[at[0]:at[0]] = routes
+
+
+def dec04_hetero_draw() -> None:
+    """The plan's u3-het-draw (5 Dec 2026): the major product of one substitution, the site from the ring-N walk."""
+    node = "u3-hetero-eas"
+    pyrrole = "c1cc[nH]c1"
+    c2, c3 = ring_n_sigma_forms(pyrrole, ring_c_at(pyrrole, 2)), ring_n_sigma_forms(pyrrole, ring_c_at(pyrrole, 3))
+    best, other = (2, 3) if c2["total"] > c3["total"] else (3, 2)
+    ans = attach(pyrrole, ring_c_at(pyrrole, best), "Br")
+    miss = attach(pyrrole, ring_c_at(pyrrole, other), "Br")
+    draw(node, "u3-het-draw", "Pyrrole takes one Br at its best carbon. Draw the product.",
+         "Pick the carbon whose cation has more forms, then put the Br there.",
+         structure(pyrrole, "pyrrole", "pyrrole"),
+         ans, "2-bromo-1H-pyrrole",
+         f"Attack at C2 gives a cation with {c2['total']} forms and attack at C3 only {c3['total']}, so the Br goes on C2, next to the N.",
+         "Number from the N: C2 is the carbon beside it. Keep the N-H.",
+         "Same method as on benzene: attack each carbon, count the cation's forms, and the site with more forms wins. For pyrrole that is C2, beside the N.",
+         prov_het(f"ring-N walk on pyrrole: C2 {c2['total']} forms, C3 {c3['total']}; product built with RDKit"),
+         [("c3", miss, "3-bromo-1H-pyrrole", f"That is attack at C3, whose cation has only {c3['total']} forms. C2 attack spreads the + further.")],
+         level=3, concepts=("resonance_delocalisation",))
+
+
+def dec04_quiz_b_mech() -> None:
+    """The plan's u3-qb-mech, as a pick-the-drawn-structure item (owner default Q11: charged drawings stay picked, not drawn)."""
+    sec = "16.2"
+    bn = "N#Cc1ccccc1"
+    m = mol(bn)
+    r = substituents(bn)[0][0]
+    meta = sigma_at(bn, "meta")
+    para = sigma_at(bn, "para")
+    good_plus = [p for p in meta["plus_carbons"] if relation(m, meta["attack"], p) == "para"][0]
+    good = meta["form_smiles"][good_plus]
+    ipso = para["form_smiles"].get(r)
+    prod = only_one(eas_major(bn, "Br"), "u3-qb-mech product")
+    ok = ipso is not None and canon(ipso) not in {canon(x) for x in meta["form_smiles"].values()} and r not in meta["plus_carbons"]
+    mcq(QB, "u3-qb-mech", "Br₂ and FeBr₃ attack benzonitrile at meta. Pick a form of the step 1 cation.",
+        [("ok", "+ straight across from the new C-Br", "The ring's pi pair bonds to Br+, and the + lands ortho and para to that carbon. This is one of the three forms."),
+         ("ipso", "+ on the carbon holding the CN", "That form belongs to para attack. A meta attack never puts the + beside the CN group."),
+         ("prod", "The neutral ring with Br on it", "That is the product after step 2, when a base takes the H+ off the sp3 carbon and the ring is restored.")],
+        "ok" if ok else None, "ok",
+        "Step 1 of EAS makes the cation: the new C-Br carbon goes sp3 and the + spreads to the carbons ortho and para to it. Draw all three forms. Step 2 removes the H+ and gives the neutral product.",
+        prov(f"sigma complex walk on benzonitrile: meta attack + carbons {meta['plus_carbons']}, never the CN carbon {r}; product by Rule 2", sec),
+        structure(bn, N("benzonitrile") if "benzonitrile" in C else "benzonitrile", "benzonitrile + Br₂, FeBr₃", marks=[meta["attack"]]),
+        tiles={"ok": named(good, "a meta-attack form", check=False),
+               "ipso": named(ipso or good, "+ beside the CN", check=False),
+               "prod": named(prod, "3-bromobenzonitrile")},
+        level=2, concepts=("resonance_delocalisation",))
+
+
+# 5 Dec 2026 (orgo2-dec04, piece units-2-3): the plan's chosen 20-question unit exam (UNIT-3-PLAN "Unit exam
+# sources"), one list per stage so the run interleaves them and ends on Stage D's route question. Side quests stay
+# off the base exam, as the owner's 24 Oct rule asks: the plan's u3-bbr-propyl and u3-bir-anisole are lent by their
+# side quests through EXAM_LENDS (beats/practice/pools.ts) only when a syllabus covers them. Swaps from the plan,
+# each reversible: u3-acyl-draw-chloro, u3-ch2-draw and u3-exam-space-u1-allylic were never built, and
+# u3-exam-match-toluene sits in U3_UNWIRED, so u3-halo-pxylene, u3-ch2-wk, u3-dir-compete, u3-syn-isomer,
+# u3-flip-draw-mcba and the route question u3-syn-route-bromoaniline fill their places.
+EXAM_SOURCES = [
+    ["u3-dir-ladder-rate", "u3-aren-anisole", "u3-dir-why-nitro", "u3-dir-compete", "u3-two-draw-agree"],
+    ["u3-alk-neopentyl", "u3-acyl-fails", "u3-nit-second", "u3-sul-formula", "u3-halo-pxylene"],
+    ["u3-ch2-why", "u3-box-tbu", "u3-nred-dinitro", "u3-ch2-wk"],
+    ["u3-blk-anisole", "u3-seq-mnba", "u3-syn-propylaniline", "u3-syn-isomer", "u3-flip-draw-mcba", "u3-syn-route-bromoaniline"],
+]
+SIDE_QUESTS = ("u3-hetero-eas", "u3-gk", "u3-benzylic-br", "u3-birch")
+
+
+def check_exam() -> None:
+    def eid(e: dict) -> str:
+        return e["beat"]["id"] if e.get("__match__") else e["id"]
+    where = {eid(e): node for node, pool in POOLS.items() for e in pool}
+    flat = [x for group in EXAM_SOURCES for x in group]
+    if len(flat) != 20 or len(set(flat)) != 20:
+        fail("U3_EXAM_SOURCES must be 20 distinct ids")
+    for x in flat:
+        node = where.get(x)
+        if node is None or node == "u3-exam":
+            fail(f"exam id {x} is not a played pool entry")
+        elif node in SIDE_QUESTS:
+            fail(f"exam id {x} is from the side quest {node}")
+
+
 def build() -> None:
     run_class_fixtures()
     node_arenium()
@@ -4082,6 +4615,7 @@ def build() -> None:
     node_sequencing()
     node_seq_flip()
     node_synthesis()
+    synthesis_routes()
     node_fc_alkyl()
     node_benzylic_br()
     node_benzylic_ox()
@@ -4091,12 +4625,16 @@ def build() -> None:
     quiz_b()
     quiz_c()
     quiz_d()
+    dec04_hetero_draw()
+    dec04_quiz_b_mech()
     # Quiz B mixes its ideas: no more than three Friedel-Crafts items in a row, production last.
     reorder(QB, ["u3-qb-reagent", "u3-qb-start", "u3-qb-why-acyl", "u3-qb-sulfo-back", "u3-qb-space-u1-shift",
-                 "u3-qb-space-directing", "u3-qb-fc-fails", "u3-qb-draw-acyl"])
+                 "u3-qb-space-directing", "u3-qb-fc-fails", "u3-qb-mech", "u3-qb-draw-acyl"])
     check_names()
+    check_exam()
     for node, entries in POOLS.items():
-        cap = 14 if node == "u3-directing" else 12  # directing carries the reasoning pass, the unit's hardest transfer
+        # directing carries the reasoning pass, the unit's hardest transfer; synthesis carries six route questions (10 Dec)
+        cap = 14 if node in ("u3-directing", "u3-synthesis") else 12
         # 30 Nov: the plan's split moved the two flip routes to u3-seq-flip, leaving u3-sequencing four pool
         # items. Its lesson also plays two authored MCQs, a board and a synthesis gap (beats/), so four stands.
         floor = 4 if node == "u3-sequencing" else 6
@@ -4184,6 +4722,8 @@ def emit() -> str:
     lessons = [n for n in POOLS if n != "u3-exam"]
     out += emit_table("U3_POOLS", lessons, "/** Lesson pools keyed by map node id. Each lesson plays its MCQs, and u3-directing its ladder and board too (beats/practice/pools.ts). */")
     out += emit_table("U3_UNWIRED", ["u3-exam"], "/** Ladders and boards drafted for the checkpoint. Nothing plays them yet: see the header. */")
+    out.append("/** The Unit 3 exam's 20 chosen entries (UNIT-3-PLAN, 5 Dec 2026), one list per stage, never a side quest. */")
+    out.append("export const U3_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze(" + ts(EXAM_SOURCES) + ");\n")
     out.append("/** The drawing beside each MCQ, keyed by beat id. */")
     out.append("export const U3_VISUALS: Readonly<Record<string, McqVisual>> = " + ts(VISUALS) + ";\n")
     out.append("/** Drawn options, keyed by beat id then option id. All or nothing per beat. */")

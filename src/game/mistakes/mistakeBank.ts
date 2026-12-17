@@ -17,7 +17,13 @@
  * it (`fixedAt`) but keeps the row, so the why the student gave survives.
  */
 
-export type MistakeKind = "mcq" | "draw";
+/**
+ * What sort of question a row is. "mcq" and "draw" come from the seven-slot
+ * lessons. "pool" is any other question from a practice run or a lesson with
+ * parts (put in order, match, type a number, read a spectrum, plan a route):
+ * it is replayed whole, the same way a drawing is.
+ */
+export type MistakeKind = "mcq" | "draw" | "pool";
 
 /** The four honest reasons, in the order the practice screen offers them. */
 export const WHY_OPTIONS = [
@@ -68,6 +74,11 @@ export const MISTAKE_KEY = "blueberry.mistakes.bank.v1";
 export const MISTAKE_CAP = 200;
 
 export const keyFor = (kind: MistakeKind, id: string): string => `${kind}:${id}`;
+
+/** Whether the bank holds this question as a mistake not yet fixed. */
+export function isOpen(snapshot: MistakeSnapshot, key: string): boolean {
+  return snapshot.entries.some((entry) => entry.key === key && entry.fixedAt === null);
+}
 
 export function openMistakes(snapshot: MistakeSnapshot): readonly BankedMistake[] {
   return snapshot.entries.filter((entry) => entry.fixedAt === null);

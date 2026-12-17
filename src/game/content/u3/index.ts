@@ -12,4 +12,4 @@
  * ladders; U3_UNWIRED (the second rate ladder and the two sequencing boards
  * since 23 Oct) is read by nothing but the suite: see the header of pools.ts.
  */
-export { U3_OPTION_TILES, U3_POOLS, U3_SORT_FIGURES, U3_UNWIRED, U3_VISUALS } from "./pools";
+export { U3_EXAM_SOURCES, U3_OPTION_TILES, U3_POOLS, U3_SORT_FIGURES, U3_UNWIRED, U3_VISUALS } from "./pools";

@@ -11,7 +11,7 @@
 
 import { describe, expect, it } from "vitest";
 import type { EconomyEvent } from "@blueberry/economy";
-import { PATHWAY_UNITS, checkpointNodeId } from "../demo/pathwayMap";
+import { PATHWAY_UNITS, checkpointNodeId, type PathwayUnit } from "../demo/pathwayMap";
 import { deriveMapPathway, statusOf } from "../tabs/pathway/pathwayState";
 import { trackWind, withBreakHints } from "../tabs/pathway/pathwayLayout";
 
@@ -119,19 +119,24 @@ describe("deriveMapPathway", () => {
   it("does not wall the track off behind a unit with no authored content", () => {
     // A unit whose nodes are all queued cannot be finished by a student, so it
     // must not stop the track: this is our authoring debt, not their progress.
-    const empty = PATHWAY_UNITS.find((unit) => unit.nodes.every((node) => node.playable === undefined));
+    // CHANGED 10 Dec 2026 (Unit 12 written): no real unit is empty between written ones any more, so this runs on a
+    // fixture map, today's map with Unit 12's lessons taken back out.
+    const map: readonly PathwayUnit[] = PATHWAY_UNITS.map((unit) =>
+      unit.id === "u12" ? { ...unit, nodes: unit.nodes.map(({ playable: _playable, ...node }) => node) } : unit,
+    );
+    const empty = map.find((unit) => unit.nodes.every((node) => node.playable === undefined));
     if (empty === undefined) return;
-    const index = PATHWAY_UNITS.indexOf(empty);
+    const index = map.indexOf(empty);
     // Every unit before it finished, checkpoints included (owner, 2026-10-01:
     // the checkpoint gates the next unit; the checkpoint clears were added).
-    const before = PATHWAY_UNITS.slice(0, index).flatMap((unit) => {
+    const before = map.slice(0, index).flatMap((unit) => {
       const lessons = unit.nodes.filter((node) => node.kind !== "branch" && node.playable !== undefined).map((node) => node.id);
       return lessons.length === 0 ? lessons : [...lessons, checkpointNodeId(unit.id)];
     });
-    const status = deriveMapPathway(PATHWAY_UNITS, before.map((id) => cleared(id)));
+    const status = deriveMapPathway(map, before.map((id) => cleared(id)));
     // Owner 2026-10-20: the unit to check is the first one AFTER the empty unit that has authored
     // content, since an empty unit right behind it would be queued for the same reason.
-    const after = PATHWAY_UNITS.slice(index + 1).find((unit) => unit.nodes.some((node) => node.playable !== undefined));
+    const after = map.slice(index + 1).find((unit) => unit.nodes.some((node) => node.playable !== undefined));
     expect(after, "no unit with authored content follows the first empty unit: give this test a fixture map").toBeDefined();
     if (after === undefined) return;
     const reachable = after.nodes.some((node) => statusOf(status, node.id).state !== "locked");

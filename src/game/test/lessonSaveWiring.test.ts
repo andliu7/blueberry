@@ -19,7 +19,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BeatRunner } from "../beats/BeatRunner";
-import { lessonPoolItems, planLesson, reportStep, startRun } from "../beats/template";
+import { BADGE_LABEL, lessonPoolItems, lessonQuestionTotal, planLesson, reportStep, startRun } from "../beats/template";
 import { practicePool } from "../beats/practice/pools";
 import { answerProblem, startPracticeRun } from "../beats/practice/run";
 import { saveKey, saveLesson, savePractice } from "../resume/lessonSave";
@@ -84,7 +84,7 @@ describe("a practice node keeps its save through the lesson runner's mount", () 
     act(() => root.render(createElement(BeatRunner, { node, onExit: () => {}, reducedMotion: true })));
     await settle(promptUp);
     expect(window.localStorage.getItem(saveKey(node))).not.toBeNull();
-    expect(host.textContent).toContain("1 problem done");
+    expect(host.textContent).toContain("1 problem completed");
     expect(promptUp()).toBe(true);
   });
 });
@@ -113,7 +113,11 @@ describe("a lesson saved inside its drawings reopens on the next drawing", () =>
     act(() => root.render(createElement(BeatRunner, { node, onExit: () => {}, reducedMotion: true })));
     await settle(promptUp);
     expect(promptUp()).toBe(true);
-    expect(host.textContent).toContain(`${before + 1} questions done and saved`);
+    // The count says how far through the whole lesson, and the parts list marks the one they stopped in (15 Dec).
+    expect(host.textContent).toContain(`${before + 1} of ${lessonQuestionTotal(plan)} questions completed`);
+    const here = host.querySelector('.resume-steps [aria-current="step"]');
+    expect(here?.textContent).toContain(BADGE_LABEL[plan.steps[at]!.beat.kind]);
+    expect(host.querySelectorAll('.resume-steps [data-state="done"]').length).toBe(at);
 
     act(() => (host.querySelector('[data-resume="continue"]') as HTMLButtonElement).click());
     const next = (draws[1]!.item as { beat: { prompt: string } }).beat.prompt;

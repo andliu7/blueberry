@@ -91,7 +91,7 @@ export function ProblemView({ problem, locked, onSubmit, onSkip }: ProblemViewPr
       return (
         <div className="flex flex-1 flex-col justify-center rounded-2xl border border-dashed border-bb-border p-4 text-scale-sm text-bb-muted-foreground">
           <p>
-            This one asks you to draw a structure. Drawing is not built yet, so skip this question. It will not count against you.
+            Drawing structures is not built yet. Skipping will not count against you.
           </p>
           <Press variant="secondary" className="mt-3 self-start" onClick={onSkip} disabled={locked}>
             Skip this one
@@ -373,8 +373,8 @@ function NumericInput({
       </div>
       <p className="text-scale-xs text-bb-muted-foreground">
         {unitHint === null
-          ? "Sig figs count here, so keep the ones the question gives you."
-          : `Sig figs count here, so keep the ones the question gives you. The unit goes in the second box, ${unitHint} for this one.`}
+          ? "Keep the sig figs the question gives you."
+          : `Keep the sig figs the question gives you. Unit goes in the second box: ${unitHint}.`}
       </p>
       <div className="lesson-action">
       {/* THE FRAME THE S3 JUDGE SAW. This is the button the carry was about,

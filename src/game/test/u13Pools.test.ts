@@ -30,17 +30,24 @@ import { PATHWAY_UNITS, checkpointNodeId, pathwayNode } from "../demo/pathwayMap
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
 
 /**
- * u13-fischer, u13-anomers and u13-quiz-a are HELD (2 Dec 2026): the plan says they wait on owner question 10, which
- * has no proposal, so the sign-off default is "not built". They stay stubs on the map with no pool.
+ * u13-fischer, u13-anomers and u13-quiz-a were held on owner question 10 (2 Dec 2026). The owner default (5 Dec 2026)
+ * draws Fischer and Haworth projections, so they are built. u13-periodic (Jackson and Hudson 1937) and the five side
+ * quests come from scripts/u13_dec04.py.
  */
-const HELD = ["u13-fischer", "u13-anomers", "u13-quiz-a"];
-
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
+  "u13-fischer": 9,
   "u13-hemiacetal": 7,
+  "u13-anomers": 6,
   "u13-mutarotation": 6,
   "u13-glycoside": 7,
+  "u13-protect": 6,
   "u13-reduction": 6,
   "u13-oxidation": 8,
+  "u13-tests": 6,
+  "u13-periodic": 8,
+  "u13-kiliani": 6,
+  "u13-wohl": 6,
+  "u13-osazone": 6,
 };
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
@@ -50,16 +57,17 @@ const LESSON_NODES = Object.keys(EXPECTED_SIZES);
  * shape, each a map node with role "quiz" whose own pool plays as one run. MCQs only (a sugar drawing answer needs
  * wedges graded, overview question 11), so no quiz ends on a drawing.
  */
-const QUIZ_SIZES: Readonly<Record<string, number>> = { "u13-quiz-b": 7, "u13-quiz-c": 7 };
-/** Spaced items from an earlier section of this unit. Quiz B has none while Stage A is held. */
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u13-quiz-a": 6, "u13-quiz-b": 9, "u13-quiz-c": 7 };
+/** Spaced items from an earlier section of this unit. */
 const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
+  "u13-quiz-b": ["u13-qb-space-dl"],
   "u13-quiz-c": ["u13-qc-space-tollens", "u13-qc-space-count"],
 };
 
 const TOPIC_STAND_INS = ["structure_and_bonding", "carbonyl_chemistry", "nucleophilic_addition_oxygen"];
 
-/** Map nodes with no pool yet: u13-periodic waits on a cited sugar rule; the side quests wait on the owner. */
-const UNBUILT = ["u13-periodic", "u13-protect", "u13-tests", "u13-kiliani", "u13-wohl", "u13-osazone", ...HELD];
+/** Map nodes with no pool yet: none since 5 Dec 2026. */
+const UNBUILT: readonly string[] = [];
 
 /** Lessons whose pool holds a ladder or a match board, and the step it must fill. */
 const POOL_STEPS: Readonly<Record<string, string>> = {
@@ -85,6 +93,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route, 5 Dec 2026) are written by scripts/u3_pools.py only
+      throw new Error("unexpected route item in this unit pool");
     case "draw":
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -102,7 +112,7 @@ function everyFigure(): readonly { readonly where: string; readonly figure: Figu
 }
 
 describe("u13 draft pools", () => {
-  it("covers exactly the authored Unit 10 nodes, at the authored sizes", () => {
+  it("covers exactly the authored Unit 13 nodes, at the authored sizes", () => {
     const sizes = Object.fromEntries(Object.entries(U13_POOLS).map(([node, pool]) => [node, pool.length]));
     expect(sizes).toEqual({ ...EXPECTED_SIZES, ...QUIZ_SIZES });
   });
@@ -135,13 +145,35 @@ describe("u13 draft pools", () => {
     for (const [, entry] of entries) {
       expect(entry.explanation.trim(), entry.id).not.toBe("");
       expect(entry.provenance, entry.id).toContain("scripts/u13_pools.py");
-      expect(entry.provenance, entry.id).toMatch(/OpenStax Organic Chemistry ch\. 25, section 25\.[2356]/);
+      expect(entry.provenance, entry.id).toMatch(/OpenStax Organic Chemistry ch\. 25, section 25\.[23568]/);
     }
   });
 
-  it("passes the easy MCQ authoring rules, unchanged", () => {
+  /**
+   * CHANGED 13 Dec 2026, owner's rule after playing u13-hemiacetal: an MCQ prompt asks ONE question ("How many atoms
+   * form the ring?"), where it used to be a statement and a "Pick ..." instruction. The shared voice lint bans every
+   * question mark (it was written for explanations, to stop rhetorical questions), so that one rule is set aside here
+   * for the PROMPT only. Every other rule still runs on the prompt, and every rule still runs on each option's
+   * explanation and on the brief. scripts/u13_pools.py (lint_copy) holds the prompt to exactly one question mark, at
+   * its end, and the test below pins the same shape.
+   */
+  it("passes the easy MCQ authoring rules, with a question allowed as the prompt", () => {
     expect(mcqs.length).toBeGreaterThan(0);
-    expect(mcqAuthoringViolations(mcqs)).toEqual([]);
+    const violations = mcqAuthoringViolations(mcqs).filter(
+      (violation) => !(violation.rule.startsWith("prompt: ") && violation.rule.includes("no rhetorical questions")),
+    );
+    expect(violations).toEqual([]);
+  });
+
+  it("asks one question in every MCQ prompt, with no Pick instruction and American spelling", () => {
+    for (const beat of mcqs) {
+      expect(beat.prompt.endsWith("?"), beat.id).toBe(true);
+      expect(beat.prompt.split("?").length - 1, beat.id).toBe(1);
+      expect(/\bpick\b/i.test(beat.prompt), beat.id).toBe(false);
+    }
+    // Question ids keep their old spelling (saved progress keys on them), so they are left out of the check.
+    const all = JSON.stringify([U13_POOLS, U13_VISUALS, U13_OPTION_TILES]).replace(/u13-[a-z0-9-]+/g, "");
+    expect(/centre|oxidis|favour|colour|catalyse|hydrolyse/i.test(all)).toBe(false);
   });
 
   it("gives every lesson node at least one graded MCQ", () => {
@@ -182,7 +214,7 @@ describe("u13 draft pools", () => {
 });
 
 describe("u13 pools are reachable", () => {
-  it("keys every lesson pool to a real Unit 10 map node", () => {
+  it("keys every lesson pool to a real Unit 13 map node", () => {
     for (const node of LESSON_NODES) expect(pathwayNode(node)?.id, node).toBe(node);
   });
 

@@ -272,7 +272,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "preview",
     label: "Chapter 9",
-    title: "A peek at Orgo II",
+    title: "Orgo II preview",
     optional: false,
     checkpoint: null,
     lessons: [

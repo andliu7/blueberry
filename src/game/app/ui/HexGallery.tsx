@@ -211,12 +211,12 @@ export default function HexGallery() {
               <div className="flex justify-center"><NodeSample state="current" aromatic>{BULB}</NodeSample></div>
               <div className="hx-pop">
                 <p className="hx-pop__eyebrow">Step 2 of 18</p>
-                <p className="hx-pop__title">Rank carbocation stability</p>
+                <p className="hx-pop__title">Carbocation stability</p>
                 <button type="button" className="btn3d btn3d--block hx-pop__start" onClick={count}>Start</button>
               </div>
               <div className="hx-pop">
                 <p className="hx-pop__eyebrow">Step 2 of 18</p>
-                <p className="hx-pop__title">Rank carbocation stability</p>
+                <p className="hx-pop__title">Carbocation stability</p>
                 <button type="button" className="btn3d btn3d--block hx-pop__start is-pressed" onClick={count}>Start</button>
               </div>
             </div>
@@ -259,7 +259,7 @@ export default function HexGallery() {
             </Cell>
           </div>
           <div className="overflow-hidden rounded-2xl">
-            <AnswerTray tone="right" title="Nice!" combo={3} actionLabel="Continue" onAction={count}>
+            <AnswerTray tone="right" title="Nice" combo={3} actionLabel="Continue" onAction={count}>
               <p>The tray docks in the footer's place; its key is the same rounded family.</p>
             </AnswerTray>
           </div>

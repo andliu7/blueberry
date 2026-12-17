@@ -216,12 +216,12 @@ const FREE_REASON: Readonly<Record<NodeKind, string>> = Object.freeze({
   branch: "This one costs no charge.",
   quiz: "This one costs no charge.",
   review: "Review never costs charge.",
-  tutorial: "So is every intro lesson. Getting started never costs charge.",
-  intro: "So is the tutorial. Getting started never costs charge.",
+  tutorial: "So is every intro lesson.",
+  intro: "So is the tutorial.",
 });
 
 /** docs/ECONOMY.md, Charge rule 2. The one sentence this surface exists to carry. */
-const MISTAKES_PROMISE = "Wrong answers cost nothing. Take as many tries as you need.";
+const MISTAKES_PROMISE = "Wrong answers cost nothing.";
 
 /** Rule 2 still holds in a Challenge, but the retries do not. */
 const CHALLENGE_PROMISE = "Wrong answers cost nothing, but in a Challenge the first miss ends the run.";
@@ -231,7 +231,7 @@ const CHALLENGE_PROMISE = "Wrong answers cost nothing, but in a Challenge the fi
  * have just run out, and the obvious explanation is that being wrong drained
  * it. It did not.
  */
-const MISTAKES_PROMISE_EMPTY = "None of it went on wrong answers. Being wrong has never cost you charge.";
+const MISTAKES_PROMISE_EMPTY = "Wrong answers never cost charge.";
 
 /** "in 9 days", "tomorrow", "today". Reads as a date rather than a count. */
 function whenExam(daysLeft: number): string {
@@ -341,7 +341,7 @@ export function chargeGateModel(snapshot: EconomySnapshot, node: ChargeGateNode)
       state: "exam",
       after: before,
       headline: examHeadline(examDaysLeft ?? 0),
-      line: "Charge is switched off until your exam. Take on as much as you want.",
+      line: "Charge is off until your exam.",
       promise: "",
       primaryLabel: "Start",
       refill: null,
@@ -403,7 +403,7 @@ export function chargeGateModel(snapshot: EconomySnapshot, node: ChargeGateNode)
     // count is the one thing a row of pips cannot say on its own: a student
     // looking at a meter cannot tell which end of it is about to go.
     line: base.refund
-      ? `All ${cost} come back when you pass, so a clean run costs nothing.`
+      ? `All ${cost} come back when you pass.`
       : `You will have ${after} left, and it refills on its own.`,
     promise: node.challenge === true ? CHALLENGE_PROMISE : MISTAKES_PROMISE,
     primaryLabel: "Start",

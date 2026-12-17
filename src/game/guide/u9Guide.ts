@@ -161,7 +161,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "b",
     label: "Stage B",
-    title: "Halogens and alkyl groups",
+    title: "Halogenation and alkylation",
     optional: false,
     checkpoint: "u9-quiz-b",
     lessons: [
@@ -374,7 +374,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "c",
     label: "Stage C",
-    title: "The aldol",
+    title: "Aldol",
     optional: false,
     checkpoint: "u9-quiz-c",
     lessons: [
@@ -542,7 +542,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "d",
     label: "Stage D",
-    title: "The Claisen, and will it go?",
+    title: "Claisen and feasibility",
     optional: false,
     checkpoint: "u9-quiz-d",
     lessons: [

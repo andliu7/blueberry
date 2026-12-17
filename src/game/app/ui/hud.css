@@ -219,6 +219,10 @@
    cell beside it, and `leading-none` so the 44px box is the cell's height
    rather than the line box's. */
 .hud-value {
+  /* Every count in the top bar (streak, coins, energy) in the one display face.
+     The coin count had it from its own wrapper; the other two fell back to the
+     system font, which is why they looked different (owner, 14 Dec). */
+  font-family: var(--font-display);
   font-size: var(--hud-value-size);
   font-weight: var(--hud-value-weight);
   line-height: 1;

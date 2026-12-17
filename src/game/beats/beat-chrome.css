@@ -885,6 +885,10 @@ main:has(> * > .lesson-frame) {
   --tray-disc: var(--progress);
   --tray-disc-ink: var(--progress-ink);
   background: var(--tray-bg);
+  /* One type family for the whole tray (owner, 13 Dec 2026): the title was
+     already the display face, and the explanation used to fall back to the
+     system face beside it. */
+  font-family: var(--font-display);
   border-top: 2px solid var(--tray-line);
   /* Inside a lesson, foot-bleed (above) replaces the inline padding with the
      full-bleed gutter; this is the tray's own padding anywhere else. */
@@ -926,12 +930,25 @@ main:has(> * > .lesson-frame) {
 .answer-tray__title {
   color: var(--tray-ink);
 }
+/* THE EXPLANATION, QUIETER THAN THE TITLE (owner, 13 Dec 2026: "a bit greyer
+   and slightly fatter and perhaps slightly indented"). Muted ink instead of
+   the full foreground, weight 500 instead of 400, and a small left indent so
+   it hangs under the title. The muted ink still clears the 4.5:1 body floor
+   on all four tray surfaces, computed with the WCAG formula:
+     light, right  #465670 on #d7f5c0  6.27:1
+     light, wrong  #465670 on #ffe1e4  6.07:1
+     dark,  right  #a4b4ca on #1b3a22  5.95:1
+     dark,  wrong  #a4b4ca on #45182a  7.03:1
+   The label, the big answer and the Why key inside the body keep the tray's
+   own ink; only the running text goes grey. */
 .answer-tray__body {
   margin-top: 0.5rem;
+  padding-left: 0.5rem;
   max-height: 32vh;
   overflow-y: auto;
-  color: var(--bb-foreground);
+  color: var(--bb-muted-foreground);
   font-size: var(--text-scale-sm);
+  font-weight: 500;
   line-height: 1.45;
 }
 .answer-tray__body > * + * {
@@ -1224,5 +1241,88 @@ main:has(> * > .lesson-frame) {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
+  background: var(--bb-card);
+}
+
+/* ------------------------------------------------------------------ */
+/* The MCQ's quiet lines (owner, 13 Dec 2026; McqBeatView.tsx)          */
+/* ------------------------------------------------------------------ */
+
+/* THE IDLE NUDGE: one line of small grey text under the question, shown only
+   after the student has been idle. The row is always in the layout at a fixed
+   height and the words fade in, so the pictures below never move. The gap
+   above it is small because the row is usually empty. */
+.mcq-nudge {
+  height: 1.125rem;
+  margin: 0.25rem 0 -0.375rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-scale-xs);
+  line-height: 1.125rem;
+  color: var(--bb-muted-foreground);
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+.mcq-nudge[data-shown] {
+  opacity: 1;
+}
+
+/* THE "AGAIN" LABEL above a question that came back after a miss: a small
+   icon and the words, in the eyebrow style, on the line above the stem. */
+.mcq-retry {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.375rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* NUMBER CHIPS (owner, 13 Dec 2026; session.ts isTapToGrade)           */
+/*                                                                      */
+/* When every option is a bare number the options are one row of big    */
+/* round chips, and a tap grades at once. The row never wraps and never */
+/* scrolls: at most five chips, and they shrink evenly on a narrow      */
+/* phone before they would overflow. Each chip also wears the word-row  */
+/* option class, so the four looks (resting, right, wrong pick, other), */
+/* the press travel and the ruled-out look are the ones already drawn   */
+/* above; these rules only change the shape.                            */
+/* ------------------------------------------------------------------ */
+.number-chips {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0 0.75rem;
+}
+.option-card.number-chip {
+  flex: 0 1 5rem;
+  width: auto;
+  min-width: 3rem;
+  min-height: 0;
+  aspect-ratio: 1;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+/* The tick or the cross rides the chip's top right shoulder instead of
+   sitting in the text row, and the word Hint puts on a ruled-out option
+   hangs from the bottom edge. */
+.number-chip > .option-mark {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  margin: 0;
+}
+.number-chip > .option-out-mark {
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
   background: var(--bb-card);
 }

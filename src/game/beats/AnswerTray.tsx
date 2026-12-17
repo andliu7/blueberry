@@ -9,6 +9,13 @@
  * explanation and one key in the tray's own colour (CONTINUE, or whatever the
  * next step is). Owner direction 2026-10-15, item 2.
  *
+ * ONE TYPE FAMILY (owner, 13 Dec 2026). The title was in the rounded display
+ * face and the explanation under it in the system face, and it read as two
+ * fonts. The whole tray is now the display face. The explanation is set in
+ * the muted ink at a medium weight with a small left indent, so it reads as
+ * the quieter line that belongs under the title. The drawing and the measured
+ * contrast are in beat-chrome.css, at the tray's rules.
+ *
  * Accessibility: a right answer is a polite `status`, a wrong one an `alert`,
  * and focus moves to the key when the tray appears, so a keyboard user is one
  * Enter from moving on and a screen reader hears the verdict. Colour never
@@ -26,7 +33,7 @@ export type TrayTone = "right" | "wrong";
 
 export interface AnswerTrayProps {
   readonly tone: TrayTone;
-  /** Short and spoken: "Nice!", "Not quite". */
+  /** Short and spoken, with no exclamation mark (owner, 13 Dec 2026): "Nice", "Not quite". */
   readonly title: string;
   /** The explanation. Plain text or a few paragraphs. */
   readonly children?: ReactNode;

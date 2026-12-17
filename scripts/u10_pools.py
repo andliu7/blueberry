@@ -3438,7 +3438,11 @@ def build() -> None:
     node_azo()
     node_diazo_route()
     node_retro()
+    import u10_dec04  # 5 Dec 2026 (orgo2-dec04, piece units-10-13): the three route questions, then the chosen exam
+    u10_dec04.build_all(sys.modules[__name__])
     quizzes()
+    if not COLLECT:
+        u10_dec04.finish(sys.modules[__name__])
     check_names()
     for node, entries in POOLS.items():
         if not 6 <= len(entries) <= 12:
@@ -3524,6 +3528,9 @@ def emit() -> str:
     out.append("export const U10_VISUALS: Readonly<Record<string, McqVisual>> = " + ts(VISUALS) + ";\n")
     out.append("/** Drawn options, keyed by beat id then option id. All or nothing per beat. */")
     out.append("export const U10_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, NamedFigure>>>> = " + ts(TILES) + ";\n")
+    import u10_dec04
+    out.append("/** The unit exam's chosen 20, one list per stage, interleaved by beats/practice/pools.ts (UNIT-10-PLAN; scripts/u10_dec04.py). */")
+    out.append("export const U10_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze(" + ts(u10_dec04.EXAM_SOURCES) + ");" + chr(10))
     out.append("/** A drawing for every sort card, keyed by beat id then item id. */")
     out.append("export const U10_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, NamedFigure>>>> = " + ts(SORT_FIGURES) + ";\n")
     return "\n".join(out)

@@ -214,7 +214,7 @@ export function answer(question: string, state: AskState, topicLabel: (reaction:
   }
 
   if (has("xp")) {
-    return { kind: "text", text: state.xpToday === 0 ? "No XP yet today. A lesson is the quickest way to earn some." : `You've earned ${state.xpToday} XP today.`, link: { label: "Earn XP", to: "pathway" } };
+    return { kind: "text", text: state.xpToday === 0 ? "No XP yet today." : `You've earned ${state.xpToday} XP today.`, link: { label: "Earn XP", to: "pathway" } };
   }
 
   // A reaction's exact name (what a follow-up button sends) is that reaction, read no other way.
@@ -236,12 +236,12 @@ export function answer(question: string, state: AskState, topicLabel: (reaction:
 
   if (has("due", "review", "flashcards", "cards", "card")) {
     return state.cardsDue === 0
-      ? { kind: "text", text: "No cards are due today. You're caught up." }
-      : { kind: "text", text: `${plural(state.cardsDue, "card is", "cards are")} due today. A quick review keeps them fresh.`, link: { label: "Review cards", to: "cards" } };
+      ? { kind: "text", text: "No cards are due today." }
+      : { kind: "text", text: `${plural(state.cardsDue, "card is", "cards are")} due today.`, link: { label: "Review cards", to: "cards" } };
   }
 
   if (has("next", "study", "learn", "start", "lesson")) {
-    if (!state.hasCourse) return { kind: "text", text: "Pick a course first and I'll point you at lesson one.", link: { label: "Pick a course", to: "pathway" } };
+    if (!state.hasCourse) return { kind: "text", text: "Pick a course to get lesson one.", link: { label: "Pick a course", to: "pathway" } };
     if (state.nextLesson === null) return { kind: "text", text: "You've cleared every lesson on your path so far." };
     return { kind: "text", text: `Next up on your path: ${state.nextLesson}.`, link: { label: "Start it", to: "pathway" } };
   }

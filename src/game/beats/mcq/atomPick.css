@@ -1,0 +1,288 @@
+/*
+ * The look of a tap-the-atom question (owner, 14 Dec 2026): the card the
+ * molecule stands in, the glass markers that float on its atoms, and the line
+ * under the question that says which atom is selected.
+ *
+ * Used by: AtomPickCard.tsx (the card and the markers) and McqBeatView.tsx
+ * (the selected-atom line).
+ *
+ * CONTRAST, measured in the browser against the paper the drawing stands on
+ * (lesson/scheme.css: #fdfbf4 by day, #2c3151 by night). A marker has to be
+ * findable, so its rim is held to the 3 to 1 floor for a control's edge
+ * (WCAG 1.4.11). Measured 14 Dec 2026. Rim at rest, when another atom is
+ * selected, and after Check: 4.90 to 1 by day, 4.69 by night. Selected rim:
+ * 10.53 and 7.40. Right answer (a green fill, no rim): 3.85 and 4.16. Wrong
+ * pick (a red rim): 6.86 and 6.26.
+ *
+ * MOTION. Only the glass drifts, never the 44px button that takes the tap, and
+ * never the molecule. With reduced motion (the site setting, the system
+ * setting, or the screen's own flag) nothing drifts and the number does not
+ * flip.
+ */
+
+/* ------------------------------------------------------------------ */
+/* The card and the stage                                              */
+/* ------------------------------------------------------------------ */
+
+/* The card takes the room the answer list would have had, so the molecule is
+   the screen: the question above it, the molecule in open space, Check below. */
+.atom-card {
+  flex: 1 0 auto;
+  padding: 0.75rem 0.5rem 0.625rem;
+}
+
+/* The stage is exactly the shape of the part of the drawing it shows (the
+   ratio is set per question by AtomPickCard.tsx), so a marker placed by
+   percentage sits on its atom at every size. It is as wide as the card, unless
+   that would make it taller than the screen can spare: the 26rem is the top
+   bar, the question, the foot row and the Check bar together. */
+.atom-stage {
+  --atom-max-h: clamp(11rem, 100dvh - 26rem, 30rem);
+  position: relative;
+  /* Lets the markers below measure themselves against the stage's width. */
+  container-type: inline-size;
+  width: min(100%, calc(var(--atom-max-h) * (var(--atom-ratio))));
+  aspect-ratio: var(--atom-ratio);
+  margin: 0 auto;
+  color: var(--bb-foreground);
+}
+
+.atom-stage__figure,
+.atom-stage__markers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The one line on how the carbons are numbered, under the caption. */
+.atom-card__numbering {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--bb-muted-foreground);
+}
+
+/* ------------------------------------------------------------------ */
+/* A marker                                                            */
+/*                                                                     */
+/* The button is an invisible 44px disc centred on the atom: the tap   */
+/* target, which never moves and never shrinks. The glass is drawn     */
+/* inside it, and the glass is sized to the DRAWING: a little wider    */
+/* than the letter O on an oxygen, smaller on a bare carbon corner so  */
+/* the carbon's printed number beside it is not buried. One drawing    */
+/* unit in pixels arrives from AtomPickCard.tsx as a custom property.  */
+/* ------------------------------------------------------------------ */
+
+.atom-marker {
+  /* The four values a marker's look is made of. Each state below changes these and nothing else. */
+  --atom-rim: color-mix(in srgb, var(--bb-primary-ink) 72%, transparent);
+  --atom-rim-width: 2px;
+  --atom-tint: color-mix(in srgb, var(--bb-primary-bright) 18%, transparent);
+  --atom-shine: rgba(255, 255, 255, 0.8);
+  /* A carbon: 8 drawing units across, never under 26px or over 40px. */
+  --atom-glass: clamp(1.625rem, calc(var(--atom-unit, 4px) * 8), 2.5rem);
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* An oxygen: 11 units, enough to ring the letter O, up to the full 44px. */
+.atom-marker[data-element="O"] {
+  --atom-glass: clamp(1.875rem, calc(var(--atom-unit, 4px) * 11), 2.75rem);
+}
+
+/* By night a white highlight that strong would glare on the dark paper. */
+.dark .atom-marker {
+  --atom-shine: rgba(255, 255, 255, 0.3);
+}
+
+/* The glass: a see-through disc with a soft highlight high on its left
+   shoulder, a thin light line just inside its rim, and a little shadow under
+   it so it reads as floating above the molecule. The atom stays readable
+   through it. */
+.atom-marker__glass {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--atom-glass);
+  height: var(--atom-glass);
+  margin: calc(var(--atom-glass) / -2) 0 0 calc(var(--atom-glass) / -2);
+  box-sizing: border-box;
+  border: var(--atom-rim-width) solid var(--atom-rim);
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 62% 44% at 36% 24%, var(--atom-shine), transparent 72%),
+    var(--atom-tint);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--atom-shine) 70%, transparent),
+    0 3px 7px -2px rgba(20, 30, 80, 0.3);
+  -webkit-backdrop-filter: saturate(1.5) brightness(1.03);
+  backdrop-filter: saturate(1.5) brightness(1.03);
+  animation: atom-drift 4.8s ease-in-out infinite alternate;
+  /* Each marker starts at a different point of the drift, so they do not sway as one. */
+  animation-delay: calc(var(--atom-beat, 0) * -1.3s);
+  transition:
+    border-color var(--bb-dur-ui, 200ms) var(--bb-ease-ui, cubic-bezier(0.2, 0, 0, 1)),
+    transform var(--bb-dur-ui, 200ms) var(--bb-ease-ui, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* A slow wander of two or three pixels, like something small afloat. */
+@keyframes atom-drift {
+  from {
+    translate: -1.5px 2px;
+  }
+  50% {
+    translate: 2px -0.5px;
+  }
+  to {
+    translate: 0.5px -2.5px;
+  }
+}
+
+.atom-marker:hover:not([aria-disabled="true"]) .atom-marker__glass {
+  transform: scale(1.07);
+}
+.atom-marker:active:not([aria-disabled="true"]) .atom-marker__glass {
+  transform: scale(0.94);
+}
+.atom-marker:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+
+/* SELECTED: the marker fills with the selection color and its rim thickens,
+   and it stops drifting, so the choice sits still while the student reads it. */
+.atom-marker[data-state="picked"] {
+  --atom-rim: var(--bb-primary-ink);
+  --atom-rim-width: 3px;
+  --atom-tint: color-mix(in srgb, var(--bb-primary-bright) 46%, transparent);
+}
+.atom-marker[data-state="picked"] .atom-marker__glass {
+  transform: scale(1.1);
+  animation: none;
+}
+
+/* The others step back a little once one is selected: most of their tint and
+   some of their highlight go, but the rim stays whole, so every atom can still
+   be found and chosen instead. */
+.atom-stage__markers[data-picked] .atom-marker[data-state="rest"] {
+  --atom-tint: color-mix(in srgb, var(--bb-primary-bright) 8%, transparent);
+  --atom-shine: rgba(255, 255, 255, 0.5);
+}
+.dark .atom-stage__markers[data-picked] .atom-marker[data-state="rest"] {
+  --atom-shine: rgba(255, 255, 255, 0.18);
+}
+
+/* AFTER CHECK. Nothing drifts any more: the answer is in. */
+.atom-marker[aria-disabled="true"] {
+  cursor: default;
+}
+.atom-marker[aria-disabled="true"] .atom-marker__glass {
+  animation: none;
+}
+
+/* The right atom: a green fill with no rim (green is a fill in this product,
+   never a line), and the tick disc on its shoulder. */
+.atom-marker[data-state="answer"] {
+  --atom-rim: transparent;
+  --atom-tint: color-mix(in srgb, var(--good) 72%, transparent);
+}
+
+/* A wrong pick: red rim and a red wash, and the cross disc on its shoulder. */
+.atom-marker[data-state="chosen"] {
+  --atom-rim: var(--tray-bad-ink);
+  --atom-rim-width: 3px;
+  --atom-tint: color-mix(in srgb, var(--btn-danger) 40%, transparent);
+}
+
+/* Neither the answer nor the pick: an empty ring. */
+.atom-marker[data-state="other"] {
+  --atom-tint: transparent;
+  --atom-shine: transparent;
+}
+
+/* The atom Hint ruled out: a dashed, empty ring that cannot be chosen. */
+.atom-marker[data-out] {
+  --atom-tint: transparent;
+  --atom-shine: transparent;
+  cursor: not-allowed;
+}
+.atom-marker[data-out] .atom-marker__glass {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* The tick or the cross rides the top right shoulder of the glass. */
+.atom-marker > .option-mark {
+  position: absolute;
+  top: calc(50% - var(--atom-glass) / 2 - 0.5rem);
+  right: calc(50% - var(--atom-glass) / 2 - 0.5rem);
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* The selected-atom line under the question                           */
+/* ------------------------------------------------------------------ */
+
+/* Always in the layout at one height, empty until an atom is selected, so the
+   drawing below does not move when the words arrive. */
+.atom-label {
+  height: 1.75rem;
+  margin-top: 0.375rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.75rem;
+  color: var(--bb-primary-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The number tips in from above each time it changes, like one leaf of a flip clock. */
+.atom-label__number {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: atom-flip 260ms var(--bb-ease-ui, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+@keyframes atom-flip {
+  from {
+    opacity: 0;
+    transform: perspective(12rem) rotateX(88deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(12rem) rotateX(0deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: the markers stand still and the number just changes */
+/* ------------------------------------------------------------------ */
+
+.atom-stage__markers[data-still] .atom-marker__glass,
+html[data-motion="reduced"] .atom-marker__glass {
+  animation: none;
+  transition: none;
+}
+.atom-label[data-still] .atom-label__number,
+html[data-motion="reduced"] .atom-label__number {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .atom-marker__glass {
+    animation: none;
+    transition: none;
+  }
+  .atom-label__number {
+    animation: none;
+  }
+}

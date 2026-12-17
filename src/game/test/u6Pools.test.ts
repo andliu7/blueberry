@@ -31,6 +31,7 @@ import { CONCEPTS, TOPICS } from "@blueberry/curriculum";
 import { IR_SIGNAL_BOARD } from "../beats/match/boards";
 import { mcqAuthoringViolations } from "../beats/mcq/authoring";
 import { figuresOf, mcqOptionTiles, mcqVisualFor } from "../beats/mcq/mcqFigures";
+import { axisOf, plotValues } from "../beats/mcq/spectraPlot";
 import { lessonMcqBeats, planLesson } from "../beats/template";
 import { isExamRun, lessonPool, practicePool } from "../beats/practice/pools";
 import type { McqBeat } from "../beats/types";
@@ -53,17 +54,22 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   // 30 Nov 2026 (UNIT-6-PLAN): the five splitting items and the splitting board moved to u6-split, 12 to 6.
   "u6-hnmr": 6,
   "u6-cnmr": 8,
-  "u6-ms": 8,
+  // 5 Dec 2026 round 2: three fragmentation items (alpha cleavage, McLafferty, an isomer read off the plot).
+  "u6-ms": 11,
   "u6-2d": 6,
   "u6-uv": 6,
   // The seven lessons added 30 Nov 2026. u6-rxn-spectra is 4 generated entries plus 6 product questions.
-  "u6-split": 10,
-  "u6-shift": 7,
-  "u6-topicity": 6,
-  "u6-pieces": 7,
-  "u6-isomers": 7,
-  "u6-solve": 6,
-  "u6-rxn-spectra": 10,
+  // CHANGED 5 Dec 2026 (orgo2-dec04, piece units-6-7): each of shift, topicity, pieces, isomers, solve and
+  // rxn-spectra opens on a worked example; shift gains the ppm-range board and topicity its drawing.
+  // Round 2 adds two complex-splitting items (doublet of doublets, doublet of triplets).
+  "u6-split": 12,
+  "u6-shift": 9,
+  "u6-topicity": 8,
+  "u6-pieces": 8,
+  "u6-isomers": 8,
+  // Round 3 (10 Dec 2026): five structure-from-spectra drawings, no options and no data card.
+  "u6-solve": 12,
+  "u6-rxn-spectra": 11,
   // The three stage quizzes (30 Nov 2026, UNIT-6-PLAN Checkpoints: 7, 8 and 8 items) and the one exam-only item.
   "u6-quiz-a": 7,
   "u6-quiz-b": 8,
@@ -86,6 +92,8 @@ const LESSON_BOARDS: Readonly<Record<string, string>> = {
   "u6-split": "u6-exam-match-split",
   "u6-pieces": "u6-pc-match",
   "u6-solve": "u6-solve-order",
+  // 5 Dec 2026: the ppm-range board, order only (owner question 21).
+  "u6-shift": "u6-shift-board",
 };
 
 /** The drawings, one per lesson that has one (the plan's L3 items, played at level 2 like every unit's drawings). */
@@ -95,8 +103,12 @@ const LESSON_DRAWS: Readonly<Record<string, string>> = {
   "u6-pieces": "u6-pc-draw-ether",
   "u6-isomers": "u6-iso-draw",
   "u6-rxn-spectra": "u6-rx-draw-ketone",
+  // 5 Dec 2026: the topicity drawing, graded without stereo.
+  "u6-topicity": "u6-top-draw",
 };
-const SOLVE_DRAWS = ["u6-solve-tbuoh", "u6-solve-cumene"];
+// Round 3 (10 Dec 2026, critic): the worked example is a drawing now, and five unaided ones follow.
+const SPEC_DRAWS = ["u6-solve-spec-pentanone", "u6-solve-spec-butanone", "u6-solve-spec-ester", "u6-solve-spec-benzyl", "u6-solve-spec-acph"];
+const SOLVE_DRAWS = ["u6-solve-worked", "u6-solve-tbuoh", "u6-solve-cumene", ...SPEC_DRAWS];
 /** The quiz drawings: one in quiz A and B, two full structures in quiz C (the plan). */
 const QUIZ_DRAWS: Readonly<Record<string, readonly string[]>> = {
   "u6-quiz-a": ["u6-qa-draw"],
@@ -124,6 +136,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // content/u6/nmrProduct.ts: six play in u6-rxn-spectra since 30 Nov 2026
       return { id: entry.item.question.id, node: "u6-rxn-spectra" };
+    case "route": // route questions (beats/route, 5 Dec 2026) are written by scripts/u3_pools.py only
+      throw new Error("unexpected route item in this unit pool");
     case "draw":
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -355,7 +369,7 @@ describe("u6 match boards", () => {
   const boards = entries.flatMap(([, entry]) => (entry.item.kind === "match" ? [entry.item.board] : []));
 
   it("exist, so this block cannot pass vacuously", () => {
-    expect(boards.length).toBe(4);
+    expect(boards.length).toBe(5);
   });
 
   it("explain every pairing on every board", () => {
@@ -423,5 +437,120 @@ describe("u6 drawings", () => {
         expect((caption ?? "").toLowerCase().includes(right), `${beat.id}: caption "${caption}" names the answer`).toBe(false);
       }
     }
+  });
+});
+
+/*
+ * Round 2 (5 Dec 2026, orgo2-dec04 units-6-7): Unit 6 shows real spectra.
+ * scripts/u6_pools.py spectra_visual writes them; these pins hold the shape
+ * the card draws and the claims the prompts make about them.
+ */
+describe("u6 drawn spectra", () => {
+  // MCQ visuals sit in U6_VISUALS; a drawing carries its own on the beat.
+  const drawVisuals = entries.flatMap(([, e]) => (e.item.kind === "draw" ? [[e.item.beat.id, e.item.beat.visual] as const] : []));
+  const withSpectra = [...Object.entries(U6_VISUALS), ...drawVisuals].filter(([, v]) => v.kind !== "scheme" && v.spectra !== undefined);
+
+  const drawVisual = (id: string) => drawVisuals.find(([x]) => x === id)?.[1];
+
+  it("the worked structure example is a drawing under IR, 13C and 1H, with its steps before the answer", () => {
+    const v = drawVisual("u6-solve-worked")!;
+    expect(v.kind).toBe("structure");
+    if (v.kind === "scheme") return;
+    expect(v.spectra?.panels.map((p) => p.kind)).toEqual(["ir", "c13", "h1"]);
+    expect(v.steps?.length).toBe(6);
+    for (const id of ["u6-pc-worked", "u6-iso-worked", "u6-rx-worked", "u6-shift-worked", "u6-top-worked"]) {
+      const w = U6_VISUALS[id]!;
+      expect(w.kind !== "scheme" && (w.steps?.length ?? 0) >= 3, id).toBe(true);
+    }
+  });
+
+  it("at least twenty questions draw spectra, every value on its axis, every 1H integration summing to the formula's H", () => {
+    expect(withSpectra.length).toBeGreaterThanOrEqual(20);
+    for (const [id, v] of withSpectra) {
+      if (v.kind === "scheme" || v.spectra === undefined) continue;
+      for (const panel of v.spectra.panels) {
+        const axis = axisOf(panel);
+        const lo = Math.min(axis.left, axis.right);
+        const hi = Math.max(axis.left, axis.right);
+        for (const x of plotValues(panel)) expect(x >= lo && x <= hi, `${id} ${panel.kind} ${x}`).toBe(true);
+        if (panel.kind === "h1" && v.spectra.formula !== undefined) {
+          const h = /H_?\{?(\d+)\}?/.exec(v.spectra.formula);
+          const total = panel.signals.reduce((n, s) => n + s.nH, 0);
+          expect(total, id).toBe(Number(h?.[1] ?? 1));
+        }
+      }
+    }
+  });
+
+  it("the McLafferty and alpha cleavage items plot the derived m/z values", () => {
+    const v = U6_VISUALS["u6-ms-mclafferty"]!;
+    if (v.kind === "scheme") throw new Error("scheme");
+    const ms = v.spectra?.panels[0];
+    expect(ms?.kind).toBe("ms");
+    if (ms?.kind === "ms") expect(ms.peaks.map((p) => p.at)).toEqual([43, 58, 85, 100]);
+  });
+
+  it("the ppm-range board plays right after the worked example, as the run's first counted item", () => {
+    const ids = (U6_POOLS["u6-shift"] ?? []).map((e) => idAndNode(e).id);
+    expect(ids.slice(0, 2)).toEqual(["u6-shift-worked", "u6-shift-board"]);
+  });
+  // Round 2 rerun (10 Dec 2026): every plotted NMR shift is a measured one
+  // (scripts/u6_nmr_reference.json, gated against the predictor in u6_pools.py).
+  it("plots measured NMR shifts: pinacolone's quaternary C at 44 ppm, not in the C-O range", () => {
+    for (const [id, v] of withSpectra) {
+      if (v.kind === "scheme" || v.spectra === undefined) continue;
+      // Round 3: 1H only from CDCl3 spectra. 2-methoxypropane has none, so it is plotted, and captioned, as estimated.
+      const want = id === "u6-qc-iso" ? /^Shifts estimated from the structure\./ : /^Measured shifts\./;
+      if (v.spectra.panels.some((p) => p.kind === "c13" || p.kind === "h1")) expect(v.spectra.caption, id).toMatch(want);
+      // Round 3 rerun: each tab carries its own line. IR is simulated; 13C is always measured,
+      // so "estimated" and the O-H note belong to the 1H tab alone.
+      for (const p of v.spectra.panels) {
+        if (p.kind === "ms" || !v.spectra.panels.some((q) => q.kind === "c13" || q.kind === "h1")) continue;
+        const line = v.spectra.captions?.[p.kind];
+        if (p.kind === "ir") expect(line, id).toBe("Simulated from the structure.");
+        if (p.kind === "c13") expect(line, id).toBe("Measured shifts.");
+        if (p.kind === "h1") expect(line, id).toBe(v.spectra.caption);
+      }
+    }
+    const v = drawVisual("u6-solve-worked")!;
+    if (v.kind === "scheme") throw new Error("scheme");
+    const c13 = v.spectra?.panels.find((p) => p.kind === "c13");
+    if (c13?.kind !== "c13") throw new Error("no 13C panel");
+    expect(c13.peaks.map((p) => p.at).sort((a, b) => b - a)).toEqual([212.8, 44.3, 26.5, 24.5]);
+  });
+
+  // Round 3 (10 Dec 2026, critic): structure from spectra is drawn, unaided, with the peaks numbered.
+  it("solves five structures from the formula and the plots alone, easier first, every peak numbered", () => {
+    const ids = (U6_POOLS["u6-solve"] ?? []).map((e) => idAndNode(e).id);
+    expect(ids[0]).toBe("u6-solve-worked");
+    expect(ids.slice(-5)).toEqual(SPEC_DRAWS);
+    const levels: number[] = [];
+    for (const id of SPEC_DRAWS) {
+      const e = (U6_POOLS["u6-solve"] ?? []).find((x) => idAndNode(x).id === id)!;
+      if (e.item.kind !== "draw") throw new Error(id);
+      const beat = e.item.beat;
+      levels.push(beat.levels[0] ?? 0);
+      expect(beat.prompt, id).toMatch(/^C\S+\. Read the spectra and draw the structure\.$/);
+      const v = beat.visual;
+      if (v.kind === "scheme" || v.spectra === undefined) throw new Error(id);
+      expect(v.spectra.caption, id).toMatch(/^Measured shifts\./);
+      for (const p of v.spectra.panels) {
+        if (p.kind === "c13") for (const k of p.peaks) expect(k.label, id).toBe(k.at.toFixed(0));
+        if (p.kind === "h1") for (const sg of p.signals) expect(sg.label, id).toBe(sg.broad === true ? undefined : sg.at.toFixed(1));
+      }
+      expect((v.steps ?? []).length, id).toBeGreaterThanOrEqual(5);
+    }
+    expect([...levels].sort()).toEqual(levels);
+    // Methyl acetate and 2-methoxypropane: the 1H the critic flagged is gone.
+    const all = JSON.stringify(U6_POOLS) + JSON.stringify(U6_VISUALS);
+    expect(all).not.toContain('"at":0.93');
+    expect(all).not.toContain('"at":3.85');
+  });
+
+  it("u6-split-dt names n + 1 over three neighbours as a quartet, never a sextet", () => {
+    const e = (U6_POOLS["u6-split"] ?? []).find((x) => idAndNode(x).id === "u6-split-dt");
+    const text = JSON.stringify(e);
+    expect(text).not.toMatch(/sextet/i);
+    expect(text).toContain("would say quartet");
   });
 });

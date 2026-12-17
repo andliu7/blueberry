@@ -22,7 +22,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "a",
     label: "Stage A",
-    title: "Making OH leave",
+    title: "OH activation",
     optional: false,
     checkpoint: "u5-quiz-a",
     lessons: [
@@ -175,7 +175,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "b",
     label: "Stage B",
-    title: "Oxidise, alkylate, mask",
+    title: "Oxidation, ethers and protection",
     optional: false,
     checkpoint: "u5-quiz-b",
     lessons: [
@@ -325,7 +325,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "c",
     label: "Stage C",
-    title: "Ethers and the epoxide",
+    title: "Ethers and epoxidation",
     optional: false,
     checkpoint: "u5-quiz-c",
     lessons: [
@@ -405,6 +405,30 @@ const STAGES: readonly GuideStage[] = [
         ],
         example: { source: "u5-ep-cis", quote: "Both C-O bonds form at once on the same face, so the two methyls that were cis stay cis, which makes the product meso." },
       },
+      {
+        // 5 Dec 2026 (orgo2-dec04, owner default Q17): Sharpless as one short optional lesson off u5-epoxidation.
+        node: "u5-sharpless",
+        ideas: [
+          {
+            text: "Sharpless epoxidation needs an allylic alcohol: an OH on the carbon right next to a C=C.",
+            mark: "allylic alcohol",
+            source: "u5-sh-meet",
+            quote: "Sharpless epoxidation works on allylic alcohols: an OH on the carbon right next to a C=C.",
+          },
+          {
+            text: "The OH holds the titanium, so only the C=C next to the OH takes the O. A far C=C is left alone.",
+            source: "u5-sh-geraniol",
+            quote: "Sharpless epoxidation reacts only with the allylic C=C, the one next to the OH, because the OH holds the titanium beside it.",
+          },
+          {
+            text: "mCPBA gives both mirror images 50:50. The chiral tartrate makes one face react faster, so one mirror image wins.",
+            mark: "one mirror image wins",
+            source: "u5-sh-vs-mcpba",
+            quote: "The chiral tartrate makes one face react much faster, so one mirror image dominates.",
+          },
+        ],
+        example: { source: "u5-sh-geraniol", quote: "Sharpless epoxidation reacts only with the allylic C=C, the one next to the OH, because the OH holds the titanium beside it." },
+      },
     ],
     mistakes: [
       {
@@ -430,7 +454,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "d",
     label: "Stage D",
-    title: "Opening epoxides, making diols",
+    title: "Epoxides and diols",
     optional: false,
     checkpoint: "u5-quiz-d",
     lessons: [

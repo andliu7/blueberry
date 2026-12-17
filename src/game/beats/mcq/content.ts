@@ -98,7 +98,7 @@ const DIRECTING: readonly McqBeat[] = Object.freeze([
       {
         id: "op",
         text: "Ortho and para",
-        why: "Methyl pushes electron density into the ring, and the arenium cation it stabilises carries its positive charge at the ortho and para positions. Those are the positions that get attacked.",
+        why: "Methyl pushes electron density into the ring, and the arenium cation it stabilizes carries its positive charge at the ortho and para positions. Those are the positions that get attacked.",
       },
       {
         id: "meta",
@@ -132,12 +132,12 @@ const DIRECTING: readonly McqBeat[] = Object.freeze([
       {
         id: "op",
         text: "Ortho and para",
-        why: "The oxygen lone pair delocalises into the ring and puts extra density exactly at ortho and para. Anisole is one of the strongest activators for that reason.",
+        why: "The oxygen lone pair delocalizes into the ring and puts extra density exactly at ortho and para. Anisole is one of the strongest activators for that reason.",
       },
       {
         id: "even",
         text: "All positions about evenly",
-        why: "An even spread is what happens with no substituent at all. OCH3 changes the ring, and the arenium cation it stabilises is far lower in energy at two of the positions than at the third.",
+        why: "An even spread is what happens with no substituent at all. OCH3 changes the ring, and the arenium cation it stabilizes is far lower in energy at two of the positions than at the third.",
       },
     ],
   },
@@ -339,7 +339,7 @@ const NITRO_REDUCTION: readonly McqBeat[] = Object.freeze([
       {
         id: "acid",
         text: "Benzoic acid",
-        why: "Benzoic acid comes from oxidising a benzylic carbon, which is the opposite direction and a different position. Nothing here touches the ring carbons.",
+        why: "Benzoic acid comes from oxidizing a benzylic carbon, which is the opposite direction and a different position. Nothing here touches the ring carbons.",
       },
     ],
   },
@@ -393,7 +393,7 @@ const NITRO_REDUCTION: readonly McqBeat[] = Object.freeze([
       {
         id: "strong-act",
         text: "Strongly activated",
-        why: "Losing the oxygens frees the nitrogen lone pair to delocalise into the ring, so the ring swings from one end of the ladder to the other. That swing is why this step is the bridge into Unit 10.",
+        why: "Losing the oxygens frees the nitrogen lone pair to delocalize into the ring, so the ring swings from one end of the ladder to the other. That swing is why this step is the bridge into Unit 10.",
       },
       {
         id: "weak-deact",
@@ -468,7 +468,7 @@ const NITRO_REDUCTION: readonly McqBeat[] = Object.freeze([
       {
         id: "pcc",
         text: "PCC",
-        why: "PCC oxidises a primary alcohol and stops at the aldehyde, which is a different substrate and the opposite direction. It has no path to an amine.",
+        why: "PCC oxidizes a primary alcohol and stops at the aldehyde, which is a different substrate and the opposite direction. It has no path to an amine.",
         cause: "route_requires_conditions_not_present",
       },
     ],
@@ -550,7 +550,7 @@ const PHENOL_ACIDITY: readonly McqBeat[] = Object.freeze([
       {
         id: "para-nitro",
         text: "4-nitrophenol",
-        why: "From the para position the nitro group takes the negative charge right off the oxygen and onto its own oxygens by resonance. That is the strongest stabilisation on this list, and the pKa drops to about 7.",
+        why: "From the para position the nitro group takes the negative charge right off the oxygen and onto its own oxygens by resonance. That is the strongest stabilization on this list, and the pKa drops to about 7.",
       },
       {
         id: "meta-nitro",
@@ -766,7 +766,7 @@ const ALPHA_ACIDITY: readonly McqBeat[] = Object.freeze([
       {
         id: "alpha",
         text: "A C-H next to the carbonyl",
-        why: "Exactly the one. The charge left behind sits next to the carbonyl, so it slides onto the oxygen and the anion becomes an enolate. That delocalisation is the whole reason alpha protons are the acidic ones.",
+        why: "Exactly the one. The charge left behind sits next to the carbonyl, so it slides onto the oxygen and the anion becomes an enolate. That delocalization is the whole reason alpha protons are the acidic ones.",
       },
       {
         id: "same",

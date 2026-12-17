@@ -55,6 +55,8 @@ const TEST_OUT_ID = /-(s\d+|unit)-test$/;
  * packages/validators keeps measuring the app rather than the workbench.
  */
 const BerryGallery = lazy(() => import("./mascot/BerryGallery"));
+// The vivid reactions and their contact sheets, for review (gauntlet 14 Dec).
+const BloomMotionGallery = lazy(() => import("./mascot/BloomMotionGallery"));
 
 /**
  * The tapered arrow workbench, at #/gallery/pilot-arrow. Same reasoning as
@@ -286,6 +288,14 @@ function Body({
         <Suspense fallback={<TabSkeleton label="the pilot trainer" />}>
           <BootReady />
           <PilotTrainerGallery />
+        </Suspense>
+      );
+    }
+    if (route.name === "bloom-motion") {
+      return (
+        <Suspense fallback={<TabSkeleton label="the Bloom motion gallery" />}>
+          <BootReady />
+          <BloomMotionGallery reducedMotion={reducedMotion} />
         </Suspense>
       );
     }

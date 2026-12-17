@@ -426,6 +426,204 @@ export const U4_POOLS: UnitPools = {
       "provenance": "scripts/u4_pools.py: Rule 2: 1-chloro-4-nitrobenzene has an activated C-Cl carbon, chlorobenzene does not. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
+    {
+      "id": "u4-snar-draw-ome",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u4-snar-draw-ome",
+          "node": "u4-snar",
+          "conceptIds": [
+            "ewg_edg_rubric",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Draw what NaOCH₃ makes from 1-fluoro-4-nitrobenzene.",
+          "brief": "Find the carbon methoxide adds to. The group on that carbon is the one that leaves.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 96.0,
+                  "y1": 44.0,
+                  "x2": 83.3,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 83.3,
+                  "y1": 44.0,
+                  "x2": 74.0,
+                  "y2": 60.1
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 60.1,
+                  "x2": 55.4,
+                  "y2": 60.2,
+                  "order": 2
+                },
+                {
+                  "x1": 55.4,
+                  "y1": 60.2,
+                  "x2": 46.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 44.0,
+                  "x2": 33.3,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 44.0,
+                  "x2": 55.3,
+                  "y2": 27.8,
+                  "order": 2
+                },
+                {
+                  "x1": 55.3,
+                  "y1": 27.8,
+                  "x2": 74.0,
+                  "y2": 27.8
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 27.8,
+                  "x2": 83.3,
+                  "y2": 44.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 102.0,
+                  "y": 49.0,
+                  "t": "F",
+                  "size": 13
+                },
+                {
+                  "x": 31.8,
+                  "y": 49.0,
+                  "t": "O_2N",
+                  "size": 13,
+                  "anchor": "end"
+                }
+              ]
+            },
+            "name": "1-fluoro-4-nitrobenzene + NaOCH₃"
+          },
+          "start": "O=[N+]([O-])c1ccc(F)cc1",
+          "answer": {
+            "smiles": "COc1ccc([N+](=O)[O-])cc1",
+            "inchi": "InChI=1S/C7H7NO3/c1-11-7-4-2-6(3-5-7)8(9)10/h2-5H,1H3",
+            "name": "1-methoxy-4-nitrobenzene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 102.0,
+                  "y1": 29.4,
+                  "x2": 96.6,
+                  "y2": 38.8
+                },
+                {
+                  "x1": 87.6,
+                  "y1": 44.0,
+                  "x2": 76.8,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 76.8,
+                  "y1": 44.0,
+                  "x2": 68.4,
+                  "y2": 58.5
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 58.5,
+                  "x2": 51.6,
+                  "y2": 58.6,
+                  "order": 2
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 58.6,
+                  "x2": 43.2,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 43.2,
+                  "y1": 44.0,
+                  "x2": 32.4,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 43.2,
+                  "y1": 44.0,
+                  "x2": 51.6,
+                  "y2": 29.5,
+                  "order": 2
+                },
+                {
+                  "x1": 51.6,
+                  "y1": 29.5,
+                  "x2": 68.4,
+                  "y2": 29.4
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 29.4,
+                  "x2": 76.8,
+                  "y2": 44.0,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 93.6,
+                  "y": 49.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 30.9,
+                  "y": 49.0,
+                  "t": "O_2N",
+                  "size": 13,
+                  "anchor": "end"
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Methoxide adds at the C-F carbon, which the para NO₂ makes electron poor. Fluoride then leaves from that same carbon, so OCH₃ takes F's place.",
+          "lookAt": "The NO₂ stays. Only the halogen is swapped.",
+          "misses": [
+            {
+              "id": "nitro",
+              "inchi": "InChI=1S/C7H7FO/c1-9-7-4-2-6(8)3-5-7/h2-5H,1H3",
+              "smiles": "COc1ccc(F)cc1",
+              "name": "1-fluoro-4-methoxybenzene",
+              "says": "That swaps out the NO₂. The NO₂ is the acceptor that holds the charge, and F is the group that leaves."
+            },
+            {
+              "id": "meta",
+              "inchi": "InChI=1S/C7H7NO3/c1-11-7-4-2-3-6(5-7)8(9)10/h2-5H,1H3",
+              "smiles": "COc1cccc([N+](=O)[O-])c1",
+              "name": "1-methoxy-3-nitrobenzene",
+              "says": "OCH₃ goes on the carbon that held F, which is para to NO₂, not meta."
+            }
+          ]
+        }
+      },
+      "explanation": "SNAr is addition, then elimination, on one carbon. The nucleophile ends up exactly where the halogen was, and the acceptor stays put.",
+      "provenance": "scripts/u4_pools.py: Rule 2: one activated halogen, swapped at its own carbon. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
   ],
   "u4-meisenheimer": [
     {
@@ -1003,6 +1201,86 @@ export const U4_POOLS: UnitPools = {
       },
       "explanation": "A meta acceptor gives no oxygen form, so the anion is barely stabilised and the reaction does not go.",
       "provenance": "scripts/u4_pools.py: Rule 4 walk on the meta isomer: ring relations reached ['ortho', 'para'], groups reached 0. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u4-act-cf3",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u4-act-cf3",
+          "node": "u4-activation",
+          "conceptIds": [
+            "ewg_edg_rubric",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Methoxide adds at each C-Cl carbon. Find the ring where the minus can sit on an O.",
+          "correctOptionId": "no2",
+          "options": [
+            {
+              "id": "cf3",
+              "text": "1-Chloro-4-(trifluoromethyl)benzene",
+              "why": "CF₃ pulls through sigma bonds, but it has no multiple bond, so the pair cannot move onto it."
+            },
+            {
+              "id": "h",
+              "text": "Chlorobenzene",
+              "why": "With no group para to Cl, the minus stays on ring carbons."
+            },
+            {
+              "id": "no2",
+              "text": "1-Chloro-4-nitrobenzene",
+              "why": "The N=O bond of the para NO₂ takes the pair, so one form puts the minus on an oxygen."
+            }
+          ]
+        }
+      },
+      "explanation": "Only a group with a multiple bond to O or N can take the pair. NO₂ has one and CF₃ does not, so only the nitro ring gives a form with the minus on oxygen.",
+      "provenance": "scripts/u4_pools.py: Rule 1 and the rule 4 walk on each ring: groups reached {'no2': True, 'cf3': False, 'h': False}. No rate is claimed for the CF3 ring. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u4-act-dinitro-meta",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u4-act-dinitro-meta",
+          "node": "u4-activation",
+          "conceptIds": [
+            "ewg_edg_rubric",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "1-Chloro-3,5-dinitrobenzene has two NO₂ groups. Say whether NaOCH₃ swaps out its Cl.",
+          "correctOptionId": "none",
+          "options": [
+            {
+              "id": "none",
+              "text": "No, the charge never reaches an NO₂",
+              "why": "Both nitro groups sit meta to Cl. Attack at the C-Cl carbon puts the minus only ortho and para, so neither NO₂ can hold it."
+            },
+            {
+              "id": "sub",
+              "text": "Yes, two NO₂ groups are enough",
+              "why": "Count acceptors by position, not by number. Two meta groups still give the charge no oxygen to sit on."
+            },
+            {
+              "id": "lg",
+              "text": "Yes, because Cl is a good leaving group",
+              "why": "Leaving comes second in SNAr. The first step, addition, needs an acceptor ortho or para to the C-Cl carbon."
+            }
+          ]
+        }
+      },
+      "explanation": "Count acceptors by position, not by number. Attack at the C-Cl carbon spreads the minus to the carbons ortho and para to it. Both NO₂ groups sit meta, so the Cl is not swapped.",
+      "provenance": "scripts/u4_pools.py: Rule 2: no o/p acceptor on the C-Cl carbon; rule 4 walk reaches 0 groups. Asks only about the C-Cl carbon: alkoxides can displace a nitro group from 1-X-3,5-dinitrobenzenes, so no item says the ring is inert (u4 review, 30 Nov). OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     {
@@ -1594,6 +1872,220 @@ export const U4_POOLS: UnitPools = {
       },
       "explanation": "Check activation before the halogen order. Br reacts here because it sits ortho to NO₂, which can take the charge. F sits meta and gets no help, even though F is usually the faster halogen.",
       "provenance": "scripts/u4_pools.py: Rule 2: only the C-Br carbon has an o/p acceptor. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u4-lg-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u4-lg-draw",
+          "node": "u4-lg-order",
+          "conceptIds": [
+            "ewg_edg_rubric"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Draw the product of 4-bromo-2-fluoro-1-nitrobenzene with one NaOCH₃.",
+          "brief": "NO₂ is ortho to F and para to Br, so both halogens are activated. One methoxide swaps only one.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 96.0,
+                  "y1": 35.9,
+                  "x2": 83.3,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 83.3,
+                  "y1": 35.9,
+                  "x2": 74.0,
+                  "y2": 19.7
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 19.7,
+                  "x2": 55.3,
+                  "y2": 19.8,
+                  "order": 2
+                },
+                {
+                  "x1": 55.3,
+                  "y1": 19.8,
+                  "x2": 46.0,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 35.9,
+                  "x2": 33.3,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 35.9,
+                  "x2": 55.4,
+                  "y2": 52.1,
+                  "order": 2
+                },
+                {
+                  "x1": 55.4,
+                  "y1": 52.1,
+                  "x2": 49.0,
+                  "y2": 63.1
+                },
+                {
+                  "x1": 55.4,
+                  "y1": 52.1,
+                  "x2": 74.0,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 52.1,
+                  "x2": 83.3,
+                  "y2": 35.9,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 102.0,
+                  "y": 40.9,
+                  "t": "Br",
+                  "size": 13
+                },
+                {
+                  "x": 31.8,
+                  "y": 40.9,
+                  "t": "O_2N",
+                  "size": 13,
+                  "anchor": "end"
+                },
+                {
+                  "x": 46.0,
+                  "y": 73.3,
+                  "t": "F",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "4-bromo-2-fluoro-1-nitrobenzene + 1 NaOCH₃"
+          },
+          "start": "O=[N+]([O-])c1ccc(Br)cc1F",
+          "answer": {
+            "smiles": "COc1cc(Br)ccc1[N+](=O)[O-]",
+            "inchi": "InChI=1S/C7H6BrNO3/c1-12-7-4-5(8)2-3-6(7)9(10)11/h2-4H,1H3",
+            "name": "4-bromo-2-methoxy-1-nitrobenzene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 27.4,
+                  "y1": 68.3,
+                  "x2": 40.0,
+                  "y2": 68.3
+                },
+                {
+                  "x1": 49.0,
+                  "y1": 63.1,
+                  "x2": 55.4,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 55.4,
+                  "y1": 52.1,
+                  "x2": 74.0,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 52.1,
+                  "x2": 83.3,
+                  "y2": 35.9,
+                  "order": 2
+                },
+                {
+                  "x1": 83.3,
+                  "y1": 35.9,
+                  "x2": 96.0,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 83.3,
+                  "y1": 35.9,
+                  "x2": 74.0,
+                  "y2": 19.7
+                },
+                {
+                  "x1": 74.0,
+                  "y1": 19.7,
+                  "x2": 55.3,
+                  "y2": 19.8,
+                  "order": 2
+                },
+                {
+                  "x1": 55.3,
+                  "y1": 19.8,
+                  "x2": 46.0,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 35.9,
+                  "x2": 33.3,
+                  "y2": 35.9
+                },
+                {
+                  "x1": 46.0,
+                  "y1": 35.9,
+                  "x2": 55.4,
+                  "y2": 52.1,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 46.0,
+                  "y": 73.2,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 102.0,
+                  "y": 40.9,
+                  "t": "Br",
+                  "size": 13
+                },
+                {
+                  "x": 31.8,
+                  "y": 40.9,
+                  "t": "O_2N",
+                  "size": 13,
+                  "anchor": "end"
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Both halogens have the NO₂ ortho or para, so both are activated. Addition is the slow step, and F makes its carbon the most electron poor, so methoxide swaps the F.",
+          "lookAt": "Both are activated, so the tie goes to the halogen that pulls harder.",
+          "misses": [
+            {
+              "id": "br",
+              "inchi": "InChI=1S/C7H6FNO3/c1-12-5-2-3-7(9(10)11)6(8)4-5/h2-4H,1H3",
+              "smiles": "COc1ccc([N+](=O)[O-])c(F)c1",
+              "name": "2-fluoro-4-methoxy-1-nitrobenzene",
+              "says": "That swaps the Br, the SN2 habit. In SNAr the C-X bond breaks in the fast step, so the better leaving group does not win."
+            }
+          ]
+        }
+      },
+      "explanation": "When two halogens are activated alike, the more electronegative one is swapped first in SNAr, the reverse of the SN2 order.",
+      "provenance": "scripts/u4_pools.py: Rule 2: two activated halogens, one acceptor each; the tie goes to the higher Gasteiger charge. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only. Rests on an authored convention: the SNAr rate order F > Cl > Br > I (addition is rate determining); the Gasteiger charge on the C-X carbon is the computed proxy that orders it.",
       "placeholder": true
     },
   ],
@@ -2340,6 +2832,212 @@ export const U4_POOLS: UnitPools = {
       },
       "explanation": "Plain aryl halides sit untouched under SN2-style conditions, because they need an acceptor (SNAr) or a very strong base (benzyne). Methoxide in warm methanol supplies neither.",
       "provenance": "scripts/u4_pools.py: Rules 2 and 3: no o/p acceptor; methoxide is not counted as a benzyne base. OpenStax Organic Chemistry 16.7 (CC BY-NC-SA), read as a check only. Rests on an authored convention: methoxide under mild conditions does not make benzyne.",
+      "placeholder": true
+    },
+    {
+      "id": "u4-bz-draw-tbu",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u4-bz-draw-tbu",
+          "node": "u4-benzyne",
+          "conceptIds": [
+            "carbanion_stability"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "NaNH₂ gives two anilines here. Draw the one with NH₂ on the carbon that never held Br.",
+          "brief": "Make the aryne between C-Br and the carbon beside it, then add NH₂ to that neighbour.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 74.0,
+                  "y1": 19.0,
+                  "x2": 82.7,
+                  "y2": 34.1
+                },
+                {
+                  "x1": 82.7,
+                  "y1": 34.1,
+                  "x2": 91.4,
+                  "y2": 19.0
+                },
+                {
+                  "x1": 82.7,
+                  "y1": 34.1,
+                  "x2": 97.8,
+                  "y2": 42.9
+                },
+                {
+                  "x1": 82.7,
+                  "y1": 34.1,
+                  "x2": 67.6,
+                  "y2": 42.8
+                },
+                {
+                  "x1": 67.6,
+                  "y1": 42.8,
+                  "x2": 67.6,
+                  "y2": 60.3
+                },
+                {
+                  "x1": 67.6,
+                  "y1": 60.3,
+                  "x2": 52.4,
+                  "y2": 69.0,
+                  "order": 2
+                },
+                {
+                  "x1": 52.4,
+                  "y1": 69.0,
+                  "x2": 37.3,
+                  "y2": 60.3
+                },
+                {
+                  "x1": 37.3,
+                  "y1": 60.3,
+                  "x2": 27.4,
+                  "y2": 66.0
+                },
+                {
+                  "x1": 37.3,
+                  "y1": 60.3,
+                  "x2": 37.3,
+                  "y2": 42.8,
+                  "order": 2
+                },
+                {
+                  "x1": 37.3,
+                  "y1": 42.8,
+                  "x2": 52.5,
+                  "y2": 34.1
+                },
+                {
+                  "x1": 52.5,
+                  "y1": 34.1,
+                  "x2": 67.6,
+                  "y2": 42.8,
+                  "order": 2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 22.2,
+                  "y": 74.0,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "1-bromo-4-tert-butylbenzene + NaNH₂"
+          },
+          "start": "CC(C)(C)c1ccc(Br)cc1",
+          "answer": {
+            "smiles": "CC(C)(C)c1cccc(N)c1",
+            "inchi": "InChI=1S/C10H15N/c1-10(2,3)8-5-4-6-9(11)7-8/h4-7H,11H2,1-3H3",
+            "name": "3-tert-butylaniline",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 39.4,
+                  "y1": 32.9,
+                  "x2": 39.4,
+                  "y2": 52.1
+                },
+                {
+                  "x1": 39.4,
+                  "y1": 52.1,
+                  "x2": 22.7,
+                  "y2": 42.5
+                },
+                {
+                  "x1": 39.4,
+                  "y1": 52.1,
+                  "x2": 29.7,
+                  "y2": 68.8
+                },
+                {
+                  "x1": 39.4,
+                  "y1": 52.1,
+                  "x2": 58.6,
+                  "y2": 52.2
+                },
+                {
+                  "x1": 58.6,
+                  "y1": 52.2,
+                  "x2": 68.2,
+                  "y2": 68.9,
+                  "order": 2
+                },
+                {
+                  "x1": 68.2,
+                  "y1": 68.9,
+                  "x2": 87.5,
+                  "y2": 69.0
+                },
+                {
+                  "x1": 87.5,
+                  "y1": 69.0,
+                  "x2": 97.1,
+                  "y2": 52.4,
+                  "order": 2
+                },
+                {
+                  "x1": 97.1,
+                  "y1": 52.4,
+                  "x2": 87.6,
+                  "y2": 35.6
+                },
+                {
+                  "x1": 87.6,
+                  "y1": 35.6,
+                  "x2": 94.2,
+                  "y2": 24.2
+                },
+                {
+                  "x1": 87.6,
+                  "y1": 35.6,
+                  "x2": 68.3,
+                  "y2": 35.6,
+                  "order": 2
+                },
+                {
+                  "x1": 68.3,
+                  "y1": 35.6,
+                  "x2": 58.6,
+                  "y2": 52.2
+                }
+              ],
+              "labels": [
+                {
+                  "x": 97.3,
+                  "y": 24.0,
+                  "t": "NH_2",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Amide takes the H beside C-Br and bromide leaves, giving an aryne. NH₂ adding to the end that never held Br puts it meta to the tert-butyl group.",
+          "lookAt": "The aryne joins the C-Br carbon to its neighbour. NH₂ goes on the neighbour.",
+          "misses": [
+            {
+              "id": "ipso",
+              "inchi": "InChI=1S/C10H15N/c1-10(2,3)8-4-6-9(11)7-5-8/h4-7H,11H2,1-3H3",
+              "smiles": "CC(C)(C)c1ccc(N)cc1",
+              "name": "4-tert-butylaniline, the direct swap",
+              "says": "That NH₂ sits where Br was. This one asks for the other end of the aryne."
+            }
+          ]
+        }
+      },
+      "explanation": "Benzyne gives two products here, one from each end of the aryne. This drawing asks for the one where NH₂ moved over one carbon.",
+      "provenance": "scripts/u4_pools.py: Rule 3: one aryne (both ortho carbons alike); the product off the old C-Br carbon. The plan's fallback while a two-structure answer waits (multi-product draw ASK). OpenStax Organic Chemistry 16.7 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
   ],
@@ -3440,6 +4138,45 @@ export const U4_POOLS: UnitPools = {
       },
       "explanation": "A very strong base is not enough either. Benzyne also needs an H beside the halogen, and here both of those carbons carry an ethyl group.",
       "provenance": "scripts/u4_pools.py: Rule 3: the ortho C-H set is empty; rule 2: no acceptor. OpenStax Organic Chemistry 16.7 (CC BY-NC-SA), read as a check only.",
+      "placeholder": true
+    },
+    {
+      "id": "u4-route-cf3",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u4-route-cf3",
+          "node": "u4-route",
+          "conceptIds": [
+            "carbanion_stability"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Add NaNH₂ to 1-chloro-4-(trifluoromethyl)benzene. Pick what forms.",
+          "correctOptionId": "both",
+          "options": [
+            {
+              "id": "none",
+              "text": "No reaction",
+              "why": "Amide is a strong enough base for benzyne, and both carbons beside Cl carry an H."
+            },
+            {
+              "id": "both",
+              "text": "3- and 4-(trifluoromethyl)aniline",
+              "why": "CF₃ is not an acceptor, so the direct swap is shut, but amide can make the aryne. NH₂ adds to either end."
+            },
+            {
+              "id": "p",
+              "text": "Only 4-(trifluoromethyl)aniline",
+              "why": "That is the direct swap, which needs an acceptor. Benzyne gives both ends."
+            }
+          ]
+        }
+      },
+      "explanation": "With no true acceptor, NaNH₂ takes the benzyne route, and the aryne's two ends give two anilines.",
+      "provenance": "scripts/u4_pools.py: Rule 3 product set; product set from rule 3 (both ends of the one aryne); the place to check it is J. D. Roberts, C. W. Vaughan, L. A. Carlsmith, D. A. Semenow, J. Am. Chem. Soc. 1956, 78, 611, 'Orientation in Aminations of Substituted Halobenzenes' (doi 10.1021/ja01584a025; title confirmed by Crossref, text not read, ASK owner to confirm the p-CF3 entry). The 1953 communication (75, 3290) covers chlorobenzene-1-14C only. OpenStax Organic Chemistry 16.7 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
     match({
@@ -5079,6 +5816,9194 @@ export const U4_POOLS: UnitPools = {
       "provenance": "scripts/u4_pools.py: rule 2 for NaOCH3, then u3_pools.reduce_nitro for H2, Pd-C. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
       "placeholder": true
     },
+    {
+      "id": "u4-syn-route-nitroanisole",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u4-syn-route-nitroanisole",
+          "node": "u4-synthesis",
+          "conceptIds": [
+            "ewg_edg_rubric",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Make 1-methoxy-4-nitrobenzene from benzene in three steps. Pick each step's reagents.",
+          "brief": "The last step swaps a halogen for OCH₃. Plan which group goes on first so NO₂ ends up para to it.",
+          "start": "s0",
+          "goal": "s40",
+          "steps": 3,
+          "reagents": [
+            {
+              "id": "br",
+              "text": "Br₂, FeBr₃",
+              "group": "ring"
+            },
+            {
+              "id": "cl",
+              "text": "Cl₂, FeCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "no2",
+              "text": "HNO₃, H₂SO₄",
+              "group": "ring"
+            },
+            {
+              "id": "so3",
+              "text": "SO₃, H₂SO₄",
+              "group": "ring"
+            },
+            {
+              "id": "ac",
+              "text": "CH₃COCl, AlCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "etco",
+              "text": "CH₃CH₂COCl, AlCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "mecl",
+              "text": "CH₃Cl, AlCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "prcl",
+              "text": "CH₃CH₂CH₂Cl, AlCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "sn",
+              "text": "Sn, HCl, then NaOH",
+              "group": "change"
+            },
+            {
+              "id": "zn",
+              "text": "Zn(Hg), HCl",
+              "group": "change"
+            },
+            {
+              "id": "kmno4",
+              "text": "KMnO₄, heat",
+              "group": "change"
+            },
+            {
+              "id": "nbs",
+              "text": "NBS, hν",
+              "group": "change"
+            },
+            {
+              "id": "desulf",
+              "text": "Dilute H₂SO₄, heat",
+              "group": "change"
+            },
+            {
+              "id": "ome",
+              "text": "NaOCH₃",
+              "group": "change"
+            },
+            {
+              "id": "nanh2",
+              "text": "NaNH₂, NH₃(l)",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ]
+              },
+              "name": "benzene"
+            },
+            "s1": {
+              "smiles": "Brc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CC(=O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 95.0,
+                    "y1": 26.7,
+                    "x2": 85.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 92.0,
+                    "y2": 56.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 26.7,
+                    "x2": 35.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 26.7,
+                    "x2": 25.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 44.0,
+                    "x2": 35.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 61.3,
+                    "x2": 55.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 61.3,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 95.0,
+                    "y": 66.3,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CC(C)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.1,
+                    "y1": 26.6,
+                    "x2": 35.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 44.0,
+                    "x2": 25.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 61.3,
+                    "x2": 85.0,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 61.4,
+                    "x2": 95.0,
+                    "y2": 44.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 95.0,
+                    "y1": 44.1,
+                    "x2": 85.1,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 85.1,
+                    "y1": 26.7,
+                    "x2": 65.1,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 65.1,
+                    "y1": 26.7,
+                    "x2": 55.0,
+                    "y2": 44.0
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CCC(=O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 28.0,
+                    "x2": 83.3,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 27.9,
+                    "x2": 74.0,
+                    "y2": 44.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 80.2,
+                    "y2": 55.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 44.0,
+                    "x2": 45.9,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 60.1,
+                    "x2": 27.3,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 60.1,
+                    "x2": 18.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 43.9,
+                    "x2": 27.4,
+                    "y2": 27.7
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 27.7,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.2,
+                    "y": 65.3,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "Cc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 34.0,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "Clc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "O=S(=O)(O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 60.0,
+                    "y2": 44.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.1,
+                    "x2": 69.9,
+                    "y2": 61.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 69.9,
+                    "y1": 61.5,
+                    "x2": 89.9,
+                    "y2": 61.6
+                  },
+                  {
+                    "x1": 89.9,
+                    "y1": 61.6,
+                    "x2": 100.0,
+                    "y2": 44.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 100.0,
+                    "y1": 44.4,
+                    "x2": 90.1,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 90.1,
+                    "y1": 27.0,
+                    "x2": 70.1,
+                    "y2": 26.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 70.1,
+                    "y1": 26.9,
+                    "x2": 60.0,
+                    "y2": 44.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 44.5,
+                    "y": 49.0,
+                    "t": "HO_3S",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "O=[N+]([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 79.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 61.3,
+                    "x2": 35.0,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 61.4,
+                    "x2": 25.0,
+                    "y2": 44.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 44.1,
+                    "x2": 34.9,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 34.9,
+                    "y1": 26.7,
+                    "x2": 54.9,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 54.9,
+                    "y1": 26.7,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.5,
+                    "y": 49.0,
+                    "t": "NO_2",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "Brc1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s10": {
+              "smiles": "Brc1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s11": {
+              "smiles": "CC(=O)c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 27.9,
+                    "x2": 27.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 44.0,
+                    "x2": 21.0,
+                    "y2": 55.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 55.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.1,
+                    "x2": 83.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 96.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 27.8,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 65.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s12": {
+              "smiles": "CC(=O)c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 27.9,
+                    "x2": 27.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 44.0,
+                    "x2": 21.0,
+                    "y2": 55.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 55.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.1,
+                    "x2": 83.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 96.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 27.8,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 65.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s13": {
+              "smiles": "CC(=O)c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.3,
+                    "y1": 69.0,
+                    "x2": 36.0,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 29.4,
+                    "y2": 40.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.8,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 69.0,
+                    "x2": 84.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 69.0,
+                    "x2": 93.7,
+                    "y2": 52.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.3,
+                    "x2": 84.1,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 35.7,
+                    "x2": 64.8,
+                    "y2": 35.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 26.4,
+                    "y": 40.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 24.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s14": {
+              "smiles": "CC(=O)c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.3,
+                    "y1": 69.0,
+                    "x2": 36.0,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 29.4,
+                    "y2": 40.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.8,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 69.0,
+                    "x2": 84.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 69.0,
+                    "x2": 93.7,
+                    "y2": 52.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.3,
+                    "x2": 84.1,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 35.7,
+                    "x2": 64.8,
+                    "y2": 35.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 26.4,
+                    "y": 40.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 24.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s15": {
+              "smiles": "CC(C)c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 60.2,
+                    "x2": 92.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 44.0,
+                    "x2": 102.0,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 64.6,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 60.2,
+                    "x2": 46.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.1,
+                    "x2": 36.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 44.0,
+                    "x2": 24.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 64.7,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 27.8,
+                    "x2": 74.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 49.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s16": {
+              "smiles": "CC(C)c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 60.2,
+                    "x2": 92.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 44.0,
+                    "x2": 102.0,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 64.6,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 60.2,
+                    "x2": 46.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.1,
+                    "x2": 36.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 44.0,
+                    "x2": 24.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 64.7,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 27.8,
+                    "x2": 74.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 49.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s17": {
+              "smiles": "CC(C)c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.4,
+                    "y1": 69.0,
+                    "x2": 36.0,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 26.3,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.9,
+                    "y2": 68.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.9,
+                    "y1": 68.9,
+                    "x2": 84.1,
+                    "y2": 68.9
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 68.9,
+                    "x2": 93.7,
+                    "y2": 52.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.2,
+                    "x2": 84.0,
+                    "y2": 35.6
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 35.6,
+                    "x2": 64.8,
+                    "y2": 35.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.6,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.6,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 55.1,
+                    "y": 24.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s18": {
+              "smiles": "CC(C)c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.4,
+                    "y1": 69.0,
+                    "x2": 36.0,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 26.3,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.9,
+                    "y2": 68.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.9,
+                    "y1": 68.9,
+                    "x2": 84.1,
+                    "y2": 68.9
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 68.9,
+                    "x2": 93.7,
+                    "y2": 52.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.2,
+                    "x2": 84.0,
+                    "y2": 35.6
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 35.6,
+                    "x2": 64.8,
+                    "y2": 35.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.6,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.6,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 55.1,
+                    "y": 24.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s19": {
+              "smiles": "CCC(=O)c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 35.7,
+                    "x2": 32.0,
+                    "y2": 43.8
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 43.8,
+                    "x2": 46.0,
+                    "y2": 35.8
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.8,
+                    "x2": 46.1,
+                    "y2": 25.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.8,
+                    "x2": 60.0,
+                    "y2": 43.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 43.9,
+                    "x2": 74.1,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 35.9,
+                    "x2": 88.1,
+                    "y2": 44.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 88.1,
+                    "y1": 44.1,
+                    "x2": 88.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 96.8,
+                    "y2": 65.4
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 68.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.3,
+                    "x2": 60.0,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.1,
+                    "x2": 60.0,
+                    "y2": 43.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 46.1,
+                    "y": 24.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 73.4,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s20": {
+              "smiles": "CCC(=O)c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 35.7,
+                    "x2": 32.0,
+                    "y2": 43.8
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 43.8,
+                    "x2": 46.0,
+                    "y2": 35.8
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.8,
+                    "x2": 46.1,
+                    "y2": 25.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.8,
+                    "x2": 60.0,
+                    "y2": 43.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 43.9,
+                    "x2": 74.1,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 35.9,
+                    "x2": 88.1,
+                    "y2": 44.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 88.1,
+                    "y1": 44.1,
+                    "x2": 88.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 96.8,
+                    "y2": 65.4
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 68.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.3,
+                    "x2": 60.0,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.1,
+                    "x2": 60.0,
+                    "y2": 43.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 46.1,
+                    "y": 24.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 73.4,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s21": {
+              "smiles": "CCC(=O)c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 20.0,
+                    "x2": 83.3,
+                    "y2": 19.9
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 19.9,
+                    "x2": 74.0,
+                    "y2": 36.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 36.0,
+                    "x2": 80.2,
+                    "y2": 47.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 36.0,
+                    "x2": 55.3,
+                    "y2": 36.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 36.0,
+                    "x2": 46.0,
+                    "y2": 19.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 19.8,
+                    "x2": 27.4,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 19.7,
+                    "x2": 18.0,
+                    "y2": 35.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 35.8,
+                    "x2": 27.3,
+                    "y2": 52.0
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 52.0,
+                    "x2": 45.9,
+                    "y2": 52.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 52.1,
+                    "x2": 52.2,
+                    "y2": 63.1
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 36.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.2,
+                    "y": 57.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 73.3,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s22": {
+              "smiles": "CCC(=O)c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 20.0,
+                    "x2": 83.3,
+                    "y2": 19.9
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 19.9,
+                    "x2": 74.0,
+                    "y2": 36.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 36.0,
+                    "x2": 80.2,
+                    "y2": 47.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 36.0,
+                    "x2": 55.3,
+                    "y2": 36.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 36.0,
+                    "x2": 46.0,
+                    "y2": 19.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 19.8,
+                    "x2": 27.4,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 19.7,
+                    "x2": 18.0,
+                    "y2": 35.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 35.8,
+                    "x2": 27.3,
+                    "y2": 52.0
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 52.0,
+                    "x2": 45.9,
+                    "y2": 52.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 52.1,
+                    "x2": 52.2,
+                    "y2": 63.1
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 36.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.2,
+                    "y": 57.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 73.3,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s23": {
+              "smiles": "Cc1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.3,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s24": {
+              "smiles": "Cc1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.3,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s25": {
+              "smiles": "Cc1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 34.0,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s26": {
+              "smiles": "Cc1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 34.0,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s27": {
+              "smiles": "Clc1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s28": {
+              "smiles": "Clc1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s29": {
+              "smiles": "Clc1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s30": {
+              "smiles": "Clc1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s31": {
+              "smiles": "Nc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "NH_2",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s32": {
+              "smiles": "O=S(=O)(O)c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 77.6,
+                    "y1": 37.2,
+                    "x2": 67.6,
+                    "y2": 42.9
+                  },
+                  {
+                    "x1": 67.6,
+                    "y1": 42.9,
+                    "x2": 52.5,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 52.5,
+                    "y1": 34.0,
+                    "x2": 37.3,
+                    "y2": 42.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 37.3,
+                    "y1": 42.7,
+                    "x2": 37.2,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 37.2,
+                    "y1": 60.2,
+                    "x2": 27.2,
+                    "y2": 65.8
+                  },
+                  {
+                    "x1": 37.2,
+                    "y1": 60.2,
+                    "x2": 52.3,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 52.3,
+                    "y1": 69.0,
+                    "x2": 67.5,
+                    "y2": 60.3
+                  },
+                  {
+                    "x1": 67.5,
+                    "y1": 60.3,
+                    "x2": 67.6,
+                    "y2": 42.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 78.3,
+                    "y": 39.2,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 22.0,
+                    "y": 73.8,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s33": {
+              "smiles": "O=S(=O)(O)c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 77.6,
+                    "y1": 37.2,
+                    "x2": 67.6,
+                    "y2": 42.9
+                  },
+                  {
+                    "x1": 67.6,
+                    "y1": 42.9,
+                    "x2": 52.5,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 52.5,
+                    "y1": 34.0,
+                    "x2": 37.3,
+                    "y2": 42.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 37.3,
+                    "y1": 42.7,
+                    "x2": 37.2,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 37.2,
+                    "y1": 60.2,
+                    "x2": 27.2,
+                    "y2": 65.8
+                  },
+                  {
+                    "x1": 37.2,
+                    "y1": 60.2,
+                    "x2": 52.3,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 52.3,
+                    "y1": 69.0,
+                    "x2": 67.5,
+                    "y2": 60.3
+                  },
+                  {
+                    "x1": 67.5,
+                    "y1": 60.3,
+                    "x2": 67.6,
+                    "y2": 42.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 78.3,
+                    "y": 39.2,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 22.0,
+                    "y": 73.8,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s34": {
+              "smiles": "O=S(=O)(O)c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 72.3,
+                    "y1": 50.7,
+                    "x2": 60.0,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 50.7,
+                    "x2": 50.8,
+                    "y2": 66.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 50.8,
+                    "y1": 66.5,
+                    "x2": 32.5,
+                    "y2": 66.5
+                  },
+                  {
+                    "x1": 32.5,
+                    "y1": 66.5,
+                    "x2": 23.4,
+                    "y2": 50.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 23.4,
+                    "y1": 50.6,
+                    "x2": 32.6,
+                    "y2": 34.8
+                  },
+                  {
+                    "x1": 32.6,
+                    "y1": 34.8,
+                    "x2": 50.9,
+                    "y2": 34.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 50.9,
+                    "y1": 34.8,
+                    "x2": 57.1,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 50.9,
+                    "y1": 34.8,
+                    "x2": 60.0,
+                    "y2": 50.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 73.8,
+                    "y": 55.7,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 60.1,
+                    "y": 24.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s35": {
+              "smiles": "O=S(=O)(O)c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 72.3,
+                    "y1": 50.7,
+                    "x2": 60.0,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 50.7,
+                    "x2": 50.8,
+                    "y2": 66.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 50.8,
+                    "y1": 66.5,
+                    "x2": 32.5,
+                    "y2": 66.5
+                  },
+                  {
+                    "x1": 32.5,
+                    "y1": 66.5,
+                    "x2": 23.4,
+                    "y2": 50.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 23.4,
+                    "y1": 50.6,
+                    "x2": 32.6,
+                    "y2": 34.8
+                  },
+                  {
+                    "x1": 32.6,
+                    "y1": 34.8,
+                    "x2": 50.9,
+                    "y2": 34.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 50.9,
+                    "y1": 34.8,
+                    "x2": 57.1,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 50.9,
+                    "y1": 34.8,
+                    "x2": 60.0,
+                    "y2": 50.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 73.8,
+                    "y": 55.7,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 60.1,
+                    "y": 24.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s36": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 55.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.1,
+                    "x2": 83.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 96.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 27.8,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 49.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s37": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 55.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.1,
+                    "x2": 83.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 96.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 27.8,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 49.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s38": {
+              "smiles": "O=[N+]([O-])c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.8,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 69.0,
+                    "x2": 84.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 69.0,
+                    "x2": 93.7,
+                    "y2": 52.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.3,
+                    "x2": 84.1,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 35.7,
+                    "x2": 64.8,
+                    "y2": 35.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 40.5,
+                    "y": 57.3,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 24.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s39": {
+              "smiles": "O=[N+]([O-])c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.8,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 69.0,
+                    "x2": 84.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 69.0,
+                    "x2": 93.7,
+                    "y2": 52.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.3,
+                    "x2": 84.1,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 35.7,
+                    "x2": 64.8,
+                    "y2": 35.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 40.5,
+                    "y": 57.3,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 24.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s40": {
+              "smiles": "COc1ccc([N+](=O)[O-])cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 29.4,
+                    "x2": 96.6,
+                    "y2": 38.8
+                  },
+                  {
+                    "x1": 87.6,
+                    "y1": 44.0,
+                    "x2": 76.8,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 76.8,
+                    "y1": 44.0,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 58.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 58.6,
+                    "x2": 43.2,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 44.0,
+                    "x2": 32.4,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 44.0,
+                    "x2": 51.6,
+                    "y2": 29.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 29.5,
+                    "x2": 68.4,
+                    "y2": 29.4
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 29.4,
+                    "x2": 76.8,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 93.6,
+                    "y": 49.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 30.9,
+                    "y": 49.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              },
+              "name": "1-methoxy-4-nitrobenzene"
+            },
+            "s41": {
+              "smiles": "Nc1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "NH_2",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s42": {
+              "smiles": "Nc1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "NH_2",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s43": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)c(Br)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 52.0,
+                    "x2": 46.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 83.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 96.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 80.4,
+                    "y2": 25.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 55.4,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 52.1,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 57.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 57.1,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 24.8,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s44": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)c(Cl)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 52.0,
+                    "x2": 46.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 83.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 96.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 80.4,
+                    "y2": 25.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 55.4,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 52.1,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 57.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 57.1,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 24.8,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s45": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)c(S(=O)(=O)O)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 37.2,
+                    "y1": 38.9,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.2,
+                    "x2": 60.1,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.1,
+                    "y1": 68.2,
+                    "x2": 74.1,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 60.1,
+                    "x2": 82.9,
+                    "y2": 65.2
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 60.1,
+                    "x2": 74.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 43.9,
+                    "x2": 82.8,
+                    "y2": 38.8
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 43.9,
+                    "x2": 60.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.5,
+                    "y": 40.9,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 88.1,
+                    "y": 73.2,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.5,
+                    "y": 40.8,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s46": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)c([N+](=O)[O-])c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 37.2,
+                    "y1": 38.9,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.2,
+                    "x2": 60.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.2,
+                    "x2": 82.8,
+                    "y2": 65.3
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 82.8,
+                    "y2": 38.9
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 60.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.5,
+                    "y": 40.9,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 88.0,
+                    "y": 73.3,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.5,
+                    "y": 40.9,
+                    "t": "NO_2",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s47": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)c(Br)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 52.0,
+                    "x2": 46.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 83.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 96.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 80.4,
+                    "y2": 25.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 55.4,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 52.1,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 57.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 57.1,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 24.8,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s48": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)c(Cl)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 52.0,
+                    "x2": 46.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 83.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 96.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 80.4,
+                    "y2": 25.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 55.4,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 52.1,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 57.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 57.1,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 24.8,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s49": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)c(S(=O)(=O)O)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 37.2,
+                    "y1": 38.9,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.2,
+                    "x2": 60.1,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.1,
+                    "y1": 68.2,
+                    "x2": 74.1,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 60.1,
+                    "x2": 82.9,
+                    "y2": 65.2
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 60.1,
+                    "x2": 74.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 43.9,
+                    "x2": 82.8,
+                    "y2": 38.8
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 43.9,
+                    "x2": 60.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.5,
+                    "y": 40.9,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 88.1,
+                    "y": 73.2,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.5,
+                    "y": 40.8,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s50": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)c([N+](=O)[O-])c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 37.2,
+                    "y1": 38.9,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.2,
+                    "x2": 60.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.2,
+                    "x2": 82.8,
+                    "y2": 65.3
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 82.8,
+                    "y2": 38.9
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 60.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.5,
+                    "y": 40.9,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 88.0,
+                    "y": 73.3,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.5,
+                    "y": 40.9,
+                    "t": "NO_2",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            }
+          },
+          "moves": {
+            "s1": {
+              "br": {
+                "to": [
+                  "s9",
+                  "s10"
+                ]
+              },
+              "cl": {
+                "to": [
+                  "s27",
+                  "s29"
+                ]
+              },
+              "no2": {
+                "to": [
+                  "s36",
+                  "s38"
+                ]
+              },
+              "so3": {
+                "to": [
+                  "s32",
+                  "s34"
+                ]
+              },
+              "ac": {
+                "to": [
+                  "s11",
+                  "s13"
+                ]
+              },
+              "etco": {
+                "to": [
+                  "s19",
+                  "s21"
+                ]
+              },
+              "mecl": {
+                "to": [
+                  "s23",
+                  "s25"
+                ]
+              },
+              "prcl": {
+                "to": [
+                  "s15",
+                  "s17"
+                ]
+              },
+              "sn": {
+                "to": [],
+                "note": "Sn and HCl reduce a NO₂ group, and this ring has none."
+              },
+              "zn": {
+                "to": [],
+                "note": "Zn(Hg) and HCl turn a C=O beside the ring into CH₂, and this ring has none."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [],
+                "note": "Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "nanh2": {
+                "to": [
+                  "s31"
+                ]
+              }
+            },
+            "s6": {
+              "br": {
+                "to": [
+                  "s27",
+                  "s29"
+                ]
+              },
+              "cl": {
+                "to": [
+                  "s28",
+                  "s30"
+                ]
+              },
+              "no2": {
+                "to": [
+                  "s37",
+                  "s39"
+                ]
+              },
+              "so3": {
+                "to": [
+                  "s33",
+                  "s35"
+                ]
+              },
+              "ac": {
+                "to": [
+                  "s12",
+                  "s14"
+                ]
+              },
+              "etco": {
+                "to": [
+                  "s20",
+                  "s22"
+                ]
+              },
+              "mecl": {
+                "to": [
+                  "s24",
+                  "s26"
+                ]
+              },
+              "prcl": {
+                "to": [
+                  "s16",
+                  "s18"
+                ]
+              },
+              "sn": {
+                "to": [],
+                "note": "Sn and HCl reduce a NO₂ group, and this ring has none."
+              },
+              "zn": {
+                "to": [],
+                "note": "Zn(Hg) and HCl turn a C=O beside the ring into CH₂, and this ring has none."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [],
+                "note": "Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "nanh2": {
+                "to": [
+                  "s31"
+                ],
+                "ahead": "That leaves NH₂ on the ring, and neither the target nor any ring on the way to it has one."
+              }
+            },
+            "s36": {
+              "br": {
+                "to": [
+                  "s43"
+                ]
+              },
+              "cl": {
+                "to": [
+                  "s44"
+                ]
+              },
+              "no2": {
+                "to": [
+                  "s46"
+                ]
+              },
+              "so3": {
+                "to": [
+                  "s45"
+                ]
+              },
+              "ac": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "etco": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "mecl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "prcl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "sn": {
+                "to": [
+                  "s41"
+                ]
+              },
+              "zn": {
+                "to": [],
+                "note": "Routes here turn NO₂ into NH₂ with Sn, HCl, then NaOH. Zn(Hg), HCl has no base step, so it would stop at the NH₃⁺ salt."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [
+                  "s40"
+                ]
+              },
+              "nanh2": {
+                "to": [],
+                "note": "These routes keep NaNH₂ away from a ring that carries an acceptor."
+              }
+            },
+            "s37": {
+              "br": {
+                "to": [
+                  "s47"
+                ],
+                "ahead": "That puts Br on the ring, and no ring on the way to the target has Br. No reagent in the list takes it off again."
+              },
+              "cl": {
+                "to": [
+                  "s48"
+                ],
+                "ahead": "That puts a second Cl on the ring, and the route needs only one. No reagent in the list takes it off again."
+              },
+              "no2": {
+                "to": [
+                  "s50"
+                ],
+                "ahead": "That puts a second NO₂ on the ring, and the route needs only one. No reagent in the list takes it off again."
+              },
+              "so3": {
+                "to": [
+                  "s49"
+                ],
+                "ahead": "That leaves SO₃H on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "ac": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "etco": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "mecl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "prcl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "sn": {
+                "to": [
+                  "s42"
+                ],
+                "ahead": "That leaves NH₂ on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "zn": {
+                "to": [],
+                "note": "Routes here turn NO₂ into NH₂ with Sn, HCl, then NaOH. Zn(Hg), HCl has no base step, so it would stop at the NH₃⁺ salt."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [
+                  "s40"
+                ]
+              },
+              "nanh2": {
+                "to": [],
+                "note": "These routes keep NaNH₂ away from a ring that carries an acceptor."
+              }
+            },
+            "s0": {
+              "br": {
+                "to": [
+                  "s1"
+                ]
+              },
+              "cl": {
+                "to": [
+                  "s6"
+                ]
+              },
+              "no2": {
+                "to": [
+                  "s8"
+                ],
+                "ahead": "That makes nitrobenzene. Its NO₂ sends groups meta, so the Cl would land meta, and the route needs it para. Then NaOCH₃ fails. Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "so3": {
+                "to": [
+                  "s7"
+                ],
+                "ahead": "That leaves SO₃H on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "ac": {
+                "to": [
+                  "s2"
+                ],
+                "ahead": "That leaves an acetyl group on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "etco": {
+                "to": [
+                  "s4"
+                ],
+                "ahead": "That leaves a propanoyl group on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "mecl": {
+                "to": [
+                  "s5"
+                ],
+                "ahead": "That leaves CH₃ on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "prcl": {
+                "to": [
+                  "s3"
+                ],
+                "ahead": "That leaves an isopropyl group on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "sn": {
+                "to": [],
+                "note": "Sn and HCl reduce a NO₂ group, and this ring has none."
+              },
+              "zn": {
+                "to": [],
+                "note": "Zn(Hg) and HCl turn a C=O beside the ring into CH₂, and this ring has none."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [],
+                "note": "Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "nanh2": {
+                "to": [],
+                "note": "NaNH₂ needs a ring halogen with an H on the carbon beside it."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 3,
+            "s1": 2,
+            "s6": 2,
+            "s7": 4,
+            "s32": 3,
+            "s33": 3,
+            "s34": 3,
+            "s35": 3,
+            "s36": 1,
+            "s37": 1,
+            "s40": 0
+          },
+          "solutions": [
+            [
+              "br",
+              "no2",
+              "ome"
+            ],
+            [
+              "cl",
+              "no2",
+              "ome"
+            ]
+          ],
+          "intended": [
+            "cl",
+            "no2",
+            "ome"
+          ]
+        }
+      },
+      "explanation": "Chlorinate, nitrate, then swap. Cl sends NO₂ ortho and para, and the para isomer is kept. With NO₂ para to Cl, methoxide swaps the Cl. Nitrating first would send Cl meta, and the swap would fail.",
+      "provenance": "scripts/u4_pools.py: every step run through Unit 3's EAS rules (u3_pools.route_step) and rule 2 for NaOCH3; para kept from the o/p pair. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only. Rests on an authored convention: a ring with a free NH2 is not put through EAS or KMnO4 in these routes, and NO2 is reduced only with Sn, HCl, then NaOH, so Zn(Hg), HCl is not used on a ring with NO2 (OpenStax 16.3 and 24.8); each only marks a step as not used; these routes do not put a ring with an acceptor through NaNH2 (the plan's RDKit table: nitroarenes with NaNH2 are not derivable); that only marks the step as not used. Accepted routes found by the model: 2.",
+      "placeholder": true
+    },
+    {
+      "id": "u4-syn-route-anisidine",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u4-syn-route-anisidine",
+          "node": "u4-synthesis",
+          "conceptIds": [
+            "ewg_edg_rubric",
+            "resonance_delocalisation"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make 4-methoxyaniline from benzene in four steps. Pick each step's reagents.",
+          "brief": "The NH₂ starts life as the NO₂ that made the swap possible. Reduce it last.",
+          "start": "s0",
+          "goal": "s51",
+          "steps": 4,
+          "reagents": [
+            {
+              "id": "br",
+              "text": "Br₂, FeBr₃",
+              "group": "ring"
+            },
+            {
+              "id": "cl",
+              "text": "Cl₂, FeCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "no2",
+              "text": "HNO₃, H₂SO₄",
+              "group": "ring"
+            },
+            {
+              "id": "so3",
+              "text": "SO₃, H₂SO₄",
+              "group": "ring"
+            },
+            {
+              "id": "ac",
+              "text": "CH₃COCl, AlCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "etco",
+              "text": "CH₃CH₂COCl, AlCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "mecl",
+              "text": "CH₃Cl, AlCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "prcl",
+              "text": "CH₃CH₂CH₂Cl, AlCl₃",
+              "group": "ring"
+            },
+            {
+              "id": "sn",
+              "text": "Sn, HCl, then NaOH",
+              "group": "change"
+            },
+            {
+              "id": "zn",
+              "text": "Zn(Hg), HCl",
+              "group": "change"
+            },
+            {
+              "id": "kmno4",
+              "text": "KMnO₄, heat",
+              "group": "change"
+            },
+            {
+              "id": "nbs",
+              "text": "NBS, hν",
+              "group": "change"
+            },
+            {
+              "id": "desulf",
+              "text": "Dilute H₂SO₄, heat",
+              "group": "change"
+            },
+            {
+              "id": "ome",
+              "text": "NaOCH₃",
+              "group": "change"
+            },
+            {
+              "id": "nanh2",
+              "text": "NaNH₂, NH₃(l)",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ]
+              },
+              "name": "benzene"
+            },
+            "s1": {
+              "smiles": "Brc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CC(=O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 95.0,
+                    "y1": 26.7,
+                    "x2": 85.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 92.0,
+                    "y2": 56.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 26.7,
+                    "x2": 35.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 26.7,
+                    "x2": 25.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 44.0,
+                    "x2": 35.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 61.3,
+                    "x2": 55.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 61.3,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 95.0,
+                    "y": 66.3,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CC(C)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.1,
+                    "y1": 26.6,
+                    "x2": 35.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 44.0,
+                    "x2": 25.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 61.3,
+                    "x2": 85.0,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 61.4,
+                    "x2": 95.0,
+                    "y2": 44.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 95.0,
+                    "y1": 44.1,
+                    "x2": 85.1,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 85.1,
+                    "y1": 26.7,
+                    "x2": 65.1,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 65.1,
+                    "y1": 26.7,
+                    "x2": 55.0,
+                    "y2": 44.0
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CCC(=O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 28.0,
+                    "x2": 83.3,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 27.9,
+                    "x2": 74.0,
+                    "y2": 44.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 80.2,
+                    "y2": 55.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 44.0,
+                    "x2": 45.9,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 60.1,
+                    "x2": 27.3,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 60.1,
+                    "x2": 18.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 43.9,
+                    "x2": 27.4,
+                    "y2": 27.7
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 27.7,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.2,
+                    "y": 65.3,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "Cc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 34.0,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "Clc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "O=S(=O)(O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 60.0,
+                    "y2": 44.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.1,
+                    "x2": 69.9,
+                    "y2": 61.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 69.9,
+                    "y1": 61.5,
+                    "x2": 89.9,
+                    "y2": 61.6
+                  },
+                  {
+                    "x1": 89.9,
+                    "y1": 61.6,
+                    "x2": 100.0,
+                    "y2": 44.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 100.0,
+                    "y1": 44.4,
+                    "x2": 90.1,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 90.1,
+                    "y1": 27.0,
+                    "x2": 70.1,
+                    "y2": 26.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 70.1,
+                    "y1": 26.9,
+                    "x2": 60.0,
+                    "y2": 44.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 44.5,
+                    "y": 49.0,
+                    "t": "HO_3S",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "O=[N+]([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 79.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 61.3,
+                    "x2": 35.0,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 61.4,
+                    "x2": 25.0,
+                    "y2": 44.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 44.1,
+                    "x2": 34.9,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 34.9,
+                    "y1": 26.7,
+                    "x2": 54.9,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 54.9,
+                    "y1": 26.7,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.5,
+                    "y": 49.0,
+                    "t": "NO_2",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "Brc1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s10": {
+              "smiles": "Brc1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s11": {
+              "smiles": "CC(=O)c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 27.9,
+                    "x2": 27.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 44.0,
+                    "x2": 21.0,
+                    "y2": 55.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 55.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.1,
+                    "x2": 83.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 96.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 27.8,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 65.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s12": {
+              "smiles": "CC(=O)c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 27.9,
+                    "x2": 27.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 44.0,
+                    "x2": 21.0,
+                    "y2": 55.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 55.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.1,
+                    "x2": 83.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 96.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 27.8,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 65.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s13": {
+              "smiles": "CC(=O)c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.3,
+                    "y1": 69.0,
+                    "x2": 36.0,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 29.4,
+                    "y2": 40.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.8,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 69.0,
+                    "x2": 84.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 69.0,
+                    "x2": 93.7,
+                    "y2": 52.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.3,
+                    "x2": 84.1,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 35.7,
+                    "x2": 64.8,
+                    "y2": 35.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 26.4,
+                    "y": 40.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 24.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s14": {
+              "smiles": "CC(=O)c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.3,
+                    "y1": 69.0,
+                    "x2": 36.0,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 29.4,
+                    "y2": 40.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.8,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 69.0,
+                    "x2": 84.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 69.0,
+                    "x2": 93.7,
+                    "y2": 52.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.3,
+                    "x2": 84.1,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 35.7,
+                    "x2": 64.8,
+                    "y2": 35.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 26.4,
+                    "y": 40.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 24.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s15": {
+              "smiles": "CC(C)c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 60.2,
+                    "x2": 92.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 44.0,
+                    "x2": 102.0,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 64.6,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 60.2,
+                    "x2": 46.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.1,
+                    "x2": 36.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 44.0,
+                    "x2": 24.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 64.7,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 27.8,
+                    "x2": 74.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 49.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s16": {
+              "smiles": "CC(C)c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 60.2,
+                    "x2": 92.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 44.0,
+                    "x2": 102.0,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 64.6,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 60.2,
+                    "x2": 46.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.1,
+                    "x2": 36.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 44.0,
+                    "x2": 24.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 64.7,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 27.8,
+                    "x2": 74.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 49.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s17": {
+              "smiles": "CC(C)c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.4,
+                    "y1": 69.0,
+                    "x2": 36.0,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 26.3,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.9,
+                    "y2": 68.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.9,
+                    "y1": 68.9,
+                    "x2": 84.1,
+                    "y2": 68.9
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 68.9,
+                    "x2": 93.7,
+                    "y2": 52.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.2,
+                    "x2": 84.0,
+                    "y2": 35.6
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 35.6,
+                    "x2": 64.8,
+                    "y2": 35.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.6,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.6,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 55.1,
+                    "y": 24.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s18": {
+              "smiles": "CC(C)c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.4,
+                    "y1": 69.0,
+                    "x2": 36.0,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 26.3,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.9,
+                    "y2": 68.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.9,
+                    "y1": 68.9,
+                    "x2": 84.1,
+                    "y2": 68.9
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 68.9,
+                    "x2": 93.7,
+                    "y2": 52.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.2,
+                    "x2": 84.0,
+                    "y2": 35.6
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 35.6,
+                    "x2": 64.8,
+                    "y2": 35.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.6,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.6,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 55.1,
+                    "y": 24.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s19": {
+              "smiles": "CCC(=O)c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 35.7,
+                    "x2": 32.0,
+                    "y2": 43.8
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 43.8,
+                    "x2": 46.0,
+                    "y2": 35.8
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.8,
+                    "x2": 46.1,
+                    "y2": 25.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.8,
+                    "x2": 60.0,
+                    "y2": 43.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 43.9,
+                    "x2": 74.1,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 35.9,
+                    "x2": 88.1,
+                    "y2": 44.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 88.1,
+                    "y1": 44.1,
+                    "x2": 88.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 96.8,
+                    "y2": 65.4
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 68.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.3,
+                    "x2": 60.0,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.1,
+                    "x2": 60.0,
+                    "y2": 43.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 46.1,
+                    "y": 24.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 73.4,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s20": {
+              "smiles": "CCC(=O)c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 35.7,
+                    "x2": 32.0,
+                    "y2": 43.8
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 43.8,
+                    "x2": 46.0,
+                    "y2": 35.8
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.8,
+                    "x2": 46.1,
+                    "y2": 25.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.8,
+                    "x2": 60.0,
+                    "y2": 43.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 43.9,
+                    "x2": 74.1,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 35.9,
+                    "x2": 88.1,
+                    "y2": 44.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 88.1,
+                    "y1": 44.1,
+                    "x2": 88.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 96.8,
+                    "y2": 65.4
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 68.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.3,
+                    "x2": 60.0,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.1,
+                    "x2": 60.0,
+                    "y2": 43.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 46.1,
+                    "y": 24.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 73.4,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s21": {
+              "smiles": "CCC(=O)c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 20.0,
+                    "x2": 83.3,
+                    "y2": 19.9
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 19.9,
+                    "x2": 74.0,
+                    "y2": 36.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 36.0,
+                    "x2": 80.2,
+                    "y2": 47.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 36.0,
+                    "x2": 55.3,
+                    "y2": 36.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 36.0,
+                    "x2": 46.0,
+                    "y2": 19.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 19.8,
+                    "x2": 27.4,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 19.7,
+                    "x2": 18.0,
+                    "y2": 35.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 35.8,
+                    "x2": 27.3,
+                    "y2": 52.0
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 52.0,
+                    "x2": 45.9,
+                    "y2": 52.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 52.1,
+                    "x2": 52.2,
+                    "y2": 63.1
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 36.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.2,
+                    "y": 57.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 73.3,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s22": {
+              "smiles": "CCC(=O)c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 20.0,
+                    "x2": 83.3,
+                    "y2": 19.9
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 19.9,
+                    "x2": 74.0,
+                    "y2": 36.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 36.0,
+                    "x2": 80.2,
+                    "y2": 47.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 36.0,
+                    "x2": 55.3,
+                    "y2": 36.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 36.0,
+                    "x2": 46.0,
+                    "y2": 19.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 19.8,
+                    "x2": 27.4,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 19.7,
+                    "x2": 18.0,
+                    "y2": 35.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 35.8,
+                    "x2": 27.3,
+                    "y2": 52.0
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 52.0,
+                    "x2": 45.9,
+                    "y2": 52.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 52.1,
+                    "x2": 52.2,
+                    "y2": 63.1
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 36.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.2,
+                    "y": 57.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 73.3,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s23": {
+              "smiles": "Cc1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.3,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s24": {
+              "smiles": "Cc1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.3,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s25": {
+              "smiles": "Cc1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 34.0,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s26": {
+              "smiles": "Cc1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 34.0,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s27": {
+              "smiles": "Clc1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s28": {
+              "smiles": "Clc1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s29": {
+              "smiles": "Clc1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s30": {
+              "smiles": "Clc1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 39.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s31": {
+              "smiles": "Nc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "NH_2",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s32": {
+              "smiles": "O=S(=O)(O)c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 77.6,
+                    "y1": 37.2,
+                    "x2": 67.6,
+                    "y2": 42.9
+                  },
+                  {
+                    "x1": 67.6,
+                    "y1": 42.9,
+                    "x2": 52.5,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 52.5,
+                    "y1": 34.0,
+                    "x2": 37.3,
+                    "y2": 42.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 37.3,
+                    "y1": 42.7,
+                    "x2": 37.2,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 37.2,
+                    "y1": 60.2,
+                    "x2": 27.2,
+                    "y2": 65.8
+                  },
+                  {
+                    "x1": 37.2,
+                    "y1": 60.2,
+                    "x2": 52.3,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 52.3,
+                    "y1": 69.0,
+                    "x2": 67.5,
+                    "y2": 60.3
+                  },
+                  {
+                    "x1": 67.5,
+                    "y1": 60.3,
+                    "x2": 67.6,
+                    "y2": 42.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 78.3,
+                    "y": 39.2,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 22.0,
+                    "y": 73.8,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s33": {
+              "smiles": "O=S(=O)(O)c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 77.6,
+                    "y1": 37.2,
+                    "x2": 67.6,
+                    "y2": 42.9
+                  },
+                  {
+                    "x1": 67.6,
+                    "y1": 42.9,
+                    "x2": 52.5,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 52.5,
+                    "y1": 34.0,
+                    "x2": 37.3,
+                    "y2": 42.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 37.3,
+                    "y1": 42.7,
+                    "x2": 37.2,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 37.2,
+                    "y1": 60.2,
+                    "x2": 27.2,
+                    "y2": 65.8
+                  },
+                  {
+                    "x1": 37.2,
+                    "y1": 60.2,
+                    "x2": 52.3,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 52.3,
+                    "y1": 69.0,
+                    "x2": 67.5,
+                    "y2": 60.3
+                  },
+                  {
+                    "x1": 67.5,
+                    "y1": 60.3,
+                    "x2": 67.6,
+                    "y2": 42.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 78.3,
+                    "y": 39.2,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 22.0,
+                    "y": 73.8,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s34": {
+              "smiles": "O=S(=O)(O)c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 72.3,
+                    "y1": 50.7,
+                    "x2": 60.0,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 50.7,
+                    "x2": 50.8,
+                    "y2": 66.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 50.8,
+                    "y1": 66.5,
+                    "x2": 32.5,
+                    "y2": 66.5
+                  },
+                  {
+                    "x1": 32.5,
+                    "y1": 66.5,
+                    "x2": 23.4,
+                    "y2": 50.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 23.4,
+                    "y1": 50.6,
+                    "x2": 32.6,
+                    "y2": 34.8
+                  },
+                  {
+                    "x1": 32.6,
+                    "y1": 34.8,
+                    "x2": 50.9,
+                    "y2": 34.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 50.9,
+                    "y1": 34.8,
+                    "x2": 57.1,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 50.9,
+                    "y1": 34.8,
+                    "x2": 60.0,
+                    "y2": 50.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 73.8,
+                    "y": 55.7,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 60.1,
+                    "y": 24.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s35": {
+              "smiles": "O=S(=O)(O)c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 72.3,
+                    "y1": 50.7,
+                    "x2": 60.0,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 50.7,
+                    "x2": 50.8,
+                    "y2": 66.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 50.8,
+                    "y1": 66.5,
+                    "x2": 32.5,
+                    "y2": 66.5
+                  },
+                  {
+                    "x1": 32.5,
+                    "y1": 66.5,
+                    "x2": 23.4,
+                    "y2": 50.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 23.4,
+                    "y1": 50.6,
+                    "x2": 32.6,
+                    "y2": 34.8
+                  },
+                  {
+                    "x1": 32.6,
+                    "y1": 34.8,
+                    "x2": 50.9,
+                    "y2": 34.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 50.9,
+                    "y1": 34.8,
+                    "x2": 57.1,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 50.9,
+                    "y1": 34.8,
+                    "x2": 60.0,
+                    "y2": 50.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 73.8,
+                    "y": 55.7,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 60.1,
+                    "y": 24.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s36": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 55.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.1,
+                    "x2": 83.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 96.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 27.8,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 49.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s37": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 55.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.1,
+                    "x2": 83.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 96.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 27.8,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 49.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s38": {
+              "smiles": "O=[N+]([O-])c1ccccc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.8,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 69.0,
+                    "x2": 84.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 69.0,
+                    "x2": 93.7,
+                    "y2": 52.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.3,
+                    "x2": 84.1,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 35.7,
+                    "x2": 64.8,
+                    "y2": 35.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 40.5,
+                    "y": 57.3,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 24.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s39": {
+              "smiles": "O=[N+]([O-])c1ccccc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.0,
+                    "y1": 52.3,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  },
+                  {
+                    "x1": 55.2,
+                    "y1": 52.3,
+                    "x2": 64.8,
+                    "y2": 69.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 69.0,
+                    "x2": 84.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 69.0,
+                    "x2": 93.7,
+                    "y2": 52.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 52.3,
+                    "x2": 84.1,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 84.1,
+                    "y1": 35.7,
+                    "x2": 64.8,
+                    "y2": 35.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 58.2,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 64.8,
+                    "y1": 35.7,
+                    "x2": 55.2,
+                    "y2": 52.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 40.5,
+                    "y": 57.3,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 55.2,
+                    "y": 24.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s40": {
+              "smiles": "COc1ccc([N+](=O)[O-])cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 29.4,
+                    "x2": 96.6,
+                    "y2": 38.8
+                  },
+                  {
+                    "x1": 87.6,
+                    "y1": 44.0,
+                    "x2": 76.8,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 76.8,
+                    "y1": 44.0,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 58.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 58.6,
+                    "x2": 43.2,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 44.0,
+                    "x2": 32.4,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 44.0,
+                    "x2": 51.6,
+                    "y2": 29.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 29.5,
+                    "x2": 68.4,
+                    "y2": 29.4
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 29.4,
+                    "x2": 76.8,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 93.6,
+                    "y": 49.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 30.9,
+                    "y": 49.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s41": {
+              "smiles": "Nc1ccc(Br)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "NH_2",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s42": {
+              "smiles": "Nc1ccc(Cl)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 30.5,
+                    "y1": 61.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 89.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.3,
+                    "y": 69.0,
+                    "t": "NH_2",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.7,
+                    "y": 29.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s43": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)c(Br)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 52.0,
+                    "x2": 46.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 83.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 96.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 80.4,
+                    "y2": 25.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 55.4,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 52.1,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 57.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 57.1,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 24.8,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s44": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)c(Cl)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 52.0,
+                    "x2": 46.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 83.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 96.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 80.4,
+                    "y2": 25.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 55.4,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 52.1,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 57.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 57.1,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 24.8,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s45": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)c(S(=O)(=O)O)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 37.2,
+                    "y1": 38.9,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.2,
+                    "x2": 60.1,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.1,
+                    "y1": 68.2,
+                    "x2": 74.1,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 60.1,
+                    "x2": 82.9,
+                    "y2": 65.2
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 60.1,
+                    "x2": 74.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 43.9,
+                    "x2": 82.8,
+                    "y2": 38.8
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 43.9,
+                    "x2": 60.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.5,
+                    "y": 40.9,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 88.1,
+                    "y": 73.2,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.5,
+                    "y": 40.8,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s46": {
+              "smiles": "O=[N+]([O-])c1ccc(Br)c([N+](=O)[O-])c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 37.2,
+                    "y1": 38.9,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.2,
+                    "x2": 60.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.2,
+                    "x2": 82.8,
+                    "y2": 65.3
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 82.8,
+                    "y2": 38.9
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 60.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.5,
+                    "y": 40.9,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 88.0,
+                    "y": 73.3,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.5,
+                    "y": 40.9,
+                    "t": "NO_2",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s47": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)c(Br)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 52.0,
+                    "x2": 46.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 83.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 96.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 80.4,
+                    "y2": 25.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 55.4,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 52.1,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 57.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 57.1,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 24.8,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s48": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)c(Cl)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 33.3,
+                    "y1": 52.0,
+                    "x2": 46.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 83.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 96.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 80.4,
+                    "y2": 25.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 55.4,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 55.4,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 52.1,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 57.0,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 57.1,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 24.8,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s49": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)c(S(=O)(=O)O)c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 37.2,
+                    "y1": 38.9,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.2,
+                    "x2": 60.1,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.1,
+                    "y1": 68.2,
+                    "x2": 74.1,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 60.1,
+                    "x2": 82.9,
+                    "y2": 65.2
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 60.1,
+                    "x2": 74.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 43.9,
+                    "x2": 82.8,
+                    "y2": 38.8
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 43.9,
+                    "x2": 60.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.5,
+                    "y": 40.9,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 88.1,
+                    "y": 73.2,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.5,
+                    "y": 40.8,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s50": {
+              "smiles": "O=[N+]([O-])c1ccc(Cl)c([N+](=O)[O-])c1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 37.2,
+                    "y1": 38.9,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.2,
+                    "x2": 60.0,
+                    "y2": 68.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.2,
+                    "x2": 82.8,
+                    "y2": 65.3
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.2,
+                    "x2": 74.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 82.8,
+                    "y2": 38.9
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 60.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 44.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.5,
+                    "y": 40.9,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 88.0,
+                    "y": 73.3,
+                    "t": "Cl",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.5,
+                    "y": 40.9,
+                    "t": "NO_2",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s51": {
+              "smiles": "COc1ccc(N)cc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 34.4,
+                    "x2": 29.6,
+                    "y2": 27.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 27.7,
+                    "x2": 51.6,
+                    "y2": 34.3
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 34.3,
+                    "x2": 68.3,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 24.6,
+                    "x2": 85.2,
+                    "y2": 34.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 34.3,
+                    "x2": 85.2,
+                    "y2": 53.7
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 53.7,
+                    "x2": 96.8,
+                    "y2": 60.3
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 53.7,
+                    "x2": 68.4,
+                    "y2": 63.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 63.4,
+                    "x2": 51.6,
+                    "y2": 53.7
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 53.7,
+                    "x2": 51.6,
+                    "y2": 34.3,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.8,
+                    "y": 29.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 68.3,
+                    "t": "NH_2",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "4-methoxyaniline"
+            },
+            "s52": {
+              "smiles": "COc1ccc([N+](=O)[O-])cc1Br",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 22.2,
+                    "x2": 96.6,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 87.6,
+                    "y1": 36.7,
+                    "x2": 76.8,
+                    "y2": 36.7
+                  },
+                  {
+                    "x1": 76.8,
+                    "y1": 36.7,
+                    "x2": 68.4,
+                    "y2": 22.2
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 22.2,
+                    "x2": 51.6,
+                    "y2": 22.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 22.2,
+                    "x2": 43.2,
+                    "y2": 36.8
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 36.8,
+                    "x2": 32.4,
+                    "y2": 36.8
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 36.8,
+                    "x2": 51.6,
+                    "y2": 51.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 51.3,
+                    "x2": 68.4,
+                    "y2": 51.3
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 51.3,
+                    "x2": 73.8,
+                    "y2": 60.6
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 51.3,
+                    "x2": 76.8,
+                    "y2": 36.7,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 93.6,
+                    "y": 41.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 30.9,
+                    "y": 41.8,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 76.8,
+                    "y": 70.8,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s53": {
+              "smiles": "COc1ccc([N+](=O)[O-])cc1Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 22.2,
+                    "x2": 96.6,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 87.6,
+                    "y1": 36.7,
+                    "x2": 76.8,
+                    "y2": 36.7
+                  },
+                  {
+                    "x1": 76.8,
+                    "y1": 36.7,
+                    "x2": 68.4,
+                    "y2": 22.2
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 22.2,
+                    "x2": 51.6,
+                    "y2": 22.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 22.2,
+                    "x2": 43.2,
+                    "y2": 36.8
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 36.8,
+                    "x2": 32.4,
+                    "y2": 36.8
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 36.8,
+                    "x2": 51.6,
+                    "y2": 51.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 51.3,
+                    "x2": 68.4,
+                    "y2": 51.3
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 51.3,
+                    "x2": 73.8,
+                    "y2": 60.6
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 51.3,
+                    "x2": 76.8,
+                    "y2": 36.7,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 93.6,
+                    "y": 41.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 30.9,
+                    "y": 41.8,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 76.8,
+                    "y": 70.8,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s54": {
+              "smiles": "COc1ccc([N+](=O)[O-])cc1S(=O)(=O)O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 96.0,
+                    "y1": 19.1,
+                    "x2": 91.8,
+                    "y2": 26.4
+                  },
+                  {
+                    "x1": 82.8,
+                    "y1": 31.6,
+                    "x2": 74.4,
+                    "y2": 31.6
+                  },
+                  {
+                    "x1": 74.4,
+                    "y1": 31.6,
+                    "x2": 67.2,
+                    "y2": 19.1
+                  },
+                  {
+                    "x1": 67.2,
+                    "y1": 19.1,
+                    "x2": 52.8,
+                    "y2": 19.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 52.8,
+                    "y1": 19.1,
+                    "x2": 45.6,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 45.6,
+                    "y1": 31.5,
+                    "x2": 37.2,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 45.6,
+                    "y1": 31.5,
+                    "x2": 52.8,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 52.8,
+                    "y1": 44.0,
+                    "x2": 67.2,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 67.2,
+                    "y1": 44.0,
+                    "x2": 71.4,
+                    "y2": 51.3
+                  },
+                  {
+                    "x1": 67.2,
+                    "y1": 44.0,
+                    "x2": 74.4,
+                    "y2": 31.6,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 88.8,
+                    "y": 36.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 35.7,
+                    "y": 36.5,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 69.9,
+                    "y": 61.5,
+                    "t": "SO_3H",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s55": {
+              "smiles": "COc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 60.2,
+                    "x2": 93.2,
+                    "y2": 65.3
+                  },
+                  {
+                    "x1": 82.8,
+                    "y1": 65.3,
+                    "x2": 74.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 60.2,
+                    "x2": 60.0,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 68.2,
+                    "x2": 46.0,
+                    "y2": 60.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.2,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 37.2,
+                    "y2": 38.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 60.0,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 82.8,
+                    "y2": 38.9
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 60.2,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 88.0,
+                    "y": 73.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 36.5,
+                    "y": 40.9,
+                    "t": "O_2N",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 83.5,
+                    "y": 40.9,
+                    "t": "NO_2",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            }
+          },
+          "moves": {
+            "s1": {
+              "br": {
+                "to": [
+                  "s9",
+                  "s10"
+                ]
+              },
+              "cl": {
+                "to": [
+                  "s27",
+                  "s29"
+                ]
+              },
+              "no2": {
+                "to": [
+                  "s36",
+                  "s38"
+                ]
+              },
+              "so3": {
+                "to": [
+                  "s32",
+                  "s34"
+                ]
+              },
+              "ac": {
+                "to": [
+                  "s11",
+                  "s13"
+                ]
+              },
+              "etco": {
+                "to": [
+                  "s19",
+                  "s21"
+                ]
+              },
+              "mecl": {
+                "to": [
+                  "s23",
+                  "s25"
+                ]
+              },
+              "prcl": {
+                "to": [
+                  "s15",
+                  "s17"
+                ]
+              },
+              "sn": {
+                "to": [],
+                "note": "Sn and HCl reduce a NO₂ group, and this ring has none."
+              },
+              "zn": {
+                "to": [],
+                "note": "Zn(Hg) and HCl turn a C=O beside the ring into CH₂, and this ring has none."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [],
+                "note": "Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "nanh2": {
+                "to": [
+                  "s31"
+                ]
+              }
+            },
+            "s40": {
+              "br": {
+                "to": [
+                  "s52"
+                ],
+                "ahead": "That puts Br on the ring, and no ring on the way to the target has Br. No reagent in the list takes it off again."
+              },
+              "cl": {
+                "to": [
+                  "s53"
+                ]
+              },
+              "no2": {
+                "to": [
+                  "s55"
+                ],
+                "ahead": "That puts a second NO₂ on the ring, and the route needs only one. No reagent in the list takes it off again."
+              },
+              "so3": {
+                "to": [
+                  "s54"
+                ],
+                "ahead": "That leaves SO₃H on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "ac": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "etco": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "mecl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "prcl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "sn": {
+                "to": [
+                  "s51"
+                ]
+              },
+              "zn": {
+                "to": [],
+                "note": "Routes here turn NO₂ into NH₂ with Sn, HCl, then NaOH. Zn(Hg), HCl has no base step, so it would stop at the NH₃⁺ salt."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [],
+                "note": "Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "nanh2": {
+                "to": [],
+                "note": "These routes keep NaNH₂ away from a ring that carries an acceptor."
+              }
+            },
+            "s6": {
+              "br": {
+                "to": [
+                  "s27",
+                  "s29"
+                ]
+              },
+              "cl": {
+                "to": [
+                  "s28",
+                  "s30"
+                ]
+              },
+              "no2": {
+                "to": [
+                  "s37",
+                  "s39"
+                ]
+              },
+              "so3": {
+                "to": [
+                  "s33",
+                  "s35"
+                ]
+              },
+              "ac": {
+                "to": [
+                  "s12",
+                  "s14"
+                ]
+              },
+              "etco": {
+                "to": [
+                  "s20",
+                  "s22"
+                ]
+              },
+              "mecl": {
+                "to": [
+                  "s24",
+                  "s26"
+                ]
+              },
+              "prcl": {
+                "to": [
+                  "s16",
+                  "s18"
+                ]
+              },
+              "sn": {
+                "to": [],
+                "note": "Sn and HCl reduce a NO₂ group, and this ring has none."
+              },
+              "zn": {
+                "to": [],
+                "note": "Zn(Hg) and HCl turn a C=O beside the ring into CH₂, and this ring has none."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [],
+                "note": "Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "nanh2": {
+                "to": [
+                  "s31"
+                ],
+                "ahead": "That makes aniline, and the step still needed, HNO₃, H₂SO₄, then fails on it. Nitric acid attacks a free NH₂ itself, so routes put the NH₂ on last."
+              }
+            },
+            "s36": {
+              "br": {
+                "to": [
+                  "s43"
+                ]
+              },
+              "cl": {
+                "to": [
+                  "s44"
+                ]
+              },
+              "no2": {
+                "to": [
+                  "s46"
+                ]
+              },
+              "so3": {
+                "to": [
+                  "s45"
+                ]
+              },
+              "ac": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "etco": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "mecl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "prcl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "sn": {
+                "to": [
+                  "s41"
+                ]
+              },
+              "zn": {
+                "to": [],
+                "note": "Routes here turn NO₂ into NH₂ with Sn, HCl, then NaOH. Zn(Hg), HCl has no base step, so it would stop at the NH₃⁺ salt."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [
+                  "s40"
+                ]
+              },
+              "nanh2": {
+                "to": [],
+                "note": "These routes keep NaNH₂ away from a ring that carries an acceptor."
+              }
+            },
+            "s37": {
+              "br": {
+                "to": [
+                  "s47"
+                ],
+                "ahead": "That puts Br on the ring, and no ring on the way to the target has Br. No reagent in the list takes it off again."
+              },
+              "cl": {
+                "to": [
+                  "s48"
+                ],
+                "ahead": "That puts a second Cl on the ring, and the route needs only one. No reagent in the list takes it off again."
+              },
+              "no2": {
+                "to": [
+                  "s50"
+                ],
+                "ahead": "That puts a second NO₂ on the ring, and the route needs only one. No reagent in the list takes it off again."
+              },
+              "so3": {
+                "to": [
+                  "s49"
+                ],
+                "ahead": "That leaves SO₃H on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "ac": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "etco": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "mecl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "prcl": {
+                "to": [],
+                "note": "Friedel-Crafts does not work on a ring that carries a strong withdrawer."
+              },
+              "sn": {
+                "to": [
+                  "s42"
+                ],
+                "ahead": "That makes a ring carrying Cl and NH₂, and the step still needed, NaOCH₃, then fails on it. Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "zn": {
+                "to": [],
+                "note": "Routes here turn NO₂ into NH₂ with Sn, HCl, then NaOH. Zn(Hg), HCl has no base step, so it would stop at the NH₃⁺ salt."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [
+                  "s40"
+                ]
+              },
+              "nanh2": {
+                "to": [],
+                "note": "These routes keep NaNH₂ away from a ring that carries an acceptor."
+              }
+            },
+            "s0": {
+              "br": {
+                "to": [
+                  "s1"
+                ]
+              },
+              "cl": {
+                "to": [
+                  "s6"
+                ]
+              },
+              "no2": {
+                "to": [
+                  "s8"
+                ],
+                "ahead": "That makes nitrobenzene. Its NO₂ sends groups meta, so the Cl would land meta, and the route needs it para. Then NaOCH₃ fails. Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "so3": {
+                "to": [
+                  "s7"
+                ],
+                "ahead": "That leaves SO₃H on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "ac": {
+                "to": [
+                  "s2"
+                ],
+                "ahead": "That leaves an acetyl group on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "etco": {
+                "to": [
+                  "s4"
+                ],
+                "ahead": "That leaves a propanoyl group on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "mecl": {
+                "to": [
+                  "s5"
+                ],
+                "ahead": "That leaves CH₃ on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "prcl": {
+                "to": [
+                  "s3"
+                ],
+                "ahead": "That leaves an isopropyl group on the ring, and neither the target nor any ring on the way to it has one."
+              },
+              "sn": {
+                "to": [],
+                "note": "Sn and HCl reduce a NO₂ group, and this ring has none."
+              },
+              "zn": {
+                "to": [],
+                "note": "Zn(Hg) and HCl turn a C=O beside the ring into CH₂, and this ring has none."
+              },
+              "kmno4": {
+                "to": [],
+                "note": "KMnO₄ needs a carbon with an H next to the ring, and this ring has none."
+              },
+              "nbs": {
+                "to": [],
+                "note": "NBS needs one carbon with an H next to the ring."
+              },
+              "desulf": {
+                "to": [],
+                "note": "Dilute acid and heat take off an SO₃H group, and this ring has none."
+              },
+              "ome": {
+                "to": [],
+                "note": "Methoxide swaps a ring halogen only when an acceptor sits ortho or para to it. This ring has no such halogen."
+              },
+              "nanh2": {
+                "to": [],
+                "note": "NaNH₂ needs a ring halogen with an H on the carbon beside it."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 4,
+            "s1": 3,
+            "s6": 3,
+            "s7": 5,
+            "s32": 4,
+            "s33": 4,
+            "s34": 4,
+            "s35": 4,
+            "s36": 2,
+            "s37": 2,
+            "s40": 1,
+            "s45": 3,
+            "s49": 3,
+            "s51": 0
+          },
+          "solutions": [
+            [
+              "br",
+              "no2",
+              "ome",
+              "sn"
+            ],
+            [
+              "cl",
+              "no2",
+              "ome",
+              "sn"
+            ]
+          ],
+          "intended": [
+            "cl",
+            "no2",
+            "ome",
+            "sn"
+          ]
+        }
+      },
+      "explanation": "Chlorinate, nitrate, swap the Cl for OCH₃, then reduce NO₂ to NH₂. The NO₂ has to be on the ring for the swap, so it is reduced only after the swap is done.",
+      "provenance": "scripts/u4_pools.py: every step run through Unit 3's EAS and nitro reduction rules (u3_pools.route_step) and rule 2 for NaOCH3. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only. Rests on an authored convention: a ring with a free NH2 is not put through EAS or KMnO4 in these routes, and NO2 is reduced only with Sn, HCl, then NaOH, so Zn(Hg), HCl is not used on a ring with NO2 (OpenStax 16.3 and 24.8); each only marks a step as not used; these routes do not put a ring with an acceptor through NaNH2 (the plan's RDKit table: nitroarenes with NaNH2 are not derivable); that only marks the step as not used. Accepted routes found by the model: 2.",
+      "placeholder": true
+    },
   ],
   "u4-mechanism": [
     {
@@ -5686,125 +15611,6 @@ export const U4_POOLS: UnitPools = {
 /** Ladders and boards drafted for the checkpoint. Nothing plays them yet: see the header. */
 export const U4_UNWIRED: UnitPools = {
   "u4-exam": [
-    {
-      "id": "u4-act-dinitro-meta",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u4-act-dinitro-meta",
-          "node": "u4-exam",
-          "conceptIds": [
-            "ewg_edg_rubric",
-            "resonance_delocalisation"
-          ],
-          "levels": [
-            2
-          ],
-          "prompt": "1-Chloro-3,5-dinitrobenzene carries two NO₂ groups. Add NaOCH₃.",
-          "correctOptionId": "none",
-          "options": [
-            {
-              "id": "none",
-              "text": "No reaction",
-              "why": "Both nitro groups sit meta to Cl. The charge from an added methoxide never reaches either of them, so there is no SNAr."
-            },
-            {
-              "id": "sub",
-              "text": "OCH₃ in place of Cl",
-              "why": "That needs a nitro group ortho or para to Cl. Two meta ones still leave the charge nowhere to go."
-            },
-            {
-              "id": "nitro",
-              "text": "OCH₃ in place of a nitro group",
-              "why": "Nitrite can leave in some SNAr reactions, so this one needs a source before it is played."
-            }
-          ]
-        }
-      },
-      "explanation": "Count acceptors by position, not by number. Two meta nitro groups give no oxygen form, so this ring does not react with methoxide.",
-      "provenance": "scripts/u4_pools.py: HELD, NOT PLAYED: rule 2 says no o/p acceptor on the C-Cl carbon, but alkoxides can displace a nitro group from 1-X-3,5-dinitrobenzenes, so the outcome needs a cited source first (u4 review, 30 Nov). OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u4-act-cf3",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u4-act-cf3",
-          "node": "u4-exam",
-          "conceptIds": [
-            "ewg_edg_rubric",
-            "resonance_delocalisation"
-          ],
-          "levels": [
-            2
-          ],
-          "prompt": "Compared with the nitro compound, 1-chloro-4-(trifluoromethyl)benzene meets NaOCH₃.",
-          "correctOptionId": "none",
-          "options": [
-            {
-              "id": "sub",
-              "text": "OCH₃ in place of Cl",
-              "why": "That needs an acceptor ortho or para to Cl. CF₃ pulls, but cannot take the pair onto an O or N."
-            },
-            {
-              "id": "f",
-              "text": "OCH₃ in place of an F",
-              "why": "The F atoms of CF₃ are on an sp³ carbon, not on the ring. SNAr swaps a ring halogen."
-            },
-            {
-              "id": "none",
-              "text": "No SNAr at room temperature",
-              "why": "CF₃ pulls electrons through sigma bonds, but it has no multiple bond to take the pair by resonance."
-            }
-          ]
-        }
-      },
-      "explanation": "CF₃ pulls electrons through its sigma bonds, but it has no multiple bond to take the pair by resonance. Compared with a nitro group, it gives SNAr almost no help.",
-      "provenance": "scripts/u4_pools.py: HELD, NOT PLAYED: rule 1 says CF3 is not an acceptor; real CF3 arenes are slow, not inert, and the claim needs a cited rate source first. OpenStax Organic Chemistry 16.6 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
-    {
-      "id": "u4-route-cf3",
-      "item": {
-        "kind": "mcq",
-        "beat": {
-          "kind": "mcq",
-          "id": "u4-route-cf3",
-          "node": "u4-exam",
-          "conceptIds": [
-            "carbanion_stability"
-          ],
-          "levels": [
-            1
-          ],
-          "prompt": "Add NaNH₂ to 1-chloro-4-(trifluoromethyl)benzene.",
-          "correctOptionId": "both",
-          "options": [
-            {
-              "id": "none",
-              "text": "No reaction",
-              "why": "Amide is a strong enough base for benzyne, and both carbons beside Cl carry an H."
-            },
-            {
-              "id": "both",
-              "text": "3- and 4-(trifluoromethyl)aniline",
-              "why": "CF₃ is not an acceptor, so SNAr is shut, but amide can make the aryne. NH₂ adds to either end."
-            },
-            {
-              "id": "p",
-              "text": "Only 4-(trifluoromethyl)aniline",
-              "why": "That is the direct swap, which needs an acceptor. Benzyne gives both ends."
-            }
-          ]
-        }
-      },
-      "explanation": "With no true acceptor, NaNH₂ takes the benzyne route, and the aryne's two ends give two anilines.",
-      "provenance": "scripts/u4_pools.py: HELD, NOT PLAYED: same CF3 source question as u4-act-cf3; rule 3 product set. OpenStax Organic Chemistry 16.7 (CC BY-NC-SA), read as a check only.",
-      "placeholder": true
-    },
     ladder({
       "id": "u4-lg-ladder",
       "node": "u4-exam",
@@ -5908,6 +15714,36 @@ export const U4_UNWIRED: UnitPools = {
     }),
   ],
 };
+
+/** The Unit 4 exam's 20 chosen entries (UNIT-4-PLAN, 5 Dec 2026), one list per stage, never a side quest. */
+export const U4_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze([
+  [
+    "u4-snar-vs-eas",
+    "u4-meis-oxygen",
+    "u4-meis-ortho",
+    "u4-act-ladder",
+    "u4-act-dinitro-meta",
+    "u4-lg-bromo-fluoro",
+    "u4-lg-draw"
+  ],
+  [
+    "u4-bz-aryne",
+    "u4-bz-mct-count",
+    "u4-reg-match",
+    "u4-route-trap",
+    "u4-route-cf3",
+    "u4-exam-match-route",
+    "u4-bz-draw-tbu"
+  ],
+  [
+    "u4-pred-sm",
+    "u4-pred-eas-or-snar",
+    "u4-syn-wrong-order",
+    "u4-syn-route-nitroanisole",
+    "u4-syn-route-anisidine",
+    "u4-pred-draw"
+  ]
+]);
 
 /** The drawing beside each MCQ, keyed by beat id. */
 export const U4_VISUALS: Readonly<Record<string, McqVisual>> = {
@@ -9839,6 +19675,13 @@ export const U4_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13,
           "anchor": "start"
         }
+      ],
+      "rings": [
+        {
+          "x": 60.0,
+          "y": 56.5,
+          "r": 7
+        }
       ]
     },
     "name": "1-chloro-3,5-dinitrobenzene + NaOCH₃"
@@ -12283,103 +22126,28 @@ export const U4_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 77.0,
-          "y1": 24.2,
-          "x2": 82.7,
-          "y2": 34.1
-        },
-        {
-          "x1": 82.7,
-          "y1": 34.1,
-          "x2": 88.4,
-          "y2": 24.2
-        },
-        {
-          "x1": 82.7,
-          "y1": 34.1,
-          "x2": 92.6,
-          "y2": 39.9
-        },
-        {
-          "x1": 82.7,
-          "y1": 34.1,
-          "x2": 67.6,
-          "y2": 42.8
-        },
-        {
-          "x1": 67.6,
-          "y1": 42.8,
-          "x2": 67.6,
-          "y2": 60.3
-        },
-        {
-          "x1": 67.6,
-          "y1": 60.3,
-          "x2": 52.4,
-          "y2": 69.0,
-          "order": 2
-        },
-        {
-          "x1": 52.4,
-          "y1": 69.0,
-          "x2": 37.3,
-          "y2": 60.3
-        },
-        {
-          "x1": 37.3,
-          "y1": 60.3,
-          "x2": 27.4,
-          "y2": 66.0
-        },
-        {
-          "x1": 37.3,
-          "y1": 60.3,
-          "x2": 37.3,
-          "y2": 42.8,
-          "order": 2
-        },
-        {
-          "x1": 37.3,
-          "y1": 42.8,
-          "x2": 52.5,
-          "y2": 34.1
-        },
-        {
-          "x1": 52.5,
-          "y1": 34.1,
-          "x2": 67.6,
-          "y2": 42.8,
-          "order": 2
+          "x1": 50.0,
+          "y1": 44.0,
+          "x2": 64.0,
+          "y2": 44.0
         }
       ],
       "labels": [
         {
-          "x": 74.0,
-          "y": 24.0,
-          "t": "F",
+          "x": 70.0,
+          "y": 49.0,
+          "t": "O",
           "size": 13
         },
         {
-          "x": 91.4,
-          "y": 24.0,
-          "t": "F",
-          "size": 13
-        },
-        {
-          "x": 97.8,
-          "y": 47.9,
-          "t": "F",
-          "size": 13
-        },
-        {
-          "x": 22.2,
-          "y": 74.0,
-          "t": "Cl",
+          "x": 79.0,
+          "y": 42.5,
+          "t": "−",
           "size": 13
         }
       ]
     },
-    "name": "1-chloro-4-(trifluoromethyl)benzene + NaOCH₃"
+    "name": "NaOCH₃"
   },
   "u4-route-cf3": {
     "kind": "structure",
@@ -19707,277 +29475,6 @@ export const U4_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "name": "1-chloro-3-methylbenzene"
     }
   },
-  "u4-act-dinitro-meta": {
-    "none": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 43.6,
-            "y1": 34.5,
-            "x2": 49.2,
-            "y2": 37.8
-          },
-          {
-            "x1": 49.2,
-            "y1": 37.8,
-            "x2": 49.2,
-            "y2": 50.3
-          },
-          {
-            "x1": 49.2,
-            "y1": 50.3,
-            "x2": 60.0,
-            "y2": 56.5,
-            "order": 2
-          },
-          {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 60.0,
-            "y2": 63.0
-          },
-          {
-            "x1": 60.0,
-            "y1": 56.5,
-            "x2": 70.8,
-            "y2": 50.2
-          },
-          {
-            "x1": 70.8,
-            "y1": 50.2,
-            "x2": 70.8,
-            "y2": 37.8,
-            "order": 2
-          },
-          {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 76.4,
-            "y2": 34.5
-          },
-          {
-            "x1": 70.8,
-            "y1": 37.8,
-            "x2": 60.0,
-            "y2": 31.5
-          },
-          {
-            "x1": 60.0,
-            "y1": 31.5,
-            "x2": 49.2,
-            "y2": 37.8,
-            "order": 2
-          }
-        ],
-        "labels": [
-          {
-            "x": 42.9,
-            "y": 36.5,
-            "t": "O_2N",
-            "size": 13,
-            "anchor": "end"
-          },
-          {
-            "x": 60.0,
-            "y": 74.0,
-            "t": "Cl",
-            "size": 13
-          },
-          {
-            "x": 77.1,
-            "y": 36.5,
-            "t": "NO_2",
-            "size": 13,
-            "anchor": "start"
-          }
-        ]
-      },
-      "name": "No reaction"
-    },
-    "sub": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 34.0,
-            "y1": 69.0,
-            "x2": 39.6,
-            "y2": 69.0
-          },
-          {
-            "x1": 48.6,
-            "y1": 63.8,
-            "x2": 51.3,
-            "y2": 59.0
-          },
-          {
-            "x1": 51.3,
-            "y1": 59.0,
-            "x2": 45.6,
-            "y2": 49.0,
-            "order": 2
-          },
-          {
-            "x1": 45.6,
-            "y1": 49.0,
-            "x2": 51.4,
-            "y2": 39.0
-          },
-          {
-            "x1": 51.4,
-            "y1": 39.0,
-            "x2": 48.6,
-            "y2": 34.2
-          },
-          {
-            "x1": 51.4,
-            "y1": 39.0,
-            "x2": 62.9,
-            "y2": 39.0,
-            "order": 2
-          },
-          {
-            "x1": 62.9,
-            "y1": 39.0,
-            "x2": 68.7,
-            "y2": 49.0
-          },
-          {
-            "x1": 68.7,
-            "y1": 49.0,
-            "x2": 74.2,
-            "y2": 49.0
-          },
-          {
-            "x1": 68.7,
-            "y1": 49.0,
-            "x2": 62.9,
-            "y2": 59.0,
-            "order": 2
-          },
-          {
-            "x1": 62.9,
-            "y1": 59.0,
-            "x2": 51.3,
-            "y2": 59.0
-          }
-        ],
-        "labels": [
-          {
-            "x": 45.6,
-            "y": 74.0,
-            "t": "O",
-            "size": 13
-          },
-          {
-            "x": 50.1,
-            "y": 34.0,
-            "t": "O_2N",
-            "size": 13,
-            "anchor": "end"
-          },
-          {
-            "x": 75.7,
-            "y": 54.0,
-            "t": "NO_2",
-            "size": 13,
-            "anchor": "start"
-          }
-        ]
-      },
-      "name": "1-methoxy-3,5-dinitrobenzene"
-    },
-    "nitro": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 92.5,
-            "y1": 19.0,
-            "x2": 84.1,
-            "y2": 19.0
-          },
-          {
-            "x1": 75.1,
-            "y1": 24.2,
-            "x2": 70.8,
-            "y2": 31.5
-          },
-          {
-            "x1": 70.8,
-            "y1": 31.5,
-            "x2": 78.0,
-            "y2": 44.0
-          },
-          {
-            "x1": 78.0,
-            "y1": 44.0,
-            "x2": 70.8,
-            "y2": 56.5,
-            "order": 2
-          },
-          {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 75.0,
-            "y2": 63.8
-          },
-          {
-            "x1": 70.8,
-            "y1": 56.5,
-            "x2": 56.4,
-            "y2": 56.5
-          },
-          {
-            "x1": 56.4,
-            "y1": 56.5,
-            "x2": 49.2,
-            "y2": 44.0,
-            "order": 2
-          },
-          {
-            "x1": 49.2,
-            "y1": 44.0,
-            "x2": 40.7,
-            "y2": 44.0
-          },
-          {
-            "x1": 49.2,
-            "y1": 44.0,
-            "x2": 56.4,
-            "y2": 31.5
-          },
-          {
-            "x1": 56.4,
-            "y1": 31.5,
-            "x2": 70.8,
-            "y2": 31.5,
-            "order": 2
-          }
-        ],
-        "labels": [
-          {
-            "x": 78.1,
-            "y": 24.0,
-            "t": "O",
-            "size": 13
-          },
-          {
-            "x": 78.0,
-            "y": 74.0,
-            "t": "Cl",
-            "size": 13
-          },
-          {
-            "x": 39.2,
-            "y": 49.0,
-            "t": "O_2N",
-            "size": 13,
-            "anchor": "end"
-          }
-        ]
-      },
-      "name": "1-chloro-3-methoxy-5-nitrobenzene"
-    }
-  },
   "u4-route-trap": {
     "none": {
       "figure": {
@@ -22006,7 +31503,80 @@ export const U4_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
     }
   },
   "u4-act-cf3": {
-    "none": {
+    "no2": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 33.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 46.0,
+            "y1": 44.0,
+            "x2": 55.4,
+            "y2": 60.2
+          },
+          {
+            "x1": 55.4,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 60.1,
+            "x2": 83.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 96.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 83.3,
+            "y1": 44.0,
+            "x2": 74.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 27.8,
+            "x2": 55.3,
+            "y2": 27.8
+          },
+          {
+            "x1": 55.3,
+            "y1": 27.8,
+            "x2": 46.0,
+            "y2": 44.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 31.8,
+            "y": 49.0,
+            "t": "O_2N",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 102.0,
+            "y": 49.0,
+            "t": "Cl",
+            "size": 13
+          }
+        ]
+      },
+      "name": "1-chloro-4-nitrobenzene"
+    },
+    "cf3": {
       "figure": {
         "bonds": [
           {
@@ -22106,223 +31676,67 @@ export const U4_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
           }
         ]
       },
-      "name": "No SNAr"
+      "name": "1-chloro-4-(trifluoromethyl)benzene"
     },
-    "sub": {
+    "h": {
       "figure": {
         "bonds": [
           {
-            "x1": 18.0,
-            "y1": 59.0,
-            "x2": 26.8,
-            "y2": 64.1
+            "x1": 39.2,
+            "y1": 61.0,
+            "x2": 51.3,
+            "y2": 54.0
           },
           {
-            "x1": 37.2,
-            "y1": 64.1,
-            "x2": 46.0,
-            "y2": 59.1
-          },
-          {
-            "x1": 46.0,
-            "y1": 59.1,
-            "x2": 60.0,
-            "y2": 67.2
-          },
-          {
-            "x1": 60.0,
-            "y1": 67.2,
-            "x2": 74.0,
-            "y2": 59.1,
+            "x1": 51.3,
+            "y1": 54.0,
+            "x2": 51.4,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 74.0,
-            "y1": 59.1,
-            "x2": 74.0,
-            "y2": 42.9
+            "x1": 51.4,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 24.0
           },
           {
-            "x1": 74.0,
-            "y1": 42.9,
-            "x2": 88.0,
-            "y2": 34.8
-          },
-          {
-            "x1": 88.0,
-            "y1": 34.8,
-            "x2": 82.9,
-            "y2": 26.0
-          },
-          {
-            "x1": 88.0,
-            "y1": 34.8,
-            "x2": 93.1,
-            "y2": 26.1
-          },
-          {
-            "x1": 88.0,
-            "y1": 34.8,
-            "x2": 96.8,
-            "y2": 39.9
-          },
-          {
-            "x1": 74.0,
-            "y1": 42.9,
-            "x2": 60.0,
-            "y2": 34.8,
+            "x1": 68.7,
+            "y1": 24.0,
+            "x2": 86.0,
+            "y2": 34.0,
             "order": 2
           },
           {
-            "x1": 60.0,
-            "y1": 34.8,
-            "x2": 46.0,
-            "y2": 42.9
+            "x1": 86.0,
+            "y1": 34.0,
+            "x2": 86.0,
+            "y2": 54.0
           },
           {
-            "x1": 46.0,
-            "y1": 42.9,
-            "x2": 46.0,
-            "y2": 59.1,
+            "x1": 86.0,
+            "y1": 54.0,
+            "x2": 68.6,
+            "y2": 64.0,
             "order": 2
+          },
+          {
+            "x1": 68.6,
+            "y1": 64.0,
+            "x2": 51.3,
+            "y2": 54.0
           }
         ],
         "labels": [
           {
-            "x": 32.0,
-            "y": 72.1,
-            "t": "O",
-            "size": 13
-          },
-          {
-            "x": 79.9,
-            "y": 25.8,
-            "t": "F",
-            "size": 13
-          },
-          {
-            "x": 96.1,
-            "y": 25.9,
-            "t": "F",
-            "size": 13
-          },
-          {
-            "x": 102.0,
-            "y": 47.9,
-            "t": "F",
-            "size": 13
-          }
-        ]
-      },
-      "name": "1-methoxy-4-(trifluoromethyl)benzene"
-    },
-    "f": {
-      "figure": {
-        "bonds": [
-          {
-            "x1": 18.0,
-            "y1": 53.4,
-            "x2": 26.8,
-            "y2": 48.2
-          },
-          {
-            "x1": 37.2,
-            "y1": 48.2,
-            "x2": 46.0,
-            "y2": 53.3
-          },
-          {
-            "x1": 46.0,
-            "y1": 53.3,
-            "x2": 51.2,
-            "y2": 62.1
-          },
-          {
-            "x1": 46.0,
-            "y1": 53.3,
-            "x2": 41.0,
-            "y2": 62.1
-          },
-          {
-            "x1": 46.0,
-            "y1": 53.3,
-            "x2": 60.0,
-            "y2": 45.1
-          },
-          {
-            "x1": 60.0,
-            "y1": 45.1,
-            "x2": 74.1,
-            "y2": 53.2
-          },
-          {
-            "x1": 74.1,
-            "y1": 53.2,
-            "x2": 88.1,
-            "y2": 45.0,
-            "order": 2
-          },
-          {
-            "x1": 88.1,
-            "y1": 45.0,
-            "x2": 88.0,
-            "y2": 28.8
-          },
-          {
-            "x1": 88.0,
-            "y1": 28.8,
-            "x2": 96.8,
-            "y2": 23.7
-          },
-          {
-            "x1": 88.0,
-            "y1": 28.8,
-            "x2": 74.0,
-            "y2": 20.8,
-            "order": 2
-          },
-          {
-            "x1": 74.0,
-            "y1": 20.8,
-            "x2": 60.0,
-            "y2": 28.9
-          },
-          {
-            "x1": 60.0,
-            "y1": 28.9,
-            "x2": 60.0,
-            "y2": 45.1,
-            "order": 2
-          }
-        ],
-        "labels": [
-          {
-            "x": 32.0,
-            "y": 50.2,
-            "t": "O",
-            "size": 13
-          },
-          {
-            "x": 54.2,
-            "y": 72.3,
-            "t": "F",
-            "size": 13
-          },
-          {
-            "x": 38.0,
-            "y": 72.3,
-            "t": "F",
-            "size": 13
-          },
-          {
-            "x": 102.0,
-            "y": 25.7,
+            "x": 34.0,
+            "y": 69.0,
             "t": "Cl",
             "size": 13
           }
         ]
       },
-      "name": "1-chloro-4-[difluoro(methoxy)methyl]benzene"
+      "name": "chlorobenzene"
     }
   },
   "u4-qa-which-reacts": {

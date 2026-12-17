@@ -1,7 +1,7 @@
 """
 Premade flashcards for every section of the path, built from the unit guidebooks.
 
-    python scripts/section_decks.py          writes src/game/cards/sections/u0..u10.generated.ts and index.generated.ts
+    python scripts/section_decks.py          writes src/game/cards/sections/u0..u10 and u13 .generated.ts and index.generated.ts
     python scripts/section_decks.py --check  rebuilds them in memory and fails if a file on disk differs
 
 WHERE THE CARDS COME FROM. Nothing here is new chemistry. Every card is cut
@@ -46,7 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GUIDE_DIR = ROOT / "src" / "game" / "guide"
 CONTENT_DIR = ROOT / "src" / "game" / "content"
 OUT_DIR = ROOT / "src" / "game" / "cards" / "sections"
-UNITS = [f"u{n}" for n in range(11)]
+UNITS = [f"u{n}" for n in range(11)] + ["u13"]  # 10 Dec 2026 (orgo2-dec04, units-10-13): Unit 13 has a guide now
 
 FIELD = re.compile(r'^\s*(\w+):\s*"((?:[^"\\]|\\.)*)",?\s*$')
 # A pool beat names its id, then its node, in both the JSON pools and Unit 1's TS specs.

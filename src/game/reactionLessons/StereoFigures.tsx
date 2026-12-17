@@ -71,7 +71,7 @@ export function PyramidFigure({ visual }: { visual: PyramidVisual }) {
       ? "Flat to start: three groups in one plane."
       : t > 0.85
         ? `Now four groups on a tetrahedron, tilted away from ${visual.nu}.`
-        : "The carbon pyramidalises as the new bond closes.";
+        : "The carbon pyramidalizes as the new bond closes.";
   return (
     <figure className="m-0 flex flex-col gap-2" aria-label="Shape of the carbon as the reaction runs">
       <svg viewBox="0 0 320 184" className="w-full rounded-2xl border-2 border-bb-border bg-bb-card text-bb-foreground" role="img" aria-label={note}>

@@ -407,8 +407,8 @@ function Background({ topics }: { readonly topics: GuidebookContent["background"
 function Context({ items }: { readonly items: GuidebookContent["context"] }) {
   if (items.length === 0) return null;
   return (
-    <section className="flex flex-col gap-2" aria-label="If you are missing the background">
-      <p className="gb-callout__cap text-scale-xs">Background, if you are new to this</p>
+    <section className="flex flex-col gap-2" aria-label="Background">
+      <p className="gb-callout__cap text-scale-xs">Background</p>
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
           <li key={item.title} className="text-scale-sm">

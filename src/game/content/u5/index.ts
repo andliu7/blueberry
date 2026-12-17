@@ -13,4 +13,5 @@
  * U5_SORT_FIGURES (the drafted ladders and board) are read by nothing but the
  * suite yet: see the header of pools.ts for why.
  */
-export { U5_OPTION_TILES, U5_POOLS, U5_SORT_FIGURES, U5_UNWIRED, U5_VISUALS } from "./pools";
+// U5_EXAM_SOURCES (5 Dec 2026): the unit exam's chosen 20, read by beats/practice/pools.ts EXAM_SOURCES.
+export { U5_EXAM_SOURCES, U5_OPTION_TILES, U5_POOLS, U5_SORT_FIGURES, U5_UNWIRED, U5_VISUALS } from "./pools";

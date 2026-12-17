@@ -222,7 +222,7 @@ export function StereoWalkQuestion({ question: q, level = 2, onResult, onContinu
       </div>
 
       {state.stage === "done" ? (
-        <AnswerTray tone={state.missed ? "wrong" : "right"} title={state.missed ? "Got there" : "Nice!"} actionLabel="Continue" onAction={onContinue} actionDisabled={onContinue === undefined}>
+        <AnswerTray tone={state.missed ? "wrong" : "right"} title={state.missed ? "Got there" : "Nice"} actionLabel="Continue" onAction={onContinue} actionDisabled={onContinue === undefined}>
           <TrayWhy lead={state.note?.text ?? "Done."} more={[explanation ?? explanationOf(q, mol.stereocenters.length)]} />
         </AnswerTray>
       ) : null}

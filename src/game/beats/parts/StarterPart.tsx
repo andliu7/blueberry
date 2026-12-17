@@ -23,6 +23,7 @@ import { GuessOptions, halogenSubscripts } from "../primerParts";
 import { sayWhyBeatFor } from "../sayWhy";
 import type { McqBeat } from "../types";
 import { PartsFrame, Takeaway } from "./PartsFrame";
+import { missedFromPoolEntry, recordNewMisses } from "../../mistakes/saveLessonMistakes";
 import type { LessonParts } from "./types";
 
 const McqRunner = lazy(() => import("../mcq/McqRunner").then((m) => ({ default: m.McqRunner })));
@@ -97,6 +98,9 @@ export function StarterPart({ node, parts, pool, bar, reducedMotion, onStep, onL
       return;
     }
     onLost("miss");
+    // A wrong pick in the Starter is a real miss, so it is saved to Mistakes
+    // now, once per step (15 Dec: Unit 1 lessons saved none at all).
+    if (entry !== undefined && tried.length === 0) recordNewMisses([missedFromPoolEntry(entry, node)], new Set());
     setTried([...tried, picked]);
     setHintsShown(Math.min(hints.length, Math.max(hintsShown, tried.length + 1)));
     setPhase("wrong");

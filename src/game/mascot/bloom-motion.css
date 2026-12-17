@@ -39,6 +39,12 @@
  * `translate` property, not `transform`, so they compose with the blink's
  * scaleY on the eye groups and the mood's scaleY on the mouth instead of
  * replacing them. In an SVG, px here are viewBox units out of 64.
+ *
+ * How far each layer slides at a full look: a game berry writes its own
+ * distances on its element (Berry.tsx, from bloomVivid.ts's VIVID_GAZE), the
+ * same up and down as sideways since round 6, and its own quicker move; the
+ * numbers after the commas are the boot loader's, which keeps its older,
+ * smaller look.
  * ========================================================================= */
 
 .berry-origin {
@@ -47,13 +53,14 @@
 }
 
 .berry-origin .bb-eyes {
-  translate: calc(var(--bloom-look-x) * 1.4px) calc(var(--bloom-look-y) * 1px);
+  translate: calc(var(--bloom-look-x) * var(--bloom-gaze-face, 1.4px)) calc(var(--bloom-look-y) * var(--bloom-gaze-face-y, 1px));
   transition: translate var(--bloom-glance-move) var(--bloom-ease-out) var(--bloom-glance-lead);
 }
 
 .berry-origin .bb-eye-open > ellipse,
+.berry-origin .bb-eye-open > rect,
 .berry-origin .bb-eye-kind > path {
-  translate: calc(var(--bloom-look-x) * 2.2px) calc(var(--bloom-look-y) * 1.6px);
+  translate: calc(var(--bloom-look-x) * var(--bloom-gaze-pupil, 2.2px)) calc(var(--bloom-look-y) * var(--bloom-gaze-pupil-y, 1.6px));
   transition: translate var(--bloom-glance-move) var(--bloom-ease-out);
 }
 
@@ -61,12 +68,14 @@
  * prop-driven attribute lets the gallery's toggle show the still pose. */
 .berry-origin[data-motion="still"] .bb-eyes,
 .berry-origin[data-motion="still"] .bb-eye-open > ellipse,
+.berry-origin[data-motion="still"] .bb-eye-open > rect,
 .berry-origin[data-motion="still"] .bb-eye-kind > path {
   transition: none;
 }
 
 html[data-motion="reduced"] .berry-origin .bb-eyes,
 html[data-motion="reduced"] .berry-origin .bb-eye-open > ellipse,
+html[data-motion="reduced"] .berry-origin .bb-eye-open > rect,
 html[data-motion="reduced"] .berry-origin .bb-eye-kind > path {
   transition: none;
 }
@@ -74,6 +83,7 @@ html[data-motion="reduced"] .berry-origin .bb-eye-kind > path {
 @media (prefers-reduced-motion: reduce) {
   .berry-origin .bb-eyes,
   .berry-origin .bb-eye-open > ellipse,
+  .berry-origin .bb-eye-open > rect,
   .berry-origin .bb-eye-kind > path {
     transition: none;
   }

@@ -34,6 +34,7 @@ const LATER: Readonly<Record<string, () => Promise<UnitGuide>>> = {
   u8: () => import("./u8Guide").then((m) => m.U8_GUIDE),
   u9: () => import("./u9Guide").then((m) => m.U9_GUIDE),
   u10: () => import("./u10Guide").then((m) => m.U10_GUIDE),
+  u13: () => import("./u13Guide").then((m) => m.U13_GUIDE),
 };
 
 /** The LATER guides already fetched, so a second open is instant. */

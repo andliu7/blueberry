@@ -1,0 +1,646 @@
+/*
+ * Bloom's vivid reactions: the faces, the status colours, the badge, the
+ * stars and the waving arm. Imported once by Berry.tsx.
+ *
+ * The body's motion is NOT here. Berry.tsx's one animation loop writes a
+ * single transform from the numbers in bloomVivid.ts. This file only draws
+ * what the loop switches on by writing an attribute: which eyes show, which
+ * status colour is up. Everything animated below is opacity or transform.
+ *
+ * Three switches turn the moving parts off: the operating system's reduced
+ * motion setting, the app's own setting (an attribute on the html element),
+ * and the berry's own still attribute, which the gallery's toggle uses. The
+ * eye swaps and the colours stay under all three.
+ */
+
+/* ------------------------------------------------------------------ faces -- */
+
+/*
+ * One frame faces. Inside a berry the eyes and the mouth change shape at once
+ * instead of fading over a fifth of a second, and the blink takes one frame
+ * to shut and one to open. The boot loader's berry is left out: it keeps the
+ * timing it has always had.
+ */
+.berry-origin:not(#boot .berry-origin) .berry-stack .bb-eyes .bb-eye-open,
+.berry-origin:not(#boot .berry-origin) .berry-stack .bb-eyes .bb-eye-kind {
+  transition: transform 33ms linear;
+}
+/*
+ * The mouth is the one part of the face that eases: over 120 ms, so a mouth
+ * coming back after a reaction (the flat mouth of the wrong-answer look
+ * returning to a smile) grows back instead of snapping in one frame. Still
+ * under reduced motion and in a frozen frame (below).
+ */
+.berry-origin:not(#boot .berry-origin) .berry-stack .bb-eyes .bb-smile {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A reaction has taken the eyes over: hide both of the mood's eye shapes, then show the one it asked for. */
+.berry-origin[data-eyes] .berry-stack .bb-eyes .bb-eye-open,
+.berry-origin[data-eyes] .berry-stack .bb-eyes .bb-eye-kind {
+  opacity: 0;
+}
+.berry-origin[data-eyes="open"] .berry-stack .bb-eyes .bb-eye-open,
+.berry-origin[data-eyes="down"] .berry-stack .bb-eyes .bb-eye-open {
+  opacity: 1;
+}
+.berry-origin[data-eyes="arch"] .berry-stack .bb-eyes .bb-eye-kind {
+  opacity: 1;
+  transform: none;
+}
+.berry-origin[data-eyes="shut"] .berry-stack .bb-eye-shut,
+.berry-origin[data-eyes="squeeze"] .berry-stack .bb-eye-squeeze,
+.berry-origin[data-eyes="grumpy"] .berry-stack .bb-eye-grumpy,
+.berry-origin[data-eyes="spiral"] .berry-stack .bb-eye-spiral,
+.berry-origin[data-eyes="cross"] .berry-stack .bb-eye-cross {
+  opacity: 1;
+}
+
+/*
+ * The face turned away, for the middle of a full turn: no eyes, no mouth, no
+ * blush. The crown and the badge carry the turn round while it is hidden.
+ */
+.berry-origin[data-eyes="away"] .berry-stack .bb-eyes .bb-smile,
+.berry-origin[data-eyes="away"] .berry-stack .bb-eyes .bb-blush {
+  opacity: 0;
+}
+
+/*
+ * Open eyes by default. A game berry whose mood is plain happy used to show
+ * closed smiling arcs all the time, which read as sleepy; now it keeps its
+ * eyes open (with the happy mouth and blush), so its looks around the page
+ * can be seen. A reaction that asks for a face still wins. The boot loader
+ * and the flat marks elsewhere keep their own faces.
+ */
+.berry-origin:not([data-eyes]):not(#boot .berry-origin) .berry-stack .bb-eyes[data-mood="happy"] .bb-eye-open {
+  opacity: 1;
+}
+.berry-origin:not([data-eyes]):not(#boot .berry-origin) .berry-stack .bb-eyes[data-mood="happy"] .bb-eye-kind {
+  opacity: 0;
+}
+
+/* Looking down: the open eyes drop a little inside the face. */
+.berry-origin[data-eyes="down"] .berry-stack .bb-eye-open > ellipse,
+.berry-origin[data-eyes="down"] .berry-stack .bb-eye-open > rect {
+  translate: 0 3.6px;
+  transition: none;
+}
+/* The game face's taller eyes drop less, so they stop above the smile; the whole face already bows with the flinch. */
+.berry-origin[data-eyes="down"] .berry-stack svg[data-face="reel"] .bb-eye-open > rect {
+  translate: 0 1.2px;
+}
+
+/* The mouth that goes with each face. */
+.berry-origin[data-eyes="arch"] .berry-stack .bb-eyes .bb-smile,
+.berry-origin[data-eyes="shut"] .berry-stack .bb-eyes .bb-smile {
+  transform: scaleY(1.3);
+}
+.berry-origin[data-eyes="open"] .berry-stack .bb-eyes .bb-smile {
+  transform: scaleY(0.8);
+}
+.berry-origin[data-eyes="down"] .berry-stack .bb-eyes .bb-smile,
+.berry-origin[data-eyes="squeeze"] .berry-stack .bb-eyes .bb-smile {
+  transform: scaleY(0.3);
+}
+.berry-origin[data-eyes="grumpy"] .berry-stack .bb-eyes .bb-smile {
+  transform: scaleY(-0.45);
+}
+.berry-origin[data-eyes="spiral"] .berry-stack .bb-eyes .bb-smile,
+.berry-origin[data-eyes="cross"] .berry-stack .bb-eyes .bb-smile {
+  transform: scale(0.55, 0.5);
+}
+
+/* The blush that sits under the spirals, and a lighter one under a smile. */
+.berry-origin[data-eyes="spiral"] .berry-stack .bb-eyes .bb-blush,
+.berry-origin[data-eyes="cross"] .berry-stack .bb-eyes .bb-blush {
+  opacity: 1;
+}
+.berry-origin[data-eyes="arch"] .berry-stack .bb-eyes .bb-blush,
+.berry-origin[data-eyes="shut"] .berry-stack .bb-eyes .bb-blush {
+  opacity: 0.45;
+}
+.berry-origin[data-eyes="open"] .berry-stack .bb-eyes .bb-blush,
+.berry-origin[data-eyes="down"] .berry-stack .bb-eyes .bb-blush,
+.berry-origin[data-eyes="squeeze"] .berry-stack .bb-eyes .bb-blush,
+.berry-origin[data-eyes="grumpy"] .berry-stack .bb-eyes .bb-blush {
+  opacity: 0;
+}
+
+/*
+ * The eyes slide on their own, separately from the body, which is the only
+ * depth cue a flat face has. The loop writes the two offsets; 46 is the
+ * body's height in the drawing's own units. No transition, because the loop
+ * already writes a new value every frame.
+ */
+.berry-origin[data-eyes] .berry-stack .bb-eyes {
+  translate:
+    calc(var(--bloom-look-x) * var(--bloom-gaze-face, 1.4px) + var(--vivid-eye-x, 0) * 46px)
+    calc(var(--bloom-look-y) * var(--bloom-gaze-face-y, 1px) + var(--vivid-eye-y, 0) * 46px);
+  transition: none;
+}
+
+/* The spirals turn the whole time they are up. Each turns about its own centre. */
+.berry-origin[data-eyes="spiral"] .berry-stack .bb-eye-spiral > path {
+  animation: bloom-vivid-turn 620ms linear infinite;
+  animation-delay: var(--vivid-freeze, 0ms);
+}
+.bb-eye-spiral > path:first-child {
+  transform-origin: 23.5px 33px;
+}
+.bb-eye-spiral > path:last-child {
+  transform-origin: 40.5px 33px;
+}
+/* The game berry's face (round 6) puts each spiral's turning point on its own eye, in the drawing itself, since the eyes come in several sizes. */
+
+/*
+ * The game berry's blink (round 6), the reel's: one squashed frame, then two
+ * frames of short flat dashes, then open. The loop writes which frame it is
+ * on: half, then closed. On the dash frames every eye shape is hidden and the
+ * dash shows, so a blink that hides a face change never shows the old face
+ * and the new one together. No easing: each frame is a whole drawing, as the
+ * reel's are.
+ */
+.berry-origin[data-blink] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-open,
+.berry-origin[data-blink] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-kind {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: none;
+}
+.berry-origin[data-blink="half"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-open,
+.berry-origin[data-blink="half"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-kind {
+  transform: scaleY(0.42);
+}
+.berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-open,
+.berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-kind,
+.berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-shut,
+.berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-squeeze,
+.berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-grumpy,
+.berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-spiral,
+.berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-cross {
+  opacity: 0;
+  transform: none;
+}
+.berry-origin[data-blink="closed"] .berry-stack svg[data-face="reel"] .bb-eyes .bb-eye-dash {
+  opacity: 1;
+}
+@keyframes bloom-vivid-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+ * The spin. Only the crown, the face and the costume turn, about the body's
+ * centre (32, 34 in the drawing's units); the loop writes the angle. The
+ * body's shading and shine sit outside this layer, and so does the colour
+ * wash, so the light stays on the top left all the way round.
+ */
+.berry-origin .bb-turn {
+  transform-origin: 32px 34px;
+  rotate: calc(var(--vivid-spin, 0) * 1deg);
+}
+
+/* -------------------------------------------------------------------- life -- */
+
+/*
+ * The breath and the drift (round 7; the numbers are VIVID_LIFE in the timing
+ * table). A game berry is never a statue: the layer inside it grows a little
+ * taller and narrower and back, and leans a fraction of a degree each way,
+ * all the time. The berry's own loop writes that as one transform on this
+ * layer twenty times a second; this rule only says where it pivots, which is
+ * the body's feet. With motion reduced the loop writes nothing here.
+ */
+.berry-origin:not(#boot .berry-origin) .berry-stack {
+  transform-origin: 50% 89%;
+}
+
+/* ------------------------------------------------------------ status colour -- */
+
+.berry-origin {
+  --vivid-hue: transparent;
+  --vivid-ink: #0b0b14;
+}
+.berry-origin[data-vivid-status="think"] {
+  --vivid-hue: #b9a6ff;
+}
+.berry-origin[data-vivid-status="right"] {
+  --vivid-hue: #4fe0a0;
+}
+.berry-origin[data-vivid-status="wrong"] {
+  --vivid-hue: #ffb072;
+}
+.berry-origin[data-vivid-status="hint"] {
+  --vivid-hue: #ffc93d;
+}
+.berry-origin[data-vivid-status="poke"],
+.berry-origin[data-vivid-status="huff"] {
+  --vivid-hue: #c58bff;
+}
+.berry-origin[data-vivid-status="dizzy"] {
+  --vivid-hue: #ff8fc4;
+}
+
+/*
+ * The tint: a wash of the status colour that fills the bottom third of the
+ * body. It is a circle the exact size and place of the body (71.9 percent of
+ * the box, centred at 50 by 53.1 percent), so it squashes with it. It does
+ * not turn in a spin: the colour stays at the bottom, where the light puts it.
+ */
+.berry-vivid-tint {
+  position: absolute;
+  left: 14.06%;
+  top: 17.19%;
+  width: 71.88%;
+  height: 71.88%;
+  border-radius: 999px;
+  background: linear-gradient(to top, var(--vivid-hue) 0%, color-mix(in srgb, var(--vivid-hue) 50%, transparent) 16%, transparent 38%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The glow: a soft halo of the same colour behind the body, reaching about 0.4 of a body past its edge. */
+.berry-vivid-glow {
+  position: absolute;
+  left: -14%;
+  top: -11%;
+  width: 128%;
+  height: 128%;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--vivid-hue) 70%, transparent) 40%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * Both show at the strength the berry writes (0 to 1). It rises over a fifth
+ * of a second when a colour lands and falls over 180 ms when it ends; the
+ * numbers are in the timing table, and the berry writes the strength each
+ * frame while it changes. Round 2 faded in here but cut out in one frame.
+ */
+.berry-origin[data-vivid-status]:not([data-vivid-status="rest"]) .berry-vivid-tint {
+  opacity: calc(0.9 * var(--vivid-level, 1));
+}
+.berry-origin[data-vivid-status]:not([data-vivid-status="rest"]) .berry-vivid-glow {
+  opacity: calc(0.4 * var(--vivid-level, 1));
+}
+
+/* ------------------------------------------------------------------- badge -- */
+
+/*
+ * A small disc on the top left shoulder with a dark ring. Never smaller than
+ * 14 px, so its mark still reads on the 36 px berry in the top bar (round 1's
+ * 11 px disc had an unreadable mark). It pops on in three frames with no
+ * overshoot. The mark inside is sized from the disc, not from the berry.
+ */
+.berry-vivid-badge {
+  --vivid-badge: max(14px, calc(var(--berry-size, 96px) * 0.21));
+  position: absolute;
+  left: 13%;
+  top: 16%;
+  width: var(--vivid-badge);
+  height: var(--vivid-badge);
+  /* On a small berry the 14 px floor makes the disc bigger than its slot, so it is pulled back onto the shoulder. */
+  translate: min(0px, calc((var(--berry-size, 96px) * 0.21 - 14px) / 2)) min(0px, calc((var(--berry-size, 96px) * 0.21 - 14px) / 2));
+  border-radius: 999px;
+  background: var(--vivid-hue);
+  box-shadow: 0 0 0 max(1.5px, calc(var(--berry-size, 96px) * 0.025)) #0b1026;
+  color: var(--vivid-ink);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--vivid-badge) * 0.08);
+  font-family: var(--font-sans);
+  font-size: calc(var(--vivid-badge) * 0.74);
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  /* The badge is interface, not body: the berry writes the inverse of the body's stretch here, so a squash never flattens it. */
+  /* While a face is held the badge can also pulse: the berry writes its size, 1 when it is not pulsing. */
+  scale: calc(var(--vivid-unsquash-x, 1) * var(--vivid-mark, 1)) calc(var(--vivid-unsquash-y, 1) * var(--vivid-mark, 1));
+  /* The berry writes the badge's own strength: up with the colour, and gone half way through the colour's fade, as the face changes back. */
+  opacity: var(--vivid-badge-level, 1);
+}
+
+/*
+ * The layer the badge sits in covers the whole berry and turns about the
+ * body's centre by the same angle as the face and crown, so in a spin the
+ * badge rides round with the face instead of staying put while the face
+ * slides past it (critic, round 3). A small berry has no spin, and its badge
+ * sits off the body, so it never turns.
+ */
+.berry-vivid-badge-turn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 50% 53.1%;
+  rotate: calc(var(--vivid-spin, 0) * 1deg);
+}
+.berry-origin[data-vivid-small] .berry-vivid-badge-turn {
+  rotate: none;
+}
+.berry-origin[data-vivid-status="think"] .berry-vivid-badge,
+.berry-origin[data-vivid-status="right"] .berry-vivid-badge,
+.berry-origin[data-vivid-status="hint"] .berry-vivid-badge,
+.berry-origin[data-vivid-status="huff"] .berry-vivid-badge {
+  display: flex;
+  animation: bloom-vivid-pop 100ms linear both;
+  animation-delay: var(--vivid-freeze, 0ms);
+}
+@keyframes bloom-vivid-pop {
+  0% {
+    transform: scale(0.2);
+  }
+  50% {
+    transform: scale(0.55);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/*
+ * Thinking: three dots in a row that light up in turn, the "working on it"
+ * mark everyone knows. Round 1 drew two dots, and two dots next to two eyes
+ * read as a second small face; three in a line cannot.
+ */
+.berry-vivid-dot {
+  display: none;
+}
+.berry-origin[data-vivid-status="think"] .berry-vivid-dot {
+  display: block;
+  width: max(2.4px, calc(var(--vivid-badge) * 0.17));
+  height: max(2.4px, calc(var(--vivid-badge) * 0.17));
+  border-radius: 999px;
+  background: var(--vivid-ink);
+  animation: bloom-vivid-dot 900ms linear infinite both;
+}
+.berry-origin[data-vivid-status="think"] .berry-vivid-dot:nth-child(2) {
+  animation-delay: 150ms;
+}
+.berry-origin[data-vivid-status="think"] .berry-vivid-dot:nth-child(3) {
+  animation-delay: 300ms;
+}
+@keyframes bloom-vivid-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+/* Right: a tick, drawn as two sides of a small turned box. */
+.berry-origin[data-vivid-status="right"] .berry-vivid-badge::after {
+  content: "";
+  width: 26%;
+  height: 48%;
+  margin-top: -10%;
+  border: solid var(--vivid-ink);
+  border-width: 0 max(2px, calc(var(--vivid-badge) * 0.16)) max(2px, calc(var(--vivid-badge) * 0.16)) 0;
+  transform: rotate(42deg);
+}
+
+/* Hint: a question mark. */
+.berry-origin[data-vivid-status="hint"] .berry-vivid-badge::after {
+  content: "?";
+}
+
+/* The second poke: the mark moves to the other shoulder and shows a huff, three short puffs of breath. */
+.berry-origin[data-vivid-status="huff"] .berry-vivid-badge {
+  left: auto;
+  right: 8%;
+  top: 10%;
+  translate: none;
+  background: transparent;
+  box-shadow: none;
+}
+.berry-origin[data-vivid-status="huff"] .berry-vivid-badge::after {
+  content: "";
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(#ff5d7a, #ff5d7a) 20% 30% / 18% 46% no-repeat,
+    linear-gradient(#ff5d7a, #ff5d7a) 52% 10% / 18% 62% no-repeat,
+    linear-gradient(#ff5d7a, #ff5d7a) 84% 30% / 18% 46% no-repeat;
+  border-radius: 20%;
+  transform: rotate(24deg);
+}
+
+/*
+ * A small berry (under 64 px) wears every badge above and to the right, on
+ * its outline, so the mark never covers the face (on the shoulder it hid a
+ * third of the face: critic, round 2).
+ */
+.berry-origin[data-vivid-small] .berry-vivid-badge,
+.berry-origin[data-vivid-small][data-vivid-status="huff"] .berry-vivid-badge {
+  /*
+   * Round 7: 22 percent of the box and never under 7.5 px (8 px on the 36 px
+   * berry), with a hairline ring, so disc and ring together are a third of
+   * the body. The old 14 px disc was half the body and outshone the berry.
+   */
+  --vivid-badge: max(7.5px, calc(var(--berry-size, 96px) * 0.22));
+  left: 73%;
+  right: auto;
+  top: 5%;
+  translate: none;
+  box-shadow: 0 0 0 0.5px #0b1026;
+}
+.berry-origin[data-vivid-small][data-vivid-status="huff"] .berry-vivid-badge {
+  box-shadow: none;
+}
+/* The three thinking dots, sized to fit the smaller disc. */
+.berry-origin[data-vivid-small][data-vivid-status="think"] .berry-vivid-dot {
+  width: calc(var(--vivid-badge) * 0.2);
+  height: calc(var(--vivid-badge) * 0.2);
+}
+/* The tick, a little heavier for its size so it still reads. */
+.berry-origin[data-vivid-small][data-vivid-status="right"] .berry-vivid-badge::after {
+  border-width: 0 calc(var(--vivid-badge) * 0.2) calc(var(--vivid-badge) * 0.2) 0;
+}
+
+/* Inside an answer stage the berry's own badge is the thinking mark, so the stage's floating pair steps aside. */
+.bloom-stage:has(.berry-origin[data-vivid-status="think"]) .bloom-thought {
+  display: none;
+}
+
+/* ------------------------------------------------------------------- stars -- */
+
+/*
+ * Six four point stars around the body that drift outward and fade. Only the
+ * face turns in a spin, so the stars stay where they are on screen. Never
+ * drawn on a berry under 64 px (Berry.tsx leaves them out).
+ */
+.berry-vivid-stars {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 53.1%;
+  pointer-events: none;
+}
+.berry-vivid-star {
+  position: absolute;
+  left: 50%;
+  top: 53.1%;
+  width: max(5px, 13%);
+  height: max(5px, 13%);
+  margin: calc(max(5px, 13%) / -2) 0 0 calc(max(5px, 13%) / -2);
+  fill: #4fe0a0;
+  opacity: 0;
+  animation: bloom-vivid-star var(--vivid-star-ms, 560ms) linear both;
+  animation-delay: calc(var(--vivid-star-at, 0ms) + var(--vivid-star-freeze, 0ms));
+  /* Each star flies along its own spoke: --a is the spoke's angle. */
+  --r0: calc(var(--berry-size, 96px) * 0.42);
+  --r1: calc(var(--berry-size, 96px) * 0.74);
+}
+.dark .berry-vivid-star {
+  fill: #8df5c6;
+}
+@keyframes bloom-vivid-star {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--r0)) rotate(calc(var(--a) * -1)) scale(0.4);
+  }
+  12% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(calc(var(--r0) * 1.08)) rotate(calc(var(--a) * -1)) scale(1);
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--r1)) rotate(calc(var(--a) * -1)) scale(0.7);
+  }
+}
+
+/* --------------------------------------------------------------------- arm -- */
+
+/*
+ * The waving arm (round 6): a capsule in the berry's blue growing out of
+ * Bloom's left side (the viewer's right), and a small round hand on the
+ * other side. The drawing covers the berry's own box in the same 64 unit
+ * space, so both are as crisp as the body at any size, and it may draw past
+ * the box. The loop writes the two parts' transforms; until a wave asks for
+ * them they are drawn at nothing.
+ */
+.berry-vivid-arm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.berry-vivid-arm .berry-arm-near,
+.berry-vivid-arm .berry-arm-far {
+  transform-box: view-box;
+  transform: scale(0);
+}
+
+/* ------------------------------------------------------------ reduced motion -- */
+
+/*
+ * Nothing travels, turns or pops. The faces and the colours above still
+ * change: the faces at once, the colours with their short fade, which is
+ * opacity only. Important, because the rules that start the badge's pop and
+ * the spirals' turn are more specific than these.
+ */
+.berry-origin[data-motion="still"] .berry-vivid-badge,
+.berry-origin[data-motion="still"] .berry-vivid-dot,
+.berry-origin[data-motion="still"] .bb-eye-spiral > path,
+html[data-motion="reduced"] .berry-origin .berry-vivid-badge,
+html[data-motion="reduced"] .berry-origin .berry-vivid-dot,
+html[data-motion="reduced"] .berry-origin .bb-eye-spiral > path {
+  animation: none !important;
+}
+/*
+ * Held still, the colour still comes and goes softly: the berry writes the
+ * strength as fully on or fully off, and this short fade does the rest.
+ */
+.berry-origin[data-motion="still"] .berry-vivid-tint,
+.berry-origin[data-motion="still"] .berry-vivid-glow,
+.berry-origin[data-motion="still"] .berry-vivid-badge,
+html[data-motion="reduced"] .berry-origin .berry-vivid-tint,
+html[data-motion="reduced"] .berry-origin .berry-vivid-glow,
+html[data-motion="reduced"] .berry-origin .berry-vivid-badge {
+  transition: opacity 180ms linear;
+}
+/* Held still, the three dots show at full strength. Nothing turns either. */
+.berry-origin[data-motion="still"] .berry-vivid-dot,
+html[data-motion="reduced"] .berry-origin .berry-vivid-dot {
+  opacity: 1;
+}
+.berry-origin[data-motion="still"] .bb-turn,
+.berry-origin[data-motion="still"] .berry-vivid-badge-turn,
+html[data-motion="reduced"] .berry-origin .bb-turn,
+html[data-motion="reduced"] .berry-origin .berry-vivid-badge-turn {
+  rotate: none;
+}
+/* Held still, the layer inside the berry neither breathes nor drifts, even if the loop left a pose on it as the switch flipped. */
+.berry-origin[data-motion="still"] .berry-stack,
+html[data-motion="reduced"] .berry-origin .berry-stack {
+  transform: none !important;
+}
+/* Held still, the mouth changes in one frame like the eyes. */
+.berry-origin[data-motion="still"] .berry-stack .bb-eyes .bb-smile,
+html[data-motion="reduced"] .berry-origin .berry-stack .bb-eyes .bb-smile {
+  transition: none;
+}
+.berry-origin[data-motion="still"] .berry-vivid-stars,
+.berry-origin[data-motion="still"] .berry-vivid-arm,
+html[data-motion="reduced"] .berry-origin .berry-vivid-stars,
+html[data-motion="reduced"] .berry-origin .berry-vivid-arm {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .berry-origin .berry-vivid-tint,
+  .berry-origin .berry-vivid-glow,
+  .berry-origin .berry-vivid-badge {
+    transition: opacity 180ms linear;
+  }
+  .berry-origin .berry-vivid-badge,
+  .berry-origin .berry-vivid-dot,
+  .berry-origin .bb-eye-spiral > path {
+    animation: none !important;
+  }
+  .berry-origin .berry-vivid-dot {
+    opacity: 1;
+  }
+  .berry-origin .bb-turn,
+  .berry-origin .berry-vivid-badge-turn {
+    rotate: none;
+  }
+  .berry-origin .berry-stack {
+    transform: none !important;
+  }
+  .berry-origin .berry-stack .bb-eyes .bb-smile {
+    transition: none;
+  }
+  .berry-origin .berry-vivid-stars,
+  .berry-origin .berry-vivid-arm {
+    display: none;
+  }
+}
+
+/* A frozen frame for a contact sheet: every animation is held at the moment the frame asks for. */
+.berry-origin[data-vivid-frozen] .berry-vivid-tint,
+.berry-origin[data-vivid-frozen] .berry-vivid-glow,
+.berry-origin[data-vivid-frozen] .berry-vivid-badge,
+.berry-origin[data-vivid-frozen] .berry-stack .bb-eyes .bb-smile {
+  /* A frozen frame is a photograph: no fade between one cell and the next. */
+  transition: none !important;
+}
+.berry-origin[data-vivid-frozen] .berry-vivid-badge,
+.berry-origin[data-vivid-frozen] .berry-vivid-dot,
+.berry-origin[data-vivid-frozen] .berry-vivid-star,
+.berry-origin[data-vivid-frozen] .bb-eye-spiral > path {
+  /* Important, because the rules that start these animations are more specific and would set them running again. */
+  animation-play-state: paused !important;
+}
+
+/* A frozen frame part way through a blink is drawn by the same blink frames as the live berry, with nothing easing between cells. */
+.berry-origin[data-vivid-frozen] .berry-stack .bb-eyes .bb-eye-open,
+.berry-origin[data-vivid-frozen] .berry-stack .bb-eyes .bb-eye-kind {
+  transition: none;
+}

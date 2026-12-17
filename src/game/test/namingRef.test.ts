@@ -59,10 +59,10 @@ describe("naming reference", () => {
       expect(names, want).toContain(want);
   });
 
-  it("explains the pKa numbers with all four ARIO factors, and phenoxide delocalisation", () => {
+  it("explains the pKa numbers with all four ARIO factors, and phenoxide delocalization", () => {
     expect(ARIO.map((t) => t.title.slice(0, 1))).toEqual(expect.arrayContaining(["A", "R", "I", "O"]));
     const text = [...ACID_BASE, ...ARIO].map((t) => t.text).join(" ");
-    expect(text).toMatch(/delocalis/);
+    expect(text).toMatch(/delocaliz/);
     expect(text).toMatch(/s character/);
     for (const t of ARIO) expect(namingCards(DEFAULT_PKA_SETTINGS).some((c) => c.id === `nm:ario:${t.key}`), t.key).toBe(true);
   });

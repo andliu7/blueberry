@@ -37,9 +37,10 @@
  * the tab rail and the notification thumbnail use.
  */
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import type { BerryCostume } from "./berryCostume";
 import type { BerryMood } from "./berryMood";
+import { VIVID_FACE, eyeGeometry, type EyeSize } from "./bloomVivid";
 import "./bloom-costumes.css";
 
 const LOBE =
@@ -247,12 +248,95 @@ function CostumeFront({ costume, goggles, clipId }: { readonly costume: BerryCos
   }
 }
 
+/**
+ * The game berry's face since round 6, drawn from VIVID_FACE (bloomVivid.ts):
+ * tall rounded capsule eyes in the size asked for (the owner chose larger than
+ * the reel's), and every other eye shape built from the same size on the same
+ * two centres, plus the short dash the eyes become mid blink. The class names
+ * are the same as the classic face's, so every mood and reaction rule in the
+ * stylesheets still picks the right group; only the drawing differs. The boot
+ * loader's berry and the flat marks keep the classic face below.
+ */
+function ReelEyes({ size }: { readonly size: EyeSize }) {
+  const { L, R, Y, w, h, k } = eyeGeometry(size);
+  // Strokes thicken with the eye, a little less than in step, so a big face is not heavy.
+  const stroke = (base: number) => +(base * Math.sqrt(k)).toFixed(2);
+  const eye = (cx: number) => <rect x={cx - w / 2} y={Y - h / 2} width={w} height={h} rx={w / 2} fill="#0b0b14" />;
+  // The arches and arcs are about twice an eye's width across.
+  const half = w * 0.55 + 1.4;
+  // An arc on one eye: from its left end, bowing through the middle, to its right end.
+  const arc = (cx: number, endDy: number, midDy: number) => `M${cx - half} ${Y + endDy} Q${cx} ${Y + midDy} ${cx + half} ${Y + endDy}`;
+  // A spiral of half circles that grow by k each, starting at the eye's centre.
+  const spiral = (cx: number) => `M${cx} ${Y} a${k} ${k} 0 0 1 ${2 * k} 0 a${2 * k} ${2 * k} 0 0 1 ${-4 * k} 0 a${3 * k} ${3 * k} 0 0 1 ${6 * k} 0 a${4 * k} ${4 * k} 0 0 1 ${-8 * k} 0`;
+  // The blink's dash: a little wider than the open eye.
+  const dash = w + 1.8;
+  // Squeeze, grumpy and cross reach as far as the open eye does.
+  const reach = h * 0.37;
+  const cross = h * 0.32;
+  return (
+    <>
+      <g className="bb-eye-open">
+        {eye(L)}
+        {eye(R)}
+      </g>
+      <g className="bb-eye-kind" fill="none" stroke="#0b0b14" strokeWidth={stroke(2.2)} strokeLinecap="round">
+        <path d={arc(L, h * 0.2, -h * 0.44)} />
+        <path d={arc(R, h * 0.2, -h * 0.44)} />
+      </g>
+      <g fill="none" stroke="#0b0b14" strokeWidth={stroke(2.2)} strokeLinecap="round" strokeLinejoin="round">
+        {/* The blink's dash, shown only on the two shut frames of a blink. */}
+        <g className="bb-eye-dash" opacity="0" strokeWidth={stroke(1.9)}>
+          <path d={`M${L - dash / 2} ${Y} H${L + dash / 2}`} />
+          <path d={`M${R - dash / 2} ${Y} H${R + dash / 2}`} />
+        </g>
+        {/* Content: downward arcs, eyes closed. */}
+        <g className="bb-eye-shut" opacity="0">
+          <path d={arc(L, -h * 0.17, h * 0.44)} />
+          <path d={arc(R, -h * 0.17, h * 0.44)} />
+        </g>
+        {/* Squeezed shut, the first poke: a > and a <. */}
+        <g className="bb-eye-squeeze" opacity="0">
+          <path d={`M${L - half * 0.85} ${Y - reach} L${L + half * 0.8} ${Y} L${L - half * 0.85} ${Y + reach}`} />
+          <path d={`M${R + half * 0.85} ${Y - reach} L${R - half * 0.8} ${Y} L${R + half * 0.85} ${Y + reach}`} />
+        </g>
+        {/* Two slanted lines, the second poke. */}
+        <g className="bb-eye-grumpy" opacity="0">
+          <path d={`M${L - half} ${Y - reach * 0.85} L${L + half} ${Y + reach * 0.35}`} />
+          <path d={`M${R + half} ${Y - reach * 0.85} L${R - half} ${Y + reach * 0.35}`} />
+        </g>
+        {/* Spirals, the dizzy face, each turning about its own eye's centre. */}
+        <g className="bb-eye-spiral" opacity="0" strokeWidth={stroke(1.6)}>
+          <path d={spiral(L)} style={{ transformOrigin: `${L}px ${Y}px` }} />
+          <path d={spiral(R)} style={{ transformOrigin: `${R}px ${Y}px` }} />
+        </g>
+        {/* Crosses, the dizzy face on a small berry. */}
+        <g className="bb-eye-cross" opacity="0" strokeWidth={stroke(2.6)}>
+          <path d={`M${L - cross} ${Y - cross} L${L + cross} ${Y + cross} M${L + cross} ${Y - cross} L${L - cross} ${Y + cross}`} />
+          <path d={`M${R - cross} ${Y - cross} L${R + cross} ${Y + cross} M${R + cross} ${Y - cross} L${R - cross} ${Y + cross}`} />
+        </g>
+      </g>
+    </>
+  );
+}
+
+/**
+ * The part of a vivid berry that turns in a spin: the crown, the face and the
+ * costume, turned about the body's centre by the angle the berry writes. A
+ * plain mark gets no wrapper at all, so its drawing is unchanged.
+ */
+function TurnLayer({ on, children }: { readonly on: boolean; readonly children: ReactNode }) {
+  return on ? <g className="bb-turn">{children}</g> : <>{children}</>;
+}
+
 export function BlueberryMark({
   className = "",
   eyes = false,
   mood,
   costume,
   goggles = "up",
+  vivid = false,
+  face = "classic",
+  eyeSize = VIVID_FACE.size,
 }: {
   readonly className?: string;
   readonly eyes?: boolean;
@@ -261,12 +345,28 @@ export function BlueberryMark({
   readonly costume?: BerryCostume | undefined;
   /** Lab coat only: down over the eyes while working, up on the forehead when idle. */
   readonly goggles?: Goggles;
+  /**
+   * Draw the extra eye shapes the vivid reactions swap between (bloomVivid.ts)
+   * and cut the eyes off at the body's edge, so they can slide off the face
+   * during a duck. Only Berry.tsx passes it; every other mark is unchanged.
+   */
+  readonly vivid?: boolean;
+  /**
+   * Which face to draw. "reel" is the game berry's face since round 6 (small
+   * tall capsule eyes, the blink's dash); only a vivid berry draws it. The
+   * boot loader's berry and every other mark keep "classic", byte for byte.
+   */
+  readonly face?: "classic" | "reel";
+  /** The game face's eye size (VIVID_FACE.sizes). Only the gallery asks for another; the default is the chosen one. */
+  readonly eyeSize?: EyeSize;
 }) {
+  const reel = vivid && face === "reel";
   // Per instance ids. See CostumeDefs above for the bug this fixes.
   const uid = useId();
   const berryId = `bb-berry${uid}`;
   const calyxId = `bb-calyx${uid}`;
   const clipId = `bb-body-clip${uid}`;
+  const faceClipId = `bb-face-clip${uid}`;
 
   // THE COSTUME CHANGE WIGGLE (BLOOM-STATES-SPEC.md section 1E). React's
   // "adjust state while rendering" pattern: comparing the prop to the last one
@@ -283,7 +383,7 @@ export function BlueberryMark({
   const costumeLayer = changes > 0 ? "bb-costume-wiggle" : undefined;
 
   return (
-    <svg viewBox="0 0 64 64" role="img" aria-label="Blueberry" className={`block ${className}`}>
+    <svg viewBox="0 0 64 64" role="img" aria-label="Blueberry" className={`block ${className}`} data-face={reel ? "reel" : undefined}>
       <defs>
         <radialGradient id={berryId} cx="33%" cy="27%" r="84%">
           <stop offset="0%" stopColor="#a8c6ff" />
@@ -296,17 +396,24 @@ export function BlueberryMark({
           <stop offset="100%" stopColor="#0f2462" />
         </linearGradient>
         {costume !== undefined ? <CostumeDefs clipId={clipId} /> : null}
+        {vivid ? <CostumeDefs clipId={faceClipId} /> : null}
       </defs>
 
       {costume !== undefined ? (
-        <g key={`behind${changes}`} className={costumeLayer}>
-          <CostumeBehind costume={costume} />
-        </g>
+        <TurnLayer on={vivid}>
+          <g key={`behind${changes}`} className={costumeLayer}>
+            <CostumeBehind costume={costume} />
+          </g>
+        </TurnLayer>
       ) : null}
 
+      {/* The body and its shine never turn. In a vivid berry only the group
+          after them (the crown, the face, the costume) turns in a spin, so
+          the light stays on the top left the whole way round. */}
       <circle cx="32" cy="34" r="23" fill={`url(#${berryId})`} />
       <ellipse cx="19" cy="26" rx="6" ry="4.1" fill="#ffffff" opacity="0.26" transform="rotate(-30 19 26)" />
 
+      <TurnLayer on={vivid}>
       <g fill={`url(#${calyxId})`} transform="translate(32 15.5) scale(1 0.62)">
         <path d={LOBE} />
         <path d={LOBE} transform="rotate(72)" />
@@ -317,11 +424,15 @@ export function BlueberryMark({
       </g>
 
       {eyes ? (
+        // The outer group never moves, so its clip stays on the body while the eyes inside it slide.
+        <g clipPath={vivid ? `url(#${faceClipId})` : undefined}>
         <g className="bb-eyes" data-mood={mood}>
           <g className="bb-blush" fill="#fb7185">
-            <ellipse cx="19.5" cy="40" rx="4.2" ry="2.6" opacity="0.5" />
-            <ellipse cx="44.5" cy="40" rx="4.2" ry="2.6" opacity="0.5" />
+            <ellipse cx={reel ? 18.2 : 19.5} cy={reel ? 42.6 : 40} rx={reel ? 3.6 : 4.2} ry={reel ? 2.2 : 2.6} opacity="0.5" />
+            <ellipse cx={reel ? 45.8 : 44.5} cy={reel ? 42.6 : 40} rx={reel ? 3.6 : 4.2} ry={reel ? 2.2 : 2.6} opacity="0.5" />
           </g>
+          {reel ? <ReelEyes size={eyeSize} /> : null}
+          {reel ? null : <>
           <g className="bb-eye-open">
             <ellipse cx="23.5" cy="33" rx="3.2" ry="5.7" fill="#0b0b14" />
             <ellipse cx="40.5" cy="33" rx="3.2" ry="5.7" fill="#0b0b14" />
@@ -332,14 +443,48 @@ export function BlueberryMark({
             <path d="M19.2 34.6 Q23.5 29.5 27.8 34.6" />
             <path d="M36.2 34.6 Q40.5 29.5 44.8 34.6" />
           </g>
+          {vivid ? (
+            // The five extra eye shapes. Each is invisible (opacity 0 on the
+            // group itself) until the berry's stylesheet shows the one a
+            // reaction asks for, so a swap is one frame and never a morph.
+            <g fill="none" stroke="#0b0b14" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              {/* Content: downward arcs, eyes closed. */}
+              <g className="bb-eye-shut" opacity="0">
+                <path d="M19.2 31.8 Q23.5 36.9 27.8 31.8" />
+                <path d="M36.2 31.8 Q40.5 36.9 44.8 31.8" />
+              </g>
+              {/* Squeezed shut, the first poke. */}
+              <g className="bb-eye-squeeze" opacity="0">
+                <path d="M20.4 29.4 L26.8 33 L20.4 36.6" />
+                <path d="M43.6 29.4 L37.2 33 L43.6 36.6" />
+              </g>
+              {/* Two slanted lines, the second poke. */}
+              <g className="bb-eye-grumpy" opacity="0">
+                <path d="M19.4 30.4 L27.8 34.8" />
+                <path d="M44.6 30.4 L36.2 34.8" />
+              </g>
+              {/* Spirals, the dizzy face: half circles of growing size joined end to end. */}
+              <g className="bb-eye-spiral" opacity="0" strokeWidth="1.7">
+                <path d="M23.5 33 a1.2 1.2 0 0 1 2.4 0 a2.4 2.4 0 0 1 -4.8 0 a3.6 3.6 0 0 1 7.2 0 a4.8 4.8 0 0 1 -9.6 0" />
+                <path d="M40.5 33 a1.2 1.2 0 0 1 2.4 0 a2.4 2.4 0 0 1 -4.8 0 a3.6 3.6 0 0 1 7.2 0 a4.8 4.8 0 0 1 -9.6 0" />
+              </g>
+              {/* Crosses, the dizzy face on a small berry, where spirals blur: thick, and as wide as an open eye is tall. */}
+              <g className="bb-eye-cross" opacity="0" strokeWidth="3">
+                <path d="M19.7 29.2 L27.3 36.8 M27.3 29.2 L19.7 36.8" />
+                <path d="M36.7 29.2 L44.3 36.8 M44.3 29.2 L36.7 36.8" />
+              </g>
+            </g>
+          ) : null}
+          </>}
           <path
             className="bb-smile"
-            d="M26.5 42.4 Q32 46.2 37.5 42.4"
+            d={reel ? VIVID_FACE.mouth : "M26.5 42.4 Q32 46.2 37.5 42.4"}
             fill="none"
             stroke="#0b0b14"
             strokeWidth="2.2"
             strokeLinecap="round"
           />
+        </g>
         </g>
       ) : null}
 
@@ -348,6 +493,7 @@ export function BlueberryMark({
           <CostumeFront costume={costume} goggles={goggles} clipId={clipId} />
         </g>
       ) : null}
+      </TurnLayer>
     </svg>
   );
 }

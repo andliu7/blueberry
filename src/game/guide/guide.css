@@ -172,6 +172,18 @@
   line-height: 1.5;
   color: var(--bb-muted-foreground);
 }
+
+/* A link out from the header (UnitGuide.also), e.g. Unit 7's reaction wheel. */
+.ug-also {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--bb-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 /* Up next: the current lesson and its START, above the fold on a phone. */
 .ug-next {
   display: flex;

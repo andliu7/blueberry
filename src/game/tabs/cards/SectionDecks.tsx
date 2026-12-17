@@ -57,7 +57,7 @@ export function SectionShelf() {
       <h2 id="ct-premade-title" className="ct-shelf__title">
         Flashcards for every section
       </h2>
-      <p className="ct-deck__meta">One deck per section, made from that unit's lessons. Flip through any of them. Learn adds the deck to your review.</p>
+      <p className="ct-deck__meta">One deck per section, made from that unit's lessons. Learn adds the deck to your review.</p>
       {units.map((unit) => (
         // <details> is the browser's own fold: no state to keep, and it opens from the keyboard.
         <details key={unit.unitId} className="ct-premade">

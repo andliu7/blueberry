@@ -385,7 +385,7 @@ function XpScreen(p: GemRewardProps) {
         <span className="gr-unit gr-unit--xp" aria-hidden>XP</span>
       </h1>
       <p className="gr-reason gr-in" style={{ animationDelay: "260ms" }}>
-        {p.accuracy == null ? "That lesson is done." : `${p.accuracy}% right in ${p.timeLabel ?? "2:49"}. Bloom saw every one.`}
+        {p.accuracy == null ? "That lesson is done." : `${p.accuracy}% right in ${p.timeLabel ?? "2:49"}.`}
       </p>
       <ul className="gr-tiles">
         <Tile tone="xp" label="Total XP" value={String(p.xp ?? 0)} icon={<Bolt className="gr-ti" />} delay={340} />
@@ -506,7 +506,7 @@ function ChestReveal(p: GemRewardProps) {
     setLeft(left - 1);
     setTier("epic");
   };
-  const caption = left === 0 ? "No chances left" : left === 1 ? "1 chance left!" : "Tap for a chance to upgrade!";
+  const caption = left === 0 ? "No chances left" : left === 1 ? "1 chance left" : "Tap for a chance to upgrade";
   return (
     <main className={`gr gr--field gr--${tier}`} data-motion={p.reducedMotion ? "still" : "live"} data-reward="chest" data-tier={tier} aria-label={`${tier} chest`}>
       <p className="gr-tier">{tier}</p>

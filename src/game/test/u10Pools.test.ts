@@ -31,7 +31,8 @@ import { lessonPool, practicePool } from "../beats/practice/pools";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
-import { U10_OPTION_TILES, U10_POOLS, U10_SORT_FIGURES, U10_VISUALS } from "../content/u10";
+import { U10_EXAM_SOURCES, U10_OPTION_TILES, U10_POOLS, U10_SORT_FIGURES, U10_VISUALS } from "../content/u10";
+import { gradeRoute } from "../beats/route/grade";
 import { PATHWAY_UNITS, checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
 import { roadOf } from "../tabs/pathway/unitShape";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
@@ -53,8 +54,8 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u10-hofmann-e": 6,
   "u10-cope": 6,
   "u10-azo": 6,
-  "u10-diazo-route": 7, // NEW 1 Dec 2026 (UNIT-10-PLAN); the typed synthesis u10-dr-synth not built
-  "u10-retro": 7, // NEW 1 Dec 2026 (UNIT-10-PLAN); the typed syntheses u10-re-synth and u10-re-synth2 not built
+  "u10-diazo-route": 8, // NEW 1 Dec 2026 (UNIT-10-PLAN); CHANGED 5 Dec 2026: + the route question u10-dr-synth (owner Q12)
+  "u10-retro": 9, // NEW 1 Dec 2026 (UNIT-10-PLAN); CHANGED 5 Dec 2026: + the route questions u10-re-synth and u10-re-synth2
 };
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
@@ -106,6 +107,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route): u10-diazo-route and u10-retro since 5 Dec 2026 (scripts/u10_dec04.py)
+      return { id: entry.item.spec.id, node: entry.item.spec.node };
     case "draw":
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -261,8 +264,40 @@ describe("u10 pools are reachable", () => {
     }
   });
 
-  it("leaves the Unit 10 checkpoint on its derived mix", () => {
-    expect(practicePool(checkpointNodeId("u10"))).toEqual([]);
+  // CHANGED 5 Dec 2026 (orgo2-dec04, piece units-10-13): the checkpoint plays the plan's chosen 20 (U10_EXAM_SOURCES).
+  it("plays the plan's chosen 20 as the Unit 10 exam, every stage, no side quest, ending on a route question", () => {
+    const exam = practicePool(checkpointNodeId("u10")).map((entry) => entry.id);
+    expect([...exam].sort()).toEqual(U10_EXAM_SOURCES.flat().slice().sort());
+    expect(U10_EXAM_SOURCES.flat()).toHaveLength(20);
+    expect(new Set(U10_EXAM_SOURCES.flat()).size).toBe(20);
+    expect(U10_EXAM_SOURCES).toHaveLength(4);
+    const home = new Map(entries.map(([node, entry]) => [entry.id, node] as const));
+    const side = new Set(["u10-cope", "u10-curtius", "u10-azo"]);
+    for (const id of exam) expect(side.has(home.get(id) ?? ""), id).toBe(false);
+    const last = entries.find(([, entry]) => entry.id === U10_EXAM_SOURCES[3]!.at(-1))?.[1];
+    expect(last?.item.kind).toBe("route");
+  });
+
+  it("route questions: every accepted route reaches the target, the taught one step by step, and a wrong first step stops the walk", () => {
+    const routes = entries.flatMap(([, entry]) => (entry.item.kind === "route" ? [entry.item.spec] : []));
+    expect(routes.map((spec) => spec.id)).toEqual(["u10-dr-synth", "u10-re-synth", "u10-re-synth2"]);
+    expect(routes.map((spec) => spec.steps)).toEqual([5, 3, 5]);
+    for (const spec of routes) {
+      expect(spec.solutions.map((s) => s.join(" ")), spec.id).toContain(spec.intended.join(" "));
+      for (const route of spec.solutions) expect(gradeRoute(spec, route).reached, `${spec.id} ${route.join(",")}`).toBe(true);
+      const graded = gradeRoute(spec, spec.intended);
+      expect(graded.steps.every((step) => step.ok), spec.id).toBe(true);
+      expect(gradeRoute(spec, spec.intended.slice(0, -1)).reached, spec.id).toBe(false);
+      for (const moves of Object.values(spec.moves)) for (const move of Object.values(moves)) if (move.to.length === 0) expect(move.note, spec.id).toBeTruthy();
+      const wrong = spec.reagents.find((r) => !spec.solutions.some((s) => s[0] === r.id))!;
+      const bad = gradeRoute(spec, [wrong.id, ...spec.intended.slice(1)]);
+      expect(bad.firstWrong, spec.id).toBe(0);
+      expect(bad.steps.slice(1).every((step) => !step.checked), spec.id).toBe(true);
+    }
+    // Any correct route passes: chlorinating second and swapping in Br at the end is accepted too.
+    expect(routes[0]!.solutions.map((s) => s.join(" "))).toContain("no2 cl sn diazo cubr");
+    // The three-step chain route keeps the carbon count honest: the azide route ends one carbon short.
+    expect(gradeRoute(routes[1]!, ["pbr3", "nan3", "lah"]).reached).toBe(false);
   });
 });
 

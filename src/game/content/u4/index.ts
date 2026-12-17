@@ -13,4 +13,5 @@
  * the ladders; U4_UNWIRED (the halogen ladder alone since 23 Oct) is read by
  * nothing but the suite: see the header of pools.ts for why.
  */
-export { U4_OPTION_TILES, U4_POOLS, U4_SORT_FIGURES, U4_UNWIRED, U4_VISUALS } from "./pools";
+// U4_EXAM_SOURCES (5 Dec 2026): the unit exam's chosen 20, read by beats/practice/pools.ts EXAM_SOURCES.
+export { U4_EXAM_SOURCES, U4_OPTION_TILES, U4_POOLS, U4_SORT_FIGURES, U4_UNWIRED, U4_VISUALS } from "./pools";

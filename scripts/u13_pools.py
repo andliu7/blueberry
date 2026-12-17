@@ -4,36 +4,38 @@ Unit 13 (carbohydrates) problem pools, a DRAFT, derived with RDKit.
 Run:     python scripts/u13_pools.py
 Writes:  src/game/content/u13/pools.ts (never edit it by hand: edit the specs
          below and rerun).
+         Also src/game/content/u13/ringClosing.ts and hintLadders.ts (14 Dec
+         2026): the ring-closing hint animation's frames and the reworded
+         question each ring question shows on the first Hint press, both made
+         in scripts/u13_ring_closing.py.
 
 Built 1 Dec 2026 from documentation/unit-plans/UNIT-13-PLAN.md. The figure,
 naming, entry and emit basics are copied unchanged from scripts/u10_pools.py
 (the newest unit generator). Every entry is `placeholder: true`.
 
-DRAWINGS. Every sugar here is a skeletal drawing with wedges and hashes, made
-by RDKit from the structure. No Fischer or Haworth drawing is made, and no new
-renderer.
+DRAWINGS (5 Dec 2026, owner default Q10). Stage A and the Kiliani-Fischer
+and Wohl side quests draw open chains as Fischer projections; u13-anomers, two
+quiz B items and u13-periodic draw rings as Haworth projections. Each
+projection is a 3-D model RDKit reads back as the sugar
+(scripts/u13_projections.py), then checked against rules D and A here. Every
+other drawing is a skeletal structure with wedges, made by RDKit.
 
-HELD FOR OWNER QUESTION 10 (1 Dec 2026). The plan says u13-fischer and
-u13-anomers wait on question 10 (Fischer and Haworth renderer, or wedges), and
-the overview writes no proposal beside it, so the sign-off default is "not
-built". Their specs stay below (node_fischer, node_anomers, quiz_a, and two
-quiz B items) but nothing of them is written while Q10 is None. Set Q10 to
-"wedges" to emit them as they are; "renderer" means rewriting them on the new
-drawings first. While they are held, u13-hemiacetal and u13-mutarotation
-explain "anomeric carbon" and "anomers" themselves.
+HELD FOR OWNER QUESTION 10 (1 Dec 2026), RELEASED 5 Dec 2026. Q10 is
+"renderer" now, so u13-fischer, u13-anomers and u13-quiz-a are built on the
+projections above. Q10 = None holds them again.
 
 THE MODEL. Each rule below is a graph edit or a computed property. The script
 never types a product, a label or a count.
 
 N. Numbering: the carbon chain is walked from the end nearest a C=O carbon.
-S. Stereocentres and R/S: RDKit's CIP labeller.
-D. D or L: the stereocentre farthest from the C=O is cut out with its
-   neighbours and rebuilt as glyceraldehyde; R there is D (OpenStax 25.3 names
+S. Stereocenters and R/S: RDKit's CIP labeler.
+D. D or L: the stereocenter farthest from the C=O is cut out with its
+   neighbors and rebuilt as glyceraldehyde; R there is D (OpenStax 25.3 names
    (R)-glyceraldehyde as D). The run also checks that every D sugar it draws
-   has R at that centre, which is what the lesson tells the student.
+   has R at that center, which is what the lesson tells the student.
 C. Ring closure: an OH oxygen bonds to the C=O carbon and the C=O becomes
    C-OH (a hemiacetal). Ring size is RDKit's ring count. Both anomers are
-   enumerated at the new stereocentre.
+   enumerated at the new stereocenter.
 A. Alpha or beta: the molecule is embedded in 3-D and the anomeric OH and the
    CH2OH on the ring O's other carbon are compared against the ring's mean
    plane. Same face is beta, opposite is alpha, for a D sugar (from OpenStax
@@ -46,7 +48,7 @@ G. Glycoside: the anomeric OH oxygen gains a carbon. Hemiacetal and acetal
    is a reducing sugar (OpenStax 25.6).
 R. NaBH4: the CHO becomes CH2OH. Br2 in water: the CHO becomes CO2H. Warm
    dilute HNO3: both chain ends become CO2H (reagent table: OpenStax 25.6).
-M. Meso: a molecule with stereocentres whose mirror image is itself.
+M. Meso: a molecule with stereocenters whose mirror image is itself.
 
 Names. Every drawn structure is named, and OPSIN must read the name back as
 exactly the drawing. Starting sugars are built FROM their OPSIN names.
@@ -58,10 +60,12 @@ No wording or problem was copied. Each entry's provenance names its section.
 QUIZZES. u13-quiz-a, -b and -c close the plan's three sections (overview
 question 4), built 1 Dec 2026 in Unit 1's quiz shape: see quiz_a below.
 
-NOT BUILT HERE. u13-periodic: OpenStax ch. 25 (25.1 to 25.9 and the chapter
-problems) does not cover periodic acid on a sugar, so the sugar rule the plan
-asks for has no source yet. Its items stay unwritten until the owner names
-one. The five side quests wait on the owner's yes, as the plan says.
+ADDED 5 Dec 2026 (scripts/u13_dec04.py). u13-periodic, on a sugar rule from
+Jackson and Hudson (J. Am. Chem. Soc. 1937, 59, 994) and Bobbitt's review
+(Adv. Carbohydr. Chem. 1956, 11, 1); OpenStax ch. 25 has none. The five side
+quests: u13-protect, u13-tests, u13-kiliani, u13-wohl (Wohl only, no Ruff),
+u13-osazone (E. Fischer, Ber. 1884, 17, 579). Quiz C still asks nothing on
+periodic acid or the side quests.
 """
 from __future__ import annotations
 
@@ -88,8 +92,14 @@ OUT = REPO / "src" / "game" / "content" / "u13" / "pools.ts"
 SCRIPT = "scripts/u13_pools.py"
 
 # Owner question 10: None (unanswered), "wedges" or "renderer". See HELD in the docstring.
-Q10: str | None = None
-HELD = () if Q10 == "wedges" else ("u13-fischer", "u13-anomers", "u13-quiz-a")
+# 5 Dec 2026 (orgo2-dec04, piece units-10-13): the owner default is "renderer": Fischer and Haworth projections, as
+# McMurry draws them, each derived from a 3-D model RDKit reads back (scripts/u13_projections.py). Stage A and
+# u13-anomers are built on them.
+Q10: str | None = "renderer"
+HELD = () if Q10 in ("wedges", "renderer") else ("u13-fischer", "u13-anomers", "u13-quiz-a")
+# Which drawing named() makes for a sugar while a node is built: None (skeletal with wedges), "fischer" (an open
+# chain as a Fischer projection) or "haworth" (a ring as a Haworth projection, an open chain as Fischer).
+PROJECTION: str | None = None
 
 
 def os16(section: str) -> str:
@@ -179,6 +189,169 @@ def check_names() -> None:
 
 W, H_FIG = 120, 84
 
+# Label geometry for figure(), in viewBox units, for the size 13 semibold letters StructureFigure.tsx draws.
+LETTER_HALF_W = 4.8   # half the width of one capital letter (an O is about 9.6 wide)
+LETTER_HALF_H = 4.8   # half its height
+UPRIGHT = 0.34        # a bond within about 20 degrees of straight up or down counts as vertical
+# ONE GAP FOR EVERY LABEL (owner, 13 Dec 2026, second note: some OH sat too far from their bond). Every bond end
+# stops with exactly this much air between its ink and the letter it points at, whether it is a line, a double
+# bond, a wedge or a hash. The ink is what StructureFigure.tsx draws: a line's round cap, a wedge's wide end.
+LABEL_GAP = 2.0
+LINE_HALF = 1.3       # half a bond line's width (STROKE 2.6 in StructureFigure.tsx)
+DOUBLE_OFF = 3.1      # how far each line of a centered double bond sits from the bond's axis
+WEDGE_HALF = 3.4      # half the width of a wedge's or hash's wide end (figures.ts)
+SEEN_BOND = 7.5       # the least bond left showing in front of a lettered end atom
+PUSH_MAX = 6.0        # the most a lettered end atom is moved out along its bond to keep that much showing
+# Carbon numbers (owner, 13 Dec 2026): a small number beside each chain or ring carbon.
+NUMBER_SIZE = 7
+NUMBER_CLEAR = 1.0    # the least air between a number and any bond, wedge or label
+NUMBER_TONE = "number"  # the label kind StructureFigure.tsx draws in the sky-blue number ink
+
+
+# trim_for's answers, kept between figures: the same letter met from the same direction needs the same trim.
+_TRIMS: dict[tuple, float] = {}
+
+
+def _ellipse(cx: float, cy: float, half_w: float, half_h: float) -> list[tuple[float, float]]:
+    """Points round one letter, which is treated as an ellipse."""
+    return [(cx + half_w * math.cos(k * math.pi / 36), cy + half_h * math.sin(k * math.pi / 36)) for k in range(72)]
+
+
+def _letters_of(lab: dict) -> list[list[tuple[float, float]]]:
+    """One outline per full-size letter of a label, where StructureFigure.tsx draws it (subscripts are skipped)."""
+    size = lab.get("size", 15)
+    w = LETTER_HALF_W * 2 * size / 13
+    chars = []
+    t = lab["t"]
+    k = 0
+    while k < len(t):
+        if t[k] in "_^":
+            chars.append(0.68)
+            k += 2
+        else:
+            chars.append(1.0)
+            k += 1
+    total = sum(w * c for c in chars)
+    x = lab["x"] if lab.get("anchor") == "start" else lab["x"] - total if lab.get("anchor") == "end" else lab["x"] - total / 2
+    out = []
+    for c in chars:
+        if c == 1.0:
+            out.append(_ellipse(x + w / 2, lab["y"] - 4.7 * size / 13, w / 2, LETTER_HALF_H * size / 13))
+        x += w * c
+    return out
+
+
+def _bond_end_ink(x: float, y: float, ux: float, uy: float, kind: str) -> list[tuple[float, float, float]]:
+    """The ink at a bond's end (x, y) as circles (x, y, radius). (ux, uy) is the bond's direction."""
+    nx, ny = -uy, ux
+    if kind == "stereo":  # the wide end of a wedge or a hash's last rung
+        return [(x, y, 0.6), (x + nx * WEDGE_HALF, y + ny * WEDGE_HALF, 0.6), (x - nx * WEDGE_HALF, y - ny * WEDGE_HALF, 0.6)]
+    if kind == "double":
+        return [(x + nx * DOUBLE_OFF, y + ny * DOUBLE_OFF, LINE_HALF), (x - nx * DOUBLE_OFF, y - ny * DOUBLE_OFF, LINE_HALF),
+                (x, y, LINE_HALF)]
+    return [(x, y, LINE_HALF)]
+
+
+def _ink_gap(ink: list[tuple[float, float, float]], outlines: list[list[tuple[float, float]]]) -> float:
+    """The air between a bond end's ink and the nearest letter outline (below zero: they overlap)."""
+    best = 1e9
+    for (x, y, r) in ink:
+        for pts in outlines:
+            cx = sum(q[0] for q in pts) / len(pts)
+            cy = sum(q[1] for q in pts) / len(pts)
+            d = min(math.hypot(x - qx, y - qy) for qx, qy in pts)
+            # inside the letter: the distance counts as negative
+            hw = max(abs(q[0] - cx) for q in pts)
+            hh = max(abs(q[1] - cy) for q in pts)
+            if ((x - cx) / hw) ** 2 + ((y - cy) / hh) ** 2 < 1:
+                d = -d
+            best = min(best, d - r)
+    return best
+
+
+def _seg_dist(px: float, py: float, x1: float, y1: float, x2: float, y2: float) -> float:
+    """Distance from a point to a line segment."""
+    dx, dy = x2 - x1, y2 - y1
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / L2))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def _label_rect(lab: dict) -> tuple[float, float, float, float]:
+    """The box a label's letters fill: (left, top, right, bottom)."""
+    size = lab.get("size", 15)
+    width = sum((0.68 if lv else 1.0) for lv in _levels(lab["t"])) * LETTER_HALF_W * 2 * size / 13
+    left = lab["x"] if lab.get("anchor") == "start" else lab["x"] - width if lab.get("anchor") == "end" else lab["x"] - width / 2
+    return (left, lab["y"] - 0.74 * size, left + width, lab["y"] + (0.2 * size if "_" in lab["t"] else 0.02 * size))
+
+
+def _levels(t: str) -> list[int]:
+    """For each visible character of a label: 0 on the line, 1 for a subscript or superscript."""
+    out = []
+    k = 0
+    while k < len(t):
+        if t[k] in "_^":
+            out.append(1)
+            k += 2
+        else:
+            out.append(0)
+            k += 1
+    return out
+
+
+def number_clearance(fig: dict, lab: dict, side_doubles: bool = True) -> float:
+    """The least air between one carbon number and every bond, wedge and other label of its figure.
+    `side_doubles` is False for a Fischer or Haworth projection: no bond end meets its double bond, so
+    StructureFigure.tsx always draws that bond's two lines centered and never to one side."""
+    left, top, right, bottom = _label_rect(lab)
+    corners = [(left, top), (right, top), (left, bottom), (right, bottom), ((left + right) / 2, (top + bottom) / 2),
+               ((left + right) / 2, top), ((left + right) / 2, bottom), (left, (top + bottom) / 2), (right, (top + bottom) / 2)]
+    best = 1e9
+    for b in fig.get("bonds", []):
+        x1, y1, x2, y2 = b["x1"], b["y1"], b["x2"], b["y2"]
+        L = math.hypot(x2 - x1, y2 - y1) or 1.0
+        nx, ny = -(y2 - y1) / L, (x2 - x1) / L
+        if b.get("stereo"):
+            # a wedge or hash is a triangle: narrow at (x1, y1), WEDGE_HALF wide at (x2, y2)
+            edges = [((x1, y1), (x2 + nx * WEDGE_HALF, y2 + ny * WEDGE_HALF)), ((x1, y1), (x2 - nx * WEDGE_HALF, y2 - ny * WEDGE_HALF)),
+                     ((x2 + nx * WEDGE_HALF, y2 + ny * WEDGE_HALF), (x2 - nx * WEDGE_HALF, y2 - ny * WEDGE_HALF)), ((x1, y1), (x2, y2))]
+            half = 0.8
+        elif b.get("order", 1) > 1:
+            # the second line may be drawn to either side (StructureFigure.tsx SIDE_GAP 5.4), so both are kept clear
+            edges = [((x1 + nx * o, y1 + ny * o), (x2 + nx * o, y2 + ny * o))
+                     for o in ((0.0, 5.4, -5.4) if side_doubles else (DOUBLE_OFF, -DOUBLE_OFF))]
+            half = LINE_HALF
+        else:
+            edges = [((x1, y1), (x2, y2))]
+            half = LINE_HALF * (2 if b.get("bold") else 1)
+        for (ax, ay), (bx, by) in edges:
+            best = min(best, min(_seg_dist(px, py, ax, ay, bx, by) for px, py in corners) - half)
+            # a bond end inside the number's box
+            for ex, ey in ((ax, ay), (bx, by)):
+                if left <= ex <= right and top <= ey <= bottom:
+                    best = min(best, -half)
+    for other in fig.get("labels", []):
+        if other is lab:
+            continue
+        l2, t2, r2, b2 = _label_rect(other)
+        gx = max(l2 - right, left - r2, 0.0)
+        gy = max(t2 - bottom, top - b2, 0.0)
+        best = min(best, math.hypot(gx, gy) if (gx or gy) else -1.0)
+    for r in fig.get("rings", []):
+        d = min(abs(math.hypot(px - r["x"], py - r["y"]) - r["r"]) for px, py in corners)
+        best = min(best, d - 0.9)
+    return best
+
+
+def check_numbers(fig: dict, what: str, side_doubles: bool = True) -> None:
+    """Refuses a figure whose carbon number touches a bond, a wedge or another label, or leaves the drawing."""
+    for lab in fig.get("labels", []):
+        if lab.get("tone") != NUMBER_TONE:
+            continue
+        got = number_clearance(fig, lab, side_doubles)
+        if got < NUMBER_CLEAR - 0.05:
+            fail(f"figure {what}: carbon number {lab['t']} has {got:.2f} of air, under {NUMBER_CLEAR}")
+
 
 def r1(v: float) -> float:
     return round(v, 1)
@@ -208,12 +381,20 @@ def check_bounds(fig: dict, what: str) -> None:
             fail(f"figure {what}: marker ring outside the viewBox")
 
 
-def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = None) -> dict:
+def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = None,
+           atoms: dict[int, tuple[float, float]] | None = None,
+           wedges: dict[tuple[int, int], str] | None = None) -> dict:
     """
     A skeletal drawing in Unit 1's format. Off-ring heteroatoms are condensed
     with their H count (OH, NH_2); charges sit beside their atom; `marks`
     circles atoms; `h_on` draws one explicit H on each listed carbon (the
     sigma complex's sp3 C-H is the point of an arenium question).
+    `atoms`, when given, is filled with where each atom of mol(smi) was drawn
+    (atom index -> x, y in the drawing's own units), for a tap-the-atom
+    question (tap_visual below).
+    `wedges`, when given, is filled with every wedge or hash the drawing made:
+    (stereocenter atom, other atom) -> "wedge" or "hash", for the ring-closing
+    animation (scripts/u13_ring_closing.py), which draws the same bonds itself.
     """
     base = Chem.Mol(mol(smi))
     Chem.Kekulize(base, clearAromaticFlags=True)
@@ -261,8 +442,62 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
     cx = (max(xs) + min(xs)) / 2
     cy = (max(ys) + min(ys)) / 2
 
-    def at(i: int) -> tuple[float, float]:
+    def at0(i: int) -> tuple[float, float]:
         return (W / 2 + (pts[i][0] - cx) * scale, H_FIG / 2 + 2 + (pts[i][1] - cy) * scale)
+
+    def bond_kind(b: Chem.Bond) -> str:
+        """How a bond's end is inked: "stereo" (a wedge or hash), "double" or "line"."""
+        if b.GetBondDir() in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH):
+            return "stereo"
+        return "double" if b.GetBondTypeAsDouble() > 1 else "line"
+
+    def letter_at(i: int, x: float, y: float, upright: bool, leftward: bool) -> list[list[tuple[float, float]]]:
+        """The outline of the letters drawn for lettered atom i if it sat at (x, y). An end atom with H (OH)
+        keeps its heavy letter on the atom, so that one letter is all a bond can meet."""
+        a = m.GetAtomWithIdx(i)
+        hs = a.GetTotalNumHs()
+        if a.GetDegree() == 1 and hs:
+            return [_ellipse(x, y + 0.3, LETTER_HALF_W, LETTER_HALF_H)]
+        chars = len(a.GetSymbol()) + (1 if hs else 0)
+        return [_ellipse(x + (2 * k - chars + 1) * LETTER_HALF_W, y + 0.3, LETTER_HALF_W, LETTER_HALF_H) for k in range(chars)]
+
+    def trim_for(i: int, ux: float, uy: float, kind: str) -> float:
+        """How far from lettered atom i a bond arriving along (ux, uy) stops, so LABEL_GAP of air is left between
+        the bond's ink and the letter. Found by bisection, because a wedge's wide end and a round letter have no
+        tidy formula."""
+        a_ = m.GetAtomWithIdx(i)
+        key = (a_.GetSymbol(), a_.GetTotalNumHs(), a_.GetDegree() == 1, round(ux, 3), round(uy, 3), kind)
+        if key in _TRIMS:
+            return _TRIMS[key]
+        outline = letter_at(i, 0.0, 0.0, False, False)
+        lo, hi = 0.0, 30.0
+        for _ in range(30):
+            mid = (lo + hi) / 2
+            if _ink_gap(_bond_end_ink(-ux * mid, -uy * mid, ux, uy, kind), outline) < LABEL_GAP:
+                lo = mid
+            else:
+                hi = mid
+        _TRIMS[key] = hi
+        return hi
+
+    # SPREAD THE LETTERS OUT (owner, 13 Dec 2026: OH labels sat on their wedges, dashes and lines). A lettered atom
+    # at the end of one bond (OH, =O, NH2) is moved out along that bond, just far enough that SEEN_BOND of the
+    # bond still shows once it has stopped LABEL_GAP short of the letter. Only the drawing moves, never the molecule.
+    pushed: dict[int, tuple[float, float]] = {}
+    for a in m.GetAtoms():
+        if a.GetSymbol() == "C" or a.GetDegree() != 1:
+            continue
+        nb = a.GetNeighbors()[0].GetIdx()
+        (ax, ay), (bx, by) = at0(a.GetIdx()), at0(nb)
+        d = math.hypot(ax - bx, ay - by) or 1.0
+        ux, uy = (ax - bx) / d, (ay - by) / d
+        need = trim_for(a.GetIdx(), ux, uy, bond_kind(m.GetBondBetweenAtoms(a.GetIdx(), nb))) + SEEN_BOND - d
+        push = max(0.0, min(PUSH_MAX, need))
+        pushed[a.GetIdx()] = (ax + ux * push, ay + uy * push)
+
+    def at(i: int) -> tuple[float, float]:
+        """Where atom i is drawn, in viewBox units (after the end push above)."""
+        return pushed.get(i) or at0(i)
 
     # NO2 and SO3H are written condensed, as a textbook does: their oxygens are
     # not drawn and one label stands for the group.
@@ -287,7 +522,21 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
             condensed[a.GetIdx()] = ("SO_3H", "HO_3S")
             hidden |= set(oxy)
 
-    labelled = {a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() != "C"}
+    labeled = {a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() != "C"}
+
+    def side_of(i: int) -> str:
+        """Which way a lettered end atom's H trails: "start" (OH, the H runs right), "end" (HO, the H runs left)
+        or "middle" (no H to place, or the atom sits inside a chain or ring). The heavy-atom letter always sits
+        on the atom, so the bond meets the O and the H is on the far side of it."""
+        a = m.GetAtomWithIdx(i)
+        seen = [n.GetIdx() for n in a.GetNeighbors() if n.GetIdx() not in hidden]
+        if a.GetTotalNumHs() == 0 or len(seen) != 1:
+            return "middle"
+        (x, y), (nx_, ny_) = at(i), at(seen[0])
+        ux = (x - nx_) / (math.hypot(x - nx_, y - ny_) or 1.0)
+        # a bond arriving from the right puts the H on the left; from the left, or straight up or down, on the right
+        return "end" if ux < -UPRIGHT else "start"
+
     bonds = []
     for b in m.GetBonds():
         i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
@@ -297,22 +546,31 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
         dx, dy = x2 - x1, y2 - y1
         length = math.hypot(dx, dy)
         ux, uy = dx / length, dy / length
-        # a short bond between two labels (S=O in a crowded sulfonate) trims less, so it never vanishes
-        trim = min(6.0, length * 0.3)
-        if i in labelled:
-            x1, y1 = x1 + ux * trim, y1 + uy * trim
-        if j in labelled:
-            x2, y2 = x2 - ux * trim, y2 - uy * trim
+        direction = b.GetBondDir()
+        stereo = direction in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH)
+        # Each lettered end stops LABEL_GAP short of its letter. Only a bond too short to survive that (two labels
+        # close together, S=O in a crowded sulfonate) trims less, so it never vanishes.
+        kind = bond_kind(b)
+        both_ends = i in labeled and j in labeled
+        cap = length * (0.3 if both_ends else 0.7)
+        if i in labeled:
+            # the wide end of a wedge is at j, so the narrow begin end is inked like a line
+            t = min(trim_for(i, -ux, -uy, "line" if kind == "stereo" else kind), cap)
+            x1, y1 = x1 + ux * t, y1 + uy * t
+        if j in labeled:
+            t = min(trim_for(j, ux, uy, kind), cap)
+            x2, y2 = x2 - ux * t, y2 - uy * t
         order = int(b.GetBondTypeAsDouble())
         bond = {"x1": r1(x1), "y1": r1(y1), "x2": r1(x2), "y2": r1(y2)}
         if order > 1:
             bond["order"] = order
-        direction = b.GetBondDir()
-        if direction in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH):
-            # the narrow end sits on the stereocentre, which RDKit makes the bond's begin atom
+        if stereo:
+            # the narrow end sits on the stereocenter, which RDKit makes the bond's begin atom
             if m.GetAtomWithIdx(i).GetChiralTag() == Chem.ChiralType.CHI_UNSPECIFIED:
-                fail(f"figure {smi}: a wedge does not start at a stereocentre")
+                fail(f"figure {smi}: a wedge does not start at a stereocenter")
             bond["stereo"] = "wedge" if direction == Chem.BondDir.BEGINWEDGE else "hash"
+            if wedges is not None:
+                wedges[(i, j)] = bond["stereo"]
         bonds.append(bond)
 
     def gap_angle(i: int) -> float:
@@ -352,18 +610,30 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
                 labels.append({"x": r1(x), "y": r1(y + 5), "t": right, "size": 13})
             continue
         theta = gap_angle(i)
-        if i in labelled:
+        if i in labeled:
             x, y = at(i)
             hs = a.GetTotalNumHs()
-            t = sym + ("H" if hs else "") + (f"_{hs}" if hs > 1 else "")
-            labels.append({"x": r1(x), "y": r1(y + 5), "t": t, "size": 13})
+            h = ("H" if hs else "") + (f"_{hs}" if hs > 1 else "")
+            side = side_of(i)
+            if side == "start":
+                # OH: the text starts half a letter left of the atom, so the O is centered on it
+                labels.append({"x": r1(x - LETTER_HALF_W), "y": r1(y + 5), "t": sym + h, "size": 13, "anchor": "start"})
+            elif side == "end":
+                # HO: the text ends half a letter right of the atom, so the O is centered on it
+                labels.append({"x": r1(x + LETTER_HALF_W), "y": r1(y + 5), "t": h + sym, "size": 13, "anchor": "end"})
+            else:
+                labels.append({"x": r1(x), "y": r1(y + 5), "t": sym + h, "size": 13})
         mark = "+" if a.GetFormalCharge() > 0 else MINUS if a.GetFormalCharge() < 0 else None
         if mark is not None:
             if sym == "C":
                 x, y = out(i, 8, theta)
             else:
+                # the charge sits up and to the right of the letters, wherever the label's anchor put them
                 x, y = at(i)
-                x += 9 if len(labels[-1]["t"]) == 1 else 13
+                last = labels[-1]
+                width = 2 * LETTER_HALF_W * len(last["t"].replace("_", ""))
+                right = last["x"] + (width if last.get("anchor") == "start" else 0 if last.get("anchor") == "end" else width / 2)
+                x = right + 4 if last.get("anchor") else x + (9 if len(last["t"]) == 1 else 13)
                 y -= 6
             labels.append({"x": r1(x), "y": r1(y + 4.5), "t": mark, "size": 13})
     rings = []
@@ -384,7 +654,45 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
         fig["labels"] = labels
     if rings:
         fig["rings"] = rings
+
+    # CARBON NUMBERS (owner, 13 Dec 2026: "the stem says C1 and the student does not remember the numbering").
+    # Each chain or ring carbon gets its number from carbon_numbers (rule N), set in the widest free gap beside the
+    # atom. Several spots are tried, nearest first, and the first with NUMBER_CLEAR of air all round is kept.
+    placed: list[dict] = []
+    crowded = False
+    for i, n in sorted(carbon_numbers(smi).items(), key=lambda kv: kv[1]):
+        x, y = at(i)
+        nbr = sorted(math.atan2(ny_ - y, nx_ - x) for nx_, ny_ in (at(q.GetIdx()) for q in m.GetAtomWithIdx(i).GetNeighbors()))
+        gaps = sorted((((nbr[(k + 1) % len(nbr)] - nbr[k]) % (2 * math.pi) or 2 * math.pi, nbr[k]) for k in range(len(nbr))), reverse=True)
+        spots = []
+        for dist in (6.5, 7.5, 8.5, 10.0, 12.0):
+            for width, start in gaps:
+                for frac in (0.5, 0.35, 0.65, 0.25, 0.75):
+                    spots.append((dist, start + width * frac))
+        best = None
+        for dist, theta in spots:
+            lab = {"x": r1(x + math.cos(theta) * dist), "y": r1(y + math.sin(theta) * dist + 0.36 * NUMBER_SIZE), "t": str(n),
+                   "size": NUMBER_SIZE, "tone": NUMBER_TONE}
+            if not (3 <= lab["x"] <= W - 3 and 7 <= lab["y"] <= H_FIG - 1):
+                continue
+            trial = {**fig, "labels": fig.get("labels", []) + placed + [lab]}
+            got = number_clearance(trial, lab)
+            if got >= NUMBER_CLEAR:
+                best = lab
+                break
+        if best is None:
+            crowded = True
+            break
+        placed.append(best)
+    # All or nothing: a drawing too crowded to number every carbon cleanly (a pentaacetate) carries no numbers,
+    # because a half-numbered chain misleads. mcq() lists the question if its words needed them.
+    if placed and not crowded:
+        fig["labels"] = fig.get("labels", []) + placed
+    check_numbers(fig, smi)
     check_bounds(fig, smi)
+    if atoms is not None:
+        # the same at() every bond and label above was drawn from; hydrogens added for a wedge are left out
+        atoms.update({i: at(i) for i in range(base.GetNumAtoms()) if i not in hidden})
     return fig
 
 
@@ -404,10 +712,19 @@ CAPS = {"prompt": 90, "brief": 110, "option": 48, "why": 320}
 CARD_CAP = 34
 
 
-def lint_copy(where: str, text: str, cap: int | None = None) -> None:
+def lint_copy(where: str, text: str, cap: int | None = None, question: bool = False) -> None:
+    """Checks one authored string. `question` is for an MCQ prompt (owner, 13 Dec 2026): it must be ONE question,
+    ending in its only question mark, with no "Pick ..." instruction. Every other string may not ask anything."""
     if cap is not None and len(text) > cap:
         fail(f"{where}: {len(text)} characters, over {cap}: {text}")
-    if "?" in text:
+    if question:
+        if text.count("?") != 1 or not text.endswith("?"):
+            fail(f"{where}: an MCQ prompt is one question, ending in its only question mark: {text}")
+        if re.search(r"\b[Pp]ick\b", text):
+            fail(f"{where}: an MCQ prompt asks its question, with no Pick instruction: {text}")
+        if "C=O" in text:
+            fail(f"{where}: say carbonyl in a prompt: {text}")
+    elif "?" in text:
         fail(f"{where}: has a question mark")
     if EM_DASH in text:
         fail(f"{where}: has an em dash")
@@ -423,10 +740,60 @@ def lint_arith(where: str, text: str) -> None:
         fail(f"{where}: reads as arithmetic, which the easy MCQ rule bans in a prompt or brief")
 
 
-def named(smi: str, name: str, caption: str | None = None, check: bool = True, **kw) -> dict:
+def named(smi: str, name: str, caption: str | None = None, check: bool = True,
+          atoms: dict[int, tuple[float, float]] | None = None, **kw) -> dict:
+    """One captioned drawing. `atoms`, when given, is filled with where each atom of mol(smi) was drawn."""
     if check:
         check_name(smi, name, caption or name)
-    return {"figure": figure(smi, **kw), "name": caption or name}
+    if PROJECTION is not None and not kw and not COLLECT:
+        fig = projected(smi, atoms)
+        if fig is not None:
+            return {"figure": fig, "name": caption or name}
+    return {"figure": figure(smi, atoms=atoms, **kw), "name": caption or name}
+
+
+def projected(smi: str, atoms: dict[int, tuple[float, float]] | None = None) -> dict | None:
+    """The Fischer or Haworth projection of a sugar (scripts/u13_projections.py), checked against rules D and A.
+    None for a molecule that is not an open sugar chain (Fischer) or a sugar ring (Haworth).
+    `atoms`, when given, is filled with where the projection drew each atom it places. The indices are mol(s)'s
+    for the canonical s below, which is why tap_visual hands this a canonical SMILES."""
+    import u13_projections as P
+    s = canon(smi)
+    m = mol(s)
+    try:
+        if m.GetRingInfo().NumRings() == 0:
+            try:
+                p = chain(s)
+            except ValueError:  # not one carbon chain (formaldehyde, CO2): drawn skeletal
+                return None
+            if not stereo_positions(s):
+                return None
+            fig = P.fischer_figure(s, p, numbers=True, atoms=atoms)
+            right = P.fischer_sides(s, p)
+            far = far_position(s)
+            if (dl(s) == "D") != (right.get(far) == "OH"):
+                fail(f"{s}: rule D says {dl(s)}, and the Fischer drawing puts {right.get(far)} right at C{far}")
+        elif PROJECTION == "haworth":
+            fig = P.haworth_figure(s, numbers=carbon_numbers(s), clearance=lambda f, lab: number_clearance(f, lab, False),
+                                   atoms=atoms)
+            faces = P.haworth_faces(s)
+            ch2 = [k for k, (u, d) in enumerate(faces) if "CH_2OH" in (u, d)]
+            anom_up = faces[0][0] in ("OH", "OCH_3")
+            ref = ch2[-1] if ch2 else None
+            if ref is not None and ref != 0:
+                ch2_up = faces[ref][0] == "CH_2OH"
+                if can_open(s) and (dl(open_ring(s)) == "D") != ch2_up:
+                    fail(f"{s}: a D sugar must put its CH2OH up in the Haworth drawing")
+                if can_open(s) and (alpha_beta(s) == "beta") != (anom_up == ch2_up):
+                    fail(f"{s}: rule A says {alpha_beta(s)}, and the Haworth drawing disagrees")
+        else:
+            return None
+    except P.ProjectionError as exc:
+        fail(f"projection of {s}: {exc}")
+        return None
+    check_numbers(fig, s, side_doubles=False)
+    check_bounds(fig, s)
+    return fig
 
 
 def structure(smi: str, name: str, caption: str | None = None, check: bool = True, **kw) -> dict:
@@ -446,7 +813,7 @@ def mcq(node: str, id: str, prompt: str, options: list[tuple[str, str, str]], de
         correct: str, explanation: str, provenance: str, visual: dict, tiles: dict | None = None,
         brief: str | None = None, level: int = 1, concepts: tuple[str, ...] = ("oxidation_state_ladder",),
         convention: str | None = None) -> None:
-    lint_copy(f"{id} prompt", prompt, CAPS["prompt"])
+    lint_copy(f"{id} prompt", prompt, CAPS["prompt"], question=True)
     lint_arith(f"{id} prompt", prompt)
     if brief is not None:
         lint_copy(f"{id} brief", brief, CAPS["brief"])
@@ -455,7 +822,8 @@ def mcq(node: str, id: str, prompt: str, options: list[tuple[str, str, str]], de
         lint_copy(f"{id} option {o}", t, CAPS["option"])
         lint_copy(f"{id} why {o}", w, CAPS["why"])
     lint_copy(f"{id} explanation", explanation)
-    if not 3 <= len(options) <= 4:
+    # A tap-the-atom question offers every sensible atom on the drawing, so it may run to TAP_MAX options.
+    if not 3 <= len(options) <= (TAP_MAX if visual.get("atoms") else 4):
         fail(f"{id}: {len(options)} options")
     # Specs are written right answer first; rotate by a stable hash of the id so
     # the key lands in every slot across the unit, the same order on every run.
@@ -483,6 +851,19 @@ def mcq(node: str, id: str, prompt: str, options: list[tuple[str, str, str]], de
     POOLS.setdefault(node, []).append(
         {"id": id, "item": {"kind": "mcq", "beat": beat}, "explanation": explanation, "provenance": provenance, "placeholder": True}
     )
+    # CARBON NUMBERS go on a question's drawings only when its words name a carbon by number (C1, C5): there the
+    # student has to find that carbon. Elsewhere they would be clutter, so they are taken off again.
+    words = " ".join([prompt, brief or "", explanation] + [t + " " + w for _, t, w in options])
+    if visual.get("atoms") or re.search(r"\bC[1-9]\b|\bcarbon [1-9]\b", words):
+        if not _has_numbers(visual) and not (tiles is not None and all(_has_numbers(t) for t in tiles.values())):
+            UNNUMBERED.append(id)
+    else:
+        visual = _without_numbers(visual)
+        tiles = None if tiles is None else {k: _without_numbers(t) for k, t in tiles.items()}
+    if visual.get("atoms") and set(visual["atoms"]) != {o for o, _, _ in options}:
+        fail(f"{id}: the atoms to tap {sorted(visual['atoms'])} do not match the options")
+    if visual.get("numbering"):
+        lint_copy(f"{id} numbering", visual["numbering"], CAPS["brief"])
     VISUALS[id] = visual
     if tiles is not None:
         if set(tiles) != set(ids):
@@ -490,6 +871,32 @@ def mcq(node: str, id: str, prompt: str, options: list[tuple[str, str, str]], de
         TILES[id] = tiles
     if convention:
         CONVENTIONS[id] = convention
+
+
+# Questions whose words name a carbon by number but whose drawings could not be numbered (rule N gives no single
+# answer for an alditol, an acid, an osazone or a disaccharide). Printed at the end of a run for the owner.
+UNNUMBERED: list[str] = []
+
+
+def _has_numbers(obj) -> bool:
+    """Does any figure inside this visual or tile carry a carbon number."""
+    if isinstance(obj, dict):
+        if any(isinstance(lab, dict) and lab.get("tone") == NUMBER_TONE for lab in obj.get("labels", []) or []):
+            return True
+        return any(_has_numbers(v) for v in obj.values())
+    return isinstance(obj, list) and any(_has_numbers(v) for v in obj)
+
+
+def _without_numbers(obj):
+    """A copy of a visual or tile with every carbon number taken off (the original may be shared by other questions)."""
+    if isinstance(obj, dict):
+        out = {k: _without_numbers(v) for k, v in obj.items()}
+        if isinstance(out.get("labels"), list):
+            out["labels"] = [lab for lab in out["labels"] if not (isinstance(lab, dict) and lab.get("tone") == NUMBER_TONE)]
+        return out
+    if isinstance(obj, list):
+        return [_without_numbers(v) for v in obj]
+    return obj
 
 
 def ladder(node: str, id: str, cards: list[tuple[str, str, str, str, str]], key, prompt: str, brief: str,
@@ -697,12 +1104,73 @@ def chain(smi: str) -> list[int]:
     return paths[0]
 
 
+def carbon_numbers(smi: str) -> dict[int, int]:
+    """Rule N for a drawing: atom index -> carbon number, for the sugar backbone of `smi` (indices as mol(smi)
+    gives them). The backbone is the run of carbons joined carbon to carbon that holds the carbonyl carbon, or
+    in a ring the anomeric carbon, which IS the open chain's carbonyl carbon; it is numbered from the end nearer
+    that carbon. So a ring keeps its open chain's numbers, and a methyl or acetyl group hung on an O is never
+    numbered. Empty when the molecule gives no single answer (an alditol or an acid has no carbonyl to start
+    from, a disaccharide has two anomeric carbons): nothing is numbered by guesswork."""
+    if COLLECT:
+        return {}
+    m = mol(smi)
+    roots = [c for c, _ in m.GetSubstructMatches(Chem.MolFromSmarts("[CX3;!$(C-[OX2])]=[OX1]"))]
+    for a in m.GetAtoms():
+        if a.GetSymbol() == "C" and a.IsInRing() and not a.GetIsAromatic():
+            ring_o = [n for n in a.GetNeighbors() if n.GetSymbol() == "O" and n.IsInRing()
+                      and m.GetRingInfo().AreAtomsInSameRing(a.GetIdx(), n.GetIdx())]
+            exo_o = [n for n in a.GetNeighbors() if n.GetSymbol() == "O" and not n.IsInRing()]
+            if ring_o and exo_o:
+                roots.append(a.GetIdx())
+    if len(roots) != 1:
+        return {}
+    root = roots[0]
+
+    def cn(i: int) -> list[int]:
+        return [n.GetIdx() for n in m.GetAtomWithIdx(i).GetNeighbors() if n.GetSymbol() == "C"]
+
+    comp = {root}
+    todo = [root]
+    while todo:
+        for j in cn(todo.pop()):
+            if j not in comp:
+                comp.add(j)
+                todo.append(j)
+    ends = sorted(i for i in comp if len(cn(i)) == 1)
+    if len(comp) < 3 or len(ends) != 2 or any(len(cn(i)) > 2 for i in comp):
+        return {}
+    paths = []
+    for e in ends:
+        path = [e]
+        while len(path) < len(comp):
+            path.append([j for j in cn(path[-1]) if j not in path][0])
+        paths.append(path)
+    if paths[0].index(root) == paths[1].index(root):
+        return {}
+    path = min(paths, key=lambda q: q.index(root))
+    out = {i: k + 1 for k, i in enumerate(path)}
+    # the same answer the unit's own two numbering functions give, wherever they apply
+    if not m.GetRingInfo().NumRings():
+        try:
+            if chain(smi) != path:
+                fail(f"{smi}: carbon_numbers and chain() number the chain differently")
+        except ValueError:
+            pass
+    elif can_open(smi):
+        try:
+            if anomeric_position(smi) != out[root]:
+                fail(f"{smi}: carbon_numbers puts the anomeric carbon at C{out[root]}, anomeric_position at C{anomeric_position(smi)}")
+        except (ValueError, IndexError):
+            pass
+    return out
+
+
 def stereo_atoms(smi: str) -> list[int]:
     return [i for i, _ in Chem.FindMolChiralCenters(mol(smi), includeUnassigned=True, useLegacyImplementation=False)]
 
 
 def stereo_positions(smi: str) -> list[int]:
-    """Chain positions (C1 = 1) of every stereocentre, assigned or not."""
+    """Chain positions (C1 = 1) of every stereocenter, assigned or not."""
     p = chain(smi)
     s = set(stereo_atoms(smi))
     return [k + 1 for k, i in enumerate(p) if i in s]
@@ -719,12 +1187,12 @@ def cip_at(smi: str, position: int) -> str | None:
 
 
 def far_position(smi: str) -> int:
-    """The stereocentre farthest from the C=O, as a chain position."""
+    """The stereocenter farthest from the C=O, as a chain position."""
     return stereo_positions(smi)[-1]
 
 
 def dl(smi: str) -> str:
-    """Rule D: rebuild the far stereocentre as glyceraldehyde; R is D (OpenStax 25.3)."""
+    """Rule D: rebuild the far stereocenter as glyceraldehyde; R is D (OpenStax 25.3)."""
     m = mol(smi)
     p = chain(smi)
     k = far_position(smi) - 1
@@ -750,7 +1218,7 @@ def dl(smi: str) -> str:
     out = rw.GetMol()
     Chem.SanitizeMol(out)
     if flat(Chem.MolToSmiles(out)) != flat("O=CC(O)CO"):
-        fail(f"{smi}: the far centre did not rebuild as glyceraldehyde")
+        fail(f"{smi}: the far center did not rebuild as glyceraldehyde")
     rdCIPLabeler.AssignCIPLabels(out)
     far = [a for a in out.GetAtoms() if a.HasProp("far")][0]
     return "D" if far.GetProp("_CIPCode") == "R" else "L"
@@ -773,7 +1241,7 @@ def oh_on(m: Chem.Mol, i: int) -> int:
 
 
 def close(open_smi: str, k: int) -> tuple[str, int]:
-    """Rule C: the OH on chain carbon k adds to the C=O. Returns the ring (new centre unset) and its size."""
+    """Rule C: the OH on chain carbon k adds to the C=O. Returns the ring (new center unset) and its size."""
     m = mol(open_smi)
     p = chain(open_smi)
     co, o_co = carbonyl(open_smi)
@@ -789,7 +1257,7 @@ def close(open_smi: str, k: int) -> tuple[str, int]:
 
 
 def anomer_pair(ring_flat: str) -> list[str]:
-    """Both configurations at the one unset stereocentre."""
+    """Both configurations at the one unset stereocenter."""
     opts = StereoEnumerationOptions(onlyUnassigned=True)
     out = sorted({canon(Chem.MolToSmiles(x)) for x in EnumerateStereoisomers(mol(ring_flat), options=opts)})
     if len(out) != 2:
@@ -814,7 +1282,7 @@ def open_ring(ring_smi: str) -> str:
     m = mol(ring_smi)
     an, ring_o, exo = anomeric(m)
     if m.GetAtomWithIdx(exo).GetTotalNumHs() != 1:
-        return canon(ring_smi)  # an acetal has no OH to become the C=O: it stays shut
+        return canon(ring_smi)  # an acetal has no OH to become the carbonyl: it stays shut
     rw = Chem.RWMol(m)
     rw.RemoveBond(an, ring_o)
     rw.GetBondBetweenAtoms(an, exo).SetBondType(DOUBLE)
@@ -852,8 +1320,8 @@ def same_face(ring_smi: str) -> bool:
     an, ring_o, exo = anomeric(m)
     ring = [r for r in m.GetRingInfo().AtomRings() if an in r][0]
     pts = P[list(ring)]
-    centre = pts.mean(axis=0)
-    normal = np.linalg.svd(pts - centre)[2][2]
+    center = pts.mean(axis=0)
+    normal = np.linalg.svd(pts - center)[2][2]
     ref = [n.GetIdx() for n in m.GetAtomWithIdx(ring_o).GetNeighbors() if n.GetIdx() != an][0]
     ref_c = [n.GetIdx() for n in m.GetAtomWithIdx(ref).GetNeighbors() if n.GetIdx() not in ring and n.GetSymbol() == "C"]
     if len(ref_c) != 1:
@@ -1048,6 +1516,81 @@ def both(a: tuple[str, str, str], b: tuple[str, str, str]) -> dict:
     return {**pair(named(canon(a[0]), a[1], a[2]), named(canon(b[0]), b[1], b[2])), "large": True}
 
 
+# ---------------------------------------------------------------------------
+# Tap the atom (owner, 14 Dec 2026)
+# ---------------------------------------------------------------------------
+# A question answered by tapping an atom on the drawing instead of reading options. The drawing carries one
+# target per option: where that atom was drawn and what it is. The screen (src/game/beats/mcq/AtomPickCard.tsx)
+# puts a marker on each target. Nothing here is typed by hand: the atom is found by RDKit from its carbon number
+# (rule N), and its spot is the one the drawing itself used.
+
+TAP_MAX = 6        # the most atoms one question offers: a hexose has six carbons
+TAP_APART = 11.0   # the least distance between two targets, in drawing units, so two markers never sit on each other
+TAP_NUMBERING_CHAIN = "Carbons are numbered from the end nearest the carbonyl."
+TAP_NUMBERING_RING = "Carbons keep their open-chain numbers, counted from the carbonyl end."
+
+
+def tap_atom(s: str, what: str, k: int | None) -> int:
+    """The atom a target names, as an index into mol(s). `what` is "C" (carbon k), "OH" (the OH oxygen on carbon
+    k) or "ring" (the ring O). Raises ValueError when the molecule has no such atom, or more than one."""
+    m = mol(s)
+    by_number = {n: i for i, n in carbon_numbers(s).items()}
+    if what == "ring":
+        hits = [a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() == "O" and a.IsInRing()]
+        if len(hits) != 1:
+            raise ValueError(f"{s}: {len(hits)} ring O atoms")
+        return hits[0]
+    if k not in by_number:
+        raise ValueError(f"{s}: rule N gives no carbon {k}")
+    return by_number[k] if what == "C" else oh_on(m, by_number[k])
+
+
+def tap_visual(smi: str, name: str, caption: str, targets: dict[str, tuple[str, int | None]]) -> dict:
+    """big(), plus the atoms a student can tap. `targets` maps each option id to ("C", k), ("OH", k) or
+    ("ring", None), as tap_atom reads them. Each becomes {x, y, element, carbon} on the visual's `atoms`: x and y
+    are where the drawing put that atom, and `carbon` is the carbon's own number or, for an OH, the number of the
+    carbon it hangs on (the ring O has none)."""
+    s = canon(smi)
+    spots: dict[int, tuple[float, float]] = {}
+    visual = {"kind": "structure", **named(s, name, caption, atoms=spots), "large": True}
+    if COLLECT:  # the name-collecting pass runs on placeholder structures: there is nothing to locate yet
+        return visual
+    m = mol(s)
+    atoms: dict[str, dict] = {}
+    for oid, (what, k) in targets.items():
+        try:
+            i = tap_atom(s, what, k)
+        except ValueError as exc:
+            fail(f"tap target {oid}: {exc}")
+            continue
+        if i not in spots:
+            fail(f"tap target {oid}: the drawing of {s} does not place atom {i}")
+            continue
+        x, y = spots[i]
+        if not (0 <= x <= W and 0 <= y <= H_FIG):
+            fail(f"tap target {oid}: ({x:.1f}, {y:.1f}) is outside the drawing")
+        atoms[oid] = {"x": r1(x), "y": r1(y), "element": m.GetAtomWithIdx(i).GetSymbol()}
+        if k is not None:
+            atoms[oid]["carbon"] = k
+    spots_used = list(atoms.items())
+    for a in range(len(spots_used)):
+        for b in range(a + 1, len(spots_used)):
+            (ida, ta), (idb, tb) = spots_used[a], spots_used[b]
+            if math.hypot(ta["x"] - tb["x"], ta["y"] - tb["y"]) < TAP_APART:
+                fail(f"tap targets {ida} and {idb} on {s} are closer than {TAP_APART}")
+    visual["atoms"] = atoms
+    # One line under the drawing on why the numbers run the way they do (owner, 14 Dec 2026: "show why it shows
+    # in this order: because of the carbonyl"). It restates rule N, which carbon_numbers() has already checked
+    # against chain() for an open chain and against anomeric_position() for a ring that can open. A molecule
+    # rule N cannot number, or a ring that cannot open, gets no line.
+    if carbon_numbers(s):
+        if not m.GetRingInfo().NumRings():
+            visual["numbering"] = TAP_NUMBERING_CHAIN
+        elif can_open(s):
+            visual["numbering"] = TAP_NUMBERING_RING
+    return visual
+
+
 S252 = "ch. 25, section 25.2"
 S253 = "ch. 25, section 25.3"
 S255 = "ch. 25, section 25.5"
@@ -1059,17 +1602,20 @@ ACETAL = ("nucleophilic_addition_oxygen",)
 OX = ("oxidation_state_ladder",)
 
 FISCHER_CONV = "in a Fischer projection the horizontal bonds point toward the viewer and the vertical bonds away (OpenStax 25.2)"
-DL_CONV = ("D or L is read at the stereocentre farthest from the C=O; (R)-glyceraldehyde is D; D and L say nothing about "
+DL_CONV = ("D or L is read at the stereocenter farthest from the carbonyl; (R)-glyceraldehyde is D; D and L say nothing about "
            "the sign of optical rotation (OpenStax 25.3)")
 RING_CONV = "five- and six-membered cyclic hemiacetals are nearly strain-free and particularly stable (OpenStax 25.5)"
+# Which of its two stable rings glucose prefers is a measured fact, not something rule C can derive.
+GLC_RING_CONV = ("glucose in water is mainly the six-membered pyranose ring, made when the C5 OH adds to the C1 carbonyl; "
+                 "five- and six-membered cyclic hemiacetals are nearly strain-free and particularly stable (OpenStax 25.5)")
 AB_CONV = ("alpha has the anomeric OH cis to the reference OH in the Fischer projection; a D sugar's CH2OH is on the top face, "
            "so in a D sugar alpha is opposite the CH2OH and beta is on its face (OpenStax 25.5)")
 MUTA_CONV = ("each anomer opens to the chain and recloses; glucose settles at 37 alpha to 63 beta; slow at neutral pH, "
-             "catalysed by acid and base (OpenStax 25.5)")
+             "catalyzed by acid and base (OpenStax 25.5)")
 GLY_CONV = ("a glycoside is an acetal: stable in neutral water, not in equilibrium with the open chain, no mutarotation, "
-            "hydrolysed by aqueous acid; it is nonreducing (OpenStax 25.6)")
-RED_CONV = "NaBH4 reduces an aldose (a sugar whose C=O is a CHO) to an alditol, through the open chain in equilibrium with the ring (OpenStax 25.6)"
-OXR_CONV = ("Br2 in buffered water oxidises the CHO to an aldonic acid; warm dilute HNO3 oxidises both chain ends to an "
+            "hydrolyzed by aqueous acid; it is nonreducing (OpenStax 25.6)")
+RED_CONV = "NaBH4 reduces an aldose (a sugar whose carbonyl is a CHO) to an alditol, through the open chain in equilibrium with the ring (OpenStax 25.6)"
+OXR_CONV = ("Br2 in buffered water oxidizes the CHO to an aldonic acid; warm dilute HNO3 oxidizes both chain ends to an "
             "aldaric acid; Tollens' and Benedict's reagents test for a reducing sugar (OpenStax 25.6)")
 
 
@@ -1105,7 +1651,7 @@ def sg(key: str) -> str:
 
 
 def check_d_is_r() -> None:
-    """The lesson says a D sugar's far centre is R. Check it on every open sugar the unit draws."""
+    """The lesson says a D sugar's far center is R. Check it on every open sugar the unit draws."""
     for key in ("glc", "glc_l", "gal", "man", "gul_l", "ery", "thr", "thr_l", "gly_d", "gly_l", "fru", "fru_l"):
         smi = sg(key)
         want = "L" if NAMES[key].split("-")[-2].endswith("L") or NAMES[key].startswith("L-") or "-L-" in NAMES[key] else "D"
@@ -1114,7 +1660,7 @@ def check_d_is_r() -> None:
             fail(f"{NAMES[key]}: rule D gives {got}, the name says {want}")
         far = cip_at(smi, far_position(smi))
         if (got == "D") != (far == "R"):
-            fail(f"{NAMES[key]}: {got} sugar with {far} at its far centre, so 'D is R there' does not hold")
+            fail(f"{NAMES[key]}: {got} sugar with {far} at its far center, so 'D is R there' does not hold")
 
 
 def check_anomer_names() -> None:
@@ -1130,88 +1676,122 @@ def check_anomer_names() -> None:
 # u13-fischer: R/S and D/L on wedge drawings (Stage A)
 # ---------------------------------------------------------------------------
 
+def fischer_turn(smi: str, position: int) -> tuple[str, str]:
+    """At a Fischer stereocenter with OH and H on the side bonds and the C=O end on top: (the drawn turn of
+    OH, top, bottom, and the real one). H points toward the reader, so the real turn is the drawn one reversed."""
+    import u13_projections as P
+    side = P.fischer_sides(canon(smi), chain(canon(smi))).get(position)
+    if side not in ("OH", "H"):
+        fail(f"{smi}: C{position} has {side} on the right")
+    drawn = "counterclockwise" if side == "OH" else "clockwise"
+    real = "clockwise" if drawn == "counterclockwise" else "counterclockwise"
+    if (real == "clockwise") != (cip_at(smi, position) == "R"):
+        fail(f"{smi}: the Fischer turn at C{position} reads {real}, RDKit says {cip_at(smi, position)}")
+    return drawn, real
+
+
 def node_fischer() -> None:
+    global PROJECTION
+    PROJECTION = "fischer"
+    try:
+        _node_fischer()
+    finally:
+        PROJECTION = None
+
+
+def _node_fischer() -> None:
     node = "u13-fischer"
     glc = sg("glc")
-    chain_vis = big(glc, NAMES["glc"], "D-glucose, open chain")
+    chain_vis = big(glc, NAMES["glc"], "D-glucose, Fischer projection")
 
     far = far_position(glc)
-    ask(node, "u13-fi-meet", "Look at D-glucose's open chain. Pick the stereocentre that sets D or L.",
-        [("far", "C5, the stereocentre farthest from C=O", "D or L is read at the stereocentre farthest from the C=O carbon. Here that is C5."),
-         ("near", "C2, the stereocentre next to C=O", "C2 is the closest stereocentre to C=O, not the farthest. It does not set D or L."),
-         ("end", "C6, the CH₂OH carbon", "C6 carries two H, so it is not a stereocentre at all.")],
-        {"far": 5, "near": 2, "end": 6}, far, "far",
-        "A **D or L label** names a sugar's family. It is read at the stereocentre farthest from the C=O. "
-        "In glucose that is C5, since C6 is a CH₂ and not a stereocentre.",
-        prov("Rule N and RDKit stereocentres on the open chain", S253, DL_CONV), chain_vis,
+    # TAP THE ATOM (14 Dec 2026): every chain carbon is offered on the drawing. The reasons say C2 to C5 are
+    # stereocenters and C1 and C6 are not, and that C1 is the carbonyl carbon; RDKit and rule N must agree.
+    if stereo_positions(glc) != [2, 3, 4, 5] or chain(glc).index(carbonyl(glc)[0]) + 1 != 1:
+        fail("u13-fi-meet: the reasons say C2 to C5 are glucose's stereocenters and C1 its carbonyl carbon, and RDKit disagrees")
+    ask(node, "u13-fi-meet", "Which stereocenter sets D or L in D-glucose?",
+        [("far", "C5, the stereocenter farthest from the carbonyl", "D or L is read at the stereocenter farthest from the carbonyl carbon. Here that is C5."),
+         ("near", "C2, the stereocenter next to the carbonyl", "C2 is the closest stereocenter to the carbonyl, not the farthest. It does not set D or L."),
+         ("end", "C6, the CH₂OH carbon", "C6 carries two H, so it is not a stereocenter at all."),
+         ("c1", "C1, the carbonyl carbon", "C1 is the carbonyl carbon. It holds only three groups, so it is not a stereocenter."),
+         ("c3", "C3, a middle stereocenter", "C3 is a stereocenter, but C4 and C5 sit farther from the carbonyl."),
+         ("c4", "C4, a middle stereocenter", "C4 is a stereocenter, but C5 sits farther from the carbonyl.")],
+        {"far": 5, "near": 2, "end": 6, "c1": 1, "c3": 3, "c4": 4}, far, "far",
+        "A **D or L label** names a sugar's family. It is read at the stereocenter farthest from the carbonyl. "
+        "In glucose that is C5, since C6 is a CH₂ and not a stereocenter.",
+        prov("Rule N and RDKit stereocenters on the open chain", S253, DL_CONV),
+        tap_visual(glc, NAMES["glc"], "D-glucose, Fischer projection",
+                   {"c1": ("C", 1), "near": ("C", 2), "c3": ("C", 3), "c4": ("C", 4), "far": ("C", 5), "end": ("C", 6)}),
         level=0, concepts=STEREO, convention=DL_CONV)
 
     gly = sg("gly_d")
-    ask(node, "u13-fi-glyc-rs", "D-glyceraldehyde has one stereocentre. Pick its configuration.",
-        [("r", "R configuration", "OH ranks first, CHO second, CH₂OH third, H last. With H in back, 1 to 3 runs clockwise."),
-         ("s", "S configuration", "S would be the mirror image, L-glyceraldehyde. Rank OH, then CHO, then CH₂OH."),
-         ("none", "Neither, it has no stereocentre", "The middle carbon holds four different groups: OH, CHO, CH₂OH and H.")],
+    drawn, real = fischer_turn(gly, 2)
+    ask(node, "u13-fi-glyc-rs", "Is D-glyceraldehyde's stereocenter R or S?",
+        [("r", "R configuration", f"OH ranks first, CHO second, CH₂OH third, H last. The drawn turn is {drawn}, and H points at you, so it reverses: R."),
+         ("s", "S configuration", f"The drawing turns {drawn}, but H sits on a side bond, toward you. Reverse the turn when H points at you."),
+         ("none", "Neither, it has no stereocenter", "The middle carbon holds four different groups: OH, CHO, CH₂OH and H.")],
         {"r": "R", "s": "S", "none": None}, cip_at(gly, 2), "r",
         "Rank by the first atom, then the next ones out. OH beats CHO, and CHO (two bonds to O) beats CH₂OH. "
-        "So this centre is R, and R-glyceraldehyde is the D form.",
+        f"OH to CHO to CH₂OH runs {drawn} on the page. In a Fischer projection H is on a side bond, toward you, so the real turn is {real}: R. "
+        "R-glyceraldehyde is the D form.",
         prov("RDKit CIP labels", S253, DL_CONV), big(gly, NAMES["gly_d"], "D-glyceraldehyde"), concepts=STEREO, convention=DL_CONV)
 
-    ask(node, "u13-fi-horizontal", "A Fischer projection draws each stereocentre as a cross. Pick where the side bonds point.",
+    ask(node, "u13-fi-horizontal", "Where do the side bonds of a Fischer projection point?",
         [("toward", "Toward you, out of the page", "In a Fischer projection the horizontal bonds come toward you, like wedges."),
          ("away", "Away from you, into the page", "That is the vertical bonds. They go back, like hashes."),
          ("flat", "Flat in the plane of the page", "No bond in the cross is flat. Each one points toward you or away.")],
         {"toward": "toward", "away": "away", "flat": "flat"}, "toward", "toward",
-        "A **Fischer projection** draws each stereocentre as a cross. Side bonds point toward you, and up and down bonds point away. "
+        "A **Fischer projection** draws each stereocenter as a cross. Side bonds point toward you, and up and down bonds point away. "
         "So a side bond reads like a wedge.",
-        prov("the Fischer convention, stated with its source", S252, FISCHER_CONV), big(gly, NAMES["gly_d"], "D-glyceraldehyde, as wedges"),
+        prov("the Fischer convention, stated with its source", S252, FISCHER_CONV), big(gly, NAMES["gly_d"], "D-glyceraldehyde, Fischer projection"),
         concepts=STEREO, convention=FISCHER_CONV)
 
-    n_centres = len(stereo_positions(glc))
-    ask(node, "u13-fi-count", "Count the stereocentres in D-glucose's open chain. Pick the number.",
+    n_centers = len(stereo_positions(glc))
+    ask(node, "u13-fi-count", "How many stereocenters does D-glucose have?",
         [("four", "Four, C2 to C5", "C2, C3, C4 and C5 each hold four different groups."),
-         ("six", "Six, one on every carbon", "C1 is a flat C=O carbon and C6 carries two H. Neither is a stereocentre."),
-         ("five", "Five, C1 to C5", "C1 is a C=O carbon with three groups in the chain. It is not a stereocentre yet.")],
-        {"four": 4, "six": 6, "five": 5}, n_centres, "four",
-        "A stereocentre needs four different groups. In the open chain only C2 to C5 qualify. "
+         ("six", "Six, one on every carbon", "C1 is a flat carbonyl carbon and C6 carries two H. Neither is a stereocenter."),
+         ("five", "Five, C1 to C5", "C1 is a carbonyl carbon with three groups in the chain. It is not a stereocenter yet.")],
+        {"four": 4, "six": 6, "five": 5}, n_centers, "four",
+        "A stereocenter needs four different groups. In the open chain only C2 to C5 qualify. "
         "C1 is flat, and C6 has two H.",
-        prov("RDKit stereocentres", S253), chain_vis, concepts=STEREO)
+        prov("RDKit stereocenters", S253), chain_vis, concepts=STEREO)
 
-    opts = [o("l", sg("thr_l"), NAMES["thr_l"], "Its far centre is S, the mirror of D-glyceraldehyde's R. So it is an L sugar."),
-            o("d_ery", sg("ery"), NAMES["ery"], "Its far centre is R, set like D-glyceraldehyde. So it is a D sugar."),
-            o("d_thr", sg("thr"), NAMES["thr"], "Its far centre is R, like D-glyceraldehyde. It is a D sugar, the mirror of the L one.")]
+    opts = [o("l", sg("thr_l"), NAMES["thr_l"], "Its far center is S, the mirror of D-glyceraldehyde's R. So it is an L sugar."),
+            o("d_ery", sg("ery"), NAMES["ery"], "Its far center is R, set like D-glyceraldehyde. So it is a D sugar."),
+            o("d_thr", sg("thr"), NAMES["thr"], "Its far center is R, like D-glyceraldehyde. It is a D sugar, the mirror of the L one.")]
     opts = lettered("u13-fi-dl-pick", opts, "Sugar")
     derived = [s for _, s, _, _, _ in opts if dl(s) == "L"]
-    pick(node, "u13-fi-dl-pick", "Look at each sugar's stereocentre farthest from C=O. Pick the L sugar.", opts, derived, "l",
-         "Compare the far stereocentre with D-glyceraldehyde. Set the same way, R, the sugar is D. Mirrored, S, it is L.",
+    pick(node, "u13-fi-dl-pick", "Which of these is an L sugar?", opts, derived, "l",
+         "In a Fischer projection, look at the stereocenter at the bottom, farthest from the carbonyl. OH on the right, as in D-glyceraldehyde, is D. OH on the left is L.",
          prov("Rule D on each option", S253, DL_CONV), big(gly, NAMES["gly_d"], "D-glyceraldehyde, the reference"),
          concepts=STEREO, convention=DL_CONV)
 
-    ask(node, "u13-fi-far-rs", "D-glucose's far stereocentre is C5. Pick its configuration.",
+    ask(node, "u13-fi-far-rs", "Is C5, D-glucose's far stereocenter, R or S?",
         [("r", "R, the same as D-glyceraldehyde", "C5 ranks OH, then C4, then CH₂OH, then H, the same pattern as glyceraldehyde. In a D sugar that is R."),
-         ("s", "S, the opposite of D-glyceraldehyde", "S at the far centre would make the sugar L."),
+         ("s", "S, the opposite of D-glyceraldehyde", "S at the far center would make the sugar L."),
          ("depends", "It changes with how it is drawn", "R or S belongs to the molecule. Turning the drawing does not change it.")],
         {"r": "R", "s": "S", "depends": None}, cip_at(glc, far), "r",
         "At C5 the groups rank OH, then the chain carbon, then CH₂OH, then H. That is glyceraldehyde's pattern. "
-        "So a D sugar has R at its far centre.",
-        prov("RDKit CIP label at the far centre, checked against rule D", S253, DL_CONV), chain_vis, concepts=STEREO, convention=DL_CONV)
+        "So a D sugar has R at its far center.",
+        prov("RDKit CIP label at the far center, checked against rule D", S253, DL_CONV), chain_vis, concepts=STEREO, convention=DL_CONV)
 
     glc_l = sg("glc_l")
     flips = sum(1 for k in stereo_positions(glc) if cip_at(glc, k) != cip_at(glc_l, k))
-    ask(node, "u13-fi-mirror", "L-glucose is the mirror image of D-glucose. Pick what happens at its stereocentres.",
-        [("all", "All four flip, R to S and S to R", "A mirror image inverts every stereocentre, so all four labels change."),
+    ask(node, "u13-fi-mirror", "What happens to D-glucose's stereocenters in its mirror image, L-glucose?",
+        [("all", "All four flip, R to S and S to R", "A mirror image inverts every stereocenter, so all four labels change."),
          ("c5", "Only C5 flips", "Flipping only C5 gives a different sugar, a diastereomer of glucose, not its mirror image."),
          ("none", "None flip, only the name changes", "D and L name real molecules. L-glucose cannot lie on top of D-glucose.")],
         {"all": 4, "c5": 1, "none": 0}, flips, "all",
-        "**Enantiomers** are mirror images, so every stereocentre is inverted. Changing just one centre gives a different sugar, a diastereomer.",
+        "**Enantiomers** are mirror images, so every stereocenter is inverted: every OH swaps sides. Changing just one center gives a **diastereomer**, a stereoisomer that is not a mirror image.",
         prov("RDKit CIP labels on both enantiomers", S253), both((glc, NAMES["glc"], "D-glucose"), (glc_l, NAMES["glc_l"], "L-glucose")),
         concepts=STEREO)
 
-    ask(node, "u13-fi-rotation", "A student says the D in D-glucose means it turns light to the right. Pick the fix.",
-        [("far", "D only says how the far centre is set", "D or L names the far stereocentre's arrangement, nothing more."),
-         ("right", "Yes, every D sugar turns light right", "Some D sugars turn light right and some turn it left. D does not tell you."),
+    ask(node, "u13-fi-rotation", "What does the D in D-glucose tell you?",
+        [("far", "D only says how the far center is set", "D or L names the far stereocenter's arrangement, nothing more."),
+         ("right", "Every D sugar turns light to the right", "Some D sugars turn light right and some turn it left. D does not tell you."),
          ("all", "D means every OH sits on one side", "In D-glucose the OHs are not all on one side. Only the far one is set.")],
         {"far": "far", "right": "rotation", "all": "all"}, "far", "far",
-        "D and L describe how the far stereocentre is arranged. The direction a sugar turns light is measured, not read from the letter.",
+        "D and L describe how the far stereocenter is arranged. The direction a sugar turns light is measured, not read from the letter.",
         prov("the D and L definition, stated with its source", S253, DL_CONV), chain_vis, concepts=STEREO, convention=DL_CONV)
 
     gal = sg("gal")
@@ -1219,13 +1799,13 @@ def node_fischer() -> None:
     man = sg("man")
     if [k for k in stereo_positions(glc) if cip_at(glc, k) != cip_at(man, k)] != [2]:
         fail("u13-fi-galactose: the C2 option says mannose differs from glucose at C2 only, and RDKit disagrees")
-    ask(node, "u13-fi-galactose", "D-galactose and D-glucose differ at one stereocentre. Pick which one.",
-        [("c4", "C4", "Only C4 is inverted. Two sugars that differ at one stereocentre are called epimers."),
+    ask(node, "u13-fi-galactose", "At which stereocenter do D-galactose and D-glucose differ?",
+        [("c4", "C4", "Only C4 is inverted. Two sugars that differ at one stereocenter are called epimers."),
          ("c2", "C2", "C2 is set the same way in both. Mannose is the sugar that differs from glucose at C2."),
          ("c5", "C5", "C5 is the same in both, which is why both are D sugars.")],
         {"c4": [4], "c2": [2], "c5": [5]}, diff, "c4",
-        "Compare each centre in turn. Only C4 differs, so galactose is the C4 **epimer** of glucose: a sugar that differs at one stereocentre.",
-        prov("RDKit CIP labels compared centre by centre", S253),
+        "Compare each center in turn. Only C4 differs, so galactose is the C4 **epimer** of glucose: a sugar that differs at one stereocenter.",
+        prov("RDKit CIP labels compared center by center", S253),
         both((glc, NAMES["glc"], "D-glucose"), (gal, NAMES["gal"], "D-galactose")), level=2, concepts=STEREO)
 
 
@@ -1234,85 +1814,139 @@ def node_fischer() -> None:
 # ---------------------------------------------------------------------------
 
 def node_hemiacetal() -> None:
+    """u13-hemiacetal. Copy rewritten 13 Dec 2026 to the owner's rules: one question per prompt, the stem never
+    names the answer, "carbonyl" not the bond formula, the numbering of sugar carbons is explained in the
+    reasons (students have not met it yet), and a ring-size option is the bare number."""
     node = "u13-hemiacetal"
     glc = sg("glc")
-    pyr, six = close(glc, 5)
-    fur, five = close(glc, 4)
+    fru = sg("fru")
+    # Rule C run with each OH that can reach C1: the ring each one closes, and its size counted by RDKit.
+    rings = {k: close(glc, k) for k in (3, 4, 5, 6)}
+    pyr, six = rings[5]
+    fur, five = rings[4]
+    if {k: size for k, (_, size) in rings.items()} != {3: 4, 4: 5, 5: 6, 6: 7}:
+        fail("u13-hemiacetal: the reasons say the C3, C4, C5 and C6 OH close 4, 5, 6 and 7 rings, and RDKit disagrees")
+    # The reasons tell the student how sugar carbons are numbered. Rule N must agree: C1 in glucose, C2 in fructose.
+    if chain(glc).index(carbonyl(glc)[0]) + 1 != 1 or chain(fru).index(carbonyl(fru)[0]) + 1 != 2:
+        fail("u13-hemiacetal: the reasons say glucose's carbonyl carbon is C1 and fructose's is C2, and rule N disagrees")
     chain_vis = big(glc, NAMES["glc"], "D-glucose, open chain")
+    ring_vis = big(pyr, "D-glucopyranose", "Glucose ring form")
 
-    pick(node, "u13-hc-meet", "Glucose's C5 OH adds to its own C=O. Pick the ring that forms.",
-         [o("pyr", pyr, "D-glucopyranose", "The C5 O bonds to C1, and the C=O becomes C-OH. The ring holds five C and one O.",
-            "Six-membered ring, C1 to C5 and O"),
-          o("fur", fur, "D-glucofuranose", "This five-membered ring needs the C4 OH, not the C5 OH.", "Five-membered ring, C1 to C4 and O"),
-          o("chain", glc, "aldehydo-D-glucose", "This is the chain before anything happens. The C=O is still there.", "The open chain, unchanged")],
-         [pyr], "pyr",
-         "A **hemiacetal** is a carbon holding one OH and one OR. Here glucose's own C5 OH adds to C1, so the OR is the ring O.",
-         prov("Rule C with the C5 OH", S255, RING_CONV), chain_vis, level=0, concepts=ACETAL + CARB)
+    # Four drawn rings, one per OH, so every wrong answer is a real closure. The key is the C5 closure (rule C);
+    # that glucose prefers it over the C4 closure rests on GLC_RING_CONV.
+    opts = [o("pyr", pyr, "D-glucopyranose",
+              "Glucose closes to this six-membered ring. Number the carbons from the carbonyl end, with the carbonyl carbon as C1. "
+              "The OH on C5 adds to C1, and the carbonyl becomes C-OH."),
+            o("fur", fur, "D-glucofuranose",
+              "The OH on C4 would close this five-membered ring. It is a stable size, but glucose in water closes mainly to the six-membered ring."),
+            o("sept", rings[6][0], "D-glucoseptanose",
+              "The OH on C6 would close this seven-membered ring. Sugars settle into five- and six-membered rings, which are nearly strain-free."),
+            o("oxet", rings[3][0], "D-glucooxetose",
+              "The OH on C3 would close this four-membered ring. A ring that small is strained, so glucose does not close this way.")]
+    opts = lettered("u13-hc-meet", opts, "Ring")
+    pick(node, "u13-hc-meet", "Which ring does glucose form when it closes?", opts, [pyr], "pyr",
+         "A **hemiacetal** is a carbon holding one OH and one OR. Number glucose's carbons from the carbonyl end: the carbonyl carbon is C1. "
+         "The OH on C5 adds to C1, so the OR is the ring O and the ring has six atoms.",
+         prov("Rule C with each OH from C3 to C6, the key being the C5 closure", S255, GLC_RING_CONV), chain_vis, level=0,
+         concepts=ACETAL + CARB, convention=GLC_RING_CONV)
 
-    ask(node, "u13-hc-ringsize", "The C5 OH closes onto C1. Count the ring atoms, then pick the size.",
-        [("six", "Six: C1 to C5 plus the O", "Count C1, C2, C3, C4, C5 and the O that joins C5 to C1."),
-         ("five", "Five: C1 to C5 only", "The ring O is a ring atom too. Leaving it out gives five."),
-         ("seven", "Seven: C1 to C6 plus the O", "C6 hangs off the ring as CH₂OH. It is not a ring atom.")],
+    ask(node, "u13-hc-ringsize", "How many atoms form the ring?",
+        [("six", "6", "Five carbons and one O. Number the carbons from the carbonyl end, with the carbonyl carbon as C1. "
+                      "The ring holds C1, C2, C3, C4, C5 and the O that joins C5 to C1."),
+         ("five", "5", "The ring O is a ring atom too. Counting only the carbons gives five."),
+         ("seven", "7", "The last carbon, C6, hangs off the ring as CH₂OH. It is not a ring atom.")],
         {"six": 6, "five": 5, "seven": 7}, six, "six",
-        "Count from the C=O carbon to the carbon whose OH closes the ring, then add the O. C1 to C5 is five carbons, plus O makes six.",
-        prov("Rule C, ring size counted by RDKit", S255), chain_vis, concepts=ACETAL)
+        "Count from the carbonyl carbon, C1, to the carbon whose OH closed the ring, C5, then add the O. Five carbons plus one O makes six.",
+        prov("Rule C, ring size counted by RDKit", S255), ring_vis, concepts=ACETAL)
 
     group = c1_group(pyr)
-    ask(node, "u13-hc-group", "Look at C1 once the ring has closed. Pick the group it now carries.",
+    ask(node, "u13-hc-group", "Which group does C1 carry after the ring closes?",
         [("hemi", "A hemiacetal: one OH and one OR", "C1 holds an OH and the ring O. One of each is a hemiacetal."),
          ("acetal", "An acetal: two OR groups", "An acetal needs two OR groups. C1 still has a free OH."),
-         ("ketone", "A ketone C=O", "The C=O is gone. Its O became the OH on C1.")],
+         ("ketone", "A ketone carbonyl", "The carbonyl is gone. Its O became the OH on C1.")],
         {"hemi": "hemiacetal", "acetal": "acetal", "ketone": "ketone"}, group, "hemi",
-        "This is the first half of Unit 7's acetal. An alcohol adds to a C=O and gives a hemiacetal. Here the alcohol is in the same molecule.",
-        prov("Rule C, then a SMARTS match at C1", S255), big(pyr, "D-glucopyranose", "Glucose ring form"), concepts=ACETAL)
+        "This is the first half of Unit 7's acetal. An alcohol adds to a carbonyl and gives a hemiacetal. Here the alcohol is in the same molecule.",
+        prov("Rule C, then a SMARTS match at C1", S255), ring_vis, concepts=ACETAL)
 
-    k5 = [k for k in (3, 4, 5) if close(glc, k)[1] == 5]
-    ask(node, "u13-hc-which-oh", "Pick the OH that would close a five-membered ring onto C1.",
+    # TAP THE ATOM (14 Dec 2026): every OH on the chain is offered on the drawing. Rule C is run with each one,
+    # and each reason states the ring size RDKit counted for it.
+    oh_rings = {k: close(glc, k)[1] for k in (2, 3, 4, 5, 6)}
+    if oh_rings != {2: 3, 3: 4, 4: 5, 5: 6, 6: 7}:
+        fail("u13-hc-which-oh: the reasons say the C2 to C6 OH close 3, 4, 5, 6 and 7 rings, and RDKit disagrees")
+    k5 = [k for k, size in oh_rings.items() if size == 5]
+    ask(node, "u13-hc-which-oh", "Which OH would close a five-membered ring onto C1?",
         [("c4", "The OH on C4", "C1, C2, C3, C4 and the O make five ring atoms."),
          ("c5", "The OH on C5", "The C5 OH makes six ring atoms: C1 to C5 and the O."),
-         ("c3", "The OH on C3", "The C3 OH would make a four-membered ring: C1 to C3 and the O.")],
-        {"c4": [4], "c5": [5], "c3": [3]}, k5, "c4",
-        "The ring size is the number of carbons from C1 to the OH carbon, plus one O. Five atoms needs the OH on C4.",
-        prov("Rule C run with each OH, ring sizes counted by RDKit", S255), chain_vis, concepts=ACETAL)
+         ("c3", "The OH on C3", "The C3 OH would make a four-membered ring: C1 to C3 and the O."),
+         ("c2", "The OH on C2", "The C2 OH would make a three-membered ring: C1, C2 and the O."),
+         ("c6", "The OH on C6", "The C6 OH would make a seven-membered ring: C1 to C6 and the O.")],
+        {"c4": [4], "c5": [5], "c3": [3], "c2": [2], "c6": [6]}, k5, "c4",
+        "The ring size is the number of carbons from C1, the carbonyl carbon, to the OH carbon, plus one O. Five atoms needs the OH on C4.",
+        prov("Rule C run with each OH, ring sizes counted by RDKit", S255),
+        tap_visual(glc, NAMES["glc"], "D-glucose, open chain", {f"c{k}": ("OH", k) for k in (2, 3, 4, 5, 6)}),
+        concepts=ACETAL)
 
-    an = anomeric(mol(pyr))[0]
-    # one more stereocentre after closing, and it is the anomeric carbon
-    new_is_c1 = len(stereo_atoms(pyr)) - len(stereo_atoms(glc)) == 1 and an in stereo_atoms(pyr)
-    ask(node, "u13-hc-new-centre", "Closing the ring makes one new stereocentre. Pick the carbon.",
-        [("c1", "C1, the old C=O carbon", "C1 now holds OH, the ring O, C2 and H: four different groups."),
-         ("c5", "C5, which gave its OH", "C5 was already a stereocentre in the chain. It stays one."),
-         ("c6", "C6, the CH₂OH", "C6 still has two H, so it cannot be a stereocentre.")],
-        {"c1": [True], "c5": [False], "c6": [None]}, [new_is_c1], "c1",
-        "The flat C=O carbon becomes a carbon with four different groups, so C1 is new. It is called the **anomeric carbon**. "
+    # TAP THE ATOM (14 Dec 2026): every carbon of the ring form is offered on the drawing. Each carbon is
+    # "new" (a stereocenter in the ring and not in the chain), "old" (one in both) or "none" (one in neither),
+    # read from RDKit's stereocenters before and after rule C; the reasons below claim exactly that.
+    before = set(stereo_positions(glc))
+    ring_numbers = carbon_numbers(pyr)
+    after = {ring_numbers[i] for i in stereo_atoms(pyr) if i in ring_numbers}
+    centre = {f"c{k}": "new" if k in after and k not in before else "old" if k in after and k in before else
+              "none" if k not in after and k not in before else "lost" for k in range(1, 7)}
+    claimed = {"c1": "new", "c2": "old", "c3": "old", "c4": "old", "c5": "old", "c6": "none"}
+    if centre != claimed:
+        fail(f"u13-hc-new-centre: the reasons claim {claimed}, and RDKit's stereocenters give {centre}")
+    ask(node, "u13-hc-new-centre", "Which carbon becomes a new stereocenter when the ring closes?",
+        [("c1", "C1, the old carbonyl carbon", "C1 now holds OH, the ring O, C2 and H: four different groups."),
+         ("c5", "C5, which gave its OH", "C5 was already a stereocenter in the chain. It stays one."),
+         ("c6", "C6, the CH₂OH", "C6 still has two H, so it cannot be a stereocenter."),
+         ("c2", "C2, next to C1", "C2 was already a stereocenter in the chain. It stays one."),
+         ("c3", "C3, a ring carbon", "C3 was already a stereocenter in the chain. It stays one."),
+         ("c4", "C4, a ring carbon", "C4 was already a stereocenter in the chain. It stays one.")],
+        centre, "new", "c1",
+        "The flat carbonyl carbon becomes a carbon with four different groups, so C1 is new. It is called the **anomeric carbon**. "
         "It can be set two ways, and the two rings, alpha and beta, are called **anomers**.",
-        prov("RDKit stereocentres before and after rule C", S255), big(pyr, "D-glucopyranose", "Glucose ring form"), concepts=STEREO + ACETAL)
+        prov("RDKit stereocenters before and after rule C", S255),
+        tap_visual(pyr, "D-glucopyranose", "Glucose ring form", {f"c{k}": ("C", k) for k in range(1, 7)}),
+        concepts=STEREO + ACETAL)
 
-    ask(node, "u13-hc-why-six", "Five- and six-membered sugar rings form easily. Pick the reason.",
+    ask(node, "u13-hc-why-six", "Why do five- and six-membered sugar rings form easily?",
         [("strain", "Their bond angles are nearly strain-free", "Five- and six-membered rings can keep close to normal bond angles, so they form readily."),
-         ("arom", "They are aromatic", "There are no C=C bonds in the ring, so it cannot be aromatic."),
+         ("arom", "They are aromatic", "There are no double bonds in the ring, so it cannot be aromatic."),
          ("only", "C5 has the only free OH", "C2, C3, C4 and C6 carry OH groups too. The ring size is the reason, not a lack of OH.")],
         {"strain": "strain", "arom": "aromatic", "only": "only"}, "strain", "strain",
         "Five- and six-membered hemiacetal rings are nearly strain-free and particularly stable. That is why sugars close to these sizes.",
-        prov("the ring-size reason, stated with its source", S255, RING_CONV), big(pyr, "D-glucopyranose", "Glucose ring form"),
+        prov("the ring-size reason, stated with its source", S255, RING_CONV), ring_vis,
         concepts=ACETAL, convention=RING_CONV)
 
-    fru = sg("fru")
     _, fsize = close(fru, 5)
-    ask(node, "u13-hc-ketose", "Fructose's C=O is at C2. Its C5 OH closes the ring. Pick the ring size.",
-        [("five", "Five: C2 to C5 plus the O", "Count from the C=O carbon, C2: C2, C3, C4, C5 and the O."),
-         ("six", "Six, the same as glucose", "Glucose counts from C1. Fructose's C=O is at C2, so its ring is one atom smaller."),
-         ("four", "Four: C3 to C5 plus the O", "Start counting at the C=O carbon, C2, not at C3.")],
+    ask(node, "u13-hc-ketose", "How many atoms form the ring when fructose's C5 OH closes it?",
+        [("five", "5", "Carbons are numbered from the end nearest the carbonyl, and fructose's carbonyl carbon is C2. "
+                       "The ring holds C2, C3, C4, C5 and the O."),
+         ("six", "6", "Six is glucose's count. Carbons are numbered from the end nearest the carbonyl. Glucose's carbonyl carbon is C1, "
+                      "the end of the chain. Fructose's is C2, one carbon in. So C1 stays outside the ring, and the ring is one atom smaller."),
+         ("four", "4", "The carbonyl carbon, C2, is a ring atom. The count starts there, not at C3.")],
         {"five": 5, "six": 6, "four": 4}, fsize, "five",
-        "Always count from the C=O carbon. In fructose that is C2, so C2 to C5 plus the O gives a five-membered ring.",
+        "Always count from the carbonyl carbon. In fructose that is C2, so C2 to C5 plus the O gives a five-membered ring.",
         prov("Rule C on fructose, ring size counted by RDKit", S255), big(fru, NAMES["fru"], "D-fructose, open chain"),
         level=2, concepts=ACETAL + CARB)
 
 
 # ---------------------------------------------------------------------------
-# u13-anomers: the new stereocentre, alpha and beta (Stage B)
+# u13-anomers: the new stereocenter, alpha and beta (Stage B)
 # ---------------------------------------------------------------------------
 
 def node_anomers() -> None:
+    global PROJECTION
+    PROJECTION = "haworth"
+    try:
+        _node_anomers()
+    finally:
+        PROJECTION = None
+
+
+def _node_anomers() -> None:
     node = "u13-anomers"
     glc = sg("glc")
     pyr, _ = close(glc, 5)
@@ -1322,50 +1956,64 @@ def node_anomers() -> None:
         fail("rule C's two anomers are not OPSIN's alpha- and beta-D-glucopyranose")
 
     an_pos = f"C{anomeric_position(b_glc)}"
-    ask(node, "u13-an-meet", "Look at glucose's ring form. Pick the anomeric carbon.",
-        [("c1", "C1, bonded to the ring O and an OH", "C1 was the C=O carbon. It now carries the ring O and an OH."),
+    # TAP THE ATOM (14 Dec 2026): every carbon is offered on the drawing. The reasons say how many O atoms each
+    # carbon is bonded to and which carbons are in the ring; both are counted by RDKit here.
+    bm = mol(canon(b_glc))
+    b_numbers = {n: i for i, n in carbon_numbers(canon(b_glc)).items()}
+    o_count = {k: sum(1 for x in bm.GetAtomWithIdx(i).GetNeighbors() if x.GetSymbol() == "O") for k, i in b_numbers.items()}
+    in_ring = sorted(k for k, i in b_numbers.items() if bm.GetAtomWithIdx(i).IsInRing())
+    c5_ring_o = any(x.GetSymbol() == "O" and x.IsInRing() for x in bm.GetAtomWithIdx(b_numbers.get(5, 0)).GetNeighbors())
+    if o_count != {1: 2, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1} or in_ring != [1, 2, 3, 4, 5] or not c5_ring_o:
+        fail("u13-an-meet: the reasons say only C1 is bonded to two O, C5 holds the ring O and C6 is outside the ring, and RDKit disagrees")
+    ask(node, "u13-an-meet", "Which carbon is the anomeric carbon in glucose's ring?",
+        [("c1", "C1, bonded to the ring O and an OH", "C1 was the carbonyl carbon. It now carries the ring O and an OH."),
          ("c5", "C5, bonded to the ring O and CH₂OH", "C5 is bonded to the ring O, but its other group is CH₂OH, not OH."),
-         ("c6", "C6, outside the ring", "C6 is the CH₂OH hanging off C5.")],
-        {"c1": "C1", "c5": "C5", "c6": "C6"}, an_pos, "c1",
-        "The **anomeric carbon** is the old C=O carbon. It is the one ring carbon bonded to two O atoms.",
+         ("c6", "C6, outside the ring", "C6 is the CH₂OH hanging off C5."),
+         ("c2", "C2, next to C1", "C2 is bonded to one O, its own OH. The anomeric carbon is bonded to two."),
+         ("c3", "C3, a ring carbon", "C3 is bonded to one O, its own OH. The anomeric carbon is bonded to two."),
+         ("c4", "C4, a ring carbon", "C4 is bonded to one O, its own OH. The anomeric carbon is bonded to two.")],
+        {f"c{k}": f"C{k}" for k in range(1, 7)}, an_pos, "c1",
+        "A **Haworth projection** draws the ring flat, seen from the side, with the front edge thick and every group straight up or down. "
+        "The **anomeric carbon** is the old carbonyl carbon, the one ring carbon bonded to two O atoms. It sits to the right of the ring O.",
         prov("the carbon bonded to the ring O and an exocyclic O, found by RDKit", S255),
-        big(b_glc, NAMES["b_glc"], "Glucose ring form"), level=0, concepts=ACETAL + STEREO)
+        tap_visual(b_glc, NAMES["b_glc"], "Glucose, Haworth projection", {f"c{k}": ("C", k) for k in range(1, 7)}),
+        level=0, concepts=ACETAL + STEREO)
 
-    ask(node, "u13-an-name", "In a D sugar, alpha has the C1 OH opposite CH₂OH. Pick the name of this ring.",
-        [("alpha", "Alpha anomer", "The C1 OH and the CH₂OH sit on opposite faces of the ring. In a D sugar that is alpha."),
+    ask(node, "u13-an-name", "Is this D-glucose ring the alpha or the beta anomer?",
+        [("alpha", "Alpha anomer", "The C1 OH points down and the CH₂OH up: opposite faces. In a D sugar that is alpha."),
          ("beta", "Beta anomer", "Beta has the C1 OH on the same face as CH₂OH. Here they are on opposite faces."),
-         ("none", "Neither, C1 is not a stereocentre", "C1 holds OH, the ring O, C2 and H. It is a stereocentre.")],
+         ("none", "Neither, C1 is not a stereocenter", "C1 holds OH, the ring O, C2 and H. It is a stereocenter.")],
         {"alpha": "alpha", "beta": "beta", "none": None}, alpha_beta(a_glc), "alpha",
         "The two **anomers** differ only at C1. In a D sugar, alpha puts the C1 OH on the face opposite CH₂OH. Beta puts it on the same face.",
         prov("Rule A in 3-D, checked against the OPSIN name", S255, AB_CONV), big(a_glc, NAMES["a_glc"], "D-glucopyranose, one anomer"),
         concepts=STEREO + ACETAL, convention=AB_CONV)
 
-    ask(node, "u13-an-count", "Count the stereocentres in glucose's ring form. Pick the number.",
+    ask(node, "u13-an-count", "How many stereocenters does glucose's ring form have?",
         [("five", "Five, C1 to C5", "C2 to C5 come from the chain. C1 joins them when the ring closes."),
          ("four", "Four, C2 to C5", "Four is the open chain's count. The ring adds C1."),
-         ("six", "Six, every ring carbon and C6", "C6 is CH₂OH with two H. It is not a stereocentre.")],
+         ("six", "Six, every ring carbon and C6", "C6 is CH₂OH with two H. It is not a stereocenter.")],
         {"five": 5, "four": 4, "six": 6}, len(stereo_atoms(b_glc)), "five",
-        "The chain had four stereocentres. Closing the ring turns C1 into a fifth.",
-        prov("RDKit stereocentres", S255), big(b_glc, NAMES["b_glc"], "Glucose ring form"), concepts=STEREO)
+        "The chain had four stereocenters. Closing the ring turns C1 into a fifth.",
+        prov("RDKit stereocenters", S255), big(b_glc, NAMES["b_glc"], "Glucose, Haworth projection"), concepts=STEREO)
 
     rel = relation(a_glc, b_glc)
-    ask(node, "u13-an-related", "Look at the two glucose anomers. Pick how they are related.",
+    ask(node, "u13-an-related", "How are the two glucose anomers related?",
         [("dia", "Diastereomers, different only at C1", "Only C1 differs. Stereoisomers that are not mirror images are diastereomers."),
-         ("enant", "Enantiomers, mirror images", "A mirror image would invert all five centres. Only C1 differs here."),
+         ("enant", "Enantiomers, mirror images", "A mirror image would invert all five centers. Only C1 differs here."),
          ("same", "The same molecule drawn twice", "The C1 OH points to a different face in each, so they are different molecules.")],
         {"dia": "diastereomers", "enant": "enantiomers", "same": "same"}, rel, "dia",
-        "Anomers differ at the anomeric carbon only. One centre out of five changes, so they are diastereomers, not mirror images.",
+        "Anomers differ at the anomeric carbon only. One center out of five changes, so they are diastereomers, not mirror images.",
         prov("RDKit: canonical SMILES and mirror image compared", S255),
         both((a_glc, NAMES["a_glc"], "One anomer"), (b_glc, NAMES["b_glc"], "The other anomer")), concepts=STEREO)
 
     b_gal = sg("b_gal")
     same = all(alpha_beta(s) == "beta" for s in (b_glc, b_gal))
-    ask(node, "u13-an-rule", "Pick the anomer of a D sugar whose C1 OH shares a face with CH₂OH.",
+    ask(node, "u13-an-rule", "Which anomer of a D sugar has its C1 OH on the same face as CH₂OH?",
         [("beta", "The beta anomer", "In a D sugar, beta has the C1 OH on the CH₂OH face."),
          ("alpha", "The alpha anomer", "Alpha puts the C1 OH on the face opposite CH₂OH."),
          ("depends", "It changes from sugar to sugar", "For every D sugar the rule is the same. Only the label D or L flips it.")],
         {"beta": True, "alpha": False, "depends": None}, same, "beta",
-        "A D sugar's CH₂OH sits on the top face. Beta's C1 OH joins it there, and alpha's points to the bottom.",
+        "In a Haworth projection a D sugar's CH₂OH points up. Beta's C1 OH points up with it, and alpha's points down.",
         prov("Rule A on beta-D-glucopyranose and beta-D-galactopyranose", S255, AB_CONV),
         big(b_gal, NAMES["b_gal"], "A D-pyranose ring"), concepts=STEREO, convention=AB_CONV)
 
@@ -1377,7 +2025,7 @@ def node_anomers() -> None:
             o("b_gal", sg("b_gal"), NAMES["b_gal"], "The C1 OH shares the CH₂OH face, so this is beta."),
             o("a_glc", a_glc, NAMES["a_glc"], "This is alpha, but C4 is set as in glucose. It is alpha-D-glucopyranose.")]
     opts = lettered("u13-an-galacto", opts, "Ring")
-    pick(node, "u13-an-galacto", "Galactose is glucose's C4 epimer. Pick alpha-D-galactopyranose.", opts, alpha_gal, "a_gal",
+    pick(node, "u13-an-galacto", "Which ring is alpha-D-galactopyranose?", opts, alpha_gal, "a_gal",
          "Check two things. C4 must be set as in galactose, and the C1 OH must sit opposite CH₂OH for alpha.",
          prov("Rule C on galactose, then rule A", S255, AB_CONV), big(gal, NAMES["gal"], "D-galactose, open chain"),
          level=2, concepts=STEREO + ACETAL, convention=AB_CONV)
@@ -1392,60 +2040,60 @@ def node_mutarotation() -> None:
     glc = sg("glc")
     a_glc, b_glc = sg("a_glc"), sg("b_glc")
 
-    pick(node, "u13-mu-meet", "The alpha ring opens at C1. Pick the chain you get.",
-         [o("glc", glc, NAMES["glc"], "Breaking the C1 to ring O bond gives back the C=O at C1. Every other centre is kept.", "D-glucose, open chain"),
+    pick(node, "u13-mu-meet", "Which chain forms when the alpha ring opens?",
+         [o("glc", glc, NAMES["glc"], "Breaking the C1 to ring O bond gives back the carbonyl at C1. Every other center is kept.", "D-glucose, open chain"),
           o("man", sg("man"), NAMES["man"], "Mannose differs at C2. Opening the ring touches only C1.", "D-mannose, open chain"),
-          o("glc_l", sg("glc_l"), NAMES["glc_l"], "L-glucose would need every centre inverted. Opening the ring inverts none.", "L-glucose, open chain")],
+          o("glc_l", sg("glc_l"), NAMES["glc_l"], "L-glucose would need every center inverted. Opening the ring inverts none.", "L-glucose, open chain")],
          [open_ring(a_glc)], "glc",
          "Glucose's two rings, alpha and beta, are **anomers**: they differ only at C1, the **anomeric carbon**. "
-         "**Mutarotation** is a ring opening to the chain and closing again. Opening undoes the hemiacetal: the C1 to O bond breaks and C=O returns.",
+         "**Mutarotation** is a ring opening to the chain and closing again. Opening undoes the hemiacetal: the C1 to O bond breaks and the carbonyl returns.",
          prov("Rule O on alpha-D-glucopyranose", S255, MUTA_CONV), big(a_glc, NAMES["a_glc"], "alpha-D-glucopyranose"),
          level=0, concepts=ACETAL)
 
-    ask(node, "u13-mu-same", "Open the alpha ring and the beta ring. Pick what you find.",
-        [("same", "The same open chain from both", "The anomers differ only at C1, and C1 becomes a flat C=O. So both give one chain."),
-         ("two", "Two different chains", "The only difference sat at C1. Once C1 is a flat C=O there is no difference left."),
-         ("none", "No chain, the rings cannot open", "A hemiacetal ring can open. The C1 OH becomes the C=O again.")],
+    ask(node, "u13-mu-same", "What do the alpha and beta rings give when they open?",
+        [("same", "The same open chain from both", "The anomers differ only at C1, and C1 becomes a flat carbonyl. So both give one chain."),
+         ("two", "Two different chains", "The only difference sat at C1. Once C1 is a flat carbonyl there is no difference left."),
+         ("none", "No chain, the rings cannot open", "A hemiacetal ring can open. The C1 OH becomes the carbonyl again.")],
         {"same": True, "two": False, "none": None}, open_ring(a_glc) == open_ring(b_glc), "same",
         "Both anomers open to one chain, because C1 is flat in the chain. Closing again can set C1 either way.",
         prov("Rule O on both anomers, canonical SMILES compared", S255, MUTA_CONV),
         both((a_glc, NAMES["a_glc"], "alpha anomer"), (b_glc, NAMES["b_glc"], "beta anomer")), concepts=ACETAL + STEREO)
 
-    ask(node, "u13-mu-how", "Pure alpha-glucose in water slowly gains some beta. Pick how.",
-        [("open", "The ring opens, then closes on the other face", "The chain's flat C=O can be attacked from either face, so beta forms."),
-         ("flip", "C1 swaps its OH without opening", "A stereocentre cannot invert by itself here. The ring must open first."),
+    ask(node, "u13-mu-how", "How does pure alpha-glucose in water slowly gain some beta?",
+        [("open", "The ring opens, then closes on the other face", "The chain's flat carbonyl can be attacked from either face, so beta forms."),
+         ("flip", "C1 swaps its OH without opening", "A stereocenter cannot invert by itself here. The ring must open first."),
          ("water", "Water replaces the whole ring", "The ring atoms stay. Only the C1 to O bond breaks and forms again.")],
         {"open": "open", "flip": "flip", "water": "water"}, "open", "open",
         "Each anomer opens to the same chain and recloses. The C5 O can reach C1 from either face, so both anomers form.",
         prov("the mutarotation path, stated with its source", S255, MUTA_CONV), big(a_glc, NAMES["a_glc"], "alpha-D-glucopyranose"),
         concepts=ACETAL, convention=MUTA_CONV)
 
-    ask(node, "u13-mu-mix", "Measured in water, glucose settles at 37 alpha to 63 beta. Pick the true reading.",
-        [("beta", "K, beta over alpha, is above 1", "63 over 37 is above 1, so beta is favoured at equilibrium."),
-         ("alpha", "Alpha is favoured, K is below 1", "There is more beta than alpha, so K for alpha to beta is above 1."),
+    ask(node, "u13-mu-mix", "Glucose settles at 37 alpha to 63 beta in water. What does that say about K?",
+        [("beta", "K, beta over alpha, is above 1", "63 over 37 is above 1, so beta is favored at equilibrium."),
+         ("alpha", "Alpha is favored, K is below 1", "There is more beta than alpha, so K for alpha to beta is above 1."),
          ("equal", "Both are equal, K is 1", "Equal would be 50 to 50. The measured mix is 37 to 63.")],
         {"beta": "beta", "alpha": "alpha", "equal": "equal"}, "beta" if 63 / 37 > 1 else "alpha", "beta",
         "Read it like any equilibrium from Unit 2: K is products over reactants. Beta over alpha is 63 over 37, above 1, so beta wins.",
         prov("the measured ratio from the source, K read from it", S255, MUTA_CONV),
         both((a_glc, NAMES["a_glc"], "alpha, 37"), (b_glc, NAMES["b_glc"], "beta, 63")), concepts=ACETAL, convention=MUTA_CONV)
 
-    ask(node, "u13-mu-catalyst", "Mutarotation is slow in neutral water. Pick what speeds it up.",
+    ask(node, "u13-mu-catalyst", "What speeds up mutarotation in neutral water?",
         [("acid", "A little acid or base", "Acid or base speeds up the ring opening and closing."),
          ("light", "Light alone", "Nothing here absorbs light to open the ring."),
-         ("nabh", "NaBH₄", "NaBH₄ reduces the chain's C=O. It changes the sugar instead of mixing the anomers.")],
+         ("nabh", "NaBH₄", "NaBH₄ reduces the chain's carbonyl. It changes the sugar instead of mixing the anomers.")],
         {"acid": "acid", "light": "light", "nabh": "nabh"}, "acid", "acid",
-        "Acid and base catalyse the ring opening and closing. A catalyst speeds the trip to equilibrium. It does not move where it ends.",
+        "Acid and base catalyze the ring opening and closing. A catalyst speeds the trip to equilibrium. It does not move where it ends.",
         prov("the catalysis, stated with its source", S255, MUTA_CONV), big(b_glc, NAMES["b_glc"], "beta-D-glucopyranose"),
         concepts=ACETAL, convention=MUTA_CONV)
 
     b_frf = sg("b_frf")
     fru = sg("fru")
-    pick(node, "u13-mu-fructose", "Beta-D-fructofuranose opens the same way. Pick the chain it gives.",
-         [o("fru", fru, NAMES["fru"], "The ring O lets go of C2, and C2 becomes the C=O again.", "D-fructose, open chain"),
-          o("glc", glc, NAMES["glc"], "Glucose has its C=O at C1. Opening fructose's ring puts the C=O back at C2.", "D-glucose, open chain"),
-          o("fru_l", sg("fru_l"), NAMES["fru_l"], "Opening the ring inverts no stereocentre, so the sugar stays D.", "L-fructose, open chain")],
+    pick(node, "u13-mu-fructose", "Which chain forms when beta-D-fructofuranose opens?",
+         [o("fru", fru, NAMES["fru"], "The ring O lets go of C2, and C2 becomes the carbonyl again.", "D-fructose, open chain"),
+          o("glc", glc, NAMES["glc"], "Glucose has its carbonyl at C1. Opening fructose's ring puts the carbonyl back at C2.", "D-glucose, open chain"),
+          o("fru_l", sg("fru_l"), NAMES["fru_l"], "Opening the ring inverts no stereocenter, so the sugar stays D.", "L-fructose, open chain")],
          [open_ring(b_frf)], "fru",
-         "Opening works on any hemiacetal ring. The anomeric carbon, here C2, gets its C=O back and every other centre stays.",
+         "Opening works on any hemiacetal ring. The anomeric carbon, here C2, gets its carbonyl back and every other center stays.",
          prov("Rule O on beta-D-fructofuranose", S255, MUTA_CONV), big(b_frf, NAMES["b_frf"], "beta-D-fructofuranose"),
          level=2, concepts=ACETAL + CARB)
 
@@ -1464,7 +2112,7 @@ def node_glycoside() -> None:
     if me_b != canon(opsin_smiles("methyl beta-D-glucopyranoside")):
         fail("rule G on beta-D-glucopyranose is not methyl beta-D-glucopyranoside")
 
-    pick(node, "u13-gl-meet", "Glucose meets methanol and acid. Pick the glycoside, made at C1.",
+    pick(node, "u13-gl-meet", "Which glycoside forms from glucose, methanol and acid?",
          [o("gly", me_flat, "methyl D-glucopyranoside", "The C1 OH is swapped for OCH₃. C1 now holds two OR groups.", "OCH₃ on C1"),
           o("c6", opsin_smiles("6-O-methyl-D-glucopyranose"), "6-O-methyl-D-glucopyranose",
             "C6's OH is an ordinary alcohol. Acid and methanol swap the hemiacetal OH, the one on C1.", "OCH₃ on C6"),
@@ -1474,7 +2122,7 @@ def node_glycoside() -> None:
          prov("Rule G at the anomeric O", S256, GLY_CONV), big(pyr, "D-glucopyranose", "Glucose ring; CH₃OH, H⁺"),
          level=0, concepts=ACETAL)
 
-    ask(node, "u13-gl-group", "Look at C1 of this methyl glycoside. Pick the group it carries.",
+    ask(node, "u13-gl-group", "Which group does C1 carry in this methyl glycoside?",
         [("acetal", "An acetal: two OR groups", "C1 holds OCH₃ and the ring O. Two OR groups on one carbon make an acetal."),
          ("hemi", "A hemiacetal: one OH and one OR", "The OH on C1 is gone. It became OCH₃."),
          ("ether", "Just an ether, one O on C1", "C1 holds two O atoms: the ring O and OCH₃.")],
@@ -1482,9 +2130,9 @@ def node_glycoside() -> None:
         "Count the O atoms on C1 and look for an H on them. Two O, no OH: an acetal, exactly the group Unit 7 built.",
         prov("Rule G, then a SMARTS match at C1", S256), big(me_b, "methyl beta-D-glucopyranoside", "A methyl glycoside"), concepts=ACETAL)
 
-    ask(node, "u13-gl-open", "Put this methyl glycoside in neutral water. Pick what happens to its ring.",
-        [("shut", "It stays shut: an acetal needs acid to open", "A glycoside has no C1 OH to turn back into C=O. Without acid and water the acetal holds."),
-         ("opens", "It opens like any sugar ring", "Opening needs an OH on C1 to become the C=O. Here C1 carries OCH₃."),
+    ask(node, "u13-gl-open", "What happens to this methyl glycoside's ring in neutral water?",
+        [("shut", "It stays shut: an acetal needs acid to open", "A glycoside has no C1 OH to turn back into the carbonyl. Without acid and water the acetal holds."),
+         ("opens", "It opens like any sugar ring", "Opening needs an OH on C1 to become the carbonyl. Here C1 carries OCH₃."),
          ("c6", "It opens at C6 instead", "C6 is outside the ring. It plays no part in opening.")],
         {"shut": False, "opens": True, "c6": "c6"}, can_open(me_b), "shut",
         "Unit 7 showed acetals stay shut without acid and water. A glycoside is an acetal, so it does not open to the chain in neutral water.",
@@ -1499,16 +2147,29 @@ def node_glycoside() -> None:
     methyls = [a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() == "C" and a.GetDegree() == 1]
     on_c1 = len(methyls) == 1 and m.GetBondBetweenAtoms(methyls[0], exo) is not None
     gained = anomeric_position(a_glc) == 1
-    ask(node, "u13-gl-which-o", "Glucose becomes a methyl glycoside. Pick the O that gains the CH₃.",
+    # TAP THE ATOM (14 Dec 2026): every O of the ring form is offered on one drawing of glucose before the
+    # reaction (the old Before and After pair showed the answer). The reasons call the C1 OH the hemiacetal OH
+    # and the others ordinary alcohols: a hemiacetal carbon is the one bonded to two O, counted by RDKit here.
+    am = mol(canon(a_glc))
+    a_numbers = {n: i for i, n in carbon_numbers(canon(a_glc)).items()}
+    two_o = sorted(k for k, i in a_numbers.items() if sum(1 for x in am.GetAtomWithIdx(i).GetNeighbors() if x.GetSymbol() == "O") == 2)
+    if two_o != [1] or sorted(a_numbers) != [1, 2, 3, 4, 5, 6]:
+        fail("u13-gl-which-o: the reasons say only the C1 OH is a hemiacetal OH, and RDKit disagrees")
+    ask(node, "u13-gl-which-o", "Which O gains the CH₃ when glucose becomes a methyl glycoside?",
         [("c1", "The O on C1, the anomeric OH", "The hemiacetal OH on C1 is the one swapped, as in Unit 7's acetal."),
          ("c6", "The O on C6", "C6's OH is an ordinary alcohol. Acid and methanol swap only the hemiacetal OH."),
-         ("ring", "The ring O", "The ring O already holds two carbons. It stays as it is.")],
-        {"c1": True, "c6": False, "ring": None}, on_c1 and bool(gained), "c1",
+         ("ring", "The ring O", "The ring O already holds two carbons. It stays as it is."),
+         ("c2", "The O on C2", "C2's OH is an ordinary alcohol. Acid and methanol swap only the hemiacetal OH."),
+         ("c3", "The O on C3", "C3's OH is an ordinary alcohol. Acid and methanol swap only the hemiacetal OH."),
+         ("c4", "The O on C4", "C4's OH is an ordinary alcohol. Acid and methanol swap only the hemiacetal OH.")],
+        {"c1": True, "c6": False, "ring": None, "c2": False, "c3": False, "c4": False}, on_c1 and bool(gained), "c1",
         "Only the anomeric OH, the one on C1, is part of a hemiacetal. That is the OH acid and an alcohol swap, as in Unit 7.",
         prov("Rule G, then the O that gained a carbon located by RDKit", S256, GLY_CONV),
-        both((a_glc, NAMES["a_glc"], "Before"), (me_a, "methyl alpha-D-glucopyranoside", "After")), concepts=ACETAL)
+        tap_visual(a_glc, NAMES["a_glc"], "Glucose, ring form",
+                   {"c1": ("OH", 1), "c2": ("OH", 2), "c3": ("OH", 3), "c4": ("OH", 4), "c6": ("OH", 6), "ring": ("ring", None)}),
+        concepts=ACETAL)
 
-    ask(node, "u13-gl-mutarot", "A pure methyl glycoside anomer sits in water. Pick whether it mutarotates.",
+    ask(node, "u13-gl-mutarot", "Does a pure methyl glycoside anomer mutarotate in water?",
         [("no", "No, it has no C1 OH to open", "Mutarotation runs through the open chain, and an acetal cannot open in neutral water."),
          ("yes", "Yes, like glucose itself", "Glucose mutarotates because its hemiacetal opens. The glycoside's acetal does not."),
          ("base", "Only once base is added", "Base does not open an acetal. Aqueous acid does.")],
@@ -1517,10 +2178,10 @@ def node_glycoside() -> None:
         prov("Rule G, then whether C1 keeps an OH", S256, GLY_CONV), big(me_a, "methyl alpha-D-glucopyranoside", "A methyl glycoside"),
         concepts=ACETAL + STEREO, convention=GLY_CONV)
 
-    ask(node, "u13-gl-undo", "Pick what turns a methyl glycoside back into glucose and methanol.",
-        [("acid", "Aqueous acid", "Acid and water hydrolyse the acetal, the same way they undo Unit 7's acetals."),
+    ask(node, "u13-gl-undo", "What turns a methyl glycoside back into glucose and methanol?",
+        [("acid", "Aqueous acid", "Acid and water hydrolyze the acetal, the same way they undo Unit 7's acetals."),
          ("water", "Neutral water alone", "A glycoside is stable in neutral water. It needs acid."),
-         ("nabh", "NaBH₄", "NaBH₄ reduces a C=O. The glycoside has none to reduce.")],
+         ("nabh", "NaBH₄", "NaBH₄ reduces a carbonyl. The glycoside has none to reduce.")],
         {"acid": "acid", "water": "water", "nabh": "nabh"}, "acid", "acid",
         "Acid with water reverses acetal formation. That is how Unit 7 removed an acetal, and it works on a glycoside too.",
         prov("the hydrolysis, stated with its source", S256, GLY_CONV), big(me_a, "methyl alpha-D-glucopyranoside", "A methyl glycoside"),
@@ -1533,7 +2194,7 @@ def node_glycoside() -> None:
             o("ring", b_gal, NAMES["b_gal"], "C1 still has its OH. This hemiacetal opens in water."),
             o("c6", c6me, "6-O-methyl-beta-D-galactopyranose", "The CH₃ is on C6. C1 keeps its OH, so this ring can still open.")]
     opts = lettered("u13-gl-locked", opts, "Ring")
-    pick(node, "u13-gl-locked", "Pick the ring that cannot open to a chain in neutral water.", opts,
+    pick(node, "u13-gl-locked", "Which ring cannot open to a chain in neutral water?", opts,
          [s for _, s, _, _, _ in opts if not can_open(s)], "gly",
          "Look only at C1. An OH there can open. An OR there, the glycoside, cannot. A CH₃ on C6 changes nothing at C1.",
          prov("whether C1 keeps an OH, by SMARTS on each option", S256, GLY_CONV),
@@ -1550,28 +2211,28 @@ def node_reduction() -> None:
     gal = sg("gal")
     glucitol = nabh4(glc)
 
-    pick(node, "u13-rd-meet", "NaBH₄, then water, reduces D-glucose. Pick the product.",
-         [o("ol", glucitol, "D-glucitol", "C1's CHO becomes CH₂OH. Every stereocentre stays as it was."),
+    pick(node, "u13-rd-meet", "What does NaBH₄, then water, make from D-glucose?",
+         [o("ol", glucitol, "D-glucitol", "C1's CHO becomes CH₂OH. Every stereocenter stays as it was."),
           o("acid", br2_water(glc), "D-gluconic acid", "This is an oxidation. NaBH₄ adds H, so the CHO goes down to CH₂OH."),
           o("man", nabh4(sg("man")), "D-mannitol", "Mannitol comes from mannose. Glucose's C2 is kept as it was.")],
          [glucitol], "ol",
-         "Glucose is an **aldose**, a sugar whose C=O is a CHO at C1. "
-         "An **alditol** is the sugar with its C=O reduced to CH₂OH. Every carbon now carries an OH. It is Unit 7's hydride step on a sugar.",
+         "Glucose is an **aldose**, a sugar whose carbonyl is a CHO at C1. "
+         "An **alditol** is the sugar with its carbonyl reduced to CH₂OH. Every carbon now carries an OH. It is Unit 7's hydride step on a sugar.",
          prov("Rule R, NaBH4", S256, RED_CONV), big(glc, NAMES["glc"], "D-glucose; NaBH₄, then H₂O"), level=0, concepts=OX + CARB)
 
     ox = (c_ox_state(glc, chain(glc)[0]), c_ox_state(glucitol, chain(glucitol)[0]))
-    ask(node, "u13-rd-what", "NaBH₄ reduces glucose. Pick what changes.",
-        [("c1", "C1's CHO becomes CH₂OH", "Hydride adds to the C=O carbon, then water gives the OH. Only C1 changes."),
+    ask(node, "u13-rd-what", "What changes when NaBH₄ reduces glucose?",
+        [("c1", "C1's CHO becomes CH₂OH", "Hydride adds to the carbonyl carbon, then water gives the OH. Only C1 changes."),
          ("c6", "C6's CH₂OH becomes CHO", "That would be an oxidation. NaBH₄ reduces."),
-         ("all", "Every OH becomes H", "NaBH₄ adds to C=O. It leaves C-OH groups alone.")],
+         ("all", "Every OH becomes H", "NaBH₄ adds to the carbonyl. It leaves C-OH groups alone.")],
         {"c1": (1, -1), "c6": "c6", "all": "all"}, ox, "c1",
         "C1 goes from +1, an aldehyde carbon, to -1, an alcohol carbon. That drop in oxidation level is the reduction.",
         prov("Rule R, then C1's oxidation state before and after", S256, RED_CONV),
         both((glc, NAMES["glc"], "Before"), (glucitol, "D-glucitol", "After")), concepts=OX)
 
-    ask(node, "u13-rd-ring", "Glucose is nearly all ring, with no C=O. Pick how NaBH₄ still reduces all of it.",
+    ask(node, "u13-rd-ring", "Glucose is nearly all ring, with no carbonyl. How does NaBH₄ reduce all of it?",
         [("chain", "It reduces the open chain, which keeps refilling", "Ring and chain interconvert. As the chain is used up, more ring opens to replace it."),
-         ("ring", "It attacks the ring's hemiacetal directly", "NaBH₄ needs a C=O. The ring has none."),
+         ("ring", "It attacks the ring's hemiacetal directly", "NaBH₄ needs a carbonyl. The ring has none."),
          ("never", "It cannot, only the chain share reacts", "The ring keeps opening as the chain is used, so all of it reacts in time.")],
         {"chain": "chain", "ring": "ring", "never": "never"}, "chain", "chain",
         "This is mutarotation's open chain at work. NaBH₄ uses up the chain, the equilibrium makes more, and the whole sample is reduced.",
@@ -1579,22 +2240,22 @@ def node_reduction() -> None:
         big(sg("b_glc"), NAMES["b_glc"], "Glucose ring form"), concepts=OX + ACETAL, convention=RED_CONV)
 
     me_b = glycoside(sg("b_glc"))
-    pick(node, "u13-rd-glycoside", "A methyl glycoside meets NaBH₄. Pick the result.",
-         [o("same", me_b, "methyl beta-D-glucopyranoside", "The acetal cannot open, so there is no C=O for NaBH₄ to reduce.", "No reaction"),
-          o("ol", glucitol, "D-glucitol", "Glucitol needs the chain's C=O. The glycoside never opens to show one."),
+    pick(node, "u13-rd-glycoside", "What happens when a methyl glycoside meets NaBH₄?",
+         [o("same", me_b, "methyl beta-D-glucopyranoside", "The acetal cannot open, so there is no carbonyl for NaBH₄ to reduce.", "No reaction"),
+          o("ol", glucitol, "D-glucitol", "Glucitol needs the chain's carbonyl. The glycoside never opens to show one."),
           o("open", sg("glc"), NAMES["glc"], "NaBH₄ cannot open an acetal. That takes aqueous acid.", "The open chain")],
          [nabh4(me_b)], "same",
          "NaBH₄ reaches a sugar through its open chain. A glycoside cannot open in neutral solution, so nothing happens.",
-         prov("Rule R on the glycoside: no C=O, no change", S256, GLY_CONV + "; " + RED_CONV),
+         prov("Rule R on the glycoside: no carbonyl, no change", S256, GLY_CONV + "; " + RED_CONV),
          big(me_b, "methyl beta-D-glucopyranoside", "A methyl glycoside; NaBH₄"), concepts=OX + ACETAL, convention=RED_CONV)
 
     galactitol = nabh4(gal)
-    ask(node, "u13-rd-meso", "NaBH₄ reduces D-galactose. Pick whether the alditol is chiral.",
-        [("meso", "No, it is meso and its own mirror image", "Both ends are CH₂OH now, and the centres mirror each other. The molecule matches its mirror image."),
-         ("d", "Yes, it stays a D sugar alcohol", "It still has four stereocentres, but its mirror image is the same molecule. That makes it achiral."),
-         ("l", "Yes, it turns into an L sugar alcohol", "Reduction inverts no stereocentre. It changes only C1.")],
+    ask(node, "u13-rd-meso", "Is the alditol from D-galactose and NaBH₄ chiral?",
+        [("meso", "No, it is meso and its own mirror image", "Both ends are CH₂OH now, and the centers mirror each other. The molecule matches its mirror image."),
+         ("d", "Yes, it stays a D sugar alcohol", "It still has four stereocenters, but its mirror image is the same molecule. That makes it achiral."),
+         ("l", "Yes, it turns into an L sugar alcohol", "Reduction inverts no stereocenter. It changes only C1.")],
         {"meso": True, "d": "D", "l": "L"}, is_meso(galactitol), "meso",
-        "A **meso** compound has stereocentres but is its own mirror image, so it is achiral. Making both ends CH₂OH gave galactitol that symmetry.",
+        "A **meso** compound has stereocenters but is its own mirror image, so it is achiral. Making both ends CH₂OH gave galactitol that symmetry.",
         prov("Rule R, then RDKit mirror image compared", S256, RED_CONV), big(gal, NAMES["gal"], "D-galactose; NaBH₄, then H₂O"),
         level=2, concepts=STEREO + OX)
 
@@ -1603,9 +2264,9 @@ def node_reduction() -> None:
             o("man", sg("man"), NAMES["man"], "Mannose gives mannitol, which differs from glucitol at C2."),
             o("gal", gal, NAMES["gal"], "Galactose gives galactitol, which is meso. Glucitol is not.")]
     opts = lettered("u13-rd-partner", opts, "Sugar")
-    pick(node, "u13-rd-partner", "Another aldose, a sugar with a CHO at C1, gives the same alditol as D-glucose. Pick it.", opts,
+    pick(node, "u13-rd-partner", "Which aldose gives the same alditol as D-glucose?", opts,
          [s for _, s, _, _, _ in opts if nabh4(s) == glucitol], "gul",
-         "After reduction both ends are CH₂OH, so the chain can be read from either end. Gulose's chain, read backwards, is glucose's.",
+         "After reduction both ends are CH₂OH, so the chain can be read from either end. L-Gulose's chain, read backwards, is D-glucose's.",
          prov("Rule R on each option, alditols compared", S256, RED_CONV), big(glucitol, "D-glucitol", "D-glucitol, the alditol"),
          level=2, concepts=STEREO + OX)
 
@@ -1621,26 +2282,26 @@ def node_oxidation() -> None:
     gluconic = br2_water(glc)
     glucaric = hno3(glc)
 
-    pick(node, "u13-ox-meet", "Br₂ in water oxidises D-glucose's CHO. Pick the product.",
+    pick(node, "u13-ox-meet", "What does Br₂ in water make from D-glucose?",
          [o("aldonic", gluconic, "D-gluconic acid", "Only the CHO changes. It becomes CO₂H, and C6 stays CH₂OH."),
-          o("aldaric", glucaric, "D-glucaric acid", "Both ends oxidised is what warm HNO₃ does. Br₂ water stops at the CHO."),
+          o("aldaric", glucaric, "D-glucaric acid", "Both ends oxidized is what warm HNO₃ does. Br₂ water stops at the CHO."),
           o("ol", nabh4(glc), "D-glucitol", "That is the NaBH₄ product, a reduction.")],
          [gluconic], "aldonic",
-         "Glucose is an **aldose**, a sugar whose C=O is a CHO at C1. An **aldonic acid** is an aldose with its CHO oxidised to CO₂H. Br₂ in water is mild enough to touch only that end.",
+         "Glucose is an **aldose**, a sugar whose carbonyl is a CHO at C1. An **aldonic acid** is an aldose with its CHO oxidized to CO₂H. Br₂ in water is mild enough to touch only that end.",
          prov("Rule R, Br2 in water", S256, OXR_CONV), big(glc, NAMES["glc"], "D-glucose; Br₂, H₂O"), level=0, concepts=OX)
 
-    pick(node, "u13-ox-hno3", "Warm dilute HNO₃ oxidises D-glucose. Pick the product.",
+    pick(node, "u13-ox-hno3", "What does warm dilute HNO₃ make from D-glucose?",
          [o("aldaric", glucaric, "D-glucaric acid", "Both chain ends become CO₂H: the CHO and the CH₂OH."),
-          o("aldonic", gluconic, "D-gluconic acid", "Only one end oxidised is Br₂ water's product. HNO₃ is stronger and takes C6 too."),
-          o("uronic", opsin_smiles("D-glucuronic acid"), "D-glucuronic acid", "This has only C6 oxidised and keeps the CHO. HNO₃ oxidises both ends.")],
+          o("aldonic", gluconic, "D-gluconic acid", "Only one end oxidized is Br₂ water's product. HNO₃ is stronger and takes C6 too."),
+          o("uronic", opsin_smiles("D-glucuronic acid"), "D-glucuronic acid", "This has only C6 oxidized and keeps the CHO. HNO₃ oxidizes both ends.")],
          [glucaric], "aldaric",
-         "An **aldaric acid** has CO₂H at both ends. Warm dilute HNO₃ is strong enough to oxidise the CH₂OH end as well as the CHO.",
+         "An **aldaric acid** has CO₂H at both ends. Warm dilute HNO₃ is strong enough to oxidize the CH₂OH end as well as the CHO.",
          prov("Rule R, warm dilute HNO3", S256, OXR_CONV), big(glc, NAMES["glc"], "D-glucose; warm HNO₃"), concepts=OX)
 
     b_glc = sg("b_glc")
-    ask(node, "u13-ox-why-reducing", "Beta-D-glucopyranose has no CHO, yet it is a reducing sugar. Pick why.",
-        [("opens", "Its ring opens to a chain with a CHO", "The hemiacetal opens, and the chain's CHO is oxidised by the test reagent."),
-         ("c6", "Its C6 OH is easy to oxidise", "The test reagents work on the CHO. C6 is not the reason."),
+    ask(node, "u13-ox-why-reducing", "Beta-D-glucopyranose has no CHO. Why is it still a reducing sugar?",
+        [("opens", "Its ring opens to a chain with a CHO", "The hemiacetal opens, and the chain's CHO is oxidized by the test reagent."),
+         ("c6", "Its C6 OH is easy to oxidize", "The test reagents work on the CHO. C6 is not the reason."),
          ("ring_o", "Its ring O reduces the reagent", "The ring O is an ether-like O. It does not react with the test reagent.")],
         {"opens": True, "c6": "c6", "ring_o": "ring_o"}, can_open(b_glc), "opens",
         "A **reducing sugar** can open to a chain with a CHO, which reduces Tollens' Ag⁺ or Benedict's Cu²⁺. A hemiacetal ring can do that.",
@@ -1649,16 +2310,16 @@ def node_oxidation() -> None:
 
     me_b = glycoside(b_glc)
     opts = [o("gly", me_b, "methyl beta-D-glucopyranoside", "C1 is an acetal. It cannot open in the basic test, so no CHO forms."),
-            o("ring", b_glc, NAMES["b_glc"], "C1 is a hemiacetal. It opens, and the chain's CHO is oxidised."),
+            o("ring", b_glc, NAMES["b_glc"], "C1 is a hemiacetal. It opens, and the chain's CHO is oxidized."),
             o("gal", sg("a_gal"), NAMES["a_gal"], "This is a hemiacetal too. It opens and gives a positive test.")]
     opts = lettered("u13-ox-negative", opts, "Ring")
-    pick(node, "u13-ox-negative", "Tollens' reagent tests for reducing sugars. Pick the one that tests negative.", opts,
+    pick(node, "u13-ox-negative", "Which ring tests negative with Tollens' reagent?", opts,
          [s for _, s, _, _, _ in opts if not can_open(s)], "gly",
          "Look at C1. A hemiacetal opens and tests positive. A glycoside's acetal stays shut in base, so it tests negative.",
          prov("whether C1 is a hemiacetal, by SMARTS on each option", S256, OXR_CONV + "; " + GLY_CONV),
          big(sg("glc"), NAMES["glc"], "D-glucose, the chain the test needs"), concepts=OX + ACETAL, convention=GLY_CONV)
 
-    ask(node, "u13-ox-ladder", "Br₂ water turns C1 into a CO₂H carbon. Pick C1's new oxidation level.",
+    ask(node, "u13-ox-ladder", "What is C1's oxidation level after Br₂ water turns it into CO₂H?",
         [("p3", "+3, a carboxylic acid carbon", "C1 now has three bonds to O and no H."),
          ("p1", "+1, an aldehyde carbon", "+1 is where C1 started, as the CHO."),
          ("m1", "-1, an alcohol carbon", "-1 is the alditol's C1, after NaBH₄.")],
@@ -1666,8 +2327,8 @@ def node_oxidation() -> None:
         "Count bonds to O as plus and H as minus. Alditol C1 is -1, the CHO carbon of the sugar is +1, aldonic acid C1 is +3. Each step is a two-electron change.",
         prov("RDKit oxidation state at C1", S256), big(gluconic, "D-gluconic acid", "The product, an aldonic acid"), concepts=OX)
 
-    ask(node, "u13-ox-glyc-why", "A methyl glycoside fails the Tollens test. Pick why.",
-        [("shut", "Its acetal does not open in base", "No opening means no CHO, and the CHO is what the reagent oxidises."),
+    ask(node, "u13-ox-glyc-why", "Why does a methyl glycoside fail the Tollens test?",
+        [("shut", "Its acetal does not open in base", "No opening means no CHO, and the CHO is what the reagent oxidizes."),
          ("no_oh", "It has no OH groups at all", "It still has OH on C2, C3, C4 and C6. Only C1 lost its OH."),
          ("methyl", "The CH₃ blocks the silver ion", "Size is not the issue. The missing CHO is.")],
         {"shut": False, "no_oh": "no_oh", "methyl": "methyl"}, can_open(me_b), "shut",
@@ -1676,24 +2337,24 @@ def node_oxidation() -> None:
         concepts=OX + ACETAL, convention=GLY_CONV)
 
     galactaric = hno3(gal)
-    ask(node, "u13-ox-meso", "Warm HNO₃ oxidises D-galactose to its aldaric acid. Pick whether it is chiral.",
-        [("meso", "No, it is meso", "Both ends are CO₂H, and the centres mirror each other, so it is its own mirror image."),
-         ("d", "Yes, it is still a D acid", "It has four stereocentres, but its mirror image is the same molecule."),
-         ("l", "Yes, it turns L", "Oxidation changes the chain ends, not the stereocentres.")],
+    ask(node, "u13-ox-meso", "Is the aldaric acid from D-galactose and warm HNO₃ chiral?",
+        [("meso", "No, it is meso", "Both ends are CO₂H, and the centers mirror each other, so it is its own mirror image."),
+         ("d", "Yes, it is still a D acid", "It has four stereocenters, but its mirror image is the same molecule."),
+         ("l", "Yes, it turns L", "Oxidation changes the chain ends, not the stereocenters.")],
         {"meso": True, "d": "D", "l": "L"}, is_meso(galactaric), "meso",
         "The same symmetry as galactitol. Matching ends turn galactose's chain into a meso compound.",
         prov("Rule R, then RDKit mirror image compared", S256, OXR_CONV), big(gal, NAMES["gal"], "D-galactose; warm HNO₃"),
         level=2, concepts=STEREO + OX)
 
     b_glc_ = b_glc
-    rows = [("br2", "Br₂ in water", "An aldonic acid", br2_water(glc), "Br₂ water oxidises only the CHO, to CO₂H."),
-            ("hno3", "Warm dilute HNO₃", "An aldaric acid", hno3(glc), "Warm HNO₃ oxidises both ends to CO₂H."),
+    rows = [("br2", "Br₂ in water", "An aldonic acid", br2_water(glc), "Br₂ water oxidizes only the CHO, to CO₂H."),
+            ("hno3", "Warm dilute HNO₃", "An aldaric acid", hno3(glc), "Warm HNO₃ oxidizes both ends to CO₂H."),
             ("nabh4", "NaBH₄, then water", "An alditol", nabh4(glc), "NaBH₄ reduces the CHO to CH₂OH."),
             ("meoh", "CH₃OH with acid", "A methyl glycoside", glycoside(b_glc_), "Acid and methanol turn the C1 OH into OCH₃.")]
     match(node, "u13-ox-match", "Match each reagent on D-glucose with what it gives.",
           "Each reagent touches one part of the sugar. Think about which end, or which OH.",
           [(pid, left, right, why, kind_of(product)) for pid, left, right, product, why in rows],
-          "Br₂ water and HNO₃ oxidise, NaBH₄ reduces, and acid with an alcohol makes the acetal. Each product name says what changed.",
+          "Br₂ water and HNO₃ oxidize, NaBH₄ reduces, and acid with an alcohol makes the acetal. Each product name says what changed.",
           prov("each product made by its rule, then named from its groups", S256, OXR_CONV), concepts=OX + ACETAL)
 
 
@@ -1715,76 +2376,86 @@ QA, QB, QC = "u13-quiz-a", "u13-quiz-b", "u13-quiz-c"
 QUIZ_SIZES = {n: k for n, k in {QA: 6, QB: 7 if HELD else 9, QC: 7}.items() if n not in HELD}
 
 
-def centres_differ(a: str, b: str) -> list[int]:
+def centers_differ(a: str, b: str) -> list[int]:
     """Chain positions whose CIP label differs between two open sugars of one chain."""
     return [k for k in stereo_positions(a) if cip_at(a, k) != cip_at(b, k)]
 
 
 def quiz_a() -> None:
-    """Stage A: u13-fischer only. R/S, D or L, counting centres, epimers and enantiomers on new sugars."""
+    global PROJECTION
+    PROJECTION = "fischer"
+    try:
+        _quiz_a()
+    finally:
+        PROJECTION = None
+
+
+def _quiz_a() -> None:
+    """Stage A: u13-fischer only. R/S, D or L, counting centers, epimers and enantiomers on new sugars."""
     q = QA
     fru = sg("fru")
     far = far_position(fru)
-    ask(q, "u13-qa-ketose-far", "D-fructose's C=O is at C2. Pick the stereocentre that sets D or L.",
-        [("c5", "C5, the one farthest from C=O", "C3, C4 and C5 are the stereocentres. C5 is farthest from the C=O, so it sets D or L."),
-         ("c3", "C3, the one nearest C=O", "C3 is the closest stereocentre to the C=O. D or L is read at the farthest one."),
-         ("c6", "C6, the last carbon", "C6 is a CH₂OH with two H, so it is not a stereocentre.")],
+    ask(q, "u13-qa-ketose-far", "Which stereocenter sets D or L in D-fructose?",
+        [("c5", "C5, the one farthest from the carbonyl", "C3, C4 and C5 are the stereocenters. C5 is farthest from the carbonyl, so it sets D or L."),
+         ("c3", "C3, the one nearest the carbonyl", "C3 is the closest stereocenter to the carbonyl. D or L is read at the farthest one."),
+         ("c6", "C6, the last carbon", "C6 is a CH₂OH with two H, so it is not a stereocenter.")],
         {"c5": 5, "c3": 3, "c6": 6}, far, "c5",
-        "Fructose is a **ketose**, a sugar whose C=O sits inside the chain. The rule is the same. Find the stereocentres, C3 to C5 here, and read D or L at the one farthest from the C=O.",
-        prov("Rule N and RDKit stereocentres on fructose", S253, DL_CONV), big(fru, NAMES["fru"], "D-fructose, open chain"),
+        "Fructose is a **ketose**, a sugar whose carbonyl sits inside the chain. The rule is the same. Find the stereocenters, C3 to C5 here, and read D or L at the one farthest from the carbonyl.",
+        prov("Rule N and RDKit stereocenters on fructose", S253, DL_CONV), big(fru, NAMES["fru"], "D-fructose, open chain"),
         level=2, concepts=STEREO, convention=DL_CONV)
 
     glc = sg("glc")
     c2 = cip_at(glc, 2)
-    ask(q, "u13-qa-c2-rs", "Look at C2 of D-glucose. Pick its configuration.",
-        [("r", "R configuration", "OH ranks first, the CHO second, C3 third, H last. With H in back, 1 to 3 runs clockwise."),
+    drawn, real = fischer_turn(glc, 2)
+    ask(q, "u13-qa-c2-rs", "Is C2 of D-glucose R or S?",
+        [("r", "R configuration", f"OH ranks first, the CHO second, C3 third, H last. The page turn is {drawn}; H points at you, so it is {real}."),
          ("s", "S configuration", "Rank again: the CHO carbon has two bonds to O, so it beats C3, which has one."),
-         ("none", "Neither, C2 is not a stereocentre", "C2 holds OH, CHO, C3 and H: four different groups.")],
+         ("none", "Neither, C2 is not a stereocenter", "C2 holds OH, CHO, C3 and H: four different groups.")],
         {"r": "R", "s": "S", "none": None}, c2, "r",
         "Rank by first atom, then the atoms next out. OH beats both carbons. The CHO carbon (O, O, H) beats C3 (O, C, H). "
-        "With H pointing back the turn is clockwise, so C2 is R.",
+        "OH to CHO to C3 runs " + drawn + " on the page. H sits on a side bond, toward you, so the real turn is " + real + ": C2 is R.",
         prov("RDKit CIP label at C2", S253), big(glc, NAMES["glc"], "D-glucose, open chain"), level=2, concepts=STEREO)
 
     rib = opsin_smiles("aldehydo-D-ribose")
     n_rib = len(stereo_positions(rib))
-    ask(q, "u13-qa-ribose-count", "D-ribose is an aldose, a sugar with a CHO at C1. Pick its number of stereocentres.",
+    ask(q, "u13-qa-ribose-count", "How many stereocenters does D-ribose have?",
         [("three", "Three, C2 to C4", "C2, C3 and C4 each hold four different groups."),
-         ("four", "Four, C2 to C5", "C5 is the CH₂OH end with two H. It is not a stereocentre."),
-         ("five", "Five, one on every carbon", "C1 is the flat C=O carbon and C5 has two H. Neither counts.")],
+         ("four", "Four, C2 to C5", "C5 is the CH₂OH end with two H. It is not a stereocenter."),
+         ("five", "Five, one on every carbon", "C1 is the flat carbonyl carbon and C5 has two H. Neither counts.")],
         {"three": 3, "four": 4, "five": 5}, n_rib, "three",
-        "A stereocentre needs four different groups. The C=O carbon and the CH₂OH end never qualify, so a five-carbon aldose has three.",
-        prov("RDKit stereocentres on ribose", S253), big(rib, "aldehydo-D-ribose", "D-ribose, open chain"), level=2, concepts=STEREO)
+        "A stereocenter needs four different groups. The carbonyl carbon and the CH₂OH end never qualify, so a five-carbon aldose has three.",
+        prov("RDKit stereocenters on ribose", S253), big(rib, "aldehydo-D-ribose", "D-ribose, open chain"), level=2, concepts=STEREO)
 
-    opts = [o("d", sg("gal"), NAMES["gal"], "Its far centre, C5, is R, set like D-glyceraldehyde. So it is a D sugar."),
-            o("l_gal", opsin_smiles("aldehydo-L-galactose"), "aldehydo-L-galactose", "Its far centre is S, the mirror of D-glyceraldehyde. So it is L."),
-            o("l_man", opsin_smiles("aldehydo-L-mannose"), "aldehydo-L-mannose", "Its far centre is S. However the other centres sit, S there makes it L.")]
+    opts = [o("d", sg("gal"), NAMES["gal"], "Its far center, C5, is R, set like D-glyceraldehyde. So it is a D sugar."),
+            o("l_gal", opsin_smiles("aldehydo-L-galactose"), "aldehydo-L-galactose", "Its far center is S, the mirror of D-glyceraldehyde. So it is L."),
+            o("l_man", opsin_smiles("aldehydo-L-mannose"), "aldehydo-L-mannose", "Its far center is S. However the other centers sit, S there makes it L.")]
     opts = lettered("u13-qa-dl", opts, "Sugar")
-    pick(q, "u13-qa-dl", "Read each sugar's stereocentre farthest from C=O. Pick the D sugar.", opts,
+    pick(q, "u13-qa-dl", "Which of these is a D sugar?", opts,
          [s for _, s, _, _, _ in opts if dl(s) == "D"], "d",
-         "Only the far centre decides. R there, like D-glyceraldehyde, is D. S there is L, whatever the other centres do.",
+         "Only the far center decides. R there, like D-glyceraldehyde, is D. S there is L, whatever the other centers do.",
          prov("Rule D on each option", S253, DL_CONV), big(sg("gly_d"), NAMES["gly_d"], "D-glyceraldehyde, the reference"),
          level=2, concepts=STEREO, convention=DL_CONV)
 
     allo = opsin_smiles("aldehydo-D-allose")
-    diff = centres_differ(glc, allo)
-    ask(q, "u13-qa-allose", "D-allose and D-glucose differ at one stereocentre. Pick which one.",
+    diff = centers_differ(glc, allo)
+    ask(q, "u13-qa-allose", "At which stereocenter do D-allose and D-glucose differ?",
         [("c3", "C3", "Only C3 is inverted, so allose is the C3 epimer of glucose."),
          ("c2", "C2", "C2 is set the same way in both. The C2 epimer of glucose is mannose."),
          ("c4", "C4", "C4 is the same in both. The C4 epimer of glucose is galactose.")],
         {"c3": [3], "c2": [2], "c4": [4]}, diff, "c3",
-        "Compare the two sugars centre by centre. Only C3 differs, so they are **epimers**, sugars that differ at one stereocentre.",
-        prov("RDKit CIP labels compared centre by centre", S253),
+        "Compare the two sugars center by center. Only C3 differs, so they are **epimers**, sugars that differ at one stereocenter.",
+        prov("RDKit CIP labels compared center by center", S253),
         both((glc, NAMES["glc"], "D-glucose"), (allo, "aldehydo-D-allose", "D-allose")), level=2, concepts=STEREO)
 
     ery, thr = sg("ery"), sg("thr")
-    if centres_differ(ery, thr) != [2]:
+    if centers_differ(ery, thr) != [2]:
         fail("u13-qa-tetroses: the text says erythrose and threose differ at C2 only, and RDKit disagrees")
-    ask(q, "u13-qa-tetroses", "D-erythrose and D-threose differ only at C2. Pick how they are related.",
-        [("dia", "Diastereomers, not mirror images", "One of two centres differs. Mirror images would differ at both."),
-         ("enant", "Enantiomers, mirror images", "Both are D, so C3 is set the same way. A mirror image inverts every centre."),
+    ask(q, "u13-qa-tetroses", "D-erythrose and D-threose differ only at C2. How are they related?",
+        [("dia", "Diastereomers, not mirror images", "One of two centers differs. Mirror images would differ at both."),
+         ("enant", "Enantiomers, mirror images", "Both are D, so C3 is set the same way. A mirror image inverts every center."),
          ("same", "The same sugar drawn twice", "C2 is set differently, so they cannot lie on top of each other.")],
         {"dia": "diastereomers", "enant": "enantiomers", "same": "same"}, relation(ery, thr), "dia",
-        "Enantiomers differ at every stereocentre. These two share C3 and differ only at C2, so they are diastereomers.",
+        "Enantiomers differ at every stereocenter. These two share C3 and differ only at C2, so they are diastereomers.",
         prov("RDKit: canonical SMILES and mirror image compared", S253),
         both((ery, NAMES["ery"], "D-erythrose"), (thr, NAMES["thr"], "D-threose")), level=2, concepts=STEREO)
 
@@ -1793,10 +2464,10 @@ def quiz_b_held(q: str, a_man: str) -> None:
     """Two quiz B items held with u13-anomers and Stage A (owner question 10): alpha or beta, and D or L."""
     if alpha_beta(a_man) != "alpha":
         fail("u13-qb-man-anomer: rule A does not give alpha for alpha-D-mannopyranose")
-    ask(q, "u13-qb-man-anomer", "Look at C1 and the CH₂OH in this D-mannose ring. Pick its name.",
+    ask(q, "u13-qb-man-anomer", "Is this D-mannose ring the alpha or the beta anomer?",
         [("alpha", "Alpha anomer", "The C1 OH and the CH₂OH sit on opposite faces. In a D sugar that is alpha."),
          ("beta", "Beta anomer", "Beta puts the C1 OH on the CH₂OH face. Here they are on opposite faces."),
-         ("none", "Neither, C1 is not a stereocentre", "C1 holds OH, the ring O, C2 and H. It is a stereocentre.")],
+         ("none", "Neither, C1 is not a stereocenter", "C1 holds OH, the ring O, C2 and H. It is a stereocenter.")],
         {"alpha": "alpha", "beta": "beta", "none": None}, alpha_beta(a_man), "alpha",
         "Find C1, the carbon with two O atoms. In a D sugar, a C1 OH opposite the CH₂OH is alpha and one on the same face is beta.",
         prov("Rule A in 3-D, checked against the OPSIN name", S255, AB_CONV), big(a_man, "alpha-D-mannopyranose", "D-mannopyranose, one anomer"),
@@ -1804,9 +2475,9 @@ def quiz_b_held(q: str, a_man: str) -> None:
 
     b_lglc = opsin_smiles("beta-L-glucopyranose")
     got = dl(open_ring(b_lglc))
-    ask(q, "u13-qb-space-dl", "Open this ring to its chain and read the far stereocentre. Pick D or L.",
-        [("l", "L, its far centre is S", "Opening changes only C1. C5 keeps its S label, the mirror of D-glyceraldehyde, so the sugar is L."),
-         ("d", "D, like most sugars", "Most natural sugars are D, but this one's C5 is S. S at the far centre is L."),
+    ask(q, "u13-qb-space-dl", "Is this ring a D sugar or an L sugar?",
+        [("l", "L, its far center is S", "Opening changes only C1. C5 keeps its S label, the mirror of D-glyceraldehyde, so the sugar is L."),
+         ("d", "D, like most sugars", "Most natural sugars are D, but this one's C5 is S. S at the far center is L."),
          ("none", "Neither, the ring hides it", "The ring changes nothing at C5. D or L is read there in ring or chain.")],
         {"l": "L", "d": "D", "none": None}, got, "l",
         "Closing or opening the ring touches only the anomeric carbon. So D or L, read at C5, is the same for the ring and the chain.",
@@ -1819,23 +2490,28 @@ def quiz_b() -> None:
     q = QB
     rib = opsin_smiles("aldehydo-D-ribose")
     _, rsize = close(rib, 4)
-    ask(q, "u13-qb-ribose-ring", "D-ribose's C4 OH closes onto C1. Pick the ring size.",
-        [("five", "Five: C1 to C4 plus the O", "Count C1, C2, C3, C4 and the O that joins C4 to C1."),
-         ("six", "Six, like glucose's ring", "Glucose closes with its C5 OH. Here the C4 OH closes, so the ring is one atom smaller."),
-         ("four", "Four: C1 to C4 only", "The ring O counts as a ring atom too.")],
+    ask(q, "u13-qb-ribose-ring", "How many atoms form the ring when D-ribose's C4 OH closes it?",
+        [("five", "5", "Carbons are numbered from the carbonyl end, so the carbonyl carbon is C1. The ring holds C1, C2, C3, C4 and the O that joins C4 to C1."),
+         ("six", "6", "Six is glucose's ring, closed by its C5 OH. Here the C4 OH closes, so the ring is one atom smaller."),
+         ("four", "4", "C1 to C4 is four carbons. The ring O is a ring atom too, which makes five.")],
         {"five": 5, "six": 6, "four": 4}, rsize, "five",
-        "Count from the C=O carbon to the carbon whose OH closes the ring, then add the O. C1 to C4 is four carbons, plus O makes five.",
+        "Count from the carbonyl carbon to the carbon whose OH closes the ring, then add the O. C1 to C4 is four carbons, plus O makes five.",
         prov("Rule C on ribose with the C4 OH, ring size counted by RDKit", S255, RING_CONV),
         big(rib, "aldehydo-D-ribose", "D-ribose, open chain"), level=2, concepts=ACETAL)
 
     a_man = opsin_smiles("alpha-D-mannopyranose")
-    if Q10 == "wedges":  # held with u13-anomers and Stage A: these two items test what those lessons teach
-        quiz_b_held(q, a_man)
+    if Q10 in ("wedges", "renderer"):  # held with u13-anomers and Stage A: these two items test what those lessons teach
+        global PROJECTION
+        PROJECTION = "haworth"
+        try:
+            quiz_b_held(q, a_man)
+        finally:
+            PROJECTION = None
 
     man = sg("man")
     mpyr, _ = close(man, 5)
     et_flat = glycoside(mpyr, "CC")
-    pick(q, "u13-qb-man-ethyl", "D-mannose meets ethanol and acid. Pick the glycoside it forms.",
+    pick(q, "u13-qb-man-ethyl", "Which glycoside forms from D-mannose, ethanol and acid?",
          [o("gly", et_flat, "ethyl D-mannopyranoside", "The C1 OH, the hemiacetal OH, becomes OCH₂CH₃. C1 now holds two OR groups.", "OCH₂CH₃ on C1"),
           o("c6", opsin_smiles("6-O-ethyl-D-mannopyranose"), "6-O-ethyl-D-mannopyranose",
             "C6's OH is an ordinary alcohol. Acid and ethanol swap only the hemiacetal OH, the one on C1.", "OCH₂CH₃ on C6"),
@@ -1847,23 +2523,23 @@ def quiz_b() -> None:
 
     b_gal0 = sg("b_gal")
     reformed = sorted(alpha_beta(s) for s in anomer_pair(close(open_ring(b_gal0), 5)[0]))
-    ask(q, "u13-qb-gal-both", "Pure beta-D-galactopyranose sits in water. Pick what forms over time.",
-        [("both", "Alpha and beta, as the ring opens and recloses", "The chain's flat C=O can close from either face, so alpha forms beside beta."),
+    ask(q, "u13-qb-gal-both", "What forms over time from pure beta-D-galactopyranose in water?",
+        [("both", "Alpha and beta, as the ring opens and recloses", "The chain's flat carbonyl can close from either face, so alpha forms beside beta."),
          ("beta", "Only beta, the form it started as", "Opening makes C1 flat. Closing can set it either way, so alpha appears too."),
          ("chain", "Only the open chain, which stays open", "The chain closes again. Mutarotation is opening and closing, back and forth.")],
         {"both": ["alpha", "beta"], "beta": ["beta"], "chain": []}, reformed, "both",
-        "The ring opens to the chain, and C1 becomes a flat C=O. Closing again can set C1 either way, so both anomers form.",
+        "The ring opens to the chain, and C1 becomes a flat carbonyl. Closing again can set C1 either way, so both anomers form.",
         prov("Rule O, then rule C at the C5 OH, then rule A on both rings", S255, MUTA_CONV),
         big(b_gal0, NAMES["b_gal"], "beta-D-galactopyranose"), level=2, concepts=ACETAL + STEREO, convention=MUTA_CONV)
 
     a_gal = sg("a_gal")
     gal = sg("gal")
-    pick(q, "u13-qb-gal-open", "This galactose ring opens at C1. Pick the chain you get.",
+    pick(q, "u13-qb-gal-open", "Which chain forms when this galactose ring opens?",
          [o("gal", gal, NAMES["gal"], "Only the C1 to ring O bond breaks. C2 to C5 keep their settings, so it is D-galactose.", "D-galactose, open chain"),
           o("glc", sg("glc"), NAMES["glc"], "Glucose differs at C4. Opening the ring touches only C1.", "D-glucose, open chain"),
-          o("l_gal", opsin_smiles("aldehydo-L-galactose"), "aldehydo-L-galactose", "L-galactose would need every centre inverted. Opening inverts none.", "L-galactose, open chain")],
+          o("l_gal", opsin_smiles("aldehydo-L-galactose"), "aldehydo-L-galactose", "L-galactose would need every center inverted. Opening inverts none.", "L-galactose, open chain")],
          [open_ring(a_gal)], "gal",
-         "Opening a hemiacetal ring undoes the ring closing. The C=O comes back at C1 and every other centre is kept.",
+         "Opening a hemiacetal ring undoes the ring closing. The carbonyl comes back at C1 and every other center is kept.",
          prov("Rule O on alpha-D-galactopyranose", S255, MUTA_CONV), big(a_gal, NAMES["a_gal"], "alpha-D-galactopyranose"),
          level=2, concepts=ACETAL)
 
@@ -1875,7 +2551,7 @@ def quiz_b() -> None:
             o("me_man", me_man, "methyl alpha-D-mannopyranoside", "C1 holds OCH₃. With no C1 OH it cannot open, so it cannot mutarotate."),
             o("me_gal", me_gal, "methyl beta-D-galactopyranoside", "This is an acetal at C1 too. It stays the anomer it was made as.")]
     opts = lettered("u13-qb-mutarotates", opts, "Ring")
-    pick(q, "u13-qb-mutarotates", "Each ring sits in neutral water. Pick the one that mutarotates.", opts,
+    pick(q, "u13-qb-mutarotates", "Which ring mutarotates in neutral water?", opts,
          [s for _, s, _, _, _ in opts if can_open(s)], "ring",
          "Mutarotation runs through the open chain, so the ring has to open. Only a hemiacetal, an OH on C1, can. A glycoside's acetal stays shut.",
          prov("whether C1 keeps an OH, by SMARTS on each option", S256, GLY_CONV + "; " + MUTA_CONV),
@@ -1883,22 +2559,22 @@ def quiz_b() -> None:
 
     fru = sg("fru")
     _, fsize = close(fru, 6)
-    ask(q, "u13-qb-fru-six", "Fructose's C=O is at C2. Its C6 OH closes the ring. Pick the ring size.",
-        [("six", "Six: C2 to C6 plus the O", "Count from the C=O carbon, C2: C2, C3, C4, C5, C6 and the O."),
-         ("seven", "Seven: C1 to C6 plus the O", "C1 sits outside the ring as CH₂OH. Counting starts at the C=O carbon, C2."),
-         ("five", "Five, as with the C5 OH", "The C5 OH gives five. The C6 OH reaches one carbon further.")],
+    ask(q, "u13-qb-fru-six", "How many atoms form the ring when fructose's C6 OH closes it?",
+        [("six", "6", "Fructose's carbonyl carbon is C2. The ring holds C2, C3, C4, C5, C6 and the O."),
+         ("seven", "7", "C1 sits outside the ring as CH₂OH. The count starts at the carbonyl carbon, C2."),
+         ("five", "5", "Five is the ring the C5 OH closes. The C6 OH reaches one carbon further.")],
         {"six": 6, "seven": 7, "five": 5}, fsize, "six",
-        "Always count from the C=O carbon to the OH carbon, then add the O. C2 to C6 is five carbons, plus O makes six.",
+        "Always count from the carbonyl carbon to the OH carbon, then add the O. C2 to C6 is five carbons, plus O makes six.",
         prov("Rule C on fructose with the C6 OH, ring size counted by RDKit", S255, RING_CONV),
         big(fru, NAMES["fru"], "D-fructose, open chain"), level=2, concepts=ACETAL + CARB)
 
     b_gal = sg("b_gal")
-    ask(q, "u13-qb-gal-fix", "A student says the two galactose anomers are enantiomers. Pick the fix.",
-        [("dia", "They differ only at C1: diastereomers", "C2 to C5 match. Mirror images would differ at all five centres."),
-         ("right", "Right, alpha and beta are mirror images", "Both are D, so C5 is set the same way in each. They are not mirror images."),
+    ask(q, "u13-qb-gal-fix", "How are the two galactose anomers related?",
+        [("dia", "They differ only at C1: diastereomers", "C2 to C5 match. Mirror images would differ at all five centers."),
+         ("right", "They are mirror images: enantiomers", "Both are D, so C5 is set the same way in each. They are not mirror images."),
          ("same", "They are one molecule drawn two ways", "The C1 OH points to a different face, so they are different molecules.")],
         {"dia": "diastereomers", "right": "enantiomers", "same": "same"}, relation(a_gal, b_gal), "dia",
-        "Anomers differ at the anomeric carbon only. One centre out of five changes, so they are diastereomers.",
+        "Anomers differ at the anomeric carbon only. One center out of five changes, so they are diastereomers.",
         prov("RDKit: canonical SMILES and mirror image compared", S255),
         both((a_gal, NAMES["a_gal"], "One anomer"), (b_gal, NAMES["b_gal"], "The other anomer")), level=2, concepts=STEREO)
 
@@ -1909,21 +2585,21 @@ def quiz_c() -> None:
     man = sg("man")
     glc = sg("glc")
     mannitol = nabh4(man)
-    pick(q, "u13-qc-man-red", "NaBH₄, then water, reduces D-mannose. Pick the product.",
+    pick(q, "u13-qc-man-red", "What does NaBH₄, then water, make from D-mannose?",
          [o("ol", mannitol, "D-mannitol", "C1's CHO becomes CH₂OH. C2 to C5 stay as mannose had them."),
           o("acid", br2_water(man), "D-mannonic acid", "That is an oxidation, Br₂ water's product. NaBH₄ adds H."),
           o("glc", nabh4(glc), "D-glucitol", "Glucitol comes from glucose. Mannose's C2 is kept as it was.")],
          [mannitol], "ol",
-         "NaBH₄ reduces the C=O to CH₂OH and touches no stereocentre. The alditol keeps mannose's centres, so it is D-mannitol.",
+         "NaBH₄ reduces the carbonyl to CH₂OH and touches no stereocenter. The alditol keeps mannose's centers, so it is D-mannitol.",
          prov("Rule R, NaBH4", S256, RED_CONV), big(man, NAMES["man"], "D-mannose; NaBH₄, then H₂O"), level=2, concepts=OX + CARB, convention=RED_CONV)
 
     a_man = opsin_smiles("alpha-D-mannopyranose")
     me_man = opsin_smiles("methyl beta-D-mannopyranoside")
     opts = [o("gly", me_man, "methyl beta-D-mannopyranoside", "C1 is an acetal. It stays shut in the basic test, so no CHO forms."),
-            o("ring", a_man, "alpha-D-mannopyranose", "C1 is a hemiacetal. The ring opens and the CHO is oxidised."),
+            o("ring", a_man, "alpha-D-mannopyranose", "C1 is a hemiacetal. The ring opens and the CHO is oxidized."),
             o("chain", sg("gal"), NAMES["gal"], "The chain already has a free CHO, so it tests positive.")]
     opts = lettered("u13-qc-space-tollens", opts, "Sugar")
-    pick(q, "u13-qc-space-tollens", "Benedict's reagent tests for a reducing sugar. Pick the one that tests negative.", opts,
+    pick(q, "u13-qc-space-tollens", "Which sugar tests negative with Benedict's reagent?", opts,
          [s for _, s, _, _, _ in opts if not can_open(s)], "gly",
          "A sugar that can show a CHO reduces the reagent. A free chain or a hemiacetal ring can. A glycoside, an acetal at C1, cannot open, so it tests negative.",
          prov("whether each option can open, by SMARTS", S256, OXR_CONV + "; " + GLY_CONV),
@@ -1931,37 +2607,37 @@ def quiz_c() -> None:
 
     gal = sg("gal")
     galactonic = br2_water(gal)
-    pick(q, "u13-qc-gal-br2", "Br₂ in water oxidises D-galactose. Pick the product.",
+    pick(q, "u13-qc-gal-br2", "What does Br₂ in water make from D-galactose?",
          [o("aldonic", galactonic, "D-galactonic acid", "Only the CHO becomes CO₂H. C6 stays CH₂OH."),
-          o("aldaric", hno3(gal), "galactaric acid", "Both ends oxidised is warm HNO₃'s product. Br₂ water stops at the CHO."),
-          o("ol", nabh4(gal), "galactitol", "That is the NaBH₄ product. Br₂ water oxidises.")],
+          o("aldaric", hno3(gal), "galactaric acid", "Both ends oxidized is warm HNO₃'s product. Br₂ water stops at the CHO."),
+          o("ol", nabh4(gal), "galactitol", "That is the NaBH₄ product. Br₂ water oxidizes.")],
          [galactonic], "aldonic",
-         "Br₂ water is mild. It oxidises the CHO to CO₂H and leaves the CH₂OH end, so the product is an aldonic acid.",
+         "Br₂ water is mild. It oxidizes the CHO to CO₂H and leaves the CH₂OH end, so the product is an aldonic acid.",
          prov("Rule R, Br2 in water", S256, OXR_CONV), big(gal, NAMES["gal"], "D-galactose; Br₂, H₂O"), level=2, concepts=OX, convention=OXR_CONV)
 
     allo = opsin_smiles("aldehydo-D-allose")
-    opts = [o("allo", allo, "aldehydo-D-allose", "Reduced, both ends are CH₂OH and the centres mirror each other. Allitol is meso."),
+    opts = [o("allo", allo, "aldehydo-D-allose", "Reduced, both ends are CH₂OH and the centers mirror each other. Allitol is meso."),
             o("glc", glc, NAMES["glc"], "Glucitol has no mirror plane. Its mirror image is a different molecule, so it is chiral."),
-            o("man", man, NAMES["man"], "Mannitol has matching ends, but its centres do not mirror each other. It is chiral.")]
+            o("man", man, NAMES["man"], "Mannitol has matching ends, but its centers do not mirror each other. It is chiral.")]
     opts = lettered("u13-qc-meso", opts, "Sugar")
-    pick(q, "u13-qc-meso", "NaBH₄ reduces each aldose, a sugar with a CHO at C1. Pick the meso alditol.", opts,
+    pick(q, "u13-qc-meso", "Which aldose gives a meso alditol with NaBH₄?", opts,
          [s for _, s, _, _, _ in opts if is_meso(nabh4(s))], "allo",
-         "Reduction makes both ends CH₂OH. The alditol is **meso** only if the centres then mirror each other top to bottom, so it is its own mirror image.",
+         "Reduction makes both ends CH₂OH. The alditol is **meso** only if the centers then mirror each other top to bottom, so it is its own mirror image.",
          prov("Rule R on each option, then RDKit mirror image compared", S256, RED_CONV),
          big(gal, NAMES["gal"], "D-galactose, whose alditol is meso"), level=2, concepts=STEREO + OX, convention=RED_CONV)
 
     n_mannitol = len(stereo_atoms(mannitol))
-    ask(q, "u13-qc-space-count", "Count the stereocentres in D-mannitol. Pick the number.",
+    ask(q, "u13-qc-space-count", "How many stereocenters does D-mannitol have?",
         [("four", "Four, C2 to C5", "C2 to C5 each still hold four different groups. Reduction changed only C1."),
-         ("three", "Three, one was lost", "No centre is lost. C1 becomes CH₂OH, which is not a stereocentre, but it was not one before either."),
-         ("five", "Five, C1 joins them", "C1 is now CH₂OH, with two H. It is not a stereocentre.")],
+         ("three", "Three, one was lost", "No center is lost. C1 becomes CH₂OH, which is not a stereocenter, but it was not one before either."),
+         ("five", "Five, C1 joins them", "C1 is now CH₂OH, with two H. It is not a stereocenter.")],
         {"four": 4, "three": 3, "five": 5}, n_mannitol, "four",
-        "The chain had four stereocentres, C2 to C5. NaBH₄ changes only C1, which becomes CH₂OH, so four remain.",
-        prov("Rule R, then RDKit stereocentres", S256, RED_CONV), big(mannitol, "D-mannitol", "D-mannitol"), level=2, concepts=STEREO + OX)
+        "The chain had four stereocenters, C2 to C5. NaBH₄ changes only C1, which becomes CH₂OH, so four remain.",
+        prov("Rule R, then RDKit stereocenters", S256, RED_CONV), big(mannitol, "D-mannitol", "D-mannitol"), level=2, concepts=STEREO + OX)
 
     glucaric = hno3(glc)
     c6 = (c_ox_state(glc, chain(glc)[-1]), c_ox_state(glucaric, chain(glucaric)[-1]))
-    ask(q, "u13-qc-c6-level", "Warm HNO₃ turns glucose's C6 into a CO₂H. Pick C6's oxidation levels.",
+    ask(q, "u13-qc-c6-level", "How does C6's oxidation level change when warm HNO₃ turns it into CO₂H?",
         [("m1p3", "From −1 to +3", "C6 starts as CH₂OH: one bond to O, two H, so −1. As CO₂H it has three bonds to O and no H, so +3."),
          ("p1p3", "From +1 to +3", "+1 is an aldehyde carbon, C1's start. C6 starts as an alcohol carbon."),
          ("m1p1", "From −1 to +1", "+1 would stop at an aldehyde. HNO₃ takes C6 all the way to the acid.")],
@@ -1972,9 +2648,9 @@ def quiz_c() -> None:
 
     b_gal = sg("b_gal")
     galactitol = nabh4(open_ring(b_gal))
-    pick(q, "u13-qc-ring-red", "NaBH₄, then water, meets this galactose ring. Pick the result.",
+    pick(q, "u13-qc-ring-red", "What does NaBH₄, then water, make from this galactose ring?",
          [o("ol", galactitol, "galactitol", "The hemiacetal opens to the chain, and NaBH₄ reduces the chain's CHO. All of it ends as the alditol."),
-          o("same", b_gal, NAMES["b_gal"], "The ring has no C=O, but it opens to a chain that does. It does not stay unchanged.", "No reaction"),
+          o("same", b_gal, NAMES["b_gal"], "The ring has no carbonyl, but it opens to a chain that does. It does not stay unchanged.", "No reaction"),
           o("acid", galactonic, "D-galactonic acid", "That is an oxidation. NaBH₄ adds H.")],
          [galactitol], "ol",
          "A hemiacetal ring is always in equilibrium with its chain. NaBH₄ uses up the chain, more ring opens, and the whole sample becomes galactitol.",
@@ -2009,13 +2685,20 @@ EXAM: dict[str, list[str]] = {
     "u13-hemiacetal": ["u13-hc-ringsize", "u13-hc-group", "u13-hc-ketose"],
     "u13-anomers": ["u13-an-name", "u13-an-related", "u13-an-galacto"],
     "u13-mutarotation": ["u13-mu-same", "u13-mu-mix", "u13-mu-fructose"],
-    "u13-glycoside": ["u13-gl-group", "u13-gl-open", "u13-gl-locked"],
+    "u13-glycoside": ["u13-gl-group", "u13-gl-open", "u13-gl-locked", "u13-gl-undo"],
     "u13-reduction": ["u13-rd-what", "u13-rd-glycoside", "u13-rd-meso"],
-    "u13-oxidation": ["u13-ox-hno3", "u13-ox-negative", "u13-ox-ladder"],
+    "u13-oxidation": ["u13-ox-hno3", "u13-ox-negative", "u13-ox-why-reducing", "u13-ox-ladder"],
 }
+# 5 Dec 2026 (orgo2-dec04, piece units-10-13): with u13-anomers built (Q10 default) the exam has 18; the task raises it
+# to 20, so u13-gl-undo and u13-ox-why-reducing join, each a level 1 or 2 item from Stage B or C (the plan keeps the
+# exam to Stages B and C). check_exam holds the count at 20.
+EXAM_SIZE = 20
 
 
 def check_exam() -> None:
+    flat = [i for node, ids in EXAM.items() if node not in HELD for i in ids]
+    if not HELD and (len(flat) != EXAM_SIZE or len(set(flat)) != EXAM_SIZE):
+        fail(f"exam: {len(flat)} items ({len(set(flat))} distinct), the exam size is {EXAM_SIZE}")
     for node, ids in EXAM.items():
         if node in HELD:
             continue
@@ -2032,6 +2715,51 @@ def check_exam() -> None:
 # Build and emit
 # ---------------------------------------------------------------------------
 
+import u13_dec04 as D  # noqa: E402  5 Dec 2026 (orgo2-dec04): u13-periodic and the five side quests
+import u13_ring_closing as RC  # noqa: E402  14 Dec 2026: the ring-closing hint animation and the hint ladder
+
+# The ring-closing animations by id, and the hint ladder of each question that has one (u13_ring_closing.build).
+RING_CLOSINGS: dict[str, dict] = {}
+HINT_LADDERS: dict[str, dict] = {}
+OUT_RING = OUT.parent / "ringClosing.ts"
+OUT_LADDERS = OUT.parent / "hintLadders.ts"
+
+
+def hint_ladders() -> None:
+    """The reworded question each ring question shows on the first Hint press, and the animation behind its
+    second. Run after node_hemiacetal, whose questions it reads the right answers from."""
+    keys: dict[str, str] = {}
+    for entry in POOLS.get("u13-hemiacetal", []):
+        beat = entry["item"].get("beat") if not entry.get("__match__") else None
+        if beat:
+            keys[beat["id"]] = [o["text"] for o in beat["options"] if o["id"] == beat["correctOptionId"]][0]
+    RC.bind(sys.modules[__name__])
+    try:
+        closings, ladders = RC.build(sg("glc"), sg("fru"), keys)
+    except Exception as exc:  # noqa: BLE001
+        if not COLLECT:
+            fail(f"hint ladders: {type(exc).__name__}: {exc}")
+        return
+    for beat_id in ladders:
+        if not COLLECT and beat_id not in keys:
+            fail(f"hint ladder {beat_id}: no such question in u13-hemiacetal")
+    RING_CLOSINGS.update(closings)
+    HINT_LADDERS.update(ladders)
+
+
+def dec04(node: str, builder, projection: str | None) -> None:
+    """One u13_dec04 lesson, drawn as `projection` (None, "fischer" or "haworth"). An error is a refusal, not a crash."""
+    global PROJECTION
+    PROJECTION = projection
+    try:
+        builder()
+    except Exception as exc:  # noqa: BLE001
+        if not COLLECT:
+            fail(f"{node}: {type(exc).__name__}: {exc}")
+    finally:
+        PROJECTION = None
+
+
 def build() -> None:
     check_d_is_r()
     check_anomer_names()
@@ -2041,13 +2769,21 @@ def build() -> None:
         node_fischer()
         quiz_a()
     node_hemiacetal()
+    hint_ladders()
     if "u13-anomers" not in HELD:
         node_anomers()
     node_mutarotation()
     node_glycoside()
+    D.bind(sys.modules[__name__])
+    dec04("u13-protect", D.node_protect, None)
     quiz_b()
     node_reduction()
+    dec04("u13-kiliani", D.node_kiliani, "fischer")
+    dec04("u13-wohl", D.node_wohl, "fischer")
     node_oxidation()
+    dec04("u13-tests", D.node_tests, None)
+    dec04("u13-osazone", D.node_osazone, None)
+    dec04("u13-periodic", D.node_periodic, "haworth")
     quiz_c()
     check_quizzes()
     check_exam()
@@ -2068,16 +2804,18 @@ HEADER = '''/**
  *
  * EVERY ENTRY IS A DRAFT (`placeholder: true`) for the owner's review, never
  * presented as done. Each answer was derived by the script (chain numbering,
- * RDKit stereocentres and CIP labels, D or L rebuilt as glyceraldehyde, ring
+ * RDKit stereocenters and CIP labels, D or L rebuilt as glyceraldehyde, ring
  * closure and opening as graph edits, alpha or beta from a 3-D embedding,
  * glycoside, NaBH4, Br2 water and HNO3 as graph edits, meso by mirror image,
  * every name read back by OPSIN), and the script refuses to write this file
  * when an authored key disagrees with what it derived. Every rule a student
  * reads carries its OpenStax ch. 25 section in the entry's provenance.
  *
- * Sugars are drawn as skeletal structures with wedges. No Fischer or Haworth
- * drawing. u13-fischer, u13-anomers and u13-quiz-a are not written here: the
- * plan holds them for owner question 10, which has no proposal.
+ * Open chains in Stage A, u13-kiliani and u13-wohl are Fischer projections,
+ * rings in u13-anomers and u13-periodic Haworth projections, each a 3-D model
+ * RDKit reads back as the sugar (owner default Q10, 5 Dec 2026); the rest are
+ * skeletal structures with wedges. u13-periodic and the five side quests come
+ * from scripts/u13_dec04.py.
  *
  * U13_POOLS holds the lesson pools and the section quizzes
  * (u13-quiz-b and -c, map nodes with role "quiz", each played as one run).
@@ -2127,10 +2865,56 @@ def emit() -> str:
     return "\n".join(out)
 
 
+RING_HEADER = '''/**
+ * The ring-closing hint animations of Unit 13: every step and every frame.
+ * GENERATED by scripts/u13_pools.py (the work is in scripts/u13_ring_closing.py).
+ * Do not edit by hand: edit the script and rerun it.
+ *
+ * Each entry is one sugar closing one ring. `states` are the three molecules
+ * of the closure as RDKit made them (open chain, zwitterion, hemiacetal), each
+ * checked for the same formula and the same total charge, the last one equal
+ * to the ring the unit's own ring-closure rule derives. `keyframes` hold the
+ * same atoms in the same order from the open chain to the regular ring, so
+ * the player moves atoms and never cross-fades two drawings. The type, and
+ * what every field means, is in beats/mcq/ringClosing.ts.
+ *
+ * Loaded only when a student asks for the animation (RingClosingPlayer.tsx),
+ * so none of this rides on the lesson's first load.
+ */
+import type { RingClosing } from "../../beats/mcq/ringClosing";
+'''
+
+LADDER_HEADER = '''/**
+ * The hint ladders of Unit 13: for each question that has one, the reworded
+ * question the first Hint press shows, and the id of the animation the second
+ * press ("Show me") opens.
+ * GENERATED by scripts/u13_pools.py (the words are in scripts/u13_ring_closing.py).
+ * Do not edit by hand: edit the script and rerun it.
+ *
+ * Read by beats/mcq/hint.ts (hintLadderFor). The animations themselves are in
+ * ringClosing.ts, which is loaded only when one is opened.
+ */
+import type { HintLadder } from "../../beats/mcq/hint";
+'''
+
+
+def emit_ring() -> str:
+    return "\n".join([RING_HEADER, "/** The animations, keyed by the id a hint ladder names. */",
+                      "export const U13_RING_CLOSINGS: Readonly<Record<string, RingClosing>> = "
+                      + json.dumps(RING_CLOSINGS, ensure_ascii=False, indent=1) + ";\n"])
+
+
+def emit_ladders() -> str:
+    return "\n".join([LADDER_HEADER, "/** The ladders, keyed by question id. */",
+                      "export const U13_HINT_LADDERS: Readonly<Record<string, HintLadder>> = " + ts(HINT_LADDERS) + ";\n"])
+
+
 def reset() -> None:
+    RING_CLOSINGS.clear()
+    HINT_LADDERS.clear()
     for table in (POOLS, VISUALS, TILES, SORT_FIGURES, CONVENTIONS):
         table.clear()
-    for seq in (CORRECT_INDEX, NAME_CHECKS, FAILURES, NOTES):
+    for seq in (CORRECT_INDEX, NAME_CHECKS, FAILURES, NOTES, UNNUMBERED):
         seq.clear()
     IDS.clear()
 
@@ -2156,12 +2940,19 @@ def main() -> int:
     if EM_DASH in text:
         print("REFUSED: an em dash reached the output")
         return 1
+    extra = {OUT_RING: emit_ring(), OUT_LADDERS: emit_ladders()}
+    if any(EM_DASH in t for t in extra.values()):
+        print("REFUSED: an em dash reached the output")
+        return 1
     if check:
         same = OUT.exists() and OUT.read_text(encoding="utf-8") == text
+        same = same and all(path.exists() and path.read_text(encoding="utf-8") == t for path, t in extra.items())
         print("up to date" if same else f"STALE: {OUT.relative_to(REPO)} differs from the script")
         return 0 if same else 1
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(text, encoding="utf-8", newline="\n")
+    for path, t in extra.items():
+        path.write_text(t, encoding="utf-8", newline="\n")
     total = 0
     for node, entries in POOLS.items():
         print(f"{node}: {len(entries)}")
@@ -2171,7 +2962,15 @@ def main() -> int:
     print("entries resting on a cited rule:")
     for k, v in CONVENTIONS.items():
         print(f"  {k}: {v}")
+    print("questions that name a carbon by number, with no numbered drawing (rule N has no single answer there): "
+          + (", ".join(UNNUMBERED) or "none"))
+    print("ring-closing animations: " + (", ".join(RING_CLOSINGS) or "none")
+          + "; hint ladders: " + ", ".join(f"{k} ({v.get('animation', 'words only')})" for k, v in HINT_LADDERS.items()))
+    for n_ in NOTES:
+        if n_.startswith("ring closing"):
+            print("  " + n_)
     print(f"wrote {OUT.relative_to(REPO)}")
+    print(f"wrote {OUT_RING.relative_to(REPO)} and {OUT_LADDERS.relative_to(REPO)}")
     return 0
 
 

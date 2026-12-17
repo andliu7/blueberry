@@ -308,7 +308,7 @@ export function FreehandCanvas({ target, onGraphChange }: FreehandCanvasProps) {
 
       <p style={{ margin: 0, color: "var(--bb-muted-foreground)", fontSize: "var(--text-scale-sm, 0.875rem)" }}>
         {tool.kind === "bond"
-          ? "Drag to draw a bond. Every corner you leave unlabelled is a carbon."
+          ? "Drag to draw a bond. Every corner you leave unlabeled is a carbon."
           : `Tap where the ${tool.element} goes.`}
       </p>
     </div>

@@ -412,7 +412,7 @@ describe("round 3: what the judges asked for", () => {
   it("the end screen reports the learning, by how the clear went", () => {
     const clean = wrapReport(sample, { tries: 0, flawlessLost: false, hintsUsed: 0 });
     expect(clean.headline).toBe("No misses");
-    expect(clean.lines[0]).toMatch(/Nothing to look over/);
+    expect(clean.lines[0]).toMatch(/Every first pick right/);
     const second = wrapReport(sample, { tries: 1, flawlessLost: true, hintsUsed: 2 });
     expect(second.headline).toBe("Took 2 tries");
     expect(second.lines[0]).toMatch(/missed an idea on try 1/);

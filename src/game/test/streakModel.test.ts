@@ -84,7 +84,7 @@ describe("streakScreenModel, an unbroken run", () => {
 
   it("names no save, because nothing was saved", () => {
     expect(model.saved).toBeNull();
-    expect(model.line).toContain("A free rest day each week is already yours");
+    expect(model.line).toContain("one free rest day a week");
   });
 });
 

@@ -355,9 +355,20 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
             if sym == "C":
                 x, y = out(i, 8, theta)
             else:
+                # 6 Dec 2026 (orgo2-dec04, piece units-8-9): the charge sits upper right unless a bond leaves
+                # the atom that way (propanal's enolate drew its minus on the C-O bond); then upper left, then
+                # whichever corner is farthest from every bond.
                 x, y = at(i)
-                x += 9 if len(labels[-1]["t"]) == 1 else 13
-                y -= 6
+                w = 9 if len(labels[-1]["t"]) == 1 else 13
+                nbr = [math.atan2(ny - y, nx - x) for nx, ny in (at(n.GetIdx()) for n in a.GetNeighbors() if n.GetIdx() not in hidden)]
+
+                def clear(dx: float, dy: float) -> float:
+                    th = math.atan2(dy, dx)
+                    return min((abs((th - b + math.pi) % (2 * math.pi) - math.pi) for b in nbr), default=math.pi)
+                corners = [(w, -6.0), (-w, -6.0), (w, 6.0), (-w, 6.0)]
+                fine = [c for c in corners if clear(*c) >= math.radians(50)]
+                dx, dy = fine[0] if fine else max(corners, key=lambda c: clear(*c))
+                x, y = x + dx, y + dy
             labels.append({"x": r1(x), "y": r1(y + 4.5), "t": mark, "size": 13})
     rings = []
     for i in marks:
@@ -3421,14 +3432,17 @@ def inchi_of(smi: str) -> str:
 
 def draw(node: str, id: str, prompt: str, brief: str, visual: dict, answer: str, answer_name: str,
          why: str, look_at: str, explanation: str, provenance: str,
-         misses: list[tuple[str, str, str, str]], concepts: tuple[str, ...], level: int = 3) -> None:
+         misses: list[tuple[str, str, str, str]], concepts: tuple[str, ...], level: int = 3, charged: bool = False) -> None:
     """
     One "Draw it" entry, as scripts/u7_pools.py writes it. `answer` is the SMILES
     the model derived, graded on the standard InChI RDKit writes here, stereo
     off. misses: (id, SMILES, name, coach line), each a structure a student is
     likely to draw instead; every name is read back by OPSIN like any other.
-    Only neutral answers: whether the drawing tool grades charges is an open
-    owner question, so no enolate is ever a drawn answer.
+    Neutral answers by default. `charged` (5 Dec 2026, scripts/u9_dec04.py,
+    owner default Q11) lets a charged answer through only when every named
+    miss has its own standard InChI (the grader keeps /q and the H layer), at
+    least one miss is the neutral species, and src/game/test/u9Pools.test.ts
+    pins each miss wrong through beats/draw/grade.ts.
     """
     if id in IDS:
         fail(f"duplicate id {id}")
@@ -3441,7 +3455,10 @@ def draw(node: str, id: str, prompt: str, brief: str, visual: dict, answer: str,
         lint_copy(f"{id} {where}", text, CAPS["why"])
     smi = canon(answer)
     if any(a.GetFormalCharge() for a in mol(smi).GetAtoms()):
-        fail(f"{id}: a drawn answer must carry no charge")
+        if not charged:
+            fail(f"{id}: a drawn answer must carry no charge")
+        elif not any(not any(a.GetFormalCharge() for a in mol(canon(m)).GetAtoms()) for _, m, _, _ in misses):
+            fail(f"{id}: a charged answer needs a neutral named miss, so the charge check is pinned")
     check_name(smi, answer_name, id)
     key = inchi_of(smi)
     out_misses = []
@@ -4607,7 +4624,12 @@ def build() -> None:
     node_knoevenagel()
     node_reformatsky()
     node_directed()
+    # 5 Dec 2026 (orgo2-dec04, piece units-8-9): the enolate worked example and drawing, the directed aldol drawing
+    # and the chosen exam (scripts/u9_dec04.py). Before the quizzes, so the quiz molecule check sees them.
+    import u9_dec04
+    u9_dec04.build_all(sys.modules[__name__])
     quizzes()
+    u9_dec04.finish(sys.modules[__name__])
     check_names()
     for node, entries in POOLS.items():
         if not 6 <= len(entries) <= 12:
@@ -4690,6 +4712,9 @@ def emit_table(name: str, nodes: list[str], doc: str) -> list[str]:
 def emit() -> str:
     out = [HEADER, ladder_helpers()]
     out += emit_table("U9_POOLS", list(POOLS), "/** Lesson pools keyed by map node id (beats/practice/pools.ts). */")
+    import u9_dec04
+    out.append("/** The unit exam's sources, one list per stage, in lists beats/practice/pools.ts interleaves (UNIT-9-PLAN; scripts/u9_dec04.py). */")
+    out.append("export const U9_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze(" + ts(u9_dec04.EXAM_SOURCES) + ");" + chr(10))
     out.append("/** The drawing beside each MCQ, keyed by beat id. */")
     out.append("export const U9_VISUALS: Readonly<Record<string, McqVisual>> = " + ts(VISUALS) + ";\n")
     out.append("/** Drawn options, keyed by beat id then option id. All or nothing per beat. */")

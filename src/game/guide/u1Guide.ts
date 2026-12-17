@@ -147,7 +147,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "b",
     label: "Stage B",
-    title: "Adding to dienes",
+    title: "Diene addition",
     optional: false,
     checkpoint: "u1-quiz-b",
     lessons: [
@@ -353,7 +353,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "d",
     label: "Stage D",
-    title: "The Diels-Alder",
+    title: "Diels-Alder",
     optional: false,
     checkpoint: "u1-quiz-d",
     lessons: [

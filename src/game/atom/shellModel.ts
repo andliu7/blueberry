@@ -173,7 +173,7 @@ export function describeElectron(symbol: string, e: PlacedElectron): { heading: 
   }
   const order = e.order ?? 1;
   const share = order === 1 ? `the pair is shared, so ${symbol} counts this one as its own` : `the bond shares ${2 * order} electrons, and ${symbol} counts ${order} of them as its own`;
-  return { heading: `${where}, valence`, body: `In ${BOND_WORD[order] ?? "a bond"} to ${e.partner ?? "a neighbour"}: ${share}.` };
+  return { heading: `${where}, valence`, body: `In ${BOND_WORD[order] ?? "a bond"} to ${e.partner ?? "a neighbor"}: ${share}.` };
 }
 
 /** The formal charge line in two parts, so the sum can be kept on one line. */

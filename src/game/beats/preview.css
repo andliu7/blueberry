@@ -130,6 +130,196 @@
   padding-inline: 1.4rem;
 }
 
+/* ---- The intro (owner, 4 Dec 2026): today's list, how it works, keep in mind ----
+   One screen at 390 by 844: tight gaps, one drawing (the picture, r3), the refresher in a
+   reserved two-line slot so tapping a chip never pushes START down. */
+.lesson-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  animation: preview-pop 320ms cubic-bezier(0.35, 1.8, 0.35, 0.83) 60ms both;
+}
+.lesson-intro__learn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Plain bulleted lines, no border or card: these are things to read, and a
+   bordered row looked like an answer button (round 1 critic). Only the
+   keep-in-mind chips below are tappable. */
+.lesson-intro__learn li {
+  position: relative;
+  padding: 0.1rem 0 0.1rem 1.35rem;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--bb-foreground);
+}
+/* A small filled dot in the primary ink, where a number would imply an order. */
+.lesson-intro__learn li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: calc(0.1rem + 0.675em - 0.25rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--bb-primary);
+}
+.lesson-intro__part {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.lesson-intro__how {
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--bb-foreground);
+}
+.lesson-intro__keep {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+/* Outlined with a solid lip, as the answer chips are; pressed reads as picked. */
+.lesson-intro__chip {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  background: var(--bb-card);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--bb-foreground);
+  cursor: pointer;
+}
+.lesson-intro__chip:active {
+  transform: translateY(2px);
+}
+.lesson-intro__chip[aria-pressed="true"] {
+  border-color: var(--bb-primary);
+  color: var(--bb-primary-ink);
+}
+.lesson-intro__chip:focus-visible {
+  outline: 3px solid var(--bb-primary);
+  outline-offset: 2px;
+}
+.lesson-intro__refresher {
+  min-height: 2.6em;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--bb-muted-foreground);
+}
+.lesson-intro__refresher[data-open="true"] {
+  color: var(--bb-foreground);
+}
+
+/* ---- The intro picture (r3, beats/IntroScheme.tsx) ----
+   One row: start, the arrow with its reagent, product, on the near-white
+   scheme paper. Every structure is drawn at the lesson's one scale (--w is its
+   width in px at 390), and flex-shrink in proportion to that width keeps the
+   bonds equal if a narrower phone squeezes the row. The box holds --pic-h
+   while the drawings load, so nothing below moves. */
+.intro-pic {
+  --k: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: calc(var(--pic-h, 0) * var(--k) * 1px + 1rem);
+  padding: 0.5rem 0.6rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 16px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+}
+.intro-pic--card {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.intro-pic--card .scheme__figure {
+  max-height: 5.5rem;
+}
+.intro-pic__mol {
+  display: block;
+  flex: 0 1 calc(var(--w) * var(--k) * 1px);
+  min-width: 0;
+}
+.intro-pic__mol .ug-mol__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.intro-pic .ug-hi-ink {
+  color: var(--bb-primary);
+}
+.dark .intro-pic .ug-hi-ink {
+  color: var(--bb-primary-bright);
+}
+.intro-pic .ug-halo {
+  stroke: color-mix(in srgb, var(--bb-primary) 18%, var(--bb-card));
+}
+.dark .intro-pic .ug-halo {
+  stroke: color-mix(in srgb, var(--bb-primary) 48%, var(--bb-card));
+}
+.intro-pic .ug-badge {
+  fill: var(--bb-primary);
+}
+.intro-pic .ug-badge__sign {
+  stroke: #ffffff;
+}
+.intro-pic .ug-radical {
+  fill: var(--bb-primary);
+}
+.intro-pic__arrow {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 2.75rem;
+  max-width: 84px;
+  text-align: center;
+}
+.intro-pic__arrow svg {
+  display: block;
+  width: 100%;
+  height: 10px;
+}
+.intro-pic__reagent {
+  font-size: 0.75rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--bb-foreground);
+}
+.intro-pic__reagent--under {
+  color: var(--bb-muted-foreground);
+}
+.intro-pic__op {
+  flex: 0 0 auto;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--bb-muted-foreground);
+}
+@media (min-width: 768px) {
+  .intro-pic {
+    --k: 1.45;
+  }
+  .intro-pic__arrow {
+    max-width: 104px;
+  }
+  .intro-pic__reagent {
+    font-size: 0.82rem;
+  }
+}
+
 /* ---- The map the student builds ---- */
 .primer-map {
   display: flex;

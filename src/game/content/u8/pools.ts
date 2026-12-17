@@ -8466,6 +8466,1858 @@ export const U8_POOLS: UnitPools = {
       "placeholder": true
     },
     {
+      "id": "u8-syn-route-ketone",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u8-syn-route-ketone",
+          "node": "u8-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Make 1-phenylethan-1-one from benzoic acid in two steps. Pick each step's reagents.",
+          "brief": "One carbon comes in, and the C=O stays a ketone. Look for a reagent that adds only once.",
+          "start": "s0",
+          "goal": "s3",
+          "steps": 2,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Add carbons",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "co2",
+              "text": "CO₂",
+              "group": "ring"
+            },
+            {
+              "id": "nacn",
+              "text": "NaCN",
+              "group": "ring"
+            },
+            {
+              "id": "cuprate",
+              "text": "(CH₃)₂CuLi",
+              "group": "ring"
+            },
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "change"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "hydrol",
+              "text": "H₃O⁺, heat",
+              "group": "change"
+            },
+            {
+              "id": "socl2",
+              "text": "SOCl₂",
+              "group": "change"
+            },
+            {
+              "id": "meoh_h",
+              "text": "CH₃OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "meoh_py",
+              "text": "CH₃OH, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "nh3",
+              "text": "NH₃ (two equivalents)",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "O=C(O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 92.0,
+                    "y1": 31.8,
+                    "x2": 85.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 92.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 61.3,
+                    "x2": 35.0,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 61.4,
+                    "x2": 25.0,
+                    "y2": 44.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 44.1,
+                    "x2": 34.9,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 34.9,
+                    "y1": 26.7,
+                    "x2": 54.9,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 54.9,
+                    "y1": 26.7,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.9,
+                    "y": 31.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 95.0,
+                    "y": 66.3,
+                    "t": "OH",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "benzoic acid"
+            },
+            "s1": {
+              "smiles": "COC(=O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 60.2,
+                    "x2": 88.9,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 80.5,
+                    "y1": 55.4,
+                    "x2": 74.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 80.6,
+                    "y2": 32.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.0,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 27.4,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 27.8,
+                    "x2": 18.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 43.9,
+                    "x2": 27.3,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 60.1,
+                    "x2": 46.0,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.1,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.3,
+                    "y": 65.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 32.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "O=C(Cl)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 28.0,
+                    "y1": 31.9,
+                    "x2": 35.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 44.0,
+                    "x2": 28.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 26.7,
+                    "x2": 85.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 26.7,
+                    "x2": 95.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 95.0,
+                    "y1": 44.0,
+                    "x2": 85.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 61.3,
+                    "x2": 65.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 61.3,
+                    "x2": 55.0,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 25.0,
+                    "y": 66.3,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CC(=O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 95.0,
+                    "y1": 26.7,
+                    "x2": 85.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 92.0,
+                    "y2": 56.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 26.7,
+                    "x2": 35.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 26.7,
+                    "x2": 25.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 44.0,
+                    "x2": 35.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 61.3,
+                    "x2": 55.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 61.3,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 95.0,
+                    "y": 66.3,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "1-phenylethan-1-one"
+            },
+            "s4": {
+              "smiles": "CC(C)([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 21.4,
+                    "y1": 52.8,
+                    "x2": 38.6,
+                    "y2": 42.8
+                  },
+                  {
+                    "x1": 38.6,
+                    "y1": 42.8,
+                    "x2": 28.6,
+                    "y2": 25.5
+                  },
+                  {
+                    "x1": 38.6,
+                    "y1": 42.8,
+                    "x2": 38.7,
+                    "y2": 56.8
+                  },
+                  {
+                    "x1": 38.6,
+                    "y1": 42.8,
+                    "x2": 58.6,
+                    "y2": 42.7
+                  },
+                  {
+                    "x1": 58.6,
+                    "y1": 42.7,
+                    "x2": 68.7,
+                    "y2": 60.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 60.0,
+                    "x2": 88.7,
+                    "y2": 59.9
+                  },
+                  {
+                    "x1": 88.7,
+                    "y1": 59.9,
+                    "x2": 98.6,
+                    "y2": 42.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 98.6,
+                    "y1": 42.5,
+                    "x2": 88.6,
+                    "y2": 25.3
+                  },
+                  {
+                    "x1": 88.6,
+                    "y1": 25.3,
+                    "x2": 68.6,
+                    "y2": 25.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 25.3,
+                    "x2": 58.6,
+                    "y2": 42.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 38.7,
+                    "y": 67.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 47.7,
+                    "y": 61.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "NC(=O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 92.0,
+                    "y1": 31.9,
+                    "x2": 85.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 92.0,
+                    "y2": 56.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 26.7,
+                    "x2": 35.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 26.7,
+                    "x2": 25.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 44.0,
+                    "x2": 35.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 61.3,
+                    "x2": 55.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 61.3,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 95.0,
+                    "y": 31.7,
+                    "t": "NH_2",
+                    "size": 13
+                  },
+                  {
+                    "x": 95.0,
+                    "y": 66.3,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            }
+          },
+          "moves": {
+            "s2": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [
+                  "s3"
+                ]
+              },
+              "mem": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from an alkyl halide, and this molecule has no C-Br."
+              },
+              "h3o": {
+                "to": [
+                  "s0"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hydrol": {
+                "to": [
+                  "s0"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "socl2": {
+                "to": [],
+                "note": "These routes use SOCl₂ to turn a CO₂H into an acyl chloride, and this molecule has no CO₂H."
+              },
+              "meoh_h": {
+                "to": [
+                  "s1"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "meoh_py": {
+                "to": [
+                  "s1"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "nh3": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            },
+            "s0": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [],
+                "note": "The O-H protonates CH₃MgBr and destroys it before it can add."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from an alkyl halide, and this molecule has no C-Br."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here waits for workup: no anion to protonate."
+              },
+              "hydrol": {
+                "to": [],
+                "note": "Hot aqueous acid hydrolyses a nitrile or an acid derivative, and this molecule has none."
+              },
+              "socl2": {
+                "to": [
+                  "s2"
+                ]
+              },
+              "meoh_h": {
+                "to": [
+                  "s1"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Pyridine is a base. A CO₂H and methanol need an acid catalyst (Fischer) to make the ester."
+              },
+              "nh3": {
+                "to": [],
+                "note": "NH₃ takes the acid's proton and gives a salt, not the amide."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 2,
+            "s1": 3,
+            "s2": 1,
+            "s3": 0
+          },
+          "solutions": [
+            [
+              "socl2",
+              "cuprate"
+            ]
+          ],
+          "intended": [
+            "socl2",
+            "cuprate"
+          ]
+        }
+      },
+      "explanation": "SOCl₂ swaps the OH for Cl, giving benzoyl chloride. (CH₃)₂CuLi then swaps the Cl for CH₃ and stops at the ketone. CH₃MgBr would add a second CH₃ to that ketone.",
+      "provenance": "scripts/u8_pools.py: every step run through rule S (SOCl2) and rule G stopped after one substitution (the cuprate). OpenStax Organic Chemistry ch. 21, section 21.10 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard, its CO2 carboxylate and a Grignard's alkoxide or imine anion wait for H3O+; SN2 with cyanide wants a primary halide, a cuprate adds once to an acyl chloride only, and NH3 with a free acid gives the salt (the unit's flagged conventions). Accepted routes found by the model: 1.",
+      "placeholder": true
+    },
+    {
+      "id": "u8-syn-route-acid",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u8-syn-route-acid",
+          "node": "u8-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Make cyclopentanecarboxylic acid from bromocyclopentane in three steps. Pick each step.",
+          "brief": "Count the carbons at each end. Then look at what kind of carbon holds the Br.",
+          "start": "s0",
+          "goal": "s4",
+          "steps": 3,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Add carbons",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "co2",
+              "text": "CO₂",
+              "group": "ring"
+            },
+            {
+              "id": "nacn",
+              "text": "NaCN",
+              "group": "ring"
+            },
+            {
+              "id": "cuprate",
+              "text": "(CH₃)₂CuLi",
+              "group": "ring"
+            },
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "change"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "hydrol",
+              "text": "H₃O⁺, heat",
+              "group": "change"
+            },
+            {
+              "id": "socl2",
+              "text": "SOCl₂",
+              "group": "change"
+            },
+            {
+              "id": "meoh_h",
+              "text": "CH₃OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "meoh_py",
+              "text": "CH₃OH, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "nh3",
+              "text": "NH₃ (two equivalents)",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "BrC1CCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 40.7,
+                    "y1": 58.0,
+                    "x2": 52.8,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 52.8,
+                    "y1": 51.0,
+                    "x2": 71.1,
+                    "y2": 59.2
+                  },
+                  {
+                    "x1": 71.1,
+                    "y1": 59.2,
+                    "x2": 84.5,
+                    "y2": 44.3
+                  },
+                  {
+                    "x1": 84.5,
+                    "y1": 44.3,
+                    "x2": 74.5,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 74.5,
+                    "y1": 27.0,
+                    "x2": 54.9,
+                    "y2": 31.1
+                  },
+                  {
+                    "x1": 54.9,
+                    "y1": 31.1,
+                    "x2": 52.8,
+                    "y2": 51.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 35.5,
+                    "y": 66.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "bromocyclopentane"
+            },
+            "s1": {
+              "smiles": "[Br][Mg][CH]1CCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 32.0,
+                    "y1": 54.0,
+                    "x2": 39.0,
+                    "y2": 58.0
+                  },
+                  {
+                    "x1": 49.4,
+                    "y1": 58.0,
+                    "x2": 61.5,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 61.5,
+                    "y1": 51.0,
+                    "x2": 79.8,
+                    "y2": 59.2
+                  },
+                  {
+                    "x1": 79.8,
+                    "y1": 59.2,
+                    "x2": 93.1,
+                    "y2": 44.3
+                  },
+                  {
+                    "x1": 93.1,
+                    "y1": 44.3,
+                    "x2": 83.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 83.2,
+                    "y1": 27.0,
+                    "x2": 63.6,
+                    "y2": 31.1
+                  },
+                  {
+                    "x1": 63.6,
+                    "y1": 31.1,
+                    "x2": 61.5,
+                    "y2": 51.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 26.9,
+                    "y": 56.0,
+                    "t": "Br",
+                    "size": 13
+                  },
+                  {
+                    "x": 44.2,
+                    "y": 66.0,
+                    "t": "Mg",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "C1CCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 72.0,
+                    "y1": 57.6,
+                    "x2": 52.1,
+                    "y2": 59.8
+                  },
+                  {
+                    "x1": 52.1,
+                    "y1": 59.8,
+                    "x2": 43.9,
+                    "y2": 41.6
+                  },
+                  {
+                    "x1": 43.9,
+                    "y1": 41.6,
+                    "x2": 58.7,
+                    "y2": 28.2
+                  },
+                  {
+                    "x1": 58.7,
+                    "y1": 28.2,
+                    "x2": 76.1,
+                    "y2": 38.1
+                  },
+                  {
+                    "x1": 76.1,
+                    "y1": 38.1,
+                    "x2": 72.0,
+                    "y2": 57.6
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "O=C([O-])C1CCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 32.6,
+                    "y1": 31.9,
+                    "x2": 39.6,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 39.6,
+                    "y1": 44.0,
+                    "x2": 32.6,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 39.6,
+                    "y1": 44.0,
+                    "x2": 59.6,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 59.6,
+                    "y1": 44.0,
+                    "x2": 71.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 71.4,
+                    "y1": 60.2,
+                    "x2": 90.4,
+                    "y2": 54.1
+                  },
+                  {
+                    "x1": 90.4,
+                    "y1": 54.1,
+                    "x2": 90.4,
+                    "y2": 34.1
+                  },
+                  {
+                    "x1": 90.4,
+                    "y1": 34.1,
+                    "x2": 71.4,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 71.4,
+                    "y1": 27.9,
+                    "x2": 59.6,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 29.6,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 29.6,
+                    "y": 66.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 38.6,
+                    "y": 59.8,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "O=C(O)C1CCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 87.3,
+                    "y1": 56.1,
+                    "x2": 80.4,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 80.4,
+                    "y1": 44.0,
+                    "x2": 87.4,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 80.4,
+                    "y1": 44.0,
+                    "x2": 60.4,
+                    "y2": 43.9
+                  },
+                  {
+                    "x1": 60.4,
+                    "y1": 43.9,
+                    "x2": 48.7,
+                    "y2": 27.7
+                  },
+                  {
+                    "x1": 48.7,
+                    "y1": 27.7,
+                    "x2": 29.6,
+                    "y2": 33.8
+                  },
+                  {
+                    "x1": 29.6,
+                    "y1": 33.8,
+                    "x2": 29.6,
+                    "y2": 53.8
+                  },
+                  {
+                    "x1": 29.6,
+                    "y1": 53.8,
+                    "x2": 48.6,
+                    "y2": 60.0
+                  },
+                  {
+                    "x1": 48.6,
+                    "y1": 60.0,
+                    "x2": 60.4,
+                    "y2": 43.9
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 90.3,
+                    "y": 66.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 90.4,
+                    "y": 31.7,
+                    "t": "OH",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "cyclopentanecarboxylic acid"
+            }
+          },
+          "moves": {
+            "s0": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps by SN2, which in this unit needs a primary halide. This C-Br carbon is not primary."
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [],
+                "note": "CH₃MgBr needs a C=O or C≡N carbon to add to, and this molecule has none it reacts with here."
+              },
+              "mg": {
+                "to": [
+                  "s1"
+                ]
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here waits for workup: no anion to protonate."
+              },
+              "hydrol": {
+                "to": [],
+                "note": "Hot aqueous acid hydrolyses a nitrile or an acid derivative, and this molecule has none."
+              },
+              "socl2": {
+                "to": [],
+                "note": "These routes use SOCl₂ to turn a CO₂H into an acyl chloride, and this molecule has no CO₂H."
+              },
+              "meoh_h": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "nh3": {
+                "to": [],
+                "note": "NH₃ makes an amide from an acyl chloride or an ester, and this molecule has neither."
+              }
+            },
+            "s3": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [],
+                "note": "CH₃MgBr needs a C=O or C≡N carbon to add to, and this molecule has none it reacts with here."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from an alkyl halide, and this molecule has no C-Br."
+              },
+              "h3o": {
+                "to": [
+                  "s4"
+                ]
+              },
+              "hydrol": {
+                "to": [
+                  "s4"
+                ]
+              },
+              "socl2": {
+                "to": [],
+                "note": "SOCl₂ needs the free CO₂H. The carboxylate needs its workup first."
+              },
+              "meoh_h": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "nh3": {
+                "to": [],
+                "note": "NH₃ makes an amide from an acyl chloride or an ester, and this molecule has neither."
+              }
+            },
+            "s1": {
+              "co2": {
+                "to": [
+                  "s3"
+                ]
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [],
+                "note": "Two Grignard reagents do not react with each other."
+              },
+              "mg": {
+                "to": [],
+                "note": "This is already the Grignard reagent."
+              },
+              "h3o": {
+                "to": [
+                  "s2"
+                ],
+                "note": "Acid protonates the Grignard carbon, and the reagent is gone."
+              },
+              "hydrol": {
+                "to": [
+                  "s2"
+                ],
+                "note": "Acid protonates the Grignard carbon, and the reagent is gone."
+              },
+              "socl2": {
+                "to": [],
+                "note": "These routes use SOCl₂ to turn a CO₂H into an acyl chloride, and this molecule has no CO₂H."
+              },
+              "meoh_h": {
+                "to": [
+                  "s2"
+                ],
+                "note": "Methanol has an O-H that protonates the Grignard carbon, and the reagent is gone."
+              },
+              "meoh_py": {
+                "to": [
+                  "s2"
+                ],
+                "note": "Methanol has an O-H that protonates the Grignard carbon, and the reagent is gone."
+              },
+              "nh3": {
+                "to": [
+                  "s2"
+                ],
+                "note": "NH₃ has an N-H that protonates the Grignard carbon, and the reagent is gone."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 3,
+            "s1": 2,
+            "s3": 1,
+            "s4": 0
+          },
+          "solutions": [
+            [
+              "mg",
+              "co2",
+              "h3o"
+            ],
+            [
+              "mg",
+              "co2",
+              "hydrol"
+            ]
+          ],
+          "intended": [
+            "mg",
+            "co2",
+            "h3o"
+          ]
+        }
+      },
+      "explanation": "Mg turns the C-Br into a Grignard. CO₂ adds the sixth carbon and leaves the carboxylate. H₃O⁺, its own step, protonates it to the acid. Cyanide would need SN2 on a secondary carbon, which this unit does not use.",
+      "provenance": "scripts/u8_pools.py: every step run through the Grignard, carbonation and workup steps; NaCN refused on a secondary halide. OpenStax Organic Chemistry ch. 21, section 21.10 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard, its CO2 carboxylate and a Grignard's alkoxide or imine anion wait for H3O+; SN2 with cyanide wants a primary halide, a cuprate adds once to an acyl chloride only, and NH3 with a free acid gives the salt (the unit's flagged conventions). Accepted routes found by the model: 2.",
+      "placeholder": true
+    },
+    {
+      "id": "u8-syn-route-ester",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u8-syn-route-ester",
+          "node": "u8-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make methyl butanoate from 1-bromopropane in three steps. Pick each step's reagents.",
+          "brief": "Count the carbons: three from the start, one added, and one from the alcohol.",
+          "start": "s0",
+          "goal": "s6",
+          "steps": 3,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Add carbons",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "co2",
+              "text": "CO₂",
+              "group": "ring"
+            },
+            {
+              "id": "nacn",
+              "text": "NaCN",
+              "group": "ring"
+            },
+            {
+              "id": "cuprate",
+              "text": "(CH₃)₂CuLi",
+              "group": "ring"
+            },
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "change"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "hydrol",
+              "text": "H₃O⁺, heat",
+              "group": "change"
+            },
+            {
+              "id": "socl2",
+              "text": "SOCl₂",
+              "group": "change"
+            },
+            {
+              "id": "meoh_h",
+              "text": "CH₃OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "meoh_py",
+              "text": "CH₃OH, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "nh3",
+              "text": "NH₃ (two equivalents)",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "CCCBr",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 39.2,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 54.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "1-bromopropane"
+            },
+            "s1": {
+              "smiles": "CCCC#N",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 54.0,
+                    "x2": 77.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 44.0,
+                    "x2": 60.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 44.0,
+                    "x2": 30.5,
+                    "y2": 37.0,
+                    "order": 3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.4,
+                    "y": 39.0,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CC[CH2][Mg][Br]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 47.9,
+                    "y2": 42.0
+                  },
+                  {
+                    "x1": 37.5,
+                    "y1": 42.0,
+                    "x2": 30.6,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 42.7,
+                    "y": 44.0,
+                    "t": "Mg",
+                    "size": 13
+                  },
+                  {
+                    "x": 25.4,
+                    "y": 54.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CCCC(=O)O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.1,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 77.3,
+                    "y2": 34.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 89.4,
+                    "y2": 55.9
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 33.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.6,
+                    "y": 63.9,
+                    "t": "OH",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CCCC(C)=[N-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.1,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 94.6,
+                    "y2": 58.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 77.3,
+                    "y2": 34.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 33.9,
+                    "t": "N",
+                    "size": 13
+                  },
+                  {
+                    "x": 86.3,
+                    "y": 27.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "CCCC(=O)Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.0,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 35.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 89.4,
+                    "y2": 56.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 34.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.6,
+                    "y": 64.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "CCCC(=O)OC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 80.0,
+                    "y": 66.3,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "methyl butanoate"
+            }
+          },
+          "moves": {
+            "s0": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [
+                  "s1"
+                ]
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [],
+                "note": "CH₃MgBr needs a C=O or C≡N carbon to add to, and this molecule has none it reacts with here."
+              },
+              "mg": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here waits for workup: no anion to protonate."
+              },
+              "hydrol": {
+                "to": [],
+                "note": "Hot aqueous acid hydrolyses a nitrile or an acid derivative, and this molecule has none."
+              },
+              "socl2": {
+                "to": [],
+                "note": "These routes use SOCl₂ to turn a CO₂H into an acyl chloride, and this molecule has no CO₂H."
+              },
+              "meoh_h": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "nh3": {
+                "to": [],
+                "note": "NH₃ makes an amide from an acyl chloride or an ester, and this molecule has neither."
+              }
+            },
+            "s1": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from an alkyl halide, and this molecule has no C-Br."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here waits for workup: no anion to protonate."
+              },
+              "hydrol": {
+                "to": [
+                  "s3"
+                ]
+              },
+              "socl2": {
+                "to": [],
+                "note": "These routes use SOCl₂ to turn a CO₂H into an acyl chloride, and this molecule has no CO₂H."
+              },
+              "meoh_h": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "nh3": {
+                "to": [],
+                "note": "NH₃ makes an amide from an acyl chloride or an ester, and this molecule has neither."
+              }
+            },
+            "s3": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [],
+                "note": "The O-H protonates CH₃MgBr and destroys it before it can add."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from an alkyl halide, and this molecule has no C-Br."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here waits for workup: no anion to protonate."
+              },
+              "hydrol": {
+                "to": [],
+                "note": "Hot aqueous acid hydrolyses a nitrile or an acid derivative, and this molecule has none."
+              },
+              "socl2": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "meoh_h": {
+                "to": [
+                  "s6"
+                ]
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Pyridine is a base. A CO₂H and methanol need an acid catalyst (Fischer) to make the ester."
+              },
+              "nh3": {
+                "to": [],
+                "note": "NH₃ takes the acid's proton and gives a salt, not the amide."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 3,
+            "s1": 2,
+            "s2": 3,
+            "s3": 1,
+            "s6": 0
+          },
+          "solutions": [
+            [
+              "nacn",
+              "hydrol",
+              "meoh_h"
+            ]
+          ],
+          "intended": [
+            "nacn",
+            "hydrol",
+            "meoh_h"
+          ]
+        }
+      },
+      "explanation": "NaCN adds the fourth carbon by SN2 on the primary C-Br. Hot H₃O⁺ turns the C≡N into CO₂H, giving butanoic acid. Methanol with acid then makes the methyl ester (Fischer). Mg then CO₂ also adds the fourth carbon, but that route needs a workup step, so it takes four.",
+      "provenance": "scripts/u8_pools.py: every step run through the SN2, nitrile hydrolysis, Fischer, Grignard, carbonation and workup steps; three steps is the model's shortest route. OpenStax Organic Chemistry ch. 21, section 21.10 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard, its CO2 carboxylate and a Grignard's alkoxide or imine anion wait for H3O+; SN2 with cyanide wants a primary halide, a cuprate adds once to an acyl chloride only, and NH3 with a free acid gives the salt (the unit's flagged conventions). Accepted routes found by the model: 1.",
+      "placeholder": true
+    },
+    {
       "id": "u8-syn-draw",
       "item": {
         "kind": "draw",
@@ -8671,6 +10523,871 @@ export const U8_POOLS: UnitPools = {
       },
       "explanation": "Two steps, each already met alone. SOCl₂ lifts the acid to 2-phenylacetyl chloride, and (CH₃)₂CuLi replaces the Cl with a methyl and stops at the ketone, 1-phenylpropan-2-one.",
       "provenance": "scripts/u8_pools.py: rule S with Cl, then rule G stopped after substitution. OpenStax Organic Chemistry ch. 21, section 21.10 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: a cuprate adds once to an acyl chloride and stops at the ketone.",
+      "placeholder": true
+    },
+    {
+      "id": "u8-syn-route-amide",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u8-syn-route-amide",
+          "node": "u8-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make butanamide from 1-bromopropane in four steps. Pick each step's reagents.",
+          "brief": "Count the carbons, then work back from the amide one step at a time.",
+          "start": "s0",
+          "goal": "s9",
+          "steps": 4,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Add carbons",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "co2",
+              "text": "CO₂",
+              "group": "ring"
+            },
+            {
+              "id": "nacn",
+              "text": "NaCN",
+              "group": "ring"
+            },
+            {
+              "id": "cuprate",
+              "text": "(CH₃)₂CuLi",
+              "group": "ring"
+            },
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "change"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "hydrol",
+              "text": "H₃O⁺, heat",
+              "group": "change"
+            },
+            {
+              "id": "socl2",
+              "text": "SOCl₂",
+              "group": "change"
+            },
+            {
+              "id": "meoh_h",
+              "text": "CH₃OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "meoh_py",
+              "text": "CH₃OH, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "nh3",
+              "text": "NH₃ (two equivalents)",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "CCCBr",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 39.2,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 54.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "1-bromopropane"
+            },
+            "s1": {
+              "smiles": "CCCC#N",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 54.0,
+                    "x2": 77.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 44.0,
+                    "x2": 60.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 44.0,
+                    "x2": 30.5,
+                    "y2": 37.0,
+                    "order": 3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 25.4,
+                    "y": 39.0,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CC[CH2][Mg][Br]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 47.9,
+                    "y2": 42.0
+                  },
+                  {
+                    "x1": 37.5,
+                    "y1": 42.0,
+                    "x2": 30.6,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 42.7,
+                    "y": 44.0,
+                    "t": "Mg",
+                    "size": 13
+                  },
+                  {
+                    "x": 25.4,
+                    "y": 54.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CCCC(=O)O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.1,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 77.3,
+                    "y2": 34.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 89.4,
+                    "y2": 55.9
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 33.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.6,
+                    "y": 63.9,
+                    "t": "OH",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CCCC(C)=[N-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.1,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 94.6,
+                    "y2": 58.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 77.3,
+                    "y2": 34.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 33.9,
+                    "t": "N",
+                    "size": 13
+                  },
+                  {
+                    "x": 86.3,
+                    "y": 27.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "CCCC(=O)Cl",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.0,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 35.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 89.4,
+                    "y2": 56.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 34.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.6,
+                    "y": 64.0,
+                    "t": "Cl",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "CCCC(=O)OC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 80.0,
+                    "y": 66.3,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "CCCC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.1,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 94.6,
+                    "y2": 58.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 77.3,
+                    "y2": 34.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 33.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "CCCC(C)(C)[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 57.7,
+                    "x2": 42.7,
+                    "y2": 47.7
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 47.7,
+                    "x2": 60.0,
+                    "y2": 57.7
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 57.7,
+                    "x2": 77.3,
+                    "y2": 47.6
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 47.6,
+                    "x2": 87.3,
+                    "y2": 30.3
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 47.6,
+                    "x2": 94.6,
+                    "y2": 57.6
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 47.6,
+                    "x2": 70.3,
+                    "y2": 35.5
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 67.3,
+                    "y": 35.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 76.3,
+                    "y": 28.8,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "CCCC(N)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.1,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 89.4,
+                    "y2": 55.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 77.3,
+                    "y2": 34.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.6,
+                    "y": 63.9,
+                    "t": "NH_2",
+                    "size": 13
+                  },
+                  {
+                    "x": 77.3,
+                    "y": 33.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "butanamide"
+            }
+          },
+          "moves": {
+            "s0": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [
+                  "s1"
+                ]
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [],
+                "note": "CH₃MgBr needs a C=O or C≡N carbon to add to, and this molecule has none it reacts with here."
+              },
+              "mg": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here waits for workup: no anion to protonate."
+              },
+              "hydrol": {
+                "to": [],
+                "note": "Hot aqueous acid hydrolyses a nitrile or an acid derivative, and this molecule has none."
+              },
+              "socl2": {
+                "to": [],
+                "note": "These routes use SOCl₂ to turn a CO₂H into an acyl chloride, and this molecule has no CO₂H."
+              },
+              "meoh_h": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "nh3": {
+                "to": [],
+                "note": "NH₃ makes an amide from an acyl chloride or an ester, and this molecule has neither."
+              }
+            },
+            "s1": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from an alkyl halide, and this molecule has no C-Br."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here waits for workup: no anion to protonate."
+              },
+              "hydrol": {
+                "to": [
+                  "s3"
+                ]
+              },
+              "socl2": {
+                "to": [],
+                "note": "These routes use SOCl₂ to turn a CO₂H into an acyl chloride, and this molecule has no CO₂H."
+              },
+              "meoh_h": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "nh3": {
+                "to": [],
+                "note": "NH₃ makes an amide from an acyl chloride or an ester, and this molecule has neither."
+              }
+            },
+            "s5": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mem": {
+                "to": [
+                  "s8"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from an alkyl halide, and this molecule has no C-Br."
+              },
+              "h3o": {
+                "to": [
+                  "s3"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hydrol": {
+                "to": [
+                  "s3"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "socl2": {
+                "to": [],
+                "note": "These routes use SOCl₂ to turn a CO₂H into an acyl chloride, and this molecule has no CO₂H."
+              },
+              "meoh_h": {
+                "to": [
+                  "s6"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "meoh_py": {
+                "to": [
+                  "s6"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "nh3": {
+                "to": [
+                  "s9"
+                ]
+              }
+            },
+            "s3": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [],
+                "note": "The O-H protonates CH₃MgBr and destroys it before it can add."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from an alkyl halide, and this molecule has no C-Br."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here waits for workup: no anion to protonate."
+              },
+              "hydrol": {
+                "to": [],
+                "note": "Hot aqueous acid hydrolyses a nitrile or an acid derivative, and this molecule has none."
+              },
+              "socl2": {
+                "to": [
+                  "s5"
+                ]
+              },
+              "meoh_h": {
+                "to": [
+                  "s6"
+                ]
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Pyridine is a base. A CO₂H and methanol need an acid catalyst (Fischer) to make the ester."
+              },
+              "nh3": {
+                "to": [],
+                "note": "NH₃ takes the acid's proton and gives a salt, not the amide."
+              }
+            },
+            "s6": {
+              "co2": {
+                "to": [],
+                "note": "CO₂ needs a carbon nucleophile such as a Grignard, and this molecule is not one."
+              },
+              "nacn": {
+                "to": [],
+                "note": "Cyanide swaps out a halide by SN2, and this molecule has no C-Br."
+              },
+              "cuprate": {
+                "to": [],
+                "note": "(CH₃)₂CuLi swaps the Cl of an acyl chloride for CH₃, and this molecule has no acyl chloride."
+              },
+              "mem": {
+                "to": [
+                  "s8"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from an alkyl halide, and this molecule has no C-Br."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here waits for workup: no anion to protonate."
+              },
+              "hydrol": {
+                "to": [
+                  "s3"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "socl2": {
+                "to": [],
+                "note": "These routes use SOCl₂ to turn a CO₂H into an acyl chloride, and this molecule has no CO₂H."
+              },
+              "meoh_h": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "meoh_py": {
+                "to": [],
+                "note": "Methanol makes an ester from a CO₂H or an acyl chloride, and this molecule has neither."
+              },
+              "nh3": {
+                "to": [
+                  "s9"
+                ]
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 4,
+            "s1": 3,
+            "s2": 4,
+            "s3": 2,
+            "s5": 1,
+            "s6": 1,
+            "s9": 0
+          },
+          "solutions": [
+            [
+              "nacn",
+              "hydrol",
+              "socl2",
+              "nh3"
+            ],
+            [
+              "nacn",
+              "hydrol",
+              "meoh_h",
+              "nh3"
+            ]
+          ],
+          "intended": [
+            "nacn",
+            "hydrol",
+            "socl2",
+            "nh3"
+          ]
+        }
+      },
+      "explanation": "NaCN adds the fourth carbon by SN2. Hot H₃O⁺ turns the C≡N into CO₂H. SOCl₂ climbs to the acyl chloride, and NH₃ swaps its Cl for NH₂. CH₃OH with acid then NH₃ also works: the methyl ester swaps its OCH₃ for NH₂. NH₃ on the acid itself only takes the proton and gives a salt. Mg then CO₂ also adds the carbon, but with its workup that route needs five steps.",
+      "provenance": "scripts/u8_pools.py: every step run through the SN2, nitrile hydrolysis, rule S, amide formation, ester aminolysis, Grignard, carbonation and workup steps; four steps is the model's shortest route, two routes accepted. OpenStax Organic Chemistry ch. 21, section 21.10 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard, its CO2 carboxylate and a Grignard's alkoxide or imine anion wait for H3O+; SN2 with cyanide wants a primary halide, a cuprate adds once to an acyl chloride only, and NH3 with a free acid gives the salt (the unit's flagged conventions). Accepted routes found by the model: 2.",
       "placeholder": true
     },
   ],
@@ -9801,6 +12518,40 @@ export const U8_TEST_ONLY: UnitPools = {
     },
   ],
 };
+
+/** The unit exam's sources, one list per stage, in lists beats/practice/pools.ts interleaves (UNIT-8-PLAN; scripts/u8_dec04.py). */
+export const U8_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze([
+  [
+    "u8-acd-why-bicarb",
+    "u8-qa-down",
+    "u8-qa-space-u2-keq",
+    "u8-acd-draw"
+  ],
+  [
+    "u8-acl-next",
+    "u8-anh-aspirin",
+    "u8-qb-space-ladder",
+    "u8-all-two"
+  ],
+  [
+    "u8-fis-retro",
+    "u8-hyd-fat",
+    "u8-tre-biodiesel",
+    "u8-qc-arrows"
+  ],
+  [
+    "u8-amh-peptide",
+    "u8-nit-grignard",
+    "u8-dec-ring-acid"
+  ],
+  [
+    "u8-dib-ox",
+    "u8-org-retro",
+    "u8-gil-retro",
+    "u8-syn-start",
+    "u8-syn-route-ester"
+  ]
+]);
 
 /** The drawing beside each MCQ, keyed by beat id. */
 export const U8_VISUALS: Readonly<Record<string, McqVisual>> = {

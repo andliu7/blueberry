@@ -63,6 +63,8 @@ function idOf(entry: PoolEntry): string {
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route, 5 Dec 2026) are written by scripts/u3_pools.py only
+      throw new Error("unexpected route item in this unit pool");
     case "draw":
       return entry.item.beat.id;
   }

@@ -32,6 +32,14 @@ export const LESSON_TRAINERS: Readonly<Record<string, LessonTrainerLink>> = Obje
    */
   "u1-x2": { kind: "sequence", id: "seq-diene-br2" },
   "u1-da": { kind: "reaction", id: "diels-alder" },
+  /*
+   * Orgo II, 10 Dec 2026 (orgo2-dec04 round 3): the same pattern outside Unit 1.
+   * Round 2 pointed these two map links straight at the new sequences, so START
+   * skipped the lesson (the pinacol worked example, the benzyne drawing and both
+   * pools). The map links are beats again; the lesson's produce step ends here.
+   */
+  "u4-benzyne": { kind: "sequence", id: "seq-benzyne" },
+  "u5-pinacol": { kind: "sequence", id: "seq-pinacol" },
 });
 
 /** The trainer a node's lesson ends on, or undefined when it has none here. */

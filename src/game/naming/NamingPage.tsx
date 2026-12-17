@@ -145,9 +145,9 @@ export default function NamingPage() {
       <main className="gl-main nm-main">
         <section className="nm-sec" aria-labelledby="nm-built">
           <h2 id="nm-built" className="nm-h">
-            How a name is built
+            Parts of a name
           </h2>
-          <p className="nm-p">Every name is the same four parts, read from the structure in this order.</p>
+          <p className="nm-p">Every name has the same four parts, in this order.</p>
           <ol className="nm-parts">
             <li>
               <b>Prefixes</b>
@@ -176,7 +176,7 @@ export default function NamingPage() {
 
         <section className="nm-sec" aria-labelledby="nm-priority">
           <h2 id="nm-priority" className="nm-h">
-            Which group is primary
+            Group priority
           </h2>
           <p className="nm-p">Highest on this list wins and gives the ending. Everything below it on the list is named as a prefix. One worked example for each, top to bottom.</p>
           <ol className="nm-groups">
@@ -211,10 +211,10 @@ export default function NamingPage() {
 
         <section className="nm-sec" aria-labelledby="nm-ab">
           <h2 id="nm-ab" className="nm-h">
-            Acid-base, with the pKa reasoning
+            Acid-base
           </h2>
           <p className="nm-p nm-callout">{ACID_BASE_RULE}</p>
-          <p className="nm-p nm-small">The pKa numbers are from your own pKa table in Settings, so they match the Glossary.</p>
+          <p className="nm-p nm-small">pKa numbers come from your table in Settings.</p>
           {ACID_BASE.map((topic) => (
             <article key={topic.key} className="nm-topic">
               <h3 className="nm-h3">{topic.title}</h3>

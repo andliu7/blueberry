@@ -34,7 +34,9 @@
 
 import { mcqCardOffer, type McqCardOffer } from "./card";
 import { gradeMcq, type McqReveal } from "./grade";
-import { hintOptionId } from "./hint";
+import { hintLadderFor, hintOptionId, hintRung, type HintRung } from "./hint";
+import { atomChoices } from "./atomPick";
+import type { McqVisual } from "./mcqFigures";
 import { beatAllowedAt, declaredLevel, type BeatResult, type MasteryLevel, type McqBeat } from "../types";
 
 /**
@@ -70,6 +72,11 @@ export interface McqSession {
    * advance. Optional so a session written as a literal needs no change.
    */
   readonly hintUsed?: true;
+  /**
+   * Set once the hint animation has been opened on the beat on screen (the
+   * second rung of a hint ladder, hint.ts), cleared by advance.
+   */
+  readonly hintShown?: true;
 }
 
 /**
@@ -160,6 +167,26 @@ export function takeHint(session: McqSession): McqSession {
   return { ...session, hintUsed: true, selectedId: session.selectedId === out ? null : session.selectedId };
 }
 
+/**
+ * Press "Show me" on the beat on screen: the second rung of a hint ladder.
+ * Only after the first press, only on a question whose ladder has an
+ * animation, and never after the answer is in. It records that the animation
+ * was opened and changes nothing else: the answer was already marked hinted
+ * by the first press, and that is the whole cost (hint.ts).
+ */
+export function showHintAnimation(session: McqSession): McqSession {
+  if (isRevealed(session) || session.hintUsed !== true || session.hintShown === true) return session;
+  const beat = currentBeat(session);
+  if (beat === null || hintLadderFor(beat.id)?.animation === undefined) return session;
+  return { ...session, hintShown: true };
+}
+
+/** Where the beat on screen stands on its hint (hint.ts hintRung), or "none" when the run is over. */
+export function hintRungOf(session: McqSession): HintRung {
+  const beat = currentBeat(session);
+  return beat === null ? "none" : hintRung(beat.id, session.hintUsed === true, session.hintShown === true);
+}
+
 /** The option Hint greyed out on the beat on screen, or null before Hint. */
 export function ruledOutId(session: McqSession): string | null {
   if (session.hintUsed !== true) return null;
@@ -228,7 +255,7 @@ export function commitPick(session: McqSession, input: McqCommitInput): McqCommi
  */
 export function advance(session: McqSession): McqSession {
   if (!isRevealed(session)) return session;
-  const { hintUsed: _spent, ...rest } = session;
+  const { hintUsed: _spent, hintShown: _seen, ...rest } = session;
   return { ...rest, index: session.index + 1, selectedId: null, reveal: null };
 }
 
@@ -398,4 +425,122 @@ export function isReported(session: McqSession): boolean {
  */
 export function commitLabel(session: McqSession): string {
   return isRevealed(session) ? "Continue" : "Check";
+}
+
+/* ------------------------------------------------------------------ */
+/* Tap to grade: number answers                                        */
+/* ------------------------------------------------------------------ */
+
+/** The most number chips one row holds at a phone width without scrolling. */
+const MAX_NUMBER_CHIPS = 5;
+/** A whole or decimal number, signed or not, and nothing else: "5", "12", "-1", "1.5". */
+const BARE_NUMBER = /^[+\-−]?\d+(\.\d+)?$/;
+
+/** True when an option's text is just a short number, with no words or units. */
+export function isBareNumber(text: string): boolean {
+  const trimmed = text.trim();
+  return trimmed.length <= 4 && BARE_NUMBER.test(trimmed);
+}
+
+/**
+ * Whether this question is answered by ONE tap, with no Check press.
+ *
+ * Owner direction, 13 Dec 2026: when every option is a bare number ("5", "6",
+ * "7") the screen draws one row of big round number chips, and tapping a chip
+ * picks and grades at once. Every other question keeps pick, then press.
+ *
+ * WHY THIS DOES NOT REOPEN THE MIS-TAP DEFECT the header describes. That
+ * defect was a scroll fling landing on a full-width row in a list that
+ * scrolls. Number chips are large round targets in a single row that never
+ * scrolls, with gaps between them, so a stray scroll touch has nothing to land
+ * on. The rule is deliberately narrow: one option with a word in it and the
+ * whole question goes back to pick, then press.
+ *
+ * McqBeatView.tsx reads this to choose the chip row and to leave Check out;
+ * McqRunner.tsx reads it (through tapToGrade below) to grade on the tap.
+ */
+export function isTapToGrade(beat: McqBeat): boolean {
+  return (
+    beat.options.length >= 2 &&
+    beat.options.length <= MAX_NUMBER_CHIPS &&
+    beat.options.every((option) => isBareNumber(option.text))
+  );
+}
+
+/**
+ * One tap on a number chip: pick it and commit it in the same act.
+ *
+ * Returns null, and grades nothing, when the question on screen is not a
+ * tap-to-grade one, when the answer is already in, or when the tapped option
+ * cannot be picked (Hint greyed it out, or the beat does not carry it). It
+ * goes through selectOption and commitPick, so commitPick is still the only
+ * door to the grader and to the mistake card.
+ */
+export function tapToGrade(session: McqSession, optionId: string, input: McqCommitInput): McqCommit | null {
+  const beat = currentBeat(session);
+  if (beat === null || !isTapToGrade(beat) || isRevealed(session)) return null;
+  const picked = selectOption(session, optionId);
+  if (picked.selectedId !== optionId) return null;
+  return commitPick(picked, input);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tap the atom: answers that are atoms on the drawing                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Whether this question is answered by tapping an atom on its drawing.
+ *
+ * Owner direction, 14 Dec 2026: for "which OH would close the ring" the
+ * student selects the exact atom on the molecule and then confirms. True
+ * when the question's drawing carries an atom for every option (atomPick.ts
+ * has the rule and the reading order). `visual` is the question's drawing,
+ * handed in by the caller (mcqFigures.ts mcqVisualFor) so this file stays free
+ * of the content tables.
+ *
+ * IT IS NEVER TAP-TO-GRADE. A marker is a small target on a picture, exactly
+ * the kind of thing a stray touch lands on, so a tap only selects (selectOption)
+ * and Check commits (commitPick), like every word question. A question that
+ * could be read both ways (bare-number options AND atoms) is an atom question:
+ * the atoms are the more specific authoring, and McqRunner.tsx asks this first.
+ *
+ * McqBeatView.tsx reads it to draw the markers in place of the option list.
+ */
+export function isAtomPick(beat: McqBeat, visual: McqVisual | null): boolean {
+  return atomChoices(beat, visual) !== null;
+}
+
+/* ------------------------------------------------------------------ */
+/* The idle nudge and the "again" label                                */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The one line of help a student sees after sitting idle on an unanswered
+ * question (McqBeatView.tsx shows it under the question, in small grey type).
+ * It replaced a boxed how-to line that was always on screen; owner direction,
+ * 13 Dec 2026. A tap-to-grade question has no Check to press, so its line
+ * does not mention one. A tap-the-atom question (`atomPick`, from isAtomPick
+ * above) says where the answers are: on the drawing.
+ */
+export function idleNudge(beat: McqBeat, atomPick = false): string {
+  if (atomPick) return "Tap an atom, then press Check.";
+  return isTapToGrade(beat) ? "Tap an answer." : "Pick an answer, then press Check.";
+}
+
+/** The small label above a question that has come back after a miss. */
+export const RETRY_LABEL = "Trying this one again";
+
+/**
+ * Whether the question on screen is one the student already missed and is now
+ * being served again. That happens in one place: the lesson's recycle pass
+ * (BeatRunner.tsx) replays the missed quick questions once and hands their ids
+ * in as `missedBefore`. A miss recorded earlier in this same run counts too,
+ * for a caller that lists a beat twice.
+ */
+export function isRetryOfMiss(session: McqSession, missedBefore: readonly string[] = []): boolean {
+  const beat = currentBeat(session);
+  if (beat === null) return false;
+  if (missedBefore.includes(beat.id)) return true;
+  const earlier = isRevealed(session) ? session.results.slice(0, -1) : session.results;
+  return earlier.some((result) => result.beatId === beat.id && !isRight(result));
 }

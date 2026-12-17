@@ -91,6 +91,7 @@ export const SECTION_CARD_COUNTS: Readonly<Record<string, number>> = {
   "u5-alkoxymerc": 6,
   "u5-cleavage": 6,
   "u5-epoxidation": 5,
+  "u5-sharpless": 4,
   "u5-ep-base": 6,
   "u5-ep-acid": 5,
   "u5-syn-diol": 6,
@@ -204,7 +205,20 @@ export const SECTION_CARD_COUNTS: Readonly<Record<string, number>> = {
   "u10-diazo-sub": 7,
   "u10-azo": 5,
   "u10-diazo-route": 5,
-  "u10-retro": 8
+  "u10-retro": 8,
+  "u13-fischer": 8,
+  "u13-hemiacetal": 4,
+  "u13-anomers": 3,
+  "u13-mutarotation": 2,
+  "u13-glycoside": 4,
+  "u13-protect": 4,
+  "u13-reduction": 4,
+  "u13-kiliani": 4,
+  "u13-wohl": 3,
+  "u13-oxidation": 5,
+  "u13-tests": 3,
+  "u13-osazone": 4,
+  "u13-periodic": 4
 };
 
 export const SECTION_UNIT_LESSONS: Readonly<Record<string, readonly string[]>> = {
@@ -305,6 +319,7 @@ export const SECTION_UNIT_LESSONS: Readonly<Record<string, readonly string[]>> =
     "u5-alkoxymerc",
     "u5-cleavage",
     "u5-epoxidation",
+    "u5-sharpless",
     "u5-ep-base",
     "u5-ep-acid",
     "u5-syn-diol",
@@ -429,5 +444,20 @@ export const SECTION_UNIT_LESSONS: Readonly<Record<string, readonly string[]>> =
     "u10-azo",
     "u10-diazo-route",
     "u10-retro"
+  ],
+  "u13": [
+    "u13-fischer",
+    "u13-hemiacetal",
+    "u13-anomers",
+    "u13-mutarotation",
+    "u13-glycoside",
+    "u13-protect",
+    "u13-reduction",
+    "u13-kiliani",
+    "u13-wohl",
+    "u13-oxidation",
+    "u13-tests",
+    "u13-osazone",
+    "u13-periodic"
   ]
 };

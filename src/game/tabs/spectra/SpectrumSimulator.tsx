@@ -823,7 +823,7 @@ export default function SpectrumSimulator() {
             <strong>Check the shift ranges.</strong> Select each signal on 1H and 13C and read the handout ranges that overlap it.
           </li>
           <li>
-            <strong>Count and split.</strong> The integrations should add up to the H in the formula; the splitting tells you the neighbours (n + 1).
+            <strong>Count and split.</strong> The integrations should add up to the H in the formula; the splitting tells you the neighbors (n + 1).
           </li>
         </ol>
       </section>

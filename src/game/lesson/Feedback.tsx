@@ -46,11 +46,11 @@ export function feedbackHeadline(result: GradingResult): string {
     case "correct":
       return "That is it.";
     case "matched_distractor":
-      return "Not yet. This is a common wrong turn.";
+      return "Not yet. A common mistake.";
     case "named_cause":
       return curriculumCause(result.cause).specificity === "notation"
         ? "Right chemistry. The notation slipped."
-        : "Close, and there is one idea to check.";
+        : "Close. One idea to check.";
     case "unmatched_wrong":
       return "Not yet. This answer is new to us.";
     case "indeterminate":
@@ -98,7 +98,7 @@ export function FeedbackBody({ result }: { readonly result: GradingResult }) {
               about it, or look at the solution below.
             </>
           ) : (
-            <>Look at the solution below, and the worked step it turns on.</>
+            <>See the solution below.</>
           )}
         </p>
       );

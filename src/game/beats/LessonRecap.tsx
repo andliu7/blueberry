@@ -10,9 +10,14 @@
  *      (priming.ts revisitVerdict). A wrong call gets the answer and the
  *      lesson's why at once; a right call can still ask for it with "Ask for
  *      feedback". Skipped when they skipped the prediction.
- *   2. REBUILD THE MAP. The concept map they read before the lesson, now with
- *      gaps: they tap the ideas back in order. Before the lesson that order
- *      was a guess; after it, it is retrieval.
+ *   2. REBUILD THE MAP. The lesson's ideas as a concept map with gaps: they
+ *      tap the ideas back in order. Since 4 Dec 2026 the preview no longer
+ *      shows this map (the intro screen replaced it, owner), but the intro's
+ *      "Today you'll learn" list is made of these ideas (the first four) for
+ *      every lesson that has a recap (scripts/gen_lesson_intro.py takes a
+ *      priming lesson's idea labels), so the student puts back in order the
+ *      items they were told they'd learn.
+ *      Lessons with no priming row have no guess and no recap.
  *
  * ONE FRAME WITH THE LESSON (owner: the old ending "wasn't very cohesive and
  * didn't really match"). Both steps wear the question screen's parts: the X
@@ -92,7 +97,7 @@ export function LessonRecap({ node, priming, picked, reducedMotion, onDone }: Le
   const stepsDone = (canRevisit && (checked || phase === "map") ? 1 : 0) + (built ? 1 : 0);
 
   const coachLine =
-    phase === "guess" ? "Here was your prediction from the start of the lesson." : "Last step: the map you saw before the lesson.";
+    phase === "guess" ? "Your prediction from the start of the lesson." : "Last step: put today's ideas back in order.";
 
   return (
     <div className="beat-runner lesson-preview lesson-recap" data-recap={node} data-phase={phase} data-motion={reducedMotion ? "reduced" : "full"}>
@@ -168,7 +173,7 @@ export function LessonRecap({ node, priming, picked, reducedMotion, onDone }: Le
             <>
               <div>
                 <h1 id="lesson-recap-head" className="bb-h1 text-bb-foreground">
-                  Rebuild the map
+                  Put today's ideas in order
                 </h1>
                 <p className="mt-2 text-scale-sm text-bb-muted-foreground">
                   Tap the ideas back in, top to bottom. The words on each arrow tell you what comes next.
@@ -211,7 +216,7 @@ export function LessonRecap({ node, priming, picked, reducedMotion, onDone }: Le
         </AnswerTray>
       ) : phase === "map" && built ? (
         // Built: the same green tray a right answer gets.
-        <AnswerTray tone="right" title="Map rebuilt!" actionLabel="Continue" onAction={onDone}>
+        <AnswerTray tone="right" title="Map rebuilt" actionLabel="Continue" onAction={onDone}>
           <p>You put every idea back in order.</p>
         </AnswerTray>
       ) : (

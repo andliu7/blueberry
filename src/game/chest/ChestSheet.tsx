@@ -57,7 +57,7 @@ export default function ChestSheet({
         <h2 id="chest-offer-title" className="charge-headline">
           {offerHeadline(chests)}
         </h2>
-        <p className="charge-line">{one ? CHEST_COPY[first.source].why : "Open them now, or keep them for later."}</p>
+        {one ? <p className="charge-line">{CHEST_COPY[first.source].why}</p> : null}
         <Press block size="lg" onClick={openNow} data-chest-offer="open">
           Open now
         </Press>

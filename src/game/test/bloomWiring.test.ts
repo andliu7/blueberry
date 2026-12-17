@@ -148,7 +148,11 @@ describe("McqRunner reacts on the grade", () => {
 
   it("calls react in the commit handler, before the session update it batches with", () => {
     const src = read("../beats/mcq/McqRunner.tsx");
-    const commit = src.slice(src.indexOf("const committed = commitPick("), src.indexOf("const report = () =>"));
+    // `settle` is the one handler every graded answer goes through: the Check
+    // press and the one-tap number chips both end there (13 Dec 2026).
+    const start = src.indexOf("const settle = (committed");
+    expect(start).toBeGreaterThan(-1);
+    const commit = src.slice(start, src.indexOf("const report = () =>"));
     expect(commit).toMatch(/reactions\.react\(outcome\)/);
     expect(commit.indexOf("reactions.react(outcome)")).toBeLessThan(commit.indexOf("setSession(committed.session)"));
   });

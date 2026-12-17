@@ -21,6 +21,7 @@
  */
 
 import { useRef, useState } from "react";
+import { hrefForMistakes } from "../../app/routes";
 import type { SavedMistake } from "../../tabs/trainer/mistakes";
 import type { Card, DeckId, DeckSnapshot, DeckSource } from "../types";
 import { cardsIn } from "../types";
@@ -126,7 +127,16 @@ export function Home({ snapshot, journal, source, onStart, onOpenDeck, onCompose
             + New card
           </button>
         </div>
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">{mine.map(row)}</ul>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {mine.map(row)}
+          {/* Wrong lesson answers live on the Mistakes page, not in a deck, so this row
+              sends the student there. It sits under My mistakes, which holds only Train arrows. */}
+          <li>
+            <a href={hrefForMistakes()} className="card-paper card-paper--row press">
+              <span className="text-scale-base font-bold leading-snug">Lesson mistakes</span>
+            </a>
+          </li>
+        </ul>
       </section>
 
       {lessons.length > 0 && (
@@ -240,7 +250,7 @@ function ImportPanel({ source }: { readonly source: DeckSource }) {
       setResult({
         cards: [],
         message: "That file could not be opened.",
-        notes: ["Try choosing it again, or export it from the other app once more."],
+        notes: ["Choose it again, or export it again."],
         refused: true,
       });
     } finally {
@@ -250,9 +260,9 @@ function ImportPanel({ source }: { readonly source: DeckSource }) {
 
   return (
     <section className="flex flex-col gap-2 rounded-2xl border-2 border-dashed border-bb-border p-4">
-      <p className="m-0 text-scale-sm font-semibold">Bring a deck you already have</p>
+      <p className="m-0 text-scale-sm font-semibold">Import a deck</p>
       <p className="m-0 text-scale-xs text-bb-muted-foreground">
-        A CSV, an Anki text export, or a Blueberry JSON export. It arrives as its own deck.
+        CSV, Anki text export, or Blueberry JSON. Imports as its own deck.
       </p>
       <input
         ref={input}

@@ -127,8 +127,8 @@ describe("the unit reads as chapters", () => {
   it("cuts Unit 1 into four named sections, each ending on a checkpoint", () => {
     expect(sections.map((section) => section.title)).toEqual([
       "Resonance and stability",
-      "Adding HX and X₂ to dienes",
-      "Meet the Diels-Alder",
+      "HX and X₂ addition to dienes",
+      "Diels-Alder basics",
       "Diels-Alder products",
     ]);
     expect(sections.map((section) => section.number)).toEqual([1, 2, 3, 4]);

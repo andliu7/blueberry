@@ -132,6 +132,10 @@ function useLiveEconomy(live: boolean): EconomySnapshot {
     return () => window.clearInterval(id);
   }, [live]);
   const { journal, course } = snapshot;
+  // The whole journal, the same one the header and the shop derive from, so
+  // the diamond total here matches theirs. Deriving it every second is cheap
+  // again: the economy no longer walks every day back to the unlock flag's
+  // 1970 events (packages/economy, the day walk in derive.ts).
   // `tick` is the point of the hook: it makes the wall clock an input rather
   // than something read once at mount.
   return useMemo(

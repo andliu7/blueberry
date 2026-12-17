@@ -99,7 +99,7 @@ export const RULE_COPY: Readonly<Record<ArrowLegalityRuleId, RuleCopy>> = {
   lone_pairs_overdrawn: {
     headline: "Those lone pairs are all used.",
     why: "Every arrow from a lone pair spends one whole pair. This atom now has more arrows leaving its lone pairs than it has lone pairs, so the last arrow asks for electrons that are already on their way somewhere else.",
-    lookAt: "Count the lone pairs on the atom and the arrows leaving them. If two arrows are doing the same job, undo one. If one should come from a neighbouring bond, move its tail there.",
+    lookAt: "Count the lone pairs on the atom and the arrows leaving them. If two arrows are doing the same job, undo one. If one should come from a neighboring bond, move its tail there.",
   },
   unpaired_electrons_overdrawn: {
     headline: "That radical is already spent.",
@@ -456,7 +456,7 @@ export function branchSheet(verdict: Extract<BranchVerdict, { kind: "not_favoure
     tone: "nearMiss",
     headline: "Arrows right, not this route.",
     layers: [
-      { label: "Why not this route", text: `Under these conditions the favoured route is "${verdict.favoured.label}". ${verdict.route.why}` },
+      { label: "Why not this route", text: `Under these conditions the favored route is "${verdict.favoured.label}". ${verdict.route.why}` },
       { label: "The rule", text: copy.why },
       { label: "Where to look", text: copy.lookAt },
     ],

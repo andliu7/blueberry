@@ -18,6 +18,10 @@
  *    the lesson's own why, and it is never one of the first two questions the
  *    lesson itself plays, so the lesson does not open on a repeat.
  * 5. The map rebuilt at the end starts with its chips out of order.
+ * 6. Since 4 Dec 2026 the preview's second screen is the INTRO ("Today you'll
+ *    learn", how it works, keep in mind), not the concept map (owner). A
+ *    lesson with parts opens on the intro alone; lessonIntro.test.ts pins the
+ *    intro's data for every Orgo II lesson.
  *
  * The clicks themselves (lock after CHECK, skip, the recap's verdict and the
  * map rebuild) are pinned in u1PrimingPlay.test.ts, which needs a DOM.
@@ -72,9 +76,12 @@ describe("every Unit 1 lesson opens on its preview", () => {
     const withPreview = LESSONS.filter((node) => partsFor(node.id) === null);
     expect(withPreview.length).toBeLessThan(LESSONS.length);
     for (const node of LESSONS.filter((one) => partsFor(one.id) !== null)) {
+      // A lesson with parts opens on the intro alone (4 Dec 2026): no guess, no map.
       const html = renderToStaticMarkup(createElement(BeatRunner, { node: node.id, onExit: () => {} }));
-      expect(html, node.id).not.toContain("data-preview=");
+      expect(html, node.id).toContain(`data-preview="${node.id}"`);
+      expect(html, node.id).toContain("Today you&#x27;ll learn");
       expect(html, node.id).not.toContain("Guess first");
+      expect(html, node.id).not.toContain("primer-chain");
     }
     for (const node of withPreview) {
       expect(planLesson(node.id), node.id).not.toBeNull();
@@ -82,10 +89,10 @@ describe("every Unit 1 lesson opens on its preview", () => {
       expect(html, node.id).toContain(`data-preview="${node.id}"`);
       const guess = guessFor(node.id);
       if (guess === null) {
-        // No guess: the preview opens straight on the map, shown whole.
-        expect(html, node.id).toContain("The map of this lesson");
-        expect(html, node.id).toContain("primer-chain__chip");
-        expect(html, node.id).not.toContain("primer-pool__chip");
+        // No guess: the preview opens straight on the intro, and no map.
+        expect(html, node.id).toContain("Today you&#x27;ll learn");
+        expect(html, node.id).toContain("How it works");
+        expect(html, node.id).not.toContain("primer-chain");
         expect(html, node.id).toContain("Start lesson");
         expect(html, node.id).not.toContain("mcq-sheet");
         continue;
@@ -100,7 +107,8 @@ describe("every Unit 1 lesson opens on its preview", () => {
       for (const option of guess.options) expect(html, `${node.id}: ${option.text}`).toContain(escaped(option.text));
       // The question screen itself has not mounted yet.
       expect(html, node.id).not.toContain("mcq-sheet");
-      // The map waits until the guess is checked or skipped.
+      // The intro waits until the guess is checked or skipped, and there is no map at all.
+      expect(html, node.id).not.toContain("lesson-intro__learn");
       expect(html, node.id).not.toContain("primer-chain");
     }
   });
@@ -267,10 +275,10 @@ describe("the prediction revisit marks the yes or no (owner, queue item 17)", ()
   it("names each of the four cases in its own words", () => {
     const guess = guessFor("u1-kvt")!;
     const wrong = guess.options.find((option) => option.id !== guess.correctOptionId)!;
-    expect(revisitVerdict("u1-kvt", guess.correctOptionId, true)!.title).toBe("You called it!");
+    expect(revisitVerdict("u1-kvt", guess.correctOptionId, true)!.title).toBe("You called it");
     expect(revisitVerdict("u1-kvt", guess.correctOptionId, false)!.title).toBe("Your first call was right");
     expect(revisitVerdict("u1-kvt", wrong.id, true)!.title).toBe("Not quite");
-    expect(revisitVerdict("u1-kvt", wrong.id, false)!.title).toBe("Right to change your mind!");
+    expect(revisitVerdict("u1-kvt", wrong.id, false)!.title).toBe("Right to change your mind");
   });
 });
 

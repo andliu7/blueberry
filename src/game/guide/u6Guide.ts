@@ -171,7 +171,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "b",
     label: "Stage B",
-    title: "Reading a proton spectrum",
+    title: "Proton spectrum",
     optional: false,
     checkpoint: "u6-quiz-b",
     lessons: [
@@ -411,7 +411,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "d",
     label: "Side quests",
-    title: "Side quests: mass spectrometry, 2D NMR, UV and topicity",
+    title: "Mass spectrometry, 2D NMR, UV and topicity",
     optional: true,
     checkpoint: null,
     lessons: [

@@ -224,7 +224,7 @@ export function nodeSheetModel(node: SheetNode): NodeSheetModel {
   const practiceNote = practiceEnabled
     ? ""
     : queued
-      ? "We are still writing this one. It opens when it is ready."
+      ? "Not written yet."
       : (node.lockedNote ?? "Opens when the unit before it is done.");
 
   // The challenge is a harder run of a node already cleared, so it asks for

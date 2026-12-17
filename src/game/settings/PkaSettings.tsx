@@ -139,7 +139,7 @@ const ORIGIN_LABEL: Readonly<Record<ResolvedPka["origin"], string>> = {
 };
 
 const CONFLICT_HEADLINE: Readonly<Record<PkaOrderingConflict["kind"], string>> = {
-  order_flipped: "Your numbers rank two of these the other way round",
+  order_flipped: "Your numbers rank two of these in the opposite order",
   tie_broken: "Two rungs this question treats as level are not level in your table",
   tie_unrecorded: "Two rungs this question ranks apart are level in your table",
 };
@@ -259,10 +259,10 @@ export default function PkaSettings() {
         <h2 className="me-h2">Start over</h2>
         <p className="mt-1 text-scale-sm text-bb-muted-foreground">
           {changed === 0
-            ? "You have not changed any single value yet."
+            ? "No values changed."
             : changed === 1
-              ? "You have changed one value."
-              : `You have changed ${changed} values.`}{" "}
+              ? "1 value changed."
+              : `${changed} values changed.`}{" "}
           Clearing them puts every rung back to the selected table.
         </p>
         <button

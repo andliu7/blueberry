@@ -157,7 +157,7 @@ describe("the syllabus screen", () => {
   it("asks for the first day of Week 1 only when the weeks have no dates", () => {
     type(host.querySelector("textarea")!, "Week 1: Dienes\nWeek 2: Aromaticity");
     act(() => button("Read my syllabus").click());
-    expect(text()).toContain("When does Week 1 start?");
+    expect(text()).toContain("Week 1 start date");
     const field = host.querySelector('input[type="date"]') as HTMLInputElement;
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
     act(() => {
@@ -168,7 +168,7 @@ describe("the syllabus screen", () => {
     expect(syllabusStore.getSnapshot()!.termStart).toBe("2026-08-24");
     act(() => button("Clear").click());
     paste("pdf-table.txt");
-    expect(text()).not.toContain("When does Week 1 start?");
+    expect(text()).not.toContain("Week 1 start date");
   });
 
   it("shows a plan the account sync adopts while the screen is open, when nothing is unsaved", () => {

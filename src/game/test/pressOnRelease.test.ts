@@ -52,6 +52,9 @@ const ALLOWED: Readonly<Record<string, number>> = {
   "beats/trace/FreehandCanvas.tsx": 1, // drawing
   "beats/trace/GuidedCanvas.tsx": 1, // drawing
   "beats/trace/ScratchpadCanvas.tsx": 1, // drawing
+  "cards/drill/SketchPad.tsx": 1, // freehand drawing pad: the stroke starts on pointer down
+  "beats/whiteboard/Whiteboard.tsx": 4, // the lesson whiteboard, four drags: a pen line, moving the floating molecule, its resize corner, and the bar that shares the height (13 Dec)
+  "beats/whiteboard/WhiteboardEntry.tsx": 1, // swipe the saved drawing over the molecule card; it only records where the finger landed, the card still opens on click (13 Dec)
   "cards/ui/Run.tsx": 1, // swipe to grade
   "tabs/spectra/SpectrumSimulator.tsx": 2, // drag a range on the spectrum, drag or calibrate on the student image
   "tabs/spectra/RangeChart.tsx": 1, // drag an edge of a range box
@@ -63,16 +66,18 @@ const ALLOWED: Readonly<Record<string, number>> = {
   "mastery/RankUpMoment.tsx": 1, // tap anywhere skips the animation
   "render/svg/MoleculeSvg.tsx": 1, // onAtomPointerDown, no caller today
   "tabs/focus/FocusTab.tsx": 1, // strict mode's "Hold to end": the hold starts on pointer down, release before 2 s cancels (gauntlet 1 Dec)
+  "mascot/useBloomVivid.ts": 2, // two matches, the handler bag's type and the handler itself. Bloom's poke squash starts on press; it is only a picture, and the line and hop a tap commits stay on the click (Bloom motion round 2, 15 Dec)
 };
 
 /** A button inside a skip stage stops the stage's pointer down and does nothing else. */
 const STOP_ONLY = "onPointerDown={(event) => event.stopPropagation()}";
 
+/** Every component file, plus every plain module outside the tests (a hook can hand a button its handlers in a bag). */
 function tsxFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) return name === "node_modules" ? [] : tsxFiles(path);
-    return name.endsWith(".tsx") ? [path] : [];
+    if (statSync(path).isDirectory()) return name === "node_modules" || name === "test" ? [] : tsxFiles(path);
+    return name.endsWith(".tsx") || name.endsWith(".ts") ? [path] : [];
   });
 }
 

@@ -13,7 +13,15 @@ import { CHECKPOINT_QUESTIONS, checkpointQuestions } from "../pathway-sheet/node
 import { nodeSheetModel } from "../pathway-sheet/nodeSheetModel";
 import { deriveMapPathway, hasContent, unitLockSaid, unitNote, unitOpenedAfter } from "../tabs/pathway/pathwayState";
 import type { EconomyEvent } from "@blueberry/economy";
-import { unitNumber } from "../demo/pathwayMap";
+import { unitNumber, type PathwayUnit } from "../demo/pathwayMap";
+/**
+ * CHANGED 10 Dec 2026 (orgo2-dec04, Unit 12 written): no real unit is left empty between written ones, so the
+ * walked-through cases run on a fixture map: today's map with Unit 12's lessons taken back out, as it stood before.
+ */
+const EMPTY_FIXTURE: readonly PathwayUnit[] = PATHWAY_UNITS.map((unit) =>
+  unit.id === "u12" ? { ...unit, nodes: unit.nodes.map(({ playable: _playable, ...node }) => node) } : unit,
+);
+
 
 function cleared(nodeId: string): EconomyEvent {
   return {
@@ -41,8 +49,8 @@ const UNIT_ONE_DONE = [
  * has a unit with content on both sides, derived from the map, so the same
  * sentences stay pinned whichever units get written next.
  */
-const EMPTY_AT = PATHWAY_UNITS.findIndex(
-  (unit, at) => !hasContent(unit) && PATHWAY_UNITS.slice(0, at).some(hasContent) && PATHWAY_UNITS.slice(at + 1).some(hasContent),
+const EMPTY_AT = EMPTY_FIXTURE.findIndex(
+  (unit, at) => !hasContent(unit) && EMPTY_FIXTURE.slice(0, at).some(hasContent) && EMPTY_FIXTURE.slice(at + 1).some(hasContent),
 );
 
 // Added 2026-10-17 (Unit 2 wire, round 2): the draft lanes are filling units one by one. When no empty unit is
@@ -54,7 +62,7 @@ describe("the premise the walked-through tests stand on", () => {
 });
 /** Every unit with content before the empty one, finished whole, the way UNIT_ONE_DONE finishes Unit 1. */
 function doneThrough(last: number): EconomyEvent[] {
-  return PATHWAY_UNITS.slice(0, last + 1)
+  return EMPTY_FIXTURE.slice(0, last + 1)
     .filter(hasContent)
     .flatMap((unit) => [
       ...unit.nodes.filter((node) => node.kind !== "branch" && node.playable !== undefined).map((node) => cleared(node.id)),
@@ -154,11 +162,11 @@ describe("the unit page says what really happens", () => {
 
   it("says an empty unit is coming and never holds the student back, and where the track goes", () => {
     // CHANGED 2026-10-17: Unit 2 draft authored; the empty unit and its neighbours are derived (EMPTY_AT), not typed.
-    const status = deriveMapPathway(PATHWAY_UNITS, []);
-    const empty = PATHWAY_UNITS[EMPTY_AT]!;
-    const before = [...PATHWAY_UNITS.slice(0, EMPTY_AT)].reverse().find(hasContent)!;
-    const after = unitOpenedAfter(PATHWAY_UNITS, EMPTY_AT).opens!;
-    const note = unitNote(PATHWAY_UNITS, status, EMPTY_AT)!;
+    const status = deriveMapPathway(EMPTY_FIXTURE, []);
+    const empty = EMPTY_FIXTURE[EMPTY_AT]!;
+    const before = [...EMPTY_FIXTURE.slice(0, EMPTY_AT)].reverse().find(hasContent)!;
+    const after = unitOpenedAfter(EMPTY_FIXTURE, EMPTY_AT).opens!;
+    const note = unitNote(EMPTY_FIXTURE, status, EMPTY_AT)!;
     expect(note.startsWith(`Coming soon. ${unitNumber(empty.title)} is not written yet`)).toBe(true);
     expect(note).toContain(`${unitNumber(after.title)} opens when you finish ${unitNumber(before.title)}`);
   });
@@ -174,15 +182,15 @@ describe("the unit page says what really happens", () => {
 
   it("explains landing past an empty unit, once the unit before it is finished", () => {
     // CHANGED 2026-10-17: the walked-through sentence Unit 2 used to pin, kept on the first unit still empty (EMPTY_AT).
-    const before = PATHWAY_UNITS.slice(0, EMPTY_AT).map(hasContent).lastIndexOf(true);
-    const route = unitOpenedAfter(PATHWAY_UNITS, before);
-    const landing = PATHWAY_UNITS.indexOf(route.opens!);
-    const status = deriveMapPathway(PATHWAY_UNITS, doneThrough(before));
+    const before = EMPTY_FIXTURE.slice(0, EMPTY_AT).map(hasContent).lastIndexOf(true);
+    const route = unitOpenedAfter(EMPTY_FIXTURE, before);
+    const landing = EMPTY_FIXTURE.indexOf(route.opens!);
+    const status = deriveMapPathway(EMPTY_FIXTURE, doneThrough(before));
     expect(status.units.get(route.opens!.id)?.active).toBe(true);
     const names = route.skipped.map((unit) => unitNumber(unit.title));
-    expect(names).toContain(unitNumber(PATHWAY_UNITS[EMPTY_AT]!.title));
-    const said = unitNote(PATHWAY_UNITS, status, landing)!;
-    expect(said).toMatch(new RegExp(`nothing written yet, so ${unitNumber(route.opens!.title)} opened straight after ${unitNumber(PATHWAY_UNITS[before]!.title)}\.$`));
-    expect(unitLockSaid(PATHWAY_UNITS, status)).toBe(`Opens when you finish ${unitNumber(route.opens!.title)}`);
+    expect(names).toContain(unitNumber(EMPTY_FIXTURE[EMPTY_AT]!.title));
+    const said = unitNote(EMPTY_FIXTURE, status, landing)!;
+    expect(said).toMatch(new RegExp(`nothing written yet, so ${unitNumber(route.opens!.title)} opened straight after ${unitNumber(EMPTY_FIXTURE[before]!.title)}\.$`));
+    expect(unitLockSaid(EMPTY_FIXTURE, status)).toBe(`Opens when you finish ${unitNumber(route.opens!.title)}`);
   });
 });

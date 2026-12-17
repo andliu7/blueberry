@@ -119,7 +119,7 @@ export function questionFromReaction(entry: TrainerReaction): TrainerQuestion {
 }
 
 function questionFromResonance(entry: ResonanceEntry): TrainerQuestion {
-  return singleStep("resonance", entry, entry.foundLine, "You found a resonance structure!");
+  return singleStep("resonance", entry, entry.foundLine, "Resonance structure found.");
 }
 
 export function questionFromSequence(entry: TrainerSequence): TrainerQuestion {

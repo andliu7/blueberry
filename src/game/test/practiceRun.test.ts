@@ -145,7 +145,7 @@ describe("the run", () => {
     expect(state.finished).toBe(true);
     expect(cleared(state)).toBe(false);
     expect(state.best).toBe(2);
-    expect(endSaid(state)).toBe("2 in a row. 3 in a row clears it, so come back for another go.");
+    expect(endSaid(state)).toBe("2 in a row. 3 in a row clears it.");
   });
 
   it("ignores answers after the session ends, and an empty pool starts finished", () => {

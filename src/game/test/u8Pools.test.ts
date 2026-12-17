@@ -36,7 +36,9 @@ import { lessonPool, practicePool } from "../beats/practice/pools";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
-import { U8_OPTION_TILES, U8_POOLS, U8_SORT_FIGURES, U8_TEST_ONLY, U8_VISUALS } from "../content/u8";
+import { U8_EXAM_SOURCES, U8_OPTION_TILES, U8_POOLS, U8_SORT_FIGURES, U8_TEST_ONLY, U8_VISUALS } from "../content/u8";
+import { isExamRun } from "../beats/practice/pools";
+import { gradeRoute, OUT_OF_REACH } from "../beats/route/grade";
 import { sortContentById } from "../beats/sort";
 import { testOutPool } from "../tabs/pathway/testOutPool";
 import { testOutFor, unitExamId, unitSections } from "../tabs/pathway/testOuts";
@@ -64,7 +66,7 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u8-dibal": 6,
   "u8-organomet": 7,
   "u8-gilman": 6,
-  "u8-synthesis": 8,
+  "u8-synthesis": 12, // CHANGED 5 Dec 2026 (orgo2-dec04, piece units-8-9): three route questions (scripts/u8_dec04.py); 10 Dec: a fourth (u8-syn-route-amide)
   "u8-decarb": 7,
   "u8-steglich": 7,
   "u8-diazomethane": 6,
@@ -137,6 +139,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route, 5 Dec 2026, scripts/u8_dec04.py) sit in u8-synthesis
+      return { id: entry.item.spec.id, node: entry.item.spec.node };
     case "draw":
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -323,8 +327,104 @@ describe("u8 pools are reachable", () => {
     }
   });
 
-  it("leaves the Unit 8 checkpoint on its derived mix", () => {
-    expect(practicePool(checkpointNodeId("u8"))).toEqual([]);
+  // CHANGED 5 Dec 2026 (orgo2-dec04, piece units-8-9): the checkpoint plays the plan's chosen 20 (U8_EXAM_SOURCES).
+  it("plays the plan's chosen 20 as the Unit 8 exam, every stage, no side quest, ending on a route question", () => {
+    const check = checkpointNodeId("u8");
+    const exam = practicePool(check).map((entry) => entry.id);
+    expect([...exam].sort()).toEqual(U8_EXAM_SOURCES.flat().slice().sort());
+    expect(U8_EXAM_SOURCES.flat()).toHaveLength(20);
+    expect(U8_EXAM_SOURCES).toHaveLength(5);
+    expect(isExamRun(check)).toBe(true);
+    const all = Object.entries(U8_POOLS).flatMap(([node, pool]) => pool.map((entry) => [node, entry] as const));
+    const home = new Map(all.map(([node, entry]) => [entry.id, node] as const));
+    const side = new Set(["u8-hvz", "u8-steglich", "u8-carboxylate-alk", "u8-diazomethane", "u8-kolbe-e", "u8-hunsdiecker", "u8-nabh4", "u8-weinreb"]);
+    for (const id of exam) expect(side.has(home.get(id) ?? ""), id).toBe(false);
+    expect(exam.at(-1)).toBe(U8_EXAM_SOURCES[4]!.at(-1));
+    expect(all.find(([, entry]) => entry.id === exam.at(-1))?.[1].item.kind).toBe("route");
+  });
+
+  it("route questions: easier first, the taught route graded right step by step, a wrong first step stops the walk", () => {
+    const routes = (U8_POOLS["u8-synthesis"] ?? []).flatMap((entry) => (entry.item.kind === "route" ? [entry.item.spec] : []));
+    expect(routes.map((spec) => spec.id)).toEqual(["u8-syn-route-ketone", "u8-syn-route-acid", "u8-syn-route-ester", "u8-syn-route-amide"]);
+    expect(routes.map((spec) => spec.steps)).toEqual([2, 3, 3, 4]);
+    for (const spec of routes) {
+      expect(spec.solutions.map((s) => s.join(" ")), spec.id).toContain(spec.intended.join(" "));
+      const graded = gradeRoute(spec, spec.intended);
+      expect(graded.reached, spec.id).toBe(true);
+      expect(graded.steps.every((step) => step.ok), spec.id).toBe(true);
+      for (const moves of Object.values(spec.moves)) for (const move of Object.values(moves)) if (move.to.length === 0) expect(move.note, spec.id).toBeTruthy();
+      const wrong = spec.reagents.find((r) => !spec.solutions.some((s) => s[0] === r.id))!;
+      const bad = gradeRoute(spec, [wrong.id, ...spec.intended.slice(1)]);
+      expect(bad.firstWrong, spec.id).toBe(0);
+    }
+    const [ketone, acid, ester, amide] = routes;
+    // The cuprate stops at the ketone; CH3MgBr would add twice.
+    expect(gradeRoute(ketone!, ["socl2", "mem"]).reached).toBe(false);
+    // Workup is its own step: Mg and CO2 alone leave the carboxylate.
+    expect(gradeRoute(acid!, ["nacn", "hydrol", "h3o"]).firstWrong).toBe(0);
+    // 10 Dec (critic r1): the step count is the shortest route, so the cyanide route to the ester is the one asked for.
+    expect(gradeRoute(ester!, ["nacn", "hydrol", "meoh_h"]).reached).toBe(true);
+    expect(gradeRoute(ester!, ["mg", "co2", "h3o"]).firstWrong).toBe(0);
+    // The amide needs the acyl chloride: NH3 on the acid only makes the salt.
+    expect(gradeRoute(amide!, ["nacn", "hydrol", "socl2", "nh3"]).reached).toBe(true);
+    expect(gradeRoute(amide!, ["nacn", "hydrol", "nh3", "socl2"]).firstWrong).toBe(2);
+    // 10 Dec (critic r2): ester aminolysis is a correct route too (Q12: any correct route accepted).
+    expect(amide!.solutions.length).toBe(2);
+    expect(gradeRoute(amide!, ["nacn", "hydrol", "meoh_h", "nh3"]).reached).toBe(true);
+  });
+
+  it("protic and aqueous reagents react: no Grignard or acyl chloride state has a no-reaction note for them (critic r2)", () => {
+    const routes = (U8_POOLS["u8-synthesis"] ?? []).flatMap((entry) => (entry.item.kind === "route" ? [entry.item.spec] : []));
+    let grignards = 0;
+    let acylChlorides = 0;
+    for (const spec of routes) {
+      for (const [sid, state] of Object.entries(spec.states)) {
+        const moves = spec.moves[sid];
+        if (!moves) continue; // a state off every graded walk carries no moves
+        if (/\[Mg\]|Mg/.test(state.smiles)) {
+          grignards++;
+          // Any O-H or N-H reagent protonates the Grignard: it gives the alkane, never "no reaction".
+          for (const rid of ["h3o", "hydrol", "meoh_h", "meoh_py", "nh3"]) {
+            const move = moves[rid]!;
+            expect(move.to.length, `${spec.id} ${sid} ${rid}`).toBeGreaterThan(0);
+            expect(move.note ?? "", `${spec.id} ${sid} ${rid}`).toMatch(/protonates the Grignard carbon/);
+          }
+        }
+        if (/C\(=O\)Cl|ClC\(=O\)|C\(Cl\)=O/.test(state.smiles)) {
+          acylChlorides++;
+          // Water, methanol and NH3 all substitute the Cl.
+          for (const rid of ["h3o", "hydrol", "meoh_h", "meoh_py", "nh3"]) expect(moves[rid]!.to.length, `${spec.id} ${sid} ${rid}`).toBeGreaterThan(0);
+          expect(moves.h3o!.note ?? "", spec.id).not.toMatch(/Nothing here waits for workup/);
+        }
+      }
+    }
+    expect(grignards).toBeGreaterThan(0);
+    expect(acylChlorides).toBeGreaterThan(0);
+  });
+
+  it("route questions ask for exactly the shortest route, and no dead-end note calls a chain a ring", () => {
+    const routes = (U8_POOLS["u8-synthesis"] ?? []).flatMap((entry) => (entry.item.kind === "route" ? [entry.item.spec] : []));
+    for (const spec of routes) {
+      expect(spec.toGoal[spec.start], spec.id).toBe(spec.steps);
+      for (const moves of Object.values(spec.moves)) for (const move of Object.values(moves)) expect(move.note ?? "", spec.id).not.toMatch(/ring/);
+      // Every wrong route of the right length, through every reagent at every step, gives a note that names no ring.
+      const walk = (picks: string[]): void => {
+        if (picks.length === spec.steps) {
+          for (const step of gradeRoute(spec, picks).steps) {
+            expect(step.note ?? "", `${spec.id} ${picks.join(",")}`).not.toBe(OUT_OF_REACH);
+            expect(step.note ?? "", `${spec.id} ${picks.join(",")}`).not.toMatch(/ring/);
+          }
+          return;
+        }
+        const g = gradeRoute(spec, picks);
+        if (g.firstWrong !== null) return;
+        for (const r of spec.reagents) walk([...picks, r.id]);
+      };
+      walk([]);
+    }
+    // The critic's walk: the Grignard start on the three-step ester question is a longer route, told as one.
+    const ester = routes.find((spec) => spec.id === "u8-syn-route-ester")!;
+    expect(gradeRoute(ester, ["mg", "co2", "h3o"]).steps[0]!.note).toBe("That step works, but from here the target is out of reach in the steps left.");
   });
 });
 

@@ -27,7 +27,7 @@ import { figuresOf } from "../beats/mcq/mcqFigures";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
-import { U2_EXAM_IDS, U2_EXAM_NMR_IDS, U2_NOMEN_CARDS, U2_OPTION_TILES, U2_PI_TALLY, U2_POOLS, U2_SORT_FIGURES, U2_VISUALS } from "../content/u2";
+import { U2_EXAM_IDS, U2_EXAM_NMR_IDS, U2_EXAM_SOURCES, U2_NOMEN_CARDS, U2_OPTION_TILES, U2_PI_TALLY, U2_POOLS, U2_SORT_FIGURES, U2_VISUALS } from "../content/u2";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
 
 /**
@@ -43,17 +43,20 @@ import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures"
 // example (Hückel 11 to 14, Charged 17 to 20, Annulenes 14 to 16, Heterocycles 15 to 18, NMR 7 to 10). The naming
 // lesson is cut to the plan's 14, plus a worked example, two mix-ups and a drawing (23 to 18); the nine items it
 // lost are U2_NOMEN_CARDS.
+// CHANGED 2026-12-05 (orgo2-dec04): the plan's open items built: the [14]annulene worked example (Annulenes now has one,
+// cited to Sweeting's NMR table) and one say-why item each in Hückel, Charged, Annulenes and Heterocycles.
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
-  "u2-huckel": 14,
-  "u2-annulene": 16,
-  "u2-hetero": 18,
-  "u2-charged": 20,
+  "u2-huckel": 15,
+  "u2-annulene": 18,
+  "u2-hetero": 19,
+  "u2-charged": 21,
   "u2-nmr": 10,
   "u2-nomen": 18,
 };
 // CHANGED 2026-11-30 (UNIT-2-PLAN, stage quizzes): the Stage B quiz's pool is written here too (u2Wiring pins its play).
 // CHANGED 2026-11-30 (review): 7 -> 6, u2-qb-space-ind held for a cited pKa source.
-const QUIZ_SIZES: Readonly<Record<string, number>> = { "u2-quiz-b": 6 };
+// CHANGED 2026-12-05 (orgo2-dec04): 6 -> 8, u2-qb-space-ind unheld (Williams pKa table, p25) and u2-qb-space-keq built.
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u2-quiz-b": 8 };
 
 // CHANGED 2026-10-17 (round 4): five lessons now, was Hückel and NMR only. Nomenclature stays the in-a-row set.
 const LESSON_NODES = ["u2-huckel", "u2-charged", "u2-annulene", "u2-hetero", "u2-nmr"];
@@ -77,6 +80,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       return { id: entry.item.question.id, node: "u2-energy" };
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route, 5 Dec 2026) are written by scripts/u3_pools.py only
+      throw new Error("unexpected route item in this unit pool");
     case "draw": // pool kind added by U1-P3 (2026-10-17); Unit 2 writes four since round 2
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -148,14 +153,15 @@ describe("u2 draft pools", () => {
   // declared-rung lesson played at rung 1.
   it("gives each lesson its MCQs (its meet questions at L0, the rest at rung 1, two or more at rung 2) and its exact boards, ladders and drawings", () => {
     const WANT: Readonly<Record<string, Readonly<Record<string, number>>>> = {
-      "u2-huckel": { mcq: 12, match: 1, draw: 1 },
-      "u2-charged": { mcq: 16, sort: 2, draw: 2 },
-      "u2-annulene": { mcq: 14, match: 1, sort: 1 },
-      "u2-hetero": { mcq: 16, match: 1, draw: 1 },
+      "u2-huckel": { mcq: 13, match: 1, draw: 1 },
+      "u2-charged": { mcq: 17, sort: 2, draw: 2 },
+      "u2-annulene": { mcq: 16, match: 1, sort: 1 },
+      "u2-hetero": { mcq: 17, match: 1, draw: 1 },
       "u2-nmr": { mcq: 9, match: 1 },
     };
     // CHANGED 2026-11-30: the worked example is one more L0 item in every lesson but Annulenes.
-    const MEET: Readonly<Record<string, number>> = { "u2-huckel": 4, "u2-charged": 3, "u2-hetero": 3, "u2-nmr": 3 };
+    // CHANGED 2026-12-05: Annulenes gained its worked example ([14]annulene), so it meets three at L0 too.
+    const MEET: Readonly<Record<string, number>> = { "u2-huckel": 4, "u2-charged": 3, "u2-annulene": 3, "u2-hetero": 3, "u2-nmr": 3 };
     for (const node of LESSON_NODES) {
       const pool = U2_POOLS[node] ?? [];
       const counts: Record<string, number> = {};
@@ -225,21 +231,18 @@ describe("u2 draft pools", () => {
   // checkpoint said "too few for Prodigy" and then paid Prodigy. Now 14, at least two from every lesson and run.
   // CHANGED 2026-11-30 (UNIT-2-PLAN): u2-nmr is a side quest, so its two exam items are U2_EXAM_NMR_IDS, asked only
   // when the syllabus covers it. The exam keeps 12, the owner's floor, three from each ring lesson.
-  it("sets aside 12 real exam ids from the ring lessons, at least two from each, none from naming or the NMR side quest", () => {
-    expect(U2_EXAM_IDS.length).toBe(12);
-    expect(new Set(U2_EXAM_IDS).size).toBe(12);
+  // CHANGED 2026-12-05 (orgo2-dec04, UNIT-2-PLAN "Unit exam sources"): the plan's chosen 20 from every stage, in four
+  // lists (U2_EXAM_SOURCES). The two NMR items stay U2_EXAM_NMR_IDS, lent only when the syllabus covers the side quest.
+  it("sets aside the plan's 20 exam ids from every stage, none from the NMR side quest", () => {
+    expect(U2_EXAM_IDS.length).toBe(20);
+    expect(new Set(U2_EXAM_IDS).size).toBe(20);
+    expect(U2_EXAM_SOURCES.flat()).toEqual([...U2_EXAM_IDS]);
     const nmr = new Set((U2_POOLS["u2-nmr"] ?? []).map((entry) => entry.id));
     for (const id of U2_EXAM_IDS) expect(nmr.has(id), id).toBe(false);
     expect([...U2_EXAM_NMR_IDS].every((id) => nmr.has(id))).toBe(true);
     for (const node of ["u2-huckel", "u2-charged", "u2-annulene", "u2-hetero"]) {
       const own = new Set((U2_POOLS[node] ?? []).map((entry) => entry.id));
-      expect(U2_EXAM_IDS.filter((id) => own.has(id)).length, node).toBeGreaterThanOrEqual(2);
-    }
-    const nomen = new Set((U2_POOLS["u2-nomen"] ?? []).map((entry) => entry.id));
-    const all = new Set(entries.map(([, entry]) => entry.id));
-    for (const id of U2_EXAM_IDS) {
-      expect(all.has(id), id).toBe(true);
-      expect(nomen.has(id), id).toBe(false);
+      expect(U2_EXAM_IDS.filter((id) => own.has(id)).length, node).toBeGreaterThanOrEqual(1);
     }
   });
 

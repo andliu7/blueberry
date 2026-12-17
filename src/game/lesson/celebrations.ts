@@ -52,7 +52,7 @@ export const CELEBRATIONS: readonly Celebration[] = [
   {
     id: "perfect", chip: "Perfect", mood: "proud", behaviour: "celebrate", sparkles: true, wash: "gold",
     title: "8 for 8",
-    line: "Not one miss in 2:41. Bloom checked twice.",
+    line: "No misses in 2:41.",
     tiles: [
       { label: "Total XP", value: "40", tone: "gold" },
       { label: "Perfect", value: "100%", tone: "green" },
@@ -82,13 +82,13 @@ export const CELEBRATIONS: readonly Celebration[] = [
       { label: "Streak", value: "1", tone: "gold" },
       { label: "Time", value: "5 min", tone: "blue" },
     ],
-    cta: "Pick up where I left off",
+    cta: "Continue",
     hero: "sun", count: { from: 0, to: 1, prefix: "", suffix: " day" }, bloom: { size: 140, x: 0, y: 22 },
   },
   {
     id: "level", chip: "Level up", mood: "cheer", behaviour: "bounce", sparkles: true, wash: "blue",
     title: "Level 6",
-    line: "That lesson tipped you into level 6. Bloom did a small dance.",
+    line: "You reached level 6.",
     tiles: [
       { label: "Level", value: "6", tone: "violet" },
       { label: "Total XP", value: "600", tone: "gold" },
@@ -100,7 +100,7 @@ export const CELEBRATIONS: readonly Celebration[] = [
   {
     id: "first", chip: "First today", mood: "curious", behaviour: "wideEyed", sparkles: false, wash: "gold",
     title: "First one today",
-    line: "Day 12 is counted. Anything else today is extra.",
+    line: "Day 12 counted.",
     tiles: [
       { label: "Streak", value: "12", tone: "gold" },
       { label: "Total XP", value: "20", tone: "gold" },
@@ -135,7 +135,7 @@ export const CELEBRATIONS: readonly Celebration[] = [
   },
   {
     id: "league", chip: "League", mood: "excited", behaviour: "celebrate", sparkles: true, wash: "blue",
-    title: "You moved up a league",
+    title: "New league",
     line: "340 XP this week took you from League 1 to League 2.",
     tiles: [
       { label: "League", value: "2", tone: "violet" },

@@ -179,9 +179,11 @@ describe("the pathway map is a truthful ledger", () => {
   // CHANGED 2026-12-01 (Unit 13 section quizzes, UNIT-13-PLAN): u13-quiz-a to -c, 3 nodes, all spine, are inside the 275 and 191.
   // CHANGED 2026-12-01 (Unit 10 section quizzes, UNIT-10-PLAN), 275 to 279 nodes, spine 191 to 200: u10-quiz-a to -d close
   // its sections, and u10-direct-alk, u10-hofmann-e, u10-gabriel, u10-azide and u10-hofmann-r join the main line (the plan's proposal).
-  it("carries the full inventory: 279 nodes, 200 of them spine", () => {
+  // CHANGED 2026-12-10 (orgo2-dec04, units-10-13 round 2): u12-da, u12-electro, u12-cope and u12-claisen join the main
+  // line, 279 nodes, spine 200 to 204.
+  it("carries the full inventory: 279 nodes, 204 of them spine", () => {
     const score = coverage();
     expect(score.total).toBe(279);
-    expect(score.spineTotal).toBe(200);
+    expect(score.spineTotal).toBe(204);
   });
 });

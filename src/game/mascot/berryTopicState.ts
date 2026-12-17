@@ -3,7 +3,7 @@
  * of documentation/BLOOM-STATES-SPEC.md.
  *
  * WHY AN EXPLICIT TABLE, NOT A KEYWORD MATCH. A title search for "cation"
- * would put a carbocation on "Rank carbanion stability" and "Charged
+ * would put a carbocation on "Carbanion stability" and "Charged
  * aromatics". Every row below was picked by reading the node's title and blurb
  * in demo/pathwayMap.ts, and berryTopicState.test.ts checks every id still
  * exists there, so a renamed node fails a test instead of silently going
@@ -19,8 +19,8 @@
  * Who reads it: BeatRunner and McqRunner (through bloomLookForNode), so only a
  * node whose playable is a beat lesson shows its state. A node with no
  * playable, or a reaction one, stays a mapping with nothing to mount on. Today
- * that leaves enantiomers and solvated gallery-only (no Fischer, Strecker,
- * Sharpless or zwitterion lesson exists), excitedState reachable only through
+ * that leaves solvated gallery-only (no zwitterion lesson exists; enantiomers
+ * is reached through u5-sharpless since 5 Dec 2026), excitedState reachable only through
  * u6-uv (u12-22 has no lesson), and u9-halo-base and u11-phenoxide unseen
  * (reaction lessons). berryTopicState.test.ts pins that list.
  *

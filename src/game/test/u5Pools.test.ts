@@ -8,8 +8,9 @@
  * every node with a pool can actually reach it (a lesson plays its MCQs).
  * The drafted ladders and board (U5_UNWIRED) are pinned well formed and,
  * honestly, unplayed: no surface reads them until the owner decides where.
- * u5-sharpless is pinned as having no pool and no link, because its one
- * teachable answer (which face chiral DET picks) is a mnemonic RDKit cannot derive.
+ * CHANGED 2026-12-05 (orgo2-dec04, owner default Q17): u5-sharpless is one short optional lesson (six items,
+ * scripts/u5_dec04.py). It never asks which face a given tartrate picks, the mnemonic RDKit cannot derive. The
+ * checkpoint plays the plan's chosen 20 (U5_EXAM_SOURCES), and u5-pinacol opens on its worked example.
  *
  * WHAT IS NOT. The chemistry. scripts/u5_pools.py derives it (graph edits,
  * 3D placement read back for stereo, mass balance, OPSIN read-back of every
@@ -21,26 +22,27 @@ import { describe, expect, it } from "vitest";
 import { CONCEPTS } from "@blueberry/curriculum";
 import { mcqAuthoringViolations } from "../beats/mcq/authoring";
 import { figuresOf, mcqOptionTiles, mcqVisualFor } from "../beats/mcq/mcqFigures";
-import { lessonMcqBeats, planLesson } from "../beats/template";
-import { lessonPool, practicePool } from "../beats/practice/pools";
+import { lessonMcqBeats, lessonPoolItems, planLesson } from "../beats/template";
+import { isExamRun, lessonPool, poolHomeOf, practicePool } from "../beats/practice/pools";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
-import { U5_OPTION_TILES, U5_POOLS, U5_SORT_FIGURES, U5_UNWIRED, U5_VISUALS } from "../content/u5";
+import { U5_EXAM_SOURCES, U5_OPTION_TILES, U5_POOLS, U5_SORT_FIGURES, U5_UNWIRED, U5_VISUALS } from "../content/u5";
 import { PATHWAY_UNITS, checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
+import { lessonTrainerFor } from "../content/u1/lessonTrainers";
 import { TRAINER_SEQUENCES } from "../demo/sequences";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
 
 /**
- * Nineteen lessons of MCQs: all twelve spine nodes and seven of the eight side quests (u5-sharpless has none).
+ * Twenty lessons of MCQs: all twelve spine nodes and all eight side quests (u5-sharpless since 5 Dec 2026).
  * CHANGED 2026-11-30 (UNIT-5-PLAN, scripts/u5_pools_nov30.py): a worked example, the plan's why items and the
  * stereo picks added per lesson, and the new u5-synthesis lesson (9 items). 112 lesson items to 166.
  */
 const EXPECTED_SIZES: Readonly<Record<string, number>> = {
-  "u5-roh-rx": 10,
+  "u5-roh-rx": 11,
   "u5-tosylate": 10,
-  "u5-dehydration": 10,
-  "u5-oxidation": 9,
+  "u5-dehydration": 11,
+  "u5-oxidation": 10,
   "u5-williamson": 9,
   "u5-protecting": 9,
   "u5-epoxidation": 9,
@@ -50,12 +52,13 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u5-anti-diol": 9,
   "u5-appel": 8,
   "u5-swern": 8,
-  "u5-alkoxymerc": 8,
-  "u5-cleavage": 8,
+  "u5-alkoxymerc": 9,
+  "u5-cleavage": 9,
   "u5-diol-cleave": 8,
-  "u5-pinacol": 7,
+  "u5-pinacol": 8, // CHANGED 2026-12-05: + the worked example u5-pn-worked
   "u5-thiols": 7,
   "u5-synthesis": 9,
+  "u5-sharpless": 6, // ADDED 2026-12-05 (owner default Q17): one short optional lesson
 };
 
 /**
@@ -73,11 +76,15 @@ const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
 
 /** Nodes whose map link stays a trainer (sequence or reaction), kept as it was. Their pools play on the lesson route only. */
 const TRAINER_LINKED = ["u5-roh-rx", "u5-tosylate", "u5-dehydration", "u5-williamson", "u5-epoxidation", "u5-ep-acid", "u5-ep-base", "u5-anti-diol"];
+// 10 Dec 2026 round 3: u5-pinacol left this list. Its map link is a beat again (the worked example and its pool play
+// from START) and the lesson ends on seq-pinacol through content/u1/lessonTrainers.ts, pinned below.
 
 /** Nodes that were already beat links before this draft (a shipped sort or match board); the draft adds MCQs to their lessons. */
 const BEAT_LINKED_BEFORE = ["u5-oxidation", "u5-protecting", "u5-syn-diol"];
 
 const LESSON_NODES = Object.keys(EXPECTED_SIZES);
+// 5 Dec 2026 (orgo2-dec04): the plan's five non-stereo drawings, one per lesson, played in the produce step.
+const DRAWN: ReadonlySet<string> = new Set(["u5-roh-rx", "u5-dehydration", "u5-oxidation", "u5-alkoxymerc", "u5-cleavage"]);
 
 /** Lesson entries and the unwired ladders and boards: every contract below holds for both. */
 const entries: readonly (readonly [string, PoolEntry])[] = [...Object.entries(U5_POOLS), ...Object.entries(U5_UNWIRED)].flatMap(
@@ -98,6 +105,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route, 5 Dec 2026) are written by scripts/u3_pools.py only
+      throw new Error("unexpected route item in this unit pool");
     case "draw": // pool kind added by U1-P3 (2026-10-17); no unit pool here writes one yet
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -163,10 +172,13 @@ describe("u5 draft pools", () => {
     expect(mcqAuthoringViolations(mcqs)).toEqual([]);
   });
 
-  it("keeps every lesson node to MCQs, with at least one graded question", () => {
+  it("keeps every lesson node to MCQs plus at most one drawing, with at least one graded question", () => {
     for (const node of LESSON_NODES) {
       const pool = U5_POOLS[node] ?? [];
-      for (const entry of pool) expect(entry.item.kind, entry.id).toBe("mcq");
+      for (const entry of pool) expect(entry.item.kind, entry.id).toBe(entry.item.kind === "draw" && DRAWN.has(node) ? "draw" : "mcq");
+      expect(pool.filter((entry) => entry.item.kind === "draw").length, node).toBe(DRAWN.has(node) ? 1 : 0);
+      // A drawing grades with stereo off, so none may hide a stereo answer (owner default Q11).
+      for (const entry of pool) if (entry.item.kind === "draw") expect(entry.item.beat.answer.smiles, entry.id).not.toMatch(/[@/\\]/);
       const graded = pool.filter((entry) => entry.item.kind === "mcq" && entry.item.beat.levels.some((level) => level > 0));
       expect(graded.length, node).toBeGreaterThan(0);
     }
@@ -203,22 +215,33 @@ describe("u5 draft pools", () => {
 });
 
 describe("u5 pools are reachable", () => {
-  it("leaves u5-sharpless without a pool or a link", () => {
-    expect(U5_POOLS["u5-sharpless"]).toBeUndefined();
-    expect(pathwayNode("u5-sharpless")?.playable).toBeUndefined();
+  it("plays u5-sharpless as an optional lesson off u5-epoxidation, opening on the substrate it needs", () => {
+    expect(pathwayNode("u5-sharpless")?.kind).toBe("branch");
+    expect(pathwayNode("u5-sharpless")?.playable).toEqual({ kind: "beat", id: "u5-sharpless" });
+    expect(pathwayNode("u5-sharpless")?.after).toEqual(["u5-epoxidation"]);
+    expect(U5_POOLS["u5-sharpless"]?.[0]?.id).toBe("u5-sh-meet");
+  });
+
+  it("opens u5-pinacol on its worked example", () => {
+    expect(U5_POOLS["u5-pinacol"]?.[0]?.id).toBe("u5-pn-worked");
   });
 
   it("keys every lesson pool to a real Unit 5 map node", () => {
     for (const node of LESSON_NODES) expect(pathwayNode(node)?.id, node).toBe(node);
   });
 
-  it("plays every lesson pool's MCQs inside that node's lesson", () => {
+  it("plays every lesson pool's MCQs and its drawing inside that node's lesson", () => {
     for (const node of LESSON_NODES) {
-      const ids = new Set(lessonMcqBeats(node).map((beat) => beat.id));
+      const ids = new Set([...lessonMcqBeats(node).map((beat) => beat.id), ...lessonPoolItems(node, "draw").map((entry) => entry.id)]);
       for (const entry of lessonPool(node)) expect(ids.has(entry.id), `${node} drops ${entry.id}`).toBe(true);
       expect(lessonPool(node).length, node).toBe(EXPECTED_SIZES[node]);
       const kinds = (planLesson(node)?.steps ?? []).map((step) => step.beat.kind);
       expect(kinds.includes("mcq") || kinds.includes("meet"), `${node} plan ${kinds.join(",")}`).toBe(true);
+      if (DRAWN.has(node)) {
+        const produce = (planLesson(node)?.steps ?? []).find((step) => step.slot === "produce")?.beat;
+        const drawn = produce?.kind === "draw" || (produce !== undefined && "draws" in produce && produce.draws === node);
+        expect(drawn, `${node} plan ${kinds.join(",")}`).toBe(true);
+      }
     }
   });
 
@@ -234,9 +257,19 @@ describe("u5 pools are reachable", () => {
     }
   });
 
-  it("leaves the Unit 5 checkpoint on its derived mix, so the unwired ladders and boards reach no student yet", () => {
-    expect(practicePool(checkpointNodeId("u5"))).toEqual([]);
-    const played = new Set(LESSON_NODES.flatMap((node) => [...lessonPool(node), ...practicePool(node)].map((entry) => entry.id)));
+  // CHANGED 2026-12-05 (orgo2-dec04): the checkpoint plays the plan's chosen 20, one list per stage, no side quest.
+  it("plays the plan's chosen 20 on the Unit 5 checkpoint, interleaved by stage, and keeps the unwired ladders off it", () => {
+    const check = checkpointNodeId("u5");
+    const exam = practicePool(check);
+    const ids = U5_EXAM_SOURCES.flat();
+    expect(ids.length).toBe(20);
+    expect(new Set(ids).size).toBe(20);
+    expect(exam.map((entry) => entry.id).sort()).toEqual([...ids].sort());
+    expect(exam.slice(0, U5_EXAM_SOURCES.length).map((entry) => entry.id)).toEqual(U5_EXAM_SOURCES.map((list) => list[0]));
+    const side = ["u5-appel", "u5-pinacol", "u5-swern", "u5-thiols", "u5-diol-cleave", "u5-sharpless", "u5-exam"];
+    for (const id of ids) expect(side, id).not.toContain(poolHomeOf(id));
+    expect(isExamRun(check)).toBe(true);
+    const played = new Set([...LESSON_NODES.flatMap((node) => [...lessonPool(node), ...practicePool(node)]), ...exam].map((entry) => entry.id));
     for (const entry of U5_UNWIRED["u5-exam"] ?? []) expect(played.has(entry.id), entry.id).toBe(false);
   });
 });
@@ -353,6 +386,44 @@ describe("the dehydration lesson plays acid E1, not hydroxide E2 (audit 23 Oct, 
     const slots = planLesson("u5-dehydration")?.steps.map((step) => step.slot) ?? [];
     expect(slots[slots.length - 1]).toBe("produce");
     expect(slots).toContain("recognise");
+  });
+});
+
+// 10 Dec 2026 (orgo2-dec04 round 2): the critic found the pinacol worked example's steps only as text behind WHY?.
+// The lesson now ends on seq-pinacol (scripts/u5_pinacol_seq.py), on the worked example's own diol.
+describe("the pinacol lesson pushes every arrow", () => {
+  const seq = TRAINER_SEQUENCES.find((entry) => entry.id === "seq-pinacol");
+
+  it("links u5-pinacol to the five-step sequence: protonate, water leaves, H shifts, C=O forms, H+ leaves", () => {
+    // Round 3: the map opens the lesson; the lesson's produce step is the sequence.
+    expect(pathwayNode("u5-pinacol")?.playable).toEqual({ kind: "beat", id: "u5-pinacol" });
+    expect(lessonTrainerFor("u5-pinacol")).toEqual({ kind: "sequence", id: "seq-pinacol" });
+    expect(seq?.steps.map((s) => s.step.identity.elementaryStep)).toEqual([
+      "proton_transfer", "leaving_group_departure", "hydride_shift", "electron_delocalisation", "proton_transfer",
+    ]);
+  });
+
+  it("draws the 3° cation on C2, moves the H onto C2, and ends on the aldehyde C=O at C1", () => {
+    const ionised = seq?.steps[1]?.step.to.members.find((m) => m.role === "intermediate")?.species;
+    expect(ionised?.atoms.find((a) => a.id === "c2")?.formalCharge).toBe(1);
+    const shifted = seq?.steps[2]?.step.to.members[0]?.species;
+    expect(shifted?.bonds.some((b) => [b.a, b.b].sort().join() === "c2,hm")).toBe(true);
+    expect(shifted?.atoms.find((a) => a.id === "c1")?.formalCharge).toBe(1);
+    const product = seq?.steps[4]?.step.to.members.find((m) => m.role === "product")?.species;
+    expect(product?.bonds.filter((b) => b.order === 2).map((b) => [b.a, b.b].sort().join())).toEqual(["c1,o1"]);
+    // Round 3: C1's aldehyde H is a drawn atom (hc1), since the win frame hides implicit H.
+    expect(product?.bonds.some((b) => [b.a, b.b].sort().join() === "c1,hc1")).toBe(true);
+    expect(product?.atoms.find((a) => a.id === "c1")?.implicitHydrogens ?? 0).toBe(0);
+  });
+
+  it("opens on the worked example and closes on the mechanism", () => {
+    const slots = planLesson("u5-pinacol")?.steps.map((step) => step.slot) ?? [];
+    expect(slots[0]).toBe("hook");
+    expect(slots[slots.length - 1]).toBe("produce");
+    expect(planLesson("u5-pinacol")?.steps.at(-1)?.beat).toMatchObject({ kind: "mechanism", play: { kind: "sequence", id: "seq-pinacol" } });
+    // The worked example is the lesson's first question, so START reaches it again, before the trainer.
+    expect(lessonMcqBeats("u5-pinacol").map((beat) => beat.id)).toContain("u5-pn-worked");
+    expect(planLesson("u5-pinacol")?.steps.some((step) => step.beat.kind === "mcq" || step.beat.kind === "meet")).toBe(true);
   });
 });
 

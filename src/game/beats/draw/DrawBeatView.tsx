@@ -261,7 +261,7 @@ export function DrawBeatView({ beat, level, onResult, onContinue }: DrawBeatView
       {phase === "right" ? (
         <AnswerTray
           tone="right"
-          title={tries === 1 ? "Nice!" : "Fixed it"}
+          title={tries === 1 ? "Nice" : "Fixed it"}
           actionLabel="Continue"
           onAction={onContinue}
           actionDisabled={onContinue === undefined}

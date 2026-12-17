@@ -128,6 +128,12 @@ export interface FigureLabel {
   /** In viewBox units. Default 15, which is a comfortable condensed formula. */
   readonly size?: number;
   readonly anchor?: FigureAnchor;
+  /**
+   * "number" marks a carbon number (Unit 13, 13 Dec 2026): the small 1 to 6 beside each chain or ring carbon, so a
+   * student can find "C5" on the drawing. StructureFigure.tsx draws it in the sky-blue number ink instead of the
+   * structure's own ink. Written only by scripts/u13_pools.py, from its own chain numbering.
+   */
+  readonly tone?: "number";
 }
 
 /** One bond, or one reaction arrow when `arrow` is set. */
@@ -146,6 +152,11 @@ export interface FigureBond {
    * Single bonds only, and only where RDKit put one (scripts/u1_pools_cd.py).
    */
   readonly stereo?: "wedge" | "hash";
+  /**
+   * A thick line: the front edge of a Haworth ring, the bond nearest the reader
+   * (5 Dec 2026, Unit 13, owner default Q10). Single bonds only.
+   */
+  readonly bold?: boolean;
 }
 
 /** A ring drawn around a group, which is how "this one" is marked. */
@@ -370,7 +381,8 @@ const FIT_MIN_H = FIGURE_HEIGHT / 2;
  * thumbnail height). A label's size is estimated from its characters (0.6 em
  * each, 0.68 of that in a sub- or superscript); nothing here measures text.
  */
-export function fitBox(figure: Figure): FigureBox {
+/** The smallest upright rectangle that holds all of a figure's ink, or null for an empty figure. */
+function inkBounds(figure: Figure): { left: number; top: number; right: number; bottom: number } | null {
   let left = Infinity;
   let top = Infinity;
   let right = -Infinity;
@@ -398,7 +410,25 @@ export function fitBox(figure: Figure): FigureBox {
     // The text sits on its baseline: cap height above, a little descent below.
     take(start, label.y - size * 0.8, start + width, label.y + size * 0.25);
   }
-  if (left === Infinity) return { x: 0, y: 0, w: FIGURE_WIDTH, h: FIGURE_HEIGHT };
+  return left === Infinity ? null : { left, top, right, bottom };
+}
+
+/**
+ * The figure's ink with `pad` units of air all round, at the ink's OWN shape
+ * (fitBox below widens to 120 by 84 instead). The tap-the-atom card
+ * (beats/mcq/AtomPickCard.tsx) draws to this, so a tall Fischer projection is
+ * drawn as tall as the screen allows and its atoms sit far enough apart to tap.
+ */
+export function inkBox(figure: Figure, pad: number): FigureBox {
+  const ink = inkBounds(figure);
+  if (ink === null) return { x: 0, y: 0, w: FIGURE_WIDTH, h: FIGURE_HEIGHT };
+  return { x: ink.left - pad, y: ink.top - pad, w: ink.right - ink.left + 2 * pad, h: ink.bottom - ink.top + 2 * pad };
+}
+
+export function fitBox(figure: Figure): FigureBox {
+  const ink = inkBounds(figure);
+  if (ink === null) return { x: 0, y: 0, w: FIGURE_WIDTH, h: FIGURE_HEIGHT };
+  const { left, top, right, bottom } = ink;
   const cx = (left + right) / 2;
   const cy = (top + bottom) / 2;
   let w = Math.max(right - left + 2 * FIT_PAD, FIT_MIN_W);

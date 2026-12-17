@@ -208,7 +208,9 @@ describe("the side lane, over every unit of the map the browser actually draws",
         expect(items, `${unit.id}/${stop.node.id} side lane`).toBeLessThanOrEqual(2);
       }
     }
-    expect(collapsed).toBeGreaterThan(3);
+    // 10 Dec 2026 (units-10-13 round 3): u12-22 and u12-15h got pools, so Unit 12's collapsed run is gone; three
+    // collapsed runs remain, still enough to exercise the collapse.
+    expect(collapsed).toBeGreaterThanOrEqual(3);
   });
 
   /* ADDED 2026-10-01, owner: "nothing that is not done may sit above START in

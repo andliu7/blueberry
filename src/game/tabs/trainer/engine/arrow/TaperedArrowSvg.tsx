@@ -34,6 +34,8 @@ export interface TaperedArrowProps {
   readonly bowMagnitude?: number;
   readonly width?: Partial<ArrowWidthProfile>;
   readonly sinkRadiusPx?: number;
+  /** See TaperedArrowInput.minChordPx. */
+  readonly minChordPx?: number;
   /** Any CSS colour. Defaults to the identity violet in docs/DESIGN-TOKENS.md. */
   readonly fill?: string;
   /** The soft halo the design reference shows under the arrow. On by default. */
@@ -57,7 +59,7 @@ const ARROW_FILL = "#3453d1";
  * to re-parse mid animation.
  */
 function useArrowGeometry(props: TaperedArrowProps): TaperedArrowGeometry {
-  const { from, to, away, bowMagnitude, width, sinkRadiusPx } = props;
+  const { from, to, away, bowMagnitude, width, sinkRadiusPx, minChordPx } = props;
   const profile: ArrowWidthProfile = { ...DEFAULT_WIDTH_PROFILE, ...width };
   return useMemo(
     () =>
@@ -68,6 +70,7 @@ function useArrowGeometry(props: TaperedArrowProps): TaperedArrowGeometry {
         bowMagnitude: bowMagnitude ?? 34,
         width: profile,
         sinkRadiusPx: sinkRadiusPx ?? 0,
+        minChordPx,
       }),
     // Primitives only in the dependency list, so a caller passing a fresh
     // object literal every render does not defeat the memo.
@@ -80,6 +83,7 @@ function useArrowGeometry(props: TaperedArrowProps): TaperedArrowGeometry {
       away.y,
       bowMagnitude,
       sinkRadiusPx,
+      minChordPx,
       profile.tailPx,
       profile.shoulderPx,
       profile.headPx,

@@ -429,7 +429,7 @@ export function cardForMiss(spec: MatchBoardSpec, miss: Miss, at: string): Card 
     id: `${spec.beatId}:${miss.promptId}`,
     front: textOf(spec, miss.promptId),
     back: truth === undefined ? textOf(spec, miss.targetId) : textOf(spec, truth),
-    why: why ?? "This one came up on a matching board and is worth a second look.",
+    why: why ?? "Missed on a matching board.",
     tags: ["match", spec.node],
     source: {
       kind: "mistake",

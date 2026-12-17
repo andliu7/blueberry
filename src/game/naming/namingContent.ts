@@ -127,7 +127,7 @@ export const RULES: readonly RuleStep[] = [
   {
     id: "ring",
     title: "7. Rings with an ending",
-    text: "With a ring that has an ending, the primary group is C1. Then count round the ring the way that gives the other groups the lowest numbers. Write the 1 in modern names (2-methylcyclohexan-1-one).",
+    text: "With a ring that has an ending, the primary group is C1. Then count around the ring the way that gives the other groups the lowest numbers. Write the 1 in modern names (2-methylcyclohexan-1-one).",
     key: "nm-ring-ketone",
     ask: "On a ring with a ketone, which carbon is C1?",
     answer: "The ketone carbon. Then count the way that gives the other groups the lowest numbers: 2-methylcyclohexan-1-one.",
@@ -175,7 +175,7 @@ export const RULES: readonly RuleStep[] = [
   {
     id: "first-diff",
     title: "10. A tie: the first point of difference",
-    text: "When the primary group does not settle the direction (or there is none), count both ways round and compare the two sets of numbers one position at a time. The first position where they differ decides, and the lower number wins. For three methyls on benzene the sets are 1,2,4 and 1,3,4. They differ first at the second number, 2 against 3, so the name is 1,2,4-trimethylbenzene.",
+    text: "When the primary group does not settle the direction (or there is none), count both ways around and compare the two sets of numbers one position at a time. The first position where they differ decides, and the lower number wins. For three methyls on benzene the sets are 1,2,4 and 1,3,4. They differ first at the second number, 2 against 3, so the name is 1,2,4-trimethylbenzene.",
     key: "nm-first-diff",
     ask: "Two ways of numbering give 1,2,4 and 1,3,4. Which is right, and what is the rule?",
     answer: "1,2,4. Compare the sets one position at a time and take the first place they differ: the lower number wins. 1,2,4-trimethylbenzene.",
@@ -253,7 +253,7 @@ export const ACID_BASE: readonly AcidBaseTopic[] = [
   {
     key: "nm-ab-phenoxide",
     title: "Phenol versus an alcohol",
-    text: "Phenol (pKa about {pka:phenol}) is a far stronger acid than an alcohol (about {pka:alcohol}), about 10^{diff:alcohol-phenol} times. Both lose an O-H proton, so the atom is the same. The difference is resonance: the phenoxide charge is not stuck on the oxygen, it delocalises into the ring, onto the ortho and para carbons. An alkoxide has nowhere to send its charge. Hydroxide's partner water sits at {pka:water}, so hydroxide can take the phenol proton and make phenoxide, while an alcohol, at water's level, stays almost entirely as the alcohol.",
+    text: "Phenol (pKa about {pka:phenol}) is a far stronger acid than an alcohol (about {pka:alcohol}), about 10^{diff:alcohol-phenol} times. Both lose an O-H proton, so the atom is the same. The difference is resonance: the phenoxide charge is not stuck on the oxygen, it delocalizes into the ring, onto the ortho and para carbons. An alkoxide has nowhere to send its charge. Hydroxide's partner water sits at {pka:water}, so hydroxide can take the phenol proton and make phenoxide, while an alcohol, at water's level, stays almost entirely as the alcohol.",
     ask: "Why can hydroxide deprotonate phenol but hardly touch ethanol?",
   },
 ];
@@ -275,7 +275,7 @@ export const ARIO: readonly AcidBaseTopic[] = [
   {
     key: "nm-ario-phenoxide",
     title: "R: Resonance. Can the charge spread out?",
-    text: "If the conjugate base can delocalise its charge, it is more stable and the acid is stronger. Phenoxide puts part of the charge on the ortho and para carbons of the ring, which is why phenol ({pka:phenol}) beats an alcohol ({pka:alcohol}).",
+    text: "If the conjugate base can delocalize its charge, it is more stable and the acid is stronger. Phenoxide puts part of the charge on the ortho and para carbons of the ring, which is why phenol ({pka:phenol}) beats an alcohol ({pka:alcohol}).",
     ask: "R: Resonance. Why is phenoxide more stable than ethoxide?",
   },
   {

@@ -35,14 +35,28 @@ function roll(seed: number): [number, number] {
   return [next, next / 4294967296];
 }
 
-function gapFrom(r: number): number {
-  return GLANCE.gapMinMs + r * (GLANCE.gapMaxMs - GLANCE.gapMinMs);
+/**
+ * How often a glance comes and how long it lasts. GLANCE (3 to 6 s apart,
+ * held 0.9 s) is the default and what the boot loader's berry uses; a game
+ * berry passes its own (VIVID_GAZE in bloomVivid.ts).
+ */
+export interface GlanceTiming {
+  readonly gapMinMs: number;
+  readonly gapMaxMs: number;
+  readonly moveMs: number;
+  readonly holdMs: number;
+  /** When given, each hold is rolled anywhere from holdMs to this, so the rhythm is uneven. */
+  readonly holdMaxMs?: number;
+}
+
+function gapFrom(r: number, timing: GlanceTiming): number {
+  return timing.gapMinMs + r * (timing.gapMaxMs - timing.gapMinMs);
 }
 
 /** A fresh clock: eyes ahead, the first glance one gap from `now`. */
-export function startGlance(now: number, seed: number = GLANCE_SEED): GlanceClock {
+export function startGlance(now: number, seed: number = GLANCE_SEED, timing: GlanceTiming = GLANCE): GlanceClock {
   const [s, r] = roll(seed);
-  return { seed: s, nextAt: now + gapFrom(r), looking: false, x: 0, y: 0 };
+  return { seed: s, nextAt: now + gapFrom(r, timing), looking: false, x: 0, y: 0 };
 }
 
 /**
@@ -55,18 +69,20 @@ export function startGlance(now: number, seed: number = GLANCE_SEED): GlanceCloc
  * The hold counts from the start of the move, so the eyes rest off to the side
  * for `holdMs` after a `moveMs` travel.
  */
-export function stepGlance(clock: GlanceClock, now: number): GlanceClock {
+export function stepGlance(clock: GlanceClock, now: number, timing: GlanceTiming = GLANCE): GlanceClock {
   if (now < clock.nextAt) return clock;
   if (clock.looking) {
     const [s, r] = roll(clock.seed);
-    return { seed: s, nextAt: now + gapFrom(r), looking: false, x: 0, y: 0 };
+    return { seed: s, nextAt: now + gapFrom(r, timing), looking: false, x: 0, y: 0 };
   }
   const [s1, side] = roll(clock.seed);
   const [s2, reach] = roll(s1);
   const [s3, tip] = roll(s2);
   const x = (side < 0.5 ? -1 : 1) * (GLANCE.minReach + reach * (1 - GLANCE.minReach)) * GLANCE.maxLook;
   const y = (tip - 0.5) * GLANCE.maxLook * 0.6;
-  return { seed: s3, nextAt: now + GLANCE.moveMs + GLANCE.holdMs, looking: true, x, y };
+  // An uneven hold when the timing asks for one, rolled from the same draw as the reach so the seed sequence is unchanged.
+  const hold = timing.holdMaxMs === undefined ? timing.holdMs : timing.holdMs + reach * (timing.holdMaxMs - timing.holdMs);
+  return { seed: s3, nextAt: now + timing.moveMs + hold, looking: true, x, y };
 }
 
 /**
@@ -85,8 +101,8 @@ export function stepGlance(clock: GlanceClock, now: number): GlanceClock {
  * Same identity contract as stepGlance: an unchanged clock comes back as the
  * same object.
  */
-export function frameGlance(prior: GlanceClock, now: number, free: boolean, wasFree: boolean): GlanceClock {
-  if (!free) return prior.looking ? startGlance(now, prior.seed) : prior;
-  if (!wasFree) return startGlance(now, prior.seed);
-  return stepGlance(prior, now);
+export function frameGlance(prior: GlanceClock, now: number, free: boolean, wasFree: boolean, timing: GlanceTiming = GLANCE): GlanceClock {
+  if (!free) return prior.looking ? startGlance(now, prior.seed, timing) : prior;
+  if (!wasFree) return startGlance(now, prior.seed, timing);
+  return stepGlance(prior, now, timing);
 }

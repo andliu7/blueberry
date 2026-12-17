@@ -31,6 +31,8 @@ const KeqTypedQuestion = lazy(() => import("../energy/KeqTypedQuestion").then((m
 // The stereocenter walk (30 Nov 2026). Lazy: it carries the stereo core's generated data (about 120 kB).
 const StereoWalkQuestion = lazy(() => import("../sandbox/StereoWalkQuestion").then((m) => ({ default: m.StereoWalkQuestion })));
 const DrawBeatView = lazy(() => import("./draw/DrawBeatView").then((m) => ({ default: m.DrawBeatView })));
+// Route questions (5 Dec 2026, owner default Q12) play in a lesson's produce step beside its drawings (template.ts).
+const RouteQuestion = lazy(() => import("./route/RouteQuestion").then((m) => ({ default: m.RouteQuestion })));
 
 /** The first failable rung an item allows, so a miss counts; its first rung otherwise. */
 function poolItemLevel(levels: readonly MasteryLevel[]): MasteryLevel {
@@ -106,6 +108,9 @@ export function PoolItemsStep({ entries, onDone, resume = null, onCommit, bloomL
         <StereoWalkQuestion key={entry.id} question={item.question} explanation={entry.explanation} level={poolItemLevel([2])} onResult={keep} onContinue={next} />
       ) : null}
       {item.kind === "nmrProduct" ? <NmrProductQuestion key={entry.id} question={item.question} level={1} onResult={keep} onContinue={next} /> : null}
+      {item.kind === "route" ? (
+        <RouteQuestion key={entry.id} spec={item.spec} explanation={entry.explanation} level={poolItemLevel(item.spec.levels)} onResult={keep} onContinue={next} />
+      ) : null}
     </Suspense>
   );
 }

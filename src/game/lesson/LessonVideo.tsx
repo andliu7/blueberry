@@ -66,8 +66,8 @@ export function LessonVideo({ title, src, transcript, minutes, onSkip }: LessonV
           <button
             type="button"
             onClick={onSkip}
-            aria-label="Skip the video and go to the questions"
-            title="Skip the video and go to the questions"
+            aria-label="Skip video"
+            title="Skip video"
             className="press flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border-2 border-bb-border text-scale-base font-semibold text-bb-muted-foreground"
           >
             &#10005;

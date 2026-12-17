@@ -13,7 +13,7 @@ import { PATHWAY_UNITS, checkpointNodeId } from "../demo/pathwayMap";
 import { U0_GUIDE } from "../guide/u0Guide";
 import { U1_GUIDE } from "../guide/u1Guide";
 import { MCQ_BEATS } from "../beats/mcq/content";
-import { guideIdeasFor, hintNudge, hintOptionId, hintUnitFor, nudgeIsSafe, PLAIN_NUDGE } from "../beats/mcq/hint";
+import { guideIdeasFor, hintLadderFor, hintNudge, hintOptionId, hintUnitFor, nudgeIsSafe, PLAIN_NUDGE } from "../beats/mcq/hint";
 import { McqBeatView, type McqBeatViewProps } from "../beats/mcq/McqBeatView";
 import {
   advance,
@@ -73,6 +73,8 @@ describe("the nudge", () => {
 
   it("only ever quotes words already written for the question or its lesson", () => {
     for (const beat of beats) {
+      // A question with a hint ladder shows its own reworded question instead (14 Dec 2026): held in ringClosing.test.ts.
+      if (hintLadderFor(beat.id) !== null) continue;
       const ideas = ideasFor(beat);
       const nudge = hintNudge(beat, ideas);
       const written = [

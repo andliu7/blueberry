@@ -1778,20 +1778,19 @@ def node_activation() -> None:
     dm = "Clc1cc([N+](=O)[O-])cc([N+](=O)[O-])c1"
     opts = {"none": dm, "sub": "COc1cc([N+](=O)[O-])cc([N+](=O)[O-])c1", "nitro": "COc1cc(Cl)cc([N+](=O)[O-])c1"}
     got = snar(dm, "[O]C")
-    # 30 Nov fix round: HELD. With alkoxides, 1-X-3,5-dinitrobenzenes can lose a nitro group instead
-    # (nitrite as the leaving group), so "no reaction" is not safe without a cited source.
-    mcq(HELD_NODE, "u4-act-dinitro-meta", "1-Chloro-3,5-dinitrobenzene carries two NO₂ groups. Add NaOCH₃.",
-        [("none", "No reaction", "Both nitro groups sit meta to Cl. The charge from an added methoxide never reaches either of them, so there is no SNAr."),
-         ("sub", "OCH₃ in place of Cl", "That needs a nitro group ortho or para to Cl. Two meta ones still leave the charge nowhere to go."),
-         ("nitro", "OCH₃ in place of a nitro group", "Nitrite can leave in some SNAr reactions, so this one needs a source before it is played.")],
-        "none" if not got else None, "none",
-        "Count acceptors by position, not by number. Two meta nitro groups give no oxygen form, so this ring does not react with methoxide.",
-        prov("HELD, NOT PLAYED: rule 2 says no o/p acceptor on the C-Cl carbon, but alkoxides can displace a nitro group "
-             "from 1-X-3,5-dinitrobenzenes, so the outcome needs a cited source first (u4 review, 30 Nov)", sec),
-        structure(dm, "1-chloro-3,5-dinitrobenzene", "1-chloro-3,5-dinitrobenzene + NaOCH₃"),
-        tiles={"none": nm(dm, "1-chloro-3,5-dinitrobenzene", "No reaction"),
-               "sub": nm(opts["sub"], "1-methoxy-3,5-dinitrobenzene"),
-               "nitro": nm(opts["nitro"], "1-chloro-3-methoxy-5-nitrobenzene")},
+    # 30 Nov fix round: HELD, because "no reaction" was unsafe: with alkoxides, 1-X-3,5-dinitrobenzenes can lose
+    # a nitro group instead. 5 Dec 2026 (orgo2-dec04): unheld into u4-activation, rewritten to ask only what the
+    # model derives, whether the C-Cl carbon is swapped. It says nothing about the rest of the ring.
+    dmi = charge_sites(dm, site(dm)[0], "[O]C")
+    mcq(ACT, "u4-act-dinitro-meta", "1-Chloro-3,5-dinitrobenzene has two NO₂ groups. Say whether NaOCH₃ swaps out its Cl.",
+        [("none", "No, the charge never reaches an NO₂", "Both nitro groups sit meta to Cl. Attack at the C-Cl carbon puts the minus only ortho and para, so neither NO₂ can hold it."),
+         ("sub", "Yes, two NO₂ groups are enough", "Count acceptors by position, not by number. Two meta groups still give the charge no oxygen to sit on."),
+         ("lg", "Yes, because Cl is a good leaving group", "Leaving comes second in SNAr. The first step, addition, needs an acceptor ortho or para to the C-Cl carbon.")],
+        "none" if not got and not dmi["groups"] else None, "none",
+        "Count acceptors by position, not by number. Attack at the C-Cl carbon spreads the minus to the carbons ortho and para to it. Both NO₂ groups sit meta, so the Cl is not swapped.",
+        prov(f"Rule 2: no o/p acceptor on the C-Cl carbon; rule 4 walk reaches {len(dmi['groups'])} groups. Asks only about the C-Cl "
+             "carbon: alkoxides can displace a nitro group from 1-X-3,5-dinitrobenzenes, so no item says the ring is inert (u4 review, 30 Nov)", sec),
+        structure(dm, "1-chloro-3,5-dinitrobenzene", "1-chloro-3,5-dinitrobenzene + NaOCH₃", marks=[site(dm)[0]]),
         level=2, concepts=SNAR_CONCEPTS)
 
     s = "Cc1cc([N+](=O)[O-])ccc1Cl"
@@ -2253,35 +2252,51 @@ def node_mechanism() -> None:
         pair(nm(pcnb, N4("pcnb"), "with NaOCH₃"), nm(cb, N4("cb"), "with NaNH₂")), level=2, concepts=SNAR_CONCEPTS)
 
 
-# Held back: written and derived, but under HELD_NODE (u4-exam), which no lesson plays,
-# until the plan's open question is answered with a cited source (UNIT-4-PLAN, ASK: CF3).
+# Held 30 Nov under HELD_NODE (u4-exam) for a cited source (UNIT-4-PLAN, ASK: CF3); both CF3 items
+# play again since 5 Dec (see held_items below). The owner still has to confirm the p-CF3 entry.
+# 6 Dec 2026 (critic round 2): the 1953 DOI (10.1021/ja01109a523) is the chlorobenzene-1-14C communication
+# (title read from Crossref, no abstract on record), so the earlier "abstract" text was not from it. The
+# substituted-halobenzene study is Roberts et al. 1956 (DOI 10.1021/ja01584a025, title from Crossref). Its
+# text was not read here, so the answer rests on rule 3, and the paper is named as the place to check it.
+ROBERTS_1953 = ("product set from rule 3 (both ends of the one aryne); the place to check it is J. D. Roberts, C. W. Vaughan, "
+                "L. A. Carlsmith, D. A. Semenow, J. Am. Chem. Soc. 1956, 78, 611, 'Orientation in Aminations of Substituted "
+                "Halobenzenes' (doi 10.1021/ja01584a025; title confirmed by Crossref, text not read, ASK owner to confirm the "
+                "p-CF3 entry). The 1953 communication (75, 3290) covers chlorobenzene-1-14C only")
+
+
 def held_items() -> None:
+    """
+    The two CF3 items, held 30 Nov for a source. 5 Dec 2026 (orgo2-dec04): both play again.
+    u4-act-cf3 is rewritten to ask only what the model derives (can the charge reach an O), with no rate claim.
+    u4-route-cf3 keeps its rule 3 benzyne set; 6 Dec its citation was corrected to Roberts 1956 (text not read, ASK).
+    """
     sec = OS_SNAR
     s = "FC(F)(F)c1ccc(Cl)cc1"
     name = "1-chloro-4-(trifluoromethyl)benzene"
-    opts = {"none": s, "sub": "COc1ccc(C(F)(F)F)cc1", "f": "COC(F)(F)c1ccc(Cl)cc1"}
-    mcq(HELD_NODE, "u4-act-cf3", "Compared with the nitro compound, 1-chloro-4-(trifluoromethyl)benzene meets NaOCH₃.",
-        [("none", "No SNAr at room temperature", "CF₃ pulls electrons through sigma bonds, but it has no multiple bond to take the pair by resonance."),
-         ("sub", "OCH₃ in place of Cl", "That needs an acceptor ortho or para to Cl. CF₃ pulls, but cannot take the pair onto an O or N."),
-         ("f", "OCH₃ in place of an F", "The F atoms of CF₃ are on an sp³ carbon, not on the ring. SNAr swaps a ring halogen.")],
-        "none" if not snar(s, "[O]C") else None, "none",
-        "CF₃ pulls electrons through its sigma bonds, but it has no multiple bond to take the pair by resonance. Compared with a nitro group, it gives SNAr almost no help.",
-        prov("HELD, NOT PLAYED: rule 1 says CF3 is not an acceptor; real CF3 arenes are slow, not inert, and the claim needs a cited rate source first", sec),
-        structure(s, name, f"{name} + NaOCH₃"),
-        tiles={"none": nm(s, name, "No SNAr"), "sub": nm(opts["sub"], "1-methoxy-4-(trifluoromethyl)benzene"),
-               "f": nm(opts["f"], "1-chloro-4-[difluoro(methoxy)methyl]benzene")},
+    pcnb = S4("pcnb")
+    reach = {k: bool(charge_sites(x, site(x)[0], "[O]C")["groups"]) for k, x in (("no2", pcnb), ("cf3", s), ("h", S4("cb")))}
+    mcq(ACT, "u4-act-cf3", "Methoxide adds at each C-Cl carbon. Find the ring where the minus can sit on an O.",
+        [("no2", "1-Chloro-4-nitrobenzene", "The N=O bond of the para NO₂ takes the pair, so one form puts the minus on an oxygen."),
+         ("cf3", "1-Chloro-4-(trifluoromethyl)benzene", "CF₃ pulls through sigma bonds, but it has no multiple bond, so the pair cannot move onto it."),
+         ("h", "Chlorobenzene", "With no group para to Cl, the minus stays on ring carbons.")],
+        "no2" if reach == {"no2": True, "cf3": False, "h": False} else None, "no2",
+        "Only a group with a multiple bond to O or N can take the pair. NO₂ has one and CF₃ does not, so only the nitro ring gives a form with the minus on oxygen.",
+        prov(f"Rule 1 and the rule 4 walk on each ring: groups reached {reach}. No rate is claimed for the CF3 ring", sec),
+        reagent("C[O-]", "NaOCH₃"),
+        tiles={"no2": nm(pcnb, N4("pcnb")), "cf3": nm(s, name), "h": nm(S4("cb"), N4("cb"))},
         level=2, concepts=SNAR_CONCEPTS)
 
     A = {"p": "Nc1ccc(C(F)(F)F)cc1", "m": "Nc1cccc(C(F)(F)F)c1"}
     sets = {"both": [A["p"], A["m"]], "p": [A["p"]], "none": []}
-    mcq(HELD_NODE, "u4-route-cf3", "Add NaNH₂ to 1-chloro-4-(trifluoromethyl)benzene.",
-        [("both", "3- and 4-(trifluoromethyl)aniline", "CF₃ is not an acceptor, so SNAr is shut, but amide can make the aryne. NH₂ adds to either end."),
+    mcq(ROUTE, "u4-route-cf3", "Add NaNH₂ to 1-chloro-4-(trifluoromethyl)benzene. Pick what forms.",
+        [("both", "3- and 4-(trifluoromethyl)aniline", "CF₃ is not an acceptor, so the direct swap is shut, but amide can make the aryne. NH₂ adds to either end."),
          ("p", "Only 4-(trifluoromethyl)aniline", "That is the direct swap, which needs an acceptor. Benzyne gives both ends."),
          ("none", "No reaction", "Amide is a strong enough base for benzyne, and both carbons beside Cl carry an H.")],
         key_set(sets, outcome(s, "NaNH2")), "both",
         "With no true acceptor, NaNH₂ takes the benzyne route, and the aryne's two ends give two anilines.",
-        prov("HELD, NOT PLAYED: same CF3 source question as u4-act-cf3; rule 3 product set", OS_BZ),
-        structure(s, name, f"{name} + NaNH₂"), concepts=BZ_CONCEPTS)
+        prov(f"Rule 3 product set; {ROBERTS_1953}", OS_BZ),
+        structure(s, name, f"{name} + NaNH₂"),
+        level=2, concepts=BZ_CONCEPTS)
 
 
 # ---------------------------------------------------------------------------
@@ -2680,15 +2695,17 @@ def quiz_c() -> None:
 
 
 PLAY_ORDER: dict[str, list[str]] = {
-    "u4-snar": ["u4-snar-meet", "u4-snar-meet-steps", "u4-snar-amine", "u4-snar-why-not-sn2", "u4-snar-sanger", "u4-snar-oh", "u4-snar-vs-eas"],
+    "u4-snar": ["u4-snar-meet", "u4-snar-meet-steps", "u4-snar-amine", "u4-snar-why-not-sn2", "u4-snar-sanger", "u4-snar-oh", "u4-snar-vs-eas",
+                "u4-snar-draw-ome"],
     "u4-meisenheimer": ["u4-meis-meet", "u4-meis-sites", "u4-meis-why-o", "u4-meis-oxygen", "u4-meis-sp3", "u4-meis-ortho", "u4-meis-aromatic"],
     ACT: ["u4-act-meet", "u4-snar-which", "u4-snar-acceptor", "u4-snar-meta-out", "u4-meis-dinitro", "u4-act-why-meta", "u4-meis-meta",
-          "u4-snar-two-cl", "u4-act-ladder", "u4-act-draw-me"],
-    "u4-benzyne": ["u4-bz-meet", "u4-bz-first", "u4-bz-why-base", "u4-bz-aryne", "u4-bz-no-h", "u4-bz-vs-snar"],
+          "u4-act-cf3", "u4-act-dinitro-meta", "u4-snar-two-cl", "u4-act-ladder", "u4-act-draw-me"],
+    "u4-benzyne": ["u4-bz-meet", "u4-bz-first", "u4-bz-why-base", "u4-bz-aryne", "u4-bz-no-h", "u4-bz-vs-snar", "u4-bz-draw-tbu"],
     REG: ["u4-reg-meet", "u4-bz-pct", "u4-reg-why-two-ends", "u4-bz-oct", "u4-bz-mct-count", "u4-reg-anisole", "u4-reg-match", "u4-reg-draw"],
-    ROUTE: ["u4-route-meet", "u4-route-why", "u4-route-trap", "u4-route-diethyl", "u4-exam-match-route", "u4-route-draw"],
+    ROUTE: ["u4-route-meet", "u4-route-why", "u4-route-trap", "u4-route-diethyl", "u4-route-cf3", "u4-exam-match-route", "u4-route-draw"],
     PRED: ["u4-pred-meet", "u4-pred-amine", "u4-pred-why", "u4-pred-reagent", "u4-pred-eas-or-snar", "u4-pred-sm", "u4-pred-draw"],
-    SYN: ["u4-syn-meet", "u4-syn-why-order", "u4-syn-separate", "u4-syn-order", "u4-syn-wrong-order", "u4-syn-draw"],
+    SYN: ["u4-syn-meet", "u4-syn-why-order", "u4-syn-separate", "u4-syn-order", "u4-syn-wrong-order", "u4-syn-draw",
+          "u4-syn-route-nitroanisole", "u4-syn-route-anisidine"],
     MECH: ["u4-mech-meet", "u4-mech-count", "u4-mech-why-relay", "u4-mech-which-slow", "u4-mech-restore", "u4-mech-bz-order"],
     # Quizzes mix the section's ideas (no idea three times running); the drawing plays last.
     QA: ["u4-qa-which-reacts", "u4-qa-where", "u4-qa-lg-tie", "u4-qa-space-u3-eas", "u4-qa-why-not-aromatic", "u4-qa-meta-trap",
@@ -2818,6 +2835,9 @@ def build() -> None:
     quiz_a()
     quiz_b()
     quiz_c()
+    # 5 Dec 2026 (orgo2-dec04, piece units-4-5): three drawings, two route questions, the chosen 20-item exam.
+    import u4_dec04
+    u4_dec04.build_all(sys.modules[__name__])
     arrange()
     check_names()
     for node, entries in POOLS.items():
@@ -2907,6 +2927,9 @@ def emit() -> str:
     lessons = [n for n in POOLS if n != "u4-exam"]
     out += emit_table("U4_POOLS", lessons, "/** Lesson pools keyed by map node id. Each lesson plays its MCQs (beats/practice/pools.ts). */")
     out += emit_table("U4_UNWIRED", ["u4-exam"], "/** Ladders and boards drafted for the checkpoint. Nothing plays them yet: see the header. */")
+    import u4_dec04
+    out.append("/** The Unit 4 exam's 20 chosen entries (UNIT-4-PLAN, 5 Dec 2026), one list per stage, never a side quest. */")
+    out.append("export const U4_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze(" + ts(u4_dec04.EXAM_SOURCES) + ");" + chr(10))
     out.append("/** The drawing beside each MCQ, keyed by beat id. */")
     out.append("export const U4_VISUALS: Readonly<Record<string, McqVisual>> = " + ts(VISUALS) + ";\n")
     out.append("/** Drawn options, keyed by beat id then option id. All or nothing per beat. */")

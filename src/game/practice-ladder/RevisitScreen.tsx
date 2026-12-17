@@ -41,6 +41,7 @@ const MatchBoardFromSpec = lazy(() => import("../beats/match/MatchBoard").then((
 const DrawBeatView = lazy(() => import("../beats/draw/DrawBeatView").then((m) => ({ default: m.DrawBeatView })));
 const KeqTypedQuestion = lazy(() => import("../energy/KeqTypedQuestion").then((m) => ({ default: m.KeqTypedQuestion })));
 const NmrProductQuestion = lazy(() => import("../tabs/spectra/NmrProductQuestion").then((m) => ({ default: m.NmrProductQuestion })));
+const RouteQuestion = lazy(() => import("../beats/route/RouteQuestion").then((m) => ({ default: m.RouteQuestion })));
 
 /** The skills this visit covers: one named skill (due or not, from its sheet), or everything due now. */
 export function revisitTargets(skill: string | null, now: number): readonly SkillMemory[] {
@@ -149,7 +150,7 @@ export default function RevisitScreen({ skill = null, reducedMotion = false }: {
                   <span className="revisit-skill">{revisitWhen(result, back)}</span>
                   {result !== "clean" ? (
                     <a className={`${pressClassName({ variant: "secondary", size: "sm" })} revisit-rows__go`} href={hrefForLesson(one)}>
-                      Practise
+                      Practice
                     </a>
                   ) : null}
                 </li>
@@ -236,6 +237,7 @@ export default function RevisitScreen({ skill = null, reducedMotion = false }: {
           {item.kind === "draw" ? <DrawBeatView key={key} beat={item.beat} level={level(item.beat.levels)} onResult={keepFirst} onContinue={() => judge(first.current)} /> : null}
           {item.kind === "keqTyped" ? <KeqTypedQuestion key={key} question={item.question} level={2} onResult={keepFirst} onContinue={() => judge(first.current)} /> : null}
           {item.kind === "nmrProduct" ? <NmrProductQuestion key={key} question={item.question} level={1} onResult={keepFirst} onContinue={() => judge(first.current)} /> : null}
+          {item.kind === "route" ? <RouteQuestion key={key} spec={item.spec} explanation={entry.explanation} level={level(item.spec.levels)} onResult={keepFirst} onContinue={() => judge(first.current)} /> : null}
         </Suspense>
       </div>
     </div>

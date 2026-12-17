@@ -60,7 +60,7 @@ describe("which test-outs exist", () => {
 
   it("is null for an id that is not a test-out", () => {
     expect(testOutFor("u1-allylic")).toBeNull();
-    expect(testOutFor(unitExamId("u12"))).toBeNull();
+    expect(testOutFor(unitExamId("u15"))).toBeNull();
   });
 });
 

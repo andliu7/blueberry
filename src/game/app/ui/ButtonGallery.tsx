@@ -81,7 +81,7 @@ export default function ButtonGallery() {
             </div>
           </div>
           <div className="overflow-hidden rounded-2xl">
-            <AnswerTray tone="right" title="Nice!" combo={3} actionLabel="Continue" onAction={count}>
+            <AnswerTray tone="right" title="Nice" combo={3} actionLabel="Continue" onAction={count}>
               <p>Three carbons on the charged carbon feed its empty p orbital.</p>
             </AnswerTray>
           </div>

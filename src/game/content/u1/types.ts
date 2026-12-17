@@ -13,6 +13,7 @@ import type { MatchBoardSpec } from "../../beats/match/spec";
 import type { DrawBeat } from "../../beats/draw/types";
 import type { KeqTypedSpec } from "../../energy/keqTypedSpec";
 import type { NmrProductQuestion } from "../../tabs/spectra/spectraTypes";
+import type { RouteSpec } from "../../beats/route/types";
 
 export type PoolItem =
   | { readonly kind: "mcq"; readonly beat: McqBeat }
@@ -30,7 +31,13 @@ export type PoolItem =
    * calculator and types the exponent, then Keq as a number times a power of ten. No option tiles.
    * Added 2026-10-29 (energy-keq round 4).
    */
-  | { readonly kind: "keqTyped"; readonly question: KeqTypedSpec };
+  | { readonly kind: "keqTyped"; readonly question: KeqTypedSpec }
+  /**
+   * A route question (beats/route): an ordered list of steps, each picked from one long vertical list of
+   * reagents, graded step by step against a generator-written table, any accepted route passing.
+   * Added 5 Dec 2026 (owner default Q12, orgo2-dec04 units-2-3).
+   */
+  | { readonly kind: "route"; readonly spec: RouteSpec };
 
 export interface PoolEntry {
   /** Stable id, unique across the unit. Stored progress and requeues key on it. */

@@ -62,11 +62,11 @@ export default function MistakesPage() {
       <main className="mistakes__body">
         {summary !== null ? (
           <p className="mistakes__note" role="status">
-            {summary.fixed === 0 ? "None fixed yet. They stay here until they stick." : `${summary.fixed} fixed. Nice.`}
+            {summary.fixed === 0 ? "None fixed yet. They stay here until they stick." : `${summary.fixed} fixed.`}
           </p>
         ) : null}
         {waiting.length === 0 ? (
-          <p className="mistakes__empty">Nothing to review. Questions you miss in a lesson show up here.</p>
+          <p className="mistakes__empty">Nothing to review. Missed questions show up here.</p>
         ) : (
           <>
             <h2 className="mistakes__count">{waiting.length === 1 ? "1 mistake" : `${waiting.length} mistakes`}</h2>
@@ -233,8 +233,8 @@ function Run({
 /** The why-step: say what happened, in the student's own pick. Required after a miss. */
 function WhyStep({ value, onChange }: { readonly value: WhyId | null; readonly onChange: (why: WhyId) => void }) {
   return (
-    <section className="mistakes__why" aria-label="Why did it go wrong?">
-      <h3>Why did that one slip?</h3>
+    <section className="mistakes__why" aria-label="Why did you miss it?">
+      <h3>Why did you miss it?</h3>
       <div className="mistakes__chips" role="radiogroup" aria-label="Why it went wrong">
         {WHY_OPTIONS.map((option) => (
           <button

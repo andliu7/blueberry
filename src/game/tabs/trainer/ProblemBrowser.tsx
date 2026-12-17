@@ -34,7 +34,7 @@ export function ProblemBrowser({ onPick }: { readonly onPick: (link: PlayableLin
   return (
     <section className="flex flex-col overflow-hidden rounded-2xl border-2 border-bb-border bg-bb-card" aria-label="Choose a problem">
       <div className="border-b border-bb-border p-4">
-        <h2 className="text-scale-lg font-semibold text-bb-foreground">The pathway map</h2>
+        <h2 className="text-scale-lg font-semibold text-bb-foreground">Pathway map</h2>
         <p className="text-scale-xs text-bb-muted-foreground">
           Every reaction in the course, unit by unit. Tap a unit, then a problem to play it.
         </p>

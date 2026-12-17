@@ -277,6 +277,12 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
             condensed[a.GetIdx()] = ("NNH_2", "H_2NN")
             hidden |= set(nh2)
             continue
+        brs = [n.GetIdx() for n in a.GetNeighbors() if n.GetSymbol() == "Br"]
+        if a.GetSymbol() == "Mg" and a.GetDegree() == 2 and len(brs) == 1:
+            # a Grignard made in a route (u7_dec04 "mg") is written MgBr, as a textbook writes it
+            condensed[a.GetIdx()] = ("MgBr", "BrMg")
+            hidden |= set(brs)
+            continue
         oxy = [n.GetIdx() for n in a.GetNeighbors() if n.GetSymbol() == "O"]
         if a.GetDegree() != len(oxy) + 1:
             continue  # only a group hanging off something else is condensed
@@ -301,10 +307,18 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
         ux, uy = dx / length, dy / length
         # a short bond between two labels (S=O in a crowded sulfonate) trims less, so it never vanishes
         trim = min(6.0, length * 0.3)
+        # Round 3 (critic, c-rt-r4.png): a centred two-letter label (Cl, Br) is about 16 wide, so a diagonal
+        # bond trimmed by 6 still ran into its second letter. Stop the bond where it leaves the label's box.
+        def trim_at(k: int) -> float:
+            if m.GetAtomWithIdx(k).GetSymbol() in ("Cl", "Br") and abs(ux) > 0.3:
+                return min(max(trim, min(8.5 / abs(ux), 5.5 / max(abs(uy), 1e-6))), length * 0.5)
+            return trim
         if i in labelled:
-            x1, y1 = x1 + ux * trim, y1 + uy * trim
+            t_i = trim_at(i)
+            x1, y1 = x1 + ux * t_i, y1 + uy * t_i
         if j in labelled:
-            x2, y2 = x2 - ux * trim, y2 - uy * trim
+            t_j = trim_at(j)
+            x2, y2 = x2 - ux * t_j, y2 - uy * t_j
         order = int(b.GetBondTypeAsDouble())
         bond = {"x1": r1(x1), "y1": r1(y1), "x2": r1(x2), "y2": r1(y2)}
         if order > 1:
@@ -358,7 +372,17 @@ def figure(smi: str, marks: list[int] | None = None, h_on: list[int] | None = No
             x, y = at(i)
             hs = a.GetTotalNumHs()
             t = sym + ("H" if hs else "") + (f"_{hs}" if hs > 1 else "")
-            labels.append({"x": r1(x), "y": r1(y + 5), "t": t, "size": 13})
+            nbs = [n.GetIdx() for n in a.GetNeighbors()]
+            dx = x - at(nbs[0])[0] if hs == 1 and len(nbs) == 1 else 0.0  # OH, SH, NH; an NH_2 stays centred to fit the box
+            # 10 Dec 2026 (critic, rt-r2.png): a centred "OH" whose bond leaves to the right ran through
+            # the H. A terminal group is written from its atom away from the bond, as condensed ones are.
+            if dx > 3:
+                labels.append({"x": r1(x - 4.5), "y": r1(y + 5), "t": t, "size": 13, "anchor": "start"})
+            elif dx < -3:
+                t = "H" + (f"_{hs}" if hs > 1 else "") + sym
+                labels.append({"x": r1(x + 4.5), "y": r1(y + 5), "t": t, "size": 13, "anchor": "end"})
+            else:
+                labels.append({"x": r1(x), "y": r1(y + 5), "t": t, "size": 13})
         mark = "+" if a.GetFormalCharge() > 0 else MINUS if a.GetFormalCharge() < 0 else None
         if mark is not None:
             if sym == "C":
@@ -4149,15 +4173,22 @@ def build() -> None:
     node_hwe()
     node_bv()
     quiz_d()
+    # 5 Dec 2026 (orgo2-dec04, piece units-6-7): the faces worked example and drawing, route questions.
+    import u7_dec04
+    u7_dec04.build_all(sys.modules[__name__])
     check_quizzes()
     check_names()
+    # Round 3 (10 Dec 2026, orgo2-dec04 units-6-7): the synthesis lesson is the unit's capstone and carries
+    # eight route questions (Chad's Wittig and imine retrosyntheses added), so it may hold 14.
+    cap = {"u7-synthesis": 14}
     for node, entries in POOLS.items():
-        if not 6 <= len(entries) <= 12:
-            fail(f"{node}: {len(entries)} items, outside 6 to 12")
+        if not 6 <= len(entries) <= cap.get(node, 12):
+            fail(f"{node}: {len(entries)} items, outside 6 to {cap.get(node, 12)}")
     for slot in range(4):
         share = CORRECT_INDEX.count(slot) / max(1, len(CORRECT_INDEX))
         if share > 0.5:
             fail(f"{share:.0%} of MCQs put the answer in slot {slot}")
+    u7_dec04.finish(sys.modules[__name__])
 
 
 HEADER = '''/**
@@ -4234,6 +4265,9 @@ def emit() -> str:
     out.append("export const U7_VISUALS: Readonly<Record<string, McqVisual>> = " + ts(VISUALS) + ";\n")
     out.append("/** Drawn options, keyed by beat id then option id. All or nothing per beat. */")
     out.append("export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, NamedFigure>>>> = " + ts(TILES) + ";\n")
+    import u7_dec04
+    out.append("/** The unit exam's sources, one list per stage, in lists beats/practice/pools.ts interleaves (UNIT-7-PLAN; scripts/u7_dec04.py). */")
+    out.append("export const U7_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze(" + ts(u7_dec04.EXAM_SOURCES) + ");\n")
     out.append("/** A drawing for every sort card, keyed by beat id then item id. */")
     out.append("export const U7_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, NamedFigure>>>> = " + ts(SORT_FIGURES) + ";\n")
     return "\n".join(out)

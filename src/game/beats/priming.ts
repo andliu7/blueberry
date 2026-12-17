@@ -20,6 +20,8 @@ import { U2T_POOLS } from "../content/u2tools";
 import { U2E_POOLS } from "../content/u2energy";
 import { U2_POOLS } from "../content/u2";
 import { lessonMcqBeats } from "./template";
+import { LESSON_INTRO, type LessonIntroPic, type LessonIntroRow } from "../content/intro/lessonIntro.generated";
+import { KEEP_IN_MIND, type KeepInMind } from "../content/intro/keepInMind";
 import type { McqBeat } from "./types";
 
 export type { LessonPriming } from "../content/u1/priming";
@@ -27,6 +29,29 @@ export type { LessonPriming } from "../content/u1/priming";
 /** The preview for a node, or null when it has none (quizzes, checkpoints, other units). */
 export function primingFor(node: string): LessonPriming | null {
   return U1_PRIMING[node] ?? U2_PRIMING[node] ?? U3_PRIMING[node] ?? null;
+}
+
+/**
+ * THE INTRO SCREEN (owner, 4 Dec 2026, replacing the concept-map preview): what
+ * every Orgo II lesson opens on. "Today you'll learn", a line or two on how it
+ * works, and the background ideas to keep in mind, each with its refresher.
+ * The rows are GENERATED from each lesson's own content
+ * (scripts/gen_lesson_intro.py); the refreshers are hand-written
+ * (content/intro/keepInMind.ts). Null for a node with no row: quizzes,
+ * checkpoints, Unit 0.
+ */
+export interface LessonIntro {
+  readonly learn: readonly string[];
+  readonly how: string;
+  readonly keep: readonly (KeepInMind & { readonly id: string })[];
+  /** The picture at the top (beats/IntroScheme.tsx); null for none. Optional so hand-built intros in tests need none. */
+  readonly pic?: LessonIntroPic;
+}
+
+export function introFor(node: string): LessonIntro | null {
+  const row: LessonIntroRow | undefined = LESSON_INTRO[node];
+  if (row === undefined) return null;
+  return { learn: row.learn, how: row.how, keep: row.keep.map((id) => ({ id, ...KEEP_IN_MIND[id] })), pic: row.pic };
 }
 
 export interface PrimingVisit {
@@ -106,8 +131,8 @@ export function guessPayoff(node: string, optionId: string): GuessPayoff | null 
  * "Here was your prediction. Still agree?" The student answers yes or no, and
  * THAT answer is what is marked:
  *
- *   prediction right, still agree   right  "You called it!"
- *   prediction wrong, changed mind  right  "Right to change your mind!"
+ *   prediction right, still agree   right  "You called it"
+ *   prediction wrong, changed mind  right  "Right to change your mind"
  *   prediction wrong, still agree   wrong  "Not quite"
  *   prediction right, changed mind  wrong  "Your first call was right"
  *
@@ -129,11 +154,11 @@ export function revisitVerdict(node: string, picked: string, stillAgree: boolean
   if (payoff === null) return null;
   const title = payoff.right
     ? stillAgree
-      ? "You called it!"
+      ? "You called it"
       : "Your first call was right"
     : stillAgree
       ? "Not quite"
-      : "Right to change your mind!";
+      : "Right to change your mind";
   return {
     right: stillAgree === payoff.right,
     predictionRight: payoff.right,
@@ -190,9 +215,9 @@ export function viaWords(via: string): string {
   return via.replace(/^[,;]\s*/, "");
 }
 
-/** Whether the lesson opens on its preview for this visit. */
+/** Whether the lesson opens on its preview (guess, then intro) for this visit. */
 export function opensOnPreview(node: string, visit: PrimingVisit): boolean {
-  if (primingFor(node) === null) return false;
+  if (primingFor(node) === null && introFor(node) === null) return false;
   if (visit.challenge) return false;
   return !visit.seenThisSession;
 }

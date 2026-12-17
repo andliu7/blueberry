@@ -229,7 +229,7 @@ function LeagueLadder() {
   return (
     <section className="flex flex-col gap-4" aria-label="Leagues">
       <div>
-        <h2 className="text-lg">Leagues you'll climb</h2>
+        <h2 className="text-lg">Leagues</h2>
         <p className="text-sm font-semibold text-bb-muted-foreground">Everyone starts in Bronze. Finish near the top of your week to move up.</p>
       </div>
       <ol className="grid grid-cols-5 gap-1 sm:gap-3">
@@ -403,12 +403,12 @@ export default function LeaderboardsTab() {
       <PodiumArt placed={left === 0} reducedMotion={reducedMotion} />
       <div className="flex flex-col items-center gap-2">
         <h2 className="font-display text-[1.75rem] leading-tight font-black text-bb-foreground">
-          {left > 0 ? "Unlock Leaderboards!" : "You're ready to compete!"}
+          {left > 0 ? "Unlock Leaderboards" : "Ready to compete"}
         </h2>
         <p className="max-w-[24rem] text-[1.0625rem] font-bold text-bb-muted-foreground">
           {left > 0
             ? `Finish ${left} more ${left === 1 ? "lesson" : "lessons"} to start competing in weekly leagues.`
-            : "You've earned your seat. Your first league starts the week boards open."}
+            : "Your first league starts the week boards open."}
         </p>
       </div>
       <StepPips done={cleared} total={LESSONS_TO_UNLOCK} label="lessons" />

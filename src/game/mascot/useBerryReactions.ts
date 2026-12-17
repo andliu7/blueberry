@@ -22,9 +22,10 @@ import type { BerryMood } from "./berryMood";
 import type { BerryProps } from "./Berry";
 import { reactionFor, SETTLED_AFTER_MISS, type AnswerRun, type ReactionOutcome } from "./berryReaction";
 import type { BloomStageReactionProps } from "./BloomStage";
+import { vividForOutcome, type VividReaction } from "./bloomVivid";
 
 export type BerryReactionProps = Required<Pick<BerryProps, "behaviour" | "behaviourKey" | "chain" | "sparkleKey" | "flashKey" | "state">> &
-  Pick<BerryProps, "mood">;
+  Pick<BerryProps, "mood" | "vivid" | "vividKey">;
 
 export interface BerryReactions {
   /** Spread into <Berry>; the surface adds costume, working, size and motion. */
@@ -79,6 +80,10 @@ export function useBerryReactions(reducedMotion: boolean, initial: BerryBehaviou
   // Counts every puff so its parity can flip the keyframe name (see BloomStage).
   const puffCountRef = useRef(0);
   const [hintKey, setHintKey] = useState(0);
+  // The vivid reaction for the latest grade (bloomVivid.ts): a hop, a spin on
+  // a streak, a flinch, or the hint offer. The key counts grades so the same
+  // reaction twice in a row still replays. undefined plays none.
+  const [vivid, setVivid] = useState<{ readonly name: VividReaction | undefined; readonly key: number }>({ name: undefined, key: 0 });
   const runRef = useRef<AnswerRun>({ correctRun: 0, missRun: 0 });
   const settleTimerRef = useRef<number | null>(null);
   useEffect(
@@ -122,6 +127,10 @@ export function useBerryReactions(reducedMotion: boolean, initial: BerryBehaviou
     if (reaction.hint) hintCountRef.current += 1;
     setHintKey(reaction.hint ? hintCountRef.current : 0);
     bump(reaction.behaviour, reaction.mood, reaction.chain);
+    // The grade's vivid reaction lands on the same commit as the face above,
+    // so the smile or the flinch is on the frame the answer is graded.
+    const lively = vividForOutcome(outcome, run);
+    setVivid((v) => ({ name: lively ?? undefined, key: v.key + 1 }));
     if (reaction.holdMs !== null) {
       settleTimerRef.current = window.setTimeout(
         () => bump(SETTLED_AFTER_MISS.behaviour, SETTLED_AFTER_MISS.mood),
@@ -135,7 +144,7 @@ export function useBerryReactions(reducedMotion: boolean, initial: BerryBehaviou
     setMood(reactionFor(outcome, runAfter(runRef.current, outcome)).mood);
   };
   return {
-    berry: { behaviour, behaviourKey, mood, chain, sparkleKey, flashKey, state: charred ? "charred" : "neutral" },
+    berry: { behaviour, behaviourKey, mood, chain, sparkleKey, flashKey, state: charred ? "charred" : "neutral", vivid: vivid.name, vividKey: vivid.key },
     bump,
     react,
     look,

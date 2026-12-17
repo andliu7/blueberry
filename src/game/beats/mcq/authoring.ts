@@ -34,6 +34,8 @@ import {
 } from "@blueberry/curriculum";
 
 import { DEFAULT_LEVELS, type McqBeat } from "../types";
+import { MAX_ATOM_OPTIONS, atomChoices } from "./atomPick";
+import { mcqVisualFor } from "./mcqFigures";
 
 /**
  * The easy contract, as numbers.
@@ -113,8 +115,11 @@ export function mcqAuthoringViolations(
     }
 
     // Easy: the option list is short and every option is short.
-    if (beat.options.length < MIN_OPTIONS || beat.options.length > MAX_OPTIONS) {
-      report(beat.id, `has ${beat.options.length} options, and the easy beat allows ${MIN_OPTIONS} to ${MAX_OPTIONS}`);
+    // A tap-the-atom question (atomPick.ts) draws its options as markers on
+    // the molecule, not as rows to read, so it may offer every sensible atom.
+    const mostOptions = atomChoices(beat, mcqVisualFor(beat.id)) !== null ? MAX_ATOM_OPTIONS : MAX_OPTIONS;
+    if (beat.options.length < MIN_OPTIONS || beat.options.length > mostOptions) {
+      report(beat.id, `has ${beat.options.length} options, and the easy beat allows ${MIN_OPTIONS} to ${mostOptions}`);
     }
     for (const option of beat.options) {
       if (option.text.length > MAX_OPTION_CHARS) {

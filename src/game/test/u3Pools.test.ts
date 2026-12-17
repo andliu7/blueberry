@@ -22,11 +22,11 @@ import { CONCEPTS } from "@blueberry/curriculum";
 import { mcqAuthoringViolations } from "../beats/mcq/authoring";
 import { figuresOf, mcqOptionTiles, mcqVisualFor } from "../beats/mcq/mcqFigures";
 import { lessonMcqBeats, lessonPoolItems, planLesson } from "../beats/template";
-import { lessonPool, practicePool } from "../beats/practice/pools";
+import { isExamRun, lessonPool, practicePool } from "../beats/practice/pools";
 import type { McqBeat } from "../beats/types";
 import { U1_POOLS, mergePools } from "../content/u1";
 import type { PoolEntry } from "../content/u1/types";
-import { U3_OPTION_TILES, U3_POOLS, U3_SORT_FIGURES, U3_UNWIRED, U3_VISUALS } from "../content/u3";
+import { U3_EXAM_SOURCES, U3_OPTION_TILES, U3_POOLS, U3_SORT_FIGURES, U3_UNWIRED, U3_VISUALS } from "../content/u3";
 import { PATHWAY_UNITS, checkpointNodeId, pathwayNode } from "../demo/pathwayMap";
 import { FIGURE_HEIGHT, FIGURE_WIDTH, type Figure } from "../onboarding/figures";
 
@@ -43,13 +43,15 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
   "u3-directing": 9,
   "u3-activation": 8,
   "u3-two-groups": 6,
-  "u3-hetero-eas": 6,
+  // CHANGED 2026-12-05 (orgo2-dec04): + u3-het-draw (the plan's drawing, site from the ring-N walk).
+  "u3-hetero-eas": 7,
   "u3-blocking": 6,
   "u3-nitro-red": 6,
   "u3-c-to-ch2": 7,
   "u3-sequencing": 4,
   "u3-seq-flip": 7,
-  "u3-synthesis": 7,
+  // CHANGED 2026-12-05 (orgo2-dec04): + the plan's three synthesis gaps, built as route questions (owner default Q12).
+  "u3-synthesis": 13, // 10 Dec 2026: three more route questions (propyl, bromopropyl, block)
   "u3-fc-alkyl": 7,
   "u3-benzylic-br": 6,
   "u3-benzylic-ox": 6,
@@ -58,10 +60,11 @@ const EXPECTED_SIZES: Readonly<Record<string, number>> = {
 
 /**
  * The four stage quizzes, 30 Nov 2026 (UNIT-3-PLAN "u3-quiz-a" to "u3-quiz-d"): drafts in Unit 1's quiz shape, each a
- * map node with role "quiz" whose own pool plays as one in-a-row run. Quiz B has 8 of the plan's 9: its trainer item
- * (u3-qb-mech) is not a pool kind, so it is not built.
+ * map node with role "quiz" whose own pool plays as one in-a-row run.
+ * CHANGED 2026-12-05 (orgo2-dec04): Quiz B has all 9: u3-qb-mech is built as a pick-the-drawn-cation MCQ (owner
+ * default Q11: charged drawings stay picked), its forms from the sigma complex walk.
  */
-const QUIZ_SIZES: Readonly<Record<string, number>> = { "u3-quiz-a": 8, "u3-quiz-b": 8, "u3-quiz-c": 8, "u3-quiz-d": 9 };
+const QUIZ_SIZES: Readonly<Record<string, number>> = { "u3-quiz-a": 8, "u3-quiz-b": 9, "u3-quiz-c": 8, "u3-quiz-d": 9 };
 const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
   "u3-quiz-a": ["u3-qa-space-u2-pka", "u3-qa-space-u1-cation"],
   "u3-quiz-b": ["u3-qb-space-directing", "u3-qb-space-u1-shift"],
@@ -73,7 +76,7 @@ const QUIZ_SPACED: Readonly<Record<string, readonly string[]>> = {
 const TRAINER_LINKED = ["u3-arenium", "u3-halo", "u3-nitration", "u3-sulfo", "u3-fc-acyl", "u3-c-to-ch2"];
 
 /** The non-MCQ entries a lesson carries, and the plan step that plays each (top-25 #14). */
-const WIRED: Readonly<Record<string, readonly { readonly id: string; readonly kind: "sort" | "match" | "draw"; readonly step: string }[]>> = {
+const WIRED: Readonly<Record<string, readonly { readonly id: string; readonly kind: "sort" | "match" | "draw" | "route"; readonly step: string }[]>> = {
   "u3-directing": [{ id: "u3-dir-match-class", kind: "match", step: "poolMatch" }],
   // 30 Nov 2026: the rate ladder moved here from u3-directing; drawings play on the produce step.
   "u3-activation": [
@@ -84,7 +87,10 @@ const WIRED: Readonly<Record<string, readonly { readonly id: string; readonly ki
     { id: "u3-two-match", kind: "match", step: "poolMatch" },
     { id: "u3-two-draw-agree", kind: "draw", step: "draw" },
   ],
-  "u3-hetero-eas": [{ id: "u3-het-match", kind: "match", step: "poolMatch" }],
+  "u3-hetero-eas": [
+    { id: "u3-het-match", kind: "match", step: "poolMatch" },
+    { id: "u3-het-draw", kind: "draw", step: "draw" },
+  ],
   "u3-gk": [
     { id: "u3-gk-match", kind: "match", step: "poolMatch" },
     { id: "u3-gk-draw", kind: "draw", step: "draw" },
@@ -95,6 +101,13 @@ const WIRED: Readonly<Record<string, readonly { readonly id: string; readonly ki
   ],
   "u3-synthesis": [
     { id: "u3-syn-draw-acylbromo", kind: "draw", step: "draw" },
+    // 5 Dec 2026: route questions play on the produce step beside the drawings (template.ts lessonPoolItems).
+    { id: "u3-syn-route-acylnitro", kind: "route", step: "draw" },
+    { id: "u3-syn-route-nitroacid", kind: "route", step: "draw" },
+    { id: "u3-syn-route-propyl", kind: "route", step: "draw" },
+    { id: "u3-syn-route-bromoaniline", kind: "route", step: "draw" },
+    { id: "u3-syn-route-bromopropyl", kind: "route", step: "draw" },
+    { id: "u3-syn-route-block", kind: "route", step: "draw" },
     { id: "u3-syn-draw-pentyl", kind: "draw", step: "draw" },
   ],
 };
@@ -120,6 +133,8 @@ function idAndNode(entry: PoolEntry): { readonly id: string; readonly node: stri
       throw new Error("unexpected keqTyped item in this unit pool");
     case "nmrProduct": // played from content/u6/nmrProduct.ts only; no unit lesson pool writes one
       throw new Error("unexpected nmrProduct item in a unit pool");
+    case "route": // route questions (beats/route), Unit 3's synthesis lesson since 5 Dec 2026
+      return { id: entry.item.spec.id, node: entry.item.spec.node };
     case "draw": // pool kind added by U1-P3 (2026-10-17); no unit pool here writes one yet
       return { id: entry.item.beat.id, node: entry.item.beat.node };
   }
@@ -129,6 +144,7 @@ function conceptIdsOf(entry: PoolEntry): readonly string[] {
   if (entry.item.kind === "mcq") return entry.item.beat.conceptIds;
   if (entry.item.kind === "sort") return entry.item.content.beat.conceptIds;
   if (entry.item.kind === "draw") return entry.item.beat.conceptIds;
+  if (entry.item.kind === "route") return entry.item.spec.conceptIds;
   return [];
 }
 
@@ -260,8 +276,15 @@ describe("u3 pools are reachable", () => {
     }
   });
 
-  it("leaves the Unit 3 checkpoint on its derived mix, so the ladders and boards left unwired reach no student yet", () => {
-    expect(practicePool(checkpointNodeId("u3"))).toEqual([]);
+  // CHANGED 2026-12-05 (orgo2-dec04): the checkpoint plays the plan's chosen 20 (U3_EXAM_SOURCES) as a whole exam.
+  it("plays the plan's 20 on the Unit 3 checkpoint, none from a side quest, and the unwired board reaches no student", () => {
+    const exam = practicePool(checkpointNodeId("u3")).map((entry) => entry.id);
+    expect([...exam].sort()).toEqual(U3_EXAM_SOURCES.flat().slice().sort());
+    expect(exam.length).toBe(20);
+    expect(isExamRun(checkpointNodeId("u3"))).toBe(true);
+    expect(exam.at(-1)).toBe("u3-syn-route-bromoaniline");
+    const side = new Set(["u3-hetero-eas", "u3-gk", "u3-benzylic-br", "u3-birch"].flatMap((node) => (U3_POOLS[node] ?? []).map((entry) => entry.id)));
+    for (const id of exam) expect(side.has(id), id).toBe(false);
     const played = new Set([...LESSON_NODES, ...Object.keys(QUIZ_SIZES)].flatMap((node) => [...lessonPool(node), ...practicePool(node)].map((entry) => entry.id)));
     for (const entry of U3_UNWIRED["u3-exam"] ?? []) expect(played.has(entry.id), entry.id).toBe(false);
   });

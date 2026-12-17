@@ -315,7 +315,7 @@ export function ReactionLessonView({ reactionId, reducedMotion, onDone }: Reacti
         {drawing ? (
           <p className="m-0 text-scale-base font-semibold text-bb-primary">
             {step.move === "attack"
-              ? "Drag from where the electrons start to where they go. The arrow is your move."
+              ? "Drag from where the electrons start to where they go."
               : moveArrows.length > 1
                 ? "Draw the next arrow. Drag from the electrons to where they land."
                 : "Draw the second arrow: drag from the bond that breaks to the atom that keeps its electrons."}

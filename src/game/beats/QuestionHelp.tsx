@@ -29,8 +29,8 @@ export function QuestionHelp({ node, stage = null }: { readonly node: string; re
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Need help with this lesson"
-        title="Need help with this lesson"
+        aria-label="Lesson help"
+        title="Lesson help"
         className="question-help shrink-0 rounded-full border-2 border-bb-border bg-bb-card px-2.5 py-0.5 text-scale-sm font-bold text-bb-primary-ink"
       >
         ?

@@ -63,13 +63,13 @@ export function GroundSetting() {
         ? "Light sky blue fading into white"
         : choice.preset === "deepblue"
         ? "A cooler blue behind every screen"
-        : "Your own colour, kept pale so text stays readable";
+        : "Your own color, kept pale so text stays readable";
 
   return (
     <div data-ground-setting>
       <div className="me-row me-row-static">
         <span className="me-row-text">
-          <span className="me-row-title">Page colour</span>
+          <span className="me-row-title">Page color</span>
           <span className="me-row-detail">{detail}</span>
         </span>
       </div>
@@ -77,7 +77,7 @@ export function GroundSetting() {
         {/* me-seg--swatches: a grid, three across on a phone and five when the
             pane is wide. Five in one flex row gave each label about 56px on a
             390px phone, and "Lavender" ran into "Deep blue" (19 Nov). */}
-        <div className="me-seg me-seg--stack me-seg--swatches" role="group" aria-label="Page colour">
+        <div className="me-seg me-seg--stack me-seg--swatches" role="group" aria-label="Page color">
           {OPTIONS.map((option) => (
             <button
               key={option.id}
@@ -108,7 +108,7 @@ export function GroundSetting() {
         <Suspense fallback={null}>
           <AppleColorPicker
             isOpen
-            title="Page colour"
+            title="Page color"
             initialColor={choice.custom}
             onClose={() => setOpen(false)}
             onChange={(hex) => groundSetting.set({ preset: "custom", custom: hex })}

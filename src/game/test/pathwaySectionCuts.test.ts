@@ -31,15 +31,15 @@ const EXPECTED: Readonly<Record<string, readonly string[]>> = {
  * 30 Nov 2026; since then its three stage quizzes cut it, so it reads their names.
  */
 const NAMED_ONLY: Readonly<Record<string, readonly string[]>> = {
-  u2: ["Steady charges and which side wins", "Rings that share electrons", "What a group does, then its name"], // lesson unit, 30 Nov 2026
-  u3: ["Why the ring attacks, and where", "Making the electrophile", "Changing a group once it is on", "Order of operations"], // four quizzes, 30 Nov 2026
-  u4: ["Addition, then elimination", "Benzyne, and choosing the route", "Predict, plan, push arrows"], // three quizzes, 30 Nov 2026
-  u6: ["Formula, bonds and carbons", "Reading a proton spectrum", "Structure determination"],
-  u5: ["Making OH leave", "Oxidise, alkylate, mask", "Ethers and the epoxide", "Opening epoxides, making diols"], // four quizzes, 30 Nov 2026
+  u2: ["Acids and equilibria", "Aromatic rings", "Groups on the ring"], // lesson unit, 30 Nov 2026
+  u3: ["Mechanism and directing effects", "Electrophiles", "Group conversions", "Order of operations"], // four quizzes, 30 Nov 2026
+  u4: ["SNAr", "Benzyne and route choice", "Prediction, routes and mechanism"], // three quizzes, 30 Nov 2026
+  u6: ["Formula, bonds and carbons", "Proton spectrum", "Structure determination"],
+  u5: ["OH activation", "Oxidation, ethers and protection", "Ethers and epoxidation", "Epoxides and diols"], // four quizzes, 30 Nov 2026
   u7: ["Grignards, hydrides and faces", "Hydrates and acetals", "Imines, enamines and CH₂", "Wittig, enones and routes"], // four quizzes, 30 Nov 2026
-  u8: ["The acid and the ladder", "Up the ladder and down", "Esters by equilibrium", "Amides, nitriles and CO₂", "Reductions, organometallics and routes"], // five quizzes, 1 Dec 2026
-  u9: ["Enols and enolates", "Halogens and alkyl groups", "The aldol", "The Claisen, and will it go?", "Conjugate addition and annulation"], // five quizzes, 30 Nov 2026
-  u10: ["The nitrogen lone pair", "Making amines", "Aniline and the diazonium salt", "The diazonium toolkit, and planning"], // four quizzes, 1 Dec 2026
+  u8: ["Acidity and reactivity", "Acyl chlorides and anhydrides", "Esters by equilibrium", "Amides, nitriles and CO₂", "Reductions, organometallics and routes"], // five quizzes, 1 Dec 2026
+  u9: ["Enols and enolates", "Halogenation and alkylation", "Aldol", "Claisen and feasibility", "Conjugate addition and annulation"], // five quizzes, 30 Nov 2026
+  u10: ["Nitrogen lone pair", "Amine synthesis", "Aniline and diazonium salts", "Diazonium reactions and routes"], // four quizzes, 1 Dec 2026
   u11: ["Phenol acidity and phenoxide"],
   u14: ["Protecting amino acids"],
 };

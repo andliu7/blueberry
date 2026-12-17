@@ -19,7 +19,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "a",
     label: "Stage A",
-    title: "Steady charges and which side wins",
+    title: "Acids and equilibria",
     optional: false,
     checkpoint: "u2-quiz-a",
     lessons: [
@@ -130,7 +130,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "b",
     label: "Stage B",
-    title: "Rings that share electrons",
+    title: "Aromatic rings",
     optional: false,
     checkpoint: "u2-quiz-b",
     lessons: [
@@ -353,7 +353,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "c",
     label: "Stage C",
-    title: "What a group does, then its name",
+    title: "Groups on the ring",
     optional: false,
     checkpoint: "u2-quiz-c",
     lessons: [

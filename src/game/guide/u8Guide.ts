@@ -19,7 +19,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "a",
     label: "Stage A",
-    title: "The acid and the ladder",
+    title: "Acidity and reactivity",
     optional: false,
     checkpoint: "u8-quiz-a",
     lessons: [
@@ -153,7 +153,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "b",
     label: "Stage B",
-    title: "Up the ladder and down",
+    title: "Acyl chlorides and anhydrides",
     optional: false,
     checkpoint: "u8-quiz-b",
     lessons: [

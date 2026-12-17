@@ -97,7 +97,7 @@ describe("Me tab name, signed out", () => {
     await click(button("Add name"));
 
     expect(host!.querySelector("#me-name-input")).toBeNull();
-    expect(host!.textContent).toContain("Sign in to save your name.");
+    expect(host!.textContent).toContain("Sign in to save your name");
     const link = host!.querySelector<HTMLAnchorElement>('a[href="#/signin"]');
     expect(link?.textContent).toContain("Sign in");
     expect(localStorage.getItem(KEY)).toBe(before);

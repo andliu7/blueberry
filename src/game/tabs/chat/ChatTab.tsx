@@ -64,7 +64,7 @@ function EmptyChat({ onAsk }: { readonly onAsk: (question: string) => void }) {
         <BlueberryMark eyes mood="happy" className="h-16 w-16 translate-y-[4%] md:h-24 md:w-24" />
       </span>
       <div>
-        <h2 className="font-display text-2xl font-black text-bb-foreground">Ask me anything orgo!</h2>
+        <h2 className="font-display text-2xl font-black text-bb-foreground">Ask about orgo</h2>
         <p className="mt-1 text-[0.95rem] font-semibold text-bb-muted-foreground">Reagents, reactions, or where you are in the course.</p>
       </div>
       <ul className="grid w-full max-w-lg gap-2 sm:grid-cols-2" aria-label="Try asking">

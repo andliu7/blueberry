@@ -281,7 +281,7 @@ describe("the guidebook page", () => {
     expect(openingStage(U1_GUIDE, doorsWith("u1-hx-dienes"))).toBe("b");
     const html = render("u1-hx-dienes");
     expect(html).toContain('data-lesson="u1-hx-dienes"');
-    expect(html).toContain('aria-label="Start: HX + dienes: kinetic or thermodynamic"');
+    expect(html).toContain('aria-label="Start: HX addition to dienes"');
     // A lesson in another, folded stage is not drawn at all.
     expect(html).not.toContain('data-lesson="u1-allylic"');
   });

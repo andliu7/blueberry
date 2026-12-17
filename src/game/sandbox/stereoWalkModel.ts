@@ -306,7 +306,7 @@ export function tiedNow(state: WalkState): number[] {
 
 function orderHint(frame: RankFrame & { kind: "order" }): string {
   return frame.sphere === 1
-    ? "Not that one. Compare the atoms touching the centre: higher atomic number ranks higher."
+    ? "Not that one. Compare the atoms touching the center: higher atomic number ranks higher."
     : "Not that one. Compare the sets one atom at a time, highest atom first. The first difference decides.";
 }
 

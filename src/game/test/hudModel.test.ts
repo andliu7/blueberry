@@ -55,7 +55,7 @@ describe("hudModel, the empty account", () => {
 
   it("offers day one rather than reporting a missing streak", () => {
     expect(empty.streak.headline).toBe("No streak yet");
-    expect(empty.streak.line).toContain("day one is yours");
+    expect(empty.streak.line).toContain("goal to start one");
   });
 
   it("carries every id exactly once, in header order", () => {

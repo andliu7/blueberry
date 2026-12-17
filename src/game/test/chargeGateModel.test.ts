@@ -135,7 +135,7 @@ describe("the ready state", () => {
     expect(gate.refund).toBe(true);
     expect(gate.cost).toBe(CHARGE_COST.quiz);
     expect(gate.headline).toBe(`${CHARGE_COST.quiz} charge to start`);
-    expect(gate.line).toBe(`All ${CHARGE_COST.quiz} come back when you pass, so a clean run costs nothing.`);
+    expect(gate.line).toBe(`All ${CHARGE_COST.quiz} come back when you pass.`);
   });
 });
 
@@ -219,7 +219,7 @@ describe("the empty state", () => {
   });
 
   it("says out loud that none of the drain was a wrong answer", () => {
-    expect(model(journal).promise).toContain("Being wrong has never cost you charge");
+    expect(model(journal).promise).toContain("Wrong answers never cost charge");
   });
 
   it("reads the refill from the derivation rather than counting down locally", () => {

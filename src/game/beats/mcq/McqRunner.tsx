@@ -44,7 +44,8 @@ import { resumeMcqSession } from "../../resume/lessonSave";
 import { useBerryReactions } from "../../mascot/useBerryReactions";
 import { bloomLookForNode } from "../BloomVerdictBerry";
 import { McqBeatView } from "./McqBeatView";
-import { guideIdeasFor, hintNudge, hintUnitFor, type HintGuide } from "./hint";
+import { mcqVisualFor } from "./mcqFigures";
+import { guideIdeasFor, hintLadderFor, hintNudge, hintUnitFor, type HintGuide } from "./hint";
 import {
   advance,
   canCommit,
@@ -53,6 +54,9 @@ import {
   currentBeat,
   isFinished,
   isReported,
+  isRetryOfMiss,
+  isAtomPick,
+  isTapToGrade,
   levelNow,
   markReported,
   mcqReportFor,
@@ -63,6 +67,10 @@ import {
   ruledOutId,
   startMcqSession,
   takeHint,
+  hintRungOf,
+  showHintAnimation,
+  tapToGrade,
+  type McqCommit,
   type McqProgress,
   type McqReport,
 } from "./session";
@@ -130,6 +138,16 @@ export interface McqRunnerProps {
   readonly hints?: boolean;
 }
 
+/**
+ * Whether one tap grades this question with no Check press: a number-chip
+ * question (session.ts isTapToGrade), unless its drawing carries atoms to tap.
+ * A tap-the-atom question always keeps pick, then press (session.ts
+ * isAtomPick has the reason), whatever its option words look like.
+ */
+function gradesOnTap(beat: McqBeat): boolean {
+  return isTapToGrade(beat) && !isAtomPick(beat, mcqVisualFor(beat.id));
+}
+
 export function McqRunner({
   node,
   level,
@@ -156,6 +174,9 @@ export function McqRunner({
     resumeMcqSession(startMcqSession(source, level), resumeResults === undefined ? null : { results: resumeResults }),
   );
   const startedAt = useRef(Date.now());
+  // The hint animation open in its sheet, with the question it belongs to, or null. Screen state only: what
+  // the hint costs is in the session (session.ts hintShown), so closing or reopening the sheet changes no score.
+  const [film, setFilm] = useState<{ readonly beatId: string; readonly animation: string } | null>(null);
 
   // The unit guide the nudge quotes (hint.ts). Fetched only when Hint is on,
   // through a dynamic import, so no guide data rides on the first load. The
@@ -207,6 +228,17 @@ export function McqRunner({
           nudge: nudge === null ? null : nudge.source === "slip" ? `Ruled out: ${nudge.text}` : nudge.text,
           ruledOutId: ruledOutId(session),
           onHint: () => setSession(takeHint(session)),
+          rung: hintRungOf(session),
+          // The second rung: record that the animation was opened, and open it. Pressing again reopens it.
+          onShowMe: () => {
+            const animation = hintLadderFor(beat.id)?.animation;
+            if (animation === undefined) return;
+            setSession(showHintAnimation(session));
+            setFilm({ beatId: beat.id, animation });
+          },
+          // A sheet left open on one question never carries over to the next.
+          animation: film !== null && film.beatId === beat.id ? film.animation : null,
+          onCloseAnimation: () => setFilm(null),
           ringKey: session.reveal === null && missedBefore.includes(beat.id) ? session.index + 1 : 0,
         }
       : undefined;
@@ -220,11 +252,13 @@ export function McqRunner({
       if (isFinished(next) && onDone !== undefined) onDone(next.results, sessionProgress(next));
       return;
     }
-    const at = now().toISOString();
-    const committed = commitPick(session, {
-      at,
-      elapsedMs: Date.now() - startedAt.current,
-    });
+    settle(commitPick(session, { at: now().toISOString(), elapsedMs: Date.now() - startedAt.current }));
+  };
+
+  // Everything that follows a graded answer, whichever gesture graded it: the
+  // Check press above, or one tap on a number chip below. Null means there was
+  // nothing to grade, and then nothing happens.
+  const settle = (committed: McqCommit | null) => {
     if (committed === null) return;
     // Which option was picked, per question, for the owner's option-split report (lib/analytics).
     trackChoice(`mcq.${committed.reveal.beatId}`, committed.reveal.chosenId, committed.reveal.matchedAnswer);
@@ -241,6 +275,17 @@ export function McqRunner({
     if (committed.offer !== null && onOfferCard !== undefined) {
       onOfferCard(committed.offer.card, committed.offer.reco);
     }
+  };
+
+  // A tap on an option. On a number-chip question (session.ts isTapToGrade)
+  // the tap picks and grades at once; on every other question it only picks,
+  // and Check grades.
+  const select = (optionId: string) => {
+    if (beat !== null && gradesOnTap(beat)) {
+      settle(tapToGrade(session, optionId, { at: now().toISOString(), elapsedMs: Date.now() - startedAt.current }));
+      return;
+    }
+    setSession(selectOption(session, optionId));
   };
 
   const report = () => {
@@ -281,7 +326,9 @@ export function McqRunner({
       primaryLabel={commitLabel(session)}
       primaryEnabled={session.reveal !== null || canCommit(session)}
       onPrimary={primary}
-      onSelect={(optionId) => setSession(selectOption(session, optionId))}
+      onSelect={select}
+      tapToGrade={gradesOnTap(beat)}
+      retry={isRetryOfMiss(session, missedBefore)}
       onExit={onExit}
       onReport={report}
       reported={isReported(session)}

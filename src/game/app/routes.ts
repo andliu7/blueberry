@@ -365,6 +365,41 @@ export function parseDrillRoute(rest: readonly string[]): string | null {
 }
 
 /**
+ * The reaction types in Cards (gauntlet 3 Dec 2026, wheel PLAN piece D):
+ *   #/app/cards/wheel                         the group picker
+ *   #/app/cards/wheel/<group>                 one group's view (the wheel, or a later non-wheel view)
+ *   #/app/cards/wheel/<group>/<reactionId>    the wheel opened with one path lit, so a path is linkable
+ * A Cards sub-path, so the Cards tab lights; CardsTab.tsx renders it lazily.
+ */
+export function hrefForWheel(group?: string | null, reactionId?: string | null): string {
+  if (group === undefined || group === null || group === "") return hrefForTab("cards", "wheel");
+  if (reactionId === undefined || reactionId === null || reactionId === "") return hrefForTab("cards", "wheel", group);
+  return hrefForTab("cards", "wheel", group, reactionId);
+}
+
+export interface WheelRoute {
+  /** null = the picker. */
+  readonly group: string | null;
+  /** null = nothing lit. */
+  readonly reactionId: string | null;
+}
+
+const WHEEL_SEGMENT = /^[a-z0-9][a-z0-9-]*$/;
+
+/**
+ * The reaction-type route a Cards tab route names (route.rest after the tab), or
+ * null when it is not one. A malformed segment drops to the level above it (a bad
+ * group to the picker, a bad reaction id to the group); ids the data does not have
+ * are resolved by the screens, which fall back the same way.
+ */
+export function parseWheelRoute(rest: readonly string[]): WheelRoute | null {
+  if (rest[0] !== "wheel") return null;
+  const group = rest[1] !== undefined && WHEEL_SEGMENT.test(rest[1]) ? rest[1] : null;
+  const reactionId = group !== null && rest[2] !== undefined && WHEEL_SEGMENT.test(rest[2]) ? rest[2] : null;
+  return { group, reactionId };
+}
+
+/**
  * The practice ladder's revisit (gauntlet 1 Dec 2026, piece H): #/app/cards/revisit
  * for every due skill, #/app/cards/revisit/<node> for one. A Cards sub-path, so
  * the Cards tab lights; CardsTab.tsx renders it lazily.

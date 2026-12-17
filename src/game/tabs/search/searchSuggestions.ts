@@ -19,7 +19,7 @@ export interface SuggestionGroup {
 }
 
 export const SEARCH_SUGGESTIONS: readonly SuggestionGroup[] = [
-  { axis: "reagent", title: "A reagent you saw", queries: ["PCC", "NaBH4", "LiAlH4", "NBS", "mCPBA"] },
-  { axis: "class", title: "What you start with or need", queries: ["ketone", "alkene", "epoxide", "ester"] },
-  { axis: "name", title: "A name you half remember", queries: ["Grignard", "Diels-Alder", "Williamson"] },
+  { axis: "reagent", title: "Reagent", queries: ["PCC", "NaBH4", "LiAlH4", "NBS", "mCPBA"] },
+  { axis: "class", title: "Starting material or product", queries: ["ketone", "alkene", "epoxide", "ester"] },
+  { axis: "name", title: "Name", queries: ["Grignard", "Diels-Alder", "Williamson"] },
 ];

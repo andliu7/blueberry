@@ -308,9 +308,9 @@ export function endSaid(state: PracticeRunState): string {
     const mark = examPassMark(size);
     return examPassed(state)
       ? `${firstTimeRight(state)} of ${size} right first time. ${mark} was the pass mark: checkpoint passed.`
-      : `${firstTimeRight(state)} of ${size} right first time. ${mark} passes it, so review the topics below and come back.`;
+      : `${firstTimeRight(state)} of ${size} right first time. ${mark} passes. Review the topics below.`;
   }
   const tier = tierFor(state.best);
   if (tier !== null) return `${state.best} in a row. ${tier.name}: this lesson is cleared.`;
-  return `${state.best} in a row. ${CLEAR_AT} in a row clears it, so come back for another go.`;
+  return `${state.best} in a row. ${CLEAR_AT} in a row clears it.`;
 }

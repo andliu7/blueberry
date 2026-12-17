@@ -167,7 +167,7 @@ export default function LessonHelp({
   if (rows.length === 0) return null;
   return (
     <details open={openNow} className="lesson-help w-full rounded-2xl border-2 border-bb-border bg-bb-card p-3 text-left text-scale-sm text-bb-foreground">
-      <summary className="cursor-pointer font-semibold text-bb-primary-ink">Need help with this lesson?</summary>
+      <summary className="cursor-pointer font-semibold text-bb-primary-ink">Lesson help</summary>
       <div className="mt-3 flex flex-col gap-3">
         {rows.map((row, i) => {
           if (row.kind === "explainer") return <ReadAlong key={i} explainer={row.explainer} />;

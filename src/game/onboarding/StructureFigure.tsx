@@ -19,6 +19,8 @@
 
 import type { Figure, FigureBond, FigureBox, FigureCurve, FigureLabel } from "./figures";
 import { bondEndsJoined, doubleBondSide, FIGURE_HEIGHT, FIGURE_WIDTH, formulaRuns, stereoShape } from "./figures";
+// The one colour this renderer names: the ink of a carbon number, set per theme.
+import "./structureFigure.css";
 
 /** Bond weight, in viewBox units. Reads at the 145px the tile draws it at. */
 const STROKE = 2.6;
@@ -46,8 +48,11 @@ function Label({ label }: { readonly label: FigureLabel }) {
       y={label.y}
       textAnchor={label.anchor ?? "middle"}
       fontSize={size}
-      fontWeight={600}
-      fill="currentColor"
+      fontWeight={label.tone === "number" ? 700 : 600}
+      // A carbon number (label.tone "number") takes its colour from structureFigure.css, one value per theme;
+      // every other label spends the structure's own ink.
+      className={label.tone === "number" ? "figure-number" : undefined}
+      fill={label.tone === "number" ? undefined : "currentColor"}
       // Tabular figures keep a subscript 2 and a subscript 3 the same width, so
       // two formulae in one tile set line up instead of shimmering.
       style={{ fontVariantNumeric: "tabular-nums" }}
@@ -125,6 +130,11 @@ function Bond({
         ))}
       </g>
     );
+  }
+
+  // The front edge of a Haworth ring (Unit 13): one thick line.
+  if (bond.bold === true) {
+    return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth={STROKE * 2} strokeLinecap="round" />;
   }
 
   const order = bond.order ?? 1;

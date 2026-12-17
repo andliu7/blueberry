@@ -32,7 +32,8 @@ export type SkeletonVariant =
   | "glossary"
   | "spectra"
   | "periodic"
-  | "admin";
+  | "admin"
+  | "wheel";
 
 /* ------------------------------------------------------------------ parts */
 
@@ -534,6 +535,50 @@ function AdminSkeleton() {
   );
 }
 
+/* ------------------------------------------------------------------ the reaction wheel */
+
+/**
+ * cards/wheel/WheelScreen.tsx (wheel.css): the back key and two-line header, the
+ * two pill switches, the wheel (a square as wide as the column on a phone, as tall
+ * as the window allows from 560px), then the hint and the family chips (beside the
+ * wheel in a 340px column from 1000px). Shown while the screen's chunk and then its
+ * group's data load, so both swaps move nothing.
+ */
+function WheelSkeleton() {
+  return (
+    <div className="sk-wheel">
+      <div className="sk-wheel__head">
+        <Bone className="h-11 w-11 rounded-xl" />
+        <div className="flex flex-col">
+          <Line fs={13.6} lh={20.4} w="7rem" />
+          <Line fs={24} lh={27.6} w="14rem" />
+        </div>
+      </div>
+      <div className="sk-wheel__controls">
+        <Bone className="sk-wheel__switch" style={{ width: "13.5rem" }} />
+        <Bone className="sk-wheel__switch" style={{ width: "13rem" }} />
+      </div>
+      <div className="sk-wheel__layout">
+        <div className="sk-wheel__stage">
+          <Bone className="sk-wheel__disc" />
+        </div>
+        <div className="sk-wheel__side">
+          {/* The hint: one line, two in the 340px column (its desktop wording is longer). */}
+          <div className="flex flex-col">
+            <Line fs={16} lh={24} w="16rem" />
+            <Line fs={16} lh={24} w="9rem" className="sk-wheel__wrap" />
+          </div>
+          <div className="sk-wheel__legend">
+            {[8.5, 9, 9.5, 7.5, 9.5, 7].map((rem, index) => (
+              <Bone key={index} className="sk-wheel__chip" style={{ width: `${rem}rem` }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ the fallback */
 
 /** Anything else: a title, a card and a line, in the shape of most single-column pages. */
@@ -560,6 +605,7 @@ const VARIANTS: Record<SkeletonVariant, () => ReactNode> = {
   spectra: SpectraSkeleton,
   periodic: PeriodicSkeleton,
   admin: AdminSkeleton,
+  wheel: WheelSkeleton,
 };
 
 /**
@@ -584,6 +630,9 @@ export function skeletonVariantFor(route: Route): SkeletonVariant {
       return "spectra";
     case "periodic":
       return "periodic";
+    case "cards":
+      // A reaction type's wheel (#/app/cards/wheel/<group>[/<id>]); the picker and the shelf are still the plain page.
+      return route.rest[0] === "wheel" && route.rest[1] !== undefined ? "wheel" : "page";
     default:
       return "page";
   }

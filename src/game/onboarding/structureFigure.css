@@ -1,0 +1,18 @@
+/*
+ * The ink of a carbon number in a drawn structure (StructureFigure.tsx, a label
+ * whose tone is "number"). Unit 13 numbers each sugar carbon so a student can
+ * find "C5" on the drawing (owner, 13 Dec 2026).
+ *
+ * Sky blue, one value per theme, each measured against the paper the figure
+ * sits on (lesson/scheme.css): 3.21 to 1 on the day paper #fdfbf4 and 7.56 to 1
+ * on the night paper #2c3151. Graphics need 3 to 1 (WCAG 1.4.11). The day value
+ * is the lightest sky blue that still clears it; a paler one disappears on
+ * near-white paper.
+ */
+.figure-number {
+  fill: #1295d8;
+}
+
+.dark .figure-number {
+  fill: #7dd3fc;
+}

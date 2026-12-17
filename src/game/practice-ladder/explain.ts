@@ -227,8 +227,8 @@ export function runVerdict(facts: RunVerdictFacts): RunVerdict {
       ? "No revisit is planned for this one."
       : `A short revisit comes back ${facts.back}.`
     : facts.misses > 0
-      ? "Practise it again to lock in what you missed. Once you get it, a short revisit comes back about a week later."
-      : "Practise it again to climb the last level. Once you get it, a short revisit comes back about a week later.";
+      ? "Practice it again to lock in what you missed. Once you get it, a short revisit comes back about a week later."
+      : "Practice it again to climb the last level. Once you get it, a short revisit comes back about a week later.";
   return { status, when };
 }
 

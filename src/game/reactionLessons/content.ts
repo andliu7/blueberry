@@ -14,7 +14,7 @@ type ShapeBlock = MoveText & { readonly visual: Visual; readonly before?: boolea
 /** Bond rows for every carbonyl addition: the σ half stays, the π half gives. */
 const CARBONYL_BONDS: Visual = {
   kind: "bonds",
-  prompt: "A C=O is two bonds in one. Tap the half that breaks.",
+  prompt: "A carbonyl is two bonds in one. Tap the half that breaks.",
   rows: [
     { label: "C=O σ half (on the axis between the nuclei)", length: "short", a: { sym: "C", charge: "plus", size: "large" }, b: { sym: "O", charge: "minus", size: "large" } },
     { label: "C=O π half (above and below, further out)", length: "long", a: { sym: "C", charge: "plus", size: "large" }, b: { sym: "O", charge: "minus", size: "large" }, gives: true },
@@ -82,12 +82,12 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     release: {
       body: "Arrow two starts on the C-Br bond and ends on bromine, because bromine takes both electrons with it as bromide. The two arrows happen together: the hole opens as the new bond closes.",
-      stereo: "The umbrella finishes turning inside out. At a stereocentre this is inversion of configuration, every time, because the attack is from the back.",
+      stereo: "The umbrella finishes turning inside out. At a stereocenter this is inversion of configuration, every time, because the attack is from the back.",
       focus: ["br1", "c1"],
     },
     result: {
       body: "Bromide is now a stable negative ion with a full shell, and the carbon has traded bromine for oxygen. One step, no intermediate.",
-      stereo: "Here the carbon carries three hydrogens, so the inversion cannot be seen. Put a stereocentre there and its configuration flips.",
+      stereo: "Here the carbon carries three hydrogens, so the inversion cannot be seen. Put a stereocenter there and its configuration flips.",
       focus: ["o1", "c1"],
     },
   }),
@@ -109,7 +109,7 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     resonance: {
       exists: false,
-      body: "Check: ammonia has a lone pair but no π bond next to it to delocalise into, and H-Cl has only a single bond. No second form for either.",
+      body: "Check: ammonia has a lone pair but no π bond next to it to delocalize into, and H-Cl has only a single bond. No second form for either.",
       stereo: "No second form means no flattening from shared electrons. Nitrogen stays a pyramid until the proton arrives.",
       focus: ["n1","h1","cl1"],
     },
@@ -129,7 +129,7 @@ const LESSONS: readonly ReactionLesson[] = [
     reactionId: "carbonyl-addition",
     title: "Carbonyl addition",
     attract: {
-      body: "Oxygen pulls the shared electrons in C=O toward itself, so carbon is the positive end and oxygen the negative end. Hydroxide is negative, so it is drawn to the positive carbon and kept away from the negative oxygen.",
+      body: "Oxygen pulls the shared electrons in the carbonyl toward itself, so carbon is the positive end and oxygen the negative end. Hydroxide is negative, so it is drawn to the positive carbon and kept away from the negative oxygen.",
       stereo: "The carbonyl carbon is flat (trigonal planar), so the nucleophile can arrive above or below the plane.",
       focus: ["c1", "o2", "o1"],
       tap: { prompt: "Tap the electron-poor atom.", correct: ["c1"], right: "Yes. Oxygen hogs the electrons, which leaves the carbon positive.", wrong: "Oxygen is more electronegative, so it holds the electrons. The other end of C=O is the one that is short." },
@@ -155,12 +155,12 @@ const LESSONS: readonly ReactionLesson[] = [
     shape: additionShape("HO", "c1"),
     release: {
       body: "Arrow two starts on the π bond and ends on oxygen, so oxygen takes both electrons and becomes an alkoxide. It is the second form from the resonance check actually happening.",
-      stereo: "The carbon is now tetrahedral. If its two other groups were different it would be a new stereocentre, and with a flat start both faces are equally likely, so you get an equal mix of both.",
+      stereo: "The carbon is now tetrahedral. If its two other groups were different it would be a new stereocenter, and with a flat start both faces are equally likely, so you get an equal mix of both.",
       focus: ["o2", "c1"],
     },
     result: {
       body: "The carbon now has a single bond to each of four atoms and oxygen carries the negative charge. Adding acid later puts a proton on oxygen to give the alcohol.",
-      stereo: "Here the two groups on carbon are identical hydrogens, so there is no stereocentre. With two different groups you would get a racemic pair.",
+      stereo: "Here the two groups on carbon are identical hydrogens, so there is no stereocenter. With two different groups you would get a racemic pair.",
       focus: ["c1", "o2"],
     },
   }),
@@ -169,7 +169,7 @@ const LESSONS: readonly ReactionLesson[] = [
     reactionId: "e2",
     title: "E2 elimination",
     attract: {
-      body: "Bromine makes the carbon it holds positive, and that pull also makes the hydrogen on the neighbouring carbon slightly acidic. Hydroxide is negative, so it is drawn to that hydrogen.",
+      body: "Bromine makes the carbon it holds positive, and that pull also makes the hydrogen on the neighboring carbon slightly acidic. Hydroxide is negative, so it is drawn to that hydrogen.",
       stereo: "Set up the geometry first: the C-H being removed and the C-Br leaving must lie in the same plane on opposite sides. That is anti-periplanar.",
       focus: ["o1", "hb", "br1"],
       tap: { prompt: "Tap the hydrogen the base will take.", correct: ["hb"], right: "Yes. It sits on the carbon next to the one holding bromine.", wrong: "A base takes a proton. Find the hydrogen on the carbon beside the C-Br carbon." },
@@ -193,7 +193,7 @@ const LESSONS: readonly ReactionLesson[] = [
       focus: ["c1", "c2", "br1"],
       visual: {
         kind: "bonds",
-        prompt: "The base pulls on this carbon's neighbour. Tap the bond that leaves.",
+        prompt: "The base pulls on this carbon's neighbor. Tap the bond that leaves.",
         rows: [
           { label: "C-H", length: "short", a: { sym: "C" }, b: { sym: "H", charge: "plus", size: "small" } },
           { label: "C-Br", length: "long", a: { sym: "C", charge: "plus", size: "small" }, b: { sym: "Br", charge: "minus", size: "small" }, gives: true },
@@ -243,8 +243,8 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     resonance: {
       exists: false,
-      body: "Check: methoxide puts its negative charge on an oxygen whose only neighbours are a carbon and hydrogens, with no π bond to share it into. Bromoalkane has only single bonds. No second form.",
-      stereo: "No delocalisation, so the carbon and the oxygen keep their tetrahedral shapes.",
+      body: "Check: methoxide puts its negative charge on an oxygen whose only neighbors are a carbon and hydrogens, with no π bond to share it into. Bromoalkane has only single bonds. No second form.",
+      stereo: "No delocalization, so the carbon and the oxygen keep their tetrahedral shapes.",
       focus: ["om","c1","br1"],
     },
     release: {
@@ -253,8 +253,8 @@ const LESSONS: readonly ReactionLesson[] = [
       focus: ["br1", "c1"],
     },
     result: {
-      body: "Oxygen now has two carbon neighbours: an ether. The new C-O bond replaced the C-Br bond.",
-      stereo: "If the halide carbon were a stereocentre its configuration would be inverted. Here it is a methyl, so there is nothing to see.",
+      body: "Oxygen now has two carbon neighbors: an ether. The new C-O bond replaced the C-Br bond.",
+      stereo: "If the halide carbon were a stereocenter its configuration would be inverted. Here it is a methyl, so there is nothing to see.",
       focus: ["om", "c1"],
     },
   }),
@@ -353,7 +353,7 @@ const LESSONS: readonly ReactionLesson[] = [
       body: "Slide the reaction and watch the carbon. Before, the three groups lean away from the leaving group. Halfway they lie flat, with the nucleophile, the carbon and the leaving group on one straight line. After, they lean the other way: the carbon has been turned inside out, which only happens when the attack comes from the back.",
       stereo: "Inversion of configuration. Every group that was on one side is now on the other, so the three-dimensional arrangement is the mirror image of the start.",
       focus: ["c2"],
-      visual: { kind: "pyramid", nu: "H₂O", lg: "ring O", subs: ["CH₂", "CH₃", "H"], from: 71, to: 109, caption: "This is the attacked carbon in the picture: three different groups, so it is a stereocentre and the product's arrangement is the mirror image of the start there." },
+      visual: { kind: "pyramid", nu: "H₂O", lg: "ring O", subs: ["CH₂", "CH₃", "H"], from: 71, to: 109, caption: "This is the attacked carbon in the picture: three different groups, so it is a stereocenter and the product's arrangement is the mirror image of the start there." },
     },
     release: {
       body: "Arrow two starts on the C-O bond at the attacked carbon and ends on the ring oxygen, which becomes a neutral alcohol OH.",
@@ -374,7 +374,7 @@ const LESSONS: readonly ReactionLesson[] = [
       body: "Magnesium gives its electrons to carbon, so the carbon of the Grignard acts like a carbanion: a carbon with a full negative charge. The carbonyl carbon is positive. Negative toward positive.",
       stereo: "The carbonyl is flat, so the carbanion can reach either face.",
       focus: ["cg", "cf", "of"],
-      tap: { prompt: "Tap the electrophile.", correct: ["cf"], right: "Yes. The carbonyl carbon is short of electrons because oxygen holds them.", wrong: "The electrophile is the electron-poor atom, and in C=O that is not the oxygen." },
+      tap: { prompt: "Tap the electrophile.", correct: ["cf"], right: "Yes. The carbonyl carbon is short of electrons because oxygen holds them.", wrong: "The electrophile is the electron-poor atom, and in a carbonyl that is not the oxygen." },
     },
     attack: {
       body: "Arrow one starts on the carbanion's lone pair and ends between the two carbons. This makes a new C-C bond, which is why the Grignard is a chain-building reaction.",
@@ -383,7 +383,7 @@ const LESSONS: readonly ReactionLesson[] = [
       tap: { prompt: "Tap the carbon that gives the electrons.", correct: ["cg"], right: "Right. The carbanion carbon is the electron source.", wrong: "The giver carries the negative charge. It is the carbon of the Grignard, not the carbonyl." },
     },
     distance: {
-      body: "As before, the C=O π bond is the weak half and is the one that breaks, while the σ bond stays. The new C-C bond is strong and a carbanion is a very poor leaving group, so this addition does not run backwards.",
+      body: "As before, the carbonyl π bond is the weak half and is the one that breaks, while the σ bond stays. The new C-C bond is strong and a carbanion is a very poor leaving group, so this addition does not run backwards.",
       stereo: "The carbonyl carbon changes from flat to tetrahedral as the π bond goes.",
       focus: ["cf", "of"],
       visual: CARBONYL_BONDS,
@@ -397,12 +397,12 @@ const LESSONS: readonly ReactionLesson[] = [
     shape: additionShape("CH₃", "cf"),
     release: {
       body: "Arrow two starts on the π bond and ends on oxygen. Oxygen takes both electrons and becomes an alkoxide.",
-      stereo: "The new carbon is tetrahedral. If its groups were all different it would be a stereocentre and the two faces would give an equal mix of both.",
+      stereo: "The new carbon is tetrahedral. If its groups were all different it would be a stereocenter and the two faces would give an equal mix of both.",
       focus: ["of", "cf"],
     },
     result: {
       body: "A new C-C bond, and an alkoxide on oxygen. It must be a separate workup step, with acid added after, that gives the alcohol; the acid cannot be there while the Grignard is, or it would destroy the Grignard first.",
-      stereo: "With formaldehyde as here, the carbon has two hydrogens, so no stereocentre. A ketone would give a racemic tertiary alcohol.",
+      stereo: "With formaldehyde as here, the carbon has two hydrogens, so no stereocenter. A ketone would give a racemic tertiary alcohol.",
       focus: ["cg", "cf", "of"],
     },
   }),
@@ -414,7 +414,7 @@ const LESSONS: readonly ReactionLesson[] = [
       body: "Hydride is a hydrogen with two electrons and a negative charge, delivered by NaBH₄. The carbonyl carbon is positive. The negative hydride is drawn to it.",
       stereo: "The carbonyl is flat, so hydride can reach either face.",
       focus: ["h9", "cf", "of"],
-      tap: { prompt: "Tap the atom hydride is drawn to.", correct: ["cf"], right: "Yes. Carbon is the positive end of C=O.", wrong: "Oxygen is already holding the electrons. The hydride goes to the other end." },
+      tap: { prompt: "Tap the atom hydride is drawn to.", correct: ["cf"], right: "Yes. Carbon is the positive end of the carbonyl.", wrong: "Oxygen is already holding the electrons. The hydride goes to the other end." },
     },
     attack: {
       body: "Arrow one starts on the hydride and ends between hydrogen and carbon. Hydride has no lone pair drawn on a bigger atom, so the arrow starts on the hydrogen itself.",
@@ -423,7 +423,7 @@ const LESSONS: readonly ReactionLesson[] = [
       tap: { prompt: "Tap the atom that gives the electrons.", correct: ["h9"], right: "Right. The hydride carries the pair.", wrong: "The source is the negative one, the hydride." },
     },
     distance: {
-      body: "Hydrogen is the smallest atom, so hydride can reach a crowded carbonyl carbon where a bulky nucleophile cannot. The C=O π bond is the weak half, and it is the one that breaks.",
+      body: "Hydrogen is the smallest atom, so hydride can reach a crowded carbonyl carbon where a bulky nucleophile cannot. The carbonyl π bond is the weak half, and it is the one that breaks.",
       stereo: "The carbon goes from flat to tetrahedral as the hydride adds.",
       focus: ["cf", "of"],
       visual: CARBONYL_BONDS,
@@ -442,7 +442,7 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     result: {
       body: "The carbon gained a hydrogen and the oxygen carries a negative charge. Workup with a proton source gives the alcohol: the carbonyl has been reduced.",
-      stereo: "In this model the carbon holds two hydrogens already, so there is no stereocentre. A ketone would give a racemic alcohol.",
+      stereo: "In this model the carbon holds two hydrogens already, so there is no stereocenter. A ketone would give a racemic alcohol.",
       focus: ["h9", "cf", "of"],
     },
   }),
@@ -463,7 +463,7 @@ const LESSONS: readonly ReactionLesson[] = [
       tap: { prompt: "Tap the atom that gives the electrons.", correct: ["c9"], right: "Right. The cyanide carbon is the source.", wrong: "The source is the negative atom, which is the carbon of cyanide." },
     },
     distance: {
-      body: "The C≡N triple bond is the shortest and strongest of the bonds here, so it stays intact and the new C-C bond forms next to it. The weak link is the C=O π bond, which is the one that breaks.",
+      body: "The C≡N triple bond is the shortest and strongest of the bonds here, so it stays intact and the new C-C bond forms next to it. The weak link is the carbonyl π bond, which is the one that breaks.",
       stereo: "C-C≡N is linear, so the new group adds a straight rod to the tetrahedral carbon.",
       focus: ["c9", "n1", "c1"],
       visual: CARBONYL_BONDS,
@@ -476,13 +476,13 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     shape: additionShape("NC", "c1"),
     release: {
-      body: "Arrow two starts on the C=O π bond and ends on oxygen, giving an alkoxide.",
-      stereo: "The carbonyl carbon is tetrahedral now. With two different groups it would be a stereocentre, formed as a racemic mix.",
+      body: "Arrow two starts on the carbonyl π bond and ends on oxygen, giving an alkoxide.",
+      stereo: "The carbonyl carbon is tetrahedral now. With two different groups it would be a stereocenter, formed as a racemic mix.",
       focus: ["o1", "c1"],
     },
     result: {
       body: "A new carbon is attached, and the alkoxide picks up a proton to give a cyanohydrin. The nitrile can later be hydrolysed or reduced, which is why this step matters.",
-      stereo: "Here the carbon has two hydrogens, so no stereocentre. An aldehyde other than formaldehyde would give a racemic cyanohydrin.",
+      stereo: "Here the carbon has two hydrogens, so no stereocenter. An aldehyde other than formaldehyde would give a racemic cyanohydrin.",
       focus: ["c9", "c1", "o1"],
     },
   }),
@@ -500,10 +500,10 @@ const LESSONS: readonly ReactionLesson[] = [
       body: "Arrow one starts on the nitrogen lone pair and ends between nitrogen and the carbonyl carbon.",
       stereo: "It adds to one face of the flat carbonyl.",
       focus: ["nm"],
-      tap: { prompt: "Tap the carbon being attacked.", correct: ["cf"], right: "Right. It is the carbon of the C=O.", wrong: "The target is the positive end of the C=O, and it is a carbon." },
+      tap: { prompt: "Tap the carbon being attacked.", correct: ["cf"], right: "Right. It is the carbonyl carbon.", wrong: "The target is the positive end of the carbonyl, and it is a carbon." },
     },
     distance: {
-      body: "Nitrogen's lone pair is a weaker nucleophile than a full negative charge, so the reaction is slower, but it is still a lone pair ready to share. Again it is the C=O π bond that breaks.",
+      body: "Nitrogen's lone pair is a weaker nucleophile than a full negative charge, so the reaction is slower, but it is still a lone pair ready to share. Again it is the carbonyl π bond that breaks.",
       stereo: "Nitrogen goes from three bonds to four, so it turns from a pyramid to a tetrahedron.",
       focus: ["cf", "of", "nm"],
       visual: CARBONYL_BONDS,
@@ -517,11 +517,11 @@ const LESSONS: readonly ReactionLesson[] = [
     shape: additionShape("RNH₂", "cf"),
     release: {
       body: "Arrow two starts on the π bond and ends on oxygen. Now oxygen is negative and nitrogen, having shared its lone pair, is positive.",
-      stereo: "The carbon is tetrahedral. If its groups differ it is a new stereocentre, formed as an equal mix.",
+      stereo: "The carbon is tetrahedral. If its groups differ it is a new stereocenter, formed as an equal mix.",
       focus: ["of", "cf", "nm"],
     },
     result: {
-      body: "The product has a positive nitrogen and a negative oxygen on neighbouring atoms: a zwitterion. A proton then moves from nitrogen to oxygen, and later water leaves to finish the imine.",
+      body: "The product has a positive nitrogen and a negative oxygen on neighboring atoms: a zwitterion. A proton then moves from nitrogen to oxygen, and later water leaves to finish the imine.",
       stereo: "The final C=N will have its own E or Z geometry, decided in the last step, not this one.",
       focus: ["nm", "of"],
     },
@@ -559,7 +559,7 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     resonance: {
       exists: false,
-      body: "Check: the cation that forms has no π bond or lone pair next to it, so there is no resonance form. It is stabilised by hyperconjugation from neighbouring alkyl groups instead, which is why the more substituted carbon is better. Move on.",
+      body: "Check: the cation that forms has no π bond or lone pair next to it, so there is no resonance form. It is stabilized by hyperconjugation from neighboring alkyl groups instead, which is why the more substituted carbon is better. Move on.",
       stereo: "The positive carbon has only three groups, so it is flat. Bromide can attack either face in the next step.",
       focus: ["c2"],
     },
@@ -570,7 +570,7 @@ const LESSONS: readonly ReactionLesson[] = [
     },
     result: {
       body: "A secondary carbocation and a bromide ion. The positive carbon is on the more substituted side, which is Markovnikov's rule explained: the more stable cation forms.",
-      stereo: "Because the cation is flat, bromide can add to either face, giving an equal mix of both at a new stereocentre if there is one.",
+      stereo: "Because the cation is flat, bromide can add to either face, giving an equal mix of both at a new stereocenter if there is one.",
       focus: ["c2", "br1"],
     },
   }),

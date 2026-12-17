@@ -1380,7 +1380,7 @@ export const U7_POOLS: UnitPools = {
                 {
                   "x1": 83.3,
                   "y1": 44.0,
-                  "x2": 96.4,
+                  "x2": 93.5,
                   "y2": 44.0
                 },
                 {
@@ -1467,7 +1467,7 @@ export const U7_POOLS: UnitPools = {
                 {
                   "x1": 36.7,
                   "y1": 44.0,
-                  "x2": 23.6,
+                  "x2": 26.5,
                   "y2": 44.0
                 },
                 {
@@ -1493,10 +1493,11 @@ export const U7_POOLS: UnitPools = {
               ],
               "labels": [
                 {
-                  "x": 102.0,
+                  "x": 97.5,
                   "y": 65.2,
                   "t": "OH",
-                  "size": 13
+                  "size": 13,
+                  "anchor": "start"
                 },
                 {
                   "x": 18.0,
@@ -1534,6 +1535,46 @@ export const U7_POOLS: UnitPools = {
     },
   ],
   "u7-faces": [
+    {
+      "id": "u7-fa-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u7-fa-worked",
+          "node": "u7-faces",
+          "conceptIds": [
+            "prochirality_re_si"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. Hydride hits the Re face of 1-phenylpropan-1-one. Pick the alcohol.",
+          "brief": "First step: rank the three groups on the carbonyl carbon. O is first.",
+          "correctOptionId": "s",
+          "options": [
+            {
+              "id": "s",
+              "text": "One wedge: the (S) alcohol",
+              "why": "Re-face hydride puts the new H on the face where O, phenyl and ethyl turn clockwise. Read from behind that H, the turn runs counterclockwise: S."
+            },
+            {
+              "id": "r",
+              "text": "The other wedge: the (R) alcohol",
+              "why": "This is what the Si face gives. From the Re face the new H sits on the other side of the flat carbon."
+            },
+            {
+              "id": "both",
+              "text": "No wedge: both forms",
+              "why": "Both forms appear only when both faces are hit. The question fixes one face, so one enantiomer forms."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: rank the three groups on the C=O carbon: O first, then phenyl, then ethyl. Step 2: look at the Re face. From there O, phenyl and ethyl turn clockwise. Step 3: hydride arrives on that face. H ranks last, so read R or S from the opposite side, where the turn runs counterclockwise: S. Step 4: from the Si face the same steps give R. So Re-face hydride gives (S)-1-phenylpropan-1-ol.",
+      "provenance": "scripts/u7_pools.py: face probe: hydride on the Re face of 1-phenylpropan-1-one gives S, on the Si face R; group order O, phenyl (the ring carbon), ethyl by legacy CIP ranks; R and S read back from 3-D with rdCIPLabeler. OpenStax Organic Chemistry ch. 19, section 19.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u7-fa-both",
       "item": {
@@ -1768,6 +1809,45 @@ export const U7_POOLS: UnitPools = {
       },
       "explanation": "Re and Si name a face of the flat ketone, while R and S name the product. Whether Re gives R depends on where the new group ranks: H always ranks last, but ethyl outranks methyl, so the lowest group changes and so does the label.",
       "provenance": "scripts/u7_pools.py: face probe: Re-face ethyl on acetophenone gives R (new group lowest: False); Re-face hydride on butan-2-one gives S (new group lowest: True); R and S read back from 3-D with rdCIPLabeler. OpenStax Organic Chemistry ch. 19, section 19.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u7-fa-draw",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u7-fa-draw",
+          "node": "u7-faces",
+          "conceptIds": [
+            "prochirality_re_si"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "CH₃CH₂MgBr adds to acetophenone's Re face, then H₃O⁺. Pick the drawn product.",
+          "correctOptionId": "r",
+          "options": [
+            {
+              "id": "r",
+              "text": "One wedge: the (R) alcohol",
+              "why": "From the Re face O, phenyl and methyl turn clockwise. The ethyl joins on that face, and methyl, not ethyl, now ranks last. Read with methyl at the back: R."
+            },
+            {
+              "id": "s",
+              "text": "The other wedge: the (S) alcohol",
+              "why": "Re-face hydride gives S on a ketone like this. Here the newcomer is ethyl, which outranks the methyl already there, so the label flips."
+            },
+            {
+              "id": "flat",
+              "text": "No wedge: both forms",
+              "why": "A named face gives one enantiomer. A flat drawing claims both faces were hit."
+            }
+          ]
+        }
+      },
+      "explanation": "The face sets which side the ethyl joins, and the ranks set the label. Rank the four groups on the new centre: O first, phenyl second, ethyl third, methyl last. With methyl pointing away, the other three turn clockwise, so Re-face ethyl gives the (R) alcohol.",
+      "provenance": "scripts/u7_pools.py: face probe: ethyl on the Re face of acetophenone gives R; the new group ranks lowest: False; R and S read back from 3-D with rdCIPLabeler. OpenStax Organic Chemistry ch. 19, section 19.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
@@ -2664,10 +2744,11 @@ export const U7_POOLS: UnitPools = {
               ],
               "labels": [
                 {
-                  "x": 36.7,
+                  "x": 41.2,
                   "y": 24.8,
-                  "t": "OH",
-                  "size": 13
+                  "t": "HO",
+                  "size": 13,
+                  "anchor": "end"
                 }
               ]
             }
@@ -4453,10 +4534,11 @@ export const U7_POOLS: UnitPools = {
                   "size": 13
                 },
                 {
-                  "x": 102.0,
+                  "x": 97.5,
                   "y": 24.8,
                   "t": "OH",
-                  "size": 13
+                  "size": 13,
+                  "anchor": "start"
                 }
               ]
             }
@@ -6926,6 +7008,16433 @@ export const U7_POOLS: UnitPools = {
       "provenance": "scripts/u7_pools.py: RDKit finds no alcohol in propanal and one C=O; PCC on hexan-3-ol keeps the carbon count. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
+    {
+      "id": "u7-sy-route-grignard",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u7-sy-route-grignard",
+          "node": "u7-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            2
+          ],
+          "prompt": "Make pentan-3-ol from propanal. Add one step at a time.",
+          "brief": "Count the carbons: three became five. Workup is its own step.",
+          "start": "s0",
+          "goal": "s13",
+          "steps": 3,
+          "open": true,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Build the carbon skeleton",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "etm",
+              "text": "CH₃CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "prm",
+              "text": "CH₃CH₂CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "phm",
+              "text": "C₆H₅MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "ylide",
+              "text": "Ph₃P=CH₂",
+              "group": "ring"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "pcc",
+              "text": "PCC, CH₂Cl₂",
+              "group": "change"
+            },
+            {
+              "id": "nabh4",
+              "text": "NaBH₄, CH₃OH",
+              "group": "change"
+            },
+            {
+              "id": "lah",
+              "text": "LiAlH₄",
+              "group": "change"
+            },
+            {
+              "id": "diol",
+              "text": "HOCH₂CH₂OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "wk",
+              "text": "H₂NNH₂, KOH, heat",
+              "group": "change"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "ring"
+            },
+            {
+              "id": "hcho",
+              "text": "H₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "mecho",
+              "text": "CH₃CHO",
+              "group": "ring"
+            },
+            {
+              "id": "etcho",
+              "text": "CH₃CH₂CHO",
+              "group": "ring"
+            },
+            {
+              "id": "acetone",
+              "text": "(CH₃)₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "o3",
+              "text": "O₃, then (CH₃)₂S",
+              "group": "ring"
+            },
+            {
+              "id": "br2",
+              "text": "Br₂, FeBr₃",
+              "group": "change"
+            },
+            {
+              "id": "pbr3",
+              "text": "PBr₃",
+              "group": "change"
+            },
+            {
+              "id": "accl",
+              "text": "CH₃COCl, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "hyd",
+              "text": "H₂SO₄, H₂O",
+              "group": "change"
+            },
+            {
+              "id": "ylide4",
+              "text": "Ph₃P=CHCH₂CH₂CH₃",
+              "group": "ring"
+            },
+            {
+              "id": "mea",
+              "text": "CH₃NH₂, H⁺",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "CCC=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 49.0,
+                    "x2": 68.7,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 39.0,
+                    "x2": 51.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 49.0,
+                    "x2": 39.2,
+                    "y2": 42.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 44.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "propanal"
+            },
+            "s1": {
+              "smiles": "C=CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 34.0,
+                    "y2": 49.0
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.7,
+                    "y1": 48.9,
+                    "x2": 60.0,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 39.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CCC(C)[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.6,
+                    "y1": 64.0,
+                    "x2": 60.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 34.0,
+                    "x2": 77.4,
+                    "y2": 24.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 34.0,
+                    "x2": 47.9,
+                    "y2": 27.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 42.7,
+                    "y": 29.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 51.7,
+                    "y": 22.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CCC([O-])CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 59.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 35.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 59.0,
+                    "x2": 25.4,
+                    "y2": 49.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 60.0,
+                    "y": 34.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 69.0,
+                    "y": 27.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "CCC([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 28.0,
+                    "x2": 83.3,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 27.9,
+                    "x2": 74.0,
+                    "y2": 44.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 80.4,
+                    "y2": 55.4
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 44.0,
+                    "x2": 45.9,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 60.1,
+                    "x2": 27.3,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 60.1,
+                    "x2": 18.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 43.9,
+                    "x2": 27.4,
+                    "y2": 27.7
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 27.7,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.2,
+                    "y": 65.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 92.2,
+                    "y": 58.8,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "CCC1OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.9,
+                    "y1": 51.0,
+                    "x2": 44.2,
+                    "y2": 61.0
+                  },
+                  {
+                    "x1": 44.2,
+                    "y1": 61.0,
+                    "x2": 61.5,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 61.5,
+                    "y1": 51.0,
+                    "x2": 74.3,
+                    "y2": 56.7
+                  },
+                  {
+                    "x1": 83.8,
+                    "y1": 54.7,
+                    "x2": 93.1,
+                    "y2": 44.3
+                  },
+                  {
+                    "x1": 93.1,
+                    "y1": 44.3,
+                    "x2": 83.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 83.2,
+                    "y1": 27.0,
+                    "x2": 69.5,
+                    "y2": 29.9
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 37.1,
+                    "x2": 61.5,
+                    "y2": 51.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 79.8,
+                    "y": 64.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 63.6,
+                    "y": 36.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "CCC=CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "CCC=NC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 47.9,
+                    "y2": 42.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 37.5,
+                    "y1": 42.0,
+                    "x2": 25.4,
+                    "y2": 49.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 42.7,
+                    "y": 44.0,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "CCCC([O-])CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 89.0,
+                    "y": 25.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s10": {
+              "smiles": "CCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 39.2,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 38.5,
+                    "y": 54.0,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s11": {
+              "smiles": "CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 39.2,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 54.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 43.0,
+                    "y": 47.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s12": {
+              "smiles": "CCC(CC)OC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 34.4,
+                    "x2": 85.2,
+                    "y2": 24.7
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 24.7,
+                    "x2": 68.4,
+                    "y2": 34.4
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 34.4,
+                    "x2": 68.4,
+                    "y2": 53.8
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 53.8,
+                    "x2": 51.5,
+                    "y2": 63.4
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 34.4,
+                    "x2": 56.6,
+                    "y2": 27.5
+                  },
+                  {
+                    "x1": 46.6,
+                    "y1": 27.5,
+                    "x2": 34.8,
+                    "y2": 34.3
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 34.3,
+                    "x2": 18.0,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 34.3,
+                    "x2": 34.8,
+                    "y2": 47.9,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 51.6,
+                    "y": 29.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 34.7,
+                    "y": 58.7,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s13": {
+              "smiles": "CCC(O)CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 59.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 35.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 59.0,
+                    "x2": 25.4,
+                    "y2": 49.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 60.0,
+                    "y": 34.0,
+                    "t": "OH",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "pentan-3-ol"
+            },
+            "s14": {
+              "smiles": "CCC(=O)CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 59.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 35.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 59.0,
+                    "x2": 25.4,
+                    "y2": 49.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 60.0,
+                    "y": 34.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s15": {
+              "smiles": "CCC(Br)CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 59.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 35.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 59.0,
+                    "x2": 25.4,
+                    "y2": 49.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 60.0,
+                    "y": 34.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            }
+          },
+          "moves": {
+            "s13": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s14"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s15"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s12"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s4": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s13"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s12"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            },
+            "s0": {
+              "mem": {
+                "to": [
+                  "s3"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s4"
+                ]
+              },
+              "prm": {
+                "to": [
+                  "s9"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "phm": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s1"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s10"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s11"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s6"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [
+                  "s8"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 2,
+            "s1": 3,
+            "s4": 1,
+            "s6": 3,
+            "s8": 3,
+            "s10": 3,
+            "s11": 4,
+            "s12": 2,
+            "s13": 0
+          },
+          "solutions": [
+            [
+              "etm",
+              "h3o"
+            ]
+          ],
+          "intended": [
+            "etm",
+            "h3o"
+          ]
+        }
+      },
+      "explanation": "Propanal has three carbons and pentan-3-ol five, so an ethyl is added. CH₃CH₂MgBr bonds it to the C=O carbon and leaves an alkoxide. H₃O⁺ then protonates the alkoxide to the alcohol.",
+      "provenance": "scripts/u7_pools.py: every step run through rule A (alkoxide kept) and protonation. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 1.",
+      "placeholder": true
+    },
+    {
+      "id": "u7-sy-route-ketone",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u7-sy-route-ketone",
+          "node": "u7-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make heptan-4-one from butanal. Add one step at a time.",
+          "brief": "Four carbons became seven, and the product is a ketone, not an alcohol.",
+          "start": "s0",
+          "goal": "s14",
+          "steps": 4,
+          "open": true,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Build the carbon skeleton",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "etm",
+              "text": "CH₃CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "prm",
+              "text": "CH₃CH₂CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "phm",
+              "text": "C₆H₅MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "ylide",
+              "text": "Ph₃P=CH₂",
+              "group": "ring"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "pcc",
+              "text": "PCC, CH₂Cl₂",
+              "group": "change"
+            },
+            {
+              "id": "nabh4",
+              "text": "NaBH₄, CH₃OH",
+              "group": "change"
+            },
+            {
+              "id": "lah",
+              "text": "LiAlH₄",
+              "group": "change"
+            },
+            {
+              "id": "diol",
+              "text": "HOCH₂CH₂OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "wk",
+              "text": "H₂NNH₂, KOH, heat",
+              "group": "change"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "ring"
+            },
+            {
+              "id": "hcho",
+              "text": "H₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "mecho",
+              "text": "CH₃CHO",
+              "group": "ring"
+            },
+            {
+              "id": "etcho",
+              "text": "CH₃CH₂CHO",
+              "group": "ring"
+            },
+            {
+              "id": "acetone",
+              "text": "(CH₃)₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "o3",
+              "text": "O₃, then (CH₃)₂S",
+              "group": "ring"
+            },
+            {
+              "id": "br2",
+              "text": "Br₂, FeBr₃",
+              "group": "change"
+            },
+            {
+              "id": "pbr3",
+              "text": "PBr₃",
+              "group": "change"
+            },
+            {
+              "id": "accl",
+              "text": "CH₃COCl, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "hyd",
+              "text": "H₂SO₄, H₂O",
+              "group": "change"
+            },
+            {
+              "id": "ylide4",
+              "text": "Ph₃P=CHCH₂CH₂CH₃",
+              "group": "ring"
+            },
+            {
+              "id": "mea",
+              "text": "CH₃NH₂, H⁺",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "CCCC=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 39.0,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 39.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 89.4,
+                    "y2": 42.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.6,
+                    "y": 44.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "butanal"
+            },
+            "s1": {
+              "smiles": "C=CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 39.0,
+                    "x2": 42.7,
+                    "y2": 49.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 39.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 94.6,
+                    "y2": 39.0
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 34.0,
+                    "y2": 49.0
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CCCC(C)[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.1,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 94.6,
+                    "y2": 58.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 77.3,
+                    "y2": 34.9
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 33.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 86.3,
+                    "y": 27.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CCCC([O-])CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 89.0,
+                    "y": 25.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "CCCC([O-])CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 24.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.0,
+                    "y": 18.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "CCCC([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 22.2,
+                    "x2": 93.6,
+                    "y2": 36.7
+                  },
+                  {
+                    "x1": 93.6,
+                    "y1": 36.7,
+                    "x2": 76.8,
+                    "y2": 36.7
+                  },
+                  {
+                    "x1": 76.8,
+                    "y1": 36.7,
+                    "x2": 68.3,
+                    "y2": 51.2
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 51.2,
+                    "x2": 74.2,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 51.2,
+                    "x2": 51.6,
+                    "y2": 51.1
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 51.1,
+                    "x2": 43.1,
+                    "y2": 65.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 43.1,
+                    "y1": 65.6,
+                    "x2": 26.3,
+                    "y2": 65.6
+                  },
+                  {
+                    "x1": 26.3,
+                    "y1": 65.6,
+                    "x2": 18.0,
+                    "y2": 51.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 51.0,
+                    "x2": 26.4,
+                    "y2": 36.5
+                  },
+                  {
+                    "x1": 26.4,
+                    "y1": 36.5,
+                    "x2": 43.2,
+                    "y2": 36.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 36.6,
+                    "x2": 51.6,
+                    "y2": 51.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 76.7,
+                    "y": 70.8,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 85.7,
+                    "y": 64.3,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "CCCC1OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.2,
+                    "y1": 61.0,
+                    "x2": 35.5,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 35.5,
+                    "y1": 51.0,
+                    "x2": 52.8,
+                    "y2": 61.0
+                  },
+                  {
+                    "x1": 52.8,
+                    "y1": 61.0,
+                    "x2": 70.2,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 70.2,
+                    "y1": 51.0,
+                    "x2": 82.9,
+                    "y2": 56.7
+                  },
+                  {
+                    "x1": 92.4,
+                    "y1": 54.7,
+                    "x2": 101.8,
+                    "y2": 44.3
+                  },
+                  {
+                    "x1": 101.8,
+                    "y1": 44.3,
+                    "x2": 91.8,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 91.8,
+                    "y1": 27.0,
+                    "x2": 78.1,
+                    "y2": 29.9
+                  },
+                  {
+                    "x1": 71.6,
+                    "y1": 37.1,
+                    "x2": 70.2,
+                    "y2": 51.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 88.4,
+                    "y": 64.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 72.3,
+                    "y": 36.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "CCCC=CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 63.9,
+                    "x2": 86.7,
+                    "y2": 63.9
+                  },
+                  {
+                    "x1": 86.7,
+                    "y1": 63.9,
+                    "x2": 79.1,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 79.1,
+                    "y1": 50.6,
+                    "x2": 63.8,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 63.8,
+                    "y1": 50.6,
+                    "x2": 56.2,
+                    "y2": 37.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 56.2,
+                    "y1": 37.4,
+                    "x2": 40.9,
+                    "y2": 37.4
+                  },
+                  {
+                    "x1": 40.9,
+                    "y1": 37.4,
+                    "x2": 33.3,
+                    "y2": 24.1
+                  },
+                  {
+                    "x1": 33.3,
+                    "y1": 24.1,
+                    "x2": 18.0,
+                    "y2": 24.1
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "CCCC=NC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 100.0,
+                    "y1": 26.7,
+                    "x2": 80.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 26.7,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 43.0,
+                    "y2": 56.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 34.0,
+                    "y1": 61.3,
+                    "x2": 20.0,
+                    "y2": 61.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 40.0,
+                    "y": 66.3,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s10": {
+              "smiles": "CCCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 89.4,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 90.1,
+                    "y": 54.0,
+                    "t": "OH",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s11": {
+              "smiles": "CCCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 89.4,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.6,
+                    "y": 54.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 103.6,
+                    "y": 47.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s12": {
+              "smiles": "CCCC(CCC)OC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 74.1,
+                    "y1": 19.7,
+                    "x2": 74.1,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 35.9,
+                    "x2": 60.0,
+                    "y2": 43.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 43.9,
+                    "x2": 60.0,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.1,
+                    "x2": 74.0,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 88.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.1,
+                    "x2": 50.2,
+                    "y2": 65.7
+                  },
+                  {
+                    "x1": 41.8,
+                    "y1": 65.7,
+                    "x2": 32.0,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 60.1,
+                    "x2": 18.0,
+                    "y2": 68.1
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 60.1,
+                    "x2": 32.0,
+                    "y2": 48.7,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 46.0,
+                    "y": 73.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 32.0,
+                    "y": 48.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s13": {
+              "smiles": "CCCC(O)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 69.5,
+                    "y": 24.7,
+                    "t": "OH",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s14": {
+              "smiles": "CCCC(=O)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 24.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 24.7,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "heptan-4-one"
+            },
+            "s15": {
+              "smiles": "CCCC(Br)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 70.8,
+                    "y2": 25.2
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 24.7,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s16": {
+              "smiles": "C=C(CCC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 74.0,
+                    "y1": 19.7,
+                    "x2": 64.7,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 18.0,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ]
+              }
+            },
+            "s17": {
+              "smiles": "CCCC(C)([O-])CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.8,
+                    "y1": 66.5,
+                    "x2": 37.1,
+                    "y2": 66.5
+                  },
+                  {
+                    "x1": 37.1,
+                    "y1": 66.5,
+                    "x2": 46.3,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 46.3,
+                    "y1": 50.7,
+                    "x2": 64.6,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 50.7,
+                    "x2": 80.4,
+                    "y2": 59.9
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 50.7,
+                    "x2": 64.6,
+                    "y2": 63.5
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 50.7,
+                    "x2": 73.7,
+                    "y2": 34.8
+                  },
+                  {
+                    "x1": 73.7,
+                    "y1": 34.8,
+                    "x2": 92.1,
+                    "y2": 34.9
+                  },
+                  {
+                    "x1": 92.1,
+                    "y1": 34.9,
+                    "x2": 101.2,
+                    "y2": 19.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 64.6,
+                    "y": 74.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 73.6,
+                    "y": 67.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s18": {
+              "smiles": "CCCC(CCC)=NC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 24.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 79.6,
+                    "y1": 19.8,
+                    "x2": 92.7,
+                    "y2": 19.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 24.8,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s19": {
+              "smiles": "CCCC([O-])(CC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.8,
+                    "y1": 21.5,
+                    "x2": 37.1,
+                    "y2": 21.5
+                  },
+                  {
+                    "x1": 37.1,
+                    "y1": 21.5,
+                    "x2": 46.3,
+                    "y2": 37.3
+                  },
+                  {
+                    "x1": 46.3,
+                    "y1": 37.3,
+                    "x2": 64.6,
+                    "y2": 37.3
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 37.3,
+                    "x2": 64.6,
+                    "y2": 24.5
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 37.3,
+                    "x2": 80.4,
+                    "y2": 28.1
+                  },
+                  {
+                    "x1": 80.4,
+                    "y1": 28.1,
+                    "x2": 96.3,
+                    "y2": 37.3
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 37.3,
+                    "x2": 73.7,
+                    "y2": 53.2
+                  },
+                  {
+                    "x1": 73.7,
+                    "y1": 53.2,
+                    "x2": 92.1,
+                    "y2": 53.1
+                  },
+                  {
+                    "x1": 92.1,
+                    "y1": 53.1,
+                    "x2": 101.2,
+                    "y2": 69.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 64.6,
+                    "y": 24.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 73.6,
+                    "y": 17.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s20": {
+              "smiles": "CCCC([O-])(CCC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 68.1,
+                    "y1": 19.0,
+                    "x2": 60.0,
+                    "y2": 33.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 33.0,
+                    "x2": 68.1,
+                    "y2": 47.0
+                  },
+                  {
+                    "x1": 68.1,
+                    "y1": 47.0,
+                    "x2": 60.0,
+                    "y2": 60.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.9,
+                    "x2": 54.4,
+                    "y2": 51.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.9,
+                    "x2": 46.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 69.0,
+                    "x2": 32.0,
+                    "y2": 60.9
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 60.9,
+                    "x2": 18.1,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.9,
+                    "x2": 74.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 69.0,
+                    "x2": 88.0,
+                    "y2": 60.9
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.9,
+                    "x2": 101.9,
+                    "y2": 69.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 51.9,
+                    "y": 52.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 60.9,
+                    "y": 45.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s21": {
+              "smiles": "CCCC([O-])(CCC)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 57.1,
+                    "x2": 89.0,
+                    "y2": 49.5
+                  },
+                  {
+                    "x1": 89.0,
+                    "y1": 49.5,
+                    "x2": 76.0,
+                    "y2": 57.0
+                  },
+                  {
+                    "x1": 76.0,
+                    "y1": 57.0,
+                    "x2": 63.0,
+                    "y2": 49.4
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 49.4,
+                    "x2": 63.0,
+                    "y2": 59.9
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 49.4,
+                    "x2": 70.6,
+                    "y2": 36.5
+                  },
+                  {
+                    "x1": 70.6,
+                    "y1": 36.5,
+                    "x2": 85.6,
+                    "y2": 36.5
+                  },
+                  {
+                    "x1": 85.6,
+                    "y1": 36.5,
+                    "x2": 93.1,
+                    "y2": 23.5
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 49.4,
+                    "x2": 48.0,
+                    "y2": 49.4
+                  },
+                  {
+                    "x1": 48.0,
+                    "y1": 49.4,
+                    "x2": 40.5,
+                    "y2": 62.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 40.5,
+                    "y1": 62.4,
+                    "x2": 25.5,
+                    "y2": 62.3
+                  },
+                  {
+                    "x1": 25.5,
+                    "y1": 62.3,
+                    "x2": 18.0,
+                    "y2": 49.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 49.3,
+                    "x2": 25.6,
+                    "y2": 36.3
+                  },
+                  {
+                    "x1": 25.6,
+                    "y1": 36.3,
+                    "x2": 40.6,
+                    "y2": 36.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 40.6,
+                    "y1": 36.4,
+                    "x2": 48.0,
+                    "y2": 49.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 63.0,
+                    "y": 69.5,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 72.0,
+                    "y": 63.0,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s22": {
+              "smiles": "CCCC1(CCC)OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.1,
+                    "y1": 19.0,
+                    "x2": 33.6,
+                    "y2": 32.0
+                  },
+                  {
+                    "x1": 33.6,
+                    "y1": 32.0,
+                    "x2": 48.5,
+                    "y2": 32.0
+                  },
+                  {
+                    "x1": 48.5,
+                    "y1": 32.0,
+                    "x2": 56.0,
+                    "y2": 44.9
+                  },
+                  {
+                    "x1": 56.0,
+                    "y1": 44.9,
+                    "x2": 68.1,
+                    "y2": 36.1
+                  },
+                  {
+                    "x1": 68.1,
+                    "y1": 36.1,
+                    "x2": 81.8,
+                    "y2": 42.2
+                  },
+                  {
+                    "x1": 81.8,
+                    "y1": 42.2,
+                    "x2": 93.9,
+                    "y2": 33.5
+                  },
+                  {
+                    "x1": 56.0,
+                    "y1": 44.9,
+                    "x2": 46.4,
+                    "y2": 49.2
+                  },
+                  {
+                    "x1": 42.8,
+                    "y1": 55.5,
+                    "x2": 43.9,
+                    "y2": 65.9
+                  },
+                  {
+                    "x1": 43.9,
+                    "y1": 65.9,
+                    "x2": 58.5,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 58.5,
+                    "y1": 69.0,
+                    "x2": 63.8,
+                    "y2": 59.9
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 52.7,
+                    "x2": 56.0,
+                    "y2": 44.9
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 42.3,
+                    "y": 56.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 66.0,
+                    "y": 61.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s23": {
+              "smiles": "CCCC=C(CCC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 99.7,
+                    "y1": 69.0,
+                    "x2": 85.2,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 69.0,
+                    "x2": 78.0,
+                    "y2": 56.5
+                  },
+                  {
+                    "x1": 78.0,
+                    "y1": 56.5,
+                    "x2": 63.6,
+                    "y2": 56.5
+                  },
+                  {
+                    "x1": 63.6,
+                    "y1": 56.5,
+                    "x2": 56.4,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 56.4,
+                    "y1": 44.0,
+                    "x2": 42.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 42.0,
+                    "y1": 44.0,
+                    "x2": 34.8,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 31.5,
+                    "x2": 20.3,
+                    "y2": 31.4
+                  },
+                  {
+                    "x1": 56.4,
+                    "y1": 44.0,
+                    "x2": 63.6,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 63.6,
+                    "y1": 31.5,
+                    "x2": 78.1,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 78.1,
+                    "y1": 31.5,
+                    "x2": 85.3,
+                    "y2": 19.0
+                  }
+                ]
+              }
+            },
+            "s24": {
+              "smiles": "CCCCCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ]
+              }
+            }
+          },
+          "moves": {
+            "s14": {
+              "mem": {
+                "to": [
+                  "s17"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s19"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "prm": {
+                "to": [
+                  "s20"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "phm": {
+                "to": [
+                  "s21"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s16"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s13"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s22"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s24"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s23"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [
+                  "s18"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            },
+            "s13": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s14"
+                ]
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s15"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s12"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s5": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s13"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s12"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            },
+            "s0": {
+              "mem": {
+                "to": [
+                  "s3"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "prm": {
+                "to": [
+                  "s5"
+                ]
+              },
+              "phm": {
+                "to": [
+                  "s6"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s1"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s10"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s11"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s8"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [
+                  "s9"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 3,
+            "s1": 4,
+            "s5": 2,
+            "s7": 4,
+            "s8": 4,
+            "s9": 4,
+            "s10": 4,
+            "s11": 5,
+            "s12": 3,
+            "s13": 1,
+            "s14": 0
+          },
+          "solutions": [
+            [
+              "prm",
+              "h3o",
+              "pcc"
+            ]
+          ],
+          "intended": [
+            "prm",
+            "h3o",
+            "pcc"
+          ]
+        }
+      },
+      "explanation": "Add the missing propyl with CH₃CH₂CH₂MgBr, protonate the alkoxide with H₃O⁺ to give heptan-4-ol, then oxidise that CH-OH to the ketone with PCC. PCC works only once the O-H exists, so it comes last.",
+      "provenance": "scripts/u7_pools.py: every step run through rule A (alkoxide kept), protonation and Unit 5's PCC step. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 1.",
+      "placeholder": true
+    },
+    {
+      "id": "u7-sy-route-protect",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u7-sy-route-protect",
+          "node": "u7-synthesis",
+          "conceptIds": [
+            "multistep_synthesis",
+            "protecting_group_strategy"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make 5-hydroxypentan-2-one from methyl 4-oxopentanoate. Add one step at a time.",
+          "brief": "LiAlH₄ reduces a ketone as well as an ester.",
+          "start": "s0",
+          "goal": "s16",
+          "steps": 4,
+          "open": true,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Build the carbon skeleton",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "etm",
+              "text": "CH₃CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "prm",
+              "text": "CH₃CH₂CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "phm",
+              "text": "C₆H₅MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "ylide",
+              "text": "Ph₃P=CH₂",
+              "group": "ring"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "pcc",
+              "text": "PCC, CH₂Cl₂",
+              "group": "change"
+            },
+            {
+              "id": "nabh4",
+              "text": "NaBH₄, CH₃OH",
+              "group": "change"
+            },
+            {
+              "id": "lah",
+              "text": "LiAlH₄",
+              "group": "change"
+            },
+            {
+              "id": "diol",
+              "text": "HOCH₂CH₂OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "wk",
+              "text": "H₂NNH₂, KOH, heat",
+              "group": "change"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "ring"
+            },
+            {
+              "id": "hcho",
+              "text": "H₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "mecho",
+              "text": "CH₃CHO",
+              "group": "ring"
+            },
+            {
+              "id": "etcho",
+              "text": "CH₃CH₂CHO",
+              "group": "ring"
+            },
+            {
+              "id": "acetone",
+              "text": "(CH₃)₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "o3",
+              "text": "O₃, then (CH₃)₂S",
+              "group": "ring"
+            },
+            {
+              "id": "br2",
+              "text": "Br₂, FeBr₃",
+              "group": "change"
+            },
+            {
+              "id": "pbr3",
+              "text": "PBr₃",
+              "group": "change"
+            },
+            {
+              "id": "accl",
+              "text": "CH₃COCl, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "hyd",
+              "text": "H₂SO₄, H₂O",
+              "group": "change"
+            },
+            {
+              "id": "ylide4",
+              "text": "Ph₃P=CHCH₂CH₂CH₃",
+              "group": "ring"
+            },
+            {
+              "id": "mea",
+              "text": "CH₃NH₂, H⁺",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "COC(=O)CCC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 31.1,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 39.5,
+                    "y1": 24.6,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 39.4,
+                    "y2": 47.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 99.2,
+                    "y2": 40.8,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.7,
+                    "y": 24.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 36.6,
+                    "y": 57.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 41.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "methyl 4-oxopentanoate"
+            },
+            "s1": {
+              "smiles": "C=C(C)CCC(=O)OC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 36.0,
+                    "x2": 92.7,
+                    "y2": 52.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 39.4,
+                    "y2": 47.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 39.5,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 31.1,
+                    "y1": 19.7,
+                    "x2": 18.0,
+                    "y2": 19.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.6,
+                    "y": 57.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 36.7,
+                    "y": 24.7,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CC([O-])CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 58.5,
+                    "x2": 85.2,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 85.2,
+                    "y2": 35.2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.1,
+                    "y": 34.4,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.1,
+                    "y": 27.9,
+                    "t": "−",
+                    "size": 13
+                  },
+                  {
+                    "x": 18.0,
+                    "y": 53.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 27.0,
+                    "y": 47.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CCCC=C(C)CCC(=O)OC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 23.2,
+                    "x2": 30.0,
+                    "y2": 23.2
+                  },
+                  {
+                    "x1": 30.0,
+                    "y1": 23.2,
+                    "x2": 36.0,
+                    "y2": 33.6
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 33.6,
+                    "x2": 48.0,
+                    "y2": 33.6
+                  },
+                  {
+                    "x1": 48.0,
+                    "y1": 33.6,
+                    "x2": 54.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 54.0,
+                    "y1": 44.0,
+                    "x2": 48.0,
+                    "y2": 54.4
+                  },
+                  {
+                    "x1": 54.0,
+                    "y1": 44.0,
+                    "x2": 66.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 66.0,
+                    "y1": 44.0,
+                    "x2": 72.0,
+                    "y2": 54.4
+                  },
+                  {
+                    "x1": 72.0,
+                    "y1": 54.4,
+                    "x2": 84.0,
+                    "y2": 54.4
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 54.4,
+                    "x2": 88.2,
+                    "y2": 47.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 54.4,
+                    "x2": 88.2,
+                    "y2": 61.7
+                  },
+                  {
+                    "x1": 93.6,
+                    "y1": 64.8,
+                    "x2": 102.0,
+                    "y2": 64.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 90.0,
+                    "y": 49.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 90.0,
+                    "y": 69.8,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CN=C(C)CCC(=O)OC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 68.2,
+                    "x2": 92.2,
+                    "y2": 62.6
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 55.3,
+                    "x2": 88.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 44.0,
+                    "x2": 102.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 44.0,
+                    "x2": 74.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 60.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 24.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 36.2,
+                    "y2": 41.6
+                  },
+                  {
+                    "x1": 27.8,
+                    "y1": 41.6,
+                    "x2": 18.0,
+                    "y2": 36.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 88.0,
+                    "y": 65.1,
+                    "t": "N",
+                    "size": 13
+                  },
+                  {
+                    "x": 46.0,
+                    "y": 24.8,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 32.0,
+                    "y": 49.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "COC(=O)CCC(C)O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 19.7,
+                    "x2": 88.9,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 80.5,
+                    "y1": 24.6,
+                    "x2": 74.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 80.6,
+                    "y2": 47.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 35.9,
+                    "x2": 55.3,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 52.1,
+                    "x2": 27.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 52.1,
+                    "x2": 18.0,
+                    "y2": 68.3
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 52.1,
+                    "x2": 20.8,
+                    "y2": 40.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.3,
+                    "y": 24.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.4,
+                    "y": 57.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 22.5,
+                    "y": 41.0,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "COC(=O)CCC1(C)OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 35.1,
+                    "x2": 27.6,
+                    "y2": 40.6
+                  },
+                  {
+                    "x1": 35.9,
+                    "y1": 40.6,
+                    "x2": 45.5,
+                    "y2": 35.1
+                  },
+                  {
+                    "x1": 45.5,
+                    "y1": 35.1,
+                    "x2": 45.6,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.5,
+                    "y1": 35.1,
+                    "x2": 59.3,
+                    "y2": 43.1
+                  },
+                  {
+                    "x1": 59.3,
+                    "y1": 43.1,
+                    "x2": 73.1,
+                    "y2": 35.1
+                  },
+                  {
+                    "x1": 73.1,
+                    "y1": 35.1,
+                    "x2": 86.9,
+                    "y2": 43.1
+                  },
+                  {
+                    "x1": 86.9,
+                    "y1": 43.1,
+                    "x2": 93.4,
+                    "y2": 28.5
+                  },
+                  {
+                    "x1": 86.9,
+                    "y1": 43.1,
+                    "x2": 80.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 80.3,
+                    "y1": 59.8,
+                    "x2": 86.8,
+                    "y2": 68.8
+                  },
+                  {
+                    "x1": 86.8,
+                    "y1": 68.8,
+                    "x2": 102.0,
+                    "y2": 63.9
+                  },
+                  {
+                    "x1": 102.0,
+                    "y1": 63.9,
+                    "x2": 102.0,
+                    "y2": 52.8
+                  },
+                  {
+                    "x1": 97.5,
+                    "y1": 46.5,
+                    "x2": 86.9,
+                    "y2": 43.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 31.8,
+                    "y": 48.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 45.6,
+                    "y": 24.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 77.5,
+                    "y": 60.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 53.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "C=C(C)CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 85.1,
+                    "y1": 29.4,
+                    "x2": 85.2,
+                    "y2": 48.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 102.0,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 53.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 27.0,
+                    "y": 47.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "CC(O)CCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 58.5,
+                    "x2": 85.2,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 85.2,
+                    "y2": 35.2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.1,
+                    "y": 34.4,
+                    "t": "OH",
+                    "size": 13
+                  },
+                  {
+                    "x": 22.5,
+                    "y": 53.9,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "CC(O)CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 58.5,
+                    "x2": 85.2,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 85.2,
+                    "y2": 35.2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.1,
+                    "y": 34.4,
+                    "t": "OH",
+                    "size": 13
+                  },
+                  {
+                    "x": 18.0,
+                    "y": 53.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 27.0,
+                    "y": 47.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s10": {
+              "smiles": "CC1(CCC[O-])OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 91.7,
+                    "y1": 68.1,
+                    "x2": 83.9,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 83.9,
+                    "y1": 50.7,
+                    "x2": 67.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 67.4,
+                    "y1": 60.2,
+                    "x2": 51.0,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 51.0,
+                    "y1": 50.7,
+                    "x2": 34.5,
+                    "y2": 60.3
+                  },
+                  {
+                    "x1": 34.5,
+                    "y1": 60.3,
+                    "x2": 22.9,
+                    "y2": 53.6
+                  },
+                  {
+                    "x1": 83.9,
+                    "y1": 50.7,
+                    "x2": 76.1,
+                    "y2": 39.9
+                  },
+                  {
+                    "x1": 76.1,
+                    "y1": 30.7,
+                    "x2": 83.9,
+                    "y2": 19.9
+                  },
+                  {
+                    "x1": 83.9,
+                    "y1": 19.9,
+                    "x2": 102.0,
+                    "y2": 25.8
+                  },
+                  {
+                    "x1": 102.0,
+                    "y1": 25.8,
+                    "x2": 102.0,
+                    "y2": 39.1
+                  },
+                  {
+                    "x1": 96.6,
+                    "y1": 46.6,
+                    "x2": 83.9,
+                    "y2": 50.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 55.8,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 27.0,
+                    "y": 49.3,
+                    "t": "−",
+                    "size": 13
+                  },
+                  {
+                    "x": 72.7,
+                    "y": 40.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.8,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s11": {
+              "smiles": "CCCC=C(C)CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 19.7,
+                    "x2": 88.0,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 19.7,
+                    "x2": 81.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 81.0,
+                    "y1": 31.9,
+                    "x2": 67.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 67.0,
+                    "y1": 31.9,
+                    "x2": 60.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.0,
+                    "x2": 67.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 39.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 39.0,
+                    "y1": 56.1,
+                    "x2": 25.0,
+                    "y2": 56.2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 56.2,
+                    "x2": 20.1,
+                    "y2": 64.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 73.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 27.0,
+                    "y": 66.8,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s12": {
+              "smiles": "CCCCC(C)(O)CCC(=O)OC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 23.3,
+                    "x2": 30.0,
+                    "y2": 23.2
+                  },
+                  {
+                    "x1": 30.0,
+                    "y1": 23.2,
+                    "x2": 36.0,
+                    "y2": 33.6
+                  },
+                  {
+                    "x1": 36.0,
+                    "y1": 33.6,
+                    "x2": 48.0,
+                    "y2": 33.6
+                  },
+                  {
+                    "x1": 48.0,
+                    "y1": 33.6,
+                    "x2": 54.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 54.0,
+                    "y1": 44.0,
+                    "x2": 43.6,
+                    "y2": 50.0
+                  },
+                  {
+                    "x1": 54.0,
+                    "y1": 44.0,
+                    "x2": 54.0,
+                    "y2": 52.4
+                  },
+                  {
+                    "x1": 54.0,
+                    "y1": 44.0,
+                    "x2": 66.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 66.0,
+                    "y1": 44.0,
+                    "x2": 72.0,
+                    "y2": 54.4
+                  },
+                  {
+                    "x1": 72.0,
+                    "y1": 54.4,
+                    "x2": 84.0,
+                    "y2": 54.4
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 54.4,
+                    "x2": 88.2,
+                    "y2": 47.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 54.4,
+                    "x2": 88.2,
+                    "y2": 61.6
+                  },
+                  {
+                    "x1": 93.6,
+                    "y1": 64.8,
+                    "x2": 102.0,
+                    "y2": 64.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 54.0,
+                    "y": 61.0,
+                    "t": "OH",
+                    "size": 13
+                  },
+                  {
+                    "x": 90.0,
+                    "y": 49.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 90.0,
+                    "y": 69.8,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s13": {
+              "smiles": "COC(=O)CCC(C)(C)O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 21.6,
+                    "x2": 89.9,
+                    "y2": 21.6
+                  },
+                  {
+                    "x1": 82.1,
+                    "y1": 26.1,
+                    "x2": 76.1,
+                    "y2": 36.5
+                  },
+                  {
+                    "x1": 76.1,
+                    "y1": 36.5,
+                    "x2": 82.1,
+                    "y2": 47.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 76.1,
+                    "y1": 36.5,
+                    "x2": 58.8,
+                    "y2": 36.5
+                  },
+                  {
+                    "x1": 58.8,
+                    "y1": 36.5,
+                    "x2": 50.2,
+                    "y2": 51.5
+                  },
+                  {
+                    "x1": 50.2,
+                    "y1": 51.5,
+                    "x2": 32.9,
+                    "y2": 51.5
+                  },
+                  {
+                    "x1": 32.9,
+                    "y1": 51.5,
+                    "x2": 18.0,
+                    "y2": 42.8
+                  },
+                  {
+                    "x1": 32.9,
+                    "y1": 51.5,
+                    "x2": 24.3,
+                    "y2": 66.4
+                  },
+                  {
+                    "x1": 32.9,
+                    "y1": 51.5,
+                    "x2": 33.0,
+                    "y2": 39.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 84.7,
+                    "y": 26.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 84.7,
+                    "y": 56.5,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 33.0,
+                    "y": 39.2,
+                    "t": "OH",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s14": {
+              "smiles": "C=C(C)CCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 85.1,
+                    "y1": 29.4,
+                    "x2": 85.2,
+                    "y2": 48.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 102.0,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 22.5,
+                    "y": 53.9,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s15": {
+              "smiles": "C=C(C)CCCOC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 96.2,
+                    "y1": 43.9,
+                    "x2": 89.0,
+                    "y2": 56.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 89.0,
+                    "y1": 56.5,
+                    "x2": 96.2,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 89.0,
+                    "y1": 56.5,
+                    "x2": 74.5,
+                    "y2": 56.5
+                  },
+                  {
+                    "x1": 74.5,
+                    "y1": 56.5,
+                    "x2": 67.2,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 67.2,
+                    "y1": 44.0,
+                    "x2": 52.8,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 52.8,
+                    "y1": 44.0,
+                    "x2": 47.7,
+                    "y2": 35.2
+                  },
+                  {
+                    "x1": 41.2,
+                    "y1": 31.5,
+                    "x2": 31.0,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 31.0,
+                    "y1": 31.5,
+                    "x2": 23.8,
+                    "y2": 19.0
+                  },
+                  {
+                    "x1": 31.0,
+                    "y1": 31.5,
+                    "x2": 26.0,
+                    "y2": 40.3,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 45.5,
+                    "y": 36.5,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 23.8,
+                    "y": 49.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s16": {
+              "smiles": "CC(=O)CCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 58.5,
+                    "x2": 85.2,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 85.2,
+                    "y2": 35.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.1,
+                    "y": 34.4,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 22.5,
+                    "y": 53.9,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              },
+              "name": "5-hydroxypentan-2-one"
+            },
+            "s17": {
+              "smiles": "CC(=O)CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 58.5,
+                    "x2": 85.2,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 85.2,
+                    "y2": 35.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.1,
+                    "y": 34.4,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 18.0,
+                    "y": 53.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 27.0,
+                    "y": 47.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s18": {
+              "smiles": "CC(=O)OCCCC1(C)OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 101.5,
+                    "y1": 19.0,
+                    "x2": 94.6,
+                    "y2": 31.0
+                  },
+                  {
+                    "x1": 94.6,
+                    "y1": 31.0,
+                    "x2": 99.5,
+                    "y2": 39.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 94.6,
+                    "y1": 31.0,
+                    "x2": 84.9,
+                    "y2": 31.1
+                  },
+                  {
+                    "x1": 78.6,
+                    "y1": 34.7,
+                    "x2": 73.7,
+                    "y2": 43.1
+                  },
+                  {
+                    "x1": 73.7,
+                    "y1": 43.1,
+                    "x2": 59.8,
+                    "y2": 43.1
+                  },
+                  {
+                    "x1": 59.8,
+                    "y1": 43.1,
+                    "x2": 52.9,
+                    "y2": 55.2
+                  },
+                  {
+                    "x1": 52.9,
+                    "y1": 55.2,
+                    "x2": 39.0,
+                    "y2": 55.2
+                  },
+                  {
+                    "x1": 39.0,
+                    "y1": 55.2,
+                    "x2": 40.5,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 39.0,
+                    "y1": 55.2,
+                    "x2": 40.0,
+                    "y2": 45.5
+                  },
+                  {
+                    "x1": 36.6,
+                    "y1": 39.6,
+                    "x2": 27.7,
+                    "y2": 35.7
+                  },
+                  {
+                    "x1": 27.7,
+                    "y1": 35.7,
+                    "x2": 18.5,
+                    "y2": 46.0
+                  },
+                  {
+                    "x1": 18.5,
+                    "y1": 46.0,
+                    "x2": 23.3,
+                    "y2": 54.5
+                  },
+                  {
+                    "x1": 29.5,
+                    "y1": 57.2,
+                    "x2": 39.0,
+                    "y2": 55.2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 101.5,
+                    "y": 48.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 80.7,
+                    "y": 36.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 40.5,
+                    "y": 46.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 25.4,
+                    "y": 63.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s19": {
+              "smiles": "CCCC=C(C)CCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 19.7,
+                    "x2": 88.0,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 19.7,
+                    "x2": 81.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 81.0,
+                    "y1": 31.9,
+                    "x2": 67.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 67.0,
+                    "y1": 31.9,
+                    "x2": 60.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.0,
+                    "x2": 67.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 39.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 39.0,
+                    "y1": 56.1,
+                    "x2": 25.0,
+                    "y2": 56.2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 56.2,
+                    "x2": 20.1,
+                    "y2": 64.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 22.5,
+                    "y": 73.3,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s20": {
+              "smiles": "CCCC=C(C)CCCOC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 29.2,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 29.2,
+                    "y1": 19.7,
+                    "x2": 34.8,
+                    "y2": 29.4
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 29.4,
+                    "x2": 46.0,
+                    "y2": 29.4
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 29.4,
+                    "x2": 51.6,
+                    "y2": 39.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 39.1,
+                    "x2": 46.0,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 39.1,
+                    "x2": 62.8,
+                    "y2": 39.2
+                  },
+                  {
+                    "x1": 62.8,
+                    "y1": 39.2,
+                    "x2": 68.4,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 48.9,
+                    "x2": 79.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 79.6,
+                    "y1": 48.9,
+                    "x2": 83.5,
+                    "y2": 55.7
+                  },
+                  {
+                    "x1": 88.5,
+                    "y1": 58.6,
+                    "x2": 96.4,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 96.4,
+                    "y1": 58.6,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  },
+                  {
+                    "x1": 96.4,
+                    "y1": 58.6,
+                    "x2": 100.3,
+                    "y2": 51.8,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.2,
+                    "y": 63.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 53.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s21": {
+              "smiles": "C=C(C)CCC=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 85.1,
+                    "y1": 29.4,
+                    "x2": 85.2,
+                    "y2": 48.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 102.0,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 53.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s22": {
+              "smiles": "C=C(C)CCCBr",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 85.1,
+                    "y1": 29.4,
+                    "x2": 85.2,
+                    "y2": 48.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 102.0,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 26.4,
+                    "y2": 53.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 53.9,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s23": {
+              "smiles": "CC(=O)CCC=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 58.5,
+                    "x2": 85.2,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 85.2,
+                    "y2": 35.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.1,
+                    "y": 34.4,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 18.0,
+                    "y": 53.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s24": {
+              "smiles": "CC(=O)CCCBr",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 58.5,
+                    "x2": 85.2,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 85.2,
+                    "y2": 35.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 26.4,
+                    "y2": 53.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.1,
+                    "y": 34.4,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 18.0,
+                    "y": 53.9,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s25": {
+              "smiles": "CC(=O)CCCOC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 96.2,
+                    "y1": 69.0,
+                    "x2": 89.0,
+                    "y2": 56.5
+                  },
+                  {
+                    "x1": 89.0,
+                    "y1": 56.5,
+                    "x2": 94.0,
+                    "y2": 47.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 89.0,
+                    "y1": 56.5,
+                    "x2": 74.5,
+                    "y2": 56.5
+                  },
+                  {
+                    "x1": 74.5,
+                    "y1": 56.5,
+                    "x2": 67.2,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 67.2,
+                    "y1": 44.0,
+                    "x2": 52.8,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 52.8,
+                    "y1": 44.0,
+                    "x2": 47.7,
+                    "y2": 35.2
+                  },
+                  {
+                    "x1": 41.2,
+                    "y1": 31.5,
+                    "x2": 31.0,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 31.0,
+                    "y1": 31.5,
+                    "x2": 23.8,
+                    "y2": 19.0
+                  },
+                  {
+                    "x1": 31.0,
+                    "y1": 31.5,
+                    "x2": 26.0,
+                    "y2": 40.3,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 96.2,
+                    "y": 48.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 45.5,
+                    "y": 36.5,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 23.8,
+                    "y": 49.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s26": {
+              "smiles": "CC(C)([O-])CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.9,
+                    "y1": 30.7,
+                    "x2": 85.2,
+                    "y2": 47.5
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 47.5,
+                    "x2": 102.0,
+                    "y2": 57.2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 47.5,
+                    "x2": 78.4,
+                    "y2": 35.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 47.5,
+                    "x2": 68.4,
+                    "y2": 57.2
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 57.2,
+                    "x2": 51.6,
+                    "y2": 47.6
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 47.6,
+                    "x2": 34.8,
+                    "y2": 57.3
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 57.3,
+                    "x2": 23.0,
+                    "y2": 50.5
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 75.5,
+                    "y": 35.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 84.5,
+                    "y": 29.2,
+                    "t": "−",
+                    "size": 13
+                  },
+                  {
+                    "x": 18.0,
+                    "y": 52.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 27.0,
+                    "y": 46.1,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s27": {
+              "smiles": "CC([O-])(CCC[O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 48.0,
+                    "y1": 56.1,
+                    "x2": 60.0,
+                    "y2": 49.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.1,
+                    "x2": 60.1,
+                    "y2": 58.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.1,
+                    "x2": 53.0,
+                    "y2": 37.0
+                  },
+                  {
+                    "x1": 53.0,
+                    "y1": 37.0,
+                    "x2": 39.0,
+                    "y2": 37.0
+                  },
+                  {
+                    "x1": 39.0,
+                    "y1": 37.0,
+                    "x2": 32.0,
+                    "y2": 24.9
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 24.9,
+                    "x2": 22.2,
+                    "y2": 25.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.1,
+                    "x2": 74.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 49.0,
+                    "x2": 81.1,
+                    "y2": 61.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 81.1,
+                    "y1": 61.1,
+                    "x2": 95.1,
+                    "y2": 61.1
+                  },
+                  {
+                    "x1": 95.1,
+                    "y1": 61.1,
+                    "x2": 102.0,
+                    "y2": 48.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 102.0,
+                    "y1": 48.9,
+                    "x2": 95.0,
+                    "y2": 36.8
+                  },
+                  {
+                    "x1": 95.0,
+                    "y1": 36.8,
+                    "x2": 81.0,
+                    "y2": 36.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 81.0,
+                    "y1": 36.9,
+                    "x2": 74.0,
+                    "y2": 49.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 60.1,
+                    "y": 68.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 69.1,
+                    "y": 61.6,
+                    "t": "−",
+                    "size": 13
+                  },
+                  {
+                    "x": 18.0,
+                    "y": 30.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 27.0,
+                    "y": 23.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s28": {
+              "smiles": "CC([O-])CCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 58.5,
+                    "x2": 85.2,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 85.2,
+                    "y2": 35.2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 68.4,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 58.5,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 23.0,
+                    "y2": 51.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.1,
+                    "y": 34.4,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.1,
+                    "y": 27.9,
+                    "t": "−",
+                    "size": 13
+                  },
+                  {
+                    "x": 22.5,
+                    "y": 53.9,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s29": {
+              "smiles": "CC1(CCCO)OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 91.7,
+                    "y1": 68.1,
+                    "x2": 83.9,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 83.9,
+                    "y1": 50.7,
+                    "x2": 67.4,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 67.4,
+                    "y1": 60.2,
+                    "x2": 51.0,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 51.0,
+                    "y1": 50.7,
+                    "x2": 34.5,
+                    "y2": 60.3
+                  },
+                  {
+                    "x1": 34.5,
+                    "y1": 60.3,
+                    "x2": 22.9,
+                    "y2": 53.6
+                  },
+                  {
+                    "x1": 83.9,
+                    "y1": 50.7,
+                    "x2": 76.1,
+                    "y2": 39.9
+                  },
+                  {
+                    "x1": 76.1,
+                    "y1": 30.7,
+                    "x2": 83.9,
+                    "y2": 19.9
+                  },
+                  {
+                    "x1": 83.9,
+                    "y1": 19.9,
+                    "x2": 102.0,
+                    "y2": 25.8
+                  },
+                  {
+                    "x1": 102.0,
+                    "y1": 25.8,
+                    "x2": 102.0,
+                    "y2": 39.1
+                  },
+                  {
+                    "x1": 96.6,
+                    "y1": 46.6,
+                    "x2": 83.9,
+                    "y2": 50.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 22.5,
+                    "y": 55.8,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  },
+                  {
+                    "x": 72.7,
+                    "y": 40.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 49.8,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s30": {
+              "smiles": "CCC(C)([O-])CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 68.2,
+                    "x2": 83.3,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 68.2,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 90.2,
+                    "y2": 42.7
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 74.0,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 55.3,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 52.1,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 27.3,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 35.9,
+                    "x2": 20.8,
+                    "y2": 24.6
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 38.4,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.0,
+                    "y": 31.9,
+                    "t": "−",
+                    "size": 13
+                  },
+                  {
+                    "x": 18.0,
+                    "y": 24.8,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 27.0,
+                    "y": 18.3,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s31": {
+              "smiles": "CCCC(C)([O-])CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 62.9,
+                    "x2": 33.3,
+                    "y2": 62.9
+                  },
+                  {
+                    "x1": 33.3,
+                    "y1": 62.9,
+                    "x2": 40.9,
+                    "y2": 49.6
+                  },
+                  {
+                    "x1": 40.9,
+                    "y1": 49.6,
+                    "x2": 56.2,
+                    "y2": 49.6
+                  },
+                  {
+                    "x1": 56.2,
+                    "y1": 49.6,
+                    "x2": 56.2,
+                    "y2": 64.9
+                  },
+                  {
+                    "x1": 56.2,
+                    "y1": 49.6,
+                    "x2": 65.5,
+                    "y2": 54.9
+                  },
+                  {
+                    "x1": 56.2,
+                    "y1": 49.6,
+                    "x2": 63.8,
+                    "y2": 36.4
+                  },
+                  {
+                    "x1": 63.8,
+                    "y1": 36.4,
+                    "x2": 79.1,
+                    "y2": 36.4
+                  },
+                  {
+                    "x1": 79.1,
+                    "y1": 36.4,
+                    "x2": 86.7,
+                    "y2": 23.1
+                  },
+                  {
+                    "x1": 86.7,
+                    "y1": 23.1,
+                    "x2": 97.4,
+                    "y2": 23.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 69.4,
+                    "y": 62.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 78.4,
+                    "y": 55.7,
+                    "t": "−",
+                    "size": 13
+                  },
+                  {
+                    "x": 102.0,
+                    "y": 28.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 111.0,
+                    "y": 21.6,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s32": {
+              "smiles": "CCCC=C(C)CCC=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 19.7,
+                    "x2": 88.0,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 19.7,
+                    "x2": 81.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 81.0,
+                    "y1": 31.9,
+                    "x2": 67.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 67.0,
+                    "y1": 31.9,
+                    "x2": 60.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.0,
+                    "x2": 67.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 39.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 39.0,
+                    "y1": 56.1,
+                    "x2": 25.0,
+                    "y2": 56.2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 56.2,
+                    "x2": 20.1,
+                    "y2": 64.7,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 73.3,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s33": {
+              "smiles": "CCCC=C(C)CCCBr",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 19.7,
+                    "x2": 88.0,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 19.7,
+                    "x2": 81.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 81.0,
+                    "y1": 31.9,
+                    "x2": 67.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 67.0,
+                    "y1": 31.9,
+                    "x2": 60.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.0,
+                    "x2": 67.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 44.0,
+                    "x2": 46.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 44.0,
+                    "x2": 39.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 39.0,
+                    "y1": 56.1,
+                    "x2": 25.0,
+                    "y2": 56.2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 56.2,
+                    "x2": 21.2,
+                    "y2": 62.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 18.0,
+                    "y": 73.3,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s34": {
+              "smiles": "CCCCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 100.0,
+                    "y1": 61.4,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 26.0,
+                    "y2": 26.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 24.5,
+                    "y": 31.6,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s35": {
+              "smiles": "CCCCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 100.0,
+                    "y1": 61.4,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 26.0,
+                    "y2": 26.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 20.0,
+                    "y": 31.6,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 29.0,
+                    "y": 25.1,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s36": {
+              "smiles": "CN=C(C)CCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 24.6,
+                    "x2": 90.2,
+                    "y2": 31.4
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 40.1,
+                    "x2": 85.2,
+                    "y2": 53.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 53.7,
+                    "x2": 102.0,
+                    "y2": 63.4
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 53.7,
+                    "x2": 68.4,
+                    "y2": 63.4
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 63.4,
+                    "x2": 51.6,
+                    "y2": 53.7
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 53.7,
+                    "x2": 34.8,
+                    "y2": 63.4
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 63.4,
+                    "x2": 23.0,
+                    "y2": 56.6
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.2,
+                    "y": 39.3,
+                    "t": "N",
+                    "size": 13
+                  },
+                  {
+                    "x": 22.5,
+                    "y": 58.7,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            }
+          },
+          "moves": {
+            "s1": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [
+                  "s7"
+                ]
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Hot KOH would also cut the ester to a carboxylate, so Wolff-Kishner is not used here."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [
+                  "s0"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [
+                  "s13"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s14": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s21"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [
+                  "s16"
+                ]
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s22"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s15"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Routes here hydrate a plain alkene only."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s7": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s14"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [
+                  "s17"
+                ]
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s15"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Routes here hydrate a plain alkene only."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            },
+            "s16": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [
+                  "s14"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s23"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "nabh4": {
+                "to": [
+                  "s8"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s28"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s29"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s34"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s24"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s25"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s19"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [
+                  "s36"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            },
+            "s17": {
+              "mem": {
+                "to": [
+                  "s26"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s30"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "prm": {
+                "to": [
+                  "s31"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "phm": {
+                "to": [
+                  "s27"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [
+                  "s16"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [
+                  "s9"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s10"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s35"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s25"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s11"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            },
+            "s10": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s16"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s18"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            },
+            "s3": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [
+                  "s11"
+                ]
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Hot KOH would also cut the ester to a carboxylate, so Wolff-Kishner is not used here."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [
+                  "s0"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [
+                  "s12"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s19": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s32"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [
+                  "s16"
+                ]
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s33"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s20"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Routes here hydrate a plain alkene only."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s11": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s19"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [
+                  "s17"
+                ]
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s20"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Routes here hydrate a plain alkene only."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            },
+            "s0": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "ylide": {
+                "to": [
+                  "s1"
+                ]
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s6"
+                ]
+              },
+              "wk": {
+                "to": [],
+                "note": "Hot KOH would also cut the ester to a carboxylate, so Wolff-Kishner is not used here."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s3"
+                ]
+              },
+              "mea": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            },
+            "s6": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s0"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [
+                  "s10"
+                ]
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Hot KOH would also cut the ester to a carboxylate, so Wolff-Kishner is not used here."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 3,
+            "s1": 3,
+            "s3": 3,
+            "s4": 4,
+            "s5": 4,
+            "s6": 2,
+            "s7": 2,
+            "s10": 1,
+            "s11": 2,
+            "s14": 1,
+            "s15": 3,
+            "s16": 0,
+            "s17": 1,
+            "s18": 2,
+            "s19": 1,
+            "s20": 3
+          },
+          "solutions": [
+            [
+              "ylide",
+              "lah",
+              "h3o",
+              "o3"
+            ],
+            [
+              "ylide",
+              "lah",
+              "o3",
+              "h3o"
+            ],
+            [
+              "diol",
+              "lah",
+              "h3o"
+            ],
+            [
+              "ylide4",
+              "lah",
+              "h3o",
+              "o3"
+            ],
+            [
+              "ylide4",
+              "lah",
+              "o3",
+              "h3o"
+            ]
+          ],
+          "intended": [
+            "diol",
+            "lah",
+            "h3o"
+          ]
+        }
+      },
+      "explanation": "Protect the ketone as an acetal with the diol and acid. LiAlH₄ then reduces only the ester, to CH₂O⁻. H₃O⁺ protonates that alkoxide and opens the acetal, which brings the ketone back.",
+      "provenance": "scripts/u7_pools.py: every step run through rules C, R (LiAlH4, alkoxide kept) and H. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 5.",
+      "placeholder": true
+    },
+    {
+      "id": "u7-sy-route-ozone",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u7-sy-route-ozone",
+          "node": "u7-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make propyl acetate from but-1-ene. Add one step at a time.",
+          "brief": "Four carbons in, but only three of them end up on the O of the ester.",
+          "start": "s0",
+          "goal": "s14",
+          "steps": 4,
+          "open": true,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Build the carbon skeleton",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "etm",
+              "text": "CH₃CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "prm",
+              "text": "CH₃CH₂CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "phm",
+              "text": "C₆H₅MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "ylide",
+              "text": "Ph₃P=CH₂",
+              "group": "ring"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "pcc",
+              "text": "PCC, CH₂Cl₂",
+              "group": "change"
+            },
+            {
+              "id": "nabh4",
+              "text": "NaBH₄, CH₃OH",
+              "group": "change"
+            },
+            {
+              "id": "lah",
+              "text": "LiAlH₄",
+              "group": "change"
+            },
+            {
+              "id": "diol",
+              "text": "HOCH₂CH₂OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "wk",
+              "text": "H₂NNH₂, KOH, heat",
+              "group": "change"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "ring"
+            },
+            {
+              "id": "hcho",
+              "text": "H₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "mecho",
+              "text": "CH₃CHO",
+              "group": "ring"
+            },
+            {
+              "id": "etcho",
+              "text": "CH₃CH₂CHO",
+              "group": "ring"
+            },
+            {
+              "id": "acetone",
+              "text": "(CH₃)₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "o3",
+              "text": "O₃, then (CH₃)₂S",
+              "group": "ring"
+            },
+            {
+              "id": "br2",
+              "text": "Br₂, FeBr₃",
+              "group": "change"
+            },
+            {
+              "id": "pbr3",
+              "text": "PBr₃",
+              "group": "change"
+            },
+            {
+              "id": "accl",
+              "text": "CH₃COCl, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "hyd",
+              "text": "H₂SO₄, H₂O",
+              "group": "change"
+            },
+            {
+              "id": "ylide4",
+              "text": "Ph₃P=CHCH₂CH₂CH₃",
+              "group": "ring"
+            },
+            {
+              "id": "mea",
+              "text": "CH₃NH₂, H⁺",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "C=CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 34.0,
+                    "y2": 49.0
+                  }
+                ]
+              },
+              "name": "but-1-ene"
+            },
+            "s1": {
+              "smiles": "CCC(C)O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.6,
+                    "y1": 64.0,
+                    "x2": 60.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 34.0,
+                    "x2": 77.4,
+                    "y2": 24.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 34.0,
+                    "x2": 47.9,
+                    "y2": 27.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 47.2,
+                    "y": 29.0,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CCC=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 49.0,
+                    "x2": 68.7,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 39.0,
+                    "x2": 51.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 49.0,
+                    "x2": 39.2,
+                    "y2": 42.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 44.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.7,
+                    "y1": 48.9,
+                    "x2": 60.0,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 39.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CCC(C)[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.6,
+                    "y1": 64.0,
+                    "x2": 60.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 34.0,
+                    "x2": 77.4,
+                    "y2": 24.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 34.0,
+                    "x2": 47.9,
+                    "y2": 27.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 42.7,
+                    "y": 29.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 51.7,
+                    "y": 22.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "CCC([O-])CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 59.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 35.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 59.0,
+                    "x2": 25.4,
+                    "y2": 49.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 60.0,
+                    "y": 34.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 69.0,
+                    "y": 27.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "CCC([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 28.0,
+                    "x2": 83.3,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 27.9,
+                    "x2": 74.0,
+                    "y2": 44.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 80.4,
+                    "y2": 55.4
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 44.0,
+                    "x2": 45.9,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 60.1,
+                    "x2": 27.3,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 60.1,
+                    "x2": 18.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 43.9,
+                    "x2": 27.4,
+                    "y2": 27.7
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 27.7,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.2,
+                    "y": 65.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 92.2,
+                    "y": 58.8,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "CCC1OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.9,
+                    "y1": 51.0,
+                    "x2": 44.2,
+                    "y2": 61.0
+                  },
+                  {
+                    "x1": 44.2,
+                    "y1": 61.0,
+                    "x2": 61.5,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 61.5,
+                    "y1": 51.0,
+                    "x2": 74.3,
+                    "y2": 56.7
+                  },
+                  {
+                    "x1": 83.8,
+                    "y1": 54.7,
+                    "x2": 93.1,
+                    "y2": 44.3
+                  },
+                  {
+                    "x1": 93.1,
+                    "y1": 44.3,
+                    "x2": 83.2,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 83.2,
+                    "y1": 27.0,
+                    "x2": 69.5,
+                    "y2": 29.9
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 37.1,
+                    "x2": 61.5,
+                    "y2": 51.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 79.8,
+                    "y": 64.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 63.6,
+                    "y": 36.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "CCC=CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "CCC=NC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 94.6,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 47.9,
+                    "y2": 42.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 37.5,
+                    "y1": 42.0,
+                    "x2": 25.4,
+                    "y2": 49.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 42.7,
+                    "y": 44.0,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s10": {
+              "smiles": "CCCC([O-])CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 89.0,
+                    "y": 25.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s11": {
+              "smiles": "CCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 39.2,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 38.5,
+                    "y": 54.0,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s12": {
+              "smiles": "CCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 39.2,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 54.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 43.0,
+                    "y": 47.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s13": {
+              "smiles": "CCCBr",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 42.5,
+                    "y2": 44.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 54.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s14": {
+              "smiles": "CCCOC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 48.9,
+                    "x2": 34.8,
+                    "y2": 58.6
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 58.6,
+                    "x2": 51.6,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 48.9,
+                    "x2": 63.4,
+                    "y2": 55.6
+                  },
+                  {
+                    "x1": 73.4,
+                    "y1": 55.6,
+                    "x2": 85.2,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 102.0,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 48.8,
+                    "x2": 85.2,
+                    "y2": 35.2,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 68.4,
+                    "y": 63.5,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 85.1,
+                    "y": 34.4,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "propyl acetate"
+            }
+          },
+          "moves": {
+            "s0": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [
+                  "s2"
+                ]
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [
+                  "s1"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s2": {
+              "mem": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "prm": {
+                "to": [
+                  "s10"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "phm": {
+                "to": [
+                  "s6"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s0"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s11"
+                ]
+              },
+              "lah": {
+                "to": [
+                  "s12"
+                ]
+              },
+              "diol": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s3"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s8"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [
+                  "s9"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            },
+            "s11": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s13"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s14"
+                ]
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s14": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard adds to the ester too, twice, so this step would not stop where the route needs it."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [
+                  "s12"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Hot KOH would also cut the ester to a carboxylate, so Wolff-Kishner is not used here."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s12": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s11"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s14"
+                ]
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 3,
+            "s2": 2,
+            "s7": 3,
+            "s9": 3,
+            "s11": 1,
+            "s12": 1,
+            "s14": 0
+          },
+          "solutions": [
+            [
+              "o3",
+              "nabh4",
+              "accl"
+            ],
+            [
+              "o3",
+              "lah",
+              "h3o",
+              "accl"
+            ],
+            [
+              "o3",
+              "lah",
+              "accl"
+            ]
+          ],
+          "intended": [
+            "o3",
+            "nabh4",
+            "accl"
+          ]
+        }
+      },
+      "explanation": "O₃ then (CH₃)₂S cuts the C=C, leaving propanal and losing one carbon as H₂C=O. NaBH₄ reduces propanal to propan-1-ol. CH₃COCl with pyridine then puts the acetyl on that O-H, giving propyl acetate.",
+      "provenance": "scripts/u7_pools.py: every step run through ozonolysis (larger piece kept), rule R (NaBH4) and acetylation of the one OH. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 3.",
+      "placeholder": true
+    },
+    {
+      "id": "u7-sy-route-wittig",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u7-sy-route-wittig",
+          "node": "u7-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make butylidenecyclohexane from cyclohexene. Add one step at a time.",
+          "brief": "Work back from the target. Its C=C is where a C=O and an ylide joined.",
+          "start": "s0",
+          "goal": "s12",
+          "steps": 4,
+          "open": true,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Build the carbon skeleton",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "etm",
+              "text": "CH₃CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "prm",
+              "text": "CH₃CH₂CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "phm",
+              "text": "C₆H₅MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "ylide",
+              "text": "Ph₃P=CH₂",
+              "group": "ring"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "pcc",
+              "text": "PCC, CH₂Cl₂",
+              "group": "change"
+            },
+            {
+              "id": "nabh4",
+              "text": "NaBH₄, CH₃OH",
+              "group": "change"
+            },
+            {
+              "id": "lah",
+              "text": "LiAlH₄",
+              "group": "change"
+            },
+            {
+              "id": "diol",
+              "text": "HOCH₂CH₂OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "wk",
+              "text": "H₂NNH₂, KOH, heat",
+              "group": "change"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "ring"
+            },
+            {
+              "id": "hcho",
+              "text": "H₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "mecho",
+              "text": "CH₃CHO",
+              "group": "ring"
+            },
+            {
+              "id": "etcho",
+              "text": "CH₃CH₂CHO",
+              "group": "ring"
+            },
+            {
+              "id": "acetone",
+              "text": "(CH₃)₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "o3",
+              "text": "O₃, then (CH₃)₂S",
+              "group": "ring"
+            },
+            {
+              "id": "br2",
+              "text": "Br₂, FeBr₃",
+              "group": "change"
+            },
+            {
+              "id": "pbr3",
+              "text": "PBr₃",
+              "group": "change"
+            },
+            {
+              "id": "accl",
+              "text": "CH₃COCl, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "hyd",
+              "text": "H₂SO₄, H₂O",
+              "group": "change"
+            },
+            {
+              "id": "ylide4",
+              "text": "Ph₃P=CHCH₂CH₂CH₃",
+              "group": "ring"
+            },
+            {
+              "id": "mea",
+              "text": "CH₃NH₂, H⁺",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "C1=CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  }
+                ]
+              },
+              "name": "cyclohexene"
+            },
+            "s1": {
+              "smiles": "O=CCCCCC=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 97.4,
+                    "y1": 63.9,
+                    "x2": 86.7,
+                    "y2": 63.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.7,
+                    "y1": 63.9,
+                    "x2": 79.1,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 79.1,
+                    "y1": 50.6,
+                    "x2": 63.8,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 63.8,
+                    "y1": 50.6,
+                    "x2": 56.2,
+                    "y2": 37.4
+                  },
+                  {
+                    "x1": 56.2,
+                    "y1": 37.4,
+                    "x2": 40.9,
+                    "y2": 37.4
+                  },
+                  {
+                    "x1": 40.9,
+                    "y1": 37.4,
+                    "x2": 33.3,
+                    "y2": 24.1
+                  },
+                  {
+                    "x1": 33.3,
+                    "y1": 24.1,
+                    "x2": 22.6,
+                    "y2": 24.1,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 102.0,
+                    "y": 68.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 18.0,
+                    "y": 29.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "OC1CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 38.5,
+                    "y": 69.0,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "BrC1CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.5,
+                    "y1": 59.1,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CC(=O)OC1CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 63.5,
+                    "x2": 34.8,
+                    "y2": 53.8
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 53.8,
+                    "x2": 34.7,
+                    "y2": 40.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 53.8,
+                    "x2": 46.6,
+                    "y2": 60.5
+                  },
+                  {
+                    "x1": 56.6,
+                    "y1": 60.5,
+                    "x2": 68.4,
+                    "y2": 53.6
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 53.6,
+                    "x2": 85.2,
+                    "y2": 63.3
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 63.3,
+                    "x2": 102.0,
+                    "y2": 53.5
+                  },
+                  {
+                    "x1": 102.0,
+                    "y1": 53.5,
+                    "x2": 101.9,
+                    "y2": 34.1
+                  },
+                  {
+                    "x1": 101.9,
+                    "y1": 34.1,
+                    "x2": 85.1,
+                    "y2": 24.5
+                  },
+                  {
+                    "x1": 85.1,
+                    "y1": 24.5,
+                    "x2": 68.3,
+                    "y2": 34.2
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 34.2,
+                    "x2": 68.4,
+                    "y2": 53.6
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.7,
+                    "y": 39.4,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 51.6,
+                    "y": 68.4,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "O=C1CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 27.0,
+                    "x2": 51.3,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 34.0,
+                    "x2": 51.4,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 54.0,
+                    "x2": 68.7,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.6,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 24.0,
+                    "x2": 51.3,
+                    "y2": 34.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 29.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "C1CCC2(CC1)OCCO2",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 24.6,
+                    "y1": 43.9,
+                    "x2": 34.6,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 34.6,
+                    "y1": 26.7,
+                    "x2": 54.6,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 54.6,
+                    "y1": 26.7,
+                    "x2": 64.6,
+                    "y2": 44.1
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 44.1,
+                    "x2": 54.6,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 54.6,
+                    "y1": 61.3,
+                    "x2": 34.6,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 44.1,
+                    "x2": 72.8,
+                    "y2": 55.4
+                  },
+                  {
+                    "x1": 82.0,
+                    "y1": 58.4,
+                    "x2": 95.3,
+                    "y2": 54.1
+                  },
+                  {
+                    "x1": 95.3,
+                    "y1": 54.1,
+                    "x2": 95.4,
+                    "y2": 34.1
+                  },
+                  {
+                    "x1": 95.4,
+                    "y1": 34.1,
+                    "x2": 82.1,
+                    "y2": 29.8
+                  },
+                  {
+                    "x1": 34.6,
+                    "y1": 61.3,
+                    "x2": 24.6,
+                    "y2": 43.9
+                  },
+                  {
+                    "x1": 72.9,
+                    "y1": 32.8,
+                    "x2": 64.6,
+                    "y2": 44.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 76.3,
+                    "y": 65.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 76.4,
+                    "y": 32.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "C1CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "C=C1CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 34.0,
+                    "y1": 24.0,
+                    "x2": 51.3,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 34.0,
+                    "x2": 51.4,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 54.0,
+                    "x2": 68.7,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 64.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 86.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 68.6,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 24.0,
+                    "x2": 51.3,
+                    "y2": 34.0
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "CC1([O-])CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 45.7,
+                    "y1": 68.4,
+                    "x2": 52.5,
+                    "y2": 49.6
+                  },
+                  {
+                    "x1": 52.5,
+                    "y1": 49.6,
+                    "x2": 38.7,
+                    "y2": 47.2
+                  },
+                  {
+                    "x1": 52.5,
+                    "y1": 49.6,
+                    "x2": 52.5,
+                    "y2": 29.6
+                  },
+                  {
+                    "x1": 52.5,
+                    "y1": 29.6,
+                    "x2": 69.9,
+                    "y2": 19.6
+                  },
+                  {
+                    "x1": 69.9,
+                    "y1": 19.6,
+                    "x2": 87.2,
+                    "y2": 29.6
+                  },
+                  {
+                    "x1": 87.2,
+                    "y1": 29.6,
+                    "x2": 87.2,
+                    "y2": 49.6
+                  },
+                  {
+                    "x1": 87.2,
+                    "y1": 49.6,
+                    "x2": 69.8,
+                    "y2": 59.6
+                  },
+                  {
+                    "x1": 69.8,
+                    "y1": 59.6,
+                    "x2": 52.5,
+                    "y2": 49.6
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 32.8,
+                    "y": 51.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 41.8,
+                    "y": 44.6,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s10": {
+              "smiles": "CCC1([O-])CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 31.6,
+                    "y1": 21.3,
+                    "x2": 31.6,
+                    "y2": 41.3
+                  },
+                  {
+                    "x1": 31.6,
+                    "y1": 41.3,
+                    "x2": 49.0,
+                    "y2": 51.3
+                  },
+                  {
+                    "x1": 49.0,
+                    "y1": 51.3,
+                    "x2": 40.0,
+                    "y2": 62.1
+                  },
+                  {
+                    "x1": 49.0,
+                    "y1": 51.3,
+                    "x2": 55.8,
+                    "y2": 32.5
+                  },
+                  {
+                    "x1": 55.8,
+                    "y1": 32.5,
+                    "x2": 75.5,
+                    "y2": 29.0
+                  },
+                  {
+                    "x1": 75.5,
+                    "y1": 29.0,
+                    "x2": 88.4,
+                    "y2": 44.3
+                  },
+                  {
+                    "x1": 88.4,
+                    "y1": 44.3,
+                    "x2": 81.5,
+                    "y2": 63.1
+                  },
+                  {
+                    "x1": 81.5,
+                    "y1": 63.1,
+                    "x2": 61.9,
+                    "y2": 66.6
+                  },
+                  {
+                    "x1": 61.9,
+                    "y1": 66.6,
+                    "x2": 49.0,
+                    "y2": 51.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 36.1,
+                    "y": 71.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 45.1,
+                    "y": 65.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s11": {
+              "smiles": "CCCC1([O-])CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 19.8,
+                    "y1": 33.6,
+                    "x2": 38.9,
+                    "y2": 33.6
+                  },
+                  {
+                    "x1": 38.9,
+                    "y1": 33.6,
+                    "x2": 48.5,
+                    "y2": 50.2
+                  },
+                  {
+                    "x1": 48.5,
+                    "y1": 50.2,
+                    "x2": 67.6,
+                    "y2": 50.2
+                  },
+                  {
+                    "x1": 67.6,
+                    "y1": 50.2,
+                    "x2": 65.3,
+                    "y2": 63.3
+                  },
+                  {
+                    "x1": 67.6,
+                    "y1": 50.2,
+                    "x2": 64.3,
+                    "y2": 31.3
+                  },
+                  {
+                    "x1": 64.3,
+                    "y1": 31.3,
+                    "x2": 78.9,
+                    "y2": 19.0
+                  },
+                  {
+                    "x1": 78.9,
+                    "y1": 19.0,
+                    "x2": 96.9,
+                    "y2": 25.5
+                  },
+                  {
+                    "x1": 96.9,
+                    "y1": 25.5,
+                    "x2": 100.2,
+                    "y2": 44.4
+                  },
+                  {
+                    "x1": 100.2,
+                    "y1": 44.4,
+                    "x2": 85.6,
+                    "y2": 56.7
+                  },
+                  {
+                    "x1": 85.6,
+                    "y1": 56.7,
+                    "x2": 67.6,
+                    "y2": 50.2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 64.3,
+                    "y": 74.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 73.3,
+                    "y": 67.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s12": {
+              "smiles": "CCCC=C1CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 24.8,
+                    "x2": 34.8,
+                    "y2": 34.4
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 34.4,
+                    "x2": 34.9,
+                    "y2": 53.8
+                  },
+                  {
+                    "x1": 34.9,
+                    "y1": 53.8,
+                    "x2": 51.7,
+                    "y2": 63.4
+                  },
+                  {
+                    "x1": 51.7,
+                    "y1": 63.4,
+                    "x2": 68.4,
+                    "y2": 53.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 53.7,
+                    "x2": 85.3,
+                    "y2": 63.3
+                  },
+                  {
+                    "x1": 85.3,
+                    "y1": 63.3,
+                    "x2": 102.0,
+                    "y2": 53.6
+                  },
+                  {
+                    "x1": 102.0,
+                    "y1": 53.6,
+                    "x2": 101.9,
+                    "y2": 34.2
+                  },
+                  {
+                    "x1": 101.9,
+                    "y1": 34.2,
+                    "x2": 85.1,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 85.1,
+                    "y1": 24.6,
+                    "x2": 68.4,
+                    "y2": 34.3
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 34.3,
+                    "x2": 68.4,
+                    "y2": 53.7
+                  }
+                ]
+              },
+              "name": "butylidenecyclohexane"
+            },
+            "s13": {
+              "smiles": "CN=C1CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 54.1,
+                    "x2": 37.5,
+                    "y2": 61.1
+                  },
+                  {
+                    "x1": 47.9,
+                    "y1": 61.0,
+                    "x2": 60.0,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 54.0,
+                    "x2": 77.4,
+                    "y2": 63.9
+                  },
+                  {
+                    "x1": 77.4,
+                    "y1": 63.9,
+                    "x2": 94.6,
+                    "y2": 53.9
+                  },
+                  {
+                    "x1": 94.6,
+                    "y1": 53.9,
+                    "x2": 94.6,
+                    "y2": 33.9
+                  },
+                  {
+                    "x1": 94.6,
+                    "y1": 33.9,
+                    "x2": 77.2,
+                    "y2": 23.9
+                  },
+                  {
+                    "x1": 77.2,
+                    "y1": 23.9,
+                    "x2": 59.9,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 59.9,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 42.7,
+                    "y": 69.1,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s14": {
+              "smiles": "[O-]C1(c2ccccc2)CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 57.6,
+                    "y1": 64.8,
+                    "x2": 65.7,
+                    "y2": 55.1
+                  },
+                  {
+                    "x1": 65.7,
+                    "y1": 55.1,
+                    "x2": 50.0,
+                    "y2": 46.1
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 46.1,
+                    "x2": 34.4,
+                    "y2": 55.2,
+                    "order": 2
+                  },
+                  {
+                    "x1": 34.4,
+                    "y1": 55.2,
+                    "x2": 18.7,
+                    "y2": 46.1
+                  },
+                  {
+                    "x1": 18.7,
+                    "y1": 46.1,
+                    "x2": 18.7,
+                    "y2": 28.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.7,
+                    "y1": 28.1,
+                    "x2": 34.3,
+                    "y2": 19.0
+                  },
+                  {
+                    "x1": 34.3,
+                    "y1": 19.0,
+                    "x2": 50.0,
+                    "y2": 28.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 65.7,
+                    "y1": 55.1,
+                    "x2": 71.9,
+                    "y2": 38.1
+                  },
+                  {
+                    "x1": 71.9,
+                    "y1": 38.1,
+                    "x2": 89.7,
+                    "y2": 35.0
+                  },
+                  {
+                    "x1": 89.7,
+                    "y1": 35.0,
+                    "x2": 101.3,
+                    "y2": 48.8
+                  },
+                  {
+                    "x1": 101.3,
+                    "y1": 48.8,
+                    "x2": 95.1,
+                    "y2": 65.8
+                  },
+                  {
+                    "x1": 95.1,
+                    "y1": 65.8,
+                    "x2": 77.3,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 69.0,
+                    "x2": 65.7,
+                    "y2": 55.1
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 28.0,
+                    "x2": 50.0,
+                    "y2": 46.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 54.1,
+                    "y": 74.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 63.1,
+                    "y": 67.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s15": {
+              "smiles": "[O-]C1CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 39.2,
+                    "y1": 61.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 43.0,
+                    "y": 62.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s16": {
+              "smiles": "CCCCC1(O)CCCCC1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.8,
+                    "x2": 26.9,
+                    "y2": 35.2
+                  },
+                  {
+                    "x1": 26.9,
+                    "y1": 35.2,
+                    "x2": 44.8,
+                    "y2": 35.2
+                  },
+                  {
+                    "x1": 44.8,
+                    "y1": 35.2,
+                    "x2": 53.7,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 53.7,
+                    "y1": 50.7,
+                    "x2": 71.6,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 71.6,
+                    "y1": 50.6,
+                    "x2": 69.4,
+                    "y2": 62.9
+                  },
+                  {
+                    "x1": 71.6,
+                    "y1": 50.6,
+                    "x2": 68.4,
+                    "y2": 33.1
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 33.1,
+                    "x2": 82.1,
+                    "y2": 21.6
+                  },
+                  {
+                    "x1": 82.1,
+                    "y1": 21.6,
+                    "x2": 98.9,
+                    "y2": 27.7
+                  },
+                  {
+                    "x1": 98.9,
+                    "y1": 27.7,
+                    "x2": 102.0,
+                    "y2": 45.2
+                  },
+                  {
+                    "x1": 102.0,
+                    "y1": 45.2,
+                    "x2": 88.3,
+                    "y2": 56.7
+                  },
+                  {
+                    "x1": 88.3,
+                    "y1": 56.7,
+                    "x2": 71.6,
+                    "y2": 50.6
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 73.0,
+                    "y": 73.2,
+                    "t": "HO",
+                    "size": 13,
+                    "anchor": "end"
+                  }
+                ]
+              }
+            }
+          },
+          "moves": {
+            "s0": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [
+                  "s1"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [
+                  "s2"
+                ]
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s12": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [
+                  "s16"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s5": {
+              "mem": {
+                "to": [
+                  "s9"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s10"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "prm": {
+                "to": [
+                  "s11"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "phm": {
+                "to": [
+                  "s14"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s8"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s15"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s6"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s12"
+                ]
+              },
+              "mea": {
+                "to": [
+                  "s13"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            },
+            "s2": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s5"
+                ]
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s3"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 3,
+            "s2": 2,
+            "s4": 4,
+            "s5": 1,
+            "s6": 2,
+            "s8": 2,
+            "s12": 0,
+            "s13": 2,
+            "s15": 3
+          },
+          "solutions": [
+            [
+              "hyd",
+              "pcc",
+              "ylide4"
+            ]
+          ],
+          "intended": [
+            "hyd",
+            "pcc",
+            "ylide4"
+          ]
+        }
+      },
+      "explanation": "Work back: the C=C outside the ring is where a Wittig joined cyclohexanone to Ph₃P=CHCH₂CH₂CH₃. Cyclohexanone comes from cyclohexanol by PCC, and cyclohexanol from cyclohexene by acid and water. Forward: H₂SO₄ and H₂O, then PCC, then the ylide.",
+      "provenance": "scripts/u7_pools.py: every step run through Markovnikov hydration of the one C=C, Unit 5's PCC step and rule C with a butylidene. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 1.",
+      "placeholder": true
+    },
+    {
+      "id": "u7-sy-route-aryl",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u7-sy-route-aryl",
+          "node": "u7-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make 2-phenylpropan-2-ol from benzene. Add one step at a time.",
+          "brief": "The ring has to become the Grignard.",
+          "start": "s0",
+          "goal": "s8",
+          "steps": 5,
+          "open": true,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Build the carbon skeleton",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "etm",
+              "text": "CH₃CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "prm",
+              "text": "CH₃CH₂CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "phm",
+              "text": "C₆H₅MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "ylide",
+              "text": "Ph₃P=CH₂",
+              "group": "ring"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "pcc",
+              "text": "PCC, CH₂Cl₂",
+              "group": "change"
+            },
+            {
+              "id": "nabh4",
+              "text": "NaBH₄, CH₃OH",
+              "group": "change"
+            },
+            {
+              "id": "lah",
+              "text": "LiAlH₄",
+              "group": "change"
+            },
+            {
+              "id": "diol",
+              "text": "HOCH₂CH₂OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "wk",
+              "text": "H₂NNH₂, KOH, heat",
+              "group": "change"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "ring"
+            },
+            {
+              "id": "hcho",
+              "text": "H₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "mecho",
+              "text": "CH₃CHO",
+              "group": "ring"
+            },
+            {
+              "id": "etcho",
+              "text": "CH₃CH₂CHO",
+              "group": "ring"
+            },
+            {
+              "id": "acetone",
+              "text": "(CH₃)₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "o3",
+              "text": "O₃, then (CH₃)₂S",
+              "group": "ring"
+            },
+            {
+              "id": "br2",
+              "text": "Br₂, FeBr₃",
+              "group": "change"
+            },
+            {
+              "id": "pbr3",
+              "text": "PBr₃",
+              "group": "change"
+            },
+            {
+              "id": "accl",
+              "text": "CH₃COCl, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "hyd",
+              "text": "H₂SO₄, H₂O",
+              "group": "change"
+            },
+            {
+              "id": "ylide4",
+              "text": "Ph₃P=CHCH₂CH₂CH₃",
+              "group": "ring"
+            },
+            {
+              "id": "mea",
+              "text": "CH₃NH₂, H⁺",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.7,
+                    "y1": 54.0,
+                    "x2": 42.7,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 34.0,
+                    "x2": 60.0,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 24.0,
+                    "x2": 77.3,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 34.0,
+                    "x2": 77.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 64.0,
+                    "x2": 42.7,
+                    "y2": 54.0,
+                    "order": 2
+                  }
+                ]
+              },
+              "name": "benzene"
+            },
+            "s1": {
+              "smiles": "Brc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 42.5,
+                    "y1": 59.1,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 54.0,
+                    "x2": 51.4,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 51.4,
+                    "y1": 34.0,
+                    "x2": 68.7,
+                    "y2": 24.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 24.0,
+                    "x2": 86.0,
+                    "y2": 34.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 34.0,
+                    "x2": 86.0,
+                    "y2": 54.0
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 54.0,
+                    "x2": 68.6,
+                    "y2": 64.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 64.0,
+                    "x2": 51.3,
+                    "y2": 54.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 34.0,
+                    "y": 69.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "[Br][Mg][c]1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 72.2,
+                    "y1": 27.1,
+                    "x2": 60.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 34.0,
+                    "x2": 42.7,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 24.0,
+                    "x2": 25.4,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 25.4,
+                    "y1": 34.0,
+                    "x2": 25.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.3,
+                    "y1": 54.0,
+                    "x2": 42.6,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 42.6,
+                    "y1": 64.0,
+                    "x2": 60.0,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 34.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 72.9,
+                    "y": 29.1,
+                    "t": "MgBr",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CC(C)([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 21.4,
+                    "y1": 52.8,
+                    "x2": 38.6,
+                    "y2": 42.8
+                  },
+                  {
+                    "x1": 38.6,
+                    "y1": 42.8,
+                    "x2": 28.6,
+                    "y2": 25.5
+                  },
+                  {
+                    "x1": 38.6,
+                    "y1": 42.8,
+                    "x2": 38.7,
+                    "y2": 56.8
+                  },
+                  {
+                    "x1": 38.6,
+                    "y1": 42.8,
+                    "x2": 58.6,
+                    "y2": 42.7
+                  },
+                  {
+                    "x1": 58.6,
+                    "y1": 42.7,
+                    "x2": 68.7,
+                    "y2": 60.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 60.0,
+                    "x2": 88.7,
+                    "y2": 59.9
+                  },
+                  {
+                    "x1": 88.7,
+                    "y1": 59.9,
+                    "x2": 98.6,
+                    "y2": 42.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 98.6,
+                    "y1": 42.5,
+                    "x2": 88.6,
+                    "y2": 25.3
+                  },
+                  {
+                    "x1": 88.6,
+                    "y1": 25.3,
+                    "x2": 68.6,
+                    "y2": 25.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 25.3,
+                    "x2": 58.6,
+                    "y2": 42.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 38.7,
+                    "y": 67.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 47.7,
+                    "y": 61.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CC([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 95.0,
+                    "y1": 26.7,
+                    "x2": 85.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 92.0,
+                    "y2": 56.1
+                  },
+                  {
+                    "x1": 85.0,
+                    "y1": 44.0,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 65.0,
+                    "y1": 44.0,
+                    "x2": 55.0,
+                    "y2": 26.7,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 26.7,
+                    "x2": 35.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 26.7,
+                    "x2": 25.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.0,
+                    "y1": 44.0,
+                    "x2": 35.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 35.0,
+                    "y1": 61.3,
+                    "x2": 55.0,
+                    "y2": 61.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 55.0,
+                    "y1": 61.3,
+                    "x2": 65.0,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 95.0,
+                    "y": 66.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 104.0,
+                    "y": 59.8,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "CCC([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 28.0,
+                    "x2": 83.3,
+                    "y2": 27.9
+                  },
+                  {
+                    "x1": 83.3,
+                    "y1": 27.9,
+                    "x2": 74.0,
+                    "y2": 44.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 80.4,
+                    "y2": 55.4
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 44.1,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 55.3,
+                    "y1": 44.0,
+                    "x2": 45.9,
+                    "y2": 60.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 45.9,
+                    "y1": 60.1,
+                    "x2": 27.3,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 27.3,
+                    "y1": 60.1,
+                    "x2": 18.0,
+                    "y2": 43.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 43.9,
+                    "x2": 27.4,
+                    "y2": 27.7
+                  },
+                  {
+                    "x1": 27.4,
+                    "y1": 27.7,
+                    "x2": 46.0,
+                    "y2": 27.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 27.8,
+                    "x2": 55.3,
+                    "y2": 44.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 83.2,
+                    "y": 65.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 92.2,
+                    "y": 58.8,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "[O-]Cc1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 89.5,
+                    "y1": 31.1,
+                    "x2": 77.4,
+                    "y2": 24.1
+                  },
+                  {
+                    "x1": 77.4,
+                    "y1": 24.1,
+                    "x2": 60.0,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 34.0,
+                    "x2": 42.7,
+                    "y2": 24.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 24.0,
+                    "x2": 25.4,
+                    "y2": 34.0
+                  },
+                  {
+                    "x1": 25.4,
+                    "y1": 34.0,
+                    "x2": 25.3,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 25.3,
+                    "y1": 54.0,
+                    "x2": 42.6,
+                    "y2": 64.0
+                  },
+                  {
+                    "x1": 42.6,
+                    "y1": 64.0,
+                    "x2": 60.0,
+                    "y2": 54.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 54.0,
+                    "x2": 60.0,
+                    "y2": 34.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.7,
+                    "y": 39.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 103.7,
+                    "y": 32.6,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "CC(=O)OC(C)(C)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 21.1,
+                    "x2": 93.6,
+                    "y2": 35.6
+                  },
+                  {
+                    "x1": 93.6,
+                    "y1": 35.6,
+                    "x2": 99.4,
+                    "y2": 45.8,
+                    "order": 2
+                  },
+                  {
+                    "x1": 93.6,
+                    "y1": 35.6,
+                    "x2": 81.8,
+                    "y2": 35.6
+                  },
+                  {
+                    "x1": 74.2,
+                    "y1": 39.9,
+                    "x2": 68.3,
+                    "y2": 50.1
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 50.1,
+                    "x2": 68.3,
+                    "y2": 66.9
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 50.1,
+                    "x2": 82.8,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 50.1,
+                    "x2": 51.6,
+                    "y2": 50.0
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 50.0,
+                    "x2": 43.1,
+                    "y2": 64.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 43.1,
+                    "y1": 64.5,
+                    "x2": 26.3,
+                    "y2": 64.5
+                  },
+                  {
+                    "x1": 26.3,
+                    "y1": 64.5,
+                    "x2": 18.0,
+                    "y2": 49.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 49.9,
+                    "x2": 26.4,
+                    "y2": 35.4
+                  },
+                  {
+                    "x1": 26.4,
+                    "y1": 35.4,
+                    "x2": 43.2,
+                    "y2": 35.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 35.5,
+                    "x2": 51.6,
+                    "y2": 50.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 101.9,
+                    "y": 55.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 76.8,
+                    "y": 40.6,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "CC(C)(O)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 21.4,
+                    "y1": 52.8,
+                    "x2": 38.6,
+                    "y2": 42.8
+                  },
+                  {
+                    "x1": 38.6,
+                    "y1": 42.8,
+                    "x2": 28.6,
+                    "y2": 25.5
+                  },
+                  {
+                    "x1": 38.6,
+                    "y1": 42.8,
+                    "x2": 38.7,
+                    "y2": 56.8
+                  },
+                  {
+                    "x1": 38.6,
+                    "y1": 42.8,
+                    "x2": 58.6,
+                    "y2": 42.7
+                  },
+                  {
+                    "x1": 58.6,
+                    "y1": 42.7,
+                    "x2": 68.7,
+                    "y2": 60.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 60.0,
+                    "x2": 88.7,
+                    "y2": 59.9
+                  },
+                  {
+                    "x1": 88.7,
+                    "y1": 59.9,
+                    "x2": 98.6,
+                    "y2": 42.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 98.6,
+                    "y1": 42.5,
+                    "x2": 88.6,
+                    "y2": 25.3
+                  },
+                  {
+                    "x1": 88.6,
+                    "y1": 25.3,
+                    "x2": 68.6,
+                    "y2": 25.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 68.6,
+                    "y1": 25.3,
+                    "x2": 58.6,
+                    "y2": 42.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 38.7,
+                    "y": 67.7,
+                    "t": "OH",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "2-phenylpropan-2-ol"
+            }
+          },
+          "moves": {
+            "s1": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [
+                  "s2"
+                ]
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s8": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC needs an H on the OH carbon, and this alcohol has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ works on a primary or secondary alcohol, and this one is tertiary."
+              },
+              "accl": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s3": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s8"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            },
+            "s2": {
+              "mem": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "etm": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "prm": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "phm": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "ylide": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Acid now would turn the Grignard into an alkane. Add its C=O partner first."
+              },
+              "pcc": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "lah": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "diol": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "wk": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "mg": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "hcho": {
+                "to": [
+                  "s6"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mecho": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etcho": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "acetone": {
+                "to": [
+                  "s3"
+                ]
+              },
+              "o3": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "br2": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "accl": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "hyd": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              },
+              "mea": {
+                "to": [],
+                "note": "This is a Grignard reagent now. Its next step is a C=O partner to add to."
+              }
+            },
+            "s0": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [
+                  "s1"
+                ]
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 4,
+            "s1": 3,
+            "s2": 2,
+            "s3": 1,
+            "s7": 2,
+            "s8": 0
+          },
+          "solutions": [
+            [
+              "br2",
+              "mg",
+              "acetone",
+              "h3o"
+            ]
+          ],
+          "intended": [
+            "br2",
+            "mg",
+            "acetone",
+            "h3o"
+          ]
+        }
+      },
+      "explanation": "Benzene has no handle, so Br₂ and FeBr₃ put a Br on the ring. Mg in ether turns the C-Br into C₆H₅MgBr. The Grignard adds to acetone's C=O, leaving an alkoxide, and H₃O⁺ protonates it to the tertiary alcohol.",
+      "provenance": "scripts/u7_pools.py: every step run through bromination of benzene, Mg insertion and rule A on the partner (alkoxide kept), then protonation. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 1.",
+      "placeholder": true
+    },
+    {
+      "id": "u7-sy-route-butanol",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u7-sy-route-butanol",
+          "node": "u7-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make heptan-4-one from butan-1-ol. Add one step at a time.",
+          "brief": "Four carbons became seven, and an alcohol has to become a C=O twice.",
+          "start": "s0",
+          "goal": "s16",
+          "steps": 5,
+          "open": true,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Build the carbon skeleton",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "etm",
+              "text": "CH₃CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "prm",
+              "text": "CH₃CH₂CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "phm",
+              "text": "C₆H₅MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "ylide",
+              "text": "Ph₃P=CH₂",
+              "group": "ring"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "pcc",
+              "text": "PCC, CH₂Cl₂",
+              "group": "change"
+            },
+            {
+              "id": "nabh4",
+              "text": "NaBH₄, CH₃OH",
+              "group": "change"
+            },
+            {
+              "id": "lah",
+              "text": "LiAlH₄",
+              "group": "change"
+            },
+            {
+              "id": "diol",
+              "text": "HOCH₂CH₂OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "wk",
+              "text": "H₂NNH₂, KOH, heat",
+              "group": "change"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "ring"
+            },
+            {
+              "id": "hcho",
+              "text": "H₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "mecho",
+              "text": "CH₃CHO",
+              "group": "ring"
+            },
+            {
+              "id": "etcho",
+              "text": "CH₃CH₂CHO",
+              "group": "ring"
+            },
+            {
+              "id": "acetone",
+              "text": "(CH₃)₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "o3",
+              "text": "O₃, then (CH₃)₂S",
+              "group": "ring"
+            },
+            {
+              "id": "br2",
+              "text": "Br₂, FeBr₃",
+              "group": "change"
+            },
+            {
+              "id": "pbr3",
+              "text": "PBr₃",
+              "group": "change"
+            },
+            {
+              "id": "accl",
+              "text": "CH₃COCl, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "hyd",
+              "text": "H₂SO₄, H₂O",
+              "group": "change"
+            },
+            {
+              "id": "ylide4",
+              "text": "Ph₃P=CHCH₂CH₂CH₃",
+              "group": "ring"
+            },
+            {
+              "id": "mea",
+              "text": "CH₃NH₂, H⁺",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "CCCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 89.4,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 90.1,
+                    "y": 54.0,
+                    "t": "OH",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              },
+              "name": "butan-1-ol"
+            },
+            "s1": {
+              "smiles": "CCCC=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 39.0,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 39.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 89.4,
+                    "y2": 42.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.6,
+                    "y": 44.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CCCCBr",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 86.1,
+                    "y2": 44.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.6,
+                    "y": 54.0,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CCCCOC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.9,
+                    "x2": 36.6,
+                    "y2": 19.8
+                  },
+                  {
+                    "x1": 36.6,
+                    "y1": 19.8,
+                    "x2": 46.0,
+                    "y2": 36.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 36.0,
+                    "x2": 64.6,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 47.2
+                  },
+                  {
+                    "x1": 79.6,
+                    "y1": 52.1,
+                    "x2": 92.6,
+                    "y2": 52.0
+                  },
+                  {
+                    "x1": 92.6,
+                    "y1": 52.0,
+                    "x2": 102.0,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 92.6,
+                    "y1": 52.0,
+                    "x2": 99.1,
+                    "y2": 40.7,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 57.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 101.9,
+                    "y": 40.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "C=CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 39.0,
+                    "x2": 42.7,
+                    "y2": 49.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 39.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 94.6,
+                    "y2": 39.0
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 34.0,
+                    "y2": 49.0
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "CCCC(C)[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.1,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 94.6,
+                    "y2": 58.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 77.3,
+                    "y2": 34.9
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 33.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 86.3,
+                    "y": 27.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "CCCC([O-])CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 89.0,
+                    "y": 25.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "CCCC([O-])CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 24.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.0,
+                    "y": 18.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "CCCC([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 22.2,
+                    "x2": 93.6,
+                    "y2": 36.7
+                  },
+                  {
+                    "x1": 93.6,
+                    "y1": 36.7,
+                    "x2": 76.8,
+                    "y2": 36.7
+                  },
+                  {
+                    "x1": 76.8,
+                    "y1": 36.7,
+                    "x2": 68.3,
+                    "y2": 51.2
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 51.2,
+                    "x2": 74.2,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 51.2,
+                    "x2": 51.6,
+                    "y2": 51.1
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 51.1,
+                    "x2": 43.1,
+                    "y2": 65.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 43.1,
+                    "y1": 65.6,
+                    "x2": 26.3,
+                    "y2": 65.6
+                  },
+                  {
+                    "x1": 26.3,
+                    "y1": 65.6,
+                    "x2": 18.0,
+                    "y2": 51.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 51.0,
+                    "x2": 26.4,
+                    "y2": 36.5
+                  },
+                  {
+                    "x1": 26.4,
+                    "y1": 36.5,
+                    "x2": 43.2,
+                    "y2": 36.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 36.6,
+                    "x2": 51.6,
+                    "y2": 51.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 76.7,
+                    "y": 70.8,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 85.7,
+                    "y": 64.3,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s10": {
+              "smiles": "CCCC1OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.2,
+                    "y1": 61.0,
+                    "x2": 35.5,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 35.5,
+                    "y1": 51.0,
+                    "x2": 52.8,
+                    "y2": 61.0
+                  },
+                  {
+                    "x1": 52.8,
+                    "y1": 61.0,
+                    "x2": 70.2,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 70.2,
+                    "y1": 51.0,
+                    "x2": 82.9,
+                    "y2": 56.7
+                  },
+                  {
+                    "x1": 92.4,
+                    "y1": 54.7,
+                    "x2": 101.8,
+                    "y2": 44.3
+                  },
+                  {
+                    "x1": 101.8,
+                    "y1": 44.3,
+                    "x2": 91.8,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 91.8,
+                    "y1": 27.0,
+                    "x2": 78.1,
+                    "y2": 29.9
+                  },
+                  {
+                    "x1": 71.6,
+                    "y1": 37.1,
+                    "x2": 70.2,
+                    "y2": 51.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 88.4,
+                    "y": 64.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 72.3,
+                    "y": 36.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s11": {
+              "smiles": "CCCC=CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 63.9,
+                    "x2": 86.7,
+                    "y2": 63.9
+                  },
+                  {
+                    "x1": 86.7,
+                    "y1": 63.9,
+                    "x2": 79.1,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 79.1,
+                    "y1": 50.6,
+                    "x2": 63.8,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 63.8,
+                    "y1": 50.6,
+                    "x2": 56.2,
+                    "y2": 37.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 56.2,
+                    "y1": 37.4,
+                    "x2": 40.9,
+                    "y2": 37.4
+                  },
+                  {
+                    "x1": 40.9,
+                    "y1": 37.4,
+                    "x2": 33.3,
+                    "y2": 24.1
+                  },
+                  {
+                    "x1": 33.3,
+                    "y1": 24.1,
+                    "x2": 18.0,
+                    "y2": 24.1
+                  }
+                ]
+              }
+            },
+            "s12": {
+              "smiles": "CCCC=NC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 100.0,
+                    "y1": 26.7,
+                    "x2": 80.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 26.7,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 43.0,
+                    "y2": 56.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 34.0,
+                    "y1": 61.3,
+                    "x2": 20.0,
+                    "y2": 61.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 40.0,
+                    "y": 66.3,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s13": {
+              "smiles": "CCCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 89.4,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.6,
+                    "y": 54.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 103.6,
+                    "y": 47.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s14": {
+              "smiles": "CCCC(CCC)OC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 74.1,
+                    "y1": 19.7,
+                    "x2": 74.1,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 74.1,
+                    "y1": 35.9,
+                    "x2": 60.0,
+                    "y2": 43.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 43.9,
+                    "x2": 60.0,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.1,
+                    "x2": 74.0,
+                    "y2": 68.2
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 68.2,
+                    "x2": 88.0,
+                    "y2": 60.2
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.2,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.1,
+                    "x2": 50.2,
+                    "y2": 65.7
+                  },
+                  {
+                    "x1": 41.8,
+                    "y1": 65.7,
+                    "x2": 32.0,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 60.1,
+                    "x2": 18.0,
+                    "y2": 68.1
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 60.1,
+                    "x2": 32.0,
+                    "y2": 48.7,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 46.0,
+                    "y": 73.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 32.0,
+                    "y": 48.9,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s15": {
+              "smiles": "CCCC(O)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 69.5,
+                    "y": 24.7,
+                    "t": "OH",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s16": {
+              "smiles": "CCCC(=O)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 24.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 24.7,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "heptan-4-one"
+            },
+            "s17": {
+              "smiles": "CCCC(Br)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 70.8,
+                    "y2": 25.2
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 24.7,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s18": {
+              "smiles": "C=C(CCC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 74.0,
+                    "y1": 19.7,
+                    "x2": 64.7,
+                    "y2": 35.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 18.0,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ]
+              }
+            },
+            "s19": {
+              "smiles": "CCCC(C)([O-])CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.8,
+                    "y1": 66.5,
+                    "x2": 37.1,
+                    "y2": 66.5
+                  },
+                  {
+                    "x1": 37.1,
+                    "y1": 66.5,
+                    "x2": 46.3,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 46.3,
+                    "y1": 50.7,
+                    "x2": 64.6,
+                    "y2": 50.7
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 50.7,
+                    "x2": 80.4,
+                    "y2": 59.9
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 50.7,
+                    "x2": 64.6,
+                    "y2": 63.5
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 50.7,
+                    "x2": 73.7,
+                    "y2": 34.8
+                  },
+                  {
+                    "x1": 73.7,
+                    "y1": 34.8,
+                    "x2": 92.1,
+                    "y2": 34.9
+                  },
+                  {
+                    "x1": 92.1,
+                    "y1": 34.9,
+                    "x2": 101.2,
+                    "y2": 19.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 64.6,
+                    "y": 74.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 73.6,
+                    "y": 67.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s20": {
+              "smiles": "CCCC(CCC)=NC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 24.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 79.6,
+                    "y1": 19.8,
+                    "x2": 92.7,
+                    "y2": 19.8
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 24.8,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s21": {
+              "smiles": "CCCC([O-])(CC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.8,
+                    "y1": 21.5,
+                    "x2": 37.1,
+                    "y2": 21.5
+                  },
+                  {
+                    "x1": 37.1,
+                    "y1": 21.5,
+                    "x2": 46.3,
+                    "y2": 37.3
+                  },
+                  {
+                    "x1": 46.3,
+                    "y1": 37.3,
+                    "x2": 64.6,
+                    "y2": 37.3
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 37.3,
+                    "x2": 64.6,
+                    "y2": 24.5
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 37.3,
+                    "x2": 80.4,
+                    "y2": 28.1
+                  },
+                  {
+                    "x1": 80.4,
+                    "y1": 28.1,
+                    "x2": 96.3,
+                    "y2": 37.3
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 37.3,
+                    "x2": 73.7,
+                    "y2": 53.2
+                  },
+                  {
+                    "x1": 73.7,
+                    "y1": 53.2,
+                    "x2": 92.1,
+                    "y2": 53.1
+                  },
+                  {
+                    "x1": 92.1,
+                    "y1": 53.1,
+                    "x2": 101.2,
+                    "y2": 69.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 64.6,
+                    "y": 24.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 73.6,
+                    "y": 17.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s22": {
+              "smiles": "CCCC([O-])(CCC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 68.1,
+                    "y1": 19.0,
+                    "x2": 60.0,
+                    "y2": 33.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 33.0,
+                    "x2": 68.1,
+                    "y2": 47.0
+                  },
+                  {
+                    "x1": 68.1,
+                    "y1": 47.0,
+                    "x2": 60.0,
+                    "y2": 60.9
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.9,
+                    "x2": 54.4,
+                    "y2": 51.1
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.9,
+                    "x2": 46.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 69.0,
+                    "x2": 32.0,
+                    "y2": 60.9
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 60.9,
+                    "x2": 18.1,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 60.9,
+                    "x2": 74.0,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 69.0,
+                    "x2": 88.0,
+                    "y2": 60.9
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 60.9,
+                    "x2": 101.9,
+                    "y2": 69.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 51.9,
+                    "y": 52.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 60.9,
+                    "y": 45.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s23": {
+              "smiles": "CCCC([O-])(CCC)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 57.1,
+                    "x2": 89.0,
+                    "y2": 49.5
+                  },
+                  {
+                    "x1": 89.0,
+                    "y1": 49.5,
+                    "x2": 76.0,
+                    "y2": 57.0
+                  },
+                  {
+                    "x1": 76.0,
+                    "y1": 57.0,
+                    "x2": 63.0,
+                    "y2": 49.4
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 49.4,
+                    "x2": 63.0,
+                    "y2": 59.9
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 49.4,
+                    "x2": 70.6,
+                    "y2": 36.5
+                  },
+                  {
+                    "x1": 70.6,
+                    "y1": 36.5,
+                    "x2": 85.6,
+                    "y2": 36.5
+                  },
+                  {
+                    "x1": 85.6,
+                    "y1": 36.5,
+                    "x2": 93.1,
+                    "y2": 23.5
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 49.4,
+                    "x2": 48.0,
+                    "y2": 49.4
+                  },
+                  {
+                    "x1": 48.0,
+                    "y1": 49.4,
+                    "x2": 40.5,
+                    "y2": 62.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 40.5,
+                    "y1": 62.4,
+                    "x2": 25.5,
+                    "y2": 62.3
+                  },
+                  {
+                    "x1": 25.5,
+                    "y1": 62.3,
+                    "x2": 18.0,
+                    "y2": 49.3,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 49.3,
+                    "x2": 25.6,
+                    "y2": 36.3
+                  },
+                  {
+                    "x1": 25.6,
+                    "y1": 36.3,
+                    "x2": 40.6,
+                    "y2": 36.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 40.6,
+                    "y1": 36.4,
+                    "x2": 48.0,
+                    "y2": 49.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 63.0,
+                    "y": 69.5,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 72.0,
+                    "y": 63.0,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s24": {
+              "smiles": "CCCC1(CCC)OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 26.1,
+                    "y1": 19.0,
+                    "x2": 33.6,
+                    "y2": 32.0
+                  },
+                  {
+                    "x1": 33.6,
+                    "y1": 32.0,
+                    "x2": 48.5,
+                    "y2": 32.0
+                  },
+                  {
+                    "x1": 48.5,
+                    "y1": 32.0,
+                    "x2": 56.0,
+                    "y2": 44.9
+                  },
+                  {
+                    "x1": 56.0,
+                    "y1": 44.9,
+                    "x2": 68.1,
+                    "y2": 36.1
+                  },
+                  {
+                    "x1": 68.1,
+                    "y1": 36.1,
+                    "x2": 81.8,
+                    "y2": 42.2
+                  },
+                  {
+                    "x1": 81.8,
+                    "y1": 42.2,
+                    "x2": 93.9,
+                    "y2": 33.5
+                  },
+                  {
+                    "x1": 56.0,
+                    "y1": 44.9,
+                    "x2": 46.4,
+                    "y2": 49.2
+                  },
+                  {
+                    "x1": 42.8,
+                    "y1": 55.5,
+                    "x2": 43.9,
+                    "y2": 65.9
+                  },
+                  {
+                    "x1": 43.9,
+                    "y1": 65.9,
+                    "x2": 58.5,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 58.5,
+                    "y1": 69.0,
+                    "x2": 63.8,
+                    "y2": 59.9
+                  },
+                  {
+                    "x1": 63.0,
+                    "y1": 52.7,
+                    "x2": 56.0,
+                    "y2": 44.9
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 42.3,
+                    "y": 56.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 66.0,
+                    "y": 61.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s25": {
+              "smiles": "CCCC=C(CCC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 99.7,
+                    "y1": 69.0,
+                    "x2": 85.2,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 85.2,
+                    "y1": 69.0,
+                    "x2": 78.0,
+                    "y2": 56.5
+                  },
+                  {
+                    "x1": 78.0,
+                    "y1": 56.5,
+                    "x2": 63.6,
+                    "y2": 56.5
+                  },
+                  {
+                    "x1": 63.6,
+                    "y1": 56.5,
+                    "x2": 56.4,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 56.4,
+                    "y1": 44.0,
+                    "x2": 42.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 42.0,
+                    "y1": 44.0,
+                    "x2": 34.8,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 31.5,
+                    "x2": 20.3,
+                    "y2": 31.4
+                  },
+                  {
+                    "x1": 56.4,
+                    "y1": 44.0,
+                    "x2": 63.6,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 63.6,
+                    "y1": 31.5,
+                    "x2": 78.1,
+                    "y2": 31.5
+                  },
+                  {
+                    "x1": 78.1,
+                    "y1": 31.5,
+                    "x2": 85.3,
+                    "y2": 19.0
+                  }
+                ]
+              }
+            },
+            "s26": {
+              "smiles": "CCCCCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ]
+              }
+            }
+          },
+          "moves": {
+            "s16": {
+              "mem": {
+                "to": [
+                  "s19"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s21"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "prm": {
+                "to": [
+                  "s22"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "phm": {
+                "to": [
+                  "s23"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s18"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s15"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s8"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s24"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s26"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s25"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [
+                  "s20"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            },
+            "s15": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s16"
+                ]
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s17"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s14"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s8": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s15"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s14"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            },
+            "s1": {
+              "mem": {
+                "to": [
+                  "s6"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "prm": {
+                "to": [
+                  "s8"
+                ]
+              },
+              "phm": {
+                "to": [
+                  "s9"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s0"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s13"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s10"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s11"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [
+                  "s12"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            },
+            "s0": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s1"
+                ]
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s3"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 4,
+            "s1": 3,
+            "s3": 6,
+            "s4": 4,
+            "s8": 2,
+            "s10": 4,
+            "s11": 4,
+            "s12": 4,
+            "s13": 5,
+            "s14": 3,
+            "s15": 1,
+            "s16": 0
+          },
+          "solutions": [
+            [
+              "pcc",
+              "prm",
+              "h3o",
+              "pcc"
+            ]
+          ],
+          "intended": [
+            "pcc",
+            "prm",
+            "h3o",
+            "pcc"
+          ]
+        }
+      },
+      "explanation": "PCC stops a primary alcohol at the aldehyde, butanal. CH₃CH₂CH₂MgBr adds the missing three carbons and leaves an alkoxide, H₃O⁺ protonates it to heptan-4-ol, and PCC oxidises that secondary alcohol to the ketone.",
+      "provenance": "scripts/u7_pools.py: every step run through Unit 5's PCC step, rule A (alkoxide kept), protonation and PCC again. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 1.",
+      "placeholder": true
+    },
+    {
+      "id": "u7-sy-route-imine",
+      "item": {
+        "kind": "route",
+        "spec": {
+          "kind": "route",
+          "id": "u7-sy-route-imine",
+          "node": "u7-synthesis",
+          "conceptIds": [
+            "multistep_synthesis"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Make N-methylhexan-3-imine from butanal. Add one step at a time.",
+          "brief": "Work back from the C=N. It came from a ketone and an amine, so first make the ketone.",
+          "start": "s0",
+          "goal": "s18",
+          "steps": 5,
+          "open": true,
+          "noun": "molecule",
+          "groupLabels": {
+            "ring": "Build the carbon skeleton",
+            "change": "Change a group"
+          },
+          "reagents": [
+            {
+              "id": "mem",
+              "text": "CH₃MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "etm",
+              "text": "CH₃CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "prm",
+              "text": "CH₃CH₂CH₂MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "phm",
+              "text": "C₆H₅MgBr",
+              "group": "ring"
+            },
+            {
+              "id": "ylide",
+              "text": "Ph₃P=CH₂",
+              "group": "ring"
+            },
+            {
+              "id": "h3o",
+              "text": "H₃O⁺",
+              "group": "change"
+            },
+            {
+              "id": "pcc",
+              "text": "PCC, CH₂Cl₂",
+              "group": "change"
+            },
+            {
+              "id": "nabh4",
+              "text": "NaBH₄, CH₃OH",
+              "group": "change"
+            },
+            {
+              "id": "lah",
+              "text": "LiAlH₄",
+              "group": "change"
+            },
+            {
+              "id": "diol",
+              "text": "HOCH₂CH₂OH, H⁺",
+              "group": "change"
+            },
+            {
+              "id": "wk",
+              "text": "H₂NNH₂, KOH, heat",
+              "group": "change"
+            },
+            {
+              "id": "mg",
+              "text": "Mg, ether",
+              "group": "ring"
+            },
+            {
+              "id": "hcho",
+              "text": "H₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "mecho",
+              "text": "CH₃CHO",
+              "group": "ring"
+            },
+            {
+              "id": "etcho",
+              "text": "CH₃CH₂CHO",
+              "group": "ring"
+            },
+            {
+              "id": "acetone",
+              "text": "(CH₃)₂C=O",
+              "group": "ring"
+            },
+            {
+              "id": "o3",
+              "text": "O₃, then (CH₃)₂S",
+              "group": "ring"
+            },
+            {
+              "id": "br2",
+              "text": "Br₂, FeBr₃",
+              "group": "change"
+            },
+            {
+              "id": "pbr3",
+              "text": "PBr₃",
+              "group": "change"
+            },
+            {
+              "id": "accl",
+              "text": "CH₃COCl, pyridine",
+              "group": "change"
+            },
+            {
+              "id": "hyd",
+              "text": "H₂SO₄, H₂O",
+              "group": "change"
+            },
+            {
+              "id": "ylide4",
+              "text": "Ph₃P=CHCH₂CH₂CH₃",
+              "group": "ring"
+            },
+            {
+              "id": "mea",
+              "text": "CH₃NH₂, H⁺",
+              "group": "change"
+            }
+          ],
+          "states": {
+            "s0": {
+              "smiles": "CCCC=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 39.0,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 39.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 89.4,
+                    "y2": 42.0,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.6,
+                    "y": 44.0,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "butanal"
+            },
+            "s1": {
+              "smiles": "C=CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 39.0,
+                    "x2": 42.7,
+                    "y2": 49.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 39.0,
+                    "x2": 77.3,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 49.0,
+                    "x2": 94.6,
+                    "y2": 39.0
+                  }
+                ]
+              }
+            },
+            "s2": {
+              "smiles": "CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 86.0,
+                    "y1": 39.0,
+                    "x2": 68.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 68.7,
+                    "y1": 49.0,
+                    "x2": 51.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 51.3,
+                    "y1": 39.0,
+                    "x2": 34.0,
+                    "y2": 49.0
+                  }
+                ]
+              }
+            },
+            "s3": {
+              "smiles": "CCCC(C)[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 59.1,
+                    "x2": 42.7,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 49.0,
+                    "x2": 60.0,
+                    "y2": 59.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 59.0,
+                    "x2": 77.3,
+                    "y2": 48.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 94.6,
+                    "y2": 58.9
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 48.9,
+                    "x2": 77.3,
+                    "y2": 34.9
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 77.3,
+                    "y": 33.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 86.3,
+                    "y": 27.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s4": {
+              "smiles": "CCCC([O-])CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 89.0,
+                    "y": 25.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s5": {
+              "smiles": "CCCC([O-])CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 19.7,
+                    "x2": 36.7,
+                    "y2": 19.7
+                  },
+                  {
+                    "x1": 36.7,
+                    "y1": 19.7,
+                    "x2": 46.0,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 35.9,
+                    "x2": 64.7,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 71.2,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 64.7,
+                    "y1": 35.9,
+                    "x2": 74.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 74.0,
+                    "y1": 52.1,
+                    "x2": 92.7,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 92.7,
+                    "y1": 52.1,
+                    "x2": 102.0,
+                    "y2": 68.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 24.7,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 83.0,
+                    "y": 18.2,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s6": {
+              "smiles": "CCCC([O-])c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 22.2,
+                    "x2": 93.6,
+                    "y2": 36.7
+                  },
+                  {
+                    "x1": 93.6,
+                    "y1": 36.7,
+                    "x2": 76.8,
+                    "y2": 36.7
+                  },
+                  {
+                    "x1": 76.8,
+                    "y1": 36.7,
+                    "x2": 68.3,
+                    "y2": 51.2
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 51.2,
+                    "x2": 74.2,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 68.3,
+                    "y1": 51.2,
+                    "x2": 51.6,
+                    "y2": 51.1
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 51.1,
+                    "x2": 43.1,
+                    "y2": 65.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 43.1,
+                    "y1": 65.6,
+                    "x2": 26.3,
+                    "y2": 65.6
+                  },
+                  {
+                    "x1": 26.3,
+                    "y1": 65.6,
+                    "x2": 18.0,
+                    "y2": 51.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 18.0,
+                    "y1": 51.0,
+                    "x2": 26.4,
+                    "y2": 36.5
+                  },
+                  {
+                    "x1": 26.4,
+                    "y1": 36.5,
+                    "x2": 43.2,
+                    "y2": 36.6,
+                    "order": 2
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 36.6,
+                    "x2": 51.6,
+                    "y2": 51.1
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 76.7,
+                    "y": 70.8,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 85.7,
+                    "y": 64.3,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s7": {
+              "smiles": "CCCC1OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.2,
+                    "y1": 61.0,
+                    "x2": 35.5,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 35.5,
+                    "y1": 51.0,
+                    "x2": 52.8,
+                    "y2": 61.0
+                  },
+                  {
+                    "x1": 52.8,
+                    "y1": 61.0,
+                    "x2": 70.2,
+                    "y2": 51.0
+                  },
+                  {
+                    "x1": 70.2,
+                    "y1": 51.0,
+                    "x2": 82.9,
+                    "y2": 56.7
+                  },
+                  {
+                    "x1": 92.4,
+                    "y1": 54.7,
+                    "x2": 101.8,
+                    "y2": 44.3
+                  },
+                  {
+                    "x1": 101.8,
+                    "y1": 44.3,
+                    "x2": 91.8,
+                    "y2": 27.0
+                  },
+                  {
+                    "x1": 91.8,
+                    "y1": 27.0,
+                    "x2": 78.1,
+                    "y2": 29.9
+                  },
+                  {
+                    "x1": 71.6,
+                    "y1": 37.1,
+                    "x2": 70.2,
+                    "y2": 51.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 88.4,
+                    "y": 64.2,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 72.3,
+                    "y": 36.1,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s8": {
+              "smiles": "CCCC=CCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 63.9,
+                    "x2": 86.7,
+                    "y2": 63.9
+                  },
+                  {
+                    "x1": 86.7,
+                    "y1": 63.9,
+                    "x2": 79.1,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 79.1,
+                    "y1": 50.6,
+                    "x2": 63.8,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 63.8,
+                    "y1": 50.6,
+                    "x2": 56.2,
+                    "y2": 37.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 56.2,
+                    "y1": 37.4,
+                    "x2": 40.9,
+                    "y2": 37.4
+                  },
+                  {
+                    "x1": 40.9,
+                    "y1": 37.4,
+                    "x2": 33.3,
+                    "y2": 24.1
+                  },
+                  {
+                    "x1": 33.3,
+                    "y1": 24.1,
+                    "x2": 18.0,
+                    "y2": 24.1
+                  }
+                ]
+              }
+            },
+            "s9": {
+              "smiles": "CCCC=NC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 100.0,
+                    "y1": 26.7,
+                    "x2": 80.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 26.7,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 43.0,
+                    "y2": 56.1,
+                    "order": 2
+                  },
+                  {
+                    "x1": 34.0,
+                    "y1": 61.3,
+                    "x2": 20.0,
+                    "y2": 61.3
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 40.0,
+                    "y": 66.3,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s10": {
+              "smiles": "CCCCO",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 89.4,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 90.1,
+                    "y": 54.0,
+                    "t": "OH",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s11": {
+              "smiles": "CCCC[O-]",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 25.4,
+                    "y1": 49.0,
+                    "x2": 42.7,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 42.7,
+                    "y1": 39.0,
+                    "x2": 60.0,
+                    "y2": 49.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 49.0,
+                    "x2": 77.3,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 77.3,
+                    "y1": 39.0,
+                    "x2": 89.4,
+                    "y2": 46.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 94.6,
+                    "y": 54.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 103.6,
+                    "y": 47.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s12": {
+              "smiles": "CCCC(CC)OC(C)=O",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 60.2,
+                    "x2": 32.0,
+                    "y2": 52.1
+                  },
+                  {
+                    "x1": 32.0,
+                    "y1": 52.1,
+                    "x2": 46.0,
+                    "y2": 60.1
+                  },
+                  {
+                    "x1": 46.0,
+                    "y1": 60.1,
+                    "x2": 60.0,
+                    "y2": 52.0
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 52.0,
+                    "x2": 59.9,
+                    "y2": 35.9
+                  },
+                  {
+                    "x1": 59.9,
+                    "y1": 35.9,
+                    "x2": 45.9,
+                    "y2": 27.8
+                  },
+                  {
+                    "x1": 60.0,
+                    "y1": 52.0,
+                    "x2": 69.8,
+                    "y2": 57.7
+                  },
+                  {
+                    "x1": 78.2,
+                    "y1": 57.6,
+                    "x2": 88.0,
+                    "y2": 52.0
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 52.0,
+                    "x2": 102.0,
+                    "y2": 60.0
+                  },
+                  {
+                    "x1": 88.0,
+                    "y1": 52.0,
+                    "x2": 88.0,
+                    "y2": 40.7,
+                    "order": 2
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 74.0,
+                    "y": 65.1,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 88.0,
+                    "y": 40.8,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s13": {
+              "smiles": "CCCC(O)CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 75.5,
+                    "y": 31.7,
+                    "t": "OH",
+                    "size": 13,
+                    "anchor": "start"
+                  }
+                ]
+              }
+            },
+            "s14": {
+              "smiles": "CCCC(=O)CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s15": {
+              "smiles": "CCCC(Br)CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 76.8,
+                    "y2": 32.2
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "Br",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s16": {
+              "smiles": "C=C(CC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 80.0,
+                    "y1": 26.7,
+                    "x2": 70.0,
+                    "y2": 44.0,
+                    "order": 2
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 20.0,
+                    "y2": 26.6
+                  }
+                ]
+              }
+            },
+            "s17": {
+              "smiles": "CCCC(C)([O-])CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 28.1,
+                    "x2": 40.0,
+                    "y2": 28.0
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 28.0,
+                    "x2": 50.0,
+                    "y2": 45.4
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 45.4,
+                    "x2": 70.0,
+                    "y2": 45.3
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 45.3,
+                    "x2": 87.3,
+                    "y2": 35.3
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 45.3,
+                    "x2": 70.0,
+                    "y2": 31.3
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 45.3,
+                    "x2": 80.0,
+                    "y2": 62.7
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 62.7,
+                    "x2": 100.0,
+                    "y2": 62.6
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 70.0,
+                    "y": 30.3,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 79.0,
+                    "y": 23.8,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s18": {
+              "smiles": "CCCC(CC)=NC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 20.0,
+                    "y1": 26.6,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 100.0,
+                    "y2": 61.4
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 77.0,
+                    "y2": 31.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 86.0,
+                    "y1": 26.7,
+                    "x2": 100.0,
+                    "y2": 26.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 80.0,
+                    "y": 31.7,
+                    "t": "N",
+                    "size": 13
+                  }
+                ]
+              },
+              "name": "N-methylhexan-3-imine"
+            },
+            "s19": {
+              "smiles": "CCCC([O-])(CC)CC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 28.2,
+                    "x2": 37.8,
+                    "y2": 28.2
+                  },
+                  {
+                    "x1": 37.8,
+                    "y1": 28.2,
+                    "x2": 47.8,
+                    "y2": 45.3
+                  },
+                  {
+                    "x1": 47.8,
+                    "y1": 45.3,
+                    "x2": 67.6,
+                    "y2": 45.3
+                  },
+                  {
+                    "x1": 67.6,
+                    "y1": 45.3,
+                    "x2": 67.6,
+                    "y2": 31.4
+                  },
+                  {
+                    "x1": 67.6,
+                    "y1": 45.3,
+                    "x2": 84.8,
+                    "y2": 35.4
+                  },
+                  {
+                    "x1": 84.8,
+                    "y1": 35.4,
+                    "x2": 102.0,
+                    "y2": 45.3
+                  },
+                  {
+                    "x1": 67.6,
+                    "y1": 45.3,
+                    "x2": 77.6,
+                    "y2": 62.5
+                  },
+                  {
+                    "x1": 77.6,
+                    "y1": 62.5,
+                    "x2": 97.4,
+                    "y2": 62.5
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 67.6,
+                    "y": 30.5,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 76.6,
+                    "y": 24.0,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s20": {
+              "smiles": "CCCC([O-])(CC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.8,
+                    "y1": 21.5,
+                    "x2": 37.1,
+                    "y2": 21.5
+                  },
+                  {
+                    "x1": 37.1,
+                    "y1": 21.5,
+                    "x2": 46.3,
+                    "y2": 37.3
+                  },
+                  {
+                    "x1": 46.3,
+                    "y1": 37.3,
+                    "x2": 64.6,
+                    "y2": 37.3
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 37.3,
+                    "x2": 64.6,
+                    "y2": 24.5
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 37.3,
+                    "x2": 80.4,
+                    "y2": 28.1
+                  },
+                  {
+                    "x1": 80.4,
+                    "y1": 28.1,
+                    "x2": 96.3,
+                    "y2": 37.3
+                  },
+                  {
+                    "x1": 64.6,
+                    "y1": 37.3,
+                    "x2": 73.7,
+                    "y2": 53.2
+                  },
+                  {
+                    "x1": 73.7,
+                    "y1": 53.2,
+                    "x2": 92.1,
+                    "y2": 53.1
+                  },
+                  {
+                    "x1": 92.1,
+                    "y1": 53.1,
+                    "x2": 101.2,
+                    "y2": 69.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 64.6,
+                    "y": 24.0,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 73.6,
+                    "y": 17.5,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s21": {
+              "smiles": "CCCC([O-])(CC)c1ccccc1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 21.1,
+                    "x2": 26.4,
+                    "y2": 35.6
+                  },
+                  {
+                    "x1": 26.4,
+                    "y1": 35.6,
+                    "x2": 43.2,
+                    "y2": 35.6
+                  },
+                  {
+                    "x1": 43.2,
+                    "y1": 35.6,
+                    "x2": 51.7,
+                    "y2": 50.1
+                  },
+                  {
+                    "x1": 51.7,
+                    "y1": 50.1,
+                    "x2": 51.7,
+                    "y2": 61.8
+                  },
+                  {
+                    "x1": 51.7,
+                    "y1": 50.1,
+                    "x2": 37.2,
+                    "y2": 58.5
+                  },
+                  {
+                    "x1": 37.2,
+                    "y1": 58.5,
+                    "x2": 22.6,
+                    "y2": 50.2
+                  },
+                  {
+                    "x1": 51.7,
+                    "y1": 50.1,
+                    "x2": 68.4,
+                    "y2": 50.0
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 50.0,
+                    "x2": 76.9,
+                    "y2": 64.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 76.9,
+                    "y1": 64.5,
+                    "x2": 93.7,
+                    "y2": 64.5
+                  },
+                  {
+                    "x1": 93.7,
+                    "y1": 64.5,
+                    "x2": 102.0,
+                    "y2": 49.9,
+                    "order": 2
+                  },
+                  {
+                    "x1": 102.0,
+                    "y1": 49.9,
+                    "x2": 93.6,
+                    "y2": 35.4
+                  },
+                  {
+                    "x1": 93.6,
+                    "y1": 35.4,
+                    "x2": 76.8,
+                    "y2": 35.5,
+                    "order": 2
+                  },
+                  {
+                    "x1": 76.8,
+                    "y1": 35.5,
+                    "x2": 68.4,
+                    "y2": 50.0
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 51.7,
+                    "y": 71.9,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 60.7,
+                    "y": 65.4,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s22": {
+              "smiles": "CCCC1(CC)OCCO1",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 22.1,
+                    "y1": 59.2,
+                    "x2": 38.5,
+                    "y2": 49.7
+                  },
+                  {
+                    "x1": 38.5,
+                    "y1": 49.7,
+                    "x2": 54.9,
+                    "y2": 59.2
+                  },
+                  {
+                    "x1": 54.9,
+                    "y1": 59.2,
+                    "x2": 71.3,
+                    "y2": 49.7
+                  },
+                  {
+                    "x1": 71.3,
+                    "y1": 49.7,
+                    "x2": 79.1,
+                    "y2": 67.0
+                  },
+                  {
+                    "x1": 79.1,
+                    "y1": 67.0,
+                    "x2": 97.9,
+                    "y2": 69.0
+                  },
+                  {
+                    "x1": 71.3,
+                    "y1": 49.7,
+                    "x2": 63.5,
+                    "y2": 39.0
+                  },
+                  {
+                    "x1": 63.5,
+                    "y1": 29.8,
+                    "x2": 71.3,
+                    "y2": 19.0
+                  },
+                  {
+                    "x1": 71.3,
+                    "y1": 19.0,
+                    "x2": 89.4,
+                    "y2": 24.9
+                  },
+                  {
+                    "x1": 89.4,
+                    "y1": 24.9,
+                    "x2": 89.4,
+                    "y2": 38.1
+                  },
+                  {
+                    "x1": 84.0,
+                    "y1": 45.6,
+                    "x2": 71.3,
+                    "y2": 49.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 60.2,
+                    "y": 39.4,
+                    "t": "O",
+                    "size": 13
+                  },
+                  {
+                    "x": 89.4,
+                    "y": 48.8,
+                    "t": "O",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s23": {
+              "smiles": "CCCC=C(CC)CCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 102.0,
+                    "y1": 63.9,
+                    "x2": 86.7,
+                    "y2": 63.9
+                  },
+                  {
+                    "x1": 86.7,
+                    "y1": 63.9,
+                    "x2": 79.1,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 79.1,
+                    "y1": 50.6,
+                    "x2": 63.8,
+                    "y2": 50.6
+                  },
+                  {
+                    "x1": 63.8,
+                    "y1": 50.6,
+                    "x2": 56.2,
+                    "y2": 37.4,
+                    "order": 2
+                  },
+                  {
+                    "x1": 56.2,
+                    "y1": 37.4,
+                    "x2": 63.8,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 63.8,
+                    "y1": 24.2,
+                    "x2": 79.1,
+                    "y2": 24.2
+                  },
+                  {
+                    "x1": 56.2,
+                    "y1": 37.4,
+                    "x2": 40.9,
+                    "y2": 37.4
+                  },
+                  {
+                    "x1": 40.9,
+                    "y1": 37.4,
+                    "x2": 33.3,
+                    "y2": 24.1
+                  },
+                  {
+                    "x1": 33.3,
+                    "y1": 24.1,
+                    "x2": 18.0,
+                    "y2": 24.1
+                  }
+                ]
+              }
+            },
+            "s24": {
+              "smiles": "CCCCCC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 100.0,
+                    "y1": 61.4,
+                    "x2": 80.0,
+                    "y2": 61.3
+                  },
+                  {
+                    "x1": 80.0,
+                    "y1": 61.3,
+                    "x2": 70.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 70.0,
+                    "y1": 44.0,
+                    "x2": 50.0,
+                    "y2": 44.0
+                  },
+                  {
+                    "x1": 50.0,
+                    "y1": 44.0,
+                    "x2": 40.0,
+                    "y2": 26.7
+                  },
+                  {
+                    "x1": 40.0,
+                    "y1": 26.7,
+                    "x2": 20.0,
+                    "y2": 26.6
+                  }
+                ]
+              }
+            },
+            "s25": {
+              "smiles": "CCCC(CC)NC",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 63.4,
+                    "x2": 34.8,
+                    "y2": 53.7
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 53.7,
+                    "x2": 51.6,
+                    "y2": 63.4
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 63.4,
+                    "x2": 68.4,
+                    "y2": 53.7
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 53.7,
+                    "x2": 68.4,
+                    "y2": 34.3
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 34.3,
+                    "x2": 51.6,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 53.7,
+                    "x2": 80.2,
+                    "y2": 60.5
+                  },
+                  {
+                    "x1": 90.2,
+                    "y1": 60.5,
+                    "x2": 102.0,
+                    "y2": 53.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.2,
+                    "y": 68.4,
+                    "t": "NH",
+                    "size": 13
+                  }
+                ]
+              }
+            },
+            "s26": {
+              "smiles": "CCCC(CC)[N-]C",
+              "figure": {
+                "bonds": [
+                  {
+                    "x1": 18.0,
+                    "y1": 63.4,
+                    "x2": 34.8,
+                    "y2": 53.7
+                  },
+                  {
+                    "x1": 34.8,
+                    "y1": 53.7,
+                    "x2": 51.6,
+                    "y2": 63.4
+                  },
+                  {
+                    "x1": 51.6,
+                    "y1": 63.4,
+                    "x2": 68.4,
+                    "y2": 53.7
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 53.7,
+                    "x2": 68.4,
+                    "y2": 34.3
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 34.3,
+                    "x2": 51.6,
+                    "y2": 24.6
+                  },
+                  {
+                    "x1": 68.4,
+                    "y1": 53.7,
+                    "x2": 80.2,
+                    "y2": 60.5
+                  },
+                  {
+                    "x1": 90.2,
+                    "y1": 60.5,
+                    "x2": 102.0,
+                    "y2": 53.7
+                  }
+                ],
+                "labels": [
+                  {
+                    "x": 85.2,
+                    "y": 68.4,
+                    "t": "N",
+                    "size": 13
+                  },
+                  {
+                    "x": 94.2,
+                    "y": 61.9,
+                    "t": "−",
+                    "size": 13
+                  }
+                ]
+              }
+            }
+          },
+          "moves": {
+            "s14": {
+              "mem": {
+                "to": [
+                  "s17"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s19"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "prm": {
+                "to": [
+                  "s20"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "phm": {
+                "to": [
+                  "s21"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s16"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s13"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s4"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s22"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s24"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s23"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [
+                  "s18"
+                ]
+              }
+            },
+            "s18": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s14"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s25"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s26"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s13": {
+              "mem": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "etm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "prm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "phm": {
+                "to": [],
+                "note": "The O-H would protonate the Grignard and destroy it. Routes add the Grignard before any OH forms."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [
+                  "s14"
+                ]
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [
+                  "s15"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "accl": {
+                "to": [
+                  "s12"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "A primary amine makes an imine from an aldehyde or ketone C=O, and this molecule has none."
+              }
+            },
+            "s4": {
+              "mem": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "etm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "prm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "phm": {
+                "to": [],
+                "note": "A Grignard needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "ylide": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "h3o": {
+                "to": [
+                  "s13"
+                ]
+              },
+              "pcc": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, with no O-H for PCC to act on."
+              },
+              "nabh4": {
+                "to": [],
+                "note": "NaBH₄ reduces an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "lah": {
+                "to": [],
+                "note": "LiAlH₄ reduces a C=O, and this molecule has none."
+              },
+              "diol": {
+                "to": [],
+                "note": "The diol protects an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "wk": {
+                "to": [],
+                "note": "Wolff-Kishner turns an aldehyde or ketone C=O into CH₂, and this molecule has none."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "Before workup the O is an alkoxide, so PBr₃ has no O-H to act on."
+              },
+              "accl": {
+                "to": [
+                  "s12"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [],
+                "note": "The ylide needs an aldehyde or ketone C=O, and this molecule has none."
+              },
+              "mea": {
+                "to": [],
+                "note": "Work up the alkoxide first; the amine needs an aldehyde or ketone C=O."
+              }
+            },
+            "s0": {
+              "mem": {
+                "to": [
+                  "s3"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "etm": {
+                "to": [
+                  "s4"
+                ]
+              },
+              "prm": {
+                "to": [
+                  "s5"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "phm": {
+                "to": [
+                  "s6"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "ylide": {
+                "to": [
+                  "s1"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "h3o": {
+                "to": [],
+                "note": "Nothing here reacts with aqueous acid: no alkoxide to protonate, no acetal or imine to open."
+              },
+              "pcc": {
+                "to": [],
+                "note": "PCC oxidises an alcohol, and this molecule has none."
+              },
+              "nabh4": {
+                "to": [
+                  "s10"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "lah": {
+                "to": [
+                  "s11"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "diol": {
+                "to": [
+                  "s7"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "wk": {
+                "to": [
+                  "s2"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mg": {
+                "to": [],
+                "note": "Mg makes a Grignard from a C-Br bond, and this molecule has no single C-Br."
+              },
+              "hcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "mecho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "etcho": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "acetone": {
+                "to": [],
+                "note": "This is a C=O partner for a Grignard, and the molecule here is not a Grignard."
+              },
+              "o3": {
+                "to": [],
+                "note": "O₃ cuts a C=C, and this molecule has none."
+              },
+              "br2": {
+                "to": [],
+                "note": "Br₂ with FeBr₃ brominates a benzene ring, and routes here use it on benzene itself only."
+              },
+              "pbr3": {
+                "to": [],
+                "note": "PBr₃ turns an alcohol into a bromide, and this molecule has no O-H."
+              },
+              "accl": {
+                "to": [],
+                "note": "CH₃COCl makes an ester from an alcohol or an alkoxide, and this molecule has neither."
+              },
+              "hyd": {
+                "to": [],
+                "note": "Acid and water add across a C=C, and this molecule has none."
+              },
+              "ylide4": {
+                "to": [
+                  "s8"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              },
+              "mea": {
+                "to": [
+                  "s9"
+                ],
+                "note": "That step works, but from here the target is out of reach in the steps left."
+              }
+            }
+          },
+          "toGoal": {
+            "s0": 4,
+            "s1": 5,
+            "s4": 3,
+            "s7": 5,
+            "s8": 5,
+            "s9": 5,
+            "s10": 5,
+            "s11": 6,
+            "s12": 4,
+            "s13": 2,
+            "s14": 1,
+            "s16": 2,
+            "s18": 0,
+            "s22": 2,
+            "s23": 2
+          },
+          "solutions": [
+            [
+              "etm",
+              "h3o",
+              "pcc",
+              "mea"
+            ]
+          ],
+          "intended": [
+            "etm",
+            "h3o",
+            "pcc",
+            "mea"
+          ]
+        }
+      },
+      "explanation": "Work back: the C=N came from hexan-3-one and CH₃NH₂. Hexan-3-one is hexan-3-ol oxidised by PCC, and hexan-3-ol is butanal plus an ethyl Grignard. Forward: CH₃CH₂MgBr, H₃O⁺, PCC, then CH₃NH₂ with acid.",
+      "provenance": "scripts/u7_pools.py: every step run through rule A (alkoxide kept), protonation, Unit 5's PCC step and rule C with a primary amine. OpenStax Organic Chemistry ch. 19 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: workup is its own numbered step (COURSE-OUTLINE-ORGO2.md exam rules): a Grignard or LiAlH4 leaves the alkoxide and only H3O+ protonates it, and H3O+ also opens a 1,3-dioxolane; NaBH4 in CH3OH gives the alcohol directly; NaBH4 leaves an ester and acetals survive base, Grignards and hydrides (the unit's flagged conventions); a Grignard adds twice to an ester, and Wolff-Kishner's hot KOH saponifies one, so both are refused on an ester; Mg in ether makes RMgBr from the one C-Br of a molecule with no O-H or C=O, and that RMgBr adds to the C=O partner picked next (rule A on the partner); acid on an RMgBr is refused (it would give the alkane); PBr3 turns a primary or secondary OH into Br; Br2/FeBr3 brominates benzene itself only (directing effects are Unit 2's); O3 then (CH3)2S cuts one C=C to two C=O and the route follows the larger piece; CH3COCl with pyridine makes the acetate of the one OH or alkoxide (an alkoxide acylates too); H2SO4/H2O hydrates one C=C on the end that holds the cation better, refused when the ends tie but differ or a hydride shift would move the cation; CH3NH2 with acid makes the imine of the one aldehyde or ketone, H3O+ opens an imine back to the C=O, and NaBH4 or LiAlH4 reduce its C=N to the amine; routes are open length, up to one step more than the taught route, and every route the model finds in that many steps or fewer is accepted. Accepted routes found by the model: 1.",
+      "placeholder": true
+    },
   ],
   "u7-hwe": [
     {
@@ -8191,10 +24700,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 70.1,
+          "x": 65.6,
           "y": 35.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -8585,8 +25095,8 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 39.2,
-          "y1": 61.0,
+          "x1": 42.5,
+          "y1": 59.1,
           "x2": 51.3,
           "y2": 54.0
         },
@@ -8678,10 +25188,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 35.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8731,10 +25242,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 25.4,
+          "x": 29.9,
           "y": 64.1,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8745,8 +25257,8 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
     "figure": {
       "bonds": [
         {
-          "x1": 39.2,
-          "y1": 61.0,
+          "x1": 42.5,
+          "y1": 59.1,
           "x2": 51.3,
           "y2": 54.0
         },
@@ -9664,10 +26176,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 69.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -10308,10 +26821,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 40.0,
+          "x": 44.5,
           "y": 31.7,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -10354,10 +26868,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 20.0,
+          "x": 24.5,
           "y": 31.6,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -10589,10 +27104,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
             "size": 13
           },
           {
-            "x": 101.9,
+            "x": 97.4,
             "y": 40.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -10827,20 +27343,20 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
         {
           "x1": 68.7,
           "y1": 47.7,
-          "x2": 61.6,
-          "y2": 35.5
+          "x2": 61.8,
+          "y2": 35.8
         },
         {
           "x1": 68.7,
           "y1": 47.7,
-          "x2": 75.6,
-          "y2": 35.5
+          "x2": 75.5,
+          "y2": 35.8
         },
         {
           "x1": 68.7,
           "y1": 47.7,
-          "x2": 80.8,
-          "y2": 54.6
+          "x2": 77.5,
+          "y2": 52.7
         }
       ],
       "labels": [
@@ -11162,10 +27678,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 18.0,
+          "x": 22.5,
           "y": 73.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -11331,10 +27848,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 20.0,
+          "x": 24.5,
           "y": 31.6,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -11834,7 +28352,7 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
         {
           "x1": 40.0,
           "y1": 26.7,
-          "x2": 26.0,
+          "x2": 28.5,
           "y2": 26.7
         }
       ],
@@ -12177,10 +28695,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 67.7,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
           "x": 34.0,
@@ -13075,8 +29594,8 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
         {
           "x1": 34.8,
           "y1": 58.6,
-          "x2": 23.0,
-          "y2": 51.8
+          "x2": 26.4,
+          "y2": 53.8
         }
       ],
       "labels": [
@@ -16252,10 +32771,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 29.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -16469,10 +32989,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 64.3,
+            "x": 68.8,
             "y": 74.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -16813,10 +33334,11 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.7,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -18020,6 +34542,160 @@ export const U7_VISUALS: Readonly<Record<string, McqVisual>> = {
       ]
     },
     "name": "the target, 2-phenylpentan-2-ol"
+  },
+  "u7-fa-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 28.0,
+          "x2": 83.3,
+          "y2": 27.9
+        },
+        {
+          "x1": 83.3,
+          "y1": 27.9,
+          "x2": 74.0,
+          "y2": 44.1
+        },
+        {
+          "x1": 74.0,
+          "y1": 44.1,
+          "x2": 80.4,
+          "y2": 55.4,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 44.1,
+          "x2": 55.3,
+          "y2": 44.0
+        },
+        {
+          "x1": 55.3,
+          "y1": 44.0,
+          "x2": 45.9,
+          "y2": 60.1,
+          "order": 2
+        },
+        {
+          "x1": 45.9,
+          "y1": 60.1,
+          "x2": 27.3,
+          "y2": 60.1
+        },
+        {
+          "x1": 27.3,
+          "y1": 60.1,
+          "x2": 18.0,
+          "y2": 43.9,
+          "order": 2
+        },
+        {
+          "x1": 18.0,
+          "y1": 43.9,
+          "x2": 27.4,
+          "y2": 27.7
+        },
+        {
+          "x1": 27.4,
+          "y1": 27.7,
+          "x2": 46.0,
+          "y2": 27.8,
+          "order": 2
+        },
+        {
+          "x1": 46.0,
+          "y1": 27.8,
+          "x2": 55.3,
+          "y2": 44.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 83.2,
+          "y": 65.3,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "1-phenylpropan-1-one + NaBH₄ at the Re face"
+  },
+  "u7-fa-draw": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 95.0,
+          "y1": 26.7,
+          "x2": 85.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 85.0,
+          "y1": 44.0,
+          "x2": 92.0,
+          "y2": 56.1,
+          "order": 2
+        },
+        {
+          "x1": 85.0,
+          "y1": 44.0,
+          "x2": 65.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 65.0,
+          "y1": 44.0,
+          "x2": 55.0,
+          "y2": 26.7,
+          "order": 2
+        },
+        {
+          "x1": 55.0,
+          "y1": 26.7,
+          "x2": 35.0,
+          "y2": 26.7
+        },
+        {
+          "x1": 35.0,
+          "y1": 26.7,
+          "x2": 25.0,
+          "y2": 44.0,
+          "order": 2
+        },
+        {
+          "x1": 25.0,
+          "y1": 44.0,
+          "x2": 35.0,
+          "y2": 61.3
+        },
+        {
+          "x1": 35.0,
+          "y1": 61.3,
+          "x2": 55.0,
+          "y2": 61.3,
+          "order": 2
+        },
+        {
+          "x1": 55.0,
+          "y1": 61.3,
+          "x2": 65.0,
+          "y2": 44.0
+        }
+      ],
+      "labels": [
+        {
+          "x": 95.0,
+          "y": 66.3,
+          "t": "O",
+          "size": 13
+        }
+      ]
+    },
+    "name": "acetophenone + CH₃CH₂MgBr at the Re face"
   }
 };
 
@@ -18101,10 +34777,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.1,
+            "x": 65.6,
             "y": 35.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -18181,10 +34858,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.1,
+            "x": 65.6,
             "y": 35.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -18466,10 +35144,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 20.0,
+            "x": 24.5,
             "y": 31.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -18990,10 +35669,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -19017,10 +35697,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -19091,10 +35772,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -19130,10 +35812,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -19328,10 +36011,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 49.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -19400,10 +36084,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -19481,10 +36166,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -19608,10 +36294,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -19662,10 +36349,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 64.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -19775,12 +36463,6 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       "figure": {
         "bonds": [
           {
-            "x1": 89.5,
-            "y1": 31.1,
-            "x2": 82.5,
-            "y2": 27.1
-          },
-          {
             "x1": 72.2,
             "y1": 27.1,
             "x2": 60.0,
@@ -19828,16 +36510,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.7,
-            "y": 39.1,
-            "t": "Br",
-            "size": 13
-          },
-          {
-            "x": 77.4,
+            "x": 72.9,
             "y": 29.1,
-            "t": "Mg",
-            "size": 13
+            "t": "MgBr",
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -20030,10 +36707,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -20204,10 +36882,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.7,
+            "x": 90.2,
             "y": 39.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -20335,10 +37014,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -20446,10 +37126,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 61.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -20530,16 +37211,18 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 63.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 34.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -20627,10 +37310,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 34.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -20686,10 +37370,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 53.9,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -20762,10 +37447,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 41.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -20832,10 +37518,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 53.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -20874,10 +37561,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -20914,10 +37602,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -20953,10 +37642,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -21012,10 +37702,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -21162,10 +37853,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 75.2,
+            "x": 70.7,
             "y": 71.7,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -21303,10 +37995,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 44.5,
+            "x": 40.0,
             "y": 41.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 51.6,
@@ -21386,10 +38079,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 96.2,
+            "x": 91.7,
             "y": 74.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 23.8,
@@ -21398,10 +38092,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 23.8,
+            "x": 28.3,
             "y": 24.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -21479,10 +38174,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 27.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -21636,10 +38332,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 27.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -21710,10 +38407,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -22100,10 +38798,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 52.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -22465,10 +39164,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 63.5,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -22568,10 +39268,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 73.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -22758,10 +39459,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 83.4,
+            "x": 78.9,
             "y": 40.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 18.0,
@@ -22829,16 +39531,18 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 32.8,
+            "x": 37.3,
             "y": 51.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 45.7,
+            "x": 50.2,
             "y": 73.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -22898,16 +39602,18 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -22961,10 +39667,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -22990,16 +39697,18 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 53.9,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 77.3,
+            "x": 72.8,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -23017,10 +39726,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.0,
+            "x": 65.5,
             "y": 49.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -23051,10 +39761,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 51.3,
+            "x": 55.8,
             "y": 64.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -23081,20 +39792,20 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
           {
             "x1": 68.7,
             "y1": 47.7,
-            "x2": 61.6,
-            "y2": 35.5
+            "x2": 61.8,
+            "y2": 35.8
           },
           {
             "x1": 68.7,
             "y1": 47.7,
-            "x2": 75.6,
-            "y2": 35.5
+            "x2": 75.5,
+            "y2": 35.8
           },
           {
             "x1": 68.7,
             "y1": 47.7,
-            "x2": 80.8,
-            "y2": 54.6
+            "x2": 77.5,
+            "y2": 52.7
           }
         ],
         "labels": [
@@ -23848,10 +40559,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 53.7,
@@ -23860,10 +40572,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 68.5,
+            "x": 73.0,
             "y": 73.2,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -23935,10 +40648,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 27.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 51.7,
@@ -24000,10 +40714,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 51.4,
@@ -24057,10 +40772,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 35.5,
+            "x": 40.0,
             "y": 66.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 71.1,
@@ -24114,16 +40830,18 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 73.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -24448,10 +41166,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 30.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -24544,10 +41263,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 30.9,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -24807,10 +41527,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 53.7,
@@ -24819,10 +41540,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 68.5,
+            "x": 73.0,
             "y": 73.2,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -24966,10 +41688,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -25050,10 +41773,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 21.4,
+            "x": 25.9,
             "y": 57.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25278,10 +42002,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 53.7,
@@ -25290,10 +42015,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 68.5,
+            "x": 73.0,
             "y": 73.2,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25674,10 +42400,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 37.3,
+            "x": 32.8,
             "y": 41.8,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 81.0,
@@ -25755,10 +42482,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 26.5,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25885,10 +42613,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 53.9,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25942,10 +42671,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 53.9,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26018,10 +42748,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 41.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26066,10 +42797,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 67.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 34.0,
@@ -26157,10 +42889,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 70.1,
+            "x": 65.6,
             "y": 35.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -26244,10 +42977,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 31.1,
+            "x": 35.6,
             "y": 73.9,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26427,10 +43161,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 83.3,
+            "x": 78.8,
             "y": 24.8,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -26481,10 +43216,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 72.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 51.4,
@@ -26493,10 +43229,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 55.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26572,10 +43309,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 34.0,
@@ -26656,10 +43394,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 55.5,
+            "x": 60.0,
             "y": 24.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26732,10 +43471,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 74.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27047,10 +43787,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 27.3,
-            "t": "SH",
-            "size": 13
+            "t": "HS",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 51.7,
@@ -27566,10 +44307,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 26.6,
-            "t": "SH",
-            "size": 13
+            "t": "HS",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 56.8,
@@ -27718,10 +44460,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.8,
-            "t": "SH",
-            "size": 13
+            "t": "HS",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -28018,10 +44761,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 61.2,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -28112,10 +44856,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 62.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 77.5,
@@ -28195,10 +44940,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 44.2,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -28336,10 +45082,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 36.1,
+            "x": 40.6,
             "y": 71.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -29823,10 +46570,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -29881,10 +46629,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -30013,10 +46762,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -30034,8 +46784,8 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
           {
             "x1": 85.0,
             "y1": 44.0,
-            "x2": 92.0,
-            "y2": 56.1
+            "x2": 91.8,
+            "y2": 55.8
           },
           {
             "x1": 85.0,
@@ -30246,10 +46996,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -30503,10 +47254,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 68.5,
+            "x": 73.0,
             "y": 73.2,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 53.7,
@@ -30515,10 +47267,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.8,
-            "t": "SH",
-            "size": 13
+            "t": "HS",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -30675,10 +47428,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "SH",
-            "size": 13
+            "t": "HS",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -30831,10 +47585,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 101.9,
+            "x": 97.4,
             "y": 56.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -30965,10 +47720,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -31010,10 +47766,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 51.3,
@@ -31022,10 +47779,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 52.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -32030,10 +48788,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -32136,10 +48895,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 63.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -32175,10 +48935,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -32459,10 +49220,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.7,
+            "x": 90.2,
             "y": 39.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -32613,10 +49375,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -32776,10 +49539,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -32897,10 +49661,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.7,
+            "x": 90.2,
             "y": 39.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -33050,10 +49815,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.7,
+            "x": 90.2,
             "y": 39.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -33129,10 +49895,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -33263,16 +50030,18 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 40.7,
+            "x": 45.2,
             "y": 31.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 35.3,
+            "x": 39.8,
             "y": 58.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -33840,10 +50609,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 32.8,
+            "x": 37.3,
             "y": 51.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -34050,10 +50820,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 83.4,
+            "x": 78.9,
             "y": 32.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -34278,10 +51049,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 44.5,
+            "x": 40.0,
             "y": 41.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -34344,10 +51116,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 32.8,
+            "x": 37.3,
             "y": 51.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -34602,10 +51375,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 32.8,
+            "x": 37.3,
             "y": 51.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -34665,10 +51439,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 29.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -34759,10 +51534,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -35228,10 +52004,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 29.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -35291,10 +52068,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 29.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -36025,10 +52803,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 63.3,
+            "x": 58.8,
             "y": 71.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -36323,10 +53102,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 87.4,
+            "x": 82.9,
             "y": 69.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -36830,10 +53610,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 96.2,
+            "x": 91.7,
             "y": 74.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 23.8,
@@ -36842,10 +53623,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 23.8,
+            "x": 28.3,
             "y": 24.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37030,16 +53812,18 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 73.2,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.9,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37142,10 +53926,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 40.1,
+            "x": 44.6,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37375,10 +54160,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 55.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37626,10 +54412,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -37868,10 +54655,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -38015,10 +54803,11 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 36.0,
+            "x": 40.5,
             "y": 42.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -38591,8 +55380,537 @@ export const U7_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       },
       "name": "1-phenylbutan-1-one"
     }
+  },
+  "u7-fa-worked": {
+    "s": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 83.3,
+            "y2": 60.2
+          },
+          {
+            "x1": 83.3,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 80.6,
+            "y2": 32.7,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
+          },
+          {
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
+          },
+          {
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 78.9,
+            "y": 32.9,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "(S)-1-phenylpropan-1-ol"
+    },
+    "r": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 83.3,
+            "y2": 60.2
+          },
+          {
+            "x1": 83.3,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 80.6,
+            "y2": 32.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
+          },
+          {
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
+          },
+          {
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 78.9,
+            "y": 32.9,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "(R)-1-phenylpropan-1-ol"
+    },
+    "both": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 102.0,
+            "y1": 60.2,
+            "x2": 83.3,
+            "y2": 60.2
+          },
+          {
+            "x1": 83.3,
+            "y1": 60.2,
+            "x2": 74.0,
+            "y2": 44.0
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 80.6,
+            "y2": 32.7
+          },
+          {
+            "x1": 74.0,
+            "y1": 44.0,
+            "x2": 55.3,
+            "y2": 44.0
+          },
+          {
+            "x1": 55.3,
+            "y1": 44.0,
+            "x2": 46.0,
+            "y2": 27.8,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 27.8,
+            "x2": 27.4,
+            "y2": 27.8
+          },
+          {
+            "x1": 27.4,
+            "y1": 27.8,
+            "x2": 18.0,
+            "y2": 43.9,
+            "order": 2
+          },
+          {
+            "x1": 18.0,
+            "y1": 43.9,
+            "x2": 27.3,
+            "y2": 60.1
+          },
+          {
+            "x1": 27.3,
+            "y1": 60.1,
+            "x2": 46.0,
+            "y2": 60.1,
+            "order": 2
+          },
+          {
+            "x1": 46.0,
+            "y1": 60.1,
+            "x2": 55.3,
+            "y2": 44.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 78.9,
+            "y": 32.9,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "1-phenylpropan-1-ol"
+    }
+  },
+  "u7-fa-draw": {
+    "r": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 26.8,
+            "x2": 36.7,
+            "y2": 26.7
+          },
+          {
+            "x1": 36.7,
+            "y1": 26.7,
+            "x2": 46.0,
+            "y2": 42.8
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 29.9,
+            "y2": 52.2,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 46.1,
+            "y2": 55.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 64.7,
+            "y2": 42.8
+          },
+          {
+            "x1": 64.7,
+            "y1": 42.8,
+            "x2": 74.1,
+            "y2": 58.9,
+            "order": 2
+          },
+          {
+            "x1": 74.1,
+            "y1": 58.9,
+            "x2": 92.7,
+            "y2": 58.8
+          },
+          {
+            "x1": 92.7,
+            "y1": 58.8,
+            "x2": 102.0,
+            "y2": 42.6,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 42.6,
+            "x2": 92.6,
+            "y2": 26.5
+          },
+          {
+            "x1": 92.6,
+            "y1": 26.5,
+            "x2": 74.0,
+            "y2": 26.6,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 26.6,
+            "x2": 64.7,
+            "y2": 42.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 46.1,
+            "y": 66.5,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(R)-2-phenylbutan-2-ol"
+    },
+    "s": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 26.8,
+            "x2": 36.7,
+            "y2": 26.7
+          },
+          {
+            "x1": 36.7,
+            "y1": 26.7,
+            "x2": 46.0,
+            "y2": 42.8
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 29.9,
+            "y2": 52.2,
+            "stereo": "hash"
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 46.1,
+            "y2": 55.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 64.7,
+            "y2": 42.8
+          },
+          {
+            "x1": 64.7,
+            "y1": 42.8,
+            "x2": 74.1,
+            "y2": 58.9,
+            "order": 2
+          },
+          {
+            "x1": 74.1,
+            "y1": 58.9,
+            "x2": 92.7,
+            "y2": 58.8
+          },
+          {
+            "x1": 92.7,
+            "y1": 58.8,
+            "x2": 102.0,
+            "y2": 42.6,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 42.6,
+            "x2": 92.6,
+            "y2": 26.5
+          },
+          {
+            "x1": 92.6,
+            "y1": 26.5,
+            "x2": 74.0,
+            "y2": 26.6,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 26.6,
+            "x2": 64.7,
+            "y2": 42.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 46.1,
+            "y": 66.5,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "(S)-2-phenylbutan-2-ol"
+    },
+    "flat": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 26.8,
+            "x2": 36.7,
+            "y2": 26.7
+          },
+          {
+            "x1": 36.7,
+            "y1": 26.7,
+            "x2": 46.0,
+            "y2": 42.8
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 29.9,
+            "y2": 52.2
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 46.1,
+            "y2": 55.9
+          },
+          {
+            "x1": 46.0,
+            "y1": 42.8,
+            "x2": 64.7,
+            "y2": 42.8
+          },
+          {
+            "x1": 64.7,
+            "y1": 42.8,
+            "x2": 74.1,
+            "y2": 58.9,
+            "order": 2
+          },
+          {
+            "x1": 74.1,
+            "y1": 58.9,
+            "x2": 92.7,
+            "y2": 58.8
+          },
+          {
+            "x1": 92.7,
+            "y1": 58.8,
+            "x2": 102.0,
+            "y2": 42.6,
+            "order": 2
+          },
+          {
+            "x1": 102.0,
+            "y1": 42.6,
+            "x2": 92.6,
+            "y2": 26.5
+          },
+          {
+            "x1": 92.6,
+            "y1": 26.5,
+            "x2": 74.0,
+            "y2": 26.6,
+            "order": 2
+          },
+          {
+            "x1": 74.0,
+            "y1": 26.6,
+            "x2": 64.7,
+            "y2": 42.8
+          }
+        ],
+        "labels": [
+          {
+            "x": 46.1,
+            "y": 66.5,
+            "t": "OH",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-phenylbutan-2-ol"
+    }
   }
 };
+
+/** The unit exam's sources, one list per stage, in lists beats/practice/pools.ts interleaves (UNIT-7-PLAN; scripts/u7_dec04.py). */
+export const U7_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze([
+  [
+    "u7-grg-proton",
+    "u7-hdr-nabh4-ester",
+    "u7-fa-reverse",
+    "u7-qa-space-u2-keq",
+    "u7-fa-draw"
+  ],
+  [
+    "u7-hyd-chloral",
+    "u7-acl-lactol",
+    "u7-pro-grignard",
+    "u7-qb-space-grg",
+    "u7-pro-ester"
+  ],
+  [
+    "u7-imn-ring",
+    "u7-imn-retro",
+    "u7-enm-count",
+    "u7-qc-space-u3-ch2",
+    "u7-ch2-acetal"
+  ],
+  [
+    "u7-wit-retro",
+    "u7-cj-phenyl",
+    "u7-sy-start",
+    "u7-sy-carbons",
+    "u7-sy-route-ketone"
+  ]
+]);
 
 /** A drawing for every sort card, keyed by beat id then item id. */
 export const U7_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, NamedFigure>>>> = {
@@ -38640,10 +55958,11 @@ export const U7_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 63.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -38719,10 +56038,11 @@ export const U7_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -38815,10 +56135,11 @@ export const U7_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 51.3,
+            "x": 55.8,
             "y": 64.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -38858,10 +56179,11 @@ export const U7_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.0,
+            "x": 65.5,
             "y": 49.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },

@@ -182,7 +182,7 @@ export default function SyllabusSettings() {
           </label>
           <input id={fileId} type="file" accept=".txt,.md,text/plain,text/markdown" className="sr-only" onChange={(event) => pickFile(event.currentTarget.files?.[0])} />
         </div>
-        <p className="mt-2 text-scale-sm me-muted">A PDF? Open it, select the schedule, copy and paste.</p>
+        <p className="mt-2 text-scale-sm me-muted">For a PDF, copy the schedule and paste it.</p>
       </Card>
 
       {plan === null ? null : <Flags state={state} dispatch={dispatch} />}
@@ -265,7 +265,7 @@ function Flags({ state, dispatch }: { readonly state: EditState; readonly dispat
 function TermStart({ plan, dispatch }: { readonly plan: SyllabusPlan; readonly dispatch: Dispatch }) {
   const id = useId();
   return (
-    <Card title="When does Week 1 start?">
+    <Card title="Week 1 start date">
       <label htmlFor={id} className="mt-1 block text-scale-sm me-muted">
         Your syllabus numbers its weeks but gives no dates, so Blueberry cannot tell which week it is. Set the first day of
         Week 1 and START follows the week. Without it, START walks your order from the top.

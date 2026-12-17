@@ -32,6 +32,13 @@ export interface LiveCelebrationInput {
   readonly unit?: { readonly number: number; readonly lessons: number; readonly total: number; readonly nextNumber: number | null };
   /** True when the missed questions were saved to the mistake bank, so "it comes back" is true. */
   readonly missesQueued?: boolean;
+  /**
+   * How many questions this clear saved to Mistakes. The "to review" count
+   * and the "come back" line use it, so they match the Mistakes page: an
+   * answer that came right after a hint is not first-try right, but it is
+   * not saved as a mistake either (15 Dec: the page said 3, Mistakes held 2).
+   */
+  readonly missesSaved?: number;
 }
 
 /** Away this many days or more reads as a comeback. */
@@ -70,7 +77,7 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     return {
       ...c,
       title: `Level ${stageAfter}`,
-      line: `That lesson tipped you into level ${stageAfter}. Bloom did a small dance.`,
+      line: `You reached level ${stageAfter}.`,
       tiles: [
         { label: "Level", value: String(stageAfter), tone: "violet" },
         { label: "Total XP", value: String(totalXp), tone: "gold" },
@@ -133,18 +140,20 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
   if (attempted >= 3 && pct !== null && pct < 60) {
     const c = base("miss");
     const queued = input.missesQueued === true;
+    // What comes back in review is what was saved, when the runner says how many.
+    const toReview = queued && input.missesSaved !== undefined ? input.missesSaved : missedFirst;
     return {
       ...c,
       line: queued
-        ? `${correct} of ${attempted} on the first try. The ${missedFirst} you missed come back in your review.`
-        : `${correct} of ${attempted} on the first try. This lesson stays open, so you can run it again.`,
+        ? `${correct} of ${attempted} on the first try. The ${toReview} you missed come back in your review.`
+        : `${correct} of ${attempted} on the first try. You can run this lesson again.`,
       tiles: [
         { label: "Total XP", value: String(m.xpTotal), tone: "gold" },
         { label: "Got right", value: `${correct} of ${attempted}`, tone: "green" },
-        { label: queued ? "To review" : "Missed", value: String(missedFirst), tone: "violet" },
+        { label: queued ? "To review" : "Missed", value: String(queued ? toReview : missedFirst), tone: "violet" },
       ],
       cta: "Continue",
-      count: { from: 0, to: missedFirst, prefix: "", suffix: queued ? " to review" : " missed" },
+      count: { from: 0, to: queued ? toReview : missedFirst, prefix: "", suffix: queued ? " to review" : " missed" },
     };
   }
 
@@ -153,7 +162,7 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     return {
       ...c,
       title: `${attempted} for ${attempted}`,
-      line: `Not one miss in ${time}. Bloom checked twice.`,
+      line: `No misses in ${time}.`,
       tiles: [
         { label: "Total XP", value: String(m.xpTotal), tone: "gold" },
         { label: "Perfect", value: "100%", tone: "green" },
@@ -167,7 +176,7 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     const c = base("first");
     return {
       ...c,
-      line: `Day ${receipt.streak.current} is counted. Anything else today is extra.`,
+      line: `Day ${receipt.streak.current} counted.`,
       tiles: [
         { label: "Streak", value: String(receipt.streak.current), tone: "gold" },
         { label: "Total XP", value: String(m.xpTotal), tone: "gold" },
@@ -183,10 +192,10 @@ export function liveCelebration(input: LiveCelebrationInput): Celebration {
     ...c,
     line:
       pct === null
-        ? `Done in ${time}, and ${m.xpTotal} XP better off.`
+        ? `Done in ${time}. +${m.xpTotal} XP.`
         : pct >= 80
-          ? `${correct} of ${attempted} on the first try. Bloom is taking notes.`
-          : `${correct} of ${attempted} on the first try, and you finished all ${attempted}.`,
+          ? `${correct} of ${attempted} on the first try.`
+          : `${correct} of ${attempted} on the first try.`,
     tiles: [
       { label: "Total XP", value: String(m.xpTotal), tone: "gold" },
       ...(pct === null ? [] : [{ label: "Good", value: `${pct}%`, tone: "green" as const }]),

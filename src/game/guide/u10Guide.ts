@@ -20,7 +20,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "a",
     label: "Stage A",
-    title: "The nitrogen lone pair",
+    title: "Nitrogen lone pair",
     optional: false,
     checkpoint: "u10-quiz-a",
     lessons: [
@@ -151,7 +151,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "b",
     label: "Stage B",
-    title: "Making amines",
+    title: "Amine synthesis",
     optional: false,
     checkpoint: "u10-quiz-b",
     lessons: [
@@ -337,7 +337,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "c",
     label: "Stage C",
-    title: "Aniline and the diazonium salt",
+    title: "Aniline and diazonium salts",
     optional: false,
     checkpoint: "u10-quiz-c",
     lessons: [
@@ -437,7 +437,7 @@ const STAGES: readonly GuideStage[] = [
   {
     id: "d",
     label: "Stage D",
-    title: "The diazonium toolkit, and planning",
+    title: "Diazonium reactions and routes",
     optional: false,
     checkpoint: "u10-quiz-d",
     lessons: [

@@ -24,12 +24,56 @@
  * u8-dibal it read "DIBAL-H on a nitrile gives an aldehyde.", which with one
  * aldehyde on screen is the answer in other words.
  *
- * Pure: no React, and only firstSentence and types imported, so the node
- * suite holds it.
+ * THE HINT LADDER (owner, 14 Dec 2026: "a hint may be: if C5's OH's lone pair
+ * grabs C1, what is the size of the ring? ... and if they need more help there
+ * should be an animation"). A few questions carry a ladder, written by their
+ * unit's generator (content/u13/hintLadders.ts). On those, and only those:
+ *   - the FIRST press shows the question again in other words, in place of
+ *     the nudge above. Everything else about that press is unchanged: it
+ *     still greys out the same one wrong option it always did;
+ *   - the key then reads "Show me", and a SECOND press opens the question's
+ *     animation in a sheet (RingClosingPlayer.tsx). It can be opened again.
+ * WHAT IT COSTS is the same as any hint, and it is charged once, at the first
+ * press: nothing in the economy moves, and the answer that follows is not
+ * right on the first try (so not flawless, and the combo breaks). Opening the
+ * animation adds nothing to that. hintRung below is the whole rule.
+ *
+ * Pure: no React, and only firstSentence, types and the small generated
+ * ladder table imported, so the node suite holds it.
  */
 
 import { firstSentence } from "../AnswerTray";
 import type { McqBeat } from "../types";
+import { U13_HINT_LADDERS } from "../../content/u13/hintLadders";
+
+/** One question's ladder: the reworded question, and the id of the animation behind "Show me" (if it has one). */
+export interface HintLadder {
+  readonly question: string;
+  readonly animation?: string;
+}
+
+/** The ladder a question carries, or null: every other question keeps the one-press hint. */
+export function hintLadderFor(beatId: string): HintLadder | null {
+  return U13_HINT_LADDERS[beatId] ?? null;
+}
+
+/**
+ * Where a question stands on its hint, from the two facts the session keeps:
+ *   "none"    Hint not pressed. The key reads "Hint".
+ *   "used"    pressed, and there is nothing further (no ladder, or a ladder
+ *             with no animation). The key reads "Used" and is spent.
+ *   "words"   pressed on a ladder question with an animation: the reworded
+ *             question is showing and the key reads "Show me".
+ *   "shown"   the animation has been opened at least once. The key still
+ *             reads "Show me", so it can be watched again.
+ */
+export type HintRung = "none" | "used" | "words" | "shown";
+
+export function hintRung(beatId: string, hintUsed: boolean, animationSeen: boolean): HintRung {
+  if (!hintUsed) return "none";
+  if (hintLadderFor(beatId)?.animation === undefined) return "used";
+  return animationSeen ? "shown" : "words";
+}
 
 /** The two fields of a guide idea the nudge reads (guide/types.ts GuideIdea). */
 export interface HintIdea {
@@ -37,7 +81,7 @@ export interface HintIdea {
   readonly source: string;
 }
 
-export type NudgeSource = "slip" | "lesson" | "brief" | "plain";
+export type NudgeSource = "slip" | "lesson" | "brief" | "plain" | "ladder";
 
 export interface HintNudge {
   readonly text: string;
@@ -96,6 +140,8 @@ export function nudgeIsSafe(text: string, beat: McqBeat): boolean {
  * has not loaded yet.
  */
 export function hintNudge(beat: McqBeat, ideas: readonly HintIdea[] = []): HintNudge {
+  const ladder = hintLadderFor(beat.id);
+  if (ladder !== null) return { text: ladder.question, source: "ladder" };
   const out = hintOptionId(beat);
   const slip = beat.options.find((option) => option.id === out)?.why;
   const lesson = ideas.find((idea) => idea.source !== beat.id);

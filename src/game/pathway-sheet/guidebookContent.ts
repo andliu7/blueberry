@@ -178,7 +178,7 @@ export function guidebookFor(node: SheetNode): GuidebookContent {
     context: (CHAIN_LINKS[node.id]?.assumes ?? []).flatMap((concept) => U0_PRIMERS[concept] ?? []),
     workedExample: {
       heading: "Worked example",
-      lead: "Follow one problem like this from start to finish.",
+      lead: "One problem, start to finish.",
       scheme: SCHEME.map((step, i) => ({
         n: i + 1,
         // Structure 1 has no arrow leading into it, so it carries no label.

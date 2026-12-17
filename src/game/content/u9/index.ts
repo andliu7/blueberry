@@ -13,4 +13,5 @@
  * fallback after the earlier units' tables. Every pool in U9_POOLS is a
  * lesson pool.
  */
-export { U9_OPTION_TILES, U9_POOLS, U9_SORT_FIGURES, U9_VISUALS } from "./pools";
+// U9_EXAM_SOURCES (5 Dec 2026, scripts/u9_dec04.py): the unit exam's chosen 20, read by beats/practice/pools.ts EXAM_SOURCES.
+export { U9_EXAM_SOURCES, U9_OPTION_TILES, U9_POOLS, U9_SORT_FIGURES, U9_VISUALS } from "./pools";

@@ -67,7 +67,7 @@ export interface TraceBeatViewProps {
  */
 function strokeLine(outcome: Exclude<StrokeOutcome, "complete">, label: string): string {
   return outcome === "left_target"
-    ? `That one drifted off ${label}. Come back to the line and it will pick you up again.`
+    ? `That drifted off ${label}. Go back to the line to continue.`
     : `Nearly. Keep going to the end of ${label}.`;
 }
 

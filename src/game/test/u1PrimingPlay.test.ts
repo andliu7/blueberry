@@ -8,7 +8,9 @@
  *    right or wrong on the options), so the lesson can still ask it as a real
  *    first attempt. A later tap changes nothing. START hands the pick on.
  * 2. SKIP passes the guess: the options are gone and START hands on null.
- * 3. The preview's map is shown whole, every idea in order.
+ * 3. After the guess comes the INTRO (owner, 4 Dec 2026, replacing the map):
+ *    today's list, how it works, and the keep-in-mind chips, each opening its
+ *    one-line refresher.
  * 4. The recap shows the locked-in prediction UNMARKED and asks "Still
  *    agree?" (owner, queue item 17). CHECK marks the yes or no: a wrong call
  *    gets the tray, the answer and the why; a right call keeps the why behind
@@ -23,7 +25,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LessonPreview } from "../beats/LessonPreview";
 import { LessonRecap } from "../beats/LessonRecap";
 import { firstSentence } from "../beats/AnswerTray";
-import { guessFor, guessPayoff, mapPoolOrder, primingFor } from "../beats/priming";
+import { guessFor, guessPayoff, introFor, mapPoolOrder, primingFor } from "../beats/priming";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -62,6 +64,7 @@ function open(node: string, onStart: (guess: string | null) => void = () => {}) 
       createElement(LessonPreview, {
         node,
         priming,
+        intro: introFor(node)!,
         strip: null,
         reducedMotion: true,
         onStart,
@@ -125,9 +128,9 @@ describe("the guess locks in on CHECK, without the answer", () => {
     expect(button(right.text).getAttribute("aria-pressed")).toBe("false");
     expect(button(wrong.text).getAttribute("aria-disabled")).toBe("true");
 
-    // CONTINUE goes on to the map, the guess is gone, and START hands on the pick.
+    // CONTINUE goes on to the intro, the guess is gone, and START hands on the pick.
     click(button("Continue"));
-    expect(host.textContent).toContain("The map of this lesson");
+    expect(host.textContent).toContain("Today you'll learn");
     expect(host.querySelector(".primer-guess")).toBeNull();
     click(button("Start lesson"));
     expect(onStart).toHaveBeenCalledWith(wrong.id);
@@ -139,7 +142,7 @@ describe("the guess locks in on CHECK, without the answer", () => {
     open("u1-x2", onStart);
     click(button(guess.options[0].text));
     click(button("Skip"));
-    expect(host.textContent).toContain("The map of this lesson");
+    expect(host.textContent).toContain("Today you'll learn");
     expect(host.querySelector(".primer-guess")).toBeNull();
     for (const option of guess.options) {
       expect(
@@ -153,22 +156,40 @@ describe("the guess locks in on CHECK, without the answer", () => {
   });
 });
 
-describe("the preview shows the map whole", () => {
-  it("draws every idea in order, linked from the last lesson, with nothing to place", () => {
-    const priming = primingFor("u1-kvt")!;
+describe("the intro replaces the map (owner, 4 Dec 2026)", () => {
+  it("lists today's items, says how it works, and draws no map", () => {
+    const intro = introFor("u1-kvt")!;
     open("u1-kvt");
     click(button("Skip"));
-    const chips = [...host.querySelectorAll(".primer-chain__chip")].map((chip) => chip.textContent);
-    expect(chips).toEqual(priming.ideas.map((idea) => idea.label));
-    expect(host.querySelector(".primer-chain__bridge")?.textContent).toContain("Last lesson");
-    expect(host.querySelector(".primer-pool")).toBeNull();
+    const items = [...host.querySelectorAll(".lesson-intro__learn li")].map((li) => li.textContent);
+    expect(items).toEqual([...intro.learn]);
+    expect(host.querySelector(".lesson-intro__how")?.textContent).toBe(intro.how);
+    expect(host.querySelector(".primer-chain")).toBeNull();
+    expect(host.textContent).not.toContain("The map of this lesson");
   });
 
-  it("opens on the map when the lesson has no guess", () => {
+  it("opens one refresher at a time from the keep-in-mind chips, and a second tap closes it", () => {
+    const intro = introFor("u1-kvt")!;
+    expect(intro.keep.length).toBeGreaterThanOrEqual(2);
+    open("u1-kvt");
+    click(button("Skip"));
+    const refresher = () => host.querySelector("#lesson-intro-refresher")?.textContent;
+    const [first, second] = intro.keep;
+    click(button(first.label));
+    expect(refresher()).toBe(first.line);
+    expect(button(first.label).getAttribute("aria-pressed")).toBe("true");
+    click(button(second.label));
+    expect(refresher()).toBe(second.line);
+    expect(button(first.label).getAttribute("aria-pressed")).toBe("false");
+    click(button(second.label));
+    expect(refresher()).not.toBe(second.line);
+  });
+
+  it("opens on the intro when the lesson has no guess", () => {
     const onStart = vi.fn();
     open("u1-ied", onStart);
     expect(host.querySelector(".primer-guess")).toBeNull();
-    expect(host.textContent).toContain("The map of this lesson");
+    expect(host.textContent).toContain("Today you'll learn");
     click(button("Start lesson"));
     expect(onStart).toHaveBeenCalledWith(null);
   });
@@ -183,7 +204,7 @@ describe("the recap closes the loop", () => {
     const guess = guessFor("u1-x2")!;
     const wrong = guess.options.find((option) => option.id !== guess.correctOptionId)!;
     recap("u1-x2", wrong.id);
-    expect(host.textContent).toContain("Here was your prediction");
+    expect(host.textContent).toContain("Your prediction from the start");
     expect(host.textContent).toContain("Still agree?");
     expect(host.querySelector("[data-answer-tray]")).toBeNull();
     // Only their own pick, and nothing says right or wrong yet.
@@ -218,7 +239,7 @@ describe("the recap closes the loop", () => {
     click(agree("No, I changed my mind"));
     expect(agree("Yes, I still agree").getAttribute("aria-pressed")).toBe("true");
     click(button("Continue"));
-    expect(host.textContent).toContain("Rebuild the map");
+    expect(host.textContent).toContain("Put today's ideas in order");
   });
 
   it("changing the mind on a wrong prediction is the right call, with the answer and feedback on request", () => {
@@ -230,7 +251,7 @@ describe("the recap closes the loop", () => {
     click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("right");
-    expect(tray?.textContent).toContain("Right to change your mind!");
+    expect(tray?.textContent).toContain("Right to change your mind");
     expect(tray?.textContent).toContain(right.text);
     // The why waits behind "Ask for feedback", closed until asked for.
     const ask = tray?.querySelector("details.answer-tray__more");
@@ -246,7 +267,7 @@ describe("the recap closes the loop", () => {
     click(button("Check"));
     const tray = host.querySelector("[data-answer-tray]");
     expect(tray?.getAttribute("data-answer-tray")).toBe("right");
-    expect(tray?.textContent).toContain("You called it!");
+    expect(tray?.textContent).toContain("You called it");
     expect(tray?.querySelector("details.answer-tray__more summary")?.textContent).toBe("Ask for feedback");
     expect(host.querySelectorAll(".primer-guess__option").length).toBe(1);
   });
@@ -281,7 +302,7 @@ describe("the recap closes the loop", () => {
   it("opens on the map when the guess was skipped", () => {
     recap("u1-kvt", null);
     expect(host.querySelector("[data-answer-tray]")).toBeNull();
-    expect(host.textContent).toContain("Rebuild the map");
+    expect(host.textContent).toContain("Put today's ideas in order");
   });
 
   it("refuses a chip out of turn, takes the right one, and finishes", () => {

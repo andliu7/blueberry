@@ -541,6 +541,145 @@ export const U5_POOLS: UnitPools = {
       "provenance": "scripts/u5_pools.py: Rule C: shift test on each alcohol's cation. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
+    {
+      "id": "u5-rx-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u5-rx-draw",
+          "node": "u5-roh-rx",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Draw the major product of 3-methylpentan-2-ol with HBr.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 30.0,
+                  "y1": 26.8,
+                  "x2": 50.0,
+                  "y2": 26.7
+                },
+                {
+                  "x1": 50.0,
+                  "y1": 26.7,
+                  "x2": 60.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 44.0,
+                  "x2": 50.0,
+                  "y2": 61.4
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 44.0,
+                  "x2": 80.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 80.0,
+                  "y1": 44.0,
+                  "x2": 90.0,
+                  "y2": 61.3
+                },
+                {
+                  "x1": 80.0,
+                  "y1": 44.0,
+                  "x2": 87.0,
+                  "y2": 31.8
+                }
+              ],
+              "labels": [
+                {
+                  "x": 85.5,
+                  "y": 31.6,
+                  "t": "OH",
+                  "size": 13,
+                  "anchor": "start"
+                }
+              ]
+            },
+            "name": "3-methylpentan-2-ol + HBr"
+          },
+          "answer": {
+            "smiles": "CCC(C)(Br)CC",
+            "inchi": "InChI=1S/C6H13Br/c1-4-6(3,7)5-2/h4-5H2,1-3H3",
+            "name": "3-bromo-3-methylpentane",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 94.6,
+                  "y1": 47.7,
+                  "x2": 77.3,
+                  "y2": 57.7
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 57.7,
+                  "x2": 60.0,
+                  "y2": 47.7
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 50.0,
+                  "y2": 30.3
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 67.0,
+                  "y2": 35.5
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 47.7,
+                  "x2": 42.7,
+                  "y2": 57.6
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 57.6,
+                  "x2": 25.4,
+                  "y2": 47.6
+                }
+              ],
+              "labels": [
+                {
+                  "x": 70.0,
+                  "y": 35.3,
+                  "t": "Br",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Water leaves and gives a 2° cation on C2. C3 holds an H and three carbons, so the H moves over and the cation becomes 3°. Bromide bonds to C3.",
+          "lookAt": "Find the cation, then check the carbon next door for an H that can move.",
+          "misses": [
+            {
+              "id": "noshift",
+              "inchi": "InChI=1S/C6H13Br/c1-4-5(2)6(3)7/h5-6H,4H2,1-3H3",
+              "smiles": "CCC(C)C(C)Br",
+              "name": "2-bromo-3-methylpentane",
+              "says": "Br where the OH was means the cation stayed on C2. A 2° cation next to a carbon with an H shifts first."
+            }
+          ]
+        }
+      },
+      "explanation": "Step 1: HBr protonates the OH and water leaves, giving a 2° cation on C2. Step 2: C3 next door carries an H, so a hydride shift makes a 3° cation on C3. Step 3: bromide bonds to C3, giving 3-bromo-3-methylpentane.",
+      "provenance": "scripts/u5_pools.py: Rule C: hydride shift to the 3° carbon, bromide on the final cation carbon (UNIT-5-PLAN u5-rx-draw). OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
   ],
   "u5-tosylate": [
     {
@@ -1327,6 +1466,163 @@ export const U5_POOLS: UnitPools = {
       "provenance": "scripts/u5_pools.py: Rule C: hydride shift to the tertiary carbon, E1 products ranked. OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Zaitsev: the most substituted alkene is major.",
       "placeholder": true
     },
+    {
+      "id": "u5-dh-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u5-dh-draw",
+          "node": "u5-dehydration",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Heat 2-methylcyclohexan-1-ol with H₂SO₄. Draw the major alkene.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 34.0,
+                  "y1": 64.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 51.3,
+                  "y1": 54.0,
+                  "x2": 68.6,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 68.6,
+                  "y1": 64.0,
+                  "x2": 86.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 54.0,
+                  "x2": 86.0,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 34.0,
+                  "x2": 68.7,
+                  "y2": 24.0
+                },
+                {
+                  "x1": 68.7,
+                  "y1": 24.0,
+                  "x2": 51.4,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 51.4,
+                  "y1": 34.0,
+                  "x2": 39.2,
+                  "y2": 27.0
+                },
+                {
+                  "x1": 51.4,
+                  "y1": 34.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 38.5,
+                  "y": 29.0,
+                  "t": "HO",
+                  "size": 13,
+                  "anchor": "end"
+                }
+              ]
+            },
+            "name": "2-methylcyclohexan-1-ol, H₂SO₄, heat"
+          },
+          "answer": {
+            "smiles": "CC1=CCCCC1",
+            "inchi": "InChI=1S/C7H12/c1-7-5-3-2-4-6-7/h5H,2-4,6H2,1H3",
+            "name": "1-methylcyclohex-1-ene",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 34.0,
+                  "y1": 64.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 51.3,
+                  "y1": 54.0,
+                  "x2": 51.4,
+                  "y2": 34.0,
+                  "order": 2
+                },
+                {
+                  "x1": 51.4,
+                  "y1": 34.0,
+                  "x2": 68.7,
+                  "y2": 24.0
+                },
+                {
+                  "x1": 68.7,
+                  "y1": 24.0,
+                  "x2": 86.0,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 34.0,
+                  "x2": 86.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 54.0,
+                  "x2": 68.6,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 68.6,
+                  "y1": 64.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "The C=C ends up on the ring carbon that carries the methyl. With three carbons on it, that C=C is the most substituted.",
+          "lookAt": "Make the cation, then pick the C=C with the most carbons on it.",
+          "misses": [
+            {
+              "id": "ring3",
+              "inchi": "InChI=1S/C7H12/c1-7-5-3-2-4-6-7/h3,5,7H,2,4,6H2,1H3",
+              "smiles": "CC1C=CCCC1",
+              "name": "3-methylcyclohex-1-ene",
+              "says": "This C=C has only two carbons on it. The C=C beside the methyl carbon carries three, so it wins."
+            },
+            {
+              "id": "exo",
+              "inchi": "InChI=1S/C7H12/c1-7-5-3-2-4-6-7/h1-6H2",
+              "smiles": "C=C1CCCCC1",
+              "name": "methylidenecyclohexane",
+              "says": "Losing an H from the CH₃ gives this C=C, with two carbons on it. Losing one from the ring gives three."
+            }
+          ]
+        }
+      },
+      "explanation": "Step 1: acid protonates the OH and water leaves, giving a 2° cation on C1. Step 2: the H on C2 can move over, giving a 3° cation on C2. Step 3: an H leaves from a carbon beside the cation. Losing it from the ring makes the C=C with three carbons on it, 1-methylcyclohexene, the major alkene.",
+      "provenance": "scripts/u5_pools.py: Rules C and E: the E1 set with and without the hydride shift, ranked by Zaitsev (UNIT-5-PLAN u5-dh-draw). OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: Zaitsev: the most substituted alkene is major.",
+      "placeholder": true
+    },
   ],
   "u5-oxidation": [
     {
@@ -1679,6 +1975,147 @@ export const U5_POOLS: UnitPools = {
       },
       "explanation": "A secondary carbinol carbon has only one H to lose. That is why ketones come from secondary alcohols, whatever the oxidant.",
       "provenance": "scripts/u5_pools.py: Rule O applied to each alcohol, product class read by SMARTS. OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-ox-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u5-ox-draw",
+          "node": "u5-oxidation",
+          "conceptIds": [
+            "oxidation_state_ladder"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Jones reagent (CrO₃, H₂SO₄, water) oxidises 3-methylbutan-1-ol. Draw the product.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 94.6,
+                  "y1": 59.0,
+                  "x2": 77.3,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 49.0,
+                  "x2": 77.3,
+                  "y2": 29.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 49.0,
+                  "x2": 60.0,
+                  "y2": 59.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 59.0,
+                  "x2": 42.7,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 49.0,
+                  "x2": 30.6,
+                  "y2": 56.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 29.9,
+                  "y": 64.0,
+                  "t": "HO",
+                  "size": 13,
+                  "anchor": "end"
+                }
+              ]
+            },
+            "name": "3-methylbutan-1-ol + Jones reagent"
+          },
+          "answer": {
+            "smiles": "CC(C)CC(=O)O",
+            "inchi": "InChI=1S/C5H10O2/c1-4(2)3-5(6)7/h4H,3H2,1-2H3,(H,6,7)",
+            "name": "3-methylbutanoic acid",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.4,
+                  "y1": 59.0,
+                  "x2": 42.7,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 49.0,
+                  "x2": 42.7,
+                  "y2": 29.0
+                },
+                {
+                  "x1": 42.7,
+                  "y1": 49.0,
+                  "x2": 60.0,
+                  "y2": 59.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 59.0,
+                  "x2": 77.3,
+                  "y2": 49.0
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 49.0,
+                  "x2": 77.3,
+                  "y2": 35.0,
+                  "order": 2
+                },
+                {
+                  "x1": 77.3,
+                  "y1": 49.0,
+                  "x2": 89.4,
+                  "y2": 56.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 77.3,
+                  "y": 34.0,
+                  "t": "O",
+                  "size": 13
+                },
+                {
+                  "x": 90.1,
+                  "y": 64.0,
+                  "t": "OH",
+                  "size": 13,
+                  "anchor": "start"
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "A 1° alcohol goes to the aldehyde first. In water the aldehyde forms a hydrate, which is oxidised again to the acid.",
+          "lookAt": "Count how many times the C-OH carbon can be oxidised in water.",
+          "misses": [
+            {
+              "id": "ald",
+              "inchi": "InChI=1S/C5H10O/c1-5(2)3-4-6/h4-5H,3H2,1-2H3",
+              "smiles": "CC(C)CC=O",
+              "name": "3-methylbutanal",
+              "says": "The aldehyde is where PCC or a Swern stops. Jones runs in water, so it carries on to the acid."
+            }
+          ]
+        }
+      },
+      "explanation": "Step 1: Jones takes the 1° alcohol to the aldehyde. Step 2: water adds to the C=O, giving a hydrate with an H still on that carbon. Step 3: Jones oxidises the hydrate, so the product is 3-methylbutanoic acid.",
+      "provenance": "scripts/u5_pools.py: Rule O: a strong oxidant in water goes on to the acid (UNIT-5-PLAN u5-ox-draw). OpenStax Organic Chemistry 17.7 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
@@ -5147,6 +5584,131 @@ export const U5_POOLS: UnitPools = {
       "provenance": "scripts/u5_pools.py: Rule M: OR to the alkene carbon with more carbon neighbours. OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
+    {
+      "id": "u5-am-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u5-am-draw",
+          "node": "u5-alkoxymerc",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "3-Methylbut-1-ene: Hg(OAc)₂ in ethanol, then NaBH₄. Draw the product.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 80.0,
+                  "y1": 26.6,
+                  "x2": 70.0,
+                  "y2": 44.0,
+                  "order": 2
+                },
+                {
+                  "x1": 70.0,
+                  "y1": 44.0,
+                  "x2": 50.0,
+                  "y2": 44.0
+                },
+                {
+                  "x1": 50.0,
+                  "y1": 44.0,
+                  "x2": 40.1,
+                  "y2": 61.4
+                },
+                {
+                  "x1": 50.0,
+                  "y1": 44.0,
+                  "x2": 40.0,
+                  "y2": 26.7
+                }
+              ]
+            },
+            "name": "3-methylbut-1-ene, Hg(OAc)₂, CH₃CH₂OH, then NaBH₄"
+          },
+          "answer": {
+            "smiles": "CCOC(C)C(C)C",
+            "inchi": "InChI=1S/C7H16O/c1-5-8-7(4)6(2)3/h6-7H,5H2,1-4H3",
+            "name": "2-ethoxy-3-methylbutane",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 18.0,
+                  "y1": 39.2,
+                  "x2": 34.8,
+                  "y2": 48.9
+                },
+                {
+                  "x1": 34.8,
+                  "y1": 48.9,
+                  "x2": 46.6,
+                  "y2": 42.1
+                },
+                {
+                  "x1": 56.6,
+                  "y1": 42.1,
+                  "x2": 68.4,
+                  "y2": 48.9
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 48.9,
+                  "x2": 68.4,
+                  "y2": 68.3
+                },
+                {
+                  "x1": 68.4,
+                  "y1": 48.9,
+                  "x2": 85.2,
+                  "y2": 39.1
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 39.1,
+                  "x2": 102.0,
+                  "y2": 48.8
+                },
+                {
+                  "x1": 85.2,
+                  "y1": 39.1,
+                  "x2": 85.2,
+                  "y2": 19.7
+                }
+              ],
+              "labels": [
+                {
+                  "x": 51.6,
+                  "y": 44.2,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Mercury bridges both alkene carbons, so no cation forms and nothing shifts. Ethanol adds to the more substituted carbon, C2.",
+          "lookAt": "Ask whether a free cation ever forms. If not, the skeleton stays as drawn.",
+          "misses": [
+            {
+              "id": "shift",
+              "inchi": "InChI=1S/C7H16O/c1-5-7(3,4)8-6-2/h5-6H2,1-4H3",
+              "smiles": "CCOC(C)(C)CC",
+              "name": "2-ethoxy-2-methylbutane",
+              "says": "That ether needs an H to shift to a 3° cation, which happens with acid. Mercury makes no free cation, so nothing shifts."
+            }
+          ]
+        }
+      },
+      "explanation": "Step 1: Hg²⁺ bridges C1 and C2, so no free cation forms. Step 2: ethanol attacks C2, the carbon that holds more of the + charge. Step 3: NaBH₄ swaps the mercury for H. The skeleton is unchanged: 2-ethoxy-3-methylbutane.",
+      "provenance": "scripts/u5_pools.py: Rule M without a shift (mercurinium bridge); the acid route's shifted ether is the miss (UNIT-5-PLAN u5-am-draw). OpenStax Organic Chemistry 18.2 (CC BY-NC-SA) is the named check, not yet read against this draft. Rests on an authored convention: the mercurinium ion does not rearrange.",
+      "placeholder": true
+    },
   ],
   "u5-cleavage": [
     {
@@ -5460,6 +6022,163 @@ export const U5_POOLS: UnitPools = {
       },
       "explanation": "Iodide opens the protonated ring at one CH₂, and the other end keeps the oxygen as an OH. Turning that OH into I would take a second equivalent of HI, so with one you stop at the iodo alcohol.",
       "provenance": "scripts/u5_pools.py: Rule X, one equivalent, on a ring. OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-cl-draw",
+      "item": {
+        "kind": "draw",
+        "beat": {
+          "kind": "draw",
+          "id": "u5-cl-draw",
+          "node": "u5-cleavage",
+          "conceptIds": [
+            "conjugate_base_stability_argument"
+          ],
+          "levels": [
+            3
+          ],
+          "prompt": "Methoxycyclohexane meets one equivalent of HI. Draw the product that keeps the ring.",
+          "visual": {
+            "kind": "structure",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 25.4,
+                  "y1": 54.1,
+                  "x2": 37.5,
+                  "y2": 61.1
+                },
+                {
+                  "x1": 47.9,
+                  "y1": 61.0,
+                  "x2": 60.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 60.0,
+                  "y1": 54.0,
+                  "x2": 77.4,
+                  "y2": 63.9
+                },
+                {
+                  "x1": 77.4,
+                  "y1": 63.9,
+                  "x2": 94.6,
+                  "y2": 53.9
+                },
+                {
+                  "x1": 94.6,
+                  "y1": 53.9,
+                  "x2": 94.6,
+                  "y2": 33.9
+                },
+                {
+                  "x1": 94.6,
+                  "y1": 33.9,
+                  "x2": 77.2,
+                  "y2": 23.9
+                },
+                {
+                  "x1": 77.2,
+                  "y1": 23.9,
+                  "x2": 59.9,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 59.9,
+                  "y1": 34.0,
+                  "x2": 60.0,
+                  "y2": 54.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 42.7,
+                  "y": 69.1,
+                  "t": "O",
+                  "size": 13
+                }
+              ]
+            },
+            "name": "methoxycyclohexane + 1 equiv HI"
+          },
+          "answer": {
+            "smiles": "OC1CCCCC1",
+            "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2",
+            "name": "cyclohexan-1-ol",
+            "figure": {
+              "bonds": [
+                {
+                  "x1": 39.2,
+                  "y1": 61.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 51.3,
+                  "y1": 54.0,
+                  "x2": 51.4,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 51.4,
+                  "y1": 34.0,
+                  "x2": 68.7,
+                  "y2": 24.0
+                },
+                {
+                  "x1": 68.7,
+                  "y1": 24.0,
+                  "x2": 86.0,
+                  "y2": 34.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 34.0,
+                  "x2": 86.0,
+                  "y2": 54.0
+                },
+                {
+                  "x1": 86.0,
+                  "y1": 54.0,
+                  "x2": 68.6,
+                  "y2": 64.0
+                },
+                {
+                  "x1": 68.6,
+                  "y1": 64.0,
+                  "x2": 51.3,
+                  "y2": 54.0
+                }
+              ],
+              "labels": [
+                {
+                  "x": 38.5,
+                  "y": 69.0,
+                  "t": "HO",
+                  "size": 13,
+                  "anchor": "end"
+                }
+              ]
+            }
+          },
+          "stereo": false,
+          "why": "Iodide attacks the CH₃ carbon, the less crowded side, by SN2. The O stays on the ring as an OH, and CH₃I is the other product.",
+          "lookAt": "Find the less crowded carbon on the O. That is the one iodide attacks.",
+          "misses": [
+            {
+              "id": "start",
+              "inchi": "InChI=1S/C7H14O/c1-8-7-5-3-2-4-6-7/h7H,2-6H2,1H3",
+              "smiles": "COC1CCCCC1",
+              "name": "methoxycyclohexane",
+              "says": "That is the ether you started with. One HI cuts the C-O bond to CH₃, so the ring carbon keeps an OH."
+            }
+          ]
+        }
+      },
+      "explanation": "Step 1: HI protonates the ether O. Step 2: iodide attacks the less crowded carbon, the CH₃, from behind. Step 3: the C-O bond to CH₃ breaks, so the ring keeps its O as cyclohexanol, and CH₃I forms.",
+      "provenance": "scripts/u5_pools.py: Rule X: SN2 at the methyl C-O with one equivalent of HI (UNIT-5-PLAN u5-cl-draw). OpenStax Organic Chemistry 18.3 (CC BY-NC-SA) is the named check, not yet read against this draft.",
       "placeholder": true
     },
   ],
@@ -5784,6 +6503,46 @@ export const U5_POOLS: UnitPools = {
     },
   ],
   "u5-pinacol": [
+    {
+      "id": "u5-pn-worked",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-pn-worked",
+          "node": "u5-pinacol",
+          "conceptIds": [
+            "carbocation_rearrangement"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Worked example. 2-Methylbutane-1,2-diol is heated with H₂SO₄. Pick the product.",
+          "brief": "First step: decide which OH leaves: the one whose carbon has more carbon neighbours.",
+          "correctOptionId": "ald",
+          "options": [
+            {
+              "id": "ald",
+              "text": "2-Methylbutanal",
+              "why": "The 3° OH leaves, an H moves over from the CH₂OH carbon, and that carbon's OH becomes C=O. It keeps one H, so it is an aldehyde."
+            },
+            {
+              "id": "ene",
+              "text": "2-Methylbut-2-en-1-ol",
+              "why": "Losing an H+ from the cation's other side gives this alkene. Here the O on the next carbon pushes in instead, which gives the C=O."
+            },
+            {
+              "id": "ket",
+              "text": "Pentan-3-one",
+              "why": "That would need the 1° OH to leave first, which gives a 1° cation. The OH on the 3° carbon is the one that leaves."
+            }
+          ]
+        }
+      },
+      "explanation": "Worked example. Step 1: acid protonates an OH, and the one on the 3° carbon leaves as water, giving a 3° cation. Step 2: the carbon next door carries only H atoms and its OH, so an H moves over with its pair. Step 3: the + now sits on the carbon with the OH, and the O's lone pair makes a C=O. Step 4: H+ comes off the O. That carbon keeps one H, so the product is 2-methylbutanal.",
+      "provenance": "scripts/u5_pools.py: Rule R: the OH on the carbon with more carbon neighbours leaves; only H can move from the next carbon, so no migratory aptitude is needed (the plan's own species needs one, plan ASK). OpenStax Organic Chemistry 17.6 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
     {
       "id": "u5-pn-meet",
       "item": {
@@ -6999,10 +7758,11 @@ export const U5_POOLS: UnitPools = {
               ],
               "labels": [
                 {
-                  "x": 30.0,
+                  "x": 34.5,
                   "y": 66.3,
-                  "t": "OH",
-                  "size": 13
+                  "t": "HO",
+                  "size": 13,
+                  "anchor": "end"
                 }
               ]
             },
@@ -8027,6 +8787,242 @@ export const U5_POOLS: UnitPools = {
       "placeholder": true
     },
   ],
+  "u5-sharpless": [
+    {
+      "id": "u5-sh-meet",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sh-meet",
+          "node": "u5-sharpless",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            0
+          ],
+          "prompt": "Sharpless epoxidation is built for one kind of alkene. Find the substrate it is built for.",
+          "correctOptionId": "allyl",
+          "options": [
+            {
+              "id": "allyl",
+              "text": "(E)-But-2-en-1-ol",
+              "why": "Its OH sits on the carbon right next to the C=C. That makes it an allylic alcohol, the substrate this method is built for."
+            },
+            {
+              "id": "homo",
+              "text": "But-3-en-1-ol",
+              "why": "Here the OH is two carbons from the C=C. Alcohols like this react much slower, with less control over which mirror image forms."
+            },
+            {
+              "id": "plain",
+              "text": "(E)-But-2-ene",
+              "why": "With no OH there is nothing to bind the titanium, so the method has nothing to hold on to."
+            }
+          ]
+        }
+      },
+      "explanation": "Sharpless epoxidation works on allylic alcohols: an OH on the carbon right next to a C=C. The OH binds the titanium, which then hands an O to that nearby C=C.",
+      "provenance": "scripts/u5_pools.py: allylic C=C found by SMARTS on each; the need for the allylic OH is cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-sh-centres",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sh-centres",
+          "node": "u5-sharpless",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Sharpless turns (E)-hex-2-en-1-ol into an epoxy alcohol. Count its stereocentres.",
+          "correctOptionId": "two",
+          "options": [
+            {
+              "id": "none",
+              "text": "None",
+              "why": "The ring carbons are sp³ now, each with four different groups, so both are stereocentres."
+            },
+            {
+              "id": "two",
+              "text": "Two",
+              "why": "Both carbons of the old C=C now have four different groups: the ring O, the other ring carbon, H, and a chain."
+            },
+            {
+              "id": "one",
+              "text": "One",
+              "why": "Look at both ring carbons. Each carries an H, a chain, the O and the other ring carbon."
+            }
+          ]
+        }
+      },
+      "explanation": "Both alkene carbons become sp³ ring carbons, each with four different groups. That is two new stereocentres, so the product can form as two mirror images.",
+      "provenance": "scripts/u5_pools.py: RDKit stereocentre count, product minus start: 2. OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-sh-geraniol",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sh-geraniol",
+          "node": "u5-sharpless",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Geraniol has two C=C. Sharpless epoxidation reacts with one. Pick the product.",
+          "correctOptionId": "near",
+          "options": [
+            {
+              "id": "both",
+              "text": "Both C=C epoxidised",
+              "why": "Only one C=C has an OH beside it, so only one is reached."
+            },
+            {
+              "id": "near",
+              "text": "Epoxide beside the CH₂OH",
+              "why": "The OH binds the titanium, so the O goes to the C=C right next to it. The far C=C is left alone."
+            },
+            {
+              "id": "far",
+              "text": "Epoxide at the far end",
+              "why": "mCPBA can reach that C=C, but Sharpless works through the OH, and this C=C is four carbons from it."
+            }
+          ]
+        }
+      },
+      "explanation": "Sharpless epoxidation reacts only with the allylic C=C, the one next to the OH, because the OH holds the titanium beside it. The other C=C in geraniol stays.",
+      "provenance": "scripts/u5_pools.py: the allylic C=C found by SMARTS and epoxidised by a graph edit (stereo left out of the drawing); cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-sh-why-oh",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sh-why-oh",
+          "node": "u5-sharpless",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "Explain why Sharpless epoxidation skips a C=C that is far from the OH.",
+          "correctOptionId": "ti",
+          "options": [
+            {
+              "id": "ti",
+              "text": "The OH holds Ti beside the near C=C",
+              "why": "The OH bonds to titanium, which carries the peroxide. The O is handed to the C=C within reach, the one next to the OH."
+            },
+            {
+              "id": "rich",
+              "text": "The near C=C is more electron rich",
+              "why": "It is the reverse. The OH pulls electrons from the near C=C, so mCPBA prefers the far one. Sharpless still picks the near C=C because the OH holds the Ti there."
+            },
+            {
+              "id": "space",
+              "text": "The far C=C is too crowded",
+              "why": "The far C=C is no more crowded than the near one. It is simply out of the titanium's reach."
+            }
+          ]
+        }
+      },
+      "explanation": "The allylic OH bonds to the titanium, and the titanium holds the peroxide. Only the C=C right next to the OH can take the O.",
+      "provenance": "scripts/u5_pools.py: a reason, cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-sh-vs-mcpba",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sh-vs-mcpba",
+          "node": "u5-sharpless",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "mCPBA and a Sharpless run both epoxidise (E)-hex-2-en-1-ol. Pick what Sharpless changes.",
+          "correctOptionId": "one",
+          "options": [
+            {
+              "id": "one",
+              "text": "Mostly one mirror image forms",
+              "why": "mCPBA reaches both faces equally, giving both mirror images 50:50. The chiral tartrate makes one face win."
+            },
+            {
+              "id": "cis",
+              "text": "The epoxide comes out cis",
+              "why": "Both reagents add the O in one step, so the trans C=C gives a trans epoxide either way."
+            },
+            {
+              "id": "diol",
+              "text": "A diol forms in place of the epoxide",
+              "why": "Sharpless stops at the epoxide, as mCPBA does. A diol needs water and acid or base later."
+            }
+          ]
+        }
+      },
+      "explanation": "Both give the same trans epoxy alcohol. mCPBA adds to either face, so it gives a 50:50 pair of mirror images. The chiral tartrate makes one face react much faster, so one mirror image dominates.",
+      "provenance": "scripts/u5_pools.py: mCPBA set from both faces in 3D: enantiomers, the same pair as the allylic epoxidation; the one-enantiomer outcome is cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+    {
+      "id": "u5-sh-tartrate",
+      "item": {
+        "kind": "mcq",
+        "beat": {
+          "kind": "mcq",
+          "id": "u5-sh-tartrate",
+          "node": "u5-sharpless",
+          "conceptIds": [
+            "syn_addition_geometry"
+          ],
+          "levels": [
+            1
+          ],
+          "prompt": "One tartrate gives the epoxide drawn. Now use the mirror-image tartrate. Pick the product.",
+          "correctOptionId": "mirror",
+          "options": [
+            {
+              "id": "mirror",
+              "text": "The mirror image",
+              "why": "A mirror-image catalyst does everything in mirror image, so it attacks the other face. Both wedges flip."
+            },
+            {
+              "id": "same",
+              "text": "The same epoxide",
+              "why": "The tartrate decides which face the O comes from. Swapping it swaps the face."
+            },
+            {
+              "id": "cis",
+              "text": "A cis epoxide",
+              "why": "The C=C was trans, and the O adds in one step, so the epoxide stays trans. Only the face changes."
+            }
+          ]
+        }
+      },
+      "explanation": "The tartrate's hand sets which face of the C=C takes the O. The mirror-image tartrate picks the other face, so the product is the mirror image of the one drawn: both wedges swap.",
+      "provenance": "scripts/u5_pools.py: both faces in 3D, configurations read back; the mirror image computed by RDKit; names by OPSIN round trip; which tartrate gives which face is not claimed; cited: T. Katsuki, K. B. Sharpless, J. Am. Chem. Soc. 1980, 102, 5974 (Ti(OiPr)4, a dialkyl tartrate and TBHP epoxidise allylic alcohols, the OH being essential, with high ee; the tartrate's hand sets the face); T. Katsuki, V. S. Martin, Org. React. 1996, 48, 1 (review; the allylic C=C of geraniol is taken selectively). OpenStax Organic Chemistry 18.5 (CC BY-NC-SA) is the named check, not yet read against this draft.",
+      "placeholder": true
+    },
+  ],
 };
 
 /** Ladders and boards drafted for the checkpoint. Nothing plays them yet: see the header. */
@@ -8229,6 +9225,38 @@ export const U5_UNWIRED: UnitPools = {
   ],
 };
 
+/** The Unit 5 exam's 20 chosen entries (UNIT-5-PLAN, 5 Dec 2026), one list per stage, never a side quest. */
+export const U5_EXAM_SOURCES: readonly (readonly string[])[] = Object.freeze([
+  [
+    "u5-rx-shift",
+    "u5-dh-pocl3",
+    "u5-qa-space-u2-keq",
+    "u5-ts-two-step",
+    "u5-dh-hshift"
+  ],
+  [
+    "u5-ox-why-hydrate",
+    "u5-wl-why-e2",
+    "u5-pg-why-acid",
+    "u5-wl-ring",
+    "u5-pg-orthogonal"
+  ],
+  [
+    "u5-cl-sn1",
+    "u5-am-acid",
+    "u5-ep-select",
+    "u5-qc-space-ox",
+    "u5-ep-draw"
+  ],
+  [
+    "u5-ea-ring",
+    "u5-eb-stereo",
+    "u5-ad-same",
+    "u5-qd-space-dh",
+    "u5-syn-open-ox"
+  ]
+]);
+
 /** The drawing beside each MCQ, keyed by beat id. */
 export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
   "u5-rx-meet": {
@@ -8262,10 +9290,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -8303,10 +9332,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8343,10 +9373,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 70.1,
+          "x": 65.6,
           "y": 35.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -8389,10 +9420,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 40.0,
+          "x": 44.5,
           "y": 31.7,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8435,10 +9467,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 40.0,
+          "x": 44.5,
           "y": 31.7,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8481,10 +9514,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 20.0,
+          "x": 24.5,
           "y": 31.6,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8521,10 +9555,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8561,10 +9596,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -8602,10 +9638,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8730,10 +9767,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8875,10 +9913,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 69.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8933,10 +9972,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 69.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -8979,10 +10019,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 35.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -9043,10 +10084,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 32.8,
+          "x": 37.3,
           "y": 51.1,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -9187,10 +10229,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -9251,10 +10294,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -9285,10 +10329,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 54.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -9325,10 +10370,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -9365,10 +10411,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -9405,10 +10452,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 70.1,
+          "x": 65.6,
           "y": 35.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -9469,10 +10517,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.7,
+          "x": 90.2,
           "y": 39.1,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -9527,10 +10576,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 69.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -9705,10 +10755,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 100.0,
+          "x": 95.5,
           "y": 66.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         },
         {
           "x": 20.0,
@@ -9819,10 +10870,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -9859,10 +10911,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -9993,10 +11046,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 100.0,
+          "x": 95.5,
           "y": 66.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         },
         {
           "x": 20.0,
@@ -10057,10 +11111,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 69.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -10586,10 +11641,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 69.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
           "x": 34.0,
@@ -11861,10 +12917,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -11902,10 +12959,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -11942,10 +13000,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -11988,10 +13047,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 20.0,
+          "x": 24.5,
           "y": 31.6,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -12034,10 +13094,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 40.0,
+          "x": 44.5,
           "y": 31.7,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -12092,10 +13153,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 69.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -12132,10 +13194,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -12190,10 +13253,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 69.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -12236,10 +13300,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 35.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -12323,10 +13388,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 20.0,
+          "x": 24.5,
           "y": 31.6,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -12396,10 +13462,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 18.0,
+          "x": 22.5,
           "y": 68.5,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -12958,16 +14025,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 80.0,
+          "x": 75.5,
           "y": 31.6,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         },
         {
-          "x": 40.0,
+          "x": 44.5,
           "y": 66.4,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -13028,16 +14097,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 69.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -13092,10 +14163,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 72.6,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -13126,16 +14198,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 86.0,
+          "x": 81.5,
           "y": 44.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         },
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 54.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -13202,16 +14276,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 87.2,
+          "x": 82.7,
           "y": 46.9,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         },
         {
-          "x": 84.8,
+          "x": 80.3,
           "y": 73.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -13287,16 +14363,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 102.0,
+          "x": 97.5,
           "y": 65.2,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         },
         {
-          "x": 83.4,
+          "x": 78.9,
           "y": 32.9,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -13351,16 +14429,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 71.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
-          "x": 61.4,
+          "x": 56.9,
           "y": 26.7,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -13415,16 +14495,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 71.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
-          "x": 61.4,
+          "x": 56.9,
           "y": 26.7,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -13467,16 +14549,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 35.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 52.7,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -13519,16 +14603,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 35.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 52.7,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -13619,16 +14705,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 60.8,
+          "x": 56.3,
           "y": 70.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         },
         {
-          "x": 59.2,
+          "x": 63.7,
           "y": 27.6,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -13683,16 +14771,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 71.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
-          "x": 61.4,
+          "x": 56.9,
           "y": 26.7,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -13717,10 +14807,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 54.0,
-          "t": "SH",
-          "size": 13
+          "t": "HS",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -13924,10 +15015,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 54.0,
-          "t": "SH",
-          "size": 13
+          "t": "HS",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -14055,10 +15147,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 22.2,
+          "x": 26.7,
           "y": 74.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -14107,10 +15200,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 70.0,
+          "x": 65.5,
           "y": 35.3,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -14153,10 +15247,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 25.4,
+          "x": 29.9,
           "y": 64.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -14252,10 +15347,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 18.0,
+          "x": 22.5,
           "y": 63.6,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -14532,10 +15628,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 26.9,
+          "x": 31.4,
           "y": 56.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -14715,16 +15812,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 38.4,
+          "x": 42.9,
           "y": 68.8,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
-          "x": 81.6,
+          "x": 77.1,
           "y": 73.5,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -14801,10 +15900,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 70.1,
+          "x": 65.6,
           "y": 35.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -14847,10 +15947,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 40.0,
+          "x": 44.5,
           "y": 31.7,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -14888,10 +15989,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 29.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -15014,10 +16116,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 70.1,
+          "x": 65.6,
           "y": 35.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -15106,10 +16209,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 70.1,
+          "x": 65.6,
           "y": 35.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -15146,10 +16250,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -15174,10 +16279,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 42.7,
+          "x": 47.2,
           "y": 54.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -15260,10 +16366,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 100.0,
+          "x": 95.5,
           "y": 66.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         },
         {
           "x": 20.0,
@@ -15503,10 +16610,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -15543,10 +16651,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 94.6,
+          "x": 90.1,
           "y": 54.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -15707,10 +16816,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
           "size": 13
         },
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 72.6,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -15765,16 +16875,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 58.6,
+          "x": 63.1,
           "y": 71.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         },
         {
-          "x": 61.4,
+          "x": 56.9,
           "y": 26.7,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -15831,10 +16943,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 81.6,
+          "x": 77.1,
           "y": 73.5,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -16163,10 +17276,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -16306,10 +17420,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 35.5,
+            "x": 40.0,
             "y": 66.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -16365,16 +17480,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 38.4,
+            "x": 42.9,
             "y": 68.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 81.6,
+            "x": 77.1,
             "y": 73.5,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -16424,10 +17541,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 35.5,
+          "x": 40.0,
           "y": 66.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -16471,10 +17589,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 31.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -16545,10 +17664,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 70.0,
+          "x": 65.5,
           "y": 49.0,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -16610,10 +17730,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 90.1,
+            "x": 85.6,
             "y": 27.7,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -16681,16 +17802,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 31.1,
+            "x": 35.6,
             "y": 70.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 28.5,
+            "x": 33.0,
             "y": 32.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -16832,10 +17955,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 20.0,
+          "x": 24.5,
           "y": 66.4,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -16885,10 +18009,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 50.0,
+            "x": 54.5,
             "y": 66.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -16997,10 +18122,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 93.5,
+          "x": 89.0,
           "y": 30.1,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -17038,10 +18164,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -17077,10 +18204,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH_2",
-            "size": 13
+            "t": "H_2O",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 55.7,
@@ -17154,10 +18282,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 84.8,
+          "x": 80.3,
           "y": 73.4,
           "t": "OH",
-          "size": 13
+          "size": 13,
+          "anchor": "start"
         }
       ]
     },
@@ -17195,10 +18324,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 40.0,
+          "x": 44.5,
           "y": 31.7,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -17332,10 +18462,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 18.0,
+          "x": 22.5,
           "y": 27.3,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -17460,10 +18591,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 18.0,
+          "x": 22.5,
           "y": 68.5,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -17710,10 +18842,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 34.0,
+          "x": 38.5,
           "y": 49.0,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -18011,10 +19144,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 38.4,
+            "x": 42.9,
             "y": 68.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 81.6,
@@ -18076,10 +19210,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 38.4,
+            "x": 42.9,
             "y": 68.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 81.6,
@@ -18406,10 +19541,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ],
       "labels": [
         {
-          "x": 36.0,
+          "x": 40.5,
           "y": 42.1,
-          "t": "OH",
-          "size": 13
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
         }
       ]
     },
@@ -18447,10 +19583,11 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 94.6,
@@ -18504,16 +19641,18 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 73.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -18609,6 +19748,475 @@ export const U5_VISUALS: Readonly<Record<string, McqVisual>> = {
       ]
     },
     "name": "(Z)-pent-2-ene, mCPBA, then H₃O⁺"
+  },
+  "u5-pn-worked": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 94.6,
+          "y1": 47.7,
+          "x2": 77.3,
+          "y2": 57.7
+        },
+        {
+          "x1": 77.3,
+          "y1": 57.7,
+          "x2": 60.0,
+          "y2": 47.7
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 50.0,
+          "y2": 30.3
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 67.0,
+          "y2": 35.5
+        },
+        {
+          "x1": 60.0,
+          "y1": 47.7,
+          "x2": 42.7,
+          "y2": 57.6
+        },
+        {
+          "x1": 42.7,
+          "y1": 57.6,
+          "x2": 30.6,
+          "y2": 50.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 65.5,
+          "y": 35.3,
+          "t": "OH",
+          "size": 13,
+          "anchor": "start"
+        },
+        {
+          "x": 29.9,
+          "y": 52.6,
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "2-methylbutane-1,2-diol, H₂SO₄, heat"
+  },
+  "u5-sh-meet": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 58.6,
+          "y1": 30.3,
+          "x2": 68.7,
+          "y2": 47.7
+        },
+        {
+          "x1": 68.7,
+          "y1": 47.7,
+          "x2": 78.6,
+          "y2": 30.3
+        },
+        {
+          "x1": 68.7,
+          "y1": 47.7,
+          "x2": 86.0,
+          "y2": 57.6
+        },
+        {
+          "x1": 68.7,
+          "y1": 47.7,
+          "x2": 56.5,
+          "y2": 54.7
+        },
+        {
+          "x1": 46.1,
+          "y1": 54.7,
+          "x2": 39.2,
+          "y2": 50.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 51.3,
+          "y": 62.7,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 38.5,
+          "y": 52.7,
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "TBHP, the O source, with Ti(OiPr)₄ and (+)-DET"
+  },
+  "u5-sh-centres": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 24.7,
+          "x2": 35.3,
+          "y2": 24.7
+        },
+        {
+          "x1": 35.3,
+          "y1": 24.7,
+          "x2": 43.9,
+          "y2": 39.7
+        },
+        {
+          "x1": 43.9,
+          "y1": 39.7,
+          "x2": 61.2,
+          "y2": 39.7
+        },
+        {
+          "x1": 61.2,
+          "y1": 39.7,
+          "x2": 71.6,
+          "y2": 33.6
+        },
+        {
+          "x1": 76.1,
+          "y1": 36.2,
+          "x2": 76.1,
+          "y2": 48.3
+        },
+        {
+          "x1": 76.1,
+          "y1": 48.3,
+          "x2": 84.7,
+          "y2": 63.3
+        },
+        {
+          "x1": 84.7,
+          "y1": 63.3,
+          "x2": 96.8,
+          "y2": 63.3
+        },
+        {
+          "x1": 76.1,
+          "y1": 48.3,
+          "x2": 61.2,
+          "y2": 39.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 76.1,
+          "y": 36.1,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 97.5,
+          "y": 68.3,
+          "t": "OH",
+          "size": 13,
+          "anchor": "start"
+        }
+      ]
+    },
+    "name": "the epoxy alcohol"
+  },
+  "u5-sh-geraniol": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 44.0,
+          "x2": 95.0,
+          "y2": 56.1
+        },
+        {
+          "x1": 95.0,
+          "y1": 56.1,
+          "x2": 102.0,
+          "y2": 68.2
+        },
+        {
+          "x1": 95.0,
+          "y1": 56.1,
+          "x2": 81.0,
+          "y2": 56.1,
+          "order": 2
+        },
+        {
+          "x1": 81.0,
+          "y1": 56.1,
+          "x2": 74.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 60.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 44.0,
+          "x2": 53.0,
+          "y2": 31.9
+        },
+        {
+          "x1": 53.0,
+          "y1": 31.9,
+          "x2": 60.0,
+          "y2": 19.8
+        },
+        {
+          "x1": 53.0,
+          "y1": 31.9,
+          "x2": 39.0,
+          "y2": 31.9,
+          "order": 2
+        },
+        {
+          "x1": 39.0,
+          "y1": 31.9,
+          "x2": 32.0,
+          "y2": 19.8
+        },
+        {
+          "x1": 32.0,
+          "y1": 19.8,
+          "x2": 22.2,
+          "y2": 19.8
+        }
+      ],
+      "labels": [
+        {
+          "x": 22.5,
+          "y": 24.8,
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "geraniol + Ti(OiPr)₄, TBHP, (+)-DET"
+  },
+  "u5-sh-why-oh": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 102.0,
+          "y1": 44.0,
+          "x2": 95.0,
+          "y2": 56.1
+        },
+        {
+          "x1": 95.0,
+          "y1": 56.1,
+          "x2": 102.0,
+          "y2": 68.2
+        },
+        {
+          "x1": 95.0,
+          "y1": 56.1,
+          "x2": 81.0,
+          "y2": 56.1,
+          "order": 2
+        },
+        {
+          "x1": 81.0,
+          "y1": 56.1,
+          "x2": 74.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 74.0,
+          "y1": 44.0,
+          "x2": 60.0,
+          "y2": 44.0
+        },
+        {
+          "x1": 60.0,
+          "y1": 44.0,
+          "x2": 53.0,
+          "y2": 31.9
+        },
+        {
+          "x1": 53.0,
+          "y1": 31.9,
+          "x2": 60.0,
+          "y2": 19.8
+        },
+        {
+          "x1": 53.0,
+          "y1": 31.9,
+          "x2": 39.0,
+          "y2": 31.9,
+          "order": 2
+        },
+        {
+          "x1": 39.0,
+          "y1": 31.9,
+          "x2": 32.0,
+          "y2": 19.8
+        },
+        {
+          "x1": 32.0,
+          "y1": 19.8,
+          "x2": 22.2,
+          "y2": 19.8
+        }
+      ],
+      "labels": [
+        {
+          "x": 22.5,
+          "y": 24.8,
+          "t": "HO",
+          "size": 13,
+          "anchor": "end"
+        }
+      ]
+    },
+    "name": "geraniol"
+  },
+  "u5-sh-vs-mcpba": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 19.7,
+          "x2": 36.7,
+          "y2": 19.7
+        },
+        {
+          "x1": 36.7,
+          "y1": 19.7,
+          "x2": 46.0,
+          "y2": 35.9
+        },
+        {
+          "x1": 46.0,
+          "y1": 35.9,
+          "x2": 64.7,
+          "y2": 35.9
+        },
+        {
+          "x1": 64.7,
+          "y1": 35.9,
+          "x2": 74.0,
+          "y2": 52.1,
+          "order": 2
+        },
+        {
+          "x1": 74.0,
+          "y1": 52.1,
+          "x2": 92.7,
+          "y2": 52.1
+        },
+        {
+          "x1": 92.7,
+          "y1": 52.1,
+          "x2": 99.2,
+          "y2": 63.4
+        }
+      ],
+      "labels": [
+        {
+          "x": 97.5,
+          "y": 73.3,
+          "t": "OH",
+          "size": 13,
+          "anchor": "start"
+        }
+      ]
+    },
+    "name": "(E)-hex-2-en-1-ol"
+  },
+  "u5-sh-tartrate": {
+    "kind": "structure",
+    "figure": {
+      "bonds": [
+        {
+          "x1": 18.0,
+          "y1": 24.7,
+          "x2": 35.3,
+          "y2": 24.7
+        },
+        {
+          "x1": 35.3,
+          "y1": 24.7,
+          "x2": 43.9,
+          "y2": 39.7
+        },
+        {
+          "x1": 61.2,
+          "y1": 39.7,
+          "x2": 43.9,
+          "y2": 39.7,
+          "stereo": "hash"
+        },
+        {
+          "x1": 61.2,
+          "y1": 39.7,
+          "x2": 71.6,
+          "y2": 33.6
+        },
+        {
+          "x1": 76.1,
+          "y1": 36.2,
+          "x2": 76.1,
+          "y2": 48.3
+        },
+        {
+          "x1": 76.1,
+          "y1": 48.3,
+          "x2": 84.7,
+          "y2": 63.3,
+          "stereo": "wedge"
+        },
+        {
+          "x1": 84.7,
+          "y1": 63.3,
+          "x2": 96.8,
+          "y2": 63.3
+        },
+        {
+          "x1": 76.1,
+          "y1": 48.3,
+          "x2": 61.2,
+          "y2": 39.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 76.1,
+          "y": 36.1,
+          "t": "O",
+          "size": 13
+        },
+        {
+          "x": 97.5,
+          "y": 68.3,
+          "t": "OH",
+          "size": 13,
+          "anchor": "start"
+        }
+      ]
+    },
+    "name": "with one tartrate"
   }
 };
 
@@ -19219,10 +20827,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 31.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -19258,10 +20867,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -19315,10 +20925,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -19360,10 +20971,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -20993,10 +22605,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.1,
+            "x": 65.6,
             "y": 35.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -21032,10 +22645,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -21071,10 +22685,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -21305,10 +22920,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 40.1,
+            "x": 44.6,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -21379,10 +22995,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 63.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -21599,10 +23216,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 90.0,
+            "x": 85.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -21640,10 +23258,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.1,
+            "x": 65.6,
             "y": 35.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -21732,10 +23351,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -21874,10 +23494,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -21991,10 +23612,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -22054,10 +23676,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.7,
+            "x": 90.2,
             "y": 39.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -22117,10 +23740,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 32.8,
+            "x": 37.3,
             "y": 51.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -22317,10 +23941,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.1,
+            "x": 65.6,
             "y": 35.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -22404,10 +24029,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 44.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -22743,10 +24369,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -22784,10 +24411,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -23185,10 +24813,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 84.8,
+            "x": 80.3,
             "y": 24.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -23244,10 +24873,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -23310,10 +24940,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.7,
+            "x": 90.2,
             "y": 39.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -23513,10 +25144,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 29.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 62.8,
@@ -23564,16 +25196,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 100.0,
+            "x": 95.5,
             "y": 66.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 20.0,
+            "x": 24.5,
             "y": 31.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -23669,10 +25303,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 25.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -23884,10 +25519,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -24040,16 +25676,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -24601,16 +26239,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 87.2,
+            "x": 82.7,
             "y": 46.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 84.8,
+            "x": 80.3,
             "y": 73.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -24761,16 +26401,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25167,10 +26809,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 52.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25224,10 +26867,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 67.3,
+            "x": 71.8,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25269,16 +26913,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 52.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25328,10 +26974,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 52.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25373,10 +27020,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 34.0,
@@ -25497,16 +27145,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25568,16 +27218,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25632,10 +27284,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25717,10 +27370,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 41.7,
+            "x": 46.2,
             "y": 73.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25800,10 +27454,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 48.8,
+            "x": 44.3,
             "y": 24.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -25883,10 +27538,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 41.7,
+            "x": 46.2,
             "y": 73.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -25954,10 +27610,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 97.4,
+            "x": 92.9,
             "y": 67.5,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -26074,16 +27731,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.0,
+            "x": 65.5,
             "y": 35.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 52.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26139,10 +27798,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 67.3,
+            "x": 71.8,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26196,10 +27856,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 52.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26241,16 +27902,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 52.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26353,10 +28016,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 49.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -26399,10 +28063,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 33.9,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 86.0,
@@ -26484,10 +28149,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 64.9,
+            "x": 60.4,
             "y": 24.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -26561,10 +28227,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 64.9,
+            "x": 60.4,
             "y": 24.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -26665,10 +28332,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26704,10 +28372,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26778,10 +28447,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.1,
+            "x": 65.6,
             "y": 35.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -26817,10 +28487,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -26862,16 +28533,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 52.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27026,10 +28699,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27111,10 +28785,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 48.8,
+            "x": 44.3,
             "y": 24.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -27194,10 +28869,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 41.7,
+            "x": 46.2,
             "y": 73.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27277,10 +28953,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 48.8,
+            "x": 44.3,
             "y": 24.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -27344,16 +29021,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27415,16 +29094,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27559,16 +29240,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27612,16 +29295,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27669,10 +29354,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27718,16 +29404,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27771,16 +29459,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27829,10 +29519,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -27902,16 +29593,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 87.2,
+            "x": 82.7,
             "y": 46.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 84.8,
+            "x": 80.3,
             "y": 73.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -27979,16 +29672,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 87.2,
+            "x": 82.7,
             "y": 46.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 84.8,
+            "x": 80.3,
             "y": 73.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -28116,16 +29811,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -28187,16 +29884,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -28331,16 +30030,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -28384,16 +30085,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -28486,16 +30189,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -28539,16 +30244,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -28596,10 +30303,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -28669,16 +30377,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 87.2,
+            "x": 82.7,
             "y": 46.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 84.8,
+            "x": 80.3,
             "y": 73.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -28746,16 +30456,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 87.2,
+            "x": 82.7,
             "y": 46.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 84.8,
+            "x": 80.3,
             "y": 73.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -29571,10 +31283,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 63.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -29791,10 +31504,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 96.2,
+            "x": 91.7,
             "y": 74.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 23.8,
@@ -29803,10 +31517,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 23.8,
+            "x": 28.3,
             "y": 24.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -29850,10 +31565,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 35.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -30088,10 +31804,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 68.5,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -30417,10 +32134,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.1,
+            "x": 65.6,
             "y": 35.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -30620,10 +32338,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 32.8,
+            "x": 37.3,
             "y": 51.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -31196,10 +32915,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -31252,10 +32972,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -31328,10 +33049,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -31748,10 +33470,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 100.0,
+            "x": 95.5,
             "y": 66.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 20.0,
@@ -31840,10 +33563,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 100.0,
+            "x": 95.5,
             "y": 66.4,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 20.0,
@@ -31937,10 +33661,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 44.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -32060,10 +33785,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 77.3,
+            "x": 72.8,
             "y": 64.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -32275,10 +34001,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 96.2,
+            "x": 91.7,
             "y": 74.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 23.8,
@@ -32287,10 +34014,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 23.8,
+            "x": 28.3,
             "y": 24.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -32421,10 +34149,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 72.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -32462,16 +34191,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -32501,16 +34232,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 86.0,
+            "x": 81.5,
             "y": 44.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -32552,16 +34285,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -32621,16 +34356,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 69.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -32854,10 +34591,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 23.8,
+            "x": 28.3,
             "y": 24.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -33075,10 +34813,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 95.0,
+            "x": 90.5,
             "y": 66.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -33233,10 +34972,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 72.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -33355,10 +35095,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 54.1,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -33615,10 +35356,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 60.9,
+            "x": 56.4,
             "y": 72.5,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -33644,10 +35386,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 54.0,
-            "t": "SH",
-            "size": 13
+            "t": "HS",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -33710,10 +35453,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -33791,10 +35535,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "SH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -33830,10 +35575,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -33963,10 +35709,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 70.0,
+            "x": 65.5,
             "y": 49.0,
             "t": "SH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -34109,10 +35856,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 54.0,
-            "t": "SH",
-            "size": 13
+            "t": "HS",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -34294,10 +36042,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 54.0,
-            "t": "SH",
-            "size": 13
+            "t": "HS",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -34978,10 +36727,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 94.6,
+            "x": 90.1,
             "y": 64.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -35069,10 +36819,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 25.4,
+            "x": 29.9,
             "y": 64.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -35369,10 +37120,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 67.3,
+            "x": 71.8,
             "y": 72.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -35426,10 +37178,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 58.6,
+            "x": 63.1,
             "y": 72.6,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -35492,10 +37245,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 63.8,
+            "x": 59.3,
             "y": 68.8,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 79.1,
@@ -35562,10 +37316,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 63.8,
+            "x": 59.3,
             "y": 68.8,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 79.1,
@@ -35632,10 +37387,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 92.7,
+            "x": 88.2,
             "y": 24.8,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 46.0,
@@ -35699,16 +37455,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 38.4,
+            "x": 42.9,
             "y": 68.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 81.6,
+            "x": 77.1,
             "y": 73.5,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -35764,16 +37522,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 38.4,
+            "x": 42.9,
             "y": 68.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 81.6,
+            "x": 77.1,
             "y": 73.5,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -35914,16 +37674,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 38.4,
+            "x": 42.9,
             "y": 68.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 81.6,
+            "x": 77.1,
             "y": 73.5,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -35979,16 +37741,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 38.4,
+            "x": 42.9,
             "y": 68.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 81.6,
+            "x": 77.1,
             "y": 73.5,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -36690,16 +38454,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 73.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -36848,10 +38614,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 34.0,
+            "x": 38.5,
             "y": 54.0,
-            "t": "SH",
-            "size": 13
+            "t": "HS",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37247,10 +39014,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 70.0,
+            "x": 74.5,
             "y": 24.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37319,10 +39087,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 70.0,
+            "x": 74.5,
             "y": 24.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37456,10 +39225,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 34.1,
+            "x": 38.6,
             "y": 39.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37533,10 +39303,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 68.3,
+            "x": 72.8,
             "y": 73.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37610,10 +39381,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 34.1,
+            "x": 38.6,
             "y": 39.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37671,16 +39443,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.7,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37736,16 +39510,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.7,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37806,10 +39582,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37867,16 +39644,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.7,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -37932,16 +39711,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.7,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 40.0,
+            "x": 44.5,
             "y": 66.3,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -38166,10 +39947,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 80.0,
+            "x": 75.5,
             "y": 31.7,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 40.0,
@@ -38232,10 +40014,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 29.2,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -39055,10 +40838,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 27.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -39495,10 +41279,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 21.5,
+            "x": 26.0,
             "y": 24.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -39597,10 +41382,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 26.2,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 65.2,
@@ -39654,16 +41440,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 18.0,
+            "x": 22.5,
             "y": 24.7,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 102.0,
+            "x": 97.5,
             "y": 73.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -39876,10 +41664,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 94.7,
+            "x": 90.2,
             "y": 53.9,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -40293,10 +42082,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 78.4,
+            "x": 82.9,
             "y": 74.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -40413,10 +42203,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 29.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -40649,16 +42440,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 74.0,
+            "x": 69.5,
             "y": 73.3,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 36.6,
+            "x": 41.1,
             "y": 40.9,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },
@@ -40720,10 +42513,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 97.4,
+            "x": 92.9,
             "y": 67.5,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 84.8,
@@ -40858,10 +42652,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 100.0,
+            "x": 95.5,
             "y": 67.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -40930,10 +42725,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 97.9,
+            "x": 93.4,
             "y": 72.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 86.6,
@@ -41006,10 +42802,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 97.9,
+            "x": 93.4,
             "y": 72.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 86.6,
@@ -41082,10 +42879,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 69.4,
+            "x": 64.9,
             "y": 62.2,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
             "x": 33.3,
@@ -41155,16 +42953,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 84.8,
+            "x": 80.3,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 84.1,
+            "x": 79.6,
             "y": 24.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -41226,16 +43026,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 84.8,
+            "x": 80.3,
             "y": 54.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           },
           {
-            "x": 84.1,
+            "x": 79.6,
             "y": 24.1,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -41295,10 +43097,11 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 30.2,
+            "x": 34.7,
             "y": 35.8,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
             "x": 58.2,
@@ -41356,16 +43159,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 50.0,
+            "x": 54.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 90.0,
+            "x": 85.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -41415,16 +43220,18 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 50.0,
+            "x": 54.5,
             "y": 66.4,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           },
           {
-            "x": 90.0,
+            "x": 85.5,
             "y": 31.6,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -41483,6 +43290,779 @@ export const U5_OPTION_TILES: Readonly<Record<string, Readonly<Record<string, Na
       },
       "name": "(2S,3R)-2-ethyl-3-methyloxirane"
     }
+  },
+  "u5-pn-worked": {
+    "ald": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 59.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 29.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 30.6,
+            "y2": 52.0,
+            "order": 2
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.4,
+            "y": 54.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "2-methylbutanal"
+    },
+    "ene": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 86.0,
+            "y1": 24.0,
+            "x2": 68.6,
+            "y2": 34.0
+          },
+          {
+            "x1": 68.6,
+            "y1": 34.0,
+            "x2": 68.7,
+            "y2": 54.0,
+            "order": 2
+          },
+          {
+            "x1": 68.7,
+            "y1": 54.0,
+            "x2": 86.0,
+            "y2": 64.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 54.0,
+            "x2": 51.3,
+            "y2": 64.0
+          },
+          {
+            "x1": 51.3,
+            "y1": 64.0,
+            "x2": 39.2,
+            "y2": 57.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 38.5,
+            "y": 59.0,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          }
+        ]
+      },
+      "name": "2-methylbut-2-en-1-ol"
+    },
+    "ket": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 94.6,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 59.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 59.0,
+            "x2": 60.0,
+            "y2": 49.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 35.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 59.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 59.0,
+            "x2": 25.4,
+            "y2": 49.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 60.0,
+            "y": 34.0,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "pentan-3-one"
+    }
+  },
+  "u5-sh-meet": {
+    "allyl": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 49.0,
+            "x2": 42.7,
+            "y2": 39.0
+          },
+          {
+            "x1": 42.7,
+            "y1": 39.0,
+            "x2": 60.0,
+            "y2": 49.0,
+            "order": 2
+          },
+          {
+            "x1": 60.0,
+            "y1": 49.0,
+            "x2": 77.3,
+            "y2": 39.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 39.0,
+            "x2": 89.4,
+            "y2": 46.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 90.1,
+            "y": 54.0,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "(E)-but-2-en-1-ol"
+    },
+    "homo": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 25.4,
+            "y1": 39.0,
+            "x2": 42.7,
+            "y2": 49.0,
+            "order": 2
+          },
+          {
+            "x1": 42.7,
+            "y1": 49.0,
+            "x2": 60.0,
+            "y2": 39.0
+          },
+          {
+            "x1": 60.0,
+            "y1": 39.0,
+            "x2": 77.3,
+            "y2": 49.0
+          },
+          {
+            "x1": 77.3,
+            "y1": 49.0,
+            "x2": 89.4,
+            "y2": 42.0
+          }
+        ],
+        "labels": [
+          {
+            "x": 90.1,
+            "y": 44.0,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "but-3-en-1-ol"
+    },
+    "plain": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 86.0,
+            "y1": 39.0,
+            "x2": 68.7,
+            "y2": 49.0
+          },
+          {
+            "x1": 68.7,
+            "y1": 49.0,
+            "x2": 51.3,
+            "y2": 39.0,
+            "order": 2
+          },
+          {
+            "x1": 51.3,
+            "y1": 39.0,
+            "x2": 34.0,
+            "y2": 49.0
+          }
+        ]
+      },
+      "name": "(E)-but-2-ene"
+    }
+  },
+  "u5-sh-geraniol": {
+    "near": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 45.5,
+            "x2": 25.0,
+            "y2": 33.5
+          },
+          {
+            "x1": 25.0,
+            "y1": 33.5,
+            "x2": 18.1,
+            "y2": 21.5
+          },
+          {
+            "x1": 25.0,
+            "y1": 33.5,
+            "x2": 38.8,
+            "y2": 33.5,
+            "order": 2
+          },
+          {
+            "x1": 38.8,
+            "y1": 33.5,
+            "x2": 45.7,
+            "y2": 45.5
+          },
+          {
+            "x1": 45.7,
+            "y1": 45.5,
+            "x2": 59.5,
+            "y2": 45.6
+          },
+          {
+            "x1": 59.5,
+            "y1": 45.6,
+            "x2": 66.4,
+            "y2": 57.6
+          },
+          {
+            "x1": 66.4,
+            "y1": 57.6,
+            "x2": 55.8,
+            "y2": 66.5
+          },
+          {
+            "x1": 66.4,
+            "y1": 57.6,
+            "x2": 73.8,
+            "y2": 63.8
+          },
+          {
+            "x1": 77.7,
+            "y1": 62.4,
+            "x2": 79.4,
+            "y2": 52.9
+          },
+          {
+            "x1": 79.4,
+            "y1": 52.9,
+            "x2": 88.4,
+            "y2": 42.3
+          },
+          {
+            "x1": 88.4,
+            "y1": 42.3,
+            "x2": 97.9,
+            "y2": 44.0
+          },
+          {
+            "x1": 79.4,
+            "y1": 52.9,
+            "x2": 66.4,
+            "y2": 57.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 77.0,
+            "y": 71.5,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 97.5,
+            "y": 49.7,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "[3-methyl-3-(4-methylpent-3-en-1-yl)oxiran-2-yl]methanol"
+    },
+    "far": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 59.9,
+            "y1": 19.0,
+            "x2": 53.4,
+            "y2": 30.2
+          },
+          {
+            "x1": 53.4,
+            "y1": 30.2,
+            "x2": 40.5,
+            "y2": 30.3,
+            "order": 2
+          },
+          {
+            "x1": 40.5,
+            "y1": 30.3,
+            "x2": 34.0,
+            "y2": 19.0
+          },
+          {
+            "x1": 34.0,
+            "y1": 19.0,
+            "x2": 24.9,
+            "y2": 19.1
+          },
+          {
+            "x1": 53.4,
+            "y1": 30.2,
+            "x2": 59.9,
+            "y2": 41.4
+          },
+          {
+            "x1": 59.9,
+            "y1": 41.4,
+            "x2": 72.9,
+            "y2": 41.4
+          },
+          {
+            "x1": 72.9,
+            "y1": 41.4,
+            "x2": 79.4,
+            "y2": 52.6
+          },
+          {
+            "x1": 79.4,
+            "y1": 52.6,
+            "x2": 79.4,
+            "y2": 61.7
+          },
+          {
+            "x1": 82.8,
+            "y1": 63.6,
+            "x2": 90.6,
+            "y2": 59.1
+          },
+          {
+            "x1": 90.6,
+            "y1": 59.1,
+            "x2": 98.9,
+            "y2": 49.2
+          },
+          {
+            "x1": 90.6,
+            "y1": 59.1,
+            "x2": 99.0,
+            "y2": 69.0
+          },
+          {
+            "x1": 90.6,
+            "y1": 59.1,
+            "x2": 79.4,
+            "y2": 52.6
+          }
+        ],
+        "labels": [
+          {
+            "x": 25.5,
+            "y": 24.1,
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
+          },
+          {
+            "x": 79.4,
+            "y": 70.6,
+            "t": "O",
+            "size": 13
+          }
+        ]
+      },
+      "name": "5-(3,3-dimethyloxiran-2-yl)-3-methylpent-2-en-1-ol"
+    },
+    "both": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.4,
+            "y1": 19.0,
+            "x2": 27.2,
+            "y2": 29.5
+          },
+          {
+            "x1": 27.2,
+            "y1": 29.5,
+            "x2": 18.4,
+            "y2": 40.0
+          },
+          {
+            "x1": 27.2,
+            "y1": 29.5,
+            "x2": 35.5,
+            "y2": 24.7
+          },
+          {
+            "x1": 39.1,
+            "y1": 26.8,
+            "x2": 39.0,
+            "y2": 36.4
+          },
+          {
+            "x1": 39.0,
+            "y1": 36.4,
+            "x2": 45.9,
+            "y2": 48.3
+          },
+          {
+            "x1": 45.9,
+            "y1": 48.3,
+            "x2": 59.6,
+            "y2": 48.3
+          },
+          {
+            "x1": 59.6,
+            "y1": 48.3,
+            "x2": 66.4,
+            "y2": 60.2
+          },
+          {
+            "x1": 66.4,
+            "y1": 60.2,
+            "x2": 55.9,
+            "y2": 69.0
+          },
+          {
+            "x1": 66.4,
+            "y1": 60.2,
+            "x2": 73.8,
+            "y2": 66.4
+          },
+          {
+            "x1": 77.6,
+            "y1": 64.9,
+            "x2": 79.3,
+            "y2": 55.5
+          },
+          {
+            "x1": 79.3,
+            "y1": 55.5,
+            "x2": 88.1,
+            "y2": 45.0
+          },
+          {
+            "x1": 88.1,
+            "y1": 45.0,
+            "x2": 97.6,
+            "y2": 46.7
+          },
+          {
+            "x1": 39.0,
+            "y1": 36.4,
+            "x2": 27.2,
+            "y2": 29.5
+          },
+          {
+            "x1": 79.3,
+            "y1": 55.5,
+            "x2": 66.4,
+            "y2": 60.2
+          }
+        ],
+        "labels": [
+          {
+            "x": 39.1,
+            "y": 27.7,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 76.9,
+            "y": 74.0,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 97.1,
+            "y": 52.4,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "[3-[2-(3,3-dimethyloxiran-2-yl)ethyl]-3-methyloxiran-2-yl]methanol"
+    }
+  },
+  "u5-sh-tartrate": {
+    "mirror": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 24.7,
+            "x2": 35.3,
+            "y2": 24.7
+          },
+          {
+            "x1": 35.3,
+            "y1": 24.7,
+            "x2": 43.9,
+            "y2": 39.7
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 43.9,
+            "y2": 39.7,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 71.6,
+            "y2": 33.6
+          },
+          {
+            "x1": 76.1,
+            "y1": 36.2,
+            "x2": 76.1,
+            "y2": 48.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 84.7,
+            "y2": 63.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 84.7,
+            "y1": 63.3,
+            "x2": 96.8,
+            "y2": 63.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 61.2,
+            "y2": 39.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 76.1,
+            "y": 36.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 97.5,
+            "y": 68.3,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "[(2R,3R)-3-propyloxiran-2-yl]methanol"
+    },
+    "same": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 24.7,
+            "x2": 35.3,
+            "y2": 24.7
+          },
+          {
+            "x1": 35.3,
+            "y1": 24.7,
+            "x2": 43.9,
+            "y2": 39.7
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 43.9,
+            "y2": 39.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 71.6,
+            "y2": 33.6
+          },
+          {
+            "x1": 76.1,
+            "y1": 36.2,
+            "x2": 76.1,
+            "y2": 48.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 84.7,
+            "y2": 63.3,
+            "stereo": "wedge"
+          },
+          {
+            "x1": 84.7,
+            "y1": 63.3,
+            "x2": 96.8,
+            "y2": 63.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 61.2,
+            "y2": 39.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 76.1,
+            "y": 36.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 97.5,
+            "y": 68.3,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "[(2S,3S)-3-propyloxiran-2-yl]methanol"
+    },
+    "cis": {
+      "figure": {
+        "bonds": [
+          {
+            "x1": 18.0,
+            "y1": 24.7,
+            "x2": 35.3,
+            "y2": 24.7
+          },
+          {
+            "x1": 35.3,
+            "y1": 24.7,
+            "x2": 43.9,
+            "y2": 39.7
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 43.9,
+            "y2": 39.7,
+            "stereo": "hash"
+          },
+          {
+            "x1": 61.2,
+            "y1": 39.7,
+            "x2": 71.6,
+            "y2": 33.6
+          },
+          {
+            "x1": 76.1,
+            "y1": 36.2,
+            "x2": 76.1,
+            "y2": 48.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 84.7,
+            "y2": 63.3,
+            "stereo": "hash"
+          },
+          {
+            "x1": 84.7,
+            "y1": 63.3,
+            "x2": 96.8,
+            "y2": 63.3
+          },
+          {
+            "x1": 76.1,
+            "y1": 48.3,
+            "x2": 61.2,
+            "y2": 39.7
+          }
+        ],
+        "labels": [
+          {
+            "x": 76.1,
+            "y": 36.1,
+            "t": "O",
+            "size": 13
+          },
+          {
+            "x": 97.5,
+            "y": 68.3,
+            "t": "OH",
+            "size": 13,
+            "anchor": "start"
+          }
+        ]
+      },
+      "name": "[(2R,3S)-3-propyloxiran-2-yl]methanol"
+    }
   }
 };
 
@@ -41520,10 +44100,11 @@ export const U5_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, Na
             "size": 13
           },
           {
-            "x": 77.3,
+            "x": 72.8,
             "y": 64.0,
             "t": "OH",
-            "size": 13
+            "size": 13,
+            "anchor": "start"
           }
         ]
       },
@@ -41575,10 +44156,11 @@ export const U5_SORT_FIGURES: Readonly<Record<string, Readonly<Record<string, Na
         ],
         "labels": [
           {
-            "x": 42.7,
+            "x": 47.2,
             "y": 54.0,
-            "t": "OH",
-            "size": 13
+            "t": "HO",
+            "size": 13,
+            "anchor": "end"
           }
         ]
       },

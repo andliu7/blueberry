@@ -111,7 +111,7 @@ describe("every sentence the sheet can say", () => {
     expect(winSheet("Goal achieved", null, null).layers).toEqual([]);
     expect(winSheet("Goal achieved", "Back-side attack.", null).layers.map((layer) => layer.label)).toEqual(["Why?"]);
     expect(winSheet("Goal achieved", "x", "Capture by water").caption).toBe("Route: Capture by water");
-    expect("You found a resonance structure!".length).toBeLessThanOrEqual(HEADLINE_MAX);
+    expect("Resonance structure found.".length).toBeLessThanOrEqual(HEADLINE_MAX);
   });
 });
 

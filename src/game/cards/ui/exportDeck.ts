@@ -138,7 +138,7 @@ export function toCsv(cards: readonly Card[]): string {
 
 /** Said in the interface, not discovered afterwards. */
 export function csvNote(): string {
-  return "CSV opens in Anki, Quizlet and any spreadsheet. It carries the cards and their explanations; the review schedule stays here, because the format has nowhere to put it.";
+  return "CSV opens in Anki, Quizlet and any spreadsheet. It includes cards and explanations, not the review schedule.";
 }
 
 /**

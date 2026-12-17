@@ -73,6 +73,7 @@ import { backInWords } from "../../practice-ladder/revisit";
 import { WhyStep, preloadSimpler } from "../../practice-ladder/WhyStep";
 import { missedIdeas, runVerdict } from "../../practice-ladder/explain";
 import { poolHomeOf } from "./pools";
+import { missedFromPoolEntry, recordNewMisses } from "../../mistakes/saveLessonMistakes";
 import "../../practice-ladder/ladder.css";
 
 const McqRunner = lazy(() => import("../mcq/McqRunner").then((m) => ({ default: m.McqRunner })));
@@ -81,7 +82,9 @@ const MatchBoardFromSpec = lazy(() => import("../match/MatchBoard").then((m) => 
 const DrawBeatView = lazy(() => import("../draw/DrawBeatView").then((m) => ({ default: m.DrawBeatView })));
 const KeqTypedQuestion = lazy(() => import("../../energy/KeqTypedQuestion").then((m) => ({ default: m.KeqTypedQuestion })));
 const NmrProductQuestion = lazy(() => import("../../tabs/spectra/NmrProductQuestion").then((m) => ({ default: m.NmrProductQuestion })));
-// "Practise again" is a fresh entry, so it charges like any other start (resume/ResumePrompt.tsx START OVER does the same).
+// Route questions (5 Dec 2026, owner default Q12): Unit 3's synthesis lesson and its exam.
+const RouteQuestion = lazy(() => import("../route/RouteQuestion").then((m) => ({ default: m.RouteQuestion })));
+// "Practice again" is a fresh entry, so it charges like any other start (resume/ResumePrompt.tsx START OVER does the same).
 const ChargeGate = lazy(() => import("../../charge/ChargeGate").then((m) => ({ default: m.ChargeGate })));
 
 /** The charge sheet's node for a fresh run of this lesson, built as the resume screen builds it. */
@@ -157,7 +160,7 @@ export interface PracticeRunnerProps {
 }
 
 /**
- * "Practise again" on a laddered ending opens the charge sheet, then starts a fresh run in place: the round
+ * "Practice again" on a laddered ending opens the charge sheet, then starts a fresh run in place: the round
  * key throws the old run's state away, the plain React way (see the header).
  */
 export function PracticeRunner(props: PracticeRunnerProps) {
@@ -222,12 +225,25 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
   // The first judged result of the problem on screen. A ref: recording it must not re-render.
   const firstResult = useRef<BeatResult | null>(null);
   // Whether the problem on screen has been judged, and how. State, not a ref,
-  // because the header's count must move the moment the tray says "Nice!",
+  // because the header's count must move the moment the tray says "Nice",
   // not later when the student presses KEEP GOING (A2 round 5).
   const [judged, setJudged] = useState<boolean | null>(null);
+  // SAVE A WRONG ANSWER TO MISTAKES THE MOMENT IT IS JUDGED (15 Dec). Until
+  // then a practice run, and so every Unit 1 lesson's Practice part, never
+  // wrote to the mistake bank at all, and leaving half way lost even the
+  // misses a finished run would have kept. Once per question per visit.
+  const savedMisses = useRef(new Set<string>());
+  useEffect(() => {
+    if (judged !== false) return;
+    const on = currentProblem(state);
+    const entry = on === null ? undefined : byId.get(on);
+    if (entry !== undefined) recordNewMisses([missedFromPoolEntry(entry, node)], savedMisses.current);
+    // Only a new judgement saves; the problem on screen is read as it stands at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [judged]);
   // "Say why" first (Unit 1 review suggestion 3): the problem key whose reason step is done.
   const [whyDone, setWhyDone] = useState<string | null>(null);
-  // The charge sheet "Practise again" opens, or null while it is closed.
+  // The charge sheet "Practice again" opens, or null while it is closed.
   const [againGate, setAgainGate] = useState<ChargeGateNode | null>(null);
   const againRef = useRef<HTMLButtonElement>(null);
   const shownRun = judged === null ? state.run : judged ? state.run + 1 : 0;
@@ -367,7 +383,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
   if (pool.length === 0) {
     return (
       <div className="beat-runner beat-runner--empty" role="status">
-        <p>This practice set is still being written. Pick another lesson and come back.</p>
+        <p>This practice set is not written yet.</p>
         <Press onClick={onExit}>
           Back to the pathway
         </Press>
@@ -381,7 +397,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
         node={node}
         title={pathwayNode(node)?.title ?? ""}
         // An exam has no in-a-row rule, so its resume line does not mention one (round 4).
-        detail={`${plural(resumable.answered, "problem", "problems")} done${resumable.run > 0 && !exam ? `, ${resumable.run} in a row` : ""} and saved`}
+        detail={`${plural(resumable.answered, "problem", "problems")} completed${resumable.run > 0 && !exam ? `, ${resumable.run} in a row` : ""}`}
         saved={`${resumable.answered} saved ${resumable.answered === 1 ? "problem" : "problems"}`}
         bar={<RunCount state={resumable} run={resumable.run} />}
         reducedMotion={reducedMotion}
@@ -442,7 +458,7 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
               <div className="ladder-verdict__keys">
                 <ChipPress onClick={onFinish ?? onExit}>Continue</ChipPress>
                 <ChipPress ref={againRef} variant="quiet" onClick={() => setAgainGate(againGateNode(node))}>
-                  Practise again
+                  Practice again
                 </ChipPress>
               </div>
             ) : (
@@ -606,6 +622,9 @@ function PracticeRun({ node, onExit, onFinish, reducedMotion = false, challenge 
           {item.kind === "nmrProduct" ? (
             <NmrProductQuestion key={key} question={item.question} level={levelOf([1])} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
           ) : null}
+          {item.kind === "route" ? (
+            <RouteQuestion key={key} spec={item.spec} explanation={entry.explanation} level={levelOf(item.spec.levels)} onResult={keepFirst} onContinue={() => answer(firstResult.current)} />
+          ) : null}
         </Suspense>
       </div>
     </div>
@@ -653,7 +672,7 @@ function RunCount({ state, run }: { readonly state: PracticeRunState; readonly r
 /**
  * The laddered ending, made specific (UI round 2 Dec 2026, judges' list): which
  * skill, where it stands, what the misses were about, and when it comes back.
- * "Practise again" sits under Continue (see the ending above).
+ * "Practice again" sits under Continue (see the ending above).
  */
 function LadderVerdict({
   node,

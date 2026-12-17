@@ -327,7 +327,7 @@ export function ComposeScreen({ snapshot, source, onBack }: ComposeScreenProps) 
           Add card
         </button>
         <p className="m-0 min-h-5 text-center text-scale-sm text-bb-muted-foreground" role="status">
-          {saved !== null ? `Added to ${saved}. Type the next one.` : (problems[0] ?? "")}
+          {saved !== null ? `Added to ${saved}.` : (problems[0] ?? "")}
         </p>
       </div>
 
