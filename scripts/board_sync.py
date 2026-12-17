@@ -3,21 +3,28 @@ Keeps the admin task board (src/game/admin/TaskBoard.tsx) in step with one track
 documentation/board-tracker.json, so updating the live board is a routine command.
 
 What it does
-  1. Reads the tracker: one entry per card (id, title, label, owner, pri, status) plus
-     "synced", the status the live board last received for that card.
+  1. Reads the tracker: one entry per card (id, title, note, label, owner, pri, status) plus
+     "synced", the status the live board last received for that card, and "synced_title",
+     the title it last received. "note" is the one line under the title saying what the
+     work is for.
   2. Rewrites the card block in TaskBoard.tsx between the BOARD-SYNC markers, so every
      tracked card is a seed with its current status (fresh browsers get it right away).
   3. For every card whose status differs from "synced", adds a status move to the moves
      block (browsers that already have the card get the new column once; the owner's
      own drags win after that). Move keys continue from the highest existing "mN".
-  4. Marks those cards as synced in the tracker.
+  4. For every card whose title differs from "synced_title", adds a rename to the renames
+     block (a browser or the shared board that still shows the old title gets the new one
+     once; a title someone typed by hand is left alone). Keys continue from the highest "rN".
+  5. Marks those cards as synced in the tracker.
 
 Usage (from grignard-app-source):
   python scripts/board_sync.py              rewrite the working copy only
   python scripts/board_sync.py --stage      also build the same change on top of the
                                             committed TaskBoard.tsx and stage only that,
                                             so a commit ships the board without any other
-                                            uncommitted work in the file
+                                            uncommitted work in the file. Needs a committed
+                                            TaskBoard.tsx that already has the note field
+                                            and the SEED_RENAMES block (16 Dec)
   python scripts/board_sync.py --dry-run    print what would change, write nothing
 
 Optional Jev check: python scripts/board_sync.py --jev  asks Jev (Andrew's TypeSafe
@@ -44,6 +51,8 @@ CARDS_START = "  // BOARD-SYNC:CARDS-START (written by scripts/board_sync.py fro
 CARDS_END = "  // BOARD-SYNC:CARDS-END"
 MOVES_START = "  // BOARD-SYNC:MOVES-START (written by scripts/board_sync.py)"
 MOVES_END = "  // BOARD-SYNC:MOVES-END"
+RENAMES_START = "  // BOARD-SYNC:RENAMES-START (written by scripts/board_sync.py)"
+RENAMES_END = "  // BOARD-SYNC:RENAMES-END"
 COLUMNS = {"todo", "doing", "done"}
 
 
@@ -54,20 +63,22 @@ def js(s: str) -> str:
 
 def card_line(c: dict) -> str:
     """One seed(...) line, the same shape the hand-written seeds use."""
-    pri = f", {c['pri']}" if c.get("pri") else ""
-    return f"  seed({c['num']}, {js(c['id'])}, {js(c['title'])}, {js(c['label'])}, {js(c['status'])}, {js(c.get('owner', 'Claude'))}{pri}),"
+    tail = [str(c["pri"]) if c.get("pri") else "undefined", js(c["note"])] if c.get("note") else ([str(c["pri"])] if c.get("pri") else [])
+    rest = "".join(", " + x for x in tail)
+    return f"  seed({c['num']}, {js(c['id'])}, {js(c['title'])}, {js(c['label'])}, {js(c['status'])}, {js(c.get('owner', 'Claude'))}{rest}),"
 
 
-def existing_moves(text: str) -> list[str]:
-    """Move lines already inside the managed block, kept as they are."""
-    if MOVES_START not in text:
+def existing_lines(text: str, start: str = MOVES_START, end: str = MOVES_END) -> list[str]:
+    """Entry lines already inside a managed block, kept as they are."""
+    if start not in text:
         return []
-    block = text[text.index(MOVES_START) + len(MOVES_START): text.index(MOVES_END)]
+    block = text[text.index(start) + len(start): text.index(end)]
     return [ln for ln in block.split("\n") if ln.strip().startswith("{ key:")]
 
 
-def next_move_number(text: str) -> int:
-    nums = [int(n) for n in re.findall(r'key: "m(\d+)"', text)]
+def next_key_number(text: str, letter: str) -> int:
+    """The next free number for move keys ("m") or rename keys ("r")."""
+    nums = [int(n) for n in re.findall(r'key: "' + letter + r'(\d+)"', text)]
     return max(nums, default=0) + 1
 
 
@@ -91,7 +102,14 @@ def bootstrap(text: str, first_id: str) -> str:
     return text[:close] + MOVES_START + "\n" + MOVES_END + "\n" + text[close:]
 
 
-def apply(text: str, cards: list[dict], new_moves: list[tuple[str, str]], first_key: int) -> str:
+def write_block(t: str, start: str, end: str, lines: list[str]) -> str:
+    """Put `lines` between a block's two marker lines."""
+    a = t.index(start) + len(start)
+    return t[:a] + ("\n" + "\n".join(lines) if lines else "") + "\n" + t[t.index(end):]
+
+
+def apply(text: str, cards: list[dict], new_moves: list[tuple[str, str]], first_key: int,
+          new_renames: list[tuple[str, str]] = (), first_rename: int = 1) -> str:
     """Rewrite both managed blocks. Returns the new file text (line endings as given)."""
     crlf = "\r\n" in text
     t = text.replace("\r\n", "\n")
@@ -99,15 +117,13 @@ def apply(text: str, cards: list[dict], new_moves: list[tuple[str, str]], first_
     body = "\n".join(card_line(c) for c in cards)
     a = t.index(CARDS_START) + len(CARDS_START)
     t = t[:a] + "\n" + body + "\n" + t[t.index(CARDS_END):]
-    kept = existing_moves(t)
-    k = first_key
-    added = []
-    for cid, col in new_moves:
-        added.append(f'  {{ key: "m{k}", id: {js(cid)}, column: {js(col)} }},')
-        k += 1
-    a = t.index(MOVES_START) + len(MOVES_START)
-    lines = kept + added
-    t = t[:a] + ("\n" + "\n".join(lines) if lines else "") + "\n" + t[t.index(MOVES_END):]
+    added = [f'  {{ key: "m{first_key + i}", id: {js(cid)}, column: {js(col)} }},' for i, (cid, col) in enumerate(new_moves)]
+    t = write_block(t, MOVES_START, MOVES_END, existing_lines(t) + added)
+    if new_renames and RENAMES_START not in t:
+        raise SystemExit("board_sync: TaskBoard.tsx has no SEED_RENAMES block for the title changes")
+    if RENAMES_START in t:
+        renamed = [f'  {{ key: "r{first_rename + i}", id: {js(cid)}, from: {js(old)} }},' for i, (cid, old) in enumerate(new_renames)]
+        t = write_block(t, RENAMES_START, RENAMES_END, existing_lines(t, RENAMES_START, RENAMES_END) + renamed)
     return t.replace("\n", "\r\n") if crlf else t
 
 
@@ -150,24 +166,29 @@ def main() -> None:
         return
 
     changed = [(c["id"], c["status"]) for c in cards if c.get("synced") and c["synced"] != c["status"]]
+    renamed = [(c["id"], c["synced_title"]) for c in cards if c.get("synced_title") and c["synced_title"] != c["title"]]
     work = BOARD.read_text(encoding="utf-8")
-    first_key = next_move_number(work)
+    first_key = next_key_number(work, "m")
+    first_rename = next_key_number(work, "r")
     if "--stage" in args:
         head = git("show", f"HEAD:{REL}").decode("utf-8")
-        first_key = max(first_key, next_move_number(head))
-    new_work = apply(work, cards, changed, first_key)
+        first_key = max(first_key, next_key_number(head, "m"))
+        first_rename = max(first_rename, next_key_number(head, "r"))
+    new_work = apply(work, cards, changed, first_key, renamed, first_rename)
 
     print(f"{len(cards)} tracked cards; {len(changed)} status moves: " + ", ".join(f"{i}->{c}" for i, c in changed))
+    print(f"{len(renamed)} title changes: " + ", ".join(i for i, _ in renamed))
     if "--dry-run" in args:
         return
     BOARD.write_text(new_work, encoding="utf-8", newline="")
     if "--stage" in args:
-        staged = apply(head, cards, changed, first_key)
+        staged = apply(head, cards, changed, first_key, renamed, first_rename)
         blob = git("hash-object", "-w", "--stdin", data=staged.encode("utf-8")).decode().strip()
         git("update-index", "--cacheinfo", f"100644,{blob},{REL}")
         print("staged the board change on top of the committed file; nothing else in it is staged")
     for c in cards:
         c["synced"] = c["status"]
+        c["synced_title"] = c["title"]
     TRACKER.write_text(json.dumps(tracker, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

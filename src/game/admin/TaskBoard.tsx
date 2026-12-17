@@ -6,8 +6,10 @@
  * avatar top right; a "+" on each column to add in place; search; a hairline drop line instead
  * of a loud outline. Speed matters more than chrome, so every action has a key.
  *
- * Seeded from the open items in documentation/STATUS.md. It is the owner's personal notepad: it
- * lives in this browser only (localStorage, try/catch) and never changes the real queue file.
+ * Seeded from the open items in documentation/STATUS.md. Since 4 Dec it is one board for Andrew,
+ * Ryan and Claude, saved in Supabase (boardSync.ts, design in
+ * documentation/designs/shared-admin-board.md). Signed out, offline, or before the migration is
+ * applied, it is this browser's board in localStorage, as before. It never changes the real queue file.
  *
  * Keyboard (the hint line under the board says the same):
  *   Up / Down          next or previous card in the column
@@ -18,15 +20,37 @@
  *   P                  cycle priority
  *   Enter              rename      D  set a date      Delete  remove
  *   /                  search      C  new card in the focused column
+ *
+ * Points to: boardSync.ts (the shared store), src/lib/AuthContext.tsx (who is signed in),
+ * src/lib/supabase.ts (the database client), settingsDraft.ts (which view to open on),
+ * MoveToMenu.tsx, BoardCalendar.tsx, TaskProjects.tsx, ../app/routes.ts, taskBoard.css.
+ * Used by: TaskBoardPage.tsx (the page), AdminHome.tsx (the Tasks card, TaskSummary), and
+ * boardSync.ts, calendarModel.ts and BoardCalendar.tsx for the card type.
+ * Stored in:
+ *   localStorage "blueberry.admin.tasks.v2"          this device's board
+ *   localStorage "blueberry.admin.tasks.v1"          the first version, read once to carry cards over
+ *   localStorage "blueberry.admin.tasks.seeded.v1"   seed cards this browser already got
+ *   localStorage "blueberry.admin.tasks.moved.v1"    seed moves this browser already applied
+ *   localStorage "blueberry.admin.tasks.renamed.v1"  seed title updates this browser already applied
+ *   Supabase table "admin_board_cards"               the shared board, through boardSync.ts
  */
-import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { DragEvent, KeyboardEvent } from "react";
 import TaskProjects from "./TaskProjects";
+import { MoveToMenu } from "./MoveToMenu";
+import { readBoardView } from "./settingsDraft";
 import { hrefForAdmin } from "../app/routes";
+import { useAuth } from "@/lib/AuthContext";
+import { getSupabase } from "@/lib/supabase";
+import { createBoardStore, newCardId, ownerFor, type BoardStore, type SeedRename } from "./boardSync";
 import "./taskBoard.css";
 
+// The small date picker for a card's due date. Fetched only when first opened.
 const Calendar = lazy(() => import("@/components/ui/calendar").then((m) => ({ default: m.Calendar })));
+// The month view of due dates (10 Dec, Fernly reference). Its own file; it only reads the cards.
+const BoardCalendar = lazy(() => import("./BoardCalendar"));
 
+/** The three columns, then the shape of one card. Other admin files import these types. */
 export type Column = "todo" | "doing" | "done";
 export interface Task {
   id: string;
@@ -37,12 +61,18 @@ export interface Task {
   due: string | null;
   /** Running number shown as BB-n. */
   num?: number;
-  /** "Andrew", "Claude" or absent. */
+  /** "Andrew", "Ryan", "Claude" or absent. */
   owner?: string;
   /** 1 urgent, 2 high, 3 medium, 4 low; absent means none. */
   pri?: Priority;
+  /**
+   * One line saying what the work is for. Seed cards carry it here; the board shows the seed's
+   * line by id (noteFor), so the shared board needs no database column for it.
+   */
+  note?: string;
 }
 export type Priority = 1 | 2 | 3 | 4;
+/** The priority names, in the order the P key cycles through them. */
 export const PRIORITIES: ReadonlyArray<{ id: Priority | 0; label: string }> = [
   { id: 0, label: "No priority" },
   { id: 1, label: "Urgent" },
@@ -50,6 +80,7 @@ export const PRIORITIES: ReadonlyArray<{ id: Priority | 0; label: string }> = [
   { id: 3, label: "Medium" },
   { id: 4, label: "Low" },
 ];
+// A priority's name, and the next priority in the cycle (after Low it goes back to none).
 const priName = (p?: Priority): string => PRIORITIES.find((x) => x.id === (p ?? 0))!.label;
 const nextPri = (p?: Priority): Priority | undefined => ((((p ?? 0) + 1) % 5) || undefined) as Priority | undefined;
 /** The job to do next: the most urgent card in To do, and the first one among equals. */
@@ -62,6 +93,7 @@ export function nextTask(tasks: readonly Task[]): Task | null {
   return best;
 }
 
+/** The columns, with the names shown on screen. */
 export const COLUMNS: ReadonlyArray<{ id: Column; label: string }> = [
   { id: "todo", label: "To do" },
   { id: "doing", label: "In progress" },
@@ -79,189 +111,269 @@ export const LABELS: ReadonlyArray<{ name: string; color: string }> = [
   { name: "Admin", color: "#6b7280" },
   { name: "Mine", color: "#2742a5" },
 ];
-const OWNERS = ["Andrew", "Claude"] as const;
+// The owners a card cycles through when its owner button is pressed.
+const OWNERS = ["Andrew", "Ryan", "Claude"] as const;
+/**
+ * Each owner's pale card tint, for the legend beside the filters (the card colours themselves
+ * live in taskBoard.css, with a darker set for the dark theme). Claude's cards and cards with no
+ * owner stay plain white, so the two people's work stands out.
+ */
+export const OWNER_TINTS: ReadonlyArray<{ owner: (typeof OWNERS)[number]; tint: string }> = [
+  { owner: "Andrew", tint: "#eef2fd" },
+  { owner: "Ryan", tint: "#ecf7ef" },
+  { owner: "Claude", tint: "#ffffff" },
+];
+/** The class that tints a card for its owner, or none for Claude and unowned cards. */
+export const ownerClass = (owner?: string): string => (owner === "Andrew" ? " is-andrew" : owner === "Ryan" ? " is-ryan" : "");
 const labelColor = (name: string): string => LABELS.find((l) => l.name === name)?.color ?? "#6b7280";
 
+// The localStorage key for this device's board, and the key the first version used.
 const KEY = "blueberry.admin.tasks.v2";
 const OLD_KEY = "blueberry.admin.tasks.v1";
 
-const seed = (num: number, id: string, title: string, label: string, column: Column, owner?: string, pri?: Priority): Task => ({ id, num, title, label, column, due: null, owner, pri });
+// Shorthand for writing one seed card below. The last value is the card's one-line "what for".
+const seed = (num: number, id: string, title: string, label: string, column: Column, owner?: string, pri?: Priority, note?: string): Task => ({ id, num, title, label, column, due: null, owner, pri, note });
 
+/**
+ * The starting cards. New jobs are added at the end with the next number and a new id.
+ * An old id is never reused, because saved boards remember cards by id.
+ */
 export const SEED_TASKS: Task[] = [
-  seed(1, "t1", "Unit 1 test-outs, Duolingo style", "Lessons", "doing", "Claude", 2),
-  seed(2, "t2", "A 20 question exam for each unit", "Lessons", "todo", "Claude", 3),
-  seed(3, "t3", "Onboarding gift chest: start nobody at zero", "Rewards", "todo", "Claude", 2),
-  seed(4, "t4", "Apply the entitlements staff-read migration", "Data", "todo", "Andrew", 1),
+  seed(1, "t1", "Unit 1 test-out quizzes", "Lessons", "doing", "Claude", 2, "A student who already knows Unit 1 can pass a short quiz and skip ahead."),
+  seed(2, "t2", "A 20-question exam for each unit", "Lessons", "todo", "Claude", 3, "Students get a full practice exam before the real one, and we see which topics they miss."),
+  seed(3, "t3", "Starter gift chest for new players", "Rewards", "todo", "Claude", 2, "New students open a chest of coins on day one, so nobody starts the game with nothing."),
+  seed(4, "t4", "Run the staff-read migration on entitlements", "Data", "todo", "Andrew", 1, "Lets staff see who has paid, so admin screens can show real purchase data."),
   seed(5, "t5", "Fix the 5 red game tests", "Tests", "todo", "Claude", 2),
-  seed(6, "t6", "Admin home: first look", "Admin", "done", "Claude"),
+  seed(6, "t6", "First version of the admin home", "Admin", "done", "Claude", undefined, "One page where the team sees tasks, numbers and settings."),
   seed(7, "t7", "Sign off the Unit 1 items (about 179 placeholders)", "Lessons", "todo", "Andrew", 3),
-  seed(8, "t8", "Decide the streak freeze price: 75 or 200 diamonds", "Rewards", "todo", "Andrew", 3),
+  seed(8, "t8", "Pick the streak freeze price, 75 or 200", "Rewards", "todo", "Andrew", 3, "A freeze saves a student's streak on a missed day, and its coin price sets how often they buy one."),
   seed(9, "t9", "Pathway side tabs down the left edge", "Design", "doing", "Claude", 3),
-  seed(10, "t10", "Fix the focus on diamonds, energy and XP, top right", "Design", "doing", "Claude", 3),
-  seed(11, "t11", "Lesson and gem popups: one screen, no scroll", "Design", "todo", "Claude", 3),
-  seed(12, "t12", "Unit 2 first lesson shows locked: open it", "Lessons", "todo", "Claude", 2),
-  seed(13, "t13", "Open chests become an open, empty box", "Rewards", "todo", "Claude", 4),
+  seed(10, "t10", "Fix keyboard focus on the top-right counters", "Design", "doing", "Claude", 3, "Keyboard and screen-reader users can reach the coin, energy and XP counters."),
+  seed(11, "t11", "Lesson and reward popups fit one screen", "Design", "todo", "Claude", 3, "Students see the whole popup and its button without scrolling, even on a small phone."),
+  seed(12, "t12", "Unlock the first lesson of Unit 2", "Lessons", "todo", "Claude", 2, "Students who finish Unit 1 can start Unit 2 instead of hitting a lock by mistake."),
+  seed(13, "t13", "Show opened chests as empty boxes", "Rewards", "todo", "Claude", 4, "Students can tell at a glance which chests they already opened."),
   seed(14, "t14", "Feedback feature (brief in documentation/designs)", "Admin", "todo", "Claude", 4),
   seed(15, "t15", "Stripe for the shop only", "Money", "todo", "Andrew", 3),
-  seed(16, "t16", "A free sign-in access code", "Data", "todo", "Claude", 4),
-  seed(17, "t17", "Diels-Alder builder: needs the professor's drawing first", "Lessons", "todo", "Andrew", 4),
-  seed(18, "t18", "Focus timer pop-out window", "Design", "todo", "Claude", 4),
-  seed(19, "t19", "Admin stats boards (sample data, labelled)", "Admin", "done", "Claude"),
-  seed(20, "t20", "Focus timer inside the game", "Design", "done", "Claude"),
-  seed(21, "t21", "One look for 404 and not-here screens", "Design", "done", "Claude"),
-  seed(22, "t22", "Site audit: pages, text, spacing, hierarchy, motion", "Design", "doing", "Claude", 2),
-  seed(23, "t23", "Radical animation: one unstable species, never splits", "Design", "todo", "Claude", 2),
-  seed(24, "t24", 'Admin numbers real, or labelled "No data, example"', "Admin", "todo", "Claude", 2),
-  seed(25, "t25", "Admin pathway slideshow: questions, cards, videos, algorithms", "Admin", "todo", "Claude", 2),
-  seed(26, "t26", "Finish Unit 1: questions, video slots, walk-throughs, context", "Lessons", "todo", "Claude", 2),
+  seed(16, "t16", "Free access codes at sign-in", "Data", "todo", "Claude", 4, "Lets us give testers and partner classes free access with no payment."),
+  seed(17, "t17", "Diels-Alder builder, after the professor's drawing", "Lessons", "todo", "Andrew", 4, "A build-it-yourself Diels-Alder exercise, waiting on the professor's sketch of how it should look."),
+  seed(18, "t18", "Pop the focus timer out into a window", "Design", "todo", "Claude", 4, "Students can keep the timer in view while they study in another tab."),
+  seed(19, "t19", "Admin stats pages with labelled sample data", "Admin", "done", "Claude", undefined, "Shows the team the layout of the numbers before real data comes in."),
+  seed(20, "t20", "Focus timer inside the game", "Design", "done", "Claude", undefined, "Students can time a study session without leaving Blueberry."),
+  seed(21, "t21", "One design for 404 and missing pages", "Design", "done", "Claude", undefined, "A wrong link shows a friendly page with a way back instead of a blank screen."),
+  seed(22, "t22", "Site audit of text, spacing and motion", "Design", "doing", "Claude", 2, "Finds the pages that look or read wrong, so they get fixed in one pass."),
+  seed(23, "t23", "Radical animation shows one species, never split", "Design", "todo", "Claude", 2, "Students see a radical as one unstable molecule, the way textbooks draw it."),
+  seed(24, "t24", "Admin numbers real or marked as examples", "Admin", "todo", "Claude", 2, "Nobody on the team mistakes sample numbers for real ones."),
+  seed(25, "t25", "Admin slideshow of each pathway's content", "Admin", "todo", "Claude", 2, "Staff can page through a unit's questions, cards, videos and algorithms in one place to review them."),
+  seed(26, "t26", "Finish Unit 1 questions, videos and walk-throughs", "Lessons", "todo", "Claude", 2, "Unit 1 is the first unit every student meets, so it has to be complete before launch."),
   seed(27, "t27", "Units 2 and 3 on the Unit 1 style guide", "Lessons", "todo", "Claude", 2),
-  seed(28, "t28", "One lesson per reaction, with why it works", "Lessons", "todo", "Claude", 2),
-  seed(29, "t29", "Energy diagrams, Keq and pKa questions", "Lessons", "todo", "Claude", 2),
-  seed(30, "t30", "NMR and IR toolbar: range select, own image, zoom", "Lessons", "todo", "Claude", 2),
-  seed(31, "t31", "Difficulty rules (easier or harder next), tested", "Lessons", "todo", "Claude", 2),
+  seed(28, "t28", "One lesson per reaction, with the reason", "Lessons", "todo", "Claude", 2, "Students learn why each reaction happens, so they can predict ones they have not seen."),
+  seed(29, "t29", "Questions on energy diagrams, Keq and pKa", "Lessons", "todo", "Claude", 2, "Covers the acid-base and equilibrium topics that show up on most orgo exams."),
+  seed(30, "t30", "NMR and IR toolbar with select and zoom", "Lessons", "todo", "Claude", 2, "Students can mark a peak range, add their own spectrum and zoom in while they work a spectra question."),
+  seed(31, "t31", "Next question gets easier or harder, tested", "Lessons", "todo", "Claude", 2, "Keeps a struggling student from getting stuck and a strong one from getting bored."),
   // 12 Nov: merged with the Jira board (blueberryapp.atlassian.net, project KAN). Each card's id and
   // title carry its Jira key. KAN-76 to KAN-87 are the owner's own plan, put on Jira the same day.
-  seed(32, "kan-76", "KAN-76 Tab rail: Challenges and Shop on one level", "Design", "doing", "Claude", 2),
-  seed(33, "kan-77", "KAN-77 Shop polish: lit art wells, two overlaps", "Design", "doing", "Claude", 3),
-  seed(34, "kan-78", "KAN-78 Cards tab cleanup: no internal tags, answers fit", "Design", "doing", "Claude", 2),
-  seed(35, "kan-79", "KAN-79 Treasure chest is gold only", "Rewards", "done", "Claude"),
-  seed(36, "kan-80", "KAN-80 Loader: the 0-100 count on a cold load only", "Design", "doing", "Claude", 3),
+  seed(32, "kan-76", "KAN-76 Tab rail with Challenges and Shop level", "Design", "doing", "Claude", 2, "Every tab in the side rail is the same size, so Challenges and Shop are easy to find."),
+  seed(33, "kan-77", "KAN-77 Shop art lighting and two overlaps", "Design", "doing", "Claude", 3, "A finished-looking shop, so students trust it with their coins and money."),
+  seed(34, "kan-78", "KAN-78 Cards tab hides internal tags, answers fit", "Design", "doing", "Claude", 2, "Students stop seeing code names like epoxide-acidic on review cards, and long answers fit without an inner scroll."),
+  seed(35, "kan-79", "KAN-79 Treasure chest shows gold only", "Rewards", "done", "Claude", undefined, "Coins are the one currency, so the chest no longer shows gems we do not use."),
+  seed(36, "kan-80", "KAN-80 Loader count plays on a cold load only", "Design", "doing", "Claude", 3, "The 0 to 100 count plays once when the site opens; every other wait uses the quicker Bloom loader."),
   seed(37, "kan-81", "KAN-81 First lesson with no account, sign up after", "Design", "todo", "Claude", 2),
-  seed(38, "kan-82", "KAN-82 Lesson text rewrite, Units 0 to 10", "Lessons", "doing", "Claude", 2),
-  seed(39, "kan-83", "KAN-83 Curriculum for Units 2 to 10: your sign-off", "Lessons", "doing", "Andrew", 2),
-  seed(40, "kan-84", "KAN-84 Unit 1 sign-off (about 179 placeholders)", "Lessons", "todo", "Andrew", 3),
-  seed(41, "kan-85", "KAN-85 Flashcards rebuilt per unit from real orgo decks", "Lessons", "todo", "Claude", 3),
-  seed(42, "kan-86", "KAN-86 Units re-ordered to the CHEM 241 syllabus", "Lessons", "todo", "Claude", 3),
-  seed(43, "kan-87", "KAN-87 Admin: staff see everything unlocked, edit what students see", "Admin", "doing", "Claude", 2),
+  seed(38, "kan-82", "KAN-82 Rewrite lesson text, Units 0 to 10", "Lessons", "doing", "Claude", 2, "Every stem, hint and feedback line should read like a tutor wrote it."),
+  seed(39, "kan-83", "KAN-83 Sign off the Units 2 to 10 plans", "Lessons", "doing", "Andrew", 2, "Andrew checks the unit plans so lessons get built on the right chemistry in the right order."),
+  seed(40, "kan-84", "KAN-84 Review the 179 Unit 1 placeholder items", "Lessons", "todo", "Andrew", 3, "Items marked placeholder stay out of spaced review until Andrew signs them off."),
+  seed(41, "kan-85", "KAN-85 Rebuild flashcards for each unit", "Lessons", "todo", "Claude", 3, "Decks modelled on the best real orgo decks, so students get cards worth reviewing."),
+  seed(42, "kan-86", "KAN-86 Reorder units to the CHEM 241 syllabus", "Lessons", "todo", "Claude", 3, "Students taking CHEM 241 meet topics in the same order as their class."),
+  seed(43, "kan-87", "KAN-87 Staff see everything unlocked and can edit", "Admin", "doing", "Claude", 2, "Staff can check any lesson without unlocking it, and fix what students see."),
   // The team plan's own items, taken on while the owner works alone. Milestone M0, ready to build:
-  seed(44, "kan-71", "KAN-71 Rewrite the loading-screen test for the new loader rule", "Tests", "todo", "Claude", 2),
-  seed(45, "kan-19", "KAN-19 Check builds and tests before merging changes", "Tests", "todo", "Claude", 3),
-  seed(46, "kan-22", "KAN-22 Set up the test backend, prove private database access", "Data", "todo", "Claude", 2),
-  seed(47, "kan-74", "KAN-74 Publish a safe preview site on the test backend", "Data", "todo", "Claude", 3),
-  seed(48, "kan-20", "KAN-20 Agree what the app sends and saves", "Data", "todo", "Andrew", 3),
-  seed(49, "kan-21", "KAN-21 Test the trainer and lesson video on phones", "Tests", "todo", "Andrew", 3),
-  seed(50, "kan-32", "KAN-32 Pick the pilot mechanisms and their objectives", "Lessons", "todo", "Andrew", 2),
+  seed(44, "kan-71", "KAN-71 Rewrite the loading-screen test", "Tests", "todo", "Claude", 2, "The test suite goes green again, so new breakages stand out."),
+  seed(45, "kan-19", "KAN-19 Run builds and tests before every merge", "Tests", "todo", "Claude", 3, "Catches a broken change before it reaches students."),
+  seed(46, "kan-22", "KAN-22 Test backend with private database access", "Data", "todo", "Claude", 2, "A safe copy of the database to build accounts and progress on, with no real student data."),
+  seed(47, "kan-74", "KAN-74 Preview site on the test backend", "Data", "todo", "Claude", 3, "The team can review changes online without touching real students or payments."),
+  seed(48, "kan-20", "KAN-20 Agree what the app sends and saves", "Data", "todo", "Andrew", 3, "Andrew and Ryan use the same data shapes, so their parts fit together."),
+  seed(49, "kan-21", "KAN-21 Test the trainer and videos on phones", "Tests", "todo", "Andrew", 3, "Students can learn on a phone before there is an app-store app."),
+  seed(50, "kan-32", "KAN-32 Pick the pilot mechanisms and their goals", "Lessons", "todo", "Andrew", 2, "Chooses the 5 to 10 lessons the pilot covers, so we finish a small set well."),
   // Milestone M1, one complete lesson works:
-  seed(51, "kan-27", "KAN-27 Bug: record the answer the student actually submitted", "Data", "todo", "Claude", 2),
-  seed(52, "kan-28", "KAN-28 Check and save each answer, no duplicate credit", "Data", "todo", "Claude", 3),
-  seed(53, "kan-29", "KAN-29 Keep answers safe when the connection drops", "Data", "todo", "Claude", 3),
-  seed(54, "kan-31", "KAN-31 Continue the same progress on a second device", "Data", "todo", "Claude", 3),
-  seed(55, "kan-25", "KAN-25 Keep student data private, protect staff permissions", "Data", "doing", "Claude", 2),
-  seed(56, "kan-33", "KAN-33 Record the first mechanism video and its lesson package", "Lessons", "todo", "Andrew", 3),
-  seed(57, "kan-35", "KAN-35 Play the first video and transcript inside the lesson", "Lessons", "todo", "Claude", 3),
-  seed(58, "kan-34", "KAN-34 Publish each lesson with a revision number", "Data", "todo", "Claude", 4),
+  seed(51, "kan-27", "KAN-27 Save the answer the student really chose", "Data", "todo", "Claude", 2, "Progress records which questions a student got right, instead of guessing from the score."),
+  seed(52, "kan-28", "KAN-28 Save each answer once, no double credit", "Data", "todo", "Claude", 3, "A refresh or a retry never loses an answer or awards XP twice."),
+  seed(53, "kan-29", "KAN-29 Keep answers when the connection drops", "Data", "todo", "Claude", 3, "A short Wi-Fi drop does not erase a student's work."),
+  seed(54, "kan-31", "KAN-31 Same progress on a second device", "Data", "todo", "Claude", 3, "A student can start on a laptop and carry on on a phone."),
+  seed(55, "kan-25", "KAN-25 Keep each student's data private", "Data", "doing", "Claude", 2, "One student can never read or change another's progress, and staff powers stay protected."),
+  seed(56, "kan-33", "KAN-33 Record the first mechanism video", "Lessons", "todo", "Andrew", 3, "The first real teaching video and its lesson package for the pilot."),
+  seed(57, "kan-35", "KAN-35 Play the first video inside the lesson", "Lessons", "todo", "Claude", 3, "Students watch the lecture and read its transcript without leaving the lesson."),
+  seed(58, "kan-34", "KAN-34 Publish lessons with a revision number", "Data", "todo", "Claude", 4, "A lesson can be corrected later without changing what an old answer meant."),
   // Milestone M2, the three that need the owner's word before anything is built:
-  seed(59, "kan-38", "KAN-38 Decide: $10 once, or the Pro and semester pass in the code", "Money", "todo", "Andrew", 2),
-  seed(60, "kan-72", "KAN-72 Decide whether the pilot includes AI, and cap its cost", "Money", "todo", "Andrew", 3),
-  seed(61, "kan-48", "KAN-48 Report a confusing lesson or a technical problem", "Admin", "todo", "Claude", 4),
+  seed(59, "kan-38", "KAN-38 Decide $10 once or Pro and semester pass", "Money", "todo", "Andrew", 2, "The checkout and what we promise students have to describe the same product."),
+  seed(60, "kan-72", "KAN-72 Decide on pilot AI and its spending cap", "Money", "todo", "Andrew", 3, "Each AI reply costs money while a student pays once, so the pilot needs a spending limit."),
+  seed(61, "kan-48", "KAN-48 Report a confusing lesson or a bug", "Admin", "todo", "Claude", 4, "Students get a short way to tell us about wrong chemistry or a broken screen."),
   // 2 Dec 2026: brought up to date with the 29 Nov to 2 Dec work. Seeds are added once per browser
   // (SEEDED_KEY), so a board that already has a card keeps its own column.
-  seed(62, "d1", "Brand colour: violet to blueberry dark blue, site wide", "Design", "done", "Claude"),
-  seed(63, "d2", "Tab title just Blueberry (Orgo II when taking it)", "Design", "done", "Claude"),
-  seed(64, "d3", "Home-screen icon: Bloom on sky blue", "Design", "done", "Claude"),
-  seed(65, "d4", "Loader: Bloom lands on its shadow, count never clipped", "Design", "done", "Claude"),
-  seed(66, "d5", "Coin payouts in the site font", "Design", "done", "Claude"),
-  seed(67, "d6", "Fuller sound, no more hollow chimes", "Design", "done", "Claude"),
-  seed(68, "d7", "Course map names the section you scrolled into", "Design", "done", "Claude"),
-  seed(69, "d8", "Coins, energy and streak open popups, no zoom", "Design", "done", "Claude"),
-  seed(70, "d9", "Admin screens fit a phone", "Admin", "done", "Claude"),
-  seed(71, "d10", "Syllabus import reads the summer McMurry syllabus (112 of 112)", "Data", "done", "Claude"),
-  seed(72, "d11", "Text sweep (humanizer v4) on site and game screens", "Lessons", "done", "Claude"),
-  seed(73, "d12", "Orgo II units 2-10 and 13: lessons, stage quizzes, order", "Lessons", "doing", "Claude", 1),
-  seed(74, "d13", "Gauntlet 3: Focus tab, reaction drill, Cards vs Quizlet, practice ladder", "Design", "done", "Claude"),
-  seed(75, "d14", "Sandbox and stereocenter question: finish the report", "Lessons", "done", "Claude"),
-  seed(76, "d15", "Loading skeletons match each page", "Design", "done", "Claude"),
-  seed(77, "d16", "Native app: Android built, iPhone waits on the Mac build server", "Data", "doing", "Claude", 2),
-  seed(78, "d17", "Sandbox bottom right, side menu, focus circle, slide, swipe-down search", "Design", "done", "Claude"),
-  seed(79, "d18", "Book picker on the syllabus screen", "Data", "todo", "Claude", 3),
-  seed(80, "d19", "Connect app blocking to the Focus tab", "Data", "done", "Claude"),
-  seed(81, "d20", "Text sweep on lessons, cards, focus and sandbox", "Lessons", "todo", "Claude", 3),
-  seed(82, "d21", "Whole test suite green, merge to main, deploy", "Tests", "done", "Claude"),
-  seed(83, "d22", "Decide: push the native branch to the Mac build server", "Data", "todo", "Andrew", 2),
-  seed(84, "d23", "Decide: Google sign-in in the app, Play review route, widget face", "Data", "todo", "Andrew", 3),
-  seed(85, "d24", "Join the Apple developer program for TestFlight and blocking", "Money", "todo", "Andrew", 3),
-  seed(86, "d25", "Save your comments on the loading quotes", "Design", "todo", "Andrew", 4),
+  seed(62, "d1", "Brand color changed from violet to dark blue", "Design", "done", "Claude", undefined, "One blueberry blue across the site and the game, so Blueberry looks like one product."),
+  seed(63, "d2", "Browser tab title reads Blueberry", "Design", "done", "Claude", undefined, "Tabs read Blueberry, or Orgo II while a student is in that course, so they find the right tab."),
+  seed(64, "d3", "Home-screen icon is Bloom on sky blue", "Design", "done", "Claude", undefined, "Students who add Blueberry to their phone's home screen see Bloom."),
+  seed(65, "d4", "Loader lands Bloom on its shadow", "Design", "done", "Claude", undefined, "The loading screen looks finished, and the count is never cut off."),
+  seed(66, "d5", "Coin payouts use the site font", "Design", "done", "Claude", undefined, "Rewards look like part of the same app as everything else."),
+  seed(67, "d6", "Fuller sound effects replace hollow chimes", "Design", "done", "Claude", undefined, "Answers and rewards sound satisfying instead of thin."),
+  seed(68, "d7", "Course map names the current section", "Design", "done", "Claude", undefined, "Students always know which part of the course they are scrolling through."),
+  seed(69, "d8", "Coin, energy and streak counters open popups", "Design", "done", "Claude", undefined, "Tapping a counter explains it in a popup, and the page no longer zooms."),
+  seed(70, "d9", "Admin screens fit a phone", "Admin", "done", "Claude", undefined, "The team can check the board and the stats from a phone."),
+  seed(71, "d10", "Syllabus import reads the McMurry syllabus", "Data", "done", "Claude", undefined, "A student can load the summer McMurry syllabus and get all 112 topics matched."),
+  seed(72, "d11", "Plain-language pass on site and game text", "Lessons", "done", "Claude", undefined, "Screens read like a person wrote them, which helps students trust the app."),
+  seed(73, "d12", "Orgo II lessons for Units 2-10 and 13", "Lessons", "doing", "Claude", 1, "The full Orgo II course, with stage quizzes in syllabus order, is what students pay for."),
+  seed(74, "d13", "Gauntlet 3 on Focus, drills, Cards and practice", "Design", "done", "Claude", undefined, "Each piece was tested against a named rival app and rebuilt until it won."),
+  seed(75, "d14", "Sandbox and stereocenter report finished", "Lessons", "done", "Claude", undefined, "Records what the sandbox and the stereocenter question need next."),
+  seed(76, "d15", "Loading skeletons match each page", "Design", "done", "Claude", undefined, "Pages load without a jump, because each placeholder has the page's real shape."),
+  seed(77, "d16", "Native app, Android built, iPhone waiting", "Data", "doing", "Claude", 2, "An installable app for phone widgets and app blocking. iPhone waits on the Mac build server. Same goal as KAN-56."),
+  seed(78, "d17", "Sandbox button, side menu and swipe search", "Design", "done", "Claude", undefined, "Quicker ways to reach the sandbox, the menu and search on a phone."),
+  seed(79, "d18", "Textbook picker on the syllabus screen", "Data", "todo", "Claude", 3, "Students pick their own textbook, so chapter links match the book they own."),
+  seed(80, "d19", "Connect app blocking to the Focus tab", "Data", "done", "Claude", undefined, "A focus session can block distracting apps on the phone."),
+  seed(81, "d20", "Plain-language pass on lessons, cards and focus", "Lessons", "todo", "Claude", 3, "Lesson, card, focus and sandbox text reads like a tutor wrote it."),
+  seed(82, "d21", "All tests green, merged and deployed", "Tests", "done", "Claude", undefined, "The 2 to 3 Dec work went live with a clean test run."),
+  seed(83, "d22", "Decide whether native code goes to Mac builds", "Data", "todo", "Andrew", 2, "The iPhone app cannot be built until the native branch reaches the Mac build server."),
+  seed(84, "d23", "Decide Google sign-in, Play review and widget look", "Data", "todo", "Andrew", 3, "Three calls that hold up the Android release."),
+  seed(85, "d24", "Join the Apple developer program", "Money", "todo", "Andrew", 3, "Needed for TestFlight testers and for app blocking on iPhone."),
+  seed(86, "d25", "Comment on the loading-screen quotes", "Design", "todo", "Andrew", 4, "Andrew's notes decide which quotes students see while the app loads."),
   // 3 Dec 2026: the reaction wheel run and the plan after it.
-  seed(87, "d26", "Reaction wheel: aldehydes and ketones, tap a path, animated mechanisms", "Lessons", "doing", "Claude", 2),
-  seed(88, "d27", "Reaction maps: alkenes, alkynes, SN1/SN2/E1/E2 flowchart, radicals, oxidation, carbonyls", "Lessons", "todo", "Claude", 2),
-  seed(89, "d28", "Close the Orgo II gaps: unit exams, worked examples, drawings, typed synthesis", "Lessons", "todo", "Claude", 2),
-  seed(90, "d29", "Gauntlet every unit against Chad's Prep", "Lessons", "todo", "Claude", 3),
-  seed(91, "d30", "Orgo I skeleton from the Units A to J outline", "Lessons", "todo", "Claude", 3),
-  seed(92, "d31", "Tab icon: the loading Bloom", "Design", "done", "Claude"),
-  seed(93, "d32", "Re-add the home-screen app to get the Bloom icon", "Design", "todo", "Andrew", 4),
-  seed(94, "d33", "Reaction drill: draw the product with a pen, reaction bank as a sortable list", "Lessons", "done", "Claude"),
+  seed(87, "d26", "Reaction wheel for aldehydes and ketones", "Lessons", "doing", "Claude", 2, "Students tap a path between two compounds and watch the mechanism, so they see how reactions connect."),
+  seed(88, "d27", "Reaction maps for the other reaction families", "Lessons", "todo", "Claude", 2, "Alkenes, alkynes, the SN1/SN2/E1/E2 flowchart, radicals, oxidation and carbonyls, each as a map to study from."),
+  seed(89, "d28", "Fill the gaps in the Orgo II course", "Lessons", "doing", "Claude", 2, "Unit exams, worked examples, drawings and typed synthesis, so the course covers what exams test."),
+  seed(90, "d29", "Compare every unit against Chad's Prep", "Lessons", "todo", "Claude", 3, "Each unit has to beat the best-known orgo video course before we call it done."),
+  seed(91, "d30", "Orgo I outline from Units A to J", "Lessons", "todo", "Claude", 3, "Starts the first-semester course, so Blueberry can serve students before Orgo II."),
+  seed(92, "d31", "Browser tab icon is the loading Bloom", "Design", "done", "Claude", undefined, "The tab is easy to spot among a student's open tabs."),
+  seed(93, "d32", "Re-add the home-screen app for the new icon", "Design", "todo", "Andrew", 4, "Phones keep the old icon until the app is added again."),
+  seed(94, "d33", "Reaction drill with pen drawing and sortable bank", "Lessons", "done", "Claude", undefined, "Students draw the product by hand as on an exam, and can sort the reaction bank."),
   // 4 Dec 2026: the team split. Ryan: sound, widgets, social feed. Andrew: curriculum. Claude: the rest of Orgo II.
-  seed(95, "d34", "Sound effects", "Design", "doing", "Ryan", 2),
-  seed(96, "d35", "Widgets (home screen and lock screen)", "Design", "doing", "Ryan", 2),
-  seed(97, "d36", "Social feed bar", "Design", "doing", "Ryan", 2),
-  seed(98, "d37", "Curriculum review", "Lessons", "doing", "Andrew", 2),
-  seed(99, "d38", "Shared admin board for Andrew and Ryan (saved online, not per browser)", "Admin", "doing", "Claude", 2),
-  seed(100, "d39", "Lesson intro: today you will learn, how it works, keep in mind", "Lessons", "doing", "Claude", 2),
-  seed(101, "d40", "Stripe test mode: products, price ids, webhook, one test checkout", "Money", "todo", "Andrew", 2),
+  seed(95, "d34", "Sound effects across the app", "Design", "doing", "Ryan", 2, "Ryan's part. Sounds that make answers and rewards feel good."),
+  seed(96, "d35", "Home-screen and lock-screen widgets", "Design", "doing", "Ryan", 2, "Ryan's part. A widget that brings students back to study each day."),
+  seed(97, "d36", "Social feed bar", "Design", "doing", "Ryan", 2, "Ryan's part. Students see what friends are studying, which keeps them coming back."),
+  seed(98, "d37", "Review the curriculum", "Lessons", "doing", "Andrew", 2, "Andrew checks the chemistry and the order of every unit before students see it."),
+  seed(99, "d38", "Shared admin board for the team", "Admin", "doing", "Claude", 2, "Andrew, Ryan and Claude see the same board online instead of one copy per browser."),
+  seed(100, "d39", "Lesson intro screen before each lesson", "Lessons", "doing", "Claude", 2, "Each lesson opens with what you will learn, how it works and what to keep in mind."),
+  seed(101, "d40", "Set up Stripe test mode", "Money", "todo", "Andrew", 2, "Products, price ids, the webhook and one test checkout, so payments can be tried with no real money."),
+  // 16 Dec 2026: every other KAN item from the Jira board (blueberryapp.atlassian.net, project KAN),
+  // read only. Owner from the Jira owner label; Kai's items have no owner. Epics are left out.
+  seed(180, "kan-12", "KAN-12 Milestone M0 check, ready to build together", "Admin", "doing", "Ryan", 3, "Confirms both developers can build, test and preview the same code."),
+  seed(181, "kan-13", "KAN-13 Milestone M1 check, one lesson works", "Lessons", "doing", "Andrew", 3, "Proves one full lesson works end to end before we build more."),
+  seed(182, "kan-14", "KAN-14 Milestone M2 check, ready for a paid pilot", "Money", "todo", "Ryan", 3, "Confirms accounts, saves and the one-time payment work before students pay."),
+  seed(183, "kan-15", "KAN-15 Milestone M3 check, pilot findings reviewed", "Admin", "todo", undefined, 3, "Kai's (team plan). Reviews what the pilot students taught us before the next release."),
+  seed(184, "kan-16", "KAN-16 Milestone M4 check, community features", "Admin", "todo", "Ryan", 4, "Later. Confirms the tutor and group features work."),
+  seed(185, "kan-17", "KAN-17 Milestone M5 check, first phone app release", "Data", "todo", "Andrew", 4, "Later. Confirms the first app-store release is ready."),
+  seed(186, "kan-18", "KAN-18 Run the app on both developer computers", "Tests", "doing", "Andrew", 3, "Both developers start from the same working code."),
+  seed(187, "kan-23", "KAN-23 Sign up, sign in and sign out", "Data", "doing", "Andrew", 3, "Students need one account to keep their progress. The full journey still needs a real test."),
+  seed(188, "kan-24", "KAN-24 Recover a lost account", "Data", "todo", "Andrew", 3, "Students can get back into the account that holds their progress and purchase."),
+  seed(189, "kan-26", "KAN-26 Account switching and account removal rules", "Data", "todo", "Ryan", 3, "Two people on one computer never see each other's work. Related to Delete my account."),
+  seed(190, "kan-30", "KAN-30 Carry old browser saves forward", "Data", "todo", "Ryan", 3, "Keeps a student's older progress without calling it a verified answer history."),
+  seed(191, "kan-36", "KAN-36 Record the remaining pilot lecture videos", "Lessons", "todo", undefined, 3, "Kai's (team plan). Videos and lessons for the rest of the 5 to 10 pilot topics."),
+  seed(192, "kan-37", "KAN-37 Correct a published lesson, keep its history", "Lessons", "todo", undefined, 3, "Kai's (team plan). Fix chemistry or a video without changing what earlier answers meant."),
+  seed(193, "kan-39", "KAN-39 Swap subscription offers for one-time checkout", "Money", "doing", "Andrew", 3, "Students see the one-time price and never sign up for a recurring plan by mistake."),
+  seed(194, "kan-40", "KAN-40 Unlock the right account after payment", "Money", "doing", "Ryan", 3, "A verified payment unlocks exactly the student who paid."),
+  seed(195, "kan-41", "KAN-41 Purchases work on every signed-in device", "Money", "todo", "Andrew", 3, "Paying once unlocks Blueberry on every browser the student signs into."),
+  seed(196, "kan-42", "KAN-42 Handle late or repeated payment messages", "Money", "todo", "Ryan", 3, "A delayed or doubled Stripe message never costs a student their purchase."),
+  seed(197, "kan-43", "KAN-43 Refunds and purchase ownership problems", "Money", "todo", "Ryan", 3, "Refunds and account mix-ups get a set, predictable answer."),
+  seed(198, "kan-44", "KAN-44 Seller account and test-to-live checklist", "Money", "todo", "Ryan", 3, "Keeps test payments apart from real money, and makes sure we are ready to charge."),
+  seed(199, "kan-45", "KAN-45 Alerts for failed payments, saves and errors", "Admin", "todo", "Ryan", 3, "We hear about lost progress or a failed purchase before a student has to tell us."),
+  seed(200, "kan-46", "KAN-46 Practice restoring data and rolling back", "Data", "todo", "Ryan", 3, "A tested way back if data or a release goes wrong."),
+  seed(201, "kan-47", "KAN-47 Load test a classroom of 50 students", "Tests", "todo", "Ryan", 3, "A whole class can use Blueberry at once without losing answers."),
+  seed(202, "kan-49", "KAN-49 Track running costs against sales", "Money", "todo", "Ryan", 3, "One-time sales still have to cover database, video and AI bills."),
+  seed(203, "kan-50", "KAN-50 Run the pilot and recommend what comes next", "Admin", "todo", undefined, 3, "Kai's (team plan). Real student use decides what we build after the pilot."),
+  seed(204, "kan-51", "KAN-51 Rules for tutor approval and groups", "Admin", "todo", "Ryan", 4, "Later. Decides who can publish a tutor profile and who runs each group."),
+  seed(205, "kan-52", "KAN-52 Find an approved tutor", "Design", "todo", "Andrew", 4, "Later. Students browse tutors whose profiles are approved and public."),
+  seed(206, "kan-53", "KAN-53 Contact a tutor outside Blueberry", "Design", "todo", "Andrew", 4, "Later. Students reach a tutor by email or the tutor's own booking tool."),
+  seed(207, "kan-54", "KAN-54 Create a group and manage members", "Data", "todo", "Ryan", 4, "Later. A lecture or department gets its own member group."),
+  seed(208, "kan-55", "KAN-55 Join a group and see its members", "Design", "todo", "Andrew", 4, "Later. Students see the people in their group, never their private records."),
+  seed(209, "kan-56", "KAN-56 Package the first app-store version", "Data", "todo", "Andrew", 4, "Later. An installable version of the proven web app. Same goal as the native app card."),
+  seed(210, "kan-57", "KAN-57 Native sign-in, storage and app lifecycle", "Data", "todo", "Ryan", 4, "Later. The installed app keeps accounts and saves safe through interruptions."),
+  seed(211, "kan-58", "KAN-58 Buy or restore access in the phone app", "Money", "todo", "Ryan", 4, "Later. Phone buyers can buy once and restore access on a new phone."),
+  seed(212, "kan-59", "KAN-59 Edit safe profile fields", "Data", "todo", "Andrew", 3, "Students change their display details without touching paid access or staff powers."),
+  seed(213, "kan-60", "KAN-60 Clear feedback after each answer", "Lessons", "doing", "Andrew", 3, "Students understand a mistake and know what to try next."),
+  seed(214, "kan-61", "KAN-61 Usability and accessibility review of the pilot", "Tests", "todo", "Andrew", 3, "Checks that sign-in, lessons, video, drawing and purchase work for real students on phones and computers."),
+  seed(215, "kan-62", "KAN-62 Test the phone app on real devices", "Tests", "todo", "Andrew", 4, "Later. Touch, readability and keyboard checks on the installed app."),
+  seed(216, "kan-63", "KAN-63 Submit the first app-store release", "Data", "todo", "Andrew", 4, "Later. Ships the phone app once its device and purchase checks pass."),
+  seed(217, "kan-64", "KAN-64 Team web plan and meeting guide", "Admin", "doing", undefined, 3, "The October team plan. Start here to see how the milestones fit together."),
+  seed(218, "kan-69", "KAN-69 Merge the game into the Blueberry site", "Data", "done", "Andrew", undefined, "The website and the game live in one repo now, with the game at #/app."),
+  seed(219, "kan-70", "KAN-70 Interface work from site to lesson", "Design", "doing", "Andrew", 3, "One smooth path from the website into a complete learning session."),
+  seed(220, "kan-73", "KAN-73 Fix or retire the old tutoring sign-in", "Data", "todo", "Ryan", 4, "Later. The tutoring screens still depend on the old Google login and do not load."),
+  seed(221, "kan-75", "KAN-75 Record the second pilot mechanism video", "Lessons", "todo", undefined, 3, "Kai's (team plan). The next video, if Kai has time after the first lesson."),
   // BOARD-SYNC:CARDS-START (written by scripts/board_sync.py from documentation/board-tracker.json; edit the tracker, not these lines)
-  seed(102, "d41", "Unit 13: questions asked as questions, carbonyl wording, American spelling", "Lessons", "done", "Claude", 2),
-  seed(103, "d42", "Unit 13 drawings: even label spacing, blue carbon numbers", "Lessons", "done", "Claude", 2),
-  seed(104, "d43", "Tap the atom: pick the OH or carbon on the molecule itself", "Lessons", "done", "Claude", 2),
-  seed(105, "d44", "Number answers as tap chips, no Check button", "Lessons", "done", "Claude", 2),
-  seed(106, "d45", "Molecule whiteboard: draw on the question's molecule, save as a tab", "Lessons", "done", "Claude", 2),
-  seed(107, "d46", "Ring-closing hint: reworded question, then an animation with all lone pairs", "Lessons", "doing", "Claude", 2),
-  seed(108, "d47", "Bloom reactions: open curious eyes that look around, blinks, poke, spin, wave (gauntlet round 6)", "Design", "doing", "Claude", 2),
-  seed(109, "d48", "Sandbox: two-finger slide, molecules from your recent lessons", "Design", "done", "Claude", 2),
-  seed(110, "d49", "Gift box when you buy something in the shop", "Design", "done", "Claude", 2),
-  seed(111, "d50", "Plain labels across the site (titles, status lines, cards)", "Design", "done", "Claude", 2),
-  seed(112, "d51", "Resume card redesigned to match the lesson intro; Start over freeze fixed", "Design", "done", "Claude", 2),
-  seed(113, "d52", "HCI report: research, personas, 3 heuristic evals, Human-AI, simulated student, security (final PDF)", "Admin", "doing", "Claude", 2),
-  seed(114, "d53", "Carry the Unit 13 lesson rules to every unit", "Lessons", "todo", "Claude", 2),
-  seed(115, "d54", "Continue as guest on sign in and register", "Design", "todo", "Claude", 2),
-  seed(116, "d55", "Email updates: opt-in checkbox at sign up (off by default)", "Admin", "todo", "Claude", 3),
-  seed(117, "d56", "Where am I: a placement check and study suggestions per student", "Lessons", "todo", "Claude", 3),
-  seed(118, "d57", "Three-star finish; 3D, lone pair and hydrogen toggles", "Lessons", "todo", "Claude", 3),
-  seed(119, "d58", "Admin redesign: settings, phone dock, calendar view, move-to menu (your feedback)", "Admin", "doing", "Claude", 2),
-  seed(120, "d59", "Unit 12 lessons: draft, needs your review", "Lessons", "doing", "Claude", 3),
-  seed(121, "d60", "Units 8-9: fix the NaCN on a secondary bromide question", "Lessons", "todo", "Claude", 2),
-  seed(122, "d61", "Units 4-5 contradiction fixed", "Lessons", "done", "Claude", 3),
-  seed(123, "d62", "Answer the lesson-shape spec's open questions", "Lessons", "todo", "Andrew", 2),
-  seed(124, "d63", "Takeaway card at the end of each lesson", "Lessons", "todo", "Claude", 2),
-  seed(125, "d64", "Leaving the app: a done-for-today takeaway card", "Lessons", "todo", "Claude", 3),
-  seed(126, "d65", "Vote on the onboarding references, then build onboarding and tutorial mode", "Design", "todo", "Andrew", 2),
-  seed(127, "d66", "Marketing research: tutors, tutoring companies, professors", "Admin", "done", "Claude", 3),
-  seed(128, "d67", "Research findings and pitch ideas document (with student voice)", "Admin", "done", "Claude", 2),
-  seed(129, "d68", "Check Confirm email is on in the live Supabase project", "Admin", "todo", "Andrew", 2),
-  seed(130, "d69", "Safe deck HTML cleaner and owner-only admin invites", "Admin", "todo", "Claude", 2),
-  seed(131, "d70", "Limit the AI chat per user and cap the spend", "Admin", "todo", "Claude", 2),
-  seed(132, "d71", "Delete my account: button and server function", "Admin", "todo", "Claude", 3),
-  seed(133, "d72", "Remove staff emails from the public site", "Admin", "todo", "Claude", 3),
-  seed(134, "d73", "Plain-English comments through the code", "Tests", "doing", "Claude", 4),
-  seed(135, "d74", "Coin, streak and energy counts in one font", "Design", "done", "Claude", 4),
-  seed(136, "d75", "Copyright: OpenStax content licence (NC-SA)", "Money", "todo", "Andrew", 2),
-  seed(137, "d76", "Apply the shared admin board migration", "Admin", "todo", "Andrew", 3),
-  seed(138, "d77", "Energy: stricter for free users, strictest for guests", "Money", "todo", "Claude", 4),
-  seed(139, "d78", "Professor tools: join codes, assignments, due dates, gradebook export", "Lessons", "todo", "Claude", 3),
-  seed(140, "d79", "Paid plan for professors, a fair price for students", "Money", "todo", "Andrew", 3),
-  seed(141, "d80", "Review bubbles with real student quotes, beta chip", "Design", "todo", "Claude", 4),
-  seed(142, "d81", "Sign-up page with a live preview card", "Design", "todo", "Claude", 4),
-  seed(143, "d82", "Glass checkout look and saved-card folder (with Stripe)", "Money", "todo", "Claude", 4),
-  seed(144, "d83", "Whiteboard: arrows over a faint molecule, drag bonds and check", "Lessons", "todo", "Claude", 3),
-  seed(145, "d84", "Open a lesson's molecule in the sandbox from the lesson", "Lessons", "todo", "Claude", 3),
-  seed(146, "d85", "Real user test: tutorial plus the SUS survey", "Tests", "todo", "Andrew", 2),
-  seed(147, "d86", "Mechanism animations: all lone pairs, colour roles, count first", "Lessons", "doing", "Claude", 2),
-  seed(148, "d87", "Bloom's eyes much larger and wider, a real arm for the wave (your call, 15 Dec)", "Design", "doing", "Claude", 2),
-  seed(149, "d88", "Sandbox: real names for 21 lesson molecules", "Lessons", "todo", "Claude", 4),
-  seed(150, "d89", "Coin and energy math: 20,000-day replay fixed (5 ms, numbers unchanged)", "Tests", "done", "Claude", 3),
-  seed(151, "d90", "Number answers wait for Check like every other question", "Lessons", "todo", "Claude", 2),
-  seed(152, "d91", "Questions that give the answer away (option names, earlier feedback)", "Lessons", "todo", "Claude", 2),
-  seed(153, "d92", "Leaving a Unit 1 lesson loses answers and shows a false done tick", "Lessons", "todo", "Claude", 2),
-  seed(154, "d93", "Save whiteboard drawings across visits", "Lessons", "todo", "Claude", 3),
-  seed(155, "d94", "Mistakes page and My mistakes deck disagree", "Lessons", "todo", "Claude", 2),
-  seed(156, "d95", "The question flag button sends nothing", "Lessons", "todo", "Claude", 2),
-  seed(157, "d96", "One name for the study limit (Charge vs energy)", "Design", "todo", "Claude", 3),
-  seed(158, "d97", "Developer notes showing in Focus quotes", "Design", "todo", "Claude", 2),
-  seed(159, "d98", "Shop: no Today only or rarity pressure on learning decks", "Design", "todo", "Andrew", 3),
-  seed(160, "d99", "Site and app as one product: names, menus, two Me pages", "Design", "todo", "Claude", 3),
-  seed(161, "d100", "Google sign-in shows the supabase.co address: set the app name", "Admin", "todo", "Andrew", 2),
-  seed(162, "d101", "Contrast fixes: sign-in code link, dark TEST OUT, answered labels", "Design", "todo", "Claude", 3),
-  seed(163, "d102", "Screen-reader text for molecule drawings", "Design", "todo", "Claude", 3),
-  seed(164, "d103", "Label the AI chat as AI and give it its own name", "Admin", "todo", "Claude", 2),
+  seed(102, "d41", "Unit 13 questions asked as real questions", "Lessons", "done", "Claude", 2, "Stems end in a question, with carbonyl wording and American spelling, so students know what to answer."),
+  seed(103, "d42", "Unit 13 drawings with even labels, carbon numbers", "Lessons", "done", "Claude", 2, "Students can count carbons on sugar drawings, which Fischer and Haworth questions need."),
+  seed(104, "d43", "Tap the atom on the molecule to answer", "Lessons", "done", "Claude", 2, "Students pick the OH or the carbon on the drawing itself, as they would point on paper."),
+  seed(105, "d44", "Number answers as tap chips", "Lessons", "done", "Claude", 2, "Students answer counting questions with one tap."),
+  seed(106, "d45", "Whiteboard over the question's molecule", "Lessons", "done", "Claude", 2, "Students sketch on the molecule and save the sketch as a tab to come back to."),
+  seed(107, "d46", "Ring-closing hint with a lone-pair animation", "Lessons", "done", "Claude", 2, "A student stuck on ring closing sees the step animated with every lone pair."),
+  seed(108, "d47", "Bloom reacts to taps, gauntlet round 7", "Design", "doing", "Claude", 2, "Bloom looks around, blinks and reacts when poked, so the mascot feels alive."),
+  seed(109, "d48", "Sandbox pan and molecules from recent lessons", "Design", "done", "Claude", 2, "Students move around the sandbox with two fingers and open molecules from their recent lessons."),
+  seed(110, "d49", "Gift box after a shop purchase", "Design", "done", "Claude", 2, "Buying something in the shop feels like a reward."),
+  seed(111, "d50", "Plain labels across the site", "Design", "done", "Claude", 2, "Titles, status lines and cards say what they are in plain words."),
+  seed(112, "d51", "Resume card redesign and Start over freeze fix", "Design", "done", "Claude", 2, "Coming back to a lesson looks like its intro, and Start over no longer freezes the app."),
+  seed(113, "d52", "HCI evaluation report", "Admin", "done", "Claude", 2, "Research, personas, three heuristic evaluations, Human-AI checks, a simulated student and security, in one PDF for class."),
+  seed(114, "d53", "Carry Unit 13 lesson rules to every unit", "Lessons", "todo", "Claude", 2, "Every unit gets single questions, carbon numbers, tap answers and the other Unit 13 fixes."),
+  seed(115, "d54", "KAN-81 Continue as guest, sign up later", "Design", "doing", "Claude", 2, "A visitor can try a first lesson with no account and sign up after putting in some work."),
+  seed(116, "d55", "Email opt-in checkbox at sign-up", "Admin", "todo", "Claude", 3, "Students choose whether to get update emails, off by default, so we only email people who asked."),
+  seed(117, "d56", "Where am I placement check", "Lessons", "todo", "Claude", 3, "A short check places a student in the course and suggests what to study next."),
+  seed(118, "d57", "Three-star finish and view toggles", "Lessons", "todo", "Claude", 3, "Lessons end with up to three stars, and students can turn 3-D, lone pairs and hydrogens on or off."),
+  seed(119, "d58", "Admin redesign from Andrew's feedback", "Admin", "doing", "Claude", 2, "Settings, a phone dock, a calendar view and a move-to menu make the admin pages quicker to use."),
+  seed(120, "d59", "Unit 12 lessons draft for review", "Lessons", "doing", "Claude", 3, "Andrew reviews the draft before students see it."),
+  seed(121, "d60", "Fix the NaCN on secondary bromide question", "Lessons", "todo", "Claude", 2, "Units 8 and 9 give an unclear answer there, which could teach students the wrong result."),
+  seed(122, "d61", "Fix the contradiction between Units 4 and 5", "Lessons", "done", "Claude", 3, "Two units taught opposite rules. They now agree."),
+  seed(123, "d62", "Answer the lesson-shape spec's open questions", "Lessons", "todo", "Andrew", 2, "Lesson building waits on Andrew's choices in the spec."),
+  seed(124, "d63", "Takeaway card at the end of each lesson", "Lessons", "todo", "Claude", 2, "Students leave each lesson with the one thing to remember."),
+  seed(125, "d64", "Done-for-today card when leaving the app", "Lessons", "todo", "Claude", 3, "Students close the app with a summary of what they did, which brings them back tomorrow."),
+  seed(126, "d65", "Vote on onboarding references, then build it", "Design", "todo", "Andrew", 2, "Andrew picks the reference apps, then onboarding and tutorial mode get built to match."),
+  seed(127, "d66", "Market research on tutors and professors", "Admin", "done", "Claude", 3, "Shows who besides students might pay for Blueberry."),
+  seed(128, "d67", "Sources and pitch ideas document", "Admin", "done", "Claude", 2, "Research findings and student quotes to use when we pitch Blueberry."),
+  seed(129, "d68", "Turn on Confirm email in live Supabase", "Admin", "todo", "Andrew", 2, "Stops fake sign-ups and makes sure we can reach every account."),
+  seed(130, "d69", "Safe deck HTML cleaner and owner-only invites", "Admin", "todo", "Claude", 2, "Blocks harmful code in shared decks, and only the owner can invite admins."),
+  seed(131, "d70", "Limit AI chat per user and cap spend", "Admin", "todo", "Claude", 2, "One student cannot run up a large AI bill."),
+  seed(132, "d71", "Delete my account button", "Admin", "todo", "Claude", 3, "Students can remove their account and data themselves, as privacy law expects. See KAN-26."),
+  seed(133, "d72", "Remove staff emails from the public site", "Admin", "todo", "Claude", 3, "Keeps the team's addresses away from spam and scrapers."),
+  seed(134, "d73", "Plain-English comments in the code", "Tests", "doing", "Claude", 4, "Ryan and future helpers can read the code without asking."),
+  seed(135, "d74", "Coin, streak and energy counts in one font", "Design", "done", "Claude", 4, "The counters at the top of the game look like one set."),
+  seed(136, "d75", "Check the OpenStax licence for our content", "Money", "todo", "Andrew", 2, "OpenStax is NC-SA, which limits charging for content taken from it."),
+  seed(137, "d76", "Run the shared admin board migration", "Admin", "todo", "Andrew", 3, "The board stays per browser until this database change is applied."),
+  seed(138, "d77", "Stricter energy for free users and guests", "Money", "todo", "Claude", 4, "Free users and guests run out of energy sooner, which gives a reason to sign up or pay."),
+  seed(139, "d78", "Professor tools for classes", "Lessons", "todo", "Claude", 3, "Join codes, assignments, due dates and gradebook export, so a professor can run a class on Blueberry."),
+  seed(140, "d79", "Business model and professor subscriptions", "Money", "todo", "Andrew", 3, "Decides who pays, with a paid plan for professors and a fair price for students."),
+  seed(141, "d80", "Real student quotes and a beta chip", "Design", "todo", "Claude", 4, "Real feedback on the site, and a beta label so visitors expect rough edges."),
+  seed(142, "d81", "Sign-up form with a live preview card", "Design", "todo", "Claude", 4, "Students watch their profile card fill in as they type, which makes signing up feel quick."),
+  seed(143, "d82", "Glass checkout and saved-card folder", "Money", "todo", "Claude", 4, "A cleaner checkout with saved cards, once Stripe is live."),
+  seed(144, "d83", "Whiteboard arrows with bond checking", "Lessons", "todo", "Claude", 3, "Students draw arrows over a faint molecule, drag bonds, and get the mechanism checked."),
+  seed(145, "d84", "Open a lesson's molecule in the sandbox", "Lessons", "todo", "Claude", 3, "Students can explore a lesson's molecule in 3-D without hunting for it."),
+  seed(146, "d85", "Real user test with the SUS survey", "Tests", "todo", "Andrew", 2, "Real students try the tutorial and rate how easy it is, as the class evaluation needs."),
+  seed(147, "d86", "Mechanism animations with all lone pairs", "Lessons", "doing", "Claude", 2, "Every animation shows all lone pairs, colors each role and counts electrons first, so students can follow the arrows."),
+  seed(148, "d87", "Bigger Bloom eyes and a real waving arm", "Design", "doing", "Claude", 2, "Andrew's 15 Dec call, so Bloom reads as friendly at a glance."),
+  seed(149, "d88", "Real names for 21 sandbox molecules", "Lessons", "todo", "Claude", 4, "Students see each molecule's proper name instead of a code."),
+  seed(150, "d89", "Faster coin and energy math", "Tests", "done", "Claude", 3, "A 20,000-day replay now takes 5 ms with the same numbers, so the app stays fast for long-time users."),
+  seed(151, "d90", "Number answers wait for Check", "Lessons", "todo", "Claude", 2, "Every question type submits the same way, so students are never caught out."),
+  seed(152, "d91", "Fix questions that give away the answer", "Lessons", "todo", "Claude", 2, "Option names and earlier feedback hint at the answer, so students can guess instead of learn."),
+  seed(153, "d92", "Unit 1 lessons lose answers when left", "Lessons", "todo", "Claude", 2, "Leaving mid-lesson drops answers and shows a false done tick, which hides real progress."),
+  seed(154, "d93", "Save whiteboard drawings between visits", "Lessons", "todo", "Claude", 3, "A student's sketches are still there when they come back."),
+  seed(155, "d94", "Mistakes page and mistakes deck disagree", "Lessons", "todo", "Claude", 2, "Both should list the same mistakes, so review covers everything a student got wrong."),
+  seed(156, "d95", "Make the question flag button send reports", "Lessons", "todo", "Claude", 2, "Students who flag a question expect someone to read it. Related to KAN-48."),
+  seed(157, "d96", "One name for the study limit", "Design", "todo", "Claude", 3, "The app says Charge in some places and energy in others, which confuses students."),
+  seed(158, "d97", "Hide developer notes in Focus quotes", "Design", "todo", "Claude", 2, "Students were seeing internal notes among the Focus quotes."),
+  seed(159, "d98", "No sales pressure on learning decks", "Design", "todo", "Andrew", 3, "Today only and rarity labels push students to buy study material, which feels unfair."),
+  seed(160, "d99", "Site and app as one product", "Design", "todo", "Claude", 3, "Matching names and menus, and one Me page instead of two."),
+  seed(161, "d100", "Show the app name on Google sign-in", "Admin", "todo", "Andrew", 2, "Google's screen shows a supabase.co address, which looks like a scam to students."),
+  seed(162, "d101", "Contrast fixes on three screens", "Design", "todo", "Claude", 3, "The sign-in code link, the dark TEST OUT button and answered labels are hard to read."),
+  seed(163, "d102", "Screen-reader text for molecule drawings", "Design", "todo", "Claude", 3, "Blind and low-vision students hear what each drawing shows."),
+  seed(164, "d103", "Label the AI chat as AI", "Admin", "todo", "Claude", 2, "Students know when they are talking to AI, and the helper gets its own name."),
+  seed(165, "d104", "Admin dashboard charts in Corbel", "Admin", "todo", "Claude", 3, "Revenue and usage charts, empty until real data comes in, so the team can track growth."),
+  seed(166, "d105", "Side rail reorder with Settings and Train", "Design", "done", "Claude", 2, "New rail order, Settings in the rail on computer and iPad, and Train moved to the menu."),
+  seed(167, "d106", "Fix the burger menu slide-out", "Design", "done", "Claude", 2, "The menu slides out with no gap and a soft squish, so it feels solid."),
+  seed(168, "d107", "Take Sandbox off the Focus tab", "Design", "done", "Claude", 3, "Focus stays about focusing, and the sandbox has its own place."),
+  seed(169, "d108", "Save mistakes in every lesson", "Lessons", "done", "Claude", 2, "Mistakes and streaks update after every lesson, so review decks stay complete."),
+  seed(170, "d109", "Pay content creators", "Money", "todo", "Andrew", 4, "Later. A way to pay people who make lessons, so good creators want to work with us."),
+  seed(171, "d110", "Message notifications with phone widgets", "Design", "todo", "Ryan", 4, "Later. Friends' messages show on the widget, which brings students back."),
+  seed(172, "d111", "Can't reach Blueberry page", "Design", "todo", "Claude", 4, "Later. An offline page with Bloom and a short FAQ instead of a browser error."),
+  seed(173, "d112", "Home ring of real student feedback", "Design", "todo", "Claude", 3, "Idea. A bigger Bloom with real feedback that turns as you scroll, so visitors see students like it."),
+  seed(174, "d113", "Sandbox form picker for Fischer, Haworth, Newman", "Design", "todo", "Claude", 3, "Students switch a molecule between drawing styles, the way Google Translate switches languages."),
+  seed(175, "d114", "Draw stereocenters with wedge and dash", "Lessons", "todo", "Claude", 2, "Show both bonds, H on a dash and OH on a wedge, the way exams draw them."),
+  seed(177, "d116", "Sandbox reaction trainer for every Orgo II reaction", "Lessons", "todo", "Claude", 2, "Students draw every mechanism arrow themselves, from negative to positive, one step at a time for reactions like SN1, then replay it at 0.25x to 1.5x. The Sandbox is Blueberry's biggest selling point."),
+  seed(178, "d117", "Replace reward chests with gift-box presents", "Rewards", "todo", "Claude", 2, "Andrew prefers the gift box he chose for the shop, so lesson and streak rewards open as presents with the same animation. What is inside, and how often, stays the same."),
+  seed(179, "d118", "Classrooms for professors and TAs", "Money", "todo", "Andrew", 3, "Teachers create a class, assign lessons and Sandbox reactions, set their own pKa values, and recommend study guides, flashcards and game modes. This is what Blueberry sells to professors."),
+  seed(222, "d119", "Push the finished work to the website", "Admin", "doing", "Claude", 2, "Students get the Unit 13 changes and every fix marked Done, live on the site."),
+  seed(223, "d120", "Streak line on the lesson end screen", "Rewards", "todo", "Claude", 3, "Shows \"19 of 20 XP today. One more lesson counts today for your streak.\" so students finish the day."),
+  seed(224, "d121", "Lesson mistakes row in Cards", "Lessons", "done", "Claude", 3, "Students review every mistake from their lessons in one deck."),
   // BOARD-SYNC:CARDS-END
 ];
 
@@ -283,8 +395,12 @@ export const SEED_MOVES: readonly { key: string; id: string; column: Column }[] 
   // BOARD-SYNC:MOVES-START (written by scripts/board_sync.py)
   { key: "m8", id: "d51", column: "done" },
   { key: "m9", id: "d67", column: "done" },
+  { key: "m10", id: "d46", column: "done" },
+  { key: "m11", id: "d52", column: "done" },
+  { key: "m12", id: "d54", column: "doing" },
   // BOARD-SYNC:MOVES-END
 ];
+// localStorage key: the seed moves this browser has already applied.
 const MOVED_KEY = "blueberry.admin.tasks.moved.v1";
 
 /** Apply the moves this browser has not had yet. */
@@ -296,14 +412,197 @@ export function withMoves(tasks: Task[], applied: readonly string[]): { tasks: T
 }
 
 /**
+ * Title updates from Claude. A browser that already has a seed card keeps the title it was given,
+ * so a clearer seed title never reaches it on its own. Each entry here is applied once per browser
+ * (RENAMED_KEY) and once on the shared board, where its key is kept in the same table as the moves.
+ * The card takes its current seed title, but only while its title still reads `from`, a title the
+ * seed used to have. A title someone typed by hand is never touched.
+ */
+export const SEED_RENAMES: readonly SeedRename[] = [
+  // 16 Dec 2026: every card retitled so someone who was not in the chat knows what the work is.
+  { key: "r1", id: "t1", from: "Unit 1 test-outs, Duolingo style" },
+  { key: "r2", id: "t2", from: "A 20 question exam for each unit" },
+  { key: "r3", id: "t3", from: "Onboarding gift chest: start nobody at zero" },
+  { key: "r4", id: "t4", from: "Apply the entitlements staff-read migration" },
+  { key: "r5", id: "t6", from: "Admin home: first look" },
+  { key: "r6", id: "t8", from: "Decide the streak freeze price: 75 or 200 diamonds" },
+  { key: "r7", id: "t10", from: "Fix the focus on diamonds, energy and XP, top right" },
+  { key: "r8", id: "t11", from: "Lesson and gem popups: one screen, no scroll" },
+  { key: "r9", id: "t12", from: "Unit 2 first lesson shows locked: open it" },
+  { key: "r10", id: "t13", from: "Open chests become an open, empty box" },
+  { key: "r11", id: "t16", from: "A free sign-in access code" },
+  { key: "r12", id: "t17", from: "Diels-Alder builder: needs the professor's drawing first" },
+  { key: "r13", id: "t18", from: "Focus timer pop-out window" },
+  { key: "r14", id: "t19", from: "Admin stats boards (sample data, labelled)" },
+  { key: "r15", id: "t21", from: "One look for 404 and not-here screens" },
+  { key: "r16", id: "t22", from: "Site audit: pages, text, spacing, hierarchy, motion" },
+  { key: "r17", id: "t23", from: "Radical animation: one unstable species, never splits" },
+  { key: "r18", id: "t24", from: "Admin numbers real, or labelled \"No data, example\"" },
+  { key: "r19", id: "t25", from: "Admin pathway slideshow: questions, cards, videos, algorithms" },
+  { key: "r20", id: "t26", from: "Finish Unit 1: questions, video slots, walk-throughs, context" },
+  { key: "r21", id: "t28", from: "One lesson per reaction, with why it works" },
+  { key: "r22", id: "t29", from: "Energy diagrams, Keq and pKa questions" },
+  { key: "r23", id: "t30", from: "NMR and IR toolbar: range select, own image, zoom" },
+  { key: "r24", id: "t31", from: "Difficulty rules (easier or harder next), tested" },
+  { key: "r25", id: "kan-76", from: "KAN-76 Tab rail: Challenges and Shop on one level" },
+  { key: "r26", id: "kan-77", from: "KAN-77 Shop polish: lit art wells, two overlaps" },
+  { key: "r27", id: "kan-78", from: "KAN-78 Cards tab cleanup: no internal tags, answers fit" },
+  { key: "r28", id: "kan-79", from: "KAN-79 Treasure chest is gold only" },
+  { key: "r29", id: "kan-80", from: "KAN-80 Loader: the 0-100 count on a cold load only" },
+  { key: "r30", id: "kan-82", from: "KAN-82 Lesson text rewrite, Units 0 to 10" },
+  { key: "r31", id: "kan-83", from: "KAN-83 Curriculum for Units 2 to 10: your sign-off" },
+  { key: "r32", id: "kan-84", from: "KAN-84 Unit 1 sign-off (about 179 placeholders)" },
+  { key: "r33", id: "kan-85", from: "KAN-85 Flashcards rebuilt per unit from real orgo decks" },
+  { key: "r34", id: "kan-86", from: "KAN-86 Units re-ordered to the CHEM 241 syllabus" },
+  { key: "r35", id: "kan-87", from: "KAN-87 Admin: staff see everything unlocked, edit what students see" },
+  { key: "r36", id: "kan-71", from: "KAN-71 Rewrite the loading-screen test for the new loader rule" },
+  { key: "r37", id: "kan-19", from: "KAN-19 Check builds and tests before merging changes" },
+  { key: "r38", id: "kan-22", from: "KAN-22 Set up the test backend, prove private database access" },
+  { key: "r39", id: "kan-74", from: "KAN-74 Publish a safe preview site on the test backend" },
+  { key: "r40", id: "kan-21", from: "KAN-21 Test the trainer and lesson video on phones" },
+  { key: "r41", id: "kan-32", from: "KAN-32 Pick the pilot mechanisms and their objectives" },
+  { key: "r42", id: "kan-27", from: "KAN-27 Bug: record the answer the student actually submitted" },
+  { key: "r43", id: "kan-28", from: "KAN-28 Check and save each answer, no duplicate credit" },
+  { key: "r44", id: "kan-29", from: "KAN-29 Keep answers safe when the connection drops" },
+  { key: "r45", id: "kan-31", from: "KAN-31 Continue the same progress on a second device" },
+  { key: "r46", id: "kan-25", from: "KAN-25 Keep student data private, protect staff permissions" },
+  { key: "r47", id: "kan-33", from: "KAN-33 Record the first mechanism video and its lesson package" },
+  { key: "r48", id: "kan-35", from: "KAN-35 Play the first video and transcript inside the lesson" },
+  { key: "r49", id: "kan-34", from: "KAN-34 Publish each lesson with a revision number" },
+  { key: "r50", id: "kan-38", from: "KAN-38 Decide: $10 once, or the Pro and semester pass in the code" },
+  { key: "r51", id: "kan-72", from: "KAN-72 Decide whether the pilot includes AI, and cap its cost" },
+  { key: "r52", id: "kan-48", from: "KAN-48 Report a confusing lesson or a technical problem" },
+  { key: "r53", id: "d1", from: "Brand colour: violet to blueberry dark blue, site wide" },
+  { key: "r54", id: "d2", from: "Tab title just Blueberry (Orgo II when taking it)" },
+  { key: "r55", id: "d3", from: "Home-screen icon: Bloom on sky blue" },
+  { key: "r56", id: "d4", from: "Loader: Bloom lands on its shadow, count never clipped" },
+  { key: "r57", id: "d5", from: "Coin payouts in the site font" },
+  { key: "r58", id: "d6", from: "Fuller sound, no more hollow chimes" },
+  { key: "r59", id: "d7", from: "Course map names the section you scrolled into" },
+  { key: "r60", id: "d8", from: "Coins, energy and streak open popups, no zoom" },
+  { key: "r61", id: "d10", from: "Syllabus import reads the summer McMurry syllabus (112 of 112)" },
+  { key: "r62", id: "d11", from: "Text sweep (humanizer v4) on site and game screens" },
+  { key: "r63", id: "d12", from: "Orgo II units 2-10 and 13: lessons, stage quizzes, order" },
+  { key: "r64", id: "d13", from: "Gauntlet 3: Focus tab, reaction drill, Cards vs Quizlet, practice ladder" },
+  { key: "r65", id: "d14", from: "Sandbox and stereocenter question: finish the report" },
+  { key: "r66", id: "d16", from: "Native app: Android built, iPhone waits on the Mac build server" },
+  { key: "r67", id: "d17", from: "Sandbox bottom right, side menu, focus circle, slide, swipe-down search" },
+  { key: "r68", id: "d18", from: "Book picker on the syllabus screen" },
+  { key: "r69", id: "d20", from: "Text sweep on lessons, cards, focus and sandbox" },
+  { key: "r70", id: "d21", from: "Whole test suite green, merge to main, deploy" },
+  { key: "r71", id: "d22", from: "Decide: push the native branch to the Mac build server" },
+  { key: "r72", id: "d23", from: "Decide: Google sign-in in the app, Play review route, widget face" },
+  { key: "r73", id: "d24", from: "Join the Apple developer program for TestFlight and blocking" },
+  { key: "r74", id: "d25", from: "Save your comments on the loading quotes" },
+  { key: "r75", id: "d26", from: "Reaction wheel: aldehydes and ketones, tap a path, animated mechanisms" },
+  { key: "r76", id: "d27", from: "Reaction maps: alkenes, alkynes, SN1/SN2/E1/E2 flowchart, radicals, oxidation, carbonyls" },
+  { key: "r77", id: "d28", from: "Close the Orgo II gaps: unit exams, worked examples, drawings, typed synthesis" },
+  { key: "r78", id: "d29", from: "Gauntlet every unit against Chad's Prep" },
+  { key: "r79", id: "d30", from: "Orgo I skeleton from the Units A to J outline" },
+  { key: "r80", id: "d31", from: "Tab icon: the loading Bloom" },
+  { key: "r81", id: "d32", from: "Re-add the home-screen app to get the Bloom icon" },
+  { key: "r82", id: "d33", from: "Reaction drill: draw the product with a pen, reaction bank as a sortable list" },
+  { key: "r83", id: "d34", from: "Sound effects" },
+  { key: "r84", id: "d35", from: "Widgets (home screen and lock screen)" },
+  { key: "r85", id: "d37", from: "Curriculum review" },
+  { key: "r86", id: "d38", from: "Shared admin board for Andrew and Ryan (saved online, not per browser)" },
+  { key: "r87", id: "d39", from: "Lesson intro: today you will learn, how it works, keep in mind" },
+  { key: "r88", id: "d40", from: "Stripe test mode: products, price ids, webhook, one test checkout" },
+  { key: "r89", id: "d41", from: "Unit 13: questions asked as questions, carbonyl wording, American spelling" },
+  { key: "r90", id: "d42", from: "Unit 13 drawings: even label spacing, blue carbon numbers" },
+  { key: "r91", id: "d43", from: "Tap the atom: pick the OH or carbon on the molecule itself" },
+  { key: "r92", id: "d44", from: "Number answers as tap chips, no Check button" },
+  { key: "r93", id: "d45", from: "Molecule whiteboard: draw on the question's molecule, save as a tab" },
+  { key: "r94", id: "d46", from: "Ring-closing hint: reworded question, then an animation with all lone pairs" },
+  { key: "r95", id: "d47", from: "Bloom reactions: open curious eyes that look around, blinks, poke, spin, wave (gauntlet round 6)" },
+  { key: "r96", id: "d48", from: "Sandbox: two-finger slide, molecules from your recent lessons" },
+  { key: "r97", id: "d49", from: "Gift box when you buy something in the shop" },
+  { key: "r98", id: "d50", from: "Plain labels across the site (titles, status lines, cards)" },
+  { key: "r99", id: "d51", from: "Resume card redesigned to match the lesson intro; Start over freeze fixed" },
+  { key: "r100", id: "d52", from: "HCI report: research, personas, 3 heuristic evals, Human-AI, simulated student, security (final PDF)" },
+  { key: "r101", id: "d54", from: "Continue as guest on sign in and register" },
+  { key: "r102", id: "d55", from: "Email updates: opt-in checkbox at sign up (off by default)" },
+  { key: "r103", id: "d56", from: "Where am I: a placement check and study suggestions per student" },
+  { key: "r104", id: "d57", from: "Three-star finish; 3D, lone pair and hydrogen toggles" },
+  { key: "r105", id: "d58", from: "Admin redesign: settings, phone dock, calendar view, move-to menu (your feedback)" },
+  { key: "r106", id: "d59", from: "Unit 12 lessons: draft, needs your review" },
+  { key: "r107", id: "d60", from: "Units 8-9: fix the NaCN on a secondary bromide question" },
+  { key: "r108", id: "d61", from: "Units 4-5 contradiction fixed" },
+  { key: "r109", id: "d64", from: "Leaving the app: a done-for-today takeaway card" },
+  { key: "r110", id: "d65", from: "Vote on the onboarding references, then build onboarding and tutorial mode" },
+  { key: "r111", id: "d66", from: "Marketing research: tutors, tutoring companies, professors" },
+  { key: "r112", id: "d67", from: "Research findings and pitch ideas document (with student voice)" },
+  { key: "r113", id: "d68", from: "Check Confirm email is on in the live Supabase project" },
+  { key: "r114", id: "d69", from: "Safe deck HTML cleaner and owner-only admin invites" },
+  { key: "r115", id: "d70", from: "Limit the AI chat per user and cap the spend" },
+  { key: "r116", id: "d71", from: "Delete my account: button and server function" },
+  { key: "r117", id: "d73", from: "Plain-English comments through the code" },
+  { key: "r118", id: "d75", from: "Copyright: OpenStax content licence (NC-SA)" },
+  { key: "r119", id: "d76", from: "Apply the shared admin board migration" },
+  { key: "r120", id: "d77", from: "Energy: stricter for free users, strictest for guests" },
+  { key: "r121", id: "d78", from: "Professor tools: join codes, assignments, due dates, gradebook export" },
+  { key: "r122", id: "d79", from: "Paid plan for professors, a fair price for students" },
+  { key: "r123", id: "d80", from: "Review bubbles with real student quotes, beta chip" },
+  { key: "r124", id: "d81", from: "Sign-up page with a live preview card" },
+  { key: "r125", id: "d82", from: "Glass checkout look and saved-card folder (with Stripe)" },
+  { key: "r126", id: "d83", from: "Whiteboard: arrows over a faint molecule, drag bonds and check" },
+  { key: "r127", id: "d84", from: "Open a lesson's molecule in the sandbox from the lesson" },
+  { key: "r128", id: "d85", from: "Real user test: tutorial plus the SUS survey" },
+  { key: "r129", id: "d86", from: "Mechanism animations: all lone pairs, colour roles, count first" },
+  { key: "r130", id: "d87", from: "Bloom's eyes much larger and wider, a real arm for the wave (your call, 15 Dec)" },
+  { key: "r131", id: "d88", from: "Sandbox: real names for 21 lesson molecules" },
+  { key: "r132", id: "d89", from: "Coin and energy math: 20,000-day replay fixed (5 ms, numbers unchanged)" },
+  { key: "r133", id: "d90", from: "Number answers wait for Check like every other question" },
+  { key: "r134", id: "d91", from: "Questions that give the answer away (option names, earlier feedback)" },
+  { key: "r135", id: "d92", from: "Leaving a Unit 1 lesson loses answers and shows a false done tick" },
+  { key: "r136", id: "d93", from: "Save whiteboard drawings across visits" },
+  { key: "r137", id: "d94", from: "Mistakes page and My mistakes deck disagree" },
+  { key: "r138", id: "d95", from: "The question flag button sends nothing" },
+  { key: "r139", id: "d96", from: "One name for the study limit (Charge vs energy)" },
+  { key: "r140", id: "d97", from: "Developer notes showing in Focus quotes" },
+  { key: "r141", id: "d98", from: "Shop: no Today only or rarity pressure on learning decks" },
+  { key: "r142", id: "d99", from: "Site and app as one product: names, menus, two Me pages" },
+  { key: "r143", id: "d100", from: "Google sign-in shows the supabase.co address: set the app name" },
+  { key: "r144", id: "d101", from: "Contrast fixes: sign-in code link, dark TEST OUT, answered labels" },
+  { key: "r145", id: "d103", from: "Label the AI chat as AI and give it its own name" },
+  // BOARD-SYNC:RENAMES-START (written by scripts/board_sync.py)
+  // BOARD-SYNC:RENAMES-END
+];
+// localStorage key: the title updates this browser has already applied.
+const RENAMED_KEY = "blueberry.admin.tasks.renamed.v1";
+
+/** Apply the title updates this browser has not had yet. */
+export function withRenames(tasks: Task[], applied: readonly string[]): { tasks: Task[]; applied: string[] } {
+  let out = tasks;
+  for (const r of SEED_RENAMES) {
+    if (applied.includes(r.key)) continue;
+    const to = SEED_TASKS.find((s) => s.id === r.id)?.title;
+    if (to) out = out.map((t) => (t.id === r.id && t.title === r.from ? { ...t, title: to } : t));
+  }
+  return { tasks: out, applied: SEED_RENAMES.map((r) => r.key) };
+}
+
+/**
  * Seed cards a Jira card replaced on 12 Nov, so the same job is not on the board twice. They stay
  * in SEED_TASKS (older saved boards and tests name them) but no board shows them any more.
  * t5 red tests -> KAN-71, t7 Unit 1 sign-off -> KAN-84, t9 side tabs -> KAN-76,
  * t14 feedback feature -> KAN-48, t15 Stripe for the shop -> KAN-38, t27 Units 2 and 3 -> KAN-83.
+ * 16 Dec: KAN-81 (first lesson with no account) is the same job as d54, Continue as guest, which
+ * now carries the KAN-81 key in its title.
  */
-export const RETIRED_SEEDS: ReadonlySet<string> = new Set(["t5", "t7", "t9", "t14", "t15", "t27"]);
+export const RETIRED_SEEDS: ReadonlySet<string> = new Set(["t5", "t7", "t9", "t14", "t15", "t27", "kan-81"]);
+// The seed cards by id, for their one-line notes.
+const SEED_BY_ID = new Map(SEED_TASKS.map((t) => [t.id, t]));
+/**
+ * The line under a card's title saying what the work is for. A seed card's line comes from the
+ * seed by id, so a card saved before the line existed, or read from the shared board (which has
+ * no column for it), still shows the current one.
+ */
+export const noteFor = (t: Pick<Task, "id" | "note">): string | undefined => SEED_BY_ID.get(t.id)?.note ?? t.note;
+// A list without the retired seed cards.
 const live = (tasks: readonly Task[]): Task[] => tasks.filter((t) => !RETIRED_SEEDS.has(t.id));
 
+// localStorage key: the seed cards this browser has already been given.
 const SEEDED_KEY = "blueberry.admin.tasks.seeded.v1";
 /** Seed cards that existed before seeded ids were tracked; once deleted they stay deleted. */
 const FIRST_SEEDS = 21;
@@ -315,6 +614,8 @@ export function withNewSeeds(tasks: Task[], seeded: readonly string[]): { tasks:
   const fresh = live(SEED_TASKS).filter((t) => !have.has(t.id) && !seeded.includes(t.id)).map((t) => ({ ...t, num: ++n }));
   return { tasks: [...live(tasks), ...fresh], seeded: SEED_TASKS.map((t) => t.id) };
 }
+// Bring a saved device board up to date: add seed cards it has not had, apply the seed moves
+// and title updates it has not had, and record all three in localStorage.
 function seedCards(tasks: Task[]): Task[] {
   let seeded: string[] = SEED_TASKS.slice(0, FIRST_SEEDS).map((t) => t.id);
   try {
@@ -332,18 +633,29 @@ function seedCards(tasks: Task[]): Task[] {
     /* none applied yet */
   }
   const moved = withMoves(out.tasks, applied);
+  let titled: string[] = [];
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(RENAMED_KEY) ?? "null") as unknown;
+    if (Array.isArray(raw)) titled = raw.filter((x): x is string => typeof x === "string");
+  } catch {
+    /* none applied yet */
+  }
+  const renamed = withRenames(moved.tasks, titled);
   try {
     window.localStorage.setItem(SEEDED_KEY, JSON.stringify(out.seeded));
     window.localStorage.setItem(MOVED_KEY, JSON.stringify(moved.applied));
+    window.localStorage.setItem(RENAMED_KEY, JSON.stringify(renamed.applied));
   } catch {
     /* blocked: the cards still show for this visit */
   }
-  return moved.tasks;
+  return renamed.tasks;
 }
 
+/** Change a card's column and leave its place in the list alone. */
 export function moveTask(tasks: readonly Task[], id: string, to: Column): Task[] {
   return tasks.map((t) => (t.id === id ? { ...t, column: to } : t));
 }
+/** The column one step left (-1) or right (1), stopping at the ends. */
 export function step(col: Column, dir: -1 | 1): Column {
   const i = COLUMNS.findIndex((c) => c.id === col) + dir;
   return COLUMNS[Math.max(0, Math.min(COLUMNS.length - 1, i))]!.id;
@@ -368,12 +680,14 @@ export function nudgeTask(tasks: readonly Task[], id: string, dir: -1 | 1): Task
   if (j < 0 || j >= ids.length) return [...tasks];
   return dir < 0 ? placeTask(tasks, id, t.column, ids[j]!) : placeTask(tasks, id, t.column, ids[j + 1] ?? null);
 }
+/** A date as "yyyy-mm-dd", and back again. Local time, so a due date never shifts by a day. */
 export const toKey = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export const fromKey = (k: string): Date => {
   const [y, m, d] = k.split("-").map(Number);
   return new Date(y!, m! - 1, d!);
 };
 
+// Check that saved data really is a list of cards, and drop anything that is not.
 function valid(parsed: unknown): Task[] | null {
   if (!Array.isArray(parsed)) return null;
   const ok = parsed.filter((t): t is Task => !!t && typeof t === "object" && typeof (t as Task).id === "string" && typeof (t as Task).title === "string" && COLUMNS.some((c) => c.id === (t as Task).column));
@@ -385,6 +699,8 @@ function valid(parsed: unknown): Task[] | null {
     return withNum.pri === undefined && fromSeed ? { ...withNum, pri: fromSeed } : withNum;
   });
 }
+// Read this device's board from localStorage. Falls back to the first version's key, then to
+// the seed cards.
 function load(): Task[] {
   try {
     const now = valid(JSON.parse(window.localStorage.getItem(KEY) ?? "null"));
@@ -405,9 +721,59 @@ function load(): Task[] {
   return live(SEED_TASKS);
 }
 
+// Save this device's board to localStorage.
+function saveLocal(tasks: Task[]): void {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(tasks));
+  } catch {
+    /* private window: the board still works for this visit */
+  }
+}
+
+/** One store for the board page and the admin home's card, so both show the same cards. */
+let store: BoardStore | null = null;
+function boardStore(): BoardStore {
+  store ??= createBoardStore({ loadLocal: load, saveLocal, seeds: SEED_TASKS, moves: SEED_MOVES, renames: SEED_RENAMES, retired: RETIRED_SEEDS, getClient: getSupabase });
+  return store;
+}
+
+/** The cards, shared when it can be, and who "You" is. */
+function useBoard() {
+  const { user, profileName } = useAuth();
+  const s = boardStore();
+  const userId = user?.id ?? null;
+  useEffect(() => {
+    void s.connect(userId);
+  }, [s, userId]);
+  useEffect(() => {
+    const onFocus = () => void s.pull();
+    // Send what is waiting as the tab hides or closes; anything that misses stays saved and goes next visit.
+    const onHide = () => void s.flush();
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") onHide();
+    };
+    window.addEventListener("focus", onFocus);
+    window.addEventListener("pagehide", onHide);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("pagehide", onHide);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [s]);
+  const snap = useSyncExternalStore(s.subscribe, s.getSnapshot, s.getSnapshot);
+  return { ...snap, setTasks: s.setTasks, importLocal: s.importLocal, dismissImport: s.dismissImport, me: ownerFor(profileName, user?.email ?? null) };
+}
+
+/** The footer line: where the cards are saved right now. */
+const savedWhere = (mode: string, offline: boolean): string =>
+  mode === "shared" ? (offline ? "Shared board. Offline, saving when back." : "Shared with the team.") : mode === "connecting" ? "Connecting to the shared board." : "Saved on this device only.";
+
+// A due date as short text such as "Dec 14", and whether an open card is past its date.
 const dueText = (k: string): string => fromKey(k).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 const isLate = (t: Task): boolean => !!t.due && t.column !== "done" && t.due < toKey(new Date());
 
+// The small circle for a column: dashed for To do, half filled for Doing, a tick for Done.
 function StatusIcon({ column }: { column: Column }) {
   if (column === "done")
     return (
@@ -430,6 +796,7 @@ function StatusIcon({ column }: { column: Column }) {
   );
 }
 
+// The priority mark: a red box for urgent, bars for high, medium and low, three dots for none.
 function PriIcon({ pri }: { pri?: Priority }) {
   if (pri === 1)
     return (
@@ -454,19 +821,29 @@ function PriIcon({ pri }: { pri?: Priority }) {
   );
 }
 
+// A left or right arrow.
 const Chevron = ({ dir }: { dir: "l" | "r" }) => (
   <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden>
     <path d={dir === "l" ? "M15 5 8 12l7 7" : "M9 5l7 7-7 7"} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
+// Where a dragged card would land: the column, and the card it would sit before (null means the end).
 interface Drop {
   col: Column;
   before: string | null;
 }
 
+/**
+ * The board itself: the header with search and filters, then the three columns and their
+ * cards. `embedded` is a smaller form with its own title; `onDueDates` reports the open
+ * cards' due dates to whoever passed it in.
+ */
 function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; onDueDates?: (dates: Date[]) => void }) {
-  const [tasks, setTasks] = useState<Task[]>(load);
+  const { tasks, setTasks, mode, offline, importable, importLocal, dismissImport, me } = useBoard();
+  // Screen state, none of it saved: the search text, the label filter, which column has its
+  // new-card box open, which card is being renamed, dragged or given a date, and which column
+  // a phone shows.
   const [query, setQuery] = useState("");
   const [labelFilter, setLabelFilter] = useState<string | null>(null);
   const [adding, setAdding] = useState<Column | null>(null);
@@ -484,11 +861,6 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
   const search = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(KEY, JSON.stringify(tasks));
-    } catch {
-      /* private window: the board still works for this visit */
-    }
     onDueDates?.(tasks.filter((t) => t.due && t.column !== "done").map((t) => fromKey(t.due!)));
   }, [tasks, onDueDates]);
 
@@ -529,9 +901,11 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
     };
   }, []);
 
+  // The cards that pass the search and the label filter. Search matches the title, the
+  // what-for line, the BB number or the owner.
   const q = query.trim().toLowerCase();
   const shown = useMemo(
-    () => tasks.filter((t) => (!labelFilter || t.label === labelFilter) && (!q || t.title.toLowerCase().includes(q) || `bb-${t.num}`.includes(q) || (t.owner ?? "").toLowerCase().includes(q))),
+    () => tasks.filter((t) => (!labelFilter || t.label === labelFilter) && (!q || t.title.toLowerCase().includes(q) || (noteFor(t) ?? "").toLowerCase().includes(q) || `bb-${t.num}`.includes(q) || (t.owner ?? "").toLowerCase().includes(q))),
     [tasks, q, labelFilter],
   );
   const hidden = tasks.length - shown.length;
@@ -539,13 +913,16 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
   const filtering = q !== "" || labelFilter !== null;
   const colName = (c: Column) => COLUMNS.find((x) => x.id === c)!.label;
 
+  // Change some fields of one card.
   const update = (id: string, patch: Partial<Task>) => setTasks((all) => all.map((t) => (t.id === id ? { ...t, ...patch } : t)));
+  // Move a card to the end of another column, and announce it for screen readers.
   const setStatus = (t: Task, to: Column, keepFocus = true) => {
     if (t.column === to) return;
     setTasks((all) => placeTask(all, t.id, to, null));
     setSaid(`${t.title} moved to ${colName(to)}`);
     if (keepFocus) setFocusId(t.id);
   };
+  // Add the card typed in a column's box. An empty box just closes.
   const addCard = (col: Column) => {
     const text = draft.trim();
     if (!text) {
@@ -553,13 +930,14 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
       return;
     }
     const num = tasks.reduce((m, t) => Math.max(m, t.num ?? 0), 0) + 1;
-    const t: Task = { id: `t${Date.now()}`, num, title: text, label: labelFilter ?? "Mine", column: col, due: null, owner: "Andrew" };
+    const t: Task = { id: newCardId(), num, title: text, label: labelFilter ?? "Mine", column: col, due: null, owner: me ?? undefined };
     // Newest at the top of its column, as in Linear.
     setTasks((all) => placeTask([...all, t], t.id, col, all.find((x) => x.column === col)?.id ?? null));
     setSaid(`Added ${text} to ${colName(col)}`);
     setDraft("");
   };
 
+  // The keyboard shortcuts on a focused card (listed at the top of this file).
   const onCardKey = (e: KeyboardEvent<HTMLElement>, t: Task) => {
     if (e.target !== e.currentTarget) return; // keys typed in the rename box or on a button are theirs
     const key = e.key;
@@ -607,6 +985,7 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
     }
   };
 
+  // While dragging over a card: work out whether the drop line goes above or below it.
   const onDragOverCard = (e: DragEvent<HTMLElement>, col: Column, t: Task) => {
     if (!dragId) return;
     e.preventDefault();
@@ -617,6 +996,7 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
     const before = e.clientY < r.top + r.height / 2 ? t.id : (items[i + 1]?.id ?? null);
     setDrop((d) => (d && d.col === col && d.before === before ? d : { col, before }));
   };
+  // The card was dropped on a column: put it where the drop line was.
   const finishDrop = (col: Column) => {
     if (dragId) {
       const t = tasks.find((x) => x.id === dragId);
@@ -628,6 +1008,7 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
     setDrop(null);
   };
 
+  // Only labels that some card has get a filter chip. `Line` is the thin drop line.
   const labelsInUse = LABELS.filter((l) => tasks.some((t) => t.label === l.name));
   const Line = <li className="tb-line" aria-hidden />;
 
@@ -670,12 +1051,35 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
             </button>
           ))}
         </div>
+        {/* What the card tints mean: Andrew's cards pale blue, Ryan's pale green, Claude's white. */}
+        <ul className="tb-legend" aria-label="Card colours by owner">
+          {OWNER_TINTS.map((o) => (
+            <li key={o.owner}>
+              <i className={`tb-legend__swatch${ownerClass(o.owner)}`} aria-hidden />
+              {o.owner}
+            </li>
+          ))}
+        </ul>
         {embedded ? (
           <a className="tb-open" href="#/app/admin/tasks">
             Open board
           </a>
         ) : null}
       </header>
+
+      {importable > 0 ? (
+        <div className="tb-import" role="region" aria-label="Bring your cards">
+          <p>
+            This device has {importable} {importable === 1 ? "card" : "cards"} the shared board does not have yet.
+          </p>
+          <button type="button" className="tb-start" onClick={() => void importLocal().then((n) => setSaid(`Brought ${n} cards to the shared board`))}>
+            Bring my cards
+          </button>
+          <button type="button" className="tb-import__no" onClick={dismissImport}>
+            No thanks
+          </button>
+        </div>
+      ) : null}
 
       {next ? (
         <div className="tb-nextbar">
@@ -767,8 +1171,8 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
                     <article
                       data-card={t.id}
                       tabIndex={0}
-                      className={`tb-card${dragId === t.id ? " is-drag" : ""}${t.column === "done" ? " is-done" : ""}`}
-                      aria-label={`BB-${t.num}, ${t.title}. ${colName(t.column)}${t.pri ? `, ${priName(t.pri)} priority` : ""}${t.owner ? `, ${t.owner}` : ""}${t.due ? `, due ${dueText(t.due)}` : ""}. Press Enter to rename.`}
+                      className={`tb-card${ownerClass(t.owner)}${dragId === t.id ? " is-drag" : ""}${t.column === "done" ? " is-done" : ""}`}
+                      aria-label={`BB-${t.num}, ${t.title}.${noteFor(t) ? ` ${noteFor(t)}` : ""} ${colName(t.column)}${t.pri ? `, ${priName(t.pri)} priority` : ""}${t.owner ? `, ${t.owner}` : ""}${t.due ? `, due ${dueText(t.due)}` : ""}. Press Enter to rename.`}
                       draggable={editing !== t.id}
                       onDragStart={(e) => {
                         e.dataTransfer.effectAllowed = "move";
@@ -817,6 +1221,12 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
                           <PriIcon pri={t.pri} />
                         </button>
                       </div>
+                      {/* What the work is for, one quiet line (the screen reader hears it in the card's label). */}
+                      {noteFor(t) ? (
+                        <p className="tb-card__note" aria-hidden>
+                          {noteFor(t)}
+                        </p>
+                      ) : null}
 
                       <div className="tb-card__chips">
                         {next?.id === t.id && t.column === "todo" ? <span className="tb-next">Next</span> : null}
@@ -835,7 +1245,7 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
                             {dueText(t.due)}
                           </button>
                         ) : null}
-                        {t.owner === "Andrew" ? <span className="tb-you">You</span> : null}
+                        {me && t.owner === me ? <span className="tb-you">You</span> : null}
                         <span className="tb-acts">
                           <button
                             type="button"
@@ -857,6 +1267,7 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
                               </svg>
                             </button>
                           )}
+                          <MoveToMenu columns={COLUMNS} current={t.column} title={t.title} onMove={(to) => setStatus(t, to, false)} />
                           <button type="button" className="tb-mini" disabled={t.column === "todo"} aria-label={`Move ${t.title} left`} onClick={() => setStatus(t, step(t.column, -1), false)}>
                             <Chevron dir="l" />
                           </button>
@@ -906,7 +1317,7 @@ function TaskBoardCards({ embedded = false, onDueDates }: { embedded?: boolean; 
       </div>
 
       <footer className="tb-foot">
-        <span>{hidden > 0 ? `${hidden} hidden by filters. ` : ""}Saved on this device only.</span>
+        <span data-testid="tb-saved">{hidden > 0 ? `${hidden} hidden by filters. ` : ""}{savedWhere(mode, offline)}</span>
         <span className="tb-keys">Up/Down pick a card. Shift + Left/Right moves it. 1 2 3 sets status. P sets priority. C adds. Enter renames. D sets a date.</span>
       </footer>
       <p className="tb-sr" role="status" aria-live="polite">
@@ -933,19 +1344,12 @@ export function topTasks(tasks: readonly Task[], col: Column, n: number, skip: s
  * is its own page; this links there. Same saved cards as the board.
  */
 export function TaskSummary({ limit = 5 }: { limit?: number }) {
-  const [tasks, setTasks] = useState<Task[]>(load);
+  const { tasks, setTasks, mode, offline, me } = useBoard();
   const [tab, setTab] = useState<Column>("todo");
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState("");
   const uid = useId();
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(KEY, JSON.stringify(tasks));
-    } catch {
-      /* private window: the list still works for this visit */
-    }
-  }, [tasks]);
   useEffect(() => {
     const onNew = () => {
       setTab("todo");
@@ -961,11 +1365,12 @@ export function TaskSummary({ limit = 5 }: { limit?: number }) {
   const count = tasks.filter((t) => t.column === tab).length;
   const total = count - (tab === "todo" && next ? 1 : 0);
   const board = hrefForAdmin("tasks");
+  // Add the typed card to the top of To do.
   const add = () => {
     const text = draft.trim();
     if (!text) return setAdding(false);
     const num = tasks.reduce((m, t) => Math.max(m, t.num ?? 0), 0) + 1;
-    const t: Task = { id: `t${Date.now()}`, num, title: text, label: "Mine", column: "todo", due: null, owner: "Andrew" };
+    const t: Task = { id: newCardId(), num, title: text, label: "Mine", column: "todo", due: null, owner: me ?? undefined };
     setTasks((all) => placeTask([...all, t], t.id, "todo", all.find((x) => x.column === "todo")?.id ?? null));
     setDraft("");
     setAdding(false);
@@ -1031,7 +1436,7 @@ export function TaskSummary({ limit = 5 }: { limit?: number }) {
 
       <ul className="ts-list" aria-label={`${COLUMNS.find((c) => c.id === tab)!.label}, top ${rows.length}`}>
         {rows.map((t) => (
-          <li key={t.id} className={`ts-row${t.column === "done" ? " is-done" : ""}`}>
+          <li key={t.id} className={`ts-row${ownerClass(t.owner)}${t.column === "done" ? " is-done" : ""}`}>
             <button
               type="button"
               className="tb-status"
@@ -1041,7 +1446,10 @@ export function TaskSummary({ limit = 5 }: { limit?: number }) {
               <StatusIcon column={t.column} />
             </button>
             <span className="tb-id ts-row__id">BB-{t.num}</span>
-            <span className="ts-row__title">{t.title}</span>
+            <span className="ts-row__title">
+              {t.title}
+              {noteFor(t) ? <span className="ts-row__note">{noteFor(t)}</span> : null}
+            </span>
             <span className="ts-row__label">
               <i style={{ background: labelColor(t.label) }} aria-hidden />
               {t.label}
@@ -1057,7 +1465,7 @@ export function TaskSummary({ limit = 5 }: { limit?: number }) {
       </ul>
 
       <footer className="ts-foot">
-        <span>Saved on this device only.</span>
+        <span>{savedWhere(mode, offline)}</span>
         {total > rows.length ? (
           <a className="ts-more" href={board}>
             See all {count} in {COLUMNS.find((c) => c.id === tab)!.label}
@@ -1074,12 +1482,28 @@ export function TaskSummary({ limit = 5 }: { limit?: number }) {
  */
 const VIEWS = [
   ["board", "Board"],
+  ["calendar", "Calendar"],
   ["projects", "Projects"],
 ] as const;
 type TaskView = (typeof VIEWS)[number][0];
 
+/** The Calendar view gets the board's own cards and moves them with the board's own placeTask. */
+function CalendarView() {
+  const { tasks, setTasks } = useBoard();
+  return (
+    <Suspense fallback={<p className="tb-muted">Loading calendar...</p>}>
+      <BoardCalendar tasks={tasks} columns={COLUMNS} onMove={(t, to) => setTasks((all) => placeTask(all, t.id, to, null))} />
+    </Suspense>
+  );
+}
+
+/**
+ * The Tasks page: the title, the Board, Calendar and Projects tabs, and the chosen view. It
+ * opens on the view saved in admin settings ("bb-admin-board-view"). With `embedded` it is
+ * the bare board with no page title or tabs.
+ */
 export default function TaskBoard({ embedded = false, onDueDates }: { embedded?: boolean; onDueDates?: (dates: Date[]) => void }) {
-  const [view, setView] = useState<TaskView>("board");
+  const [view, setView] = useState<TaskView>(readBoardView);
   if (embedded) return <TaskBoardCards embedded onDueDates={onDueDates} />;
   return (
     <div className="tb-views">
@@ -1093,7 +1517,7 @@ export default function TaskBoard({ embedded = false, onDueDates }: { embedded?:
           </button>
         ))}
       </div>
-      {view === "board" ? <TaskBoardCards onDueDates={onDueDates} /> : <TaskProjects />}
+      {view === "board" ? <TaskBoardCards onDueDates={onDueDates} /> : view === "calendar" ? <CalendarView /> : <TaskProjects />}
     </div>
   );
 }

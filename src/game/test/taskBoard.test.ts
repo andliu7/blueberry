@@ -47,7 +47,8 @@ describe("new seed cards", () => {
   it("puts the Jira cards on a saved board once and takes the cards they replaced off it", () => {
     const saved = SEED_TASKS.filter((t) => /^t\d+$/.test(t.id));
     const out = withNewSeeds(saved, saved.map((t) => t.id));
-    expect(out.tasks.filter((t) => t.id.startsWith("kan-"))).toHaveLength(30);
+    // 30 from 12 Nov, less KAN-81 (now d54), plus the 42 other non-epic Jira items added 16 Dec.
+    expect(out.tasks.filter((t) => t.id.startsWith("kan-"))).toHaveLength(71);
     expect(out.tasks.every((t) => !t.id.startsWith("kan-") || t.title.startsWith(t.id.toUpperCase() + " "))).toBe(true);
     expect(out.tasks.some((t) => RETIRED_SEEDS.has(t.id))).toBe(false);
     // A Jira card he deleted stays deleted.
@@ -98,5 +99,74 @@ describe("status moves from Claude", () => {
   });
   it("every move names a real seed card", () => {
     expect(SEED_MOVES.every((m) => SEED_TASKS.some((t) => t.id === m.id))).toBe(true);
+  });
+});
+
+import { noteFor, ownerClass, OWNER_TINTS, SEED_RENAMES, withRenames } from "../admin/TaskBoard";
+
+describe("title updates from Claude", () => {
+  const r = SEED_RENAMES.find((x) => x.id === "t1")!;
+  const now = SEED_TASKS.find((t) => t.id === "t1")!.title;
+  const oldBoard = SEED_TASKS.map((t) => (t.id === "t1" ? { ...t, title: r.from } : t));
+  it("gives a card still showing an old seed title the new one, once", () => {
+    const first = withRenames(oldBoard, []);
+    expect(first.tasks.find((t) => t.id === "t1")!.title).toBe(now);
+    expect(first.applied).toEqual(SEED_RENAMES.map((x) => x.key));
+    // The owner later types the old wording back in: an applied update never runs again.
+    const retyped = first.tasks.map((t) => (t.id === "t1" ? { ...t, title: r.from } : t));
+    expect(withRenames(retyped, first.applied).tasks.find((t) => t.id === "t1")!.title).toBe(r.from);
+  });
+  it("leaves a title the owner typed himself", () => {
+    const mine = SEED_TASKS.map((t) => (t.id === "t1" ? { ...t, title: "My own words" } : t));
+    expect(withRenames(mine, []).tasks.find((t) => t.id === "t1")!.title).toBe("My own words");
+  });
+  it("every update names a live seed card, has its own key, and starts from a different title", () => {
+    expect(new Set(SEED_RENAMES.map((x) => x.key)).size).toBe(SEED_RENAMES.length);
+    for (const x of SEED_RENAMES) {
+      const s = SEED_TASKS.find((t) => t.id === x.id);
+      expect(s, x.id).toBeDefined();
+      expect(RETIRED_SEEDS.has(x.id)).toBe(false);
+      expect(x.from).not.toBe(s!.title);
+    }
+  });
+});
+
+describe("what each card is for", () => {
+  it("every live seed card has a one-line note, and short title", () => {
+    for (const t of SEED_TASKS.filter((x) => !RETIRED_SEEDS.has(x.id))) {
+      expect(t.note, t.id).toBeTruthy();
+      expect(t.note!.includes("\n"), t.id).toBe(false);
+      // No em dashes in board text (house writing rules).
+      expect(/—/.test(t.title + t.note!), t.id).toBe(false);
+      // About eight words, plus the Jira key on a KAN card.
+      expect(t.title.replace(/^KAN-\d+ /, "").split(/\s+/).length, t.id).toBeLessThanOrEqual(9);
+    }
+  });
+  it("reads the note from the seed by id, so a shared-board card with no note still shows it", () => {
+    expect(noteFor({ id: "t1" })).toBe(SEED_TASKS.find((t) => t.id === "t1")!.note);
+    expect(noteFor({ id: "t999", note: "typed" })).toBe("typed");
+    expect(noteFor({ id: "t999" })).toBeUndefined();
+  });
+  it("puts every Jira item on the board once, with its key in the title", () => {
+    const kan = SEED_TASKS.filter((t) => t.id.startsWith("kan-") && !RETIRED_SEEDS.has(t.id));
+    expect(kan.every((t) => t.title.startsWith(t.id.toUpperCase() + " "))).toBe(true);
+    expect(new Set(kan.map((t) => t.id)).size).toBe(kan.length);
+    // KAN-81 lives on as d54, Continue as guest.
+    expect(SEED_TASKS.find((t) => t.id === "d54")!.title.startsWith("KAN-81 ")).toBe(true);
+  });
+  it("marks Kai's items with no owner and says whose they are", () => {
+    const kai = SEED_TASKS.filter((t) => t.note?.startsWith("Kai's (team plan)"));
+    expect(kai.length).toBeGreaterThan(0);
+    expect(kai.every((t) => t.owner === undefined)).toBe(true);
+  });
+});
+
+describe("owner tints", () => {
+  it("tints Andrew's and Ryan's cards and leaves Claude's and unowned cards plain", () => {
+    expect(ownerClass("Andrew")).toBe(" is-andrew");
+    expect(ownerClass("Ryan")).toBe(" is-ryan");
+    expect(ownerClass("Claude")).toBe("");
+    expect(ownerClass(undefined)).toBe("");
+    expect(OWNER_TINTS.map((o) => o.owner)).toEqual(["Andrew", "Ryan", "Claude"]);
   });
 });

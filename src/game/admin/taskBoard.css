@@ -1,6 +1,11 @@
 /*
  * Task board, Linear board-view language on Blueberry tokens: calm muted columns, white cards with a
  * hairline, tiny chips, a thin drop line. Only game tokens, so both themes come for free.
+ *
+ * Where you see it: #/app/admin/tasks (the board) and the Tasks card on #/app/admin/home.
+ * Used by: TaskBoard.tsx (it imports this file). TaskBoardPage.tsx, BoardCalendar.tsx and
+ * MoveToMenu.tsx reuse a few of its classes. Classes starting "tb" are the board, "ts" the
+ * home card.
  */
 .tb {
   display: grid;
@@ -20,6 +25,7 @@
   width: 100%;
   min-width: 0;
 }
+/* Text for screen readers only: it is on the page but takes no room and is not seen. */
 .tb-sr {
   position: absolute;
   width: 1px;
@@ -51,6 +57,7 @@
   font-size: var(--text-scale-xl);
   font-weight: 600;
 }
+/* The search box in the board's header. */
 .tb-search {
   display: inline-flex;
   align-items: center;
@@ -154,6 +161,7 @@
   }
 }
 
+/* The columns. One column wide here; three side by side from 720px (further down). */
 .tb-board {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -235,6 +243,7 @@
   text-align: center;
 }
 
+/* One card. */
 .tb-card {
   position: relative;
   display: grid;
@@ -429,6 +438,7 @@
   color: var(--bb-foreground);
 }
 
+/* The Next up strip above the columns. */
 .tb-nextbar {
   display: flex;
   align-items: center;
@@ -483,6 +493,7 @@
   font: inherit;
   font-size: var(--text-scale-xs);
 }
+/* Phone only: the To do, Doing and Done tabs that choose which single column shows. */
 .tb-tabs {
   display: flex;
   gap: 0.25rem;
@@ -510,6 +521,7 @@
   background: var(--bb-card);
   color: var(--bb-foreground);
 }
+/* The box that holds the due date calendar under a card. */
 .tb-pop {
   padding: 0.5rem;
   border: 1px solid var(--bb-border);
@@ -531,6 +543,7 @@
   display: none;
 }
 
+/* Phone: only the chosen column is shown. */
 @media (max-width: 719px) {
   .tb-col:not(.is-active) {
     display: none;
@@ -539,6 +552,7 @@
     display: none;
   }
 }
+/* Wider screens: all three columns side by side, no phone tabs, and the keyboard hint line shows. */
 @media (min-width: 720px) {
   .tb-tabs {
     display: none;
@@ -778,6 +792,7 @@
   outline: 3px solid var(--bb-ring);
   outline-offset: 1px;
 }
+/* Phone: the home card's rows stack and drop the less important parts. */
 @media (max-width: 640px) {
   .ts-head,
   .ts-tabs,
@@ -815,4 +830,118 @@
     line-height: 1.35;
     white-space: normal;
   }
+}
+
+/* "Bring my cards": shown once per account when this device has cards the shared board lacks. */
+.tb-import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.625rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  border: 1px solid var(--bb-border);
+  border-radius: 0.75rem;
+  background: var(--bb-card);
+  font-size: var(--text-scale-sm);
+}
+.tb-import p {
+  flex: 1 1 14rem;
+  margin: 0;
+}
+.tb-import__no {
+  min-height: 32px;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  font: inherit;
+  font-size: var(--text-scale-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tb-import__no:hover {
+  color: var(--bb-foreground);
+}
+.tb-import__no:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 1px;
+}
+
+/* ---------------------------------------------------------------- owner tints and the what-for line (16 Dec) */
+
+/* Andrew's cards are a pale blue from the brand blue family, Ryan's a pale green; Claude's and
+   unowned cards keep the plain card colour. All board text keeps AA contrast on both tints:
+   ink 15:1, grey text 6.6:1 or more. At night the tints are deep versions of the same two hues
+   (grey text 6.0:1 or more). The admin pages always draw in the light set, so they keep the light tints. */
+.tb,
+.ts {
+  --tb-tint-andrew: #eef2fd;
+  --tb-tint-ryan: #ecf7ef;
+}
+.dark .tb,
+.dark .ts {
+  --tb-tint-andrew: #232c5c;
+  --tb-tint-ryan: #1c3833;
+}
+.ah .tb,
+.ah .ts {
+  --tb-tint-andrew: #eef2fd;
+  --tb-tint-ryan: #ecf7ef;
+}
+.tb-card.is-andrew,
+.ts-row.is-andrew,
+.tb-legend__swatch.is-andrew {
+  background: var(--tb-tint-andrew);
+}
+.tb-card.is-ryan,
+.ts-row.is-ryan,
+.tb-legend__swatch.is-ryan {
+  background: var(--tb-tint-ryan);
+}
+
+/* One quiet grey line under a card's title saying what the work is for. It lines up with the
+   title text, past the status button. */
+.tb-card__note {
+  margin: 0 0 0.125rem 1.75rem;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 400;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.ts-row__note {
+  display: block;
+  overflow: hidden;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The small key for the card tints, beside the label filters. */
+.tb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--bb-muted-foreground);
+  font-size: var(--text-scale-xs);
+  font-weight: 600;
+}
+.tb-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.tb-legend__swatch {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--bb-border);
+  border-radius: 3px;
+  background: var(--bb-card);
 }

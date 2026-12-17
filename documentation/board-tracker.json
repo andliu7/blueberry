@@ -1,215 +1,257 @@
 {
-  "_about": "Source of truth for the Claude-managed admin board cards (d41 on). Edit status here, then run python scripts/board_sync.py --stage. 'synced' is the status the live board last received; the script adds a move when they differ.",
+  "_about": "Source of truth for the Claude-managed admin board cards (d41 on). Edit status, title or note here, then run python scripts/board_sync.py (or --stage once TaskBoard.tsx with SEED_RENAMES is committed). 'note' is the one line under the title saying what the work is for. 'synced' and 'synced_title' are what the live board last received; the script adds a one-time move or title update when they differ.",
   "cards": [
     {
       "num": 102,
       "id": "d41",
-      "title": "Unit 13: questions asked as questions, carbonyl wording, American spelling",
+      "title": "Unit 13 questions asked as real questions",
       "label": "Lessons",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Stems end in a question, with carbonyl wording and American spelling, so students know what to answer.",
+      "synced_title": "Unit 13 questions asked as real questions"
     },
     {
       "num": 103,
       "id": "d42",
-      "title": "Unit 13 drawings: even label spacing, blue carbon numbers",
+      "title": "Unit 13 drawings with even labels, carbon numbers",
       "label": "Lessons",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Students can count carbons on sugar drawings, which Fischer and Haworth questions need.",
+      "synced_title": "Unit 13 drawings with even labels, carbon numbers"
     },
     {
       "num": 104,
       "id": "d43",
-      "title": "Tap the atom: pick the OH or carbon on the molecule itself",
+      "title": "Tap the atom on the molecule to answer",
       "label": "Lessons",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Students pick the OH or the carbon on the drawing itself, as they would point on paper.",
+      "synced_title": "Tap the atom on the molecule to answer"
     },
     {
       "num": 105,
       "id": "d44",
-      "title": "Number answers as tap chips, no Check button",
+      "title": "Number answers as tap chips",
       "label": "Lessons",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Students answer counting questions with one tap.",
+      "synced_title": "Number answers as tap chips"
     },
     {
       "num": 106,
       "id": "d45",
-      "title": "Molecule whiteboard: draw on the question's molecule, save as a tab",
+      "title": "Whiteboard over the question's molecule",
       "label": "Lessons",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Students sketch on the molecule and save the sketch as a tab to come back to.",
+      "synced_title": "Whiteboard over the question's molecule"
     },
     {
       "num": 107,
       "id": "d46",
-      "title": "Ring-closing hint: reworded question, then an animation with all lone pairs",
+      "title": "Ring-closing hint with a lone-pair animation",
       "label": "Lessons",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
-      "synced": "doing",
-      "pri": 2
+      "synced": "done",
+      "pri": 2,
+      "note": "A student stuck on ring closing sees the step animated with every lone pair.",
+      "synced_title": "Ring-closing hint with a lone-pair animation"
     },
     {
       "num": 108,
       "id": "d47",
-      "title": "Bloom reactions: open curious eyes that look around, blinks, poke, spin, wave (gauntlet round 6)",
+      "title": "Bloom reacts to taps, gauntlet round 7",
       "label": "Design",
       "status": "doing",
       "owner": "Claude",
       "synced": "doing",
-      "pri": 2
+      "pri": 2,
+      "note": "Bloom looks around, blinks and reacts when poked, so the mascot feels alive.",
+      "synced_title": "Bloom reacts to taps, gauntlet round 7"
     },
     {
       "num": 109,
       "id": "d48",
-      "title": "Sandbox: two-finger slide, molecules from your recent lessons",
+      "title": "Sandbox pan and molecules from recent lessons",
       "label": "Design",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Students move around the sandbox with two fingers and open molecules from their recent lessons.",
+      "synced_title": "Sandbox pan and molecules from recent lessons"
     },
     {
       "num": 110,
       "id": "d49",
-      "title": "Gift box when you buy something in the shop",
+      "title": "Gift box after a shop purchase",
       "label": "Design",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Buying something in the shop feels like a reward.",
+      "synced_title": "Gift box after a shop purchase"
     },
     {
       "num": 111,
       "id": "d50",
-      "title": "Plain labels across the site (titles, status lines, cards)",
+      "title": "Plain labels across the site",
       "label": "Design",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Titles, status lines and cards say what they are in plain words.",
+      "synced_title": "Plain labels across the site"
     },
     {
       "num": 112,
       "id": "d51",
-      "title": "Resume card redesigned to match the lesson intro; Start over freeze fixed",
+      "title": "Resume card redesign and Start over freeze fix",
       "label": "Design",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Coming back to a lesson looks like its intro, and Start over no longer freezes the app.",
+      "synced_title": "Resume card redesign and Start over freeze fix"
     },
     {
       "num": 113,
       "id": "d52",
-      "title": "HCI report: research, personas, 3 heuristic evals, Human-AI, simulated student, security (final PDF)",
+      "title": "HCI evaluation report",
       "label": "Admin",
-      "status": "doing",
+      "status": "done",
       "owner": "Claude",
-      "synced": "doing",
-      "pri": 2
+      "synced": "done",
+      "pri": 2,
+      "note": "Research, personas, three heuristic evaluations, Human-AI checks, a simulated student and security, in one PDF for class.",
+      "synced_title": "HCI evaluation report"
     },
     {
       "num": 114,
       "id": "d53",
-      "title": "Carry the Unit 13 lesson rules to every unit",
+      "title": "Carry Unit 13 lesson rules to every unit",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "Every unit gets single questions, carbon numbers, tap answers and the other Unit 13 fixes.",
+      "synced_title": "Carry Unit 13 lesson rules to every unit"
     },
     {
       "num": 115,
       "id": "d54",
-      "title": "Continue as guest on sign in and register",
+      "title": "KAN-81 Continue as guest, sign up later",
       "label": "Design",
-      "status": "todo",
+      "status": "doing",
       "owner": "Claude",
-      "synced": "todo",
-      "pri": 2
+      "synced": "doing",
+      "pri": 2,
+      "note": "A visitor can try a first lesson with no account and sign up after putting in some work.",
+      "synced_title": "KAN-81 Continue as guest, sign up later"
     },
     {
       "num": 116,
       "id": "d55",
-      "title": "Email updates: opt-in checkbox at sign up (off by default)",
+      "title": "Email opt-in checkbox at sign-up",
       "label": "Admin",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "Students choose whether to get update emails, off by default, so we only email people who asked.",
+      "synced_title": "Email opt-in checkbox at sign-up"
     },
     {
       "num": 117,
       "id": "d56",
-      "title": "Where am I: a placement check and study suggestions per student",
+      "title": "Where am I placement check",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "A short check places a student in the course and suggests what to study next.",
+      "synced_title": "Where am I placement check"
     },
     {
       "num": 118,
       "id": "d57",
-      "title": "Three-star finish; 3D, lone pair and hydrogen toggles",
+      "title": "Three-star finish and view toggles",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "Lessons end with up to three stars, and students can turn 3-D, lone pairs and hydrogens on or off.",
+      "synced_title": "Three-star finish and view toggles"
     },
     {
       "num": 119,
       "id": "d58",
-      "title": "Admin redesign: settings, phone dock, calendar view, move-to menu (your feedback)",
+      "title": "Admin redesign from Andrew's feedback",
       "label": "Admin",
       "status": "doing",
       "owner": "Claude",
       "synced": "doing",
-      "pri": 2
+      "pri": 2,
+      "note": "Settings, a phone dock, a calendar view and a move-to menu make the admin pages quicker to use.",
+      "synced_title": "Admin redesign from Andrew's feedback"
     },
     {
       "num": 120,
       "id": "d59",
-      "title": "Unit 12 lessons: draft, needs your review",
+      "title": "Unit 12 lessons draft for review",
       "label": "Lessons",
       "status": "doing",
       "owner": "Claude",
       "synced": "doing",
-      "pri": 3
+      "pri": 3,
+      "note": "Andrew reviews the draft before students see it.",
+      "synced_title": "Unit 12 lessons draft for review"
     },
     {
       "num": 121,
       "id": "d60",
-      "title": "Units 8-9: fix the NaCN on a secondary bromide question",
+      "title": "Fix the NaCN on secondary bromide question",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "Units 8 and 9 give an unclear answer there, which could teach students the wrong result.",
+      "synced_title": "Fix the NaCN on secondary bromide question"
     },
     {
       "num": 122,
       "id": "d61",
-      "title": "Units 4-5 contradiction fixed",
+      "title": "Fix the contradiction between Units 4 and 5",
       "label": "Lessons",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 3
+      "pri": 3,
+      "note": "Two units taught opposite rules. They now agree.",
+      "synced_title": "Fix the contradiction between Units 4 and 5"
     },
     {
       "num": 123,
@@ -219,7 +261,9 @@
       "status": "todo",
       "owner": "Andrew",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "Lesson building waits on Andrew's choices in the spec.",
+      "synced_title": "Answer the lesson-shape spec's open questions"
     },
     {
       "num": 124,
@@ -229,87 +273,105 @@
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "Students leave each lesson with the one thing to remember.",
+      "synced_title": "Takeaway card at the end of each lesson"
     },
     {
       "num": 125,
       "id": "d64",
-      "title": "Leaving the app: a done-for-today takeaway card",
+      "title": "Done-for-today card when leaving the app",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "Students close the app with a summary of what they did, which brings them back tomorrow.",
+      "synced_title": "Done-for-today card when leaving the app"
     },
     {
       "num": 126,
       "id": "d65",
-      "title": "Vote on the onboarding references, then build onboarding and tutorial mode",
+      "title": "Vote on onboarding references, then build it",
       "label": "Design",
       "status": "todo",
       "owner": "Andrew",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "Andrew picks the reference apps, then onboarding and tutorial mode get built to match.",
+      "synced_title": "Vote on onboarding references, then build it"
     },
     {
       "num": 127,
       "id": "d66",
-      "title": "Marketing research: tutors, tutoring companies, professors",
+      "title": "Market research on tutors and professors",
       "label": "Admin",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 3
+      "pri": 3,
+      "note": "Shows who besides students might pay for Blueberry.",
+      "synced_title": "Market research on tutors and professors"
     },
     {
       "num": 128,
       "id": "d67",
-      "title": "Research findings and pitch ideas document (with student voice)",
+      "title": "Sources and pitch ideas document",
       "label": "Admin",
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 2
+      "pri": 2,
+      "note": "Research findings and student quotes to use when we pitch Blueberry.",
+      "synced_title": "Sources and pitch ideas document"
     },
     {
       "num": 129,
       "id": "d68",
-      "title": "Check Confirm email is on in the live Supabase project",
+      "title": "Turn on Confirm email in live Supabase",
       "label": "Admin",
       "status": "todo",
       "owner": "Andrew",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "Stops fake sign-ups and makes sure we can reach every account.",
+      "synced_title": "Turn on Confirm email in live Supabase"
     },
     {
       "num": 130,
       "id": "d69",
-      "title": "Safe deck HTML cleaner and owner-only admin invites",
+      "title": "Safe deck HTML cleaner and owner-only invites",
       "label": "Admin",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "Blocks harmful code in shared decks, and only the owner can invite admins.",
+      "synced_title": "Safe deck HTML cleaner and owner-only invites"
     },
     {
       "num": 131,
       "id": "d70",
-      "title": "Limit the AI chat per user and cap the spend",
+      "title": "Limit AI chat per user and cap spend",
       "label": "Admin",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "One student cannot run up a large AI bill.",
+      "synced_title": "Limit AI chat per user and cap spend"
     },
     {
       "num": 132,
       "id": "d71",
-      "title": "Delete my account: button and server function",
+      "title": "Delete my account button",
       "label": "Admin",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "Students can remove their account and data themselves, as privacy law expects. See KAN-26.",
+      "synced_title": "Delete my account button"
     },
     {
       "num": 133,
@@ -319,17 +381,21 @@
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "Keeps the team's addresses away from spam and scrapers.",
+      "synced_title": "Remove staff emails from the public site"
     },
     {
       "num": 134,
       "id": "d73",
-      "title": "Plain-English comments through the code",
+      "title": "Plain-English comments in the code",
       "label": "Tests",
       "status": "doing",
       "owner": "Claude",
       "synced": "doing",
-      "pri": 4
+      "pri": 4,
+      "note": "Ryan and future helpers can read the code without asking.",
+      "synced_title": "Plain-English comments in the code"
     },
     {
       "num": 135,
@@ -339,277 +405,333 @@
       "status": "done",
       "owner": "Claude",
       "synced": "done",
-      "pri": 4
+      "pri": 4,
+      "note": "The counters at the top of the game look like one set.",
+      "synced_title": "Coin, streak and energy counts in one font"
     },
     {
       "num": 136,
       "id": "d75",
-      "title": "Copyright: OpenStax content licence (NC-SA)",
+      "title": "Check the OpenStax licence for our content",
       "label": "Money",
       "status": "todo",
       "owner": "Andrew",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "OpenStax is NC-SA, which limits charging for content taken from it.",
+      "synced_title": "Check the OpenStax licence for our content"
     },
     {
       "num": 137,
       "id": "d76",
-      "title": "Apply the shared admin board migration",
+      "title": "Run the shared admin board migration",
       "label": "Admin",
       "status": "todo",
       "owner": "Andrew",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "The board stays per browser until this database change is applied.",
+      "synced_title": "Run the shared admin board migration"
     },
     {
       "num": 138,
       "id": "d77",
-      "title": "Energy: stricter for free users, strictest for guests",
+      "title": "Stricter energy for free users and guests",
       "label": "Money",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 4
+      "pri": 4,
+      "note": "Free users and guests run out of energy sooner, which gives a reason to sign up or pay.",
+      "synced_title": "Stricter energy for free users and guests"
     },
     {
       "num": 139,
       "id": "d78",
-      "title": "Professor tools: join codes, assignments, due dates, gradebook export",
+      "title": "Professor tools for classes",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "Join codes, assignments, due dates and gradebook export, so a professor can run a class on Blueberry.",
+      "synced_title": "Professor tools for classes"
     },
     {
       "num": 140,
       "id": "d79",
-      "title": "Paid plan for professors, a fair price for students",
+      "title": "Business model and professor subscriptions",
       "label": "Money",
       "status": "todo",
       "owner": "Andrew",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "Decides who pays, with a paid plan for professors and a fair price for students.",
+      "synced_title": "Business model and professor subscriptions"
     },
     {
       "num": 141,
       "id": "d80",
-      "title": "Review bubbles with real student quotes, beta chip",
+      "title": "Real student quotes and a beta chip",
       "label": "Design",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 4
+      "pri": 4,
+      "note": "Real feedback on the site, and a beta label so visitors expect rough edges.",
+      "synced_title": "Real student quotes and a beta chip"
     },
     {
       "num": 142,
       "id": "d81",
-      "title": "Sign-up page with a live preview card",
+      "title": "Sign-up form with a live preview card",
       "label": "Design",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 4
+      "pri": 4,
+      "note": "Students watch their profile card fill in as they type, which makes signing up feel quick.",
+      "synced_title": "Sign-up form with a live preview card"
     },
     {
       "num": 143,
       "id": "d82",
-      "title": "Glass checkout look and saved-card folder (with Stripe)",
+      "title": "Glass checkout and saved-card folder",
       "label": "Money",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 4
+      "pri": 4,
+      "note": "A cleaner checkout with saved cards, once Stripe is live.",
+      "synced_title": "Glass checkout and saved-card folder"
     },
     {
       "num": 144,
       "id": "d83",
-      "title": "Whiteboard: arrows over a faint molecule, drag bonds and check",
+      "title": "Whiteboard arrows with bond checking",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "Students draw arrows over a faint molecule, drag bonds, and get the mechanism checked.",
+      "synced_title": "Whiteboard arrows with bond checking"
     },
     {
       "num": 145,
       "id": "d84",
-      "title": "Open a lesson's molecule in the sandbox from the lesson",
+      "title": "Open a lesson's molecule in the sandbox",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 3
+      "pri": 3,
+      "note": "Students can explore a lesson's molecule in 3-D without hunting for it.",
+      "synced_title": "Open a lesson's molecule in the sandbox"
     },
     {
       "num": 146,
       "id": "d85",
-      "title": "Real user test: tutorial plus the SUS survey",
+      "title": "Real user test with the SUS survey",
       "label": "Tests",
       "status": "todo",
       "owner": "Andrew",
       "synced": "todo",
-      "pri": 2
+      "pri": 2,
+      "note": "Real students try the tutorial and rate how easy it is, as the class evaluation needs.",
+      "synced_title": "Real user test with the SUS survey"
     },
     {
       "num": 147,
       "id": "d86",
-      "title": "Mechanism animations: all lone pairs, colour roles, count first",
+      "title": "Mechanism animations with all lone pairs",
       "label": "Lessons",
       "status": "doing",
       "owner": "Claude",
       "synced": "doing",
-      "pri": 2
+      "pri": 2,
+      "note": "Every animation shows all lone pairs, colors each role and counts electrons first, so students can follow the arrows.",
+      "synced_title": "Mechanism animations with all lone pairs"
     },
     {
       "num": 148,
       "id": "d87",
-      "title": "Bloom's eyes much larger and wider, a real arm for the wave (your call, 15 Dec)",
+      "title": "Bigger Bloom eyes and a real waving arm",
       "label": "Design",
       "status": "doing",
       "owner": "Claude",
       "synced": "doing",
-      "pri": 2
+      "pri": 2,
+      "note": "Andrew's 15 Dec call, so Bloom reads as friendly at a glance.",
+      "synced_title": "Bigger Bloom eyes and a real waving arm"
     },
     {
       "num": 149,
       "id": "d88",
-      "title": "Sandbox: real names for 21 lesson molecules",
+      "title": "Real names for 21 sandbox molecules",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "synced": "todo",
-      "pri": 4
+      "pri": 4,
+      "note": "Students see each molecule's proper name instead of a code.",
+      "synced_title": "Real names for 21 sandbox molecules"
     },
     {
       "num": 150,
       "id": "d89",
-      "title": "Coin and energy math: 20,000-day replay fixed (5 ms, numbers unchanged)",
+      "title": "Faster coin and energy math",
       "label": "Tests",
       "status": "done",
       "owner": "Claude",
       "pri": 3,
-      "synced": "done"
+      "synced": "done",
+      "note": "A 20,000-day replay now takes 5 ms with the same numbers, so the app stays fast for long-time users.",
+      "synced_title": "Faster coin and energy math"
     },
     {
       "num": 151,
       "id": "d90",
-      "title": "Number answers wait for Check like every other question",
+      "title": "Number answers wait for Check",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "pri": 2,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Every question type submits the same way, so students are never caught out.",
+      "synced_title": "Number answers wait for Check"
     },
     {
       "num": 152,
       "id": "d91",
-      "title": "Questions that give the answer away (option names, earlier feedback)",
+      "title": "Fix questions that give away the answer",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "pri": 2,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Option names and earlier feedback hint at the answer, so students can guess instead of learn.",
+      "synced_title": "Fix questions that give away the answer"
     },
     {
       "num": 153,
       "id": "d92",
-      "title": "Leaving a Unit 1 lesson loses answers and shows a false done tick",
+      "title": "Unit 1 lessons lose answers when left",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "pri": 2,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Leaving mid-lesson drops answers and shows a false done tick, which hides real progress.",
+      "synced_title": "Unit 1 lessons lose answers when left"
     },
     {
       "num": 154,
       "id": "d93",
-      "title": "Save whiteboard drawings across visits",
+      "title": "Save whiteboard drawings between visits",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "pri": 3,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "A student's sketches are still there when they come back.",
+      "synced_title": "Save whiteboard drawings between visits"
     },
     {
       "num": 155,
       "id": "d94",
-      "title": "Mistakes page and My mistakes deck disagree",
+      "title": "Mistakes page and mistakes deck disagree",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "pri": 2,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Both should list the same mistakes, so review covers everything a student got wrong.",
+      "synced_title": "Mistakes page and mistakes deck disagree"
     },
     {
       "num": 156,
       "id": "d95",
-      "title": "The question flag button sends nothing",
+      "title": "Make the question flag button send reports",
       "label": "Lessons",
       "status": "todo",
       "owner": "Claude",
       "pri": 2,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Students who flag a question expect someone to read it. Related to KAN-48.",
+      "synced_title": "Make the question flag button send reports"
     },
     {
       "num": 157,
       "id": "d96",
-      "title": "One name for the study limit (Charge vs energy)",
+      "title": "One name for the study limit",
       "label": "Design",
       "status": "todo",
       "owner": "Claude",
       "pri": 3,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "The app says Charge in some places and energy in others, which confuses students.",
+      "synced_title": "One name for the study limit"
     },
     {
       "num": 158,
       "id": "d97",
-      "title": "Developer notes showing in Focus quotes",
+      "title": "Hide developer notes in Focus quotes",
       "label": "Design",
       "status": "todo",
       "owner": "Claude",
       "pri": 2,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Students were seeing internal notes among the Focus quotes.",
+      "synced_title": "Hide developer notes in Focus quotes"
     },
     {
       "num": 159,
       "id": "d98",
-      "title": "Shop: no Today only or rarity pressure on learning decks",
+      "title": "No sales pressure on learning decks",
       "label": "Design",
       "status": "todo",
       "owner": "Andrew",
       "pri": 3,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Today only and rarity labels push students to buy study material, which feels unfair.",
+      "synced_title": "No sales pressure on learning decks"
     },
     {
       "num": 160,
       "id": "d99",
-      "title": "Site and app as one product: names, menus, two Me pages",
+      "title": "Site and app as one product",
       "label": "Design",
       "status": "todo",
       "owner": "Claude",
       "pri": 3,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Matching names and menus, and one Me page instead of two.",
+      "synced_title": "Site and app as one product"
     },
     {
       "num": 161,
       "id": "d100",
-      "title": "Google sign-in shows the supabase.co address: set the app name",
+      "title": "Show the app name on Google sign-in",
       "label": "Admin",
       "status": "todo",
       "owner": "Andrew",
       "pri": 2,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Google's screen shows a supabase.co address, which looks like a scam to students.",
+      "synced_title": "Show the app name on Google sign-in"
     },
     {
       "num": 162,
       "id": "d101",
-      "title": "Contrast fixes: sign-in code link, dark TEST OUT, answered labels",
+      "title": "Contrast fixes on three screens",
       "label": "Design",
       "status": "todo",
       "owner": "Claude",
       "pri": 3,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "The sign-in code link, the dark TEST OUT button and answered labels are hard to read.",
+      "synced_title": "Contrast fixes on three screens"
     },
     {
       "num": 163,
@@ -619,17 +741,225 @@
       "status": "todo",
       "owner": "Claude",
       "pri": 3,
-      "synced": "todo"
+      "synced": "todo",
+      "note": "Blind and low-vision students hear what each drawing shows.",
+      "synced_title": "Screen-reader text for molecule drawings"
     },
     {
       "num": 164,
       "id": "d103",
-      "title": "Label the AI chat as AI and give it its own name",
+      "title": "Label the AI chat as AI",
       "label": "Admin",
       "status": "todo",
       "owner": "Claude",
       "pri": 2,
+      "synced": "todo",
+      "note": "Students know when they are talking to AI, and the helper gets its own name.",
+      "synced_title": "Label the AI chat as AI"
+    },
+    {
+      "num": 165,
+      "id": "d104",
+      "title": "Admin dashboard charts in Corbel",
+      "label": "Admin",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "todo",
+      "note": "Revenue and usage charts, empty until real data comes in, so the team can track growth.",
+      "synced_title": "Admin dashboard charts in Corbel"
+    },
+    {
+      "num": 166,
+      "id": "d105",
+      "title": "Side rail reorder with Settings and Train",
+      "label": "Design",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "done",
+      "note": "New rail order, Settings in the rail on computer and iPad, and Train moved to the menu.",
+      "synced_title": "Side rail reorder with Settings and Train"
+    },
+    {
+      "num": 167,
+      "id": "d106",
+      "title": "Fix the burger menu slide-out",
+      "label": "Design",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "done",
+      "note": "The menu slides out with no gap and a soft squish, so it feels solid.",
+      "synced_title": "Fix the burger menu slide-out"
+    },
+    {
+      "num": 168,
+      "id": "d107",
+      "title": "Take Sandbox off the Focus tab",
+      "label": "Design",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "done",
+      "note": "Focus stays about focusing, and the sandbox has its own place.",
+      "synced_title": "Take Sandbox off the Focus tab"
+    },
+    {
+      "num": 169,
+      "id": "d108",
+      "title": "Save mistakes in every lesson",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "done",
+      "note": "Mistakes and streaks update after every lesson, so review decks stay complete.",
+      "synced_title": "Save mistakes in every lesson"
+    },
+    {
+      "num": 170,
+      "id": "d109",
+      "title": "Pay content creators",
+      "label": "Money",
+      "status": "todo",
+      "owner": "Andrew",
+      "pri": 4,
+      "synced": "todo",
+      "note": "Later. A way to pay people who make lessons, so good creators want to work with us.",
+      "synced_title": "Pay content creators"
+    },
+    {
+      "num": 171,
+      "id": "d110",
+      "title": "Message notifications with phone widgets",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Ryan",
+      "pri": 4,
+      "synced": "todo",
+      "note": "Later. Friends' messages show on the widget, which brings students back.",
+      "synced_title": "Message notifications with phone widgets"
+    },
+    {
+      "num": 172,
+      "id": "d111",
+      "title": "Can't reach Blueberry page",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 4,
+      "synced": "todo",
+      "note": "Later. An offline page with Bloom and a short FAQ instead of a browser error.",
+      "synced_title": "Can't reach Blueberry page"
+    },
+    {
+      "num": 173,
+      "id": "d112",
+      "title": "Home ring of real student feedback",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "todo",
+      "note": "Idea. A bigger Bloom with real feedback that turns as you scroll, so visitors see students like it.",
+      "synced_title": "Home ring of real student feedback"
+    },
+    {
+      "num": 174,
+      "id": "d113",
+      "title": "Sandbox form picker for Fischer, Haworth, Newman",
+      "label": "Design",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "synced": "todo",
+      "note": "Students switch a molecule between drawing styles, the way Google Translate switches languages.",
+      "synced_title": "Sandbox form picker for Fischer, Haworth, Newman"
+    },
+    {
+      "num": 175,
+      "id": "d114",
+      "title": "Draw stereocenters with wedge and dash",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "synced": "todo",
+      "note": "Show both bonds, H on a dash and OH on a wedge, the way exams draw them.",
+      "synced_title": "Draw stereocenters with wedge and dash"
+    },
+    {
+      "num": 177,
+      "id": "d116",
+      "title": "Sandbox reaction trainer for every Orgo II reaction",
+      "label": "Lessons",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Students draw every mechanism arrow themselves, from negative to positive, one step at a time for reactions like SN1, then replay it at 0.25x to 1.5x. The Sandbox is Blueberry's biggest selling point.",
+      "synced_title": "Sandbox reaction trainer for every Orgo II reaction",
       "synced": "todo"
+    },
+    {
+      "num": 178,
+      "id": "d117",
+      "title": "Replace reward chests with gift-box presents",
+      "label": "Rewards",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Andrew prefers the gift box he chose for the shop, so lesson and streak rewards open as presents with the same animation. What is inside, and how often, stays the same.",
+      "synced_title": "Replace reward chests with gift-box presents",
+      "synced": "todo"
+    },
+    {
+      "num": 179,
+      "id": "d118",
+      "title": "Classrooms for professors and TAs",
+      "label": "Money",
+      "status": "todo",
+      "owner": "Andrew",
+      "pri": 3,
+      "note": "Teachers create a class, assign lessons and Sandbox reactions, set their own pKa values, and recommend study guides, flashcards and game modes. This is what Blueberry sells to professors.",
+      "synced_title": "Classrooms for professors and TAs",
+      "synced": "todo"
+    },
+    {
+      "num": 222,
+      "id": "d119",
+      "title": "Push the finished work to the website",
+      "label": "Admin",
+      "status": "doing",
+      "owner": "Claude",
+      "pri": 2,
+      "note": "Students get the Unit 13 changes and every fix marked Done, live on the site.",
+      "synced_title": "Push the finished work to the website",
+      "synced": "doing"
+    },
+    {
+      "num": 223,
+      "id": "d120",
+      "title": "Streak line on the lesson end screen",
+      "label": "Rewards",
+      "status": "todo",
+      "owner": "Claude",
+      "pri": 3,
+      "note": "Shows \"19 of 20 XP today. One more lesson counts today for your streak.\" so students finish the day.",
+      "synced_title": "Streak line on the lesson end screen",
+      "synced": "todo"
+    },
+    {
+      "num": 224,
+      "id": "d121",
+      "title": "Lesson mistakes row in Cards",
+      "label": "Lessons",
+      "status": "done",
+      "owner": "Claude",
+      "pri": 3,
+      "note": "Students review every mistake from their lessons in one deck.",
+      "synced_title": "Lesson mistakes row in Cards",
+      "synced": "done"
     }
   ]
 }
