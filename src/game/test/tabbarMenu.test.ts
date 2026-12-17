@@ -24,7 +24,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 vi.setConfig({ testTimeout: 60_000 });
 import { Shell } from "../app/Shell";
 import { ALL_TABS, BAR_ITEMS, barItemOf, barSlideDirection, hrefForSandbox, parseHash, tabDefinition } from "../app/routes";
-import { menuCurrent, menuItems } from "../app/menu";
+import { ON_THE_RAIL, menuCurrent, menuItems } from "../app/menu";
 import { swipeCloses, SWIPE_CLOSE_PX } from "../app/ui/SideMenu";
 import { PULL, blockedByTarget, pullAxis, pullDistance, pullOpensOnRelease, pullStartAllowed, type PullStart } from "../app/ui/pullSearchRules";
 import { formulaKey, reagentList, searchReagents } from "../tabs/search/reagentSearch";
@@ -100,6 +100,19 @@ describe("the bottom bar", () => {
     for (const id of ["me", "settings", "shop", "challenges", "glossary", "spectra", "periodic", "admin", "search-reagents"]) {
       expect(menu.some((item) => item.id === id), id).toBe(true);
     }
+  });
+
+  it("leaves out the rows the wide-screen rail already carries, and keeps them on a phone (15 Dec)", () => {
+    const phone = menuItems({ staff: false }).map((item) => item.id);
+    const wide = menuItems({ staff: false, rail: true }).map((item) => item.id);
+    expect([...ON_THE_RAIL].sort()).toEqual(["challenges", "settings", "shop"]);
+    for (const id of ON_THE_RAIL) {
+      expect(phone, id).toContain(id);
+      expect(wide, id).not.toContain(id);
+    }
+    // Train left the rail, so the menu is its home at every width, first in Study.
+    expect(wide).toContain("train");
+    expect(menuItems({ staff: false }).filter((item) => item.group === "study")[0]?.id).toBe("train");
   });
 
   it("shows Admin to staff only", () => {
@@ -220,6 +233,37 @@ function shellAt(hash: string) {
     });
   return { host, burger, dialog, key };
 }
+
+describe("the side menu's open motion (15 Dec)", () => {
+  const css = read("../app/ui/sideMenu.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const dialog = css.match(/\n\.side-menu \{([^}]*)\}/)![1]!;
+  // The keyframes block, from its name to the brace that closes it.
+  const from = css.indexOf("@keyframes side-menu-in");
+  const keyframes = css.slice(from, css.indexOf("\n}", from) + 2);
+
+  it("is no scroll box, so focusing a row cannot scroll it and fight the slide", () => {
+    expect(dialog).toMatch(/overflow: clip;/);
+    expect(dialog).not.toMatch(/100vw/);
+    expect(read("../app/ui/SideMenu.tsx")).toContain("focus({ preventScroll: true })");
+  });
+
+  it("squashes from the right edge, so that edge never leaves the screen's edge", () => {
+    expect(css).toMatch(/\.side-menu__panel \{\s*transform-origin: right center;/);
+    // Every keyframe is a slide in from the right plus a stretch or squash along x, nothing else.
+    const frames = [...keyframes.matchAll(/transform: ([^;]+);/g)].map((m) => m[1]!);
+    expect(frames.length).toBe(4);
+    for (const frame of frames) expect(frame).toMatch(/^translateX\((100%|0)\) scaleX\([\d.]+\)$/);
+    expect(frames[0]).toBe("translateX(100%) scaleX(1)");
+    expect(frames.at(-1)).toBe("translateX(0) scaleX(1)");
+    // Only transform moves: no width, left or margin in the keyframes.
+    expect(keyframes).not.toMatch(/(width|left|right|margin)\s*:/);
+  });
+
+  it("is off under either reduced motion switch", () => {
+    expect(css).toMatch(/\.side-menu\[data-motion="reduced"\]\[open\] \.side-menu__panel,\s*html\[data-motion="reduced"\] \.side-menu\[open\] \.side-menu__panel \{\s*animation: none;/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.side-menu\[open\] \.side-menu__panel \{\s*animation: none;/);
+  });
+});
 
 describe("the side menu", () => {
   it("has a 44px burger labelled Menu at the right end of the header", () => {

@@ -1,10 +1,13 @@
 /**
- * The centre tab: Focus + Sandbox (gauntlet 1 Dec, DESIGN.md E2).
+ * The centre tab: Focus, the study timer (gauntlet 1 Dec, DESIGN.md E2).
  *
- * "#/app/focus" is the timer, with a two-way switch at the top. Since 2 Dec
- * the switch's Sandbox half goes to the Sandbox bar item (#/app/sandbox) and
- * the page slides there (Shell.tsx, useBarSlide); the old "#/app/focus/sandbox"
- * address redirects to it, and the entry view below is kept for that address. The clock is still the one in lib/useFocusTimer.ts
+ * "#/app/focus" is the timer and nothing else. The Timer | Sandbox switch that
+ * sat at the top, the Sandbox entry cards and the "Open the Sandbox" link
+ * during a session were taken out on 15 Dec (owner: "Remove sandbox from the
+ * Focus page for now"); a better way to pair the two is being chosen from
+ * reports/focus-sandbox-dec15. The Sandbox itself is still its own bar and
+ * rail item (#/app/sandbox), and the old "#/app/focus/sandbox" address still
+ * redirects there (Shell.tsx). The clock is still the one in lib/useFocusTimer.ts
  * (shared with the site header and the game's corner button), and the session
  * around it (presets, strict mode, the allow list, schedules, leaves) is
  * lib/focusSession.ts. Blocking goes through the FocusShield adapter only, so
@@ -43,7 +46,7 @@ import {
   type Weekday,
 } from "@/lib/focusSession";
 import { blockAppsLine, focusShield, type ShieldAuth } from "@/lib/focusShield";
-import { hrefForSandbox, hrefForTab } from "../../app/routes";
+import { hrefForTab } from "../../app/routes";
 import { useReducedMotion } from "../../app/hooks";
 import { useFocus } from "./FocusProvider";
 import { loadFocusQuote, type FocusQuote } from "./focusQuote";
@@ -64,8 +67,6 @@ const PHASE_WORD: Record<TimerPhase, string> = {
   eyeRest: "Look away",
 };
 
-export type FocusView = "timer" | "sandbox";
-
 /** The share of the session still to run, 0 to 1: the main arc. */
 export function ringProgress(remainingMs: number, totalMs: number): number {
   return totalMs > 0 ? Math.min(1, Math.max(0, remainingMs / totalMs)) : 1;
@@ -77,18 +78,11 @@ export function minuteProgress(elapsedMs: number): number {
   return 1 - into / 60_000;
 }
 
-export default function FocusTab({ view = "timer" }: { readonly view?: FocusView }) {
+/** The Focus page: just the timer screen in the page's column. */
+export default function FocusTab() {
   return (
-    <div className="focus-tab" data-focus-tab data-view={view}>
-      <nav className="focus-switch" aria-label="Focus or Sandbox">
-        <a href={hrefForTab("focus")} aria-current={view === "timer" ? "page" : undefined} className="focus-switch__item press">
-          Timer
-        </a>
-        <a href={hrefForSandbox()} aria-current={view === "sandbox" ? "page" : undefined} className="focus-switch__item press">
-          Sandbox
-        </a>
-      </nav>
-      {view === "sandbox" ? <SandboxEntry /> : <TimerScreen />}
+    <div className="focus-tab" data-focus-tab>
+      <TimerScreen />
     </div>
   );
 }
@@ -234,7 +228,7 @@ function TimerScreen() {
           ) : t.phase === "break" ? (
             "Step away from the screen. The next session starts when you say."
           ) : t.phase === "focus" ? (
-            strict ? "Strict mode is on. Feed and Shop wait until you finish." : "Leaving the page is fine. The clock keeps going."
+            strict ? "Strict mode is on. Feed and Shop wait until you finish." : "The clock keeps going if you leave the page."
           ) : sched?.kind === "now" ? (
             `Your ${describeRule(sched.rule).split(", ")[0]} session is on now.`
           ) : sched?.kind === "next" ? (
@@ -268,11 +262,9 @@ function TimerScreen() {
         </>
       ) : t.phase === "focus" || t.phase === "eyeRest" || paused ? (
         <div className="focus-links">
+          {/* The one allowed jump while a session runs: to review. The Sandbox link left on 15 Dec. */}
           <a className="focus-link press" href={hrefForTab("cards")}>
             Open my review
-          </a>
-          <a className="focus-link press" href={hrefForSandbox()}>
-            Open the Sandbox
           </a>
         </div>
       ) : null}
@@ -647,43 +639,5 @@ function ScheduleSheet({ onClose }: { readonly onClose: () => void }) {
         </p>
       </div>
     </Sheet>
-  );
-}
-
-/* ---------------------------------------------------------------- sandbox -- */
-
-function SandboxEntry() {
-  return (
-    <section className="focus-sandbox" aria-label="Sandbox">
-      <p className="focus-sandbox__lead">Play with molecules. Nothing here is graded.</p>
-      <a className="focus-card press" href={hrefForSandbox("molecule")} data-sandbox-entry="molecule">
-        <span className="focus-card__mark" aria-hidden>
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <circle cx="12" cy="12" r="3" />
-            <circle cx="5" cy="6" r="2" />
-            <circle cx="19" cy="6" r="2" />
-            <circle cx="12" cy="20" r="2" />
-            <path d="M10 10.5 6.5 7.3M14 10.5l3.5-3.2M12 15v3" />
-          </svg>
-        </span>
-        <span className="focus-card__text">
-          <span className="focus-card__title">Build a molecule</span>
-          <span className="focus-card__body">Turn it in 3-D and find its stereocenters.</span>
-        </span>
-      </a>
-      <a className="focus-card press" href={hrefForSandbox("react")} data-sandbox-entry="react">
-        <span className="focus-card__mark" aria-hidden>
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="5.5" cy="12" r="2.5" />
-            <circle cx="11" cy="12" r="2.5" />
-            <path d="M14.5 12h6M17.5 9l3 3-3 3" />
-          </svg>
-        </span>
-        <span className="focus-card__text">
-          <span className="focus-card__title">Run a reaction</span>
-          <span className="focus-card__body">Pick a reaction and watch the product form.</span>
-        </span>
-      </a>
-    </section>
   );
 }

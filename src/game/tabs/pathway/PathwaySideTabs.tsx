@@ -22,12 +22,24 @@ import "./pathSideTabs.css";
 export type PathSide = "path" | "train" | "challenges" | "shop";
 export type PathSection = Exclude<PathSide, "path">;
 
+/**
+ * Every page that renders inside the Path screen, with the name the header
+ * shows for it. The shell looks the open one up here to title the page.
+ */
 export const PATH_SECTIONS: readonly { readonly id: PathSection; readonly label: string; readonly href: string }[] = [
   // Train moved here from the bar on 1 Dec, when Focus took the centre slot.
   { id: "train", label: "Train", href: hrefForTab("pathway", "train") },
   { id: "challenges", label: "Challenges", href: hrefForTab("pathway", "challenges") },
   { id: "shop", label: "Shop", href: hrefForTab("pathway", "shop") },
 ];
+
+/**
+ * The sections that get a tab of their own: on the desktop rail and in the
+ * phone's slim left column. Train is not one of them since 15 Dec (owner:
+ * "we can hide Train in the burger icon"), so its only home is the side menu
+ * (app/menu.ts). Its page and its address still work.
+ */
+export const PATH_SECTION_TABS = PATH_SECTIONS.filter((section) => section.id !== "train");
 
 /** Which Path section a #/app/pathway route is showing, from its rest segments. */
 export function pathSideOf(rest: readonly string[]): PathSide {
@@ -58,7 +70,7 @@ export function PathSections({ active, children }: { readonly active: PathSide; 
   return (
     <div className="psec">
       <nav ref={ref} className="psec__rail" aria-label="Path sections">
-        {PATH_SECTIONS.map((section) => (
+        {PATH_SECTION_TABS.map((section) => (
           <a
             key={section.id}
             href={section.href}

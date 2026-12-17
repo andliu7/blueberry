@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * The focus timer as the centre tab (gauntlet 1 Dec; it was a header tool from
- * 28 Oct). It has a route, a sandbox half and a Settings row, and its provider
+ * 28 Oct). It has a route and a Settings row (its Sandbox half left on 15 Dec), and its provider
  * is above every screen so the session survives leaving the tab. The clock
  * arithmetic is useFocusTimer's, which the site also uses; the session plan is
  * lib/focusSession.ts (focusSession.test.ts).
@@ -107,7 +107,8 @@ describe("the timer screen", () => {
     expect(m.host.querySelector(".focus-timer-screen")?.getAttribute("data-phase")).toBe("focus");
     expect(getFocusSession().active).not.toBeNull();
     expect(m.host.textContent).toContain("Open my review");
-    expect(m.host.textContent).toContain("Open the Sandbox");
+    // The Sandbox link left the Focus page on 15 Dec (owner: "Remove sandbox from the Focus page for now").
+    expect(m.host.textContent).not.toContain("Sandbox");
     await new Promise((r) => setTimeout(r, 30));
     m.press("Pause");
     expect(m.host.textContent).toContain("Resume");
@@ -238,11 +239,12 @@ describe("the timer screen", () => {
     m.unmount();
   });
 
-  it("the Sandbox half is one tap away and links into the sandbox", () => {
-    const m = mount(createElement(FocusTab, { view: "sandbox" }));
-    expect(m.host.querySelector('a[aria-current="page"]')?.textContent).toBe("Sandbox");
-    expect(m.host.querySelector('[data-sandbox-entry="molecule"]')?.getAttribute("href")).toBe("#/app/sandbox");
-    expect(m.host.querySelector('[data-sandbox-entry="react"]')?.getAttribute("href")).toBe("#/app/sandbox/react");
+  it("has no Sandbox on the Focus page any more (15 Dec); the Sandbox page keeps its own address", () => {
+    const m = mount(createElement(FocusTab));
+    expect(m.host.textContent).not.toMatch(/sandbox/i);
+    expect(m.host.querySelector('a[href^="#/app/sandbox"]')).toBeNull();
+    expect(m.host.querySelector("[data-sandbox-entry]")).toBeNull();
+    expect(parseHash("#/app/sandbox").kind).toBe("sandbox");
     m.unmount();
   });
 

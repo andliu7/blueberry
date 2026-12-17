@@ -57,6 +57,8 @@ export function MenuButton({ open, onOpen, buttonRef }: { readonly open: boolean
 
 const ICON_OF: Partial<Record<MenuItem["id"], IconId>> = {
   me: "me",
+  // The same cog the wide-screen rail shows for Settings (TabIcon.tsx).
+  settings: "settings",
   messages: "messages",
   leaderboards: "leaderboards",
   chat: "chat",
@@ -96,6 +98,7 @@ export function SideMenu({
   staff,
   assessment = false,
   reducedMotion,
+  rail = false,
   returnFocusTo,
   onClose,
   onSearch,
@@ -106,6 +109,8 @@ export function SideMenu({
   readonly staff: boolean;
   readonly assessment?: boolean;
   readonly reducedMotion: boolean;
+  /** True while the wide-screen rail is showing; the rows it carries then leave this menu (app/menu.ts). */
+  readonly rail?: boolean;
   readonly returnFocusTo: RefObject<HTMLElement | null>;
   readonly onClose: () => void;
   readonly onSearch: () => void;
@@ -114,7 +119,7 @@ export function SideMenu({
   const ref = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
-  const items = menuItems({ staff, assessment });
+  const items = menuItems({ staff, assessment, rail });
   const current = menuCurrent(route);
   const search = items.find((item) => item.action === "search");
 
@@ -125,7 +130,9 @@ export function SideMenu({
       if (typeof dialog.showModal === "function") dialog.showModal();
       else dialog.setAttribute("open", "");
       // The search key first: it is the one action, and focus has to land inside.
-      panel.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+      // preventScroll: a focus that scrolls the dialog fought the slide in and
+      // made the panel jump, overshoot and leave a gap (sideMenu.css, 15 Dec).
+      panel.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus({ preventScroll: true });
     }
     if (!open && dialog.open) {
       if (typeof dialog.close === "function") dialog.close();

@@ -2,7 +2,9 @@
 
 /**
  * Challenges and Shop sit on the rail at the same level as the tabs (owner,
- * 2026-11-09), and stay out of the phone bar.
+ * 2026-11-09), and stay out of the phone bar. Since 15 Dec the rail is drawn
+ * in three groups (app/railOrder.ts), ends with Settings, and has no Train,
+ * which lives in the side menu.
  *
  * Shell is rendered for real at both widths and on all three routes, and the
  * nav is read back from the DOM. jsdom applies no media queries, so which
@@ -17,6 +19,8 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
 import { Shell } from "../app/Shell";
 import { BAR_ITEMS, hrefForShop, hrefForTab, parseHash } from "../app/routes";
+import { RAIL_GROUPS } from "../app/railOrder";
+import { PATH_SECTION_TABS } from "../tabs/pathway/PathwaySideTabs";
 import { labelForRoute } from "../../lib/useDocumentTitle";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -55,6 +59,8 @@ interface NavItem {
   readonly railOnly: boolean;
   readonly classes: string;
   readonly iconClasses: string;
+  readonly groupStart: boolean;
+  readonly settings: boolean;
 }
 
 /** The nav's items as Shell draws them for this hash at this width. */
@@ -74,32 +80,56 @@ function navAt(hash: string, width: number): { readonly items: readonly NavItem[
     // The raised centre tab's modifier only draws its phone disc; on the rail it is an ordinary item.
     classes: [...a.classList].filter((name) => name !== "tabbar-rail-only" && name !== "tabbar-item--centre").join(" "),
     iconClasses: a.querySelector("svg")?.getAttribute("class") ?? "",
+    groupStart: a.hasAttribute("data-rail-group-start"),
+    settings: a.hasAttribute("data-rail-settings"),
   }));
   return { items, container };
 }
 
+// rail: the one rail item marked current, or null when none is (Train is in the side menu, which marks it).
 const ROUTES = [
   { hash: "#/app", rail: "Path", phone: "Path" },
   { hash: "#/app/pathway/challenges", rail: "Challenges", phone: "Path" },
-  { hash: "#/app/pathway/train", rail: "Train", phone: "Path" },
+  { hash: "#/app/pathway/train", rail: null, phone: "Path" },
   { hash: "#/app/shop", rail: "Shop", phone: "Path" },
 ] as const;
 
 describe("the desktop rail, rendered at 1440px", () => {
-  it("lists all eight on one level, each drawn with the same item and icon classes", () => {
+  it("lists the rail in its three groups, then Settings, each drawn with the same item and icon classes", () => {
     const { items } = navAt("#/app", 1440);
-    // 1 Dec: Focus took Train's bar slot, and Train became a Path section like Challenges and Shop.
-    // 2 Dec: Sandbox took Me's slot; Me is in the side menu, so the sections close the rail.
-    expect(items.map((item) => item.label)).toEqual(["Path", "Cards", "Focus", "Feed", "Sandbox", "Train", "Challenges", "Shop"]);
+    // 15 Dec: learn (Path, Cards), practise (Focus, Sandbox), progress (Feed, Challenges, Shop), then Settings.
+    // Train left the rail for the side menu.
+    expect(items.map((item) => item.label)).toEqual(["Path", "Cards", "Focus", "Sandbox", "Feed", "Challenges", "Shop", "Settings"]);
     expect(new Set(items.map((item) => item.classes))).toEqual(new Set(["press tabbar-item"]));
     expect(new Set(items.map((item) => item.iconClasses))).toEqual(new Set(["tabbar-icon"]));
+    expect(RAIL_GROUPS.map((group) => group.length)).toEqual([2, 2, 3]);
+  });
+
+  it("marks the first item of the second and third groups, and Settings comes last", () => {
+    const { items } = navAt("#/app", 1440);
+    expect(items.filter((item) => item.groupStart).map((item) => item.label)).toEqual(["Focus", "Feed"]);
+    expect(items.filter((item) => item.settings).map((item) => item.label)).toEqual(["Settings"]);
+    expect(items.at(-1)?.settings).toBe(true);
+    // Settings is wide screens only, like Challenges and Shop, and goes to the Me page's Settings.
+    expect(items.at(-1)?.railOnly).toBe(true);
+  });
+
+  it("has no Train item, on the rail or in the Path column", () => {
+    expect(navAt("#/app", 1440).items.some((item) => item.label === "Train")).toBe(false);
+    expect(PATH_SECTION_TABS.map((one) => one.id)).toEqual(["challenges", "shop"]);
+  });
+
+  it("marks Settings on the Settings page", () => {
+    const { items, container } = navAt("#/app/me/settings", 1440);
+    expect(items.filter((item) => item.current !== null).map((item) => item.label)).toEqual(["Settings"]);
+    expect(container.querySelector("[data-rail-settings]")?.getAttribute("href")).toBe(hrefForTab("me", "settings"));
   });
 
   for (const route of ROUTES) {
-    it(`marks exactly one item current on ${route.hash}: ${route.rail}`, () => {
+    it(`marks at most one item current on ${route.hash}: ${route.rail ?? "none"}`, () => {
       const { items } = navAt(route.hash, 1440);
       const marked = items.filter((item) => item.current !== null);
-      expect(marked.map((item) => [item.label, item.current])).toEqual([[route.rail, "page"]]);
+      expect(marked.map((item) => [item.label, item.current])).toEqual(route.rail === null ? [] : [[route.rail, "page"]]);
     });
   }
 
@@ -124,6 +154,8 @@ describe("the phone bar, rendered at 390px", () => {
       expect(lit.map((item) => item.label)).toEqual([route.phone]);
       // "page" on Path's own screen; "true" while a section inside it is open.
       expect(lit[0]!.current).toBe(route.rail === "Path" ? "page" : "true");
+      // The phone bar keeps its own order: Focus in the raised middle slot.
+      expect(shown.map((item) => item.label)[2]).toBe("Focus");
     });
   }
 });
@@ -139,6 +171,14 @@ describe("tabs.css", () => {
     // Hidden by default (the phone), shown from the rail's breakpoint up.
     expect(CSS).toMatch(/\n\.tabbar-rail-only \{\s*display: none;/);
     expect(CSS).toMatch(/@media \(min-width: 48rem\) \{\s*\.tabbar-rail-only \{\s*display: flex;/);
+  });
+
+  it("spaces the rail's groups and pushes Settings to the bottom, wide screens only", () => {
+    const at = CSS.indexOf("@media (min-width: 48rem) {\n  .tabbar [data-rail-group-start]");
+    expect(at).toBeGreaterThan(-1);
+    const wide = CSS.slice(at);
+    expect(wide).toMatch(/^@media \(min-width: 48rem\) \{\s*\.tabbar \[data-rail-group-start\] \{\s*margin-top: 1rem;/);
+    expect(wide).toMatch(/\.tabbar \[data-rail-settings\] \{[^}]*margin-top: auto;/);
   });
 
   it("paints the phone's lit Path with one rule and no rail override", () => {

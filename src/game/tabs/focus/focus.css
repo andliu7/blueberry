@@ -1,4 +1,4 @@
-/* The centre tab, Focus + Sandbox (FocusTab.tsx), its strict-mode lock card
+/* The centre tab, Focus (FocusTab.tsx), its strict-mode lock card
  * (StrictGate.tsx) and Bloom's welcome-back note (FocusProvider.tsx).
  * Tokens only: theme.css colours, --bb-ease-* and --bb-dur-* for motion. */
 
@@ -13,35 +13,6 @@
   .focus-tab { padding-bottom: 32px; }
 }
 
-/* Timer | Sandbox: a two-way switch, the selected half a white card on the muted track. */
-.focus-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  border: 2px solid var(--bb-border);
-  border-radius: 999px;
-  background: var(--bb-muted);
-}
-.focus-switch__item {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--text-scale-sm);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--bb-muted-foreground);
-  text-decoration: none;
-}
-.focus-switch__item[aria-current="page"] {
-  background: var(--bb-card);
-  color: var(--bb-primary-ink);
-  box-shadow: 0 2px 0 var(--bb-border);
-}
-.focus-switch__item:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
 
 .focus-timer-screen { display: grid; gap: 16px; justify-items: center; }
 
@@ -131,8 +102,7 @@
 .focus-day:focus-visible,
 .focus-row:focus-visible,
 .focus-row:focus-within,
-.focus-link:focus-visible,
-.focus-card:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
+.focus-link:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
 
 .focus-custom { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; color: var(--bb-foreground); }
 .focus-custom input { width: 6rem; }
@@ -213,7 +183,7 @@ html[data-motion="reduced"] .focus-switch-input,
 html[data-motion="reduced"] .focus-switch-input::after { transition: none; }
 
 /* Allowed work while a session runs. */
-.focus-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.focus-links { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
 .focus-link {
   display: grid;
   place-items: center;
@@ -355,36 +325,6 @@ html[data-motion="reduced"] .focus-sheet__panel { animation: none; }
   font-weight: 800;
 }
 .focus-day[aria-pressed="true"] { background: var(--bb-primary); border-color: var(--bb-primary-lip); color: var(--bb-primary-foreground); }
-
-/* The Sandbox half: two cards, one tap into the full-screen sandbox. */
-.focus-sandbox { display: grid; gap: 12px; }
-.focus-sandbox__lead { margin: 0; text-align: center; color: var(--bb-muted-foreground); }
-.focus-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px;
-  border: 2px solid var(--bb-border);
-  border-bottom-width: 4px;
-  border-radius: 20px;
-  background: var(--bb-card);
-  color: var(--bb-foreground);
-  text-decoration: none;
-}
-.focus-card:hover { background: var(--bb-muted); }
-.focus-card__mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: var(--bb-primary);
-  color: var(--bb-primary-foreground);
-}
-.focus-card__text { display: grid; gap: 2px; }
-.focus-card__title { font-family: var(--font-display); font-weight: 900; font-size: var(--text-scale-lg); }
-.focus-card__body { font-size: var(--text-scale-sm); color: var(--bb-muted-foreground); }
 
 /* Strict mode's lock card, in place of a switched-off surface. */
 .focus-lock {

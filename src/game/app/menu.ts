@@ -69,10 +69,20 @@ export interface MenuContext {
   readonly staff: boolean;
   /** Inside a challenge or test the reference tools are hidden (app/ui/toolAccess.tsx). */
   readonly assessment?: boolean;
+  /**
+   * True on a computer or an iPad, where the left rail is showing. The rows
+   * the rail already carries (Settings, Challenges, Shop) then leave the menu,
+   * so each place has one door on that screen (HCI evaluations of 15 Dec:
+   * "Train, Challenges and Shop appear twice"). On a phone they stay here.
+   */
+  readonly rail?: boolean;
 }
 
+/** The rows the wide-screen rail already shows, so the menu leaves them out there. */
+export const ON_THE_RAIL: ReadonlySet<MenuItemId> = new Set<MenuItemId>(["settings", "challenges", "shop"]);
+
 /** The rows, in order. Flagged surfaces appear only while their flag is on. */
-export function menuItems({ staff, assessment = false }: MenuContext): readonly MenuItem[] {
+export function menuItems({ staff, assessment = false, rail = false }: MenuContext): readonly MenuItem[] {
   const rows: MenuItem[] = [
     { id: "search-reagents", label: "Search reagents", group: "reference", action: "search" },
     { id: "me", label: "Me", group: "you", href: hrefForTab("me") },
@@ -80,8 +90,9 @@ export function menuItems({ staff, assessment = false }: MenuContext): readonly 
     { id: "messages", label: "Messages", group: "you", href: hrefForTab("messages") },
     ...(isFlagOn("leaderboards") ? [{ id: "leaderboards" as const, label: "Leaderboards", group: "you" as const, href: hrefForTab("leaderboards") }] : []),
     ...(isFlagOn("chat") ? [{ id: "chat" as const, label: "Ask Blueberry", group: "you" as const, href: hrefForTab("chat") }] : []),
-    { id: "challenges", label: "Challenges", group: "study", href: hrefForTab("pathway", "challenges") },
+    // Train leads the Study group: since 15 Dec the menu is its only home (it left the rail and the Path column).
     { id: "train", label: "Train", group: "study", href: hrefForTab("pathway", "train") },
+    { id: "challenges", label: "Challenges", group: "study", href: hrefForTab("pathway", "challenges") },
     { id: "mistakes", label: "Mistakes", group: "study", href: hrefForMistakes() },
     { id: "shop", label: "Shop", group: "study", href: hrefForShop() },
     { id: "courses", label: "Courses", group: "study", href: hrefForTab("courses") },
@@ -96,7 +107,7 @@ export function menuItems({ staff, assessment = false }: MenuContext): readonly 
     { id: "naming", label: "Naming and acid-base", group: "reference", href: hrefForNaming() },
     ...(staff ? [{ id: "admin" as const, label: "Admin", group: "staff" as const, href: hrefForAdmin("home") }] : []),
   ];
-  return rows;
+  return rail ? rows.filter((row) => !ON_THE_RAIL.has(row.id)) : rows;
 }
 
 /** The order the groups are drawn in. The search button sits above them all. */

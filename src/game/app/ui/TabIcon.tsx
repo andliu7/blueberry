@@ -35,7 +35,7 @@ import type { ReactElement } from "react";
 import type { TabId } from "../routes";
 
 /** A drawable icon: any tab, plus the two Path sections that are not tabs of their own. */
-export type IconId = TabId | "train" | "challenges" | "shop" | "sandbox";
+export type IconId = TabId | "train" | "challenges" | "shop" | "sandbox" | "settings";
 
 /* Palette shorthands, so the drawings below read as colour names. */
 const PURPLE = "var(--ic-purple)";
@@ -312,6 +312,19 @@ const DRAWINGS: Record<Exclude<IconId, "train">, () => ReactElement> = {
       <path d="M5.76 4h4.16v4.4a2.08 2.08 0 0 1-4.16 0z" fill={WHITE} />
       <path d="M14.08 4h4.16v4.4a2.08 2.08 0 0 1-4.16 0z" fill={WHITE} />
       <rect x="1.2" y="1.6" width="21.6" height="3.4" rx="1.7" fill={RED_LIP} />
+    </>
+  ),
+
+  /* SETTINGS (rail item since 15 Dec): a purple cog on its lip. The teeth are
+     one thick ring cut into eight dashes, the wheel is a disc over it, and the
+     hole in the middle is white. */
+  settings: () => (
+    <>
+      <circle cx="12" cy="13.2" r="9" fill="none" stroke={PURPLE_LIP} strokeWidth="3.4" strokeDasharray="3.53 3.53" />
+      <circle cx="12" cy="13.2" r="7.6" fill={PURPLE_LIP} />
+      <circle cx="12" cy="11.8" r="9" fill="none" stroke={PURPLE} strokeWidth="3.4" strokeDasharray="3.53 3.53" />
+      <circle cx="12" cy="11.8" r="7.6" fill={PURPLE} />
+      <circle cx="12" cy="11.8" r="3" fill={WHITE} />
     </>
   ),
 };

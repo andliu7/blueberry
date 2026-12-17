@@ -255,6 +255,32 @@
 }
 
 /*
+ * THE RAIL'S GROUPS AND ITS SETTINGS ITEM (owner, 15 Dec). The rail is drawn
+ * in three groups (app/railOrder.ts says which and why); the first item of
+ * each later group gets an extra 1rem above it, so the groups read by white
+ * space alone, with no rule between them. Settings is pushed to the bottom
+ * of the rail with a faint line over it, apart from the places a student
+ * studies in. Wide screens only: the phone bar has no groups and no Settings.
+ */
+@media (min-width: 48rem) {
+  .tabbar [data-rail-group-start] {
+    margin-top: 1rem;
+  }
+  .tabbar [data-rail-settings] {
+    position: relative;
+    margin-top: auto;
+  }
+  .tabbar [data-rail-settings]::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0.5rem;
+    top: -0.3125rem;
+    height: 1px;
+    background: var(--tabbar-line);
+  }
+}
+
+/*
  * THE BAR GETS OUT OF THE WAY. mobile-ui: "The bar is contextual: entering an
  * editor may replace or hide it entirely." A running review session is an
  * editor by that definition, a full screen task with one job and its own way

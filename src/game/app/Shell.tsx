@@ -68,7 +68,8 @@
  */
 
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { BAR_ITEMS, barItemOf, barSlideDirection, hrefForSandbox, tabDefinition, type BarItem, type BarItemId, type Route, type SlideDirection, type TabId, type ToolId } from "./routes";
+import { BAR_ITEMS, barItemOf, barSlideDirection, hrefForSandbox, hrefForTab, tabDefinition, type BarItem, type BarItemId, type Route, type SlideDirection, type TabId, type ToolId } from "./routes";
+import { RAIL_ORDER, startsRailGroup, type RailEntryId } from "./railOrder";
 import { useAuth } from "@/lib/AuthContext";
 import { useReducedMotionPref } from "@/lib/motionPref";
 import { isStaffRole } from "../admin/staff";
@@ -93,7 +94,7 @@ import "./ui/tabs.css";
 import "../settings/groundTheme";
 
 const TrainerTab = lazy(() => import("../tabs/trainer/TrainerTab").then((m) => ({ default: m.TrainerTab })));
-import { ChallengesPath, PATH_SECTIONS, PathSections, pathSideOf, type PathSection } from "../tabs/pathway/PathwaySideTabs";
+import { ChallengesPath, PATH_SECTIONS, PATH_SECTION_TABS, PathSections, pathSideOf, type PathSection } from "../tabs/pathway/PathwaySideTabs";
 const PathwayTab = lazy(() => import("../tabs/pathway/PathwayTab"));
 const ShopPage = lazy(() => import("../shop/ShopPage"));
 const CardsTab = lazy(() => import("../tabs/cards/CardsTab"));
@@ -116,13 +117,20 @@ const MessagesTab = lazy(() => import("../tabs/messages/MessagesTab"));
  * accessible state and the CSS hook the active chip hangs off, which means the
  * two can never disagree: there is no second boolean to keep in sync.
  */
-function TabLink({ item, current }: { readonly item: BarItem; readonly current: "page" | "true" | undefined }) {
+function TabLink({ item, current, groupStart = false }: { readonly item: BarItem; readonly current: "page" | "true" | undefined; readonly groupStart?: boolean }) {
   // The centre tab (Focus, 1 Dec) is the raised one: its icon sits on a disc
   // lifted above the bar on the phone. The disc is drawn by tabs.css and keeps
   // the item's box the same size, so the bar's height test still holds.
   const centre = item.id === "focus";
   return (
-    <a href={item.href} aria-current={current} data-bar-item={item.id} className={`press tabbar-item${centre ? " tabbar-item--centre" : ""}`}>
+    <a
+      href={item.href}
+      aria-current={current}
+      data-bar-item={item.id}
+      // Marks the first item of a rail group, so tabs.css can put space above it (app/railOrder.ts).
+      data-rail-group-start={groupStart ? "" : undefined}
+      className={`press tabbar-item${centre ? " tabbar-item--centre" : ""}`}
+    >
       {centre ? (
         <span className="tabbar-centre-disc" aria-hidden>
           <TabIcon tab={item.id} className="tabbar-icon" />
@@ -180,11 +188,46 @@ function useBarSlide(bar: BarItemId | null, reducedMotion: boolean) {
  * lit item of the phone bar (aria-current="true") and carries no aria-current
  * at all on the rail, so the rail exposes exactly one current item.
  */
-function RailSectionLink({ id, label, href, active }: { readonly id: PathSection; readonly label: string; readonly href: string; readonly active: boolean }) {
+function RailSectionLink({
+  id,
+  label,
+  href,
+  active,
+  groupStart = false,
+}: {
+  readonly id: PathSection;
+  readonly label: string;
+  readonly href: string;
+  readonly active: boolean;
+  readonly groupStart?: boolean;
+}) {
   return (
-    <a href={href} aria-current={active ? "page" : undefined} className="press tabbar-item tabbar-rail-only" data-path-section={id}>
+    <a
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className="press tabbar-item tabbar-rail-only"
+      data-path-section={id}
+      data-rail-group-start={groupStart ? "" : undefined}
+    >
       <TabIcon tab={id} className="tabbar-icon" />
       <span>{label}</span>
+    </a>
+  );
+}
+
+/**
+ * SETTINGS ON THE RAIL (owner, 15 Dec: "settings, at least for computer and
+ * iPad users, should be in the left column"). The last rail item, pushed to
+ * the bottom of the rail and apart from the destinations above it, where
+ * most desktop apps keep it. Hidden on the phone like Challenges and Shop:
+ * there it stays in the side menu and on the Me page. It goes to the same
+ * address as the side menu's Settings row.
+ */
+function RailSettingsLink({ active }: { readonly active: boolean }) {
+  return (
+    <a href={hrefForTab("me", "settings")} aria-current={active ? "page" : undefined} className="press tabbar-item tabbar-rail-only" data-rail-settings>
+      <TabIcon tab="settings" className="tabbar-icon" />
+      <span>Settings</span>
     </a>
   );
 }
@@ -280,7 +323,8 @@ function OutletBody({
     case "periodic":
       return <PeriodicTab selected={rest[0] ?? null} />;
     case "focus":
-      return <FocusTab view={rest[0] === "sandbox" ? "sandbox" : "timer"} />;
+      // "#/app/focus/sandbox" is redirected to the Sandbox page below, so Focus is only ever the timer.
+      return <FocusTab />;
     case "spectra":
       return <SpectraTab />;
     case "leaderboards":
@@ -339,6 +383,8 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
   // Challenges and Shop render inside the Path screen and have their own rail entries.
   const pathSide = route.kind === "tab" && route.tab === "pathway" ? pathSideOf(route.rest) : null;
   const section = PATH_SECTIONS.find((one) => one.id === pathSide) ?? null;
+  // Settings is the one Me page with a rail item of its own (wide screens only).
+  const settingsOpen = route.kind === "tab" && route.tab === "me" && route.rest[0] === "settings";
   // The header names the screen that is open, so on Challenges or Shop it
   // says so and not "Path" (the lit rail item and the title must agree).
   const label =
@@ -387,6 +433,14 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
     if (focusSandbox) window.location.replace(hrefForSandbox());
   }, [focusSandbox]);
 
+  /** One rail or bar entry by id: a tab drawn by TabLink, or a Path section drawn by RailSectionLink. */
+  const railEntry = (id: RailEntryId, groupStart: boolean) => {
+    const item = BAR_ITEMS.find((one) => one.id === id);
+    if (item !== undefined) return <TabLink key={id} item={item} groupStart={groupStart} current={item.id === litTab ? litCurrent : undefined} />;
+    const one = PATH_SECTION_TABS.find((tab) => tab.id === id);
+    return one === undefined ? null : <RailSectionLink key={id} {...one} groupStart={groupStart} active={one.id === pathSide} />;
+  };
+
   return (
     <div className="bb-ground flex min-h-dvh flex-col md:flex-row" data-shell-view={route.kind === "sandbox" ? "sandbox" : undefined}>
       <nav aria-label="Tabs" className={`tabbar order-last md:order-first ${immersive ? "tabbar--away" : ""}`}>
@@ -428,14 +482,15 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
         <a href="#/" className="tabbar-brand" aria-label="Blueberry website" title="Back to the Blueberry website">
           <BrandMark />
         </a>
-        {/* The five bar items, then the rail-only Path sections after them
-            (Me, which they used to sit before, moved to the side menu). */}
-        {BAR_ITEMS.map((item) => (
-          <TabLink key={item.id} item={item} current={item.id === litTab ? litCurrent : undefined} />
-        ))}
-        {PATH_SECTIONS.map((section) => (
-          <RailSectionLink key={section.id} {...section} active={section.id === pathSide} />
-        ))}
+        {/* On a computer or an iPad: the rail in its grouped order
+            (app/railOrder.ts), then Settings at the bottom. On a phone: the
+            five bar items in the bar's own order, then the rail-only items,
+            which tabs.css hides there. Train is in neither: it lives in the
+            side menu (owner, 15 Dec). */}
+        {rail
+          ? RAIL_ORDER.map((id) => railEntry(id, startsRailGroup(id)))
+          : [...BAR_ITEMS.map((item) => item.id), ...PATH_SECTION_TABS.map((one) => one.id)].map((id) => railEntry(id as RailEntryId, false))}
+        <RailSettingsLink active={settingsOpen} />
       </nav>
 
       {/* overflow-x-clip, and `clip` rather than `hidden` on purpose.
@@ -557,6 +612,7 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
         route={route}
         staff={isStaffRole(role)}
         reducedMotion={reducedMotion}
+        rail={rail}
         returnFocusTo={burger}
         onClose={closeMenu}
         onSearch={openReagents}
