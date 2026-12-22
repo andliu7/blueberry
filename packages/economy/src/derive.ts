@@ -372,10 +372,14 @@ function inExamWindow(date: string, examDate: string | null): boolean {
   return left >= 0 && left <= EXAM_WINDOW_DAYS;
 }
 
-/** What the reward moment calls each kind of chest. "Treasure chest" is the pathway chest's label from before 2026-10-20. */
+/**
+ * What the reward moment calls each kind of chest. A student sees a present,
+ * not a chest, since 17 Dec 2026 (board card d117), so the labels say gift;
+ * only the words changed, never what a chest pays.
+ */
 const CHEST_LABEL: Readonly<Record<ChestSource, string>> = {
-  section_final: "Treasure chest",
-  daily_quest: "Quest chest",
+  section_final: "Section gift",
+  daily_quest: "Quest gift",
   daily_gift: "Daily gift",
   onboarding_gift: "Welcome gift",
 };

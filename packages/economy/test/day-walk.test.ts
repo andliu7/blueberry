@@ -72,17 +72,41 @@ describe("the day walk matches the full walk it replaced", () => {
 });
 
 describe("a journal reaching back to 1970 derives quickly", () => {
-  it("derives the flag-injected journals in well under 100 ms each", () => {
+  // About a hundred derives in all: a few seconds on a busy machine, more than
+  // the default 5 s. The time that matters is checked per derive, below.
+  it("derives the flag-injected journals as fast as the same events dated recently, and under a second", { timeout: 60_000 }, () => {
     const flagged = recorded.cases.filter((item) => item.name.startsWith("flag"));
     expect(flagged.length).toBeGreaterThan(0);
     // One warm-up derive, so the time zone formatters are built before timing.
     deriveEconomy(recorded.journals[0] as readonly EconomyEvent[], "2026-12-15T15:30:00.000Z");
     for (const item of flagged) {
       const journal = recorded.journals[item.journal] as readonly EconomyEvent[];
-      const started = performance.now();
-      deriveEconomy(journal, item.now, item.options ?? undefined);
-      const took = performance.now() - started;
-      expect(took, item.name).toBeLessThan(100);
+      // The same journal with the flag's events moved from 1970 to its first
+      // real day: the same events and the same work, minus the 56 years of
+      // empty days. What this test guards is that those empty days cost
+      // nothing (the old full walk took SECONDS over them, derive.ts).
+      const firstReal = journal.find((event) => event.at >= "2000")?.at ?? item.now;
+      const recent = journal.map((event) => (event.at < "2000" ? { ...event, at: firstReal } : event)) as readonly EconomyEvent[];
+      // Timed in turn, five times each, fastest of each kept (gift-fixes, 17 Dec,
+      // round 2). A fixed 100 ms bar on the clock alone was flaky under a loaded
+      // run: other test files and other programs stretched it past 100 ms on a
+      // derive that takes 40 to 80 ms on a quiet machine. Interleaved, both
+      // timings are stretched by the same load, so comparing them holds.
+      let tookFlagged = Infinity;
+      let tookRecent = Infinity;
+      for (let run = 0; run < 5; run += 1) {
+        let started = performance.now();
+        deriveEconomy(journal, item.now, item.options ?? undefined);
+        tookFlagged = Math.min(tookFlagged, performance.now() - started);
+        started = performance.now();
+        deriveEconomy(recent, item.now, item.options ?? undefined);
+        tookRecent = Math.min(tookRecent, performance.now() - started);
+      }
+      // The empty years add at most the same again plus a little (measured:
+      // they add close to nothing). A walk back over them a day at a time adds
+      // seconds, and fails both lines, the second even on the busiest machine.
+      expect(tookFlagged, `${item.name}: 1970 journal against the same events dated recently (${tookRecent.toFixed(1)} ms)`).toBeLessThan(2 * tookRecent + 30);
+      expect(tookFlagged, item.name).toBeLessThan(1000);
     }
   });
 });

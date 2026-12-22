@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
 
 /**
  * The workspace rail, for admins and owners.
@@ -49,6 +50,11 @@ export type NavItemData = {
   shortcut?: string;
   /** Marks a row as a signpost for something not built. It stays unclickable. */
   soon?: boolean;
+  /**
+   * A row you must hold to fire (owner, 17 Dec 2026: sign out needs the hold
+   * everywhere, the workspace rail included). A tap or Enter does nothing.
+   */
+  hold?: boolean;
   children?: NavItemData[];
 };
 
@@ -77,6 +83,23 @@ function NavItem({
     if (hasChildren) setIsOpen((o) => !o);
     else onSelect(item.id);
   };
+
+  if (item.hold) {
+    return (
+      <HoldToConfirm
+        onConfirm={() => onSelect(item.id)}
+        data-nav-hold={item.id}
+        style={{ paddingLeft: `${level * 12 + 10}px` }}
+        className="flex w-full cursor-pointer items-center rounded-md py-[7px] pr-2.5 text-slate-500 transition-colors hover:bg-slate-100/70 hover:text-slate-900 dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-stone-100"
+        ringClassName="size-4"
+      >
+        <span className="flex min-w-0 flex-1 items-center gap-2.5">
+          <item.icon className="size-4 shrink-0 opacity-70" strokeWidth={1.5} />
+          <span className="truncate text-[13px]">Hold to {item.title.toLowerCase()}</span>
+        </span>
+      </HoldToConfirm>
+    );
+  }
 
   return (
     <div className="flex w-full flex-col">
@@ -300,7 +323,7 @@ export function WorkspaceSidebar({
 
   const bottomItems: NavItemData[] = [
     { id: "back", title: "Back to site", icon: ArrowLeft },
-    { id: "signout", title: "Sign out", icon: LogOut },
+    { id: "signout", title: "Sign out", icon: LogOut, hold: true },
   ];
 
   return (

@@ -1,6 +1,7 @@
 /**
- * Wave 2 rewards (owner picks, 20 Oct): XP that visibly moves, the C1 chest
- * flow, and the daily quests on the Feed. Every number is the economy's; these
+ * Wave 2 rewards (owner picks, 20 Oct): XP that visibly moves, the reward
+ * flow (a present since 17 Dec, d117; the C1 chest before), and the daily
+ * quests on the Feed. Every number is the economy's; these
  * pins check the screens read it rather than work out their own.
  */
 
@@ -10,7 +11,8 @@ import { createLocalProgress } from "../app/progress";
 import { hudModel } from "../app/ui/hudModel";
 import { PATHWAY_UNITS, unitCheckpointNode } from "../demo/pathwayMap";
 import {
-  TAPS_TO_OPEN,
+  CHEST_COPY,
+  TAP_HINT,
   chestFlow,
   counterSteps,
   dismissOffer,
@@ -21,9 +23,8 @@ import {
   paidHeadline,
   playChest,
   resetChestFlow,
+  offerHeadline,
   sectionChestFor,
-  tapChest,
-  tapHint,
   watchEarnedChests,
 } from "../chest/chestFlow";
 import { dailyQuestRows } from "../tabs/feed/feedModel";
@@ -59,23 +60,15 @@ describe("XP that visibly moves after a lesson", () => {
   });
 });
 
-describe("the C1 chest: three taps", () => {
-  it("opens on the third tap and not before", () => {
-    let taps = 0;
-    const seen: boolean[] = [];
-    for (let i = 0; i < TAPS_TO_OPEN; i++) {
-      const next = tapChest(taps, false);
-      taps = next.taps;
-      seen.push(next.opens);
-    }
-    expect(seen).toEqual([false, false, true]);
-    expect(tapHint(0)).toBe("Tap the chest");
-    expect(tapHint(1)).toBe("Again!");
-    expect(tapHint(2)).toBe("One more!");
+describe("the present: one tap", () => {
+  it("asks for one tap, and calls it a present", () => {
+    expect(TAP_HINT).toBe("Tap the present");
   });
 
-  it("opens on the first tap under reduced motion", () => {
-    expect(tapChest(0, true).opens).toBe(true);
+  it("never says chest to a student", () => {
+    const words = [TAP_HINT, ...Object.values(CHEST_COPY).flatMap((copy) => [copy.title, copy.why])];
+    for (const line of words) expect(line).not.toMatch(/chest/i);
+    expect(offerHeadline([])).not.toMatch(/chest/i);
   });
 
   it("counts the counter up one diamond at a time and ends on the true total", () => {

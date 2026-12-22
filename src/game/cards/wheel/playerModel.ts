@@ -29,11 +29,20 @@ export const LEAD_MS = 3000;
 export const HOLD_MS = 800;
 /** The pause after a step whose result has resonance forms to read. */
 export const RESONANCE_HOLD_MS = 2600;
-export const SPEEDS = [0.5, 1, 2] as const;
+/** Every speed the player offers (owner, 16 Dec 2026: at least 0.25x to 1.5x; 2x kept). The choice is remembered in settings/playerSpeed.ts. */
+export const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2] as const;
+/**
+ * The highlight beat before a step's arrows draw, in the sandbox trainer only: the atoms that react are numbered,
+ * the target carbon turns yellow, then the step plays. The wheel builds its timeline with no beat, so its timing
+ * does not move.
+ */
+export const PRE_MS = 900;
 export type Speed = (typeof SPEEDS)[number];
 
 export interface Segment {
   readonly start: number;
+  /** Milliseconds of highlight beat at the front of the segment, before the animation. Absent means none. */
+  readonly pre?: number;
   readonly anim: number;
   readonly hold: number;
 }
@@ -65,15 +74,29 @@ export function hasResonance(step: { readonly resonance?: readonly unknown[] }):
   return (step.resonance?.length ?? 0) > 1;
 }
 
-export function buildTimeline(steps: readonly { readonly resonance?: readonly unknown[] }[], lead = 0): Timeline {
+export function buildTimeline(steps: readonly { readonly resonance?: readonly unknown[] }[], lead = 0, pre = 0): Timeline {
   const segments: Segment[] = [];
   let start = lead;
   for (const step of steps) {
     const hold = hasResonance(step) ? RESONANCE_HOLD_MS : HOLD_MS;
-    segments.push({ start, anim: ANIM_MS, hold });
-    start += ANIM_MS + hold;
+    segments.push(pre > 0 ? { start, pre, anim: ANIM_MS, hold } : { start, anim: ANIM_MS, hold });
+    start += pre + ANIM_MS + hold;
   }
   return { lead, segments, total: start };
+}
+
+function preOf(s: Segment): number {
+  return s.pre ?? 0;
+}
+
+/** How far through step i's highlight beat time t is, 0 to 1, or null outside the beat. */
+export function preAt(tl: Timeline, t: number): number | null {
+  const { index } = frameAt(tl, t);
+  const s = tl.segments[index];
+  if (s === undefined || preOf(s) <= 0) return null;
+  const local = t - s.start;
+  if (local < 0 || local >= preOf(s)) return null;
+  return local / preOf(s);
 }
 
 function clamp(v: number, lo: number, hi: number): number {
@@ -87,8 +110,8 @@ export function frameAt(tl: Timeline, t: number): Frame {
   const tt = clamp(t, 0, tl.total);
   for (let i = 0; i < n; i += 1) {
     const s = tl.segments[i]!;
-    if (tt < s.start + s.anim + s.hold || i === n - 1) {
-      return { index: i, progress: clamp((tt - s.start) / s.anim, 0, 1) };
+    if (tt < s.start + preOf(s) + s.anim + s.hold || i === n - 1) {
+      return { index: i, progress: clamp((tt - s.start - preOf(s)) / s.anim, 0, 1) };
     }
   }
   return { index: n - 1, progress: 1 };
@@ -109,9 +132,9 @@ export function displayProgress(progress: number, reducedMotion: boolean, lead =
   return progress >= 1 ? 1 : PHASE.still;
 }
 
-export function initialPlayer(reducedMotion: boolean): PlayerState {
+export function initialPlayer(reducedMotion: boolean, speed: Speed = 1): PlayerState {
   // Reduced motion starts still: the student moves on with Next, nothing changes by itself.
-  return { t: 0, playing: !reducedMotion, stopAt: null, speed: 1 };
+  return { t: 0, playing: !reducedMotion, stopAt: null, speed };
 }
 
 /** Advance the clock by real milliseconds. Stops at stopAt or at the end. */
@@ -125,7 +148,7 @@ export function tick(tl: Timeline, s: PlayerState, dtMs: number): PlayerState {
 
 function endOfAnim(tl: Timeline, i: number): number {
   const seg = tl.segments[i];
-  return seg === undefined ? 0 : seg.start + seg.anim;
+  return seg === undefined ? 0 : seg.start + preOf(seg) + seg.anim;
 }
 
 export function togglePlay(tl: Timeline, s: PlayerState): PlayerState {

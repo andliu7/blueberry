@@ -1,29 +1,42 @@
 /**
- * The centre tab: Focus, the study timer (gauntlet 1 Dec, DESIGN.md E2).
+ * The centre tab: Focus, the study timer (gauntlet 1 Dec, DESIGN.md E2;
+ * redesigned 17 Dec).
  *
- * "#/app/focus" is the timer and nothing else. The Timer | Sandbox switch that
- * sat at the top, the Sandbox entry cards and the "Open the Sandbox" link
- * during a session were taken out on 15 Dec (owner: "Remove sandbox from the
- * Focus page for now"); a better way to pair the two is being chosen from
- * reports/focus-sandbox-dec15. The Sandbox itself is still its own bar and
- * rail item (#/app/sandbox), and the old "#/app/focus/sandbox" address still
- * redirects there (Shell.tsx). The clock is still the one in lib/useFocusTimer.ts
- * (shared with the site header and the game's corner button), and the session
- * around it (presets, strict mode, the allow list, schedules, leaves) is
- * lib/focusSession.ts. Blocking goes through the FocusShield adapter only, so
- * the phone app can plug in real app blocking without touching this screen.
+ * "#/app/focus" is the timer and nothing else. The Sandbox left this page on
+ * 15 Dec (owner: "Remove sandbox from the Focus page for now"); it is its own
+ * bar and rail item (#/app/sandbox), and the old "#/app/focus/sandbox" address
+ * still redirects there (Shell.tsx). The clock is the one in
+ * lib/useFocusTimer.ts (shared with the site header and the game's corner
+ * button), and the session around it (presets, strict mode, the allow list,
+ * schedules) is lib/focusSession.ts. Blocking goes through the FocusShield
+ * adapter only, so the phone app can plug in real app blocking without
+ * touching this screen.
  *
- * Layout (Opal's bar: one screen, one job, one primary key): the quote, Bloom in
- * a ring that empties as the time runs, the clock, the preset chips, three
- * settings rows that say their state, and Start in a bottom dock.
+ * THE 17 DEC REDESIGN. The owner: "I don't think we need to scroll on this
+ * page. just one single page, no scroll, no distractions", and he did not
+ * like the button layout. So the page is now exactly one screen tall at every
+ * size, and the ring is the part that gives way on a short screen:
+ *  - top corner: one round settings key (strict mode, the end alert,
+ *    schedules) in a sheet, the way Tide and Me+ tuck theirs away;
+ *  - the hero: Bloom (the current berry, mascot/Berry.tsx) in a ring that
+ *    empties as the time runs, then the clock, big, with a minus and a plus
+ *    beside it before a session (Opal's stepper, which replaced the Custom
+ *    chip so the chips fit one row on a phone);
+ *  - four length chips, then the one filled key, Start;
+ *  - under Start, one small pill for blocking apps. That pill is the single
+ *    entry point the phone app's weekly blocking will open later (Opal keeps
+ *    its "Block Apps" pill in the same place).
+ * During a session everything but the ring, the clock and the keys leaves
+ * (Forest and Opal strip the screen the same way).
  *
  * React pattern worth naming: `useSyncExternalStore` (inside useFocusTimer and
  * useFocusSession) is how two module-level stores feed this screen without a
  * context provider; any component that calls the hook re-renders on a change.
  */
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { BlueberryMark } from "../../mascot/BlueberryMark";
-import type { BerryMood } from "@/lib/berryMood";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Berry } from "../../mascot/Berry";
+import type { BerryMood } from "../../mascot/berryMood";
+import { SlideToggle } from "@/components/ui/slide-toggle";
 import { alertState, formatClock, setAlerts, type TimerPhase } from "@/lib/useFocusTimer";
 import { sharedContext } from "@/lib/sounds";
 import {
@@ -67,6 +80,17 @@ const PHASE_WORD: Record<TimerPhase, string> = {
   eyeRest: "Look away",
 };
 
+/** The minus and plus keys move the length by this much, between these bounds. */
+export const STEP_MINUTES = 5;
+export const MIN_MINUTES = 5;
+export const MAX_MINUTES = 240;
+
+/** The length the minus or plus key goes to: the next multiple of five that way, kept in bounds. */
+export function stepMinutes(minutes: number, direction: 1 | -1): number {
+  const next = direction > 0 ? Math.floor(minutes / STEP_MINUTES) * STEP_MINUTES + STEP_MINUTES : Math.ceil(minutes / STEP_MINUTES) * STEP_MINUTES - STEP_MINUTES;
+  return Math.min(MAX_MINUTES, Math.max(MIN_MINUTES, next));
+}
+
 /** The share of the session still to run, 0 to 1: the main arc. */
 export function ringProgress(remainingMs: number, totalMs: number): number {
   return totalMs > 0 ? Math.min(1, Math.max(0, remainingMs / totalMs)) : 1;
@@ -78,10 +102,24 @@ export function minuteProgress(elapsedMs: number): number {
   return 1 - into / 60_000;
 }
 
-/** The Focus page: just the timer screen in the page's column. */
+/** The Focus page: just the timer screen, one viewport tall. */
 export default function FocusTab() {
+  const tab = useRef<HTMLDivElement>(null);
+  // The page is as tall as the window minus the game's header. That header's
+  // height moves with the safe area and the type size, so it is measured, not copied.
+  useLayoutEffect(() => {
+    const header = document.querySelector<HTMLElement>("[data-app-header]");
+    const node = tab.current;
+    if (header === null || node === null) return;
+    const publish = () => node.style.setProperty("--focus-top", `${header.getBoundingClientRect().height}px`);
+    publish();
+    if (typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(publish);
+    watch.observe(header);
+    return () => watch.disconnect();
+  }, []);
   return (
-    <div className="focus-tab" data-focus-tab>
+    <div ref={tab} className="focus-tab" data-focus-tab>
       <TimerScreen />
     </div>
   );
@@ -94,7 +132,7 @@ function TimerScreen() {
   const session = useFocusSession();
   const reduced = useReducedMotion();
   const [quote, setQuote] = useState<FocusQuote | null>(null);
-  const [sheet, setSheet] = useState<"block" | "schedule" | null>(null);
+  const [sheet, setSheet] = useState<"block" | "schedule" | "settings" | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -135,13 +173,27 @@ function TimerScreen() {
   const phaseElapsed = t.phase === "focus" ? t.focusedMs : t.totalMs - t.remainingMs;
   const minuteLeft = minuteProgress(phaseElapsed);
   const clockText = ended && session.last !== null ? formatClock(session.last.focusedMs) : open && (t.phase !== "idle" || paused) ? formatClock(t.focusedMs) : open ? "No limit" : formatClock(t.remainingMs);
+  const showSummary = session.last !== null && active === null && (ended || t.phase === "break");
+
+  // Bloom is drawn at a pixel size, so the ring's width is watched and Bloom is about half of it.
+  const ringRef = useRef<HTMLDivElement>(null);
+  const [bloomPx, setBloomPx] = useState(96);
+  useLayoutEffect(() => {
+    const node = ringRef.current;
+    if (node === null || typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(([entry]) => {
+      const width = entry?.contentRect.width ?? 0;
+      if (width > 0) setBloomPx(Math.round(width * 0.52));
+    });
+    watch.observe(node);
+    return () => watch.disconnect();
+  }, []);
 
   // A key that was pressed is gone once the state changes (Start becomes Pause and End,
   // End becomes Take a break and Done), so focus would drop to the page. Hand it to the
   // dock's first key instead; never on the first draw, so arriving here steals nothing.
   const dockState = ended ? "ended" : fresh ? "start" : paused ? "paused" : t.phase;
   const dockRef = useRef<HTMLDivElement>(null);
-  const summaryRef = useRef<HTMLDivElement>(null);
   const firstDraw = useRef(true);
   useEffect(() => {
     if (firstDraw.current) {
@@ -151,11 +203,6 @@ function TimerScreen() {
     const lost = document.activeElement === null || document.activeElement === document.body;
     if (lost) dockRef.current?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
   }, [dockState]);
-  // On a short phone the card sits below the fold, under the sticky dock: bring it up.
-  const showSummary = session.last !== null && active === null && (ended || t.phase === "break");
-  useEffect(() => {
-    if (showSummary) summaryRef.current?.scrollIntoView?.({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
-  }, [showSummary, reduced]);
 
   const start = (presetChoice?: FocusPresetId) => {
     if (presetChoice !== undefined) {
@@ -165,61 +212,95 @@ function TimerScreen() {
     sharedContext();
     t.start("focus");
   };
+  const step = (direction: 1 | -1) => t.setSettings({ focusMinutes: stepMinutes(t.settings.focusMinutes, direction) });
+  const canStep = fresh && preset !== "open";
+  const blocking = focusShield().capabilities().blockOtherApps ? (session.plan.blockSelection === null ? "None chosen" : "Chosen") : "Blueberry only";
 
   return (
-    <section className="focus-timer-screen" aria-label="Focus timer" data-phase={t.phase} data-strict={strict ? "on" : "off"}>
-      {quote !== null ? (
-        <figure className="focus-quote" data-focus-quote>
-          <blockquote>{quote.text}</blockquote>
-          {quote.who !== null ? <figcaption>{quote.who}</figcaption> : null}
-        </figure>
-      ) : (
-        <div className="focus-quote focus-quote--empty" aria-hidden />
-      )}
+    <section className="focus-timer-screen" aria-label="Focus timer" data-phase={t.phase} data-strict={strict ? "on" : "off"} data-screen={dockState}>
+      <div className="focus-top">
+        {t.phase === "focus" || t.phase === "eyeRest" || paused ? (
+          // The one allowed jump while a session runs: to review. Quiet, in the corner.
+          <a className="focus-top__link press" href={hrefForTab("cards")}>
+            Open my review
+          </a>
+        ) : quote !== null && fresh ? (
+          <figure className="focus-quote" data-focus-quote>
+            <blockquote>{quote.text}</blockquote>
+            {quote.who !== null ? <figcaption>{quote.who}</figcaption> : null}
+          </figure>
+        ) : (
+          <span />
+        )}
+        {fresh ? (
+          <button type="button" className="focus-icon-key press" aria-label="Session settings" onClick={() => setSheet("settings")} data-focus-more>
+            <SlidersIcon />
+          </button>
+        ) : null}
+      </div>
 
-      <div className="focus-ring" data-reduced={reduced ? "on" : "off"}>
-        <svg viewBox="0 0 120 120" className="focus-ring__svg" aria-hidden>
-          <circle cx="60" cy="60" r="54" className="focus-ring__track" />
-          <circle
-            cx="60"
-            cy="60"
-            r="54"
-            className="focus-ring__fill"
-            pathLength={1}
-            strokeDasharray="1 1"
-            strokeDashoffset={1 - progress}
-            data-focus-ring-fill={progress.toFixed(4)}
-          />
-          {/* The knob rides the end of the arc, so the eye has a point that moves. */}
-          {progress > 0 && progress < 1 ? (
-            <circle cx="114" cy="60" r="7.5" className="focus-ring__knob" transform={`rotate(${(progress * 360).toFixed(2)} 60 60)`} data-focus-ring-knob />
-          ) : null}
-          {running && !reduced ? (
-            <>
-              <circle cx="60" cy="60" r="44" className="focus-ring__minute-track" />
-              <circle
-                cx="60"
-                cy="60"
-                r="44"
-                className="focus-ring__minute"
-                pathLength={1}
-                strokeDasharray="1 1"
-                strokeDashoffset={1 - minuteLeft}
-                data-focus-ring-minute
-              />
-            </>
-          ) : null}
-        </svg>
-        <span className="focus-ring__bloom" aria-hidden data-mood={mood}>
-          <BlueberryMark eyes mood={mood} className="h-full w-full" />
-        </span>
+      <div className="focus-hero">
+        <div ref={ringRef} className="focus-ring" data-reduced={reduced ? "on" : "off"}>
+          {/* A margin round the drawing, so the knob at the end of the arc is never cut off. */}
+          <svg viewBox="-5 -5 130 130" className="focus-ring__svg" aria-hidden>
+            <circle cx="60" cy="60" r="54" className="focus-ring__track" />
+            <circle
+              cx="60"
+              cy="60"
+              r="54"
+              className="focus-ring__fill"
+              pathLength={1}
+              strokeDasharray="1 1"
+              strokeDashoffset={1 - progress}
+              data-focus-ring-fill={progress.toFixed(4)}
+            />
+            {/* The knob rides the end of the arc, so the eye has a point that moves. */}
+            {progress > 0 && progress < 1 ? (
+              <circle cx="114" cy="60" r="7.5" className="focus-ring__knob" transform={`rotate(${(progress * 360).toFixed(2)} 60 60)`} data-focus-ring-knob />
+            ) : null}
+            {running && !reduced ? (
+              <>
+                <circle cx="60" cy="60" r="44" className="focus-ring__minute-track" />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  className="focus-ring__minute"
+                  pathLength={1}
+                  strokeDasharray="1 1"
+                  strokeDashoffset={1 - minuteLeft}
+                  data-focus-ring-minute
+                />
+              </>
+            ) : null}
+          </svg>
+          <span className="focus-ring__bloom" aria-hidden data-mood={mood}>
+            <Berry mood={mood} sizePx={bloomPx} reducedMotion={reduced} />
+          </span>
+        </div>
       </div>
 
       <div className="focus-clock" aria-live={t.phase === "eyeRest" ? "polite" : "off"}>
         <span className="focus-clock__phase">{ended ? "You focused for" : PHASE_WORD[t.phase]}{paused ? ", paused" : ""}</span>
-        <strong role="timer" className="focus-clock__time">
-          {clockText}
-        </strong>
+        <div className="focus-clock__row">
+          {canStep ? (
+            <button type="button" className="focus-step press" aria-label={`${STEP_MINUTES} minutes less`} disabled={t.settings.focusMinutes <= MIN_MINUTES} onClick={() => step(-1)} data-focus-step="-1">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden>
+                <path d="M6 12h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              </svg>
+            </button>
+          ) : null}
+          <strong role="timer" className="focus-clock__time">
+            {clockText}
+          </strong>
+          {canStep ? (
+            <button type="button" className="focus-step press" aria-label={`${STEP_MINUTES} minutes more`} disabled={t.settings.focusMinutes >= MAX_MINUTES} onClick={() => step(1)} data-focus-step="1">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden>
+                <path d="M6 12h12M12 6v12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              </svg>
+            </button>
+          ) : null}
+        </div>
         <span className="focus-clock__note" data-focus-note>
           {ended ? (
             "Take a break, or tap Done to set up the next one."
@@ -242,31 +323,17 @@ function TimerScreen() {
       </div>
 
       {showSummary && session.last !== null ? (
-        <div ref={summaryRef} className="focus-summary" role="status" data-focus-summary>
+        <div className="focus-summary" role="status" data-focus-summary>
           <p>{summaryLine(session.last)}</p>
         </div>
-      ) : null}
-
-      {fresh ? (
-        <>
-          <PresetChips preset={preset} minutes={t.settings.focusMinutes} onPick={(id) => {
+      ) : fresh ? (
+        <PresetChips
+          preset={preset}
+          onPick={(id) => {
             const p = presetById(id);
             if (p !== null) t.setSettings({ focusMinutes: p.focusMinutes, breakMinutes: p.breakMinutes });
-          }} onCustom={(minutes) => t.setSettings({ focusMinutes: minutes })} />
-          <ul className="focus-rows">
-            <Row label="Block apps" value={focusShield().capabilities().blockOtherApps ? (session.plan.blockSelection === null ? "None chosen" : "Chosen") : "Blueberry only"} onOpen={() => setSheet("block")} />
-            <SwitchRow label="Strict mode" hint="No pause. Hold to end early." on={session.plan.strict} onChange={(on) => setPlan({ strict: on })} />
-            <Row label="Schedule" value={session.plan.schedules.length === 0 ? "Off" : `${session.plan.schedules.length} ${session.plan.schedules.length === 1 ? "rule" : "rules"}`} onOpen={() => setSheet("schedule")} />
-            <AlertsRow />
-          </ul>
-        </>
-      ) : t.phase === "focus" || t.phase === "eyeRest" || paused ? (
-        <div className="focus-links">
-          {/* The one allowed jump while a session runs: to review. The Sandbox link left on 15 Dec. */}
-          <a className="focus-link press" href={hrefForTab("cards")}>
-            Open my review
-          </a>
-        </div>
+          }}
+        />
       ) : null}
 
       <div ref={dockRef} className="focus-dock" data-dock={ended ? "ended" : fresh ? "start" : t.phase}>
@@ -324,8 +391,17 @@ function TimerScreen() {
             )}
           </div>
         )}
+        {fresh ? (
+          // The one door to blocking. The phone app's weekly focus times will open from here too.
+          <button type="button" className="focus-block-pill press" onClick={() => setSheet("block")} data-focus-row="Block apps" data-focus-block-entry>
+            <ShieldIcon />
+            <span className="focus-block-pill__label">Block apps</span>
+            <span className="focus-block-pill__value">{blocking}</span>
+          </button>
+        ) : null}
       </div>
 
+      {sheet === "settings" ? <SettingsSheet onClose={() => setSheet(null)} onSchedule={() => setSheet("schedule")} /> : null}
       {sheet === "block" ? <BlockSheet onClose={() => setSheet(null)} /> : null}
       {sheet === "schedule" ? <ScheduleSheet onClose={() => setSheet(null)} /> : null}
     </section>
@@ -334,8 +410,28 @@ function TimerScreen() {
 
 /* --------------------------------------------------------------- controls -- */
 
-function PresetChips({ preset, minutes, onPick, onCustom }: { readonly preset: FocusPresetId; readonly minutes: number; readonly onPick: (id: FocusPresetId) => void; readonly onCustom: (minutes: number) => void }) {
-  const [custom, setCustom] = useState(preset === "custom");
+function SlidersIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+      <g stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none">
+        <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+        <circle cx="15" cy="7" r="2.2" />
+        <circle cx="9" cy="17" r="2.2" />
+      </g>
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="focus-block-pill__icon">
+      <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** The four common lengths. Anything else is the minus and plus beside the clock. */
+function PresetChips({ preset, onPick }: { readonly preset: FocusPresetId; readonly onPick: (id: FocusPresetId) => void }) {
   const label = useId();
   return (
     <div className="focus-presets">
@@ -344,40 +440,11 @@ function PresetChips({ preset, minutes, onPick, onCustom }: { readonly preset: F
       </span>
       <div role="radiogroup" aria-labelledby={label} className="focus-presets__chips">
         {FOCUS_PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            role="radio"
-            aria-checked={!custom && preset === p.id}
-            className="focus-chip press"
-            onClick={() => {
-              setCustom(false);
-              onPick(p.id);
-            }}
-          >
+          <button key={p.id} type="button" role="radio" aria-checked={preset === p.id} className="focus-chip press" onClick={() => onPick(p.id)}>
             {p.label}
           </button>
         ))}
-        <button type="button" role="radio" aria-checked={custom || preset === "custom"} className="focus-chip press" onClick={() => setCustom(true)}>
-          Custom
-        </button>
       </div>
-      {custom || preset === "custom" ? (
-        <label className="focus-custom">
-          Minutes
-          <input
-            type="number"
-            min={1}
-            max={240}
-            inputMode="numeric"
-            defaultValue={minutes}
-            onChange={(event) => {
-              const n = Math.round(Number(event.target.value));
-              if (Number.isFinite(n) && n >= 1 && n <= 240) onCustom(n);
-            }}
-          />
-        </label>
-      ) : null}
     </div>
   );
 }
@@ -396,6 +463,7 @@ function Row({ label, value, onOpen }: { readonly label: string; readonly value:
   );
 }
 
+/** A settings row that is all one tap target: the label wraps the switch, so a tap on the words flips it too. */
 function SwitchRow({ label, hint, on, onChange, disabled }: { readonly label: string; readonly hint?: string; readonly on: boolean; readonly onChange: (on: boolean) => void; readonly disabled?: boolean }) {
   return (
     <li>
@@ -404,8 +472,7 @@ function SwitchRow({ label, hint, on, onChange, disabled }: { readonly label: st
           <span className="focus-row__label">{label}</span>
           {hint !== undefined ? <span className="focus-row__hint">{hint}</span> : null}
         </span>
-        <span className="focus-row__value">{on ? "On" : "Off"}</span>
-        <input type="checkbox" role="switch" className="focus-switch-input" checked={on} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
+        <SlideToggle checked={on} onCheckedChange={onChange} disabled={disabled} />
       </label>
     </li>
   );
@@ -500,6 +567,21 @@ function Sheet({ title, onClose, children }: { readonly title: string; readonly 
         {children}
       </div>
     </div>
+  );
+}
+
+/** What the settings key opens: the session's rules, kept off the timer screen. */
+function SettingsSheet({ onClose, onSchedule }: { readonly onClose: () => void; readonly onSchedule: () => void }) {
+  const session = useFocusSession();
+  const rules = session.plan.schedules.length;
+  return (
+    <Sheet title="Session settings" onClose={onClose}>
+      <ul className="focus-rows">
+        <SwitchRow label="Strict mode" hint="No pause. Hold to end early." on={session.plan.strict} onChange={(on) => setPlan({ strict: on })} />
+        <AlertsRow />
+        <Row label="Schedule" value={rules === 0 ? "Off" : `${rules} ${rules === 1 ? "rule" : "rules"}`} onOpen={onSchedule} />
+      </ul>
+    </Sheet>
   );
 }
 

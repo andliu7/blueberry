@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { rememberAccount } from "@/lib/knownAccounts";
 import type { Session, SupabaseClient, User } from "@supabase/supabase-js";
 import {
   getSupabase,
@@ -37,6 +38,12 @@ export interface AuthState {
    * Null when signed out, when the row has none, or before the row arrives.
    */
   profileName: string | null;
+  /**
+   * `profiles.display_name`: the name classmates see, checked by the server's
+   * display-name rule. What the game shows and edits. Null until the
+   * account-settings migration is applied, or when none is set.
+   */
+  profileDisplayName: string | null;
   /** True once the profile row for the current user has been read (or failed to). */
   profileLoaded: boolean;
   /** Re-read the profile, for when a role or the name changes without a sign-in. */
@@ -49,6 +56,7 @@ const AuthContext = createContext<AuthState>({
   role: "member",
   loading: true,
   profileName: null,
+  profileDisplayName: null,
   profileLoaded: false,
   refreshRole: () => {},
 });
@@ -68,6 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(() => supabaseConfigured && supabaseAuthToRestore());
   const [roleNonce, setRoleNonce] = useState(0);
   const [profileName, setProfileName] = useState<string | null>(null);
+  const [profileDisplayName, setProfileDisplayName] = useState<string | null>(null);
   // Which user the name above belongs to, so a name still loading never reads as "no name".
   const [profileFor, setProfileFor] = useState<string | null>(null);
 
@@ -169,20 +178,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!supabaseConfigured || !userId) {
       setRole("member");
       setProfileName(null);
+      setProfileDisplayName(null);
       setProfileFor(null);
       return;
     }
     let cancelled = false;
     void getSupabase().then((supabase) => {
       if (cancelled || !supabase) return;
-      return supabase
-        .from("profiles")
-        .select("role, full_name")
-        // Redundant against RLS, which would filter it anyway, but it lets
-        // Postgres use the primary key index instead of scanning then filtering.
-        .eq("id", userId)
-        .maybeSingle()
-        .then(({ data, error }) => {
+      // Redundant against RLS, which would filter it anyway, but the id filter lets
+      // Postgres use the primary key index instead of scanning then filtering.
+      const read = (columns: string) => supabase.from("profiles").select(columns).eq("id", userId).maybeSingle();
+      // display_name arrives with the account-settings migration; until it is
+      // applied that column is missing, so ask again without it.
+      return read("role, full_name, display_name")
+        .then((wide) => (wide.error ? read("role, full_name") : wide))
+        .then(({ data: raw, error }) => {
+          const data = raw as { role?: unknown; full_name?: unknown; display_name?: unknown } | null;
           if (cancelled) return;
           setRole(asRole(data?.role));
           // A failed read is not "this account has no name": leave it unloaded,
@@ -190,6 +201,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           if (error) return;
           const name = typeof data?.full_name === "string" ? data.full_name.trim() : "";
           setProfileName(name === "" ? null : name);
+          const shown = typeof data?.display_name === "string" ? data.display_name.trim() : "";
+          setProfileDisplayName(shown === "" ? null : shown);
           setProfileFor(userId);
         });
     }).catch(() => {
@@ -202,6 +215,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [userId, roleNonce]);
 
+  // Remember this account on the device for Switch account: its email and a
+  // name to show, nothing else (lib/knownAccounts.ts). Runs when the account or
+  // its name changes, not on every token refresh.
+  const userEmail = session?.user?.email ?? null;
+  const metaName = (session?.user?.user_metadata as Record<string, unknown> | undefined)?.full_name;
+  const knownName = (profileFor === userId ? profileName : null) ?? (typeof metaName === "string" ? metaName : null);
+  useEffect(() => {
+    if (userEmail) rememberAccount({ email: userEmail, name: knownName });
+  }, [userEmail, knownName]);
+
   return (
     <AuthContext.Provider
       value={{
@@ -210,6 +233,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         role,
         loading,
         profileName: profileFor === userId ? profileName : null,
+        profileDisplayName: profileFor === userId ? profileDisplayName : null,
         profileLoaded: userId !== null && profileFor === userId,
         refreshRole: () => setRoleNonce((n) => n + 1),
       }}

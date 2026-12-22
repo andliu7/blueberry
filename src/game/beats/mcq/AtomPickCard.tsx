@@ -24,8 +24,8 @@
  * it shows, so "40% across, 60% down" of the stage is the same spot as in the
  * drawing at every screen size, with no measuring in JavaScript.
  *
- * THE WHITEBOARD still opens from this card, but only from the small expand
- * mark in its corner: a tap on a marker selects it and opens nothing
+ * THE WHITEBOARD opens from this card's "Tap to draw" button, as on every
+ * question card: a tap on a marker selects it and opens nothing
  * (../whiteboard/WhiteboardEntry.tsx, `ownButtons`).
  *
  * Where you see it: #/app/lesson/u13-hemiacetal, "Which OH would close a
@@ -37,7 +37,7 @@
 
 import { useRef, type CSSProperties, type KeyboardEvent } from "react";
 
-import { fitBox, inkBox, type Figure } from "../../onboarding/figures";
+import { inkBox, type Figure } from "../../onboarding/figures";
 import { StructureFigure } from "../../onboarding/StructureFigure";
 import { DrawableCard } from "../whiteboard/WhiteboardEntry";
 import { atomFocusAfter, atomName, type AtomChoice } from "./atomPick";
@@ -111,11 +111,16 @@ export function AtomPickCard({
     markers[next]?.focus();
   };
 
-  // The same drawing with no markers, for the top of the whiteboard.
+  // The same card with no markers, for the top of the whiteboard. It keeps the card's own shape
+  // and size, because the whiteboard pins it exactly where this card sits on the question.
   const plain = (
-    <div className="scheme" aria-hidden>
+    <div className="scheme atom-card" aria-hidden>
       <div className="scheme__species">
-        <StructureFigure figure={figure} className="scheme__figure" box={fitBox(figure)} />
+        <div className="atom-stage" style={{ "--atom-ratio": `${box.w} / ${box.h}` } as CSSProperties}>
+          <StructureFigure figure={figure} className="atom-stage__figure" box={box} />
+        </div>
+        {name === undefined ? null : <span className="scheme__caption">{name}</span>}
+        {numbering === undefined ? null : <span className="atom-card__numbering">{numbering}</span>}
       </div>
     </div>
   );

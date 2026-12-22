@@ -54,7 +54,7 @@ export const VALUE_ROWS: readonly ValueRow[] = [
   { label: "Mechanism practice", free: true, pro: true },
   { label: "Flashcards", free: true, pro: true },
   { label: "Periodic table, reaction search, NMR and IR, glossary", free: true, pro: true },
-  { label: "Your streak, XP, chests and saved progress", free: true, pro: true },
+  { label: "Your streak, XP, presents and saved progress", free: true, pro: true },
   { label: "No ads", free: false, pro: true },
 ];
 

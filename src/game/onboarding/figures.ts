@@ -45,6 +45,8 @@
  * NO WALL CLOCK, no state, no React. Pure data and two pure functions.
  */
 
+import { withStereoRule } from "./stereoRule";
+
 /* ------------------------------------------------------------------ */
 /* Condensed formula typesetting                                       */
 /* ------------------------------------------------------------------ */
@@ -382,7 +384,9 @@ const FIT_MIN_H = FIGURE_HEIGHT / 2;
  * each, 0.68 of that in a sub- or superscript); nothing here measures text.
  */
 /** The smallest upright rectangle that holds all of a figure's ink, or null for an empty figure. */
-function inkBounds(figure: Figure): { left: number; top: number; right: number; bottom: number } | null {
+function inkBounds(drawn: Figure): { left: number; top: number; right: number; bottom: number } | null {
+  // Measure the figure as StructureFigure.tsx draws it, after the stereo rule (stereoRule.ts) has moved any H off a wedge.
+  const figure = withStereoRule(drawn);
   let left = Infinity;
   let top = Infinity;
   let right = -Infinity;

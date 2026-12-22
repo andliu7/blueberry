@@ -1,0 +1,106 @@
+/* The sliding switch (slide-toggle.tsx).
+ *
+ * The knob is placed by its two edges, not moved as a block. Each state says
+ * where both edges sit and how each one travels to get there: the leading edge
+ * goes first on a short spring, the trailing edge waits a beat and follows on
+ * a longer one. Because a transition is read from the state being entered,
+ * going on and going off each get their own leader, which is the mirror image
+ * the brief asks for.
+ *
+ * Sizes: the track is --st-w by --st-h, the knob a circle --st-k across,
+ * inset --st-pad from every side. --st-far is where an edge sits when the knob
+ * is at the other end. Tokens only: --bb-primary for on, --bb-ease-spring for
+ * the travel, --bb-dur-* for the timings. */
+
+.slide-toggle {
+  --st-w: 3.5rem;
+  --st-h: 2rem;
+  --st-pad: 0.25rem;
+  --st-k: calc(var(--st-h) - 2 * var(--st-pad));
+  --st-far: calc(var(--st-w) - var(--st-pad) - var(--st-k));
+  /* The leader's time, the follower's time, and the beat the follower waits. */
+  --st-lead: var(--bb-dur-ui, 200ms);
+  --st-follow: var(--bb-dur-enter, 320ms);
+  --st-lag: 70ms;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--st-w);
+  height: var(--st-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  /* Off: a grey track with a darker lip under it, like the settings rows had. */
+  background: color-mix(in srgb, var(--bb-muted-foreground) 55%, var(--bb-card));
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--bb-muted-foreground) 85%, var(--bb-card));
+  cursor: pointer;
+  transition: background-color var(--bb-dur-ui, 200ms) var(--bb-ease-ui), box-shadow var(--bb-dur-ui, 200ms) var(--bb-ease-ui);
+  -webkit-tap-highlight-color: transparent;
+}
+.slide-toggle[data-size="sm"] {
+  --st-w: 2.75rem;
+  --st-h: 1.625rem;
+  --st-pad: 0.1875rem;
+}
+.slide-toggle[data-state="on"] {
+  background: var(--bb-primary);
+  box-shadow: inset 0 -3px 0 var(--bb-primary-lip, var(--bb-primary-edge, #142361));
+}
+.slide-toggle:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.slide-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.slide-toggle__knob {
+  position: absolute;
+  top: var(--st-pad);
+  bottom: var(--st-pad);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--bb-foreground) 22%, transparent);
+  pointer-events: none;
+}
+
+/* Off, or travelling left: the left edge leads, the right edge follows. */
+.slide-toggle[data-state="off"] .slide-toggle__knob {
+  left: var(--st-pad);
+  right: var(--st-far);
+  transition:
+    left var(--st-lead) var(--bb-ease-spring),
+    right var(--st-follow) var(--bb-ease-spring) var(--st-lag);
+}
+/* On, or travelling right: the right edge leads, the left edge follows. */
+.slide-toggle[data-state="on"] .slide-toggle__knob {
+  left: var(--st-far);
+  right: var(--st-pad);
+  transition:
+    right var(--st-lead) var(--bb-ease-spring),
+    left var(--st-follow) var(--bb-ease-spring) var(--st-lag);
+}
+
+/* Held down: the knob reaches a little toward the middle, an answer before release. */
+.slide-toggle:active:not(:disabled)[data-state="off"] .slide-toggle__knob {
+  right: calc(var(--st-far) - 0.3rem);
+  transition: right var(--bb-dur-press, 60ms) var(--bb-ease-ui);
+}
+.slide-toggle:active:not(:disabled)[data-state="on"] .slide-toggle__knob {
+  left: calc(var(--st-far) - 0.3rem);
+  transition: left var(--bb-dur-press, 60ms) var(--bb-ease-ui);
+}
+
+/* Reduced motion: the knob jumps; the track's colour still says on or off. */
+html[data-motion="reduced"] .slide-toggle,
+html[data-motion="reduced"] .slide-toggle .slide-toggle__knob {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-toggle,
+  .slide-toggle .slide-toggle__knob {
+    transition: none !important;
+  }
+}

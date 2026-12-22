@@ -12,6 +12,7 @@
  */
 
 import { isEconomyEvent, type EconomyEvent } from "@blueberry/economy";
+import { adminName, type NameMode } from "./adminNames";
 
 /** A started run with no event for this long counts as left. */
 export const IDLE_MS = 30 * 60 * 1000;
@@ -27,6 +28,8 @@ export interface ProfileRow {
   readonly id: string;
   readonly full_name: string | null;
   readonly email: string | null;
+  /** The name classmates see. Only read once the account-settings migration is applied. */
+  readonly display_name?: string | null;
 }
 
 export type RunStatus = "cleared" | "in progress" | "left";
@@ -58,13 +61,13 @@ interface Run {
 const isRunEvent = (event: EconomyEvent): event is RunEvent =>
   event.kind === "node_started" || event.kind === "attempt" || event.kind === "node_cleared";
 
-/** Name, else email, else the first 8 characters of the id. */
-export function whoLabel(userId: string, profile: ProfileRow | undefined): string {
-  const name = profile?.full_name?.trim();
-  if (name) return name;
-  const email = profile?.email?.trim();
-  if (email) return email;
-  return userId.slice(0, 8);
+/**
+ * Who a run belongs to, for the admin table. Privacy (owner, 17 Dec): "Andrew L."
+ * by default, never an email; the display name only in "display" mode, which only
+ * the owner can turn on (adminNames.ts).
+ */
+export function whoLabel(userId: string, profile: ProfileRow | undefined, mode: NameMode = "short"): string {
+  return adminName(profile ?? { id: userId }, mode);
 }
 
 /** First-try accuracy: the clear's own count when it has one, else the first attempt per question. */
@@ -89,6 +92,8 @@ export function activityRows(input: {
   readonly now: string;
   /** Only these accounts; null or empty means every account in the rows. */
   readonly userIds?: readonly string[] | null;
+  /** How names are shown; "short" ("Andrew L.") unless the owner chose otherwise. */
+  readonly nameMode?: NameMode;
 }): readonly ActivityRow[] {
   const only = input.userIds && input.userIds.length > 0 ? new Set(input.userIds) : null;
 
@@ -134,7 +139,7 @@ export function activityRows(input: {
       return {
         key: `${run.userId}:${run.nodeId}:${started}`,
         userId: run.userId,
-        who: whoLabel(run.userId, profiles.get(run.userId)),
+        who: whoLabel(run.userId, profiles.get(run.userId), input.nameMode ?? "short"),
         nodeId: run.nodeId,
         lesson: input.titleFor(run.nodeId) ?? run.nodeId,
         status,

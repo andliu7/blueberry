@@ -30,7 +30,7 @@
  * reader re-renders together when it changes.
  */
 
-import { browserStorage, type SettingsStorage } from "./pka";
+import { browserStorage, type SettingsStorage } from "./settingsStorage";
 
 export type ArrowStyle = "auto" | "curved" | "dashed";
 

@@ -1,29 +1,31 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, CalendarDays, CircleCheck, PencilLine, Sparkles, Users } from "lucide-react";
 import { BlueberryMark } from "@/components/ui/blueberry-mark";
-import { SupabaseAuth } from "@/components/ui/supabase-auth";
+import { GlassAuthCard } from "@/components/ui/glass-auth-card";
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
 import { StaffSignInNotice } from "@/components/ui/staff-signin-notice";
 import { useSession } from "@/lib/useSession";
 import { supabaseConfigured } from "@/lib/supabase";
 import { consumeReturn, peekReturn } from "@/lib/returnTo";
 import { chooseGuest } from "@/lib/guest";
-import { FIRST_LESSON_URL } from "@/data/site";
-import { cn } from "@/lib/utils";
+import { clearSwitchTarget, peekSwitchTarget } from "@/lib/knownAccounts";
 
 /**
  * One sign-in page, two modes.
  *
- * It used to be three — sign in, sign up, and a separate staff route with its
- * own narrower card — because two auth systems disagreed about who could write,
+ * It used to be three (sign in, sign up, and a separate staff route with its
+ * own narrower card) because two auth systems disagreed about who could write,
  * so staff genuinely had to come in through a different door. One provider
  * removed the reason: everyone signs in the same way and the role is read from
  * `profiles`. `#/staff` still resolves here so old links keep working, but it
  * is the same screen.
  *
- * Google is the large button and the password fields are folded away, because
+ * The card itself is the glass one in ui/glass-auth-card.tsx (owner, 17 Dec
+ * 2026), shared with the "Still you?" check.
+ *
+ * Google is the large button and sits above the email fields, because
  * for almost everyone here the honest answer is that they do not need a
  * password at all. Presenting a form first and Google as an afterthought asks
  * people to invent a credential they will forget, to reach an account they
@@ -57,15 +59,20 @@ const WHAT_YOU_GET = [
 
 export function SignInPage({ mode = "signin" }: { mode?: "signin" | "signup" | "staff" }) {
   // `staff` is an alias for signing in, kept so existing links do not break.
-  const [signup, setSignup] = useState(mode === "signup");
+  const signup = mode === "signup";
   const session = useSession();
-  const reduced = useReducedMotion();
   // Where the visitor was headed, if the #/app gate sent them here (AppGate.tsx,
   // owner 23 Oct, G1). Read once, on the first render: React pattern, a lazy
   // useState initializer.
   const [headedTo] = useState(peekReturn);
   const forGame = headedTo?.startsWith("#/app") ?? false;
   const forAdmin = headedTo?.startsWith("#/app/admin") ?? false;
+  // Switch account or Add another account sent us here (AccountSwitcher): the
+  // email to fill in, "" for a blank card, null for an ordinary visit. Read on
+  // the first render and cleared after it (React may run the reader twice in
+  // development), so a reload opens the card empty.
+  const [switchTo] = useState(peekSwitchTarget);
+  useEffect(clearSwitchTarget, []);
 
   // The page follows the visitor's theme (owner, 2026-10-07). It used to force
   // dark mode and paint a photograph, so a light-mode visitor flipped to a
@@ -82,7 +89,7 @@ export function SignInPage({ mode = "signin" }: { mode?: "signin" | "signup" | "
           Back to Blueberry
         </a>
 
-        <div className="grid flex-1 items-center gap-8 py-6 lg:grid-cols-[1fr_400px] lg:gap-12">
+        <div className="grid flex-1 items-center gap-8 py-6 lg:grid-cols-[1fr_440px] lg:gap-12">
           {/* ---------------------------- what it is for --------------------------- */}
           <div className="order-2 lg:order-1">
             <div className="flex items-center gap-3">
@@ -123,92 +130,40 @@ export function SignInPage({ mode = "signin" }: { mode?: "signin" | "signup" | "
 
           {/* ------------------------------- the card ------------------------------ */}
           <div className="order-1 lg:order-2">
-            <div className="rounded-3xl border-2 border-[var(--site-border)] bg-card p-5 sm:p-6">
-              {session ? (
+            {session && switchTo !== null ? (
+              /* Switching: the sign-out is on its way, so do not flash the
+                 signed-in card for the account being left. */
+              <div className="rounded-3xl border-2 border-[var(--site-border)] bg-card p-5 text-sm text-muted-foreground sm:p-6" role="status">
+                Signing you out…
+              </div>
+            ) : session ? (
+              <div className="rounded-3xl border-2 border-[var(--site-border)] bg-card p-5 sm:p-6">
                 <SignedIn session={session} />
-              ) : !supabaseConfigured ? (
+              </div>
+            ) : !supabaseConfigured ? (
+              <div className="rounded-3xl border-2 border-[var(--site-border)] bg-card p-5 sm:p-6">
                 <p className="rounded-xl bg-[var(--bb-warn-wash)] px-4 py-3 text-sm leading-5 text-[var(--bb-warn-ink)]">
                   Sign-in is not configured for this build yet.
                 </p>
-              ) : (
-                <>
-                  {forAdmin && (
-                    <p className="mb-4 rounded-xl bg-[var(--bb-wash)] px-3 py-2.5 text-sm leading-5 text-foreground">
-                      Staff: sign in to open the lesson viewer. Your role comes from the course roster.
-                    </p>
-                  )}
-                  {/* Two tabs with a sliding indicator rather than two routes.
-                      Switching used to be a navigation, which threw away
-                      anything typed and made a decision feel like a commitment.
-                      Nothing is lost now, so trying the other one is free. */}
-                  <div
-                    role="tablist"
-                    aria-label="Sign in or create an account"
-                    className="relative mb-5 grid grid-cols-2 rounded-xl bg-[var(--bb-wash)] p-1"
-                  >
-                    {(["signin", "signup"] as const).map((tab) => {
-                      const active = (tab === "signup") === signup;
-                      return (
-                        <button
-                          key={tab}
-                          role="tab"
-                          aria-selected={active}
-                          onClick={() => setSignup(tab === "signup")}
-                          className={cn(
-                            "relative z-10 min-h-11 cursor-pointer rounded-lg text-sm font-semibold transition-colors",
-                            active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-                          )}
-                        >
-                          {active && (
-                            <motion.span
-                              layoutId="auth-tab"
-                              transition={
-                                reduced
-                                  ? { duration: 0 }
-                                  : { type: "spring", stiffness: 400, damping: 32 }
-                              }
-                              className="absolute inset-0 -z-10 rounded-lg bg-card"
-                            />
-                          )}
-                          {tab === "signin" ? "Sign in" : "Create account"}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Said plainly, above the buttons rather than below them.
-                      The single most common thing to get wrong here is assuming
-                      a password is required. */}
-                  <p className="mb-4 text-sm leading-6 text-muted-foreground">
-                    <span className="font-semibold text-foreground">
-                      You do not need a password.
-                    </span>{" "}
-                    Continue with Google and you are done. Most people should use that. An
-                    email and password is there if you would rather.
-                  </p>
-
-                  {/* Crossfade rather than a hard swap, so the card does not
-                      appear to reload when the two forms are mostly the same. */}
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={signup ? "signup" : "signin"}
-                      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                      transition={{ duration: reduced ? 0 : 0.16 }}
-                    >
-                      <SupabaseAuth signup={signup} />
-                    </motion.div>
-                  </AnimatePresence>
-
-                  {/* Owner, 16 Dec: signing in is suggested, never forced, on the way
-                      into the practice app. Grey and below the sign-in buttons so it
-                      reads as the second choice. Outside the crossfade above, so it
-                      stays put on both tabs. */}
-                  {forGame && <ContinueAsGuest />}
-                </>
-              )}
-            </div>
+              </div>
+            ) : (
+              /* The glass card (owner, 17 Dec 2026), the same one "Still you?" uses.
+                 Sign in and create an account are one card with a link between
+                 them, so nothing typed is lost by trying the other. Continue as
+                 guest is inside it on every visit now, not only on the way into
+                 the practice app. */
+              <GlassAuthCard
+                key={signup ? "signup" : "signin"}
+                initialMode={signup ? "signup" : "signin"}
+                email={switchTo || undefined}
+                onGuest={enterAsGuest}
+                note={
+                  forAdmin
+                    ? "Staff: sign in to open the lesson viewer. Your role comes from the course roster."
+                    : undefined
+                }
+              />
+            )}
 
             {/* A quiet Pro suggestion for someone on their way into the app. No price
                 and no feature list: prices come from Stripe, and every promise lives
@@ -244,23 +199,12 @@ export function SignInPage({ mode = "signin" }: { mode?: "signin" | "signup" | "
 /**
  * "Continue as guest": remember the choice on this device (guest.ts), then go
  * where the visitor was headed. The game gate lets a guest in from then on.
+ * With nowhere remembered, home (owner default, 17 Dec 2026): someone on the
+ * plain site sign-in page was not on their way into a lesson.
  */
-function ContinueAsGuest() {
-  const enter = () => {
-    chooseGuest();
-    // The remembered game address, or the first lesson if it was lost.
-    if (!consumeReturn()) window.location.hash = FIRST_LESSON_URL;
-  };
-  return (
-    <button
-      type="button"
-      onClick={enter}
-      data-guest
-      className="mt-3 flex min-h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-muted px-4 text-sm font-semibold text-muted-foreground transition hover:text-foreground"
-    >
-      Continue as guest
-    </button>
-  );
+export function enterAsGuest() {
+  chooseGuest();
+  if (!consumeReturn()) window.location.hash = "#/home";
 }
 
 /** Already signed in: say who, say what that gets you, and get out of the way. */
@@ -312,13 +256,12 @@ function SignedIn({ session }: { session: NonNullable<ReturnType<typeof useSessi
             Open the lessons editor
           </a>
         )}
-        <button
-          type="button"
-          onClick={session.signOut}
-          className="min-h-11 cursor-pointer text-sm text-muted-foreground transition hover:text-foreground"
+        <HoldToConfirm
+          onConfirm={session.signOut}
+          className="flex min-h-11 cursor-pointer items-center justify-center rounded-xl text-sm text-muted-foreground transition hover:text-foreground"
         >
-          Sign out
-        </button>
+          Hold to sign out
+        </HoldToConfirm>
       </div>
     </div>
   );

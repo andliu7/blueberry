@@ -46,7 +46,7 @@ const CHIP: Record<MomentId, string> = {
   perfect: "Perfect",
   unit: "Unit cleared",
   streak: "Streak",
-  chest: "Chest",
+  chest: "Present",
   welcome: "Welcome",
   "t-all": "In-betweens",
   "t-lessonStart": "Lesson start",
@@ -132,7 +132,7 @@ export default function MomentsGallery() {
           <ChestMoment
             key={key}
             // A new request each run, so each replay "opens" its own made-up chest.
-            request={{ detail: "From your section chest", open: () => ({ diamonds: 50 }) }}
+            request={{ detail: "From your section gift", open: () => ({ diamonds: 50 }) }}
             reducedMotion={reduced}
             onClose={replay}
           />

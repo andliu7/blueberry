@@ -17,6 +17,14 @@
 
 import type { CauseId, MechanismRoute, MechanismStep } from "@blueberry/chem-core";
 import type { LayoutHints } from "../../../render/layout/layout";
+import type { SymmetryClasses } from "../equivalence";
+
+/** A polar bond to mark: delta plus on `pos`, delta minus on `neg` (atom ids). Generated, never typed. */
+export interface PolarBond {
+  readonly bond: string;
+  readonly pos: string;
+  readonly neg: string;
+}
 import { TRAINER_REACTIONS, type TrainerReaction } from "../../../demo/reactions";
 import { TRAINER_SEQUENCES, type TrainerSequence } from "../../../demo/sequences";
 import { RESONANCE_HUNT, type ResonanceEntry } from "../../../demo/resonance";
@@ -44,6 +52,8 @@ export interface ForkRoute {
   readonly cause?: CauseId;
   /** One line under the arm: why this branch wins or loses under the conditions. */
   readonly why: string;
+  /** Generated symmetry classes for grading this route's arrows (equivalence.ts). */
+  readonly symmetry?: SymmetryClasses;
 }
 
 /** A decision point on a step: the conditions the student reads, and the routes out of the intermediate. */
@@ -75,6 +85,25 @@ export interface TrainerQuestionStep {
    * a lesson's plan) always describes the mechanism that actually wins.
    */
   readonly fork?: StepFork;
+  /** Generated symmetry classes: atoms in one class grade as the same answer (equivalence.ts). */
+  readonly symmetry?: SymmetryClasses;
+  /** Polar bonds on the start of this step, drawn as partial charges. Only generated questions carry them. */
+  readonly polar?: readonly PolarBond[];
+  /** Wedges and hashes at the start and end of this step, from the generator (RDKit). Only the sandbox sets them. */
+  readonly stereo?: StepStereo;
+}
+
+/** A wedge (toward the reader) or hash (away) on the bond a-b, narrow end at `centre`, the stereocentre. */
+export interface StereoBondMark {
+  readonly a: string;
+  readonly b: string;
+  readonly kind: "wedge" | "hash";
+  readonly centre: string;
+}
+
+export interface StepStereo {
+  readonly from: readonly StereoBondMark[];
+  readonly to: readonly StereoBondMark[];
 }
 
 /** The one favoured route on a fork. Authoring is held to exactly one by the registry test. */

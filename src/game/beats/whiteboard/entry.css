@@ -1,6 +1,6 @@
 /*
- * The whiteboard's way in, drawn on a question's molecule card: the small grey
- * expand mark in the corner, the "Your drawing" tab that appears after Save,
+ * The whiteboard's way in, drawn on a question's molecule card: the labelled
+ * "Tap to draw" button in the corner, the "Your drawing" tab that appears after Save,
  * and the sheet that slides the saved drawing over the molecule.
  *
  * This sheet loads with every lesson, so it is kept small. The whiteboard's
@@ -14,11 +14,10 @@
   display: contents;
 }
 
-/* A card that opens. pan-y lets the page still scroll up and down under a finger
-   while a sideways swipe is left for the drawing sheet. */
+/* A card with the draw button on it. The card itself opens nothing; pan-y lets the page
+   still scroll up and down under a finger while a sideways swipe is left for the drawing sheet. */
 .wb-card {
   position: relative;
-  cursor: pointer;
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
   /* A swipe across the card must not select its caption. */
@@ -26,10 +25,10 @@
   user-select: none;
 }
 
-/* A card whose drawing has buttons of its own (a tap-the-atom question): the card
-   itself opens nothing, so it does not wear the pointing hand. */
-.wb-card[data-own-buttons] {
-  cursor: default;
+/* A strip along the top for the draw button, so the button never sits on an atom. Written twice
+   over so it wins against the card's own padding, whichever sheet loads first. */
+.wb-card.wb-card {
+  padding-top: 40px;
 }
 
 /* Only used when a reaction scheme is given the entry: a plain box around it with the scheme's own corners. */
@@ -37,37 +36,48 @@
   border-radius: 1.25rem;
 }
 
-/* The expand mark. The picture is small and light grey; the button around it is a full 44px target. */
-.wb-open {
+/* The draw button: a small outlined pill, pencil and words, tucked in the card's top corner.
+   The pill is 32px tall to keep clear of the molecule; the ::after below stretches the part
+   that takes a tap to 44px. */
+.wb-draw {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 8px;
+  right: 8px;
   z-index: 2;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  width: 44px;
-  height: 44px;
-  padding: 8px;
-  border: 0;
-  border-radius: 0 1.25rem 0 12px;
-  background: transparent;
-  /* derived: the muted ink at 70% on the card's paper, about 3.4:1, above the 3:1 floor for a sign */
-  color: color-mix(in srgb, var(--bb-muted-foreground) 70%, transparent);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px 0 9px;
+  border: 1.5px solid var(--bb-border);
+  border-radius: 9999px;
+  background: var(--bb-card);
+  box-shadow: 0 2px 0 var(--bb-border);
+  color: var(--bb-primary-ink);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
 }
-.wb-card:hover .wb-open,
-.wb-open:focus-visible {
-  color: var(--bb-foreground);
+.wb-draw::after {
+  content: "";
+  position: absolute;
+  inset: -6px -8px;
 }
-.wb-open:active {
+.wb-draw:hover {
+  border-color: color-mix(in srgb, var(--bb-primary) 45%, var(--bb-border));
+}
+.wb-draw:active {
   transform: translateY(2px);
+  box-shadow: 0 0 0 var(--bb-border);
 }
-.wb-open:focus-visible,
+.wb-draw:focus-visible,
 .wb-tab:focus-visible {
   outline: 3px solid var(--bb-ring);
-  outline-offset: -3px;
+  outline-offset: 2px;
 }
 
 /* The window the drawing sheet slides inside, so the sheet is cut off at the card's rounded edge. */

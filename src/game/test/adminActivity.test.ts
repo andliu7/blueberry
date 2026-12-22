@@ -67,7 +67,7 @@ const shape = (rows: EventRow[], userIds?: string[]) => activityRows({ rows, pro
 describe("activityRows", () => {
   it("reads a clear that carries `cleared` as first-try right out of the steps", () => {
     const [run] = shape([started(A, "u1-allylic", 20), attempt(A, "u1-allylic", "p1", false, 15), clearedEv(A, "u1-allylic", 10, { cleared: 3 })]);
-    expect(run).toMatchObject({ who: "Ana Student", lesson: "Allylic cations", status: "cleared", firstTry: { right: 3, of: 4 } });
+    expect(run).toMatchObject({ who: "Ana S.", lesson: "Allylic cations", status: "cleared", firstTry: { right: 3, of: 4 } });
     expect(run!.started).toBe(at(20));
     expect(run!.finished).toBe(at(10));
     expect(run!.durationMs).toBe(10 * 60_000);
@@ -109,10 +109,10 @@ describe("activityRows", () => {
     expect(firstTryLabel(runs[0]!.firstTry)).toBe("n/a");
   });
 
-  it("shows the raw id for a lesson not on the map, and the email or short id for who", () => {
+  it("shows the raw id for a lesson not on the map, and never an email for who (privacy, 17 Dec)", () => {
     const runs = shape([started(B, "u9-unknown", 3), started("cccccccc-1111", "u1-diene", 2)]);
-    expect(runs.find((r) => r.nodeId === "u9-unknown")).toMatchObject({ lesson: "u9-unknown", who: "ta-test@example.edu" });
-    expect(runs.find((r) => r.nodeId === "u1-diene")!.who).toBe("cccccccc");
+    expect(runs.find((r) => r.nodeId === "u9-unknown")).toMatchObject({ lesson: "u9-unknown", who: "Ta T." });
+    expect(runs.find((r) => r.nodeId === "u1-diene")!.who).toBe("Learner cccc");
   });
 
   it("orders runs newest first, and a new start opens a new run", () => {
@@ -175,7 +175,8 @@ describe("markup", () => {
     const runs = shape([started(A, "u1-allylic", 20), clearedEv(A, "u1-allylic", 10, { cleared: 4 }), started(B, "u1-diene", 2)]);
     const html = renderToStaticMarkup(createElement(ActivityTable, { rows: runs }));
     expect(html.match(/<tr>/g)).toHaveLength(3);
-    expect(html).toContain("Ana Student");
+    expect(html).toContain("Ana S.");
+    expect(html).not.toContain("Ana Student");
     expect(html).toContain("Allylic cations");
     expect(html).toContain("4/4 (100%)");
     expect(html).toContain("in progress");

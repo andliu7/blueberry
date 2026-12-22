@@ -2335,11 +2335,11 @@
 }
 
 /*
- * THE TREASURE CHEST (TreasureChest.tsx), owner 2026-10-17: "treasure boxes
- * should be treasure boxes". Its own row after the section's concept check,
+ * THE SECTION'S PRESENT (TreasureChest.tsx; a chest until 17 Dec, d117),
+ * owner 2026-10-17: "treasure boxes should be treasure boxes". Its own row after the section's concept check,
  * ON THE ROAD and centred (round 3 of P1: off to one side, both blind judges
  * read it as floating beside the route), bigger than a lesson chip. Grey
- * while locked, gold once earned, the bar's locked-against-ready contrast.
+ * while locked, blue and gold once earned, the bar's locked-against-ready contrast.
  */
 .path-chestrow {
   display: flex;
@@ -2378,21 +2378,15 @@
   height: 100%;
   overflow: visible;
 }
-.path-chest__shadow {
-  fill: rgb(8 18 49 / 0.18);
-}
-.dark .path-chest__shadow {
-  fill: rgb(0 0 0 / 0.35);
-}
 .path-chest__lid {
   transform-box: view-box;
   transform-origin: 60px 32px;
 }
-/* Opened: the lid stands up and back over the gold. */
+/* Opened: the present's lid stands up and back over the gold. */
 .path-chest--open .path-chest__lid {
   transform: translateY(-20px) rotate(-14deg);
 }
-/* Locked: GREY (authored values in TreasureChest.tsx, never a filter, per
+/* Locked: GREY (authored values in shop/presentArt.css, never a filter, per
    the S2 floor at the top of this file), plus a padlock badge on its corner. */
 .path-chest__padlock {
   position: absolute;

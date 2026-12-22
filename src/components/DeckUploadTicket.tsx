@@ -10,6 +10,7 @@ import { useDecks, refreshDecks, forgetDeck } from "@/lib/useDecks";
 import { deckCount, deckHref } from "@/data/types";
 import { PassphraseGate } from "@/components/ui/passphrase-gate";
 import { cn } from "@/lib/utils";
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
 
 
 /**
@@ -164,12 +165,13 @@ export function DeckUploadTicket() {
             <>
               <div className="mb-4 flex items-center justify-between gap-3">
                 <p className="font-mono text-xs text-slate-500 dark:text-stone-400">{user.email}</p>
-                <button
-                  onClick={signOut}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-stone-400 dark:hover:text-stone-200"
+                <HoldToConfirm
+                  onConfirm={signOut}
+                  ringClassName="size-4"
+                  className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-stone-400 dark:hover:text-stone-200"
                 >
-                  <LogOut className="h-3 w-3" /> Sign out
-                </button>
+                  <LogOut className="h-3 w-3" /> Hold to sign out
+                </HoldToConfirm>
               </div>
 
               <FileUpload

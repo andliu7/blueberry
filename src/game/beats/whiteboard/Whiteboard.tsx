@@ -1,43 +1,55 @@
 /**
- * The whiteboard: a full-screen page to draw on, with the question's molecule
- * kept in view (owner, 13 Dec 2026: "it jumps up to fill the top third of your
- * screen and the bottom half is like a whiteboard you can draw on with your
- * finger or pen or mouse, straight up like Notability ... you can turn your
- * phone sideways for full screen, and the reactant shows up as a small
- * screenshot in the corner that you can move around, with a little arrow to
- * push it to the side so it hides itself").
+ * The whiteboard: a full-screen sheet of dotted paper to draw on, with the
+ * question's molecule pinned at the top in the very place it sits on the
+ * question screen (owner, 13 Dec 2026: "a whiteboard you can draw on with your
+ * finger or pen or mouse, straight up like Notability"; 17 Dec 2026: "make the
+ * background the dotted so people can just zoom in and out on the background
+ * and use the same functions with the molecule at the top - same location ...
+ * on computer, you should be able to just draw on the screen kinda in the same
+ * way still I think. ipad too").
  *
- * TWO LAYOUTS, ONE PAGE. Upright on a phone the molecule sits across the top
- * third and the board takes the rest. Sideways, or on any wide screen, the
- * board takes everything and the molecule becomes a small floating copy that
- * can be dragged anywhere and stays where it is dropped, made bigger by its
- * corner, or tucked against the nearer side with its arrow. Upright, the bar
- * under the molecule drags up and down to give it more or less of the height.
+ * THE PAPER ZOOMS, THE MOLECULE STAYS. The dots and the ink move together:
+ * pinch with two fingers, pinch on a trackpad, turn the mouse wheel, or press
+ * the + and − buttons, and the drawing grows or shrinks about that spot. Two
+ * fingers sliding (or a trackpad scroll) move the paper. The molecule does not
+ * move or zoom; it is a fixed picture at the top, and the ink is drawn over it,
+ * so an arrow can be drawn straight onto the molecule.
+ *
+ * THREE LAYOUTS. An upright phone has Close, Undo, Redo and Save across the
+ * top and the tools along the bottom, under the thumb. A sideways phone or a
+ * desktop puts everything in one bar across the top. An iPad, either way up,
+ * gets that one bar with bigger keys, sized for a finger.
+ *
+ * PEN AND PALM. Once an Apple Pencil (or any real pen) has touched the board,
+ * only the pen draws. A finger or a resting palm then moves and zooms the
+ * paper instead. Before a pen is seen, one finger draws and two fingers zoom.
+ * The pen's pressure flows through inkPressure in ../../cards/drill/sketch.ts.
  *
  * THE TOOLS. Pen, Eraser (rubs out only what is under it, cutting a line in
  * two), Erase line (takes whole lines), Select (tap a line or loop around
  * several, then drag to move or press Delete), Undo, Redo, Clear.
- * Ctrl or Cmd with Z undoes, with Shift it redoes, Escape closes. Save keeps
- * the drawing for this question; Close leaves the saved drawing as it was.
+ * Ctrl or Cmd with Z undoes, with Shift it redoes; with + or − it zooms, with
+ * 0 it fits the drawing on screen; Escape closes. Save keeps the drawing for
+ * this question; Close leaves the saved drawing as it was.
  *
- * The drawing itself is plain data in board.ts. This file only turns pointer
- * events into calls on it and draws the result as SVG.
+ * The drawing and the zoom maths are plain data in board.ts. This file only
+ * turns pointer and wheel events into calls on it and draws the result as SVG.
  *
  * This file is loaded on demand (WhiteboardEntry.tsx asks for it the first
- * time a card is opened), so nothing here costs a lesson that never draws.
+ * time the draw button is pressed or hovered), so nothing here costs a lesson
+ * that never draws.
  *
- * Where you see it: tap the molecule on a lesson question, for example at
- * #/app/lesson/u13-hemiacetal.
- * Points to: board.ts (the drawing and its tools), ../../cards/drill/sketch.ts
- * (turns pen points into ink shapes), ../../app/hooks.ts (reduced motion).
+ * Where you see it: the "Tap to draw" (or "Click to draw") button on a lesson
+ * question's molecule, for example at #/app/lesson/u13-hemiacetal.
+ * Points to: board.ts (the drawing, its tools and the zoom), media.ts (which
+ * layout), ../../cards/drill/sketch.ts (turns pen points into ink shapes).
  * Its look is in whiteboard.css.
  * Used by: WhiteboardEntry.tsx.
  * Stored in: nothing. Save hands the lines back to the caller.
  */
-import { memo, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
-import { useReducedMotion } from "../../app/hooks";
 import { inkPath, inkPressure, type InkPoint, type InkStroke } from "../../cards/drill/sketch";
 import {
   addStroke,
@@ -49,8 +61,11 @@ import {
   emptyBoard,
   eraseAt,
   fitView,
+  gridFor,
   inkOf,
   moveSelected,
+  panBy,
+  pinchView,
   PLAIN_VIEW,
   redo,
   rubAt,
@@ -59,55 +74,49 @@ import {
   selectNone,
   toBoard,
   undo,
+  wheelIntent,
+  zoomAt,
+  ZOOM_MAX,
+  ZOOM_MIN,
+  ZOOM_STEP,
   type Board,
   type BoardPoint,
   type BoardView,
 } from "./board";
+import { COARSE, TABLET, useMedia, WIDE } from "./media";
 import "./whiteboard.css";
 
 /** "rub" is the point eraser, "eraser" the one that takes whole lines. */
 type Tool = "pen" | "rub" | "eraser" | "select";
 type GestureKind = "pen" | "rub" | "eraser" | "loop" | "move";
 
-/** The pen's width, the eraser's reach and the reach of a selecting tap, all in CSS px. */
+/** The pen's width, the eraser's reach and the reach of a selecting tap, all in CSS px at 100%. */
 const NIB = 4;
 const ERASER_REACH = 12;
 const RUB_REACH = 10;
 const TAP_REACH = 14;
 /** A Select drag shorter than this is a tap. */
 const TAP_SLOP = 6;
-/** How far the floating molecule keeps from the edges, and how much of it stays out when tucked. */
-const EDGE = 12;
-const TUCK_HANDLE = 44;
-/** The floating molecule is never narrower than this, in CSS px. */
-const SMALLEST = 160;
-/** Upright: the least and most of the screen's height the molecule's part may take, and where it starts. */
-const SHARE_MIN = 0.2;
-const SHARE_MAX = 0.62;
-const SHARE_START = 0.33;
-
-// Sideways phone, tablet or desktop: the board goes full screen and the molecule floats.
-const WIDE = "(orientation: landscape), (min-width: 768px)";
-const watchWide = (listener: () => void) => {
-  const query = window.matchMedia(WIDE);
-  query.addEventListener("change", listener);
-  return () => query.removeEventListener("change", listener);
-};
-const readWide = () => window.matchMedia(WIDE).matches;
+/** One finger has to move this far, in CSS px, before it slides the paper. A resting palm moves less. */
+const NAV_SLOP = 10;
+/** How far the pinned molecule keeps from the paper's edges. */
+const EDGE = 8;
+/** The pinned molecule never takes more than this share of the paper's height; a taller one is shrunk to fit. */
+const MOLECULE_SHARE = 0.5;
 
 /* The toolbar's pictures. Each is one 24 by 24 line drawing in the button's own ink. */
 const ICONS = {
   pen: "M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1zM14 7l3 3",
   rub: "M8.5 19H19M5 15.5l8.6-8.6a2 2 0 012.8 0l2.2 2.2a2 2 0 010 2.8L12.5 18H8l-3-2.5z",
   eraser: "M3 17c3-4 5 3 8-1s5 3 9-1M5 6l14 5M19 6L5 11",
-  grow: "M14 20h6v-6M20 20l-8-8",
   select: "M5 4l5.5 15 2.3-6.2L19 10.5 5 4z",
   undo: "M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11",
   redo: "M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 000 11H13",
   clear: "M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5",
   remove: "M6 6l12 12M18 6L6 18",
   close: "M6 6l12 12M18 6L6 18",
-  tuck: "M9 5l7 7-7 7",
+  plus: "M12 5v14M5 12h14",
+  minus: "M5 12h14",
 } as const;
 
 function Icon({ name, size = 20 }: { readonly name: keyof typeof ICONS; readonly size?: number }) {
@@ -147,25 +156,36 @@ const Ink = memo(function Ink({ points, selected }: { readonly points: InkStroke
   return <path d={inkPath(points, NIB)} data-selected={selected ? "" : undefined} />;
 });
 
+/** Where the pinned molecule sits on screen, and how much it is shrunk to fit a short screen. */
+interface Spot {
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+  readonly scale: number;
+}
+
 /**
- * The page. `figure` is the question's molecule, `from` is where its card was on
- * screen (the molecule flies up from there), `saved` the lines saved earlier.
+ * The page. `figure` is the question's molecule. `locate` says where the
+ * question's own molecule card is on screen right now; the pinned copy is put
+ * in that same place, and moves with it when the phone turns. `saved` is the
+ * lines saved earlier.
  */
 export default function Whiteboard({
   figure,
-  from,
+  locate,
   saved,
   onSave,
   onClose,
 }: {
   readonly figure: ReactNode;
-  readonly from: DOMRect | null;
+  readonly locate: () => DOMRect | null;
   readonly saved: readonly InkStroke[];
   readonly onSave: (strokes: readonly InkStroke[]) => void;
   readonly onClose: () => void;
 }) {
-  const reduced = useReducedMotion();
-  const wide = useSyncExternalStore(watchWide, readWide, () => false);
+  const wide = useMedia(WIDE);
+  const tablet = useMedia(TABLET);
+  const coarse = useMedia(COARSE);
 
   // The drawing. Kept twice: in state so the screen redraws, and in a ref so a pointer event
   // can read the newest board without waiting for that redraw.
@@ -181,185 +201,137 @@ export default function Whiteboard({
   const [live, setLive] = useState<InkStroke | null>(null);
   const [loop, setLoop] = useState<readonly BoardPoint[] | null>(null);
   const [drag, setDrag] = useState<BoardPoint | null>(null);
-  // The gesture in progress. `pointer` is the finger, pen or mouse that owns it; a second finger is ignored.
+  // The drawing gesture in progress. `pointer` is the finger, pen or mouse that owns it.
   const gesture = useRef<{
     pointer: number;
+    type: string;
     kind: GestureKind;
     start: BoardPoint;
     /** Where the pointer last was, so an eraser moved fast still covers the ground in between. */
     at: BoardPoint;
+    /** The same, in screen px on the board, so a second finger can turn this into a pinch. */
+    screen: BoardPoint;
     points: InkPoint[];
     erased: boolean;
     last: { x: number; y: number; t: number; p: number } | null;
   } | null>(null);
-  // Once a real pen has touched the board, a resting palm (which arrives as a touch) stops drawing.
+  // Once a real pen has touched the board, a finger or a resting palm (which arrives as a touch)
+  // stops drawing and moves the paper instead.
   const penSeen = useRef(false);
+  // Fingers (or a middle mouse button) moving the paper, by pointer, in screen px on the board.
+  const nav = useRef(new Map<number, BoardPoint>());
+  // The view and finger places when the current pan or pinch began. Started again whenever a finger lands or lifts.
+  // `going` turns true once one lone finger has moved past NAV_SLOP; until then it moves nothing.
+  const navStart = useRef<{ view: BoardView; points: BoardPoint[]; going: boolean } | null>(null);
 
-  // The board's size on screen, and how the drawing is placed in it (see fitView in board.ts).
+  // The board's size on screen, and how the drawing is placed in it: the zoom and the slide.
   const svg = useRef<SVGSVGElement | null>(null);
   const [view, setView] = useState<BoardView>(PLAIN_VIEW);
   const viewRef = useRef(view);
+  const look = (next: BoardView) => {
+    if (next === viewRef.current) return;
+    viewRef.current = next;
+    setView(next);
+  };
+  // On opening, a saved drawing that does not fit this screen is shrunk and centred (fitView in board.ts).
+  // After that the zoom is the student's own; turning the phone does not reset it.
   useLayoutEffect(() => {
     const element = svg.current;
     if (element === null) return;
-    const measure = () => {
-      const next = fitView(boardRef.current.strokes, element.clientWidth, element.clientHeight);
-      viewRef.current = next;
-      setView(next);
-    };
-    measure();
-    const watcher = new ResizeObserver(measure);
-    watcher.observe(element);
-    return () => watcher.disconnect();
+    look(fitView(boardRef.current.strokes, element.clientWidth, element.clientHeight));
   }, []);
 
   /* ---------------------------------------------------------------- */
-  /* The molecule: flies up from its card, then floats on a wide screen */
+  /* The molecule: pinned where the question shows it                   */
   /* ---------------------------------------------------------------- */
 
   const page = useRef<HTMLDivElement | null>(null);
-  const molecule = useRef<HTMLDivElement | null>(null);
-  // Where the floating copy sits (wide screens only), measured from the page's top left corner,
-  // and how wide it is. Both are null until it has been placed in its starting corner.
-  const [spot, setSpot] = useState<BoardPoint | null>(null);
-  const [width, setWidth] = useState<number | null>(null);
-  const [tucked, setTucked] = useState(false);
-  const [carrying, setCarrying] = useState(false);
-  const carry = useRef<{ pointer: number; dx: number; dy: number } | null>(null);
-  const grow = useRef<{ pointer: number; x: number; width: number; most: number } | null>(null);
-  // Upright only: how much of the screen's height the molecule's part takes.
-  const [share, setShare] = useState(SHARE_START);
-  const sharing = useRef<number | null>(null);
-
-  /**
-   * Keep a spot inside the board's own area, clear of the toolbar, so the whole picture is on
-   * screen. It reads the board's laid-out place and not its place on screen, because the board
-   * is still sliding up when this first runs.
-   */
-  const kept = (x: number, y: number): BoardPoint => {
-    const stage = svg.current?.parentElement;
-    const card = molecule.current;
-    if (stage === null || stage === undefined || card === null) return { x, y };
-    const left = stage.offsetLeft + EDGE;
-    const top = stage.offsetTop + EDGE;
-    return {
-      x: Math.max(left, Math.min(x, left + stage.offsetWidth - EDGE * 2 - card.offsetWidth)),
-      y: Math.max(top, Math.min(y, top + stage.offsetHeight - EDGE * 2 - card.offsetHeight)),
-    };
-  };
-
-  // Entering the wide layout: a good size for this screen (bigger on a desktop than on a sideways
-  // phone, and never more than half the board's height), in the top right corner, the way a phone
-  // shows a screenshot. Turning the phone or resizing the window only nudges it back on screen.
+  const stage = useRef<HTMLDivElement | null>(null);
+  const locateRef = useRef(locate);
+  locateRef.current = locate;
+  const [spot, setSpot] = useState<Spot | null>(null);
   useLayoutEffect(() => {
-    if (!wide) return;
-    const stage = svg.current?.parentElement;
-    if (stage !== null && stage !== undefined) setWidth((old) => old ?? Math.round(Math.max(SMALLEST, Math.min(440, stage.offsetWidth * 0.26, (stage.offsetHeight * 0.5) / 0.8))));
-    const place = () => setSpot((old) => (old === null ? null : kept(old.x, old.y)));
+    const place = () => {
+      const paper = stage.current?.getBoundingClientRect();
+      if (paper === undefined || paper.width === 0) return;
+      const card = locateRef.current();
+      // No card to copy (it scrolled away or was never measured): a sensible card width, at the top.
+      const width = card === null || card.width === 0 ? Math.min(560, paper.width - EDGE * 2) : card.width;
+      const height = card === null || card.height === 0 ? 0 : card.height;
+      const scale = Math.min(1, (paper.width - EDGE * 2) / Math.max(1, width), height === 0 ? 1 : (paper.height * MOLECULE_SHARE) / height);
+      const wantLeft = card === null || card.width === 0 ? paper.left + (paper.width - width) / 2 : card.left;
+      const wantTop = card === null ? paper.top + EDGE : card.top;
+      setSpot({
+        left: Math.max(paper.left + EDGE, Math.min(wantLeft, paper.right - EDGE - width * scale)),
+        top: Math.max(paper.top + EDGE, Math.min(wantTop, paper.bottom - EDGE - height * scale)),
+        width,
+        scale,
+      });
+    };
+    place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [wide]);
-  // Once the size is on the page (and after every change of size), put the picture in its corner
-  // the first time, and otherwise make sure all of it is still on screen.
-  useLayoutEffect(() => {
-    if (!wide || width === null) return;
-    setSpot((old) => (old === null ? kept(Infinity, 0) : kept(old.x, old.y)));
-  }, [wide, width]);
+  }, [wide, tablet]);
 
-  // The move from the card to its place. A transform, not a fade, so the eye follows one object.
-  // Under reduced motion it is simply there.
-  useLayoutEffect(() => {
-    const card = molecule.current;
-    if (card === null || from === null || reduced || typeof card.animate !== "function") return;
-    const to = card.getBoundingClientRect();
-    if (to.width === 0) return;
-    const scale = from.width / to.width;
-    const dx = from.left - to.left;
-    const dy = from.top - to.top + (from.height - to.height * scale) / 2;
-    card.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${scale})` }, { transform: "none" }], {
-      duration: 320,
-      // The site's reveal curve (the design system's ease-out token), written out because this API takes no CSS variable.
-      easing: "cubic-bezier(.19, 1, .22, 1)",
-    });
-    // Once, as the page opens. Turning the phone afterwards must not replay it.
+  /* ---------------------------------------------------------------- */
+  /* Zoom and pan                                                        */
+  /* ---------------------------------------------------------------- */
+
+  /** A screen point, in px from the board's top left corner. */
+  const local = (event: { readonly clientX: number; readonly clientY: number }): BoardPoint => {
+    const box = svg.current?.getBoundingClientRect();
+    return { x: event.clientX - (box?.left ?? 0), y: event.clientY - (box?.top ?? 0) };
+  };
+  /** The middle of the board, where the + and − buttons zoom about. */
+  const middle = (): BoardPoint => ({ x: (svg.current?.clientWidth ?? 0) / 2, y: (svg.current?.clientHeight ?? 0) / 2 });
+  const zoomBy = (factor: number) => {
+    const at = middle();
+    look(zoomAt(viewRef.current, factor, at.x, at.y));
+  };
+  const fit = () => {
+    const element = svg.current;
+    look(element === null ? PLAIN_VIEW : fitView(boardRef.current.strokes, element.clientWidth, element.clientHeight));
+  };
+
+  // The wheel: a trackpad pinch or a mouse wheel zooms, a trackpad scroll pans (wheelIntent in board.ts).
+  // Added by hand because React's own wheel listener cannot stop the page from zooming.
+  useEffect(() => {
+    const element = svg.current;
+    if (element === null) return;
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const intent = wheelIntent(event);
+      if (intent.kind === "pan") look(panBy(viewRef.current, intent.dx, intent.dy));
+      else {
+        const at = local(event);
+        look(zoomAt(viewRef.current, intent.factor, at.x, at.y));
+      }
+    };
+    element.addEventListener("wheel", wheel, { passive: false });
+    return () => element.removeEventListener("wheel", wheel);
   }, []);
 
-  // Which side the arrow would tuck the floating copy against: the nearer one. Dropping the copy
-  // never moves it there. Only the arrow does.
-  const side = (): "left" | "right" => {
-    const frame = page.current;
-    const card = molecule.current;
-    if (frame === null || card === null || spot === null) return "right";
-    return spot.x + card.offsetWidth / 2 < frame.clientWidth / 2 ? "left" : "right";
+  /** Begin the pan or pinch again from where the fingers are now. Called whenever one lands or lifts. */
+  const restartNav = () => {
+    const points = [...nav.current.values()];
+    navStart.current = points.length === 0 ? null : { view: viewRef.current, points, going: points.length > 1 };
   };
-  const tuckSide = wide ? side() : "right";
-  // Tucked, the copy slides off its side until only the arrow is left on screen. This is where its
-  // left edge ends up; the slide itself is a transform, so the browser can animate it cheaply.
-  const tuckedLeft = (): number => {
-    const frame = page.current;
-    const card = molecule.current;
-    if (frame === null || card === null) return 0;
-    return tuckSide === "left" ? TUCK_HANDLE - card.offsetWidth : frame.clientWidth - TUCK_HANDLE;
-  };
-
-  // Dragging the floating copy. It starts on pointer down because it is a drag, not a choice,
-  // and it ends wherever the pointer lets go.
-  const carryStart = (event: PointerEvent<HTMLDivElement>) => {
-    if (!wide || tucked || spot === null || event.button !== 0) return;
-    event.preventDefault(); // or the drag also selects the lesson's text underneath
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-    carry.current = { pointer: event.pointerId, dx: event.clientX - spot.x, dy: event.clientY - spot.y };
-    setCarrying(true);
-  };
-  const carryMove = (event: PointerEvent<HTMLDivElement>) => {
-    const held = carry.current;
-    if (held === null || held.pointer !== event.pointerId) return;
-    setSpot(kept(event.clientX - held.dx, event.clientY - held.dy));
-  };
-  const carryEnd = () => {
-    carry.current = null;
-    setCarrying(false);
-  };
-
-  // Dragging the corner makes the floating copy bigger or smaller. Only the width is set; the
-  // height follows from the drawing's own shape, so the picture is never stretched.
-  const growStart = (event: PointerEvent<HTMLButtonElement>) => {
-    const stage = svg.current?.parentElement;
-    const card = molecule.current;
-    if (stage === null || stage === undefined || card === null || event.button !== 0) return;
-    event.preventDefault();
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-    // The most it may grow: as wide as the board, or as wide as makes it as tall as the board.
-    const most = Math.min(stage.offsetWidth - EDGE * 2, ((stage.offsetHeight - EDGE * 2) * card.offsetWidth) / Math.max(1, card.offsetHeight));
-    grow.current = { pointer: event.pointerId, x: event.clientX, width: card.offsetWidth, most };
-    setCarrying(true);
-  };
-  const growMove = (event: PointerEvent<HTMLButtonElement>) => {
-    const held = grow.current;
-    if (held === null || held.pointer !== event.pointerId) return;
-    setWidth(Math.round(Math.max(SMALLEST, Math.min(held.most, held.width + event.clientX - held.x))));
-  };
-  const growEnd = () => {
-    grow.current = null;
-    setCarrying(false);
-  };
-
-  // Upright: dragging the bar under the molecule gives it more or less of the screen.
-  const shareTo = (clientY: number) => {
-    const frame = page.current?.getBoundingClientRect();
-    if (frame === undefined || frame.height === 0) return;
-    setShare(Math.max(SHARE_MIN, Math.min(SHARE_MAX, (clientY - frame.top) / frame.height)));
-  };
-  const shareStart = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) return;
-    event.preventDefault();
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-    sharing.current = event.pointerId;
-  };
-  const shareKeys = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
-    event.preventDefault();
-    setShare((old) => Math.max(SHARE_MIN, Math.min(SHARE_MAX, old + (event.key === "ArrowDown" ? 0.04 : -0.04))));
+  const navMove = (id: number, at: BoardPoint) => {
+    nav.current.set(id, at);
+    const start = navStart.current;
+    // While the pen is drawing, a palm resting beside it must not slide the paper under the line.
+    if (start === null || gesture.current?.type === "pen") return;
+    const now = [...nav.current.values()];
+    const [a0, b0] = start.points;
+    const [a1, b1] = now;
+    if (a0 === undefined || a1 === undefined) return;
+    if (b0 !== undefined && b1 !== undefined) look(pinchView(start.view, a0, b0, a1, b1));
+    else {
+      // One finger: a palm settling on the glass drifts a little; a finger meant to move the paper goes further.
+      if (!start.going && Math.hypot(a1.x - a0.x, a1.y - a0.y) < NAV_SLOP) return;
+      start.going = true;
+      look(panBy(start.view, a1.x - a0.x, a1.y - a0.y));
+    }
   };
 
   /* ---------------------------------------------------------------- */
@@ -368,8 +340,8 @@ export default function Whiteboard({
 
   /** A pointer event's place on the board, in the drawing's own units. */
   const place = (event: { readonly clientX: number; readonly clientY: number }): BoardPoint => {
-    const box = svg.current?.getBoundingClientRect();
-    return toBoard(viewRef.current, event.clientX - (box?.left ?? 0), event.clientY - (box?.top ?? 0));
+    const at = local(event);
+    return toBoard(viewRef.current, at.x, at.y);
   };
   /** The same, with a pressure: the pen's own, or the hand's speed standing in for it. */
   const inkPoint = (event: globalThis.PointerEvent): InkPoint => {
@@ -379,7 +351,7 @@ export default function Whiteboard({
     held.last = { x, y, t: event.timeStamp, p };
     return { x, y, p };
   };
-  // Reaches are in CSS px, so they are divided by the zoom to mean the same on a shrunken drawing.
+  // Reaches are in CSS px, so they are divided by the zoom to mean the same on screen at any zoom.
   const reach = (px: number) => px / viewRef.current.scale;
 
   /**
@@ -403,21 +375,50 @@ export default function Whiteboard({
     if (next !== boardRef.current) apply(next);
   };
 
+  /** Drop the drawing gesture without keeping its line or loop (it turned out to be a palm, or the start of a pinch). */
+  const dropGesture = () => {
+    gesture.current = null;
+    setLive(null);
+    setLoop(null);
+    setDrag(null);
+  };
+
   const down = (event: PointerEvent<SVGSVGElement>) => {
-    if (event.button !== 0 || gesture.current !== null) return;
-    if (event.pointerType === "pen") penSeen.current = true;
-    else if (event.pointerType === "touch" && penSeen.current) return;
+    const touch = event.pointerType === "touch";
+    const held = gesture.current;
+    // The middle mouse button, or a finger once a pen is in use, moves the paper.
+    const moves = event.button === 1 || (touch && penSeen.current);
+    // A second finger while one finger is drawing: that first finger was the start of a pinch.
+    const secondFinger = touch && held !== null && held.type === "touch";
+    if (moves || secondFinger || (touch && nav.current.size > 0)) {
+      event.preventDefault();
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+      if (secondFinger) {
+        nav.current.set(held.pointer, held.screen);
+        dropGesture();
+      }
+      nav.current.set(event.pointerId, local(event));
+      restartNav();
+      return;
+    }
+    if (event.button !== 0) return;
+    if (event.pointerType === "pen") {
+      penSeen.current = true;
+      // A palm that landed just before the pen was drawing. The pen wins and the palm's line is dropped.
+      if (held !== null && held.type === "touch") dropGesture();
+    }
+    if (gesture.current !== null) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture?.(event.pointerId);
     const at = place(event);
-    const held = { pointer: event.pointerId, kind: "pen" as GestureKind, start: at, at, points: [] as InkPoint[], erased: false, last: null };
-    gesture.current = held;
+    const next = { pointer: event.pointerId, type: event.pointerType, kind: "pen" as GestureKind, start: at, at, screen: local(event), points: [] as InkPoint[], erased: false, last: null };
+    gesture.current = next;
     if (tool === "pen") {
-      held.points.push(inkPoint(event.nativeEvent));
-      setLive([...held.points]);
+      next.points.push(inkPoint(event.nativeEvent));
+      setLive([...next.points]);
       if (boardRef.current.selected.length > 0) apply(selectNone(boardRef.current));
     } else if (tool === "eraser" || tool === "rub") {
-      held.kind = tool;
+      next.kind = tool;
       erase(at);
     } else {
       // Select. A press inside the dashed box picks the selection up; anywhere else starts a loop.
@@ -425,14 +426,19 @@ export default function Whiteboard({
       const box = boxOf(now.strokes.filter((stroke) => now.selected.includes(stroke.id)));
       const pad = reach(TAP_REACH);
       const inside = box !== null && at.x >= box.x - pad && at.x <= box.x + box.w + pad && at.y >= box.y - pad && at.y <= box.y + box.h + pad;
-      held.kind = inside ? "move" : "loop";
+      next.kind = inside ? "move" : "loop";
       if (!inside) setLoop([at]);
     }
   };
 
   const move = (event: PointerEvent<SVGSVGElement>) => {
+    if (nav.current.has(event.pointerId)) {
+      navMove(event.pointerId, local(event));
+      return;
+    }
     const held = gesture.current;
     if (held === null || held.pointer !== event.pointerId) return;
+    held.screen = local(event);
     if (held.kind === "pen") {
       // A fast pen reports several positions per frame. Using all of them is what keeps a quick curve round.
       const samples = event.nativeEvent.getCoalescedEvents?.() ?? [];
@@ -461,6 +467,10 @@ export default function Whiteboard({
   };
 
   const up = (event: PointerEvent<SVGSVGElement>) => {
+    if (nav.current.delete(event.pointerId)) {
+      restartNav();
+      return;
+    }
     const held = gesture.current;
     if (held === null || held.pointer !== event.pointerId) return;
     gesture.current = null;
@@ -483,12 +493,13 @@ export default function Whiteboard({
 
   // The gesture was taken away (a phone call, a system swipe). Keep the ink that was drawn, drop the rest.
   const cancel = (event: PointerEvent<SVGSVGElement>) => {
+    if (nav.current.delete(event.pointerId)) {
+      restartNav();
+      return;
+    }
     const held = gesture.current;
     if (held === null || held.pointer !== event.pointerId) return;
-    gesture.current = null;
-    setLive(null);
-    setLoop(null);
-    setDrag(null);
+    dropGesture();
     if (held.kind === "pen") apply(addStroke(boardRef.current, held.points));
   };
 
@@ -513,6 +524,15 @@ export default function Whiteboard({
     } else if (command && key === "y") {
       event.preventDefault();
       apply(redo(boardRef.current));
+    } else if (command && (key === "=" || key === "+")) {
+      event.preventDefault();
+      zoomBy(ZOOM_STEP);
+    } else if (command && key === "-") {
+      event.preventDefault();
+      zoomBy(1 / ZOOM_STEP);
+    } else if (command && key === "0") {
+      event.preventDefault();
+      fit();
     } else if ((event.key === "Delete" || event.key === "Backspace") && boardRef.current.selected.length > 0) {
       event.preventDefault();
       apply(deleteSelected(boardRef.current));
@@ -542,9 +562,22 @@ export default function Whiteboard({
   const empty = board.strokes.length === 0 && live === null;
   const shift = drag === null ? undefined : `translate(${drag.x} ${drag.y})`;
   const pad = 8 / view.scale;
+  const grid = gridFor(view);
+  const percent = Math.round(view.scale * 100);
 
   return createPortal(
-    <div ref={page} className="wb" role="dialog" aria-modal="true" aria-label="Whiteboard" tabIndex={-1} data-wide={wide ? "" : undefined} data-tool={tool} style={{ "--wb-mol": `${(share * 100).toFixed(1)}dvh` } as CSSProperties} onKeyDown={keys}>
+    <div
+      ref={page}
+      className="wb"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Whiteboard"
+      tabIndex={-1}
+      data-wide={wide ? "" : undefined}
+      data-tablet={tablet ? "" : undefined}
+      data-tool={tool}
+      onKeyDown={keys}
+    >
       <button type="button" className="wb-close" aria-label="Close without saving" title="Close without saving (Esc)" onClick={onClose}>
         <Icon name="close" />
       </button>
@@ -562,7 +595,7 @@ export default function Whiteboard({
         )}
       </div>
 
-      {/* Undo and Redo sit apart from the tools: upright they go between Close and Save, where a phone has room. */}
+      {/* Undo and Redo sit apart from the tools: upright on a phone they go between Close and Save. */}
       <div className="wb-history" role="group" aria-label="Undo and redo">
         <Key icon="undo" label="Undo" hint="Undo (Ctrl or Cmd + Z)" disabled={!canUndo(board)} onPress={() => apply(undo(boardRef.current))} />
         <Key icon="redo" label="Redo" hint="Redo (Shift + Ctrl or Cmd + Z)" disabled={!canRedo(board)} onPress={() => apply(redo(boardRef.current))} />
@@ -572,7 +605,22 @@ export default function Whiteboard({
         Save
       </button>
 
-      <div className="wb-stage">
+      {/* The paper. Its dots are spaced and slid to match the zoom, so they move with the ink. */}
+      <div
+        ref={stage}
+        className="wb-stage"
+        style={{ "--wb-grid": `${grid.size.toFixed(2)}px`, "--wb-grid-x": `${(grid.x - grid.size / 2).toFixed(2)}px`, "--wb-grid-y": `${(grid.y - grid.size / 2).toFixed(2)}px` } as CSSProperties}
+      >
+        {/* The molecule, pinned where the question shows it. It neither pans nor zooms, and a pen
+            passes straight through it to the board, so ink can be drawn on top of it. */}
+        <div
+          className="wb-mol"
+          aria-hidden="true"
+          style={spot === null ? { visibility: "hidden" } : { left: spot.left, top: spot.top, width: spot.width, transform: spot.scale < 1 ? `scale(${spot.scale})` : undefined }}
+        >
+          {figure}
+        </div>
+
         <svg
           ref={svg}
           className="wb-board"
@@ -600,78 +648,28 @@ export default function Whiteboard({
             {loop === null || loop.length < 2 ? null : <polyline className="wb-board__loop" points={loop.map((point) => `${point.x},${point.y}`).join(" ")} />}
           </g>
         </svg>
+
         {empty ? (
           <p className="wb-hint" aria-hidden="true">
             Draw it out here. Push the arrows before you pick.
+            <br />
+            {coarse ? "Two fingers move and zoom the paper." : "Scroll to zoom. Pinch on a trackpad works too."}
           </p>
         ) : null}
-      </div>
 
-      {/* The molecule. Upright it is the top third; on a wide screen it floats over the board. */}
-      <div
-        ref={molecule}
-        className="wb-mol"
-        data-side={tuckSide}
-        data-tucked={wide && tucked ? "" : undefined}
-        data-carrying={carrying ? "" : undefined}
-        style={
-          wide && spot !== null && width !== null
-            ? { left: spot.x, top: spot.y, width, transform: tucked ? `translateX(${tuckedLeft() - spot.x}px)` : undefined }
-            : wide && width !== null
-              ? { width }
-              : undefined
-        }
-      >
-        <div className="wb-mol__paper" onPointerDown={carryStart} onPointerMove={carryMove} onPointerUp={carryEnd} onPointerCancel={carryEnd}>
-          {figure}
+        {/* Zoom out, the zoom level (press it to fit the drawing on screen), zoom in. */}
+        <div className="wb-zoom" role="group" aria-label="Zoom">
+          <button type="button" className="wb-zoom__key" aria-label="Zoom out" title="Zoom out (Ctrl or Cmd + −)" disabled={view.scale <= ZOOM_MIN + 1e-6} onClick={() => zoomBy(1 / ZOOM_STEP)}>
+            <Icon name="minus" size={18} />
+          </button>
+          <button type="button" className="wb-zoom__fit" aria-label={`Zoom ${percent}%. Fit the drawing on screen`} title="Fit the drawing on screen (Ctrl or Cmd + 0)" onClick={fit}>
+            {percent}%
+          </button>
+          <button type="button" className="wb-zoom__key" aria-label="Zoom in" title="Zoom in (Ctrl or Cmd + +)" disabled={view.scale >= ZOOM_MAX - 1e-6} onClick={() => zoomBy(ZOOM_STEP)}>
+            <Icon name="plus" size={18} />
+          </button>
         </div>
-        {wide ? (
-          <button
-            type="button"
-            className="wb-mol__tuck"
-            aria-label={tucked ? "Bring the molecule back" : "Tuck the molecule to the side"}
-            title={tucked ? "Bring the molecule back" : "Tuck the molecule to the side"}
-            aria-expanded={!tucked}
-            onClick={() => setTucked(!tucked)}
-          >
-            <Icon name="tuck" size={18} />
-          </button>
-        ) : null}
-        {wide && !tucked ? (
-          <button
-            type="button"
-            className="wb-mol__grow"
-            aria-label="Drag to make the molecule bigger or smaller"
-            title="Drag to resize"
-            onPointerDown={growStart}
-            onPointerMove={growMove}
-            onPointerUp={growEnd}
-            onPointerCancel={growEnd}
-          >
-            <Icon name="grow" size={16} />
-          </button>
-        ) : null}
       </div>
-
-      {/* Upright only: the bar between the molecule and the tools. Drag it, or use the up and down arrow keys. */}
-      {wide ? null : (
-        <div
-          className="wb-divider"
-          role="separator"
-          aria-orientation="horizontal"
-          aria-label="Drag to give the molecule more or less room"
-          aria-valuemin={Math.round(SHARE_MIN * 100)}
-          aria-valuemax={Math.round(SHARE_MAX * 100)}
-          aria-valuenow={Math.round(share * 100)}
-          tabIndex={0}
-          title="Drag to resize"
-          onPointerDown={shareStart}
-          onPointerMove={(event) => (sharing.current === event.pointerId ? shareTo(event.clientY) : undefined)}
-          onPointerUp={() => (sharing.current = null)}
-          onPointerCancel={() => (sharing.current = null)}
-          onKeyDown={shareKeys}
-        />
-      )}
     </div>,
     document.body,
   );

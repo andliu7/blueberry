@@ -51,6 +51,7 @@ import {
 } from "./reactions";
 import { modelAtoms } from "./sandboxModel";
 import { clampZoom, SandboxModel3D, type Mark, type Turn } from "./SandboxModel3D";
+import { mechanismFor } from "./mechanismLink";
 import "./reactions.css";
 
 const DrawEditor = lazy(() => import("../beats/draw/DrawEditor"));
@@ -233,7 +234,7 @@ function TypeIt({ pair, reducedMotion }: { readonly pair: RxPair; readonly reduc
           </div>
         )}
         <Morph key={`${outcome.family}:${form}:${runKey}`} pair={pair} outcome={outcome} form={form} reducedMotion={reducedMotion} autoPlay />
-        <Explain outcome={outcome} />
+        <Explain pairId={pair.id} outcome={outcome} />
       </section>
       <ProductModels pair={pair} outcome={outcome} form={form} onForm={setForm} reducedMotion={reducedMotion} />
     </>
@@ -276,13 +277,20 @@ function Equation({ pair, outcome, hideProduct = false }: { readonly pair: RxPai
   );
 }
 
-function Explain({ outcome }: { readonly outcome: RxOutcome }) {
+function Explain({ pairId, outcome }: { readonly pairId: string; readonly outcome: RxOutcome }) {
   const stereo = stereoLine(outcome);
+  // The worked arrows for this very reaction, when the sandbox has them (the arrow trainer, Push arrows mode).
+  const mech = mechanismFor(pairId, outcome.family);
   return (
     <div className="rxn-explain">
       <p className="rxn-explain__why">{outcome.why}</p>
       <p>{outcome.how}</p>
       {stereo !== null && <p className="rxn-explain__stereo">{stereo}</p>}
+      {mech !== null ? (
+        <a className={`${pressClassName({ variant: "secondary" })} rxn-arrows-link`} href={hrefForSandbox("mechanism", mech)} data-mechanism-link={mech}>
+          See the arrows
+        </a>
+      ) : null}
     </div>
   );
 }
@@ -415,6 +423,8 @@ export function MorphSvg({ scene, t, label, reducedMotion }: { readonly scene: S
         // Only while the morph runs: before it, the drawing must not give away which bond breaks.
         const breaking = b.to === null && t > 0 && t < 1;
         const cls = `rxn-svg__bond${forming ? " is-forming" : ""}${breaking ? " is-breaking" : ""}`;
+        // The scene's wedges and dashes have already been through the stereocentre rule
+        // (sceneStereoRule in reactions.ts, from onboarding/stereoRule.ts), so none ends on an H.
         if (s.wedge !== undefined) {
           const [n1, n2] = s.narrow === b.b ? [p2, p1] : [p1, p2];
           const len = Math.hypot(n2.x - n1.x, n2.y - n1.y) || 1;
@@ -508,7 +518,8 @@ export function MorphSvg({ scene, t, label, reducedMotion }: { readonly scene: S
 /* 3-D: before and after                                               */
 /* ------------------------------------------------------------------ */
 
-function ProductModels({ pair, outcome, form, onForm, reducedMotion }: { readonly pair: RxPair; readonly outcome: RxOutcome; readonly form: number; readonly onForm: (f: number) => void; readonly reducedMotion: boolean }) {
+/** The before-and-after 3-D models of a pair's outcome. Also the "where you are going" panel of the mechanism trainer (MechanismMode). */
+export function ProductModels({ pair, outcome, form, onForm, reducedMotion }: { readonly pair: RxPair; readonly outcome: RxOutcome; readonly form: number; readonly onForm: (f: number) => void; readonly reducedMotion: boolean }) {
   const [side, setSide] = useState<"before" | "after">("after");
   const [turn, setTurn] = useState<Turn>(START);
   const [zoom, setZoom] = useState(1);
@@ -602,7 +613,7 @@ function PushIt({ pair, reducedMotion, onShow }: { readonly pair: RxPair; readon
       <section className="sbx-card rxn-result" aria-label="React it yourself">
         <Equation pair={pair} outcome={main} hideProduct={!done} />
         <Morph key={String(done)} pair={pair} outcome={main} form={0} reducedMotion={reducedMotion} autoPlay={done} hold={!done} />
-        {done && <Explain outcome={main} />}
+        {done && <Explain pairId={pair.id} outcome={main} />}
       </section>
       <section className="sbx-card rxn-push" aria-live="polite">
         <h2>React it yourself</h2>

@@ -252,6 +252,21 @@
   transform-origin: 47% 91.5%;
   will-change: transform;
 }
+/* The present (shop/Present.tsx) stands on the ground line, centred. Its frame
+   is 1.8 box widths wide, and the box's bottom edge sits 0.29 box widths above
+   the frame's foot, so the frame hangs that far below the ground line. Two
+   classes, so this outranks the box's own stylesheet, which loads after it. */
+.chest-open .chest-open__present {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--rig-h) * 0.085 - var(--gift-size) * 0.29);
+  margin-left: calc(var(--gift-size) * -0.9);
+}
+/* The coin that stands in the open box when nothing flies (reduced motion). */
+.chest-open__inside-coin {
+  width: calc(var(--gift-size) * 0.42);
+  height: calc(var(--gift-size) * 0.42);
+}
 .chest-model {
   position: relative;
   z-index: 3;

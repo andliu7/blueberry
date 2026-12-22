@@ -1,7 +1,7 @@
 // First on purpose: in the phone app an empty hash becomes #/app before the
 // router reads it. A no-op on the website (no native bridge, no native code).
 import '@/native/startPath'
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
@@ -37,6 +37,11 @@ void import('@/lib/analytics').then((analytics) => analytics.installAnalytics())
 // timing you reading a deck, so it has to keep counting while you move between
 // pages. Mounted inside a route it would reset on every navigation, which is
 // the one thing a timer must never do.
+// "Still you?" after a month away (owner, 17 Dec 2026), over the site and the app
+// alike. Lazy, so the check and its glass card stay out of the first download; it
+// arrives a moment after the page and asks nothing of anyone in regular use.
+const StillYouCheck = lazy(() => import('@/components/StillYouCheck'))
+
 const tree = (
   <PageFlipProvider>
     {/* The header, the phone bar and the footer around every site page, and the
@@ -59,6 +64,11 @@ createRoot(document.getElementById('root')!).render(
 
         No `supabaseConfigured` branch: `AuthProvider` handles a missing client
         and renders its children either way. */}
-    <AuthProvider>{tree}</AuthProvider>
+    <AuthProvider>
+      {tree}
+      <Suspense fallback={null}>
+        <StillYouCheck />
+      </Suspense>
+    </AuthProvider>
   </StrictMode>,
 )

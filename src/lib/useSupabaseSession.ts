@@ -68,7 +68,10 @@ export function useSupabaseSession(): {
  * back. Handing Google a URL that already contains `#/signin` loses one or the
  * other.
  */
-export async function signInWithGoogle(): Promise<{ error?: string }> {
+export async function signInWithGoogle(options?: {
+  /** An address to suggest in Google's account chooser, for "Still you?". */
+  loginHint?: string;
+}): Promise<{ error?: string }> {
   const supabase = await getSupabase();
   if (!supabase) return { error: "Sign-in is not configured." };
   const { error } = await supabase.auth.signInWithOAuth({
@@ -89,7 +92,9 @@ export async function signInWithGoogle(): Promise<{ error?: string }> {
        * The cost is one extra click for people with a single account. That is
        * a good trade against silently being the wrong person.
        */
-      queryParams: { prompt: "select_account" },
+      queryParams: options?.loginHint
+        ? { prompt: "select_account", login_hint: options.loginHint }
+        : { prompt: "select_account" },
     },
   });
   return error ? { error: error.message } : {};

@@ -40,6 +40,7 @@ import {
   type FeedbackStateEntry,
 } from "@/lib/workspace";
 import { cn } from "@/lib/utils";
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
 
 /**
  * The staff workspace, behind the sign-in.
@@ -515,13 +516,14 @@ export function WorkspacePage({ user }: { user: GoogleUser }) {
                       idToken={user.idToken}
                       onChanged={() => void refresh()}
                     />
-                    <button
-                      onClick={signOut}
-                      className="mt-3 flex w-full items-center gap-1.5 border-t border-slate-200 pt-3 text-xs font-semibold text-slate-500 transition-colors hover:text-slate-900 dark:border-stone-800 dark:text-stone-400 dark:hover:text-stone-100"
+                    <HoldToConfirm
+                      onConfirm={signOut}
+                      ringClassName="size-4"
+                      className="mt-3 flex min-h-11 w-full items-center gap-1.5 border-t border-slate-200 pt-3 text-xs font-semibold text-slate-500 transition-colors hover:text-slate-900 dark:border-stone-800 dark:text-stone-400 dark:hover:text-stone-100"
                     >
                       <LogOut className="h-3 w-3" />
-                      Sign out
-                    </button>
+                      <span className="flex-1 text-left">Hold to sign out</span>
+                    </HoldToConfirm>
                   </div>
                 </>
               )}

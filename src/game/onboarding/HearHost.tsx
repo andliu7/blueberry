@@ -11,6 +11,7 @@ import { chestFlow } from "../chest/chestFlow";
 import { upsellFlow } from "../upsell/upsellFlow";
 import { deviceStorage } from "../upsell/upsellRule";
 import { clearedLessons, hearAsked, hearCardDue, markHearAsked } from "./afterClear";
+import { HEAR_DONE_EVENT } from "../tour/tourStore";
 
 const HearCard = lazy(() => import("./HearCard"));
 
@@ -30,6 +31,8 @@ export function HearHost({ onPath }: { readonly onPath: boolean }) {
   const done = () => {
     markHearAsked(deviceStorage());
     setAsked(true);
+    // Tells the tour's ask it may come up now (tour/TourHost.tsx).
+    window.dispatchEvent(new Event(HEAR_DONE_EVENT));
   };
   return (
     <Suspense fallback={null}>

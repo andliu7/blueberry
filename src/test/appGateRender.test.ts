@@ -52,6 +52,7 @@ function authAs(signedIn: boolean, loading = false): AuthState {
     role: "member",
     loading,
     profileName: null,
+    profileDisplayName: null,
     profileLoaded: signedIn,
     refreshRole: vi.fn(),
   };

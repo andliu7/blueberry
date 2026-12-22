@@ -64,11 +64,13 @@
   --mech-lone-pair: var(--mech-lonePair-light);
   --mech-poor: var(--mech-electronPoor-light);
   --mech-target: var(--mech-target-light);
+  --mech-plus: var(--mech-positive-light);
 }
 .dark .ring-film {
   --mech-lone-pair: var(--mech-lonePair-dark);
   --mech-poor: var(--mech-electronPoor-dark);
   --mech-target: var(--mech-target-dark);
+  --mech-plus: var(--mech-positive-dark);
 }
 
 /* Lone pair dots, in the lone pair color, and the circled charges: the
@@ -85,25 +87,34 @@
   stroke-linecap: round;
 }
 
-/* The target carbon: a solid yellow disc behind its corner. */
+/* The target carbon: a pale yellow halo behind its corner (owner, 17 Dec 2026:
+   the solid disc hid the C=O). It is a tint of the target colour, not the full
+   colour, so every bond drawn over it, the double bond's second line included,
+   keeps its full contrast. No rim: a rim would run under the carbon's blue
+   number, which sits at the halo's edge. */
 .ring-film__target {
-  fill: var(--mech-target);
+  fill: color-mix(in srgb, var(--mech-target) 34%, transparent);
 }
 
-/* The electron-poor carbon: an orange ring around it, and its δ+. */
+/* The electron-poor carbon: an orange ring around it. Then the polar
+   carbonyl's partial charges, very small (the size is set by the player):
+   δ+ in the plus role's orange red, δ- in the lone pairs' dark blue. Each
+   keeps a thin rim of paper so it reads over a bond. */
 .ring-film__poor {
   fill: none;
   stroke: var(--mech-poor);
   stroke-width: 1.8;
 }
 .ring-film__partial {
-  fill: currentColor;
   paint-order: stroke;
   stroke: var(--bb-card);
-  stroke-width: 2.5px;
+  stroke-width: 2px;
 }
-.ring-film__partial--poor {
-  fill: var(--mech-poor);
+.ring-film__partial--plus {
+  fill: var(--mech-plus);
+}
+.ring-film__partial--minus {
+  fill: var(--mech-lone-pair);
 }
 
 /* A carbon number keeps a rim of paper, so it reads over a bond or a ring. */

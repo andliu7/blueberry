@@ -260,7 +260,7 @@ function Body({
     }
     if (route.name === "chest") {
       return (
-        <Suspense fallback={<TabSkeleton label="the chest" />}>
+        <Suspense fallback={<TabSkeleton label="the present" />}>
           <BootReady />
           <ChestGallery />
         </Suspense>

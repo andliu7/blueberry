@@ -74,6 +74,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useReducedMotionPref } from "@/lib/motionPref";
 import { isStaffRole } from "../admin/staff";
 import { MenuButton, SideMenu } from "./ui/SideMenu";
+import { TourHost } from "../tour/TourHost";
 import { PullToSearch } from "./ui/PullToSearch";
 import { isFlagOn } from "./flags";
 import { TabSkeleton, skeletonVariantFor } from "./ui/Skeleton";
@@ -361,6 +362,8 @@ function OutletBody({
 
 /** The reagent search sheet, loaded on its first open (it carries the glossary's data). */
 const ReagentSheet = lazy(() => import("../tabs/search/ReagentSheet"));
+// The admin side panel (owner, 17 Dec): staff only, so a student's browser never fetches it.
+const AdminPanel = lazy(() => import("../admin/AdminPanel"));
 
 export function Shell({ route, children }: { readonly route: Route; readonly children?: ReactNode }) {
   /**
@@ -600,11 +603,13 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
         </main>
       </div>
       {/* The chest offer and the C1 opening, over everything (chest/ChestHost.tsx). */}
-      <ChestHost />
+      <ChestHost route={route} />
       {/* The Pro sheet, after the chest, never over it (upsell/UpsellHost.tsx). */}
       <UpsellHost />
       {/* "How did you hear about us?", once, on the path after the first cleared lesson (onboarding/HearHost.tsx). */}
       <HearHost onPath={route.kind === "tab" && route.tab === "pathway" && route.rest.length === 0} />
+      {/* "Want a 1-minute tour?" once for a new student, and the tour itself (tour/TourHost.tsx). */}
+      <TourHost onPath={route.kind === "tab" && route.tab === "pathway" && route.rest.length === 0} reducedMotion={reducedMotion} />
 
       {/* The side menu, and the sheets its rows open (app/ui/SideMenu.tsx). */}
       <SideMenu
@@ -619,6 +624,13 @@ export function Shell({ route, children }: { readonly route: Route; readonly chi
         onTool={setTool}
       />
       <ToolSheet tool={tool} onClose={() => setTool(null)} />
+      {/* Staff see the app as a student does, with a slide-out admin panel on the right edge (admin/AdminPanel.tsx).
+          The role is the server's profiles.role, the same one is_staff() reads. */}
+      {isStaffRole(role) ? (
+        <Suspense fallback={null}>
+          <AdminPanel route={route} />
+        </Suspense>
+      ) : null}
       {/* Pull down from the top of a page to search reagents, touch only (app/ui/PullToSearch.tsx). */}
       <PullToSearch enabled={!immersive && !menuOpen && !reagents && tool === null} reducedMotion={reducedMotion} onOpen={openReagents} />
       {reagents ? (

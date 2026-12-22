@@ -18,13 +18,13 @@
  * way, or if it fails to arrive, the sheet shows its plain body instead.
  *
  * The steps (wrapped, opening, revealed) and the ring's numbers are in
- * giftRevealModel.ts. The box is GiftReveal from src/components/ui
- * (fancy-ui, MIT); the ring of cards is GiftOrbit.tsx.
+ * giftRevealModel.ts. The box is Present.tsx, the same present an earned
+ * reward opens in (chest/ChestOpening.tsx); the ring of cards is GiftOrbit.tsx.
  */
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { GiftReveal, giftRevealTimeline } from "@/components/ui/fancy-gift-reveal";
 import { GiftOrbit } from "./GiftOrbit";
+import { Present, PresentWarmup, presentOpenMs } from "./Present";
 import { AUTO_OPEN_MS, GIFT_WRAP, nextPhase, ringSlots, type RevealEvent, type RevealPhase } from "./giftRevealModel";
 import type { Rarity } from "./shopModel";
 import "./giftReveal.css";
@@ -69,7 +69,7 @@ export default function PurchaseReveal({ item, reducedMotion, top, actions }: Pu
   const send = (event: RevealEvent) => setPhase((now) => nextPhase(now, event, reduced));
 
   // How long the box takes to open: the gift box's own timeline, so the ring and the box finish together.
-  const openMs = giftRevealTimeline("open", { reducedMotion: reduced }).total;
+  const openMs = presentOpenMs(reduced);
 
   // The closed box opens itself after a short wait; the opening step ends when the box has finished.
   useEffect(() => {
@@ -95,22 +95,21 @@ export default function PurchaseReveal({ item, reducedMotion, top, actions }: Pu
 
       <div ref={stageRef} className="gift-stage" data-phase={phase} style={{ height: size * 2.1 + 24, "--gift-size": `${size}px` } as CSSProperties}>
         {ringCards.length > 0 ? <GiftOrbit layer="back" cards={ringCards} radius={size * 1.05} durationMs={openMs} /> : null}
-        <GiftReveal
+        <Present
           className="gift-box"
           open={phase !== "wrapped"}
           onOpenChange={(next) => {
             if (next) send("open");
           }}
-          once
           size={size}
-          color={wrap.paper}
-          ribbonColor={wrap.ribbon}
-          glowColor={wrap.glow}
+          wrap={wrap}
           reducedMotion={reduced}
           label="Open the box"
         >
           <span className="gift-item">{item.art("gift-item-art")}</span>
-        </GiftReveal>
+        </Present>
+        {/* Plays the opening once, nearly invisible, so the GPU is ready before the real box opens (Present.tsx). */}
+        {phase === "wrapped" && !reduced ? <PresentWarmup wrap={wrap} size={size} /> : null}
         {ringCards.length > 0 ? <GiftOrbit layer="front" cards={ringCards} radius={size * 1.05} durationMs={openMs} /> : null}
       </div>
 

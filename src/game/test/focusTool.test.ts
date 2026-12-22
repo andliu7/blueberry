@@ -15,7 +15,7 @@ import { FocusProvider, useFocus } from "../tabs/focus/FocusProvider";
 import { FOCUS_KEY, resetFocusStoreForTests } from "../../lib/useFocusTimer";
 import { getFocusSession, resetFocusSessionForTests, setPlan } from "../../lib/focusSession";
 import { resetFocusShieldForTests } from "../../lib/focusShield";
-import FocusTab, { minuteProgress, ringProgress } from "../tabs/focus/FocusTab";
+import FocusTab, { minuteProgress, ringProgress, stepMinutes } from "../tabs/focus/FocusTab";
 import { labelForRoute } from "../../lib/useDocumentTitle";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -79,17 +79,61 @@ function mount(node: ReturnType<typeof createElement>) {
 }
 
 describe("the timer screen", () => {
-  it("opens on the clock, presets, the settings rows and one Start", () => {
+  it("opens on the clock, four presets, one Start and the blocking pill; the rest is behind the settings key (17 Dec)", () => {
     const m = mount(createElement(FocusTab));
     expect(m.host.querySelector("[role=timer]")?.textContent).toBe("25:00");
     const chips = [...m.host.querySelectorAll('[role=radiogroup] [role=radio]')].map((b) => b.textContent);
-    expect(chips).toEqual(["25 min", "50 min", "90 min", "No limit", "Custom"]);
+    expect(chips).toEqual(["25 min", "50 min", "90 min", "No limit"]);
     expect(m.host.querySelector('[role=radio][aria-checked="true"]')?.textContent).toBe("25 min");
+    // On the page itself: one row-like control, the blocking pill, which is the future door to weekly blocking.
     const rows = [...m.host.querySelectorAll("[data-focus-row]")].map((r) => r.getAttribute("data-focus-row"));
-    expect(rows.slice(0, 3)).toEqual(["Block apps", "Strict mode", "Schedule"]);
+    expect(rows).toEqual(["Block apps"]);
+    expect(m.host.querySelectorAll("[data-focus-block-entry]")).toHaveLength(1);
     expect(m.host.querySelector('[data-focus-row="Block apps"]')?.textContent).toContain("Blueberry only");
     expect(m.host.querySelectorAll("[data-focus-start]")).toHaveLength(1);
+    // One filled key on the screen.
+    expect(m.host.querySelectorAll(".btn3d--primary")).toHaveLength(1);
+    m.press("Session settings");
+    const sheet = m.host.querySelector("[role=dialog]")!;
+    const sheetRows = [...sheet.querySelectorAll("[data-focus-row]")].map((r) => r.getAttribute("data-focus-row"));
+    expect(sheetRows[0]).toBe("Strict mode");
+    expect(sheetRows.at(-1)).toBe("Schedule");
+    const strict = sheet.querySelector<HTMLButtonElement>('[data-focus-row="Strict mode"] [role=switch]')!;
+    expect(strict.getAttribute("aria-checked")).toBe("false");
+    act(() => strict.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true })));
+    expect(getFocusSession().plan.strict).toBe(true);
+    expect(strict.getAttribute("aria-checked")).toBe("true");
     m.unmount();
+  });
+
+  it("minus and plus beside the clock move the length by five minutes, and No limit hides them", () => {
+    const m = mount(createElement(FocusTab));
+    m.press("5 minutes more");
+    expect(m.host.querySelector("[role=timer]")?.textContent).toBe("30:00");
+    // A length no chip has: no chip is chosen.
+    expect(m.host.querySelector('[role=radio][aria-checked="true"]')).toBeNull();
+    m.press("5 minutes less");
+    m.press("5 minutes less");
+    expect(m.host.querySelector("[role=timer]")?.textContent).toBe("20:00");
+    m.press("No limit");
+    expect(m.host.querySelector("[data-focus-step]")).toBeNull();
+    expect(stepMinutes(5, -1)).toBe(5);
+    expect(stepMinutes(240, 1)).toBe(240);
+    expect(stepMinutes(23, 1)).toBe(25);
+    expect(stepMinutes(23, -1)).toBe(20);
+    m.unmount();
+  });
+
+  it("is one screen: the tab is the window's height less the header, and the ring is what gives way", () => {
+    const css = read("../tabs/focus/focus.css");
+    expect(css).toMatch(/\.focus-tab \{[^}]*height: calc\(100dvh - var\(--focus-top[^}]*\}/);
+    expect(css).toMatch(/\.focus-hero \{[^}]*flex: 1 1 0;[^}]*\}/);
+    // No sticky dock any more: nothing scrolls under it.
+    expect(css).not.toMatch(/\.focus-dock \{[^}]*position: sticky/);
+    // Bloom is the current berry, not the older flat mark.
+    const tab = read("../tabs/focus/FocusTab.tsx");
+    expect(tab).toContain('from "../../mascot/Berry"');
+    expect(tab).not.toContain("BlueberryMark");
   });
 
   it("a preset sets the one clock", () => {
@@ -223,7 +267,7 @@ describe("the timer screen", () => {
     const sheet = m.host.querySelector("[role=dialog]")!;
     expect(sheet.querySelector("[data-shield-note]")?.textContent).toContain("Blocking other apps works in the phone app.");
     expect(getFocusSession().plan.inAppAllow).not.toContain("feed");
-    const feed = [...sheet.querySelectorAll<HTMLInputElement>("input[role=switch]")].find((i) => i.closest("label")?.textContent?.includes("Feed"))!;
+    const feed = [...sheet.querySelectorAll<HTMLButtonElement>("[role=switch]")].find((i) => i.closest("label")?.textContent?.includes("Feed"))!;
     act(() => feed.click());
     expect(getFocusSession().plan.inAppAllow).toContain("feed");
     m.unmount();
@@ -231,6 +275,7 @@ describe("the timer screen", () => {
 
   it("the Schedule sheet saves a rule that reads as a sentence", () => {
     const m = mount(createElement(FocusTab));
+    m.press("Session settings");
     m.press("ScheduleOff");
     expect(m.host.querySelector("[data-schedule-preview]")?.textContent).toBe("Weekdays at 6:00 pm, 50 min");
     m.press("Save rule");
@@ -286,6 +331,8 @@ describe("no em dash in the focus files", () => {
       "../tabs/focus/focusQuote.ts",
       "../tabs/focus/focus.css",
       "../settings/FocusSetting.tsx",
+      "../../components/ui/slide-toggle.tsx",
+      "../../components/ui/slide-toggle.css",
       "../../components/FocusTimer.tsx",
       "../../components/focus-timer.css",
       "../../lib/useFocusTimer.ts",

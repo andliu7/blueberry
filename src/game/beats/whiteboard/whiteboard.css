@@ -1,12 +1,13 @@
 /*
- * The whiteboard page: the toolbar, the dotted board, the ink, and the
- * question's molecule, which is the top third on an upright phone and a small
- * floating copy on a sideways phone or any wide screen.
+ * The whiteboard page: the bars of keys, the dotted paper that zooms, the ink,
+ * the zoom buttons, and the question's molecule pinned where the question
+ * screen shows it.
  *
- * The page is one grid. Upright it stacks five rows: Close, Undo, Redo and
- * Save; the molecule; a bar to drag; the tools; the board. Wide, the first
- * four fold into one bar and the molecule leaves the grid to float over the
- * board.
+ * The page is one grid. On an upright phone it has three rows: Close, Undo,
+ * Redo and Save across the top; the paper; the tools along the bottom, under
+ * the thumb. Wide (a sideways phone, an iPad or a desktop) the keys fold into
+ * one bar across the top and the paper takes the rest. An iPad gets bigger
+ * keys.
  *
  * Loaded only with Whiteboard.tsx, which is itself loaded on demand.
  * Colours are the theme's own, so the board is right in day and night.
@@ -18,15 +19,11 @@
   z-index: 2000;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
-  /* 52px of bar plus the molecule's row make the top third of the screen to begin with.
-     Whiteboard.tsx sets the share as the student drags the bar under the molecule. */
-  grid-template-rows: 52px calc(var(--wb-mol, 33dvh) - 52px) 18px auto minmax(0, 1fr);
+  grid-template-rows: 56px minmax(0, 1fr) auto;
   grid-template-areas:
     "close history history save"
-    "mol mol mol mol"
-    "divider divider divider divider"
-    "tools tools tools tools"
-    "stage stage stage stage";
+    "stage stage stage stage"
+    "tools tools tools tools";
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   background: var(--bb-background);
   color: var(--bb-foreground);
@@ -44,7 +41,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* The bar: Close, the tools, Save                                      */
+/* The bars: Close, the tools, Undo and Redo, Save                      */
 /* ------------------------------------------------------------------ */
 
 .wb-close {
@@ -63,12 +60,13 @@
   touch-action: manipulation;
 }
 .wb-close:hover,
-.wb-key:hover:not(:disabled) {
+.wb-key:hover:not(:disabled),
+.wb-zoom button:hover:not(:disabled) {
   background: color-mix(in srgb, var(--bb-foreground) 8%, transparent);
 }
 .wb-close:active,
 .wb-key:active:not(:disabled),
-.wb-mol__tuck:active {
+.wb-zoom button:active:not(:disabled) {
   transform: translateY(2px);
 }
 
@@ -97,13 +95,19 @@
   box-shadow: 0 0 0 var(--bb-primary-edge);
 }
 
+/* Upright phone: the tools sit along the bottom, on the page's own colour, above the home bar. */
 .wb-tools {
   grid-area: tools;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 2px 8px 6px;
+  padding: 6px 8px 8px;
+  border-top: 1.5px solid var(--bb-border);
+}
+.wb[data-wide] .wb-tools {
+  padding: 4px 8px;
+  border-top: 0;
 }
 .wb-history {
   grid-area: history;
@@ -139,52 +143,83 @@
   background: color-mix(in srgb, var(--bb-primary) 16%, transparent);
   color: var(--bb-primary-ink);
 }
-.wb-key:disabled {
+.wb-key:disabled,
+.wb-zoom button:disabled {
   opacity: 0.38;
   cursor: default;
 }
 .wb-close:focus-visible,
 .wb-save:focus-visible,
 .wb-key:focus-visible,
-.wb-mol__tuck:focus-visible,
-.wb-mol__grow:focus-visible,
-.wb-divider:focus-visible {
+.wb-zoom button:focus-visible {
   outline: 3px solid var(--bb-ring);
   outline-offset: 2px;
 }
 
+/* iPad, upright or sideways: one bar across the top with keys sized for a finger, and a
+   little air around it. The pen and both erasers are the keys reached for most. */
+.wb[data-tablet] .wb-tools,
+.wb[data-tablet] .wb-history {
+  gap: 6px;
+  padding-block: 8px;
+}
+.wb[data-tablet] .wb-key {
+  flex-basis: 76px;
+  min-width: 60px;
+  min-height: 60px;
+  gap: 4px;
+  font-size: 0.8125rem;
+}
+.wb[data-tablet] .wb-key svg {
+  width: 26px;
+  height: 26px;
+}
+.wb[data-tablet] .wb-close {
+  width: 52px;
+  height: 52px;
+  margin-left: 12px;
+}
+.wb[data-tablet] .wb-save {
+  min-height: 52px;
+  margin-right: 16px;
+  padding: 0 24px;
+  font-size: 1.05rem;
+}
+
 /* ------------------------------------------------------------------ */
-/* The board                                                            */
+/* The paper                                                            */
 /* ------------------------------------------------------------------ */
 
+/* The dotted paper fills the screen edge to edge. Whiteboard.tsx sets how far apart the dots
+   are and where they start, so they spread and slide with the ink as the board zooms. */
 .wb-stage {
   grid-area: stage;
   position: relative;
   min-height: 0;
-  margin: 0 8px 8px;
-  border: 2px solid var(--bb-border);
-  border-radius: 16px;
-  /* The same dotted paper as the drill's pen pad. */
+  border-top: 1.5px solid var(--bb-border);
   background:
-    radial-gradient(circle, color-mix(in srgb, var(--bb-foreground) 14%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px,
+    radial-gradient(circle, color-mix(in srgb, var(--bb-foreground) 18%, transparent) 1.1px, transparent 1.6px) var(--wb-grid-x, 0) var(--wb-grid-y, 0) / var(--wb-grid, 20px) var(--wb-grid, 20px),
     var(--bb-card);
   overflow: hidden;
-  animation: wb-rise var(--bb-dur-enter, 320ms) var(--bb-ease-out, cubic-bezier(0.19, 1, 0.22, 1)) both;
+  animation: wb-paper var(--bb-dur-enter, 320ms) var(--bb-ease-out, cubic-bezier(0.19, 1, 0.22, 1)) both;
 }
-/* The board comes up from the bottom while the molecule flies up from its card. */
-@keyframes wb-rise {
+/* The paper fades in around the molecule, which stays exactly where it was on the question. */
+@keyframes wb-paper {
   from {
-    transform: translateY(35%);
+    opacity: 0;
   }
 }
 
+/* The ink sits above the pinned molecule, so an arrow can be drawn on top of it. */
 .wb-board {
   position: absolute;
+  z-index: 1;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  /* A finger on the board draws. It never scrolls, zooms or pulls the page. */
+  /* The board handles every finger itself: drawing, and two-finger moving and zooming. The browser
+     must not scroll, zoom or pull the page. */
   touch-action: none;
   cursor: crosshair;
   fill: var(--bb-foreground);
@@ -216,170 +251,92 @@
   fill: color-mix(in srgb, var(--bb-primary) 8%, transparent);
 }
 
+/* The first-time hint, low on the left, clear of the zoom buttons on the right. */
 .wb-hint {
   position: absolute;
-  inset-inline: 16px;
+  z-index: 2;
+  left: 16px;
+  right: 168px;
   bottom: 16px;
   margin: 0;
-  text-align: center;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
   color: var(--bb-muted-foreground);
   pointer-events: none;
+}
+
+/* Zoom out, the level (press to fit), zoom in: one outlined pill in the bottom right corner. */
+.wb-zoom {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border: 1.5px solid var(--bb-border);
+  border-radius: 9999px;
+  background: var(--bb-background);
+}
+.wb-zoom button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.wb-zoom__key {
+  width: 44px;
+}
+.wb-zoom__fit {
+  min-width: 56px;
+  padding: 0 6px;
+}
+.wb[data-tablet] .wb-zoom {
+  right: 20px;
+  bottom: 20px;
+}
+.wb[data-tablet] .wb-zoom button {
+  height: 52px;
+}
+.wb[data-tablet] .wb-zoom__key {
+  width: 52px;
 }
 
 /* ------------------------------------------------------------------ */
 /* The molecule                                                         */
 /* ------------------------------------------------------------------ */
 
-/* Upright: across the top third. */
+/* Pinned where the question screen shows it: Whiteboard.tsx copies that card's place and width.
+   It sits under the ink, and every pointer passes through it to the board. */
 .wb-mol {
-  grid-area: mol;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  padding: 0 8px 6px;
+  position: fixed;
+  z-index: 0;
   transform-origin: 0 0;
-}
-.wb-mol__paper {
-  display: flex;
-  width: 100%;
-  max-width: 560px;
-}
-.wb-mol__paper > * {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-/* The drawing grows to fill the row it has, less its caption and the card's own padding. */
-.wb .wb-mol .scheme__figure {
-  max-height: max(4.5rem, var(--wb-mol, 33dvh) - 52px - 4rem);
-}
-
-/* The bar under the molecule. It shows a short grip; the part that takes a finger
-   reaches up over the bottom of the molecule's row to make 44px. */
-.wb-divider {
-  grid-area: divider;
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  cursor: ns-resize;
-  touch-action: none;
-}
-.wb-divider::before {
-  content: "";
-  width: 44px;
-  height: 5px;
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--bb-border) 70%, transparent);
-}
-.wb-divider::after {
-  content: "";
-  position: absolute;
-  inset: -22px 0 -4px;
-}
-
-/* Wide: a floating copy, like the thumbnail a phone shows after a screenshot.
-   Outlined, not shadowed, as every card here is. Its width is set by Whiteboard.tsx
-   (the student can drag the corner); its height follows from the drawing. */
-.wb[data-wide] .wb-mol {
-  position: absolute;
-  top: 72px;
-  right: 20px;
-  z-index: 2;
-  display: block;
-  width: 280px;
-  padding: 0;
-  border: 2px solid var(--bb-border);
-  border-radius: 16px;
-  background: var(--scheme-paper, var(--bb-card));
-  overflow: hidden;
-  transition: transform var(--bb-dur-ui, 200ms) var(--bb-ease-ui, cubic-bezier(0.2, 0, 0, 1));
-}
-.wb[data-wide] .wb-mol[data-carrying] {
-  transition: none;
-}
-.wb[data-wide] .wb-mol__paper {
-  max-width: none;
-  cursor: grab;
-  touch-action: none;
-}
-.wb[data-wide] .wb-mol[data-carrying] .wb-mol__paper {
-  cursor: grabbing;
-}
-.wb[data-wide] .wb-mol__paper > * {
-  border-radius: 0;
-  box-shadow: none;
   pointer-events: none;
 }
-.wb[data-wide] .wb-mol .scheme__figure {
-  max-height: none;
+/* The same strip along the top that the question's card keeps for its draw button
+   (entry.css), so the molecule lands exactly where it was. */
+.wb .wb-mol > * {
+  margin: 0;
+  padding-top: 40px;
 }
 
-/* The two small keys on the floating copy: the arrow that tucks it away (top corner, on the
-   side facing the middle of the screen, so it is what stays out when tucked) and the corner
-   to drag for size. Each is a 44px target with a small picture. */
-.wb-mol__tuck,
-.wb-mol__grow {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--bb-muted-foreground);
-  touch-action: none;
-}
-.wb-mol__tuck {
-  top: 0;
-  left: 0;
-  cursor: pointer;
-}
-.wb-mol[data-side="left"] .wb-mol__tuck {
-  left: auto;
-  right: 0;
-}
-.wb-mol__tuck:hover,
-.wb-mol__grow:hover {
-  color: var(--bb-foreground);
-}
-/* Tucked, the arrow's strip gets a tint so it reads as a tab on the screen's edge. */
-.wb-mol[data-tucked] .wb-mol__tuck {
-  height: 100%;
-  background: color-mix(in srgb, var(--bb-foreground) 6%, var(--bb-card));
-}
-.wb-mol__grow {
-  right: 0;
-  bottom: 0;
-  cursor: nwse-resize;
-}
-.wb-mol__tuck:focus-visible,
-.wb-mol__grow:focus-visible {
-  outline-offset: -3px;
-}
-/* The arrow points the way the copy will go: out toward its side, or back in once tucked. */
-.wb-mol[data-side="left"] .wb-mol__tuck svg,
-.wb-mol[data-side="right"][data-tucked] .wb-mol__tuck svg {
-  transform: rotate(180deg);
-}
-.wb-mol[data-side="left"][data-tucked] .wb-mol__tuck svg {
-  transform: none;
-}
-
-/* Reduced motion: everything is simply in place. The molecule's flight is skipped in Whiteboard.tsx. */
+/* Reduced motion: everything is simply in place. */
 html[data-motion="reduced"] .wb-stage {
   animation: none;
-}
-html[data-motion="reduced"] .wb[data-wide] .wb-mol {
-  transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .wb-stage {
     animation: none;
-  }
-  .wb[data-wide] .wb-mol {
-    transition: none;
   }
 }

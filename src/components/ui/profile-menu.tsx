@@ -2,7 +2,9 @@ import type * as React from "react";
 import {
   CalendarDays,
   CreditCard,
+  KeyRound,
   LayoutGrid,
+  Plus,
   FileText,
   LogOut,
   Settings,
@@ -19,8 +21,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
 import type { Session } from "@/lib/useSession";
 import { roleLabel } from "@/lib/account";
+import { accountInitials, listKnownAccounts, switchToAccount } from "@/lib/knownAccounts";
 import { cn } from "@/lib/utils";
 
 /**
@@ -54,12 +58,17 @@ export function ProfileMenu({
   trigger: React.ReactElement;
 }) {
   const staff = session.role === "admin" || session.role === "owner";
+  // Other accounts used on this device, for switching (owner, 17 Dec 2026, after
+  // Notion's account sheet). Only emails and names are stored: lib/knownAccounts.ts.
+  const me = session.email.trim().toLowerCase();
+  const others = listKnownAccounts().filter((a) => a.email !== me);
 
   const menuItems: MenuItem[] = [
     // The way into the dashboard. The burger on the hub opens the column now,
     // which is a menu of destinations; this is the destination itself.
     { label: "Dashboard", href: "#/d", icon: <LayoutGrid className="size-4" /> },
     { label: "Profile", href: "#/d/profile", icon: <User className="size-4" /> },
+    { label: "Account settings", href: "#/d/account", icon: <KeyRound className="size-4" /> },
     {
       label: "Role",
       // `member` is the internal word; "Student" is what the person is.
@@ -156,12 +165,48 @@ export function ProfileMenu({
 
         <DropdownMenuSeparator />
 
+        {/* Switch and add account. Switching signs this account out and opens the
+            sign-in card with the other email filled in; nothing else is kept. */}
+        {others.map((account) => (
+          <DropdownMenuItem
+            key={account.email}
+            onSelect={() => switchToAccount(account.email, session.signOut)}
+            className="gap-2"
+            data-switch-to={account.email}
+          >
+            <span
+              aria-hidden
+              className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--bb-wash)] text-[0.65rem] font-bold text-[var(--bb-blue-ink)]"
+            >
+              {accountInitials(account)}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm">Switch to {account.name ?? account.email}</span>
+              {account.name && (
+                <span className="block truncate text-xs text-slate-500 dark:text-stone-400">{account.email}</span>
+              )}
+            </span>
+          </DropdownMenuItem>
+        ))}
+        <DropdownMenuItem onSelect={() => switchToAccount("", session.signOut)} className="gap-2" data-add-account>
+          <Plus className="size-4" />
+          Add another account
+        </DropdownMenuItem>
+
+        <DropdownMenuSeparator />
+
+        {/* Hold for two seconds to sign out (owner, 17 Dec 2026). The menu stays
+            open while you hold: selecting the item does nothing by itself, and
+            letting go early cancels. Space or Enter held down works too. */}
         <DropdownMenuItem
-          onSelect={session.signOut}
-          className="gap-2 bg-red-500/10 text-red-600 focus:bg-red-500/20 focus:text-red-700 dark:text-red-400 dark:focus:text-red-300"
+          asChild
+          onSelect={(event) => event.preventDefault()}
+          className="w-full gap-2 bg-red-500/10 text-red-600 focus:bg-red-500/20 focus:text-red-700 dark:text-red-400 dark:focus:text-red-300"
         >
-          <LogOut className="size-4" />
-          Sign out
+          <HoldToConfirm onConfirm={session.signOut}>
+            <LogOut className="size-4" />
+            <span className="flex-1 text-left">Hold to sign out</span>
+          </HoldToConfirm>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

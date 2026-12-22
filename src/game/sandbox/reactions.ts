@@ -12,6 +12,8 @@ import { REACTION_TABLE } from "./reactions.generated";
 import type { RxOutcome, RxPair, RxPiece, RxReagent, RxSpecies, RxSubstrate } from "./reactionTypes";
 import { gradeInchi, type DrawVerdict } from "./gradeInchi";
 import { matchSmilesIn, SmilesError } from "./smilesMatch";
+import { withStereoRule } from "../onboarding/stereoRule";
+import type { Figure, FigureBond, FigureLabel } from "../onboarding/figures";
 
 export type { RxOutcome, RxPair, RxPiece, RxReagent, RxSpecies, RxSubstrate } from "./reactionTypes";
 
@@ -473,7 +475,67 @@ export function buildScene(pair: RxPair, outcome: RxOutcome, productIndex = 0): 
   }
   const sRight = Math.max(...sp.map((p) => p.x + shiftS.x - GAP / 2));
   const rLeft = Math.min(...rp.map((p) => p.x + shiftR.x - GAP / 2));
-  return { atoms, bonds: [...bonds.values()], plusAt: { x: (sRight + rLeft) / 2, y: 0 } };
+  return sceneStereoRule({ atoms, bonds: [...bonds.values()], plusAt: { x: (sRight + rLeft) / 2, y: 0 } });
+}
+
+/**
+ * The owner's stereocentre rule (onboarding/stereoRule.ts) applied to the
+ * morph: no wedge or dash ends on a hydrogen. The generated species draw the
+ * stereocentre's H on a wedge (2-bromobutane + NaCN did), so each end of the
+ * morph is turned into a plain figure, put through withStereoRule, and the
+ * answer copied back: the H on the wedge and its bond go, and the wedge or
+ * dash moves to the heavy bond stereoRule picked, keeping the centre's hand.
+ * An H dropped at only one end fades like any atom that leaves or arrives.
+ */
+const RULE_PX = 44; // one scene unit in the figure's pixels, so its label sizes and tolerances fit
+export function sceneStereoRule(scene: Scene): Scene {
+  let atoms = [...scene.atoms];
+  let bonds = [...scene.bonds];
+  for (const side of ["from", "to"] as const) {
+    const at = new Map(atoms.flatMap((a) => (a[side] === null ? [] : [[a.key, { x: a[side]!.x * RULE_PX, y: -a[side]!.y * RULE_PX }] as const])));
+    const index: number[] = [];
+    const figBonds: FigureBond[] = [];
+    bonds.forEach((b, i) => {
+      const s = b[side];
+      const A = at.get(b.a);
+      const B = at.get(b.b);
+      if (s === null || A === undefined || B === undefined) return;
+      const [n, w] = s.wedge !== undefined && s.narrow === b.b ? [B, A] : [A, B];
+      // An aromatic bond counts as more than single, so stereoRule never turns it into a wedge.
+      const order = s.order === 1 ? 1 : s.order === 3 ? 3 : 2;
+      figBonds.push({ x1: n.x, y1: n.y, x2: w.x, y2: w.y, order, ...(s.wedge !== undefined ? { stereo: s.wedge === "dash" ? "hash" : "wedge" } : {}) });
+      index.push(i);
+    });
+    if (!figBonds.some((fb) => fb.stereo !== undefined)) continue;
+    // stereoRule finds an H by its letter just past a bond's wide end, drawn at the default size.
+    const labels: FigureLabel[] = atoms.flatMap((a) => (a.el === "H" && at.has(a.key) ? [{ x: at.get(a.key)!.x, y: at.get(a.key)!.y + 15 * 0.35, t: "H" }] : []));
+    const figure: Figure = { bonds: figBonds, labels };
+    const ruled = withStereoRule(figure);
+    if (ruled === figure) continue;
+    const spot = (x: number, y: number) => `${x.toFixed(1)},${y.toFixed(1)}`;
+    const keyAt = new Map([...at].map(([k, q]) => [spot(q.x, q.y), k]));
+    const out = new Map((ruled.bonds ?? []).map((fb) => [[spot(fb.x1, fb.y1), spot(fb.x2, fb.y2)].sort().join("|"), fb]));
+    const gone = new Set<string>();
+    figBonds.forEach((fb, j) => {
+      const i = index[j]!;
+      const b = bonds[i]!;
+      const now = out.get([spot(fb.x1, fb.y1), spot(fb.x2, fb.y2)].sort().join("|"));
+      if (now === undefined) {
+        // The bond to the H on the wedge: it and the H leave this end of the morph.
+        bonds[i] = { ...b, [side]: null };
+        for (const k of [b.a, b.b]) if (atoms.find((a) => a.key === k)?.el === "H") gone.add(k);
+        return;
+      }
+      if (now.stereo === fb.stereo && now.x1 === fb.x1 && now.y1 === fb.y1) return;
+      const narrow = keyAt.get(spot(now.x1, now.y1));
+      const { wedge: _w, narrow: _n, ...plain } = b[side]!;
+      bonds[i] = { ...b, [side]: now.stereo === undefined || narrow === undefined ? plain : { ...plain, wedge: now.stereo === "hash" ? "dash" : "wedge", narrow } };
+    });
+    atoms = atoms.map((a) => (gone.has(a.key) ? { ...a, [side]: null } : a));
+  }
+  atoms = atoms.filter((a) => a.from !== null || a.to !== null);
+  bonds = bonds.filter((b) => b.from !== null || b.to !== null);
+  return { ...scene, atoms, bonds };
 }
 
 function handOf(sp: RxSpecies, i: number): "R" | "S" | null {

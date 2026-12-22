@@ -97,3 +97,60 @@
 .dark {
   --arrow-ink: var(--bb-primary-bright);
 }
+
+/* Skeletal drawing on the trainer canvas (the sandbox trainer). The colour
+   roles come from render/mechanismColors.ts as custom properties on the
+   canvas root; the theme picks the day or night value here. */
+.push-skeletal {
+  --mech-lone-pair: var(--mech-lonePair-light);
+  --mech-pos: var(--mech-positive-light);
+  --mech-neg: var(--mech-negative-light);
+}
+.dark .push-skeletal {
+  --mech-lone-pair: var(--mech-lonePair-dark);
+  --mech-pos: var(--mech-positive-dark);
+  --mech-neg: var(--mech-negative-dark);
+}
+.push-skel__bonds line {
+  stroke: var(--bb-foreground);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+/* Stereo bonds: the wedge is a filled triangle, the hash thinner rungs, both in the bond ink. */
+.push-skel__bonds .push-skel__wedge {
+  fill: var(--bb-foreground);
+}
+.push-skel__bonds line.push-skel__rung {
+  stroke-width: 2.2;
+  stroke-linecap: butt;
+}
+.push-skel__label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  fill: var(--bb-foreground);
+}
+/* Element letters in the mechanism player's inks (cards/wheel/mechanism.css). */
+.push-skel__ink-O { fill: #c2412f; }
+.push-skel__ink-N { fill: var(--bb-primary-bright); }
+.push-skel__ink-Br { fill: #9a4a24; }
+.dark .push-skel__ink-O { fill: #f07a68; }
+.dark .push-skel__ink-Br { fill: #d98b5f; }
+.push-skel__charge circle {
+  fill: var(--workbench, var(--bb-card));
+  stroke-width: 2;
+}
+.push-skel__charge path {
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.push-skel__charge[data-sign="pos"] circle,
+.push-skel__charge[data-sign="pos"] path { stroke: var(--mech-pos); }
+.push-skel__charge[data-sign="neg"] circle,
+.push-skel__charge[data-sign="neg"] path { stroke: var(--mech-neg); }
+.push-skel__delta {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 800;
+}
+.push-skel__delta[data-sign="pos"] { fill: var(--mech-pos); }
+.push-skel__delta[data-sign="neg"] { fill: var(--mech-neg); }

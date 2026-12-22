@@ -264,3 +264,70 @@ export function spillFlight(vx: number, vy: number, floor: number): { readonly f
     firstHit: firstHit === null ? t : firstHit,
   };
 }
+
+/** A point on screen, in px. */
+export interface ScreenPoint {
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Where the box meets the ground: its left corner, the front corner nearest the student, and its right corner. */
+export interface BoxFoot {
+  readonly left: ScreenPoint;
+  readonly front: ScreenPoint;
+  readonly right: ScreenPoint;
+}
+
+/**
+ * The box's foot, from the on-screen boxes of its four outside walls.
+ *
+ * The present stands corner-on, turned in 3D. The browser's box around each
+ * turned wall reaches the wall's lowest point, so: the two walls that reach
+ * lowest are the front pair, and they meet at the front corner; the wall at
+ * the far left ends at the left corner, the one at the far right at the right
+ * corner. The front corner is not under the middle of the box (the box is
+ * turned), which is why this is read and not assumed.
+ *
+ * Null when the walls are not there to read (the box not drawn yet, or a test page).
+ */
+export function boxFootFromWalls(walls: readonly { readonly left: number; readonly right: number; readonly bottom: number }[]): BoxFoot | null {
+  const drawn = walls.filter((w) => w.right > w.left);
+  if (drawn.length < 3) return null;
+  const lowest = Math.max(...drawn.map((w) => w.bottom));
+  const front = drawn.filter((w) => w.bottom >= lowest - 2).sort((a, b) => a.left - b.left);
+  if (front.length < 2) return null;
+  const a = front[0]!;
+  const b = front[front.length - 1]!;
+  const cornerX = (a.right + b.left) / 2;
+  const back = drawn.filter((w) => w.bottom < lowest - 2);
+  const leftmost = Math.min(...drawn.map((w) => w.left));
+  const rightmost = Math.max(...drawn.map((w) => w.right));
+  // A back wall's lowest point is where it meets a front wall, at the box's side corner.
+  const leftBack = back.find((w) => w.left <= leftmost + 2);
+  const rightBack = back.find((w) => w.right >= rightmost - 2);
+  return {
+    left: { x: leftmost, y: leftBack?.bottom ?? lowest },
+    front: { x: cornerX, y: lowest },
+    right: { x: rightmost, y: rightBack?.bottom ?? lowest },
+  };
+}
+
+/** Reads the box's foot off the page: the outside walls of the present under `root`. */
+export function readBoxFoot(root: Element | null): BoxFoot | null {
+  if (root === null) return null;
+  const walls = [...root.querySelectorAll(".gr-body .gr-face--out")].map((el) => el.getBoundingClientRect());
+  return boxFootFromWalls(walls);
+}
+
+/**
+ * A point along the box's foot, `across` from 0 (left corner) through the front
+ * corner to 1 (right corner), lifted `lift` px off the ground line so dust sits
+ * on the grass just in front of the walls, not on them.
+ */
+export function footPoint(foot: BoxFoot, across: number, lift = 3): ScreenPoint {
+  const x = foot.left.x + (foot.right.x - foot.left.x) * Math.min(1, Math.max(0, across));
+  const [p, q] = x <= foot.front.x ? [foot.left, foot.front] : [foot.front, foot.right];
+  const span = q.x - p.x;
+  const y = span <= 0 ? q.y : p.y + ((x - p.x) / span) * (q.y - p.y);
+  return { x, y: y - lift };
+}

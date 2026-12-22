@@ -6,6 +6,12 @@
  *   electronPoor  a cation or an electron-poor center: orange red
  *   target        the carbon an attack is aimed at: yellow (a deep gold by
  *                 day, because a light yellow cannot be seen on white paper)
+ *   positive      a + formal charge and a delta plus (owner, 16 Dec 2026:
+ *                 every problem with charges shows them coloured). The same
+ *                 shade as electronPoor, because a + centre is electron poor
+ *   negative      a minus formal charge and a delta minus: teal, so it reads
+ *                 apart from the lone pairs' blue and the plus's orange. The
+ *                 hue is Claude's pick, not the owner's; change it here
  *
  * Each role has one value per theme. Every value must clear 3 to 1 against
  * the paper a figure is drawn on (WCAG 1.4.11, graphics), in its own theme:
@@ -18,6 +24,8 @@
  *   lonePair      #1e3a8a  10.36 and 10.00   #93b4ff  7.80 and 6.13
  *   electronPoor  #d9480f   4.30 and  4.15   #ff8a4c  6.86 and 5.40
  *   target        #b07d00   3.63 and  3.51   #facc15  10.47 and 8.23
+ *   positive      as electronPoor
+ *   negative      #0f766e   5.47 and  5.29   #2dd4bf   8.61 and 6.77  (17 Dec 2026)
  *
  * HOW A PLAYER USES THEM: mechanismColorVars() gives both themes' values as
  * custom properties on the player's root element, and the player's stylesheet
@@ -27,7 +35,7 @@
  * Pure: no React, no DOM.
  */
 
-export type MechanismRole = "lonePair" | "electronPoor" | "target";
+export type MechanismRole = "lonePair" | "electronPoor" | "target" | "positive" | "negative";
 
 /** One color per theme. */
 export interface ThemedColor {
@@ -40,6 +48,8 @@ export const MECHANISM_COLORS: Readonly<Record<MechanismRole, ThemedColor>> = {
   lonePair: { light: "#1e3a8a", dark: "#93b4ff" },
   electronPoor: { light: "#d9480f", dark: "#ff8a4c" },
   target: { light: "#b07d00", dark: "#facc15" },
+  positive: { light: "#d9480f", dark: "#ff8a4c" },
+  negative: { light: "#0f766e", dark: "#2dd4bf" },
 };
 
 /** The papers a mechanism figure is drawn on, per theme: the card (theme.css) and the lesson figure paper. */

@@ -1,12 +1,13 @@
 /**
- * Saved chests, on the Me tab (owner, 20 Oct: saved chests stack in an
+ * Saved presents, on the Me tab (owner, 20 Oct: saved rewards stack in an
  * inventory and open one by one or all at once). Every number is the
- * economy's: `economy.chests.saved`, oldest first.
+ * economy's: `economy.chests.saved`, oldest first. The economy calls them
+ * chests; a student reads presents (17 Dec, d117).
  */
 import type { SavedChest } from "@blueberry/economy";
 import { progress } from "../app/progress";
 import { Press } from "../app/ui/Press";
-import { ChestArt } from "./ChestArt";
+import { PresentArt } from "../shop/PresentArt";
 import { CHEST_COPY, openAll, openSaved, playChest } from "./chestFlow";
 
 export function ChestInventory({ saved, className = "" }: { readonly saved: readonly SavedChest[]; readonly className?: string }) {
@@ -21,25 +22,25 @@ export function ChestInventory({ saved, className = "" }: { readonly saved: read
     });
   };
   const openEvery = () => {
-    playChest({ detail: `From ${count} chests`, open: () => openAll(progress) });
+    playChest({ detail: `From ${count} presents`, open: () => openAll(progress) });
   };
 
   return (
     <section className={`me-card chest-inv ${className}`} aria-labelledby="me-chests-title" data-chests-saved={count}>
       <h2 id="me-chests-title" className="me-h2">
-        Chests
+        Presents
       </h2>
       <div className="chest-inv__row">
         <span className="chest-inv__art" aria-hidden>
-          <ChestArt />
+          <PresentArt />
           {count > 1 ? <span className="chest-inv__count">{count}</span> : null}
         </span>
         <p className="chest-inv__line">
           {count === 0
-            ? "No chests saved. Finish a daily quest to earn one."
+            ? "No presents saved. Finish a daily quest to earn one."
             : count === 1
               ? `Your ${CHEST_COPY[oldest!.source].title.toLowerCase()} is waiting.`
-              : `${count} chests saved.`}
+              : `${count} presents saved.`}
         </p>
       </div>
       {count > 0 ? (

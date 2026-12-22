@@ -160,8 +160,9 @@ export const FLAGGED_TABS: readonly TabDefinition[] = Object.freeze(
 /** "focus" stays a ToolId so ToolSheet can still host it; since 1 Dec it is a tab, not a tools-menu row. */
 export type ToolId = "periodic" | "search" | "focus" | "spectra";
 
-/** The sandbox's two modes: build and inspect one molecule, or react two. */
-export type SandboxMode = "molecule" | "react";
+/** The sandbox's three modes: build and inspect one molecule, react two, or push a mechanism's arrows. */
+export type SandboxMode = "molecule" | "react" | "mechanism";
+const SANDBOX_MODES: ReadonlySet<string> = new Set<SandboxMode>(["molecule", "react", "mechanism"]);
 
 export type Route =
   | { readonly kind: "tab"; readonly tab: TabId; readonly rest: readonly string[] }
@@ -193,7 +194,9 @@ export type Route =
   /**
    * The sandbox (gauntlet 30 Nov): "#/app/sandbox" opens molecule mode,
    * "#/app/sandbox/molecule/menthol" one molecule, "#/app/sandbox/react" and
-   * "#/app/sandbox/react/<id>" reaction mode. A full screen page like the
+   * "#/app/sandbox/react/<id>" reaction mode, "#/app/sandbox/mechanism" and
+   * "#/app/sandbox/mechanism/<id>" the arrow-pushing trainer (17 Dec 2026,
+   * sandbox-reaction-trainer.md section 4.1). A full screen page like the
    * glossary, so the five-tab bar stays five; the owner's 15 Nov plan is for it
    * to take Train's place in the bar, which is a later, owner-approved swap.
    */
@@ -267,8 +270,9 @@ export function parseHash(hash: string): Route {
   if (head === "shop") return { kind: "tab", tab: "pathway", rest: ["shop"] };
   if (head === "mistakes") return { kind: "mistakes" };
   if (head === "sandbox") {
-    const mode: SandboxMode = parts[1] === "react" ? "react" : "molecule";
-    return { kind: "sandbox", mode, id: parts[1] === "react" || parts[1] === "molecule" ? (parts[2] ?? null) : null };
+    const named = parts[1] !== undefined && SANDBOX_MODES.has(parts[1]);
+    const mode: SandboxMode = named ? (parts[1] as SandboxMode) : "molecule";
+    return { kind: "sandbox", mode, id: named ? (parts[2] ?? null) : null };
   }
   if (head === "admin") return { kind: "admin", node: parts[1] ?? null };
   if (head === "pro") return { kind: "pro", step: parts[1] ?? "offer" };

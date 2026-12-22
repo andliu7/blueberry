@@ -27,6 +27,8 @@
  * from the Supabase tables profiles, progress_events, analytics_events and entitlements
  * (in adminHomeLive.ts) and are never written from here.
  */
+import { Moon, Sun } from "lucide-react";
+import { adminThemeClass, useAdminTheme } from "./adminTheme";
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
 import { getSupabase } from "@/lib/supabase";
@@ -49,6 +51,7 @@ import { EMPTY_COPY, EmptyValue, ExampleWash, LiveBadge, SOURCES, SourceNote, ty
 import "./adminHome.css";
 import "./adminHomeExtra.css";
 import "./adminHomeDesk.css";
+import "./adminPanel.css";
 
 // The date picker and the Tasks card are fetched only when they are needed.
 const Calendar = lazy(() => import("@/components/ui/calendar").then((m) => ({ default: m.Calendar })));
@@ -196,6 +199,7 @@ interface NavItem {
  * `current` is the id of the page being shown. `onPage` is accepted but nothing reads it.
  */
 export function SideNav({ current = "home" }: { current?: string; onPage?: readonly string[] }) {
+  const { theme: adminTheme, toggle: toggleTheme } = useAdminTheme();
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem("bb-admin-nav") === "collapsed";
@@ -292,6 +296,11 @@ export function SideNav({ current = "home" }: { current?: string; onPage?: reado
       {group("Overview", overview, "pages")}
       {/* "On this page" jumps removed (owner, 2 Dec 2026): "it clutters and is confusing when it disappears". */}
       {group("Account", account, "account")}
+      {/* The admin's own dark mode (adminTheme.ts): only the admin pages and panel turn dark. */}
+      <button type="button" className="ah-nav__hide ah-nav__theme" aria-pressed={adminTheme === "dark"} onClick={toggleTheme} title={collapsed ? "Dark mode" : undefined}>
+        {adminTheme === "dark" ? <Sun className="ah-icon" aria-hidden /> : <Moon className="ah-icon" aria-hidden />}
+        <span className="ah-nav__text">Dark mode</span>
+      </button>
       <button type="button" className="ah-nav__hide" aria-pressed={collapsed} onClick={toggle}>
         <Icon name="chevrons" />
         <span className="ah-nav__text">{collapsed ? "Show menu" : "Hide menu"}</span>
@@ -876,6 +885,7 @@ const REFRESH_MS = 30_000;
 
 /** The page. `data` is only passed in by tests; normally the figures are read live. */
 export default function AdminHome({ data: injected }: { readonly data?: AdminHomeData }) {
+  const { theme: adminTheme } = useAdminTheme();
   // The greeting names whoever is signed in (profiles.display name), not a fixed person:
   // two more staff are on the roster. With no name read it is just the greeting.
   const { profileName } = useAuth();
@@ -924,7 +934,7 @@ export default function AdminHome({ data: injected }: { readonly data?: AdminHom
     document.getElementById("ah-tasks")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
   };
   return (
-    <div className="ah">
+    <div className={`ah${adminThemeClass(adminTheme)}`} data-admin-theme={adminTheme}>
       <SideNav current="home" onPage={empty ? [] : undefined} />
       <main className="ah-main" id="ah-main">
         <header className="ah-hello">
@@ -1011,8 +1021,9 @@ export default function AdminHome({ data: injected }: { readonly data?: AdminHom
 
 /** The dashboard's frame (sidebar that hides, plus the page) around any other admin page. */
 export function AdminShell({ current, children }: { current: string; children: React.ReactNode }) {
+  const { theme: adminTheme } = useAdminTheme();
   return (
-    <div className="ah">
+    <div className={`ah${adminThemeClass(adminTheme)}`} data-admin-theme={adminTheme}>
       <SideNav current={current} />
       <main className="ah-main" id="ah-main">
         {children}

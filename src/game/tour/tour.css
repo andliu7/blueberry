@@ -1,0 +1,319 @@
+/* The first-session tour: the ask, the spotlight and the coach card.
+   Above the bar, the header, the side menu and the hear card; below the coin
+   stream, which is a celebration and never waits on a tour. */
+
+.tour-root {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  pointer-events: none;
+}
+
+/* A clear layer that swallows taps on the page behind while a stop is up. */
+.tour-catch {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.tour-scrim {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, #0b1030 55%, transparent);
+  pointer-events: auto;
+  animation: tour-fade 200ms ease-out both;
+}
+
+/* Several lit windows at once (the rail's Shop and Settings): one dimmed
+   sheet with a hole per control, and the same blue ring round each hole. */
+.tour-spots {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.tour-spots__dim {
+  fill: color-mix(in srgb, #0b1030 55%, transparent);
+}
+.tour-spots__ring {
+  fill: none;
+  stroke: var(--bb-primary);
+  stroke-width: 3;
+}
+
+/* The lit window: the control shows through, everything around it dims.
+   The ring is the primary blue so it reads as "this one" on any ground. */
+.tour-spot {
+  position: fixed;
+  border-radius: 1.125rem;
+  box-shadow:
+    0 0 0 3px var(--bb-primary),
+    0 0 0 9px color-mix(in srgb, var(--bb-primary) 28%, transparent),
+    0 0 0 200vmax color-mix(in srgb, #0b1030 55%, transparent);
+  transition:
+    top 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------- the ask -- */
+
+.tour-offer {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(24rem, calc(100vw - 1.5rem));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border-radius: 1.5rem;
+  border: 2px solid var(--bb-foreground);
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  box-shadow: 0 5px 0 0 var(--bb-foreground);
+  pointer-events: auto;
+  animation: tour-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (min-width: 768px) {
+  .tour-offer {
+    bottom: auto;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    animation-name: tour-pop;
+  }
+}
+.tour-offer__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+/* Bloom's speech bubble, its tail pointing up at Bloom. */
+.tour-bubble {
+  position: relative;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  border: 2px solid var(--bb-border);
+  background: var(--bb-card);
+  text-align: center;
+}
+.tour-bubble--up::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--bb-card);
+  border-left: 2px solid var(--bb-border);
+  border-top: 2px solid var(--bb-border);
+}
+
+/* ------------------------------------------------------------ the card -- */
+
+.tour-card {
+  position: fixed;
+  width: min(22rem, calc(100vw - 1.5rem));
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem 1rem;
+  border-radius: 1.25rem;
+  border: 2px solid var(--bb-foreground);
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  box-shadow: 0 5px 0 0 var(--bb-foreground);
+  pointer-events: auto;
+  transition:
+    top 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: tour-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The nub: a small diamond on the side that faces the lit control. */
+.tour-card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--bb-card);
+  border: 2px solid var(--bb-foreground);
+  display: none;
+}
+.tour-card[data-nub="bottom"]::after {
+  display: block;
+  bottom: -9px;
+  left: calc(var(--tour-nub, 50%) - 7px);
+  transform: rotate(45deg);
+  border-left: 0;
+  border-top: 0;
+}
+.tour-card[data-nub="top"]::after {
+  display: block;
+  top: -9px;
+  left: calc(var(--tour-nub, 50%) - 7px);
+  transform: rotate(45deg);
+  border-right: 0;
+  border-bottom: 0;
+}
+.tour-card[data-nub="left"]::after {
+  display: block;
+  left: -9px;
+  top: calc(var(--tour-nub, 50%) - 7px);
+  transform: rotate(45deg);
+  border-right: 0;
+  border-top: 0;
+}
+
+.tour-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.tour-card__berry {
+  flex: none;
+}
+.tour-card__words {
+  flex: 1;
+  min-width: 0;
+}
+.tour-count {
+  margin: 0;
+  font: 800 0.75rem var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bb-muted-foreground);
+}
+.tour-title {
+  margin: 0;
+  font: 900 1.1875rem/1.2 var(--font-display);
+  color: inherit;
+}
+.tour-body {
+  margin: 0;
+  font-size: 0.9875rem;
+  line-height: 1.45;
+  color: var(--bb-card-foreground);
+}
+.tour-bubble .tour-body {
+  margin-top: 0.25rem;
+  color: var(--bb-muted-foreground);
+}
+
+.tour-close {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.375rem -0.5rem 0 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  cursor: pointer;
+}
+.tour-close:hover {
+  background: var(--bb-muted);
+}
+
+.tour-dots {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tour-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--bb-border);
+  transition: width 200ms ease-out, background-color 200ms ease-out;
+}
+.tour-dot[data-done] {
+  background: color-mix(in srgb, var(--bb-primary) 45%, var(--bb-border));
+}
+.tour-dot[data-on] {
+  width: 1.25rem;
+  background: var(--bb-primary);
+}
+
+.tour-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tour-card__spacer {
+  flex: 1;
+}
+
+/* A quiet text button, 44px tall, for the way out. */
+.tour-link {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  font: 800 0.9375rem var(--font-display);
+  cursor: pointer;
+}
+.tour-link:hover {
+  color: var(--bb-foreground);
+}
+.tour-link:focus-visible,
+.tour-close:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+
+@keyframes tour-fade {
+  from { opacity: 0; }
+}
+@keyframes tour-rise {
+  from { opacity: 0; transform: translate(-50%, 1.5rem); }
+}
+@keyframes tour-pop {
+  from { opacity: 0; transform: scale(0.96); }
+}
+@media (min-width: 768px) {
+  @keyframes tour-pop-centre {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+  }
+  .tour-offer {
+    animation-name: tour-pop-centre;
+  }
+}
+
+/* Reduced motion, from the OS or the site's own switch: nothing glides or pops. */
+.tour-root[data-reduced-motion] .tour-spot,
+.tour-root[data-reduced-motion] .tour-card,
+.tour-root[data-reduced-motion] .tour-dot {
+  transition: none;
+}
+.tour-root[data-reduced-motion] .tour-scrim,
+.tour-root[data-reduced-motion] .tour-offer,
+.tour-root[data-reduced-motion] .tour-card {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-spot,
+  .tour-card,
+  .tour-dot {
+    transition: none;
+  }
+  .tour-scrim,
+  .tour-offer,
+  .tour-card {
+    animation: none;
+  }
+}

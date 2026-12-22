@@ -80,7 +80,9 @@ import { StepStrip } from "./StepStrip";
 import { gradeBranch, stripNodes, type BranchVerdict } from "./forkModel";
 import type { RecordedStep } from "./screenModel";
 import { curvedArrowsFor, type TrainerQuestion } from "./question";
+import { arrangeForStage, type StageSize } from "./stageArrange";
 import { annotateScene, sceneTargets } from "./screenLayout";
+import { hintChipLabel, hintRung, MAX_HINT_LEVEL, type HintLevel } from "./hintLadder";
 import {
   availableControls,
   checkGraded,
@@ -116,7 +118,36 @@ export interface TrainerScreenProps {
   readonly berryState?: BerryState;
   /** The learner's first resonance berry: open on the mind-blown face instead of the peek. */
   readonly mindBlown?: boolean;
+  /*
+   * The sandbox reaction trainer's options (design: sandbox-reaction-trainer.md,
+   * section 5.2). Every one is optional and every existing caller passes none,
+   * so nothing else changes.
+   */
+  /** Overrides the kind's arrow rule: the sandbox draws curved arrows (owner, 16 Dec 2026). */
+  readonly curvedArrows?: boolean;
+  /** Skeletal structures on the canvas, and nothing at rest that points at the answer. */
+  readonly skeletal?: boolean;
+  /** False keeps misses out of the mistake journal (the sandbox is practice). Default true. */
+  readonly recordMistakes?: boolean;
+  /** Called the moment a step is won, with its index, so the host can play that step in its player. */
+  readonly onStepWon?: (stepIndex: number) => void;
+  /** When present, a Watch chip sits beside Continue on a won step and calls this with the step's index. */
+  readonly onWatch?: (stepIndex: number) => void;
+  /**
+   * When present, a Hint chip climbs the ladder (hintLadder.ts: a nudge, the atom ringed, the arrow drawn faint)
+   * and its last press calls this with the step's index, so the host can play the step instead (the sandbox).
+   */
+  readonly onGiveUp?: (stepIndex: number) => void;
+  /**
+   * The sandbox's filled stage (stageArrange.ts): the species are stacked when that draws them bigger, the view
+   * box follows the atoms on screen, the step's wedges and hashes are drawn, and the reagent pill moves into the
+   * card's top edge so the canvas, not the chrome, takes the height.
+   */
+  readonly fill?: boolean;
 }
+
+/** Room the reagent pill takes at the top of a filled bench, px. */
+const FILL_PILL_ROOM = 52;
 
 /**
  * Where Bloom looks once an arrow is down. The berry stands at the canvas's
@@ -144,7 +175,22 @@ const WIN_HOLD_MS = 2500;
 /** Under reduced motion: how long the green arrows hold before the cut to the product. */
 const REDUCED_HOLD_MS = 1000;
 
-export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onSolved, reducedMotion = false, berryState, mindBlown = false }: TrainerScreenProps) {
+export function TrainerScreen({
+  question,
+  stepIndex: startIndex = 0,
+  onExit,
+  onSolved,
+  reducedMotion = false,
+  berryState,
+  mindBlown = false,
+  curvedArrows: curvedOverride,
+  skeletal = false,
+  recordMistakes = true,
+  onStepWon,
+  onWatch,
+  onGiveUp,
+  fill = false,
+}: TrainerScreenProps) {
   const lastIndex = question.steps.length - 1;
   const [stepIndex, setStepIndex] = useState(() => Math.min(Math.max(0, startIndex), lastIndex));
   const current = question.steps[stepIndex];
@@ -181,16 +227,31 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
   // subscribes to the settings store, so a change on the Me tab reaches an
   // open screen without a reload.
   const arrowStyle = useSyncExternalStore(arrowStyleSetting.subscribe, arrowStyleSetting.getSnapshot, arrowStyleSetting.getSnapshot);
-  const presentation = arrowPresentation(arrowStyle, curvedArrowsFor(question.kind));
+  const kindCurved = curvedOverride ?? curvedArrowsFor(question.kind);
+  const presentation = arrowPresentation(arrowStyle, kindCurved);
   const curvedArrows = presentation.curvedRecord;
 
-  const scene = useMemo(
-    () => buildStepScene(step, layoutState(step.from, played.fromHints), layoutState(step.to, played.toHints)),
-    [step, played.fromHints, played.toHints],
+  // The filled stage's drawing area in px, measured at rest (never while a verdict holds the bench), so the
+  // species are laid out for the box they are drawn in. Null until measured, and always null without `fill`.
+  const [stageSize, setStageSize] = useState<StageSize | null>(null);
+  const hintsFor = useCallback(
+    (entry: { readonly step: MechanismStep; readonly fromHints: TrainerQuestion["steps"][number]["fromHints"]; readonly toHints: TrainerQuestion["steps"][number]["toHints"] }) =>
+      fill && stageSize !== null
+        ? arrangeForStage(entry.step.from, entry.step.to, entry.fromHints, entry.toHints, stageSize)
+        : { fromHints: entry.fromHints, toHints: entry.toHints },
+    [fill, stageSize],
   );
+  const scene = useMemo(() => {
+    const hints = hintsFor(played);
+    return buildStepScene(step, layoutState(step.from, hints.fromHints), layoutState(step.to, hints.toHints));
+  }, [step, played, hintsFor]);
   const stepScenes = useMemo(
-    () => question.steps.map((entry) => buildStepScene(entry.step, layoutState(entry.step.from, entry.fromHints), layoutState(entry.step.to, entry.toHints))),
-    [question],
+    () =>
+      question.steps.map((entry) => {
+        const hints = hintsFor(entry);
+        return buildStepScene(entry.step, layoutState(entry.step.from, hints.fromHints), layoutState(entry.step.to, hints.toHints));
+      }),
+    [question, hintsFor],
   );
   const annotations = useMemo(() => annotateScene(scene, "from"), [scene]);
   const toAnnotations = useMemo(() => annotateScene(scene, "to"), [scene]);
@@ -260,6 +321,19 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
   );
   useEffect(() => setMissedDrop(false), [step, epoch]);
 
+  // The hint ladder. Keyed on the step, the redraw and the arrow count: a new arrow starts its own ladder.
+  const [hint, setHint] = useState<{ readonly key: string; readonly level: HintLevel }>({ key: "", level: 0 });
+  const hintKey = `${stepIndex}:${chosenRoute ?? ""}:${epoch}:${mechanism.arrows.length}`;
+  const hintLevel: HintLevel = onGiveUp !== undefined && hint.key === hintKey ? hint.level : 0;
+  const rung = hintRung(hintLevel, step, mechanism.arrows);
+  const onHint = () => {
+    if (hintLevel >= MAX_HINT_LEVEL) {
+      onGiveUp?.(stepIndex);
+      return;
+    }
+    setHint({ key: hintKey, level: (hintLevel + 1) as HintLevel });
+  };
+
   useEffect(() => {
     if (EXPOSE_STORE) window.__pilotStore = store;
   }, [store]);
@@ -295,6 +369,22 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
   const benchRef = useRef<HTMLElement>(null);
   // The bench's height at rest, in px; a ref because reading it must not re-render.
   const benchHeight = useRef<number | null>(null);
+  const holdRef = useRef(false);
+  useLayoutEffect(() => {
+    const bench = benchRef.current;
+    if (!fill || bench === null) return;
+    const read = () => {
+      if (holdRef.current) return;
+      const widthPx = Math.round(bench.clientWidth);
+      const heightPx = Math.max(0, Math.round(bench.clientHeight) - FILL_PILL_ROOM);
+      setStageSize((old) => (old !== null && old.widthPx === widthPx && old.heightPx === heightPx ? old : { widthPx, heightPx }));
+    };
+    read();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(read);
+    ro.observe(bench);
+    return () => ro.disconnect();
+  }, [fill]);
   const [rowsHeight, setRowsHeight] = useState(0);
   useLayoutEffect(() => {
     const rows = rowsRef.current;
@@ -377,7 +467,7 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
 
   const onCheck = () => {
     setChecks((n) => n + 1);
-    const result = gradeDrawing(step, mechanism.arrows);
+    const result = gradeDrawing(step, mechanism.arrows, route !== null ? route.symmetry : current.symmetry);
     if (fork !== undefined && route !== null) {
       // The second grade. Right arrows on a route the conditions do not
       // favour is not a win and not an invalid drawing: it is a named cause,
@@ -401,6 +491,7 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
     setModel(outcome.state);
     if (outcome.justWon) {
       setVerdict(null);
+      onStepWon?.(stepIndex);
       // The student's own arrows, green, are the win's first beat, held at
       // full for 2.5 s before the bond change plays (critics measured them
       // readable for 300 ms, then 1.4 s; 2.5 s is the round four floor).
@@ -428,7 +519,7 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
     // own id, and the last arrow is the one the grader found wanting.
     const last = mechanism.arrows[mechanism.arrows.length - 1];
     if (result.kind === "invalid") {
-      if (last !== undefined) {
+      if (last !== undefined && recordMistakes) {
         saveMistake({ reactionId: step.id, arrowKey: arrowKey(last), verdict: "invalid", causeId: result.cause, distractorMatched: matchDistractor(step, last) !== null, at: new Date().toISOString() });
       }
       look("wrong");
@@ -438,7 +529,7 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
         if (typeof navigator.vibrate === "function") navigator.vibrate([24, 60, 24]);
       });
     } else if (result.kind === "not_requested") {
-      if (last !== undefined) {
+      if (last !== undefined && recordMistakes) {
         saveMistake({ reactionId: step.id, arrowKey: arrowKey(last), verdict: "not_requested", causeId: null, distractorMatched: matchDistractor(step, last) !== null, at: new Date().toISOString() });
       }
       look("nearMiss");
@@ -575,11 +666,25 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
   // measured while no verdict is up, and while one is, the canvas keeps that
   // height pinned to the top of the bench: the extra room stays empty.
   const holdBench = sheet !== null || won;
+  holdRef.current = holdBench;
   useLayoutEffect(() => {
     if (!holdBench && benchRef.current !== null) benchHeight.current = benchRef.current.clientHeight;
   });
   // The strip spans the whole question: a single step reads its own fraction.
   const fraction = (stepIndex + progressFraction(model, mechanism.arrows.length, step.arrows.length)) / question.steps.length;
+
+  // The pill: the reagent at rest, the hint ladder's words when climbed, the missed-drop note after a stray release.
+  const hintPill = (
+    <div
+      className="rounded-full border-2 border-bb-border bg-bb-card px-5 py-2.5 text-center text-scale-sm font-medium text-bb-foreground"
+      role="status"
+      data-missed-drop={missedDrop ? "" : undefined}
+    >
+      {missedDrop ? "Drop it on an atom or bond." : rung !== null ? rung.text : current.hint}
+    </div>
+  );
+  // A filled stage shows it on the card's top edge, only where the classic layout shows it under the card.
+  const pillInBench = fill && !model.replayOpen && viewing === null && !won && fork === undefined;
 
   return (
     <div className="fixed inset-0 z-40 overflow-hidden" style={{ background: "var(--bb-background)" }} data-pilot-screen>
@@ -647,6 +752,9 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
                 scrub={historyScrub ?? (history[viewing]?.recorded ?? []).length}
                 curvedArrows={curvedArrows}
                 reducedMotion={reducedMotion}
+                skeletal={skeletal}
+                stage={fill ? stageSize : null}
+                stereo={viewed.stereo}
               />
               <span
                 className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border-2 bg-bb-card px-3 py-1 text-scale-xs font-bold"
@@ -657,14 +765,18 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
               </span>
             </>
           ) : (
-            <div className="w-full" style={{ height: holdBench ? benchHeight.current ?? "100%" : "100%" }} data-bench-hold={holdBench ? "" : undefined}>
+            <div
+              className="w-full"
+              style={{ height: holdBench ? benchHeight.current ?? "100%" : "100%", paddingTop: fill ? FILL_PILL_ROOM : undefined }}
+              data-bench-hold={holdBench ? "" : undefined}
+            >
             <TrainerCanvas
               key={`${stepIndex}-${chosenRoute ?? "step"}-${epoch}`}
               step={step}
               scene={scene}
               curvedArrows={curvedArrows}
               dragStyle={presentation.drag}
-              keepRecordsOnWin={curvedArrowsFor(question.kind)}
+              keepRecordsOnWin={kindCurved}
               marks={marks}
               refusals={refusals}
               draft={mechanism}
@@ -677,9 +789,21 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
               winT={win.progress}
               replay={model.replayOpen ? { recorded: model.recorded, scrub: model.scrub } : null}
               reducedMotion={reducedMotion}
+              skeletal={skeletal}
+              fair={skeletal}
+              polar={current.polar}
+              coach={rung !== null && interactive && sheet === null ? { atoms: rung.atoms, arrow: rung.arrow } : null}
+              stage={fill ? stageSize : null}
+              stereo={route === null ? current.stereo : undefined}
             />
             </div>
           )}
+
+          {pillInBench ? (
+            <div className="pointer-events-none absolute inset-x-3 top-2.5 z-10 flex justify-center" data-pill-in-bench>
+              {hintPill}
+            </div>
+          ) : null}
 
           {chooserOpen ? (
             <ForkChooser
@@ -809,19 +933,14 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
             </datalist>
             <span className="text-scale-xs font-semibold text-bb-muted-foreground">outcome</span>
           </label>
-        ) : won || fork !== undefined ? null : (
+        ) : won || fork !== undefined || fill ? null : (
           // On the win the hint disappears rather than rewords: it commands
           // the completed action, and the in-canvas pill plus success line
           // already say the honest thing about the win. At a decision point
           // the conditions line is the hint, and a hint pill here would be
-          // the one place left for the answer to leak.
-          <div
-            className="rounded-full border-2 border-bb-border bg-bb-card px-5 py-2.5 text-center text-scale-sm font-medium text-bb-foreground"
-            role="status"
-            data-missed-drop={missedDrop ? "" : undefined}
-          >
-            {missedDrop ? "Drop it on an atom or bond." : current.hint}
-          </div>
+          // the one place left for the answer to leak. A filled stage
+          // carries the same pill on the card's top edge instead (below).
+          hintPill
         )}
 
         <div ref={rowsRef} className="relative z-10 flex flex-col gap-3">
@@ -864,6 +983,11 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
             <ChipPress variant="quiet" className="flex-1" disabled={undoDisabled} onClick={onUndo}>
               Undo
             </ChipPress>
+            {onGiveUp !== undefined && route === null && !controls.includes("redraw") ? (
+              <ChipPress variant="quiet" className="flex-1" onClick={onHint} data-hint-level={hintLevel}>
+                {hintChipLabel(hintLevel)}
+              </ChipPress>
+            ) : null}
             {route !== null && !won && !controls.includes("redraw") ? (
               <ChipPress variant="quiet" className="flex-1" onClick={onChooseAgain}>
                 Change route
@@ -906,6 +1030,11 @@ export function TrainerScreen({ question, stepIndex: startIndex = 0, onExit, onS
               {controls.includes("replay") && sheet === null ? (
                 <ChipPress variant="quiet" className="flex-1" onClick={() => setModel(toggleReplay(model))}>
                   {model.replayOpen ? "Close replay" : "Replay"}
+                </ChipPress>
+              ) : null}
+              {onWatch !== undefined ? (
+                <ChipPress variant="quiet" className="flex-1" onClick={() => onWatch(stepIndex)}>
+                  Watch
                 </ChipPress>
               ) : null}
               <ChipPress variant={sheet !== null ? "won" : "check"} className="flex-1" onClick={onContinue}>
@@ -986,6 +1115,9 @@ function HistoryCanvas({
   scrub,
   curvedArrows,
   reducedMotion,
+  skeletal = false,
+  stage = null,
+  stereo,
 }: {
   readonly step: MechanismStep;
   readonly scene: StepScene;
@@ -994,6 +1126,9 @@ function HistoryCanvas({
   readonly scrub: number;
   readonly curvedArrows: boolean;
   readonly reducedMotion: boolean;
+  readonly skeletal?: boolean;
+  readonly stage?: StageSize | null;
+  readonly stereo?: TrainerQuestion["steps"][number]["stereo"];
 }) {
   const annotations = useMemo(() => annotateScene(scene, "from"), [scene]);
   const toAnnotations = useMemo(() => annotateScene(scene, "to"), [scene]);
@@ -1022,6 +1157,10 @@ function HistoryCanvas({
       winT={1}
       replay={{ recorded, scrub, settledAtEnd: true }}
       reducedMotion={reducedMotion}
+      skeletal={skeletal}
+      fair={skeletal}
+      stage={stage}
+      stereo={stereo}
     />
   );
 }

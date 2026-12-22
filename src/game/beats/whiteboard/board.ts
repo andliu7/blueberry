@@ -289,3 +289,101 @@ export function fitView(strokes: readonly BoardStroke[], width: number, height: 
 export function toBoard(view: BoardView, x: number, y: number): BoardPoint {
   return { x: (x - view.tx) / view.scale, y: (y - view.ty) / view.scale };
 }
+
+/* ------------------------------------------------------------------ */
+/* Zoom and pan (owner, 17 Dec 2026: "make the background the dotted   */
+/* so people can just zoom in and out on the background")             */
+/* ------------------------------------------------------------------ */
+
+/** The furthest out and the furthest in the board zooms. */
+export const ZOOM_MIN = 0.25;
+export const ZOOM_MAX = 4;
+/** One press of the + or − button zooms by this much. */
+export const ZOOM_STEP = 1.25;
+
+const clampScale = (scale: number) => Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, scale));
+
+/**
+ * Zoom by `factor` about one screen point, the way a map does: the bit of the
+ * drawing under that point stays under it. The zoom stops at ZOOM_MIN and
+ * ZOOM_MAX; at a limit the board is left exactly as it was.
+ */
+export function zoomAt(view: BoardView, factor: number, x: number, y: number): BoardView {
+  const scale = clampScale(view.scale * factor);
+  if (scale === view.scale) return view;
+  const k = scale / view.scale;
+  return { scale, tx: x - (x - view.tx) * k, ty: y - (y - view.ty) * k };
+}
+
+/** Slide the whole drawing by a number of screen px. */
+export function panBy(view: BoardView, dx: number, dy: number): BoardView {
+  if (dx === 0 && dy === 0) return view;
+  return { scale: view.scale, tx: view.tx + dx, ty: view.ty + dy };
+}
+
+/**
+ * Two fingers: `start` is the view when both were down, `a0` and `b0` where
+ * they were then, `a1` and `b1` where they are now. Spreading them zooms by
+ * how much further apart they are, and the point of the drawing that was
+ * between them follows the point between them now, so a pinch also pans.
+ */
+export function pinchView(start: BoardView, a0: BoardPoint, b0: BoardPoint, a1: BoardPoint, b1: BoardPoint): BoardView {
+  const before = Math.max(1, Math.hypot(b0.x - a0.x, b0.y - a0.y));
+  const after = Math.max(1, Math.hypot(b1.x - a1.x, b1.y - a1.y));
+  const scale = clampScale(start.scale * (after / before));
+  const anchor = toBoard(start, (a0.x + b0.x) / 2, (a0.y + b0.y) / 2);
+  return { scale, tx: (a1.x + b1.x) / 2 - anchor.x * scale, ty: (a1.y + b1.y) / 2 - anchor.y * scale };
+}
+
+/**
+ * The dotted paper under the drawing, matched to the view: how far apart the
+ * dots are on screen and where the first one sits. The dots move and spread
+ * with the ink. Zoomed far out they would crowd into a grey wash, and far in
+ * they would be lost, so the gap is doubled or halved to stay between
+ * GRID_FEWEST and GRID_MOST px. Every dot still sits on the same lattice, so
+ * nothing jumps sideways when the gap changes.
+ */
+export const GRID = 20;
+const GRID_FEWEST = 12;
+const GRID_MOST = 48;
+export function gridFor(view: BoardView): { readonly size: number; readonly x: number; readonly y: number } {
+  let size = GRID * view.scale;
+  while (size < GRID_FEWEST) size *= 2;
+  while (size > GRID_MOST) size /= 2;
+  const wrap = (offset: number) => ((offset % size) + size) % size;
+  return { size, x: wrap(view.tx), y: wrap(view.ty) };
+}
+
+/** The parts of a wheel event that say what the hand meant. */
+export interface WheelInput {
+  readonly deltaX: number;
+  readonly deltaY: number;
+  /** 0 for pixels, 1 for lines, 2 for pages, as the browser reports it. */
+  readonly deltaMode: number;
+  readonly ctrlKey: boolean;
+  readonly metaKey: boolean;
+  readonly shiftKey: boolean;
+}
+
+/**
+ * What one wheel event does on the board. A pinch on a trackpad arrives as a
+ * wheel event with Ctrl held, and so does Ctrl with the mouse wheel: both
+ * zoom. A mouse wheel on its own also zooms, as it does on a map. Two fingers
+ * sliding on a trackpad scroll in small, uneven steps and pan the board
+ * instead. A mouse wheel moves in whole notches (lines, or a round 100 or 120
+ * px straight up or down), which is how the two are told apart. Shift with the
+ * wheel pans sideways. `factor` is how much to zoom; `dx` and `dy` how far to
+ * slide, in screen px.
+ */
+export function wheelIntent(input: WheelInput): { readonly kind: "zoom"; readonly factor: number } | { readonly kind: "pan"; readonly dx: number; readonly dy: number } {
+  const unit = input.deltaMode === 1 ? 16 : input.deltaMode === 2 ? 400 : 1;
+  const dx = input.deltaX * unit;
+  const dy = input.deltaY * unit;
+  if (input.shiftKey && !input.ctrlKey && !input.metaKey) return { kind: "pan", dx: -(dx === 0 ? dy : dx), dy: 0 };
+  const pinch = input.ctrlKey || input.metaKey;
+  const notch = input.deltaMode !== 0 || (input.deltaX === 0 && Math.abs(input.deltaY) >= 50 && Number.isInteger(input.deltaY));
+  if (!pinch && !notch) return { kind: "pan", dx: -dx, dy: -dy };
+  // A pinch reports small steps and a notch a big one; both are turned into a gentle, even zoom.
+  const factor = Math.exp(-Math.max(-60, Math.min(60, dy)) * (pinch && !notch ? 0.01 : 0.002));
+  return { kind: "zoom", factor };
+}

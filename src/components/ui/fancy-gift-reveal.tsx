@@ -457,10 +457,96 @@ export interface GiftRevealStyleOptions {
     reducedMotion?: boolean;
 }
 
+/* ---- shades, mixed here rather than in the stylesheet ---------------------------------- */
+
+/** One sRGB channel, 0..1, to linear light. */
+function toLinear(c: number): number {
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+
+/** Linear light back to one sRGB channel, 0..1. */
+function fromLinear(c: number): number {
+    return c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055;
+}
+
+/** A #rrggbb colour in OKLab (Bjorn Ottosson's matrices, the ones CSS uses). */
+function hexToOklab(hex: string): [number, number, number] {
+    const n = parseInt(hex.slice(1), 16);
+    const r = toLinear(((n >> 16) & 255) / 255);
+    const g = toLinear(((n >> 8) & 255) / 255);
+    const b = toLinear((n & 255) / 255);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [
+        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+        1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+        0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+    ];
+}
+
+/** An OKLab colour as a plain rgb() the browser treats as an ordinary sRGB colour. */
+function oklabToRgb([L, A, B]: readonly [number, number, number]): string {
+    const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+    const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+    const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+    const channel = (v: number) => Math.round(Math.min(1, Math.max(0, fromLinear(v))) * 255);
+    const r = channel(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s);
+    const g = channel(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s);
+    const b = channel(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s);
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
 /**
- * Every custom property the wrappers set on the root: colours, size and both
- * timelines. The stylesheet derives lighter and darker shades of each colour
- * itself with `color-mix()`.
+ * The same colour as `color-mix(in oklab, <hex> <share>, white|black)`, worked
+ * out here and handed to the stylesheet as plain rgb().
+ *
+ * WHY NOT LET CSS DO IT (17 Dec, gift-fixes): a gradient with a color-mix()
+ * stop is drawn in the OKLab colour space, and Chrome's GPU needs its own
+ * shader program for that kind of gradient. The first time one is drawn on a
+ * page, the GPU stops to build that program: that was the 150 to 600 ms freeze
+ * about 150 ms after the first tap on a present. Traced with Chrome's
+ * profiler, the freeze sat in the GPU thread building the program for an
+ * OKLab radial gradient, and a second opening on the same page never froze.
+ * A plain rgb() gradient uses a program the page has already built, so the
+ * light, the paper and the ribbon draw without that wait.
+ */
+export function mixOklab(hex: string, share: number, other: "white" | "black"): string {
+    const [L, A, B] = hexToOklab(hex);
+    const toward = other === "white" ? 1 : 0;
+    return oklabToRgb([L * share + toward * (1 - share), A * share, B * share]);
+}
+
+/** The same colour as `color-mix(in oklab, <hex> <alpha>, transparent)`: the colour itself, see-through. */
+export function fadeHex(hex: string, alpha: number): string {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+/**
+ * Every lighter, darker and see-through shade the stylesheet paints with, from
+ * the three base colours (each #rrggbb). Plain rgb() on purpose, see `mixOklab`.
+ */
+export function giftRevealShades(color: string, ribbon: string, glow: string): Record<string, string> {
+    return {
+        "--gr-paper-top": mixOklab(color, 0.68, "white"),
+        "--gr-paper-hi": mixOklab(color, 0.9, "white"),
+        "--gr-paper-lid": mixOklab(color, 0.86, "white"),
+        "--gr-paper-lo": mixOklab(color, 0.8, "black"),
+        "--gr-paper-deep": mixOklab(color, 0.32, "black"),
+        "--gr-ribbon-hi": mixOklab(ribbon, 0.4, "white"),
+        "--gr-ribbon-shade": mixOklab(ribbon, 0.84, "black"),
+        "--gr-ribbon-lo": mixOklab(ribbon, 0.64, "black"),
+        "--gr-ribbon-fold": mixOklab(ribbon, 0.42, "black"),
+        "--gr-glow-hot": mixOklab(glow, 0.4, "white"),
+        "--gr-glow-soft": fadeHex(glow, 0.55),
+        "--gr-glow-faint": fadeHex(glow, 0.18),
+    };
+}
+
+/**
+ * Every custom property the wrappers set on the root: colours, their shades,
+ * size and both timelines.
  */
 export function giftRevealVars(options: GiftRevealStyleOptions = {}): Record<string, string> {
     const d = GIFT_REVEAL_DEFAULTS;
@@ -468,10 +554,14 @@ export function giftRevealVars(options: GiftRevealStyleOptions = {}): Record<str
         typeof options.size === "number" && Number.isFinite(options.size) && options.size > 0
             ? options.size
             : d.size;
+    const color = normalizeHex(options.color, d.color);
+    const ribbon = normalizeHex(options.ribbonColor, d.ribbonColor);
+    const glow = normalizeHex(options.glowColor, d.glowColor);
     const vars: Record<string, string> = {
-        "--gr-color": normalizeHex(options.color, d.color),
-        "--gr-ribbon": normalizeHex(options.ribbonColor, d.ribbonColor),
-        "--gr-glow": normalizeHex(options.glowColor, d.glowColor),
+        "--gr-color": color,
+        "--gr-ribbon": ribbon,
+        "--gr-glow": glow,
+        ...giftRevealShades(color, ribbon, glow),
         "--gr-size": `${size}px`,
     };
     for (const direction of ["open", "close"] as const) {
@@ -548,7 +638,7 @@ export interface GiftRevealProps {
     /**
      * Blueberry addition (not upstream): the app has its own motion switch in
      * Settings, separate from the operating system's. True forces the cross-fade
-     * even when the system setting is off. Passed by src/game/shop/PurchaseReveal.tsx.
+     * even when the system setting is off. Passed by src/game/shop/Present.tsx.
      */
     reducedMotion?: boolean;
     /** Additional CSS classes on the root */
@@ -800,17 +890,11 @@ const FANCY_UI_STYLES = `/* gift-reveal.css */
     --gr-base-y: 0.29;
 
     /* light from the upper left: the top is lightest, the front (left on
-       screen) is mid, the right side darkest */
-    --gr-paper-top: color-mix(in oklab, var(--gr-color) 68%, white);
-    --gr-paper-hi: color-mix(in oklab, var(--gr-color) 90%, white);
-    --gr-paper-lo: color-mix(in oklab, var(--gr-color) 80%, black);
-    --gr-paper-deep: color-mix(in oklab, var(--gr-color) 32%, black);
-    --gr-ribbon-hi: color-mix(in oklab, var(--gr-ribbon) 40%, white);
-    --gr-ribbon-lo: color-mix(in oklab, var(--gr-ribbon) 64%, black);
-    --gr-ribbon-fold: color-mix(in oklab, var(--gr-ribbon) 42%, black);
-    --gr-glow-hot: color-mix(in oklab, var(--gr-glow) 40%, white);
-    --gr-glow-soft: color-mix(in oklab, var(--gr-glow) 55%, transparent);
-    --gr-glow-faint: color-mix(in oklab, var(--gr-glow) 18%, transparent);
+       screen) is mid, the right side darkest. The shades themselves
+       (--gr-paper-top, --gr-paper-hi, --gr-glow-soft and the rest) arrive as
+       plain rgb() on the root's inline style, mixed by giftRevealShades: a
+       gradient through a colour mixed in the stylesheet makes the GPU build a
+       new shader on the first tap. */
 
     position: relative;
     display: inline-block;
@@ -1165,7 +1249,7 @@ const FANCY_UI_STYLES = `/* gift-reveal.css */
     transform: rotateX(90deg) translateZ(calc(var(--gr-lh) / 2));
     background:
         radial-gradient(130% 100% at 15% 10%, rgb(255 255 255 / 0.16), transparent 60%),
-        linear-gradient(135deg, var(--gr-paper-top), color-mix(in oklab, var(--gr-color) 86%, white));
+        linear-gradient(135deg, var(--gr-paper-top), var(--gr-paper-lid));
     /* a soft highlight along the rim */
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
 }
@@ -1220,6 +1304,13 @@ const FANCY_UI_STYLES = `/* gift-reveal.css */
     margin-left: calc(var(--gr-s) * -0.28);
     transform-origin: 50% 75%;
     pointer-events: none;
+    /* Its own layer from the start (17 Dec, gift-fixes). The bow fades and
+       moves as it unties, which lifts it onto a layer of its own on the tap,
+       and the first time the GPU drew the loops' soft shadows and the notched
+       tails on that new layer it stopped for about 100 ms to build the
+       programs for them. Drawn on its own layer from the first frame, those
+       programs are built while the box still sits waiting. */
+    will-change: transform, opacity;
 }
 
 .gr-bow-hint > span {
@@ -1271,7 +1362,7 @@ const FANCY_UI_STYLES = `/* gift-reveal.css */
         linear-gradient(
             195deg,
             var(--gr-ribbon),
-            color-mix(in oklab, var(--gr-ribbon) 84%, black) 40%,
+            var(--gr-ribbon-shade) 40%,
             var(--gr-ribbon-lo) 90%
         );
 }
@@ -1356,7 +1447,8 @@ const FANCY_UI_STYLES = `/* gift-reveal.css */
         var(--gr-glow-soft) 55%,
         transparent
     );
-    filter: blur(calc(var(--gr-s) * 0.015));
+    /* No blur filter: the gradient is already soft, and a blur makes the GPU
+       build a blur shader on the first tap (see mixOklab). */
 }
 
 /* a column of light rising out of the box */
@@ -1366,8 +1458,14 @@ const FANCY_UI_STYLES = `/* gift-reveal.css */
     width: calc(var(--gr-s) * 0.68);
     height: calc(var(--gr-s) * 1.1);
     border-radius: 50% 50% 40% 40%;
-    background: linear-gradient(0deg, var(--gr-glow-soft), var(--gr-glow-faint) 55%, transparent);
-    filter: blur(calc(var(--gr-s) * 0.05));
+    /* Fades up and out to both sides from the mouth, which is what a blur
+       filter did before; the filter cost a new GPU shader on the first tap. */
+    background: radial-gradient(
+        farthest-side at 50% 100%,
+        var(--gr-glow-soft),
+        var(--gr-glow-faint) 55%,
+        transparent
+    );
 }
 
 /* the wide, soft bloom around everything */

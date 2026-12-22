@@ -45,7 +45,7 @@
  * every decision about what a press means.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import type { AtomId, ElectronFlowArrow, MechanismStep } from "@blueberry/chem-core";
 import {
   targetAtomId,
@@ -58,12 +58,15 @@ import {
 import type { StepScene, SceneAtom } from "../../../render/layout/stepScene";
 import { lerp, smoothstep } from "../../../render/layout/vec";
 import { AtomSphere, BondCapsule, ChargeBadge, DepthDefs, SHADOW_FILTER_ID } from "../../../render/svg/depth";
-import { atomCentre, atomRadius, bondMidpoint, bowAwayFrom, mix as mixPx, pointerInputFrom, rimPoint, sceneCentroid, toPx, type DrawTarget } from "../hitLayout";
+import { atomCentre, atomRadius, bondMidpoint, bowAwayFrom, mix as mixPx, pointerInputFrom, PX, rimPoint, sceneCentroid, toPx, type DrawTarget } from "../hitLayout";
 import { TaperedArrow } from "./arrow/TaperedArrowSvg";
 import "./push.css";
 import { createDragSmoother, type DragSmoother, type SmoothedArrow } from "./drag/smoothing";
 import { replayArrows, type RecordedStep } from "./screenModel";
 import { committedArrowGeometry, targetAnchorPx, type AtomAnnotations, type CommittedArrowGeometry } from "./screenLayout";
+import { mechanismColorVars } from "../../../render/mechanismColors";
+import type { PolarBond, StepStereo, StereoBondMark } from "./question";
+import { fillViewBox, medianBondUnits, type StageSize, type ViewRect } from "./stageArrange";
 
 export interface TrainerCanvasProps {
   readonly step: MechanismStep;
@@ -106,6 +109,31 @@ export interface TrainerCanvasProps {
     readonly settledAtEnd?: boolean;
   } | null;
   readonly reducedMotion: boolean;
+  /**
+   * Draw skeletal structures (lines, element letters only where a chemist
+   * writes them, charges and lone pairs in their role colours) instead of
+   * balls and capsules. The sandbox trainer sets it (owner rule: skeletal
+   * structures everywhere). The hit targets do not change.
+   */
+  readonly skeletal?: boolean;
+  /**
+   * Nothing at rest points at the answer: no halos on the reaction centres and
+   * no dimming of the lone pairs that are not a source in this step. The
+   * sandbox sets it (owner rule: no giveaways).
+   */
+  readonly fair?: boolean;
+  /** Polar bonds to mark with partial charges while drawing (skeletal only). */
+  readonly polar?: readonly PolarBond[];
+  /** The hint ladder's marks (hintLadder.ts): atoms ringed where the next arrow starts, and that arrow drawn faint. */
+  readonly coach?: { readonly atoms: readonly AtomId[]; readonly arrow: ElectronFlowArrow | null } | null;
+  /**
+   * The sandbox's filled stage, px (stageArrange.ts). Present, the view box fits the atoms on screen now (the
+   * start, gliding to the end on a win) at the stage's own shape, with the bond capped; absent, it fits both
+   * states at once, as every other trainer always has.
+   */
+  readonly stage?: StageSize | null;
+  /** Wedges and hashes to draw at the step's start and end (skeletal only). */
+  readonly stereo?: StepStereo;
 }
 
 /** A verdict on the molecule: `good` is the win's green, `near` the miss sheet's amber (never red). */
@@ -129,6 +157,12 @@ const COMMIT_MS = 220;
  * and its charge badge at the edge; hit circles only grow with the scale.
  */
 const PAD = 44;
+
+/**
+ * Margin around a bare carbon (no letter, no lone pairs, no charge) on the sandbox's filled stage: room for a
+ * line cap and the wide end of a wedge, which is all that is drawn past its point.
+ */
+const BARE_PAD = 16;
 
 /** Expose drop sites for the capture script, same family as __blueberryTargets. */
 const EXPOSE_TARGETS = new URLSearchParams(window.location.search).get("targets") === "1";
@@ -157,6 +191,12 @@ export function TrainerCanvas({
   winT,
   replay,
   reducedMotion,
+  skeletal = false,
+  fair = false,
+  polar = [],
+  coach = null,
+  stage = null,
+  stereo,
 }: TrainerCanvasProps) {
   const curvedDrag = dragStyle === "curved";
   const svgRef = useRef<SVGSVGElement>(null);
@@ -253,7 +293,44 @@ export function TrainerCanvas({
 
   /* ---------------- view box over both endpoints ---------------- */
 
-  const viewBox = useMemo(() => {
+  const fillBoxes = useMemo(() => {
+    if (stage === null) return null;
+    // The bond cap is measured on the drawing's own bonds: generated coordinates are not one unit per bond.
+    const bondUnits = medianBondUnits(
+      scene.bonds
+        .filter((b) => b.phase !== "forming")
+        .map((b) => {
+          const p = atomById.get(b.a);
+          const q = atomById.get(b.b);
+          return p === undefined || q === undefined ? 0 : Math.hypot(p.from.pos.x - q.from.pos.x, p.from.pos.y - q.from.pos.y) * PX;
+        })
+        .filter((n) => n > 0),
+    );
+    const boxOf = (side: "from" | "to"): ViewRect => {
+      let minX = Infinity;
+      let minY = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
+      for (const atom of scene.atoms) {
+        const q = toPx(atom[side].pos);
+        // Only an atom with something drawn past its point (a letter, lone pairs, a charge) needs the full
+        // margin; a bare carbon is the end of a line. A uniform margin left about two fifths of the phone's
+        // width as padding beside the ethyl end of 2-bromobutane.
+        const bare =
+          atom.element === "C" &&
+          (side === "from" ? atom.fromLonePairs === 0 && atom.fromCharge === 0 : atom.toLonePairs === 0 && atom.toCharge === 0);
+        const pad = bare ? BARE_PAD : PAD;
+        minX = Math.min(minX, q.x - pad);
+        maxX = Math.max(maxX, q.x + pad);
+        minY = Math.min(minY, q.y - pad);
+        maxY = Math.max(maxY, q.y + pad);
+      }
+      return fillViewBox({ x: minX, y: minY, w: maxX - minX, h: maxY - minY }, 0, stage, bondUnits);
+    };
+    return { from: boxOf("from"), to: boxOf("to") };
+  }, [scene, stage, atomById]);
+
+  const staticViewBox = useMemo(() => {
     let minX = Infinity;
     let minY = Infinity;
     let maxX = -Infinity;
@@ -269,6 +346,17 @@ export function TrainerCanvas({
     }
     return `${minX - PAD} ${minY - PAD} ${maxX - minX + 2 * PAD} ${maxY - minY + 2 * PAD}`;
   }, [scene]);
+  // The filled stage's camera rides the same glide as the atoms, so the product arrives centred.
+  const viewBox =
+    fillBoxes === null
+      ? staticViewBox
+      : (() => {
+          const a = fillBoxes.from;
+          const b = fillBoxes.to;
+          const k = glide;
+          const m = (p: number, q: number) => p + (q - p) * k;
+          return `${m(a.x, b.x)} ${m(a.y, b.y)} ${m(a.w, b.w)} ${m(a.h, b.h)}`;
+        })();
 
   /* ---------------- what the records show right now ---------------- */
 
@@ -391,8 +479,8 @@ export function TrainerCanvas({
       viewBox={viewBox}
       role="application"
       aria-label="Draw the electron pushes. Tap or drag a lone pair or bond handle to pick the electrons up, then drop them where they go."
-      className="h-full w-full select-none"
-      style={{ touchAction: "none" }}
+      className={`h-full w-full select-none${skeletal ? " push-skeletal" : ""}`}
+      style={skeletal ? { ...SKELETAL_VARS, touchAction: "none" } : { touchAction: "none" }}
       onPointerDown={interactive ? onPointerDown : undefined}
       onPointerMove={interactive ? onPointerMove : undefined}
       onPointerUp={interactive ? onPointerUp : undefined}
@@ -402,7 +490,10 @@ export function TrainerCanvas({
         <DepthDefs />
       </defs>
 
+      {skeletal ? <SkeletalBody scene={scene} atomById={atomById} posOf={posOf} t={t} polar={polar} stereo={stereo} /> : null}
+
       {/* Bonds, with the win's bond change on t. */}
+      {skeletal ? null : (
       <g filter={`url(#${SHADOW_FILTER_ID})`}>
         {scene.bonds.map((bond) => {
           const a = centreOf(bond.a);
@@ -446,6 +537,7 @@ export function TrainerCanvas({
           );
         })}
       </g>
+      )}
 
       {/* Bond end handles: the grab points for bond electrons (capture x02).
           A joint-coloured ball in the rod's colour ring, the Alchemie
@@ -457,6 +549,9 @@ export function TrainerCanvas({
             .filter((entry) => entry.target.kind === "bondEndHandle")
             .map((entry) => {
               const isArmed = armedTarget !== undefined && targetKey(entry.target) === targetKey(armedTarget);
+              // A skeletal drawing has a bond end at every H, so a ball on each would bury the lines.
+              // The tap areas stay; only the handle the student has picked up is drawn.
+              if (skeletal && !isArmed) return null;
               // Pulse the handles until the first grab (push.css .push-handle-hello).
               const hello = !reducedMotion && draft.arrows.length === 0 && armedTarget === undefined;
               return (
@@ -475,6 +570,7 @@ export function TrainerCanvas({
         : null}
 
       {/* Atom bodies. */}
+      {skeletal ? null : (
       <g filter={`url(#${SHADOW_FILTER_ID})`}>
         {scene.atoms.map((atom) => {
           const c = posOf(atom);
@@ -497,6 +593,7 @@ export function TrainerCanvas({
           );
         })}
       </g>
+      )}
 
       {/* Hydrogens and lone pairs, from the placement module. */}
       {annotationOpacity > 0.01 ? (
@@ -520,7 +617,7 @@ export function TrainerCanvas({
                   // the molecule points at the move rather than advertising
                   // every pair equally (round four critic: Br's pairs called
                   // as loudly as O's). Still drawn and still grabbable.
-                  const quiet = interactive && !isArmed && !sourcePairAtoms.includes(atom.id);
+                  const quiet = !fair && interactive && !isArmed && !sourcePairAtoms.includes(atom.id);
                   const dimmed = (anyArmedHere && !isArmed) || quiet;
                   const aScr = -slot.angleSceneRad;
                   const ux = -Math.sin(aScr);
@@ -537,8 +634,8 @@ export function TrainerCanvas({
                         strokeWidth={isArmed ? 2.5 : 1.25}
                         opacity={isArmed ? 0.95 : interactive ? 0.4 : 0}
                       />
-                      <circle cx={p.x - ux * 3.4} cy={p.y - uy * 3.4} r={2.8} fill={isArmed ? "#fff" : "var(--bb-foreground)"} />
-                      <circle cx={p.x + ux * 3.4} cy={p.y + uy * 3.4} r={2.8} fill={isArmed ? "#fff" : "var(--bb-foreground)"} />
+                      <circle cx={p.x - ux * 3.4} cy={p.y - uy * 3.4} r={2.8} fill={isArmed ? "#fff" : skeletal ? "var(--mech-lone-pair)" : "var(--bb-foreground)"} />
+                      <circle cx={p.x + ux * 3.4} cy={p.y + uy * 3.4} r={2.8} fill={isArmed ? "#fff" : skeletal ? "var(--mech-lone-pair)" : "var(--bb-foreground)"} />
                     </g>
                   );
                 })}
@@ -549,7 +646,7 @@ export function TrainerCanvas({
       ) : null}
 
       {/* The question's subject, marked at rest: quiet halos on the reaction centres. */}
-      {interactive && t <= 0
+      {interactive && t <= 0 && !fair
         ? step.identity.reactionCenters.map((atomId) => {
             const centre = centreOf(atomId);
             const r = atomRadius(atomById.get(atomId)?.element ?? "C");
@@ -618,9 +715,38 @@ export function TrainerCanvas({
           })
         : null}
 
+      {/* The hint ladder: a breathing ring on the atom the next arrow leaves, then the arrow itself, faint. */}
+      {coach !== null && coach !== undefined ? (
+        <g style={{ pointerEvents: "none" }} data-coach>
+          {coach.atoms.map((id) => {
+            const atom = atomById.get(id);
+            if (atom === undefined) return null;
+            const at = centreOf(id);
+            return (
+              <circle
+                key={`coach-${id}`}
+                cx={at.x}
+                cy={at.y}
+                r={atomRadius(atom.element) + 9}
+                fill="none"
+                stroke="var(--bb-primary-bright)"
+                strokeWidth={3}
+                className={reducedMotion ? undefined : "centre-breathe"}
+                data-coach-atom={id}
+              />
+            );
+          })}
+          {coach.arrow !== null ? (
+            <g opacity={0.4} data-coach-arrow>
+              <Record layer="arrow" geometry={geometryOf(coach.arrow)} scene={scene} curved={curvedArrows} t={1} />
+            </g>
+          ) : null}
+        </g>
+      ) : null}
+
       {/* Implicit-H labels ABOVE the arrows, each on a workbench halo, so an
           arrowhead landing beside an atom never hides its H (round four). */}
-      {annotationOpacity > 0.01 ? (
+      {annotationOpacity > 0.01 && !skeletal ? (
         <g opacity={annotationOpacity} style={{ pointerEvents: "none" }}>
           {scene.atoms.map((atom) => {
             const entry = liveAnnotations.get(atom.id);
@@ -952,4 +1078,228 @@ function InFlightCurved({
  */
 function InFlightArrowless({ from, to, snap }: { readonly from: Point2; readonly to: Point2; readonly snap: SnapPreview | null }) {
   return <DashedArrow from={from} to={snap?.landing ?? to} colour="var(--arrow-ink)" />;
+}
+
+/* ------------------------------------------------------------------ */
+/* Skeletal drawing                                                   */
+/* ------------------------------------------------------------------ */
+
+/** The role colours on the canvas root; push.css picks the day or night value. Built once. */
+const SKELETAL_VARS = mechanismColorVars() as CSSProperties;
+
+const SKELETAL_FONT = 26;
+const SUBSCRIPT = "₀₁₂₃₄₅₆₇₈₉";
+
+/** Where an element letter is written, as skeletal structures do: every atom but carbon, and a carbon that is charged, carries a lone pair, or stands alone. */
+function labelled(element: string, charge: number, lonePairs: number, degree: number): boolean {
+  if (element !== "C") return true;
+  return charge !== 0 || lonePairs > 0 || degree === 0;
+}
+
+/** The letters for an atom: "O", "OH", "H₂O" for a free water. */
+function labelText(element: string, h: number, degree: number): string {
+  if (h <= 0) return element;
+  const hs = h === 1 ? "H" : `H${SUBSCRIPT[h] ?? h}`;
+  return degree === 0 && element === "O" ? `${hs}${element}` : `${element}${hs}`;
+}
+
+function SkeletalBody({
+  scene,
+  atomById,
+  posOf,
+  t,
+  polar,
+  stereo,
+}: {
+  readonly scene: StepScene;
+  readonly atomById: ReadonlyMap<AtomId, SceneAtom>;
+  readonly posOf: (atom: SceneAtom) => Point2;
+  readonly t: number;
+  readonly polar: readonly PolarBond[];
+  readonly stereo?: StepStereo;
+}) {
+  const side = t < 0.5 ? "from" : "to";
+  const degree = (id: AtomId): number =>
+    scene.bonds.filter((b) => (b.a === id || b.b === id) && (side === "from" ? b.phase !== "forming" : b.phase !== "breaking")).length;
+  const shownLabel = (atom: SceneAtom): boolean =>
+    side === "from"
+      ? labelled(atom.element, atom.fromCharge, atom.fromLonePairs, degree(atom.id))
+      : labelled(atom.element, atom.toCharge, atom.toLonePairs, degree(atom.id));
+  // How far a bond stops short of a written letter, so the line never runs through it.
+  const trim = (atom: SceneAtom | undefined) => (atom !== undefined && shownLabel(atom) ? SKELETAL_FONT * 0.55 : 0);
+  const lines = (a: Point2, b: Point2, ta: number, tb: number, order: number, extra: number, key: string) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const nx = -uy;
+    const ny = ux;
+    const p = { x: a.x + ux * ta, y: a.y + uy * ta };
+    const q = { x: b.x - ux * tb, y: b.y - uy * tb };
+    const offs = order >= 3 ? [0, 7, -7] : order === 2 ? [3.5, -3.5] : [0];
+    return offs.map((o, i) => (
+      <line
+        key={`${key}-${i}`}
+        x1={p.x + nx * o}
+        y1={p.y + ny * o}
+        x2={q.x + nx * o}
+        y2={q.y + ny * o}
+        opacity={i === 0 || (order === 2 && i === 1 && extra >= 1) ? 1 : extra}
+      />
+    ));
+  };
+  const deltaOpacity = Math.max(0, 1 - t * 4);
+  const signs = new Map<AtomId, "+" | "-">();
+  for (const mark of polar) {
+    signs.set(mark.pos, "+");
+    signs.set(mark.neg, "-");
+  }
+  return (
+    <g className="push-skel" style={{ pointerEvents: "none" }}>
+      <g className="push-skel__bonds">
+        {scene.bonds.map((bond) => {
+          const A = atomById.get(bond.a);
+          const B = atomById.get(bond.b);
+          if (A === undefined || B === undefined) return null;
+          const a = posOf(A);
+          const b = posOf(B);
+          if (bond.phase === "forming") {
+            if (t <= 0) return null;
+            return (
+              <g key={bond.key} opacity={Math.min(1, 0.25 + smoothstep(0.2, 0.8, t))} strokeDasharray={t < 0.8 ? "4 4" : undefined}>
+                {lines(a, b, trim(A), trim(B), bond.order, 1, bond.key)}
+              </g>
+            );
+          }
+          if (bond.phase === "breaking") {
+            const opacity = 1 - smoothstep(0.25, 0.8, t);
+            if (opacity <= 0.01) return null;
+            return (
+              <g key={bond.key} opacity={opacity}>
+                {lines(a, b, trim(A), trim(B), bond.order, 1, bond.key)}
+              </g>
+            );
+          }
+          const order = t <= 0 ? bond.order : t >= 1 ? bond.toOrder : Math.max(bond.order, bond.toOrder);
+          const extra =
+            t <= 0 || t >= 1 || bond.order === bond.toOrder
+              ? 1
+              : bond.toOrder > bond.order
+                ? smoothstep(0.25, 0.8, t)
+                : 1 - smoothstep(0.25, 0.8, t);
+          // A stereo bond: the start's wedge or hash gives way to the end's on the same beat as the charges, and the
+          // plain line shows only for the share neither mark covers (SN2's methyl turns from wedge to hash).
+          const markFrom = stereoFor(stereo?.from, bond.a, bond.b);
+          const markTo = stereoFor(stereo?.to, bond.a, bond.b);
+          if (order === 1 && (markFrom !== null || markTo !== null)) {
+            const k = smoothstep(0.35, 0.7, t);
+            const wFrom = markFrom === null ? 0 : 1 - k;
+            const wTo = markTo === null ? 0 : k;
+            const plain = Math.max(0, 1 - wFrom - wTo);
+            const drawMark = (mark: StereoBondMark, opacity: number, key: string) => {
+              if (opacity <= 0.01) return null;
+              const centreAtom = mark.centre === bond.a ? A : B;
+              const otherAtom = mark.centre === bond.a ? B : A;
+              const c = posOf(centreAtom);
+              const o = posOf(otherAtom);
+              const len = Math.hypot(o.x - c.x, o.y - c.y) || 1;
+              const cut = trim(otherAtom);
+              const end = { x: o.x - ((o.x - c.x) / len) * cut, y: o.y - ((o.y - c.y) / len) * cut };
+              return <StereoMarkPath key={key} kind={mark.kind} from={c} to={end} opacity={opacity} />;
+            };
+            return (
+              <g key={bond.key}>
+                {plain > 0.01 ? <g opacity={plain}>{lines(a, b, trim(A), trim(B), 1, 1, bond.key)}</g> : null}
+                {markFrom !== null ? drawMark(markFrom, wFrom, `${bond.key}-sf`) : null}
+                {markTo !== null ? drawMark(markTo, wTo, `${bond.key}-st`) : null}
+              </g>
+            );
+          }
+          return <g key={bond.key}>{lines(a, b, trim(A), trim(B), order, extra, bond.key)}</g>;
+        })}
+      </g>
+      {scene.atoms.map((atom) => {
+        const c = posOf(atom);
+        const toward = smoothstep(0.35, 0.7, t);
+        const charge = (value: number, angle: number, opacity: number, key: string) => {
+          if (value === 0 || opacity <= 0.01) return null;
+          const r = shownLabel(atom) ? SKELETAL_FONT * 0.72 : 13;
+          const x = c.x + r * Math.cos(-angle);
+          const y = c.y + r * Math.sin(-angle);
+          const k = 6.5;
+          return (
+            <g key={key} className="push-skel__charge" data-sign={value > 0 ? "pos" : "neg"} opacity={opacity}>
+              <circle cx={x} cy={y} r={k + 2} />
+              <path d={value > 0 ? `M ${x - k * 0.6} ${y} H ${x + k * 0.6} M ${x} ${y - k * 0.6} V ${y + k * 0.6}` : `M ${x - k * 0.6} ${y} H ${x + k * 0.6}`} />
+            </g>
+          );
+        };
+        const h = side === "from" ? atom.fromImplicitH : atom.toImplicitH;
+        const sign = signs.get(atom.id);
+        return (
+          <g key={atom.id} data-atom={atom.id}>
+            {shownLabel(atom) ? (
+              <text x={c.x} y={c.y} dy="0.35em" textAnchor="middle" fontSize={SKELETAL_FONT} className={`push-skel__label push-skel__ink-${atom.element}`}>
+                {labelText(atom.element, h, degree(atom.id))}
+              </text>
+            ) : null}
+            {charge(atom.fromCharge, atom.from.badgeAngle, 1 - toward, "qf")}
+            {charge(atom.toCharge, atom.to.badgeAngle, toward, "qt")}
+            {sign !== undefined && deltaOpacity > 0.01 ? (
+              <text
+                className="push-skel__delta"
+                data-sign={sign === "+" ? "pos" : "neg"}
+                x={c.x + 22 * Math.cos(-atom.from.badgeAngle + Math.PI * 0.45)}
+                y={c.y + 22 * Math.sin(-atom.from.badgeAngle + Math.PI * 0.45)}
+                dy="0.35em"
+                textAnchor="middle"
+                fontSize={17}
+                opacity={deltaOpacity}
+              >
+                {sign === "+" ? "δ+" : "δ−"}
+              </text>
+            ) : null}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/** The wedge or hash on the bond a-b, either way round, or null. */
+function stereoFor(marks: readonly StereoBondMark[] | undefined, a: string, b: string): StereoBondMark | null {
+  if (marks === undefined) return null;
+  return marks.find((m) => (m.a === a && m.b === b) || (m.a === b && m.b === a)) ?? null;
+}
+
+/** Half the wide end of a wedge, canvas units (a bond is 72). */
+const WEDGE_HALF = 6.5;
+
+/**
+ * A wedge (solid, toward the reader) or hash (rungs, away), narrow at the stereocentre, in the bond ink, the way
+ * the mechanism player and a textbook draw them.
+ */
+function StereoMarkPath({ kind, from, to, opacity }: { readonly kind: "wedge" | "hash"; readonly from: Point2; readonly to: Point2; readonly opacity: number }) {
+  const len = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+  const nx = -(to.y - from.y) / len;
+  const ny = (to.x - from.x) / len;
+  if (kind === "wedge") {
+    const pts = `${from.x},${from.y} ${to.x + nx * WEDGE_HALF},${to.y + ny * WEDGE_HALF} ${to.x - nx * WEDGE_HALF},${to.y - ny * WEDGE_HALF}`;
+    return <polygon className="push-skel__wedge" points={pts} opacity={opacity} data-stereo="wedge" />;
+  }
+  const n = Math.max(5, Math.round(len / 9));
+  const rungs = [];
+  for (let i = 1; i <= n; i += 1) {
+    const f = i / n;
+    const cx = from.x + (to.x - from.x) * f;
+    const cy = from.y + (to.y - from.y) * f;
+    const h = Math.max(1, WEDGE_HALF * f);
+    rungs.push(<line key={i} x1={cx + nx * h} y1={cy + ny * h} x2={cx - nx * h} y2={cy - ny * h} className="push-skel__rung" />);
+  }
+  return (
+    <g opacity={opacity} data-stereo="hash">
+      {rungs}
+    </g>
+  );
 }

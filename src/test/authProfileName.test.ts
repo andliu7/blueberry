@@ -74,10 +74,20 @@ describe("AuthProvider profile name", () => {
     getSupabase.mockResolvedValue(fake.client);
     const seen = await mount();
 
-    expect(fake.select).toHaveBeenCalledWith("role, full_name");
+    expect(fake.select).toHaveBeenCalledWith("role, full_name, display_name");
     expect(seen().profileName).toBe("Ada Lovelace");
+    expect(seen().profileDisplayName).toBeNull();
     expect(seen().profileLoaded).toBe(true);
     expect(seen().role).toBe("member");
+  });
+
+  it("reads the display name the game shows, when the account has one", async () => {
+    const fake = fakeClient({ data: { role: "member", full_name: "Ada Lovelace", display_name: " Countess " }, error: null });
+    getSupabase.mockResolvedValue(fake.client);
+    const seen = await mount();
+
+    expect(seen().profileDisplayName).toBe("Countess");
+    expect(seen().profileName).toBe("Ada Lovelace");
   });
 
   it("reads a blank name as no name", async () => {

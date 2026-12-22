@@ -1,14 +1,17 @@
 /**
  * The way into the whiteboard from a question's molecule card, and the way the
  * saved drawing comes back onto that card (owner, 13 Dec 2026: "the reactant, I
- * want to be able to click into that; there should be a light grey sign ...
- * when you go back to the main page you can swipe out the top card to show your
- * drawing and pick the closest answer").
+ * want to be able to click into that ... when you go back to the main page you
+ * can swipe out the top card to show your drawing and pick the closest
+ * answer"; 17 Dec 2026: "click or tap if phone to draw and idk if i want it to
+ * be the entire image. I want it to be like a separate button").
  *
  * It wraps the card's own drawing and adds three things on top of it:
- *   1. a small grey expand mark in the top corner. One tap on it, or anywhere
- *      on the card, opens the whiteboard. One tap and not two: a double tap is
- *      hard to find and would hold up every single tap while it waits.
+ *   1. a labelled button in the card's top corner: "Tap to draw" where a
+ *      finger drives the page, "Click to draw" where a mouse does (media.ts
+ *      asks the browser which). Only this button opens the whiteboard. A tap
+ *      anywhere else on the card opens nothing, so a student reading the
+ *      molecule never lands on the board by accident.
  *   2. after Save, a small "Your drawing" tab. Tapping it, or swiping the card
  *      sideways, slides the drawing over the molecule and back.
  *   3. the whiteboard itself, loaded only when it is first opened.
@@ -20,18 +23,17 @@
  * after the card is placed. It is a stand-in: the question screen can pass
  * `draw` and `drawKey` itself and the check is then skipped.
  *
- * A TAP-THE-ATOM QUESTION IS THE ONE EXCEPTION (14 Dec 2026). There the
- * drawing itself carries the answer buttons, one on each atom
- * (../mcq/AtomPickCard.tsx), so a tap on the card must not open the board or
- * every answer would. That card passes `ownButtons`: only the expand mark
- * opens the board, and the drawing is no longer hidden from a screen reader as
- * a whole, because the buttons inside it have to be reachable.
+ * A TAP-THE-ATOM QUESTION (14 Dec 2026). There the drawing itself carries the
+ * answer buttons, one on each atom (../mcq/AtomPickCard.tsx). That card passes
+ * `ownButtons`, so the drawing is not hidden from a screen reader as a whole,
+ * because the buttons inside it have to be reachable. Its draw button works
+ * as on every other card.
  *
  * Where you see it: any lesson question with a molecule above the options, for
  * example #/app/lesson/u13-hemiacetal.
  * Points to: Whiteboard.tsx (the board, loaded on demand), drawings.ts (what
- * Save keeps), ../../cards/drill/sketch.ts (turns pen points into ink shapes).
- * Its look is in entry.css.
+ * Save keeps), media.ts (finger or mouse), ../../cards/drill/sketch.ts (turns
+ * pen points into ink shapes). Its look is in entry.css.
  * Used by: ../mcq/McqVisualCard.tsx, ../mcq/AtomPickCard.tsx.
  * Stored in: memory only, through drawings.ts.
  */
@@ -39,9 +41,10 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState, useSyncExternalStore
 
 import { inkBox, inkPath, type InkStroke } from "../../cards/drill/sketch";
 import { drawingFor, saveDrawing, watchDrawings, type DrawingKey } from "./drawings";
+import { COARSE, useMedia } from "./media";
 import "./entry.css";
 
-// The board is its own download, fetched the first time a card is opened (or hovered, see below).
+// The board is its own download, fetched the first time the draw button is pressed (or hovered or focused, see below).
 const loadWhiteboard = () => import("./Whiteboard");
 const Whiteboard = lazy(loadWhiteboard);
 
@@ -67,9 +70,9 @@ function InkView({ strokes }: { readonly strokes: readonly InkStroke[] }) {
  * The molecule card, with the whiteboard entry on it when it is a question's card.
  * `className` is the card's own class list and `children` its drawing, both exactly
  * as before; `figure` is the same drawing again, for the top of the whiteboard.
- * `ownButtons` says the drawing has buttons of its own (see the header): a tap
- * on the card then opens nothing, and the caller hides its own picture from a
- * screen reader instead of this card hiding everything.
+ * `ownButtons` says the drawing has buttons of its own (see the header): the
+ * caller hides its own picture from a screen reader instead of this card
+ * hiding everything.
  */
 export function DrawableCard({
   className,
@@ -94,6 +97,8 @@ export function DrawableCard({
     setFound(root.current?.nextElementSibling?.getAttribute("aria-label") === "Answer options");
   }, [draw]);
   const on = draw ?? found;
+  // A finger reads "Tap", a mouse "Click".
+  const coarse = useMedia(COARSE);
 
   // The saved drawing for this question. The card redraws whenever Save writes a new one.
   const saved = useSyncExternalStore(
@@ -101,14 +106,13 @@ export function DrawableCard({
     () => drawingFor(drawKey),
     () => null,
   );
-  // Where the card was on screen when it was opened (the molecule flies up from there), or null when closed.
-  const [from, setFrom] = useState<DOMRect | null>(null);
+  // Whether the whiteboard is open.
+  const [open, setOpen] = useState(false);
   // Whether the drawing is slid over the molecule.
   const [shown, setShown] = useState(false);
-  const openMark = useRef<HTMLButtonElement | null>(null);
-  // A swipe in progress: where it started, and whether it already counted (so the tap that ends it opens nothing).
+  const drawButton = useRef<HTMLButtonElement | null>(null);
+  // A swipe in progress: where it started.
   const swipe = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
 
   if (!on) {
     return (
@@ -118,23 +122,15 @@ export function DrawableCard({
     );
   }
 
-  const open = () => {
-    if (swiped.current) {
-      swiped.current = false;
-      return;
-    }
-    setFrom(root.current?.getBoundingClientRect() ?? null);
-  };
   const close = () => {
-    setFrom(null);
-    openMark.current?.focus();
+    setOpen(false);
+    drawButton.current?.focus();
   };
 
   // Swiping the card: left pulls the drawing over the molecule, right pushes it back. Nothing is
   // chosen on the way down; the finger only starts being followed, which is why this file is on
   // the pointer-down list in test/pressOnRelease.test.ts.
   const swipeStart = (event: PointerEvent<HTMLDivElement>) => {
-    swiped.current = false;
     swipe.current = saved === null ? null : { x: event.clientX, y: event.clientY };
   };
   const swipeEnd = (event: PointerEvent<HTMLDivElement>) => {
@@ -143,7 +139,6 @@ export function DrawableCard({
     if (start === null) return;
     const dx = event.clientX - start.x;
     if (Math.abs(dx) < SWIPE || Math.abs(dx) < Math.abs(event.clientY - start.y)) return;
-    swiped.current = true;
     setShown(dx < 0);
   };
 
@@ -155,13 +150,11 @@ export function DrawableCard({
       className={`${className} wb-card`}
       data-drawing={drawingShown ? "shown" : undefined}
       data-own-buttons={ownButtons ? "true" : undefined}
-      onClick={ownButtons ? undefined : open}
       onPointerDown={swipeStart}
       onPointerUp={swipeEnd}
       onPointerCancel={() => (swipe.current = null)}
       // A mouse can pick the drawing up as if to drag it out of the page, which cancels the swipe. Not here.
       onDragStart={(event) => event.preventDefault()}
-      onPointerEnter={() => void loadWhiteboard()}
     >
       {/* The molecule. Hidden from a screen reader as before: the question's words already say it. */}
       <div className="wb-figure" aria-hidden={ownButtons ? undefined : true} inert={ownButtons && drawingShown ? true : undefined}>
@@ -177,23 +170,24 @@ export function DrawableCard({
         </div>
       )}
 
+      {/* The one way onto the board: a labelled button, not the whole card. */}
       <button
-        ref={openMark}
+        ref={drawButton}
         type="button"
-        className="wb-open"
-        aria-label={saved === null ? "Open to draw" : "Open your drawing"}
-        title="Open to draw"
+        className="wb-draw"
+        aria-haspopup="dialog"
+        onPointerEnter={() => void loadWhiteboard()}
         onFocus={() => void loadWhiteboard()}
         onClick={(event) => {
           event.stopPropagation();
-          swiped.current = false;
-          open();
+          setOpen(true);
         }}
       >
-        {/* Two arrows pulling apart to opposite corners: the usual "make this bigger" sign. */}
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        {/* A pencil: draw here. */}
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1zM14 7l3 3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
+        {coarse ? "Tap to draw" : "Click to draw"}
       </button>
 
       {saved === null ? null : (
@@ -214,12 +208,12 @@ export function DrawableCard({
       )}
 
     </div>
-      {/* Beside the card and not inside it: a tap on the board must not count as a tap on the card. */}
-      {from === null ? null : (
+      {/* Beside the card and not inside it: a swipe on the board must not count as a swipe on the card. */}
+      {!open ? null : (
         <Suspense fallback={null}>
           <Whiteboard
             figure={figure}
-            from={from}
+            locate={() => root.current?.getBoundingClientRect() ?? null}
             saved={saved ?? []}
             onSave={(strokes) => {
               saveDrawing(drawKey, strokes);

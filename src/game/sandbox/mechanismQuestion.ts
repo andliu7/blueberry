@@ -1,0 +1,137 @@
+/**
+ * A generated sandbox mechanism as the trainer's question, and as the
+ * player's mechanism. Pure: no React, no DOM.
+ *
+ * Both come from the SAME generated steps. The trainer's chem-core step is
+ * built with wheelStepToMechanismStep (the loader the reaction wheel already
+ * uses and tests), and the canvas positions are the generated 2-D coordinates,
+ * so what the student draws on and what the player replays are one set of
+ * atoms in one place.
+ */
+
+import type { LayoutHints } from "../render/layout/layout";
+import type { WheelMechanism, GenState } from "../cards/wheel/types";
+import { wheelStepToMechanismStep } from "../cards/wheel/wheelSteps";
+import type { ForkRoute, StepFork, StepStereo, StereoBondMark, TrainerQuestion, TrainerQuestionStep } from "../tabs/trainer/engine/question";
+import type { SandboxMechanism, SandboxStep } from "./mechanismTypes";
+import { MECHANISMS_U0 } from "./mechanisms/u0.generated";
+
+/** Every mechanism the sandbox has, in list order. The free four (Sn2, Sn1, E1, E2) ship in the first chunk. */
+export const SANDBOX_MECHANISMS: readonly SandboxMechanism[] = MECHANISMS_U0;
+
+export function findMechanism(id: string | null): SandboxMechanism | null {
+  if (id === null) return null;
+  return SANDBOX_MECHANISMS.find((m) => m.id === id) ?? null;
+}
+
+/** The generated coordinates as layout hints (bond length 1, y up: the same units the trainer's layout uses). */
+export function hintsFor(state: GenState): LayoutHints {
+  const out: Record<string, { x: number; y: number }> = {};
+  for (const sp of state.species) for (const a of sp.atoms) out[a.id] = { x: a.x, y: a.y };
+  return out;
+}
+
+/** The generated wedges and hashes in a state (RDKit picked them in gen_mechanisms.py; nothing here decides one). */
+export function stereoMarks(state: GenState): readonly StereoBondMark[] {
+  const out: StereoBondMark[] = [];
+  for (const sp of state.species)
+    for (const b of sp.bonds) if (b.stereo !== undefined && b.stereoFrom !== undefined) out.push({ a: b.a, b: b.b, kind: b.stereo, centre: b.stereoFrom });
+  return out;
+}
+
+/** The step's wedges at its start and end, or undefined when it has none, so a flat step carries nothing extra. */
+export function stepStereo(step: { readonly from: GenState; readonly to: GenState }): StepStereo | undefined {
+  const from = stereoMarks(step.from);
+  const to = stereoMarks(step.to);
+  return from.length === 0 && to.length === 0 ? undefined : { from, to };
+}
+
+function forkOf(s: SandboxStep["fork"]): StepFork | undefined {
+  if (s === undefined) return undefined;
+  const routes: ForkRoute[] = s.routes.map((r) => ({
+    id: r.id,
+    label: r.label,
+    route: r.route,
+    step: wheelStepToMechanismStep(r.step),
+    fromHints: hintsFor(r.step.from),
+    toHints: hintsFor(r.step.to),
+    favoured: r.favoured,
+    ...(r.cause !== undefined ? { cause: r.cause } : {}),
+    why: r.why,
+    symmetry: r.step.symmetry,
+  }));
+  return { prompt: s.prompt, conditions: s.conditions, routes };
+}
+
+/**
+ * The trainer's question. The pill under the canvas shows the conditions (or
+ * the reagent), never a hint about the arrows: the owner's rule is one
+ * question per step and nothing that gives the answer away.
+ */
+export function questionFromMechanism(m: SandboxMechanism): TrainerQuestion {
+  const pill = m.conditions !== "" ? m.conditions : m.reagentLabel;
+  const steps: TrainerQuestionStep[] = m.steps.map((s) => {
+    const fork = forkOf(s.fork);
+    return {
+      step: wheelStepToMechanismStep(s),
+      fromHints: hintsFor(s.from),
+      toHints: hintsFor(s.to),
+      prompt: fork !== undefined ? fork.prompt : (s.prompt ?? m.brief),
+      hint: pill,
+      ...(s.wonLine !== undefined ? { wonLine: s.wonLine } : {}),
+      ...(fork !== undefined ? { fork } : {}),
+      symmetry: s.symmetry,
+      polar: s.polar,
+      ...(stepStereo(s) !== undefined ? { stereo: stepStereo(s) } : {}),
+    };
+  });
+  return {
+    id: m.id,
+    kind: "sequence",
+    title: m.title,
+    steps,
+    successLine: m.successLine,
+    wonPill: "Goal achieved",
+  };
+}
+
+/** The player's mechanism: the same steps, read as wheel steps. */
+export function playbackFor(m: SandboxMechanism): WheelMechanism {
+  return { id: m.id, label: m.name, steps: m.steps };
+}
+
+/** The atoms a step's arrows touch, in the order the arrows name them: the atoms the count-first beat numbers. */
+export function reactingAtoms(step: SandboxStep): readonly string[] {
+  const out: string[] = [];
+  const add = (id: string) => {
+    if (!out.includes(id)) out.push(id);
+  };
+  for (const ar of step.arrows) {
+    if ("lonePair" in ar.source) add(ar.source.lonePair);
+    else {
+      const [x, y] = ar.source.bond.slice(1).split("-");
+      add(`a${x}`);
+      add(`a${y}`);
+    }
+    if ("atom" in ar.sink) add(ar.sink.atom);
+    else ar.sink.between.forEach(add);
+  }
+  return out;
+}
+
+/**
+ * The carbon an arrow is aimed at: a carbon that a lone pair or a bond pair
+ * makes a NEW bond to. Coloured as the target in the count-first beat.
+ * Derived from the arrows, never typed.
+ */
+export function targetCarbons(step: SandboxStep): readonly string[] {
+  const el = new Map<string, string>();
+  for (const sp of step.from.species) for (const a of sp.atoms) el.set(a.id, a.el);
+  const out = new Set<string>();
+  for (const ar of step.arrows) {
+    if (!("between" in ar.sink)) continue;
+    const from = "lonePair" in ar.source ? [ar.source.lonePair] : ar.source.bond.slice(1).split("-").map((n) => `a${n}`);
+    for (const id of ar.sink.between) if (!from.includes(id) && el.get(id) === "C") out.add(id);
+  }
+  return [...out];
+}

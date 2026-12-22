@@ -5,8 +5,9 @@
  * called Continue as guest").
  *
  * Pins three things:
- * 1. the grey button is on both the sign-in and the create-account screens a
- *    visitor sees on the way into the game, and only there;
+ * 1. the grey button is on both the sign-in and the create-account screens,
+ *    wherever the visitor came from (owner, 17 Dec 2026, widened it from the
+ *    way into the game to every visit);
  * 2. pressing it remembers the choice and opens the game, and the gate lets a
  *    remembered guest in on later visits;
  * 3. what needs an account stays behind sign-in for a guest: buying Pro offers
@@ -80,19 +81,19 @@ afterEach(() => {
 const LABEL = "Continue as guest";
 
 describe("the guest button", () => {
-  it("is on the sign-in screen and the create-account screen on the way into the game", () => {
-    for (const mode of ["signin", "signup"] as const) {
-      rememberReturn(FIRST_LESSON_URL);
-      const html = renderToString(createElement(SignInPage, { mode }));
-      expect(html, mode).toContain(LABEL);
-      // Signing in is still the suggested action, above it.
-      expect(html.indexOf("You do not need a password."), mode).toBeLessThan(html.indexOf(LABEL));
-      sessionStorage.clear();
+  it("is on the sign-in and create-account screens, on the way into the game and from anywhere else", () => {
+    // Owner, 17 Dec 2026: the glass card offers it on every visit, not only on
+    // the way into the practice app.
+    for (const headed of [true, false]) {
+      for (const mode of ["signin", "signup"] as const) {
+        if (headed) rememberReturn(FIRST_LESSON_URL);
+        const html = renderToString(createElement(SignInPage, { mode }));
+        expect(html, `${mode} headed=${headed}`).toContain(LABEL);
+        // Signing in is still the suggested action, above it.
+        expect(html.indexOf("Continue with Google"), mode).toBeLessThan(html.indexOf(LABEL));
+        sessionStorage.clear();
+      }
     }
-  });
-
-  it("is not on the plain site sign-in, where there is no game to enter", () => {
-    expect(renderToString(createElement(SignInPage, { mode: "signin" }))).not.toContain(LABEL);
   });
 
   it("remembers the guest and opens the lesson the visitor was headed to", async () => {

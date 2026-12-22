@@ -1,29 +1,16 @@
 /*
- * The chest moment (owner pick C1, 20 Oct): the drawings, the offer sheet and
- * the Me inventory. The full screen opening has its own sheet,
+ * The reward's coin, the offer sheet and the Me inventory. The present itself
+ * is drawn by shop/PresentArt.tsx (17 Dec, d117). The full screen opening has its own sheet,
  * chestOpening.css, so a gift offered on a cold load does not fetch it.
  * Values ported from grignard/reports/wave2-mockups.html.
  *
- * The chest and its coins are gold in BOTH themes: they are objects,
- * not surfaces, so they keep their colours on a night page like a sticker does.
+ * The coins are gold in BOTH themes: they are objects, not surfaces, so they
+ * keep their colours on a night page like a sticker does.
  */
 
-/* ---------------------------------------------------------- the chest -- */
+/* ---------------------------------------------------------- the coin -- */
 
-.chest-art {
-  display: block;
-  overflow: visible;
-}
-.ca-shadow { fill: #282d3f; opacity: 0.14; }
-.ca-band-dark { fill: #a5520f; }
-.ca-wood { fill: #6b3008; }
-.ca-rim { fill: none; stroke: #f5b82e; }
-.ca-deep { fill: #4a2208; }
-.ca-light { fill: #fff4b8; fill-opacity: 0.55; }
-.ca-floor { fill: #5a2a0a; }
-.ca-pile-shade { fill: #8a5208; }
-.ca-twinkle { fill: #fff; }
-/* Coins, in the heap and in the air. Gold only. */
+/* Coins in the air. Gold only. */
 /* The coin's colours are theme.css's --coin-*, the one palette its two cuts share. */
 .cc-outline { stroke: var(--coin-outline); }
 .cc-edge { fill: var(--coin-edge); }
@@ -55,69 +42,6 @@
 .cc-stop-face { stop-color: var(--coin-face); }
 .cc-stop-face-lo { stop-color: var(--coin-face-lo); }
 .coin-art { display: block; width: 100%; height: 100%; overflow: visible; }
-.ca-lip { fill: #8a420c; }
-/* The lip is the chest's bottom edge, drawn against the card: on the night
-   card #8a420c measured 2.19:1 (contrast audit, 21 Oct), so the night lip is
-   a lighter wood, 3.37:1, still darker than the box face above it. */
-.dark .ca-lip { fill: #b45a14; }
-.ca-box { fill: #c8661a; }
-.ca-plank { fill: none; stroke: #a5520f; }
-.ca-band { fill: #f5b82e; }
-.ca-band-shade { fill: #d9960f; }
-.ca-lid-face { fill: #e0812c; }
-.ca-lid-hi { fill: none; stroke: #f3a55a; }
-.ca-plate-face { fill: #ffd23f; }
-.ca-keyhole { fill: #5a2d00; }
-
-/* Open: the lid blows off and the glowing inside springs up out of the box.
-   The inside is only drawn once open (ChestArt.tsx), so it arrives by an
-   animation rather than a transition. */
-.ca-lid {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transition: transform 260ms var(--bb-ease-ui), opacity 160ms var(--bb-ease-ui);
-}
-.ca-inner {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: ca-inner-up 380ms var(--bb-ease-spring);
-}
-@keyframes ca-inner-up {
-  from {
-    transform: scaleY(0.2);
-  }
-}
-/* The swung-back lid and the heap spring up out of the box when it opens. */
-.ca-lid-open {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: ca-lid-swing 520ms var(--bb-ease-spring);
-}
-@keyframes ca-lid-swing {
-  from { transform: translateY(34px) scaleY(0.15); opacity: 0; }
-  35% { opacity: 1; }
-}
-.ca-hoard {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: ca-hoard-up 560ms var(--bb-ease-spring) 120ms backwards;
-}
-@keyframes ca-hoard-up {
-  from { transform: scale(0.4, 0.1); opacity: 0; }
-}
-.ca-twinkle {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: ca-twinkle 900ms ease-in-out infinite alternate;
-}
-@keyframes ca-twinkle {
-  from { opacity: 0.2; transform: scale(0.6); }
-}
-.ca-plate { transition: opacity 120ms var(--bb-ease-ui); }
-.chest-art.is-open .ca-lid { transform: translateY(-14px) scaleY(0.4); opacity: 0; }
-.chest-art.is-open .ca-plate { opacity: 0; }
-
-
 
 /* ------------------------------------------------------ the offer sheet -- */
 
@@ -167,17 +91,5 @@
 @media (min-width: 480px) {
   .chest-inv__actions {
     grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chest-art .ca-lid {
-    transition: none;
-  }
-  .chest-art .ca-inner,
-  .chest-art .ca-lid-open,
-  .chest-art .ca-hoard,
-  .chest-art .ca-twinkle {
-    animation: none;
   }
 }

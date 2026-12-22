@@ -109,7 +109,7 @@ describe("a section final chest", () => {
     const journal = [earn("section_final", "10:00", { ref: "u1-chest-a" })];
     expect(deriveEconomy(journal, NOW).chests.saved.map((chest) => chest.id)).toEqual(["u1-chest-a"]);
     const receipt = receiptFor(journal, open("u1-chest-a", "10:05"), NOW);
-    expect(receipt.diamonds).toEqual([{ label: "Treasure chest", amount: DIAMONDS_CHEST }]);
+    expect(receipt.diamonds).toEqual([{ label: "Section gift", amount: DIAMONDS_CHEST }]);
   });
 
   it("is not saved again once the pathway chest was opened the old way", () => {

@@ -36,7 +36,7 @@ import {
   type ElectronSource,
   type MechanismStep,
 } from "@blueberry/chem-core";
-import { canonicalArrowKey } from "./equivalence";
+import { canonicalArrowKey, type SymmetryClasses } from "./equivalence";
 
 export type DrawVerdict =
   | { readonly kind: "correct"; readonly cause: CauseId }
@@ -69,7 +69,8 @@ export function arrowKey(arrow: ElectronFlowArrow): string {
   return `${arrow.electrons}e ${sourceKey(arrow.source)} -> ${sinkKey(arrow.sink)}`;
 }
 
-export function gradeDrawing(step: MechanismStep, drawn: readonly ElectronFlowArrow[]): DrawVerdict {
+/** `symmetry`, when the step carries generated classes, decides which atoms are the same answer (equivalence.ts). */
+export function gradeDrawing(step: MechanismStep, drawn: readonly ElectronFlowArrow[], symmetry?: SymmetryClasses): DrawVerdict {
   const findings = arrowLegalityFindings(drawn, step.from);
   const first = findings[0];
   if (first !== undefined) return { kind: "invalid", cause: first.cause, finding: first };
@@ -86,8 +87,8 @@ export function gradeDrawing(step: MechanismStep, drawn: readonly ElectronFlowAr
     for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
     return counts;
   };
-  const wanted = tally(step.arrows.map((arrow) => canonicalArrowKey(step.from, arrow)));
-  const have = tally(drawn.map((arrow) => canonicalArrowKey(step.from, arrow)));
+  const wanted = tally(step.arrows.map((arrow) => canonicalArrowKey(step.from, arrow, symmetry)));
+  const have = tally(drawn.map((arrow) => canonicalArrowKey(step.from, arrow, symmetry)));
 
   let missing = 0;
   for (const [key, n] of wanted) missing += Math.max(0, n - (have.get(key) ?? 0));
@@ -104,7 +105,7 @@ export function gradeDrawing(step: MechanismStep, drawn: readonly ElectronFlowAr
   const slots = new Map(wanted);
   const extras: ElectronFlowArrow[] = [];
   for (const arrow of drawn) {
-    const key = canonicalArrowKey(step.from, arrow);
+    const key = canonicalArrowKey(step.from, arrow, symmetry);
     const left = slots.get(key) ?? 0;
     if (left > 0) slots.set(key, left - 1);
     else extras.push(arrow);

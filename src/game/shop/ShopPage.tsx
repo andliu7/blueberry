@@ -52,6 +52,7 @@ import {
   type UnitSet,
 } from "./shopModel";
 import { Confetti, DeckArt, EnergyCell, FreezeArt, FreezePair, IceCrystal, Sparkles, UnitChestArt } from "./ShopArt";
+import { warmGameAudio } from "../chest/warmAudio";
 import "./shop.css";
 
 /**
@@ -468,6 +469,9 @@ export default function ShopPage({ reducedMotion, embedded = false }: { readonly
   const snapshot = useProgress();
   const now = useNow();
   const [pickKey, setPickKey] = useState<string | null>(null);
+  // The audio is made while the shop sits still, so neither the first tap here nor the
+  // gift that opens after Buy stalls on it (chest/warmAudio.ts).
+  useEffect(() => warmGameAudio(), []);
   // The SAME derivation the header counter uses (course denominator included),
   // so the shop and the header can never show two balances for one currency.
   const economy = useMemo(

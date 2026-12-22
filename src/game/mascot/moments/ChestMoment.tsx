@@ -18,7 +18,8 @@
  */
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { progress } from "../../app/progress";
-import { ChestArt, CoinArt } from "../../chest/ChestArt";
+import { CoinArt } from "../../chest/ChestArt";
+import { PresentArt } from "../../shop/PresentArt";
 import { paidHeadline, type OpenResult, type PlayRequest } from "../../chest/chestFlow";
 import "../../chest/chest.css";
 import { Berry } from "../Berry";
@@ -106,7 +107,7 @@ export default function ChestMoment({
           </span>
           <span className="bm-chest" data-play={play}>
             <span className="bm-chest-rock" data-play={open ? "0" : play} data-open={open ? "1" : "0"} style={{ display: "block" }}>
-              <ChestArt open={open} />
+              <PresentArt open={open} />
             </span>
           </span>
         </div>

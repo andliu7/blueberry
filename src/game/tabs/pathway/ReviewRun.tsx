@@ -129,7 +129,7 @@ export function ReviewRun({ id, onExit, reducedMotion = false }: { readonly id: 
               <h2 className="bb-title-face text-scale-2xl font-bold text-bb-foreground">{passed ? "Concept check cleared!" : "Not cleared yet"}</h2>
               <p className="text-scale-base text-bb-foreground">
                 {passed
-                  ? `${target} in a row on mixed problems. The next lesson is open and a chest is on the path.`
+                  ? `${target} in a row on mixed problems. The next lesson is open and a present is on the path.`
                   : `Not ${target} in a row this time. Try again and each lesson opens on a different question.`}
               </p>
               {banked !== null && banked > 0 ? (

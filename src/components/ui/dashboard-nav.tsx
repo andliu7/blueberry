@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   CreditCard,
   House,
+  KeyRound,
   LogIn,
   Palette,
   Settings,
@@ -44,6 +45,8 @@ export type DashboardView =
   | "subscriptions"
   | "imports"
   | "profile"
+  /** Account settings (owner, 17 Dec 2026), shared with the game. */
+  | "account"
   /** Staff tools: posting office hours (phase 6). Linked from Schedule, not the nav. */
   | "hours"
   /** Staff tools: paid tutors, their pay status and the ledger (T1). Linked from Schedule. */
@@ -61,6 +64,7 @@ export const VIEW_TITLE: Record<DashboardView, string> = {
   subscriptions: "Subscriptions",
   imports: "Imports",
   profile: "Profile",
+  account: "Account settings",
   hours: "Office hours",
   tutors: "Tutors",
   tutor: "Tutor desk",
@@ -89,6 +93,7 @@ type Section = { view: DashboardView; label: string; Icon: typeof User; meta?: s
 export const SECTIONS: readonly Section[] = [
   { view: "home", label: "Overview", Icon: House },
   { view: "profile", label: "Profile", Icon: User },
+  { view: "account", label: "Account", Icon: KeyRound },
   { view: "settings", label: "Settings", Icon: Settings },
   { view: "appearance", label: "Appearance", Icon: Palette },
 ];
@@ -259,7 +264,7 @@ function ProfileButton() {
 
   if (session) {
     return (
-      <HoldToConfirm onConfirm={session.signOut} holdMs={1500} className={shell}>
+      <HoldToConfirm onConfirm={session.signOut} className={shell}>
         <LogIn aria-hidden className="size-4 shrink-0 rotate-180 text-[var(--site-quiet)]" />
         <span className="min-w-0 flex-1 text-left">
           <span className="block">Hold to sign out</span>

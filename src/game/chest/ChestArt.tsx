@@ -1,116 +1,14 @@
 /**
- * The drawings the chest moment is made of, ported from the approved
- * mockup (grignard/reports/wave2-mockups.html, option C1), then given real
- * loot on 29 Oct: coins built from shapes. Gold only since 9 Nov, the owner's
- * call: nothing in the chest but gold.
+ * The coin a reward pays out, built from shapes (29 Oct). Gold only since
+ * 9 Nov, the owner's call: nothing in a reward but gold.
  *
- * Colours are classes in chest.css, not hex in JSX: the chest and its coins are
- * gold in both themes, and the token gate counts raw hex in .tsx.
+ * The chest drawing that used to live here was replaced by the present on
+ * 17 Dec (board card d117): see shop/PresentArt.tsx.
+ *
+ * Colours are classes in chest.css, not hex in JSX: the coins are gold in both
+ * themes, and the token gate counts raw hex in .tsx.
  */
 import "./chest.css";
-
-/**
- * A gold coin lying flat in the heap, seen from above at a slant. About 18 wide.
- * Flat fills on purpose: a heap of eight at this size gains nothing from a
- * gradient, and before the burst no CoinShapes is on the page to define one, so
- * a face painted with url(#...) would be no face at all.
- */
-function Coin({ x, y, tilt = 0 }: { readonly x: number; readonly y: number; readonly tilt?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
-      <path d="M-9 0a9 5.2 0 0 1 18 0v2.6a9 5.2 0 0 1-18 0z" className="cc-edge cc-outline" strokeWidth="0.9" strokeLinejoin="round" />
-      <ellipse cx="0" cy="0" rx="9" ry="5.2" className="cc-rim" />
-      <ellipse cx="0" cy="0.1" rx="6.5" ry="3.6" className="cc-recess" />
-      <ellipse cx="0" cy="0.3" rx="6" ry="3.2" className="cc-face" />
-      <path d="M-5 -2.2a6.5 3.4 0 0 1 4-1.6" className="cc-shine" strokeWidth="1.2" strokeLinecap="round" />
-    </g>
-  );
-}
-
-/**
- * The gold chest, viewBox 120 by 104. Closed it is a lidded box. Open, the lid
- * swings up and back behind the box and a heap of gold coins glows in
- * it. `empty` takes the heap and the light away, leaving a plain open box:
- * what stays once the loot has gone.
- */
-export function ChestArt({
-  open = false,
-  empty = false,
-  className = "",
-}: {
-  readonly open?: boolean;
-  readonly empty?: boolean;
-  readonly className?: string;
-}) {
-  return (
-    <svg viewBox="0 0 120 104" className={`chest-art${open ? " is-open" : ""}${open && empty ? " is-empty" : ""} ${className}`} aria-hidden>
-      <ellipse cx="60" cy="98" rx="46" ry="5" className="ca-shadow" />
-      {/* Everything inside is drawn only once open: a closed chest has no inside
-          to see, and an invisible dark mark on the night card still counts
-          against the contrast audit. */}
-      {open ? (
-        <>
-          {/* The lid, swung back: its underside faces us, dark wood, gold bands. */}
-          <g className="ca-lid-open">
-            <path d="M12 46 L15 12 a20 20 0 0 1 20-18 h50 a20 20 0 0 1 20 18 L108 46 Z" className="ca-band-dark" />
-            <path d="M20 42 L23 14 a14 14 0 0 1 14-12 h46 a14 14 0 0 1 14 12 L100 42 Z" className="ca-wood" />
-            <rect x="24" y="-6" width="10" height="50" className="ca-band" />
-            <rect x="86" y="-6" width="10" height="50" className="ca-band" />
-            <path d="M16 12 a18 18 0 0 1 19-16 h50 a18 18 0 0 1 19 16" className="ca-rim" strokeWidth="5" strokeLinecap="round" />
-          </g>
-          {/* The back wall of the box, the dark inside, then the heap if there is one. */}
-          <rect x="12" y="34" width="96" height="16" rx="5" className="ca-deep" />
-          {empty ? (
-            <ellipse cx="60" cy="43" rx="40" ry="4" className="ca-floor" />
-          ) : (
-            <g className="ca-hoard">
-              <ellipse cx="60" cy="34" rx="62" ry="26" className="ca-light" />
-              <ellipse cx="60" cy="42" rx="46" ry="9" className="ca-pile-shade" />
-              <Coin x={30} y={40} tilt={-8} />
-              <Coin x={90} y={40} tilt={9} />
-              <Coin x={44} y={36} tilt={6} />
-              <Coin x={76} y={36} tilt={-5} />
-              <Coin x={60} y={33} tilt={3} />
-              <Coin x={34} y={31} tilt={-14} />
-              <Coin x={52} y={27} tilt={-4} />
-              <Coin x={69} y={26} tilt={7} />
-              <Coin x={86} y={30} tilt={12} />
-              <Coin x={60} y={20} tilt={-4} />
-              <path
-                d="M24 23l1.6 3.6 3.6 1.6-3.6 1.6L24 34l-1.6-3.6-3.6-1.6 3.6-1.6zM96 18l1.2 2.8 2.8 1.2-2.8 1.2L96 26l-1.2-2.8-2.8-1.2 2.8-1.2z"
-                className="ca-twinkle"
-              />
-            </g>
-          )}
-        </>
-      ) : null}
-      {/* The box: its lip, the face, planks, then the gold bands. */}
-      <rect x="10" y="50" width="100" height="44" rx="9" className="ca-lip" />
-      <rect x="10" y="44" width="100" height="44" rx="9" className="ca-box" />
-      <path d="M12 60h96M12 74h96" className="ca-plank" strokeWidth="3" />
-      <rect x="22" y="44" width="11" height="44" className="ca-band" />
-      <rect x="87" y="44" width="11" height="44" className="ca-band" />
-      <rect x="22" y="80" width="11" height="8" className="ca-band-shade" />
-      <rect x="87" y="80" width="11" height="8" className="ca-band-shade" />
-      {/* The closed lid. Gone once open (the open lid is drawn behind the box). */}
-      <g className="ca-lid">
-        <path d="M10 46V32a22 22 0 0 1 22-22h56a22 22 0 0 1 22 22v14z" className="ca-lid-face" />
-        <path d="M18 24a16 16 0 0 1 14-8h56" className="ca-lid-hi" strokeWidth="4" strokeLinecap="round" />
-        <rect x="22" y="12" width="11" height="34" className="ca-band" />
-        <rect x="87" y="12" width="11" height="34" className="ca-band" />
-        <rect x="10" y="40" width="100" height="8" rx="3" className="ca-band" />
-        <rect x="10" y="45" width="100" height="3" className="ca-band-shade" />
-      </g>
-      {/* The lock plate. Gone once open. */}
-      <g className="ca-plate">
-        <rect x="47" y="36" width="26" height="28" rx="6" className="ca-band-shade" />
-        <rect x="47" y="33" width="26" height="28" rx="6" className="ca-plate-face" />
-        <circle cx="60" cy="44" r="4.2" className="ca-keyhole" />
-        <path d="M58 46h4l1.4 8h-6.8z" className="ca-keyhole" />
-      </g>
-    </svg>
-  );
-}
 
 /**
  * The coin at hero size, in a 36 by 36 box, lit from the upper left: a thick

@@ -11,15 +11,17 @@ import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import type { AuthState } from "@/lib/AuthContext";
 
-const { auth, saveAccountName } = vi.hoisted(() => ({
+const { auth, saveAccountName, saveDisplayName } = vi.hoisted(() => ({
   auth: { current: null as unknown as AuthState },
   saveAccountName: vi.fn(),
+  saveDisplayName: vi.fn(),
 }));
 
 vi.mock("@/lib/AuthContext", () => ({ useAuth: () => auth.current }));
 vi.mock("@/lib/accountName", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/accountName")>()),
   saveAccountName,
+  saveDisplayName,
 }));
 
 import { Profile } from "../tabs/me/MeTab";
@@ -31,13 +33,18 @@ const KEY = "blueberry.progress.v2";
 let root: Root | null = null;
 let host: HTMLElement | null = null;
 
-function authAs(user: { id: string } | null, profileName: string | null = null): AuthState {
+function authAs(
+  user: { id: string } | null,
+  profileName: string | null = null,
+  profileDisplayName: string | null = null,
+): AuthState {
   return {
     session: null,
     user: user as AuthState["user"],
     role: "member",
     loading: false,
     profileName,
+    profileDisplayName,
     profileLoaded: user !== null,
     refreshRole: vi.fn(),
   };
@@ -79,6 +86,8 @@ async function type(input: HTMLInputElement, value: string): Promise<void> {
 beforeEach(() => {
   saveAccountName.mockReset();
   saveAccountName.mockResolvedValue({});
+  saveDisplayName.mockReset();
+  saveDisplayName.mockResolvedValue({});
 });
 
 afterEach(() => {
@@ -106,7 +115,19 @@ describe("Me tab name, signed out", () => {
 });
 
 describe("Me tab name, signed in", () => {
-  it("saves the cleaned name to the account", async () => {
+  it("shows the display name, and only the first word of the private full name without one", async () => {
+    auth.current = authAs({ id: "u1" }, "Ada Lovelace", "Countess");
+    await render();
+    expect(host!.querySelector(".me-name")?.textContent).toBe("Countess");
+    act(() => root?.unmount());
+    host?.remove();
+
+    auth.current = authAs({ id: "u1" }, "Ada Lovelace");
+    await render();
+    expect(host!.querySelector(".me-name")?.textContent).toBe("Ada");
+  });
+
+  it("saves the cleaned name as the display name, never the full name", async () => {
     auth.current = authAs({ id: "u1" }, "Ada");
     await render();
     expect(host!.querySelector(".me-name")?.textContent).toBe("Ada");
@@ -115,7 +136,8 @@ describe("Me tab name, signed in", () => {
     await type(host!.querySelector<HTMLInputElement>("#me-name-input")!, "  Ada    Lovelace ");
     await click(button("Save"));
 
-    expect(saveAccountName).toHaveBeenCalledWith("u1", "Ada Lovelace");
+    expect(saveDisplayName).toHaveBeenCalledWith("u1", "Ada Lovelace");
+    expect(saveAccountName).not.toHaveBeenCalled();
     expect(auth.current.refreshRole).toHaveBeenCalled();
     expect(host!.querySelector("#me-name-input")).toBeNull();
   });
@@ -128,13 +150,13 @@ describe("Me tab name, signed in", () => {
     await type(host!.querySelector<HTMLInputElement>("#me-name-input")!, "   ");
     await click(button("Save"));
 
-    expect(saveAccountName).not.toHaveBeenCalled();
+    expect(saveDisplayName).not.toHaveBeenCalled();
     expect(host!.querySelector("#me-name-error")?.textContent).toContain("Type a name to save");
   });
 
   it("keeps the form open with the reason when the save fails", async () => {
     auth.current = authAs({ id: "u1" }, "Ada");
-    saveAccountName.mockResolvedValue({ error: "Your name did not save." });
+    saveDisplayName.mockResolvedValue({ error: "Your name did not save." });
     await render();
 
     await click(button("Edit name"));

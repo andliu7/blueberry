@@ -1,0 +1,284 @@
+/* The sandbox's arrow-pushing trainer (MechanismMode.tsx): the list, the
+   start screen beside the 3-D product, and the player dialog on top. */
+
+.mch {
+  /* The mechanism player's element inks, so the start drawing matches it. */
+  --rxw-mp-o: #c2412f;
+  --rxw-mp-n: var(--bb-primary-bright);
+  --rxw-mp-br: #9a4a24;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dark .mch {
+  --rxw-mp-o: #f07a68;
+  --rxw-mp-br: #d98b5f;
+}
+
+.mch-intro,
+.mch-brief {
+  margin: 0;
+  font-weight: 600;
+}
+
+.mch-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.8rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground, #fff);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.mch-chip--big {
+  font-size: 1.25rem;
+  padding: 6px 14px;
+}
+
+.mch-group {
+  padding: 12px 14px;
+}
+.mch-group__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.mch-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+.mch-row:hover {
+  background: var(--bb-muted);
+}
+.mch-row:focus-visible,
+.mch-back:focus-visible,
+.mch-next:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.mch-row__mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid var(--bb-muted-foreground);
+}
+.mch-row__mark[data-status="done"] {
+  background: var(--good, #16a34a);
+  border-color: var(--good, #16a34a);
+}
+.mch-row__mark[data-status="watched"] {
+  border-color: var(--bb-primary);
+  border-style: dashed;
+}
+.mch-row__text {
+  display: flex;
+  flex-direction: column;
+}
+.mch-row__title {
+  font-weight: 800;
+}
+.mch-row__sub {
+  font-size: 0.85rem;
+  color: var(--bb-muted-foreground);
+}
+
+.mch-back {
+  align-self: flex-start;
+  font-weight: 800;
+  color: var(--bb-primary-ink, var(--bb-primary));
+  text-decoration: none;
+}
+.mch-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mch-head__long {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+.mch-head__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* Start on the left, the 3-D product on the right; stacked on a phone, product first so the goal is seen. */
+.mch-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .mch-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mch-product {
+    order: -1;
+  }
+}
+.mch-label {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bb-muted-foreground);
+}
+.mch-start {
+  padding: 12px;
+}
+.mch-start__draw {
+  width: 100%;
+}
+.mch-arrowline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-weight: 800;
+}
+.mch-reagent::after {
+  content: "";
+  display: inline-block;
+  width: 48px;
+  height: 2px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: currentColor;
+}
+.mch-cond {
+  font-weight: 600;
+  color: var(--bb-muted-foreground);
+}
+.mch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+/* The legend uses the same role colours as the drawing: MechanismMode puts
+   render/mechanismColors.ts's values on the page root as custom properties. */
+.mch-key--pos { color: var(--mech-positive-light); }
+.mch-key--neg { color: var(--mech-negative-light); }
+.mch-key--lp { color: var(--mech-lonePair-light); }
+.dark .mch-key--pos { color: var(--mech-positive-dark); }
+.dark .mch-key--neg { color: var(--mech-negative-dark); }
+.dark .mch-key--lp { color: var(--mech-lonePair-dark); }
+
+.mch-actions {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mch-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mch-next {
+  font-weight: 800;
+  color: var(--bb-primary-ink, var(--bb-primary));
+}
+.mch-source {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--bb-muted-foreground);
+}
+
+/* Desktop: the actions ride the bottom of the screen, so Push the arrows is
+   never below the fold (it was at 1440 by 900). A phone keeps them in the flow,
+   clear of the tab bar. */
+@media (min-width: 721px) {
+  .mch-actions {
+    position: sticky;
+    bottom: 12px;
+    z-index: 5;
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--bb-foreground) 14%, transparent);
+  }
+}
+
+/* The player's keyboard shortcuts, one quiet line; a touch screen has no keys. */
+.mch-player__keys {
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--bb-muted-foreground);
+}
+@media (pointer: coarse) {
+  .mch-player__keys {
+    display: none;
+  }
+}
+.mch-player:focus {
+  outline: none;
+}
+
+/* "Where you are going": the label and the Drawn / 3-D switch on one line. */
+.mch-product__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.mch-product__head .mch-label {
+  margin: 0;
+}
+.mch-views {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bb-muted);
+}
+.mch-views button {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  cursor: pointer;
+}
+.mch-views button[aria-selected="true"] {
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+}
+.mch-views button:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}

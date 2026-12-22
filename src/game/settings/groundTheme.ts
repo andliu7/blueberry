@@ -17,7 +17,7 @@
  * Same store shape as arrowStyle.ts and pka.ts.
  */
 
-import { browserStorage, type SettingsStorage } from "./pka";
+import { browserStorage, type SettingsStorage } from "./settingsStorage";
 
 export type GroundPreset = "lavender" | "white" | "deepblue" | "custom";
 

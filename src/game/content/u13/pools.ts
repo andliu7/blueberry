@@ -908,8 +908,8 @@ export const U13_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Five- and six-membered hemiacetal rings are nearly strain-free and particularly stable. That is why sugars close to these sizes.",
-      "provenance": "scripts/u13_pools.py: the ring-size reason, stated with its source. OpenStax Organic Chemistry ch. 25, section 25.5 (CC BY-NC-SA), read on 1 Dec 2026 to check the rule this item states; no wording copied. Rests on an authored convention: five- and six-membered cyclic hemiacetals are nearly strain-free and particularly stable (OpenStax 25.5).",
+      "explanation": "Five- and six-membered hemiacetal rings are nearly strain-free and particularly stable. That is why sugars close to these sizes. Both rings form. The six-membered ring is usually the more stable one, so it wins given time. That is thermodynamics. The five-membered ring usually closes faster, because fewer single bonds have to line up for its ends to meet. That is kinetics. So which ring you see depends on which OH reaches the carbonyl carbon, and how long the mixture sits.",
+      "provenance": "scripts/u13_pools.py: the ring-size reason, stated with its sources. OpenStax Organic Chemistry ch. 25, section 25.5 (CC BY-NC-SA), read on 1 Dec 2026 to check the rule this item states; no wording copied. Rests on an authored convention: five- and six-membered cyclic hemiacetals are nearly strain-free; glucose is mainly the six-membered pyranose and fructose in water mainly its six-membered pyranose (OpenStax 25.5); in ring closures in general a five-membered ring closes faster than a six-membered one, k5 > k6, from the smaller entropy cost of holding the chain in line (Clayden, Organic Chemistry, OUP 2001, p. 454; Streitwieser, Heathcock and Kosower, Introduction to Organic Chemistry, 4th ed., p. 198; both as cited at en.wikipedia.org/wiki/Intramolecular_reaction, read 17 Dec 2026); OpenStax 25.5 itself says nothing on rates.",
       "placeholder": true
     },
     {
@@ -948,8 +948,8 @@ export const U13_POOLS: UnitPools = {
           ]
         }
       },
-      "explanation": "Always count from the carbonyl carbon. In fructose that is C2, so C2 to C5 plus the O gives a five-membered ring.",
-      "provenance": "scripts/u13_pools.py: Rule C on fructose, ring size counted by RDKit. OpenStax Organic Chemistry ch. 25, section 25.5 (CC BY-NC-SA), read on 1 Dec 2026 to check the rule this item states; no wording copied.",
+      "explanation": "Always count from the carbonyl carbon. In fructose that is C2, so C2 to C5 plus the O gives a five-membered ring. The question asks about the C5 OH, which is why the answer is 5. Fructose's C6 OH can close too, and that gives a six-membered ring. In water most fructose ends up as that six-membered ring, the more stable one. The five-membered ring is the one that usually closes faster.",
+      "provenance": "scripts/u13_pools.py: Rule C on fructose, ring size counted by RDKit. OpenStax Organic Chemistry ch. 25, section 25.5 (CC BY-NC-SA), read on 1 Dec 2026 to check the rule this item states; no wording copied. Rests on an authored convention: five- and six-membered cyclic hemiacetals are nearly strain-free; glucose is mainly the six-membered pyranose and fructose in water mainly its six-membered pyranose (OpenStax 25.5); in ring closures in general a five-membered ring closes faster than a six-membered one, k5 > k6, from the smaller entropy cost of holding the chain in line (Clayden, Organic Chemistry, OUP 2001, p. 454; Streitwieser, Heathcock and Kosower, Introduction to Organic Chemistry, 4th ed., p. 198; both as cited at en.wikipedia.org/wiki/Intramolecular_reaction, read 17 Dec 2026); OpenStax 25.5 itself says nothing on rates.",
       "placeholder": true
     },
   ],

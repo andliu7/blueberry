@@ -139,3 +139,10 @@ export const GIFT_WRAP: Readonly<Record<Rarity, GiftWrap>> = {
   epic: { paper: "#2742a5", ribbon: "#b6c3ff", glow: "#ffe45c" },
   legendary: { paper: "#142361", ribbon: "#f2c230", glow: "#ffe45c" },
 };
+
+/**
+ * The wrapping for an earned reward (a daily gift, a quest, a section's
+ * present on the path). The same box as the shop's, in Blueberry's blue with
+ * the gold ribbon, because what is inside is always coins.
+ */
+export const REWARD_WRAP: GiftWrap = { paper: "#2742a5", ribbon: "#f2c230", glow: "#ffe45c" };

@@ -17,7 +17,7 @@
  *     pixels (text stays at least 12 px on a 390 px phone).
  */
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 // The house .ct-btn keys. CardsTab already loads this sheet; importing it here keeps the
 // player styled wherever it mounts (the dev preview, a later route), and Vite dedupes it.
 import "../../tabs/cards/cardsTab.css";
@@ -32,6 +32,8 @@ import {
   initialPlayer,
   LEAD_MS,
   nextStep,
+  preAt,
+  PRE_MS,
   prevStep,
   seek,
   setSpeed,
@@ -39,9 +41,11 @@ import {
   tick,
   togglePlay,
   type PlayerState,
+  type Speed,
 } from "./playerModel";
+import { playerSpeedSetting, speedLabel } from "../../settings/playerSpeed";
 import { buildMechanismScenes, lerpBox, medianBondLength, padBox, PHASE, playerCamera, staticScene, type Box, type SkeletalScene } from "./skeletalScene";
-import { SkeletalStep } from "./SkeletalStep";
+import { SkeletalStep, type StepMarks } from "./SkeletalStep";
 import type { ResonanceForm, WheelGroup, WheelMechanism, WheelVariant } from "./types";
 import { smoothstep } from "../../render/layout/vec";
 
@@ -191,18 +195,99 @@ export default function MechanismPlayer({ group, reactionId, variantId, reducedM
 
 export { MIN_READABLE_BOND_PX } from "./skeletalScene";
 
-export function MechanismTimeline({ mech, reducedMotion }: { readonly mech: WheelMechanism; readonly reducedMotion: boolean }) {
+/**
+ * What the sandbox trainer adds to a step's frame (design section 6.3): the
+ * partial charges on its start, and the count-first beat before its arrows
+ * draw (the reacting atoms numbered, the target carbon in yellow). All of it
+ * comes from the step's own data and arrows. The wheel passes none.
+ */
+export interface TeachMarks {
+  readonly polar: (index: number) => StepMarks["polar"];
+  readonly numbered: (index: number) => readonly string[];
+  readonly targets: (index: number) => readonly string[];
+}
+
+export interface MechanismTimelineProps {
+  readonly mech: WheelMechanism;
+  readonly reducedMotion: boolean;
+  /** Open on this step (0-based) instead of the first, playing it. The steps before it stay scrubbable. */
+  readonly startAt?: number;
+  /** The count-first beat and the partial charges. */
+  readonly teach?: TeachMarks;
+  /**
+   * The video look (owner, 16 Dec 2026): the speed pill at the top right of the stage, and the control bar over
+   * the stage's bottom, shown while paused, while the pointer is near the bottom, or while a control has focus.
+   */
+  readonly video?: boolean;
+  /**
+   * Fill the screen (the sandbox, owner 17 Dec 2026): the canvas takes every px of height left under it in the
+   * viewport, less the video bar's room, and the molecule grows to fill it (fillCamera).
+   */
+  readonly fill?: boolean;
+}
+
+/**
+ * The player's number keys: 1 to 4 pick a speed, slow to fast, the way a video site's shortcuts do. Pure, so a test
+ * reads it; null for any other key.
+ */
+export const SPEED_KEYS: Readonly<Record<string, Speed>> = { "1": 0.5, "2": 1, "3": 1.5, "4": 2 };
+export function speedForKey(key: string): Speed | null {
+  return SPEED_KEYS[key] ?? null;
+}
+
+/** The height a filled canvas gets: the viewport under its top edge, less the bar's room and a margin that keeps the shortcut line on screen. Pure. */
+export function fillHeightFor(viewportH: number, canvasTop: number, barRoom: number): number {
+  return Math.max(260, Math.round(viewportH - Math.max(0, canvasTop) - barRoom - 48));
+}
+
+/** How close to the stage's bottom edge the pointer must be, in px, to bring the video bar up while playing. */
+const VIDEO_BAR_ZONE_PX = 72;
+/** Room kept under the drawing for the video bar, so the bar never sits on the molecule. */
+const VIDEO_BAR_ROOM_PX = 150;
+
+export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, video = false, fill = false }: MechanismTimelineProps) {
   const steps = mech.steps;
   const startForms = mech.startForms !== undefined && mech.startForms.length > 1 ? mech.startForms : null;
-  const tl = useMemo(() => buildTimeline(steps, startForms === null ? 0 : LEAD_MS), [steps, startForms]);
+  const pre = teach !== undefined && !reducedMotion ? PRE_MS : 0;
+  const tl = useMemo(() => buildTimeline(steps, startForms === null ? 0 : LEAD_MS, pre), [steps, startForms, pre]);
+  // One speed for every player, remembered on this device (settings/playerSpeed.ts).
+  const storedSpeed = useSyncExternalStore(playerSpeedSetting.subscribe, playerSpeedSetting.getSnapshot, playerSpeedSetting.getSnapshot);
   // Each molecule moves as little as it can between steps (no turning or swapping sides mid-glide), and a
   // by-product that has left (a spent water) fades out instead of lingering.
   const scenes = useMemo(() => buildMechanismScenes(steps), [steps]);
-  const [state, setState] = useState<PlayerState>(() => initialPlayer(reducedMotion));
+  const [state, setState] = useState<PlayerState>(() => {
+    const first = initialPlayer(reducedMotion, storedSpeed);
+    const seg = tl.segments[Math.min(Math.max(0, startAt), tl.segments.length - 1)];
+    return startAt > 0 && seg !== undefined ? { ...first, t: seg.start } : first;
+  });
+  useEffect(() => {
+    setState((s) => (s.speed === storedSpeed ? s : setSpeed(s, storedSpeed)));
+  }, [storedSpeed]);
+  const chooseSpeed = (sp: Speed) => {
+    playerSpeedSetting.set(sp);
+    setState((s) => setSpeed(s, sp));
+  };
+  const [nearBottom, setNearBottom] = useState(false);
+  const [focusIn, setFocusIn] = useState(false);
   const [canvasRef, size] = useElementSize<HTMLDivElement>({ w: 358, h: 300 });
   // The camera. The whole step when it fits at a readable size; otherwise (a phone, a step with
   // a spare reagent across the bench) only the species the arrows touch, bystanders cut at the edge.
-  const cam = useMemo(() => playerCamera(scenes, size.w), [scenes, size.w]);
+  const barRoom = video ? VIDEO_BAR_ROOM_PX : 0;
+  const [fillH, setFillH] = useState<number | undefined>(undefined);
+  useEffect(() => {
+    if (!fill) return;
+    const read = () => {
+      const el = canvasRef.current;
+      if (el === null) return;
+      // The top within the scrolled dialog, so the measure does not change as the dialog scrolls.
+      const top = el.getBoundingClientRect().top + (el.closest(".rxw-mp")?.scrollTop ?? 0);
+      setFillH(fillHeightFor(window.innerHeight, top, barRoom));
+    };
+    read();
+    window.addEventListener("resize", read);
+    return () => window.removeEventListener("resize", read);
+  }, [fill, barRoom, canvasRef]);
+  const cam = useMemo(() => playerCamera(scenes, size.w, fill ? fillH : undefined), [scenes, size.w, fill, fillH]);
   const boxes = cam.boxes;
 
   // The clock: requestAnimationFrame while playing, handing the model real milliseconds.
@@ -232,6 +317,11 @@ export function MechanismTimeline({ mech, reducedMotion }: { readonly mech: Whee
       } else if (e.key === "ArrowLeft" && tag !== "INPUT") {
         e.preventDefault();
         setState((s) => prevStep(tl, s));
+      } else if (tag !== "INPUT" && !e.altKey && !e.ctrlKey && !e.metaKey && speedForKey(e.key) !== null) {
+        e.preventDefault();
+        const sp = speedForKey(e.key)!;
+        playerSpeedSetting.set(sp);
+        setState((s) => setSpeed(s, sp));
       }
     };
     window.addEventListener("keydown", onKey);
@@ -256,12 +346,61 @@ export function MechanismTimeline({ mech, reducedMotion }: { readonly mech: Whee
   const atEnd = frame.progress >= 1;
   const showForms = atEnd && hasResonance(step);
   const atTotalEnd = state.t >= tl.total;
+  const marks: StepMarks | undefined = useMemo(() => {
+    if (teach === undefined) return undefined;
+    const beatNow = reducedMotion ? null : preAt(tl, state.t);
+    // The beat's marks hold while the arrows draw and fade as the atoms start to move; the partial charges belong
+    // to the step's start, so they fade on the same schedule.
+    const settle = frame.progress >= 1 ? 0 : 1 - Math.min(1, Math.max(0, (frame.progress - PHASE.fadeFrom) / (PHASE.glideFrom - PHASE.fadeFrom)));
+    return {
+      polar: teach.polar(frame.index),
+      polarOpacity: settle,
+      numbered: teach.numbered(frame.index),
+      targets: teach.targets(frame.index),
+      beat: beatNow ?? 1,
+      beatOpacity: settle,
+    };
+  }, [teach, reducedMotion, tl, state.t, frame.index, frame.progress]);
+  const barShown = !video || !state.playing || nearBottom || focusIn;
+  const caption = (
+    <div className="rxw-mp-caption" aria-live="polite">
+      {lead ? (
+        <>
+          <p className="rxw-mp-caption__kicker">Before step 1 · Resonance forms</p>
+          <p className="rxw-mp-caption__text">{mech.startCaption}</p>
+        </>
+      ) : (
+        <>
+          <p className="rxw-mp-caption__kicker">
+            Step {frame.index + 1} of {steps.length} · {kindWords(step.kind)}
+          </p>
+          <p className="rxw-mp-caption__text">{step.caption}</p>
+        </>
+      )}
+    </div>
+  );
 
   return (
     <>
-      <div className="rxw-mp-stage">
-        <div className="rxw-mp-canvas" ref={canvasRef} style={{ height: canvasH }}>
+      <div
+        className={`rxw-mp-stage${video ? " rxw-mp-stage--video" : ""}`}
+        onPointerMove={
+          video
+            ? (e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setNearBottom(r.bottom - e.clientY <= VIDEO_BAR_ZONE_PX + (barShown ? 120 : 0));
+              }
+            : undefined
+        }
+        onPointerLeave={video ? () => setNearBottom(false) : undefined}
+        onFocus={video ? () => setFocusIn(true) : undefined}
+        onBlur={video ? () => setFocusIn(false) : undefined}
+      >
+        {video ? <SpeedPill speed={state.speed} onSpeed={chooseSpeed} className="rxw-mp-speedpill--corner" /> : null}
+        {video ? caption : null}
+        <div className="rxw-mp-canvas" ref={canvasRef} style={{ height: canvasH, marginBottom: video ? VIDEO_BAR_ROOM_PX : undefined }}>
           <SkeletalStep
+            marks={marks}
             scene={scenes[frame.index]!}
             progress={shownProgress}
             reducedMotion={reducedMotion}
@@ -269,28 +408,32 @@ export function MechanismTimeline({ mech, reducedMotion }: { readonly mech: Whee
             widthPx={size.w}
             heightPx={canvasH}
             maxBondPx={maxBond}
+            maxFontPx={cam.maxFontPx}
             label={lead ? `Before step 1: ${mech.startCaption ?? ""}` : `Step ${frame.index + 1}: ${step.caption}`}
           />
         </div>
-        <div className="rxw-mp-caption" aria-live="polite">
-          {lead ? (
-            <>
-              <p className="rxw-mp-caption__kicker">Before step 1 · Resonance forms</p>
-              <p className="rxw-mp-caption__text">{mech.startCaption}</p>
-            </>
-          ) : (
-            <>
-              <p className="rxw-mp-caption__kicker">
-                Step {frame.index + 1} of {steps.length} · {kindWords(step.kind)}
-              </p>
-              <p className="rxw-mp-caption__text">{step.caption}</p>
-            </>
-          )}
-        </div>
+        {video ? null : caption}
         {mech.note !== undefined ? <p className="rxw-mp-note">{mech.note}</p> : null}
+        {video ? (
+          <div className="rxw-mp-controls rxw-mp-controls--video" data-shown={barShown ? "" : undefined} aria-hidden={barShown ? undefined : true}>
+            {controls()}
+          </div>
+        ) : null}
       </div>
 
-      <div className="rxw-mp-controls">
+      {video ? null : <div className="rxw-mp-controls">{controls()}</div>}
+
+      {showStart ? <ResonancePanel key="start" forms={startForms} title="Before step 1: resonance forms" /> : null}
+      {showForms && step.resonance !== undefined ? <ResonancePanel key={step.id} forms={step.resonance} /> : null}
+      {!showForms && !showStart && hasResonance(step) ? (
+        <p className="rxw-mp-later">Resonance forms appear when this step ends.</p>
+      ) : null}
+    </>
+  );
+
+  function controls() {
+    return (
+      <>
         <input
           className="rxw-mp-scrub"
           type="range"
@@ -360,28 +503,40 @@ export function MechanismTimeline({ mech, reducedMotion }: { readonly mech: Whee
               <path d="M18 5 V19 M5 5 L15 12 L5 19 Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
             </svg>
           </button>
-          <div className="rxw-mp-speed" role="group" aria-label="Speed">
-            {SPEEDS.map((sp) => (
-              <button
-                key={sp}
-                type="button"
-                className="rxw-mp-speed__opt"
-                aria-pressed={state.speed === sp}
-                onClick={() => setState((s) => setSpeed(s, sp))}
-              >
-                {sp === 0.5 ? "½×" : `${sp}×`}
-              </button>
-            ))}
-          </div>
+          {video ? null : <SpeedPill speed={state.speed} onSpeed={chooseSpeed} />}
         </div>
-      </div>
+      </>
+    );
+  }
+}
 
-      {showStart ? <ResonancePanel key="start" forms={startForms} title="Before step 1: resonance forms" /> : null}
-      {showForms && step.resonance !== undefined ? <ResonancePanel key={step.id} forms={step.resonance} /> : null}
-      {!showForms && !showStart && hasResonance(step) ? (
-        <p className="rxw-mp-later">Resonance forms appear when this step ends.</p>
+/** The speed control: a pill showing the speed, opening the list of every speed. The choice is remembered. */
+function SpeedPill({ speed, onSpeed, className }: { readonly speed: Speed; readonly onSpeed: (s: Speed) => void; readonly className?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`rxw-mp-speedpill ${className ?? ""}`}>
+      <button type="button" className="rxw-mp-speedpill__btn" aria-haspopup="true" aria-expanded={open} aria-label={`Speed ${speedLabel(speed)}`} onClick={() => setOpen(!open)}>
+        {speedLabel(speed)}
+      </button>
+      {open ? (
+        <div className="rxw-mp-speed" role="group" aria-label="Speed">
+          {SPEEDS.map((sp) => (
+            <button
+              key={sp}
+              type="button"
+              className="rxw-mp-speed__opt"
+              aria-pressed={speed === sp}
+              onClick={() => {
+                onSpeed(sp);
+                setOpen(false);
+              }}
+            >
+              {speedLabel(sp)}
+            </button>
+          ))}
+        </div>
       ) : null}
-    </>
+    </div>
   );
 }
 

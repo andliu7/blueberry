@@ -53,8 +53,8 @@ const ALLOWED: Readonly<Record<string, number>> = {
   "beats/trace/GuidedCanvas.tsx": 1, // drawing
   "beats/trace/ScratchpadCanvas.tsx": 1, // drawing
   "cards/drill/SketchPad.tsx": 1, // freehand drawing pad: the stroke starts on pointer down
-  "beats/whiteboard/Whiteboard.tsx": 4, // the lesson whiteboard, four drags: a pen line, moving the floating molecule, its resize corner, and the bar that shares the height (13 Dec)
-  "beats/whiteboard/WhiteboardEntry.tsx": 1, // swipe the saved drawing over the molecule card; it only records where the finger landed, the card still opens on click (13 Dec)
+  "beats/whiteboard/Whiteboard.tsx": 1, // the lesson whiteboard's paper: a pen line, or two fingers moving and zooming it (13 Dec; the floating molecule's drags went on 17 Dec)
+  "beats/whiteboard/WhiteboardEntry.tsx": 1, // swipe the saved drawing over the molecule card; it only records where the finger landed. Only the draw button opens the board, on click (17 Dec)
   "cards/ui/Run.tsx": 1, // swipe to grade
   "tabs/spectra/SpectrumSimulator.tsx": 2, // drag a range on the spectrum, drag or calibrate on the student image
   "tabs/spectra/RangeChart.tsx": 1, // drag an edge of a range box

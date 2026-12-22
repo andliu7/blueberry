@@ -150,6 +150,13 @@
   stroke: var(--bb-foreground);
   stroke-linecap: round;
 }
+/* A wedge is a solid triangle in the bond ink. */
+.rxw-mp-bonds polygon {
+  fill: var(--bb-foreground);
+  stroke: var(--bb-foreground);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
 .rxw-mp-label {
   font-family: var(--font-sans);
   font-weight: 700;
@@ -165,8 +172,25 @@
 .rxw-mp-ink-S { fill: var(--rxw-mp-s); }
 .rxw-mp-ink-P { fill: var(--rxw-mp-p); }
 .rxw-mp-ink-R { fill: var(--bb-muted-foreground); font-style: italic; }
+/* The colour roles of every mechanism drawing (render/mechanismColors.ts holds
+   the values and their measured contrast). SkeletalStep puts each role's day
+   and night value on its root; here the theme picks one. Owner, 15 and 16 Dec
+   2026: lone pairs dark blue; a plus and a delta plus in the positive colour, a
+   minus and a delta minus in the negative colour, the same in every problem. */
+.rxw-mp-svg {
+  --mech-lone-pair: var(--mech-lonePair-light);
+  --mech-pos: var(--mech-positive-light);
+  --mech-neg: var(--mech-negative-light);
+  --mech-target: var(--mech-target-light);
+}
+.dark .rxw-mp-svg {
+  --mech-lone-pair: var(--mech-lonePair-dark);
+  --mech-pos: var(--mech-positive-dark);
+  --mech-neg: var(--mech-negative-dark);
+  --mech-target: var(--mech-target-dark);
+}
 .rxw-mp-lp circle {
-  fill: var(--bb-foreground);
+  fill: var(--mech-lone-pair);
 }
 .rxw-mp-charge circle {
   fill: var(--bb-card);
@@ -177,6 +201,29 @@
   stroke: var(--bb-foreground);
   stroke-width: 1.6;
   stroke-linecap: round;
+}
+.rxw-mp-charge[data-sign="pos"] circle { stroke: var(--mech-pos); stroke-width: 1.8; }
+.rxw-mp-charge[data-sign="pos"] path { stroke: var(--mech-pos); stroke-width: 2; }
+.rxw-mp-charge[data-sign="neg"] circle { stroke: var(--mech-neg); stroke-width: 1.8; }
+.rxw-mp-charge[data-sign="neg"] path { stroke: var(--mech-neg); stroke-width: 2; }
+.rxw-mp-delta {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--bb-card);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.rxw-mp-delta[data-sign="pos"] { fill: var(--mech-pos); }
+.rxw-mp-delta[data-sign="neg"] { fill: var(--mech-neg); }
+/* The count-first beat: the target carbon on a yellow disc, the reacting atoms numbered. */
+.rxw-mp-targets circle { fill: var(--mech-target); opacity: 0.45; }
+.rxw-mp-count circle { fill: var(--bb-foreground); }
+.rxw-mp-count text {
+  fill: var(--bb-card);
+  font-family: var(--font-display);
+  font-weight: 800;
 }
 .rxw-mp-electron {
   fill: var(--rxw-mp-fam);
@@ -295,6 +342,72 @@
 }
 .rxw-mp-key--main {
   min-width: 7.5rem;
+}
+/* The speed pill: the current speed, opening the list of all seven. */
+.rxw-mp-speedpill {
+  position: relative;
+  margin-left: auto;
+}
+.rxw-mp-speedpill__btn {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.rxw-mp-speedpill__btn:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.rxw-mp-speedpill .rxw-mp-speed {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 3;
+  flex-direction: column;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+}
+.rxw-mp-speedpill--corner {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+}
+.rxw-mp-speedpill--corner .rxw-mp-speed {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+/* The video look: the bar lies over the stage's bottom and shows while paused, near the pointer, or on focus. */
+.rxw-mp-stage--video {
+  position: relative;
+}
+.rxw-mp-controls--video {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 10px 12px 12px;
+  background: color-mix(in srgb, var(--bb-card) 92%, transparent);
+  border-top: 2px solid var(--bb-border);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+.rxw-mp-controls--video[data-shown] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+html[data-motion="reduced"] .rxw-mp-controls--video {
+  transition: none;
 }
 .rxw-mp-speed {
   margin-left: auto;
@@ -465,4 +578,10 @@ html[data-motion="reduced"] .rxw-mp-res {
   .rxw-mp-res {
     animation: none;
   }
+}
+/* In the video look the caption sits above the drawing, with the speed pill beside it. */
+.rxw-mp-stage--video .rxw-mp-caption {
+  border-top: 0;
+  border-bottom: 2px solid var(--bb-border);
+  padding-right: 84px;
 }

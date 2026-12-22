@@ -1,0 +1,49 @@
+/*
+ * The flat present (PresentArt.tsx). Blue paper and a gold ribbon, the
+ * colours of REWARD_WRAP in giftRevealModel.ts, so it matches the box that
+ * opens. It is an object, not a surface, so it keeps its colours on the
+ * night page, only lifted a little so its edge still shows there.
+ */
+
+.present-art {
+  display: block;
+  overflow: visible;
+}
+.pa-shadow { fill: #282d3f; opacity: 0.14; }
+.pa-paper { fill: #2742a5; }
+.pa-paper-hi { fill: #3d5bc4; }
+.pa-paper-lo { fill: #172a72; }
+.pa-ribbon { fill: #f2c230; }
+.pa-ribbon-lo { fill: #c9961a; }
+.pa-knot { fill: #f2c230; stroke: #c9961a; }
+.pa-hi { fill: none; stroke: #ffffff; stroke-opacity: 0.35; }
+.pa-inside { fill: #0f1a4a; }
+.pa-glow { fill: #fff4b8; fill-opacity: 0.55; }
+.pa-coin { fill: #ffd23f; }
+.pa-coin-lo { fill: #e8b21c; }
+.pa-twinkle { fill: #ffffff; }
+
+/* On the night page the dark bottom edge would vanish, so the paper is one step lighter. */
+.dark .pa-paper { fill: #3352c0; }
+.dark .pa-paper-hi { fill: #4d6bd6; }
+.dark .pa-paper-lo { fill: #24399a; }
+.dark .pa-shadow { fill: #000000; opacity: 0.35; }
+
+/* Not earned yet: the same present in grey, as authored colours rather than a
+   filter, so the contrast audit reads real values. */
+.present-art.is-locked .pa-paper { fill: #8e96aa; }
+.present-art.is-locked .pa-paper-hi { fill: #aeb5c6; }
+.present-art.is-locked .pa-paper-lo { fill: #5b6377; }
+.present-art.is-locked .pa-ribbon,
+.present-art.is-locked .pa-knot { fill: #c9cfdc; }
+.present-art.is-locked .pa-ribbon-lo { fill: #a7aebf; }
+.present-art.is-locked .pa-knot { stroke: #a7aebf; }
+
+/* Open: the lid stands up and back on its rear edge. */
+.present-art__lid {
+  transform-box: view-box;
+  transform-origin: 60px 32px;
+}
+.present-art.is-open .present-art__lid {
+  transform: translateY(-20px) rotate(-14deg);
+}

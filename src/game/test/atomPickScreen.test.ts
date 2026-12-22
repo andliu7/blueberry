@@ -11,7 +11,7 @@
  * commits. After Check the right atom, a wrong pick and the rest wear the
  * three graded looks, and the tray gives the reason written for the atom
  * that was picked. The arrow keys move between markers. A tap on a marker
- * never opens the whiteboard; the expand mark still does.
+ * never opens the whiteboard; the card's "Click to draw" button does.
  */
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -208,7 +208,7 @@ describe("the whiteboard on a tap-the-atom card", () => {
     expect(label(container)).toBe("The OH on carbon 4");
   });
 
-  it("still opens from the expand mark", async () => {
+  it("opens from the draw button", async () => {
     // The board asks the browser whether motion is reduced; jsdom has no such question to ask, so answer it here.
     window.matchMedia ??= ((query: string) => ({ matches: false, media: query, addEventListener: () => undefined, removeEventListener: () => undefined })) as unknown as typeof window.matchMedia;
     // It also watches its own size, which jsdom cannot report: a watcher that never fires is enough to mount it.
@@ -217,8 +217,8 @@ describe("the whiteboard on a tap-the-atom card", () => {
       disconnect() {}
     };
     const { container } = mount();
-    const open = container.querySelector<HTMLButtonElement>('button[aria-label="Open to draw"]');
-    expect(open).not.toBeNull();
+    const open = container.querySelector<HTMLButtonElement>("button.wb-draw");
+    expect(open?.textContent).toBe("Click to draw");
     act(() => open!.click());
     await settle();
     expect(board()).not.toBeNull();

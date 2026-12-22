@@ -308,9 +308,11 @@ describe("a review stop is a real checkpoint: it takes START and gates the next 
   });
 });
 
-describe("the look: trophies for concept checks, a drawn chest for the reward", () => {
+describe("the look: trophies for concept checks, a drawn present for the reward", () => {
   const tab = read("../tabs/pathway/PathwayTab.tsx");
   const chest = read("../tabs/pathway/TreasureChest.tsx");
+  const art = read("../shop/PresentArt.tsx");
+  const artCss = read("../shop/presentArt.css").replace(/\/\*[\s\S]*?\*\//g, " ");
   const css = read("../tabs/pathway/pathway.css").replace(/\/\*[\s\S]*?\*\//g, " ");
 
   it("draws every stage quiz and every review stop as a trophy in the quiz lane", () => {
@@ -327,9 +329,11 @@ describe("the look: trophies for concept checks, a drawn chest for the reward", 
    * beside the route, so the pin is now the opposite and as strict: a road
    * stop, centred, with no sideways offset left in the stylesheet.
    */
-  it("draws the chest as its own object with a lid, gold bands and a lock, ON the road", () => {
-    expect(chest).toContain('className="path-chest__lid"');
-    expect(chest).toMatch(/keyhole|lock plate/i);
+  it("draws the present (d117, 17 Dec: it was a chest) as its own object with a lid, ribbon and bow, ON the road", () => {
+    expect(chest).toContain('lidClassName="path-chest__lid"');
+    expect(chest).toContain("<PresentArt");
+    expect(art).toMatch(/className=\{`present-art__lid \$\{lidClassName\}`\}/);
+    expect(art).toContain("pa-ribbon");
     expect(chest).toContain("data-road-stop");
     expect(css).not.toContain("--chest-side");
     expect(css).not.toMatch(/\.path-chest \{[^}]*translateX/);
@@ -337,11 +341,12 @@ describe("the look: trophies for concept checks, a drawn chest for the reward", 
     expect(css).toMatch(/\.path-chest--open \.path-chest__lid \{[^}]*rotate/);
   });
 
-  it("draws a locked chest grey and an earned one gold, as authored values, never a filter", () => {
-    expect(chest).toMatch(/const GREY: ChestCoat/);
-    expect(chest).toMatch(/const GOLD: ChestCoat/);
+  it("draws a locked present grey and an earned one blue and gold, as authored values, never a filter", () => {
+    expect(artCss).toMatch(/\.present-art\.is-locked \.pa-paper \{ fill: #[0-9a-f]{6}; \}/);
+    expect(artCss).toMatch(/^\.pa-paper \{ fill: #[0-9a-f]{6}; \}/m);
     expect(chest).toContain('locked={state === "locked"}');
     expect(css).not.toMatch(/\.path-chest[^{]*\{[^}]*filter:/);
+    expect(artCss).not.toMatch(/filter:/);
   });
 
   it("banks a chest once, through its own event, with a ref guarding a double tap", () => {
@@ -497,7 +502,7 @@ describe("round 4: an open field of round buttons", () => {
   it("never repeats the amount when an open chest is pressed again", () => {
     const openBranch = /if \(state === "open"\) \{([\s\S]*?)\n    \}/.exec(chest);
     expect(openBranch).not.toBeNull();
-    expect(openBranch![1]).toContain("You already opened this chest.");
+    expect(openBranch![1]).toContain("You already opened this present.");
     expect(openBranch![1]).not.toMatch(/diamonds|coins|\+\$\{/);
     expect(openBranch![1]).toContain("return;");
   });

@@ -1605,6 +1605,20 @@ FISCHER_CONV = "in a Fischer projection the horizontal bonds point toward the vi
 DL_CONV = ("D or L is read at the stereocenter farthest from the carbonyl; (R)-glyceraldehyde is D; D and L say nothing about "
            "the sign of optical rotation (OpenStax 25.3)")
 RING_CONV = "five- and six-membered cyclic hemiacetals are nearly strain-free and particularly stable (OpenStax 25.5)"
+# Five or six (owner, 17 Dec 2026: "i dont think it's clear why it's 5 and not 6 ... I suppose it's the kinetics").
+# OpenStax 25.5 gives the stability side: both rings are nearly strain-free, glucose is mainly the six-membered ring,
+# and fructose in water is mainly its six-membered ring (C6 OH onto C2) with less of the five (C5 OH onto C2).
+# OpenStax says nothing on rates, so the rate side rests on a second source: ring closures in general run fastest
+# for five-membered rings, k5 > k6, because fewer single bonds have to be held in line to reach the closing step
+# (Clayden, Organic Chemistry, OUP 2001, p. 454, and Streitwieser, Heathcock and Kosower, Introduction to Organic
+# Chemistry, 4th ed., p. 198, as cited at en.wikipedia.org/wiki/Intramolecular_reaction, read 17 Dec 2026). That
+# rate order is measured on ring closures in general, not on sugars, so the copy says "usually" and claims no number.
+RING_RATE_CONV = ("five- and six-membered cyclic hemiacetals are nearly strain-free; glucose is mainly the six-membered "
+                  "pyranose and fructose in water mainly its six-membered pyranose (OpenStax 25.5); in ring closures in "
+                  "general a five-membered ring closes faster than a six-membered one, k5 > k6, from the smaller entropy "
+                  "cost of holding the chain in line (Clayden, Organic Chemistry, OUP 2001, p. 454; Streitwieser, "
+                  "Heathcock and Kosower, Introduction to Organic Chemistry, 4th ed., p. 198; both as cited at "
+                  "en.wikipedia.org/wiki/Intramolecular_reaction, read 17 Dec 2026); OpenStax 25.5 itself says nothing on rates")
 # Which of its two stable rings glucose prefers is a measured fact, not something rule C can derive.
 GLC_RING_CONV = ("glucose in water is mainly the six-membered pyranose ring, made when the C5 OH adds to the C1 carbonyl; "
                  "five- and six-membered cyclic hemiacetals are nearly strain-free and particularly stable (OpenStax 25.5)")
@@ -1916,8 +1930,11 @@ def node_hemiacetal() -> None:
          ("arom", "They are aromatic", "There are no double bonds in the ring, so it cannot be aromatic."),
          ("only", "C5 has the only free OH", "C2, C3, C4 and C6 carry OH groups too. The ring size is the reason, not a lack of OH.")],
         {"strain": "strain", "arom": "aromatic", "only": "only"}, "strain", "strain",
-        "Five- and six-membered hemiacetal rings are nearly strain-free and particularly stable. That is why sugars close to these sizes.",
-        prov("the ring-size reason, stated with its source", S255, RING_CONV), ring_vis,
+        "Five- and six-membered hemiacetal rings are nearly strain-free and particularly stable. That is why sugars close to these sizes. "
+        "Both rings form. The six-membered ring is usually the more stable one, so it wins given time. That is thermodynamics. "
+        "The five-membered ring usually closes faster, because fewer single bonds have to line up for its ends to meet. That is kinetics. "
+        "So which ring you see depends on which OH reaches the carbonyl carbon, and how long the mixture sits.",
+        prov("the ring-size reason, stated with its sources", S255, RING_RATE_CONV), ring_vis,
         concepts=ACETAL, convention=RING_CONV)
 
     _, fsize = close(fru, 5)
@@ -1928,8 +1945,11 @@ def node_hemiacetal() -> None:
                       "the end of the chain. Fructose's is C2, one carbon in. So C1 stays outside the ring, and the ring is one atom smaller."),
          ("four", "4", "The carbonyl carbon, C2, is a ring atom. The count starts there, not at C3.")],
         {"five": 5, "six": 6, "four": 4}, fsize, "five",
-        "Always count from the carbonyl carbon. In fructose that is C2, so C2 to C5 plus the O gives a five-membered ring.",
-        prov("Rule C on fructose, ring size counted by RDKit", S255), big(fru, NAMES["fru"], "D-fructose, open chain"),
+        "Always count from the carbonyl carbon. In fructose that is C2, so C2 to C5 plus the O gives a five-membered ring. "
+        "The question asks about the C5 OH, which is why the answer is 5. "
+        "Fructose's C6 OH can close too, and that gives a six-membered ring. In water most fructose ends up as that six-membered ring, "
+        "the more stable one. The five-membered ring is the one that usually closes faster.",
+        prov("Rule C on fructose, ring size counted by RDKit", S255, RING_RATE_CONV), big(fru, NAMES["fru"], "D-fructose, open chain"),
         level=2, concepts=ACETAL + CARB)
 
 

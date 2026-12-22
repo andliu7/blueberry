@@ -1,0 +1,361 @@
+/* The glass sign-in card (glass-auth-card.tsx).
+ *
+ * Adapted from a pasted liquid-glass component (owner, 17 Dec 2026). What was kept:
+ * the lens outline with two cut corners, the rim, the bent light at the edge and
+ * the reflections. What changed: the colours come from Blueberry's tokens instead
+ * of an ice-blue palette of its own, the title is Nunito, the card tilts about a
+ * fifth as far, and switching between sign in and create account is a short fade.
+ *
+ * Every colour below is a site token or a mix of one, so light and night follow
+ * the same switch as the rest of the site (the dark class on the html element).
+ */
+
+.ga-stage {
+  width: min(100%, 440px);
+  min-width: 0;
+  margin-inline: auto;
+  perspective: 920px;
+}
+
+.ga-card {
+  /* Ink and lines, from the site's own tokens. */
+  --ga-ink: var(--foreground);
+  --ga-muted: var(--muted-foreground);
+  --ga-line: var(--site-border);
+  --ga-link: var(--bb-blue-ink);
+  --ga-ring: var(--ring);
+  /* The glass: mostly the card colour, so text keeps its contrast, with a little
+     of the page showing through. */
+  --ga-face: color-mix(in srgb, var(--card) 84%, transparent);
+  --ga-face-edge: color-mix(in srgb, var(--bb-wash) 70%, transparent);
+  --ga-field: color-mix(in srgb, var(--card) 92%, transparent);
+  /* The rim and reflections: white highlights over the brand blue. */
+  --ga-rim-hi: white;
+  --ga-rim-mid: color-mix(in srgb, var(--primary) 55%, white);
+  --ga-rim-lo: color-mix(in srgb, var(--primary) 70%, transparent);
+  --ga-rim-dark: color-mix(in srgb, var(--primary) 45%, var(--foreground));
+  --ga-glint: color-mix(in srgb, white 70%, transparent);
+  --ga-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+
+  position: relative;
+  width: 100%;
+  transform: rotateX(var(--ga-pitch, 0deg)) rotateY(var(--ga-yaw, 0deg));
+  transform-style: preserve-3d;
+  transition: transform var(--bb-dur-ui) var(--bb-ease-ui);
+  color: var(--ga-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.dark .ga-card {
+  --ga-face: color-mix(in srgb, var(--card) 86%, transparent);
+  --ga-face-edge: color-mix(in srgb, var(--bb-wash) 60%, transparent);
+  --ga-field: color-mix(in srgb, var(--background) 80%, transparent);
+  --ga-rim-hi: color-mix(in srgb, white 80%, var(--primary));
+  --ga-rim-mid: color-mix(in srgb, var(--primary) 60%, white);
+  --ga-rim-lo: color-mix(in srgb, var(--primary) 40%, transparent);
+  --ga-rim-dark: var(--background);
+  --ga-glint: color-mix(in srgb, white 35%, transparent);
+  --ga-tint: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.ga-card *, .ga-card *::before, .ga-card *::after { box-sizing: border-box; }
+.ga-card :where(button, input) { font: inherit; }
+.ga-card button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ga-card button:disabled { cursor: wait; }
+
+/* ---------------------------------------------------------------- the optics */
+
+.ga-optics, .ga-back-rim, .ga-bent-light, .ga-shell, .ga-glaze, .ga-face, .ga-refraction, .ga-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ga-optics { transform-style: preserve-3d; }
+.ga-defs { position: absolute; }
+.ga-back-rim { transform: translateZ(-9px); overflow: visible; }
+.ga-shell {
+  background:
+    radial-gradient(ellipse at 51% 48%, var(--ga-face), transparent 79%),
+    linear-gradient(125deg, var(--ga-face-edge), var(--ga-face) 44%, var(--ga-face) 72%, var(--ga-face-edge));
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+.ga-face { overflow: hidden; }
+.ga-reflections {
+  position: absolute;
+  inset: 0;
+  opacity: var(--ga-glare, .6);
+  /* Full reflection at the edges, almost none in the middle where the words are. */
+  mask-image: radial-gradient(ellipse 55% 65% at 50% 49%, transparent 20%, rgb(0 0 0 / .6) 61%, black 99%);
+}
+.ga-reflections::before, .ga-reflections::after {
+  content: "";
+  position: absolute;
+  inset: -27%;
+  transition: transform var(--bb-dur-ui) var(--bb-ease-ui);
+}
+.ga-reflections::before {
+  background:
+    radial-gradient(ellipse 92% 113% at 3% -10%, transparent 55%, var(--ga-tint) 58%, var(--ga-glint) 62.3%, var(--ga-tint) 63.8%, transparent 68%),
+    linear-gradient(118deg, transparent 24%, var(--ga-tint) 30%, var(--ga-glint) 34.3%, transparent 42%);
+  transform: translate(calc((50% - var(--ga-light-x, 27%)) * .41), calc((50% - var(--ga-light-y, 33%)) * .23));
+}
+.ga-reflections::after {
+  background: radial-gradient(ellipse 94% 77% at 103% 110%, transparent 54%, var(--ga-tint) 58.5%, var(--ga-glint) 60.8%, transparent 65.5%);
+  transform: translate(calc((var(--ga-light-x, 27%) - 50%) * .28), calc((var(--ga-light-y, 33%) - 50%) * .18));
+}
+.ga-refraction {
+  opacity: var(--ga-glare, .6);
+  background:
+    radial-gradient(ellipse 47% 34% at var(--ga-light-x, 27%) var(--ga-light-y, 33%), var(--ga-glint), transparent 100%),
+    linear-gradient(125deg, var(--ga-tint), transparent 43%, var(--ga-tint) 83%, transparent);
+}
+.ga-shard {
+  position: absolute;
+  translate: 0 0 8px;
+  width: var(--ga-shard-size);
+  height: var(--ga-shard-size);
+}
+.ga-shard svg { display: block; width: 100%; height: 100%; }
+.ga-shard--tl { left: 0; top: 0; }
+.ga-shard--br { right: 0; bottom: 0; }
+.ga-shard--br svg { transform: rotate(180deg); }
+
+/* ---------------------------------------------------------------- the content */
+
+.ga-content {
+  position: relative;
+  isolation: isolate;
+  padding: 32px 36px 28px;
+}
+.ga-content[data-fade="true"] { animation: ga-fade var(--bb-dur-ui) var(--bb-ease-ui) both; }
+@keyframes ga-fade { from { opacity: 0; } }
+
+.ga-head { text-align: center; margin: 0 0 20px; }
+.ga-mark { display: block; width: 40px; height: 40px; margin: 0 auto 10px; }
+.ga-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 34px);
+  line-height: 1.1;
+  color: var(--bb-deep);
+  text-wrap: balance;
+}
+.ga-title:focus { outline: none; }
+.ga-subtitle { margin: 8px auto 0; max-width: 36ch; color: var(--ga-muted); font-size: 14px; line-height: 1.5; }
+.ga-subtitle strong { color: var(--ga-ink); font-weight: 700; }
+
+.ga-form { display: grid; gap: 12px; }
+.ga-field { display: grid; min-width: 0; gap: 6px; }
+.ga-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ga-label { color: var(--ga-ink); font-size: 13px; font-weight: 700; }
+.ga-fine { margin: -4px 0 0; color: var(--ga-muted); font-size: 12px; line-height: 1.45; }
+.ga-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+.ga-input-wrap {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  color: var(--ga-muted);
+  border: 2px solid var(--ga-line);
+  border-radius: 12px;
+  background: var(--ga-field);
+  transition: border-color var(--bb-dur-ui) var(--bb-ease-ui), box-shadow var(--bb-dur-ui) var(--bb-ease-ui);
+}
+.ga-input-wrap:focus-within { border-color: var(--ga-ring); box-shadow: 0 0 0 3px var(--ga-tint); }
+.ga-input-wrap > svg { flex: none; width: 16px; height: 16px; margin-left: 12px; }
+.ga-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+  color: var(--ga-ink);
+  background: transparent;
+  padding: 0 10px;
+  font-size: 15px;
+}
+.ga-input-wrap input[readonly] { color: var(--ga-muted); }
+.ga-input-wrap input.ga-code { text-align: center; letter-spacing: .4em; font-size: 20px; font-variant-numeric: tabular-nums; }
+.ga-card input::placeholder { color: var(--ga-muted); opacity: 1; }
+.ga-card input::-ms-reveal { display: none; }
+.ga-eye {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ga-muted);
+  background: transparent;
+}
+.ga-eye svg { width: 16px; height: 16px; }
+.ga-eye:hover { color: var(--ga-ink); }
+
+/* The one filled action: Blueberry's primary, with the ledge every pressable has. */
+.ga-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 14px;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  box-shadow: 0 4px 0 var(--site-edge, var(--primary));
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  transition: transform var(--bb-dur-release) var(--bb-ease-spring), box-shadow var(--bb-dur-release) var(--bb-ease-spring);
+}
+.ga-submit svg { width: 16px; height: 16px; }
+.ga-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 var(--site-edge, var(--primary)); }
+.ga-submit:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--site-edge, var(--primary));
+  transition-duration: var(--bb-dur-press);
+}
+.ga-submit:disabled { opacity: .7; }
+
+/* Google: white, outlined, with the outline's ledge. Second to the filled action. */
+.ga-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 2px solid var(--ga-line);
+  border-radius: 14px;
+  color: var(--ga-ink);
+  background: var(--card);
+  box-shadow: 0 4px 0 var(--ga-line);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  transition: transform var(--bb-dur-release) var(--bb-ease-spring), box-shadow var(--bb-dur-release) var(--bb-ease-spring);
+}
+.ga-google svg { width: 18px; height: 18px; flex: none; }
+.ga-google:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ga-line); }
+.ga-google:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--ga-line);
+  transition-duration: var(--bb-dur-press);
+}
+.ga-google:disabled { opacity: .7; }
+
+/* Continue as guest: grey and flat, so it reads as the second choice. */
+.ga-guest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--ga-muted);
+  background: var(--muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  transition: color var(--bb-dur-ui) var(--bb-ease-ui);
+}
+.ga-guest:hover { color: var(--ga-ink); }
+
+.ga-text-button {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ga-link);
+  font-weight: 700;
+  font-size: 13px;
+  text-underline-offset: 3px;
+}
+.ga-text-button:hover { text-decoration: underline; }
+.ga-text-button:disabled { opacity: .5; }
+.ga-label-row .ga-text-button { min-height: 0; padding: 0; }
+/* The label row's link still needs a full-size target, so its hit area grows invisibly. */
+.ga-label-row .ga-text-button { position: relative; }
+.ga-label-row .ga-text-button::after { content: ""; position: absolute; inset: -12px -6px; }
+
+.ga-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--ga-muted); font-size: 12px; }
+.ga-divider::before, .ga-divider::after { content: ""; flex: 1; height: 1px; background: var(--ga-line); opacity: .5; }
+
+.ga-status {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ga-ink);
+  background: var(--bb-wash);
+}
+.ga-status[data-error="true"] { color: var(--bb-warn-ink); background: var(--bb-warn-wash); }
+.ga-switch { text-align: center; color: var(--ga-muted); margin: 8px 0 0; font-size: 13px; }
+
+.ga-card :is(button, input[type="checkbox"]):focus-visible {
+  outline: 3px solid var(--ga-ring);
+  outline-offset: 2px;
+}
+
+/* The page this card sits on can add a line above the form, such as the staff note. */
+.ga-note {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bb-wash);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 520px) {
+  .ga-content { padding: 28px clamp(20px, 6vw, 28px) 24px; }
+  .ga-input-wrap input { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .ga-pair { grid-template-columns: 1fr; }
+}
+@media (hover: none) {
+  .ga-card { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ga-card { transform: none; transition: none; }
+  .ga-content[data-fade="true"] { animation: none; }
+  .ga-reflections::before, .ga-reflections::after { transition: none; }
+}
+html[data-motion="reduced"] .ga-card { transform: none; transition: none; }
+html[data-motion="reduced"] .ga-content[data-fade="true"] { animation: none; }
+html[data-motion="reduced"] .ga-reflections::before,
+html[data-motion="reduced"] .ga-reflections::after { transition: none; }
+@media (forced-colors: active) {
+  .ga-card { transform: none; border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+  .ga-optics { display: none; }
+  .ga-card :is(.ga-input-wrap, .ga-submit, .ga-google, .ga-guest) { border: 1px solid ButtonText; }
+}
+
+/* "Still you?" sits over whatever page opened, on the page's own ground. */
+.ga-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}

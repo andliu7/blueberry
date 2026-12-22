@@ -7,8 +7,11 @@
  *      receipt (`receipt.chestsEarned`).
  *   2. `watchEarnedChests` sees that receipt and OFFERS the chest: the
  *      "Open now / Save for later" sheet (ChestSheet.tsx).
- *   3. "Open now", a saved chest in Me, or the map's treasure chest asks for
- *      the opening with `playChest`, and ChestOpening.tsx plays C1.
+ *   3. "Open now", a saved present in Me, or the present on the map asks for
+ *      the opening with `playChest`, and ChestOpening.tsx opens the gift box.
+ *
+ * WORDS. The code and the economy say "chest"; everything a student reads
+ * says gift or present (17 Dec, board card d117).
  *
  * Saving needs no code at all: an earned chest IS saved until it is opened,
  * so "Save for later" only closes the sheet.
@@ -29,12 +32,16 @@ import { chestIdFor } from "../tabs/pathway/pathwaySections";
 
 /* ------------------------------------------------------------- the copy -- */
 
-/** What each kind of chest is called, and the one line saying what earned it. */
+/**
+ * What each kind of reward is called, and the one line saying what earned it.
+ * The economy calls them chests (ChestSource, chest_opened); a student sees a
+ * present (17 Dec, d117), so every word here says gift or present.
+ */
 export const CHEST_COPY: Readonly<Record<ChestSource, { readonly title: string; readonly why: string }>> = {
-  daily_quest: { title: "Quest chest", why: "You finished a daily quest." },
-  section_final: { title: "Section chest", why: "You cleared a section final." },
-  daily_gift: { title: "Daily gift", why: "A chest for showing up today." },
-  onboarding_gift: { title: "Welcome gift", why: "A chest to start you off." },
+  daily_quest: { title: "Quest gift", why: "You finished a daily quest." },
+  section_final: { title: "Section gift", why: "You cleared a section final." },
+  daily_gift: { title: "Daily gift", why: "A present for showing up today." },
+  onboarding_gift: { title: "Welcome gift", why: "A present to start you off." },
 };
 
 /** "1 coin", "5 coins". */
@@ -42,10 +49,10 @@ export function diamondsLabel(n: number): string {
   return plural(n, "coin", "coins");
 }
 
-/** The sheet's headline: "You earned a daily gift!", or "You earned 2 chests!" when several landed at once. */
+/** The sheet's headline: "You earned a daily gift!", or "You earned 2 presents!" when several landed at once. */
 export function offerHeadline(chests: readonly SavedChest[]): string {
   if (chests.length === 1) return `You earned a ${CHEST_COPY[chests[0]!.source].title.toLowerCase()}!`;
-  return `You earned ${chests.length} chests!`;
+  return `You earned ${chests.length} presents!`;
 }
 
 /* ------------------------------------------------------- the count up -- */
@@ -65,30 +72,34 @@ export function counterSteps(before: number, total: number, count: number = GEM_
   return steps;
 }
 
-/* ------------------------------------------------------------ the taps -- */
-
-/** C1: the third tap opens it. */
-export const TAPS_TO_OPEN = 3;
+/* ------------------------------------------------------------- the tap -- */
 
 /**
- * One tap on a closed chest: the new count, and whether this tap opens it.
- * Under reduced motion the first tap opens it, since the build up is all
- * movement and the movement is what was asked to go.
+ * The line under the present before it opens. One tap opens it (17 Dec, d117):
+ * the gift box has its own build-up, a squash and a wiggle before the ribbon
+ * slides off, so the three-tap ladder the chest had is gone.
  */
-export function tapChest(taps: number, reducedMotion: boolean): { readonly taps: number; readonly opens: boolean } {
-  const next = Math.min(TAPS_TO_OPEN, taps + 1);
-  return { taps: next, opens: reducedMotion || next >= TAPS_TO_OPEN };
-}
+export const TAP_HINT = "Tap the present";
 
-/** The line under the chest before it opens, by taps so far. */
-export function tapHint(taps: number): string {
-  if (taps === 0) return "Tap the chest";
-  return taps === 1 ? "Again!" : "One more!";
-}
-
-/** The headline once it is open: the coins it paid. A chest pays nothing else. */
+/** The headline once it is open: the coins it paid. A present pays nothing else. */
 export function paidHeadline(paid: OpenResult): string {
   return paid.diamonds > 0 ? `+${diamondsLabel(paid.diamonds)}` : "Already opened";
+}
+
+/* ---------------------------------------------------------- the where -- */
+
+import type { Route } from "../app/routes";
+
+/**
+ * Where the "You earned a present!" sheet may open (owner, 17 Dec): only on the
+ * path and on Me, the two places presents live. On any other page (Focus, the
+ * Sandbox, Cards, a tool) the offer waits, still queued, until the student
+ * comes back to one of those two; it used to pop over Focus and the Sandbox on
+ * load on a phone. Opening a present someone asked for (`playChest`) is not
+ * gated: that is always a tap the student just made.
+ */
+export function offersShowOn(route: Route): boolean {
+  return route.kind === "tab" && (route.tab === "pathway" || route.tab === "me");
 }
 
 /* ------------------------------------------------------------ the store -- */
@@ -100,7 +111,7 @@ export interface OpenResult {
   readonly diamonds: number;
 }
 
-/** One request to play C1. `open` does the economy write, on the third tap. */
+/** One request to open a present. `open` does the economy write, on the tap. */
 export interface PlayRequest {
   /** The card under the total, e.g. "From your Daily gift". */
   readonly detail: string;
@@ -148,7 +159,7 @@ export function dismissOffer(): void {
   if (state.offer.length > 0) set({ ...state, offer: [] });
 }
 
-/** Play C1. A second request while one is playing is ignored. */
+/** Open a present. A second request while one is playing is ignored. */
 export function playChest(request: PlayRequest): void {
   if (state.play === null) set({ ...state, play: request });
 }

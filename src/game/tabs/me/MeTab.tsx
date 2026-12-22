@@ -37,6 +37,7 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState, useSyncExternalSt
 import { localDate, type DailyGoalTier, type EconomyEvent } from "@blueberry/economy";
 import { useLanguage, useProgress, useTheme, setTheme } from "../../app/hooks";
 import { progress } from "../../app/progress";
+import { DISPLAY_NAME_MAX } from "@/lib/displayNameRules";
 import { useDisplayName } from "../../app/useDisplayName";
 import { getSyncStatus, subscribeSyncStatus } from "../../app/syncStatus";
 import { rememberReturn } from "@/lib/returnTo";
@@ -54,6 +55,7 @@ import { COURSE_LABEL } from "../courses/courseCopy";
 import { ArrowStyleSetting } from "../../settings/ArrowStyleSetting";
 import { GroundSetting } from "../../settings/GroundSetting";
 import { FocusSetting } from "../../settings/FocusSetting";
+import { TourSettingRow } from "../../tour/TourSettingRow";
 import { ChestInventory } from "../../chest/ChestInventory";
 import { PaneIcon, SectionPanes, type PaneSection } from "./SectionPanes";
 import {
@@ -73,7 +75,12 @@ import {
 } from "./meModel";
 import "./me.css";
 import { plural } from "@/lib/helpers";
+import { SlideToggle } from "@/components/ui/slide-toggle";
 
+// React.lazy: the account pane and the account settings page (owner, 17 Dec)
+// load only when opened, so the game's first open does not carry them.
+const AccountPane = lazy(() => import("./AccountPane"));
+const AccountSettings = lazy(() => import("@/components/account/AccountSettings"));
 // React.lazy: the pKa editor (and its 900 line store) loads only when opened.
 const PkaSettings = lazy(() => import("../../settings/PkaSettings"));
 // React.lazy again: the syllabus parser and its aliases load only on that screen.
@@ -188,21 +195,20 @@ function Stat({ icon, value, label }: { readonly icon: ReactNode; readonly value
 }
 
 /**
- * A settings row that IS the switch: the whole 56px row is the tap target, so
- * the control is never smaller than a thumb. role="switch" with aria-checked
- * is what a screen reader announces; the row's text is its name.
+ * A settings row with the shared sliding switch (components/ui/slide-toggle,
+ * 17 Dec). The row is a label wrapped round the switch, so the whole 56px row
+ * is still the tap target and the control is never smaller than a thumb. The
+ * switch carries role="switch" and aria-checked; the row's text is its name.
  */
 function SwitchRow({ on, title, detail, onToggle }: { readonly on: boolean; readonly title: string; readonly detail: string; readonly onToggle: () => void }) {
   return (
-    <button type="button" role="switch" aria-checked={on} className="me-row" onClick={onToggle}>
+    <label className="me-row me-row--switch">
       <span className="me-row-text">
         <span className="me-row-title">{title}</span>
         <span className="me-row-detail">{detail}</span>
       </span>
-      <span className="me-switch" aria-hidden>
-        <span className="me-switch-knob" />
-      </span>
-    </button>
+      <SlideToggle checked={on} onCheckedChange={onToggle} />
+    </label>
   );
 }
 
@@ -344,7 +350,7 @@ const SYNC_NOTE = {
 } as const;
 
 export function Profile({ joined, course }: { readonly joined: string | null; readonly course: string | null }) {
-  const { name, signedIn, accountNameless, localName, save: saveName } = useDisplayName();
+  const { name, signedIn, accountNameless, localName, save: saveName, carry: carryName } = useDisplayName();
   // useSyncExternalStore: reads a store that lives outside React and re-renders when it changes.
   const syncNote = SYNC_NOTE[useSyncExternalStore(subscribeSyncStatus, getSyncStatus)];
   const [editing, setEditing] = useState(false);
@@ -360,8 +366,8 @@ export function Profile({ joined, course }: { readonly joined: string | null; re
   useEffect(() => {
     if (carried.current || !accountNameless || localName === null) return;
     carried.current = true;
-    void saveName(localName);
-  }, [accountNameless, localName, saveName]);
+    void carryName(localName);
+  }, [accountNameless, localName, carryName]);
 
   const save = async () => {
     const clean = cleanName(draft);
@@ -406,16 +412,16 @@ export function Profile({ joined, course }: { readonly joined: string | null; re
             }}
           >
             <label className="me-sr" htmlFor="me-name-input">
-              Your name
+              Your display name, the name classmates see
             </label>
             <input
               id="me-name-input"
               className="me-input"
               value={draft}
-              maxLength={32}
+              maxLength={DISPLAY_NAME_MAX}
               autoFocus
               autoComplete="nickname"
-              placeholder="Your name"
+              placeholder="What classmates call you"
               aria-invalid={error !== null}
               aria-describedby={error === null ? undefined : "me-name-error"}
               onChange={(event) => {
@@ -867,6 +873,7 @@ function SettingsScreen() {
             <ThemeSetting />
             <GroundSetting />
             <FocusSetting />
+            <TourSettingRow />
             <button type="button" className="me-row" onClick={() => setLanguageOpen(true)}>
               <span className="me-row-text">
                 <span className="me-row-title">Language</span>
@@ -919,6 +926,23 @@ function SettingsScreen() {
       </SectionPanes>
 
       <LanguageSheet open={languageOpen} onClose={() => setLanguageOpen(false)} />
+    </div>
+  );
+}
+
+/** #/app/me/account: the account settings page, shared with the site's #/d/account. */
+function AccountScreen() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  const back = `${hrefForTab("me")}?section=account`;
+  return (
+    <div className="me me--narrow">
+      {/* ?section=account: back lands on the Account pane this page opens from. */}
+      <SubHeader title="Account settings" backHref={back} backLabel="Back to Me" />
+      <Suspense fallback={<p className="me-muted font-bold">Loading your account…</p>}>
+        <AccountSettings backHref={back} />
+      </Suspense>
     </div>
   );
 }
@@ -988,7 +1012,7 @@ function ProfileScreen() {
   // ?section=progress for the full calendar (owner, 1 Dec 2026).
   const [section, setSection] = useState(() => {
     const asked = hashParam("section");
-    return asked === "progress" || asked === "achievements" || asked === "tools" ? asked : "overview";
+    return asked === "progress" || asked === "achievements" || asked === "tools" || asked === "account" ? asked : "overview";
   });
   const unlocked = badges.filter((badge) => badge.level > 0).length;
   const sections: PaneSection[] = [
@@ -996,6 +1020,7 @@ function ProfileScreen() {
     { id: "progress", label: "Progress", icon: <PaneIcon name="chart" /> },
     { id: "achievements", label: "Achievements", icon: <PaneIcon name="medal" />, meta: `${unlocked}/${badges.length}`, title: null },
     { id: "tools", label: "Tools", icon: <PaneIcon name="tools" />, title: "Your tools" },
+    { id: "account", label: "Account", icon: <PaneIcon name="key" /> },
   ];
 
   return (
@@ -1056,6 +1081,12 @@ function ProfileScreen() {
             {isStaffRole(role) ? <AdminRow /> : null}
           </div>
         ) : null}
+
+        {section === "account" ? (
+          <Suspense fallback={<p className="me-muted font-bold">Loading your account…</p>}>
+            <AccountPane />
+          </Suspense>
+        ) : null}
       </SectionPanes>
     </div>
   );
@@ -1071,6 +1102,7 @@ function ProfileScreen() {
 export default function MeTab() {
   const route = useHashRoute();
   const rest = route.kind === "tab" ? route.rest : [];
+  if (rest[0] === "account") return <AccountScreen />;
   if (rest[0] === "settings") return rest[1] === "pka" ? <PkaScreen /> : rest[1] === "syllabus" ? <SyllabusScreen /> : <SettingsScreen />;
   return <ProfileScreen />;
 }

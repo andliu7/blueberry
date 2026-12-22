@@ -7,7 +7,15 @@
  * chemistry: if a pin changes, rerun the script and look at why.
  */
 import { molecularFormula } from "@blueberry/chem-core";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+
+// Imported at the top, not inside the tests: a cold transform of ReactionMode and everything it pulls in took
+// about 6 s, and inside a test that counted against vitest's 5 s timeout ("every pair renders Type it" timed out
+// on a cold run). At the top it is paid once at collection, and the test times only the 61 renders (about 2 s).
+import ReactionMode from "../sandbox/ReactionMode";
+import { mechanismFor } from "../sandbox/mechanismLink";
 
 import { findQuestion } from "../tabs/trainer/engine/question";
 import { REACTION_TABLE } from "../sandbox/reactions.generated";
@@ -298,23 +306,31 @@ describe("drawing the product", () => {
 });
 
 describe("the reaction screen renders", () => {
-  it("every pair renders Type it without throwing", async () => {
-    const { createElement } = await import("react");
-    const { renderToStaticMarkup } = await import("react-dom/server");
-    const { default: ReactionMode } = await import("../sandbox/ReactionMode");
+  it("every pair renders Type it without throwing", () => {
     for (const p of REACTION_TABLE.pairs) {
       const html = renderToStaticMarkup(createElement(ReactionMode, { id: p.id, reducedMotion: true }));
       expect(html, p.id).toContain("rxn-svg");
       expect(html, p.id).toContain(main(p).familyName.replace("&", "&amp;"));
     }
   });
-  it("a pair with no row says so, and offers reagents that do react", async () => {
-    const { createElement } = await import("react");
-    const { renderToStaticMarkup } = await import("react-dom/server");
-    const { default: ReactionMode } = await import("../sandbox/ReactionMode");
+  it("a pair with no row says so, and offers reagents that do react", () => {
     const html = renderToStaticMarkup(createElement(ReactionMode, { id: "propene~hydroxide", reducedMotion: true }));
     expect(html).toContain("No reaction I know of here.");
     expect(html).toContain("HBr");
     expect(html).not.toContain("rxn-svg");
+  });
+});
+
+describe("a reaction links to its worked arrows", () => {
+  it("a pair the arrow trainer covers shows See the arrows, pointing at that mechanism", () => {
+    expect(mechanismFor("2-bromobutane~cyanide", "sn2")).toBe("sn2-2-bromobutane-cyanide");
+    const html = renderToStaticMarkup(createElement(ReactionMode, { id: "2-bromobutane~cyanide", reducedMotion: true }));
+    expect(html).toContain('data-mechanism-link="sn2-2-bromobutane-cyanide"');
+    expect(html).toContain("#/app/sandbox/mechanism/sn2-2-bromobutane-cyanide");
+  });
+  it("a pair it does not cover shows no link", () => {
+    const uncovered = REACTION_TABLE.pairs.find((p) => mechanismFor(p.id, main(p).family) === null)!;
+    const html = renderToStaticMarkup(createElement(ReactionMode, { id: uncovered.id, reducedMotion: true }));
+    expect(html).not.toContain("data-mechanism-link");
   });
 });

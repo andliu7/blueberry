@@ -23,7 +23,7 @@ const CLEARS = ["a", "b", "c", "d"].map((id) => cleared(id, "concept", DAY, { sp
 describe("a treasure chest", () => {
   it("pays the chest amount and nothing else, whatever rank award is waiting", () => {
     const receipt = receiptFor(CLEARS, chest("s1-chest"), NOW);
-    expect(receipt.diamonds).toEqual([{ label: "Treasure chest", amount: DIAMONDS_CHEST }]);
+    expect(receipt.diamonds).toEqual([{ label: "Section gift", amount: DIAMONDS_CHEST }]);
     expect(receipt.xp).toEqual([]);
   });
 

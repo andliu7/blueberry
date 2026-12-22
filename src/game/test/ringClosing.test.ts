@@ -13,22 +13,31 @@
  *
  * 2. THE FILM'S OWN RULES (beats/mcq/ringClosing.ts): the beats in order, a
  *    caption for each, what is on screen at the moments that matter, and that
- *    a bond keeps its length while the chain curls.
+ *    while the chain folds only its turns about single bonds change (owner,
+ *    17 Dec 2026: "the molecule can undergo rotation about single bonds and
+ *    by chance it can fold close enough"), checked in 3-D on RDKit's frames.
  *
  * 3. THE OWNER'S RULES FOR EVERY REACTION FILM (15 Dec 2026): every lone
  *    pair of an atom that shows one, each pair two dots side by side; the
- *    marking before anything moves; the pull before the first arrow; the
- *    ripple that gives the reason; the O- wiggle; the color roles at 3 to 1.
+ *    marking before anything moves; the fold, then the very small partial
+ *    charges, then the lone pair reaching for the δ+, all before the first
+ *    arrow; the O- wiggle; the color roles at 3 to 1.
  *
  * 4. THE HINT LADDER (beats/mcq/hint.ts, session.ts): first press the
  *    reworded question, second press the animation, and what it costs.
  */
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { hintLadderFor, hintNudge, hintOptionId, hintRung } from "../beats/mcq/hint";
 import {
   HOP_START,
+  LETTER_SIZE,
   LONE_PAIR_OUT,
+  PARTIAL_SIZE,
+  TARGET_HALO_R,
   NUMBER_OUT,
   PAIR_DOT_HALF_GAP,
   RING_BEATS,
@@ -38,8 +47,13 @@ import {
   bondDirections,
   layoutAt,
   pairDots,
+  beatEndMs,
+  filmPosition,
+  numberOut,
+  overlappingMarks,
   ringScene,
   ringSummary,
+  sceneMarks,
   type RingClosing,
   type RingScene,
 } from "../beats/mcq/ringClosing";
@@ -132,15 +146,62 @@ describe("the frame data", () => {
         expect(lengths[0]).toBeCloseTo(20, 0);
       });
 
-      it("keeps every bond's length while the chain curls, except a group swinging over the top", () => {
-        const first = data.keyframes[0]!;
-        for (let k = 0; k <= data.curled; k += 1) {
-          for (const [a, b] of data.states[0]!.bonds) {
-            if (data.flips.includes(a!) || data.flips.includes(b!)) continue;
-            expect(dist(data.keyframes[k]!.xy[a!]!, data.keyframes[k]!.xy[b!]!)).toBeCloseTo(dist(first.xy[a!]!, first.xy[b!]!), 1);
-          }
+      it("folds through RDKit conformers: lift, the turn, the folded shape, then flat onto the curled drawing", () => {
+        const tags = data.keyframes.map((frame) => frame.tag);
+        expect(tags[0]).toBe("open");
+        expect(tags.slice(1, data.foldFrom + 1).every((tag) => tag === "lift")).toBe(true);
+        expect(tags.slice(data.foldFrom + 1, data.folded).every((tag) => tag === "fold")).toBe(true);
+        expect(tags[data.folded]).toBe("folded");
+        expect(tags.slice(data.folded + 1, data.curled).every((tag) => tag === "flatten")).toBe(true);
+        expect(tags[data.curled]).toBe("curled");
+        expect(data.folded - data.foldFrom).toBeGreaterThanOrEqual(12);
+        // Every 3-D frame carries a depth for every atom; the flat ones carry none.
+        data.keyframes.forEach((frame, k) => {
+          const solid = k > 0 && k < data.curled;
+          expect(frame.z === undefined, `frame ${k}`).toBe(!solid);
+          if (solid) expect(frame.z).toHaveLength(data.atoms.length);
+        });
+        // Where they came from: RDKit's seeded conformer search, a folded shape within 3.2 angstroms, no clash.
+        expect(data.fold.conformers).toBeGreaterThan(50);
+        expect(data.fold.distance).toBeLessThanOrEqual(3.2);
+        expect(data.fold.clash).toBeGreaterThanOrEqual(2.3);
+        expect(data.provenance).toContain("conformers");
+        // Real turns: each about a bond of the ring path, and at least one changes by more than 90 degrees.
+        const path = new Set(data.count.map((entry) => entry.atom));
+        for (const [, b, c] of data.fold.torsions) expect(path.has(b!) && path.has(c!)).toBe(true);
+        expect(data.fold.torsions.some(([, , , , from, to]) => Math.abs(((to! - from! + 540) % 360) - 180) > 90)).toBe(true);
+      });
+
+      it("only turns about single bonds while folding: in 3-D every bond length and every angle is kept", () => {
+        const at = (k: number, i: number) => [...data.keyframes[k]!.xy[i]!, data.keyframes[k]!.z![i]!];
+        const d3 = (p: number[], q: number[]) => Math.hypot(p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!);
+        const bonds = data.states[0]!.bonds;
+        const angle = (k: number, a: number, b: number, c: number) => {
+          const [p, q, r] = [at(k, a), at(k, b), at(k, c)];
+          const u = [p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!];
+          const v = [r[0]! - q[0]!, r[1]! - q[1]!, r[2]! - q[2]!];
+          return Math.acos((u[0]! * v[0]! + u[1]! * v[1]! + u[2]! * v[2]!) / (Math.hypot(...u) * Math.hypot(...v)));
+        };
+        const corners: [number, number, number][] = [];
+        for (const [a, b] of bonds) for (const [c, d] of bonds) {
+          if (b === c && a !== d) corners.push([a!, b!, d!]);
+          if (a === c && b !== d && b! < d!) corners.push([b!, a!, d!]);
         }
-        // The closing O arrives next to the carbonyl carbon: a bond and a half away.
+        let moved = 0;
+        for (let k = data.foldFrom; k <= data.folded; k += 1) {
+          for (const [a, b] of bonds) expect(Math.abs(d3(at(k, a!), at(k, b!)) - d3(at(data.foldFrom, a!), at(data.foldFrom, b!))), `frame ${k} bond ${a}-${b}`).toBeLessThan(0.1);
+          for (const [a, b, c] of corners) expect(Math.abs(angle(k, a, b, c) - angle(data.foldFrom, a, b, c)), `frame ${k}`).toBeLessThan(0.01);
+          moved = Math.max(moved, d3(at(k, data.donor), at(data.foldFrom, data.donor)));
+        }
+        // And the chain really moves: the closing O travels more than a bond length relative to the rest.
+        expect(moved).toBeGreaterThan(5);
+        // Folded, the closing O is close to the carbonyl carbon in 3-D: about 3 angstroms, under 2.2 C-C bonds.
+        const cc = d3(at(data.folded, data.count[0]!.atom), at(data.folded, data.count[1]!.atom));
+        expect(d3(at(data.folded, data.donor), at(data.folded, data.carbonylC)) / cc).toBeLessThan(2.2);
+        expect(d3(at(data.foldFrom, data.donor), at(data.foldFrom, data.carbonylC)) / cc).toBeGreaterThan(2.4);
+      });
+
+      it("lies flat next to the carbonyl carbon before the arrows: a bond and a half away", () => {
         expect(dist(data.keyframes[data.curled]!.xy[data.donor]!, data.keyframes[data.curled]!.xy[data.carbonylC]!)).toBeCloseTo(30, 0);
       });
 
@@ -195,12 +256,12 @@ describe("the film", () => {
   const startOf = (id: string) => starts[RING_BEATS.findIndex((beat) => beat.id === id)]!;
   const endOf = (id: string) => startOf(id) + RING_BEATS.find((beat) => beat.id === id)!.ms - 1;
 
-  it("runs its beats in the stated order: marking first, the pull before the first arrow, in about 13 seconds", () => {
+  it("runs its beats in the stated order: marking first, then the fold, the partial charges and the reach before the first arrow, in about 16 seconds", () => {
     expect(RING_BEATS.map((beat) => beat.id)).toEqual([
-      "mark", "pairs", "ripple", "curl", "pull", "attack", "carbonyl", "bond", "charges", "proton", "settle", "count", "last", "ringO",
+      "mark", "pairs", "rotate", "fold", "polar", "reach", "attack", "carbonyl", "bond", "charges", "proton", "settle", "count", "last", "ringO",
     ]);
-    expect(RING_TOTAL_MS).toBeGreaterThanOrEqual(12000);
-    expect(RING_TOTAL_MS).toBeLessThanOrEqual(14000);
+    expect(RING_TOTAL_MS).toBeGreaterThanOrEqual(15000);
+    expect(RING_TOTAL_MS).toBeLessThanOrEqual(17000);
     expect(beatAt(0)).toEqual({ index: 0, local: 0 });
     expect(beatAt(RING_TOTAL_MS)).toEqual({ index: RING_BEATS.length - 1, local: 1 });
     expect(beatAt(-50).index).toBe(0);
@@ -222,22 +283,25 @@ describe("the film", () => {
   });
 
   it("draws no wedge while anything moves", () => {
-    for (const ms of [startOf("curl") + 400, startOf("curl") + 900, startOf("settle") + 300]) {
+    for (const ms of [startOf("rotate") + 400, startOf("fold") + 900, startOf("settle") + 300]) {
       expect(ringScene(data, ms).bonds.every((bond) => bond.wide === 0), `at ${ms}ms`).toBe(true);
     }
   });
 
-  it("keeps bond lengths while curling, between keyframes too", () => {
-    const open = layoutAt(data, 0).xy;
-    for (let position = 0; position <= data.curled; position += 0.25) {
-      const xy = layoutAt(data, position).xy;
-      for (const [a, b] of data.states[0]!.bonds) {
-        if (data.flips.includes(a!) || data.flips.includes(b!)) continue;
-        const now = Math.hypot(xy[a!]!.x - xy[b!]!.x, xy[a!]!.y - xy[b!]!.y);
-        const then = Math.hypot(open[a!]!.x - open[b!]!.x, open[a!]!.y - open[b!]!.y);
-        // Straight-line travel between two close keyframes shortens a bond by a hair: under 1.5% here.
-        expect(Math.abs(now - then) / then).toBeLessThan(0.015);
-      }
+  it("turns smoothly through the fold: one run across the rotate and fold beats, with no stop between them", () => {
+    const at = (ms: number) => filmPosition(data, ms);
+    expect(at(endOf("pairs"))).toBe(0);
+    expect(at(endOf("rotate"))).toBeGreaterThan(data.foldFrom);
+    expect(at(endOf("rotate"))).toBeLessThan(data.folded);
+    expect(at(endOf("fold"))).toBeCloseTo(data.curled, 2);
+    // Still moving at the seam between the two beats.
+    expect(at(startOf("fold") + 50) - at(startOf("fold") - 50)).toBeGreaterThan(0.2);
+    for (let ms = startOf("rotate"); ms < endOf("fold"); ms += 40) expect(at(ms + 40)).toBeGreaterThanOrEqual(at(ms));
+    // Between keyframes the atoms move a little at a time: no jump bigger than a third of a bond in 40 ms.
+    for (let ms = startOf("rotate"); ms < endOf("fold"); ms += 40) {
+      const a = layoutAt(data, at(ms)).xy;
+      const b = layoutAt(data, at(ms + 40)).xy;
+      for (let i = 0; i < a.length; i += 1) expect(Math.hypot(a[i]!.x - b[i]!.x, a[i]!.y - b[i]!.y)).toBeLessThan(7);
     }
   });
 
@@ -327,7 +391,7 @@ describe("the film", () => {
     const end = ringScene(data, RING_TOTAL_MS);
     for (const dot of end.dots) {
       const at = end.atoms[dot.atom]!;
-      expect(Math.hypot(dot.numberAt.x - at.x, dot.numberAt.y - at.y)).toBeCloseTo(NUMBER_OUT, 6);
+      expect(Math.hypot(dot.numberAt.x - at.x, dot.numberAt.y - at.y)).toBeCloseTo(numberOut(data), 6);
     }
   });
 
@@ -390,10 +454,12 @@ describe("the owner's rules for a reaction film (15 Dec 2026)", () => {
             // dots are the stated gap apart. Never one dot outside the other.
             expect((two.x - one.x) * Math.cos(pair.angle) + (two.y - one.y) * Math.sin(pair.angle)).toBeCloseTo(0, 6);
             expect(Math.hypot(one.x - two.x, one.y - two.y)).toBeCloseTo(2 * PAIR_DOT_HALF_GAP, 6);
-            if (beat.id === "pull" || beat.id === "proton") continue;
-            expect(Math.hypot(pair.at.x - center.x, pair.at.y - center.y)).toBeCloseTo(LONE_PAIR_OUT, 6);
+            if (beat.id === "proton") continue;
+            // The one pair that reaches for the δ+ is out of its home spot from the reach beat until the bond forms.
+            const reaching = (beat.id === "reach" || beat.id === "attack" || beat.id === "carbonyl") && pair.atom === data.donor;
+            if (!reaching) expect(Math.hypot(pair.at.x - center.x, pair.at.y - center.y)).toBeCloseTo(LONE_PAIR_OUT, 6);
             // Off every bond and off the H: at least 25 degrees from each.
-            const frame = layoutAt(data, beat.id === "mark" || beat.id === "pairs" || beat.id === "ripple" ? 0 : RING_BEATS.findIndex((b) => b.id === beat.id) >= RING_BEATS.findIndex((b) => b.id === "settle") ? data.keyframes.length - 1 : data.curled);
+            const frame = layoutAt(data, filmPosition(data, endOf(beat.id)));
             for (const dir of bondDirections(data, step, pair.atom, frame.xy, frame.h)) {
               const gap = Math.abs(Math.atan2(Math.sin(pair.angle - dir), Math.cos(pair.angle - dir)));
               expect(gap, `${beat.id} atom ${pair.atom}`).toBeGreaterThan((25 * Math.PI) / 180);
@@ -432,30 +498,81 @@ describe("the owner's rules for a reaction film (15 Dec 2026)", () => {
         scene.atoms.forEach((at, atom) => expect([at.x, at.y]).toEqual(data.keyframes[0]!.xy[atom]));
       });
 
-      it("runs a ripple along the carbonyl toward its O, then shows the carbon electron-poor", () => {
-        const o = layoutAt(data, 0).xy[data.carbonylO]!;
-        const early = ringScene(data, msOf("ripple", 0.2)).ripple;
-        const later = ringScene(data, msOf("ripple", 0.3)).ripple;
+      it("folds first, and shows no partial charge, ripple or arrow while the chain turns", () => {
+        for (const id of ["rotate", "fold"]) {
+          for (const share of [0.2, 0.6, 0.99]) {
+            const scene = ringScene(data, msOf(id, share));
+            expect(scene.partials, `${id} ${share}`).toHaveLength(0);
+            expect(scene.ripple).toHaveLength(0);
+            expect(scene.arrows.every((arrow) => arrow.draw === 0)).toBe(true);
+          }
+        }
+        // The fold ends on the flat curled drawing, the one the arrows are drawn on.
+        ringScene(data, endOf("fold")).atoms.forEach((at, atom) => {
+          expect(at.x).toBeCloseTo(data.keyframes[data.curled]!.xy[atom]![0]!, 1);
+          expect(at.y).toBeCloseTo(data.keyframes[data.curled]!.xy[atom]![1]!, 1);
+        });
+      });
+
+      it("then runs a ripple along the carbonyl toward its O, and puts δ- on that O and δ+ on the carbonyl carbon", () => {
+        const o = layoutAt(data, data.curled).xy[data.carbonylO]!;
+        const early = ringScene(data, msOf("polar", 0.2)).ripple;
+        const later = ringScene(data, msOf("polar", 0.3)).ripple;
         expect(early.length).toBeGreaterThan(0);
         const gap = (front: { readonly at: { readonly x: number; readonly y: number } }) => Math.hypot(front.at.x - o.x, front.at.y - o.y);
         expect(gap(later[0]!)).toBeLessThan(gap(early[0]!));
-        const end = ringScene(data, endOf("ripple"));
+        const end = ringScene(data, endOf("polar"));
         expect(end.ripple).toHaveLength(0);
         expect(end.poor.scale).toBeCloseTo(1, 1);
+        // On the carbonyl CARBON (C1 in glucose, C2 in fructose), never the carbon next to it.
         expect(end.partials.map((partial) => [partial.atom, partial.sign])).toEqual([[data.carbonylC, "+"], [data.carbonylO, "-"]]);
+        expect(data.atoms[data.carbonylC]!.carbon).toBe(data.sugar === "glucose" ? 1 : 2);
+        // Each sits just outside its own atom.
+        for (const partial of end.partials) {
+          const at = end.atoms[partial.atom]!;
+          expect(Math.hypot(partial.at.x - at.x, partial.at.y - at.y)).toBeLessThan(16);
+        }
+        // Still no arrow, and the lone pairs are all at home.
+        expect(end.arrows.every((arrow) => arrow.draw === 0)).toBe(true);
       });
 
-      it("has the lone pairs and the electron-poor carbon pull on each other before the first arrow fires", () => {
-        const held = ringScene(data, endOf("curl"));
-        const pulled = ringScene(data, msOf("pull", 0.25));
-        const c = held.atoms[data.carbonylC]!;
+      it("has the lone pair reach toward the δ+ carbon before the first arrow fires, and the arrow leave from it", () => {
+        const polar = ringScene(data, endOf("polar"));
+        const reached = ringScene(data, endOf("reach"));
+        const c = reached.atoms[data.carbonylC]!;
         const nearest = (scene: RingScene) => Math.min(...ofAtom(scene, data.donor).map((pair) => Math.hypot(pair.at.x - c.x, pair.at.y - c.y)));
-        expect(nearest(pulled)).toBeLessThan(nearest(held) - 2);
+        expect(nearest(reached)).toBeLessThan(nearest(polar) - 2);
+        // Only one pair reaches; the other stays at home on its O.
+        const o = reached.atoms[data.donor]!;
+        expect(ofAtom(reached, data.donor).filter((pair) => Math.abs(Math.hypot(pair.at.x - o.x, pair.at.y - o.y) - LONE_PAIR_OUT) < 1e-6)).toHaveLength(1);
         // The orange ring leans toward the O.
-        const o = held.atoms[data.donor]!;
-        expect(Math.hypot(pulled.poor.at.x - o.x, pulled.poor.at.y - o.y)).toBeLessThan(Math.hypot(c.x - o.x, c.y - o.y) - 2);
-        // No arrow yet.
-        expect(ringScene(data, endOf("pull")).arrows.every((arrow) => arrow.draw === 0)).toBe(true);
+        expect(Math.hypot(reached.poor.at.x - o.x, reached.poor.at.y - o.y)).toBeLessThan(Math.hypot(c.x - o.x, c.y - o.y) - 2);
+        // The partial charges are still up, and no arrow yet.
+        expect(reached.partials).toHaveLength(2);
+        expect(reached.arrows.every((arrow) => arrow.draw === 0)).toBe(true);
+        // The attack arrow then leaves from the reached pair, which holds still while it draws.
+        const attack = ringScene(data, endOf("attack"));
+        const from = attack.arrows[0]!.from;
+        expect(Math.hypot(from.x - c.x, from.y - c.y)).toBeCloseTo(nearest(reached), 6);
+        // And as the bond forms the pair slides on from where it reached, never back home first.
+        const forming = ringScene(data, msOf("bond", 0.3));
+        expect(nearest(forming)).toBeLessThanOrEqual(nearest(reached) + 1e-6);
+      });
+
+      it("steps through every new beat as a still frame with reduced motion: each beat's end differs from the last", () => {
+        const stills = RING_BEATS.map((_, i) => ringScene(data, beatEndMs(i)));
+        const ids = RING_BEATS.map((beat) => beat.id);
+        const of = (id: string) => stills[ids.indexOf(id as (typeof ids)[number])]!;
+        // rotate: the chain partway round; fold: lying on the curled drawing.
+        const open = of("pairs").atoms;
+        const turned = of("rotate").atoms;
+        expect(Math.max(...turned.map((p, i) => Math.hypot(p.x - open[i]!.x, p.y - open[i]!.y)))).toBeGreaterThan(5);
+        expect(of("fold").partials).toHaveLength(0);
+        expect(of("polar").partials.map((partial) => partial.scale)).toEqual([1, 1]);
+        const c = of("reach").atoms[data.carbonylC]!;
+        const nearest = (scene: RingScene) => Math.min(...ofAtom(scene, data.donor).map((pair) => Math.hypot(pair.at.x - c.x, pair.at.y - c.y)));
+        expect(nearest(of("reach"))).toBeLessThan(nearest(of("polar")) - 2);
+        expect(of("reach").arrows.every((arrow) => arrow.draw === 0)).toBe(true);
       });
 
       it("wiggles the O- pairs before the proton hops, and holds them still on the stepped frames", () => {
@@ -480,6 +597,27 @@ describe("the owner's rules for a reaction film (15 Dec 2026)", () => {
       }
     }
     expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 6);
+  });
+
+  it("draws δ+ very small in the orange red and δ- very small in the lone pairs' dark blue (owner, 17 Dec 2026)", () => {
+    // The player is a component; its source and its stylesheet are read as text, the way pressOnRelease.test.ts does.
+    const here = dirname(fileURLToPath(import.meta.url));
+    const player = readFileSync(join(here, "../beats/mcq/RingClosingPlayer.tsx"), "utf8");
+    const css = readFileSync(join(here, "../beats/mcq/ringClosing.css"), "utf8");
+    expect(player).toContain('partial.sign === "+" ? "ring-film__partial ring-film__partial--plus" : "ring-film__partial ring-film__partial--minus"');
+    // Very small: half an atom letter, or less. The player draws with the sizes ringClosing.ts exports.
+    expect(player).toContain("fontSize={PARTIAL_SIZE}");
+    expect(player).toContain("const LETTER = LETTER_SIZE;");
+    expect(PARTIAL_SIZE).toBeGreaterThan(0);
+    expect(PARTIAL_SIZE / LETTER_SIZE).toBeLessThanOrEqual(0.5);
+    // The colours come from the shared roles: plus is the orange red of an electron-poor centre, minus the lone pairs' blue.
+    expect(css).toMatch(/\.ring-film__partial--plus \{\s*fill: var\(--mech-plus\);/);
+    expect(css).toMatch(/\.ring-film__partial--minus \{\s*fill: var\(--mech-lone-pair\);/);
+    expect(css).toContain("--mech-plus: var(--mech-positive-light);");
+    expect(css).toContain("--mech-plus: var(--mech-positive-dark);");
+    expect(css).toContain("--mech-lone-pair: var(--mech-lonePair-light);");
+    expect(MECHANISM_COLORS.positive).toEqual(MECHANISM_COLORS.electronPoor);
+    expect(MECHANISM_COLORS.lonePair.light).toBe("#1e3a8a");
   });
 });
 
@@ -583,5 +721,77 @@ describe("the hint ladder", () => {
     expect(hintOptionId(beat)).not.toBe(beat.correctOptionId);
     expect(showHintAnimation(session)).toBe(session);
     expect(hintNudge(beat).source).not.toBe("ladder");
+  });
+});
+
+/*
+ * NOTHING ON TOP OF ANYTHING (owner, 17 Dec 2026, on the curled, folded and
+ * reach frames: the closing O's H drawn over its O read as "HƆ", the yellow
+ * target hid the C=O, and the reaching lone pair crowded the blue "1"). The
+ * boxes come from the scene data the player draws from (sceneMarks).
+ */
+describe("no mark sits on another (owner, 17 Dec 2026)", () => {
+  const starts = beatStarts();
+  for (const data of closings) {
+    describe(data.id, () => {
+      it("keeps every label, lone-pair dot, number and charge clear of every other, through every beat", () => {
+        const found: string[] = [];
+        RING_BEATS.forEach((beat, index) => {
+          for (let share = 0.05; share <= 1.0001; share += 0.05) {
+            const ms = Math.min(RING_TOTAL_MS, starts[index]! + beat.ms * share - (share >= 1 ? 1 : 0));
+            // While the chain turns off the page (between the open drawing and the curled one) atoms really do
+            // pass in front of one another in depth, for a moment; that is the 3-D turn, not a crowded label.
+            const position = filmPosition(data, ms);
+            if (position > 0 && position < data.curled) continue;
+            for (const [a, b] of overlappingMarks(data, ringScene(data, ms))) found.push(`${beat.id} ${share.toFixed(2)}: ${a} on ${b}`);
+          }
+        });
+        expect(found).toEqual([]);
+      });
+
+      it("keeps the reduced-motion stills clear too: the end of every beat", () => {
+        for (let index = 0; index < RING_BEATS.length; index += 1) {
+          expect(overlappingMarks(data, ringScene(data, beatEndMs(index) - 1)), RING_BEATS[index]!.id).toEqual([]);
+        }
+      });
+
+      it("puts the closing O's H level with its O, on the side away from the carbonyl carbon, while the H is there", () => {
+        for (const frame of data.keyframes.slice(0, data.curled + 1)) {
+          const off = frame.h[data.donor]!;
+          expect(off[1]).toBe(0);
+          const toCarbonyl = frame.xy[data.carbonylC]![0]! - frame.xy[data.donor]![0]!;
+          expect(Math.sign(off[0]!)).toBe(-Math.sign(toCarbonyl));
+        }
+        // And in every scene the H is drawn, its box and its O's box do not touch.
+        const reach = ringScene(data, beatEndMs(RING_BEATS.findIndex((b) => b.id === "reach")) - 1);
+        const marks = sceneMarks(data, reach);
+        const o = marks.find((m) => m.what === `O${data.donor}`)!;
+        const hBoxes = marks.filter((m) => m.what.startsWith("H"));
+        expect(hBoxes.length).toBeGreaterThan(0);
+        for (const hBox of hBoxes) expect(hBox.x0 >= o.x1 || hBox.x1 <= o.x0 || hBox.y0 >= o.y1 || hBox.y1 <= o.y0).toBe(true);
+      });
+
+      it("keeps the reaching lone pair and the carbonyl carbon's number apart", () => {
+        const reach = ringScene(data, beatEndMs(RING_BEATS.findIndex((b) => b.id === "reach")) - 1);
+        const number = reach.numbers.find((entry) => entry.atom === data.carbonylC)!;
+        const reaching = reach.pairs.filter((pair) => pair.atom === data.donor);
+        const nearest = Math.min(...reaching.map((pair) => Math.hypot(pair.at.x - number.at.x, pair.at.y - number.at.y)));
+        expect(nearest).toBeGreaterThan(8);
+      });
+    });
+  }
+
+  it("draws the target carbon as a pale halo under the bonds, not a solid disc over the C=O", () => {
+    const here = dirname(fileURLToPath(import.meta.url));
+    const player = readFileSync(join(here, "../beats/mcq/RingClosingPlayer.tsx"), "utf8");
+    const css = readFileSync(join(here, "../beats/mcq/ringClosing.css"), "utf8");
+    // Drawn before the bonds, so every bond lies on top of it.
+    expect(player.indexOf('className="ring-film__target"')).toBeGreaterThan(0);
+    expect(player.indexOf('className="ring-film__target"')).toBeLessThan(player.indexOf("scene.bonds.map"));
+    expect(player).toContain("r={TARGET_HALO_R * scene.target.scale}");
+    // A tint of the target colour, wider than the orange ring and inside the blue number.
+    expect(css).toMatch(/\.ring-film__target \{\s*fill: color-mix\(in srgb, var\(--mech-target\) \d+%, transparent\);\s*\}/);
+    expect(TARGET_HALO_R).toBeGreaterThan(8.5);
+    expect(TARGET_HALO_R).toBeLessThan(NUMBER_OUT);
   });
 });

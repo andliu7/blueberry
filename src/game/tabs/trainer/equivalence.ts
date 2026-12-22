@@ -42,6 +42,16 @@
 import type { ElectronFlowArrow, MechanismState, Species } from "@blueberry/chem-core";
 
 /**
+ * Symmetry classes a generated step can carry (scripts/gen_mechanisms.py):
+ * atom id to RDKit's canonical rank with ties kept. When a step has them they
+ * replace the neighbour rule above, because RDKit sees what that rule cannot:
+ * the nine H of a tert-butyl cation sit on three different carbons, yet any
+ * of them is the same answer. Atoms missing from the map fall back to the
+ * neighbour rule.
+ */
+export type SymmetryClasses = Readonly<Record<string, number>>;
+
+/**
  * An atom's local environment, as a string.
  *
  * Neighbour ids are included, which is what keeps ring positions distinct.
@@ -72,7 +82,17 @@ function speciesHolding(state: MechanismState, atomId: string): Species | null {
  * reader of the corpus would expect and a renamed atom does not silently move
  * every key.
  */
-function canonicalAtom(state: MechanismState, atomId: string): string {
+function canonicalAtom(state: MechanismState, atomId: string, symmetry?: SymmetryClasses): string {
+  const cls = symmetry?.[atomId];
+  if (cls !== undefined) {
+    // The first atom of the same class, in authored order across the whole state (two waters are one class).
+    for (const member of state.members) {
+      for (const candidate of member.species.atoms) {
+        if (symmetry?.[candidate.id] === cls) return candidate.id;
+      }
+    }
+    return atomId;
+  }
   const species = speciesHolding(state, atomId);
   if (species === null) return atomId;
   const mine = atomSignature(species, atomId);
@@ -84,11 +104,11 @@ function canonicalAtom(state: MechanismState, atomId: string): string {
 }
 
 /** The same idea for a bond: canonical when both of its ends are. */
-function canonicalBond(state: MechanismState, bondId: string): string {
+function canonicalBond(state: MechanismState, bondId: string, symmetry?: SymmetryClasses): string {
   for (const member of state.members) {
     const bond = member.species.bonds.find((b) => b.id === bondId);
     if (bond === undefined) continue;
-    const ends = [canonicalAtom(state, bond.a), canonicalAtom(state, bond.b)].sort();
+    const ends = [canonicalAtom(state, bond.a, symmetry), canonicalAtom(state, bond.b, symmetry)].sort();
     // A bond between canonical ends is named by those ends rather than by its
     // own id, because b-no1 and b-no2 are different ids for the same move.
     return `bond(${ends[0]}+${ends[1]}:${bond.order ?? 1})`;
@@ -101,7 +121,7 @@ function canonicalBond(state: MechanismState, bondId: string): string {
  *
  * Same shape as arrowKey in grade.ts so the two read alike side by side.
  */
-export function canonicalArrowKey(state: MechanismState, arrow: ElectronFlowArrow): string {
+export function canonicalArrowKey(state: MechanismState, arrow: ElectronFlowArrow, symmetry?: SymmetryClasses): string {
   const source = arrow.source;
   const sink = arrow.sink;
 
@@ -111,15 +131,15 @@ export function canonicalArrowKey(state: MechanismState, arrow: ElectronFlowArro
   // two electron move.
   const sourceKey =
     source.kind === "bond"
-      ? canonicalBond(state, source.bondId)
+      ? canonicalBond(state, source.bondId, symmetry)
       : source.kind === "lonePair"
-        ? `lp:${canonicalAtom(state, source.atomId)}`
-        : `se:${canonicalAtom(state, source.atomId)}`;
+        ? `lp:${canonicalAtom(state, source.atomId, symmetry)}`
+        : `se:${canonicalAtom(state, source.atomId, symmetry)}`;
 
   const sinkKey =
     sink.kind === "atom"
-      ? `atom:${canonicalAtom(state, sink.atomId)}`
-      : `between:${sink.atomIds.map((id) => canonicalAtom(state, id)).sort().join("+")}`;
+      ? `atom:${canonicalAtom(state, sink.atomId, symmetry)}`
+      : `between:${sink.atomIds.map((id) => canonicalAtom(state, id, symmetry)).sort().join("+")}`;
 
   return `${arrow.electrons}e ${sourceKey} -> ${sinkKey}`;
 }

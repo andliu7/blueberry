@@ -2,34 +2,106 @@
  * (StrictGate.tsx) and Bloom's welcome-back note (FocusProvider.tsx).
  * Tokens only: theme.css colours, --bb-ease-* and --bb-dur-* for motion. */
 
+/* ONE SCREEN, NO SCROLL (owner, 17 Dec). The tab is exactly the window's
+ * height less the game header above it (measured into --focus-top by
+ * FocusTab.tsx) and less the room the shell keeps for the phone's tab bar.
+ * Everything inside is a column of fixed rows, except the ring, which takes
+ * whatever height is left and shrinks first on a short screen. */
 .focus-tab {
-  display: grid;
-  gap: 16px;
-  max-width: 34rem;
+  --focus-foot: 6rem;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 30rem;
+  height: calc(100dvh - var(--focus-top, 4rem) - var(--focus-foot));
+  min-height: 30rem;
   margin: 0 auto;
-  padding: 12px 16px 16px;
+  padding: 8px 16px 12px;
 }
 @media (min-width: 48rem) {
-  .focus-tab { padding-bottom: 32px; }
+  .focus-tab { --focus-foot: 0px; padding: 16px 24px 28px; }
 }
 
+.focus-timer-screen {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
 
-.focus-timer-screen { display: grid; gap: 16px; justify-items: center; }
-
-/* The line from LOADING-QUOTES.md, quiet, above the ring. */
+/* Top row: the quote (or, in a session, the review link) and the settings key in the corner. */
+.focus-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+}
 .focus-quote {
+  flex: 1;
+  min-width: 0;
   margin: 0;
-  min-height: 2.75rem;
-  max-width: 26rem;
-  text-align: center;
+  padding-top: 2px;
   color: var(--bb-muted-foreground);
 }
-.focus-quote blockquote { margin: 0; font-family: var(--font-sans); font-size: var(--text-scale-sm); line-height: 1.4; }
+.focus-quote blockquote {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--text-scale-sm);
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 .focus-quote figcaption { margin-top: 2px; font-family: var(--font-display); font-weight: 700; font-size: var(--text-scale-xs); }
+/* A short screen keeps the timer and drops the quote. */
+@media (max-height: 700px) {
+  .focus-quote { visibility: hidden; }
+}
+.focus-top__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-scale-sm);
+  text-decoration: none;
+}
+/* A round icon key, flat on purpose: it is chrome, not an action. */
+.focus-icon-key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  cursor: pointer;
+}
 
-/* Bloom in the ring. The ring empties as the session runs (Forest's ring, without the tree). */
-/* Capped by the viewport height too, so the clock and Start share a short laptop screen. */
-.focus-ring { position: relative; width: min(64vw, 15rem, 30dvh); aspect-ratio: 1; }
+/* The hero: the ring takes the height left over, as a square that fits it,
+ * sitting on the clock so the two read as one object; spare room goes above. */
+.focus-hero {
+  display: grid;
+  flex: 1 1 0;
+  place-items: end center;
+  width: 100%;
+  min-height: 7.5rem;
+  container-type: size;
+}
+.focus-ring { position: relative; width: min(100cqw, 100cqh, 22rem); aspect-ratio: 1; }
 .focus-ring__svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
 .focus-ring__track { fill: var(--bb-card); stroke: var(--bb-muted); stroke-width: 9; }
 .focus-ring__fill {
@@ -51,7 +123,9 @@
 [data-phase="eyeRest"] .focus-ring__knob { stroke: var(--bb-primary-bright); }
 .focus-ring__bloom {
   position: absolute;
-  inset: 22%;
+  inset: 0;
+  display: grid;
+  place-items: center;
   transition: transform var(--bb-dur-ui) var(--bb-ease-spring);
 }
 .focus-ring__bloom[data-mood="happy"] { transform: translateY(-4px) scale(1.04); }
@@ -59,7 +133,8 @@
 .focus-ring[data-reduced="on"] .focus-ring__bloom { transition: none; }
 .focus-ring[data-reduced="on"] .focus-ring__bloom[data-mood="happy"] { transform: none; }
 
-.focus-clock { display: grid; justify-items: center; gap: 2px; text-align: center; }
+/* The clock: the biggest words on the page. */
+.focus-clock { display: grid; justify-items: center; gap: 2px; width: 100%; text-align: center; }
 .focus-clock__phase {
   font-family: var(--font-display);
   font-weight: 800;
@@ -68,18 +143,41 @@
   text-transform: uppercase;
   color: var(--bb-primary-ink);
 }
+.focus-clock__row { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .focus-clock__time {
+  min-width: 4.6ch;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2.75rem, 12vw, 3.5rem);
-  line-height: 1.05;
+  font-size: clamp(3rem, 14vw, 4.25rem);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--bb-foreground);
 }
-.focus-clock__note { font-size: var(--text-scale-sm); color: var(--bb-muted-foreground); max-width: 24rem; }
+.focus-clock__note {
+  min-height: 1.35em;
+  max-width: 24rem;
+  font-size: var(--text-scale-sm);
+  line-height: 1.35;
+  color: var(--bb-muted-foreground);
+}
+/* Minus and plus: round, outlined, with the ledge, either side of the clock. */
+.focus-step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--bb-border);
+  border-bottom-width: 4px;
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  cursor: pointer;
+}
+.focus-step:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* Presets: one tap for the common lengths, Custom for the rest (Opal's chips over its ruler). */
-.focus-presets { display: grid; gap: 10px; width: 100%; justify-items: center; }
+/* Presets: one tap for the common lengths, on one row at phone width. */
+.focus-presets { width: 100%; }
 .focus-presets__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .focus-chip {
   min-height: 44px;
@@ -92,6 +190,7 @@
   font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--text-scale-sm);
+  white-space: nowrap;
 }
 .focus-chip[aria-checked="true"] {
   border-color: var(--bb-primary-lip);
@@ -101,12 +200,11 @@
 .focus-chip:focus-visible,
 .focus-day:focus-visible,
 .focus-row:focus-visible,
-.focus-row:focus-within,
-.focus-link:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
+.focus-step:focus-visible,
+.focus-icon-key:focus-visible,
+.focus-block-pill:focus-visible,
+.focus-top__link:focus-visible { outline: 3px solid var(--bb-ring); outline-offset: 2px; }
 
-.focus-custom { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; color: var(--bb-foreground); }
-.focus-custom input { width: 6rem; }
-.focus-custom input,
 .focus-time {
   min-height: 44px;
   padding: 0 10px;
@@ -117,7 +215,7 @@
   font: inherit;
 }
 
-/* Settings rows: each says its state, the way "Block Apps: Yes" does under Opal's Start. */
+/* Settings rows, now only inside the sheets: each says its state. */
 .focus-rows {
   width: 100%;
   margin: 0;
@@ -150,90 +248,48 @@
 .focus-row__value { font-family: var(--font-display); font-weight: 700; color: var(--bb-primary-ink); }
 .focus-row__chev { color: var(--bb-muted-foreground); }
 
-/* A switch drawn from a checkbox: the track and its knob. */
-.focus-switch-input {
-  appearance: none;
-  position: relative;
-  flex: none;
-  width: 48px;
-  height: 28px;
-  margin: 0;
-  border: 2px solid var(--bb-border);
-  border-radius: 999px;
-  background: var(--bb-muted);
-  cursor: pointer;
-  transition: background-color var(--bb-dur-ui) var(--bb-ease-ui);
-}
-.focus-switch-input::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--bb-card);
-  box-shadow: 0 1px 0 var(--bb-border);
-  transition: transform var(--bb-dur-ui) var(--bb-ease-ui);
-}
-.focus-switch-input:checked { background: var(--bb-primary); border-color: var(--bb-primary-lip); }
-.focus-switch-input:checked::after { transform: translateX(20px); }
-.focus-switch-input:disabled { opacity: 0.5; cursor: not-allowed; }
-html[data-motion="reduced"] .focus-switch-input,
-html[data-motion="reduced"] .focus-switch-input::after { transition: none; }
-
-/* Allowed work while a session runs. */
-.focus-links { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
-.focus-link {
-  display: grid;
-  place-items: center;
-  min-height: 52px;
-  padding: 8px;
-  border: 2px solid var(--bb-border);
-  border-bottom-width: 4px;
-  border-radius: 16px;
-  background: var(--bb-card);
-  color: var(--bb-primary-ink);
-  font-family: var(--font-display);
-  font-weight: 800;
-  text-align: center;
-  text-decoration: none;
-}
-
 .focus-summary {
   width: 100%;
-  padding: 14px 16px;
+  padding: 10px 14px;
   border: 2px solid var(--bb-border);
   border-radius: 16px;
   background: var(--good-soft, var(--bb-card));
   color: var(--bb-foreground);
 }
-/* Brought into view clear of the sticky dock and the tab bar under it. */
-.focus-summary { scroll-margin-bottom: calc(var(--tabbar-height, 0px) + 6.5rem); }
 .focus-summary p { margin: 0; font-family: var(--font-display); font-weight: 800; text-align: center; }
 
-/* The one primary key, anchored at the bottom above the tab bar. */
+/* The keys at the foot: Start (or the session's keys), then the blocking pill. */
 .focus-dock {
-  position: sticky;
-  bottom: var(--tabbar-height, 0px);
-  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
   width: 100%;
-  padding: 8px 0 12px;
 }
-/* On the phone the dock is a card strip sitting on the tab bar, so rows scrolled under it are covered, not peeking round Start. */
-@media (max-width: 47.99rem) {
-  .focus-dock {
-    width: calc(100% + 32px);
-    margin-inline: -16px;
-    padding: 10px 16px 12px;
-    border-top: 2px solid var(--tabbar-line, var(--bb-border));
-    background: var(--bb-card);
-  }
-}
-.focus-dock__row { display: flex; gap: 10px; }
+.focus-dock > .btn3d { width: 100%; }
+.focus-dock__row { display: flex; gap: 10px; width: 100%; }
 .focus-dock__row > * { flex: 1; min-width: 0; }
 /* Two keys share a phone's width: less side padding keeps "Take a break" on one line. */
 .focus-dock__row > .btn3d--lg { padding-inline: 0.75rem; letter-spacing: 0.02em; }
+
+/* The blocking pill under Start: small, outlined, says its state (Opal's "Block Apps: Yes"). */
+.focus-block-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--bb-border);
+  border-radius: 999px;
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-size: var(--text-scale-sm);
+  cursor: pointer;
+}
+.focus-block-pill__icon { color: var(--bb-primary-ink); }
+.focus-block-pill__label { font-weight: 800; }
+.focus-block-pill__value { font-weight: 700; color: var(--bb-primary-ink); }
+.focus-block-pill__value::before { content: "\00B7"; margin-right: 8px; color: var(--bb-muted-foreground); }
 
 /* Hold to end: the face fills left to right while held. */
 .focus-hold { position: relative; overflow: hidden; }

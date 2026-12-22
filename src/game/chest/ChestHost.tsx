@@ -11,14 +11,16 @@
 import { Suspense, lazy, useSyncExternalStore } from "react";
 import { bloomChestOn } from "../app/flags";
 import { useProgress, useReducedMotion } from "../app/hooks";
-import { chestFlow, finishPlay } from "./chestFlow";
+import type { Route } from "../app/routes";
+import { chestFlow, finishPlay, offersShowOn } from "./chestFlow";
 
 const ChestSheet = lazy(() => import("./ChestSheet"));
 const ChestOpening = lazy(() => import("./ChestOpening"));
 // The Bloom chest moment, a preview behind ?flags=bloomchest (app/flags.ts).
 const ChestMoment = lazy(() => import("../mascot/moments/ChestMoment"));
 
-export function ChestHost() {
+/** `route` is the page under the shell: the offer sheet only opens on the path or Me (offersShowOn). */
+export function ChestHost({ route }: { readonly route: Route }) {
   const flow = useSyncExternalStore(chestFlow.subscribe, chestFlow.getState, chestFlow.getState);
   const snapshot = useProgress();
   const reducedMotion = useReducedMotion();
@@ -37,7 +39,7 @@ export function ChestHost() {
       </Suspense>
     );
   }
-  if (offered.length === 0) return null;
+  if (offered.length === 0 || !offersShowOn(route)) return null;
   return (
     <Suspense fallback={null}>
       <ChestSheet chests={offered} reducedMotion={reducedMotion} />

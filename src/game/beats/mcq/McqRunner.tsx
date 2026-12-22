@@ -33,7 +33,7 @@
  * instead of none.
  */
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { Press } from "../../app/ui/Press";
 import type { Card, Reco } from "../../cards/types";
@@ -45,6 +45,8 @@ import { useBerryReactions } from "../../mascot/useBerryReactions";
 import { bloomLookForNode } from "../BloomVerdictBerry";
 import { McqBeatView } from "./McqBeatView";
 import { mcqVisualFor } from "./mcqFigures";
+import { lessonUsesSpectra } from "./lessonSpectra";
+import { LessonToolScope } from "../../app/ui/toolAccess";
 import { guideIdeasFor, hintLadderFor, hintNudge, hintUnitFor, type HintGuide } from "./hint";
 import {
   advance,
@@ -168,6 +170,10 @@ export function McqRunner({
 }: McqRunnerProps) {
   const source = beats ?? mcqBeatsForNode(node);
   const runKey = `${node}:${level}:${source.length}`;
+  // The lesson's own questions plus the ones this screen plays. Keyed on the ids, not the
+  // array, because a caller may build a fresh array with the same questions every render.
+  const playingIds = source.map((b) => b.id).join(",");
+  const wantsSpectra = useMemo(() => lessonUsesSpectra(node, playingIds.split(",")), [node, playingIds]);
 
   const [seenRun, setSeenRun] = useState(runKey);
   const [session, setSession] = useState(() =>
@@ -317,6 +323,8 @@ export function McqRunner({
   }
 
   return (
+    // The rail offers the NMR and IR tool only in a lesson that asks about spectra (lessonSpectra.ts).
+    <LessonToolScope spectra={wantsSpectra}>
     <McqBeatView
       beat={beat}
       level={levelNow(session)}
@@ -342,5 +350,6 @@ export function McqRunner({
       topicState={topicState}
       costume={costume}
     />
+    </LessonToolScope>
   );
 }

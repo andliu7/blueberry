@@ -192,7 +192,7 @@ export function SectionPanes({
 
 const ICON = { viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": true, fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-export function PaneIcon({ name }: { readonly name: "sliders" | "target" | "flask" | "cards" | "staff" | "person" | "chart" | "medal" | "tools" | "gear" }) {
+export function PaneIcon({ name }: { readonly name: "sliders" | "target" | "flask" | "cards" | "staff" | "person" | "chart" | "medal" | "tools" | "gear" | "key" }) {
   switch (name) {
     case "sliders":
       return (
@@ -258,6 +258,13 @@ export function PaneIcon({ name }: { readonly name: "sliders" | "target" | "flas
           <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" />
           <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" />
           <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" />
+        </svg>
+      );
+    case "key":
+      return (
+        <svg {...ICON}>
+          <circle cx="8" cy="12" r="4" />
+          <path d="M12 12h9M17.5 12v3M20.5 12v2.5" />
         </svg>
       );
     default:

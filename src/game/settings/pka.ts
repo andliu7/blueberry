@@ -765,35 +765,10 @@ export const PKA_SETTINGS_KEY = "blueberry.pka.v1";
  */
 export const PKA_SAVED_AT_KEY = "blueberry.pka.savedAt.v1";
 
-/**
- * The two methods this file needs from localStorage, named so a test can pass a
- * Map and so a browser with storage blocked degrades to a session-only choice
- * rather than a crash.
- */
-export interface SettingsStorage {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-}
-
-/** localStorage when there is one, and a no-op when there is not. */
-export function browserStorage(): SettingsStorage {
-  return {
-    getItem(key) {
-      try {
-        return localStorage.getItem(key);
-      } catch {
-        return null;
-      }
-    },
-    setItem(key, value) {
-      try {
-        localStorage.setItem(key, value);
-      } catch {
-        /* storage blocked: the choice lasts for the session */
-      }
-    },
-  };
-}
+// The storage adapter moved to settingsStorage.ts so first-open settings
+// can use it without this file; re-exported here for older imports.
+export { browserStorage, type SettingsStorage } from "./settingsStorage";
+import { browserStorage, type SettingsStorage } from "./settingsStorage";
 
 export interface PkaSettingsSource {
   getSnapshot(): PkaSettingsSnapshot;

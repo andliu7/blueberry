@@ -27,6 +27,10 @@ import {
   withTimeout,
 } from "./activityModel";
 import { SignInState, type FailReason, type PreviewLine } from "./honesty";
+import { useAuth } from "@/lib/AuthContext";
+import { adminName, useNameMode, type NameMode } from "./adminNames";
+import { NameSwitch } from "./NameSwitch";
+import "./adminPanel.css";
 import "./activity.css";
 
 const WINDOW_MS = 48 * 60 * 60 * 1000;
@@ -189,16 +193,18 @@ function AccountPicker({
   profiles,
   picked,
   onChange,
+  nameMode,
 }: {
   readonly profiles: readonly ProfileRow[];
   readonly picked: readonly string[];
   readonly onChange: (next: string[]) => void;
+  readonly nameMode: NameMode;
 }) {
   const [search, setSearch] = useState("");
   const q = search.trim().toLowerCase();
-  const shown = profiles.filter(
-    (p) => q === "" || (p.full_name ?? "").toLowerCase().includes(q) || (p.email ?? "").toLowerCase().includes(q),
-  );
+  // Search matches the name as it is shown, so a search cannot be used to test a
+  // guess at someone's full name or email (privacy, owner 17 Dec).
+  const shown = profiles.filter((p) => q === "" || adminName(p, nameMode).toLowerCase().includes(q));
   const toggle = (id: string) => onChange(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]);
   return (
     <details className="aa-picker">
@@ -208,7 +214,7 @@ function AccountPicker({
       <input
         type="search"
         className="aa-search"
-        placeholder="Search by name or email"
+        placeholder="Search by name"
         aria-label="Search accounts"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
@@ -223,8 +229,7 @@ function AccountPicker({
           <li key={p.id}>
             <label>
               <input type="checkbox" checked={picked.includes(p.id)} onChange={() => toggle(p.id)} />
-              <span>{p.full_name?.trim() || p.email || p.id.slice(0, 8)}</span>
-              {p.full_name && p.email ? <span className="aa-email">{p.email}</span> : null}
+              <span>{adminName(p, nameMode)}</span>
             </label>
           </li>
         ))}
@@ -236,6 +241,8 @@ function AccountPicker({
 /* --------------------------------------------------------------- page -- */
 
 export default function AdminActivity() {
+  const { role } = useAuth();
+  const { mode: nameMode } = useNameMode(role);
   const [picked, setPicked] = useState<string[]>(readPicked);
   const [profiles, setProfiles] = useState<readonly ProfileRow[]>([]);
   const [rows, setRows] = useState<readonly EventRow[]>([]);
@@ -309,8 +316,19 @@ export default function AdminActivity() {
     void (async () => {
       const supabase = await getSupabase();
       if (supabase === null || !live) return;
-      const { data } = await supabase.from("profiles").select("id,full_name,email").order("full_name");
-      if (live && data) setProfiles(data as ProfileRow[]);
+      // The server decides what this account may see (owner, 18 Dec: privacy): the owner
+      // gets real names and emails, other staff get "First L." and the display name only.
+      // See supabase/migrations/20261218120000_admin_learner_names.sql.
+      const named = await supabase.rpc("admin_learner_names");
+      let res: { data: unknown; error: unknown } = named;
+      if (named.error) {
+        // Until that migration is applied the function does not exist, so read the table
+        // the old way. display_name arrives with the account-settings migration; until it
+        // is applied the wider select fails too, so ask again without it.
+        const wide = await supabase.from("profiles").select("id,full_name,email,display_name").order("full_name");
+        res = wide.error ? await supabase.from("profiles").select("id,full_name,email").order("full_name") : wide;
+      }
+      if (live && res.data) setProfiles(res.data as ProfileRow[]);
     })();
     return () => {
       live = false;
@@ -336,8 +354,8 @@ export default function AdminActivity() {
   // Recomputed per render from the raw rows, so "in progress" turns into
   // "left" on the next refresh without a new fetch shaping it.
   const runs = useMemo(
-    () => activityRows({ rows, profiles, titleFor, now: updated ?? new Date().toISOString(), userIds: picked }),
-    [rows, profiles, updated, picked],
+    () => activityRows({ rows, profiles, titleFor, now: updated ?? new Date().toISOString(), userIds: picked, nameMode }),
+    [rows, profiles, updated, picked, nameMode],
   );
 
   const gated = gateReason(notice) !== undefined;
@@ -371,7 +389,8 @@ export default function AdminActivity() {
             Lesson runs in the last 48 hours, newest first. Refreshes every 15 seconds while this tab is open.
           </p>
           <div className="aa-controls">
-            <AccountPicker profiles={profiles} picked={picked} onChange={choose} />
+            <AccountPicker profiles={profiles} picked={picked} onChange={choose} nameMode={nameMode} />
+            <NameSwitch />
           </div>
           {/* Rows can load and still hold no lesson runs (only chests or spends): that reads as empty too. */}
           <ActivityNotice notice={notice === "ok" && runs.length === 0 ? "empty" : notice} />

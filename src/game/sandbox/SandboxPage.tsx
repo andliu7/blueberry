@@ -71,6 +71,8 @@ import "./sandbox.css";
 const DrawEditor = lazy(() => import("../beats/draw/DrawEditor"));
 /** Reaction mode (piece B): its RDKit table, the trainer and the drawing board load only when it opens. */
 const ReactionMode = lazy(() => import("./ReactionMode"));
+/** The arrow-pushing trainer (17 Dec 2026): its data, the trainer engine and the player load only when it opens. */
+const MechanismMode = lazy(() => import("./MechanismMode"));
 
 const START: Turn = { yaw: -0.35, pitch: 0.3 };
 const DEFAULT_ID = "butan-2-ol-a";
@@ -136,9 +138,16 @@ export default function SandboxPage({ mode, id, reducedMotion }: { readonly mode
           <a href={hrefForSandbox("react")} aria-current={mode === "react" ? "page" : undefined}>
             Reactions
           </a>
+          <a href={hrefForSandbox("mechanism")} aria-current={mode === "mechanism" ? "page" : undefined}>
+            Push arrows
+          </a>
         </nav>
       </header>
-      {mode === "react" ? (
+      {mode === "mechanism" ? (
+        <Suspense fallback={<p className="sbx-note" role="status">Loading the mechanisms</p>}>
+          <MechanismMode id={id} reducedMotion={reducedMotion} />
+        </Suspense>
+      ) : mode === "react" ? (
         <Suspense fallback={<p className="sbx-note" role="status">Loading reactions</p>}>
           <ReactionMode id={id} reducedMotion={reducedMotion} />
         </Suspense>

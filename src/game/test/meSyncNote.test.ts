@@ -30,6 +30,7 @@ function authAs(user: { id: string } | null): AuthState {
     role: "member",
     loading: false,
     profileName: "Ada",
+    profileDisplayName: null,
     profileLoaded: user !== null,
     refreshRole: vi.fn(),
   };

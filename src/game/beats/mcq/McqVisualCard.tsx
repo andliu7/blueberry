@@ -93,9 +93,10 @@ export function McqVisualCard({ visual, draw, drawKey }: { readonly visual: McqV
     ) : (
       <Species figure={visual.figure} name={visual.name} box={fitBox(visual.figure)} />
     );
-  // The same paper and drawing again, for the top of the whiteboard.
+  // The same paper and drawing again, at the same size, for the top of the whiteboard (which pins it
+  // exactly where this card sits on the question).
   const figure = (
-    <div className="scheme" aria-hidden>
+    <div className={box} aria-hidden>
       {species}
     </div>
   );

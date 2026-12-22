@@ -1,6 +1,6 @@
 /**
- * The ring-closing hint animation on screen: a sugar's open chain curls, the
- * OH attacks the carbonyl, and the ring atoms are counted one by one (owner,
+ * The ring-closing hint animation on screen: a sugar's open chain turns about
+ * its single bonds and folds, the OH attacks the carbonyl, and the ring atoms are counted one by one (owner,
  * 14 Dec 2026: "an animation with the formation of the ring ... a clean
  * smooth (not a fade transition) ... then highlight in like a green dot, one
  * by one, each of the carbons with a blue number").
@@ -27,6 +27,9 @@
  * COLOR ROLES (owner, 15 Dec 2026), from the shared render/mechanismColors.ts:
  * lone pairs and the ripple of electrons along the carbonyl are dark blue,
  * the electron-poor carbon is orange red, and the target carbon is yellow.
+ * The partial charges are drawn very small (owner, 17 Dec 2026: "very small
+ * blue partial neg and orange-red partial positive"): δ- in the lone pairs'
+ * dark blue, δ+ in the plus role's orange red.
  * The values arrive as custom properties on the film's root element and the
  * stylesheet picks the day or night one.
  *
@@ -49,7 +52,12 @@ import { mechanismColorVars } from "../../render/mechanismColors";
 import { TaperedArrow } from "../../tabs/trainer/engine/arrow/TaperedArrowSvg";
 import { taperedArrowSpinePath } from "../../tabs/trainer/engine/arrow/taperedArrow";
 import {
+  CHARGE_R,
+  LETTER_SIZE,
+  NUMBER_SIZE,
   PAIR_DOT_R,
+  PARTIAL_SIZE,
+  TARGET_HALO_R,
   RING_BEATS,
   RING_TOTAL_MS,
   beatStarts,
@@ -71,7 +79,8 @@ const STROKE = 2.6;
 const SIDE_GAP = 5.4;
 const WEDGE_HALF = 3.4;
 const HASH_STEPS = [0.2, 0.4, 0.6, 0.8, 1] as const;
-const LETTER = 13;
+/** The atom letters are LETTER_SIZE and the partial charges PARTIAL_SIZE (very small, owner 17 Dec 2026), from ringClosing.ts, where the overlap check reads the same sizes. */
+const LETTER = LETTER_SIZE;
 /** How far from the middle of a lettered atom a bond stops, so the line never touches the letter. */
 const LETTER_CLEAR = 7.2;
 /**
@@ -156,9 +165,10 @@ function Stage({ data, scene, label }: { readonly data: RingClosing; readonly sc
     <svg className="ring-film__svg" viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} role="img" aria-label={label} preserveAspectRatio="xMidYMid meet">
       {/* The small zoom on the last ring carbon: the picture grows about a point, and comes back. */}
       <g transform={`translate(${zoom.at.x} ${zoom.at.y}) scale(${zoom.k}) translate(${-zoom.at.x} ${-zoom.at.y})`}>
-        {/* The target carbon's yellow disc, under its bonds, so the carbon still reads as a corner of lines. */}
+        {/* The target carbon's yellow halo, drawn first so every bond, the C=O included, lies on top of it and
+            the carbon still reads as a corner of lines. Wider than the orange ring, so the two never sit on each other. */}
         {scene.target.scale > 0.001 ? (
-          <circle className="ring-film__target" cx={scene.atoms[scene.target.atom]!.x} cy={scene.atoms[scene.target.atom]!.y} r={6 * scene.target.scale} />
+          <circle className="ring-film__target" cx={scene.atoms[scene.target.atom]!.x} cy={scene.atoms[scene.target.atom]!.y} r={TARGET_HALO_R * scene.target.scale} />
         ) : null}
         {/* The ring O's dot goes under its letter, so the O stays readable on the green. */}
         {scene.dots
@@ -170,7 +180,7 @@ function Stage({ data, scene, label }: { readonly data: RingClosing; readonly sc
         {scene.bonds.map((bond) => (
           <Bond key={`${bond.a}-${bond.b}`} bond={bond} scene={scene} data={data} side={side} />
         ))}
-        {/* The electron-poor carbon's orange ring, over its bonds: it leans toward the O in the pull beat. */}
+        {/* The electron-poor carbon's orange ring, over its bonds: it leans toward the O while the lone pair reaches. */}
         {scene.poor.scale > 0.001 ? <circle className="ring-film__poor" cx={scene.poor.at.x} cy={scene.poor.at.y} r={8.5 * scene.poor.scale} /> : null}
         {/* The ripple: short wavefronts across the carbonyl, running toward its O. */}
         {scene.ripple.map((front, index) => {
@@ -202,19 +212,19 @@ function Stage({ data, scene, label }: { readonly data: RingClosing; readonly sc
         })}
         {scene.charges.map((charge) => (
           <g key={`q${charge.atom}`} className="ring-film__charge" transform={`translate(${charge.at.x} ${charge.at.y}) scale(${charge.scale})`}>
-            <circle r={4.4} />
+            <circle r={CHARGE_R} />
             <path d={charge.sign === "+" ? "M -2.3 0 H 2.3 M 0 -2.3 V 2.3" : "M -2.3 0 H 2.3"} />
           </g>
         ))}
-        {/* The partial charges of the polar carbonyl: δ+ in the electron-poor color, δ- in the ink. */}
+        {/* The partial charges of the polar carbonyl, very small: δ+ orange red, δ- dark blue. */}
         {scene.partials.map((partial) => (
           <text
             key={`d${partial.atom}`}
-            className={partial.sign === "+" ? "ring-film__partial ring-film__partial--poor" : "ring-film__partial"}
+            className={partial.sign === "+" ? "ring-film__partial ring-film__partial--plus" : "ring-film__partial ring-film__partial--minus"}
             transform={`translate(${partial.at.x} ${partial.at.y}) scale(${partial.scale})`}
-            y={3}
+            y={2.2}
             textAnchor="middle"
-            fontSize={8.5}
+            fontSize={PARTIAL_SIZE}
             fontWeight={700}
           >
             {partial.sign === "+" ? "δ+" : "δ−"}
@@ -235,7 +245,7 @@ function Stage({ data, scene, label }: { readonly data: RingClosing; readonly sc
             transform={`translate(${entry.at.x} ${entry.at.y}) scale(${entry.scale})`}
             y={2.9}
             textAnchor="middle"
-            fontSize={8}
+            fontSize={NUMBER_SIZE}
             fontWeight={700}
           >
             {entry.number}

@@ -48,9 +48,16 @@ const freezeTile = () => [...host.querySelectorAll<HTMLButtonElement>("[data-sho
 const keyNamed = (text: string) => [...host.querySelectorAll<HTMLElement>("dialog button, dialog a")].find((key) => (key.textContent ?? "").trim().startsWith(text));
 const box = () => host.querySelector<HTMLElement>("dialog .ft-gift-reveal");
 
-/** Let the purchase resolve and the on-demand file arrive. */
+/**
+ * Let the purchase resolve and the on-demand file arrive. Up to 20 seconds by
+ * the clock, not a count of 50 short waits (one second): under a loaded test
+ * run, transforming the gift box's file the first time took longer than a
+ * second, and the reduced-motion test failed on a box that was still on its
+ * way. The wait ends the moment the box is there, so a quiet run is no slower.
+ */
 async function settle(until: () => boolean): Promise<void> {
-  for (let i = 0; i < 50 && !until(); i += 1) {
+  const deadline = Date.now() + 20_000;
+  while (!until() && Date.now() < deadline) {
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 20));
     });
@@ -84,10 +91,13 @@ describe("the gift box after a purchase", () => {
     expect(gift, "the gift box is inside the buy sheet").not.toBeNull();
     expect(gift?.hasAttribute("data-open")).toBe(false);
     expect(dialog?.querySelector("h2")?.textContent).toBe("All yours");
+    // The stand-in present plays its opening while the real one waits, so the GPU is ready (Present.tsx).
+    expect(dialog?.querySelector("[data-present-warmup] .ft-gift-reveal")).not.toBeNull();
 
     // A tap opens it. The ring is on screen only while it opens.
     act(() => gift?.querySelector<HTMLButtonElement>("button")?.click());
     expect(gift?.hasAttribute("data-open")).toBe(true);
+    expect(host.querySelector("[data-present-warmup]"), "the stand-in goes on the tap").toBeNull();
     expect(host.querySelectorAll(".gift-orbit").length).toBe(2);
     expect(host.querySelectorAll(".gift-orbit[data-layer='front'] .gift-orbit-card").length).toBe(8);
 
@@ -117,6 +127,8 @@ describe("the gift box after a purchase", () => {
     await settle(() => box() !== null);
     const gift = box();
     expect(gift?.dataset.motion).toBe("reduced");
+    // Nothing moves fast under reduced motion, so there is no stand-in to warm the GPU.
+    expect(host.querySelector("[data-present-warmup]")).toBeNull();
 
     act(() => gift?.querySelector<HTMLButtonElement>("button")?.click());
     // Straight to the item and its name: no opening step, so no ring.

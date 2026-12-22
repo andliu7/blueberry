@@ -60,7 +60,7 @@ describe("saved chests", () => {
     expect(after.economy.chests.saved).toEqual([]);
     expect(after.economy.diamonds.balance - before.diamonds.balance).toBe(promised.diamonds);
     // The receipt the reward moment plays carries every chest "open all" opened.
-    expect(after.lastReceipt?.diamonds.map((line) => line.label)).toEqual(["Daily gift", "Treasure chest"]);
+    expect(after.lastReceipt?.diamonds.map((line) => line.label)).toEqual(["Daily gift", "Section gift"]);
     expect(store.openAllChests()).toBe(0);
   });
 

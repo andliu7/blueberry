@@ -1,0 +1,431 @@
+/*
+ * Account settings and the account switcher (owner, 17 Dec 2026).
+ *
+ * One stylesheet for both homes, the site's #/d/account and the game's
+ * #/app/me/account, written against the shared tokens in tokens.css so it follows
+ * light, dark and the site's theme without a second copy. Duolingo's settings
+ * are the bar: grey filled fields with a label above, one chunky button with a
+ * lip, red only for the one destructive act at the foot.
+ */
+
+.acct {
+  --acct-ink: var(--bb-deep);
+  --acct-quiet: var(--site-quiet);
+  --acct-line: color-mix(in oklab, var(--bb-border) 35%, transparent);
+  --acct-field: color-mix(in oklab, var(--bb-wash) 55%, var(--bb-sheet));
+  --acct-red: #d92d2d;
+  --acct-red-lip: #a11c1c;
+  --acct-red-wash: color-mix(in oklab, #d92d2d 10%, var(--bb-sheet));
+  color: var(--acct-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 0.95rem;
+}
+
+:is(.dark) .acct {
+  --acct-red: #ff6b6b;
+  --acct-red-lip: #b83a3a;
+}
+
+.acct-card {
+  background: var(--bb-sheet);
+  border: 2px solid var(--acct-line);
+  border-radius: 1.25rem;
+  padding: 1.1rem;
+}
+
+.acct-h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.acct-quiet {
+  color: var(--acct-quiet);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- avatar */
+
+.acct-face {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.acct-avatar {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+  flex: none;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bb-wash);
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--bb-blue-ink);
+  border: 3px solid var(--bb-sheet);
+  box-shadow: 0 0 0 2px var(--acct-line);
+}
+
+.acct-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.acct-face-text {
+  min-width: 0;
+}
+
+.acct-face-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- fields */
+
+.acct-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.acct-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.acct-label {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.acct-input {
+  min-height: 2.9rem;
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 2px solid var(--acct-line);
+  background: var(--acct-field);
+  color: var(--acct-ink);
+  padding: 0 0.85rem;
+  font: inherit;
+}
+
+.acct-input:focus-visible {
+  outline: none;
+  border-color: var(--bb-blue-ink);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--bb-blue-ink) 25%, transparent);
+}
+
+.acct-input[readonly] {
+  color: var(--acct-quiet);
+  cursor: default;
+}
+
+.acct-input[aria-invalid="true"] {
+  border-color: var(--acct-red);
+}
+
+.acct-hint {
+  font-size: 0.8rem;
+  color: var(--acct-quiet);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.acct-hint[data-error="true"] {
+  color: var(--acct-red);
+  font-weight: 700;
+}
+
+.acct-suggest {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background: var(--bb-wash);
+  border-radius: 1rem;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.acct-suggest strong {
+  display: block;
+}
+
+/* --------------------------------------------------------------- buttons */
+
+.acct-btn {
+  --lip: color-mix(in oklab, var(--bb-blue-ink) 70%, black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0 1.2rem;
+  border-radius: 0.9rem;
+  border: 0;
+  background: var(--bb-blue-ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--lip);
+  transform: translateY(0);
+  transition: transform var(--bb-dur-press, 80ms) ease, box-shadow var(--bb-dur-press, 80ms) ease;
+  text-decoration: none;
+}
+
+.acct-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--lip);
+}
+
+.acct-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.acct-btn:focus-visible,
+.acct-row:focus-visible,
+.acct-link:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--bb-blue-ink) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.acct-btn--ghost {
+  --lip: var(--acct-line);
+  background: var(--bb-sheet);
+  color: var(--bb-blue-ink);
+  border: 2px solid var(--acct-line);
+}
+
+.acct-btn--danger {
+  --lip: var(--acct-red-lip);
+  background: var(--acct-red);
+  color: #fff;
+}
+
+.acct-btn--wide {
+  width: 100%;
+}
+
+.acct-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  color: var(--bb-blue-ink);
+  cursor: pointer;
+  min-height: 2.75rem;
+}
+
+.acct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.acct-status {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.acct-status[data-error="true"] {
+  color: var(--acct-red);
+}
+
+/* -------------------------------------------------------------- accounts */
+
+.acct-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.acct-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 1rem;
+  border: 2px solid var(--acct-line);
+  background: var(--bb-sheet);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.acct-row[aria-current="true"] {
+  border-color: color-mix(in oklab, var(--bb-blue-ink) 55%, transparent);
+  background: color-mix(in oklab, var(--bb-wash) 45%, var(--bb-sheet));
+  cursor: default;
+}
+
+.acct-row-badge {
+  width: 2.3rem;
+  height: 2.3rem;
+  flex: none;
+  border-radius: 999px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--bb-wash);
+  color: var(--bb-blue-ink);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.acct-row-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.acct-row-text {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+}
+
+.acct-row-title,
+.acct-row-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.acct-row-title {
+  font-weight: 800;
+}
+
+.acct-row-sub {
+  font-size: 0.8rem;
+  color: var(--acct-quiet);
+}
+
+.acct-row-check {
+  color: var(--bb-blue-ink);
+  flex: none;
+}
+
+.acct-row-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0.2rem 0.2rem 3.3rem;
+}
+
+.acct-signout {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 1rem;
+  border: 2px solid color-mix(in oklab, var(--acct-red) 30%, transparent);
+  background: var(--acct-red-wash);
+  color: var(--acct-red);
+  font: inherit;
+  font-weight: 800;
+  padding: 0 0.9rem;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- delete */
+
+.acct-danger {
+  border-color: color-mix(in oklab, var(--acct-red) 30%, transparent);
+}
+
+.acct-danger .acct-h2 {
+  color: var(--acct-red);
+}
+
+.acct-delete-hold {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.9rem;
+  border: 2px solid var(--acct-red);
+  background: var(--bb-sheet);
+  color: var(--acct-red);
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 1rem;
+  cursor: pointer;
+}
+
+.acct-trash {
+  display: grid;
+  place-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem auto 0;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--acct-red);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--acct-red-lip);
+  cursor: pointer;
+  animation: acct-pop 240ms var(--bb-ease-spring, ease-out);
+}
+
+.acct-trash:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--acct-red-lip);
+}
+
+.acct-trash svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.acct-lose {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+@keyframes acct-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acct-trash {
+    animation: none;
+  }
+  .acct-btn {
+    transition: none;
+  }
+}
+
+.acct-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

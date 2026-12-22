@@ -28,6 +28,7 @@ import { LOOKS, useLook, useReduceMotionSwitch, useUsageStatsSwitch } from "@/li
 import { VerifyChecklist } from "@/components/ui/verify-checklist";
 import { AvatarPicker } from "@/components/ui/avatar-picker";
 import { BlueberryMark } from "@/components/ui/blueberry-mark";
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
 import { useProfile } from "@/lib/profile";
 import { useSession } from "@/lib/useSession";
 import { LESSON_TOPICS } from "@/data/lessonTopics";
@@ -43,6 +44,8 @@ import { OfficeHoursEditor } from "@/components/OfficeHoursEditor";
 // these views opens, so the dashboard (and every other page) never carries it.
 const TutorAdminPanel = lazy(() => import("@/components/tutoring/TutorAdminPanel"));
 const TutorDesk = lazy(() => import("@/components/tutoring/TutorDesk"));
+// Account settings (owner, 17 Dec 2026): shared with the game's #/app/me/account.
+const AccountSettings = lazy(() => import("@/components/account/AccountSettings"));
 const panelFallback = <p className="text-sm text-[var(--site-quiet)]">Loading.</p>;
 
 /**
@@ -121,6 +124,8 @@ export function paneHeading(view: DashboardView): { title?: string; lead?: React
       return { title: "Imports", lead: "Bringing your own material in." };
     case "profile":
       return { title: "Profile" };
+    case "account":
+      return { title: "Account settings", lead: "Your name, picture and school, and who sees which." };
     case "decks":
       return { title: "Study Decks" };
     case "lessons":
@@ -168,6 +173,14 @@ export function Panel({
       return <AppearancePanel />;
     case "profile":
       return <ProfilePanel onClose={onClose} />;
+    case "account":
+      return (
+        <Suspense fallback={panelFallback}>
+          <div className="max-w-xl">
+            <AccountSettings />
+          </div>
+        </Suspense>
+      );
     case "hours":
       return <OfficeHoursEditor />;
     case "tutors":
@@ -571,14 +584,13 @@ function ProfilePanel({ onClose }: { onClose: () => void }) {
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {user ? (
-          <button
-            type="button"
-            onClick={signOut}
+          <HoldToConfirm
+            onConfirm={signOut}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-slate-200 px-5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
           >
             <LogIn className="size-4 rotate-180" />
-            Sign out
-          </button>
+            Hold to sign out
+          </HoldToConfirm>
         ) : (
           configured && (
             <>

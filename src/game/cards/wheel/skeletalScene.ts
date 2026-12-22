@@ -101,6 +101,15 @@ export interface SceneBond {
   readonly phase: BondPhase;
   /** For a forming bond: the end it grows out of (the atom bringing the electrons). */
   readonly growFrom: string;
+  /** The wedge or hash this bond carries at the step's start, and at its end. */
+  readonly stereo0?: BondStereo;
+  readonly stereo1?: BondStereo;
+}
+
+/** A wedge (toward the reader) or hash (away), narrow end at `from`, the stereocentre. */
+export interface BondStereo {
+  readonly kind: "wedge" | "hash";
+  readonly from: string;
 }
 
 export interface SkeletalScene {
@@ -119,9 +128,16 @@ function atomMap(st: GenState): Map<string, { atom: GenAtom; sp: GenSpecies }> {
   return m;
 }
 
-function bondMap(st: GenState): Map<string, { a: string; b: string; order: number }> {
-  const m = new Map<string, { a: string; b: string; order: number }>();
-  for (const sp of st.species) for (const b of sp.bonds) m.set(b.id, { a: b.a, b: b.b, order: b.order });
+function bondMap(st: GenState): Map<string, { a: string; b: string; order: number; stereo?: BondStereo }> {
+  const m = new Map<string, { a: string; b: string; order: number; stereo?: BondStereo }>();
+  for (const sp of st.species)
+    for (const b of sp.bonds)
+      m.set(b.id, {
+        a: b.a,
+        b: b.b,
+        order: b.order,
+        ...(b.stereo !== undefined && b.stereoFrom !== undefined ? { stereo: { kind: b.stereo, from: b.stereoFrom } } : {}),
+      });
   return m;
 }
 
@@ -307,6 +323,8 @@ export function buildSkeletalScene(
       order1: b1?.order ?? 0,
       phase,
       growFrom: phase === "forming" ? growOrigin(ref.a, ref.b, arrows) : ref.a,
+      ...(b0?.stereo !== undefined ? { stereo0: b0.stereo } : {}),
+      ...(b1?.stereo !== undefined ? { stereo1: b1.stereo } : {}),
     };
   });
   // A spent by-product leaves the camera's box too, so the step is framed on what is still in play.
@@ -759,7 +777,12 @@ export const MAX_CANVAS_PX = 460;
  * whole mechanism from its tallest step. Round 3 judged "fits" on width alone, so a tall step (Wolff-Kishner's
  * KOH with its K+ ions below) drew 18 px bonds on a phone.
  */
-export function playerCamera(scenes: readonly SkeletalScene[], widthPx: number): { boxes: Box[]; heightPx: number; maxBondPx: number } {
+export function playerCamera(
+  scenes: readonly SkeletalScene[],
+  widthPx: number,
+  fillHeightPx?: number,
+): { boxes: Box[]; heightPx: number; maxBondPx: number; maxFontPx?: number } {
+  if (fillHeightPx !== undefined) return fillCamera(scenes, widthPx, fillHeightPx);
   // dec04 r3: a wide desktop stage draws bonds up to 80 px. At 64 the 1280 drawing filled about a fifth of the
   // stage and Wittig step 2's ring arrows were about 25 px long.
   const maxBondPx = widthPx < 600 ? 52 : widthPx < 1000 ? 64 : 80;
@@ -778,6 +801,27 @@ export function playerCamera(scenes: readonly SkeletalScene[], widthPx: number):
   return { boxes: final, heightPx, maxBondPx };
 }
 
+/** Bond caps for a stage that fills the screen: big enough that a small molecule fills it, not so big a methyl looks cartoonish. */
+export const FILL_MAX_BOND_PX = { phone: 84, wide: 112 } as const;
+/** Label size cap on a filled stage, so the letters keep pace with the longer bonds. */
+export const FILL_MAX_FONT_PX = 26;
+
+/**
+ * The sandbox's camera (owner, 17 Dec 2026: "two thirds of the canvas is empty"): the host hands over the whole
+ * height it has, and every step is framed to fill it, the molecule growing until it meets the width or the height,
+ * capped at FILL_MAX_BOND_PX. The tighter pad than playerCamera's keeps the drawing near the edges, as Brilliant's
+ * diagrams sit in their cards.
+ */
+export function fillCamera(scenes: readonly SkeletalScene[], widthPx: number, heightPx: number): { boxes: Box[]; heightPx: number; maxBondPx: number; maxFontPx: number } {
+  const h = Math.max(200, Math.round(heightPx));
+  const maxBondPx = widthPx < 600 ? FILL_MAX_BOND_PX.phone : FILL_MAX_BOND_PX.wide;
+  const boxes = scenes.map((sc) => {
+    const full = padBox(sc.box, 0.7);
+    return Math.min(widthPx / (full.maxX - full.minX), h / (full.maxY - full.minY)) >= MIN_READABLE_BOND_PX ? full : padBox(sc.focus, 0.7);
+  });
+  return { boxes, heightPx: h, maxBondPx, maxFontPx: FILL_MAX_FONT_PX };
+}
+
 // ---------------------------------------------------------------------------
 // One frame, in pixels.
 
@@ -788,6 +832,8 @@ export interface View {
   readonly heightPx: number;
   /** Largest bond length allowed, px, so a small step is not drawn huge on a wide screen. */
   readonly maxBondPx?: number;
+  /** Largest label size, px (default 18). The sandbox's filled stage raises it with its longer bonds. */
+  readonly maxFontPx?: number;
 }
 
 export interface Pt {
@@ -807,6 +853,19 @@ export interface DrawBond {
   readonly id: string;
   readonly phase: BondPhase;
   readonly lines: readonly DrawLine[];
+  readonly opacity: number;
+  /** Wedges or hashes drawn in place of the plain line; two cross-fade when a step turns one into the other. */
+  readonly wedges?: readonly DrawWedge[];
+}
+
+/** A wedge or hash in pixels: narrow at (x1, y1), the stereocentre, `half` px each side of the line at (x2, y2). */
+export interface DrawWedge {
+  readonly kind: "wedge" | "hash";
+  readonly x1: number;
+  readonly y1: number;
+  readonly x2: number;
+  readonly y2: number;
+  readonly half: number;
   readonly opacity: number;
 }
 
@@ -911,7 +970,7 @@ export function skeletalFrame(scene: SkeletalScene, progress: number, view: View
   const offY = (view.heightPx - (box.maxY - box.minY) * s) / 2;
   const px = (x: number, y: number): Pt => ({ x: offX + (x - box.minX) * s, y: offY + (box.maxY - y) * s });
 
-  const font = Math.min(18, Math.max(12, s * 0.44));
+  const font = Math.min(view.maxFontPx ?? 18, Math.max(12, s * 0.44));
   const glide = smoothstep(PHASE.glideFrom, PHASE.glideTo, t);
   const swap = smoothstep(PHASE.swapFrom, PHASE.swapTo, t);
   const chargeOut = 1 - smoothstep(PHASE.swapFrom, PHASE.swapMid, t);
@@ -1044,6 +1103,26 @@ export function skeletalFrame(scene: SkeletalScene, progress: number, view: View
         const ol = i < lo ? offLo[i]! : offLo[offLo.length - 1]!;
         const o = (ol + (oh - ol) * e) * gap * 2;
         lines.push({ x1: pa.x + nx * o, y1: pa.y + ny * o, x2: pb.x + nx * o, y2: pb.y + ny * o, opacity: i < lo ? 1 : e });
+      }
+      // A stereo bond: the start's wedge or hash fades out as the end's fades in, on the same beat as the labels,
+      // and the plain line only shows for whatever share neither covers (a bond that gains or loses its mark).
+      const w0 = hi === 1 && b.stereo0 !== undefined ? 1 - swap : 0;
+      const w1 = hi === 1 && b.stereo1 !== undefined ? swap : 0;
+      if (w0 + w1 > 0) {
+        const wedges: DrawWedge[] = [];
+        const half = Math.max(3, s * 0.11);
+        const put = (st: BondStereo, opacity: number) => {
+          if (opacity <= 0.001) return;
+          const fromA = st.from === b.a;
+          const p0 = fromA ? pa : pb;
+          const p1 = fromA ? pb : pa;
+          wedges.push({ kind: st.kind, x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y, half, opacity });
+        };
+        if (b.stereo0 !== undefined) put(b.stereo0, w0);
+        if (b.stereo1 !== undefined) put(b.stereo1, w1);
+        const plain = Math.max(0, 1 - w0 - w1);
+        bonds.push({ id: b.id, phase: b.phase, lines: lines.map((l) => ({ ...l, opacity: l.opacity * plain })), opacity: 1, wedges });
+        continue;
       }
       bonds.push({ id: b.id, phase: b.phase, lines, opacity: 1 });
     } else if (b.phase === "forming") {
@@ -1507,7 +1586,7 @@ const routeCache = new WeakMap<SkeletalScene, Map<string, readonly ArrowRoute[]>
 
 function routeArrowsCached(scene: SkeletalScene, view: View, make: () => readonly ArrowRoute[]): readonly ArrowRoute[] {
   const b = view.box;
-  const key = [view.widthPx, view.heightPx, view.maxBondPx ?? "", b.minX, b.maxX, b.minY, b.maxY].map((v) => (typeof v === "number" ? v.toFixed(4) : v)).join("|");
+  const key = [view.widthPx, view.heightPx, view.maxBondPx ?? "", view.maxFontPx ?? "", b.minX, b.maxX, b.minY, b.maxY].map((v) => (typeof v === "number" ? v.toFixed(4) : v)).join("|");
   let m = routeCache.get(scene);
   if (m === undefined) {
     m = new Map();

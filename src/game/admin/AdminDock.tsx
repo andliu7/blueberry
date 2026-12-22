@@ -15,10 +15,11 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Activity, BookOpen, ExternalLink, Flower2, Home, ListChecks, MoreHorizontal, Settings, Users } from "lucide-react";
+import { Activity, BookOpen, ExternalLink, Flower2, Home, ListChecks, Moon, MoreHorizontal, Settings, Sun, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useReducedMotionPref } from "@/lib/motionPref";
 import { hrefForAdmin, hrefForTab } from "../app/routes";
+import { useAdminTheme } from "./adminTheme";
 import "./adminDock.css";
 
 // One link in the dock or the sheet: a name, where it goes, and its icon.
@@ -51,6 +52,7 @@ export const DOCK_MORE: readonly DockItem[] = [
 export function AdminDock({ current }: { current: string }) {
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotionPref();
+  const { theme, toggle: toggleTheme } = useAdminTheme();
   const moreBtn = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   // True when the current page is one of the More links, so the More key is marked instead.
@@ -123,6 +125,13 @@ export function AdminDock({ current }: { current: string }) {
                     </a>
                   </li>
                 ))}
+                {/* The admin dark mode (adminTheme.ts); the desktop sidebar has the same key. */}
+                <li>
+                  <button type="button" className="ad-sheet__link" aria-pressed={theme === "dark"} onClick={toggleTheme}>
+                    {theme === "dark" ? <Sun size={22} aria-hidden /> : <Moon size={22} aria-hidden />}
+                    Dark mode
+                  </button>
+                </li>
               </ul>
               <button type="button" className="ad-sheet__close" onClick={() => setOpen(false)}>
                 Close

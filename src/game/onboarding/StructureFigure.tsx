@@ -19,6 +19,7 @@
 
 import type { Figure, FigureBond, FigureBox, FigureCurve, FigureLabel } from "./figures";
 import { bondEndsJoined, doubleBondSide, FIGURE_HEIGHT, FIGURE_WIDTH, formulaRuns, stereoShape } from "./figures";
+import { withStereoRule } from "./stereoRule";
 // The one colour this renderer names: the ink of a carbon number, set per theme.
 import "./structureFigure.css";
 
@@ -216,7 +217,7 @@ function CurvedArrow({ curve }: { readonly curve: FigureCurve }) {
  * molecule fills the space it is given; left out, the full 120 by 84 box.
  */
 export function StructureFigure({
-  figure,
+  figure: authored,
   className,
   box,
 }: {
@@ -224,6 +225,8 @@ export function StructureFigure({
   readonly className?: string;
   readonly box?: FigureBox;
 }) {
+  // The owner's stereo rule: no wedge or dash ends on an H; it sits on a heavy substituent instead (stereoRule.ts).
+  const figure = withStereoRule(authored);
   return (
     <svg
       className={className}

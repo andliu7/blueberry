@@ -8,7 +8,11 @@
  *   3. Select picks by a tap or a loop, moves and deletes;
  *   4. Undo, Redo and Clear, with Clear undoable and a new line emptying Redo;
  *   5. a drawing stays on screen when the board changes shape;
- *   6. Save keeps a drawing per question, and an empty one leaves nothing.
+ *   6. Save keeps a drawing per question, and an empty one leaves nothing;
+ *   7. the zoom (17 Dec 2026): zooming keeps the spot under the finger or
+ *      cursor still, stops at its limits, a pinch zooms and pans at once, the
+ *      dotted paper moves with the ink, and a wheel event is read as a zoom
+ *      or a pan the way the hand meant it.
  *
  * It lives in this folder, not beside the code in beats/whiteboard, because
  * vitest.config.ts only runs tests from src/game/test.
@@ -26,10 +30,14 @@ import {
   emptyBoard,
   eraseAt,
   fitView,
+  GRID,
+  gridFor,
   HISTORY_LIMIT,
   inkOf,
   insideLoop,
   moveSelected,
+  panBy,
+  pinchView,
   PLAIN_VIEW,
   redo,
   rubAt,
@@ -40,6 +48,11 @@ import {
   strokesAt,
   toBoard,
   undo,
+  wheelIntent,
+  zoomAt,
+  ZOOM_MAX,
+  ZOOM_MIN,
+  type BoardView,
 } from "../beats/whiteboard/board";
 import { drawingFor, saveDrawing, watchDrawings } from "../beats/whiteboard/drawings";
 
@@ -349,5 +362,82 @@ describe("saving a drawing for a question", () => {
   it("hands back the same list until the next save, so a card does not redraw for nothing", () => {
     saveDrawing("beat-3", [A]);
     expect(drawingFor("beat-3")).toBe(drawingFor("beat-3"));
+  });
+});
+
+describe("zooming and panning the paper", () => {
+  /** Where a point of the drawing lands on screen under a view. */
+  const onScreen = (view: BoardView, x: number, y: number) => ({ x: x * view.scale + view.tx, y: y * view.scale + view.ty });
+
+  it("keeps the spot under the cursor still while zooming in and out", () => {
+    const start: BoardView = { scale: 1.5, tx: 30, ty: -20 };
+    const under = toBoard(start, 120, 200);
+    for (const factor of [2, 0.5, 1.25]) {
+      const next = zoomAt(start, factor, 120, 200);
+      expect(next.scale).toBeCloseTo(start.scale * factor);
+      const back = onScreen(next, under.x, under.y);
+      expect(back.x).toBeCloseTo(120);
+      expect(back.y).toBeCloseTo(200);
+    }
+  });
+
+  it("stops at the limits, and at a limit leaves the view untouched", () => {
+    expect(zoomAt(PLAIN_VIEW, 100, 0, 0).scale).toBe(ZOOM_MAX);
+    expect(zoomAt(PLAIN_VIEW, 0.001, 0, 0).scale).toBe(ZOOM_MIN);
+    const most: BoardView = { scale: ZOOM_MAX, tx: 5, ty: 5 };
+    expect(zoomAt(most, 2, 50, 50)).toBe(most);
+  });
+
+  it("pans by screen px at any zoom, and a pan by nothing is no change", () => {
+    expect(panBy({ scale: 2, tx: 10, ty: 10 }, 5, -7)).toEqual({ scale: 2, tx: 15, ty: 3 });
+    expect(panBy(PLAIN_VIEW, 0, 0)).toBe(PLAIN_VIEW);
+  });
+
+  it("zooms a pinch by how far the fingers spread, and keeps the point between them between them", () => {
+    const start: BoardView = { scale: 1, tx: 0, ty: 0 };
+    // Fingers 100 px apart around (150, 100), spread to 200 px apart around (180, 140).
+    const next = pinchView(start, { x: 100, y: 100 }, { x: 200, y: 100 }, { x: 80, y: 140 }, { x: 280, y: 140 });
+    expect(next.scale).toBeCloseTo(2);
+    const middle = onScreen(next, 150, 100);
+    expect(middle.x).toBeCloseTo(180);
+    expect(middle.y).toBeCloseTo(140);
+    // Two fingers sliding together without spreading: a pure pan.
+    const slide = pinchView(start, { x: 0, y: 0 }, { x: 100, y: 0 }, { x: 10, y: 20 }, { x: 110, y: 20 });
+    expect(slide).toEqual({ scale: 1, tx: 10, ty: 20 });
+  });
+
+  it("clamps a pinch at the zoom limits", () => {
+    expect(pinchView(PLAIN_VIEW, { x: 0, y: 0 }, { x: 10, y: 0 }, { x: 0, y: 0 }, { x: 1000, y: 0 }).scale).toBe(ZOOM_MAX);
+    expect(pinchView(PLAIN_VIEW, { x: 0, y: 0 }, { x: 1000, y: 0 }, { x: 0, y: 0 }, { x: 10, y: 0 }).scale).toBe(ZOOM_MIN);
+  });
+
+  it("moves the dots with the ink, and keeps them neither crowded nor sparse", () => {
+    expect(gridFor(PLAIN_VIEW)).toEqual({ size: GRID, x: 0, y: 0 });
+    // Slid by 25 px: the dots slide too, wrapped to within one gap.
+    expect(gridFor({ scale: 1, tx: 25, ty: -5 })).toEqual({ size: GRID, x: 5, y: 15 });
+    for (const scale of [ZOOM_MIN, 0.4, 0.7, 1, 1.6, 2.5, ZOOM_MAX]) {
+      const { size } = gridFor({ scale, tx: 0, ty: 0 });
+      expect(size).toBeGreaterThanOrEqual(12);
+      expect(size).toBeLessThanOrEqual(48);
+      // Every gap is the base gap at this zoom, doubled or halved a whole number of times, so the dots stay on one lattice.
+      expect(Math.log2(size / (GRID * scale)) % 1).toBeCloseTo(0);
+    }
+  });
+
+  it("reads a trackpad pinch and a mouse wheel as zoom, a trackpad scroll as a pan", () => {
+    const plain = { deltaX: 0, deltaY: 0, deltaMode: 0, ctrlKey: false, metaKey: false, shiftKey: false };
+    // A trackpad pinch arrives with Ctrl held. Spreading the fingers (negative delta) zooms in.
+    const pinchOut = wheelIntent({ ...plain, deltaY: -8, ctrlKey: true });
+    expect(pinchOut.kind).toBe("zoom");
+    if (pinchOut.kind === "zoom") expect(pinchOut.factor).toBeGreaterThan(1);
+    // A mouse wheel notch toward the user zooms out.
+    const notch = wheelIntent({ ...plain, deltaY: 100 });
+    expect(notch.kind).toBe("zoom");
+    if (notch.kind === "zoom") expect(notch.factor).toBeLessThan(1);
+    expect(wheelIntent({ ...plain, deltaY: 3, deltaMode: 1 }).kind).toBe("zoom");
+    // Two fingers sliding on a trackpad: small, uneven steps, so the paper pans the other way.
+    expect(wheelIntent({ ...plain, deltaX: 4.5, deltaY: -12.25 })).toEqual({ kind: "pan", dx: -4.5, dy: 12.25 });
+    // Shift and the wheel: sideways.
+    expect(wheelIntent({ ...plain, deltaY: 100, shiftKey: true })).toEqual({ kind: "pan", dx: -100, dy: 0 });
   });
 });

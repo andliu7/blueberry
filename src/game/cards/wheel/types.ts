@@ -190,6 +190,12 @@ export interface GenBond {
   readonly a: string;
   readonly b: string;
   readonly order: 1 | 2 | 3;
+  /**
+   * A wedge (toward the reader) or hash (away) on this bond, narrow end at `stereoFrom`, the stereocentre. One per
+   * centre, never to an H, chosen by RDKit so the drawing gives the centre's own R or S (gen_mechanisms.py).
+   */
+  readonly stereo?: "wedge" | "hash";
+  readonly stereoFrom?: string;
 }
 
 export interface GenArrow {

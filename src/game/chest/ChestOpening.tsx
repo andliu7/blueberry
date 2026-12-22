@@ -1,40 +1,46 @@
 /**
- * OPENING A CHEST, owner pick C1 (20 Oct): three taps, each shaking the box
- * harder while the light behind it grows; the third blows the lid off and white
- * light fills the screen. Coin gauntlet (Nov): the chest is a painted object on
- * real ground (ChestModel.tsx). It squashes as the lid swings back on its hinge,
- * the coins erupt in a tight column, open into a spray, and draw together into one
- * stream that sweeps across the screen into the counter's coin. Each arrival pulses
- * the coin, fills the rail and adds to the number with a clink; the last one slams
- * the total home over the chest. Loose coins hit the ground beside the
- * box with dust and stay there, shining, and gold stays in the box.
+ * OPENING AN EARNED PRESENT (board card d117, 17 Dec): the same gift box the
+ * shop opens after a purchase (shop/Present.tsx), standing on the ground of the
+ * reward's own place. One tap: the box squashes and wiggles, the ribbon slides
+ * off, the lid lifts away and light rises out of it. As the light leaves the
+ * box the coins erupt from its mouth in a tight column, open into a spray, and
+ * draw together into one stream that sweeps across the screen into the
+ * counter's coin. Each arrival pulses the coin, fills the rail and adds to the
+ * number with a clink; the last one slams the total home over the box. Loose
+ * coins hit the ground beside the box with dust and stay there, shining.
  *
- * Lazy (ChestHost.tsx): nobody downloads this until a chest is opened, which
- * keeps it out of the #/app cold load.
+ * Before 17 Dec this was a painted treasure chest opened with three taps (owner
+ * pick C1, 20 Oct, and the coin gauntlet in Nov). The coins, the counter, the
+ * goal card and everything the economy decides are unchanged; only the box and
+ * the build-up before it opens are new.
  *
- * THE ECONOMY WRITE HAPPENS ON THE THIRD TAP, through `request.open()`, and
- * this file only animates what that returned. Closing before the third tap
- * writes nothing, so the chest stays saved.
+ * Lazy (ChestHost.tsx): nobody downloads this until a present is opened, which
+ * keeps it, and the gift box's stylesheet, out of the #/app cold load.
  *
- * THE MOVEMENT IS IMPERATIVE ON PURPOSE. React renders the pieces (the chest,
+ * THE ECONOMY WRITE HAPPENS ON THE TAP, through `request.open`, and this file
+ * only animates what that returned. Closing before the tap writes nothing, so
+ * the present stays saved. Once tapped the coins are banked, even if the
+ * screen goes away halfway through.
+ *
+ * THE MOVEMENT IS IMPERATIVE ON PURPOSE. React renders the pieces (the box,
  * the flood, the coins) and the Web Animations API moves them, because the paths
  * depend on where the tally sits on screen at that moment and a re-render per
  * frame would be the slow way to draw them. The paths themselves are in
  * payoutPath.ts. Every timer and animation is recorded, and the unmount cleanup
- * cancels them all.
+ * cancels them all. The box opens itself, by its own CSS timeline.
  *
  * THE COUNT IS HONEST. The tally moves only when a coin lands (`counterSteps`),
  * so what the eye sees arrive is what the number gains, and it ends on the true
  * total however many coins flew.
  *
- * REDUCED MOTION: one tap opens it, nothing shakes or flies, and the words
- * under the chest say what it paid. Both the OS setting and the site's own
- * switch count, html[data-motion="reduced"].
+ * REDUCED MOTION: one tap, the box cross-fades to a coin in its place (the gift
+ * box's own reduced opening), nothing flies, and the words say what it paid. Both the OS
+ * setting and the site's own switch count, html[data-motion="reduced"].
  *
- * JUST THE CHEST (owner, 31 Oct): an opaque layer over the whole app, no top
- * bar, no Bloom, no buttons. The whole screen is one tap target: it opens the
- * chest, and once the chest has paid it continues. The coins fly to the tally on
- * this layer, since the counter in the top bar is hidden.
+ * JUST THE PRESENT (owner, 31 Oct, said of the chest): an opaque layer over the
+ * whole app, no top bar, no Bloom, no buttons. The whole screen is one tap
+ * target: it opens the present, and once it has paid it continues. The coins
+ * fly to the tally on this layer, since the counter in the top bar is hidden.
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { deriveEconomy, type EconomyEvent } from "@blueberry/economy";
@@ -46,13 +52,16 @@ import { formatCoins } from "../app/ui/CoinCounter";
 import { nextCoinGoal, type CoinGoal } from "../shop/coinGoal";
 import { shelfGoals } from "../shop/shelfGoals";
 import { CoinNumerals, layoutNumerals } from "../app/ui/CoinNumerals";
-import { playCorrect, playGem } from "../sound/gameSound";
+import { playCorrect, playGem, sound } from "../sound/gameSound";
+import { PRESENT_POINTS, Present, PresentWarmup, presentBurstMs } from "../shop/Present";
+import { REWARD_WRAP } from "../shop/giftRevealModel";
 import { CoinArt } from "./ChestArt";
-import { ChestFloor, ChestModel, ChestWorld, LID_CLOSED, LID_CRACKED, LID_OPEN, LID_SWING } from "./ChestModel";
-import { CHEST_POINTS } from "./chestPaint";
+import { ChestWorld } from "./ChestWorld";
+import { GpuWarmup } from "./GpuWarmup";
+import { warmGameAudio } from "./warmAudio";
 import "./chestOpening.css";
-import { TAPS_TO_OPEN, counterSteps, paidHeadline, tapChest, tapHint, type OpenResult, type PlayRequest } from "./chestFlow";
-import { PAYOUT_COIN_MAX, coinFlight, launchDelays, payoutCoinCount, spillFlight, spillRest, spillThrowFor, type PayoutStage } from "./payoutPath";
+import { TAP_HINT, counterSteps, paidHeadline, type OpenResult, type PlayRequest } from "./chestFlow";
+import { PAYOUT_COIN_MAX, coinFlight, footPoint, launchDelays, readBoxFoot, payoutCoinCount, spillFlight, spillRest, spillThrowFor, type BoxFoot, type PayoutStage } from "./payoutPath";
 
 /** The loose coins that spill out and stay on the ground: decorative, the flying coins are what is counted. Gold only. */
 const SPILL_COUNT = 26;
@@ -67,7 +76,7 @@ const GLINT_COUNT = 14;
 
 /** The counter's digits, as a cap height in px: they sit in the rail. */
 const RAIL_CAP_PX = 26;
-/** The total slammed over the chest at the finish. A long number shrinks to fit. */
+/** The total slammed over the box at the finish. A long number shrinks to fit. */
 const PAYOFF_CAP_PX = 84;
 const SIDE_ROOM_PX = 48;
 
@@ -81,7 +90,23 @@ type Phase = "tapping" | "bursting" | "flying" | "done";
 /** The finished screen has a line above the hint: in words, the coins it paid. */
 const phaseDoneWithLine = (phase: Phase, headline: string): boolean => phase === "done" && headline !== "";
 
-/** A tap this soon after the chest pays is the opening tap landing twice, not "continue". */
+/** The box's width as a share of the rig's: about the width the painted chest had. */
+const PRESENT_SHARE = 0.6;
+
+/** The rig's width in px, the same sum as --rig-w in chestOpening.css (20rem, 74vw, 44vh; 24rem or 43vh on a big screen). */
+function rigWidthPx(): number {
+  if (typeof window === "undefined") return 300;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  return w >= 768 && h >= 600 ? Math.min(384, h * 0.43) : Math.min(320, w * 0.74, h * 0.44);
+}
+
+/** A level foot `width` wide at `y`, for when the box's walls cannot be read. */
+function flatFoot(cx: number, y: number, width: number): BoxFoot {
+  return { left: { x: cx - width / 2, y }, front: { x: cx, y }, right: { x: cx + width / 2, y } };
+}
+
+/** A tap this soon after the present pays is the opening tap landing twice, not "continue". */
 const CONTINUE_GUARD_MS = 350;
 
 /**
@@ -120,20 +145,18 @@ export default function ChestOpening({
   const snapshot = useProgress();
   const reducedMotion = osReducedMotion || siteReducedMotion;
   const [phase, setPhase] = useState<Phase>("tapping");
-  const [taps, setTaps] = useState(0);
-  // Bumped per tap so the shake animation restarts (a fresh key remounts nothing,
-  // it only toggles the class off and on through the effect below).
-  const [shake, setShake] = useState(0);
   const [paid, setPaid] = useState<OpenResult | null>(null);
   const [tally, setTally] = useState(0);
-  // True once the coins have left the box: the heap drops, and what stays still shines.
-  const [emptied, setEmptied] = useState(false);
-  const [lid, setLid] = useState(LID_CLOSED);
+  // The present's size, fixed on arrival: the rig does not change size while it plays.
+  const [size] = useState(() => Math.round(rigWidthPx() * PRESENT_SHARE));
 
   const tapRef = useRef<HTMLButtonElement>(null);
   const rigRef = useRef<HTMLSpanElement>(null);
   const chestRef = useRef<HTMLSpanElement>(null);
-  const contactRef = useRef<HTMLSpanElement>(null);
+  const presentRef = useRef<HTMLDivElement>(null);
+  // Where the box is on screen, measured as the coins leave: its middle, its mouth, where it meets the ground, its width.
+  // foot is where the drawn box meets the grass (payoutPath.ts, BoxFoot): where dust kicks up.
+  const boxAt = useRef<{ cx: number; mouthY: number; groundY: number; foot: BoxFoot; w: number } | null>(null);
   const payoffRef = useRef<HTMLParagraphElement>(null);
   const payoffRaysRef = useRef<HTMLSpanElement>(null);
   const dustRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -159,6 +182,9 @@ export default function ChestOpening({
   // Whether a goal card will stand under the words, read by the burst's spill.
   const goalRef = useRef(false);
   const goalDecided = useRef(false);
+  // Half the width of each moving piece, measured once as the burst starts (see `measure` in burst).
+  const halves = useRef(new Map<Element, number>());
+  const halfOf = (el: HTMLElement) => halves.current.get(el) ?? el.offsetWidth / 2;
 
   const wait = (ms: number) =>
     new Promise<void>((resolve) => {
@@ -170,6 +196,8 @@ export default function ChestOpening({
   useEffect(() => {
     alive.current = true;
     tapRef.current?.focus();
+    // The audio is made while the present waits, so the tap does not stall on it (warmAudio.ts).
+    warmGameAudio();
     return () => {
       alive.current = false;
       for (const id of timers.current) window.clearTimeout(id);
@@ -181,16 +209,7 @@ export default function ChestOpening({
     if (phase === "done") doneAt.current = performance.now();
   }, [phase]);
 
-  // Restart the shake on every tap: drop the class, force a reflow, add it back.
-  useEffect(() => {
-    const chest = chestRef.current;
-    if (shake === 0 || chest === null || reducedMotion) return;
-    chest.classList.remove("is-shaking");
-    void chest.offsetWidth;
-    chest.classList.add("is-shaking");
-  }, [shake, reducedMotion]);
-
-  // Escape leaves before the chest is open (it stays saved) and after.
+  // Escape leaves before the present is open (it stays saved) and after.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" && (phase === "tapping" || phase === "done")) onClose();
@@ -206,7 +225,7 @@ export default function ChestOpening({
     return animation;
   };
 
-  /** The box's weight: it squashes onto its feet and the shadow under it spreads, by `force` from 0 to 1. */
+  /** The box's weight: it squashes onto the ground, by `force` from 0 to 1. */
   const thump = (force: number, duration: number) => {
     const chest = chestRef.current;
     if (chest !== null) {
@@ -225,28 +244,19 @@ export default function ChestOpening({
         { duration },
       );
     }
-    const contact = contactRef.current;
-    if (contact !== null) {
-      animate(
-        contact,
-        [
-          { transform: "none", opacity: 1 },
-          { transform: `scaleX(${1 + 0.16 * force})`, opacity: 1, offset: 0.16 },
-          { transform: `scale(${1 - 0.14 * force}, ${1 - 0.1 * force})`, opacity: 0.6, offset: 0.4 },
-          { transform: `scaleX(${1 + 0.1 * force})`, opacity: 1, offset: 0.62 },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration },
-      );
-    }
   };
 
-  /** Dust kicks up where something hit the ground. Each puff is one of a pool, used in turn. */
-  const puff = (x: number, y: number, delay: number, size: number) => {
+  /**
+   * Dust kicks up where something hit the ground. Each puff is one of a pool, used in turn.
+   * `rise` scales how far it climbs (1 for a coin landing in the open); `outX` pushes it
+   * sideways in px, for dust squeezed out from under the box, which rolls out along the
+   * grass instead of climbing the box's walls.
+   */
+  const puff = (x: number, y: number, delay: number, size: number, rise = 1, outX = 0) => {
     const el = dustRefs.current[dustNext.current % DUST_COUNT];
     dustNext.current += 1;
     if (el === undefined || el === null) return;
-    const half = el.offsetWidth / 2;
+    const half = halfOf(el);
     const n = dustNext.current;
     const drift = ((n * 37) % 31) - 15;
     const from = `translate(${x - half}px, ${y - half}px)`;
@@ -254,8 +264,8 @@ export default function ChestOpening({
       el,
       [
         { opacity: 0.9, transform: `${from} scale(${0.3 * size})`, easing: "cubic-bezier(.1, .7, .3, 1)" },
-        { opacity: 0.55, transform: `${from} translate(${drift * 0.7}px, ${-9 * size}px) scale(${size})`, offset: 0.4, easing: "ease-out" },
-        { opacity: 0, transform: `${from} translate(${drift}px, ${-18 * size}px) scale(${1.45 * size})` },
+        { opacity: 0.55, transform: `${from} translate(${drift * 0.7 * rise + outX * 0.6}px, ${-9 * size * rise}px) scale(${size})`, offset: 0.4, easing: "ease-out" },
+        { opacity: 0, transform: `${from} translate(${drift * rise + outX}px, ${-18 * size * rise}px) scale(${1.45 * size})` },
       ],
       { duration: 560 + (n % 4) * 90, delay, fill: "forwards" },
     );
@@ -266,7 +276,7 @@ export default function ChestOpening({
     const el = glintRefs.current[glintNext.current % GLINT_COUNT];
     glintNext.current += 1;
     if (el === undefined || el === null) return;
-    const half = el.offsetWidth / 2;
+    const half = halfOf(el);
     const from = `translate(${x - half}px, ${y - half}px)`;
     animate(
       el,
@@ -347,11 +357,13 @@ export default function ChestOpening({
     timers.current.push(
       window.setTimeout(() => {
         if (!alive.current) return;
-        thump(0.55, 420);
-        const rig = rigRef.current?.getBoundingClientRect();
-        if (rig === undefined) return;
-        const y = rig.top + rig.height * CHEST_POINTS.baseFront.y;
-        for (let i = 0; i < 6; i += 1) puff(rig.left + rig.width * (0.04 + (i / 5) * 0.8), y + 14 + (i % 3) * 5 - (i / 5) * 26, i * 12, 0.95);
+        thump(0.4, 420);
+        const box = boxAt.current;
+        if (box === null) return;
+        for (let i = 0; i < 6; i += 1) {
+          const at = footPoint(box.foot, 0.05 + (i / 5) * 0.9, -3);
+          puff(at.x, at.y + (i % 3) * 2, i * 12, 0.95, 0.35, Math.sign(at.x - box.foot.front.x) * 12);
+        }
       }, 170),
     );
     const fx = fxRef.current;
@@ -384,8 +396,7 @@ export default function ChestOpening({
     });
   };
 
-  const burst = async () => {
-    const result = request.open();
+  const burst = async (result: OpenResult) => {
     const count = payoutCoinCount(result.diamonds);
     setPaid(result);
     setPhase("bursting");
@@ -393,6 +404,20 @@ export default function ChestOpening({
     await wait(30);
     if (!alive.current) return;
 
+    // EVERY MEASUREMENT FIRST, THEN EVERY WRITE (17 Dec, gift-fixes). Reading a
+    // size straight after changing a style makes the browser redo the page's
+    // layout there and then, and the loops below used to read a piece, style
+    // it, and read the next: about 40 layouts in one go, a 120 to 210 ms freeze
+    // just as the coins leave the box, traced on every first opening. So every
+    // size and position the burst needs is read here, in one layout, and
+    // nothing below reads the page again.
+    halves.current.clear();
+    for (const pool of [fleckRefs, spillRefs, dustRefs, glintRefs, flyerRefs]) {
+      for (const el of pool.current) if (el !== null && el !== undefined) halves.current.set(el, el.offsetWidth / 2);
+    }
+    const coinRect = tallyCoinRef.current?.getBoundingClientRect();
+    const rowRect = tallyRef.current?.getBoundingClientRect();
+    const payoffRect = payoffRef.current?.getBoundingClientRect();
     const rig = rigRef.current?.getBoundingClientRect();
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -400,19 +425,25 @@ export default function ChestOpening({
     const rigTop = rig?.top ?? h * 0.3;
     const rigW = rig?.width ?? w * 0.7;
     const rigH = rig?.height ?? w * 0.7;
-    const cx = rigLeft + rigW * CHEST_POINTS.mouth.x;
-    const mouthY = rigTop + rigH * CHEST_POINTS.mouth.y;
-    const groundY = rigTop + rigH * CHEST_POINTS.baseFront.y;
+    // The present's frame: the box stands on its bottom edge, centred (PRESENT_POINTS).
+    const frame = presentRef.current?.getBoundingClientRect();
+    const cx = frame === undefined ? rigLeft + rigW / 2 : frame.left + frame.width / 2;
+    const frameBottom = frame === undefined ? rigTop + rigH * 0.915 + size * PRESENT_POINTS.base : frame.bottom;
+    const mouthY = frameBottom - size * PRESENT_POINTS.mouth;
+    const groundY = frameBottom - size * PRESENT_POINTS.base;
+    // groundY is the middle of the box's footprint, hidden under the box. Dust
+    // drawn there sat on the box's front face (round 2 critic), so it is kicked
+    // up along the box's real foot instead, read from its drawn walls.
+    const foot = readBoxFoot(presentRef.current) ?? flatFoot(cx, groundY + size * 0.25, size);
+    boxAt.current = { cx, mouthY, groundY, foot, w: size };
 
-    // The lid swings back on its hinge, past its rest, and drops back to it.
-    [...LID_SWING, 4, LID_OPEN].forEach((frame, i) => {
-      timers.current.push(window.setTimeout(() => setLid(frame), [70, 125, 190, 265, 450, 550][i] ?? 0));
-    });
-    // The box drives down into the ground as it goes, then rides the recoil.
-    thump(1, 620);
+    // The box drives down into the ground as the light leaves it, then rides the recoil.
+    thump(0.5, 620);
     for (let i = 0; i < 8; i += 1) {
       const across = (i + 0.5) / 8;
-      puff(rigLeft + rigW * (0.02 + across * 0.92), groundY + 16 - across * 34, i * 8, 1.35);
+      // On the grass just in front of the walls, rolling outward, barely rising.
+      const at = footPoint(foot, across, -4);
+      puff(at.x, at.y, i * 8, 1.2, 0.35, Math.sign(at.x - foot.front.x) * 16);
     }
     const flood = floodRef.current;
     if (flood !== null) {
@@ -432,7 +463,7 @@ export default function ChestOpening({
     // Flecks of gold in the eruption: thick and bright, and gone by the ground.
     fleckRefs.current.forEach((el, i) => {
       if (el === null) return;
-      const half = el.offsetWidth / 2;
+      const half = halfOf(el);
       const vx = (((i * 0.6180339887) % 1) - 0.5) * 460;
       const vy = -(700 + ((i * 53) % 100) * 6.5);
       const t = 0.52 + ((i * 29) % 40) / 100;
@@ -458,7 +489,7 @@ export default function ChestOpening({
       const floor = groundY - mouthY + floorY;
       const vx = spillThrowFor(restX, vy, floor);
       const spin = (i % 2 === 0 ? -360 : 360) + ((i * 29) % 44) - 22;
-      const half = el.offsetWidth / 2;
+      const half = halfOf(el);
       const { frames, duration, firstHit } = spillFlight(vx, vy, floor);
       const delay = 90 + i * 34;
       const place = (x: number, y: number, r: number, k: number) => `translate(${cx + x - half}px, ${mouthY + y - half}px) rotate(${r}deg) scale(${k * scale})`;
@@ -486,14 +517,13 @@ export default function ChestOpening({
     if (els.length === 0) {
       await wait(900);
       if (!alive.current) return;
-      setEmptied(true);
       setPhase("done");
       return;
     }
 
     // Everything aims at where the tally sits now, before its entrance moves it.
-    const coin = tallyCoinRef.current?.getBoundingClientRect();
-    const row = tallyRef.current?.getBoundingClientRect();
+    const coin = coinRect;
+    const row = rowRect;
     const to = coin === undefined ? { x: w - 50, y: 50 } : { x: coin.left + coin.width / 2, y: coin.top + coin.height / 2 };
     const rowBottom = row === undefined ? 90 : row.bottom;
     if (fxRef.current !== null) {
@@ -510,7 +540,7 @@ export default function ChestOpening({
     // with the landings, so the box, the number and the tally read one payout.
     const payoffEl = payoffRef.current;
     if (payoffEl !== null) {
-      const box = payoffEl.getBoundingClientRect();
+      const box = payoffRect ?? payoffEl.getBoundingClientRect();
       const dy = Math.round(mouthY - (box.top + box.height / 2));
       animate(
         payoffEl,
@@ -555,7 +585,7 @@ export default function ChestOpening({
       const flight = coinFlight(i, stage);
       const delay = delays[i] ?? 0;
       firstHang = Math.min(firstHang, delay + flight.hang);
-      const half = el.offsetWidth / 2;
+      const half = halfOf(el);
       const motion = animate(
         el,
         flight.frames.map((f) => ({ transform: `translate(${f.x - half}px, ${f.y - half}px) scale(${f.scale})`, opacity: 1, offset: f.offset })),
@@ -587,11 +617,10 @@ export default function ChestOpening({
       );
     }
 
-    // The heap drains as the column leaves.
+    // The pull toward the counter starts when the first coin reaches the top of its throw.
     const lastLaunch = delays[delays.length - 1] ?? 0;
     await wait(Math.max(260, lastLaunch * 0.7));
     if (!alive.current) return;
-    setEmptied(true);
     const untilPull = firstHang - Math.max(260, lastLaunch * 0.7);
     if (untilPull > 0) await wait(untilPull);
     if (!alive.current) return;
@@ -604,35 +633,30 @@ export default function ChestOpening({
       return;
     }
     if (phase !== "tapping") return;
-    const next = tapChest(taps, reducedMotion);
-    setTaps(next.taps);
-    setShake((n) => n + 1);
-    if (!next.opens) {
-      // The lid lifts on its hinge and drops: light leaks out, and it is heavy.
-      setLid(LID_CRACKED);
-      timers.current.push(window.setTimeout(() => setLid(LID_CLOSED), 150));
-      return;
-    }
+    // The tap's own sound: a short rising pop through the game's audio, which
+    // warmAudio.ts made while the present waited. It stands in for the site-wide
+    // click, which is silenced on this control because its first use builds a
+    // second audio context on the tap (a 200 to 580 ms freeze, traced).
+    sound.tone(440, 0.12, "triangle", 0.12, 880);
+    // The economy write, once, on the tap: from here the coins are the student's.
+    const result = request.open();
     if (reducedMotion) {
-      setPaid(request.open());
-      setLid(LID_OPEN);
-      setEmptied(true);
+      setPaid(result);
       setPhase("done");
       playGem();
       return;
     }
+    // The box opens itself (its own timeline); the coins leave with the light.
     setPhase("bursting");
-    setLid(LID_CRACKED);
-    // The third shake swings widest, then the lid goes.
     timers.current.push(
       window.setTimeout(() => {
-        if (alive.current) void burst();
-      }, 380),
+        if (alive.current) void burst(result);
+      }, presentBurstMs(false)),
     );
   };
 
   const open = phase !== "tapping";
-  // The tally stays up through the finish: it is what the chest paid, already counted.
+  // The tally stays up through the finish: it is what the present paid, already counted.
   const tallyOn = paid !== null && paid.diamonds > 0 && !reducedMotion;
   // What the coins move toward (round 2): worked out once, after the open wrote
   // the payout, from the same balance the header reads. The bar fills with the tally.
@@ -652,19 +676,10 @@ export default function ChestOpening({
   }, [paid, request, snapshot]);
   const goalOn = goal !== null && (phase === "flying" || phase === "done");
   const goalShown = goal === null ? 0 : phase === "done" || !tallyOn ? goal.to : goal.from + tally;
-  // How bright the light behind the box is: grows per tap, full at the burst.
-  // It never cuts out: the light eases down to what the gold left in the box still gives.
-  const light = phase === "tapping" ? taps * 0.3 : phase === "bursting" ? 1 : phase === "flying" ? 0.82 : 0.58;
-  const swing = phase === "tapping" ? `${taps * 4}deg` : "12deg";
-  const tapLabel =
-    phase === "done"
-      ? "Continue"
-      : open
-        ? "Treasure chest, opening"
-        : `Treasure chest. Tap ${TAPS_TO_OPEN - taps} more ${TAPS_TO_OPEN - taps === 1 ? "time" : "times"} to open it`;
+  const tapLabel = phase === "done" ? "Continue" : open ? "Present, opening" : "Present. Tap to open it";
 
   // What the words at the foot still have to say. The tally already says the coins,
-  // and a chest pays nothing else, so with the tally on there is nothing to add.
+  // and a present pays nothing else, so with the tally on there is nothing to add.
   const headline = paid !== null && !tallyOn ? paidHeadline(paid) : "";
 
   // How much ground the words need under them: see .chest-world__foot.
@@ -768,11 +783,14 @@ export default function ChestOpening({
   );
 
   return (
-    <div className="chest-open" role="dialog" aria-modal="true" aria-label="Treasure chest" data-chest-phase={phase} data-words={wordsSize}>
+    <div className="chest-open" role="dialog" aria-modal="true" aria-label="Present" data-chest-phase={phase} data-words={wordsSize}>
       {/* The whole screen is the one control. It draws nothing of its own. */}
-      <button ref={tapRef} type="button" className="chest-open__tap" onClick={tap} aria-label={tapLabel} aria-disabled={phase === "bursting" || phase === "flying"} />
+      <button ref={tapRef} type="button" className="chest-open__tap" data-click-silent onClick={tap} aria-label={tapLabel} aria-disabled={phase === "bursting" || phase === "flying"} />
 
       <ChestWorld />
+      {/* Builds the GPU programs the opening needs while the present waits (GpuWarmup.tsx). */}
+      <GpuWarmup on={!reducedMotion && !open} />
+      {!reducedMotion && !open ? <PresentWarmup wrap={REWARD_WRAP} size={size} /> : null}
       {tallyOn ? (
         <span className="chest-open__payoff-rays" aria-hidden>
           <span ref={payoffRaysRef} className="chest-open__sunburst">
@@ -781,20 +799,22 @@ export default function ChestOpening({
         </span>
       ) : null}
 
-      <span ref={rigRef} className="chest-open__rig" style={{ "--light": light } as CSSProperties} aria-hidden>
-        <ChestFloor />
-        <span className="chest-open__pool" />
-        <span ref={contactRef} className="chest-open__contact" />
-        <span ref={chestRef} className="chest-open__chest" style={{ "--a": swing } as CSSProperties}>
-          <span className="chest-open__beam" />
-          <span className="chest-open__glow" />
-          <span className="chest-open__rays">
-            <i />
-          </span>
-          <ChestModel lid={lid} drained={emptied} />
-          <i className="chest-open__star chest-open__star--a" />
-          <i className="chest-open__star chest-open__star--b" />
-          <i className="chest-open__star chest-open__star--c" />
+      {/* The box is only a picture here: the whole screen is the control, so it is inert. */}
+      <span ref={rigRef} className="chest-open__rig" style={{ "--gift-size": `${size}px` } as CSSProperties} aria-hidden inert>
+        <span ref={chestRef} className="chest-open__chest">
+          <Present
+            ref={presentRef}
+            className="chest-open__present"
+            wrap={REWARD_WRAP}
+            open={open}
+            trigger="manual"
+            size={size}
+            reducedMotion={reducedMotion}
+            label="Present"
+          >
+            {/* Nothing flies under reduced motion, so a coin takes the box's place to say what was in it. */}
+            {reducedMotion && paid !== null && paid.diamonds > 0 ? <CoinArt className="chest-open__inside-coin" /> : null}
+          </Present>
         </span>
       </span>
       <span className="chest-world__foot" aria-hidden />
@@ -802,7 +822,7 @@ export default function ChestOpening({
       <div className="chest-open__words">
         {phase === "done" && paid !== null ? (
           <div role="status">
-            {/* Nothing flew (reduced motion): the words stand above the lid, clear of the box. */}
+            {/* Nothing flew (reduced motion): the words stand above the box, clear of it. */}
             <h2 className={`chest-open__amount${reducedMotion ? " is-over" : ""}`} aria-label={paidHeadline(paid)}>
               <span aria-hidden>{headline}</span>
             </h2>
@@ -812,7 +832,7 @@ export default function ChestOpening({
         ) : null}
         {goalOn && goal !== null ? <CoinGoalBar goal={goal} shown={goalShown} className="chest-open__goal" /> : null}
         <p className={`chest-open__hint${phase === "done" ? " is-continue" : ""}`} aria-live="polite">
-          {phase === "tapping" ? tapHint(taps) : phase === "done" ? "Tap to continue" : ""}
+          {phase === "tapping" ? TAP_HINT : phase === "done" ? "Tap to continue" : ""}
         </p>
       </div>
 

@@ -4,18 +4,24 @@
  * should be an animation with the formation of the ring", and the rules for
  * every reaction animation of 15 Dec 2026).
  *
- * WHAT THE FILM SHOWS, beat by beat (RING_BEATS below, about 13 seconds):
+ * WHAT THE FILM SHOWS, beat by beat (RING_BEATS below, about 16 seconds):
  *   mark      before anything moves: blue numbers land on the carbons, and
  *             the target carbon (the carbonyl carbon) is marked yellow
  *   pairs     every lone pair of the two O atoms that react slides out of
  *             its O: two on the closing O, two on the carbonyl O
- *   ripple    a ripple runs along the carbonyl toward its O, and the carbon
- *             it leaves behind turns electron-poor (orange, with a δ+): the
- *             reason the carbonyl carbon is the target
- *   curl      the chain bends until the closing O sits next to that carbon
- *   pull      the O's lone pairs and the electron-poor carbon lean toward
- *             each other, twice, before any arrow fires
- *   attack    a curved arrow from one lone pair to the carbonyl carbon
+ *   rotate    the chain turns about its single bonds (owner, 17 Dec 2026:
+ *   fold      "the molecule can undergo rotation about single bonds and by
+ *             chance it can fold close enough"). The shapes are RDKit
+ *             conformers, seen from the front; in between them only the
+ *             turns about the single bonds change. The folded shape then
+ *             lies down onto the flat curled drawing the arrows are drawn on
+ *   polar     a ripple runs along the carbonyl toward its O, then a very
+ *             small δ- lands on the carbonyl O (the lone pairs' dark blue)
+ *             and a very small δ+ on the carbonyl carbon (orange red), with
+ *             the orange ring of an electron-poor carbon round it
+ *   reach     the closing O's lone pair that points at the carbonyl carbon
+ *             reaches out toward its δ+, and stays out, before any arrow
+ *   attack    a curved arrow from that lone pair to the carbonyl carbon
  *   carbonyl  a curved arrow from the carbonyl double bond up onto its O
  *   bond      the new bond grows in, the double bond's second line draws
  *             back, the attacking pair slides into the new bond and the
@@ -37,10 +43,11 @@
  * came from; a pair that is spent slides into the bond it becomes. Each pair
  * is two dots side by side, the same on every atom.
  *
- * WHY THE CURL COMES BEFORE THE ARROWS. On the open zigzag the closing O is
+ * WHY THE FOLD COMES BEFORE THE ARROWS. On the open zigzag the closing O is
  * four bonds from the carbonyl carbon, and an arrow between them would have to
- * cross the molecule and its OH labels. Curled, the two atoms are a bond and a
- * half apart, which is also where the attack really happens.
+ * cross the molecule and its OH labels. Folded, the two atoms are about 3
+ * angstroms apart (RDKit's conformer), which is where the attack really
+ * happens: close enough for the O's lone pair to feel the carbon's δ+.
  *
  * NOTHING CROSS-FADES. The data (content/u13/ringClosing.ts, made by
  * scripts/u13_ring_closing.py with RDKit) holds the same atoms in the same
@@ -52,7 +59,7 @@
  * WEDGES. The open chain and the finished ring carry the wedges and hashes of
  * their own drawings. While the chain moves every bond is a plain line: a
  * wedge is only true for the layout it was worked out for. Each wedge narrows
- * to a line as the curl starts and the ring's wedges widen out as it settles.
+ * to a line as the chain starts to turn and the ring's wedges widen out as it settles.
  *
  * No React, no DOM, no clock: test/ringClosing.test.ts holds this file in a
  * node environment. RingClosingPlayer.tsx is the only reader of ringScene.
@@ -68,9 +75,23 @@ export interface RingAtom {
 
 /** One layout of the molecule: where each atom is, and where each O's H sits relative to it (null on a carbon). */
 export interface RingKeyframe {
-  readonly tag: "open" | "curl" | "curled" | "settle" | "ring";
+  readonly tag: "open" | "lift" | "fold" | "folded" | "flatten" | "curled" | "settle" | "ring";
   readonly xy: readonly (readonly number[])[];
   readonly h: readonly (readonly number[] | null)[];
+  /** While the chain is a 3-D shape (lift, fold, flatten): how far each atom sits toward the viewer, in drawing units. */
+  readonly z?: readonly number[];
+}
+
+/** Where the fold's shapes came from: RDKit's conformer search, and the turns about the single bonds it makes. */
+export interface RingFold {
+  readonly conformers: number;
+  readonly seed: number;
+  /** How far the closing O is from the carbonyl carbon in the folded conformer, in angstroms. */
+  readonly distance: number;
+  /** The closest two atoms three or more bonds apart come during the turn, in angstroms. */
+  readonly clash: number;
+  /** [a, b, c, d, start, end]: the turn about the bond b-c, in degrees, on the open drawing and in the folded conformer. */
+  readonly torsions: readonly (readonly number[])[];
 }
 
 /**
@@ -108,9 +129,14 @@ export interface RingClosing {
   readonly states: readonly RingState[];
   readonly arrows: readonly RingArrow[];
   readonly keyframes: readonly RingKeyframe[];
-  /** The index of the keyframe where the curl ends and the mechanism is drawn. */
+  /** The index of the keyframe where the turn about the single bonds starts (the chain is stretched out in 3-D). */
+  readonly foldFrom: number;
+  /** The index of the keyframe that is the folded conformer, seen from the front. */
+  readonly folded: number;
+  /** The index of the keyframe where the folded chain lies flat and the mechanism is drawn. */
   readonly curled: number;
-  /** Carbons whose bend changes side during the curl; their OH swings over the top. */
+  readonly fold: RingFold;
+  /** Carbons whose bend is on opposite sides in the open drawing and the ring drawing; on the flat page their OH swings over the top. */
   readonly flips: readonly number[];
   readonly mirrored: boolean;
   readonly swapped: boolean;
@@ -128,9 +154,13 @@ export interface RingClosing {
 export const RING_BEATS = [
   { id: "mark", ms: 1100 },
   { id: "pairs", ms: 800 },
-  { id: "ripple", ms: 1100 },
-  { id: "curl", ms: 1400 },
-  { id: "pull", ms: 900 },
+  // The rotate beat ends 60% of the way through the one run across rotate and fold. With reduced motion that
+  // moment is a still picture, so it is a moment where no label of either sugar sits on another mid-turn
+  // (the 17 Dec overlap check scans the run; fructose's O3 passes in front of its C=O near halfway).
+  { id: "rotate", ms: 1900 },
+  { id: "fold", ms: 1300 },
+  { id: "polar", ms: 1200 },
+  { id: "reach", ms: 1100 },
   { id: "attack", ms: 900 },
   { id: "carbonyl", ms: 800 },
   { id: "bond", ms: 800 },
@@ -154,10 +184,23 @@ export const PAIR_DOT_HALF_GAP = 2.4;
 export const PAIR_DOT_R = 1.5;
 /** How far a blue carbon number sits from its carbon. */
 export const NUMBER_OUT = 11;
+/**
+ * The same in a five-membered ring (fructose). Inside a five ring of these bonds the numbers at 11 would sit
+ * about 7 apart, closer than two numbers are wide; at 8.5 they sit about 10 apart and still clear of the
+ * green dot on their carbon.
+ */
+export const NUMBER_OUT_SMALL_RING = 8.5;
+
+/** How far this closing's numbers sit from their carbons. */
+export function numberOut(data: RingClosing): number {
+  return data.ringSize <= 5 ? NUMBER_OUT_SMALL_RING : NUMBER_OUT;
+}
 /** How far a charge or a partial charge sits from its atom: outside the lone pairs. */
 export const CHARGE_OUT = 13;
-/** How far the lone pairs and the electron-poor carbon lean toward each other in the pull beat. */
+/** How far the electron-poor carbon's orange ring leans toward the O while the lone pair reaches for it. */
 export const LEAN = 3;
+/** How far the reaching lone pair travels toward the carbonyl carbon: a share of the gap between its O and that carbon. */
+export const REACH = 0.32;
 /** How much the picture grows around the last ring carbon. */
 export const ZOOM_PEAK = 1.3;
 /** The proton beat in shares of the beat: the O- pairs wiggle until the hop starts, and the H lands at the end. */
@@ -372,13 +415,13 @@ export interface RingScene {
   readonly pairs: readonly ScenePair[];
   readonly arrows: readonly SceneArrow[];
   readonly charges: readonly { readonly atom: number; readonly sign: "+" | "-"; readonly scale: number; readonly at: Point }[];
-  /** The δ+ on the electron-poor carbon and the δ- on the carbonyl O, from the ripple until the arrows have acted. */
+  /** The very small δ+ on the carbonyl carbon and δ- on the carbonyl O, from the polar beat until the bond forms. */
   readonly partials: readonly { readonly atom: number; readonly sign: "+" | "-"; readonly scale: number; readonly at: Point }[];
   /** The target carbon's yellow mark (scale 0 when gone). */
   readonly target: { readonly atom: number; readonly scale: number };
-  /** The electron-poor carbon's orange ring: where its middle is (it leans in the pull beat) and its size. */
+  /** The electron-poor carbon's orange ring: where its middle is (it leans toward the O in the reach beat) and its size. */
   readonly poor: { readonly atom: number; readonly at: Point; readonly scale: number };
-  /** The wavefronts running along the carbonyl toward its O in the ripple beat: middle, the bond's direction, half-length. */
+  /** The wavefronts running along the carbonyl toward its O in the polar beat: middle, the bond's direction, half-length. */
   readonly ripple: readonly { readonly at: Point; readonly angle: number; readonly half: number }[];
   /** The blue carbon numbers, from the first beat on. */
   readonly numbers: readonly { readonly atom: number; readonly number: number; readonly scale: number; readonly at: Point }[];
@@ -415,7 +458,7 @@ export function numberedCarbons(data: RingClosing): { readonly atom: number; rea
  * (where its electrons were) and grows to full size. Each pair is matched to
  * its nearest new place, so nothing swaps sides.
  */
-function glidePairs(atom: number, center: Point, before: readonly number[], after: readonly number[], t: number, sink: Point | null, source: Point | null): ScenePair[] {
+function glidePairs(atom: number, center: Point, before: readonly number[], after: readonly number[], t: number, sink: Point | null, source: Point | null, already = 0): ScenePair[] {
   const pairs: ScenePair[] = [];
   const taken = new Set<number>();
   const nearest = (angles: readonly number[], aim: number, skip: Set<number>) => {
@@ -432,8 +475,9 @@ function glidePairs(atom: number, center: Point, before: readonly number[], afte
   before.forEach((angle, i) => {
     const home = out(center, angle, LONE_PAIR_OUT);
     if (i === leaving) {
-      // Into the bond: most of the way to the sink, shrinking to nothing as it gets there.
-      if (t < 1) pairs.push({ atom, at: mix(home, sink!, 0.7 * t), angle, scale: 1 - t });
+      // Into the bond: most of the way to the sink, shrinking to nothing as it gets there. `already` is how far
+      // toward the sink it had reached before the bond began to form (the reach beat), so it never jumps back.
+      if (t < 1) pairs.push({ atom, at: mix(home, sink!, already + (0.7 - already) * t), angle, scale: 1 - t });
       return;
     }
     const j = nearest(after, angle, taken);
@@ -450,6 +494,35 @@ function glidePairs(atom: number, center: Point, before: readonly number[], afte
 }
 
 /**
+ * Where along the keyframes the film is at a moment: still on the open chain,
+ * turning and folding (one smooth run across the rotate and fold beats, so
+ * nothing stops between them), held at the curled frame, settling, or the ring.
+ */
+export function filmPosition(data: RingClosing, ms: number): number {
+  const { index, local } = beatAt(ms);
+  const order = (id: RingBeatId) => RING_BEATS.findIndex((entry) => entry.id === id);
+  const lastFrame = data.keyframes.length - 1;
+  const starts = beatStarts();
+  if (index < order("rotate")) return 0;
+  if (index <= order("fold")) {
+    const span = RING_BEATS[order("rotate")]!.ms + RING_BEATS[order("fold")]!.ms;
+    return ease((Math.max(0, Math.min(RING_TOTAL_MS, ms)) - starts[order("rotate")]!) / span) * data.curled;
+  }
+  if (index < order("settle")) return data.curled;
+  if (index === order("settle")) return data.curled + ease(local) * (lastFrame - data.curled);
+  return lastFrame;
+}
+
+/** Which of some lone pairs points most nearly in a direction (-1 when there are none). */
+function nearestPair(pairs: readonly ScenePair[], angle: number): number {
+  let best = -1;
+  pairs.forEach((pair, i) => {
+    if (best < 0 || Math.abs(wrap(pair.angle - angle)) < Math.abs(wrap(pairs[best]!.angle - angle))) best = i;
+  });
+  return best;
+}
+
+/**
  * Everything on screen at one moment of the film. Pure: the same data and the
  * same millisecond always give the same scene, which is what lets a test (and
  * a screenshot run) step through it.
@@ -460,18 +533,8 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
   const order = (id: RingBeatId) => RING_BEATS.findIndex((entry) => entry.id === id);
   const before = (id: RingBeatId) => index < order(id);
   const after = (id: RingBeatId) => index > order(id);
-  const lastFrame = data.keyframes.length - 1;
 
-  // Where the atoms are: still on the open chain, curling, held at the curl, settling, or the ring.
-  const position = before("curl")
-    ? 0
-    : beat === "curl"
-      ? ease(local) * data.curled
-      : before("settle")
-        ? data.curled
-        : beat === "settle"
-          ? data.curled + ease(local) * (lastFrame - data.curled)
-          : lastFrame;
+  const position = filmPosition(data, ms);
   const { xy, h } = layoutAt(data, position);
   const middle = ringMiddle(data, xy);
   const donorAt = xy[data.donor]!;
@@ -486,8 +549,8 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
   const forming = key(data.donor, data.carbonylC);
   const carbonyl = key(data.carbonylC, data.carbonylO);
 
-  // Wedges: the open chain's until the curl starts, none while anything moves, the ring's as it settles.
-  const openWide = before("curl") ? 1 : beat === "curl" ? 1 - windowed(local, 0, 0.15) : 0;
+  // Wedges: the open chain's until the chain starts to turn, none while anything moves, the ring's as it settles.
+  const openWide = before("rotate") ? 1 : beat === "rotate" ? 1 - windowed(local, 0, 0.15) : 0;
   const ringWide = after("settle") ? 1 : beat === "settle" ? windowed(local, 0.75, 1) : 0;
   const wedges = new Map<string, { readonly center: number; readonly kind: "wedge" | "hash"; readonly wide: number }>();
   const using = ringWide > 0 ? data.wedges.ring : openWide > 0 ? data.wedges.open : [];
@@ -534,15 +597,11 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
     hydrogens.push({ x: at.x + ((mid.x - middle.x) / away) * lift, y: at.y + ((mid.y - middle.y) / away) * lift });
   }
 
-  // THE PULL: from the pull beat until the first arrow has fired, the closing O's pairs and the electron-poor
-  // carbon lean toward each other. Two quick leans, then held a little while the arrow draws, then let go.
-  const lean = beat === "pull"
-    ? local < 0.5
-      ? Math.pow(Math.sin(TAU * local), 2)
-      : 0.7 * ease(windowed(local, 0.5, 1))
-    : beat === "attack"
-      ? 0.7 * (1 - ease(local))
-      : 0;
+  // THE REACH: once the chain is folded and the carbonyl is polar, the closing O's lone pair that points at the
+  // carbonyl carbon reaches out toward its δ+ and stays out while the arrows draw; it then slides on into the new
+  // bond. The electron-poor carbon's orange ring leans the other way, toward the O, at the same time.
+  const reach = beat === "reach" ? ease(windowed(local, 0.15, 0.75)) : beat === "attack" || beat === "carbonyl" ? 1 : 0;
+  const lean = beat === "bond" ? 1 - windowed(local, 0, 0.3) : reach;
   const towardTarget = angleTo(donorAt, targetAt);
   const leanBy = (p: Point, angle: number): Point => out(p, angle, LEAN * lean);
 
@@ -568,11 +627,16 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
         pairs.push(...still(0, atom, grow, (i) => 0.35 + 0.65 * grow(i)));
       } else if (before("bond")) {
         const own = still(0, atom);
-        pairs.push(...(atom === data.donor ? own.map((pair) => ({ ...pair, at: leanBy(pair.at, towardTarget) })) : own));
+        if (atom !== data.donor || reach === 0) pairs.push(...own);
+        else {
+          // Only the pair that points most nearly at the carbon reaches; the other stays home.
+          const reacher = nearestPair(own, towardTarget);
+          pairs.push(...own.map((pair, i) => (i === reacher ? { ...pair, at: mix(pair.at, targetAt, REACH * reach) } : pair)));
+        }
       } else if (beat === "bond") {
         pairs.push(
           ...(atom === data.donor
-            ? glidePairs(atom, center, slots(0, atom), slots(1, atom), ease(windowed(local, 0.25, 0.6)), targetAt, null)
+            ? glidePairs(atom, center, slots(0, atom), slots(1, atom), ease(windowed(local, 0.25, 0.6)), targetAt, null, REACH)
             : glidePairs(atom, center, slots(0, atom), slots(1, atom), ease(windowed(local, 0.35, 0.85)), null, secondLine)),
         );
       } else if (beat === "proton") {
@@ -603,10 +667,7 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
   // leaves from the pair that points most nearly at the carbon it attacks: the one that becomes the bond.
   const drawn = (own: RingBeatId) => (before(own) ? 0 : beat === own ? ease(local / 0.75) : before("bond") ? 1 : beat === "bond" ? 1 - windowed(local, 0, 0.22) : 0);
   const donorPairs = pairs.filter((pair) => pair.atom === data.donor);
-  const attacker = donorPairs.reduce<ScenePair | null>(
-    (best, pair) => (best === null || Math.abs(wrap(pair.angle - towardTarget)) < Math.abs(wrap(best.angle - towardTarget)) ? pair : best),
-    null,
-  );
+  const attacker = donorPairs[nearestPair(donorPairs, towardTarget)] ?? null;
   const arrows: SceneArrow[] = [];
   for (const arrow of data.arrows) {
     if ("lonePair" in arrow.from) {
@@ -631,21 +692,12 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
     }
   }
 
-  // Charges: up in the charges beat, gone once the proton has landed. Each sits in the widest gap its O leaves
-  // between its bonds, its H and its lone pairs, outside the pairs.
-  const chargeScale = before("charges") ? 0 : beat === "charges" ? pop(local / 0.8) : beat === "proton" ? 1 - windowed(local, HOP_END - 0.05, 0.97) : 0;
-  const charges = chargeScale <= 0
-    ? []
-    : data.states[1]!.charges.flatMap((q, atom) => {
-        if (q === 0) return [];
-        const angle = widestGap([...bondDirections(data, 1, atom, xy, h), ...slots(1, atom)]);
-        return [{ atom, sign: q > 0 ? ("+" as const) : ("-" as const), scale: chargeScale, at: out(xy[atom]!, angle, CHARGE_OUT) }];
-      });
 
-  // THE REASON, in motion: three wavefronts run along the carbonyl from its carbon to its O, then the carbon is
-  // left electron-poor (an orange ring and δ+) and the O electron-rich (δ-).
+  // THE REASON, in motion, once the chain has folded: three wavefronts run along the carbonyl from its carbon to
+  // its O, then the carbon is left electron-poor (an orange ring and a very small δ+) and the O electron-rich (a
+  // very small δ-).
   const ripple: RingScene["ripple"][number][] = [];
-  if (beat === "ripple") {
+  if (beat === "polar") {
     const along = angleTo(targetAt, oxygenAt);
     for (let k = 0; k < 3; k += 1) {
       const t = windowed(local, k * 0.13, k * 0.13 + 0.38);
@@ -653,9 +705,9 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
       ripple.push({ at: mix(targetAt, oxygenAt, 0.18 + 0.64 * ease(t)), angle: along, half: 2.5 + 3 * t });
     }
   }
-  const partialScale = before("ripple") ? 0 : beat === "ripple" ? pop(windowed(local, 0.55, 0.85)) : before("bond") ? 1 : beat === "bond" ? 1 - windowed(local, 0, 0.3) : 0;
-  // The δ+ keeps one place on its carbon as the chain curls: worked out on the curled chain, where the arrow
-  // comes in, as a turn from the carbonyl's own direction, so it turns with the carbonyl and never jumps.
+  const partialScale = before("polar") ? 0 : beat === "polar" ? pop(windowed(local, 0.55, 0.85)) : before("bond") ? 1 : beat === "bond" ? 1 - windowed(local, 0, 0.3) : 0;
+  // The δ+ sits where it is clear of the incoming O: worked out on the curled chain, where the arrow comes in,
+  // as a turn from the carbonyl's own direction, so it turns with the carbonyl and never jumps.
   const curledXy = data.keyframes[data.curled]!.xy.map(([x, y]) => ({ x: x!, y: y! }));
   const curledC = curledXy[data.carbonylC]!;
   const curledBase = angleTo(curledC, curledXy[data.carbonylO]!);
@@ -670,10 +722,11 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
   const partials = partialScale <= 0
     ? []
     : [
-        { atom: data.carbonylC, sign: "+" as const, scale: partialScale, at: out(targetAt, angleTo(targetAt, oxygenAt) + plusTurn, CHARGE_OUT) },
+        // Clear of the orange ring round the carbon, which is wider than a lone pair's reach.
+        { atom: data.carbonylC, sign: "+" as const, scale: partialScale, at: out(targetAt, angleTo(targetAt, oxygenAt) + plusTurn, CHARGE_OUT + 2.5) },
         { atom: data.carbonylO, sign: "-" as const, scale: partialScale, at: out(oxygenAt, angleTo(oxygenAt, targetAt) + Math.PI, CHARGE_OUT + 1.5) },
       ];
-  // The orange ring: as the δ+, with a pulse toward the O in the pull beat.
+  // The orange ring: as the δ+, leaning toward the O while its lone pair reaches.
   const poorAt = leanBy(targetAt, towardTarget + Math.PI);
   const poor = { atom: data.carbonylC, at: poorAt, scale: partialScale * (1 + 0.18 * lean) };
 
@@ -681,9 +734,36 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
   // yellow stays until the bond has formed and the charges are up, then shrinks away.
   const numbered = numberedCarbons(data);
   const ringAtoms = new Set(data.count.map((entry) => entry.atom));
+  // WHERE A NUMBER SITS. Not toward the middle of the ring-to-be: on the open zigzag that middle lies between
+  // carbons 3 and 4, and their numbers met there. A ring carbon's number sits on the far side from what hangs off
+  // it (its O, or for carbon 5 the chain's last carbon), which is inside the ring once the ring is drawn and inside
+  // each bend of the zigzag before. Every direction is read off the atoms of this frame, so a number moves with
+  // its carbon and never jumps.
+  const away = (from: Point, toward: readonly Point[]): number => {
+    const sx = toward.reduce((s, p) => s + Math.cos(angleTo(from, p)), 0);
+    const sy = toward.reduce((s, p) => s + Math.sin(angleTo(from, p)), 0);
+    return Math.atan2(-sy, -sx);
+  };
+  const hanging = (atom: number): Point[] => {
+    const others = data.states[0]!.bonds
+      .flatMap(([a, b]) => (a === atom ? [b!] : b === atom ? [a!] : []))
+      .filter((other) => !ringAtoms.has(other) && other !== data.donor);
+    const oxygens = others.filter((other) => data.atoms[other]!.element === "O");
+    return (oxygens.length > 0 ? oxygens : others).map((other) => xy[other]!);
+  };
+  // The carbonyl carbon is where the attack lands, so as the chain folds its number turns to sit between the
+  // next ring carbon and the incoming O: clear of the lone pair that reaches across, of the δ+ (which takes the
+  // gap beyond the C=O) and of the double bond's second line. Once the bond forms that is inside the ring.
+  const nextInRing = data.count[1]!.atom;
+  const folding = clamp01(position / data.curled);
   const numberSpot = (atom: number): Point => {
     const at = xy[atom]!;
-    if (ringAtoms.has(atom)) return out(at, angleTo(at, middle), NUMBER_OUT);
+    if (atom === data.carbonylC) {
+      const toNext = angleTo(at, xy[nextInRing]!);
+      const between = toNext + wrap(angleTo(at, donorAt) - toNext) / 2;
+      return out(at, turnTo(away(at, hanging(atom)), between, folding), numberOut(data));
+    }
+    if (ringAtoms.has(atom)) return out(at, away(at, hanging(atom)), numberOut(data));
     // A carbon outside the ring (fructose's C1): on the far side from its bonds.
     const dirs = bondDirections(data, 0, atom, xy, h);
     const sx = dirs.reduce((s, a) => s + Math.cos(a), 0);
@@ -706,6 +786,39 @@ export function ringScene(data: RingClosing, ms: number): RingScene {
     if (w !== null && beat === w.beat) scale *= 1 + 0.3 * Math.sin(Math.PI * windowed(local, w.from, w.to));
     return scale > 0 ? [{ atom: entry.atom, number: entry.number, scale, at: numberSpot(entry.atom) }] : [];
   });
+  // Charges: up in the charges beat, gone as the proton hops. They shrink away as the proton leaves, before any
+  // pair moves to make room for it. Each O's charge takes the spot just outside its lone pairs that is furthest
+  // from every letter, pair and number already drawn, and never on a bond. The chain holds still on the curled
+  // frame for both beats, so the spot does not move.
+  const chargeScale = before("charges") ? 0 : beat === "charges" ? pop(local / 0.8) : beat === "proton" ? 1 - ease(windowed(local, HOP_START - 0.05, HOP_START + 0.05)) : 0;
+  const charges: RingScene["charges"][number][] = [];
+  if (chargeScale > 0) {
+    const taken: MarkBox[] = [
+      ...data.atoms.flatMap((atom, index) => (atom.element === "C" ? [] : [boxAround("", xy[index]!, LETTER_HALF_W, LETTER_HALF_H)])),
+      ...hydrogens.map((at) => boxAround("", at, LETTER_HALF_W, LETTER_HALF_H)),
+      ...pairs.flatMap((pair) => pairDots(pair).map((dot) => boxAround("", dot, PAIR_DOT_R, PAIR_DOT_R))),
+      ...numbers.map((entry) => boxAround("", entry.at, NUMBER_HALF_W, NUMBER_HALF_H)),
+    ];
+    data.states[1]!.charges.forEach((q, atom) => {
+      if (q === 0) return;
+      const bondsOut = bondDirections(data, 1, atom, xy, h);
+      let best: { readonly at: Point; readonly clear: number } | null = null;
+      for (const r of [CHARGE_OUT, CHARGE_OUT + 2.5]) {
+        for (let k = 0; k < 72; k += 1) {
+          const angle = (k * TAU) / 72;
+          if (bondsOut.some((d) => Math.abs(wrap(angle - d)) < (35 * Math.PI) / 180)) continue;
+          const at = out(xy[atom]!, angle, r);
+          const box = boxAround("", at, CHARGE_R, CHARGE_R);
+          const clear = Math.min(...taken.map((other) => boxGap(box, other)));
+          if (best === null || clear > best.clear + 1e-9) best = { at, clear };
+        }
+        if (best !== null && best.clear >= 1) break;
+      }
+      const at = best?.at ?? out(xy[atom]!, widestGap(bondsOut), CHARGE_OUT);
+      charges.push({ atom, sign: q > 0 ? "+" : "-", scale: chargeScale, at });
+      taken.push(boxAround("", at, CHARGE_R, CHARGE_R));
+    });
+  }
   const targetScale = beat === "mark" ? pop(windowed(local, 0.66, 0.95)) : before("charges") ? 1 : beat === "charges" ? 1 - ease(windowed(local, 0, 0.7)) : 0;
 
   // The count. Every ring carbon but the last lands in the count beat, each in its own slice of it.
@@ -765,6 +878,89 @@ export function secondLineSide(data: RingClosing): 1 | -1 {
   const d = xy[data.donor]!;
   const cross = (o[0]! - c[0]!) * (d[1]! - c[1]!) - (o[1]! - c[1]!) * (d[0]! - c[0]!);
   return cross > 0 ? -1 : 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* What each mark takes up on screen                                    */
+/* ------------------------------------------------------------------ */
+
+/** The drawing sizes of the film's letters, numbers and partial charges, in drawing units. The player draws with these. */
+export const LETTER_SIZE = 13;
+export const NUMBER_SIZE = 8;
+export const PARTIAL_SIZE = 6.5;
+/** The charge's circle radius. */
+export const CHARGE_R = 4.4;
+/** The target carbon's pale halo: a little wider than the orange ring (8.5), so the ring sits inside it. A background tint: the number over it keeps its paper rim. */
+export const TARGET_HALO_R = 10;
+
+/** One mark's box on screen, and what it belongs to, so a check can say which two marks touch. */
+export interface MarkBox {
+  readonly what: string;
+  /** True for a mark in flight: a lone pair growing out of its O or shrinking into a bond, a charge shrinking away, or the hopping H. */
+  readonly moving: boolean;
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
+}
+
+/** Half the width and height of an atom letter and of a one-digit number: a capital is about 0.72 of its size wide and 0.7 high, a digit 0.62 by 0.72. */
+const LETTER_HALF_W = (LETTER_SIZE * 0.72) / 2;
+const LETTER_HALF_H = (LETTER_SIZE * 0.7) / 2;
+const NUMBER_HALF_W = NUMBER_SIZE * 0.31;
+const NUMBER_HALF_H = NUMBER_SIZE * 0.36;
+
+/** How far apart two boxes are: positive when there is air between them, negative when they overlap. */
+const boxGap = (a: MarkBox, b: MarkBox) => Math.max(b.x0 - a.x1, a.x0 - b.x1, b.y0 - a.y1, a.y0 - b.y1);
+
+const boxAround = (what: string, at: Point, halfW: number, halfH: number, moving = false): MarkBox => ({ what, moving, x0: at.x - halfW, y0: at.y - halfH, x1: at.x + halfW, y1: at.y + halfH });
+
+/**
+ * The box every label, lone-pair dot, number and charge takes up in a scene,
+ * worked out from the scene data the player draws from. A capital letter at
+ * the label size is about 0.72 of the size wide and 0.7 high, and is drawn
+ * centred on its atom; a one-digit number about 0.62 wide and 0.72 high; a
+ * partial charge two glyphs wide. The boxes are a little generous, so two
+ * marks whose boxes miss really do not touch. The yellow target halo and the
+ * orange ring are left out: both are drawn behind or around the atom as a
+ * background, not as a label.
+ */
+export function sceneMarks(data: RingClosing, scene: RingScene): readonly MarkBox[] {
+  const marks: MarkBox[] = [];
+  const letterHalfW = LETTER_HALF_W;
+  const letterHalfH = LETTER_HALF_H;
+  data.atoms.forEach((atom, index) => {
+    if (atom.element !== "C") marks.push(boxAround(`${atom.element}${index}`, scene.atoms[index]!, letterHalfW, letterHalfH));
+  });
+  // While the proton hops, the last H in the list is the one in flight (ringScene pushes it last).
+  const hopping = scene.beat === "proton" && scene.local >= HOP_START && scene.local < HOP_END;
+  scene.hydrogens.forEach((at, index) => marks.push(boxAround(`H${index}`, at, letterHalfW, letterHalfH, hopping && index === scene.hydrogens.length - 1)));
+  scene.pairs.forEach((pair, index) => {
+    for (const dot of pairDots(pair)) marks.push(boxAround(`pair${index}@${pair.atom}`, dot, PAIR_DOT_R * pair.scale, PAIR_DOT_R * pair.scale, pair.scale < 0.999));
+  });
+  for (const entry of scene.numbers) marks.push(boxAround(`number${entry.number}`, entry.at, NUMBER_HALF_W * entry.scale, NUMBER_HALF_H * entry.scale));
+  for (const charge of scene.charges) marks.push(boxAround(`charge${charge.sign}@${charge.atom}`, charge.at, CHARGE_R * charge.scale, CHARGE_R * charge.scale, charge.scale < 0.999));
+  for (const partial of scene.partials) marks.push(boxAround(`partial${partial.sign}@${partial.atom}`, partial.at, PARTIAL_SIZE * 0.55 * partial.scale, PARTIAL_SIZE * 0.4 * partial.scale));
+  return marks;
+}
+
+/**
+ * Every two marks of a scene whose boxes overlap. The two dots of one pair are one mark and never count against
+ * each other, and a mark in flight (a pair sliding out of its O or into a bond, the hopping H) is left out:
+ * leaving from or landing on its atom is what it is drawn doing.
+ */
+export function overlappingMarks(data: RingClosing, scene: RingScene): readonly (readonly [string, string])[] {
+  const marks = sceneMarks(data, scene).filter((mark) => !mark.moving);
+  const hits: [string, string][] = [];
+  for (let i = 0; i < marks.length; i += 1) {
+    for (let j = i + 1; j < marks.length; j += 1) {
+      const a = marks[i]!;
+      const b = marks[j]!;
+      if (a.what === b.what) continue;
+      if (boxGap(a, b) < 0) hits.push([a.what, b.what]);
+    }
+  }
+  return hits;
 }
 
 /** What a screen reader is told the whole film shows, in one sentence built from the data. */

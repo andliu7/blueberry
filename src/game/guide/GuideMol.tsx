@@ -13,6 +13,7 @@
  * read as a grey smudge with a badge in the dark theme).
  */
 import { doubleBondSide, formulaRuns, stereoShape } from "../onboarding/figures";
+import { withStereoRule } from "../onboarding/stereoRule";
 import type { GuideBond, GuideFigure, GuideLabel } from "./types";
 
 const STROKE = 2.2;
@@ -130,7 +131,9 @@ function Sign({ x, y, t }: { readonly x: number; readonly y: number; readonly t:
   );
 }
 
-export function GuideMol({ figure }: { readonly figure: GuideFigure }) {
+export function GuideMol({ figure: authored }: { readonly figure: GuideFigure }) {
+  // The owner's stereo rule: no wedge or dash ends on an H; it sits on a heavy substituent instead (stereoRule.ts).
+  const figure = withStereoRule(authored);
   return (
     <svg className="ug-mol__svg" viewBox={`0 0 ${figure.w} ${figure.h}`} fill="none" aria-hidden focusable="false">
       {/* The script writes halos and signs in step, one pair per charged carbon,

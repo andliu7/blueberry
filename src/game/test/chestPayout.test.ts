@@ -1,12 +1,12 @@
 /**
- * The chest payout (coin gauntlet): the paths are real motion, the tally moves
- * only on landings and ends true, and the screen keeps the owner's rules.
+ * The reward payout (coin gauntlet): the paths are real motion, the tally moves
+ * only on landings and ends true, and the screen keeps the owner's rules. The
+ * box the coins leave is the shop's present since 17 Dec (d117).
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { counterSteps } from "../chest/chestFlow";
-import { CHEST_VIEW, LID_DEGREES } from "../chest/chestPaint";
 import { PAYOUT_COIN_MAX, coinFlight, launchDelays, payoutCoinCount, scatterSpot, spillFlight, spillRest, spillThrowFor, SPILL_GOAL_PX, SPILL_WORDS_PX, type PayoutStage } from "../chest/payoutPath";
 
 const stage: PayoutStage = { from: { x: 195, y: 397 }, to: { x: 122, y: 84 }, rise: 250, reach: 151 };
@@ -208,24 +208,33 @@ describe("the spill", () => {
   });
 });
 
-describe("the chest", () => {
-  it("is a real hinge: the lid goes from shut, past its rest, and back", () => {
-    expect(LID_DEGREES[0]).toBe(0);
-    expect(Math.max(...LID_DEGREES)).toBeGreaterThan(LID_DEGREES[LID_DEGREES.length - 1]!);
-    for (const n of LID_DEGREES.keys()) expect(css).toContain(`[data-lid="${n}"] .cr-f${n}`);
-    expect(CHEST_VIEW.w).toBeGreaterThan(0);
+describe("the box", () => {
+  it("is the shop's present, in the reward wrap, standing on the ground", () => {
+    expect(source).toContain('from "../shop/Present"');
+    expect(source).toContain("<Present");
+    expect(source).toContain("wrap={REWARD_WRAP}");
+    expect(source).toContain("<ChestWorld />");
+    expect(css).toMatch(/\.chest-world__foot[\s\S]*?var\(--chest-land-foot\)/);
   });
 
-  it("reaches a stand on the ground, and gold is left in the box at the end", () => {
-    expect(source).toContain("<ChestWorld />");
-    expect(source).toContain("<ChestFloor />");
-    expect(source).toContain("drained={emptied}");
-    expect(css).toMatch(/\.chest-world__foot[\s\S]*?var\(--chest-land-foot\)/);
+  it("does not download the painted chest any more", () => {
+    expect(source).not.toMatch(/from "\.\/ChestModel"|from "\.\/chestPaint"/);
+  });
+
+  it("lets the coins out when the light leaves the box, from its mouth", () => {
+    expect(source).toContain("presentBurstMs(false)");
+    expect(source).toContain("size * PRESENT_POINTS.mouth");
+  });
+
+  it("writes the economy once, on the tap, before anything moves", () => {
+    const tap = source.slice(source.indexOf("const tap = () => {"), source.indexOf("const open = phase !=="));
+    expect(tap.match(/request\.open\(\)/g)).toHaveLength(1);
+    expect(source.match(/request\.open\(\)/g)).toHaveLength(1);
   });
 });
 
 describe("the screen", () => {
-  it("keeps the owner's chest: one tap target, no other button, tap to continue", () => {
+  it("keeps the owner's rule: one tap target, no other button, tap to continue", () => {
     expect(source.match(/<button/g)).toHaveLength(1);
     expect(source).toContain('"Tap to continue"');
     expect(css).toMatch(/\.chest-open \{[\s\S]*?position: fixed;[\s\S]*?inset: 0;[\s\S]*?background: var\(--chest-ground\)/);
