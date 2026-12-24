@@ -1,5 +1,14 @@
 # Status
 
+## 24 Dec: overnight run of 21 Dec closed (seven pieces, committed locally, not pushed)
+
+Report for the owner: `grignard/reports/gauntlet-dec21/REPORT.md`. It starts with what Stripe still needs from you,
+then covers each piece. Won: brainstorm, name-draw, web. Not won: catalogue (waits on Kai's Klein and Clayden ticks), sketch,
+trainer, scan. Scan still shows two Wittig errors, so do not show Wittig to students. Eight commits, 9581413 to 8a30073,
+on `ui/cta-and-background`. Scan's migration and Edge Function are not applied or deployed. The other 24 Dec session's
+design docs (reaction-lessons, exam-prep-focus, classroom-pricing, dec24-brand-billing-classrooms, plus the edits to
+classrooms.md and AD-VIDEO-PLAN.md) are left uncommitted for the owner.
+
 ## 30 Nov (closed 2 Dec): Orgo II units built, uncommitted
 
 Owner, 30 Nov: finish the missing lessons, section quizzes, sections and reorders, naming
