@@ -224,15 +224,52 @@ export interface MechanismTimelineProps {
    * viewport, less the video bar's room, and the molecule grows to fill it (fillCamera).
    */
   readonly fill?: boolean;
+  /**
+   * How many steps the whole mechanism has, when the player holds only some of them (the sandbox plays steps 1 to k
+   * once step k is drawn). "Step 2 of 2" read as finished on a three-step mechanism (24 Dec critic). Default: the
+   * steps it holds.
+   */
+  readonly ofSteps?: number;
+}
+
+/** Whether a key press came from the scrubber, whose arrow keys the player takes over (a step, as YouTube's do). */
+function fromScrubber(target: EventTarget | null): boolean {
+  return target instanceof HTMLInputElement && target.type === "range" && target.classList.contains("rxw-mp-scrub");
 }
 
 /**
- * The player's number keys: 1 to 4 pick a speed, slow to fast, the way a video site's shortcuts do. Pure, so a test
- * reads it; null for any other key.
+ * The player's number keys: 1 to 7 pick a speed, slow to fast, one key for each speed the pill offers (22 Dec
+ * critic: with four keys there was none for 0.25x). Pure, so a test reads it; null for any other key.
  */
-export const SPEED_KEYS: Readonly<Record<string, Speed>> = { "1": 0.5, "2": 1, "3": 1.5, "4": 2 };
+export const SPEED_KEYS: Readonly<Record<string, Speed>> = Object.fromEntries(SPEEDS.map((sp, i) => [String(i + 1), sp]));
 export function speedForKey(key: string): Speed | null {
   return SPEED_KEYS[key] ?? null;
+}
+
+/** The "<" and ">" keys: one speed slower or faster, stopping at the ends. Pure; null for any other key. */
+export function speedStepForKey(key: string, now: Speed): Speed | null {
+  const d = key === "<" || key === "," ? -1 : key === ">" || key === "." ? 1 : 0;
+  if (d === 0) return null;
+  const i = SPEEDS.indexOf(now);
+  return SPEEDS[Math.min(SPEEDS.length - 1, Math.max(0, i + d))]!;
+}
+
+/** Milliseconds as a video clock: 0:07, 1:02. Pure. */
+export function clockText(ms: number): string {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+}
+
+/** How long the video bar stays up after the last pointer move, tap or key, in ms, while the reaction plays. */
+export const VIDEO_BAR_STILL_MS = 2400;
+
+/**
+ * Whether the video bar shows. Always while paused or while a control has focus from the keyboard; while playing,
+ * for VIDEO_BAR_STILL_MS after the pointer last moved over the stage or a finger tapped it, and for as long as the
+ * pointer rests on the bar itself. Pure, so a test reads it.
+ */
+export function videoBarShown(q: { readonly playing: boolean; readonly awake: boolean; readonly overBar: boolean; readonly focusIn: boolean }): boolean {
+  return !q.playing || q.awake || q.overBar || q.focusIn;
 }
 
 /** The height a filled canvas gets: the viewport under its top edge, less the bar's room and a margin that keeps the shortcut line on screen. Pure. */
@@ -240,13 +277,12 @@ export function fillHeightFor(viewportH: number, canvasTop: number, barRoom: num
   return Math.max(260, Math.round(viewportH - Math.max(0, canvasTop) - barRoom - 48));
 }
 
-/** How close to the stage's bottom edge the pointer must be, in px, to bring the video bar up while playing. */
-const VIDEO_BAR_ZONE_PX = 72;
 /** Room kept under the drawing for the video bar, so the bar never sits on the molecule. */
 const VIDEO_BAR_ROOM_PX = 150;
 
-export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, video = false, fill = false }: MechanismTimelineProps) {
+export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, video = false, fill = false, ofSteps }: MechanismTimelineProps) {
   const steps = mech.steps;
+  const total = Math.max(ofSteps ?? 0, steps.length);
   const startForms = mech.startForms !== undefined && mech.startForms.length > 1 ? mech.startForms : null;
   const pre = teach !== undefined && !reducedMotion ? PRE_MS : 0;
   const tl = useMemo(() => buildTimeline(steps, startForms === null ? 0 : LEAD_MS, pre), [steps, startForms, pre]);
@@ -254,7 +290,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
   const storedSpeed = useSyncExternalStore(playerSpeedSetting.subscribe, playerSpeedSetting.getSnapshot, playerSpeedSetting.getSnapshot);
   // Each molecule moves as little as it can between steps (no turning or swapping sides mid-glide), and a
   // by-product that has left (a spent water) fades out instead of lingering.
-  const scenes = useMemo(() => buildMechanismScenes(steps), [steps]);
+  const scenes = useMemo(() => buildMechanismScenes(steps, teach !== undefined), [steps, teach !== undefined]);
   const [state, setState] = useState<PlayerState>(() => {
     const first = initialPlayer(reducedMotion, storedSpeed);
     const seg = tl.segments[Math.min(Math.max(0, startAt), tl.segments.length - 1)];
@@ -267,8 +303,28 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
     playerSpeedSetting.set(sp);
     setState((s) => setSpeed(s, sp));
   };
-  const [nearBottom, setNearBottom] = useState(false);
+  // The video bar wakes on any pointer move over the stage and on a tap, and sleeps after a still moment, the way
+  // a video site's does (22 Dec critic: it woke only in a 72 px strip, and never for a finger).
+  const [awake, setAwake] = useState(false);
+  const [overBar, setOverBar] = useState(false);
   const [focusIn, setFocusIn] = useState(false);
+  const sleepTimer = useRef<number | null>(null);
+  const wake = () => {
+    setAwake(true);
+    if (sleepTimer.current !== null) window.clearTimeout(sleepTimer.current);
+    sleepTimer.current = window.setTimeout(() => setAwake(false), VIDEO_BAR_STILL_MS);
+  };
+  const sleepNow = () => {
+    if (sleepTimer.current !== null) window.clearTimeout(sleepTimer.current);
+    sleepTimer.current = null;
+    setAwake(false);
+  };
+  useEffect(
+    () => () => {
+      if (sleepTimer.current !== null) window.clearTimeout(sleepTimer.current);
+    },
+    [],
+  );
   const [canvasRef, size] = useElementSize<HTMLDivElement>({ w: 358, h: 300 });
   // The camera. The whole step when it fits at a readable size; otherwise (a phone, a step with
   // a spare reagent across the bench) only the species the arrows touch, bystanders cut at the edge.
@@ -311,15 +367,21 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
       if (e.key === " " && tag !== "BUTTON" && tag !== "INPUT") {
         e.preventDefault();
         setState((s) => togglePlay(tl, s));
-      } else if (e.key === "ArrowRight" && tag !== "INPUT") {
+      } else if (e.key === "ArrowRight" && (tag !== "INPUT" || fromScrubber(e.target))) {
+        // On the scrubber too: its own arrow keys moved 10 ms (24 Dec critic).
         e.preventDefault();
         setState((s) => nextStep(tl, s));
-      } else if (e.key === "ArrowLeft" && tag !== "INPUT") {
+      } else if (e.key === "ArrowLeft" && (tag !== "INPUT" || fromScrubber(e.target))) {
         e.preventDefault();
         setState((s) => prevStep(tl, s));
       } else if (tag !== "INPUT" && !e.altKey && !e.ctrlKey && !e.metaKey && speedForKey(e.key) !== null) {
         e.preventDefault();
         const sp = speedForKey(e.key)!;
+        playerSpeedSetting.set(sp);
+        setState((s) => setSpeed(s, sp));
+      } else if (tag !== "INPUT" && !e.altKey && !e.ctrlKey && !e.metaKey && speedStepForKey(e.key, playerSpeedSetting.getSnapshot()) !== null) {
+        e.preventDefault();
+        const sp = speedStepForKey(e.key, playerSpeedSetting.getSnapshot())!;
         playerSpeedSetting.set(sp);
         setState((s) => setSpeed(s, sp));
       }
@@ -337,10 +399,14 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
   const lead = inLead(tl, state.t);
   const shownProgress = displayProgress(frame.progress, reducedMotion, lead);
   // The camera moves on a still picture, before the arrows start to draw (PHASE.drawFrom).
+  // With a count-first beat the camera moves DURING the beat instead, so a reagent that joins at this step is in
+  // the frame while its atoms are numbered (22 Dec: H3O+ arrived half under the control bar, outside the old frame).
+  const beatForCamera = pre > 0 ? preAt(tl, state.t) : null;
+  const cameraK = pre > 0 ? (beatForCamera === null ? 1 : smoothstep(0, 0.45, beatForCamera)) : smoothstep(0, PHASE.drawFrom, frame.progress);
   const camera: Box =
     reducedMotion || frame.index === 0
       ? boxes[frame.index]!
-      : lerpBox(boxes[frame.index - 1]!, boxes[frame.index]!, smoothstep(0, PHASE.drawFrom, frame.progress));
+      : lerpBox(boxes[frame.index - 1]!, boxes[frame.index]!, cameraK);
   // The start forms card shows in the lead and through step 1, and comes back whenever step 1 is replayed.
   const showStart = startForms !== null && frame.index === 0 && (lead || frame.progress < 1);
   const atEnd = frame.progress >= 1;
@@ -361,7 +427,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
       beatOpacity: settle,
     };
   }, [teach, reducedMotion, tl, state.t, frame.index, frame.progress]);
-  const barShown = !video || !state.playing || nearBottom || focusIn;
+  const barShown = !video || videoBarShown({ playing: state.playing, awake, overBar, focusIn });
   const caption = (
     <div className="rxw-mp-caption" aria-live="polite">
       {lead ? (
@@ -372,7 +438,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
       ) : (
         <>
           <p className="rxw-mp-caption__kicker">
-            Step {frame.index + 1} of {steps.length} · {kindWords(step.kind)}
+            Step {frame.index + 1} of {total} · {kindWords(step.kind)}
           </p>
           <p className="rxw-mp-caption__text">{step.caption}</p>
         </>
@@ -387,18 +453,56 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
         onPointerMove={
           video
             ? (e) => {
-                const r = e.currentTarget.getBoundingClientRect();
-                setNearBottom(r.bottom - e.clientY <= VIDEO_BAR_ZONE_PX + (barShown ? 120 : 0));
+                // A finger's own move events come with its tap, which is handled below.
+                if (e.pointerType === "mouse") wake();
               }
             : undefined
         }
-        onPointerLeave={video ? () => setNearBottom(false) : undefined}
-        onFocus={video ? () => setFocusIn(true) : undefined}
+        onPointerLeave={
+          video
+            ? (e) => {
+                if (e.pointerType === "mouse") sleepNow();
+              }
+            : undefined
+        }
+        onPointerUp={
+          video
+            ? (e) => {
+                if (e.pointerType === "mouse") return;
+                // A tap on the drawing brings the bar up, and a second tap puts it away. A tap on the bar or the
+                // speed pill is that control's own, and keeps the bar up.
+                const onControl = (e.target as HTMLElement).closest(".rxw-mp-controls, .rxw-mp-speedpill") !== null;
+                if (onControl || !barShown) wake();
+                else if (state.playing) sleepNow();
+              }
+            : undefined
+        }
+        onFocus={
+          video
+            ? (e) => {
+                // Only focus that came from the keyboard holds the bar up: a tapped button keeps focus for good,
+                // and the bar then never left a phone screen.
+                if ((e.target as HTMLElement).matches?.(":focus-visible")) setFocusIn(true);
+              }
+            : undefined
+        }
         onBlur={video ? () => setFocusIn(false) : undefined}
       >
         {video ? <SpeedPill speed={state.speed} onSpeed={chooseSpeed} className="rxw-mp-speedpill--corner" /> : null}
         {video ? caption : null}
-        <div className="rxw-mp-canvas" ref={canvasRef} style={{ height: canvasH, marginBottom: video ? VIDEO_BAR_ROOM_PX : undefined }}>
+        <div
+          className="rxw-mp-canvas"
+          ref={canvasRef}
+          style={{ height: canvasH, marginBottom: video ? VIDEO_BAR_ROOM_PX : undefined }}
+          onClick={
+            video
+              ? (e) => {
+                  // A mouse click on the picture plays or pauses, as on a video. A finger's tap shows the bar instead.
+                  if ((e.nativeEvent as PointerEvent).pointerType === "mouse") setState((s) => togglePlay(tl, s));
+                }
+              : undefined
+          }
+        >
           <SkeletalStep
             marks={marks}
             scene={scenes[frame.index]!}
@@ -415,7 +519,15 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
         {video ? null : caption}
         {mech.note !== undefined ? <p className="rxw-mp-note">{mech.note}</p> : null}
         {video ? (
-          <div className="rxw-mp-controls rxw-mp-controls--video" data-shown={barShown ? "" : undefined} aria-hidden={barShown ? undefined : true}>
+          <div
+            className="rxw-mp-controls rxw-mp-controls--video"
+            data-shown={barShown ? "" : undefined}
+            aria-hidden={barShown ? undefined : true}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setOverBar(true);
+            }}
+            onPointerLeave={() => setOverBar(false)}
+          >
             {controls()}
           </div>
         ) : null}
@@ -434,6 +546,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
   function controls() {
     return (
       <>
+        <div className="rxw-mp-scrubwrap">
         <input
           className="rxw-mp-scrub"
           type="range"
@@ -442,13 +555,21 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
           step={10}
           value={Math.round(state.t)}
           aria-label="Scrub through the mechanism"
-          aria-valuetext={`Step ${frame.index + 1} of ${steps.length}`}
+          aria-valuetext={`Step ${frame.index + 1} of ${total}`}
           onChange={(e) => {
             // Read now: the event's target is gone by the time a state updater runs.
             const t = Number(e.currentTarget.value);
             setState((s) => seek(tl, s, t));
           }}
         />
+        {video
+          ? // Chapter ticks: where each step after the first begins, on the scrubber itself.
+            tl.segments.slice(1).map((seg, i) => (
+              <span key={i} className="rxw-mp-tick" data-done={state.t >= seg.start ? "" : undefined} style={{ "--at": seg.start / Math.max(1, tl.total) } as CSSProperties} aria-hidden />
+            ))
+          : null}
+        </div>
+        {video ? null : (
         <div className="rxw-mp-steps" role="group" aria-label="Steps">
           {startForms !== null ? (
             <button
@@ -475,6 +596,7 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
             </button>
           ))}
         </div>
+        )}
         <div className="rxw-mp-keys">
           <button type="button" className="ct-btn ct-btn--white rxw-mp-key" aria-label="Previous step" onClick={() => setState((s) => prevStep(tl, s))}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
@@ -503,7 +625,18 @@ export function MechanismTimeline({ mech, reducedMotion, startAt = 0, teach, vid
               <path d="M18 5 V19 M5 5 L15 12 L5 19 Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
             </svg>
           </button>
-          {video ? null : <SpeedPill speed={state.speed} onSpeed={chooseSpeed} />}
+          {video ? (
+            <p className="rxw-mp-readout">
+              <span className="rxw-mp-readout__step">
+                Step {frame.index + 1} of {total}
+              </span>
+              <span className="rxw-mp-readout__time">
+                {clockText(state.t)} / {clockText(tl.total)}
+              </span>
+            </p>
+          ) : (
+            <SpeedPill speed={state.speed} onSpeed={chooseSpeed} />
+          )}
         </div>
       </>
     );

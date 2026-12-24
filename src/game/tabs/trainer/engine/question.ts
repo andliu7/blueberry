@@ -18,6 +18,7 @@
 import type { CauseId, MechanismRoute, MechanismStep } from "@blueberry/chem-core";
 import type { LayoutHints } from "../../../render/layout/layout";
 import type { SymmetryClasses } from "../equivalence";
+import type { TrainerDistractor } from "../distractors";
 
 /** A polar bond to mark: delta plus on `pos`, delta minus on `neg` (atom ids). Generated, never typed. */
 export interface PolarBond {
@@ -91,6 +92,11 @@ export interface TrainerQuestionStep {
   readonly polar?: readonly PolarBond[];
   /** Wedges and hashes at the start and end of this step, from the generator (RDKit). Only the sandbox sets them. */
   readonly stereo?: StepStereo;
+  /**
+   * Known wrong moves on this step, each the bond (two atom ids) a wrong arrow would make, with the answer sheet's
+   * words. Only the sandbox sets them (the Michael's 1,2-addition, 24 Dec critic).
+   */
+  readonly mistakes?: readonly ({ readonly between: readonly [string, string] } & TrainerDistractor)[];
 }
 
 /** A wedge (toward the reader) or hash (away) on the bond a-b, narrow end at `centre`, the stereocentre. */

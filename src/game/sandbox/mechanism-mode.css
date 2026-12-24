@@ -128,7 +128,7 @@
   font-weight: 800;
 }
 
-/* Start on the left, the 3-D product on the right; stacked on a phone, product first so the goal is seen. */
+/* Start and the buttons on the left, the 3-D product on the right; stacked on a phone, start and buttons first. */
 .mch-stage {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -139,9 +139,26 @@
   .mch-stage {
     grid-template-columns: minmax(0, 1fr);
   }
-  .mch-product {
-    order: -1;
-  }
+}
+.mch-first {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.mch-start__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mch-start__top .mch-label,
+.mch-start__top .mch-legend {
+  margin: 0;
+}
+.mch-rxnarrow {
+  flex: none;
 }
 .mch-label {
   margin: 0 0 4px;
@@ -165,15 +182,6 @@
   gap: 8px;
   margin: 6px 0 0;
   font-weight: 800;
-}
-.mch-reagent::after {
-  content: "";
-  display: inline-block;
-  width: 48px;
-  height: 2px;
-  margin-left: 10px;
-  vertical-align: middle;
-  background: currentColor;
 }
 .mch-cond {
   font-weight: 600;
@@ -217,15 +225,115 @@
   color: var(--bb-muted-foreground);
 }
 
-/* Desktop: the actions ride the bottom of the screen, so Push the arrows is
-   never below the fold (it was at 1440 by 900). A phone keeps them in the flow,
-   clear of the tab bar. */
-@media (min-width: 721px) {
+/* The actions sit in the first column under the Start card, in the flow: as a bar stuck to the bottom they covered
+   the 3-D model's zoom and Reset keys (22 Dec critic). The Start card's height follows the screen so they stay in view. */
+@media (max-width: 720px) {
   .mch-actions {
-    position: sticky;
-    bottom: 12px;
-    z-index: 5;
-    box-shadow: 0 6px 24px color-mix(in srgb, var(--bb-foreground) 14%, transparent);
+    padding: 12px;
+    gap: 8px;
+  }
+  .mch-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mch-buttons > * {
+    min-width: 0;
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .mch-head__title {
+    font-size: 1.1rem;
+  }
+}
+
+/* A small drawing of the starting materials on each list row. */
+.mch-row__draw {
+  flex: none;
+  display: block;
+  width: 148px;
+  height: 84px;
+  border-radius: 10px;
+  background: var(--workbench, var(--bb-card));
+  border: 2px solid var(--bb-border);
+  overflow: hidden;
+}
+@media (max-width: 420px) {
+  .mch-row__draw {
+    width: 112px;
+    height: 64px;
+  }
+  .mch-row__draw svg {
+    width: 112px;
+    height: 64px;
+  }
+}
+
+/* The goal, in view while drawing: a chip in the drawing screen's header, a panel beside the column when there is room. */
+.mch-goal {
+  position: relative;
+  flex: none;
+}
+.mch-goal__chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 2px solid var(--bb-border);
+  background: var(--workbench, var(--bb-card));
+  color: var(--bb-foreground);
+  cursor: pointer;
+}
+.mch-goal__chip:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.mch-goal__word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bb-muted-foreground);
+}
+.mch-goal__panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: 292px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 2px solid var(--bb-border);
+  background: var(--workbench, var(--bb-card));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+.mch-goal__panel[data-open] {
+  display: block;
+}
+.mch-goal__cond {
+  margin: 4px 0 0;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--bb-muted-foreground);
+}
+/* Room beside the 576 px drawing column: the goal stands there the whole time, so the chip is not needed. */
+@media (min-width: 1240px) {
+  .mch-goal__chip {
+    display: none;
+  }
+  .mch-goal__panel {
+    display: block;
+    position: fixed;
+    top: 96px;
+    right: auto;
+    left: calc(50% + 304px);
+    box-shadow: none;
   }
 }
 
@@ -281,4 +389,17 @@
 .mch-views button:focus-visible {
   outline: 3px solid var(--bb-ring);
   outline-offset: 2px;
+}
+
+/* After a won step the player's header offers the next step, so getting on takes one tap (24 Dec critic). */
+.mch-player__next {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The N of SN1, SN2: a real subscript, small and low, not the Unicode glyph the display font drew as a dot. */
+.mch-sub {
+  font-size: 0.68em;
+  vertical-align: -0.28em;
+  line-height: 0;
 }

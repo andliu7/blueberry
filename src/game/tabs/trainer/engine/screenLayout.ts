@@ -58,7 +58,17 @@ export type SceneSide = "from" | "to";
  * ring further out (+13 px, where HydrogenArc puts its letters), so the two
  * kinds never share a circle.
  */
-export function annotateScene(scene: StepScene, side: SceneSide): ReadonlyMap<AtomId, AtomAnnotations> {
+/**
+ * Which side of its letter an atom's hydrogens are written on in a skeletal drawing: the right ("OH"), unless its
+ * bonds leave to the right, when they go on the left ("HO-"). Angles are scene angles (y up). Pure.
+ */
+export function writtenHOnLeft(bondAngles: readonly number[], hydrogens = 1): boolean {
+  // Alone on the page: hydroxide is "OH", water and ammonia keep their usual "H₂O", "H₃N".
+  if (bondAngles.length === 0) return hydrogens >= 2;
+  return bondAngles.reduce((sum, a) => sum + Math.cos(a), 0) > 0.2;
+}
+
+export function annotateScene(scene: StepScene, side: SceneSide, writtenH = false): ReadonlyMap<AtomId, AtomAnnotations> {
   const out = new Map<AtomId, AtomAnnotations>();
   const posOf = (id: AtomId) => {
     const atom = scene.atoms.find((candidate) => candidate.id === id);
@@ -85,10 +95,14 @@ export function annotateScene(scene: StepScene, side: SceneSide): ReadonlyMap<At
       bondAngles.push(Math.atan2(other.y - here.y, other.x - here.x));
     }
     const r = atomRadius(atom.element);
+    // Skeletal: the hydrogens are letters beside the atom's own letter ("OH"), not glyphs on the rim, so that side
+    // is closed to lone pairs the way a bond is. Hydroxide's pair used to sit left of the H of "HO" and read as
+    // hydrogen's (22 Dec critic).
+    const written = writtenH && hydrogenCount > 0 && (atom.element !== "C" || lonePairCount > 0);
     const placement = placeAnnotations({
       centre: { x: here.x, y: here.y },
-      bondAngles,
-      hydrogenCount,
+      bondAngles: written ? [...bondAngles, writtenHOnLeft(bondAngles, hydrogenCount) ? Math.PI : 0] : bondAngles,
+      hydrogenCount: written ? 0 : hydrogenCount,
       lonePairCount,
       radius: (r + 7) / PX,
       hydrogenRadius: (r + 13) / PX,

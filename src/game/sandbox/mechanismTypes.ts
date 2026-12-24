@@ -36,6 +36,17 @@ export interface SandboxStep extends WheelStep {
   readonly polar: readonly PolarMark[];
   /** The cation's two ways out (Sn1 against E1). The step itself is the favoured route. */
   readonly fork?: SandboxFork;
+  /** Known wrong moves on this step (gen_mechanisms.py Mistake): the bond each would make, and the sheet's words. */
+  readonly mistakes?: readonly StepMistake[];
+}
+
+/** A wrong move students are known to make, matched on the bond the arrow would make, whatever it starts from. */
+export interface StepMistake {
+  readonly between: readonly [string, string];
+  readonly headline: string;
+  readonly what: string;
+  readonly why: string;
+  readonly lookAt: string;
 }
 
 export interface SandboxFork {
@@ -55,13 +66,23 @@ export interface SandboxRoute {
   readonly step: SandboxStep;
 }
 
+/** The product as a 3-D model (RDKit ETKDGv3 then MMFF, centred, every H included), for a reaction outside the reaction table. */
+export interface Product3D {
+  readonly smiles: string;
+  readonly atoms: readonly { readonly el: string; readonly x: number; readonly y: number; readonly z: number }[];
+  readonly bonds: readonly { readonly a: number; readonly b: number; readonly order: 1 | 1.5 | 2 | 3 }[];
+}
+
 export interface SandboxMechanism {
   /** The route segment: #/app/sandbox/mechanism/<id>. */
   readonly id: string;
   /** The name chip: "Sₙ1". */
   readonly name: string;
   readonly longName: string;
-  readonly family: "sn1" | "sn2" | "e1" | "e2";
+  /** The four free families of unit 0 group the list; later units carry the reaction's own family word. */
+  readonly family: string;
+  /** The course unit the reaction belongs to (0 is Orgo I carried over). The list groups by it. */
+  readonly unit: number;
   readonly title: string;
   readonly brief: string;
   /** How a chemist writes the reagent, over the arrow: "NaOH". */
@@ -69,8 +90,11 @@ export interface SandboxMechanism {
   /** Conditions under the arrow, or "" when there are none to state. */
   readonly conditions: string;
   readonly successLine: string;
-  /** The row in the sandbox reaction table that the 3-D product comes from. */
-  readonly productRef: { readonly pair: string; readonly family: Family };
+  /** The row in the sandbox reaction table that the 3-D product comes from. Absent for a reaction outside that table. */
+  readonly productRef?: { readonly pair: string; readonly family: Family };
+  /** Outside the reaction table: the reaction catalogue row the product was checked against, and the product's 3-D model. */
+  readonly catalogue?: string;
+  readonly product3d?: Product3D;
   readonly pathwayNodes: readonly string[];
   readonly sourceRef: string;
   readonly review: "standard" | "chemist_checked";

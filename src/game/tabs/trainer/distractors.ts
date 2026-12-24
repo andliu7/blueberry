@@ -170,6 +170,20 @@ export function authoredDistractors(): readonly TrainerDistractor[] {
   return Object.values(DISTRACTORS_BY_STEP).flatMap((table) => Object.values(table));
 }
 
+/**
+ * A step's own known mistake for an arrow (the sandbox's generated ones): the arrow lands between the two atoms the
+ * wrong move would bond, whatever it starts from. Null when none matches.
+ */
+export function matchStepMistake(
+  mistakes: readonly ({ readonly between: readonly [string, string] } & TrainerDistractor)[] | undefined,
+  arrow: ElectronFlowArrow,
+): TrainerDistractor | null {
+  if (mistakes === undefined || arrow.sink.kind === "atom") return null;
+  const key = [...arrow.sink.atomIds].sort().join("+");
+  const hit = mistakes.find((m) => [...m.between].sort().join("+") === key);
+  return hit === undefined ? null : { headline: hit.headline, what: hit.what, why: hit.why, lookAt: hit.lookAt };
+}
+
 /** The authored distractor for an arrow, or null when no one anticipated it. */
 export function matchDistractor(step: MechanismStep, arrow: ElectronFlowArrow): TrainerDistractor | null {
   return DISTRACTORS_BY_STEP[step.id]?.[arrowKey(arrow)] ?? null;

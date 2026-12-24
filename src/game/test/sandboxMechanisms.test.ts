@@ -379,9 +379,9 @@ describe("the count-first beat", () => {
 describe("data the screen leans on", () => {
   it("every product reference resolves in the sandbox reaction table, and every lesson node exists", () => {
     for (const m of MECHANISMS_U0) {
-      const pair = REACTION_TABLE.pairs.find((p) => p.id === m.productRef.pair);
+      const pair = REACTION_TABLE.pairs.find((p) => p.id === m.productRef!.pair);
       expect(pair, m.id).toBeDefined();
-      expect(pair!.outcomes.some((o) => o.family === m.productRef.family), m.id).toBe(true);
+      expect(pair!.outcomes.some((o) => o.family === m.productRef!.family), m.id).toBe(true);
       for (const node of m.pathwayNodes) expect(pathwayNode(node), `${m.id} ${node}`).not.toBeNull();
     }
   });

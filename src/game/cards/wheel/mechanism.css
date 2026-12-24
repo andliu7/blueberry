@@ -585,3 +585,43 @@ html[data-motion="reduced"] .rxw-mp-res {
   border-bottom: 2px solid var(--bb-border);
   padding-right: 84px;
 }
+
+/* The video bar's scrubber: chapter ticks where each step begins, and a step and time readout beside the keys. */
+.rxw-mp-scrubwrap {
+  position: relative;
+  display: flex;
+}
+.rxw-mp-tick {
+  position: absolute;
+  /* A range input's thumb stops half its width short of each end. */
+  left: calc(8px + (100% - 16px) * var(--at));
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  margin: -7px 0 0 -1.5px;
+  border-radius: 2px;
+  background: var(--bb-card);
+  box-shadow: 0 0 0 1px var(--bb-muted-foreground);
+  pointer-events: none;
+}
+.rxw-mp-tick[data-done] {
+  box-shadow: 0 0 0 1px var(--rxw-mp-fam);
+}
+.rxw-mp-readout {
+  margin: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.rxw-mp-readout__time {
+  font-size: 0.8rem;
+  color: var(--bb-muted-foreground);
+}
+.rxw-mp-stage--video .rxw-mp-canvas {
+  cursor: pointer;
+}

@@ -16,7 +16,7 @@ import { questionFromMechanism } from "../sandbox/mechanismQuestion";
 import { endBox } from "../sandbox/MechanismMode";
 import { SkeletalStep } from "../cards/wheel/SkeletalStep";
 import { buildMechanismScenes, FILL_MAX_BOND_PX, padBox } from "../cards/wheel/skeletalScene";
-import { arrangeForStage, chooseArrangement, fillViewBox, hintBondLength, STAGE_PHONE_MAX_BOND_PX, stageMaxBondPx } from "../tabs/trainer/engine/stageArrange";
+import { arrangeForStage, arrowPartners, chooseArrangement, fillViewBox, hintBondLength, STAGE_PHONE_MAX_BOND_PX, stageMaxBondPx } from "../tabs/trainer/engine/stageArrange";
 import { TrainerScreen } from "../tabs/trainer/engine/TrainerScreen";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -40,10 +40,22 @@ function bondLengths(entry: typeof first, hints: typeof first.fromHints): Map<st
 }
 
 describe("the filled drawing stage", () => {
-  it("stacks the substrate over the cyanide on a phone and a desktop, so the drawing grows", () => {
+  it("stacks molecules that are not about to react (an SN1's waters under its bromide), so the drawing grows", () => {
+    const sn1 = questionFromMechanism(MECHANISMS_U0.find((m) => m.id === "sn1-tert-butyl-bromide-water")!).steps[0]!;
     for (const stage of [PHONE, DESKTOP]) {
-      const { arrangement } = chooseArrangement(first.step.from, first.fromHints, stage);
+      const { arrangement } = chooseArrangement(sn1.step.from, sn1.fromHints, stage, arrowPartners(sn1.step.from, sn1.step.arrows));
       expect(arrangement).not.toBe("row");
+    }
+  });
+
+  it("keeps two molecules that are about to react as the generator posed them: the cyanide stays at the back of the carbon", () => {
+    // 22 Dec: stacking the cyanide under the bromide turned the back-side attack into a front-side picture.
+    const partners = arrowPartners(first.step.from, first.step.arrows);
+    expect(partners.length).toBeGreaterThan(0);
+    for (const stage of [PHONE, DESKTOP]) {
+      const arranged = arrangeForStage(first.step.from, first.step.to, first.fromHints, first.toHints, stage, partners);
+      expect(arranged.arrangement).toBe("row");
+      expect(arranged.fromHints).toEqual(first.fromHints);
     }
   });
 
@@ -79,7 +91,7 @@ afterEach(() => {
 });
 
 describe("the drawing canvas shows the stereocentre", () => {
-  it("the sandbox's SN2 canvas draws the wedge, on the methyl, never on the H", () => {
+  it("the sandbox's SN2 canvas draws the stereocentre's mark, on a carbon, never on the H", () => {
     const container = document.createElement("div");
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -87,10 +99,12 @@ describe("the drawing canvas shows the stereocentre", () => {
     act(() => {
       root.render(createElement(TrainerScreen, { question, onExit: () => undefined, reducedMotion: true, curvedArrows: true, skeletal: true, fill: true, recordMistakes: false }));
     });
-    const wedges = container.querySelectorAll('svg.push-skeletal [data-stereo="wedge"]');
-    expect(wedges.length).toBe(1);
-    expect(container.querySelectorAll('svg.push-skeletal [data-stereo="hash"]').length).toBe(0);
     const marks = first.stereo!;
+    // One mark at the start, of the kind the generator chose with RDKit (a wedge or a hash), and not the other kind.
+    const kind = marks.from[0]!.kind;
+    const otherKind = kind === "wedge" ? "hash" : "wedge";
+    expect(container.querySelectorAll(`svg.push-skeletal [data-stereo="${kind}"]`).length).toBe(1);
+    expect(container.querySelectorAll(`svg.push-skeletal [data-stereo="${otherKind}"]`).length).toBe(0);
     const atoms = new Map(first.step.from.members.flatMap((m) => m.species.atoms).map((a) => [a.id as string, a]));
     for (const mark of [...marks.from, ...marks.to]) {
       const far = mark.centre === mark.a ? mark.b : mark.a;

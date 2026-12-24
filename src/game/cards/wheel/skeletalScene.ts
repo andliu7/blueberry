@@ -263,9 +263,11 @@ export function spentAtoms(steps: readonly { readonly from: GenState; readonly t
 /** Every step's scene, as the player draws them: steady placements, then spent by-products marked. */
 export function buildMechanismScenes(
   steps: readonly { readonly from: GenState; readonly to: GenState; readonly arrows: readonly GenArrow[] }[],
+  /** The sandbox trainer's data sets the next step's partner down beside its molecule during this step; follow that. */
+  followPoses = false,
 ): SkeletalScene[] {
   const unit = medianBondLength(steps.flatMap((s) => [s.from, s.to]));
-  const steady = steadyStates(steps, unit);
+  const steady = steadyStates(steps, unit, followPoses);
   const spent = spentAtoms(steps);
   return steps.map((s, i) => buildSkeletalScene(steady[i]!.from, steady[i]!.to, s.arrows, i === 0 ? undefined : steady[i - 1]!.to, unit, spent[i]));
 }
@@ -412,12 +414,13 @@ function withPositions(st: GenState, at: (id: string, a: GenAtom) => XY): GenSta
 export function steadyStates<S extends { readonly from: GenState; readonly to: GenState; readonly arrows?: readonly GenArrow[] }>(
   steps: readonly S[],
   unit: number,
+  followPoses = false,
 ): { from: GenState; to: GenState }[] {
   const u = unit > 0 ? unit : 1;
   const out: { from: GenState; to: GenState }[] = [];
   let disp = new Map<string, XY>();
   let prevArrows: readonly GenArrow[] = [];
-  for (const step of steps) {
+  for (const [stepIndex, step] of steps.entries()) {
     // From: atoms already drawn stay put; new arrivals keep their place relative to them.
     const known = step.from.species.flatMap((sp) => sp.atoms.filter((a) => disp.has(a.id)));
     const g = rigidFit(
@@ -451,6 +454,43 @@ export function steadyStates<S extends { readonly from: GenState; readonly to: G
       );
       return sp.atoms.map((a) => ({ id: a.id, ...f(a) }));
     });
+    // 22 Dec: the sandbox generator sets the NEXT step's partner down beside the molecule it will react with, facing
+    // it (gen_mechanisms.py, pose_partners), by moving a molecule this step does not touch. Fitting every molecule
+    // back onto where it was threw that away, and a Claisen's attack arrow crossed half the stage. So a molecule
+    // this step's arrows leave alone, which the next step's arrows join to one they did work on, takes the place
+    // the data gives it relative to that partner.
+    const next = followPoses ? steps[stepIndex + 1] : undefined;
+    if (next !== undefined) {
+      const touched = new Set<string>();
+      for (const ar of step.arrows ?? []) {
+        const e = arrowEnds(ar);
+        for (const id of [...e.src, ...e.snk]) touched.add(id);
+      }
+      const spIndex = new Map<string, number>();
+      step.to.species.forEach((sp, i) => sp.atoms.forEach((a) => spIndex.set(a.id, i)));
+      const done = new Set<number>();
+      for (const ar of next.arrows ?? []) {
+        const e = arrowEnds(ar);
+        for (const s of e.src) {
+          for (const t of e.snk) {
+            const si = spIndex.get(s);
+            const ti = spIndex.get(t);
+            if (si === undefined || ti === undefined || si === ti) continue;
+            const busy = (i: number) => step.to.species[i]!.atoms.some((a) => touched.has(a.id));
+            if (busy(si) === busy(ti)) continue;
+            const mover = busy(si) ? ti : si;
+            const anchor = busy(si) ? si : ti;
+            if (done.has(mover) || step.to.species[anchor]!.atoms.length < 2) continue;
+            done.add(mover);
+            const fit = rigidFit(
+              step.to.species[anchor]!.atoms.map((a) => ({ x: a.x, y: a.y })),
+              placed[anchor]!.map((v) => ({ x: v.x, y: v.y })),
+            );
+            placed[mover] = step.to.species[mover]!.atoms.map((a) => ({ id: a.id, ...fit(a) }));
+          }
+        }
+      }
+    }
     // Ease apart molecules that would end on top of each other; the smaller one moves.
     for (let pass = 0; pass < 8; pass += 1) {
       let moved = false;
@@ -814,12 +854,25 @@ export const FILL_MAX_FONT_PX = 26;
  */
 export function fillCamera(scenes: readonly SkeletalScene[], widthPx: number, heightPx: number): { boxes: Box[]; heightPx: number; maxBondPx: number; maxFontPx: number } {
   const h = Math.max(200, Math.round(heightPx));
-  const maxBondPx = widthPx < 600 ? FILL_MAX_BOND_PX.phone : FILL_MAX_BOND_PX.wide;
+  const phone = widthPx < 600;
+  const maxBondPx = phone ? FILL_MAX_BOND_PX.phone : FILL_MAX_BOND_PX.wide;
+  const bondFor = (b: Box, hh: number) => Math.min(widthPx / (b.maxX - b.minX), hh / (b.maxY - b.minY), maxBondPx);
   const boxes = scenes.map((sc) => {
     const full = padBox(sc.box, 0.7);
-    return Math.min(widthPx / (full.maxX - full.minX), h / (full.maxY - full.minY)) >= MIN_READABLE_BOND_PX ? full : padBox(sc.focus, 0.7);
+    if (Math.min(widthPx / (full.maxX - full.minX), h / (full.maxY - full.minY)) < MIN_READABLE_BOND_PX) return padBox(sc.focus, 0.7);
+    // A phone's stage is tall and narrow, so a wide step is sized by the width and leaves the stage's lower half
+    // empty (24 Dec critic: 300 to 400 px of white under Michael, Robinson and Dieckmann). There the reacting
+    // species alone are framed when that draws them at least a quarter bigger.
+    if (phone) {
+      const focus = padBox(sc.focus, 0.7);
+      if (bondFor(focus, h) >= bondFor(full, h) * 1.25) return focus;
+    }
+    return full;
   });
-  return { boxes, heightPx: h, maxBondPx, maxFontPx: FILL_MAX_FONT_PX };
+  if (!phone) return { boxes, heightPx: h, maxBondPx, maxFontPx: FILL_MAX_FONT_PX };
+  // And the stage is only as tall as its tallest step needs, so the control bar sits under the molecule.
+  const need = Math.max(...boxes.map((b) => (b.maxY - b.minY) * bondFor(b, h)));
+  return { boxes, heightPx: Math.max(200, Math.min(h, Math.round(need))), maxBondPx, maxFontPx: FILL_MAX_FONT_PX };
 }
 
 // ---------------------------------------------------------------------------
@@ -834,6 +887,12 @@ export interface View {
   readonly maxBondPx?: number;
   /** Largest label size, px (default 18). The sandbox's filled stage raises it with its longer bonds. */
   readonly maxFontPx?: number;
+  /**
+   * 0 to 1: how far a molecule that joins at this step has faded in before the step's own clock starts. The sandbox
+   * trainer passes its count-first beat, so a reagent added mid-mechanism is whole (bonds, letters, charge, pairs)
+   * while its atoms are being numbered. Absent means the newcomer fades in over the step's first moments.
+   */
+  readonly enterLead?: number;
 }
 
 export interface Pt {
@@ -977,7 +1036,7 @@ export function skeletalFrame(scene: SkeletalScene, progress: number, view: View
   const chargeIn = smoothstep(PHASE.swapMid, PHASE.swapTo, t);
   const grow = smoothstep(PHASE.glideFrom, PHASE.glideTo, t);
   const fade = 1 - smoothstep(PHASE.glideFrom, PHASE.breakTo, t);
-  const enter = smoothstep(0, PHASE.drawFrom, t);
+  const enter = Math.max(smoothstep(0, PHASE.drawFrom, t), view.enterLead === undefined ? 0 : smoothstep(0, 0.3, view.enterLead));
 
   // dec04: a molecule the step's arrows never touch but that moves anyway (approach() brings the next step's
   // nucleophile next to its partner during this step) hops instead of gliding: it fades out where it was and in
@@ -1312,15 +1371,21 @@ export function skeletalFrame(scene: SkeletalScene, progress: number, view: View
     }
     // A short arrow (under the house 34 px floor) is drawn with its profile scaled as if 34 px long, which left
     // imine s3's N-H arrow a 4 px head on the phone; half as wide again keeps it readable as an arrow.
-    const w = minChord === undefined ? width : { tailPx: width.tailPx * 1.5, shoulderPx: width.shoulderPx * 1.5, headPx: width.headPx * 1.5, headLengthPx: width.headLengthPx * 1.5 };
+    // 22 Dec: on a big stage that same half-again made the head three quarters of the arrow's whole length, a blob
+    // with no shaft (C-Br onto Br, C=O onto O). The widening now only applies while the head stays under 45 percent
+    // of the chord as drawn, so a short arrow always shows a shaft and an arc.
+    const w = minChord === undefined ? width : shortArrowWidth(width, Math.hypot(to.x - from.x, to.y - from.y));
     return { id: ar.id, from, to, away: arrowAway, bow, sinkRadius, width: w, draw, opacity: arrowOpacity, electrons, ...(minChord === undefined ? {} : { minChord }) };
   });
 
   const ef = (id: string) => (edgeFade.get(id) ?? 1) * (hop.get(id) ?? 1);
   const bondById = new Map(scene.bonds.map((b) => [b.id, b]));
+  // A molecule that joins at this step fades in whole. Its letters already did; its bonds did not, so for a moment
+  // H3O+ was three bare lines, which in a skeletal drawing reads as a carbon skeleton (22 Dec critic).
+  const entering = new Set(scene.atoms.filter((a) => a.enters).map((a) => a.id));
   const fadedBonds = bonds.map((b) => {
     const sb = bondById.get(b.id)!;
-    const k = Math.min(ef(sb.a), ef(sb.b));
+    const k = Math.min(ef(sb.a), ef(sb.b)) * (entering.has(sb.a) || entering.has(sb.b) ? enter : 1);
     return k >= 1 ? b : { ...b, opacity: b.opacity * k };
   });
   const crowd = glideCrowding(scene, atoms, font, glide, s);
@@ -1357,6 +1422,15 @@ export function skeletalFrame(scene: SkeletalScene, progress: number, view: View
     return out;
   });
   return { bondPx: s, fontPx: font, atoms: fadedAtoms, bonds: crowdedBonds, arrows };
+}
+
+/** The width profile for a bond's pair onto its own atom: up to half as wide again, but the head never over 45 percent of the chord. Pure. */
+export function shortArrowWidth(width: DrawArrow["width"], chordPx: number): DrawArrow["width"] {
+  // TaperedArrow scales the whole profile by chord / FULL_PROFILE_CHORD_PX (and treats a chord under MIN_CHORD_PX as MIN_CHORD_PX).
+  const drawnScale = Math.min(1, Math.max(chordPx, MIN_CHORD_PX) / FULL_PROFILE_CHORD_PX);
+  const headAt1 = width.headLengthPx * drawnScale;
+  const k = headAt1 <= 0 ? 1 : Math.min(1.5, Math.max(0.6, (0.45 * Math.max(chordPx, 1)) / headAt1));
+  return { tailPx: width.tailPx * k, shoulderPx: width.shoulderPx * k, headPx: width.headPx * k, headLengthPx: width.headLengthPx * k };
 }
 
 // ---------------------------------------------------------------------------

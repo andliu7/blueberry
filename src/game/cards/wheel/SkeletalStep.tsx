@@ -13,6 +13,7 @@ import { mechanismColorVars } from "../../render/mechanismColors";
 import { TaperedArrow } from "../../tabs/trainer/engine/arrow/TaperedArrowSvg";
 import { taperedArrowSpinePath } from "../../tabs/trainer/engine/arrow/taperedArrow";
 import { skeletalFrame, type Box, type DrawWedge, type SkeletalScene } from "./skeletalScene";
+import { arrowRuns, markSpots } from "./markPlacement";
 
 export interface SkeletalStepProps {
   readonly scene: SkeletalScene;
@@ -90,7 +91,7 @@ export function LabelText({ text }: { readonly text: string }) {
 
 export function SkeletalStep({ scene, progress, reducedMotion, box, widthPx, heightPx, maxBondPx, maxFontPx, label, className, marks }: SkeletalStepProps) {
   const uid = useId().replace(/:/g, "");
-  const frame = skeletalFrame(scene, progress, { box, widthPx, heightPx, maxBondPx, maxFontPx });
+  const frame = skeletalFrame(scene, progress, { box, widthPx, heightPx, maxBondPx, maxFontPx, ...(marks?.beat !== undefined ? { enterLead: marks.beat } : {}) });
   const f = frame.fontPx;
   const stroke = Math.max(1.6, Math.min(2.6, frame.bondPx * 0.055));
   return (
@@ -203,7 +204,7 @@ export function SkeletalStep({ scene, progress, reducedMotion, box, widthPx, hei
               <circle key={`${ar.id}-e${i}`} className="rxw-mp-electron" cx={e.x} cy={e.y} r={Math.max(2.2, f * 0.16)} opacity={e.opacity} />
             )),
           )}
-      {marks !== undefined ? <OverMarks frame={frame} marks={marks} /> : null}
+      {marks !== undefined ? <OverMarks frame={frame} marks={marks} arrows={scene.arrows} /> : null}
     </svg>
   );
 }
@@ -233,7 +234,7 @@ function UnderMarks({ frame, marks }: { readonly frame: Frame; readonly marks: S
  * Partial charges beside their atoms (delta plus in the positive colour, delta minus in the negative), and the
  * count-first numbers landing one by one on the atoms that react.
  */
-function OverMarks({ frame, marks }: { readonly frame: Frame; readonly marks: StepMarks }) {
+function OverMarks({ frame, marks, arrows }: { readonly frame: Frame; readonly marks: StepMarks; readonly arrows: SkeletalScene["arrows"] }) {
   const f = frame.fontPx;
   const signs = new Map<string, "+" | "-">();
   for (const p of marks.polar ?? []) {
@@ -244,6 +245,8 @@ function OverMarks({ frame, marks }: { readonly frame: Frame; readonly marks: St
   const numbered = marks.numbered ?? [];
   const beat = marks.beat ?? 1;
   const beatOpacity = marks.beatOpacity ?? 1;
+  // Every mark takes a spot clear of the charge signs, lone pairs, letters and bonds (markPlacement.ts).
+  const spots = markSpots(frame, polarOpacity > 0.001 ? [...signs.keys()] : [], beatOpacity > 0.001 ? numbered : [], arrowRuns(frame, arrows));
   return (
     <g aria-hidden style={{ pointerEvents: "none" }}>
       {polarOpacity > 0.001
@@ -255,8 +258,9 @@ function OverMarks({ frame, marks }: { readonly frame: Frame; readonly marks: St
                 key={`d-${id}`}
                 className="rxw-mp-delta"
                 data-sign={sign === "+" ? "pos" : "neg"}
-                x={a.x - f * 0.55}
-                y={a.y - f * 0.75}
+                x={spots.delta.get(id)?.x ?? a.x}
+                y={spots.delta.get(id)?.y ?? a.y}
+                dy="0.33em"
                 fontSize={f * 0.72}
                 textAnchor="middle"
                 opacity={polarOpacity * a.opacity}
@@ -274,7 +278,7 @@ function OverMarks({ frame, marks }: { readonly frame: Frame; readonly marks: St
             if (a === undefined || k <= 0.001) return null;
             const r = f * 0.42;
             return (
-              <g key={`n-${id}`} className="rxw-mp-count" opacity={k * beatOpacity} transform={`translate(${a.x + f * 0.7} ${a.y + f * 0.7}) scale(${0.6 + 0.4 * k})`}>
+              <g key={`n-${id}`} className="rxw-mp-count" opacity={k * beatOpacity} transform={`translate(${spots.badge.get(id)?.x ?? a.x} ${spots.badge.get(id)?.y ?? a.y}) scale(${0.6 + 0.4 * k})`}>
                 <circle r={r} />
                 <text dy="0.35em" textAnchor="middle" fontSize={f * 0.55}>
                   {i + 1}

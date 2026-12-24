@@ -63,7 +63,7 @@ import { TaperedArrow } from "./arrow/TaperedArrowSvg";
 import "./push.css";
 import { createDragSmoother, type DragSmoother, type SmoothedArrow } from "./drag/smoothing";
 import { replayArrows, type RecordedStep } from "./screenModel";
-import { committedArrowGeometry, targetAnchorPx, type AtomAnnotations, type CommittedArrowGeometry } from "./screenLayout";
+import { committedArrowGeometry, targetAnchorPx, writtenHOnLeft, type AtomAnnotations, type CommittedArrowGeometry } from "./screenLayout";
 import { mechanismColorVars } from "../../../render/mechanismColors";
 import type { PolarBond, StepStereo, StereoBondMark } from "./question";
 import { fillViewBox, medianBondUnits, type StageSize, type ViewRect } from "./stageArrange";
@@ -490,7 +490,7 @@ export function TrainerCanvas({
         <DepthDefs />
       </defs>
 
-      {skeletal ? <SkeletalBody scene={scene} atomById={atomById} posOf={posOf} t={t} polar={polar} stereo={stereo} /> : null}
+      {skeletal ? <SkeletalBody scene={scene} atomById={atomById} posOf={posOf} t={t} polar={polar} stereo={stereo} annotations={annotations} toAnnotations={toAnnotations} /> : null}
 
       {/* Bonds, with the win's bond change on t. */}
       {skeletal ? null : (
@@ -628,7 +628,7 @@ export function TrainerCanvas({
                       <circle
                         cx={p.x}
                         cy={p.y}
-                        r={11}
+                        r={PAIR_RING_R}
                         fill={isArmed ? "var(--bb-primary)" : "none"}
                         stroke="var(--bb-primary)"
                         strokeWidth={isArmed ? 2.5 : 1.25}
@@ -1096,11 +1096,42 @@ function labelled(element: string, charge: number, lonePairs: number, degree: nu
   return charge !== 0 || lonePairs > 0 || degree === 0;
 }
 
-/** The letters for an atom: "O", "OH", "H₂O" for a free water. */
-function labelText(element: string, h: number, degree: number): string {
-  if (h <= 0) return element;
-  const hs = h === 1 ? "H" : `H${SUBSCRIPT[h] ?? h}`;
-  return degree === 0 && element === "O" ? `${hs}${element}` : `${element}${hs}`;
+/** The hydrogens written beside an atom's letter: "", "H", "H₂". */
+function hydrogenText(h: number): string {
+  return h <= 0 ? "" : h === 1 ? "H" : `H${SUBSCRIPT[h] ?? h}`;
+}
+
+/** The radius of a lone pair's grab ring on the canvas, px. */
+const PAIR_RING_R = 11;
+
+/**
+ * How far out from `c`, along the scene angle `angle` (y up), a mark of the given clearance starts clear of every
+ * point in `rings`: `base`, or further in 1 px steps, at most 30 px further. Pure, so a test reads it.
+ */
+export function clearRadius(c: Point2, angle: number, base: number, rings: readonly Point2[], need: number): number {
+  for (let r = base; r <= base + 30; r += 1) {
+    const x = c.x + r * Math.cos(-angle);
+    const y = c.y + r * Math.sin(-angle);
+    if (rings.every((p) => Math.hypot(p.x - x, p.y - y) >= need)) return r;
+  }
+  return base + 30;
+}
+
+/**
+ * The middle of the widest gap between the angles already taken round an atom (bonds, lone pairs, written
+ * hydrogens, a charge), and how wide that gap is. Scene angles, y up. With nothing taken, `prefer` and a full turn.
+ */
+export function freeAngle(taken: readonly number[], prefer: number): { readonly angle: number; readonly gap: number } {
+  if (taken.length === 0) return { angle: prefer, gap: Math.PI * 2 };
+  const TAU = Math.PI * 2;
+  const sorted = taken.map((a) => ((a % TAU) + TAU) % TAU).sort((x, y) => x - y);
+  let best = { angle: prefer, gap: -1 };
+  for (let i = 0; i < sorted.length; i += 1) {
+    const lo = sorted[i]!;
+    const hi = i + 1 < sorted.length ? sorted[i + 1]! : sorted[0]! + TAU;
+    if (hi - lo > best.gap) best = { angle: (lo + hi) / 2, gap: hi - lo };
+  }
+  return best;
 }
 
 function SkeletalBody({
@@ -1110,6 +1141,8 @@ function SkeletalBody({
   t,
   polar,
   stereo,
+  annotations,
+  toAnnotations,
 }: {
   readonly scene: StepScene;
   readonly atomById: ReadonlyMap<AtomId, SceneAtom>;
@@ -1117,6 +1150,8 @@ function SkeletalBody({
   readonly t: number;
   readonly polar: readonly PolarBond[];
   readonly stereo?: StepStereo;
+  readonly annotations: ReadonlyMap<AtomId, AtomAnnotations>;
+  readonly toAnnotations: ReadonlyMap<AtomId, AtomAnnotations>;
 }) {
   const side = t < 0.5 ? "from" : "to";
   const degree = (id: AtomId): number =>
@@ -1222,9 +1257,36 @@ function SkeletalBody({
       {scene.atoms.map((atom) => {
         const c = posOf(atom);
         const toward = smoothstep(0.35, 0.7, t);
-        const charge = (value: number, angle: number, opacity: number, key: string) => {
+        // What is already drawn round this atom, as scene angles (y up): its bonds, its lone pairs, its written
+        // hydrogens. The charge sign takes the widest gap left, then the partial charge takes the next, so neither
+        // sits on a lone pair (22 Dec critic: delta minus on Br's pairs, ethoxide's minus on a pair ring).
+        const takenOn = (which: "from" | "to"): number[] => {
+          const out: number[] = [];
+          for (const bond of scene.bonds) {
+            if (which === "from" ? bond.phase === "forming" : bond.phase === "breaking") continue;
+            const otherId = bond.a === atom.id ? bond.b : bond.b === atom.id ? bond.a : null;
+            const other = otherId === null ? undefined : atomById.get(otherId);
+            if (other === undefined) continue;
+            const q = posOf(other);
+            out.push(Math.atan2(-(q.y - c.y), q.x - c.x));
+          }
+          const bondOnly = [...out];
+          for (const slot of (which === "from" ? annotations : toAnnotations).get(atom.id)?.lonePairs ?? []) out.push(slot.angleSceneRad);
+          const hs = which === "from" ? atom.fromImplicitH : atom.toImplicitH;
+          if (hs > 0 && shownLabel(atom)) out.push(writtenHOnLeft(bondOnly, hs) ? Math.PI : 0);
+          return out;
+        };
+        const takenFrom = takenOn("from");
+        // Where this atom's pair rings are drawn, px: a sign is set out along its angle until it clears them all.
+        const ringsOn = (which: "from" | "to"): Point2[] => ((which === "from" ? annotations : toAnnotations).get(atom.id)?.lonePairs ?? []).map((slot) => slot.posPx);
+        const chargeFrom = freeAngle(takenFrom, atom.from.badgeAngle);
+        const chargeTo = freeAngle(takenOn("to"), atom.to.badgeAngle);
+        const charge = (value: number, spot: { readonly angle: number; readonly gap: number }, opacity: number, key: string) => {
           if (value === 0 || opacity <= 0.01) return null;
-          const r = shownLabel(atom) ? SKELETAL_FONT * 0.72 : 13;
+          const angle = spot.angle;
+          // A tight gap between two lone pairs: the sign steps out past their rings (24 Dec critic: ethoxide's and
+          // hydroxide's minus touched two rings even at 90 degrees apart).
+          const r = clearRadius(c, angle, (shownLabel(atom) ? SKELETAL_FONT * 0.72 : 13) + (spot.gap < 1.15 ? 14 : 0), ringsOn(key === "qf" ? "from" : "to"), PAIR_RING_R + 8.5 + 1.5);
           const x = c.x + r * Math.cos(-angle);
           const y = c.y + r * Math.sin(-angle);
           const k = 6.5;
@@ -1237,21 +1299,31 @@ function SkeletalBody({
         };
         const h = side === "from" ? atom.fromImplicitH : atom.toImplicitH;
         const sign = signs.get(atom.id);
+        const delta = freeAngle(atom.fromCharge === 0 ? takenFrom : [...takenFrom, chargeFrom.angle], atom.from.badgeAngle + Math.PI * 0.45);
+        const deltaR = clearRadius(c, delta.angle, (shownLabel(atom) ? 24 : 20) + (delta.gap < 1.3 ? 16 : 0), ringsOn("from"), PAIR_RING_R + 10);
+        // The element's own letter sits on the atom; its hydrogens are written beside it, on the side clear of its bonds.
+        const hLeft = writtenHOnLeft(takenOn(side).slice(0, degree(atom.id)), h);
+        const letterHalf = SKELETAL_FONT * 0.33 * (atom.element.length > 1 ? 1.7 : 1);
         return (
           <g key={atom.id} data-atom={atom.id}>
             {shownLabel(atom) ? (
               <text x={c.x} y={c.y} dy="0.35em" textAnchor="middle" fontSize={SKELETAL_FONT} className={`push-skel__label push-skel__ink-${atom.element}`}>
-                {labelText(atom.element, h, degree(atom.id))}
+                {atom.element}
               </text>
             ) : null}
-            {charge(atom.fromCharge, atom.from.badgeAngle, 1 - toward, "qf")}
-            {charge(atom.toCharge, atom.to.badgeAngle, toward, "qt")}
+            {shownLabel(atom) && h > 0 ? (
+              <text x={hLeft ? c.x - letterHalf : c.x + letterHalf} y={c.y} dy="0.35em" textAnchor={hLeft ? "end" : "start"} fontSize={SKELETAL_FONT} className={`push-skel__label push-skel__ink-${atom.element}`} data-written-h>
+                {hydrogenText(h)}
+              </text>
+            ) : null}
+            {charge(atom.fromCharge, chargeFrom, 1 - toward, "qf")}
+            {charge(atom.toCharge, chargeTo, toward, "qt")}
             {sign !== undefined && deltaOpacity > 0.01 ? (
               <text
                 className="push-skel__delta"
                 data-sign={sign === "+" ? "pos" : "neg"}
-                x={c.x + 22 * Math.cos(-atom.from.badgeAngle + Math.PI * 0.45)}
-                y={c.y + 22 * Math.sin(-atom.from.badgeAngle + Math.PI * 0.45)}
+                x={c.x + deltaR * Math.cos(-delta.angle)}
+                y={c.y + deltaR * Math.sin(-delta.angle)}
                 dy="0.35em"
                 textAnchor="middle"
                 fontSize={17}

@@ -15,9 +15,22 @@ import { wheelStepToMechanismStep } from "../cards/wheel/wheelSteps";
 import type { ForkRoute, StepFork, StepStereo, StereoBondMark, TrainerQuestion, TrainerQuestionStep } from "../tabs/trainer/engine/question";
 import type { SandboxMechanism, SandboxStep } from "./mechanismTypes";
 import { MECHANISMS_U0 } from "./mechanisms/u0.generated";
+import { MECHANISMS_U7 } from "./mechanisms/u7.generated";
+import { MECHANISMS_U8 } from "./mechanisms/u8.generated";
+import { MECHANISMS_U9 } from "./mechanisms/u9.generated";
 
-/** Every mechanism the sandbox has, in list order. The free four (Sn2, Sn1, E1, E2) ship in the first chunk. */
-export const SANDBOX_MECHANISMS: readonly SandboxMechanism[] = MECHANISMS_U0;
+/**
+ * Every mechanism the sandbox has, in list order: unit 0 (the free Sn2, Sn1, E1 and E2), then the course units in
+ * order. All of it loads with the Push arrows mode, which is its own lazy chunk.
+ */
+export const SANDBOX_MECHANISMS: readonly SandboxMechanism[] = [...MECHANISMS_U0, ...MECHANISMS_U7, ...MECHANISMS_U8, ...MECHANISMS_U9];
+
+/** The course's name for each unit that has a mechanism, for the list's section heads. */
+export const UNIT_NAMES: Readonly<Record<number, string>> = {
+  7: "Aldehydes and ketones",
+  8: "Carboxylic acids and derivatives",
+  9: "Enols and enolates",
+};
 
 export function findMechanism(id: string | null): SandboxMechanism | null {
   if (id === null) return null;
@@ -83,6 +96,7 @@ export function questionFromMechanism(m: SandboxMechanism): TrainerQuestion {
       symmetry: s.symmetry,
       polar: s.polar,
       ...(stepStereo(s) !== undefined ? { stereo: stepStereo(s) } : {}),
+      ...(s.mistakes !== undefined ? { mistakes: s.mistakes } : {}),
     };
   });
   return {
@@ -123,13 +137,28 @@ export function reactingAtoms(step: SandboxStep): readonly string[] {
  * The carbon an arrow is aimed at: a carbon that a lone pair or a bond pair
  * makes a NEW bond to. Coloured as the target in the count-first beat.
  * Derived from the arrows, never typed.
+ *
+ * New means the two atoms were not bonded before the step. A pair that only
+ * raises a bond's order (an O⁻ pushing back down to C=O, a C-H pair becoming
+ * the C=C of an elimination or an enolate) attacks nothing, so it rings
+ * nothing: in a Claisen's first step the ring would otherwise sit on the C=O
+ * carbon while the base is taking an H.
  */
 export function targetCarbons(step: SandboxStep): readonly string[] {
   const el = new Map<string, string>();
-  for (const sp of step.from.species) for (const a of sp.atoms) el.set(a.id, a.el);
+  const bonded = new Set<string>();
+  for (const sp of step.from.species) {
+    for (const a of sp.atoms) el.set(a.id, a.el);
+    for (const b of sp.bonds) {
+      bonded.add(`${b.a}|${b.b}`);
+      bonded.add(`${b.b}|${b.a}`);
+    }
+  }
   const out = new Set<string>();
   for (const ar of step.arrows) {
     if (!("between" in ar.sink)) continue;
+    const [x, y] = ar.sink.between;
+    if (bonded.has(`${x}|${y}`)) continue;
     const from = "lonePair" in ar.source ? [ar.source.lonePair] : ar.source.bond.slice(1).split("-").map((n) => `a${n}`);
     for (const id of ar.sink.between) if (!from.includes(id) && el.get(id) === "C") out.add(id);
   }

@@ -25,18 +25,23 @@ functions instead, so the wheel's generated file cannot move.
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from rdkit import Chem, rdBase
+from rdkit.Chem import AllChem
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_reaction_wheel as W  # noqa: E402  (prepare, seal, combine, apply_step, graph, derive_arrows, layout, writer helpers)
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "src" / "game" / "sandbox" / "mechanisms" / "u0.generated.ts"
+OUT_DIR = ROOT / "src" / "game" / "sandbox" / "mechanisms"
+OUT = OUT_DIR / "u0.generated.ts"
+CATALOGUE = ROOT / "documentation" / "designs" / "reaction-catalogue.json"
+MODEL_SEED = 0xB10B  # the sandbox's own seed for 3-D models (gen_stereo_set.py)
 # A few hundred bytes: which mechanism draws which reaction-table row, so Reactions mode can link to the arrows
 # without loading every step of every mechanism.
 INDEX_OUT = ROOT / "src" / "game" / "sandbox" / "mechanisms" / "u0.index.generated.ts"
@@ -59,12 +64,28 @@ DEPROT = W.deprotonate_oxonium().smarts
 
 
 @dataclass
+class Mistake:
+    """A wrong move students are known to make on a step, with the answer sheet's words for it. `smarts` is the wrong
+    change, run on the step's own start: the bond it would make is the arrow's target the sheet answers (whatever the
+    arrow starts from). Matched on that bond, never on prose."""
+    smarts: str
+    headline: str
+    what: str
+    why: str
+    look_at: str
+
+
+@dataclass
 class Step:
     kind: str
     smarts: str
     caption: str  # the player's line, after the step has played
     prompt: str  # the one question above the canvas while the student draws
     won_line: str | None = None
+    add: list[str] = field(default_factory=list)  # species that join the flask before this step (SMILES)
+    drop: list[str] = field(default_factory=list)  # finished by-products that leave the picture before this step
+    en_pivot: bool = False  # a cyclic step has two arrow sets; the named rule "more electronegative pivots" picks one
+    mistakes: list[Mistake] = field(default_factory=list)
 
 
 @dataclass
@@ -98,11 +119,17 @@ class Entry:
     conditions: str
     source_ref: str
     success_line: str
-    product_ref: tuple[str, str]
+    product_ref: tuple[str, str] | None
     trunk: list[Step]
     fork: Fork | None = None
     pathway_nodes: list[str] = field(default_factory=list)
     review: str = "standard"
+    unit: int = 0
+    # A reaction outside the sandbox reaction table is checked against the reaction catalogue instead
+    # (documentation/designs/reaction-catalogue.json): the row's own template, run here on `fed`, must give the
+    # product this mechanism ends at. `fed` is the row's reactants unless the entry uses other ones.
+    catalogue: str | None = None
+    fed: list[str] | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -216,10 +243,484 @@ ENTRIES = [
 ]
 
 # ---------------------------------------------------------------------------
+# Carbonyl mechanisms (units 7, 8 and 9). These reactions are not in the sandbox reaction table, so each entry names
+# its row in the reaction catalogue, and the catalogue's own template must give the product the steps end at.
+#
+# Conventions, the reaction wheel's (owner-approved 3 Dec 2026), so one reaction reads the same in both places:
+#   - an enolate is drawn with the minus on oxygen and a C=C, and attacks through that C=C;
+#   - acid is H3O+, and a proton moves in two visible steps (on from H3O+, off to water), never a hidden shuffle;
+#   - metal counter-ions (Na+) are left out, as in the Sn2 and E2 entries above.
+# Every sourceRef below was opened and read for this file (OpenStax Organic Chemistry, the text of the section and
+# its mechanism figure's description), 22 Dec 2026. Checking only; nothing is copied.
+# ---------------------------------------------------------------------------
+
+H3O = W.H3O
+H3O_OUT = W.H3O_OUT
+# Protonated ethanol, the acid catalyst of a Fischer esterification run in ethanol, and the ethanol it leaves.
+ETOH2 = "[#1:7]-[O+:8](-[#1:5])-[CH2:6]"
+ETOH2_OUT = "[O+0:8](-[#1:5])-[C:6]"
+ALKOXIDE = "[O-;$([O-]-[CX4]):8]"  # an alkoxide used as a base or a leaving group's twin
+
+# An alkoxide takes the H next to an ester C=O: the ester enolate.
+ESTER_ENOLATE = f"([CX4:9](-[#1:10])-[C:1](=[O+0:2])-[O+0;X2:3].{ALKOXIDE})>>([C:9]=[C:1](-[O-:2])-[O:3].[#1:10]-[O+0:8])"
+# The enolate's C=C attacks an ester C=O carbon (never its own): the tetrahedral intermediate.
+ENOLATE_ON_ESTER = ("([O-:1]-[C:2](-[O+0:10])=[C:3].[C;!$(C=C):4](=[O+0:5])-[O+0;X2:6]-[CX4:7])"
+                    ">>([O+0:1]=[C:2](-[O:10])-[C:3]-[C:4](-[O-:5])-[O:6]-[C:7])")
+# The O- pushes back down and an alkoxide leaves.
+COLLAPSE = "([O-:1]-[CX4:2]-[O+0;X2:4]-[CX4:5])>>([O+0:1]=[C:2].[O-:4]-[C:5])"
+# An alkoxide takes the H between a ketone C=O and an ester C=O. The minus is drawn on the ketone oxygen.
+BETWEEN_KETO_ESTER = (f"([CX4:9](-[#1:10])(-[C:1](=[O+0:2])-[#6,#0:20])-[C:11](=[O:12])-[O+0;X2:13].{ALKOXIDE})"
+                      ">>([C:9](=[C:1](-[O-:2])-[*:20])-[C:11](=[O:12])-[O:13].[#1:10]-[O+0:8])")
+# An alkoxide takes the H between two ester C=O groups (a malonate).
+BETWEEN_TWO_ESTERS = (f"([CX4:9](-[#1:10])(-[C:1](=[O+0:2])-[O+0;X2:20])-[C:11](=[O:12])-[O+0;X2:13].{ALKOXIDE})"
+                      ">>([C:9](=[C:1](-[O-:2])-[O:20])-[C:11](=[O:12])-[O:13].[#1:10]-[O+0:8])")
+# Acid workup of an enolate: the C=C takes H+ from H3O+ and the C=O comes back.
+ENOLATE_TAKES_H3O = f"([O-:1]-[C:2]=[C:3].{H3O})>>([O+0:1]=[C:2]-[C:3]-[#1:7].{H3O_OUT})"
+# 1,4 (conjugate) attack: the enolate's C=C bonds to the far carbon of C=C-C=O, and the electrons run through to O.
+MICHAEL = "([O-:1]-[C:2]=[C:3].[CH2:4]=[CH:5]-[C:6]=[O+0:7])>>([O+0:1]=[C:2]-[C:3]-[C:4]-[C:5]=[C:6]-[O-:7])"
+# The classic wrong answer to a Michael step: the enolate's carbon bonds to the C=O carbon (1,2-addition).
+MICHAEL_12 = Mistake(
+    "([O-:1]-[C:2]=[C:3].[CH2:4]=[CH:5]-[C:6]=[O+0:7])>>([O+0:1]=[C:2]-[C:3]-[C:6](-[O-:7])-[C:5]=[C:4])",
+    "That is 1,2-addition.",
+    "You bonded the enolate's carbon to the C=O carbon of the enone.",
+    "In a Michael addition the enolate adds 1,4: it bonds to the far carbon of the C=C, and the electrons run through "
+    "the C=C and the C=O onto oxygen.",
+    "The CH₂ at the end of the C=C, two carbons from the C=O. Resonance with the C=O leaves that carbon electron poor.",
+)
+
+CLAISEN_SRC = "OpenStax Organic Chemistry, 23.7 (the Claisen condensation reaction)"
+
+
+def claisen_steps(kind_of_attack: str, base_line: str, attack_caption: str, attack_prompt: str) -> list[Step]:
+    """The five steps of a Claisen condensation, as OpenStax 23.7 lists them: alpha proton off, the enolate adds,
+    ethoxide is expelled, the product is deprotonated between its two C=O groups, acid puts the proton back."""
+    return [
+        Step("proton_transfer", ESTER_ENOLATE, "Ethoxide takes an H from the carbon next to C=O. That makes the ester enolate.",
+             base_line, won_line="That is the ester enolate. Its C=C carbon is the nucleophile."),
+        Step(kind_of_attack, ENOLATE_ON_ESTER, attack_caption, attack_prompt,
+             won_line="A new C-C bond, and a carbon holding four groups with an O⁻."),
+        Step("leaving_group_departure", COLLAPSE, "The O⁻ pushes back down to C=O and ethoxide leaves.",
+             "Step 3 · This carbon holds an O⁻ and an OEt. What happens next?",
+             won_line="Ethoxide left, and the C=O is back. This is a β-keto ester."),
+        Step("proton_transfer", BETWEEN_KETO_ESTER, "Ethoxide takes the H between the two C=O groups. This step drives the reaction.",
+             "Step 4 · Ethoxide is still a base. What does it do to the β-keto ester?",
+             won_line="That enolate is very stable, which pulls the whole reaction forward."),
+        Step("proton_transfer", ENOLATE_TAKES_H3O, "Acid workup: the enolate carbon takes H⁺ from H₃O⁺.",
+             "Step 5 · Acid is added. How does the enolate become the β-keto ester?", add=["[OH3+]"], drop=["CCO"]),
+    ]
+
+
+def from_wheel(sts: list, prompts: list[str], won: list[str | None], captions: list[str | None] | None = None) -> list[Step]:
+    """Steps the reaction wheel already plays (owner-approved 3 Dec 2026), as trainer steps: the wheel's own template
+    and caption, plus the one question the student is asked and the line they read on winning the step. `captions`
+    replaces a wheel caption that fits the wheel's reaction but not this one (None keeps the wheel's)."""
+    if not len(sts) == len(prompts) == len(won):
+        fail("from_wheel: one prompt and one won line (or None) per step")
+    caps = captions if captions is not None else [None] * len(sts)
+    if len(caps) != len(sts):
+        fail("from_wheel: one caption (or None) per step")
+    return [Step(st.kind, st.smarts, c or st.caption, f"Step {k + 1} · {q}", won_line=w, add=list(st.add), drop=list(st.drop), en_pivot=st.en_pivot)
+            for k, (st, q, w, c) in enumerate(zip(sts, prompts, won, caps))]
+
+
+ACETAL_SRC = "OpenStax Organic Chemistry, 19.10 (nucleophilic addition of alcohols: acetal formation)"
+ACETAL_PROMPTS = [
+    "The acid is the catalyst. What does it do to the ketone first?",
+    "How does the alcohol react with the protonated ketone?",
+    "How does the O⁺ lose its charge?",
+    "Water has to leave. Where does H⁺ go to make that possible?",
+    "How does water leave?",
+    "The carbon is open to attack again. What adds to it now?",
+    "How does the O⁺ lose its charge?",
+]
+ACETAL_WON = [
+    "The C=O oxygen carries the plus now.",
+    "The alcohol is on, and its oxygen carries the plus.",
+    "That is the hemiacetal. In acid it keeps going.",
+    "The OH is now OH₂⁺, a good leaving group.",
+    "Water is gone, and the carbon is double bonded to an O⁺.",
+    "Two oxygens on one carbon. One proton left to lose.",
+    None,
+]
+
+# Acid hydrolysis of an ester, one proton move at a time (the same six templates the acetoacetic ester synthesis uses).
+ESTER_PROTONATE = f"([C:1](=[O+0:2])-[O+0;X2:3]-[CX4:4].{H3O})>>([C:1](=[O+:2]-[#1:7])-[O:3]-[C:4].{H3O_OUT})"
+WATER_ON_ESTER = ("([C:1](=[O+:2]-[#1:9])-[O+0;X2:3]-[CX4:10].[#1:4]-[O+0;X2:5]-[#1:6])"
+                  ">>([C:1](-[O+0:2]-[#1:9])(-[O:3]-[C:10])-[O+:5](-[#1:4])-[#1:6])")
+OR_PROTONATE = f"([C:1](-[O+0;X2:2]-[CX4:3])-[O+0:9]-[#1:10].{H3O})>>([C:1](-[O+:2](-[#1:7])-[C:3])-[O:9]-[#1:10].{H3O_OUT})"
+ALCOHOL_LEAVES = "([C:1](-[O+:2](-[#1:3])-[CX4:4])-[O+0:5]-[#1:6])>>([C:1]=[O+:5]-[#1:6].[O+0:2](-[#1:3])-[C:4])"
+
+CARBONYL = [
+    # --- Unit 7 -----------------------------------------------------------------------------------------------
+    Entry(
+        id="cyanohydrin-acetone", name="Cyanohydrin formation", long_name="Cyanide adds to a ketone, then the O⁻ takes H⁺",
+        family="cyanohydrin", unit=7, title="Acetone and HCN, cyanide catalyst",
+        brief="Two steps. Push each one; the next waits until you draw it.",
+        reactants=["CC(C)=O", "[C-]#N", "C#N"], reagent_label="HCN", conditions="HCN, NaCN (cat.)",
+        source_ref="OpenStax Organic Chemistry, 19.6 (nucleophilic addition of HCN: cyanohydrin formation)",
+        success_line="Cyanide added to the C=O carbon, and the O⁻ took H⁺ from HCN, which gave cyanide back. That is a cyanohydrin.",
+        product_ref=None, catalogue="7.5", fed=["CC(C)=O", "C#N"],
+        trunk=[
+            Step("nucleophilic_attack", "([C-:1]#[N:2].[C:3]=[O+0:4])>>([C+0:1](#[N:2])-[C:3]-[O-:4])",
+                 "The cyanide carbon's lone pair bonds to the C=O carbon, and the pi electrons go to oxygen.",
+                 "Step 1 · How does cyanide react with the ketone?",
+                 won_line="The C-C bond is made, and the oxygen carries the minus."),
+            Step("proton_transfer", "([O-:1].[#1:2]-[C:3]#[N:4])>>([O+0:1]-[#1:2].[C-:3]#[N:4])",
+                 "The O⁻ takes H⁺ from HCN, which gives cyanide back.",
+                 "Step 2 · How does the O⁻ lose its charge?"),
+        ],
+    ),
+    Entry(
+        id="hydrate-formaldehyde-water", name="Hydrate formation", long_name="Water adds to an aldehyde, acid catalyst",
+        family="hydrate", unit=7, title="Formaldehyde and water",
+        brief="Three steps. Push each one; the next waits until you draw it.",
+        reactants=["C=O", "O", "[OH3+]"], reagent_label="H₂O", conditions="H₂O, H₃O⁺ (cat.)",
+        source_ref="OpenStax Organic Chemistry, 19.5 (nucleophilic addition of H2O: hydration)",
+        success_line="Protonate, attack, deprotonate. One carbon now holds two OH groups: a hydrate. The acid came back.",
+        product_ref=None, catalogue="7.9",
+        trunk=from_wheel(W.HYDRATE_ACID,
+                         ["The acid is the catalyst. What does it do to the aldehyde first?",
+                          "How does water react with the protonated aldehyde?",
+                          "How does the O⁺ lose its charge?"],
+                         ["The C=O oxygen carries the plus now.", "Water is on, and its oxygen carries the plus.", None]),
+    ),
+    Entry(
+        id="hemiacetal-acetaldehyde-methanol", name="Hemiacetal formation", long_name="An alcohol adds to an aldehyde, acid catalyst",
+        family="hemiacetal", unit=7, title="Acetaldehyde and methanol",
+        brief="Three steps. Push each one; the next waits until you draw it.",
+        reactants=["CC=O", "CO", "[OH3+]"], reagent_label="CH₃OH", conditions="CH₃OH, H₃O⁺ (cat.)",
+        source_ref="OpenStax Organic Chemistry, 19.10 (nucleophilic addition of alcohols: acetal formation)",
+        success_line="Protonate, attack, deprotonate. One carbon now holds an OH and an OR: a hemiacetal. The acid came back.",
+        product_ref=None, catalogue="7.10",
+        trunk=[
+            Step("proton_transfer", W.protonate_carbonyl().smarts, "H₃O⁺ puts H⁺ on the C=O oxygen, so the carbon is more open to attack.",
+                 "Step 1 · The acid is the catalyst. What does it do to the aldehyde first?",
+                 won_line="The C=O oxygen carries the plus now."),
+            Step("nucleophilic_attack", W.attack_on_protonated("O", "#6", "").smarts, "A methanol lone pair bonds to the C=O carbon, and the pi electrons go to oxygen.",
+                 "Step 2 · How does methanol react with the protonated aldehyde?",
+                 won_line="Methanol is on, and its oxygen carries the plus."),
+            Step("proton_transfer", W.deprotonate_oxonium().smarts, "Water takes H⁺ off the O⁺, leaving the hemiacetal and giving the acid back.",
+                 "Step 3 · How does the O⁺ lose its charge?"),
+        ],
+    ),
+    Entry(
+        id="acetal-acetone-methanol", name="Acetal formation", long_name="Two alcohols add to a ketone and water leaves, acid catalyst",
+        family="acetal", unit=7, title="Acetone and methanol, twice",
+        brief="Seven steps. The first three make the hemiacetal; the next four swap its OH for a second OR.",
+        reactants=["CC(C)=O", "[OH3+]", "CO", "CO"], reagent_label="CH₃OH", conditions="CH₃OH (excess), H₃O⁺ (cat.)",
+        source_ref=ACETAL_SRC,
+        success_line="The hemiacetal formed, water left, and a second methanol added. One carbon now holds two OR groups: an acetal.",
+        product_ref=None, catalogue="7.11",
+        trunk=from_wheel(W.acetal_route("CO", "O", False)[1], ACETAL_PROMPTS, ACETAL_WON),
+    ),
+    Entry(
+        id="cyclic-acetal-cyclohexanone-ethylene-glycol", name="Cyclic acetal", long_name="A diol adds twice to a ketone and closes a ring",
+        family="acetal", unit=7, title="Cyclohexanone and ethylene glycol",
+        brief="Seven steps, the same as an acetal. Both OH groups are on one molecule.",
+        reactants=["O=C1CCCCC1", "[OH3+]", "OCCO"], reagent_label="HOCH₂CH₂OH", conditions="HOCH₂CH₂OH, H₃O⁺ (cat.)",
+        source_ref=ACETAL_SRC,
+        success_line="The same seven steps as an acetal. The second OH was on the same chain, so its attack closed a five-membered ring.",
+        product_ref=None, catalogue="7.12",
+        trunk=from_wheel(W.acetal_route("OCCO", "O", True)[1], ACETAL_PROMPTS, ACETAL_WON),
+    ),
+    # --- Unit 8 -----------------------------------------------------------------------------------------------
+    Entry(
+        id="fischer-esterification-acetic-acid-ethanol", name="Fischer esterification", long_name="An acid and an alcohol make an ester, acid catalyst",
+        family="fischer", unit=8, title="Acetic acid and ethanol",
+        brief="Six steps. In ethanol the acid catalyst is protonated ethanol.",
+        reactants=["CC(=O)O", "CCO", "CCO", "CC[OH2+]"], reagent_label="CH₃CH₂OH", conditions="CH₃CH₂OH, H₂SO₄ (cat.)",
+        source_ref="OpenStax Organic Chemistry, 21.3 (reactions of carboxylic acids: Fischer esterification)",
+        success_line="Protonate, add the alcohol, move a proton, lose water, deprotonate. The acid became an ester, and the catalyst came back.",
+        product_ref=None, catalogue="8.11",
+        trunk=[
+            Step("proton_transfer", f"([C:1](=[O+0:2])-[O+0;X2:3]-[#1:4].{ETOH2})>>([C:1](=[O+:2]-[#1:7])-[O:3]-[#1:4].{ETOH2_OUT})",
+                 "Protonated ethanol puts H⁺ on the acid's C=O oxygen.",
+                 "Step 1 · The acid is the catalyst. What does it do to acetic acid first?",
+                 won_line="The C=O oxygen carries the plus, so its carbon is more open to attack."),
+            Step("nucleophilic_attack", "([C:1](=[O+:2]-[#1:9])-[O+0;X2:3]-[#1:10].[#1:4]-[O+0;X2:5]-[CH2:6])>>([C:1](-[O+0:2]-[#1:9])(-[O:3]-[#1:10])-[O+:5](-[#1:4])-[C:6])",
+                 "An ethanol lone pair bonds to the C=O carbon, and the pi electrons go to oxygen.",
+                 "Step 2 · How does ethanol react with the protonated acid?",
+                 won_line="Ethanol is on, and its oxygen carries the plus."),
+            Step("proton_transfer", f"({W.OXONIUM}.[#1:5]-[O+0;X2:8]-[CH2:6])>>([O+0:3].[#1:4]-[O+:8](-[#1:5])-[C:6])",
+                 "A second ethanol takes H⁺ off the O⁺.",
+                 "Step 3 · How does the O⁺ lose its charge?",
+                 won_line="A carbon with two OH groups and an OEt."),
+            Step("proton_transfer", f"([CX4:1](-[O+0:2]-[#1:3])-[O+0:9]-[CX4:10].{ETOH2})>>([C:1](-[O+:2](-[#1:3])-[#1:7])-[O:9]-[C:10].{ETOH2_OUT})",
+                 "Protonated ethanol puts H⁺ on one OH, so it can leave as water.",
+                 "Step 4 · Water has to leave. Where does H⁺ go to make that possible?",
+                 won_line="That OH is now water on the carbon, a good leaving group."),
+            Step("leaving_group_departure", "([C:1](-[O+:2](-[#1:3])-[#1:4])-[O+0:5]-[#1:6])>>([C:1]=[O+:5]-[#1:6].[O+0:2](-[#1:3])-[#1:4])",
+                 "The other OH lone pair pushes down to make C=O and water leaves.",
+                 "Step 5 · How does water leave?",
+                 won_line="Water is gone. One proton left to lose."),
+            Step("proton_transfer", "([C:1]=[O+:2]-[#1:3].[#1:5]-[O+0;X2:8]-[CH2:6])>>([C:1]=[O+0:2].[#1:3]-[O+:8](-[#1:5])-[C:6])",
+                 "Ethanol takes H⁺ off the O⁺. That is the ester.",
+                 "Step 6 · How does the O⁺ lose its charge?"),
+        ],
+    ),
+    Entry(
+        id="ester-hydrolysis-ethyl-acetate-acid", name="Ester hydrolysis in acid", long_name="An ester and water make an acid and an alcohol",
+        family="ester-hydrolysis", unit=8, title="Ethyl acetate in aqueous acid",
+        brief="Six steps. Every proton move is its own step.",
+        reactants=["CCOC(C)=O", "[OH3+]", "O"], reagent_label="H₃O⁺", conditions="H₃O⁺, heat",
+        source_ref="OpenStax Organic Chemistry, 21.6 (chemistry of esters: acid-catalyzed ester hydrolysis)",
+        success_line="Protonate, add water, move a proton, lose ethanol, deprotonate. The ester became a carboxylic acid, and the acid came back.",
+        product_ref=None, catalogue="8.12",
+        trunk=[
+            Step("proton_transfer", ESTER_PROTONATE, "H₃O⁺ puts H⁺ on the ester's C=O oxygen.",
+                 "Step 1 · The acid is the catalyst. What does it do to the ester first?",
+                 won_line="The ester's C=O oxygen carries the plus."),
+            Step("nucleophilic_attack", WATER_ON_ESTER, "A water lone pair bonds to the C=O carbon, and the pi electrons go to oxygen.",
+                 "Step 2 · How does water react with the protonated ester?",
+                 won_line="Water is on, and its oxygen carries the plus."),
+            Step("proton_transfer", W.deprotonate_oxonium().smarts, "A second water takes H⁺ off the O⁺.",
+                 "Step 3 · How does the O⁺ lose its charge?",
+                 won_line="A carbon with two OH groups and an OEt."),
+            Step("proton_transfer", OR_PROTONATE, "H₃O⁺ puts H⁺ on the OEt oxygen, so it can leave as ethanol.",
+                 "Step 4 · Ethanol has to leave. Where does H⁺ go to make that possible?",
+                 won_line="The OEt oxygen carries the plus, so it is a good leaving group."),
+            Step("leaving_group_departure", ALCOHOL_LEAVES, "An OH lone pair pushes down to make C=O and ethanol leaves.",
+                 "Step 5 · How does ethanol leave?",
+                 won_line="Ethanol is gone. One proton left to lose."),
+            Step("proton_transfer", W.deprotonate_oxonium().smarts, "Water takes H⁺ off the O⁺. That is the carboxylic acid.",
+                 "Step 6 · How does the O⁺ lose its charge?"),
+        ],
+    ),
+    Entry(
+        id="saponification-ethyl-acetate", name="Saponification", long_name="An ester and hydroxide make a carboxylate and an alcohol",
+        family="saponification", unit=8, title="Ethyl acetate and hydroxide",
+        brief="Three steps: add, eliminate, then one proton transfer.",
+        reactants=["CCOC(C)=O", "[OH-]"], reagent_label="NaOH", conditions="NaOH, H₂O",
+        source_ref="OpenStax Organic Chemistry, 21.6 (chemistry of esters: base-induced ester hydrolysis)",
+        success_line="Add, eliminate, then a proton transfer. The ester became a carboxylate and ethanol.",
+        product_ref=None, catalogue="8.13",
+        trunk=[
+            Step("nucleophilic_attack", "([C:1](=[O+0:2])-[O+0;X2:3]-[CX4:6].[O-:4]-[#1:5])>>([C:1](-[O-:2])(-[O:3]-[C:6])-[O+0:4]-[#1:5])",
+                 "A hydroxide lone pair bonds to the C=O carbon, and the pi electrons go to oxygen.",
+                 "Step 1 · How does hydroxide react with the ester?",
+                 won_line="A carbon with four groups and an O⁻: the tetrahedral intermediate."),
+            Step("leaving_group_departure", COLLAPSE, "The O⁻ pushes back down to C=O and ethoxide leaves.",
+                 "Step 2 · The intermediate does not last. What happens next?",
+                 won_line="Ethoxide left. That is a carboxylic acid beside a strong base."),
+            Step("proton_transfer", f"([C:1](=[O:2])-[O+0:3]-[#1:4].{ALKOXIDE})>>([C:1](=[O:2])-[O-:3].[#1:4]-[O+0:8])",
+                 "Ethoxide takes H⁺ from the carboxylic acid. That leaves the carboxylate and ethanol.",
+                 "Step 3 · A carboxylic acid and ethoxide are in the same flask. What happens?"),
+        ],
+    ),
+    Entry(
+        id="transesterification-ethyl-acetate-methoxide", name="Transesterification", long_name="One ester into another, with an alkoxide",
+        family="transesterification", unit=8, title="Ethyl acetate and methoxide",
+        brief="Two steps: add, then eliminate. Push each one.",
+        reactants=["CCOC(C)=O", "C[O-]"], reagent_label="NaOCH₃", conditions="NaOCH₃, CH₃OH",
+        source_ref="OpenStax Organic Chemistry, 21.2 and 21.6 (nucleophilic acyl substitution; chemistry of esters)",
+        success_line="Add, then eliminate: methoxide came in, ethoxide left, and the C=O is back. That is nucleophilic acyl substitution.",
+        product_ref=None, catalogue="8.14",
+        trunk=[
+            Step("nucleophilic_attack", "([C:1](=[O+0:2])-[O+0;X2:3].[O-;$([O-]-[CH3]):4])>>([C:1](-[O-:2])(-[O:3])-[O+0:4])",
+                 "A methoxide lone pair bonds to the C=O carbon, and the pi electrons go to oxygen.",
+                 "Step 1 · How does methoxide react with the ester?",
+                 won_line="A carbon with four groups and an O⁻: the tetrahedral intermediate."),
+            Step("leaving_group_departure", "([O-:1]-[CX4:2]-[O+0;X2:4]-[CH2:5])>>([O+0:1]=[C:2].[O-:4]-[C:5])",
+                 "The O⁻ pushes back down to C=O and ethoxide leaves.",
+                 "Step 2 · The intermediate does not last. What happens to give the new ester?"),
+        ],
+    ),
+    # --- Unit 9 -----------------------------------------------------------------------------------------------
+    Entry(
+        id="enol-acetone-acid", name="Keto-enol tautomerism", long_name="A ketone becomes its enol, acid catalyst",
+        family="enol", unit=9, title="Acetone in acid",
+        brief="Two steps, both proton transfers.",
+        reactants=["CC(C)=O", "[OH3+]"], reagent_label="H₃O⁺", conditions="H₃O⁺ (cat.)",
+        source_ref="OpenStax Organic Chemistry, 22.1 (keto-enol tautomerism)",
+        success_line="H⁺ went on to the oxygen and H⁺ came off the carbon next door. The ketone is now its enol, and the acid came back.",
+        product_ref=None, catalogue="9.1",
+        trunk=from_wheel(W.ENOL_ACID,
+                         ["The acid is the catalyst. What does it do to the ketone first?",
+                          "The enol has a C=C. Which H has to come off to make it?"],
+                         ["The C=O oxygen carries the plus now.", None],
+                         # The wheel's line says the carbon is "even more open to attack"; in tautomerism nothing
+                         # attacks (24 Dec critic). The point here is the H next door.
+                         ["H₃O⁺ puts H⁺ on the C=O oxygen. That makes the H on the carbon next door easier to remove.", None]),
+    ),
+    Entry(
+        id="enolate-alkylation-cyclohexanone", name="Enolate alkylation", long_name="An enolate and an alkyl halide make a new C-C bond",
+        family="alkylation", unit=9, title="Cyclohexanone, LDA, then iodomethane",
+        brief="Two steps: make the enolate, then an Sₙ2.",
+        reactants=["O=C1CCCCC1", "CC(C)[N-]C(C)C"], reagent_label="LDA", conditions="1. LDA, −78 °C  2. CH₃I",
+        source_ref="OpenStax Organic Chemistry, 22.7 (alkylation of enolate ions: direct alkylation of ketones)",
+        success_line="LDA took an α hydrogen, and the enolate's carbon pushed iodide off iodomethane. The methyl is on the carbon next to C=O.",
+        product_ref=None, catalogue="9.12",
+        trunk=[
+            Step("proton_transfer", "([CX4;R:9](-[#1:10])-[C;R:1]=[O+0:2].[N-:8])>>([C:9]=[C:1]-[O-:2].[#1:10]-[N+0:8])",
+                 "LDA's nitrogen takes an H from the carbon next to C=O. That makes the enolate.",
+                 "Step 1 · LDA is a strong, bulky base. Which H does it take?",
+                 won_line="That enolate is the nucleophile."),
+            Step("concerted_substitution", "([O-:1]-[C:2]=[C:3].[CH3:4]-[I:5])>>([O+0:1]=[C:2]-[C:3]-[C:4].[I-:5])",
+                 "The enolate's carbon attacks the CH₃ from the back as iodide leaves (Sₙ2).",
+                 "Step 2 · Iodomethane is added. How does the enolate react with it?", add=["CI"], drop=["CC(C)NC(C)C"],
+                 won_line="The methyl is on."),
+        ],
+    ),
+    Entry(
+        id="claisen-ethyl-acetate", name="Claisen condensation", long_name="Two esters make a β-keto ester",
+        family="claisen", unit=9, title="Ethyl acetate, twice, with ethoxide",
+        brief="Five steps. Push each one; the next waits until you draw it.",
+        reactants=["CCOC(C)=O", "CCOC(C)=O", "CC[O-]"], reagent_label="NaOEt", conditions="1. NaOEt  2. H₃O⁺",
+        source_ref=CLAISEN_SRC,
+        success_line="Enolate, attack, ethoxide out, deprotonate, acid. Two esters became one β-keto ester.",
+        product_ref=None, catalogue="9.9",
+        trunk=claisen_steps("nucleophilic_attack", "Step 1 · Ethoxide is a strong base. What does it do to ethyl acetate?",
+                            "The enolate's carbon attacks the C=O carbon of the second ester.",
+                            "Step 2 · How does the enolate react with the second ester?"),
+    ),
+    Entry(
+        id="crossed-claisen-ethyl-benzoate", name="Crossed Claisen", long_name="Two different esters, one with no α hydrogen",
+        family="claisen", unit=9, title="Ethyl acetate and ethyl benzoate",
+        brief="Five steps. Only one of these esters can make an enolate.",
+        reactants=["CCOC(C)=O", "[9*]C(=O)OCC", "CC[O-]"], reagent_label="NaOEt", conditions="1. NaOEt  2. H₃O⁺",
+        source_ref="OpenStax Organic Chemistry, 23.7 and 23.8 (the Claisen condensation; mixed Claisen condensations)",
+        success_line="Ethyl benzoate has no H next to its C=O, so it can only be attacked. Ethyl acetate can still react with itself, so the benzoate is used in excess.",
+        product_ref=None, catalogue="9.11",
+        trunk=claisen_steps("nucleophilic_attack", "Step 1 · Ethoxide is a strong base. Which H can it take?",
+                            "The enolate's carbon attacks the C=O carbon of ethyl benzoate.",
+                            "Step 2 · How does the enolate react with ethyl benzoate?"),
+    ),
+    Entry(
+        id="dieckmann-diethyl-adipate", name="Dieckmann condensation", long_name="A Claisen inside one molecule closes a ring",
+        family="claisen", unit=9, title="Diethyl hexanedioate with ethoxide",
+        brief="Five steps. Both esters are in the same molecule.",
+        reactants=["CCOC(=O)CCCCC(=O)OCC", "CC[O-]"], reagent_label="NaOEt", conditions="1. NaOEt  2. H₃O⁺",
+        source_ref="OpenStax Organic Chemistry, 23.9 (intramolecular Claisen condensations: the Dieckmann cyclization)",
+        success_line="The same five steps as a Claisen, with both esters on one chain. A 1,6-diester closes a five-membered ring.",
+        product_ref=None, catalogue="9.10",
+        trunk=claisen_steps("ring_closure", "Step 1 · Ethoxide is a strong base. What does it do to the diester?",
+                            "The enolate's carbon attacks the other ester's C=O carbon, and the ring closes.",
+                            "Step 2 · How does the enolate react with the ester at the other end?"),
+    ),
+    Entry(
+        id="michael-diethyl-malonate-mvk", name="Michael addition", long_name="An enolate adds 1,4 to an enone",
+        family="michael", unit=9, title="Diethyl malonate and 3-buten-2-one",
+        brief="Three steps. Push each one; the next waits until you draw it.",
+        reactants=["CCOC(=O)CC(=O)OCC", "C=CC(C)=O", "CC[O-]"], reagent_label="NaOEt", conditions="NaOEt (cat.), EtOH",
+        source_ref="OpenStax Organic Chemistry, 23.10 (conjugate carbonyl additions: the Michael reaction)",
+        success_line="The new C-C bond joins the donor's α carbon to the enone's far carbon. Ethoxide came back, so it is a catalyst.",
+        product_ref=None, catalogue="9.16", fed=["C=CC(C)=O", "CCOC(=O)CC(=O)OCC"],
+        trunk=[
+            Step("proton_transfer", BETWEEN_TWO_ESTERS, "Ethoxide takes the H between the two C=O groups. That makes a stable enolate.",
+                 "Step 1 · Ethoxide is a base. Which H does it take?",
+                 won_line="That enolate is the donor. Its C=C carbon is the nucleophile."),
+            Step("nucleophilic_attack", MICHAEL, "The enolate's carbon bonds to the far end of the C=C, and the electrons run through to oxygen.",
+                 "Step 2 · How does the enolate add to the enone?",
+                 won_line="The new C-C bond is on the far carbon, and the enone is now an enolate.", mistakes=[MICHAEL_12]),
+            Step("proton_transfer", "([O-:1]-[C:2]=[C:3].[#1:4]-[O+0:5]-[CX4:6])>>([O+0:1]=[C:2]-[C:3]-[#1:4].[O-:5]-[C:6])",
+                 "The new enolate's carbon takes H⁺ from ethanol, which gives ethoxide back.",
+                 "Step 3 · How does the new enolate become a ketone?"),
+        ],
+    ),
+    Entry(
+        id="robinson-cyclohexanone-mvk", name="Robinson annulation", long_name="A Michael addition, then an aldol condensation in the same molecule",
+        family="robinson", unit=9, title="Cyclohexanone and 3-buten-2-one",
+        brief="Eight steps: a Michael addition, then a ring-closing aldol condensation.",
+        reactants=["O=C1CCCCC1", "C=CC(C)=O", "[OH-]"], reagent_label="NaOH", conditions="NaOH, heat",
+        source_ref="OpenStax Organic Chemistry, 23.12 with 23.10 and 23.3 (the Robinson annulation; the Michael reaction; dehydration of aldol products)",
+        success_line="A Michael addition made a 1,5-diketone, and an aldol condensation inside it closed the new ring.",
+        product_ref=None, catalogue="9.19",
+        trunk=[
+            Step("proton_transfer", "([CX4;R:9](-[#1:10])-[C;R:1]=[O+0:2].[O-:8]-[#1:6])>>([C:9]=[C:1]-[O-:2].[#1:10]-[O+0:8]-[#1:6])",
+                 "Hydroxide takes an H from the carbon next to the ring C=O. That makes the enolate.",
+                 "Step 1 · Hydroxide is a base. What does it do to cyclohexanone?",
+                 won_line="That enolate is the donor."),
+            Step("nucleophilic_attack", MICHAEL, "The enolate's carbon bonds to the far end of the C=C, and the electrons run through to oxygen.",
+                 "Step 2 · How does the enolate add to the enone?",
+                 won_line="That was the Michael addition. The chain is on, as an enolate.", mistakes=[MICHAEL_12]),
+            Step("proton_transfer", "([O-:1]-[C:2]=[C:3].[#1:4]-[O+0;X2:5]-[#1:6])>>([O+0:1]=[C:2]-[C:3]-[#1:4].[O-:5]-[#1:6])",
+                 "The enolate's carbon takes H⁺ from water. That leaves a 1,5-diketone.",
+                 "Step 3 · How does this enolate become a ketone?",
+                 won_line="A 1,5-diketone. Now the aldol half begins."),
+            Step("proton_transfer", "([CH3:9](-[#1:10])-[C:1]=[O+0:2].[O-:8]-[#1:6])>>([C:9]=[C:1]-[O-:2].[#1:10]-[O+0:8]-[#1:6])",
+                 "Hydroxide takes an H from the CH₃ next to C=O. That makes a new enolate.",
+                 "Step 4 · A six-membered ring is the goal. Which H does hydroxide take now?",
+                 won_line="Counting both, this enolate's carbon and the ring C=O carbon are atoms 1 and 6, so bonding them closes a six-membered ring."),
+            Step("ring_closure", "([O-:1]-[C:2]=[CH2:3].[C;R:4]=[O+0:5])>>([O+0:1]=[C:2]-[C:3]-[C:4]-[O-:5])",
+                 "The enolate's carbon attacks the ring C=O carbon, and the new ring closes.",
+                 "Step 5 · How does the enolate close the ring?",
+                 won_line="The ring is closed. The old C=O oxygen carries the minus."),
+            Step("proton_transfer", "([O-;$([O-]-[CX4]):1].[#1:2]-[O+0;X2:3]-[#1:4])>>([O+0:1]-[#1:2].[O-:3]-[#1:4])",
+                 "The O⁻ takes H⁺ from water. That is the aldol, a β-hydroxy ketone.",
+                 "Step 6 · How does the O⁻ lose its charge?",
+                 won_line="A β-hydroxy ketone. With heat it loses water."),
+            Step("proton_transfer", "([CX4:9](-[#1:10])(-[C:1]=[O+0:2])-[C:11]-[O+0:12]-[#1:13].[O-:8]-[#1:6])>>([C:9](=[C:1]-[O-:2])-[C:11]-[O+0:12]-[#1:13].[#1:10]-[O+0:8]-[#1:6])",
+                 "Hydroxide takes the H from the carbon between C=O and C-OH.",
+                 "Step 7 · Water has to leave. Which H does hydroxide take first?",
+                 won_line="An enolate again, with the OH one carbon away."),
+            Step("leaving_group_departure", "([O-:1]-[C:2]=[C:3]-[C:4]-[O+0:5]-[#1:6])>>([O+0:1]=[C:2]-[C:3]=[C:4].[O-:5]-[#1:6])",
+                 "The enolate pushes hydroxide out (E1cB). The new C=C sits next to the C=O.",
+                 "Step 8 · How does the enolate get rid of the OH?"),
+        ],
+    ),
+    Entry(
+        id="acetoacetic-ester-1-bromobutane", name="Acetoacetic ester synthesis", long_name="An alkyl halide becomes a methyl ketone",
+        family="acetoacetic", unit=9, title="Ethyl acetoacetate and 1-bromobutane",
+        brief="Eleven steps in three parts: alkylate, hydrolyze the ester, lose CO₂.",
+        reactants=["CCOC(=O)CC(C)=O", "CC[O-]"], reagent_label="NaOEt", conditions="1. NaOEt  2. CH₃CH₂CH₂CH₂Br  3. H₃O⁺, heat",
+        source_ref="OpenStax Organic Chemistry, 22.7 and 21.6 (alkylation of enolate ions; chemistry of esters)",
+        success_line="Alkylate the enolate, hydrolyze the ester, lose CO₂ through a ring of six atoms. The halide gained three carbons.",
+        product_ref=None, catalogue="9.14", fed=["CCOC(=O)CC(C)=O", "CCCCBr"],
+        trunk=[
+            Step("proton_transfer", BETWEEN_KETO_ESTER, "Ethoxide takes the H between the two C=O groups. That makes a stable enolate.",
+                 "Step 1 · Ethoxide is a base. Which H does it take?",
+                 won_line="That enolate is the nucleophile."),
+            Step("concerted_substitution", "([O-:1]-[C:2]=[C:3].[CH2:4]-[Br:5])>>([O+0:1]=[C:2]-[C:3]-[C:4].[Br-:5])",
+                 "The enolate's carbon attacks the CH₂ from the back as bromide leaves (Sₙ2).",
+                 "Step 2 · 1-Bromobutane is added. How does the enolate react with it?", add=["CCCCBr"], drop=["CCO"],
+                 won_line="The butyl group is on. Next the ester is hydrolyzed in acid."),
+            Step("proton_transfer", f"([C:1](=[O+0:2])-[O+0;X2:3]-[CX4:4].{H3O})>>([C:1](=[O+:2]-[#1:7])-[O:3]-[C:4].{H3O_OUT})",
+                 "H₃O⁺ puts H⁺ on the ester's C=O oxygen.",
+                 "Step 3 · Acid and water are added. What does H₃O⁺ do to the ester first?", add=["[OH3+]", "O"], drop=["[Br-]"],
+                 won_line="The ester's C=O oxygen carries the plus."),
+            Step("nucleophilic_attack", "([C:1](=[O+:2]-[#1:9])-[O+0;X2:3]-[CX4:10].[#1:4]-[O+0;X2:5]-[#1:6])>>([C:1](-[O+0:2]-[#1:9])(-[O:3]-[C:10])-[O+:5](-[#1:4])-[#1:6])",
+                 "A water lone pair bonds to the C=O carbon, and the pi electrons go to oxygen.",
+                 "Step 4 · How does water react with the protonated ester?",
+                 won_line="Water is on, and its oxygen carries the plus."),
+            Step("proton_transfer", W.deprotonate_oxonium().smarts, "A second water takes H⁺ off the O⁺.",
+                 "Step 5 · How does the O⁺ lose its charge?",
+                 won_line="A carbon with two OH groups and an OEt."),
+            Step("proton_transfer", f"([C:1](-[O+0;X2:2]-[CX4:3])-[O+0:9]-[#1:10].{H3O})>>([C:1](-[O+:2](-[#1:7])-[C:3])-[O:9]-[#1:10].{H3O_OUT})",
+                 "H₃O⁺ puts H⁺ on the OEt oxygen, so it can leave as ethanol.",
+                 "Step 6 · Ethanol has to leave. Where does H⁺ go to make that possible?",
+                 won_line="The OEt oxygen carries the plus, so it is a good leaving group."),
+            Step("leaving_group_departure", "([C:1](-[O+:2](-[#1:3])-[CX4:4])-[O+0:5]-[#1:6])>>([C:1]=[O+:5]-[#1:6].[O+0:2](-[#1:3])-[C:4])",
+                 "An OH lone pair pushes down to make C=O and ethanol leaves.",
+                 "Step 7 · How does ethanol leave?",
+                 won_line="Ethanol is gone. One proton left to lose."),
+            Step("proton_transfer", W.deprotonate_oxonium().smarts, "Water takes H⁺ off the O⁺. That is the β-keto acid.",
+                 "Step 8 · How does the O⁺ lose its charge?", drop=["CCO"],
+                 won_line="A β-keto acid. With heat it loses CO₂."),
+            Step("pericyclic_step", "([O+0:1]=[C:2]-[C:3]-[C:4](=[O+0:5])-[O+0:6]-[#1:7])>>([#1:7]-[O+0:1]-[C:2]=[C:3].[O+0:5]=[C:4]=[O+0:6])",
+                 "Six atoms in a ring pass three pairs around: the ketone oxygen takes the acid's H, and CO₂ leaves. That gives an enol.",
+                 "Step 9 · With heat the acid loses CO₂ in one step. Which three pairs move?", en_pivot=True,
+                 won_line="CO₂ is gone, and what is left is an enol."),
+            Step("proton_transfer", f"([#1:9]-[O+0:1]-[C:2]=[C:3].{H3O})>>([#1:9]-[O+:1]=[C:2]-[C:3]-[#1:7].{H3O_OUT})",
+                 "The enol's C=C takes H⁺ from H₃O⁺, and an oxygen lone pair makes C=O⁺.",
+                 "Step 10 · An enol turns into a ketone. In acid, what happens first?", drop=["O=C=O"],
+                 won_line="The carbon has its H. The oxygen still carries a plus."),
+            Step("proton_transfer", W.deprotonate_oxonium().smarts, "Water takes H⁺ off the O⁺. That is the methyl ketone.",
+                 "Step 11 · How does the O⁺ lose its charge?"),
+        ],
+    ),
+]
+
+ENTRIES += CARBONYL
+
+# Entries that run clean but wait for the owner's chemist. Never written to a shipped file.
+HELD: list[Entry] = []
+
+# ---------------------------------------------------------------------------
 # Checks
 # ---------------------------------------------------------------------------
 
-STEP_KINDS = {"concerted_substitution", "concerted_elimination", "leaving_group_departure", "nucleophilic_attack", "proton_transfer"}
+STEP_KINDS = {"concerted_substitution", "concerted_elimination", "leaving_group_departure", "nucleophilic_attack", "proton_transfer",
+              "ring_closure", "pericyclic_step"}
 CAUSES = {"substitution_not_favoured_under_conditions", "elimination_not_favoured_under_conditions"}
 POLAR_MIN = 0.4  # Pauling difference marked with delta signs (C-Br at 0.41 is marked, C-H at 0.35 is not)
 
@@ -253,24 +754,91 @@ def table_products(table: dict, pair: str, family: str) -> list[str]:
     return [Chem.MolToSmiles(Chem.MolFromSmiles(species[p["species"]]["smiles"])) for p in out["products"]]
 
 
+_CATALOGUE_ROWS: dict | None = None
+
+
+def catalogue_product(row_id: str, fed: list[str] | None, where: str) -> str:
+    """The product the reaction catalogue's own template gives for these reactants. Run here with RDKit, so the
+    mechanism's end is checked against a rule written apart from its steps. With the row's own reactants the result
+    must also be the product the catalogue stores."""
+    global _CATALOGUE_ROWS
+    if _CATALOGUE_ROWS is None:
+        _CATALOGUE_ROWS = {r["id"]: r for r in json.loads(CATALOGUE.read_text(encoding="utf-8"))["reactions"]}
+    row = _CATALOGUE_ROWS.get(row_id)
+    if row is None:
+        fail(f"{where}: the reaction catalogue has no row {row_id}")
+    if not row["rdkit"]["product_derived_by_template"] or row["dispute_level"] == "outcome":
+        fail(f"{where}: catalogue row {row_id} is not settled (product not derived, or sources disagree on the product)")
+    smarts = row["reaction_template"]["smarts"]
+    reactants = fed if fed is not None else row["reaction_template"]["fed"]
+    rxn = AllChem.ReactionFromSmarts(smarts)
+    if rxn.GetNumReactantTemplates() != len(reactants):
+        fail(f"{where}: catalogue template {row_id} wants {rxn.GetNumReactantTemplates()} reactants, fed {len(reactants)}")
+    seen = set()
+    for ps in rxn.RunReactants(tuple(W.mol(x) for x in reactants)):
+        try:
+            main = W.drill.gsr.fix_h(ps[0])
+        except Exception:  # noqa: BLE001  (a product RDKit will not sanitize is no product)
+            continue
+        flat = Chem.Mol(main)
+        Chem.RemoveStereochemistry(flat)
+        seen.add(Chem.MolToSmiles(W.mol(Chem.MolToSmiles(flat))))
+    if len(seen) != 1:
+        fail(f"{where}: catalogue template {row_id} gives {len(seen)} products for {reactants}: {sorted(seen)}")
+    got = next(iter(seen))
+    if fed is None:
+        stored = Chem.Mol(W.mol(row["products"][0]))
+        Chem.RemoveStereochemistry(stored)
+        if Chem.MolToSmiles(stored) != got:
+            fail(f"{where}: catalogue row {row_id} stores {Chem.MolToSmiles(stored)}, its template gives {got}")
+    return got
+
+
+def model_3d(smiles: str, where: str) -> dict:
+    """The product as a 3-D model: ETKDGv3 then MMFF, centred, every H included (the sandbox's own recipe)."""
+    h = Chem.AddHs(W.mol(smiles))
+    params = AllChem.ETKDGv3()
+    params.randomSeed = MODEL_SEED
+    if AllChem.EmbedMolecule(h, params) != 0:
+        fail(f"{where}: no 3-D model for {smiles}")
+    AllChem.MMFFOptimizeMolecule(h, maxIters=2000)
+    conf = h.GetConformer()
+    pts = [conf.GetAtomPosition(i) for i in range(h.GetNumAtoms())]
+    cx, cy, cz = (sum(getattr(q, k) for q in pts) / len(pts) for k in ("x", "y", "z"))
+    atoms = [{"el": a.GetSymbol(), "x": round(pts[a.GetIdx()].x - cx, 3), "y": round(pts[a.GetIdx()].y - cy, 3), "z": round(pts[a.GetIdx()].z - cz, 3)}
+             for a in h.GetAtoms()]
+    bonds = [{"a": b.GetBeginAtomIdx(), "b": b.GetEndAtomIdx(), "order": b.GetBondTypeAsDouble() if b.GetIsAromatic() else int(b.GetBondTypeAsDouble())}
+             for b in h.GetBonds()]
+    return {"smiles": smiles, "atoms": atoms, "bonds": bonds}
+
+
 # ---------------------------------------------------------------------------
 # Running a path
 # ---------------------------------------------------------------------------
 
-def start_state(entry: Entry) -> Chem.Mol:
+def start_state(entry: Entry) -> tuple[Chem.Mol, list[int]]:
+    """The reactants as one explicit-hydrogen graph, and the next free atom number (in a list, so `run` can move it on
+    when a later step adds a reagent)."""
     state, nxt = None, 1
     for smi in entry.reactants:
         m, nxt = W.prepare(W.mol(smi), nxt)
         state = m if state is None else W.combine(state, m)
-    return W.seal(state)
+    return W.seal(state), [nxt]
 
 
-def run(state: Chem.Mol, steps: list[Step], where: str) -> tuple[list[tuple], Chem.Mol]:
+def run(state: Chem.Mol, steps: list[Step], where: str, counter: list[int] | None = None) -> tuple[list[tuple], Chem.Mol]:
     runs = []
     for k, st in enumerate(steps):
         sw = f"{where} step {k + 1}"
         if st.kind not in STEP_KINDS:
             fail(f"{sw}: unknown step kind {st.kind}")
+        if st.drop:
+            state = W.drop_fragments(state, st.drop, set())
+        for smi in st.add:
+            if counter is None:
+                fail(f"{sw}: a fork route cannot add a reagent")
+            m, counter[0] = W.prepare(W.mol(smi), counter[0])
+            state = W.seal(W.combine(state, m))
         before = state
         after = W.apply_step(before, st.smarts, sw)
         lp0, b0 = W.graph(before)
@@ -279,7 +847,8 @@ def run(state: Chem.Mol, steps: list[Step], where: str) -> tuple[list[tuple], Ch
             fail(f"{sw}: atoms not conserved")
         if sum(a.GetFormalCharge() for a in before.GetAtoms()) != sum(a.GetFormalCharge() for a in after.GetAtoms()):
             fail(f"{sw}: charge not conserved")
-        arrows = W.derive_arrows(lp0, b0, lp1, b1, sw, False)
+        en = {W.mapno(a): W.PAULING.get(a.GetSymbol(), 2.55) for a in before.GetAtoms()} if st.en_pivot else None
+        arrows = W.derive_arrows(lp0, b0, lp1, b1, sw, st.en_pivot, en)
         runs.append((st, before, after, arrows))
         state = after
     return runs, state
@@ -289,6 +858,8 @@ def end_check(state: Chem.Mol, want: list[str], where: str) -> None:
     frags = set()
     for f in Chem.GetMolFrags(state, asMols=False, sanitizeFrags=False):
         fm = Chem.RemoveHs(W.frag_mol(state, f))
+        if any(a.GetAtomicNum() == 0 for a in fm.GetAtoms()):
+            fm = W.concrete(fm)  # a ring written as Ph is compared as the ring
         Chem.AssignStereochemistry(fm, cleanIt=True, force=True)
         frags.add(Chem.MolToSmiles(fm))
     if want[0] not in frags:
@@ -327,6 +898,27 @@ def shown_hydrogens(all_runs: list[tuple]) -> set[int]:
                             out |= hs(z)
         _lp0, b0 = W.graph(before)
         _lp1, b1 = W.graph(after)
+        # 22 Dec: a base taking an H from carbon. With only that carbon's H drawn, "which H?" had one place to look
+        # (the critic's crossed Claisen). So every other molecule in the flask also shows the H on any carbon a
+        # student could fairly pick instead: one next to a C=O, or one bonded to an oxygen. The base keeps its own.
+        for ar in arrows:
+            s, t = ar["source"], ar["sink"]
+            if "lonePair" not in s or "between" not in t:
+                continue
+            base = int(s["lonePair"][1:])
+            taken = next((int(x[1:]) for x in t["between"] if int(x[1:]) != base), None)
+            if taken is None or atoms[taken].GetAtomicNum() != 1 or atoms[taken].GetNeighbors()[0].GetSymbol() != "C":
+                continue
+            base_frag = next(set(f) for f in Chem.GetMolFrags(before, asMols=False, sanitizeFrags=False) if atoms[base].GetIdx() in f)
+            for c in before.GetAtoms():
+                if c.GetIdx() in base_frag or c.GetSymbol() != "C" or c.GetDegree() != 4 or not hs(c):
+                    continue
+                heavy_n = [n for n in c.GetNeighbors() if n.GetAtomicNum() > 1]
+                next_to_carbonyl = any(n.GetSymbol() == "C" and any(b.GetBondTypeAsDouble() == 2 and b.GetOtherAtom(n).GetSymbol() == "O" for b in n.GetBonds())
+                                       for n in heavy_n)
+                on_oxygen = any(n.GetSymbol() == "O" for n in heavy_n)
+                if next_to_carbonyl or on_oxygen:
+                    out |= hs(c)
         for i in heavy_hit:
             if atoms[i].GetSymbol() != "C":
                 continue
@@ -348,9 +940,11 @@ def symmetry(m: Chem.Mol, shown: set[int]) -> dict[str, int]:
     return out
 
 
-def polar_marks(m: Chem.Mol, near: set[int]) -> list[dict]:
-    """Polar bonds between two uncharged atoms, with an atom no more than one bond from an atom the path's arrows touch."""
+def polar_marks(m: Chem.Mol, near: set[int], shown: set[int]) -> list[dict]:
+    """Polar bonds between two uncharged atoms, with an atom no more than one bond from an atom the path's arrows touch.
+    A bond to an H the drawing folds into its atom's label (OH) is left out: there is no atom to put the sign beside."""
     atoms = heavy_id(m)
+    near = {i for i in near if i in atoms}  # a reagent that joins later, or a by-product that has left
     reach = set(near)
     for i in near:
         reach |= {W.mapno(n) for n in atoms[i].GetNeighbors()}
@@ -360,6 +954,8 @@ def polar_marks(m: Chem.Mol, near: set[int]) -> list[dict]:
         if a1.GetFormalCharge() or a2.GetFormalCharge():
             continue
         x, y = W.mapno(a1), W.mapno(a2)
+        if any(a.GetAtomicNum() == 1 and W.mapno(a) not in shown for a in (a1, a2)):
+            continue
         if x not in reach and y not in reach:
             continue
         e1, e2 = W.PAULING.get(a1.GetSymbol()), W.PAULING.get(a2.GetSymbol())
@@ -430,18 +1026,513 @@ def mark_stereo(m: Chem.Mol, species: list[dict], shown: set[int], pos: dict, ar
             fail(f"{where}: no wedge or hash on a heavy bond gives centre a{cid} its {want}")
 
 
+# ---------------------------------------------------------------------------
+# Posing (22 Dec 2026). CoordGen draws each molecule alone and sets them down left to right, which drew every Sn2 as
+# a front-side attack (nucleophile-C-Br at 33 to 56 degrees), both E2s with the H and the Br on the same side, and a
+# decarboxylation's six-atom ring as an open chain. The steps below only turn and move what RDKit drew: whole
+# molecules, or whole branches about one atom. No atom, bond, charge or arrow is decided here.
+# ---------------------------------------------------------------------------
+
+NEAR = 2.2  # how far apart, in bond lengths, two atoms about to bond are set (the player's own approach range ends at 2.4)
+CLEAR = 1.3  # the closest two atoms of different molecules may sit, in bond lengths
+CLEAR_H = 0.95  # the same when one of the two is a drawn hydrogen: its letter is small and it carries no lone pairs
+
+
+def bond_unit(disp: Chem.Mol, pos: dict) -> float:
+    """The drawing's own bond length (the layout's coordinates are not one unit per bond): the median over its bonds."""
+    lens = sorted(math.hypot(pos[W.mapno(b.GetBeginAtom())][0] - pos[W.mapno(b.GetEndAtom())][0],
+                             pos[W.mapno(b.GetBeginAtom())][1] - pos[W.mapno(b.GetEndAtom())][1]) for b in disp.GetBonds())
+    return lens[len(lens) // 2] if lens and lens[len(lens) // 2] > 0.05 else 1.0
+SN2_FAN = [105.0, 265.0, 225.0]  # where a carbon's other groups sit, in degrees round from its leaving group at 0
+
+
+def _ang(p, q) -> float:
+    return math.atan2(q[1] - p[1], q[0] - p[0])
+
+
+def _turn_about(pos: dict, ids, centre, th: float) -> None:
+    c, sn = math.cos(th), math.sin(th)
+    cx, cy = centre
+    for i in ids:
+        x, y = pos[i][0] - cx, pos[i][1] - cy
+        pos[i] = (cx + c * x - sn * y, cy + sn * x + c * y)
+
+
+def _branch(disp: Chem.Mol, root: int, start: int) -> set[int] | None:
+    """Map numbers of everything hanging off `start`, walking away from `root`. None when the walk comes back to
+    `root` (a ring), because a ring cannot be turned about one of its atoms."""
+    idx = {W.mapno(a): a for a in disp.GetAtoms()}
+    seen, todo = {root, start}, [start]
+    while todo:
+        k = todo.pop()
+        for n in idx[k].GetNeighbors():
+            j = W.mapno(n)
+            if j == root and k != start:
+                return None
+            if j not in seen:
+                seen.add(j)
+                todo.append(j)
+    seen.discard(root)
+    return seen
+
+
+def _frags(disp: Chem.Mol) -> list[set[int]]:
+    return [{W.mapno(disp.GetAtomWithIdx(i)) for i in f} for f in Chem.GetMolFrags(disp, asMols=False, sanitizeFrags=False)]
+
+
+def _open_side(disp: Chem.Mol, pos: dict, i: int) -> float | None:
+    """The middle of the widest gap between an atom's bonds: the side it is open on. None for an atom with no bond."""
+    a = next(x for x in disp.GetAtoms() if W.mapno(x) == i)
+    angs = sorted(_ang(pos[i], pos[W.mapno(n)]) % math.tau for n in a.GetNeighbors())
+    if not angs:
+        return None
+    best, mid = -1.0, 0.0
+    for k, lo in enumerate(angs):
+        hi = angs[k + 1] if k + 1 < len(angs) else angs[0] + math.tau
+        if hi - lo > best:
+            best, mid = hi - lo, (lo + hi) / 2
+    return mid
+
+
+CROWDED = 50.0  # two heavy groups on one atom drawn closer than this many degrees apart are spread
+
+
+def spread_crowded(disp: Chem.Mol, pos: dict) -> dict:
+    """CoordGen can draw two groups on a carbon with four bonds about 40 degrees apart (the O- and the OEt of a
+    tetrahedral intermediate sat on top of each other's lone pairs). The smaller of two such groups is turned, whole,
+    into the middle of the widest gap round that atom. Rings and hydrogens are left alone."""
+    out = dict(pos)
+    Chem.GetSymmSSSR(disp)
+    for atom in disp.GetAtoms():
+        c = W.mapno(atom)
+        heavy = [W.mapno(n) for n in atom.GetNeighbors() if n.GetAtomicNum() != 1]
+        if atom.GetDegree() < 3 or len(heavy) < 2:
+            continue
+        for _ in range(3):
+            ang = {n: _ang(out[c], out[n]) for n in heavy}
+            pairs = sorted((abs(math.atan2(math.sin(ang[a] - ang[b]), math.cos(ang[a] - ang[b]))), a, b)
+                           for k, a in enumerate(heavy) for b in heavy[k + 1:])
+            if not pairs or math.degrees(pairs[0][0]) >= CROWDED:
+                break
+            _sep, a, b = pairs[0]
+            branches = {n: _branch(disp, c, n) for n in (a, b)}
+            movable = [n for n in (a, b) if branches[n] is not None]
+            if not movable:
+                break
+            n = min(movable, key=lambda x: len(branches[x]))
+            others = sorted(_ang(out[c], out[W.mapno(x)]) % math.tau for x in atom.GetNeighbors() if W.mapno(x) != n)
+            best, mid = -1.0, 0.0
+            for k, lo in enumerate(others):
+                hi = others[k + 1] if k + 1 < len(others) else others[0] + math.tau
+                if hi - lo > best:
+                    best, mid = hi - lo, (lo + hi) / 2
+            if best / 2 <= pairs[0][0]:
+                break
+            _turn_about(out, branches[n], out[c], mid - ang[n])
+    return out
+
+
+def _to_segment(p, a, b) -> float:
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1.0)))
+    return math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy))
+
+
+def _inside(p, poly) -> bool:
+    hit = False
+    j = len(poly) - 1
+    for i in range(len(poly)):
+        a, b = poly[i], poly[j]
+        if (a[1] > p[1]) != (b[1] > p[1]) and p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]:
+            hit = not hit
+        j = i
+    return hit
+
+
+LOOSE_SHORT = 0.75  # a bond drawn shorter than this many bond lengths is redrawn
+LOOSE_NEAR = 0.5  # a lettered atom nearer than this to a bond it is not on is moved
+LOOSE_NEAR_H = 0.75  # or nearer than this to another atom's drawn hydrogen
+
+
+def place_loose_ends(disp: Chem.Mol, pos: dict) -> dict:
+    """A group on the end of a chain (an O, an O-, a methyl) set back where the layout squeezed it. The Robinson's
+    aldol left its alkoxide 0.5 bonds from its carbon, inside the new ring, the minus on a ring bond (24 Dec critic).
+    Such a group, with whatever hangs off it, is turned into the widest gap round its carbon and set one bond out.
+    Rings are never moved."""
+    out = dict(pos)
+    unit = bond_unit(disp, out)
+    Chem.FastFindRings(disp)
+    rings = [[W.mapno(disp.GetAtomWithIdx(k)) for k in r] for r in disp.GetRingInfo().AtomRings()]
+    heavy_bonds = [(W.mapno(b.GetBeginAtom()), W.mapno(b.GetEndAtom())) for b in disp.GetBonds()
+                   if b.GetBeginAtom().GetAtomicNum() != 1 and b.GetEndAtom().GetAtomicNum() != 1]
+    for atom in disp.GetAtoms():
+        if atom.GetAtomicNum() == 1:
+            continue
+        i = W.mapno(atom)
+        heavy_nb = [n for n in atom.GetNeighbors() if n.GetAtomicNum() != 1]
+        if len(heavy_nb) != 1:
+            continue
+        parent = W.mapno(heavy_nb[0])
+        length = math.hypot(out[i][0] - out[parent][0], out[i][1] - out[parent][1]) / unit
+        near = min((_to_segment(out[i], out[a], out[b]) / unit for a, b in heavy_bonds if i not in (a, b)), default=9.0)
+        own = {W.mapno(n) for n in atom.GetNeighbors()}
+        # A drawn hydrogen of another atom pressed against the letter reads as part of it ("H O⁻ H" read as water).
+        near_h = min((math.hypot(out[i][0] - out[W.mapno(x)][0], out[i][1] - out[W.mapno(x)][1]) / unit
+                      for x in disp.GetAtoms() if x.GetAtomicNum() == 1 and W.mapno(x) not in own), default=9.0)
+        if length >= LOOSE_SHORT and near >= LOOSE_NEAR and near_h >= LOOSE_NEAR_H:
+            continue
+        branch = _branch(disp, parent, i)
+        if branch is None:
+            continue
+        p_atom = heavy_nb[0]
+        others = sorted(_ang(out[parent], out[W.mapno(x)]) % math.tau for x in p_atom.GetNeighbors()
+                        if W.mapno(x) != i and x.GetAtomicNum() != 1)
+        if not others:
+            continue
+        # Every direction at least 60 degrees from the carbon's other bonds, scored by how far the group would sit
+        # from every other atom and bond; the widest gap's middle breaks ties.
+        far_bonds = [(a, b) for a, b in heavy_bonds if a not in branch and b not in branch]
+        far_atoms = [W.mapno(x) for x in disp.GetAtoms() if W.mapno(x) not in branch and W.mapno(x) != parent]
+
+        def gap(th: float) -> float:
+            return min(abs(math.atan2(math.sin(th - o), math.cos(th - o))) for o in others)
+
+        def room(th: float) -> float:
+            q = (out[parent][0] + unit * math.cos(th), out[parent][1] + unit * math.sin(th))
+            if any(_inside(q, [out[j] for j in ring]) for ring in rings):
+                return -9.0  # never inside a ring: it reads as a ring atom
+            d_b = min((_to_segment(q, out[a], out[b]) for a, b in far_bonds if parent not in (a, b)), default=9.0)
+            d_a = min((math.hypot(q[0] - out[j][0], q[1] - out[j][1]) for j in far_atoms), default=9.0)
+            return min(d_b, d_a) / unit + 0.05 * gap(th)
+
+        tries = [k * math.tau / 72 for k in range(72)]
+        tries = [th for th in tries if gap(th) >= math.radians(60)] or tries
+        mid = max(tries, key=room)
+        _turn_about(out, branch, out[parent], mid - _ang(out[parent], out[i]))
+        tx = out[parent][0] + unit * math.cos(mid) - out[i][0]
+        ty = out[parent][1] + unit * math.sin(mid) - out[i][1]
+        for j in branch:
+            out[j] = (out[j][0] + tx, out[j][1] + ty)
+        _ease_hydrogens(disp, out, i, own | branch, unit)
+    return out
+
+
+def _ease_hydrogens(disp: Chem.Mol, out: dict, i: int, skip: set[int], unit: float) -> None:
+    """A drawn hydrogen of another atom left against the letter at `i` is turned about its own atom, the least that
+    clears it, never nearer than 45 degrees to that atom's other bonds. The fusion carbon of the Robinson's new ring has
+    room for its O⁻ only between two ring hydrogens."""
+    for h in disp.GetAtoms():
+        j = W.mapno(h)
+        if h.GetAtomicNum() != 1 or j in skip or h.GetDegree() != 1:
+            continue
+        if math.hypot(out[j][0] - out[i][0], out[j][1] - out[i][1]) / unit >= LOOSE_NEAR_H:
+            continue
+        c_atom = h.GetNeighbors()[0]
+        c = W.mapno(c_atom)
+        others = [_ang(out[c], out[W.mapno(x)]) for x in c_atom.GetNeighbors() if W.mapno(x) != j]
+        base = _ang(out[c], out[j])
+        r = math.hypot(out[j][0] - out[c][0], out[j][1] - out[c][1])
+        best = None
+        for k in range(1, 13):
+            for sign in (1, -1):
+                th = base + sign * math.radians(5 * k)
+                if others and min(abs(math.atan2(math.sin(th - o), math.cos(th - o))) for o in others) < math.radians(45):
+                    continue
+                q = (out[c][0] + r * math.cos(th), out[c][1] + r * math.sin(th))
+                d = math.hypot(q[0] - out[i][0], q[1] - out[i][1]) / unit
+                if best is None or d > best[0] + 1e-9:
+                    best = (d, q)
+                if d >= LOOSE_NEAR_H:
+                    break
+            if best is not None and best[0] >= LOOSE_NEAR_H:
+                break
+        if best is not None:
+            out[j] = best[1]
+
+
+def fan_sn2(disp: Chem.Mol, pos: dict, c: int, lg: int) -> None:
+    """The carbon an Sn2 turns inside out, drawn the way a textbook draws it: the leaving group on one side and the
+    other three groups leaning away from it, which leaves the back side open for the nucleophile."""
+    atom = next(x for x in disp.GetAtoms() if W.mapno(x) == c)
+    others = sorted((n for n in atom.GetNeighbors() if W.mapno(n) != lg), key=lambda n: (n.GetAtomicNum() == 1, W.mapno(n)))
+    if not 1 <= len(others) <= 3:
+        return
+    branches = [_branch(disp, c, W.mapno(n)) for n in others]
+    if any(b is None or lg in b for b in branches):
+        return
+    base = _ang(pos[c], pos[lg])
+    best = None
+    for sign in (1, -1):
+        turns = []
+        for n, slot in zip(others, SN2_FAN):
+            want = base + sign * math.radians(slot)
+            d = want - _ang(pos[c], pos[W.mapno(n)])
+            turns.append(math.atan2(math.sin(d), math.cos(d)))
+        cost = sum(abs(t) for t in turns)
+        if best is None or cost < best[0]:
+            best = (cost, turns)
+    for b, t in zip(branches, best[1]):
+        _turn_about(pos, b, pos[c], t)
+
+
+def anti_e2(disp: Chem.Mol, pos: dict, h: int, cb: int, ca: int, lg: int) -> None:
+    """E2 drawn anti: the H the base takes and the leaving group on opposite sides of the C-C bond between them. The H
+    trades places with whichever other group on its carbon already points that way."""
+    def side(q, o):
+        ax, ay = pos[ca][0] - pos[cb][0], pos[ca][1] - pos[cb][1]
+        return ax * (pos[q][1] - pos[o][1]) - ay * (pos[q][0] - pos[o][0])
+
+    if side(h, cb) * side(lg, ca) < 0:
+        return
+    atom = next(x for x in disp.GetAtoms() if W.mapno(x) == cb)
+    swaps = [W.mapno(n) for n in atom.GetNeighbors() if W.mapno(n) not in (h, ca) and side(W.mapno(n), cb) * side(lg, ca) < 0]
+    if not swaps:
+        return
+    # the group lying most nearly opposite the leaving group
+    other = max(swaps, key=lambda j: abs(side(j, cb)))
+    bh, bo = _branch(disp, cb, h), _branch(disp, cb, other)
+    if bh is None or bo is None:
+        return
+    ah, ao = _ang(pos[cb], pos[h]), _ang(pos[cb], pos[other])
+    _turn_about(pos, bh, pos[cb], ao - ah)
+    _turn_about(pos, bo, pos[cb], ah - ao)
+
+
+def fold_for(after: Chem.Mol, shown: set[int], nxt_before: Chem.Mol, nxt_after: Chem.Mol) -> dict | None:
+    """A layout of `after` with one molecule already folded for the ring the NEXT step closes or passes electrons
+    round (a Dieckmann, the Robinson's aldol, a decarboxylation's six atoms): RDKit lays the molecule out with the
+    coming bond in place, and the bond is then taken away again. None when the next step closes nothing."""
+    _l0, b0 = W.graph(nxt_before)
+    _l1, b1 = W.graph(nxt_after)
+    disp = W.display_mol(after, shown)
+    have = {W.mapno(a) for a in disp.GetAtoms()}
+    frag_of = {i: k for k, f in enumerate(_frags(disp)) for i in f}
+    new = [(i, j) for (i, j) in b1 if (i, j) not in b0 and i in have and j in have and frag_of[i] == frag_of[j]]
+    if len(new) != 1:
+        return None
+    i, j = new[0]
+    idx = {W.mapno(a): a.GetIdx() for a in disp.GetAtoms()}
+    rw = Chem.RWMol(disp)
+    if rw.GetBondBetweenAtoms(idx[i], idx[j]) is not None:
+        return None
+    rw.AddBond(idx[i], idx[j], Chem.BondType.SINGLE)
+    shaped = rw.GetMol()
+    shaped.UpdatePropertyCache(strict=False)
+    return W.free_layout(shaped)
+
+
+def glide(m: Chem.Mol, prev: dict, fresh: dict | None = None) -> dict:
+    """W.glide_layout, with the fresh shapes handed in when a molecule is to be folded (fold_for)."""
+    if fresh is None:
+        return W.glide_layout(m, prev)
+    out: dict = {}
+    right = max((p[0] for p in prev.values()), default=0.0) + 1.6
+    for frag in Chem.GetMolFrags(m, asMols=False, sanitizeFrags=False):
+        ids = [W.mapno(m.GetAtomWithIdx(i)) for i in frag]
+        shared = [i for i in ids if i in prev]
+        if len(shared) >= 2:
+            f = W.kabsch([fresh[i] for i in shared], [prev[i] for i in shared])
+            for i in ids:
+                out[i] = f(fresh[i])
+        else:
+            if shared:
+                ax, ay = prev[shared[0]]
+                bx, by = fresh[shared[0]]
+            else:
+                xs = [fresh[i][0] for i in ids]
+                ax, ay, bx, by = right, 0.0, min(xs), 0.0
+                right += max(xs) - min(xs) + 1.6
+            for i in ids:
+                out[i] = (fresh[i][0] - bx + ax, fresh[i][1] - by + ay)
+    return W.separate(m, out)
+
+
+def pose_partners(before: Chem.Mol, after: Chem.Mol, arrows: list[dict], shown: set[int], pos: dict, kind: str,
+                  keep: set[int], reshape: set[int]) -> dict:
+    """Two molecules about to bond, set down facing each other: the atom that takes the new bond has its partner on
+    its open side, and on the side straight across from a group that leaves in the same step (the back side of an
+    Sn2, the far end of a C-H a base is taking). `keep` holds atoms that must stay where they are (the step that just
+    played worked on them); `reshape` holds atoms of molecules drawn fresh for this step, whose branches may be
+    turned (the Sn2 fan, the E2 anti arrangement). Returns the new places; `pos` itself is not changed."""
+    out = dict(pos)
+    disp = W.display_mol(before, shown)
+    have = {W.mapno(a) for a in disp.GetAtoms()}
+    frags = _frags(disp)
+    frag_of = {i: k for k, f in enumerate(frags) for i in f}
+    _l0, b0 = W.graph(before)
+    _l1, b1 = W.graph(after)
+    lost = [(i, j) for (i, j) in b0 if b0[(i, j)] == 1 and (i, j) not in b1 and i in have and j in have]
+    new = [(i, j) for (i, j) in b1 if (i, j) not in b0 and i in have and j in have]
+
+    if kind == "concerted_elimination":
+        # H-Cb-Ca-LG: the H is the one the base's new bond goes to.
+        for i, j in new:
+            h = i if next(a for a in disp.GetAtoms() if W.mapno(a) == i).GetAtomicNum() == 1 else j
+            cb = next((y if x == h else x for (x, y) in lost if h in (x, y)), None)
+            pi = next(((x, y) for (x, y) in b1 if b1[(x, y)] == 2 and b0.get((x, y)) == 1 and cb in (x, y)), None)
+            if cb is None or pi is None:
+                continue
+            ca = pi[0] if pi[1] == cb else pi[1]
+            lg = next((y if x == ca else x for (x, y) in lost if ca in (x, y) and h not in (x, y)), None)
+            if lg is not None and {h, cb, ca, lg} <= reshape:
+                anti_e2(disp, out, h, cb, ca, lg)
+
+    inter = [(i, j) for (i, j) in new if frag_of[i] != frag_of[j]]
+    if len(inter) != 1:
+        return out
+    i, j = inter[0]
+    # The donor is the end of the new bond that the arrow's electrons come from.
+    donor = None
+    for ar in arrows:
+        t = ar["sink"]
+        if "between" not in t or {int(t["between"][0][1:]), int(t["between"][1][1:])} != {i, j}:
+            continue
+        src = ar["source"]
+        ends = {int(src["lonePair"][1:])} if "lonePair" in src else {int(x) for x in src["bond"][1:].split("-")}
+        donor = i if i in ends else j if j in ends else None
+    if donor is None:
+        return out
+    taker = j if donor == i else i
+    leaving = next((y if x == taker else x for (x, y) in lost if taker in (x, y)), None)
+    if kind == "concerted_substitution" and leaving is not None and taker in reshape:
+        fan_sn2(disp, out, taker, leaving)
+
+    fd, ft = frags[frag_of[donor]], frags[frag_of[taker]]
+
+    def stay(f: set[int]) -> int:
+        return (1000 if f & keep else 0) + len(f)
+
+    if fd & keep and ft & keep:
+        return out
+    mover, m_atom, f_atom = (fd, donor, taker) if stay(fd) <= stay(ft) else (ft, taker, donor)
+
+    def facing(atom: int) -> float | None:
+        """The way this atom looks out toward its partner."""
+        if atom == taker and leaving is not None:
+            return _ang(out[leaving], out[taker])
+        return _open_side(disp, out, atom)
+
+    look_f = facing(f_atom)
+    if look_f is None:
+        look_f = _ang(out[f_atom], out[m_atom])
+    look_m = facing(m_atom)
+    fixed_frag = ft if mover is fd else fd
+    # Molecules that take no part in this step. They are in the way only if they may not move: when the two partners
+    # cannot be set down clear of them, the partners are set down anyway and the free bystanders step aside.
+    bystanders = [f for f in frags if f is not mover and f is not fixed_frag]
+    exact = kind == "concerted_substitution" and leaving is not None
+    unit = bond_unit(disp, out)
+    hydrogens = {W.mapno(a) for a in disp.GetAtoms() if a.GetAtomicNum() == 1}
+    best = None
+    for aside in (False, True):
+        if best is not None:
+            break
+        rest = [k for k in have if k not in mover and (not aside or k in fixed_frag or any(k in f and f & keep for f in bystanders))]
+        best = _best_pose(out, mover, m_atom, f_atom, look_f, look_m, rest, exact, unit, hydrogens)
+        if best is not None and aside:
+            out.update(best)
+            _step_aside(out, [f for f in bystanders if not f & keep], mover | fixed_frag | {k for f in bystanders if f & keep for k in f}, unit)
+            return out
+    if best is not None:
+        out.update(best)
+    return out
+
+
+def _step_aside(pos: dict, movable: list[set[int]], placed: set[int], unit: float) -> None:
+    """Each free bystander slides straight away from the posed pair until it is clear of everything set down so far."""
+    placed = set(placed)
+    cx = sum(pos[k][0] for k in placed) / len(placed)
+    cy = sum(pos[k][1] for k in placed) / len(placed)
+    for f in sorted(movable, key=lambda f: (-len(f), min(f))):
+        fx = sum(pos[k][0] for k in f) / len(f)
+        fy = sum(pos[k][1] for k in f) / len(f)
+        dx, dy = fx - cx, fy - cy
+        n = math.hypot(dx, dy)
+        dx, dy = (dx / n, dy / n) if n > 1e-6 else (1.0, 0.0)
+        for _ in range(200):
+            if min(math.hypot(pos[a][0] - pos[b][0], pos[a][1] - pos[b][1]) for a in f for b in placed) >= 1.7 * unit:
+                break
+            for k in f:
+                pos[k] = (pos[k][0] + dx * 0.15 * unit, pos[k][1] + dy * 0.15 * unit)
+        placed |= f
+
+
+def _best_pose(out: dict, mover: set[int], m_atom: int, f_atom: int, look_f: float, look_m: float | None, rest: list[int], exact: bool,
+               unit: float, hydrogens: set[int]) -> dict | None:
+    best = None
+    # An Sn2 keeps to the back side (within 20 degrees, so the drawn angle stays near 180); anything else may come in
+    # from further round. The mover may also turn a little about its own atom to get its groups out of the way.
+    devs = [0.0, 15.0, -15.0, 30.0, -30.0, 45.0, -45.0, 60.0, -60.0, 75.0, -75.0, 90.0, -90.0]
+    # The twist is what takes an Sn2 off the straight line through its leaving group, so there it stays under 25 degrees.
+    twists = (0.0, 12.0, -12.0, 24.0, -24.0) if exact else (0.0, 30.0, -30.0, 60.0, -60.0)
+    for dev, dist, mirror, twist in ((a, b, c, d) for a in devs
+                                     for b in (NEAR * unit, (NEAR + 0.2) * unit, (NEAR + 0.5) * unit, (NEAR + 0.9) * unit, (NEAR + 1.4) * unit, (NEAR + 2.0) * unit)
+                                     for c in (False, True) for d in twists):
+        for _once in (0,):
+            for _once2 in (0,):
+                th = look_f + math.radians(dev)
+                spot = (out[f_atom][0] + math.cos(th) * dist, out[f_atom][1] + math.sin(th) * dist)
+                trial = {}
+                mx, my = out[m_atom]
+                # The mover looks back along the line: its open side turns to face the fixed atom.
+                lm = look_m
+                for k in mover:
+                    x, y = out[k][0] - mx, out[k][1] - my
+                    if mirror:
+                        y = -y
+                    trial[k] = (x, y)
+                if lm is not None and mirror:
+                    lm = -lm
+                rot = (0.0 if lm is None else (th + math.pi) - lm) + math.radians(twist)
+                c, sn = math.cos(rot), math.sin(rot)
+                for k in mover:
+                    x, y = trial[k]
+                    trial[k] = (spot[0] + c * x - sn * y, spot[1] + sn * x + c * y)
+                # How far inside its allowed clearance the closest pair sits (negative: something is too close).
+                gap = min((math.hypot(trial[a][0] - out[b][0], trial[a][1] - out[b][1]) - (CLEAR_H if a in hydrogens or b in hydrogens else CLEAR) * unit
+                           for a in mover for b in rest if not (a == m_atom and b == f_atom)), default=9.0)
+                if gap < 0:
+                    continue
+                moved = sum(math.hypot(trial[k][0] - out[k][0], trial[k][1] - out[k][1]) for k in mover) / len(mover)
+                cost = abs(dev) / 15 + (dist / unit - NEAR) * 4 + moved / unit * 0.05 + (0.2 if mirror else 0) + abs(twist) / (6 if exact else 30)
+                if best is None or cost < best[0]:
+                    best = (cost, trial)
+    return None if best is None else best[1]
+
+
 def lay_out(runs: list[tuple], shown: set[int], pos: dict, near: set[int], where: str) -> tuple[list[dict], dict]:
-    """The wheel's layout: CoordGen for the first state, then each fragment glides onto where it was."""
+    """The wheel's layout (CoordGen for the first state, then each fragment glides onto where it was), with the
+    molecules posed for what they are about to do (pose_partners, fold_for)."""
     out = []
     for k, (st, before, after, arrows) in enumerate(runs):
         disp0 = W.display_mol(before, shown)
-        pos0 = W.free_layout(disp0) if not pos else W.glide_layout(disp0, pos)
-        if pos:
-            pos0 = {i: pos.get(i, p) for i, p in pos0.items()}
-        else:
+        # A by-product that has left takes its place with it, so a reagent that joins now is set down beside what is
+        # still in the flask, not beyond an empty spot (the acid sat a screen away from the ester it protonates).
+        here = {W.mapno(a) for a in before.GetAtoms()}
+        pos = {i: p for i, p in pos.items() if i in here}
+        first = not pos
+        fresh_atoms = {W.mapno(a) for a in disp0.GetAtoms() if W.mapno(a) not in pos}
+        pos0 = W.free_layout(disp0) if first else W.glide_layout(disp0, pos)
+        if first:
             pos0 = W.pre_associate(before, after, pos0, shown)
-        pos1 = W.glide_layout(W.display_mol(after, shown), pos0)
+        else:
+            pos0 = {i: pos.get(i, p) for i, p in pos0.items()}
+        if fresh_atoms:
+            # Molecules drawn for the first time at this step are set down ready for it. Everything already on the
+            # page stays where the last step left it.
+            keep = set() if first else {i for i in pos0 if i not in fresh_atoms}
+            pos0 = pose_partners(before, after, arrows, shown, pos0, st.kind, keep, fresh_atoms)
         hit = W.arrow_atoms(arrows)
+        fold = None
+        if k + 1 < len(runs) and not runs[k + 1][0].add:
+            fold = fold_for(after, shown, runs[k + 1][1], runs[k + 1][2])
+        disp1 = W.display_mol(after, shown)
+        pos1 = place_loose_ends(disp1, spread_crowded(disp1, glide(disp1, pos0, fold)))
+        if k + 1 < len(runs):
+            nst, nbefore, nafter, narrows = runs[k + 1]
+            # The next step's partner comes over while this step plays, so its attack arrow is short. Only a molecule
+            # this step did not touch moves. A reagent that only joins at the next step is posed when it arrives.
+            pos1 = pose_partners(nbefore_known(nbefore, pos1), nafter, narrows, shown, pos1, nst.kind, set(hit), set())
         from_species = W.gen_species(before, shown, pos0, hit)
         to_species = W.gen_species(after, shown, pos1, hit)
         mark_stereo(before, from_species, shown, pos0, hit, f"{where} step {k + 1} start")
@@ -453,11 +1544,48 @@ def lay_out(runs: list[tuple], shown: set[int], pos: dict, near: set[int], where
             "to": {"species": to_species},
             "arrows": arrows,
             "symmetry": symmetry(before, shown),
-            "polar": polar_marks(before, near),
+            **({"mistakes": mistakes_for(before, st, f"{where} step {k + 1}")} if st.mistakes else {}),
+            "polar": polar_marks(before, near, shown),
             "_step": st,
         })
         pos = pos1
     return out, pos
+
+
+def mistakes_for(before: Chem.Mol, st: Step, where: str) -> list[dict]:
+    """Each known wrong move on this step, as the bond it would make (atom ids) and the sheet's words."""
+    out = []
+    _lp0, b0 = W.graph(before)
+    for n, mk in enumerate(st.mistakes):
+        wrong = W.apply_step(before, mk.smarts, f"{where} mistake {n + 1}")
+        _lp1, b1 = W.graph(wrong)
+        new = [pair for pair in b1 if pair not in b0]
+        if len(new) != 1:
+            fail(f"{where} mistake {n + 1}: the wrong change must make exactly one new bond, made {len(new)}")
+        i, j = new[0]
+        out.append({
+            "between": [f"a{i}", f"a{j}"],
+            "headline": text(mk.headline, f"{where} mistake headline"),
+            "what": text(mk.what, f"{where} mistake what"),
+            "why": text(mk.why, f"{where} mistake why"),
+            "lookAt": text(mk.look_at, f"{where} mistake look"),
+        })
+    return out
+
+
+def nbefore_known(nbefore: Chem.Mol, pos1: dict) -> Chem.Mol:
+    """The next step's start, less any reagent that only joins then (it has no place yet, and is posed when it arrives)."""
+    rw = Chem.RWMol(nbefore)
+    for a in sorted((a.GetIdx() for a in nbefore.GetAtoms() if W.mapno(a) not in pos1 and a.GetAtomicNum() > 1), reverse=True):
+        # take the newcomer's hydrogens with it
+        for n in sorted((n.GetIdx() for n in rw.GetAtomWithIdx(a).GetNeighbors() if n.GetAtomicNum() == 1), reverse=True):
+            rw.RemoveAtom(n)
+            if n < a:
+                a -= 1
+        rw.RemoveAtom(a)
+    out = rw.GetMol()
+    out.UpdatePropertyCache(strict=False)
+    return out
 
 
 def finish(rows: list[dict], prefix: str, first_index: int) -> list[dict]:
@@ -475,8 +1603,9 @@ def finish(rows: list[dict], prefix: str, first_index: int) -> list[dict]:
 
 def build(entry: Entry, table: dict) -> dict:
     where = entry.id
-    start = start_state(entry)
-    trunk_runs, after_trunk = run(start, entry.trunk, f"{where} trunk")
+    start, counter = start_state(entry)
+    trunk_runs, after_trunk = run(start, entry.trunk, f"{where} trunk", counter)
+    product_smiles = None
     route_runs: dict[str, tuple[list, Chem.Mol]] = {}
     if entry.fork is not None:
         fav = [r for r in entry.fork.routes if r.favoured]
@@ -488,17 +1617,24 @@ def build(entry: Entry, table: dict) -> dict:
             runs, end = run(after_trunk, r.steps, f"{where} route {r.id}")
             end_check(end, table_products(table, *r.product_ref), f"{where} route {r.id}")
             route_runs[r.id] = (runs, end)
-    else:
+    elif entry.product_ref is not None:
         end_check(after_trunk, table_products(table, *entry.product_ref), where)
+    else:
+        if entry.catalogue is None:
+            fail(f"{where}: an entry outside the reaction table names its catalogue row")
+        product_smiles = catalogue_product(entry.catalogue, entry.fed, where)
+        end_check(after_trunk, [product_smiles], where)
 
     all_runs = trunk_runs + [x for runs, _ in route_runs.values() for x in runs]
     shown = shown_hydrogens(all_runs)
-    # Equivalent atoms look the same: if one water shows its H, every water does.
-    ranks = list(Chem.CanonicalRankAtoms(start, breakTies=False))
-    shown_on = {ranks[n.GetIdx()] for a in start.GetAtoms() if W.mapno(a) in shown for n in a.GetNeighbors()}
-    for a in start.GetAtoms():
-        if a.GetAtomicNum() > 1 and ranks[a.GetIdx()] in shown_on:
-            shown |= {W.mapno(n) for n in a.GetNeighbors() if n.GetAtomicNum() == 1}
+    # Equivalent atoms look the same: if one water shows its H, every water does. Checked on the start, and on the
+    # state each later reagent joins.
+    for state in [start] + [before for st, before, _a, _ar in all_runs if st.add]:
+        ranks = list(Chem.CanonicalRankAtoms(state, breakTies=False))
+        shown_on = {ranks[n.GetIdx()] for a in state.GetAtoms() if W.mapno(a) in shown for n in a.GetNeighbors()}
+        for a in state.GetAtoms():
+            if a.GetAtomicNum() > 1 and ranks[a.GetIdx()] in shown_on:
+                shown |= {W.mapno(n) for n in a.GetNeighbors() if n.GetAtomicNum() == 1}
     near = set()
     for _st, _b, _a, arrows in all_runs:
         near |= W.arrow_atoms(arrows)
@@ -549,7 +1685,9 @@ def build(entry: Entry, table: dict) -> dict:
         "reagentLabel": entry.reagent_label,
         "conditions": entry.conditions,
         "successLine": text(entry.success_line, f"{where} success"),
-        "productRef": {"pair": entry.product_ref[0], "family": entry.product_ref[1]},
+        "unit": entry.unit,
+        **({"productRef": {"pair": entry.product_ref[0], "family": entry.product_ref[1]}} if entry.product_ref is not None else {}),
+        **({"catalogue": entry.catalogue, "product3d": model_3d(product_smiles, where)} if product_smiles is not None else {}),
         "pathwayNodes": entry.pathway_nodes,
         "sourceRef": entry.source_ref,
         "review": entry.review,
@@ -563,7 +1701,7 @@ def build(entry: Entry, table: dict) -> dict:
 
 
 def render_index() -> str:
-    rows = [{"id": e.id, "pair": e.product_ref[0], "family": e.product_ref[1]} for e in ENTRIES]
+    rows = [{"id": e.id, "pair": e.product_ref[0], "family": e.product_ref[1]} for e in ENTRIES if e.product_ref is not None]
     return (
         "// GENERATED by scripts/gen_mechanisms.py. Do not edit; rerun the script.\n"
         + "/** Which sandbox mechanism draws the arrows for a reaction-table pair and outcome family. */\n"
@@ -573,35 +1711,41 @@ def render_index() -> str:
     )
 
 
-def render() -> str:
-    table = product_table()
-    ids = [e.id for e in ENTRIES]
-    if len(set(ids)) != len(ids):
-        fail("duplicate entry ids")
-    body = [build(e, table) for e in ENTRIES]
+def render(unit: int, table: dict) -> str:
+    body = [build(e, table) for e in ENTRIES if e.unit == unit]
     return (
         "// GENERATED by scripts/gen_mechanisms.py with RDKit " + rdBase.rdkitVersion + ". Do not edit; rerun the script.\n"
         + 'import type { SandboxMechanism } from "../mechanismTypes";\n\n'
-        + "export const MECHANISMS_U0: readonly SandboxMechanism[] = "
+        + f"export const MECHANISMS_U{unit}: readonly SandboxMechanism[] = "
         + json.dumps(body, separators=(",", ":"), ensure_ascii=False)
         + ";\n"
     )
 
 
 def main() -> None:
-    text_out = render()
-    index_out = render_index()
+    table = product_table()
+    ids = [e.id for e in ENTRIES + HELD]
+    if len(set(ids)) != len(ids):
+        fail("duplicate entry ids")
+    # A held entry (one a chemist has not checked) still has to run clean, so it is ready the day it is cleared.
+    for e in HELD:
+        if e.review != "unsure":
+            fail(f"{e.id}: a held entry is marked unsure")
+        build(Entry(**{**e.__dict__, "review": "standard"}), table)
+    units = sorted({e.unit for e in ENTRIES})
+    files = [(OUT_DIR / f"u{u}.generated.ts", render(u, table)) for u in units] + [(INDEX_OUT, render_index())]
     if "--check" in sys.argv:
-        for path, want in ((OUT, text_out), (INDEX_OUT, index_out)):
+        for path, want in files:
             old = path.read_text(encoding="utf-8") if path.exists() else ""
             if old != want:
                 fail(f"{path.relative_to(ROOT)} is stale; rerun python scripts/gen_mechanisms.py")
         print("gen_mechanisms: up to date", file=sys.stderr)
         return
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(text_out, encoding="utf-8")
-    INDEX_OUT.write_text(index_out, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(ENTRIES)} entries, {len(text_out) // 1024} KB", file=sys.stderr)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for path, want in files:
+        path.write_text(want, encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)}: {len(want) // 1024} KB", file=sys.stderr)
+    print(f"{len(ENTRIES)} entries shipped, {len(HELD)} held for a chemist", file=sys.stderr)
 
 
 if __name__ == "__main__":

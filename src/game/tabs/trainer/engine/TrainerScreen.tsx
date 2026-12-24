@@ -40,7 +40,7 @@
  * TrainerTab.tsx. This file only wires them and renders.
  */
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useStepProgress } from "../../../demo/useStepProgress";
 import { useEndGestureOnBackground, useTheme } from "../../../app/hooks";
 import {
@@ -58,7 +58,7 @@ import { buildStepScene, type StepScene } from "../../../render/layout/stepScene
 import type { ElectronFlowArrow, MechanismStep } from "@blueberry/chem-core";
 import { createHitTester, type DrawTarget } from "../hitLayout";
 import { arrowKey, gradeDrawing, type DrawVerdict } from "../grade";
-import { matchDistractor } from "../distractors";
+import { matchDistractor, matchStepMistake } from "../distractors";
 import { playWrongSound } from "../feedbackSound";
 import { playCorrect } from "../../../sound/gameSound";
 import { saveMistake } from "../mistakes";
@@ -80,7 +80,7 @@ import { StepStrip } from "./StepStrip";
 import { gradeBranch, stripNodes, type BranchVerdict } from "./forkModel";
 import type { RecordedStep } from "./screenModel";
 import { curvedArrowsFor, type TrainerQuestion } from "./question";
-import { arrangeForStage, type StageSize } from "./stageArrange";
+import { arrangeForStage, arrowPartners, type StageSize } from "./stageArrange";
 import { annotateScene, sceneTargets } from "./screenLayout";
 import { hintChipLabel, hintRung, MAX_HINT_LEVEL, type HintLevel } from "./hintLadder";
 import {
@@ -144,6 +144,19 @@ export interface TrainerScreenProps {
    * card's top edge so the canvas, not the chrome, takes the height.
    */
   readonly fill?: boolean;
+  /**
+   * Answer by motion (the sandbox, 22 Dec 2026; the bar is Arrow Pusher): the step is graded the moment the last
+   * arrow it needs lands, with no press on Check; a drag that ends on something that cannot take the electrons lets
+   * go of its source, so the next drag starts clean; and Escape drops whatever is picked up.
+   */
+  readonly instant?: boolean;
+  /** Something small for the end of the header row (the sandbox puts the goal product there). */
+  readonly headerEnd?: ReactNode;
+  /**
+   * Bumped by the host to press Continue for the student: the sandbox's player ends on a "Next step" button, so a won
+   * step takes one tap past the player instead of two (24 Dec critic). Ignored unless the step is won.
+   */
+  readonly continueSignal?: number;
 }
 
 /** Room the reagent pill takes at the top of a filled bench, px. */
@@ -169,6 +182,9 @@ export function trainerLook(interactive: boolean, arrowCount: number): BerryLook
   return interactive && arrowCount > 0 ? LOOK_AT_CANVAS : undefined;
 }
 
+/** A release this far (canvas units; a bond is 72) from its press is a drag, not a tap. */
+const DRAG_MIN_UNITS = 14;
+
 const WIN_TWEEN_MS = 1400;
 /** How long the green arrows hold at full before the bond change starts. */
 const WIN_HOLD_MS = 2500;
@@ -190,6 +206,9 @@ export function TrainerScreen({
   onWatch,
   onGiveUp,
   fill = false,
+  instant = false,
+  headerEnd,
+  continueSignal = 0,
 }: TrainerScreenProps) {
   const lastIndex = question.steps.length - 1;
   const [stepIndex, setStepIndex] = useState(() => Math.min(Math.max(0, startIndex), lastIndex));
@@ -237,7 +256,7 @@ export function TrainerScreen({
   const hintsFor = useCallback(
     (entry: { readonly step: MechanismStep; readonly fromHints: TrainerQuestion["steps"][number]["fromHints"]; readonly toHints: TrainerQuestion["steps"][number]["toHints"] }) =>
       fill && stageSize !== null
-        ? arrangeForStage(entry.step.from, entry.step.to, entry.fromHints, entry.toHints, stageSize)
+        ? arrangeForStage(entry.step.from, entry.step.to, entry.fromHints, entry.toHints, stageSize, arrowPartners(entry.step.from, entry.step.arrows))
         : { fromHints: entry.fromHints, toHints: entry.toHints },
     [fill, stageSize],
   );
@@ -253,8 +272,8 @@ export function TrainerScreen({
       }),
     [question, hintsFor],
   );
-  const annotations = useMemo(() => annotateScene(scene, "from"), [scene]);
-  const toAnnotations = useMemo(() => annotateScene(scene, "to"), [scene]);
+  const annotations = useMemo(() => annotateScene(scene, "from", skeletal), [scene, skeletal]);
+  const toAnnotations = useMemo(() => annotateScene(scene, "to", skeletal), [scene, skeletal]);
 
   /* ---------------- the interaction machine ---------------- */
 
@@ -311,14 +330,45 @@ export function TrainerScreen({
   // reports a release that only let go of what the press picked up as
   // "disarmed", and the hint pill says where to drop it until the next press.
   const [missedDrop, setMissedDrop] = useState(false);
+  // Where the press landed and whether something was already picked up then, so a release can tell a drag from a tap.
+  const pressRef = useRef<{ readonly x: number; readonly y: number; readonly armedBefore: boolean } | null>(null);
   const dispatch = useCallback(
     (event: InteractionEvent) => {
+      if (event.kind === "pointerDown") {
+        const before = currentDraft(store.getSnapshot());
+        pressRef.current = { x: event.pointer.point.x, y: event.pointer.point.y, armedBefore: before.shape === "mechanism" && before.armed !== null };
+      }
       const transition = store.dispatch(event);
       if (event.kind === "pointerDown") setMissedDrop(false);
       else if (event.kind === "pointerUp" && transition.report === "disarmed") setMissedDrop(true);
+      else if (event.kind === "pointerUp" && instant) {
+        // A drag dropped on something that cannot take the electrons (another pair, the wrong end of a bond). The
+        // machine keeps the source picked up, for the tap-then-tap way of drawing. After a DRAG that left the
+        // student's next press finishing an arrow from the old source (22 Dec critic), so a drag lets go here.
+        const press = pressRef.current;
+        const now = currentDraft(store.getSnapshot());
+        const dragged = press !== null && Math.hypot(event.pointer.point.x - press.x, event.pointer.point.y - press.y) > DRAG_MIN_UNITS;
+        if (dragged && press !== null && !press.armedBefore && now.shape === "mechanism" && now.armed !== null) {
+          store.dispatch({ kind: "command", command: { kind: "clearSelection" } });
+          setMissedDrop(true);
+        }
+      }
     },
-    [store],
+    [store, instant],
   );
+  useEffect(() => {
+    if (!instant) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const now = currentDraft(store.getSnapshot());
+      if (now.shape === "mechanism" && now.armed !== null) {
+        e.preventDefault();
+        store.dispatch({ kind: "command", command: { kind: "clearSelection" } });
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [store, instant]);
   useEffect(() => setMissedDrop(false), [step, epoch]);
 
   // The hint ladder. Keyed on the step, the redraw and the arrow count: a new arrow starts its own ladder.
@@ -543,6 +593,20 @@ export function TrainerScreen({
     }
   };
 
+  // Answer by motion: when the last arrow the step needs lands, grade it there and then. Fewer arrows than the
+  // step needs is never graded here, so a half-drawn step is not told it is wrong.
+  const onCheckRef = useRef(onCheck);
+  onCheckRef.current = onCheck;
+  const autoGraded = useRef(0);
+  useEffect(() => {
+    const n = mechanism.arrows.length;
+    if (!instant || n === autoGraded.current) return;
+    const grew = n > autoGraded.current;
+    autoGraded.current = n;
+    if (grew && n === step.arrows.length && model.phase !== "won") onCheckRef.current();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mechanism.arrows, instant, step]);
+
   const onUndo = () => {
     // One push per press. The machine pops one entry at a time, and an
     // arming or a missed drag's let-go is an entry too, so a press after a
@@ -558,6 +622,13 @@ export function TrainerScreen({
       const now = currentDraft(store.getSnapshot());
       if (now.shape !== "mechanism") break;
       if (arrowsBefore > 0 ? now.arrows.length < arrowsBefore : now.armed === null) break;
+    }
+    // Taking an arrow back steps the machine to the moment before it landed, when its source was still picked up.
+    // Left like that, the student's next drag finished an arrow from the OLD source (22 Dec critic: dragging the
+    // C-Br bond to Br gave "Br lone pair to the C-Br bond"). With answer-by-motion on, Undo ends with nothing held.
+    if (instant) {
+      const after = currentDraft(store.getSnapshot());
+      if (after.shape === "mechanism" && after.armed !== null) store.dispatch({ kind: "command", command: { kind: "clearSelection" } });
     }
   };
 
@@ -604,6 +675,16 @@ export function TrainerScreen({
     onExit();
   };
 
+  // The host's Continue (continueSignal): acts once per bump, and only on a won step.
+  const lastSignal = useRef(continueSignal);
+  useEffect(() => {
+    if (continueSignal === lastSignal.current) return;
+    lastSignal.current = continueSignal;
+    if (won) onContinue();
+    // onContinue reads this render's state; the effect runs only when the host bumps the signal.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [continueSignal]);
+
   const viewing = viewIndex !== null && viewIndex < stepIndex ? viewIndex : null;
   const viewed = viewing !== null ? question.steps[viewing] : undefined;
   const nodes = stripNodes(question);
@@ -628,7 +709,10 @@ export function TrainerScreen({
           : verdict !== null && verdict.kind !== "correct"
             ? missSheet(
                 verdict,
-                verdict.kind === "incomplete" || flagged === undefined ? null : matchDistractor(step, flagged),
+                verdict.kind === "incomplete" || flagged === undefined ? null : (matchDistractor(step, flagged) ??
+                    // A known wrong move answers wherever it is among the drawn arrows, not only when drawn last.
+                    mechanism.arrows.map((a) => matchStepMistake(current.mistakes, a)).find((d) => d !== null) ??
+                    null),
                 verdict.kind === "not_requested" ? (describeStrays(step, verdict.extras) ?? undefined) : undefined,
               )
             : null;
@@ -720,6 +804,7 @@ export function TrainerScreen({
             />
           </div>
           )}
+          {headerEnd ?? null}
         </header>
 
         <div ref={stageRef} className="flex min-h-0 flex-1 flex-col gap-3">
@@ -1130,8 +1215,8 @@ function HistoryCanvas({
   readonly stage?: StageSize | null;
   readonly stereo?: TrainerQuestion["steps"][number]["stereo"];
 }) {
-  const annotations = useMemo(() => annotateScene(scene, "from"), [scene]);
-  const toAnnotations = useMemo(() => annotateScene(scene, "to"), [scene]);
+  const annotations = useMemo(() => annotateScene(scene, "from", skeletal), [scene, skeletal]);
+  const toAnnotations = useMemo(() => annotateScene(scene, "to", skeletal), [scene, skeletal]);
   // The canvas's own replay over the step's record: scrubbed back it shows
   // the from state with the pushes appearing one by one, and at the end of
   // the record it settles into the won picture, bond change and all.

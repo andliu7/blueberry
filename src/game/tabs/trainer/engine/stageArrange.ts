@@ -21,7 +21,7 @@
  * cartoonish on a wide screen.
  */
 
-import type { MechanismState } from "@blueberry/chem-core";
+import type { ElectronFlowArrow, MechanismState } from "@blueberry/chem-core";
 import type { LayoutHints } from "../../../render/layout/layout";
 import { FILL_MAX_BOND_PX } from "../../../cards/wheel/skeletalScene";
 
@@ -92,6 +92,53 @@ function groupsOf(state: MechanismState, hints: LayoutHints, unit: number): Grou
   return out;
 }
 
+/** An atom pair an arrow reaches between: where the electrons leave, and where they go. */
+export type Partners = readonly (readonly [string, string])[];
+
+/** How near (bond lengths) two atoms an arrow joins must sit for their molecules to count as posed for each other. */
+export const POSED_WITHIN = 3.6;
+
+/**
+ * The atom pairs this step's arrows reach between, molecule to molecule. The generator sets two molecules that are
+ * about to react facing each other (the nucleophile at the back of the carbon in an Sn2, a base in line with the
+ * C-H it takes). Stacking them apart again threw that away, and the drawing screen showed a front-side attack
+ * (22 Dec critic), so molecules joined by an arrow, and already set down near each other, move as one.
+ */
+export function arrowPartners(state: MechanismState, arrows: readonly ElectronFlowArrow[]): Partners {
+  const ends = new Map<string, readonly [string, string]>();
+  for (const member of state.members) for (const bond of member.species.bonds) ends.set(bond.id as string, [bond.a as string, bond.b as string]);
+  const out: (readonly [string, string])[] = [];
+  for (const arrow of arrows) {
+    const from = arrow.source.kind === "bond" ? (ends.get(arrow.source.bondId as string) ?? []) : [arrow.source.atomId as string];
+    const to = arrow.sink.kind === "atom" ? [arrow.sink.atomId as string] : arrow.sink.atomIds.map((id) => id as string);
+    for (const a of from) for (const b of to) if (a !== b) out.push([a, b]);
+  }
+  return out;
+}
+
+/** Groups whose molecules an arrow joins, and that already sit near each other, become one group. */
+function mergePosed(groups: readonly Group[], hints: LayoutHints, unit: number, partners: Partners): Group[] {
+  const of = new Map<string, number>();
+  groups.forEach((g, i) => g.ids.forEach((id) => of.set(id, i)));
+  const root = groups.map((_, i) => i);
+  const find = (i: number): number => (root[i] === i ? i : (root[i] = find(root[i]!)));
+  for (const [a, b] of partners) {
+    const ga = of.get(a);
+    const gb = of.get(b);
+    const pa = hints[a];
+    const pb = hints[b];
+    if (ga === undefined || gb === undefined || pa === undefined || pb === undefined || find(ga) === find(gb)) continue;
+    if (Math.hypot(pa.x - pb.x, pa.y - pb.y) <= POSED_WITHIN * unit) root[find(ga)] = find(gb);
+  }
+  const merged = new Map<number, Group>();
+  groups.forEach((g, i) => {
+    const r = find(i);
+    const m = merged.get(r);
+    merged.set(r, m === undefined ? g : { ids: [...m.ids, ...g.ids], minX: Math.min(m.minX, g.minX), maxX: Math.max(m.maxX, g.maxX), minY: Math.min(m.minY, g.minY), maxY: Math.max(m.maxY, g.maxY) });
+  });
+  return [...merged.values()];
+}
+
 const w = (g: Group) => g.maxX - g.minX;
 const h = (g: Group) => g.maxY - g.minY;
 
@@ -140,9 +187,9 @@ const scaleOf = (l: Layout, stage: StageSize) => Math.min(stage.widthPx / l.widt
  * (left one on top), or the biggest species on top with the rest in a row under it. The row is kept unless
  * another is clearly bigger.
  */
-export function chooseArrangement(state: MechanismState, hints: LayoutHints, stage: StageSize): { arrangement: Arrangement; layout: Layout; groups: Group[] } {
+export function chooseArrangement(state: MechanismState, hints: LayoutHints, stage: StageSize, partners: Partners = []): { arrangement: Arrangement; layout: Layout; groups: Group[] } {
   const unit = hintBondLength(state, hints);
-  const groups = groupsOf(state, hints, unit);
+  const groups = partners.length === 0 ? groupsOf(state, hints, unit) : mergePosed(groupsOf(state, hints, unit), hints, unit, partners);
   const row = rowLayout(groups);
   if (groups.length < 2 || stage.widthPx <= 0 || stage.heightPx <= 0) return { arrangement: "row", layout: row, groups };
   const byX = [...groups].sort((a, b) => a.minX + a.maxX - (b.minX + b.maxX));
@@ -173,8 +220,9 @@ export function arrangeForStage(
   fromHints: LayoutHints,
   toHints: LayoutHints,
   stage: StageSize,
+  partners: Partners = [],
 ): { readonly fromHints: LayoutHints; readonly toHints: LayoutHints; readonly arrangement: Arrangement } {
-  const { arrangement, layout, groups } = chooseArrangement(from, fromHints, stage);
+  const { arrangement, layout, groups } = chooseArrangement(from, fromHints, stage, partners);
   if (arrangement === "row") return { fromHints, toHints, arrangement };
   const shiftOfAtom = new Map<string, { dx: number; dy: number }>();
   for (const g of groups) {

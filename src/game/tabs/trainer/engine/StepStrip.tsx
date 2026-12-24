@@ -30,6 +30,19 @@ const NODE_R = 15;
 const GAP = 64;
 const PAD = 24;
 const HEIGHT = 44;
+/**
+ * A strip longer than this shows a window of WINDOW nodes round the live step, with a faded stub at each cut end.
+ * Twelve nodes squeezed into the header drew 14 px dots with numbers no one could read (24 Dec critic, the acetoacetic
+ * ester synthesis). Every strip up to this length is drawn whole, as before.
+ */
+export const STRIP_WHOLE_MAX = 7;
+export const STRIP_WINDOW = 5;
+
+/** The first node index a strip of `count` nodes shows, centred on `at` where it can be. Pure, so a test reads it. */
+export function stripWindowStart(count: number, at: number): number {
+  if (count <= STRIP_WHOLE_MAX) return 0;
+  return Math.max(0, Math.min(count - STRIP_WINDOW, at - Math.floor(STRIP_WINDOW / 2)));
+}
 
 export interface StepStripProps {
   readonly nodes: readonly StripNode[];
@@ -47,9 +60,13 @@ export function StepStrip({ nodes, stepIndex, viewIndex, won, onView, reducedMot
   if (nodes.length === 0) return null;
   const stepCount = nodes.length - 1;
   const wonLast = won && stepIndex === stepCount - 1;
-  const width = PAD * 2 + GAP * (nodes.length - 1);
   const highlighted = highlightedNode(stepIndex, viewIndex, wonLast, stepCount);
-  const xOf = (index: number) => PAD + GAP * index;
+  const first = stripWindowStart(nodes.length, viewIndex ?? stepIndex);
+  const shown = nodes.length > STRIP_WHOLE_MAX ? nodes.slice(first, first + STRIP_WINDOW) : nodes;
+  const cutLeft = first > 0;
+  const cutRight = first + shown.length < nodes.length;
+  const width = PAD * 2 + GAP * (shown.length - 1);
+  const xOf = (index: number) => PAD + GAP * (index - first);
   const cy = HEIGHT / 2;
 
   const pick = (index: number) => {
@@ -59,7 +76,7 @@ export function StepStrip({ nodes, stepIndex, viewIndex, won, onView, reducedMot
   const nearest = (clientX: number, clientY: number, svg: SVGSVGElement) => {
     const ctm = typeof svg.getScreenCTM === "function" ? svg.getScreenCTM() : null;
     const x = ctm === null ? clientX : new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse()).x;
-    return Math.round((x - PAD) / GAP);
+    return Math.round((x - PAD) / GAP) + first;
   };
 
   return (
@@ -102,7 +119,10 @@ export function StepStrip({ nodes, stepIndex, viewIndex, won, onView, reducedMot
         }}
       >
         {/* The ribbon: a wide edge under-stroke with the fill riding on it. Done stretches green, ahead violet. */}
-        {nodes.slice(1).map((node, i) => {
+        {cutLeft ? <line x1={2} y1={cy} x2={PAD - NODE_R} y2={cy} stroke="var(--good)" strokeWidth={6} strokeLinecap="round" strokeDasharray="2 6" /> : null}
+        {cutRight ? <line x1={width - PAD + NODE_R} y1={cy} x2={width - 2} y2={cy} stroke="var(--bb-border)" strokeWidth={6} strokeLinecap="round" strokeDasharray="2 6" /> : null}
+        {shown.slice(1).map((node) => {
+          const i = node.index - 1;
           const done = i < stepIndex || (i === stepIndex && won);
           return (
             <g key={`seg-${node.index}`}>
@@ -120,7 +140,7 @@ export function StepStrip({ nodes, stepIndex, viewIndex, won, onView, reducedMot
             </g>
           );
         })}
-        {nodes.map((node) => {
+        {shown.map((node) => {
           const x = xOf(node.index);
           const done = node.index < stepIndex || (node.index === stepIndex && won) || (node.kind === "product" && wonLast);
           const live = node.index === stepIndex && !won;
@@ -157,6 +177,12 @@ export function StepStrip({ nodes, stepIndex, viewIndex, won, onView, reducedMot
           );
         })}
       </svg>
+      {/* A cut strip says where the window is, in words big enough to read. */}
+      {cutLeft || cutRight ? (
+        <span className="ml-1 shrink-0 whitespace-nowrap text-sm font-extrabold" style={{ color: "var(--bb-muted-foreground)" }} aria-hidden>
+          {Math.min((viewIndex ?? stepIndex) + 1, stepCount)} of {stepCount}
+        </span>
+      ) : null}
       <span className="sr-only" aria-live="polite">
         {viewIndex !== null ? `Looking back at step ${viewIndex + 1} of ${stepCount}` : `Step ${Math.min(stepIndex + 1, stepCount)} of ${stepCount}`}
       </span>
