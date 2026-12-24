@@ -15,14 +15,15 @@
  *     follow the student's table;
  *   - useMemo keeps the card list from being rebuilt on every render.
  */
-import { useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 
 import { Press } from "../app/ui/Press";
-import { hrefForTab } from "../app/routes";
+import { hrefForNameDraw, hrefForTab } from "../app/routes";
 import { navigate } from "../app/useHashRoute";
 import { decks } from "../cards/store";
 import { GuideMol } from "../guide/GuideMol";
 import { pkaSettings } from "../settings/pka";
+import { prefetchNameDrawBoard } from "./draw/surface";
 import { ACID_BASE, ACID_BASE_RULE, ARIO, ARIO_INTRO, PREFIX_ONLY, PRIORITY, RULES, type PriorityRow } from "./namingContent";
 import { NAMING_DECK_ID, fillPka, focusMol, namingCards, namingDeck, panelsFor } from "./namingModel";
 import "../guide/guide.css";
@@ -114,6 +115,9 @@ export default function NamingPage() {
   const settings = useSyncExternalStore(pkaSettings.subscribe, pkaSettings.getSnapshot, pkaSettings.getSnapshot);
   const cards = useMemo(() => namingCards(settings), [settings]);
   const [added, setAdded] = useState(false);
+  // "Draw it from the name" (naming/draw) is the practice for this page. Its
+  // drawing board is a big download, so it starts here, once the browser is idle.
+  useEffect(() => prefetchNameDrawBoard(), []);
 
   function goBack() {
     if (window.history.length > 1) window.history.back();
@@ -236,6 +240,17 @@ export default function NamingPage() {
               <p className="nm-p">{fillPka(topic.text, settings)}</p>
             </article>
           ))}
+        </section>
+
+        {/* The one way in to "Draw it from the name" (naming/draw), the practice for this page. */}
+        <section className="nm-sec" aria-labelledby="nm-practice">
+          <h2 id="nm-practice" className="nm-h">
+            Practice
+          </h2>
+          <p className="nm-p">Read a name, draw the molecule.</p>
+          <Press variant="secondary" size="md" block onClick={() => navigate(hrefForNameDraw())}>
+            Draw from the name
+          </Press>
         </section>
       </main>
 

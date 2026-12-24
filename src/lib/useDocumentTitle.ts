@@ -40,6 +40,7 @@ const TITLES: Record<string, string> = {
   app: "Course",
   "app/glossary": "Glossary",
   "app/naming": "Naming and acid-base",
+  "app/naming/draw": "Draw from the name",
   "app/shop": "Shop",
   // The same two screens at the address the rail links to.
   "app/pathway/shop": "Shop",
@@ -80,6 +81,7 @@ const PREFIXES: [string, string][] = [
   ["start/", "Get Started"],
   // Before "app/", so a glossary entry link is not titled "Course".
   ["app/glossary/", "Glossary"],
+  ["app/naming/draw/", "Draw from the name"],
   ["app/admin/", "Lesson Viewer"],
   ["app/pro/", "Pro"],
   ["app/sandbox/", "Sandbox"],

@@ -84,6 +84,8 @@ const StereoWalkGallery = lazy(() => import("./sandbox/StereoWalkGallery"));
 const GlossaryPage = lazy(() => import("./glossary/GlossaryPage"));
 /** Naming and acid-base reference, at #/app/naming. Lazy: its drawings load only when opened. */
 const NamingPage = lazy(() => import("./naming/NamingPage"));
+/** "Draw it from the name" practice, at #/app/naming/draw. Lazy, and its drawing board is lazy again. */
+const NameDrawPage = lazy(() => import("./naming/draw/NameDrawPage"));
 
 /** The shop, at #/app/shop. Lazy: only a student who opens it from the diamond counter pays for it. */
 const ShopPage = lazy(() => import("./shop/ShopPage"));
@@ -417,6 +419,15 @@ function Body({
           </StrictGate>
         </Suspense>
       </Shell>
+    );
+  }
+
+  if (route.kind === "nameDraw") {
+    return (
+      <Suspense fallback={<TabSkeleton label="draw from the name" />}>
+        <BootReady />
+        <NameDrawPage first={route.item} />
+      </Suspense>
     );
   }
 

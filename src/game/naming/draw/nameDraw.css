@@ -1,0 +1,229 @@
+/* "Draw it from the name". The board, keypad, tray cards and Check key are
+   the lesson's own (beats/draw/draw.css); only what is new is here.
+
+   THE LAYOUT (round 1 critic, 22 Dec). The page is one screen tall: the bar,
+   the prompt, the board, and the Check dock on the bottom edge. The board
+   takes whatever height is left. The verdict tray lies over the bottom of the
+   screen, edge to edge, on top of the dock and the lower part of the board,
+   so nothing moves or resizes when a verdict arrives. */
+
+.name-draw-page {
+  display: flex;
+  flex-direction: column;
+  /* A size container, so 100cqi below is the page's own width. */
+  container-type: inline-size;
+}
+
+.name-draw-page .name-draw-page__main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  max-width: 44rem;
+  margin: 0 auto;
+  width: 100%;
+  padding: 1rem 1rem 0;
+}
+.name-draw-page__question {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.name-draw-page__question[hidden] {
+  display: none;
+}
+
+.name-draw {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+/* The board fills the room between the prompt and the dock. On a phone it
+   takes all of it; on a wide screen it stops at 34rem so it does not become a wall. */
+.name-draw .draw-beat__canvas {
+  flex: 1 1 18rem;
+  height: auto;
+  min-height: 18rem;
+}
+@media (min-width: 48rem) {
+  .name-draw .draw-beat__canvas {
+    max-height: 34rem;
+  }
+}
+
+/* Keys a finger can hit: 44px tall, and six a row keeps them 44px wide at 360px. */
+.name-draw .draw-beat__tool.btn3d {
+  min-height: 2.75rem;
+}
+
+/* The board itself. A finger on it draws; it never scrolls or zooms the page
+   (KetcherSurface.tsx hands the touches to the board as mouse events). */
+.name-draw .draw-beat__editor {
+  touch-action: none;
+}
+
+/* While the board downloads, the keypad is already in place (Keypad.tsx) and
+   the wait line sits where the board will be. */
+.name-draw__surface[data-board-loading] .draw-beat__wait {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+/* The question in the bar, for a short screen only (see the end of this file). */
+.name-draw-page__short-prompt {
+  display: none;
+}
+
+/* The count in the bar: quiet, right aligned. */
+.name-draw-page__count {
+  margin-left: auto;
+  color: var(--bb-muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A repeated question says so, above the prompt. */
+/* A small label in the board's bottom left corner. It takes no room, so the
+   prompt and board sit where they do on every other name. */
+.name-draw__again {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.5rem;
+  z-index: 1;
+  margin: 0;
+  color: var(--bb-muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.name-draw-page__done {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: auto 0;
+  padding-bottom: 1rem;
+  text-align: center;
+}
+
+/* The Check dock: on the bottom edge and as wide as the screen, with the key
+   held to the column. Half the gap between the column and the page, negative,
+   as the margin pulls the dock out to both edges; the same half as padding
+   puts the key back (the lesson's own footer does this, beat-chrome.css). */
+.name-draw .name-draw__dock {
+  position: static;
+  margin: auto calc((100% - 100cqi) / 2) 0;
+  padding-inline: calc((100cqi - 100%) / 2);
+}
+
+/* The verdict tray: over the bottom of the page, edge to edge. The page
+   (.ug-overlay, position fixed) is what it is placed against. If it is ever
+   taller than the screen it scrolls inside itself, so Continue is always reachable. */
+.name-draw > .answer-tray {
+  position: absolute;
+  inset: auto 0 0 0;
+  margin: 0;
+  max-height: calc(100% - 4rem);
+  overflow-y: auto;
+  padding-inline: max(1rem, calc((100% - 44rem) / 2 + 1rem));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+/* draw.css leaves half a screen of room under a first miss for a scroll this page does not make. */
+.name-draw.draw-beat[data-draw-phase="retry"] {
+  padding-bottom: 0;
+}
+
+/* Their drawing and the answer: two cards of equal width that stay inside the tray. */
+.name-draw .draw-beat__compare {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 3px;
+}
+.name-draw .draw-beat__card figcaption {
+  overflow-wrap: anywhere;
+}
+.name-draw .draw-beat__mine,
+.name-draw .draw-beat__answer-figure {
+  height: 96px;
+}
+/* A small drawing is shown at its own size, not blown up to fill the card. */
+.name-draw .draw-beat__mine {
+  object-fit: scale-down;
+}
+/* The answer alone, when the board could not picture the student's drawing. */
+.name-draw .name-draw__compare--one {
+  grid-template-columns: minmax(0, 16rem);
+  justify-content: center;
+}
+
+/* The name read part by part, one line each. */
+.name-draw__reading {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.125rem;
+}
+
+/* The box round the keypad and the board (KetcherSurface.tsx) is a column
+   like the canvas it sits in, so the board takes the room under the keys. */
+.name-draw__surface {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* A settled answer: the drawing stays in view but takes no more presses. */
+.name-draw__board--locked {
+  pointer-events: none;
+}
+
+/* A SHORT SCREEN: a phone held on its side (844x390), or a small window.
+   There is no room for a prompt line, two key rows and a board, so:
+   the question moves into the bar (NameDrawPage.tsx writes it there, and the
+   h1 stays for screen readers), the keypad becomes one row that scrolls
+   sideways if it has to, and the board gives up its minimum height and takes
+   what is left. The page stays one screen tall. */
+@media (max-height: 35rem) {
+  .name-draw-page__title {
+    display: none;
+  }
+  .name-draw-page__short-prompt {
+    display: block;
+    font-size: 1.125rem;
+    overflow-wrap: anywhere;
+  }
+  .name-draw-page .name-draw-page__main {
+    padding-top: 0.5rem;
+  }
+  /* Still read out, no longer drawn. */
+  .name-draw .draw-beat__prompt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .name-draw .draw-beat__canvas {
+    flex-basis: 6rem;
+    min-height: 6rem;
+    max-height: none;
+  }
+  .name-draw .draw-beat__tools {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .name-draw .draw-beat__tool-row {
+    flex: 1 0 auto;
+    grid-auto-columns: minmax(2.75rem, 1fr);
+  }
+  .name-draw .name-draw__dock {
+    padding-top: 0.375rem;
+    padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));
+  }
+  .name-draw > .answer-tray {
+    max-height: calc(100% - 3.25rem);
+  }
+}

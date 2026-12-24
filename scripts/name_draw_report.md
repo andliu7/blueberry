@@ -1,0 +1,72 @@
+# Draw from the name: generator report
+
+Written by scripts/gen_name_draw.py. 918 molecules in the family, 852 passed both checks, 296 are asked.
+
+## Dropped
+
+- `1,1-dibromobutan-2-amine`: PubChem has no compound for it
+- `1,1-dibromomethanal`: PubChem names it `carbonyl dibromide`
+- `1,1-dibromomethanamine`: PubChem names it `dibromomethanamine`
+- `1,1-dibromomethane`: PubChem names it `dibromomethane`
+- `1,1-dibromomethanol`: PubChem names it `dibromomethanol`
+- `1,1-dibromopropan-2-amine`: PubChem has no compound for it
+- `1,2-dibromobutan-1-amine`: PubChem has no compound for it
+- `1,2-dibromobutan-2-amine`: PubChem has no compound for it
+- `1,2-dibromobutan-2-ol`: PubChem has no compound for it
+- `1,2-dibromobutanal`: PubChem names it `2-bromobutanoyl bromide`
+- `1,2-dibromoethanal`: PubChem names it `2-bromoacetyl bromide`
+- `1,2-dibromopropan-1-amine`: PubChem has no compound for it
+- `1,2-dibromopropanal`: PubChem names it `2-bromopropanoyl bromide`
+- `1,2-dimethylbenzene`: PubChem names it `1,2-xylene`
+- `1,3-dibromobutan-2-amine`: PubChem has no compound for it
+- `1,3-dibromobutanal`: PubChem names it `3-bromobutanoyl bromide`
+- `1,3-dibromopropanal`: PubChem names it `3-bromopropanoyl bromide`
+- `1,3-dimethylbenzene`: PubChem names it `1,3-xylene`
+- `1,4-dibromobutan-2-amine`: PubChem has no compound for it
+- `1,4-dibromobutanal`: PubChem names it `4-bromobutanoyl bromide`
+- `1,4-dimethylbenzene`: PubChem names it `1,4-xylene`
+- `1-bromo-2-methylbutan-1-amine`: PubChem has no compound for it
+- `1-bromo-2-methylbutanal`: PubChem names it `2-methylbutanoyl bromide`
+- `1-bromo-2-methylpropanal`: PubChem names it `2-methylpropanoyl bromide`
+- `1-bromo-3-methylbutanal`: PubChem names it `3-methylbutanoyl bromide`
+- `1-bromobutanal`: PubChem names it `butanoyl bromide`
+- `1-bromocyclopentan-1-amine`: PubChem has no compound for it
+- `1-bromoethanal`: PubChem names it `acetyl bromide`
+- `1-bromoethene`: PubChem names it `bromoethene`
+- `1-bromoethyne`: PubChem names it `bromoethyne`
+- `1-bromohexanal`: PubChem names it `hexanoyl bromide`
+- `1-bromomethanal`: PubChem names it `formyl bromide`
+- `1-bromomethanamine`: PubChem names it `bromomethanamine`
+- `1-bromomethanoic acid`: PubChem names it `carbonobromidic acid`
+- `1-bromomethanol`: PubChem names it `bromomethanol`
+- `1-bromopentanal`: PubChem names it `pentanoyl bromide`
+- `1-bromopropanal`: PubChem names it `propanoyl bromide`
+- `2,2-dibromobutan-1-amine`: PubChem has no compound for it
+- `2,2-dibromoethanal`: PubChem names it `2,2-dibromoacetaldehyde`
+- `2,2-dibromoethanoic acid`: PubChem names it `2,2-dibromoacetic acid`
+- `2,3-dibromobutan-2-amine`: PubChem has no compound for it
+- `2,3-dibromobutan-2-ol`: PubChem has no compound for it
+- `2,4-dibromobutan-2-amine`: PubChem has no compound for it
+- `2,4-dibromobutan-2-ol`: PubChem has no compound for it
+- `2-bromoethanal`: PubChem names it `2-bromoacetaldehyde`
+- `2-bromoethanoic acid`: PubChem names it `2-bromoacetic acid`
+- `2-bromohexan-2-amine`: PubChem has no compound for it
+- `2-bromohexan-2-ol`: PubChem has no compound for it
+- `2-bromohexan-3-amine`: PubChem has no compound for it
+- `2-bromopentan-2-amine`: PubChem has no compound for it
+- `3,3-dibromobutan-1-amine`: PubChem has no compound for it
+- `3,3-dibromobutan-2-amine`: PubChem has no compound for it
+- `3,3-dibromobutanal`: PubChem has no compound for it
+- `3,4-dibromobutan-2-amine`: PubChem has no compound for it
+- `3-bromo-2-methylbutan-1-amine`: PubChem has no compound for it
+- `3-bromohexan-1-amine`: PubChem has no compound for it
+- `3-bromohexan-3-amine`: PubChem has no compound for it
+- `4,4-dibromobutan-2-amine`: PubChem has no compound for it
+- `4-bromohexan-2-amine`: PubChem has no compound for it
+- `5-bromohexan-3-amine`: PubChem has no compound for it
+- `6-bromohexan-3-amine`: PubChem has no compound for it
+- `ethanal`: PubChem names it `acetaldehyde`
+- `ethanoic acid`: PubChem names it `acetic acid`
+- `ethyne`: PubChem names it `acetylene`
+- `methanal`: PubChem names it `formaldehyde`
+- `methanoic acid`: PubChem names it `formic acid`
