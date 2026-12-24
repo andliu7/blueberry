@@ -73,6 +73,12 @@ const DrawEditor = lazy(() => import("../beats/draw/DrawEditor"));
 const ReactionMode = lazy(() => import("./ReactionMode"));
 /** The arrow-pushing trainer (17 Dec 2026): its data, the trainer engine and the player load only when it opens. */
 const MechanismMode = lazy(() => import("./MechanismMode"));
+/** Draw mode (21 Dec 2026): the sketch pad, where a messy stroke becomes a clean bond. Its own chunk, no Ketcher. */
+const SketchMode = lazy(() => import("./sketch/SketchMode"));
+/** Scan mode (22 Dec 2026): a picture or drawing of molecules, reacted by the catalogue's rules. RDKit and the board load inside it, on demand. */
+const ScanMode = lazy(() => import("./scan/ScanMode"));
+/** The reaction web (22 Dec 2026): functional groups as a map, reactions as the roads. Its own chunk. */
+const ReactionWeb = lazy(() => import("./web/ReactionWeb"));
 
 const START: Turn = { yaw: -0.35, pitch: 0.3 };
 const DEFAULT_ID = "butan-2-ol-a";
@@ -141,9 +147,30 @@ export default function SandboxPage({ mode, id, reducedMotion }: { readonly mode
           <a href={hrefForSandbox("mechanism")} aria-current={mode === "mechanism" ? "page" : undefined}>
             Push arrows
           </a>
+          <a href={hrefForSandbox("sketch")} aria-current={mode === "sketch" ? "page" : undefined}>
+            Draw
+          </a>
+          <a href={hrefForSandbox("web")} aria-current={mode === "web" ? "page" : undefined}>
+            Web
+          </a>
+          <a href={hrefForSandbox("scan")} aria-current={mode === "scan" ? "page" : undefined}>
+            Scan
+          </a>
         </nav>
       </header>
-      {mode === "mechanism" ? (
+      {mode === "scan" ? (
+        <Suspense fallback={<p className="sbx-note" role="status">Loading the scanner</p>}>
+          <ScanMode />
+        </Suspense>
+      ) : mode === "web" ? (
+        <Suspense fallback={<p className="sbx-note" role="status">Loading the reaction web</p>}>
+          <ReactionWeb id={id} />
+        </Suspense>
+      ) : mode === "sketch" ? (
+        <Suspense fallback={<p className="sbx-note" role="status">Loading the drawing pad</p>}>
+          <SketchMode />
+        </Suspense>
+      ) : mode === "mechanism" ? (
         <Suspense fallback={<p className="sbx-note" role="status">Loading the mechanisms</p>}>
           <MechanismMode id={id} reducedMotion={reducedMotion} />
         </Suspense>

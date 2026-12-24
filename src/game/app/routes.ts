@@ -161,8 +161,8 @@ export const FLAGGED_TABS: readonly TabDefinition[] = Object.freeze(
 export type ToolId = "periodic" | "search" | "focus" | "spectra";
 
 /** The sandbox's three modes: build and inspect one molecule, react two, or push a mechanism's arrows. */
-export type SandboxMode = "molecule" | "react" | "mechanism";
-const SANDBOX_MODES: ReadonlySet<string> = new Set<SandboxMode>(["molecule", "react", "mechanism"]);
+export type SandboxMode = "molecule" | "react" | "mechanism" | "sketch" | "web" | "scan";
+const SANDBOX_MODES: ReadonlySet<string> = new Set<SandboxMode>(["molecule", "react", "mechanism", "sketch", "web", "scan"]);
 
 export type Route =
   | { readonly kind: "tab"; readonly tab: TabId; readonly rest: readonly string[] }
@@ -182,6 +182,8 @@ export type Route =
   | { readonly kind: "glossary"; readonly entry: string | null }
   /** Naming and acid-base reference: "#/app/naming". */
   | { readonly kind: "naming" }
+  /** "Draw it from the name" practice: "#/app/naming/draw", or "#/app/naming/draw/<item id>" to open on one name. */
+  | { readonly kind: "nameDraw"; readonly item: string | null }
   /**
    * The shop on its own, with no shell around it. parseHash no longer returns
    * this: since 2026-11-09 "#/app/shop" resolves to the Path tab's shop
@@ -263,6 +265,7 @@ export function parseHash(hash: string): Route {
   if (head === "review") return { kind: "tab", tab: "cards", rest: [] };
   if (head === "gallery") return { kind: "gallery", name: parts[1] ?? "berry" };
   if (head === "glossary") return { kind: "glossary", entry: parts[1] ?? null };
+  if (head === "naming" && parts[1] === "draw") return { kind: "nameDraw", item: parts[2] ?? null };
   if (head === "naming") return { kind: "naming" };
   // "#/app/shop" is the diamond counter's link and is in students' history.
   // It lands on the shop inside the shell, so the rail's Shop item is lit
@@ -431,6 +434,11 @@ export const sandboxHash = hrefForSandbox;
 /** The Naming and acid-base reference. */
 export function hrefForNaming(): string {
   return `#/${BASE}/naming`;
+}
+
+/** "Draw it from the name" practice, optionally opening on one item. */
+export function hrefForNameDraw(item?: string): string {
+  return item === undefined ? `#/${BASE}/naming/draw` : `#/${BASE}/naming/draw/${encodeURIComponent(item)}`;
 }
 
 /** The shop, reached from the diamond counter. Resolves to the Path tab's shop section. */
