@@ -1,0 +1,454 @@
+/* The Sandbox's Scan mode (ScanMode.tsx). Uses the sandbox's own card, key and
+   sheet styles (sandbox.css); only what is new to this page is here. */
+.scan {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* The tab bar is fixed over the bottom edge on a phone (--tabbar-height, 0 on a wide screen): end above it. */
+  padding: 4px 16px var(--tabbar-height, 0px);
+  min-height: calc(100dvh - 140px);
+}
+.scan__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.scan__q {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+.scan__verdict {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+.scan__line {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.scan__fine {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--bb-muted-foreground);
+}
+.scan__with {
+  font-weight: 800;
+}
+.scan__link {
+  font: inherit;
+  font-weight: 800;
+  color: var(--bb-primary-ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Start */
+.scan__start {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  max-width: 520px;
+  width: 100%;
+  margin: 8vh auto 0;
+}
+.scan__choices {
+  display: grid;
+  gap: 10px;
+}
+
+/* Confirm: the picture beside the molecules on a wide screen, above them on a phone. */
+.scan__confirm,
+.scan__result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.scan__desk {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 820px) {
+  .scan__desk--photo {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+/* The picture: a frame that scrolls both ways, with zoom keys under it. At 100% it fits the frame's
+   width; zoomed, the student scrolls (or drags on a touch screen) to the molecule being copied. */
+.scan-photo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.scan-photo__view {
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--bb-muted);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.scan-photo__view:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.scan-photo__view img {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+.scan-photo__keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--bb-muted-foreground);
+}
+.scan-photo--desk {
+  padding: 8px;
+}
+.scan-photo--desk .scan-photo__view {
+  max-height: 34dvh;
+}
+@media (min-width: 820px) {
+  .scan-photo--desk .scan-photo__view {
+    max-height: 62dvh;
+  }
+}
+
+/* The board sheet with a picture. Phone: a strip of the picture pinned above the board.
+   Wide screen: the picture beside the board, the sheet as wide as the window allows. */
+.scan-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+.scan-sheet__draw {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.scan-photo--board .scan-photo__view {
+  height: 22dvh;
+}
+.scan-sheet--photo .draw-beat__canvas {
+  /* The strip takes a fifth of the screen; the board gives that back so Use stays on screen. */
+  height: clamp(260px, 38dvh, 460px);
+}
+@media (min-width: 980px) {
+  .sbx-sheet__card.scan-sheet--photo {
+    width: min(1240px, 100%);
+  }
+  .scan-sheet--photo .scan-sheet__body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+  .scan-photo--board .scan-photo__view {
+    height: min(62dvh, 560px);
+  }
+  .scan-sheet--photo .draw-beat__canvas {
+    height: clamp(320px, 50vh, 460px);
+  }
+}
+
+/* The reagent list, with a filter field that stays at the top while the list scrolls. */
+.scan-reagents__find {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  padding: 4px 0 8px;
+  background: var(--bb-card, var(--bb-background));
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.scan-reagents__find input {
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 2px solid var(--bb-border);
+  background: var(--bb-background);
+  color: var(--bb-foreground);
+  font: inherit;
+  font-weight: 600;
+}
+.scan-reagents h3 {
+  margin: 6px 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--bb-muted-foreground);
+}
+.scan-reagents__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.scan-reagents__keys .sbx-key {
+  height: 40px;
+}
+.scan-reagents__keys .sbx-key:disabled {
+  opacity: 0.45;
+}
+.scan__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.scan__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+}
+.scan__item[data-unsure] {
+  border-color: var(--warn);
+}
+.scan__name,
+.scan__condition {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.scan__item--condition {
+  justify-content: center;
+  min-height: 110px;
+}
+.scan__condition {
+  font-size: 1.1rem;
+  text-align: center;
+}
+.scan__chip {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--bb-muted);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.scan__undo {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--bb-muted);
+  font-size: 0.95rem;
+}
+.scan__requests {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.scan__request-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+.scan__request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+}
+.scan__request .scan__item-keys {
+  align-items: center;
+}
+.scan__flag {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--warn);
+}
+.scan__item-keys {
+  display: flex;
+  gap: 8px;
+}
+.scan__add {
+  width: 100%;
+  min-height: 110px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--bb-primary-ink);
+  background: transparent;
+  border: 2px dashed color-mix(in srgb, var(--bb-border) 70%, transparent);
+  border-radius: 20px;
+  cursor: pointer;
+}
+.scan__add:active {
+  transform: translateY(2px);
+}
+.scan__add:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.scan__add:focus-visible,
+.scan__pick:focus-visible,
+.scan__link:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+.scan__plus {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* A molecule. RDKit draws black ink on a clear ground; the paper behind is always
+   white so the ink reads the same in day and night themes. */
+.scan-mol {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #111;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+.scan-mol svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.scan-mol--md {
+  width: 100%;
+  max-width: 200px;
+  min-height: 140px;
+}
+.scan-mol--sm {
+  width: 120px;
+  min-height: 90px;
+}
+.scan-mol--none,
+.scan-mol--wait {
+  padding: 12px;
+  color: #555;
+}
+
+/* Result: what went in, an arrow, what came out. */
+.scan__eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+}
+.scan__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.scan__arrow {
+  width: 48px;
+  height: 24px;
+  flex: none;
+  color: var(--bb-foreground);
+}
+.scan__added,
+.scan__product {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.scan__tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--bb-muted-foreground);
+}
+.scan__nothing {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: var(--bb-muted);
+}
+.scan__result > a {
+  align-self: flex-start;
+}
+.scan__picks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.scan__pick {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  font: inherit;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+.scan__pick:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.scan__pick--none {
+  border-style: dashed;
+  box-shadow: none;
+}
+.scan__pick-main {
+  font-weight: 800;
+}
+.scan__pick-sub {
+  font-size: 0.9rem;
+  color: var(--bb-muted-foreground);
+}
+
+/* The two actions sit on the bottom edge, above the tab bar, on every step that has them.
+   A solid ground edge to edge, so nothing on the page shows through or beside the keys;
+   the dock is in the page's flow, so the page is already longer by its height. */
+.scan__dock {
+  position: sticky;
+  bottom: var(--tabbar-height, 0px);
+  margin: auto -16px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  z-index: 2;
+  background: var(--bb-background);
+  border-top: 2px solid color-mix(in srgb, var(--bb-border) 45%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan__add:active,
+  .scan__pick:active {
+    transform: none;
+  }
+}

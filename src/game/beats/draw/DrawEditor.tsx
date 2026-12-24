@@ -73,6 +73,12 @@ export interface DrawReader {
    * the answer was the app's own figure at a different size).
    */
   readonly pictureOf: (smiles: string) => Promise<string | null>;
+  /**
+   * The canvas as SMILES: "" when nothing is drawn, null when it cannot be
+   * read. Optional so a stand-in reader need not have it. The Sandbox scan
+   * reads a fixed molecule back this way (sandbox/scan/BoardSurface.tsx).
+   */
+  readonly smiles?: () => Promise<string | null>;
 }
 
 /**
@@ -305,6 +311,14 @@ export default function DrawEditor({
       // the structures do.
       picture: async () => draw(await registered(ketcher).getSmiles()),
       pictureOf: draw,
+      smiles: async () => {
+        try {
+          return (await registered(ketcher).getSmiles()).trim();
+        } catch (error) {
+          console.warn("[draw] could not read the board as SMILES", error);
+          return null;
+        }
+      },
     };
   };
 
