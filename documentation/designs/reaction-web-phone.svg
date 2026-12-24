@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" font-family="Nunito, system-ui, sans-serif">
+<rect width="390" height="844" rx="28" fill="#f3f1fb"/>
+<text x="24" y="52" font-size="22" font-weight="800" fill="#1d2440" text-anchor="start">Reaction web</text>
+<text x="24" y="74" font-size="13" font-weight="400" fill="#5b6280" text-anchor="start">Regions</text>
+<line x1="102" y1="184" x2="288" y2="184" stroke="#2742a5" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="102" y1="184" x2="195" y2="128" stroke="#2742a5" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="102" y1="452" x2="327" y2="318" stroke="#2742a5" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="195" y1="128" x2="63" y2="318" stroke="#2742a5" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="102" y1="184" x2="288" y2="452" stroke="#2742a5" stroke-opacity="0.26" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="195" y1="508" x2="288" y2="184" stroke="#2742a5" stroke-opacity="0.30" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="288" y1="452" x2="195" y2="128" stroke="#2742a5" stroke-opacity="0.30" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="288" y1="184" x2="63" y2="318" stroke="#2742a5" stroke-opacity="0.30" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="195" y1="508" x2="102" y2="184" stroke="#2742a5" stroke-opacity="0.35" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="288" y1="452" x2="63" y2="318" stroke="#2742a5" stroke-opacity="0.35" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="195" y1="508" x2="102" y2="452" stroke="#2742a5" stroke-opacity="0.39" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="195" y1="508" x2="63" y2="318" stroke="#2742a5" stroke-opacity="0.39" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="195" y1="508" x2="327" y2="318" stroke="#2742a5" stroke-opacity="0.43" stroke-width="4.0" stroke-linecap="round"/>
+<line x1="195" y1="508" x2="288" y2="452" stroke="#2742a5" stroke-opacity="0.51" stroke-width="5.0" stroke-linecap="round"/>
+<line x1="195" y1="128" x2="327" y2="318" stroke="#2742a5" stroke-opacity="0.55" stroke-width="5.5" stroke-linecap="round"/>
+<line x1="288" y1="184" x2="195" y2="128" stroke="#2742a5" stroke-opacity="0.64" stroke-width="6.5" stroke-linecap="round"/>
+<line x1="288" y1="184" x2="327" y2="318" stroke="#2742a5" stroke-opacity="0.68" stroke-width="7.0" stroke-linecap="round"/>
+<line x1="102" y1="452" x2="288" y2="452" stroke="#2742a5" stroke-opacity="0.72" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="288" y1="452" x2="327" y2="318" stroke="#2742a5" stroke-opacity="0.76" stroke-width="8.0" stroke-linecap="round"/>
+<circle cx="308" cy="385" r="11" fill="#fff" stroke="#2742a5" stroke-width="1.5"/><text x="308" y="389" font-size="11" font-weight="800" fill="#2742a5" text-anchor="middle">14</text>
+<circle cx="195" cy="452" r="11" fill="#fff" stroke="#2742a5" stroke-width="1.5"/><text x="195" y="456" font-size="11" font-weight="800" fill="#2742a5" text-anchor="middle">13</text>
+<circle cx="308" cy="251" r="11" fill="#fff" stroke="#2742a5" stroke-width="1.5"/><text x="308" y="255" font-size="11" font-weight="800" fill="#2742a5" text-anchor="middle">12</text>
+<circle cx="242" cy="156" r="11" fill="#fff" stroke="#2742a5" stroke-width="1.5"/><text x="242" y="160" font-size="11" font-weight="800" fill="#2742a5" text-anchor="middle">11</text>
+<circle cx="261" cy="223" r="11" fill="#fff" stroke="#2742a5" stroke-width="1.5"/><text x="261" y="227" font-size="11" font-weight="800" fill="#2742a5" text-anchor="middle">9</text>
+<circle cx="242" cy="480" r="11" fill="#fff" stroke="#2742a5" stroke-width="1.5"/><text x="242" y="484" font-size="11" font-weight="800" fill="#2742a5" text-anchor="middle">8</text>
+<circle cx="195" cy="128" r="41" fill="#fff" stroke="#2742a5" stroke-width="2.5"/>
+<text x="195" y="118" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">Hydro-</text>
+<text x="195" y="131" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">carbons</text>
+<text x="195" y="146" font-size="9.5" font-weight="400" fill="#5b6280" text-anchor="middle">5 groups</text>
+<circle cx="288" cy="184" r="41" fill="#fff" stroke="#2742a5" stroke-width="2.5"/>
+<text x="288" y="180" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">Halides</text>
+<text x="288" y="195" font-size="9.5" font-weight="400" fill="#5b6280" text-anchor="middle">6 groups</text>
+<circle cx="327" cy="318" r="41" fill="#fff" stroke="#2742a5" stroke-width="2.5"/>
+<text x="327" y="308" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">Alcohols,</text>
+<text x="327" y="321" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">ethers</text>
+<text x="327" y="336" font-size="9.5" font-weight="400" fill="#5b6280" text-anchor="middle">6 groups</text>
+<circle cx="288" cy="452" r="41" fill="#fff" stroke="#2742a5" stroke-width="2.5"/>
+<text x="288" y="442" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">Aldehydes,</text>
+<text x="288" y="455" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">ketones</text>
+<text x="288" y="470" font-size="9.5" font-weight="400" fill="#5b6280" text-anchor="middle">9 groups</text>
+<circle cx="195" cy="508" r="41" fill="#fff" stroke="#2742a5" stroke-width="2.5"/>
+<text x="195" y="498" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">Acids and</text>
+<text x="195" y="511" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">derivatives</text>
+<text x="195" y="526" font-size="9.5" font-weight="400" fill="#5b6280" text-anchor="middle">8 groups</text>
+<circle cx="102" cy="452" r="41" fill="#fff" stroke="#2742a5" stroke-width="2.5"/>
+<text x="102" y="442" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">Alpha</text>
+<text x="102" y="455" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">carbon</text>
+<text x="102" y="470" font-size="9.5" font-weight="400" fill="#5b6280" text-anchor="middle">7 groups</text>
+<circle cx="63" cy="318" r="41" fill="#fff" stroke="#2742a5" stroke-width="2.5"/>
+<text x="63" y="314" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">Amines</text>
+<text x="63" y="329" font-size="9.5" font-weight="400" fill="#5b6280" text-anchor="middle">3 groups</text>
+<circle cx="102" cy="184" r="41" fill="#fff" stroke="#2742a5" stroke-width="2.5"/>
+<text x="102" y="174" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">Aromatic</text>
+<text x="102" y="187" font-size="11" font-weight="800" fill="#1d2440" text-anchor="middle">ring</text>
+<text x="102" y="202" font-size="9.5" font-weight="400" fill="#5b6280" text-anchor="middle">14 groups</text>
+<rect x="0" y="590" width="390" height="294" rx="24" fill="#fff" stroke="#d9d6ee"/>
+<rect x="171.0" y="600" width="48" height="5" rx="2.5" fill="#c9c6de"/>
+<text x="24" y="628" font-size="13" font-weight="400" fill="#5b6280" text-anchor="start">Tap a region to open its groups.</text>
+<text x="24" y="650" font-size="12" font-weight="400" fill="#5b6280" text-anchor="start">59 groups, 205 reactions. A number on a line is how many</text>
+<text x="24" y="666" font-size="12" font-weight="400" fill="#5b6280" text-anchor="start">reactions cross between two regions.</text>
+<rect x="24" y="764" width="342" height="48" rx="16" fill="#1b2f78"/>
+<rect x="24" y="760" width="342" height="48" rx="16" fill="#2742a5"/>
+<text x="195.0" y="790" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Find a route</text>
+</svg>
