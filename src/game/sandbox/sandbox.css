@@ -651,3 +651,19 @@ line.sbx-el-H {
     max-height: 300px;
   }
 }
+
+/* Four modes on a phone (22 Dec 2026): the row of tabs takes the full width under the title, clear of the screen
+   edge, and each tab is a 44 px target. */
+@media (max-width: 520px) {
+  .sbx__modes {
+    flex: 1 1 100%;
+  }
+  .sbx__modes a {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 0.84rem;
+  }
+}

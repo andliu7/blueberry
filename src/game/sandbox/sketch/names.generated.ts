@@ -1,0 +1,27 @@
+// Written by scripts/gen_sketch_names.py: names from scripts/name_draw_pubchem.json (PubChem), molecules,
+// stereo checks and Kekule forms from RDKit. Do not edit by hand.
+// One row per Kekule form, so a benzene ring drawn either way round matches.
+export const SKETCH_NAMES: readonly { readonly key: string; readonly name: string; readonly smiles: string }[] = [
+  { key: "XDTMQSROBMDMFD-UHFFFAOYSA-N", name: "cyclohexane", smiles: "C1CCCCC1" },
+  { key: "UHOVQNZJYSORNB-UHFFFAOYSA-N", name: "benzene", smiles: "C1=CC=CC=C1" },
+  { key: "RGSFGYAAUTVSQA-UHFFFAOYSA-N", name: "cyclopentane", smiles: "C1CCCC1" },
+  { key: "HGCIXCUEYOPUTN-UHFFFAOYSA-N", name: "cyclohexene", smiles: "C1=CCCCC1" },
+  { key: "YXFVVABEGXRONW-UHFFFAOYSA-N", name: "toluene", smiles: "CC1=CC=CC=C1" },
+  { key: "ISWSIDIOOBJBQZ-UHFFFAOYSA-N", name: "phenol", smiles: "OC1=CC=CC=C1" },
+  { key: "PAYRUJLWNCNPSJ-UHFFFAOYSA-N", name: "aniline", smiles: "NC1=CC=CC=C1" },
+  { key: "HPXRVTGHNJAIIH-UHFFFAOYSA-N", name: "cyclohexanol", smiles: "OC1CCCCC1" },
+  { key: "JHIVVAPYMSGYDF-UHFFFAOYSA-N", name: "cyclohexanone", smiles: "O=C1CCCCC1" },
+  { key: "WPYMKLBDIGXBTP-UHFFFAOYSA-N", name: "benzoic acid", smiles: "O=C(O)C1=CC=CC=C1" },
+  { key: "QARVLSVVCXYDNA-UHFFFAOYSA-N", name: "bromobenzene", smiles: "BrC1=CC=CC=C1" },
+  { key: "YNQLUTRBYVCPMQ-UHFFFAOYSA-N", name: "ethylbenzene", smiles: "CCC1=CC=CC=C1" },
+  { key: "CTQNGGLPUBDAKN-UHFFFAOYSA-N", name: "1,2-xylene", smiles: "CC1=C(C)C=CC=C1" },
+  { key: "CTQNGGLPUBDAKN-UHFFFAOYSA-N", name: "1,2-xylene", smiles: "CC1=CC=CC=C1C" },
+  { key: "IVSZLXZYQVIEFR-UHFFFAOYSA-N", name: "1,3-xylene", smiles: "CC1=CC=CC(C)=C1" },
+  { key: "URLKBWYHVLBVBO-UHFFFAOYSA-N", name: "1,4-xylene", smiles: "CC1=CC=C(C)C=C1" },
+  { key: "BGTOWKSIORTVQH-UHFFFAOYSA-N", name: "cyclopentanone", smiles: "O=C1CCCC1" },
+  { key: "XCIXKGXIYUWCLL-UHFFFAOYSA-N", name: "cyclopentanol", smiles: "OC1CCCC1" },
+  { key: "UAEPNZWRGJTJPN-UHFFFAOYSA-N", name: "methylcyclohexane", smiles: "CC1CCCCC1" },
+  { key: "AQNQQHJNRPDOQV-UHFFFAOYSA-N", name: "bromocyclohexane", smiles: "BrC1CCCCC1" },
+  { key: "PAFZNILMFXTMIY-UHFFFAOYSA-N", name: "cyclohexanamine", smiles: "NC1CCCCC1" },
+  { key: "LPIQUOYDBNQMRZ-UHFFFAOYSA-N", name: "cyclopentene", smiles: "C1=CCCC1" },
+];

@@ -1,0 +1,4390 @@
+{
+ "ethane, one stroke #1": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, one stroke #2": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, one stroke #3": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, one stroke #4": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, flat stroke #1": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, flat stroke #2": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, flat stroke #3": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, flat stroke #4": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, long sloppy stroke #1": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, long sloppy stroke #2": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, long sloppy stroke #3": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "ethane, long sloppy stroke #4": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "propane, zig-zag #1": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "propane, zig-zag #2": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "propane, zig-zag #3": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "propane, zig-zag #4": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "butane, zig-zag #1": {
+  "smiles": "CCCC",
+  "inchi": "InChI=1S/C4H10/c1-3-4-2/h3-4H2,1-2H3"
+ },
+ "butane, zig-zag #2": {
+  "smiles": "CCCC",
+  "inchi": "InChI=1S/C4H10/c1-3-4-2/h3-4H2,1-2H3"
+ },
+ "butane, zig-zag #3": {
+  "smiles": "CCCC",
+  "inchi": "InChI=1S/C4H10/c1-3-4-2/h3-4H2,1-2H3"
+ },
+ "butane, zig-zag #4": {
+  "smiles": "CCCC",
+  "inchi": "InChI=1S/C4H10/c1-3-4-2/h3-4H2,1-2H3"
+ },
+ "hexane, zig-zag #1": {
+  "smiles": "CCCCCC",
+  "inchi": "InChI=1S/C6H14/c1-3-5-6-4-2/h3-6H2,1-2H3"
+ },
+ "hexane, zig-zag #2": {
+  "smiles": "CCCCCC",
+  "inchi": "InChI=1S/C6H14/c1-3-5-6-4-2/h3-6H2,1-2H3"
+ },
+ "hexane, zig-zag #3": {
+  "smiles": "CCCCCC",
+  "inchi": "InChI=1S/C6H14/c1-3-5-6-4-2/h3-6H2,1-2H3"
+ },
+ "hexane, zig-zag #4": {
+  "smiles": "CCCCCC",
+  "inchi": "InChI=1S/C6H14/c1-3-5-6-4-2/h3-6H2,1-2H3"
+ },
+ "propane, two strokes #1": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "propane, two strokes #2": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "propane, two strokes #3": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "propane, two strokes #4": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "butane, strokes drawn backward #1": {
+  "smiles": "C(C)CC",
+  "inchi": "InChI=1S/C4H10/c1-3-4-2/h3-4H2,1-2H3"
+ },
+ "butane, strokes drawn backward #2": {
+  "smiles": "C(C)CC",
+  "inchi": "InChI=1S/C4H10/c1-3-4-2/h3-4H2,1-2H3"
+ },
+ "butane, strokes drawn backward #3": {
+  "smiles": "C(C)CC",
+  "inchi": "InChI=1S/C4H10/c1-3-4-2/h3-4H2,1-2H3"
+ },
+ "butane, strokes drawn backward #4": {
+  "smiles": "C(C)CC",
+  "inchi": "InChI=1S/C4H10/c1-3-4-2/h3-4H2,1-2H3"
+ },
+ "isobutane, branch #1": {
+  "smiles": "CC(C)C",
+  "inchi": "InChI=1S/C4H10/c1-4(2)3/h4H,1-3H3"
+ },
+ "isobutane, branch #2": {
+  "smiles": "CC(C)C",
+  "inchi": "InChI=1S/C4H10/c1-4(2)3/h4H,1-3H3"
+ },
+ "isobutane, branch #3": {
+  "smiles": "CC(C)C",
+  "inchi": "InChI=1S/C4H10/c1-4(2)3/h4H,1-3H3"
+ },
+ "isobutane, branch #4": {
+  "smiles": "CC(C)C",
+  "inchi": "InChI=1S/C4H10/c1-4(2)3/h4H,1-3H3"
+ },
+ "cyclohexane, one loop #1": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "cyclohexane, one loop #2": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "cyclohexane, one loop #3": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "cyclohexane, one loop #4": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "cyclohexane, flat top #1": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "cyclohexane, flat top #2": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "cyclohexane, flat top #3": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "cyclohexane, flat top #4": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "cyclopentane #1": {
+  "smiles": "C1CCCC1",
+  "inchi": "InChI=1S/C5H10/c1-2-4-5-3-1/h1-5H2"
+ },
+ "cyclopentane #2": {
+  "smiles": "C1CCCC1",
+  "inchi": "InChI=1S/C5H10/c1-2-4-5-3-1/h1-5H2"
+ },
+ "cyclopentane #3": {
+  "smiles": "C1CCCC1",
+  "inchi": "InChI=1S/C5H10/c1-2-4-5-3-1/h1-5H2"
+ },
+ "cyclopentane #4": {
+  "smiles": "C1CCCC1",
+  "inchi": "InChI=1S/C5H10/c1-2-4-5-3-1/h1-5H2"
+ },
+ "cyclobutane #1": {
+  "smiles": "C1CCC1",
+  "inchi": "InChI=1S/C4H8/c1-2-4-3-1/h1-4H2"
+ },
+ "cyclobutane #2": {
+  "smiles": "C1CCC1",
+  "inchi": "InChI=1S/C4H8/c1-2-4-3-1/h1-4H2"
+ },
+ "cyclobutane #3": {
+  "smiles": "C1CCC1",
+  "inchi": "InChI=1S/C4H8/c1-2-4-3-1/h1-4H2"
+ },
+ "cyclobutane #4": {
+  "smiles": "C1CCC1",
+  "inchi": "InChI=1S/C4H8/c1-2-4-3-1/h1-4H2"
+ },
+ "cyclopropane #1": {
+  "smiles": "C1CC1",
+  "inchi": "InChI=1S/C3H6/c1-2-3-1/h1-3H2"
+ },
+ "cyclopropane #2": {
+  "smiles": "C1CC1",
+  "inchi": "InChI=1S/C3H6/c1-2-3-1/h1-3H2"
+ },
+ "cyclopropane #3": {
+  "smiles": "C1CC1",
+  "inchi": "InChI=1S/C3H6/c1-2-3-1/h1-3H2"
+ },
+ "cyclopropane #4": {
+  "smiles": "C1CC1",
+  "inchi": "InChI=1S/C3H6/c1-2-3-1/h1-3H2"
+ },
+ "methylcyclohexane #1": {
+  "smiles": "C1(CCCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "methylcyclohexane #2": {
+  "smiles": "C1(CCCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "methylcyclohexane #3": {
+  "smiles": "C1(CCCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "methylcyclohexane #4": {
+  "smiles": "C1(CCCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "ethene, second stroke beside #1": {
+  "smiles": "C=C",
+  "inchi": "InChI=1S/C2H4/c1-2/h1-2H2"
+ },
+ "ethene, second stroke beside #2": {
+  "smiles": "C=C",
+  "inchi": "InChI=1S/C2H4/c1-2/h1-2H2"
+ },
+ "ethene, second stroke beside #3": {
+  "smiles": "C=C",
+  "inchi": "InChI=1S/C2H4/c1-2/h1-2H2"
+ },
+ "ethene, second stroke beside #4": {
+  "smiles": "C=C",
+  "inchi": "InChI=1S/C2H4/c1-2/h1-2H2"
+ },
+ "ethyne, three strokes #1": {
+  "smiles": "C#C",
+  "inchi": "InChI=1S/C2H2/c1-2/h1-2H"
+ },
+ "ethyne, three strokes #2": {
+  "smiles": "C#C",
+  "inchi": "InChI=1S/C2H2/c1-2/h1-2H"
+ },
+ "ethyne, three strokes #3": {
+  "smiles": "C#C",
+  "inchi": "InChI=1S/C2H2/c1-2/h1-2H"
+ },
+ "ethyne, three strokes #4": {
+  "smiles": "C#C",
+  "inchi": "InChI=1S/C2H2/c1-2/h1-2H"
+ },
+ "propene #1": {
+  "smiles": "CC=C",
+  "inchi": "InChI=1S/C3H6/c1-3-2/h3H,1H2,2H3"
+ },
+ "propene #2": {
+  "smiles": "CC=C",
+  "inchi": "InChI=1S/C3H6/c1-3-2/h3H,1H2,2H3"
+ },
+ "propene #3": {
+  "smiles": "CC=C",
+  "inchi": "InChI=1S/C3H6/c1-3-2/h3H,1H2,2H3"
+ },
+ "propene #4": {
+  "smiles": "CC=C",
+  "inchi": "InChI=1S/C3H6/c1-3-2/h3H,1H2,2H3"
+ },
+ "benzene, ring and three double bonds #1": {
+  "smiles": "C1=CC=CC=C1",
+  "inchi": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H"
+ },
+ "benzene, ring and three double bonds #2": {
+  "smiles": "C1=CC=CC=C1",
+  "inchi": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H"
+ },
+ "benzene, ring and three double bonds #3": {
+  "smiles": "C1=CC=CC=C1",
+  "inchi": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H"
+ },
+ "benzene, ring and three double bonds #4": {
+  "smiles": "C1=CC=CC=C1",
+  "inchi": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H"
+ },
+ "decalin, two fused rings #1": {
+  "smiles": "C1C2C(CCC1)CCCC2",
+  "inchi": "InChI=1S/C10H18/c1-2-6-10-8-4-3-7-9(10)5-1/h9-10H,1-8H2"
+ },
+ "decalin, two fused rings #2": {
+  "smiles": "C1C2C(CCC1)CCCC2",
+  "inchi": "InChI=1S/C10H18/c1-2-6-10-8-4-3-7-9(10)5-1/h9-10H,1-8H2"
+ },
+ "decalin, two fused rings #3": {
+  "smiles": "C1C2C(CCC1)CCCC2",
+  "inchi": "InChI=1S/C10H18/c1-2-6-10-8-4-3-7-9(10)5-1/h9-10H,1-8H2"
+ },
+ "decalin, two fused rings #4": {
+  "smiles": "C1C2C(CCC1)CCCC2",
+  "inchi": "InChI=1S/C10H18/c1-2-6-10-8-4-3-7-9(10)5-1/h9-10H,1-8H2"
+ },
+ "ethanol #1": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol #2": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol #3": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol #4": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol, other O #1": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol, other O #2": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol, other O #3": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol, other O #4": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethylamine #1": {
+  "smiles": "CCN",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3"
+ },
+ "ethylamine #2": {
+  "smiles": "CCN",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3"
+ },
+ "ethylamine #3": {
+  "smiles": "CCN",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3"
+ },
+ "ethylamine #4": {
+  "smiles": "CCN",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3"
+ },
+ "ethylamine, three-stroke N #1": {
+  "smiles": "CCN",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3"
+ },
+ "ethylamine, three-stroke N #2": {
+  "smiles": "CCN",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3"
+ },
+ "ethylamine, three-stroke N #3": {
+  "smiles": "CCN",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3"
+ },
+ "ethylamine, three-stroke N #4": {
+  "smiles": "CCN",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3"
+ },
+ "ethanethiol #1": {
+  "smiles": "CCS",
+  "inchi": "InChI=1S/C2H6S/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanethiol #2": {
+  "smiles": "CCS",
+  "inchi": "InChI=1S/C2H6S/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanethiol #3": {
+  "smiles": "CCS",
+  "inchi": "InChI=1S/C2H6S/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanethiol #4": {
+  "smiles": "CCS",
+  "inchi": "InChI=1S/C2H6S/c1-2-3/h3H,2H2,1H3"
+ },
+ "fluoroethane #1": {
+  "smiles": "CCF",
+  "inchi": "InChI=1S/C2H5F/c1-2-3/h2H2,1H3"
+ },
+ "fluoroethane #2": {
+  "smiles": "CCF",
+  "inchi": "InChI=1S/C2H5F/c1-2-3/h2H2,1H3"
+ },
+ "fluoroethane #3": {
+  "smiles": "CCF",
+  "inchi": "InChI=1S/C2H5F/c1-2-3/h2H2,1H3"
+ },
+ "fluoroethane #4": {
+  "smiles": "CCF",
+  "inchi": "InChI=1S/C2H5F/c1-2-3/h2H2,1H3"
+ },
+ "chloroethane #1": {
+  "smiles": "CCCl",
+  "inchi": "InChI=1S/C2H5Cl/c1-2-3/h2H2,1H3"
+ },
+ "chloroethane #2": {
+  "smiles": "CCCl",
+  "inchi": "InChI=1S/C2H5Cl/c1-2-3/h2H2,1H3"
+ },
+ "chloroethane #3": {
+  "smiles": "CCCl",
+  "inchi": "InChI=1S/C2H5Cl/c1-2-3/h2H2,1H3"
+ },
+ "chloroethane #4": {
+  "smiles": "CCCl",
+  "inchi": "InChI=1S/C2H5Cl/c1-2-3/h2H2,1H3"
+ },
+ "bromoethane #1": {
+  "smiles": "CCBr",
+  "inchi": "InChI=1S/C2H5Br/c1-2-3/h2H2,1H3"
+ },
+ "bromoethane #2": {
+  "smiles": "CCBr",
+  "inchi": "InChI=1S/C2H5Br/c1-2-3/h2H2,1H3"
+ },
+ "bromoethane #3": {
+  "smiles": "CCBr",
+  "inchi": "InChI=1S/C2H5Br/c1-2-3/h2H2,1H3"
+ },
+ "bromoethane #4": {
+  "smiles": "CCBr",
+  "inchi": "InChI=1S/C2H5Br/c1-2-3/h2H2,1H3"
+ },
+ "propane with an H written #1": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "propane with an H written #2": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "propane with an H written #3": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "propane with an H written #4": {
+  "smiles": "CCC",
+  "inchi": "InChI=1S/C3H8/c1-3-2/h3H2,1-2H3"
+ },
+ "acetone #1": {
+  "smiles": "CC(=O)C",
+  "inchi": "InChI=1S/C3H6O/c1-3(2)4/h1-2H3"
+ },
+ "acetone #2": {
+  "smiles": "CC(=O)C",
+  "inchi": "InChI=1S/C3H6O/c1-3(2)4/h1-2H3"
+ },
+ "acetone #3": {
+  "smiles": "CC(=O)C",
+  "inchi": "InChI=1S/C3H6O/c1-3(2)4/h1-2H3"
+ },
+ "acetone #4": {
+  "smiles": "CC(=O)C",
+  "inchi": "InChI=1S/C3H6O/c1-3(2)4/h1-2H3"
+ },
+ "acetic acid #1": {
+  "smiles": "CC(=O)O",
+  "inchi": "InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)"
+ },
+ "acetic acid #2": {
+  "smiles": "CC(=O)O",
+  "inchi": "InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)"
+ },
+ "acetic acid #3": {
+  "smiles": "CC(=O)O",
+  "inchi": "InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)"
+ },
+ "acetic acid #4": {
+  "smiles": "CC(=O)O",
+  "inchi": "InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)"
+ },
+ "ethoxide #1": {
+  "smiles": "CC[O-]",
+  "inchi": "InChI=1S/C2H5O/c1-2-3/h2H2,1H3/q-1"
+ },
+ "ethoxide #2": {
+  "smiles": "CC[O-]",
+  "inchi": "InChI=1S/C2H5O/c1-2-3/h2H2,1H3/q-1"
+ },
+ "ethoxide #3": {
+  "smiles": "CC[O-]",
+  "inchi": "InChI=1S/C2H5O/c1-2-3/h2H2,1H3/q-1"
+ },
+ "ethoxide #4": {
+  "smiles": "CC[O-]",
+  "inchi": "InChI=1S/C2H5O/c1-2-3/h2H2,1H3/q-1"
+ },
+ "ethylammonium #1": {
+  "smiles": "CC[NH3+]",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3/p+1"
+ },
+ "ethylammonium #2": {
+  "smiles": "CC[NH3+]",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3/p+1"
+ },
+ "ethylammonium #3": {
+  "smiles": "CC[NH3+]",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3/p+1"
+ },
+ "ethylammonium #4": {
+  "smiles": "CC[NH3+]",
+  "inchi": "InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3/p+1"
+ },
+ "tert-butyl cation #1": {
+  "smiles": "C[C+](C)C",
+  "inchi": "InChI=1S/C4H9/c1-4(2)3/h1-3H3/q+1"
+ },
+ "tert-butyl cation #2": {
+  "smiles": "C[C+](C)C",
+  "inchi": "InChI=1S/C4H9/c1-4(2)3/h1-3H3/q+1"
+ },
+ "tert-butyl cation #3": {
+  "smiles": "C[C+](C)C",
+  "inchi": "InChI=1S/C4H9/c1-4(2)3/h1-3H3/q+1"
+ },
+ "tert-butyl cation #4": {
+  "smiles": "C[C+](C)C",
+  "inchi": "InChI=1S/C4H9/c1-4(2)3/h1-3H3/q+1"
+ },
+ "diethyl ether, O written first #1": {
+  "smiles": "O(CC)CC",
+  "inchi": "InChI=1S/C4H10O/c1-3-5-4-2/h3-4H2,1-2H3"
+ },
+ "diethyl ether, O written first #2": {
+  "smiles": "O(CC)CC",
+  "inchi": "InChI=1S/C4H10O/c1-3-5-4-2/h3-4H2,1-2H3"
+ },
+ "diethyl ether, O written first #3": {
+  "smiles": "O(CC)CC",
+  "inchi": "InChI=1S/C4H10O/c1-3-5-4-2/h3-4H2,1-2H3"
+ },
+ "diethyl ether, O written first #4": {
+  "smiles": "O(CC)CC",
+  "inchi": "InChI=1S/C4H10O/c1-3-5-4-2/h3-4H2,1-2H3"
+ },
+ "butan-2-ol with a wedge #1": {
+  "smiles": "C[C@H](CC)O",
+  "inchi": "InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3/t4-/m1/s1"
+ },
+ "butan-2-ol with a wedge #2": {
+  "smiles": "C[C@H](CC)O",
+  "inchi": "InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3/t4-/m1/s1"
+ },
+ "butan-2-ol with a wedge #3": {
+  "smiles": "C[C@H](CC)O",
+  "inchi": "InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3/t4-/m1/s1"
+ },
+ "butan-2-ol with a wedge #4": {
+  "smiles": "C[C@H](CC)O",
+  "inchi": "InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3/t4-/m1/s1"
+ },
+ "a curved arrow alone #1": {
+  "smiles": "",
+  "inchi": ""
+ },
+ "a curved arrow alone #2": {
+  "smiles": "",
+  "inchi": ""
+ },
+ "a curved arrow alone #3": {
+  "smiles": "",
+  "inchi": ""
+ },
+ "a curved arrow alone #4": {
+  "smiles": "",
+  "inchi": ""
+ },
+ "an arrow over a bond #1": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "an arrow over a bond #2": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "an arrow over a bond #3": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "an arrow over a bond #4": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "trimethylsulfonium, the pad asks about + #1": {
+  "smiles": "C[S+](C)C",
+  "inchi": "InChI=1S/C3H9S/c1-4(2)3/h1-3H3/q+1"
+ },
+ "trimethylsulfonium, the pad asks about + #2": {
+  "smiles": "C[S+](C)C",
+  "inchi": "InChI=1S/C3H9S/c1-4(2)3/h1-3H3/q+1"
+ },
+ "trimethylsulfonium, the pad asks about + #3": {
+  "smiles": "C[S+](C)C",
+  "inchi": "InChI=1S/C3H9S/c1-4(2)3/h1-3H3/q+1"
+ },
+ "trimethylsulfonium, the pad asks about + #4": {
+  "smiles": "C[S+](C)C",
+  "inchi": "InChI=1S/C3H9S/c1-4(2)3/h1-3H3/q+1"
+ },
+ "a shallow arrow, asked and answered arrow #1": {
+  "smiles": "",
+  "inchi": ""
+ },
+ "a shallow arrow, asked and answered arrow #2": {
+  "smiles": "",
+  "inchi": ""
+ },
+ "a shallow arrow, asked and answered arrow #3": {
+  "smiles": "",
+  "inchi": ""
+ },
+ "a shallow arrow, asked and answered arrow #4": {
+  "smiles": "",
+  "inchi": ""
+ },
+ "a shallow stroke, asked and answered bond #1": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "a shallow stroke, asked and answered bond #2": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "a shallow stroke, asked and answered bond #3": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "a shallow stroke, asked and answered bond #4": {
+  "smiles": "CC",
+  "inchi": "InChI=1S/C2H6/c1-2/h1-2H3"
+ },
+ "a round loop, asked and answered ring #1": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "a round loop, asked and answered ring #2": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "a round loop, asked and answered ring #3": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "a round loop, asked and answered ring #4": {
+  "smiles": "C1CCCCC1",
+  "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+ },
+ "benzene, a circle in the ring #1": {
+  "smiles": "C1=CC=CC=C1",
+  "inchi": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H"
+ },
+ "benzene, a circle in the ring #2": {
+  "smiles": "C1=CC=CC=C1",
+  "inchi": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H"
+ },
+ "benzene, a circle in the ring #3": {
+  "smiles": "C1=CC=CC=C1",
+  "inchi": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H"
+ },
+ "benzene, a circle in the ring #4": {
+  "smiles": "C1=CC=CC=C1",
+  "inchi": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H"
+ },
+ "iodoethane, I with its bars #1": {
+  "smiles": "CCI",
+  "inchi": "InChI=1S/C2H5I/c1-2-3/h2H2,1H3"
+ },
+ "iodoethane, I with its bars #2": {
+  "smiles": "CCI",
+  "inchi": "InChI=1S/C2H5I/c1-2-3/h2H2,1H3"
+ },
+ "iodoethane, I with its bars #3": {
+  "smiles": "CCI",
+  "inchi": "InChI=1S/C2H5I/c1-2-3/h2H2,1H3"
+ },
+ "iodoethane, I with its bars #4": {
+  "smiles": "CCI",
+  "inchi": "InChI=1S/C2H5I/c1-2-3/h2H2,1H3"
+ },
+ "ethanol, short bonds drawn one by one #1": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol, short bonds drawn one by one #2": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol, short bonds drawn one by one #3": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "ethanol, short bonds drawn one by one #4": {
+  "smiles": "CCO",
+  "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+ },
+ "lactic acid, OH on a wedge": {
+  "smiles": "C[C@H](C(=O)O)O",
+  "inchi": "InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)/t2-/m1/s1"
+ },
+ "lactic acid, OH on a dash": {
+  "smiles": "C[C@@H](C(=O)O)O",
+  "inchi": "InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)/t2-/m0/s1"
+ },
+ "lactic acid, OH on a plain bond": {
+  "smiles": "CC(C(=O)O)O",
+  "inchi": "InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)"
+ },
+ "centre 0": {
+  "smiles": "Cl[C@](F)(O)C",
+  "inchi": "InChI=1S/C2H4ClFO/c1-2(3,4)5/h5H,1H3/t2-/m1/s1"
+ },
+ "centre 1": {
+  "smiles": "C(S)(F)(Cl)CC",
+  "inchi": "InChI=1S/C3H6ClFS/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "ring 2": {
+  "smiles": "C1(CCC(CC1)Cl)C",
+  "inchi": "InChI=1S/C7H13Cl/c1-6-2-4-7(8)5-3-6/h6-7H,2-5H2,1H3"
+ },
+ "centre 3": {
+  "smiles": "SC(F)CC",
+  "inchi": "InChI=1S/C3H7FS/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "centre 4": {
+  "smiles": "[C@@](O)(S)(F)N",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m1/s1"
+ },
+ "ring 5": {
+  "smiles": "C1[C@H](CCC[C@@H]1C)C",
+  "inchi": "InChI=1S/C8H16/c1-7-4-3-5-8(2)6-7/h7-8H,3-6H2,1-2H3/t7-,8-/m0/s1"
+ },
+ "centre 6": {
+  "smiles": "O[C@@](F)(S)Br",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "centre 7": {
+  "smiles": "[C@H](Cl)(C)F",
+  "inchi": "InChI=1S/C2H4ClF/c1-2(3)4/h2H,1H3/t2-/m1/s1"
+ },
+ "ring 8": {
+  "smiles": "C1C(CCC(C1)Cl)Br",
+  "inchi": "InChI=1S/C6H10BrCl/c7-5-1-3-6(8)4-2-5/h5-6H,1-4H2"
+ },
+ "centre 9": {
+  "smiles": "[C@H](Cl)(S)CC",
+  "inchi": "InChI=1S/C3H7ClS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 10": {
+  "smiles": "O[C@@](CC)(N)F",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "ring 11": {
+  "smiles": "C1CCCCC1F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 12": {
+  "smiles": "Br[C@H](F)S",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 13": {
+  "smiles": "C(C(Br)(O)N)C",
+  "inchi": "InChI=1S/C3H8BrNO/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "ring 14": {
+  "smiles": "C1C(CCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 15": {
+  "smiles": "[C@H](C)(F)S",
+  "inchi": "InChI=1S/C2H5FS/c1-2(3)4/h2,4H,1H3/t2-/m0/s1"
+ },
+ "centre 16": {
+  "smiles": "[C@](S)(F)(C)N",
+  "inchi": "InChI=1S/C2H6FNS/c1-2(3,4)5/h5H,4H2,1H3/t2-/m0/s1"
+ },
+ "ring 17": {
+  "smiles": "C1CC(CCC1Br)O",
+  "inchi": "InChI=1S/C6H11BrO/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4H2"
+ },
+ "centre 18": {
+  "smiles": "[C@@H](O)(Br)F",
+  "inchi": "InChI=1S/CH2BrFO/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 19": {
+  "smiles": "C(S)(Br)N",
+  "inchi": "InChI=1S/CH4BrNS/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 20": {
+  "smiles": "C1CCCC(C1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 21": {
+  "smiles": "N[C@@H](S)F",
+  "inchi": "InChI=1S/CH4FNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 22": {
+  "smiles": "BrC(O)F",
+  "inchi": "InChI=1S/CH2BrFO/c2-1(3)4/h1,4H"
+ },
+ "ring 23": {
+  "smiles": "C1CCCCC1Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 24": {
+  "smiles": "Cl[C@H](F)N",
+  "inchi": "InChI=1S/CH3ClFN/c2-1(3)4/h1H,4H2/t1-/m1/s1"
+ },
+ "centre 25": {
+  "smiles": "Cl[C@@](Br)(O)N",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 26": {
+  "smiles": "C1(CCC(CC1)Cl)N",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-1-3-6(8)4-2-5/h5-6H,1-4,8H2"
+ },
+ "centre 27": {
+  "smiles": "S[C@@](Br)(N)Cl",
+  "inchi": "InChI=1S/CH3BrClNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 28": {
+  "smiles": "C(F)(Br)(S)N",
+  "inchi": "InChI=1S/CH3BrFNS/c2-1(3,4)5/h5H,4H2"
+ },
+ "ring 29": {
+  "smiles": "C1CCCC(C1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 30": {
+  "smiles": "N[C@@H](S)F",
+  "inchi": "InChI=1S/CH4FNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 31": {
+  "smiles": "C[C@H](S)F",
+  "inchi": "InChI=1S/C2H5FS/c1-2(3)4/h2,4H,1H3/t2-/m0/s1"
+ },
+ "ring 32": {
+  "smiles": "C1(CCCCC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 33": {
+  "smiles": "O[C@H](Br)C",
+  "inchi": "InChI=1S/C2H5BrO/c1-2(3)4/h2,4H,1H3/t2-/m0/s1"
+ },
+ "centre 34": {
+  "smiles": "[C@H](C)(F)N",
+  "inchi": "InChI=1S/C2H6FN/c1-2(3)4/h2H,4H2,1H3/t2-/m0/s1"
+ },
+ "ring 35": {
+  "smiles": "C1C[C@@H]([C@H](CC1)N)Cl",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6-/m0/s1"
+ },
+ "centre 36": {
+  "smiles": "Cl[C@@H](S)N",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 37": {
+  "smiles": "S[C@](O)(F)CC",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 38": {
+  "smiles": "C1CCC(CC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 39": {
+  "smiles": "Br[C@H](C)N",
+  "inchi": "InChI=1S/C2H6BrN/c1-2(3)4/h2H,4H2,1H3/t2-/m0/s1"
+ },
+ "centre 40": {
+  "smiles": "C(Br)(CC)(F)Cl",
+  "inchi": "InChI=1S/C3H5BrClF/c1-2-3(4,5)6/h2H2,1H3"
+ },
+ "ring 41": {
+  "smiles": "[C@H]1(CCCC[C@H]1O)Cl",
+  "inchi": "InChI=1S/C6H11ClO/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 42": {
+  "smiles": "[C@@](N)(F)(Cl)O",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "centre 43": {
+  "smiles": "[C@](CC)(F)(Cl)Br",
+  "inchi": "InChI=1S/C3H5BrClF/c1-2-3(4,5)6/h2H2,1H3/t3-/m1/s1"
+ },
+ "ring 44": {
+  "smiles": "C1C(CCCC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 45": {
+  "smiles": "F[C@H](Br)N",
+  "inchi": "InChI=1S/CH3BrFN/c2-1(3)4/h1H,4H2/t1-/m0/s1"
+ },
+ "centre 46": {
+  "smiles": "ClC(O)(CC)N",
+  "inchi": "InChI=1S/C3H8ClNO/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "ring 47": {
+  "smiles": "[C@@H]1(CCC[C@@H](C1)C)O",
+  "inchi": "InChI=1S/C7H14O/c1-6-3-2-4-7(8)5-6/h6-8H,2-5H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 48": {
+  "smiles": "S[C@](Br)(O)CC",
+  "inchi": "InChI=1S/C3H7BrOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 49": {
+  "smiles": "Cl[C@H](F)O",
+  "inchi": "InChI=1S/CH2ClFO/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 50": {
+  "smiles": "C1CC[C@@H]([C@H](C1)Br)S",
+  "inchi": "InChI=1S/C6H11BrS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 51": {
+  "smiles": "[C@](N)(O)(Cl)S",
+  "inchi": "InChI=1S/CH4ClNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "centre 52": {
+  "smiles": "C(CC)(S)F",
+  "inchi": "InChI=1S/C3H7FS/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "ring 53": {
+  "smiles": "C1(CCC(CC1)C)S",
+  "inchi": "InChI=1S/C7H14S/c1-6-2-4-7(8)5-3-6/h6-8H,2-5H2,1H3"
+ },
+ "centre 54": {
+  "smiles": "CC(Br)(F)O",
+  "inchi": "InChI=1S/C2H4BrFO/c1-2(3,4)5/h5H,1H3"
+ },
+ "centre 55": {
+  "smiles": "C(S)(Cl)(O)N",
+  "inchi": "InChI=1S/CH4ClNOS/c2-1(3,4)5/h4-5H,3H2"
+ },
+ "ring 56": {
+  "smiles": "C1CCC[C@@H]([C@H]1N)F",
+  "inchi": "InChI=1S/C6H12FN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6-/m0/s1"
+ },
+ "centre 57": {
+  "smiles": "C(CC)(S)(O)F",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3"
+ },
+ "centre 58": {
+  "smiles": "Br[C@@H](Cl)S",
+  "inchi": "InChI=1S/CH2BrClS/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 59": {
+  "smiles": "[C@H]1(CCC[C@@H](C1)Cl)O",
+  "inchi": "InChI=1S/C6H11ClO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 60": {
+  "smiles": "[C@H](F)(Br)S",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 61": {
+  "smiles": "C([C@@](Br)(S)F)C",
+  "inchi": "InChI=1S/C3H6BrFS/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 62": {
+  "smiles": "C1C(CCCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 63": {
+  "smiles": "C(C(Br)Cl)C",
+  "inchi": "InChI=1S/C3H6BrCl/c1-2-3(4)5/h3H,2H2,1H3"
+ },
+ "centre 64": {
+  "smiles": "[C@@](Cl)(CC)(O)S",
+  "inchi": "InChI=1S/C3H7ClOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 65": {
+  "smiles": "C1C(CCCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 66": {
+  "smiles": "[C@@H](F)(O)CC",
+  "inchi": "InChI=1S/C3H7FO/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 67": {
+  "smiles": "Br[C@@H](N)O",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 68": {
+  "smiles": "C1CCCCC1O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 69": {
+  "smiles": "[C@](O)(F)(Cl)S",
+  "inchi": "InChI=1S/CH2ClFOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "centre 70": {
+  "smiles": "O[C@H](F)S",
+  "inchi": "InChI=1S/CH3FOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "ring 71": {
+  "smiles": "C1CCCC(C1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 72": {
+  "smiles": "C([C@H](Br)Cl)C",
+  "inchi": "InChI=1S/C3H6BrCl/c1-2-3(4)5/h3H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 73": {
+  "smiles": "[C@@](CC)(Br)(O)F",
+  "inchi": "InChI=1S/C3H6BrFO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 74": {
+  "smiles": "C1(CCC(CC1)S)Cl",
+  "inchi": "InChI=1S/C6H11ClS/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4H2"
+ },
+ "centre 75": {
+  "smiles": "C[C@](F)(S)Cl",
+  "inchi": "InChI=1S/C2H4ClFS/c1-2(3,4)5/h5H,1H3/t2-/m0/s1"
+ },
+ "centre 76": {
+  "smiles": "C(C(Br)(F)N)C",
+  "inchi": "InChI=1S/C3H7BrFN/c1-2-3(4,5)6/h2,6H2,1H3"
+ },
+ "ring 77": {
+  "smiles": "C1(CCC(CC1)Cl)F",
+  "inchi": "InChI=1S/C6H10ClF/c7-5-1-3-6(8)4-2-5/h5-6H,1-4H2"
+ },
+ "centre 78": {
+  "smiles": "Cl[C@H](S)O",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 79": {
+  "smiles": "F[C@@H](N)C",
+  "inchi": "InChI=1S/C2H6FN/c1-2(3)4/h2H,4H2,1H3/t2-/m0/s1"
+ },
+ "ring 80": {
+  "smiles": "C1C(CCC(C1)O)F",
+  "inchi": "InChI=1S/C6H11FO/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4H2"
+ },
+ "centre 81": {
+  "smiles": "[C@@H](N)(F)CC",
+  "inchi": "InChI=1S/C3H8FN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 82": {
+  "smiles": "C(Br)(Cl)(C)F",
+  "inchi": "InChI=1S/C2H3BrClF/c1-2(3,4)5/h1H3"
+ },
+ "ring 83": {
+  "smiles": "C1C[C@@H]([C@@H](CC1)F)F",
+  "inchi": "InChI=1S/C6H10F2/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6+"
+ },
+ "centre 84": {
+  "smiles": "[C@](S)(O)(Br)Cl",
+  "inchi": "InChI=1S/CH2BrClOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "centre 85": {
+  "smiles": "C[C@@](S)(Br)F",
+  "inchi": "InChI=1S/C2H4BrFS/c1-2(3,4)5/h5H,1H3/t2-/m1/s1"
+ },
+ "ring 86": {
+  "smiles": "C1C(CCCC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 87": {
+  "smiles": "[C@@H](C)(Cl)S",
+  "inchi": "InChI=1S/C2H5ClS/c1-2(3)4/h2,4H,1H3/t2-/m1/s1"
+ },
+ "centre 88": {
+  "smiles": "[C@@](F)(O)(CC)Cl",
+  "inchi": "InChI=1S/C3H6ClFO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 89": {
+  "smiles": "[C@H]1([C@H](CCCC1)F)Br",
+  "inchi": "InChI=1S/C6H10BrF/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 90": {
+  "smiles": "[C@H](N)(O)Cl",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 91": {
+  "smiles": "[C@H](CC)(O)S",
+  "inchi": "InChI=1S/C3H8OS/c1-2-3(4)5/h3-5H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 92": {
+  "smiles": "[C@@H]1(CCC[C@H](C1)C)N",
+  "inchi": "InChI=1S/C7H15N/c1-6-3-2-4-7(8)5-6/h6-7H,2-5,8H2,1H3/t6-,7+/m1/s1"
+ },
+ "centre 93": {
+  "smiles": "S[C@H](Cl)CC",
+  "inchi": "InChI=1S/C3H7ClS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 94": {
+  "smiles": "[C@@](O)(Br)(S)N",
+  "inchi": "InChI=1S/CH4BrNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "ring 95": {
+  "smiles": "C1(CCCCC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 96": {
+  "smiles": "[C@](CC)(Br)(F)Cl",
+  "inchi": "InChI=1S/C3H5BrClF/c1-2-3(4,5)6/h2H2,1H3/t3-/m1/s1"
+ },
+ "centre 97": {
+  "smiles": "[C@@](N)(Cl)(S)Br",
+  "inchi": "InChI=1S/CH3BrClNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 98": {
+  "smiles": "C1(CCCCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 99": {
+  "smiles": "F[C@@H](O)S",
+  "inchi": "InChI=1S/CH3FOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 100": {
+  "smiles": "[C@H](N)(S)Br",
+  "inchi": "InChI=1S/CH4BrNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 101": {
+  "smiles": "C1C[C@H](C[C@@H](C1)Br)F",
+  "inchi": "InChI=1S/C6H10BrF/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 102": {
+  "smiles": "C(S)(C)F",
+  "inchi": "InChI=1S/C2H5FS/c1-2(3)4/h2,4H,1H3"
+ },
+ "centre 103": {
+  "smiles": "[C@H](N)(Br)Cl",
+  "inchi": "InChI=1S/CH3BrClN/c2-1(3)4/h1H,4H2/t1-/m0/s1"
+ },
+ "ring 104": {
+  "smiles": "C1CC[C@@H]([C@@H](C1)Br)C",
+  "inchi": "InChI=1S/C7H13Br/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7+/m0/s1"
+ },
+ "centre 105": {
+  "smiles": "[C@H](Br)(F)N",
+  "inchi": "InChI=1S/CH3BrFN/c2-1(3)4/h1H,4H2/t1-/m0/s1"
+ },
+ "centre 106": {
+  "smiles": "Br[C@@](S)(N)C",
+  "inchi": "InChI=1S/C2H6BrNS/c1-2(3,4)5/h5H,4H2,1H3/t2-/m1/s1"
+ },
+ "ring 107": {
+  "smiles": "C1CC[C@H](C[C@H]1Br)N",
+  "inchi": "InChI=1S/C6H12BrN/c7-5-2-1-3-6(8)4-5/h5-6H,1-4,8H2/t5-,6+/m0/s1"
+ },
+ "centre 108": {
+  "smiles": "S[C@@H](Cl)N",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 109": {
+  "smiles": "N[C@](F)(Br)S",
+  "inchi": "InChI=1S/CH3BrFNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 110": {
+  "smiles": "C1CCCCC1Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 111": {
+  "smiles": "F[C@@H](O)Cl",
+  "inchi": "InChI=1S/CH2ClFO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "centre 112": {
+  "smiles": "C[C@H](N)O",
+  "inchi": "InChI=1S/C2H7NO/c1-2(3)4/h2,4H,3H2,1H3/t2-/m1/s1"
+ },
+ "ring 113": {
+  "smiles": "C1[C@H](CCC[C@@H]1N)C",
+  "inchi": "InChI=1S/C7H15N/c1-6-3-2-4-7(8)5-6/h6-7H,2-5,8H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 114": {
+  "smiles": "C(CC)(Cl)N",
+  "inchi": "InChI=1S/C3H8ClN/c1-2-3(4)5/h3H,2,5H2,1H3"
+ },
+ "centre 115": {
+  "smiles": "[C@H](S)(Cl)Br",
+  "inchi": "InChI=1S/CH2BrClS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 116": {
+  "smiles": "C1C(CCC(C1)Br)N",
+  "inchi": "InChI=1S/C6H12BrN/c7-5-1-3-6(8)4-2-5/h5-6H,1-4,8H2"
+ },
+ "centre 117": {
+  "smiles": "F[C@@](O)(S)N",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m1/s1"
+ },
+ "centre 118": {
+  "smiles": "O[C@@H](Cl)F",
+  "inchi": "InChI=1S/CH2ClFO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 119": {
+  "smiles": "C1(CCCCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 120": {
+  "smiles": "N[C@@H](Cl)F",
+  "inchi": "InChI=1S/CH3ClFN/c2-1(3)4/h1H,4H2/t1-/m0/s1"
+ },
+ "centre 121": {
+  "smiles": "C[C@@](N)(Br)Cl",
+  "inchi": "InChI=1S/C2H5BrClN/c1-2(3,4)5/h5H2,1H3/t2-/m1/s1"
+ },
+ "ring 122": {
+  "smiles": "C1[C@H](C[C@H](CC1)Cl)F",
+  "inchi": "InChI=1S/C6H10ClF/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 123": {
+  "smiles": "SC(Cl)(O)Br",
+  "inchi": "InChI=1S/CH2BrClOS/c2-1(3,4)5/h4-5H"
+ },
+ "centre 124": {
+  "smiles": "[C@H](CC)(F)O",
+  "inchi": "InChI=1S/C3H7FO/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 125": {
+  "smiles": "[C@H]1([C@H](CCCC1)N)O",
+  "inchi": "InChI=1S/C6H13NO/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4,7H2/t5-,6-/m0/s1"
+ },
+ "centre 126": {
+  "smiles": "[C@@H](CC)(Br)Cl",
+  "inchi": "InChI=1S/C3H6BrCl/c1-2-3(4)5/h3H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 127": {
+  "smiles": "[C@H](Br)(N)S",
+  "inchi": "InChI=1S/CH4BrNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 128": {
+  "smiles": "C1CC(CCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 129": {
+  "smiles": "C(C(N)(F)O)C",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "centre 130": {
+  "smiles": "S[C@@](O)(Br)F",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "ring 131": {
+  "smiles": "C1CC(CCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 132": {
+  "smiles": "C(F)(C)S",
+  "inchi": "InChI=1S/C2H5FS/c1-2(3)4/h2,4H,1H3"
+ },
+ "centre 133": {
+  "smiles": "C(Br)(O)N",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 134": {
+  "smiles": "[C@@H]1(CCC[C@@H](C1)Cl)C",
+  "inchi": "InChI=1S/C7H13Cl/c1-6-3-2-4-7(8)5-6/h6-7H,2-5H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 135": {
+  "smiles": "C(N)(Br)(S)CC",
+  "inchi": "InChI=1S/C3H8BrNS/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "centre 136": {
+  "smiles": "O[C@@](CC)(Br)Cl",
+  "inchi": "InChI=1S/C3H6BrClO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 137": {
+  "smiles": "[C@H]1(C[C@@H](CCC1)F)N",
+  "inchi": "InChI=1S/C6H12FN/c7-5-2-1-3-6(8)4-5/h5-6H,1-4,8H2/t5-,6+/m1/s1"
+ },
+ "centre 138": {
+  "smiles": "[C@@](N)(S)(O)F",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m1/s1"
+ },
+ "centre 139": {
+  "smiles": "[C@@H](Cl)(Br)F",
+  "inchi": "InChI=1S/CHBrClF/c2-1(3)4/h1H/t1-/m0/s1"
+ },
+ "ring 140": {
+  "smiles": "C1CCCCC1F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 141": {
+  "smiles": "Br[C@@](N)(F)Cl",
+  "inchi": "InChI=1S/CH2BrClFN/c2-1(3,4)5/h5H2/t1-/m0/s1"
+ },
+ "centre 142": {
+  "smiles": "OC(CC)N",
+  "inchi": "InChI=1S/C3H9NO/c1-2-3(4)5/h3,5H,2,4H2,1H3"
+ },
+ "ring 143": {
+  "smiles": "C1CC(CCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 144": {
+  "smiles": "S[C@H](O)Cl",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 145": {
+  "smiles": "N[C@](Br)(O)C",
+  "inchi": "InChI=1S/C2H6BrNO/c1-2(3,4)5/h5H,4H2,1H3/t2-/m0/s1"
+ },
+ "ring 146": {
+  "smiles": "C1C[C@H](C[C@@H](C1)N)F",
+  "inchi": "InChI=1S/C6H12FN/c7-5-2-1-3-6(8)4-5/h5-6H,1-4,8H2/t5-,6-/m1/s1"
+ },
+ "centre 147": {
+  "smiles": "Br[C@](S)(O)F",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "centre 148": {
+  "smiles": "[C@@H](O)(S)N",
+  "inchi": "InChI=1S/CH5NOS/c2-1(3)4/h1,3-4H,2H2/t1-/m1/s1"
+ },
+ "ring 149": {
+  "smiles": "[C@H]1(C[C@@H](CCC1)Cl)O",
+  "inchi": "InChI=1S/C6H11ClO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6+/m1/s1"
+ },
+ "centre 150": {
+  "smiles": "N[C@H](F)O",
+  "inchi": "InChI=1S/CH4FNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 151": {
+  "smiles": "S[C@H](N)Cl",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 152": {
+  "smiles": "C1C(CCCC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 153": {
+  "smiles": "Br[C@H](O)Cl",
+  "inchi": "InChI=1S/CH2BrClO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "centre 154": {
+  "smiles": "ClC(N)(CC)S",
+  "inchi": "InChI=1S/C3H8ClNS/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "ring 155": {
+  "smiles": "C1C[C@@H]([C@@H](CC1)C)F",
+  "inchi": "InChI=1S/C7H13F/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7+/m1/s1"
+ },
+ "centre 156": {
+  "smiles": "O[C@H](N)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 157": {
+  "smiles": "ClC(N)(C)Br",
+  "inchi": "InChI=1S/C2H5BrClN/c1-2(3,4)5/h5H2,1H3"
+ },
+ "ring 158": {
+  "smiles": "[C@@H]1([C@@H](CCCC1)C)N",
+  "inchi": "InChI=1S/C7H15N/c1-6-4-2-3-5-7(6)8/h6-7H,2-5,8H2,1H3/t6-,7-/m1/s1"
+ },
+ "centre 159": {
+  "smiles": "S[C@](F)(N)O",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m1/s1"
+ },
+ "centre 160": {
+  "smiles": "O[C@H](Cl)CC",
+  "inchi": "InChI=1S/C3H7ClO/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 161": {
+  "smiles": "C1CCC[C@@H]([C@H]1C)O",
+  "inchi": "InChI=1S/C7H14O/c1-6-4-2-3-5-7(6)8/h6-8H,2-5H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 162": {
+  "smiles": "O[C@@](CC)(F)N",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 163": {
+  "smiles": "C(Br)(Cl)N",
+  "inchi": "InChI=1S/CH3BrClN/c2-1(3)4/h1H,4H2"
+ },
+ "ring 164": {
+  "smiles": "C1CC(CCC1Cl)Cl",
+  "inchi": "InChI=1S/C6H10Cl2/c7-5-1-2-6(8)4-3-5/h5-6H,1-4H2"
+ },
+ "centre 165": {
+  "smiles": "[C@](CC)(Br)(Cl)F",
+  "inchi": "InChI=1S/C3H5BrClF/c1-2-3(4,5)6/h2H2,1H3/t3-/m0/s1"
+ },
+ "centre 166": {
+  "smiles": "[C@](F)(Br)(Cl)S",
+  "inchi": "InChI=1S/CHBrClFS/c2-1(3,4)5/h5H/t1-/m0/s1"
+ },
+ "ring 167": {
+  "smiles": "C1[C@H](CCC[C@@H]1Cl)O",
+  "inchi": "InChI=1S/C6H11ClO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 168": {
+  "smiles": "BrC(F)N",
+  "inchi": "InChI=1S/CH3BrFN/c2-1(3)4/h1H,4H2"
+ },
+ "centre 169": {
+  "smiles": "[C@@H](F)(S)Br",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 170": {
+  "smiles": "C1CC(CCC1S)O",
+  "inchi": "InChI=1S/C6H12OS/c7-5-1-3-6(8)4-2-5/h5-8H,1-4H2"
+ },
+ "centre 171": {
+  "smiles": "[C@H](Cl)(Br)F",
+  "inchi": "InChI=1S/CHBrClF/c2-1(3)4/h1H/t1-/m1/s1"
+ },
+ "centre 172": {
+  "smiles": "[C@@](O)(S)(Cl)Br",
+  "inchi": "InChI=1S/CH2BrClOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "ring 173": {
+  "smiles": "C1CCCCC1N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 174": {
+  "smiles": "C(Cl)(Br)(O)CC",
+  "inchi": "InChI=1S/C3H6BrClO/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "centre 175": {
+  "smiles": "Br[C@@](N)(Cl)O",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "ring 176": {
+  "smiles": "C1CCC(CC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 177": {
+  "smiles": "C([C@H](S)N)C",
+  "inchi": "InChI=1S/C3H9NS/c1-2-3(4)5/h3,5H,2,4H2,1H3/t3-/m0/s1"
+ },
+ "centre 178": {
+  "smiles": "[C@@H](CC)(O)F",
+  "inchi": "InChI=1S/C3H7FO/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 179": {
+  "smiles": "C1C(CCC(C1)C)N",
+  "inchi": "InChI=1S/C7H15N/c1-6-2-4-7(8)5-3-6/h6-7H,2-5,8H2,1H3"
+ },
+ "centre 180": {
+  "smiles": "S[C@H](Cl)N",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 181": {
+  "smiles": "C(O)(S)Br",
+  "inchi": "InChI=1S/CH3BrOS/c2-1(3)4/h1,3-4H"
+ },
+ "ring 182": {
+  "smiles": "C1CCCCC1Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 183": {
+  "smiles": "O[C@@H](N)Cl",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 184": {
+  "smiles": "[C@](Cl)(Br)(C)O",
+  "inchi": "InChI=1S/C2H4BrClO/c1-2(3,4)5/h5H,1H3/t2-/m1/s1"
+ },
+ "ring 185": {
+  "smiles": "C1[C@@H]([C@@H](CCC1)F)N",
+  "inchi": "InChI=1S/C6H12FN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6+/m1/s1"
+ },
+ "centre 186": {
+  "smiles": "C[C@@](N)(F)Cl",
+  "inchi": "InChI=1S/C2H5ClFN/c1-2(3,4)5/h5H2,1H3/t2-/m0/s1"
+ },
+ "centre 187": {
+  "smiles": "ClC(CC)(O)Br",
+  "inchi": "InChI=1S/C3H6BrClO/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "ring 188": {
+  "smiles": "C1C[C@H](C[C@@H](C1)N)Cl",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-2-1-3-6(8)4-5/h5-6H,1-4,8H2/t5-,6-/m1/s1"
+ },
+ "centre 189": {
+  "smiles": "C(Cl)(O)N",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 190": {
+  "smiles": "F[C@](O)(S)Br",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "ring 191": {
+  "smiles": "C1(CCC(CC1)F)F",
+  "inchi": "InChI=1S/C6H10F2/c7-5-1-2-6(8)4-3-5/h5-6H,1-4H2"
+ },
+ "centre 192": {
+  "smiles": "Cl[C@H](Br)N",
+  "inchi": "InChI=1S/CH3BrClN/c2-1(3)4/h1H,4H2/t1-/m0/s1"
+ },
+ "centre 193": {
+  "smiles": "[C@](Cl)(CC)(N)S",
+  "inchi": "InChI=1S/C3H8ClNS/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "ring 194": {
+  "smiles": "[C@@H]1(CCC[C@H](C1)N)C",
+  "inchi": "InChI=1S/C7H15N/c1-6-3-2-4-7(8)5-6/h6-7H,2-5,8H2,1H3/t6-,7+/m0/s1"
+ },
+ "centre 195": {
+  "smiles": "[C@@](CC)(Cl)(N)O",
+  "inchi": "InChI=1S/C3H8ClNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 196": {
+  "smiles": "O[C@@](F)(Cl)N",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 197": {
+  "smiles": "C1[C@@H](CCC[C@@H]1S)F",
+  "inchi": "InChI=1S/C6H11FS/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6+/m1/s1"
+ },
+ "centre 198": {
+  "smiles": "N[C@H](CC)F",
+  "inchi": "InChI=1S/C3H8FN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 199": {
+  "smiles": "[C@H](O)(N)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 200": {
+  "smiles": "C1CCCC(C1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 201": {
+  "smiles": "C(C(F)O)C",
+  "inchi": "InChI=1S/C3H7FO/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "centre 202": {
+  "smiles": "C(Cl)(O)(CC)Br",
+  "inchi": "InChI=1S/C3H6BrClO/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "ring 203": {
+  "smiles": "C1(CCCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 204": {
+  "smiles": "F[C@@H](Br)Cl",
+  "inchi": "InChI=1S/CHBrClF/c2-1(3)4/h1H/t1-/m0/s1"
+ },
+ "centre 205": {
+  "smiles": "C(Cl)(O)S",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H"
+ },
+ "ring 206": {
+  "smiles": "C1CC[C@H]([C@@H](C1)F)C",
+  "inchi": "InChI=1S/C7H13F/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7-/m1/s1"
+ },
+ "centre 207": {
+  "smiles": "Cl[C@H](Br)N",
+  "inchi": "InChI=1S/CH3BrClN/c2-1(3)4/h1H,4H2/t1-/m0/s1"
+ },
+ "centre 208": {
+  "smiles": "S[C@@H](F)N",
+  "inchi": "InChI=1S/CH4FNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 209": {
+  "smiles": "C1C(CCC(C1)Cl)C",
+  "inchi": "InChI=1S/C7H13Cl/c1-6-2-4-7(8)5-3-6/h6-7H,2-5H2,1H3"
+ },
+ "centre 210": {
+  "smiles": "[C@](S)(N)(Br)CC",
+  "inchi": "InChI=1S/C3H8BrNS/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 211": {
+  "smiles": "F[C@H](S)Br",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 212": {
+  "smiles": "C1CC(CCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 213": {
+  "smiles": "C(N)(CC)(Cl)S",
+  "inchi": "InChI=1S/C3H8ClNS/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "centre 214": {
+  "smiles": "[C@@](Br)(S)(O)N",
+  "inchi": "InChI=1S/CH4BrNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "ring 215": {
+  "smiles": "C1CCCC(C1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 216": {
+  "smiles": "[C@](Cl)(F)(Br)O",
+  "inchi": "InChI=1S/CHBrClFO/c2-1(3,4)5/h5H/t1-/m0/s1"
+ },
+ "centre 217": {
+  "smiles": "[C@@](N)(Cl)(O)Br",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 218": {
+  "smiles": "C1[C@@H](CCC[C@H]1N)C",
+  "inchi": "InChI=1S/C7H15N/c1-6-3-2-4-7(8)5-6/h6-7H,2-5,8H2,1H3/t6-,7-/m1/s1"
+ },
+ "centre 219": {
+  "smiles": "[C@H](Cl)(N)F",
+  "inchi": "InChI=1S/CH3ClFN/c2-1(3)4/h1H,4H2/t1-/m1/s1"
+ },
+ "centre 220": {
+  "smiles": "[C@@H](N)(F)S",
+  "inchi": "InChI=1S/CH4FNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 221": {
+  "smiles": "C1[C@H](C[C@@H](CC1)Br)S",
+  "inchi": "InChI=1S/C6H11BrS/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 222": {
+  "smiles": "Cl[C@@](S)(Br)N",
+  "inchi": "InChI=1S/CH3BrClNS/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "centre 223": {
+  "smiles": "[C@H](Br)(Cl)C",
+  "inchi": "InChI=1S/C2H4BrCl/c1-2(3)4/h2H,1H3/t2-/m0/s1"
+ },
+ "ring 224": {
+  "smiles": "C1[C@H](C[C@@H](CC1)Br)Br",
+  "inchi": "InChI=1S/C6H10Br2/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 225": {
+  "smiles": "Cl[C@](O)(Br)N",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 226": {
+  "smiles": "O[C@H](N)S",
+  "inchi": "InChI=1S/CH5NOS/c2-1(3)4/h1,3-4H,2H2/t1-/m0/s1"
+ },
+ "ring 227": {
+  "smiles": "C1CCCC(C1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 228": {
+  "smiles": "S[C@](F)(O)N",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "centre 229": {
+  "smiles": "[C@@H](N)(Cl)CC",
+  "inchi": "InChI=1S/C3H8ClN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "ring 230": {
+  "smiles": "C1C(CCC(C1)Br)Br",
+  "inchi": "InChI=1S/C6H10Br2/c7-5-1-2-6(8)4-3-5/h5-6H,1-4H2"
+ },
+ "centre 231": {
+  "smiles": "[C@H](F)(N)CC",
+  "inchi": "InChI=1S/C3H8FN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 232": {
+  "smiles": "F[C@H](N)S",
+  "inchi": "InChI=1S/CH4FNS/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 233": {
+  "smiles": "[C@@H]1([C@@H](CCCC1)Br)S",
+  "inchi": "InChI=1S/C6H11BrS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 234": {
+  "smiles": "O[C@H](Cl)F",
+  "inchi": "InChI=1S/CH2ClFO/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 235": {
+  "smiles": "Br[C@](Cl)(C)F",
+  "inchi": "InChI=1S/C2H3BrClF/c1-2(3,4)5/h1H3/t2-/m0/s1"
+ },
+ "ring 236": {
+  "smiles": "C1(CCCCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 237": {
+  "smiles": "[C@@](F)(S)(Br)CC",
+  "inchi": "InChI=1S/C3H6BrFS/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 238": {
+  "smiles": "S[C@H](Cl)O",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m1/s1"
+ },
+ "ring 239": {
+  "smiles": "C1[C@@H](CCC[C@@H]1S)F",
+  "inchi": "InChI=1S/C6H11FS/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6+/m1/s1"
+ },
+ "centre 240": {
+  "smiles": "S[C@@](N)(Cl)F",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "centre 241": {
+  "smiles": "C(Cl)(S)O",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H"
+ },
+ "ring 242": {
+  "smiles": "C1(CCCCC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 243": {
+  "smiles": "SC(O)Cl",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H"
+ },
+ "centre 244": {
+  "smiles": "C(C(N)(Br)F)C",
+  "inchi": "InChI=1S/C3H7BrFN/c1-2-3(4,5)6/h2,6H2,1H3"
+ },
+ "ring 245": {
+  "smiles": "C1C[C@H](C[C@@H](C1)F)Cl",
+  "inchi": "InChI=1S/C6H10ClF/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 246": {
+  "smiles": "CC(N)(Cl)O",
+  "inchi": "InChI=1S/C2H6ClNO/c1-2(3,4)5/h5H,4H2,1H3"
+ },
+ "centre 247": {
+  "smiles": "[C@@H](F)(CC)Cl",
+  "inchi": "InChI=1S/C3H6ClF/c1-2-3(4)5/h3H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 248": {
+  "smiles": "[C@H]1(C[C@H](CCC1)F)F",
+  "inchi": "InChI=1S/C6H10F2/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 249": {
+  "smiles": "F[C@](N)(Cl)CC",
+  "inchi": "InChI=1S/C3H7ClFN/c1-2-3(4,5)6/h2,6H2,1H3/t3-/m1/s1"
+ },
+ "centre 250": {
+  "smiles": "C(N)(O)Cl",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 251": {
+  "smiles": "C1C(CCC(C1)N)S",
+  "inchi": "InChI=1S/C6H13NS/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4,7H2"
+ },
+ "centre 252": {
+  "smiles": "O[C@@](N)(F)CC",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 253": {
+  "smiles": "Cl[C@@H](N)C",
+  "inchi": "InChI=1S/C2H6ClN/c1-2(3)4/h2H,4H2,1H3/t2-/m0/s1"
+ },
+ "ring 254": {
+  "smiles": "[C@@H]1(CCCC[C@@H]1Cl)C",
+  "inchi": "InChI=1S/C7H13Cl/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 255": {
+  "smiles": "C(Br)(C)(N)F",
+  "inchi": "InChI=1S/C2H5BrFN/c1-2(3,4)5/h5H2,1H3"
+ },
+ "centre 256": {
+  "smiles": "[C@@H](O)(F)N",
+  "inchi": "InChI=1S/CH4FNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 257": {
+  "smiles": "[C@H]1(C[C@@H](CCC1)S)Br",
+  "inchi": "InChI=1S/C6H11BrS/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 258": {
+  "smiles": "C(O)(C)(Br)F",
+  "inchi": "InChI=1S/C2H4BrFO/c1-2(3,4)5/h5H,1H3"
+ },
+ "centre 259": {
+  "smiles": "OC(F)(S)N",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2"
+ },
+ "ring 260": {
+  "smiles": "[C@H]1([C@@H](CCCC1)F)O",
+  "inchi": "InChI=1S/C6H11FO/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m1/s1"
+ },
+ "centre 261": {
+  "smiles": "S[C@H](CC)Br",
+  "inchi": "InChI=1S/C3H7BrS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 262": {
+  "smiles": "N[C@@](O)(Br)Cl",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 263": {
+  "smiles": "C1CCC(CC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 264": {
+  "smiles": "C(F)(S)N",
+  "inchi": "InChI=1S/CH4FNS/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 265": {
+  "smiles": "NC(S)(CC)O",
+  "inchi": "InChI=1S/C3H9NOS/c1-2-3(4,5)6/h5-6H,2,4H2,1H3"
+ },
+ "ring 266": {
+  "smiles": "C1[C@H](C[C@@H](CC1)O)Cl",
+  "inchi": "InChI=1S/C6H11ClO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 267": {
+  "smiles": "C(N)(S)(Br)Cl",
+  "inchi": "InChI=1S/CH3BrClNS/c2-1(3,4)5/h5H,4H2"
+ },
+ "centre 268": {
+  "smiles": "C(S)(F)CC",
+  "inchi": "InChI=1S/C3H7FS/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "ring 269": {
+  "smiles": "[C@@H]1(C[C@H](CCC1)O)N",
+  "inchi": "InChI=1S/C6H13NO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4,7H2/t5-,6+/m1/s1"
+ },
+ "centre 270": {
+  "smiles": "C(CC)(S)(Cl)O",
+  "inchi": "InChI=1S/C3H7ClOS/c1-2-3(4,5)6/h5-6H,2H2,1H3"
+ },
+ "centre 271": {
+  "smiles": "O[C@@H](N)Cl",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 272": {
+  "smiles": "C1CC(CCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 273": {
+  "smiles": "C(Cl)(N)O",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 274": {
+  "smiles": "C(S)(F)(CC)N",
+  "inchi": "InChI=1S/C3H8FNS/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "ring 275": {
+  "smiles": "C1(CCCCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 276": {
+  "smiles": "C(Br)(O)N",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 277": {
+  "smiles": "[C@@H](N)(S)Br",
+  "inchi": "InChI=1S/CH4BrNS/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 278": {
+  "smiles": "C1(CCCCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 279": {
+  "smiles": "O[C@@](N)(S)CC",
+  "inchi": "InChI=1S/C3H9NOS/c1-2-3(4,5)6/h5-6H,2,4H2,1H3/t3-/m1/s1"
+ },
+ "centre 280": {
+  "smiles": "OC(CC)Cl",
+  "inchi": "InChI=1S/C3H7ClO/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "ring 281": {
+  "smiles": "C1CCCCC1S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 282": {
+  "smiles": "[C@H](S)(Cl)O",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 283": {
+  "smiles": "Cl[C@](F)(CC)O",
+  "inchi": "InChI=1S/C3H6ClFO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 284": {
+  "smiles": "C1C(CCCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 285": {
+  "smiles": "C(O)(F)Cl",
+  "inchi": "InChI=1S/CH2ClFO/c2-1(3)4/h1,4H"
+ },
+ "centre 286": {
+  "smiles": "F[C@](S)(Cl)N",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 287": {
+  "smiles": "C1CC(CCC1F)O",
+  "inchi": "InChI=1S/C6H11FO/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4H2"
+ },
+ "centre 288": {
+  "smiles": "C(S)(F)(Br)CC",
+  "inchi": "InChI=1S/C3H6BrFS/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "centre 289": {
+  "smiles": "C([C@@H](N)Br)C",
+  "inchi": "InChI=1S/C3H8BrN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "ring 290": {
+  "smiles": "C1C(CCC(C1)S)Br",
+  "inchi": "InChI=1S/C6H11BrS/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4H2"
+ },
+ "centre 291": {
+  "smiles": "[C@@H](N)(O)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 292": {
+  "smiles": "C(Br)(N)O",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 293": {
+  "smiles": "C1CC[C@@H](C[C@H]1F)C",
+  "inchi": "InChI=1S/C7H13F/c1-6-3-2-4-7(8)5-6/h6-7H,2-5H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 294": {
+  "smiles": "C(C)(S)(Cl)O",
+  "inchi": "InChI=1S/C2H5ClOS/c1-2(3,4)5/h4-5H,1H3"
+ },
+ "centre 295": {
+  "smiles": "[C@H](N)(CC)O",
+  "inchi": "InChI=1S/C3H9NO/c1-2-3(4)5/h3,5H,2,4H2,1H3/t3-/m1/s1"
+ },
+ "ring 296": {
+  "smiles": "C1CC(CCC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 297": {
+  "smiles": "C(Br)(N)(F)S",
+  "inchi": "InChI=1S/CH3BrFNS/c2-1(3,4)5/h5H,4H2"
+ },
+ "centre 298": {
+  "smiles": "[C@H](S)(F)N",
+  "inchi": "InChI=1S/CH4FNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 299": {
+  "smiles": "C1[C@@H](CCC[C@H]1Cl)Br",
+  "inchi": "InChI=1S/C6H10BrCl/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 300": {
+  "smiles": "[C@](F)(Br)(S)O",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "centre 301": {
+  "smiles": "S[C@@](Cl)(N)F",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 302": {
+  "smiles": "C1C[C@@H]([C@@H](CC1)S)Br",
+  "inchi": "InChI=1S/C6H11BrS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 303": {
+  "smiles": "[C@@H](O)(Cl)S",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 304": {
+  "smiles": "[C@@H](N)(Br)S",
+  "inchi": "InChI=1S/CH4BrNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 305": {
+  "smiles": "C1CCC(CC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 306": {
+  "smiles": "[C@@H](N)(CC)Cl",
+  "inchi": "InChI=1S/C3H8ClN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 307": {
+  "smiles": "C(CC)(N)(Br)Cl",
+  "inchi": "InChI=1S/C3H7BrClN/c1-2-3(4,5)6/h2,6H2,1H3"
+ },
+ "ring 308": {
+  "smiles": "C1(CCCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 309": {
+  "smiles": "[C@](Cl)(S)(O)Br",
+  "inchi": "InChI=1S/CH2BrClOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "centre 310": {
+  "smiles": "Br[C@H](Cl)S",
+  "inchi": "InChI=1S/CH2BrClS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 311": {
+  "smiles": "C1[C@H](CCC[C@H]1F)Br",
+  "inchi": "InChI=1S/C6H10BrF/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 312": {
+  "smiles": "O[C@](N)(CC)S",
+  "inchi": "InChI=1S/C3H9NOS/c1-2-3(4,5)6/h5-6H,2,4H2,1H3/t3-/m1/s1"
+ },
+ "centre 313": {
+  "smiles": "[C@@](Cl)(F)(O)N",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "ring 314": {
+  "smiles": "C1CCCCC1F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 315": {
+  "smiles": "[C@@H](C)(Cl)F",
+  "inchi": "InChI=1S/C2H4ClF/c1-2(3)4/h2H,1H3/t2-/m1/s1"
+ },
+ "centre 316": {
+  "smiles": "[C@H](S)(Br)F",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 317": {
+  "smiles": "C1CCCC(C1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 318": {
+  "smiles": "CC(O)S",
+  "inchi": "InChI=1S/C2H6OS/c1-2(3)4/h2-4H,1H3"
+ },
+ "centre 319": {
+  "smiles": "C(Br)(CC)(O)F",
+  "inchi": "InChI=1S/C3H6BrFO/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "ring 320": {
+  "smiles": "C1C(CCCC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 321": {
+  "smiles": "C(N)(Cl)S",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 322": {
+  "smiles": "N[C@@](Cl)(F)O",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 323": {
+  "smiles": "C1(CCC(CC1)C)C",
+  "inchi": "InChI=1S/C8H16/c1-7-3-5-8(2)6-4-7/h7-8H,3-6H2,1-2H3"
+ },
+ "centre 324": {
+  "smiles": "O[C@@H](N)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 325": {
+  "smiles": "O[C@@H](Cl)Br",
+  "inchi": "InChI=1S/CH2BrClO/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 326": {
+  "smiles": "C1CCC(CC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 327": {
+  "smiles": "Cl[C@@H](N)O",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 328": {
+  "smiles": "FC(O)S",
+  "inchi": "InChI=1S/CH3FOS/c2-1(3)4/h1,3-4H"
+ },
+ "ring 329": {
+  "smiles": "[C@H]1(CCCC[C@H]1Cl)Br",
+  "inchi": "InChI=1S/C6H10BrCl/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 330": {
+  "smiles": "F[C@@](Br)(S)CC",
+  "inchi": "InChI=1S/C3H6BrFS/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 331": {
+  "smiles": "CC(S)(Br)O",
+  "inchi": "InChI=1S/C2H5BrOS/c1-2(3,4)5/h4-5H,1H3"
+ },
+ "ring 332": {
+  "smiles": "C1CCC(CC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 333": {
+  "smiles": "S[C@@H](Br)Cl",
+  "inchi": "InChI=1S/CH2BrClS/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "centre 334": {
+  "smiles": "C[C@@H](O)Br",
+  "inchi": "InChI=1S/C2H5BrO/c1-2(3)4/h2,4H,1H3/t2-/m1/s1"
+ },
+ "ring 335": {
+  "smiles": "C1CC(CCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 336": {
+  "smiles": "Br[C@@](Cl)(O)N",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "centre 337": {
+  "smiles": "[C@@H](O)(N)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 338": {
+  "smiles": "[C@@H]1([C@@H](CCCC1)F)O",
+  "inchi": "InChI=1S/C6H11FO/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 339": {
+  "smiles": "[C@](C)(N)(Cl)F",
+  "inchi": "InChI=1S/C2H5ClFN/c1-2(3,4)5/h5H2,1H3/t2-/m0/s1"
+ },
+ "centre 340": {
+  "smiles": "N[C@H](Br)F",
+  "inchi": "InChI=1S/CH3BrFN/c2-1(3)4/h1H,4H2/t1-/m1/s1"
+ },
+ "ring 341": {
+  "smiles": "C1(CCC(CC1)S)Br",
+  "inchi": "InChI=1S/C6H11BrS/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4H2"
+ },
+ "centre 342": {
+  "smiles": "BrC(O)(N)F",
+  "inchi": "InChI=1S/CH3BrFNO/c2-1(3,4)5/h5H,4H2"
+ },
+ "centre 343": {
+  "smiles": "[C@H](Cl)(F)Br",
+  "inchi": "InChI=1S/CHBrClF/c2-1(3)4/h1H/t1-/m0/s1"
+ },
+ "ring 344": {
+  "smiles": "[C@H]1(CCCC[C@@H]1Cl)S",
+  "inchi": "InChI=1S/C6H11ClS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 345": {
+  "smiles": "[C@](Cl)(Br)(O)F",
+  "inchi": "InChI=1S/CHBrClFO/c2-1(3,4)5/h5H/t1-/m0/s1"
+ },
+ "centre 346": {
+  "smiles": "[C@@](Cl)(N)(O)CC",
+  "inchi": "InChI=1S/C3H8ClNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "ring 347": {
+  "smiles": "C1CCCCC1F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 348": {
+  "smiles": "[C@H](S)(O)N",
+  "inchi": "InChI=1S/CH5NOS/c2-1(3)4/h1,3-4H,2H2/t1-/m1/s1"
+ },
+ "centre 349": {
+  "smiles": "[C@@](F)(N)(Cl)S",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 350": {
+  "smiles": "C1CC(CCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 351": {
+  "smiles": "N[C@@](CC)(Br)O",
+  "inchi": "InChI=1S/C3H8BrNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 352": {
+  "smiles": "[C@H](N)(S)C",
+  "inchi": "InChI=1S/C2H7NS/c1-2(3)4/h2,4H,3H2,1H3/t2-/m0/s1"
+ },
+ "ring 353": {
+  "smiles": "C1CCC(CC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 354": {
+  "smiles": "N[C@H](O)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 355": {
+  "smiles": "C(C)(S)O",
+  "inchi": "InChI=1S/C2H6OS/c1-2(3)4/h2-4H,1H3"
+ },
+ "ring 356": {
+  "smiles": "C1CCCCC1S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 357": {
+  "smiles": "N[C@H](F)CC",
+  "inchi": "InChI=1S/C3H8FN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 358": {
+  "smiles": "[C@@](F)(N)(Cl)Br",
+  "inchi": "InChI=1S/CH2BrClFN/c2-1(3,4)5/h5H2/t1-/m0/s1"
+ },
+ "ring 359": {
+  "smiles": "C1CC[C@@H]([C@@H](C1)F)C",
+  "inchi": "InChI=1S/C7H13F/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7+/m0/s1"
+ },
+ "centre 360": {
+  "smiles": "C(S)(C)Cl",
+  "inchi": "InChI=1S/C2H5ClS/c1-2(3)4/h2,4H,1H3"
+ },
+ "centre 361": {
+  "smiles": "O[C@H](F)Br",
+  "inchi": "InChI=1S/CH2BrFO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 362": {
+  "smiles": "[C@H]1(CCCC[C@H]1C)N",
+  "inchi": "InChI=1S/C7H15N/c1-6-4-2-3-5-7(6)8/h6-7H,2-5,8H2,1H3/t6-,7-/m1/s1"
+ },
+ "centre 363": {
+  "smiles": "O[C@@](N)(F)Br",
+  "inchi": "InChI=1S/CH3BrFNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 364": {
+  "smiles": "[C@@](CC)(Cl)(O)S",
+  "inchi": "InChI=1S/C3H7ClOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 365": {
+  "smiles": "C1CCC(CC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 366": {
+  "smiles": "[C@@](Cl)(C)(F)N",
+  "inchi": "InChI=1S/C2H5ClFN/c1-2(3,4)5/h5H2,1H3/t2-/m0/s1"
+ },
+ "centre 367": {
+  "smiles": "C(Cl)(Br)O",
+  "inchi": "InChI=1S/CH2BrClO/c2-1(3)4/h1,4H"
+ },
+ "ring 368": {
+  "smiles": "C1CC(CCC1C)N",
+  "inchi": "InChI=1S/C7H15N/c1-6-2-4-7(8)5-3-6/h6-7H,2-5,8H2,1H3"
+ },
+ "centre 369": {
+  "smiles": "[C@@H](N)(Cl)CC",
+  "inchi": "InChI=1S/C3H8ClN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 370": {
+  "smiles": "C(Br)(O)(N)Cl",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2"
+ },
+ "ring 371": {
+  "smiles": "C1CC(CCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 372": {
+  "smiles": "S[C@](Cl)(O)F",
+  "inchi": "InChI=1S/CH2ClFOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "centre 373": {
+  "smiles": "C(C)(Cl)(F)N",
+  "inchi": "InChI=1S/C2H5ClFN/c1-2(3,4)5/h5H2,1H3"
+ },
+ "ring 374": {
+  "smiles": "C1CCCCC1N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 375": {
+  "smiles": "F[C@H](Br)O",
+  "inchi": "InChI=1S/CH2BrFO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "centre 376": {
+  "smiles": "ClC(S)O",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H"
+ },
+ "ring 377": {
+  "smiles": "[C@@H]1([C@H](CCCC1)C)Br",
+  "inchi": "InChI=1S/C7H13Br/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7+/m0/s1"
+ },
+ "centre 378": {
+  "smiles": "Br[C@@H](Cl)O",
+  "inchi": "InChI=1S/CH2BrClO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "centre 379": {
+  "smiles": "OC(F)(S)CC",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3"
+ },
+ "ring 380": {
+  "smiles": "C1(CCCCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 381": {
+  "smiles": "[C@@H](Cl)(S)CC",
+  "inchi": "InChI=1S/C3H7ClS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 382": {
+  "smiles": "S[C@](Br)(F)O",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "ring 383": {
+  "smiles": "C1CCCCC1S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 384": {
+  "smiles": "[C@](CC)(F)(Cl)S",
+  "inchi": "InChI=1S/C3H6ClFS/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 385": {
+  "smiles": "[C@H](F)(N)Cl",
+  "inchi": "InChI=1S/CH3ClFN/c2-1(3)4/h1H,4H2/t1-/m0/s1"
+ },
+ "ring 386": {
+  "smiles": "C1CCCCC1C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 387": {
+  "smiles": "F[C@](Cl)(O)S",
+  "inchi": "InChI=1S/CH2ClFOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "centre 388": {
+  "smiles": "[C@@](Cl)(F)(S)O",
+  "inchi": "InChI=1S/CH2ClFOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "ring 389": {
+  "smiles": "C1CCC[C@H]([C@H]1F)Br",
+  "inchi": "InChI=1S/C6H10BrF/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6+/m1/s1"
+ },
+ "centre 390": {
+  "smiles": "[C@](F)(CC)(S)O",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 391": {
+  "smiles": "[C@@](Cl)(N)(O)C",
+  "inchi": "InChI=1S/C2H6ClNO/c1-2(3,4)5/h5H,4H2,1H3/t2-/m0/s1"
+ },
+ "ring 392": {
+  "smiles": "C1CCC[C@@H]([C@H]1Br)Cl",
+  "inchi": "InChI=1S/C6H10BrCl/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 393": {
+  "smiles": "[C@@H](O)(F)S",
+  "inchi": "InChI=1S/CH3FOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 394": {
+  "smiles": "C(Br)(Cl)F",
+  "inchi": "InChI=1S/CHBrClF/c2-1(3)4/h1H"
+ },
+ "ring 395": {
+  "smiles": "C1[C@@H]([C@@H](CCC1)Cl)C",
+  "inchi": "InChI=1S/C7H13Cl/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7+/m0/s1"
+ },
+ "centre 396": {
+  "smiles": "F[C@H](N)CC",
+  "inchi": "InChI=1S/C3H8FN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 397": {
+  "smiles": "[C@@H](S)(F)CC",
+  "inchi": "InChI=1S/C3H7FS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 398": {
+  "smiles": "C1[C@@H](CCC[C@H]1Br)F",
+  "inchi": "InChI=1S/C6H10BrF/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 399": {
+  "smiles": "C(Cl)(O)N",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 400": {
+  "smiles": "[C@@](S)(F)(N)C",
+  "inchi": "InChI=1S/C2H6FNS/c1-2(3,4)5/h5H,4H2,1H3/t2-/m0/s1"
+ },
+ "ring 401": {
+  "smiles": "C1C(CCCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 402": {
+  "smiles": "[C@@H](O)(Br)S",
+  "inchi": "InChI=1S/CH3BrOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 403": {
+  "smiles": "[C@@](O)(CC)(S)Cl",
+  "inchi": "InChI=1S/C3H7ClOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 404": {
+  "smiles": "C1(CCCCC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 405": {
+  "smiles": "C([C@@H](Cl)S)C",
+  "inchi": "InChI=1S/C3H7ClS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 406": {
+  "smiles": "[C@](Br)(Cl)(C)N",
+  "inchi": "InChI=1S/C2H5BrClN/c1-2(3,4)5/h5H2,1H3/t2-/m0/s1"
+ },
+ "ring 407": {
+  "smiles": "C1CCC(CC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 408": {
+  "smiles": "C(Cl)(O)N",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 409": {
+  "smiles": "[C@@H](CC)(S)Br",
+  "inchi": "InChI=1S/C3H7BrS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 410": {
+  "smiles": "C1CCCCC1O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 411": {
+  "smiles": "Cl[C@](S)(F)CC",
+  "inchi": "InChI=1S/C3H6ClFS/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 412": {
+  "smiles": "S[C@H](N)Br",
+  "inchi": "InChI=1S/CH4BrNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 413": {
+  "smiles": "C1CC(CCC1N)Cl",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-1-3-6(8)4-2-5/h5-6H,1-4,8H2"
+ },
+ "centre 414": {
+  "smiles": "C(Cl)(CC)(O)N",
+  "inchi": "InChI=1S/C3H8ClNO/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "centre 415": {
+  "smiles": "C(Cl)(N)S",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 416": {
+  "smiles": "C1(CCCCC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 417": {
+  "smiles": "SC(C)(N)Cl",
+  "inchi": "InChI=1S/C2H6ClNS/c1-2(3,4)5/h5H,4H2,1H3"
+ },
+ "centre 418": {
+  "smiles": "N[C@@](S)(CC)Cl",
+  "inchi": "InChI=1S/C3H8ClNS/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "ring 419": {
+  "smiles": "C1C(CCC(C1)S)N",
+  "inchi": "InChI=1S/C6H13NS/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4,7H2"
+ },
+ "centre 420": {
+  "smiles": "C([C@@H](F)N)C",
+  "inchi": "InChI=1S/C3H8FN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 421": {
+  "smiles": "BrC(S)C",
+  "inchi": "InChI=1S/C2H5BrS/c1-2(3)4/h2,4H,1H3"
+ },
+ "ring 422": {
+  "smiles": "C1CCCC(C1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 423": {
+  "smiles": "C(Br)(O)(N)S",
+  "inchi": "InChI=1S/CH4BrNOS/c2-1(3,4)5/h4-5H,3H2"
+ },
+ "centre 424": {
+  "smiles": "[C@@H](O)(N)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 425": {
+  "smiles": "C1[C@@H]([C@H](CCC1)S)N",
+  "inchi": "InChI=1S/C6H13NS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4,7H2/t5-,6-/m0/s1"
+ },
+ "centre 426": {
+  "smiles": "[C@H](F)(Br)N",
+  "inchi": "InChI=1S/CH3BrFN/c2-1(3)4/h1H,4H2/t1-/m1/s1"
+ },
+ "centre 427": {
+  "smiles": "C([C@](S)(Br)O)C",
+  "inchi": "InChI=1S/C3H7BrOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 428": {
+  "smiles": "C1C(CCC(C1)S)S",
+  "inchi": "InChI=1S/C6H12S2/c7-5-1-2-6(8)4-3-5/h5-8H,1-4H2"
+ },
+ "centre 429": {
+  "smiles": "S[C@@](F)(CC)O",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 430": {
+  "smiles": "C(CC)(Cl)(S)N",
+  "inchi": "InChI=1S/C3H8ClNS/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "ring 431": {
+  "smiles": "C1(CCCCC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 432": {
+  "smiles": "C(C(N)(F)Cl)C",
+  "inchi": "InChI=1S/C3H7ClFN/c1-2-3(4,5)6/h2,6H2,1H3"
+ },
+ "centre 433": {
+  "smiles": "[C@](O)(S)(Cl)C",
+  "inchi": "InChI=1S/C2H5ClOS/c1-2(3,4)5/h4-5H,1H3/t2-/m1/s1"
+ },
+ "ring 434": {
+  "smiles": "C1CCCCC1N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 435": {
+  "smiles": "S[C@@](Br)(C)N",
+  "inchi": "InChI=1S/C2H6BrNS/c1-2(3,4)5/h5H,4H2,1H3/t2-/m1/s1"
+ },
+ "centre 436": {
+  "smiles": "C(Br)(Cl)S",
+  "inchi": "InChI=1S/CH2BrClS/c2-1(3)4/h1,4H"
+ },
+ "ring 437": {
+  "smiles": "C1C[C@@H](C[C@H](C1)N)Cl",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-2-1-3-6(8)4-5/h5-6H,1-4,8H2/t5-,6-/m0/s1"
+ },
+ "centre 438": {
+  "smiles": "F[C@@](O)(Br)Cl",
+  "inchi": "InChI=1S/CHBrClFO/c2-1(3,4)5/h5H/t1-/m1/s1"
+ },
+ "centre 439": {
+  "smiles": "[C@@H](N)(CC)S",
+  "inchi": "InChI=1S/C3H9NS/c1-2-3(4)5/h3,5H,2,4H2,1H3/t3-/m0/s1"
+ },
+ "ring 440": {
+  "smiles": "C1C[C@H]([C@@H](CC1)N)Cl",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6-/m1/s1"
+ },
+ "centre 441": {
+  "smiles": "C(F)(N)(S)Br",
+  "inchi": "InChI=1S/CH3BrFNS/c2-1(3,4)5/h5H,4H2"
+ },
+ "centre 442": {
+  "smiles": "[C@](S)(Br)(N)O",
+  "inchi": "InChI=1S/CH4BrNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m1/s1"
+ },
+ "ring 443": {
+  "smiles": "C1CCC[C@H]([C@H]1Br)O",
+  "inchi": "InChI=1S/C6H11BrO/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 444": {
+  "smiles": "SC(Cl)O",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H"
+ },
+ "centre 445": {
+  "smiles": "[C@@H](Cl)(N)CC",
+  "inchi": "InChI=1S/C3H8ClN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "ring 446": {
+  "smiles": "[C@H]1(CCC[C@H](C1)N)Cl",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-2-1-3-6(8)4-5/h5-6H,1-4,8H2/t5-,6-/m1/s1"
+ },
+ "centre 447": {
+  "smiles": "[C@@H](F)(S)N",
+  "inchi": "InChI=1S/CH4FNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 448": {
+  "smiles": "Br[C@@H](C)O",
+  "inchi": "InChI=1S/C2H5BrO/c1-2(3)4/h2,4H,1H3/t2-/m1/s1"
+ },
+ "ring 449": {
+  "smiles": "[C@@H]1(CCCC[C@H]1O)C",
+  "inchi": "InChI=1S/C7H14O/c1-6-4-2-3-5-7(6)8/h6-8H,2-5H2,1H3/t6-,7+/m0/s1"
+ },
+ "centre 450": {
+  "smiles": "Cl[C@H](S)O",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 451": {
+  "smiles": "[C@@](F)(Br)(Cl)S",
+  "inchi": "InChI=1S/CHBrClFS/c2-1(3,4)5/h5H/t1-/m1/s1"
+ },
+ "ring 452": {
+  "smiles": "C1(CCCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 453": {
+  "smiles": "Cl[C@@](O)(N)S",
+  "inchi": "InChI=1S/CH4ClNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "centre 454": {
+  "smiles": "S[C@@H](C)Br",
+  "inchi": "InChI=1S/C2H5BrS/c1-2(3)4/h2,4H,1H3/t2-/m0/s1"
+ },
+ "ring 455": {
+  "smiles": "C1CCC(CC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 456": {
+  "smiles": "C[C@H](N)S",
+  "inchi": "InChI=1S/C2H7NS/c1-2(3)4/h2,4H,3H2,1H3/t2-/m1/s1"
+ },
+ "centre 457": {
+  "smiles": "[C@@H](N)(S)Cl",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 458": {
+  "smiles": "C1[C@H]([C@@H](CCC1)N)S",
+  "inchi": "InChI=1S/C6H13NS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4,7H2/t5-,6-/m1/s1"
+ },
+ "centre 459": {
+  "smiles": "[C@@H](N)(O)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 460": {
+  "smiles": "[C@@](N)(O)(F)S",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m1/s1"
+ },
+ "ring 461": {
+  "smiles": "C1C(CCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 462": {
+  "smiles": "SC(N)Br",
+  "inchi": "InChI=1S/CH4BrNS/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 463": {
+  "smiles": "F[C@](Br)(N)Cl",
+  "inchi": "InChI=1S/CH2BrClFN/c2-1(3,4)5/h5H2/t1-/m1/s1"
+ },
+ "ring 464": {
+  "smiles": "C1C[C@@H]([C@@H](CC1)N)Br",
+  "inchi": "InChI=1S/C6H12BrN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6+/m0/s1"
+ },
+ "centre 465": {
+  "smiles": "[C@@H](C)(F)S",
+  "inchi": "InChI=1S/C2H5FS/c1-2(3)4/h2,4H,1H3/t2-/m1/s1"
+ },
+ "centre 466": {
+  "smiles": "[C@H](C)(S)N",
+  "inchi": "InChI=1S/C2H7NS/c1-2(3)4/h2,4H,3H2,1H3/t2-/m1/s1"
+ },
+ "ring 467": {
+  "smiles": "C1C[C@H]([C@@H](CC1)F)F",
+  "inchi": "InChI=1S/C6H10F2/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 468": {
+  "smiles": "N[C@H](O)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 469": {
+  "smiles": "C(S)(Cl)CC",
+  "inchi": "InChI=1S/C3H7ClS/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "ring 470": {
+  "smiles": "C1CCC(CC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 471": {
+  "smiles": "F[C@](Br)(S)N",
+  "inchi": "InChI=1S/CH3BrFNS/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "centre 472": {
+  "smiles": "CC(S)(F)O",
+  "inchi": "InChI=1S/C2H5FOS/c1-2(3,4)5/h4-5H,1H3"
+ },
+ "ring 473": {
+  "smiles": "C1CCCC(C1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 474": {
+  "smiles": "C([C@](O)(S)Cl)C",
+  "inchi": "InChI=1S/C3H7ClOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 475": {
+  "smiles": "N[C@](CC)(Br)F",
+  "inchi": "InChI=1S/C3H7BrFN/c1-2-3(4,5)6/h2,6H2,1H3/t3-/m1/s1"
+ },
+ "ring 476": {
+  "smiles": "C1C[C@@H]([C@H](CC1)Br)F",
+  "inchi": "InChI=1S/C6H10BrF/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 477": {
+  "smiles": "[C@@H](O)(N)CC",
+  "inchi": "InChI=1S/C3H9NO/c1-2-3(4)5/h3,5H,2,4H2,1H3/t3-/m0/s1"
+ },
+ "centre 478": {
+  "smiles": "[C@H](O)(Cl)CC",
+  "inchi": "InChI=1S/C3H7ClO/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 479": {
+  "smiles": "C1C[C@H]([C@@H](CC1)Br)F",
+  "inchi": "InChI=1S/C6H10BrF/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 480": {
+  "smiles": "[C@@](S)(N)(O)Cl",
+  "inchi": "InChI=1S/CH4ClNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "centre 481": {
+  "smiles": "C(Br)(Cl)(CC)O",
+  "inchi": "InChI=1S/C3H6BrClO/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "ring 482": {
+  "smiles": "[C@H]1(C[C@H](CCC1)F)Cl",
+  "inchi": "InChI=1S/C6H10ClF/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 483": {
+  "smiles": "S[C@@H](F)Cl",
+  "inchi": "InChI=1S/CH2ClFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 484": {
+  "smiles": "C(O)(C)F",
+  "inchi": "InChI=1S/C2H5FO/c1-2(3)4/h2,4H,1H3"
+ },
+ "ring 485": {
+  "smiles": "C1CCCCC1S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 486": {
+  "smiles": "N[C@](CC)(O)F",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 487": {
+  "smiles": "C(F)(N)(CC)Cl",
+  "inchi": "InChI=1S/C3H7ClFN/c1-2-3(4,5)6/h2,6H2,1H3"
+ },
+ "ring 488": {
+  "smiles": "C1CCCCC1Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 489": {
+  "smiles": "[C@](Cl)(O)(N)F",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 490": {
+  "smiles": "C(F)(N)S",
+  "inchi": "InChI=1S/CH4FNS/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 491": {
+  "smiles": "C1(CCCCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 492": {
+  "smiles": "C[C@@](S)(Cl)Br",
+  "inchi": "InChI=1S/C2H4BrClS/c1-2(3,4)5/h5H,1H3/t2-/m0/s1"
+ },
+ "centre 493": {
+  "smiles": "BrC(S)O",
+  "inchi": "InChI=1S/CH3BrOS/c2-1(3)4/h1,3-4H"
+ },
+ "ring 494": {
+  "smiles": "C1CCCCC1F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 495": {
+  "smiles": "Cl[C@@](Br)(S)N",
+  "inchi": "InChI=1S/CH3BrClNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 496": {
+  "smiles": "NC(O)(S)Cl",
+  "inchi": "InChI=1S/CH4ClNOS/c2-1(3,4)5/h4-5H,3H2"
+ },
+ "ring 497": {
+  "smiles": "C1CC(CCC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 498": {
+  "smiles": "[C@@H](Cl)(Br)N",
+  "inchi": "InChI=1S/CH3BrClN/c2-1(3)4/h1H,4H2/t1-/m0/s1"
+ },
+ "centre 499": {
+  "smiles": "C(S)(C)Br",
+  "inchi": "InChI=1S/C2H5BrS/c1-2(3)4/h2,4H,1H3"
+ },
+ "ring 500": {
+  "smiles": "C1CCC(CC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 501": {
+  "smiles": "F[C@H](Br)Cl",
+  "inchi": "InChI=1S/CHBrClF/c2-1(3)4/h1H/t1-/m1/s1"
+ },
+ "centre 502": {
+  "smiles": "[C@](S)(N)(F)CC",
+  "inchi": "InChI=1S/C3H8FNS/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "ring 503": {
+  "smiles": "C1[C@@H]([C@@H](CCC1)S)Cl",
+  "inchi": "InChI=1S/C6H11ClS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 504": {
+  "smiles": "[C@@H](O)(F)Br",
+  "inchi": "InChI=1S/CH2BrFO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "centre 505": {
+  "smiles": "O[C@](S)(Cl)N",
+  "inchi": "InChI=1S/CH4ClNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "ring 506": {
+  "smiles": "C1C[C@@H](C[C@@H](C1)S)O",
+  "inchi": "InChI=1S/C6H12OS/c7-5-2-1-3-6(8)4-5/h5-8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 507": {
+  "smiles": "[C@H](N)(O)F",
+  "inchi": "InChI=1S/CH4FNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 508": {
+  "smiles": "[C@@](O)(F)(Br)CC",
+  "inchi": "InChI=1S/C3H6BrFO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 509": {
+  "smiles": "[C@@H]1(C[C@@H](CCC1)O)Br",
+  "inchi": "InChI=1S/C6H11BrO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 510": {
+  "smiles": "[C@@](CC)(Br)(F)O",
+  "inchi": "InChI=1S/C3H6BrFO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 511": {
+  "smiles": "[C@@](CC)(S)(O)F",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 512": {
+  "smiles": "C1C[C@@H]([C@H](CC1)S)Br",
+  "inchi": "InChI=1S/C6H11BrS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 513": {
+  "smiles": "SC(F)(CC)Br",
+  "inchi": "InChI=1S/C3H6BrFS/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "centre 514": {
+  "smiles": "[C@](Cl)(S)(N)O",
+  "inchi": "InChI=1S/CH4ClNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "ring 515": {
+  "smiles": "[C@H]1(CCCC[C@@H]1Cl)S",
+  "inchi": "InChI=1S/C6H11ClS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 516": {
+  "smiles": "C(O)(N)Cl",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 517": {
+  "smiles": "[C@H](N)(Br)O",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 518": {
+  "smiles": "C1CCC(CC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 519": {
+  "smiles": "[C@@](C)(Br)(N)Cl",
+  "inchi": "InChI=1S/C2H5BrClN/c1-2(3,4)5/h5H2,1H3/t2-/m0/s1"
+ },
+ "centre 520": {
+  "smiles": "S[C@@](O)(C)F",
+  "inchi": "InChI=1S/C2H5FOS/c1-2(3,4)5/h4-5H,1H3/t2-/m0/s1"
+ },
+ "ring 521": {
+  "smiles": "C1CCCCC1O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 522": {
+  "smiles": "N[C@@H](O)S",
+  "inchi": "InChI=1S/CH5NOS/c2-1(3)4/h1,3-4H,2H2/t1-/m0/s1"
+ },
+ "centre 523": {
+  "smiles": "N[C@@H](O)Cl",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 524": {
+  "smiles": "C1CCC[C@H]([C@H]1N)Cl",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6+/m1/s1"
+ },
+ "centre 525": {
+  "smiles": "NC(CC)F",
+  "inchi": "InChI=1S/C3H8FN/c1-2-3(4)5/h3H,2,5H2,1H3"
+ },
+ "centre 526": {
+  "smiles": "C(N)(Cl)Br",
+  "inchi": "InChI=1S/CH3BrClN/c2-1(3)4/h1H,4H2"
+ },
+ "ring 527": {
+  "smiles": "C1C(CCCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 528": {
+  "smiles": "[C@](Cl)(O)(Br)N",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 529": {
+  "smiles": "N[C@](O)(F)CC",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "ring 530": {
+  "smiles": "[C@H]1(CCCC[C@H]1F)N",
+  "inchi": "InChI=1S/C6H12FN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6-/m1/s1"
+ },
+ "centre 531": {
+  "smiles": "C(F)(Br)Cl",
+  "inchi": "InChI=1S/CHBrClF/c2-1(3)4/h1H"
+ },
+ "centre 532": {
+  "smiles": "[C@H](Cl)(S)N",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 533": {
+  "smiles": "C1CCCCC1N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 534": {
+  "smiles": "NC(O)S",
+  "inchi": "InChI=1S/CH5NOS/c2-1(3)4/h1,3-4H,2H2"
+ },
+ "centre 535": {
+  "smiles": "F[C@](Br)(Cl)S",
+  "inchi": "InChI=1S/CHBrClFS/c2-1(3,4)5/h5H/t1-/m0/s1"
+ },
+ "ring 536": {
+  "smiles": "C1CC(CCC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 537": {
+  "smiles": "O[C@](F)(CC)S",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 538": {
+  "smiles": "FC(N)O",
+  "inchi": "InChI=1S/CH4FNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 539": {
+  "smiles": "C1CC[C@H]([C@@H](C1)C)C",
+  "inchi": "InChI=1S/C8H16/c1-7-5-3-4-6-8(7)2/h7-8H,3-6H2,1-2H3/t7-,8-/m1/s1"
+ },
+ "centre 540": {
+  "smiles": "[C@@](Cl)(Br)(C)O",
+  "inchi": "InChI=1S/C2H4BrClO/c1-2(3,4)5/h5H,1H3/t2-/m0/s1"
+ },
+ "centre 541": {
+  "smiles": "[C@@](F)(Cl)(S)C",
+  "inchi": "InChI=1S/C2H4ClFS/c1-2(3,4)5/h5H,1H3/t2-/m1/s1"
+ },
+ "ring 542": {
+  "smiles": "[C@H]1([C@H](CCCC1)Cl)N",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6-/m0/s1"
+ },
+ "centre 543": {
+  "smiles": "[C@@](S)(O)(F)CC",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 544": {
+  "smiles": "[C@@H](Br)(Cl)CC",
+  "inchi": "InChI=1S/C3H6BrCl/c1-2-3(4)5/h3H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 545": {
+  "smiles": "C1C(CCCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 546": {
+  "smiles": "[C@@](Br)(F)(C)N",
+  "inchi": "InChI=1S/C2H5BrFN/c1-2(3,4)5/h5H2,1H3/t2-/m1/s1"
+ },
+ "centre 547": {
+  "smiles": "S[C@H](F)C",
+  "inchi": "InChI=1S/C2H5FS/c1-2(3)4/h2,4H,1H3/t2-/m0/s1"
+ },
+ "ring 548": {
+  "smiles": "C1CCC(CC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 549": {
+  "smiles": "[C@](N)(F)(S)Cl",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "centre 550": {
+  "smiles": "Cl[C@@](S)(C)O",
+  "inchi": "InChI=1S/C2H5ClOS/c1-2(3,4)5/h4-5H,1H3/t2-/m0/s1"
+ },
+ "ring 551": {
+  "smiles": "C1CC[C@@H]([C@@H](C1)Br)C",
+  "inchi": "InChI=1S/C7H13Br/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7+/m0/s1"
+ },
+ "centre 552": {
+  "smiles": "[C@](Br)(N)(O)C",
+  "inchi": "InChI=1S/C2H6BrNO/c1-2(3,4)5/h5H,4H2,1H3/t2-/m1/s1"
+ },
+ "centre 553": {
+  "smiles": "SC(C)(Br)Cl",
+  "inchi": "InChI=1S/C2H4BrClS/c1-2(3,4)5/h5H,1H3"
+ },
+ "ring 554": {
+  "smiles": "C1CCCCC1N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 555": {
+  "smiles": "S[C@@H](Br)O",
+  "inchi": "InChI=1S/CH3BrOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 556": {
+  "smiles": "[C@](Br)(O)(N)Cl",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 557": {
+  "smiles": "C1CCCCC1Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 558": {
+  "smiles": "C(F)(Br)C",
+  "inchi": "InChI=1S/C2H4BrF/c1-2(3)4/h2H,1H3"
+ },
+ "centre 559": {
+  "smiles": "[C@H](F)(Br)S",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 560": {
+  "smiles": "C1C(CCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 561": {
+  "smiles": "SC(F)(N)Cl",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2"
+ },
+ "centre 562": {
+  "smiles": "NC(O)S",
+  "inchi": "InChI=1S/CH5NOS/c2-1(3)4/h1,3-4H,2H2"
+ },
+ "ring 563": {
+  "smiles": "C1CC[C@H](C[C@@H]1O)Br",
+  "inchi": "InChI=1S/C6H11BrO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 564": {
+  "smiles": "C(Cl)(F)(S)O",
+  "inchi": "InChI=1S/CH2ClFOS/c2-1(3,4)5/h4-5H"
+ },
+ "centre 565": {
+  "smiles": "F[C@H](S)O",
+  "inchi": "InChI=1S/CH3FOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "ring 566": {
+  "smiles": "C1C[C@@H](C[C@H](C1)O)F",
+  "inchi": "InChI=1S/C6H11FO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 567": {
+  "smiles": "Cl[C@H](CC)F",
+  "inchi": "InChI=1S/C3H6ClF/c1-2-3(4)5/h3H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 568": {
+  "smiles": "F[C@@](Br)(N)Cl",
+  "inchi": "InChI=1S/CH2BrClFN/c2-1(3,4)5/h5H2/t1-/m0/s1"
+ },
+ "ring 569": {
+  "smiles": "[C@@H]1(CCC[C@@H](C1)C)Cl",
+  "inchi": "InChI=1S/C7H13Cl/c1-6-3-2-4-7(8)5-6/h6-7H,2-5H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 570": {
+  "smiles": "NC(S)(O)F",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2"
+ },
+ "centre 571": {
+  "smiles": "[C@H](CC)(O)Br",
+  "inchi": "InChI=1S/C3H7BrO/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 572": {
+  "smiles": "C1CCCC(C1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 573": {
+  "smiles": "[C@](S)(F)(Br)O",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "centre 574": {
+  "smiles": "Cl[C@](Br)(S)F",
+  "inchi": "InChI=1S/CHBrClFS/c2-1(3,4)5/h5H/t1-/m0/s1"
+ },
+ "ring 575": {
+  "smiles": "C1CCC(CC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 576": {
+  "smiles": "O[C@@](Br)(F)CC",
+  "inchi": "InChI=1S/C3H6BrFO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 577": {
+  "smiles": "BrC(N)O",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 578": {
+  "smiles": "C1CCCCC1S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 579": {
+  "smiles": "[C@](Cl)(S)(F)N",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "centre 580": {
+  "smiles": "[C@@](S)(O)(Cl)N",
+  "inchi": "InChI=1S/CH4ClNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "ring 581": {
+  "smiles": "C1[C@@H](CCC[C@H]1O)O",
+  "inchi": "InChI=1S/C6H12O2/c7-5-2-1-3-6(8)4-5/h5-8H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 582": {
+  "smiles": "NC(O)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 583": {
+  "smiles": "N[C@@H](Cl)S",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 584": {
+  "smiles": "[C@H]1(CCCC[C@H]1F)N",
+  "inchi": "InChI=1S/C6H12FN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6-/m1/s1"
+ },
+ "centre 585": {
+  "smiles": "[C@H](Br)(N)CC",
+  "inchi": "InChI=1S/C3H8BrN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 586": {
+  "smiles": "F[C@@H](Cl)S",
+  "inchi": "InChI=1S/CH2ClFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 587": {
+  "smiles": "C1CCCC(C1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 588": {
+  "smiles": "C(CC)(O)F",
+  "inchi": "InChI=1S/C3H7FO/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "centre 589": {
+  "smiles": "C[C@](S)(Cl)O",
+  "inchi": "InChI=1S/C2H5ClOS/c1-2(3,4)5/h4-5H,1H3/t2-/m0/s1"
+ },
+ "ring 590": {
+  "smiles": "C1CCC(CC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 591": {
+  "smiles": "[C@H](Br)(S)Cl",
+  "inchi": "InChI=1S/CH2BrClS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 592": {
+  "smiles": "Br[C@H](F)S",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 593": {
+  "smiles": "C1CC[C@H]([C@@H](C1)C)Br",
+  "inchi": "InChI=1S/C7H13Br/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7-/m1/s1"
+ },
+ "centre 594": {
+  "smiles": "[C@@](N)(F)(Cl)O",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "centre 595": {
+  "smiles": "[C@@H](Cl)(F)N",
+  "inchi": "InChI=1S/CH3ClFN/c2-1(3)4/h1H,4H2/t1-/m1/s1"
+ },
+ "ring 596": {
+  "smiles": "C1[C@@H](CCC[C@H]1Cl)F",
+  "inchi": "InChI=1S/C6H10ClF/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 597": {
+  "smiles": "OC(Cl)S",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H"
+ },
+ "centre 598": {
+  "smiles": "Br[C@H](Cl)O",
+  "inchi": "InChI=1S/CH2BrClO/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 599": {
+  "smiles": "C1C[C@H](C[C@@H](C1)Br)C",
+  "inchi": "InChI=1S/C7H13Br/c1-6-3-2-4-7(8)5-6/h6-7H,2-5H2,1H3/t6-,7-/m1/s1"
+ },
+ "centre 600": {
+  "smiles": "C(CC)(Cl)(O)S",
+  "inchi": "InChI=1S/C3H7ClOS/c1-2-3(4,5)6/h5-6H,2H2,1H3"
+ },
+ "centre 601": {
+  "smiles": "O[C@H](Br)F",
+  "inchi": "InChI=1S/CH2BrFO/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 602": {
+  "smiles": "[C@H]1([C@@H](CCCC1)C)Cl",
+  "inchi": "InChI=1S/C7H13Cl/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7+/m1/s1"
+ },
+ "centre 603": {
+  "smiles": "SC(C)(N)Cl",
+  "inchi": "InChI=1S/C2H6ClNS/c1-2(3,4)5/h5H,4H2,1H3"
+ },
+ "centre 604": {
+  "smiles": "[C@@](Cl)(Br)(S)N",
+  "inchi": "InChI=1S/CH3BrClNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 605": {
+  "smiles": "C1CCCCC1F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 606": {
+  "smiles": "N[C@](F)(Br)O",
+  "inchi": "InChI=1S/CH3BrFNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 607": {
+  "smiles": "[C@H](O)(Br)Cl",
+  "inchi": "InChI=1S/CH2BrClO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 608": {
+  "smiles": "C1CCC(CC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 609": {
+  "smiles": "BrC(CC)N",
+  "inchi": "InChI=1S/C3H8BrN/c1-2-3(4)5/h3H,2,5H2,1H3"
+ },
+ "centre 610": {
+  "smiles": "[C@](N)(Cl)(F)O",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "ring 611": {
+  "smiles": "C1CCCCC1N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 612": {
+  "smiles": "Br[C@@H](CC)O",
+  "inchi": "InChI=1S/C3H7BrO/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 613": {
+  "smiles": "[C@@H](S)(N)Cl",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 614": {
+  "smiles": "C1CCCC(C1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 615": {
+  "smiles": "[C@](Br)(Cl)(F)N",
+  "inchi": "InChI=1S/CH2BrClFN/c2-1(3,4)5/h5H2/t1-/m0/s1"
+ },
+ "centre 616": {
+  "smiles": "C(N)(C)(O)F",
+  "inchi": "InChI=1S/C2H6FNO/c1-2(3,4)5/h5H,4H2,1H3"
+ },
+ "ring 617": {
+  "smiles": "[C@@H]1(CCC[C@H](C1)O)O",
+  "inchi": "InChI=1S/C6H12O2/c7-5-2-1-3-6(8)4-5/h5-8H,1-4H2/t5-,6+"
+ },
+ "centre 618": {
+  "smiles": "S[C@](F)(O)N",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "centre 619": {
+  "smiles": "N[C@](Br)(O)S",
+  "inchi": "InChI=1S/CH4BrNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m1/s1"
+ },
+ "ring 620": {
+  "smiles": "C1CCC(CC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 621": {
+  "smiles": "[C@@](N)(O)(F)CC",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 622": {
+  "smiles": "N[C@](Br)(Cl)F",
+  "inchi": "InChI=1S/CH2BrClFN/c2-1(3,4)5/h5H2/t1-/m1/s1"
+ },
+ "ring 623": {
+  "smiles": "C1C[C@H](C[C@@H](C1)Br)F",
+  "inchi": "InChI=1S/C6H10BrF/c7-5-2-1-3-6(8)4-5/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 624": {
+  "smiles": "S[C@@H](N)C",
+  "inchi": "InChI=1S/C2H7NS/c1-2(3)4/h2,4H,3H2,1H3/t2-/m1/s1"
+ },
+ "centre 625": {
+  "smiles": "S[C@H](O)Cl",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "ring 626": {
+  "smiles": "C1CCC(CC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 627": {
+  "smiles": "S[C@@H](Cl)CC",
+  "inchi": "InChI=1S/C3H7ClS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 628": {
+  "smiles": "Br[C@@H](F)O",
+  "inchi": "InChI=1S/CH2BrFO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 629": {
+  "smiles": "C1CC[C@@H]([C@@H](C1)C)O",
+  "inchi": "InChI=1S/C7H14O/c1-6-4-2-3-5-7(6)8/h6-8H,2-5H2,1H3/t6-,7+/m1/s1"
+ },
+ "centre 630": {
+  "smiles": "[C@H](F)(C)Br",
+  "inchi": "InChI=1S/C2H4BrF/c1-2(3)4/h2H,1H3/t2-/m0/s1"
+ },
+ "centre 631": {
+  "smiles": "[C@@](F)(CC)(N)Br",
+  "inchi": "InChI=1S/C3H7BrFN/c1-2-3(4,5)6/h2,6H2,1H3/t3-/m0/s1"
+ },
+ "ring 632": {
+  "smiles": "C1CCCC(C1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 633": {
+  "smiles": "C([C@@](Cl)(F)Br)C",
+  "inchi": "InChI=1S/C3H5BrClF/c1-2-3(4,5)6/h2H2,1H3/t3-/m1/s1"
+ },
+ "centre 634": {
+  "smiles": "C(CC)(S)Cl",
+  "inchi": "InChI=1S/C3H7ClS/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "ring 635": {
+  "smiles": "C1C(CCC(C1)S)N",
+  "inchi": "InChI=1S/C6H13NS/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4,7H2"
+ },
+ "centre 636": {
+  "smiles": "O[C@@](N)(C)S",
+  "inchi": "InChI=1S/C2H7NOS/c1-2(3,4)5/h4-5H,3H2,1H3/t2-/m0/s1"
+ },
+ "centre 637": {
+  "smiles": "Br[C@@H](N)Cl",
+  "inchi": "InChI=1S/CH3BrClN/c2-1(3)4/h1H,4H2/t1-/m1/s1"
+ },
+ "ring 638": {
+  "smiles": "C1CC(CCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 639": {
+  "smiles": "Br[C@@H](Cl)CC",
+  "inchi": "InChI=1S/C3H6BrCl/c1-2-3(4)5/h3H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 640": {
+  "smiles": "O[C@@](Br)(N)Cl",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 641": {
+  "smiles": "C1CC(CCC1N)N",
+  "inchi": "InChI=1S/C6H14N2/c7-5-1-2-6(8)4-3-5/h5-6H,1-4,7-8H2"
+ },
+ "centre 642": {
+  "smiles": "Cl[C@@](Br)(C)F",
+  "inchi": "InChI=1S/C2H3BrClF/c1-2(3,4)5/h1H3/t2-/m0/s1"
+ },
+ "centre 643": {
+  "smiles": "C(N)(Br)O",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 644": {
+  "smiles": "C1C[C@@H]([C@@H](CC1)O)S",
+  "inchi": "InChI=1S/C6H12OS/c7-5-3-1-2-4-6(5)8/h5-8H,1-4H2/t5-,6+/m1/s1"
+ },
+ "centre 645": {
+  "smiles": "[C@@H](Cl)(N)O",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 646": {
+  "smiles": "Br[C@@](N)(O)Cl",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 647": {
+  "smiles": "C1[C@@H]([C@@H](CCC1)Cl)Br",
+  "inchi": "InChI=1S/C6H10BrCl/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 648": {
+  "smiles": "N[C@](F)(Cl)C",
+  "inchi": "InChI=1S/C2H5ClFN/c1-2(3,4)5/h5H2,1H3/t2-/m0/s1"
+ },
+ "centre 649": {
+  "smiles": "[C@](F)(Cl)(S)N",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "ring 650": {
+  "smiles": "C1C(CCC(C1)O)O",
+  "inchi": "InChI=1S/C6H12O2/c7-5-1-2-6(8)4-3-5/h5-8H,1-4H2"
+ },
+ "centre 651": {
+  "smiles": "FC(Cl)CC",
+  "inchi": "InChI=1S/C3H6ClF/c1-2-3(4)5/h3H,2H2,1H3"
+ },
+ "centre 652": {
+  "smiles": "C(Br)(CC)O",
+  "inchi": "InChI=1S/C3H7BrO/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "ring 653": {
+  "smiles": "C1CC(CCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 654": {
+  "smiles": "[C@@](CC)(S)(O)Br",
+  "inchi": "InChI=1S/C3H7BrOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 655": {
+  "smiles": "[C@](O)(CC)(S)F",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 656": {
+  "smiles": "C1(CCCCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 657": {
+  "smiles": "CC(F)(O)Cl",
+  "inchi": "InChI=1S/C2H4ClFO/c1-2(3,4)5/h5H,1H3"
+ },
+ "centre 658": {
+  "smiles": "C(N)(O)(S)Br",
+  "inchi": "InChI=1S/CH4BrNOS/c2-1(3,4)5/h4-5H,3H2"
+ },
+ "ring 659": {
+  "smiles": "C1C[C@@H]([C@H](CC1)F)S",
+  "inchi": "InChI=1S/C6H11FS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 660": {
+  "smiles": "[C@@H](Br)(CC)O",
+  "inchi": "InChI=1S/C3H7BrO/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 661": {
+  "smiles": "[C@H](O)(S)C",
+  "inchi": "InChI=1S/C2H6OS/c1-2(3)4/h2-4H,1H3/t2-/m0/s1"
+ },
+ "ring 662": {
+  "smiles": "C1[C@@H](CCC[C@H]1N)N",
+  "inchi": "InChI=1S/C6H14N2/c7-5-2-1-3-6(8)4-5/h5-6H,1-4,7-8H2/t5-,6-/m1/s1"
+ },
+ "centre 663": {
+  "smiles": "N[C@H](Cl)O",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 664": {
+  "smiles": "S[C@@H](N)C",
+  "inchi": "InChI=1S/C2H7NS/c1-2(3)4/h2,4H,3H2,1H3/t2-/m1/s1"
+ },
+ "ring 665": {
+  "smiles": "C1CCCCC1C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 666": {
+  "smiles": "[C@](N)(Cl)(Br)O",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 667": {
+  "smiles": "OC(C)N",
+  "inchi": "InChI=1S/C2H7NO/c1-2(3)4/h2,4H,3H2,1H3"
+ },
+ "ring 668": {
+  "smiles": "C1(CCCCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 669": {
+  "smiles": "[C@@](C)(O)(Br)S",
+  "inchi": "InChI=1S/C2H5BrOS/c1-2(3,4)5/h4-5H,1H3/t2-/m0/s1"
+ },
+ "centre 670": {
+  "smiles": "N[C@H](Cl)S",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "ring 671": {
+  "smiles": "C1CCC(CC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 672": {
+  "smiles": "[C@H](N)(CC)Br",
+  "inchi": "InChI=1S/C3H8BrN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 673": {
+  "smiles": "C(Cl)(CC)O",
+  "inchi": "InChI=1S/C3H7ClO/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "ring 674": {
+  "smiles": "C1(CCCCC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 675": {
+  "smiles": "OC(Br)Cl",
+  "inchi": "InChI=1S/CH2BrClO/c2-1(3)4/h1,4H"
+ },
+ "centre 676": {
+  "smiles": "[C@](Br)(O)(S)F",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "ring 677": {
+  "smiles": "C1CC(CCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 678": {
+  "smiles": "Cl[C@](N)(S)F",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "centre 679": {
+  "smiles": "[C@@H](Br)(S)Cl",
+  "inchi": "InChI=1S/CH2BrClS/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 680": {
+  "smiles": "C1C(CCC(C1)F)C",
+  "inchi": "InChI=1S/C7H13F/c1-6-2-4-7(8)5-3-6/h6-7H,2-5H2,1H3"
+ },
+ "centre 681": {
+  "smiles": "[C@@H](O)(S)Br",
+  "inchi": "InChI=1S/CH3BrOS/c2-1(3)4/h1,3-4H/t1-/m1/s1"
+ },
+ "centre 682": {
+  "smiles": "[C@](O)(Cl)(CC)N",
+  "inchi": "InChI=1S/C3H8ClNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "ring 683": {
+  "smiles": "C1(CCCCC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 684": {
+  "smiles": "Cl[C@H](F)S",
+  "inchi": "InChI=1S/CH2ClFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 685": {
+  "smiles": "BrC(F)(Cl)CC",
+  "inchi": "InChI=1S/C3H5BrClF/c1-2-3(4,5)6/h2H2,1H3"
+ },
+ "ring 686": {
+  "smiles": "C1CC(CCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 687": {
+  "smiles": "FC(S)(N)O",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2"
+ },
+ "centre 688": {
+  "smiles": "C(F)(Br)(S)O",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H"
+ },
+ "ring 689": {
+  "smiles": "C1CCCCC1O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 690": {
+  "smiles": "C(CC)(Br)(F)O",
+  "inchi": "InChI=1S/C3H6BrFO/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "centre 691": {
+  "smiles": "ClC(O)(S)CC",
+  "inchi": "InChI=1S/C3H7ClOS/c1-2-3(4,5)6/h5-6H,2H2,1H3"
+ },
+ "ring 692": {
+  "smiles": "C1[C@@H]([C@H](CCC1)C)S",
+  "inchi": "InChI=1S/C7H14S/c1-6-4-2-3-5-7(6)8/h6-8H,2-5H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 693": {
+  "smiles": "C(N)(C)F",
+  "inchi": "InChI=1S/C2H6FN/c1-2(3)4/h2H,4H2,1H3"
+ },
+ "centre 694": {
+  "smiles": "NC(O)CC",
+  "inchi": "InChI=1S/C3H9NO/c1-2-3(4)5/h3,5H,2,4H2,1H3"
+ },
+ "ring 695": {
+  "smiles": "C1C(CCCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 696": {
+  "smiles": "C(O)(S)(CC)F",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3"
+ },
+ "centre 697": {
+  "smiles": "[C@](Br)(O)(CC)F",
+  "inchi": "InChI=1S/C3H6BrFO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 698": {
+  "smiles": "C1CCC(CC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 699": {
+  "smiles": "F[C@H](CC)Cl",
+  "inchi": "InChI=1S/C3H6ClF/c1-2-3(4)5/h3H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 700": {
+  "smiles": "[C@](Cl)(S)(Br)F",
+  "inchi": "InChI=1S/CHBrClFS/c2-1(3,4)5/h5H/t1-/m1/s1"
+ },
+ "ring 701": {
+  "smiles": "C1C(CCC(C1)O)F",
+  "inchi": "InChI=1S/C6H11FO/c7-5-1-3-6(8)4-2-5/h5-6,8H,1-4H2"
+ },
+ "centre 702": {
+  "smiles": "[C@H](C)(S)F",
+  "inchi": "InChI=1S/C2H5FS/c1-2(3)4/h2,4H,1H3/t2-/m1/s1"
+ },
+ "centre 703": {
+  "smiles": "[C@H](O)(S)Br",
+  "inchi": "InChI=1S/CH3BrOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "ring 704": {
+  "smiles": "C1C(CCC(C1)C)N",
+  "inchi": "InChI=1S/C7H15N/c1-6-2-4-7(8)5-3-6/h6-7H,2-5,8H2,1H3"
+ },
+ "centre 705": {
+  "smiles": "Br[C@@H](Cl)CC",
+  "inchi": "InChI=1S/C3H6BrCl/c1-2-3(4)5/h3H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 706": {
+  "smiles": "[C@@](S)(Br)(Cl)F",
+  "inchi": "InChI=1S/CHBrClFS/c2-1(3,4)5/h5H/t1-/m0/s1"
+ },
+ "ring 707": {
+  "smiles": "C1C(CCCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 708": {
+  "smiles": "[C@@H](C)(Br)O",
+  "inchi": "InChI=1S/C2H5BrO/c1-2(3)4/h2,4H,1H3/t2-/m1/s1"
+ },
+ "centre 709": {
+  "smiles": "[C@@](S)(F)(Br)N",
+  "inchi": "InChI=1S/CH3BrFNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 710": {
+  "smiles": "C1(CCCCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 711": {
+  "smiles": "[C@@H](N)(Cl)S",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 712": {
+  "smiles": "F[C@@](Cl)(O)C",
+  "inchi": "InChI=1S/C2H4ClFO/c1-2(3,4)5/h5H,1H3/t2-/m1/s1"
+ },
+ "ring 713": {
+  "smiles": "C1(CCCCC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 714": {
+  "smiles": "F[C@H](O)N",
+  "inchi": "InChI=1S/CH4FNO/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 715": {
+  "smiles": "O[C@@H](Br)Cl",
+  "inchi": "InChI=1S/CH2BrClO/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 716": {
+  "smiles": "C1CC(CCC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 717": {
+  "smiles": "[C@H](CC)(S)Br",
+  "inchi": "InChI=1S/C3H7BrS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 718": {
+  "smiles": "Cl[C@](S)(Br)C",
+  "inchi": "InChI=1S/C2H4BrClS/c1-2(3,4)5/h5H,1H3/t2-/m1/s1"
+ },
+ "ring 719": {
+  "smiles": "C1CCC[C@@H]([C@@H]1S)O",
+  "inchi": "InChI=1S/C6H12OS/c7-5-3-1-2-4-6(5)8/h5-8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 720": {
+  "smiles": "[C@@](CC)(Br)(O)Cl",
+  "inchi": "InChI=1S/C3H6BrClO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 721": {
+  "smiles": "O[C@@H](C)Cl",
+  "inchi": "InChI=1S/C2H5ClO/c1-2(3)4/h2,4H,1H3/t2-/m0/s1"
+ },
+ "ring 722": {
+  "smiles": "C1CCC[C@H]([C@H]1O)Br",
+  "inchi": "InChI=1S/C6H11BrO/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m1/s1"
+ },
+ "centre 723": {
+  "smiles": "S[C@H](Cl)Br",
+  "inchi": "InChI=1S/CH2BrClS/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "centre 724": {
+  "smiles": "[C@H](N)(S)CC",
+  "inchi": "InChI=1S/C3H9NS/c1-2-3(4)5/h3,5H,2,4H2,1H3/t3-/m0/s1"
+ },
+ "ring 725": {
+  "smiles": "C1CC(CCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 726": {
+  "smiles": "[C@](Cl)(Br)(N)F",
+  "inchi": "InChI=1S/CH2BrClFN/c2-1(3,4)5/h5H2/t1-/m0/s1"
+ },
+ "centre 727": {
+  "smiles": "C(Cl)(S)(Br)F",
+  "inchi": "InChI=1S/CHBrClFS/c2-1(3,4)5/h5H"
+ },
+ "ring 728": {
+  "smiles": "[C@@H]1(CCC[C@@H](C1)O)N",
+  "inchi": "InChI=1S/C6H13NO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4,7H2/t5-,6-/m0/s1"
+ },
+ "centre 729": {
+  "smiles": "Cl[C@](N)(CC)F",
+  "inchi": "InChI=1S/C3H7ClFN/c1-2-3(4,5)6/h2,6H2,1H3/t3-/m1/s1"
+ },
+ "centre 730": {
+  "smiles": "C(O)(Cl)(F)S",
+  "inchi": "InChI=1S/CH2ClFOS/c2-1(3,4)5/h4-5H"
+ },
+ "ring 731": {
+  "smiles": "C1C(CCCC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 732": {
+  "smiles": "[C@@](O)(F)(CC)N",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 733": {
+  "smiles": "C([C@@H](O)N)C",
+  "inchi": "InChI=1S/C3H9NO/c1-2-3(4)5/h3,5H,2,4H2,1H3/t3-/m1/s1"
+ },
+ "ring 734": {
+  "smiles": "C1(CCCCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 735": {
+  "smiles": "C([C@@H](O)N)C",
+  "inchi": "InChI=1S/C3H9NO/c1-2-3(4)5/h3,5H,2,4H2,1H3/t3-/m1/s1"
+ },
+ "centre 736": {
+  "smiles": "C(O)(F)(CC)Br",
+  "inchi": "InChI=1S/C3H6BrFO/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "ring 737": {
+  "smiles": "C1CC[C@H]([C@H](C1)F)N",
+  "inchi": "InChI=1S/C6H12FN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6+/m0/s1"
+ },
+ "centre 738": {
+  "smiles": "[C@H](O)(S)F",
+  "inchi": "InChI=1S/CH3FOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 739": {
+  "smiles": "[C@@](F)(N)(O)Cl",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "ring 740": {
+  "smiles": "C1C(CCCC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 741": {
+  "smiles": "F[C@@H](Cl)CC",
+  "inchi": "InChI=1S/C3H6ClF/c1-2-3(4)5/h3H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 742": {
+  "smiles": "[C@](N)(Cl)(F)O",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "ring 743": {
+  "smiles": "C1C(CCCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 744": {
+  "smiles": "S[C@](O)(N)Cl",
+  "inchi": "InChI=1S/CH4ClNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "centre 745": {
+  "smiles": "[C@@](F)(Cl)(S)O",
+  "inchi": "InChI=1S/CH2ClFOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "ring 746": {
+  "smiles": "C1CCCCC1N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 747": {
+  "smiles": "N[C@@H](S)Cl",
+  "inchi": "InChI=1S/CH4ClNS/c2-1(3)4/h1,4H,3H2/t1-/m0/s1"
+ },
+ "centre 748": {
+  "smiles": "[C@@](CC)(O)(N)Br",
+  "inchi": "InChI=1S/C3H8BrNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "ring 749": {
+  "smiles": "C1CCCC(C1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 750": {
+  "smiles": "F[C@@](Cl)(O)N",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 751": {
+  "smiles": "[C@](O)(Br)(S)F",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "ring 752": {
+  "smiles": "C1CCCC(C1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 753": {
+  "smiles": "Br[C@](Cl)(S)O",
+  "inchi": "InChI=1S/CH2BrClOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "centre 754": {
+  "smiles": "[C@H](S)(O)Cl",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m1/s1"
+ },
+ "ring 755": {
+  "smiles": "C1[C@H](CCC[C@H]1S)Cl",
+  "inchi": "InChI=1S/C6H11ClS/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 756": {
+  "smiles": "[C@](Br)(Cl)(CC)S",
+  "inchi": "InChI=1S/C3H6BrClS/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 757": {
+  "smiles": "[C@](F)(CC)(S)O",
+  "inchi": "InChI=1S/C3H7FOS/c1-2-3(4,5)6/h5-6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 758": {
+  "smiles": "C1C[C@@H]([C@H](CC1)O)C",
+  "inchi": "InChI=1S/C7H14O/c1-6-4-2-3-5-7(6)8/h6-8H,2-5H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 759": {
+  "smiles": "[C@@H](Cl)(N)C",
+  "inchi": "InChI=1S/C2H6ClN/c1-2(3)4/h2H,4H2,1H3/t2-/m1/s1"
+ },
+ "centre 760": {
+  "smiles": "C(O)(N)Br",
+  "inchi": "InChI=1S/CH4BrNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "ring 761": {
+  "smiles": "C1CCC(CC1)C",
+  "inchi": "InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3"
+ },
+ "centre 762": {
+  "smiles": "[C@@H](Cl)(F)O",
+  "inchi": "InChI=1S/CH2ClFO/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 763": {
+  "smiles": "[C@H](S)(N)Br",
+  "inchi": "InChI=1S/CH4BrNS/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "ring 764": {
+  "smiles": "C1[C@@H](CCC[C@H]1C)N",
+  "inchi": "InChI=1S/C7H15N/c1-6-3-2-4-7(8)5-6/h6-7H,2-5,8H2,1H3/t6-,7-/m1/s1"
+ },
+ "centre 765": {
+  "smiles": "FC(C)O",
+  "inchi": "InChI=1S/C2H5FO/c1-2(3)4/h2,4H,1H3"
+ },
+ "centre 766": {
+  "smiles": "N[C@](CC)(O)Cl",
+  "inchi": "InChI=1S/C3H8ClNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "ring 767": {
+  "smiles": "C1CCC(CC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 768": {
+  "smiles": "S[C@@](F)(O)Cl",
+  "inchi": "InChI=1S/CH2ClFOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "centre 769": {
+  "smiles": "F[C@H](Br)N",
+  "inchi": "InChI=1S/CH3BrFN/c2-1(3)4/h1H,4H2/t1-/m0/s1"
+ },
+ "ring 770": {
+  "smiles": "[C@@H]1(CCCC[C@H]1S)Cl",
+  "inchi": "InChI=1S/C6H11ClS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 771": {
+  "smiles": "CC(S)Cl",
+  "inchi": "InChI=1S/C2H5ClS/c1-2(3)4/h2,4H,1H3"
+ },
+ "centre 772": {
+  "smiles": "SC(F)O",
+  "inchi": "InChI=1S/CH3FOS/c2-1(3)4/h1,3-4H"
+ },
+ "ring 773": {
+  "smiles": "C1C[C@H]([C@H](CC1)Cl)F",
+  "inchi": "InChI=1S/C6H10ClF/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 774": {
+  "smiles": "N[C@@](F)(O)CC",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 775": {
+  "smiles": "C([C@](Cl)(S)Br)C",
+  "inchi": "InChI=1S/C3H6BrClS/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 776": {
+  "smiles": "[C@@H]1(C[C@@H](CCC1)S)C",
+  "inchi": "InChI=1S/C7H14S/c1-6-3-2-4-7(8)5-6/h6-8H,2-5H2,1H3/t6-,7-/m1/s1"
+ },
+ "centre 777": {
+  "smiles": "[C@@](S)(Br)(F)O",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "centre 778": {
+  "smiles": "C(CC)(S)(F)Br",
+  "inchi": "InChI=1S/C3H6BrFS/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "ring 779": {
+  "smiles": "C1(CCCCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 780": {
+  "smiles": "Cl[C@@](CC)(S)N",
+  "inchi": "InChI=1S/C3H8ClNS/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 781": {
+  "smiles": "Br[C@](O)(Cl)N",
+  "inchi": "InChI=1S/CH3BrClNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "ring 782": {
+  "smiles": "C1CCCCC1S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 783": {
+  "smiles": "ClC(N)O",
+  "inchi": "InChI=1S/CH4ClNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 784": {
+  "smiles": "C(Br)(S)(O)F",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H"
+ },
+ "ring 785": {
+  "smiles": "[C@H]1(CCCC[C@H]1Cl)Cl",
+  "inchi": "InChI=1S/C6H10Cl2/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 786": {
+  "smiles": "C(F)(Cl)N",
+  "inchi": "InChI=1S/CH3ClFN/c2-1(3)4/h1H,4H2"
+ },
+ "centre 787": {
+  "smiles": "F[C@H](Br)S",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 788": {
+  "smiles": "C1CC(CCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 789": {
+  "smiles": "S[C@](F)(O)Cl",
+  "inchi": "InChI=1S/CH2ClFOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "centre 790": {
+  "smiles": "NC(Cl)F",
+  "inchi": "InChI=1S/CH3ClFN/c2-1(3)4/h1H,4H2"
+ },
+ "ring 791": {
+  "smiles": "C1CC(CCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 792": {
+  "smiles": "C(N)(F)(O)Cl",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2"
+ },
+ "centre 793": {
+  "smiles": "[C@@H](Cl)(N)CC",
+  "inchi": "InChI=1S/C3H8ClN/c1-2-3(4)5/h3H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "ring 794": {
+  "smiles": "C1CCC(CC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 795": {
+  "smiles": "[C@@](Br)(Cl)(CC)O",
+  "inchi": "InChI=1S/C3H6BrClO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m1/s1"
+ },
+ "centre 796": {
+  "smiles": "C(O)(S)(N)C",
+  "inchi": "InChI=1S/C2H7NOS/c1-2(3,4)5/h4-5H,3H2,1H3"
+ },
+ "ring 797": {
+  "smiles": "C1CCCCC1O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 798": {
+  "smiles": "C(Br)(N)S",
+  "inchi": "InChI=1S/CH4BrNS/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 799": {
+  "smiles": "C([C@@H](S)Cl)C",
+  "inchi": "InChI=1S/C3H7ClS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 800": {
+  "smiles": "C1CC(CCC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 801": {
+  "smiles": "O[C@@H](N)F",
+  "inchi": "InChI=1S/CH4FNO/c2-1(3)4/h1,4H,3H2/t1-/m1/s1"
+ },
+ "centre 802": {
+  "smiles": "[C@@](F)(Cl)(CC)O",
+  "inchi": "InChI=1S/C3H6ClFO/c1-2-3(4,5)6/h6H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 803": {
+  "smiles": "[C@H]1(C[C@@H](CCC1)Cl)S",
+  "inchi": "InChI=1S/C6H11ClS/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6+/m1/s1"
+ },
+ "centre 804": {
+  "smiles": "S[C@H](Br)F",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 805": {
+  "smiles": "[C@H](S)(O)Cl",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m1/s1"
+ },
+ "ring 806": {
+  "smiles": "[C@H]1([C@@H](CCCC1)N)S",
+  "inchi": "InChI=1S/C6H13NS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4,7H2/t5-,6+/m1/s1"
+ },
+ "centre 807": {
+  "smiles": "[C@@](S)(C)(Br)N",
+  "inchi": "InChI=1S/C2H6BrNS/c1-2(3,4)5/h5H,4H2,1H3/t2-/m0/s1"
+ },
+ "centre 808": {
+  "smiles": "Cl[C@@](N)(S)F",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 809": {
+  "smiles": "[C@@H]1([C@H](CCCC1)Br)O",
+  "inchi": "InChI=1S/C6H11BrO/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 810": {
+  "smiles": "SC(CC)N",
+  "inchi": "InChI=1S/C3H9NS/c1-2-3(4)5/h3,5H,2,4H2,1H3"
+ },
+ "centre 811": {
+  "smiles": "C(S)(Cl)O",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H"
+ },
+ "ring 812": {
+  "smiles": "C1CC(CCC1N)C",
+  "inchi": "InChI=1S/C7H15N/c1-6-2-4-7(8)5-3-6/h6-7H,2-5,8H2,1H3"
+ },
+ "centre 813": {
+  "smiles": "[C@@](C)(N)(Cl)Br",
+  "inchi": "InChI=1S/C2H5BrClN/c1-2(3,4)5/h5H2,1H3/t2-/m0/s1"
+ },
+ "centre 814": {
+  "smiles": "C(Br)(O)Cl",
+  "inchi": "InChI=1S/CH2BrClO/c2-1(3)4/h1,4H"
+ },
+ "ring 815": {
+  "smiles": "[C@H]1(CCC[C@@H](C1)O)O",
+  "inchi": "InChI=1S/C6H12O2/c7-5-2-1-3-6(8)4-5/h5-8H,1-4H2/t5-,6+"
+ },
+ "centre 816": {
+  "smiles": "[C@@H](S)(O)Cl",
+  "inchi": "InChI=1S/CH3ClOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "centre 817": {
+  "smiles": "C(S)(CC)(N)Cl",
+  "inchi": "InChI=1S/C3H8ClNS/c1-2-3(4,5)6/h6H,2,5H2,1H3"
+ },
+ "ring 818": {
+  "smiles": "C1C(CCCC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 819": {
+  "smiles": "Br[C@H](O)S",
+  "inchi": "InChI=1S/CH3BrOS/c2-1(3)4/h1,3-4H/t1-/m1/s1"
+ },
+ "centre 820": {
+  "smiles": "O[C@](Br)(F)N",
+  "inchi": "InChI=1S/CH3BrFNO/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "ring 821": {
+  "smiles": "C1[C@@H]([C@H](CCC1)N)S",
+  "inchi": "InChI=1S/C6H13NS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4,7H2/t5-,6-/m0/s1"
+ },
+ "centre 822": {
+  "smiles": "[C@@H](Cl)(F)Br",
+  "inchi": "InChI=1S/CHBrClF/c2-1(3)4/h1H/t1-/m1/s1"
+ },
+ "centre 823": {
+  "smiles": "[C@@](CC)(O)(Br)N",
+  "inchi": "InChI=1S/C3H8BrNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "ring 824": {
+  "smiles": "[C@@H]1(C[C@@H](CCC1)O)Br",
+  "inchi": "InChI=1S/C6H11BrO/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 825": {
+  "smiles": "[C@H](O)(F)Br",
+  "inchi": "InChI=1S/CH2BrFO/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 826": {
+  "smiles": "[C@](F)(O)(S)N",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "ring 827": {
+  "smiles": "C1C(CCCC1)O",
+  "inchi": "InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 828": {
+  "smiles": "F[C@@](Cl)(C)S",
+  "inchi": "InChI=1S/C2H4ClFS/c1-2(3,4)5/h5H,1H3/t2-/m0/s1"
+ },
+ "centre 829": {
+  "smiles": "[C@@H](CC)(N)S",
+  "inchi": "InChI=1S/C3H9NS/c1-2-3(4)5/h3,5H,2,4H2,1H3/t3-/m1/s1"
+ },
+ "ring 830": {
+  "smiles": "[C@H]1([C@H](CCCC1)F)Cl",
+  "inchi": "InChI=1S/C6H10ClF/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 831": {
+  "smiles": "BrC(N)(F)S",
+  "inchi": "InChI=1S/CH3BrFNS/c2-1(3,4)5/h5H,4H2"
+ },
+ "centre 832": {
+  "smiles": "[C@](C)(F)(Cl)S",
+  "inchi": "InChI=1S/C2H4ClFS/c1-2(3,4)5/h5H,1H3/t2-/m1/s1"
+ },
+ "ring 833": {
+  "smiles": "C1CCC(CC1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 834": {
+  "smiles": "[C@@H](CC)(O)Cl",
+  "inchi": "InChI=1S/C3H7ClO/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "centre 835": {
+  "smiles": "[C@@](F)(CC)(Br)Cl",
+  "inchi": "InChI=1S/C3H5BrClF/c1-2-3(4,5)6/h2H2,1H3/t3-/m0/s1"
+ },
+ "ring 836": {
+  "smiles": "C1(CCC(CC1)Cl)N",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-1-3-6(8)4-2-5/h5-6H,1-4,8H2"
+ },
+ "centre 837": {
+  "smiles": "Br[C@](CC)(Cl)N",
+  "inchi": "InChI=1S/C3H7BrClN/c1-2-3(4,5)6/h2,6H2,1H3/t3-/m1/s1"
+ },
+ "centre 838": {
+  "smiles": "[C@@](N)(O)(F)CC",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "ring 839": {
+  "smiles": "C1(CCCCC1)N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 840": {
+  "smiles": "C(O)(N)(F)S",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2"
+ },
+ "centre 841": {
+  "smiles": "[C@@](Cl)(N)(F)O",
+  "inchi": "InChI=1S/CH3ClFNO/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "ring 842": {
+  "smiles": "C1C[C@H]([C@@H](CC1)Cl)Br",
+  "inchi": "InChI=1S/C6H10BrCl/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m1/s1"
+ },
+ "centre 843": {
+  "smiles": "[C@@](O)(S)(Br)N",
+  "inchi": "InChI=1S/CH4BrNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m1/s1"
+ },
+ "centre 844": {
+  "smiles": "[C@@](Cl)(Br)(N)C",
+  "inchi": "InChI=1S/C2H5BrClN/c1-2(3,4)5/h5H2,1H3/t2-/m1/s1"
+ },
+ "ring 845": {
+  "smiles": "[C@@H]1(CCC[C@@H](C1)N)S",
+  "inchi": "InChI=1S/C6H13NS/c7-5-2-1-3-6(8)4-5/h5-6,8H,1-4,7H2/t5-,6-/m0/s1"
+ },
+ "centre 846": {
+  "smiles": "C[C@H](F)O",
+  "inchi": "InChI=1S/C2H5FO/c1-2(3)4/h2,4H,1H3/t2-/m1/s1"
+ },
+ "centre 847": {
+  "smiles": "Br[C@@H](F)S",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 848": {
+  "smiles": "C1CC[C@@H]([C@@H](C1)Cl)N",
+  "inchi": "InChI=1S/C6H12ClN/c7-5-3-1-2-4-6(5)8/h5-6H,1-4,8H2/t5-,6+/m1/s1"
+ },
+ "centre 849": {
+  "smiles": "O[C@@H](Br)S",
+  "inchi": "InChI=1S/CH3BrOS/c2-1(3)4/h1,3-4H/t1-/m1/s1"
+ },
+ "centre 850": {
+  "smiles": "C(F)(CC)Cl",
+  "inchi": "InChI=1S/C3H6ClF/c1-2-3(4)5/h3H,2H2,1H3"
+ },
+ "ring 851": {
+  "smiles": "[C@@H]1(CCCC[C@H]1O)F",
+  "inchi": "InChI=1S/C6H11FO/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 852": {
+  "smiles": "S[C@@H](Cl)Br",
+  "inchi": "InChI=1S/CH2BrClS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "centre 853": {
+  "smiles": "[C@@H](Br)(F)CC",
+  "inchi": "InChI=1S/C3H6BrF/c1-2-3(4)5/h3H,2H2,1H3/t3-/m1/s1"
+ },
+ "ring 854": {
+  "smiles": "C1CCCCC1Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 855": {
+  "smiles": "[C@](O)(F)(CC)N",
+  "inchi": "InChI=1S/C3H8FNO/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m0/s1"
+ },
+ "centre 856": {
+  "smiles": "S[C@@H](F)Cl",
+  "inchi": "InChI=1S/CH2ClFS/c2-1(3)4/h1,4H/t1-/m1/s1"
+ },
+ "ring 857": {
+  "smiles": "C1CCCC(C1)Cl",
+  "inchi": "InChI=1S/C6H11Cl/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 858": {
+  "smiles": "C(F)(C)(Br)S",
+  "inchi": "InChI=1S/C2H4BrFS/c1-2(3,4)5/h5H,1H3"
+ },
+ "centre 859": {
+  "smiles": "S[C@@](N)(Cl)F",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m0/s1"
+ },
+ "ring 860": {
+  "smiles": "C1[C@H](CCC[C@H]1C)O",
+  "inchi": "InChI=1S/C7H14O/c1-6-3-2-4-7(8)5-6/h6-8H,2-5H2,1H3/t6-,7+/m1/s1"
+ },
+ "centre 861": {
+  "smiles": "[C@](C)(Cl)(F)O",
+  "inchi": "InChI=1S/C2H4ClFO/c1-2(3,4)5/h5H,1H3/t2-/m0/s1"
+ },
+ "centre 862": {
+  "smiles": "[C@H](S)(Br)F",
+  "inchi": "InChI=1S/CH2BrFS/c2-1(3)4/h1,4H/t1-/m0/s1"
+ },
+ "ring 863": {
+  "smiles": "C1(CCCCC1)Br",
+  "inchi": "InChI=1S/C6H11Br/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 864": {
+  "smiles": "C(F)(N)Br",
+  "inchi": "InChI=1S/CH3BrFN/c2-1(3)4/h1H,4H2"
+ },
+ "centre 865": {
+  "smiles": "[C@H](O)(S)Br",
+  "inchi": "InChI=1S/CH3BrOS/c2-1(3)4/h1,3-4H/t1-/m0/s1"
+ },
+ "ring 866": {
+  "smiles": "C1CC[C@@H](C[C@@H]1C)N",
+  "inchi": "InChI=1S/C7H15N/c1-6-3-2-4-7(8)5-6/h6-7H,2-5,8H2,1H3/t6-,7+/m1/s1"
+ },
+ "centre 867": {
+  "smiles": "C(Br)(CC)N",
+  "inchi": "InChI=1S/C3H8BrN/c1-2-3(4)5/h3H,2,5H2,1H3"
+ },
+ "centre 868": {
+  "smiles": "C(F)(Br)(N)O",
+  "inchi": "InChI=1S/CH3BrFNO/c2-1(3,4)5/h5H,4H2"
+ },
+ "ring 869": {
+  "smiles": "C1CCC(CC1)S",
+  "inchi": "InChI=1S/C6H12S/c7-6-4-2-1-3-5-6/h6-7H,1-5H2"
+ },
+ "centre 870": {
+  "smiles": "C(C(O)N)C",
+  "inchi": "InChI=1S/C3H9NO/c1-2-3(4)5/h3,5H,2,4H2,1H3"
+ },
+ "centre 871": {
+  "smiles": "[C@](Cl)(F)(Br)C",
+  "inchi": "InChI=1S/C2H3BrClF/c1-2(3,4)5/h1H3/t2-/m1/s1"
+ },
+ "ring 872": {
+  "smiles": "C1CCC(CC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 873": {
+  "smiles": "F[C@](Cl)(N)S",
+  "inchi": "InChI=1S/CH3ClFNS/c2-1(3,4)5/h5H,4H2/t1-/m1/s1"
+ },
+ "centre 874": {
+  "smiles": "N[C@@H](CC)S",
+  "inchi": "InChI=1S/C3H9NS/c1-2-3(4)5/h3,5H,2,4H2,1H3/t3-/m1/s1"
+ },
+ "ring 875": {
+  "smiles": "[C@H]1([C@@H](CCCC1)S)F",
+  "inchi": "InChI=1S/C6H11FS/c7-5-3-1-2-4-6(5)8/h5-6,8H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 876": {
+  "smiles": "C(C)(O)(F)Br",
+  "inchi": "InChI=1S/C2H4BrFO/c1-2(3,4)5/h5H,1H3"
+ },
+ "centre 877": {
+  "smiles": "C[C@H](N)Br",
+  "inchi": "InChI=1S/C2H6BrN/c1-2(3)4/h2H,4H2,1H3/t2-/m0/s1"
+ },
+ "ring 878": {
+  "smiles": "C1C[C@@H]([C@@H](CC1)Cl)Br",
+  "inchi": "InChI=1S/C6H10BrCl/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6+/m0/s1"
+ },
+ "centre 879": {
+  "smiles": "NC(F)O",
+  "inchi": "InChI=1S/CH4FNO/c2-1(3)4/h1,4H,3H2"
+ },
+ "centre 880": {
+  "smiles": "Cl[C@@](O)(Br)S",
+  "inchi": "InChI=1S/CH2BrClOS/c2-1(3,4)5/h4-5H/t1-/m1/s1"
+ },
+ "ring 881": {
+  "smiles": "C1C[C@H](C[C@@H](C1)F)N",
+  "inchi": "InChI=1S/C6H12FN/c7-5-2-1-3-6(8)4-5/h5-6H,1-4,8H2/t5-,6-/m1/s1"
+ },
+ "centre 882": {
+  "smiles": "[C@](Br)(N)(S)CC",
+  "inchi": "InChI=1S/C3H8BrNS/c1-2-3(4,5)6/h6H,2,5H2,1H3/t3-/m1/s1"
+ },
+ "centre 883": {
+  "smiles": "ClC(Br)(O)S",
+  "inchi": "InChI=1S/CH2BrClOS/c2-1(3,4)5/h4-5H"
+ },
+ "ring 884": {
+  "smiles": "C1C(CCCC1)F",
+  "inchi": "InChI=1S/C6H11F/c7-6-4-2-1-3-5-6/h6H,1-5H2"
+ },
+ "centre 885": {
+  "smiles": "[C@@](S)(O)(Br)F",
+  "inchi": "InChI=1S/CH2BrFOS/c2-1(3,4)5/h4-5H/t1-/m0/s1"
+ },
+ "centre 886": {
+  "smiles": "C(S)(N)(O)F",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2"
+ },
+ "ring 887": {
+  "smiles": "C1[C@@H]([C@@H](CCC1)C)Cl",
+  "inchi": "InChI=1S/C7H13Cl/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7+/m1/s1"
+ },
+ "centre 888": {
+  "smiles": "NC(CC)F",
+  "inchi": "InChI=1S/C3H8FN/c1-2-3(4)5/h3H,2,5H2,1H3"
+ },
+ "centre 889": {
+  "smiles": "[C@H](N)(O)S",
+  "inchi": "InChI=1S/CH5NOS/c2-1(3)4/h1,3-4H,2H2/t1-/m0/s1"
+ },
+ "ring 890": {
+  "smiles": "C1CC[C@@H]([C@H](C1)C)F",
+  "inchi": "InChI=1S/C7H13F/c1-6-4-2-3-5-7(6)8/h6-7H,2-5H2,1H3/t6-,7-/m0/s1"
+ },
+ "centre 891": {
+  "smiles": "C(C(S)(Br)F)C",
+  "inchi": "InChI=1S/C3H6BrFS/c1-2-3(4,5)6/h6H,2H2,1H3"
+ },
+ "centre 892": {
+  "smiles": "[C@H](CC)(F)S",
+  "inchi": "InChI=1S/C3H7FS/c1-2-3(4)5/h3,5H,2H2,1H3/t3-/m0/s1"
+ },
+ "ring 893": {
+  "smiles": "C1CCCCC1N",
+  "inchi": "InChI=1S/C6H13N/c7-6-4-2-1-3-5-6/h6H,1-5,7H2"
+ },
+ "centre 894": {
+  "smiles": "S[C@@](O)(F)N",
+  "inchi": "InChI=1S/CH4FNOS/c2-1(3,4)5/h4-5H,3H2/t1-/m0/s1"
+ },
+ "centre 895": {
+  "smiles": "SC(F)CC",
+  "inchi": "InChI=1S/C3H7FS/c1-2-3(4)5/h3,5H,2H2,1H3"
+ },
+ "ring 896": {
+  "smiles": "C1[C@@H]([C@H](CCC1)Br)F",
+  "inchi": "InChI=1S/C6H10BrF/c7-5-3-1-2-4-6(5)8/h5-6H,1-4H2/t5-,6-/m0/s1"
+ },
+ "centre 897": {
+  "smiles": "C([C@@](Br)(F)N)C",
+  "inchi": "InChI=1S/C3H7BrFN/c1-2-3(4,5)6/h2,6H2,1H3/t3-/m1/s1"
+ },
+ "centre 898": {
+  "smiles": "[C@@](N)(Cl)(S)C",
+  "inchi": "InChI=1S/C2H6ClNS/c1-2(3,4)5/h5H,4H2,1H3/t2-/m1/s1"
+ },
+ "ring 899": {
+  "smiles": "C1C[C@H](C[C@H](C1)C)F",
+  "inchi": "InChI=1S/C7H13F/c1-6-3-2-4-7(8)5-6/h6-7H,2-5H2,1H3/t6-,7+/m0/s1"
+ },
+ "isopropanol, OH on a wedge": {
+  "smiles": "CC(C)O",
+  "inchi": "InChI=1S/C3H8O/c1-3(2)4/h3-4H,1-2H3"
+ },
+ "isobutane, one methyl on a wedge": {
+  "smiles": "CC(C)C",
+  "inchi": "InChI=1S/C4H10/c1-4(2)3/h4H,1-3H3"
+ },
+ "2-butanol, OH on a wedge": {
+  "smiles": "C([C@H](C)O)C",
+  "inchi": "InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3/t4-/m0/s1"
+ },
+ "isopropanol, H drawn on a methyl, OH on a wedge": {
+  "smiles": "CC(C)O",
+  "inchi": "InChI=1S/C3H8O/c1-3(2)4/h3-4H,1-2H3"
+ },
+ "2-butanol, H drawn on the ethyl, OH on a wedge": {
+  "smiles": "C([C@H](C)O)C",
+  "inchi": "InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3/t4-/m0/s1"
+ },
+ "1-chloro-1-fluoroethane, F on a wedge": {
+  "smiles": "C[C@H](Cl)F",
+  "inchi": "InChI=1S/C2H4ClF/c1-2(3)4/h2H,1H3/t2-/m1/s1"
+ },
+ "trans-2-butene": {
+  "smiles": "C/C=C/C",
+  "inchi": "InChI=1S/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3+"
+ },
+ "cis-2-butene": {
+  "smiles": "C/C=C\\C",
+  "inchi": "InChI=1S/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3-"
+ },
+ "cis-2-butene, drawn downward": {
+  "smiles": "C/C=C\\C",
+  "inchi": "InChI=1S/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3-"
+ },
+ "trans-1,2-dichloroethene": {
+  "smiles": "Cl/C=C/Cl",
+  "inchi": "InChI=1S/C2H2Cl2/c3-1-2-4/h1-2H/b2-1+"
+ },
+ "cis-1-bromo-2-fluoroethene": {
+  "smiles": "Br/C=C\\F",
+  "inchi": "InChI=1S/C2H2BrF/c3-1-2-4/h1-2H/b2-1-"
+ },
+ "hexa-2,4-diene, both trans": {
+  "smiles": "C/C=C/C=C/C",
+  "inchi": "InChI=1S/C6H10/c1-3-5-6-4-2/h3-6H,1-2H3/b5-3+,6-4+"
+ },
+ "3-methylpent-2-ene, methyls on opposite sides": {
+  "smiles": "C/C=C(/C)\\CC",
+  "inchi": "InChI=1S/C6H12/c1-4-6(3)5-2/h4H,5H2,1-3H3/b6-4-"
+ },
+ "propene": {
+  "smiles": "C=CC",
+  "inchi": "InChI=1S/C3H6/c1-3-2/h3H,1H2,2H3"
+ }
+}

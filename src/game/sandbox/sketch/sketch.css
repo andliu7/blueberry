@@ -1,0 +1,513 @@
+/*
+ * The sketch pad (SketchPad.tsx, SketchMode.tsx). Tokens from src/game/theme.css
+ * and the sandbox's own atom colours (sandbox.css, .sbx). The pad is paper:
+ * a plain card, ink the colour of text, and the brand blue kept for the things
+ * the pad did for you (arrows, the Undo chip, a question).
+ *
+ * Nothing floats over the drawing. The chip, the question and the tap list
+ * live in the tray under the pad (.skp__tray), which keeps one fixed height
+ * for the chip and the question so the tools below it do not jump.
+ */
+.skm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+.skp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skp__surface {
+  position: relative;
+  border-radius: 20px;
+  background: var(--bb-card);
+  border: 2px solid color-mix(in srgb, var(--bb-border) 45%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--bb-border) 45%, transparent);
+  overflow: hidden;
+}
+.skp__svg {
+  display: block;
+  width: 100%;
+  height: min(58dvh, 520px);
+  min-height: 300px;
+  /* The pad owns every gesture on it: no scroll, no zoom, no text selection, no long-press menu. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+.skp__svg.is-erase {
+  cursor: cell;
+}
+.skp__svg.is-move {
+  cursor: grab;
+}
+.skp__hint {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--bb-muted-foreground);
+}
+
+.skp-ink {
+  fill: none;
+  stroke: var(--bb-foreground);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skp-ink--kept {
+  stroke: var(--bb-muted-foreground);
+  stroke-width: 2.2;
+}
+.skp-ink--kept.is-picked {
+  stroke: var(--bb-primary);
+}
+.skp-ink--asked {
+  stroke: var(--bb-primary);
+  stroke-dasharray: 2 6;
+}
+.skp-bond {
+  stroke: var(--bb-foreground);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+  animation: skp-in 120ms ease-out;
+}
+.skp-bond--wedge {
+  fill: var(--bb-foreground);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.skp-arrow {
+  fill: none;
+  stroke: var(--bb-primary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  animation: skp-in 120ms ease-out;
+}
+.skp-arrow__hold {
+  fill: var(--bb-card);
+  stroke: var(--bb-primary);
+  stroke-width: 2;
+}
+.skp-atom__label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 17px;
+  /* A little air between O and H: each letter's halo would otherwise shave the letter before it. */
+  letter-spacing: 0.6px;
+  fill: var(--bb-foreground);
+  paint-order: stroke;
+  stroke: var(--bb-card);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  animation: skp-in 120ms ease-out;
+}
+.skp-el-O {
+  fill: var(--sbx-o);
+}
+.skp-el-N {
+  fill: var(--sbx-n);
+}
+.skp-el-S {
+  fill: var(--sbx-s);
+}
+.skp-el-F {
+  fill: var(--sbx-f);
+}
+.skp-el-Cl {
+  fill: var(--sbx-cl);
+}
+.skp-el-Br,
+.skp-el-I {
+  fill: var(--sbx-br);
+}
+.skp-el-H {
+  fill: var(--bb-muted-foreground);
+}
+.skp-atom__charge {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 15px;
+  fill: var(--bb-foreground);
+  paint-order: stroke;
+  stroke: var(--bb-card);
+  stroke-width: 5px;
+}
+.skp-atom__dot {
+  fill: var(--bb-foreground);
+}
+.skp-atom__bad {
+  fill: color-mix(in srgb, var(--bb-destructive) 12%, transparent);
+  stroke: var(--bb-destructive);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.skp-picked {
+  fill: color-mix(in srgb, var(--bb-primary) 10%, transparent);
+  stroke: var(--bb-primary);
+  stroke-width: 2;
+  pointer-events: none;
+}
+@keyframes skp-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The tray under the pad: the Undo chip, or one question, or a tap list, or one quiet line. */
+.skp__tray {
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  /* When the tap list is scrolled into view it stops clear of the app's bottom bar. */
+  scroll-margin-bottom: 104px;
+  scroll-margin-top: 12px;
+}
+/* The one-line reading under the tray. Only on a phone: on a wide screen the result card is in view anyway. */
+.skp__reading {
+  display: none;
+}
+.skm__brief {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.skm__brief code {
+  font-size: 0.9rem;
+}
+.skm__brief--warn {
+  color: var(--bb-destructive);
+  font-weight: 700;
+  white-space: normal;
+}
+.skp__idle {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 0.9rem;
+  color: var(--bb-muted-foreground);
+}
+
+/* The Undo chip: what the stroke became, and one tap to get the stroke back. */
+.skp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 6px 4px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--bb-primary);
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--bb-primary-edge);
+  animation: skp-in 160ms ease-out;
+}
+.skp-chip__undo {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  font-weight: 800;
+}
+.skp-chip:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* One question. */
+.skp-ask {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--bb-card);
+  border: 2px solid var(--bb-primary);
+  box-shadow: 0 3px 0 var(--bb-primary-edge);
+  animation: skp-in 160ms ease-out;
+}
+.skp-ask__text {
+  margin: 0;
+  flex: 1 1 180px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+}
+.skp-ask__keys {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.skp-ask__key {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--bb-primary-edge);
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--bb-primary-edge);
+}
+.skp-ask__key:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+.skp-ask__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  cursor: pointer;
+}
+.skp-ask__close:hover {
+  background: var(--bb-muted);
+}
+
+/* The tap list for an atom or a bond. */
+.skp-pick {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--bb-card);
+  border: 2px solid var(--bb-primary);
+  box-shadow: 0 3px 0 var(--bb-primary-edge);
+  animation: skp-in 120ms ease-out;
+}
+.skp-pick__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.skp-key {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--bb-border) 50%, transparent);
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.skp-key--wide {
+  padding: 4px 12px;
+}
+.skp-key--done {
+  margin-left: auto;
+}
+.skp-key:hover {
+  background: var(--bb-muted);
+}
+.skp-key.is-on {
+  background: var(--bb-primary);
+  border-color: var(--bb-primary-edge);
+  color: var(--bb-primary-foreground);
+}
+
+.skp__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.skp__gap {
+  flex: 1;
+}
+.skp-tool {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--bb-border) 50%, transparent);
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.skp-tool:hover:not(:disabled) {
+  background: var(--bb-muted);
+}
+.skp-tool.is-on {
+  background: color-mix(in srgb, var(--bb-primary) 12%, var(--bb-card));
+  border-color: var(--bb-primary);
+  color: var(--bb-primary-ink);
+}
+.skp-tool:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.skp-chip:focus-visible,
+.skp-ask__key:focus-visible,
+.skp-ask__close:focus-visible,
+.skp-key:focus-visible,
+.skp-tool:focus-visible,
+.skm__link:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+
+/* The line under the pad. */
+.skm__result {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skm__line {
+  margin: 0;
+  font-size: 0.98rem;
+}
+.skm__line--warn {
+  color: var(--bb-destructive);
+  font-weight: 700;
+}
+.skm__link {
+  font-weight: 800;
+  color: var(--bb-primary-ink);
+}
+.skm__smiles {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  overflow-x: auto;
+}
+.skm__smiles code {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.skm__tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--bb-muted-foreground);
+}
+.skm__keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.skm__copied,
+.skm__note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--bb-muted-foreground);
+}
+
+.skm__line--soft {
+  font-size: 0.9rem;
+  color: var(--bb-muted-foreground);
+}
+.skm__arrows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.92rem;
+}
+.skm__arrows .is-warn {
+  color: var(--bb-destructive);
+  font-weight: 700;
+}
+
+/* A phone: six tools share one row. The pad is short enough that the tray, the one-line reading, the tools and the
+   top of the result card all sit above the app's bottom bar, and the tap list opens above it too. */
+@media (max-width: 520px) {
+  .skp__svg {
+    height: clamp(220px, 34dvh, 300px);
+    min-height: 0;
+  }
+  .skp__reading {
+    display: block;
+  }
+  .skp__tray {
+    min-height: 56px;
+  }
+  .skp-chip {
+    min-height: 44px;
+    padding-left: 12px;
+    gap: 8px;
+  }
+  .skp-ask {
+    padding: 6px 10px;
+  }
+  .skp-ask__text {
+    flex-basis: 120px;
+    font-size: 0.95rem;
+  }
+  .skp-pick {
+    gap: 4px;
+    padding: 6px;
+  }
+  .skm {
+    /* Room to scroll the result card clear of the bottom bar. */
+    padding-bottom: 96px;
+  }
+  .skp__tools {
+    gap: 4px;
+  }
+  .skp-tool {
+    flex: 1 1 0;
+    padding: 8px 4px;
+    font-size: 0.86rem;
+  }
+  .skp__gap {
+    display: none;
+  }
+  .skp-ask__key {
+    padding: 8px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skp-bond,
+  .skp-arrow,
+  .skp-atom__label,
+  .skp-chip,
+  .skp-ask,
+  .skp-pick {
+    animation: none;
+  }
+}
