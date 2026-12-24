@@ -1,0 +1,906 @@
+/*
+ * The reaction web. Colors come from the sandbox's tokens; each mechanism
+ * family has a color AND a dash pattern, so color is never the only cue.
+ */
+.rweb {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 24px;
+  --rweb-substitution: var(--bb-primary);
+  --rweb-addition: #2f7d4f;
+  --rweb-elimination: #b8651b;
+  --rweb-redox: #c2412f;
+  --rweb-rearrangement: #7a4bc2;
+  --rweb-acidbase: var(--bb-muted-foreground);
+  --rweb-multistep: #0f7c86;
+  --rweb-mixed: var(--bb-foreground);
+}
+.dark .rweb {
+  --rweb-substitution: var(--bb-primary-bright);
+  --rweb-addition: #6fcf97;
+  --rweb-elimination: #e6a15c;
+  --rweb-redox: #f07a68;
+  --rweb-rearrangement: #b79af0;
+  --rweb-multistep: #5fc7d1;
+}
+
+/* One line, never wrapped: the trail is cut at its end on a narrow phone. */
+.rweb-crumbs {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.rweb-crumbs a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--bb-primary-ink);
+  text-decoration: none;
+}
+.rweb-crumbs a:hover {
+  text-decoration: underline;
+}
+.rweb-crumbs span[aria-hidden] {
+  color: var(--bb-muted-foreground);
+}
+.rweb-crumbs span[aria-current] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The one row of controls: which way, the filter, the list. */
+.rweb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.rweb-tool {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--bb-border) 55%, transparent);
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rweb-tool[aria-pressed="true"],
+.rweb-tool[aria-expanded="true"] {
+  background: var(--bb-primary);
+  border-color: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+}
+
+/* Filters: closed until asked for, then every choice in view at once (the chips wrap, nothing scrolls sideways). */
+.rweb-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--bb-muted);
+}
+.rweb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rweb-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--bb-border) 55%, transparent);
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rweb-chip[aria-pressed="true"] {
+  background: var(--bb-primary);
+  border-color: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+}
+.rweb-chip[aria-pressed="true"] .rweb-line {
+  stroke: currentColor;
+}
+.rweb-chip:active,
+.rweb-tool:active,
+.rweb-seg button:active,
+.rweb-card:active,
+.rweb-row:active {
+  transform: translateY(1px);
+}
+.rweb-legend {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--bb-foreground);
+}
+.rweb-select select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--bb-border) 55%, transparent);
+  background: var(--bb-card);
+  color: var(--bb-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+.rweb-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bb-muted);
+}
+/* Wide enough for its three choices; on a very small phone it takes a row of its own and the two buttons drop under it. */
+.rweb-seg--grow {
+  flex: 1 1 204px;
+  min-width: 0;
+}
+.rweb-seg button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bb-muted-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rweb-seg button[aria-pressed="true"] {
+  background: var(--bb-card);
+  color: var(--bb-primary-ink);
+  box-shadow: 0 2px 0 var(--bb-border);
+}
+.rweb-count {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--bb-muted-foreground);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.rweb-linkbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  color: var(--bb-primary-ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.rweb-chip:focus-visible,
+.rweb-tool:focus-visible,
+.rweb-seg button:focus-visible,
+.rweb-select select:focus-visible,
+.rweb-linkbtn:focus-visible,
+.rweb-card:focus-visible,
+.rweb-row:focus-visible,
+.rweb-go:focus-visible,
+.rweb-crumbs a:focus-visible,
+.rweb-note a:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+
+/* The map, and beside it on a wide screen the card for the road that was picked. */
+.rweb-body {
+  display: block;
+}
+.rweb-side__empty {
+  display: none;
+}
+@media (min-width: 1240px) {
+  .rweb-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    gap: 20px;
+    align-items: start;
+  }
+  .rweb-side {
+    position: sticky;
+    top: calc(var(--rweb-pin-top, 0px) + 12px);
+    max-height: calc(100dvh - var(--rweb-pin-top, 0px) - 24px);
+    overflow: auto;
+    border-radius: 20px;
+    border: 2px solid color-mix(in srgb, var(--bb-border) 45%, transparent);
+    background: var(--bb-card);
+  }
+  .rweb-side__empty {
+    display: block;
+    margin: 0;
+    padding: 28px 18px;
+    text-align: center;
+    color: var(--bb-muted-foreground);
+  }
+}
+
+/* The picture */
+.rweb-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.rweb-frame > .rweb-hubbar + .rweb-svg {
+  margin-top: -10px;
+}
+.rweb-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+  overflow: visible;
+}
+.rweb-svg [role="link"] {
+  cursor: pointer;
+  outline: none;
+}
+.rweb-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rweb-key svg {
+  flex: none;
+  color: var(--bb-primary);
+  overflow: visible;
+}
+.rweb-hint,
+.rweb-note {
+  margin: 0;
+  align-self: stretch;
+  font-size: 0.9rem;
+  color: var(--bb-muted-foreground);
+}
+.rweb-note {
+  color: var(--bb-foreground);
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--bb-muted);
+}
+.rweb-note a {
+  color: var(--bb-primary-ink);
+  font-weight: 700;
+}
+
+.rweb-mol {
+  color: var(--bb-foreground);
+  overflow: visible;
+  flex: none;
+}
+.rweb-mol text {
+  fill: currentColor;
+  font-family: Arial, Helvetica, sans-serif;
+  stroke: none;
+}
+.rweb-mol .rweb-el--O {
+  fill: var(--sbx-o);
+}
+.rweb-mol .rweb-el--N {
+  fill: var(--sbx-n);
+}
+.rweb-mol .rweb-el--Br {
+  fill: var(--sbx-br);
+}
+.rweb-mol .rweb-el--Cl,
+.rweb-mol .rweb-el--F {
+  fill: var(--sbx-cl);
+}
+.rweb-mol .rweb-el--S {
+  fill: var(--sbx-s);
+}
+.rweb-mol .rweb-el--I {
+  fill: var(--rweb-rearrangement);
+}
+
+/* Lines: one color and one dash per family */
+.rweb-fam--substitution {
+  color: var(--rweb-substitution);
+}
+.rweb-fam--addition {
+  color: var(--rweb-addition);
+}
+.rweb-fam--elimination {
+  color: var(--rweb-elimination);
+}
+.rweb-fam--redox {
+  color: var(--rweb-redox);
+}
+.rweb-fam--rearrangement {
+  color: var(--rweb-rearrangement);
+}
+.rweb-fam--acidbase {
+  color: var(--rweb-acidbase);
+}
+.rweb-fam--multistep {
+  color: var(--rweb-multistep);
+}
+.rweb-fam--mixed {
+  color: var(--rweb-mixed);
+}
+.rweb-line {
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+}
+.rweb-fam--addition .rweb-line {
+  stroke-dasharray: 9 5;
+}
+.rweb-fam--elimination .rweb-line {
+  stroke-dasharray: 0.1 5.5;
+  stroke-width: 3.2;
+}
+.rweb-fam--redox .rweb-line {
+  stroke-dasharray: 10 4 0.1 4;
+}
+.rweb-fam--rearrangement .rweb-line {
+  stroke-dasharray: 4 4;
+}
+.rweb-fam--acidbase .rweb-line {
+  stroke-width: 1.5;
+}
+.rweb-fam--multistep .rweb-line {
+  stroke-dasharray: 14 4 0.1 4 0.1 4;
+}
+.rweb-fam--mixed .rweb-line {
+  stroke-width: 3.2;
+  opacity: 0.75;
+}
+.rweb-head {
+  fill: currentColor;
+}
+
+/* Levels 1 and 2: tiles and cards, each led by a structure */
+.rweb-cards {
+  align-self: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.rweb-cards--regions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 900px) {
+  .rweb-cards--regions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.rweb-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  padding: 8px 8px 8px;
+  border-radius: 18px;
+  border: 2px solid color-mix(in srgb, var(--bb-border) 45%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--bb-border) 45%, transparent);
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  text-decoration: none;
+  text-align: center;
+}
+.rweb-region {
+  border-color: color-mix(in srgb, var(--bb-primary) 55%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--bb-primary) 35%, transparent);
+}
+.rweb-card[data-empty="true"] {
+  opacity: 0.5;
+}
+.rweb-card__mol {
+  display: grid;
+  place-items: center;
+  height: 50px;
+}
+.rweb-card__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.rweb-card__sub {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--bb-muted-foreground);
+}
+
+/* Level 3. Text on the map is 13 px, never less. */
+.rweb-node__box {
+  fill: var(--bb-card);
+  stroke: color-mix(in srgb, var(--bb-border) 70%, transparent);
+  stroke-width: 2;
+}
+.rweb-spoke .rweb-node__box {
+  stroke: currentColor;
+  stroke-opacity: 0.55;
+}
+.rweb-spoke:hover .rweb-node__box,
+.rweb-spoke:focus-visible .rweb-node__box {
+  stroke-opacity: 1;
+  stroke-width: 3.5;
+}
+.rweb-spoke:active .rweb-node__box {
+  fill: var(--bb-muted);
+}
+.rweb-hub .rweb-node__box {
+  stroke: var(--bb-primary);
+  stroke-width: 3;
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--bb-primary) 35%, transparent));
+}
+.rweb-node__name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  text-anchor: middle;
+  fill: var(--bb-foreground);
+}
+.rweb-hub .rweb-node__name {
+  font-size: 14px;
+}
+.rweb-road__label {
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--bb-foreground);
+}
+.rweb-road__more,
+.rweb-road__way {
+  fill: currentColor;
+  font-weight: 800;
+}
+.rweb-road__hit {
+  stroke: transparent;
+  stroke-width: 44;
+}
+.rweb-road__pad {
+  fill: transparent;
+}
+.rweb-road:hover .rweb-road__pad,
+.rweb-road:focus-visible .rweb-road__pad {
+  fill: color-mix(in srgb, currentColor 10%, transparent);
+}
+.rweb-road:focus-visible .rweb-road__pad,
+.rweb-road:focus-visible .rweb-road__plate {
+  stroke: var(--bb-ring);
+  stroke-width: 3;
+}
+.rweb-road__plate {
+  fill: var(--bb-background);
+  stroke: color-mix(in srgb, currentColor 35%, transparent);
+  stroke-width: 1.5;
+}
+.rweb-road:hover .rweb-road__plate {
+  stroke: currentColor;
+}
+.rweb-mark circle {
+  fill: currentColor;
+  stroke: var(--bb-background);
+  stroke-width: 2;
+}
+.rweb-mark path {
+  fill: var(--bb-background);
+}
+/* The comb's rail: every road joins it, and it runs up into the hub pinned above. */
+.rweb-trunk {
+  stroke: var(--bb-primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+/* The hub of a comb: it stays in view while its rows scroll, so no row is read without its center. */
+.rweb-hubbar {
+  position: sticky;
+  top: calc(var(--rweb-pin-top, 0px) + 6px);
+  z-index: 3;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: 3px solid var(--bb-primary);
+  /* The second shadow hides the sliver of a row that would show between the app's header and the pinned hub. */
+  box-shadow:
+    0 3px 0 color-mix(in srgb, var(--bb-primary) 35%, transparent),
+    0 -9px 0 3px var(--bb-background);
+  background: var(--bb-card);
+}
+.rweb-hubbar[data-columns="2"] {
+  align-self: center;
+  min-width: 320px;
+  justify-content: center;
+}
+.rweb-hubbar__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rweb-hubbar__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+.rweb-hubbar__sub {
+  font-size: 0.8125rem;
+  color: var(--bb-muted-foreground);
+}
+.rweb-loop {
+  align-self: center;
+  white-space: normal;
+  text-align: center;
+  padding: 6px 14px;
+}
+
+/* The list */
+.rweb-list {
+  align-self: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rweb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--bb-border) 40%, transparent);
+  background: var(--bb-card);
+  text-decoration: none;
+}
+.rweb-row > svg {
+  flex: none;
+}
+.rweb-row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--bb-foreground);
+}
+.rweb-row__way {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+.rweb-row__name,
+.rweb-row__reagent {
+  font-size: 0.85rem;
+  color: var(--bb-muted-foreground);
+}
+.rweb-row__reagent {
+  color: var(--bb-foreground);
+}
+.rweb-row__status {
+  flex: none;
+  max-width: 84px;
+  text-align: right;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+.rweb-row__status[data-on="true"] {
+  color: var(--bb-primary-ink);
+}
+
+/* The card that rises from the bottom */
+.rweb-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: end center;
+}
+.rweb-sheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bb-foreground) 40%, transparent);
+}
+.rweb-sheet__card {
+  container: rweb-card / inline-size;
+  position: relative;
+  width: min(640px, 100%);
+  max-height: 86dvh;
+  overflow: auto;
+  background: var(--bb-card);
+  color: var(--bb-card-foreground);
+  border-radius: 20px 20px 0 0;
+  padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rweb-rise 180ms ease-out;
+}
+@keyframes rweb-rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0.4;
+  }
+}
+.rweb-sheet__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.rweb-sheet__head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+.rweb-sheet__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.rweb-edge {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rweb-edge__way {
+  margin: 0;
+  color: var(--bb-muted-foreground);
+  font-size: 0.92rem;
+}
+/* The equation. Three rows read top to bottom; one line only where the whole of it fits (data-fit, set from the structures' widths). */
+.rweb-eq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bb-muted) 60%, transparent);
+}
+.rweb-eq__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+}
+.rweb-eq__term {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.rweb-eq__plus,
+.rweb-eq__count {
+  font-weight: 800;
+  color: var(--bb-muted-foreground);
+}
+.rweb-eq__arrow {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.rweb-eq__right {
+  display: none;
+}
+.rweb-eq__down {
+  flex: none;
+}
+.rweb-eq__step {
+  display: block;
+}
+.rweb-eq__reagent {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--bb-foreground);
+}
+.rweb-eq[data-fit="phone"] {
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+}
+.rweb-eq[data-fit="phone"] .rweb-eq__side {
+  flex-wrap: nowrap;
+}
+.rweb-eq[data-fit="phone"] .rweb-eq__arrow {
+  flex-direction: column;
+  gap: 2px;
+  min-width: 96px;
+  text-align: center;
+}
+.rweb-eq[data-fit="phone"] .rweb-eq__right {
+  display: block;
+}
+.rweb-eq[data-fit="phone"] .rweb-eq__down {
+  display: none;
+}
+@container rweb-card (min-width: 600px) {
+  .rweb-eq[data-fit="wide"] {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+  }
+  .rweb-eq[data-fit="wide"] .rweb-eq__side {
+    flex-wrap: nowrap;
+  }
+  .rweb-eq[data-fit="wide"] .rweb-eq__arrow {
+    flex-direction: column;
+    gap: 2px;
+    min-width: 96px;
+    text-align: center;
+  }
+  .rweb-eq[data-fit="wide"] .rweb-eq__right {
+    display: block;
+  }
+  .rweb-eq[data-fit="wide"] .rweb-eq__down {
+    display: none;
+  }
+}
+.rweb-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rweb-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bb-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--bb-foreground);
+}
+.rweb-edge__notes,
+.rweb-edge__gonote {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.rweb-edge__notes {
+  display: block;
+}
+.rweb-edge__gonote {
+  color: var(--bb-muted-foreground);
+}
+.rweb-fails h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.rweb-fails ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+.rweb-fails li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.rweb-fails__mols {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  zoom: 0.9;
+}
+.rweb-edge__go {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rweb-go {
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--bb-primary);
+  color: var(--bb-primary-foreground);
+  box-shadow: 0 4px 0 var(--bb-primary-edge, color-mix(in srgb, var(--bb-primary) 70%, black));
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: center;
+  text-decoration: none;
+}
+.rweb-go:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--bb-primary-edge, color-mix(in srgb, var(--bb-primary) 70%, black));
+}
+.rweb-go[aria-disabled="true"] {
+  background: var(--bb-muted);
+  color: var(--bb-muted-foreground);
+  box-shadow: none;
+}
+.rweb-edge__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rweb-sheet__card {
+    animation: none;
+  }
+  .rweb-chip:active,
+  .rweb-seg button:active,
+  .rweb-card:active,
+  .rweb-row:active,
+  .rweb-go:active {
+    transform: none;
+  }
+}
+
+
+/* On a wide screen the card is not a sheet over the map: it sits in the column beside it. */
+@media (min-width: 1240px) {
+  .rweb-sheet {
+    position: static;
+    display: block;
+  }
+  .rweb-sheet__scrim {
+    display: none;
+  }
+  .rweb-sheet__card {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: none;
+    border-radius: 0;
+    background: none;
+    animation: none;
+  }
+}
