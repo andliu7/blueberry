@@ -2,15 +2,16 @@
 
 ## 25 Dec: what is left, in order (keep this list current)
 
-Live: main is 5509bc1 (feedback form in the footer and Settings).
+Pushed on 25 Dec: everything from the overnight run (reaction player, scan and presents fixes, Feed, Focus banner, My
+Cards) and from the day itself: study scheduler; pick, then Check on every question; molecule answer cards; tap the
+carbons; draw on the page with the pen panel; flashlight hint; skipping Starter or Learn after a clear; guides for all 223
+playable lessons with one review page (`#/signoff/guides`, dev only); path labels and a path tutorial; "Flashcards for this
+section" with the exact way back; time estimates; cards due only when they are in the plan; Bloom reacts to a tap on any
+page; the head-shake and red glow on a miss; the new lesson-cleared screen; one bold font everywhere.
 
-Done overnight, committed on `ui/cta-and-background`, NOT pushed (6a94733 to c18ccfd): reaction player (arrows wait for
-Check, Try again, Replay, key, shorter why with refreshers, 14 arrows that had no shaft); sketch Tidy and Close the ring;
-scan Wittig fixes; presents background, tiers, Chances; Feed; feedback list in Admin; Focus banner; Cards > My Cards.
-
-Being built: study scheduler on the Schedule page (`designs/study-scheduler.md`, brief and video frames in
-`grignard/reports/dec25/scheduler/`); molecule choice cards and feedback on the first guess; blueberry-face app icon and
-logo HOME/PAGE hover. Built, waiting on its last check: Bloom follows you on the Path.
+Built, waiting on a database step he has to approve: "Join a classroom" in the Feed. Apply
+`20261217120000_account_settings.sql`, then `20261225150000_classrooms_join.sql`. Not a blind `supabase db push`: the
+live versions carry other timestamps. Until then the Feed says classrooms are not open yet.
 
 Waiting on the owner:
 1. Stripe: STRIPE_SECRET_KEY in Supabase holds a Resend key (`re_`). It needs the sandbox `sk_test_` key. All three
@@ -22,7 +23,7 @@ Waiting on the owner:
    `designs/dec24-brand-billing-classrooms.md`; refund policy, reserved names, tour "Not now", ad ending.
 
 Next for Claude, in this order:
-5. iPad: a pen at the side opens a tools panel (Notability style); a setting turns the grid on.
+5. Seven word questions still to become molecule cards; a shorter wrong-answer panel on phones.
 6. Reaction lessons (`designs/reaction-lessons.md`), then exam prep in Focus (`designs/exam-prep-focus.md`).
 7. Rewrite the rest of the sandbox's reaction explanations with the writing skill (Unit 0 is done).
 8. Kai's screen: green dot for filmed lessons, a mark for recommended ones.

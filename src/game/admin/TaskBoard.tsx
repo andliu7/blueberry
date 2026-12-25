@@ -343,7 +343,7 @@ export const SEED_TASKS: Task[] = [
   seed(148, "d87", "Bigger Bloom eyes and a real waving arm", "Design", "done", "Claude", 2, "Andrew's 15 Dec call, so Bloom reads as friendly at a glance."),
   seed(149, "d88", "Real names for 21 sandbox molecules", "Lessons", "todo", "Claude", 4, "Students see each molecule's proper name instead of a code."),
   seed(150, "d89", "Faster coin and energy math", "Tests", "done", "Claude", 3, "A 20,000-day replay now takes 5 ms with the same numbers, so the app stays fast for long-time users."),
-  seed(151, "d90", "Number answers wait for Check", "Lessons", "todo", "Claude", 2, "Every question type submits the same way, so students are never caught out."),
+  seed(151, "d90", "Number answers wait for Check", "Lessons", "done", "Claude", 2, "Every question type submits the same way, so students are never caught out."),
   seed(152, "d91", "Fix questions that give away the answer", "Lessons", "todo", "Claude", 2, "Option names and earlier feedback hint at the answer, so students can guess instead of learn."),
   seed(153, "d92", "Unit 1 lessons lose answers when left", "Lessons", "todo", "Claude", 2, "Leaving mid-lesson drops answers and shows a false done tick, which hides real progress."),
   seed(154, "d93", "Save whiteboard drawings between visits", "Lessons", "todo", "Claude", 3, "A student's sketches are still there when they come back."),
@@ -381,6 +381,17 @@ export const SEED_TASKS: Task[] = [
   seed(229, "d126", "The new Bloom in the feed and Focus", "Design", "todo", "Claude", 3, "Every Bloom and berry with eyes matches the current model."),
   seed(230, "d127", "Cmd+K command bar in the app", "Design", "todo", "Claude", 3, "Students search and jump anywhere in the app from the keyboard."),
   seed(231, "d128", "Arrow keys through popups", "Design", "todo", "Claude", 3, "Menus, answer choices and sheets work with arrow keys, Enter and number keys."),
+  seed(232, "d129", "Reaction lessons you can just watch", "Lessons", "doing", "Claude", 2, "Students open one reaction, press play, see each intermediate, then jump to the next reaction."),
+  seed(233, "d130", "Rewrite the sandbox's reaction explanations", "Lessons", "doing", "Claude", 2, "Every arrow gets a short, clear reason, so students learn why it moves and not only where."),
+  seed(234, "d131", "Answer cards with molecules instead of names", "Lessons", "doing", "Claude", 2, "The last word-only questions show the real structures, the way exams do."),
+  seed(235, "d132", "Tap the carbons that share the charge", "Lessons", "done", "Claude", 2, "Students answer on the molecule itself, with a reason for every wrong carbon."),
+  seed(236, "d133", "Guides for every playable lesson", "Lessons", "done", "Claude", 2, "All 223 lessons have a guide, with one page to review them."),
+  seed(237, "d134", "Names on the path, and a path tutorial", "Design", "done", "Claude", 2, "Students can read every lesson's name and learn how the path works in seven steps."),
+  seed(238, "d135", "Draw anywhere on a question", "Lessons", "done", "Claude", 2, "A pen panel lets iPad students work a problem on the page."),
+  seed(239, "d136", "Study calendar with time estimates", "Design", "done", "Claude", 2, "Students see about how long each lesson and deck takes, and plan their days."),
+  seed(240, "d137", "New lesson-cleared celebration", "Rewards", "done", "Claude", 2, "Finishing a lesson feels like an event, led by Bloom."),
+  seed(241, "d138", "Join a classroom from the Feed", "Money", "doing", "Claude", 2, "Students enter a teacher's code. Waiting on Andrew's yes for the database step."),
+  seed(242, "d139", "Orgo I outline: 12 units, 126 lessons", "Lessons", "todo", "Andrew", 2, "Draft is ready. Read the first page and answer the questions, then Kai checks the chemistry."),
   // BOARD-SYNC:CARDS-END
 ];
 
@@ -413,6 +424,7 @@ export const SEED_MOVES: readonly { key: string; id: string; column: Column }[] 
   { key: "m18", id: "d117", column: "doing" },
   { key: "m19", id: "d119", column: "done" },
   { key: "m20", id: "d120", column: "done" },
+  { key: "m21", id: "d90", column: "done" },
   // BOARD-SYNC:MOVES-END
 ];
 // localStorage key: the seed moves this browser has already applied.
