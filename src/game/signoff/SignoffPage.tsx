@@ -200,6 +200,9 @@ export default function SignoffPage() {
         <Press variant="secondary" size="sm" onClick={() => void copy()}>
           {copied ? "Copied" : "Copy for Claude"}
         </Press>
+        <a className="signoff__link" href="#/signoff/guides">
+          Review every unit guide
+        </a>
       </header>
 
       <div className="signoff__body">

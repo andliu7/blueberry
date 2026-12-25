@@ -27,7 +27,7 @@
  * structure from u1Guide.figures.ts (RDKit, scripts/guide_u1.py). This file
  * only lays them out.
  */
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Press } from "../app/ui/Press";
 import { showDraftMarks } from "../app/flags";
@@ -231,24 +231,7 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
       </div>
 
       <article className="ug-page" data-placeholder-copy={guide.placeholder ? "human-gate" : undefined}>
-        <header className="ug-hero">
-          <div className="ug-hero__text">
-            <h1 className="ug-title">
-              <span className="sr-only">{unitName}</span>
-              <Reveal text={unitName} still={reducedMotion} />
-            </h1>
-            <p className="ug-intro">{guide.intro}</p>
-            {guide.also !== undefined ? (
-              <a className="ug-also" href={guide.also.href}>
-                {guide.also.label} →
-              </a>
-            ) : null}
-            {guide.placeholder && showDraftMarks() ? <p className="ug-draft">{HUMAN_GATE_MARK}</p> : null}
-          </div>
-          <div className="ug-hero__bloom" aria-hidden>
-            <Berry reducedMotion={reducedMotion} sizePx={64} />
-          </div>
-        </header>
+        <GuideHero guide={guide} unitName={unitName} reducedMotion={reducedMotion} />
 
         <aside className="ug-side" aria-label="Where you are">
           <UpNext guide={guide} doors={doors} onStart={onStart} />
@@ -277,42 +260,18 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
         </aside>
 
         <div className="ug-stages">
-        {guide.stages.map((stage) => {
-          const isOpen = open === stage.id;
-          const bodyId = `ug-stage-${stage.id}`;
-          const count = stageCount(stage, doors);
-          return (
-            <section key={stage.id} className="ug-stage" data-stage={stage.id}>
-              <h2 className="ug-stage__h">
-                <button type="button" className="ug-stage__toggle" aria-expanded={isOpen} aria-controls={bodyId} onClick={() => toggle(stage.id)}>
-                  <span className="ug-stage__lines">
-                    <span className="ug-stage__eyebrow">
-                      {stageEyebrow(stage, doors)}
-                      {stage.optional ? <span className="ug-tag">Side quest</span> : null}
-                    </span>
-                    <span className="ug-stage__title">
-                      <span className="sr-only">{stage.title}</span>
-                      <Reveal text={stage.title} still={reducedMotion} />
-                    </span>
-                  </span>
-                  <span className="ug-stage__count">{count.total > 0 ? `${count.done} / ${count.total}` : `${count.side} steps`}</span>
-                  <svg className="ug-stage__caret" viewBox="0 0 24 24" aria-hidden>
-                    <path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </h2>
-              {isOpen ? (
-                <div id={bodyId} className="ug-stage__body">
-                  {stage.lessons.map((lesson) => (
-                    <LessonBlock key={lesson.node} lesson={lesson} example={guide.examples[lesson.node]} door={doors.get(lesson.node)} sideStage={stage.optional} onStart={onStart} />
-                  ))}
-                  <Mistakes stage={stage} />
-                  {stage.checkpoint === null ? null : <Checkpoint node={stage.checkpoint} door={doors.get(stage.checkpoint)} onStart={onStart} />}
-                </div>
-              ) : null}
-            </section>
-          );
-        })}
+        {guide.stages.map((stage) => (
+          <GuideStageFold
+            key={stage.id}
+            guide={guide}
+            stage={stage}
+            doors={doors}
+            isOpen={open === stage.id}
+            onToggle={() => toggle(stage.id)}
+            onStart={onStart}
+            reducedMotion={reducedMotion}
+          />
+        ))}
         </div>
       </article>
     </div>
@@ -321,6 +280,111 @@ export function UnitGuidePage({ guide, unitLabel, unitName, doors, progress, onS
   // stacking context, so it really does sit above the app header and tab bar.
   // A server render (the tests) has no document, so it renders in place.
   return typeof document === "undefined" ? dialog : createPortal(dialog, document.body);
+}
+
+/** The top of the guide: the unit's name, its intro line and Bloom. Shared with the owner's review page (signoff/GuideReviewPage.tsx). */
+export function GuideHero({ guide, unitName, reducedMotion }: { readonly guide: UnitGuide; readonly unitName: string; readonly reducedMotion: boolean }) {
+  return (
+    <header className="ug-hero">
+      <div className="ug-hero__text">
+        <h1 className="ug-title">
+          <span className="sr-only">{unitName}</span>
+          <Reveal text={unitName} still={reducedMotion} />
+        </h1>
+        <p className="ug-intro">{guide.intro}</p>
+        {guide.also !== undefined ? (
+          <a className="ug-also" href={guide.also.href}>
+            {guide.also.label} →
+          </a>
+        ) : null}
+        {guide.placeholder && showDraftMarks() ? <p className="ug-draft">{HUMAN_GATE_MARK}</p> : null}
+      </div>
+      <div className="ug-hero__bloom" aria-hidden>
+        <Berry reducedMotion={reducedMotion} sizePx={64} />
+      </div>
+    </header>
+  );
+}
+
+/**
+ * One stage: its title line, which folds, and under it the lessons, the common
+ * mistakes and the checkpoint. The owner's review page draws this same
+ * component, so what he reads there is what a student reads here.
+ *
+ * `beside` is for that page only: it puts a review box next to each lesson, and
+ * opens every "More on this" so nothing is hidden from him.
+ */
+export function GuideStageFold({
+  guide,
+  stage,
+  doors,
+  isOpen,
+  onToggle,
+  onStart,
+  reducedMotion,
+  beside,
+}: {
+  readonly guide: UnitGuide;
+  readonly stage: GuideStage;
+  readonly doors: ReadonlyMap<string, LessonDoor>;
+  readonly isOpen: boolean;
+  readonly onToggle: () => void;
+  readonly onStart: (gate: ChargeGateNode) => void;
+  readonly reducedMotion: boolean;
+  readonly beside?: (node: string) => ReactNode;
+}) {
+  // The unit id is in the element id because the review page draws every unit
+  // at once, and two units both have a stage "a".
+  const bodyId = `ug-stage-${guide.unitId}-${stage.id}`;
+  const count = stageCount(stage, doors);
+  return (
+    <section className="ug-stage" data-stage={stage.id}>
+      <h2 className="ug-stage__h">
+        <button type="button" className="ug-stage__toggle" aria-expanded={isOpen} aria-controls={bodyId} onClick={onToggle}>
+          <span className="ug-stage__lines">
+            <span className="ug-stage__eyebrow">
+              {stageEyebrow(stage, doors)}
+              {stage.optional ? <span className="ug-tag">Side quest</span> : null}
+            </span>
+            <span className="ug-stage__title">
+              <span className="sr-only">{stage.title}</span>
+              <Reveal text={stage.title} still={reducedMotion} />
+            </span>
+          </span>
+          <span className="ug-stage__count">{count.total > 0 ? `${count.done} / ${count.total}` : `${count.side} steps`}</span>
+          <svg className="ug-stage__caret" viewBox="0 0 24 24" aria-hidden>
+            <path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </h2>
+      {isOpen ? (
+        <div id={bodyId} className="ug-stage__body">
+          {stage.lessons.map((lesson) => {
+            const block = (
+              <LessonBlock
+                key={lesson.node}
+                lesson={lesson}
+                example={guide.examples[lesson.node]}
+                door={doors.get(lesson.node)}
+                sideStage={stage.optional}
+                unfolded={beside !== undefined}
+                onStart={onStart}
+              />
+            );
+            if (beside === undefined) return block;
+            return (
+              <div key={lesson.node} className="ug-reviewrow">
+                {block}
+                {beside(lesson.node)}
+              </div>
+            );
+          })}
+          <Mistakes stage={stage} />
+          {stage.checkpoint === null ? null : <Checkpoint node={stage.checkpoint} door={doors.get(stage.checkpoint)} onStart={onStart} />}
+        </div>
+      ) : null}
+    </section>
+  );
 }
 
 /** The unit name, letter by letter, rising out of its clip (pathway.css .path-reveal). */
@@ -363,6 +427,7 @@ function LessonBlock({
   example,
   door,
   sideStage,
+  unfolded,
   onStart,
 }: {
   readonly lesson: GuideLesson;
@@ -370,6 +435,8 @@ function LessonBlock({
   readonly door: LessonDoor | undefined;
   /** The whole stage is a side quest and says so once, on its header. */
   readonly sideStage: boolean;
+  /** "More on this" starts open (the review page). A student opens it by hand. */
+  readonly unfolded: boolean;
   readonly onStart: (gate: ChargeGateNode) => void;
 }) {
   const state = door?.state ?? "locked";
@@ -398,7 +465,7 @@ function LessonBlock({
       {example === undefined ? null : <Example example={example} />}
 
       {more.length > 0 || shut !== null ? (
-        <details className="ug-more">
+        <details className="ug-more" open={unfolded}>
           <summary>{shut === null ? "More on this" : "More on this, and why it is locked"}</summary>
           <ul className="ug-ideas">
             {more.map((idea) => (

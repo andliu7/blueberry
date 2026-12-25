@@ -27,12 +27,12 @@ export const SECTION_CARD_COUNTS: Readonly<Record<string, number>> = {
   "u1-nbs-practice": 4,
   "u1-mo": 4,
   "u1-da": 4,
+  "u1-ied": 2,
   "u1-dienes": 3,
   "u1-dienophiles": 2,
   "u1-da-predict": 4,
   "u1-da-stereo": 6,
   "u1-da-3d": 3,
-  "u1-ied": 2,
   "u2-induction": 5,
   "u2-keq-pka": 3,
   "u2-energy": 3,
@@ -48,9 +48,9 @@ export const SECTION_CARD_COUNTS: Readonly<Record<string, number>> = {
   "u2-nomen-priority": 2,
   "u3-arenium": 8,
   "u3-directing": 6,
+  "u3-hetero-eas": 5,
   "u3-activation": 4,
   "u3-two-groups": 6,
-  "u3-hetero-eas": 5,
   "u3-halo": 6,
   "u3-nitration": 6,
   "u3-sulfo": 5,
@@ -108,10 +108,10 @@ export const SECTION_CARD_COUNTS: Readonly<Record<string, number>> = {
   "u6-isomers": 3,
   "u6-solve": 3,
   "u6-rxn-spectra": 2,
+  "u6-ms": 3,
+  "u6-uv": 3,
   "u6-topicity": 3,
   "u6-2d": 4,
-  "u6-uv": 3,
-  "u6-ms": 3,
   "u7-mechanism": 7,
   "u7-naming": 5,
   "u7-grignard": 5,
@@ -206,6 +206,14 @@ export const SECTION_CARD_COUNTS: Readonly<Record<string, number>> = {
   "u10-azo": 5,
   "u10-diazo-route": 5,
   "u10-retro": 8,
+  "u11-acidity": 6,
+  "u11-phenoxide": 4,
+  "u12-da": 10,
+  "u12-22": 6,
+  "u12-electro": 7,
+  "u12-cope": 7,
+  "u12-claisen": 8,
+  "u12-15h": 5,
   "u13-fischer": 8,
   "u13-hemiacetal": 4,
   "u13-anomers": 3,
@@ -218,7 +226,8 @@ export const SECTION_CARD_COUNTS: Readonly<Record<string, number>> = {
   "u13-oxidation": 5,
   "u13-tests": 3,
   "u13-osazone": 4,
-  "u13-periodic": 4
+  "u13-periodic": 4,
+  "u14-orthogonal": 11
 };
 
 export const SECTION_UNIT_LESSONS: Readonly<Record<string, readonly string[]>> = {
@@ -247,12 +256,12 @@ export const SECTION_UNIT_LESSONS: Readonly<Record<string, readonly string[]>> =
     "u1-nbs-practice",
     "u1-mo",
     "u1-da",
+    "u1-ied",
     "u1-dienes",
     "u1-dienophiles",
     "u1-da-predict",
     "u1-da-stereo",
-    "u1-da-3d",
-    "u1-ied"
+    "u1-da-3d"
   ],
   "u2": [
     "u2-induction",
@@ -272,9 +281,9 @@ export const SECTION_UNIT_LESSONS: Readonly<Record<string, readonly string[]>> =
   "u3": [
     "u3-arenium",
     "u3-directing",
+    "u3-hetero-eas",
     "u3-activation",
     "u3-two-groups",
-    "u3-hetero-eas",
     "u3-halo",
     "u3-nitration",
     "u3-sulfo",
@@ -338,10 +347,10 @@ export const SECTION_UNIT_LESSONS: Readonly<Record<string, readonly string[]>> =
     "u6-isomers",
     "u6-solve",
     "u6-rxn-spectra",
-    "u6-topicity",
-    "u6-2d",
+    "u6-ms",
     "u6-uv",
-    "u6-ms"
+    "u6-topicity",
+    "u6-2d"
   ],
   "u7": [
     "u7-mechanism",
@@ -445,6 +454,18 @@ export const SECTION_UNIT_LESSONS: Readonly<Record<string, readonly string[]>> =
     "u10-diazo-route",
     "u10-retro"
   ],
+  "u11": [
+    "u11-acidity",
+    "u11-phenoxide"
+  ],
+  "u12": [
+    "u12-da",
+    "u12-22",
+    "u12-electro",
+    "u12-cope",
+    "u12-claisen",
+    "u12-15h"
+  ],
   "u13": [
     "u13-fischer",
     "u13-hemiacetal",
@@ -459,5 +480,8 @@ export const SECTION_UNIT_LESSONS: Readonly<Record<string, readonly string[]>> =
     "u13-tests",
     "u13-osazone",
     "u13-periodic"
+  ],
+  "u14": [
+    "u14-orthogonal"
   ]
 };

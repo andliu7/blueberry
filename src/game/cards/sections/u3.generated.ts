@@ -154,6 +154,60 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "C triple bond N on the first atom withdraws electrons. Ortho or para attack would put the + next to it, so meta wins."
   },
   {
+    "id": "sec:u3-hetero-eas:rx0",
+    "lesson": "u3-hetero-eas",
+    "kind": "reaction",
+    "front": "Pyrrole, with Br⁺, at C2: what forms?",
+    "back": "Cation, three forms",
+    "why": "Attack at C2 gives a cation with three forms, while C3 gives two.",
+    "fig": 0,
+    "reactants": [
+      "c1cc[nH]c1"
+    ],
+    "products": [
+      "BrC1[CH+]C=CN1"
+    ]
+  },
+  {
+    "id": "sec:u3-hetero-eas:idea:u3-het-why-site",
+    "lesson": "u3-hetero-eas",
+    "kind": "idea",
+    "front": "Pyrrole reacts at C2, because that cation has ____ and attack at C3 gives only two.",
+    "back": "three forms",
+    "why": "Attack at C2 gives a cation with three forms, while C3 gives two."
+  },
+  {
+    "id": "sec:u3-hetero-eas:rx1",
+    "lesson": "u3-hetero-eas",
+    "kind": "reaction",
+    "front": "Pyridine, with Br⁺, at C3: what forms?",
+    "back": "Cation, + never on N",
+    "why": "Attack at C2 gives a cation with three forms, while C3 gives two.",
+    "fig": 1,
+    "reactants": [
+      "c1ccncc1"
+    ],
+    "products": [
+      "BrC1C=NC=C[CH+]1"
+    ]
+  },
+  {
+    "id": "sec:u3-hetero-eas:idea:u3-het-n-form",
+    "lesson": "u3-hetero-eas",
+    "kind": "idea",
+    "front": "Pyrrole's N shares its lone pair, so its form with the + on N keeps ____.",
+    "back": "every atom an octet",
+    "why": "every atom in that form has an octet"
+  },
+  {
+    "id": "sec:u3-hetero-eas:idea:u3-het-pyridine",
+    "lesson": "u3-hetero-eas",
+    "kind": "idea",
+    "front": "Pyridine reacts at C3, the one attack that ____.",
+    "back": "keeps the + off its N",
+    "why": "Only C3 attack keeps the + off pyridine's N, so C3 is the least bad site."
+  },
+  {
     "id": "sec:u3-activation:rx0",
     "lesson": "u3-activation",
     "kind": "reaction",
@@ -255,60 +309,6 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "Spot the slip: Letting the weaker activator decide when two groups disagree.",
     "back": "The stronger activator decides. A lone pair helps the sigma complex more than an alkyl group, so OMe beats CH₃.",
     "why": "OMe beats CH3 because a lone pair helps the sigma complex more than an alkyl group does"
-  },
-  {
-    "id": "sec:u3-hetero-eas:rx0",
-    "lesson": "u3-hetero-eas",
-    "kind": "reaction",
-    "front": "Pyrrole, with Br⁺, at C2: what forms?",
-    "back": "Cation, three forms",
-    "why": "Attack at C2 gives a cation with three forms, while C3 gives two.",
-    "fig": 0,
-    "reactants": [
-      "c1cc[nH]c1"
-    ],
-    "products": [
-      "BrC1[CH+]C=CN1"
-    ]
-  },
-  {
-    "id": "sec:u3-hetero-eas:idea:u3-het-why-site",
-    "lesson": "u3-hetero-eas",
-    "kind": "idea",
-    "front": "Pyrrole reacts at C2, because that cation has ____ and attack at C3 gives only two.",
-    "back": "three forms",
-    "why": "Attack at C2 gives a cation with three forms, while C3 gives two."
-  },
-  {
-    "id": "sec:u3-hetero-eas:rx1",
-    "lesson": "u3-hetero-eas",
-    "kind": "reaction",
-    "front": "Pyridine, with Br⁺, at C3: what forms?",
-    "back": "Cation, + never on N",
-    "why": "Attack at C2 gives a cation with three forms, while C3 gives two.",
-    "fig": 1,
-    "reactants": [
-      "c1ccncc1"
-    ],
-    "products": [
-      "BrC1C=NC=C[CH+]1"
-    ]
-  },
-  {
-    "id": "sec:u3-hetero-eas:idea:u3-het-n-form",
-    "lesson": "u3-hetero-eas",
-    "kind": "idea",
-    "front": "Pyrrole's N shares its lone pair, so its form with the + on N keeps ____.",
-    "back": "every atom an octet",
-    "why": "every atom in that form has an octet"
-  },
-  {
-    "id": "sec:u3-hetero-eas:idea:u3-het-pyridine",
-    "lesson": "u3-hetero-eas",
-    "kind": "idea",
-    "front": "Pyridine reacts at C3, the one attack that ____.",
-    "back": "keeps the + off its N",
-    "why": "Only C3 attack keeps the + off pyridine's N, so C3 is the least bad site."
   },
   {
     "id": "sec:u3-halo:rx0",

@@ -325,6 +325,54 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "The IR can: the O-H band goes and a C=O band appears."
   },
   {
+    "id": "sec:u6-ms:idea:u6-ms-meet-mplus",
+    "lesson": "u6-ms",
+    "kind": "idea",
+    "front": "Knock one electron off the intact molecule and you have the molecular ion. Nothing has broken away, so its m/z is ____.",
+    "back": "the molecular mass",
+    "why": "The molecular ion is the intact molecule with one electron removed, which is why its m/z is the molecular mass."
+  },
+  {
+    "id": "sec:u6-ms:idea:u6-ms-br",
+    "lesson": "u6-ms",
+    "kind": "idea",
+    "front": "Bromine comes as ⁷⁹Br and ⁸¹Br in nearly equal amounts, so one Br gives two molecular ion peaks, two units apart and ____.",
+    "back": "almost the same height",
+    "why": "One Br gives two molecular ion peaks two units apart at nearly the same height, because ⁷⁹Br is about as common as ⁸¹Br."
+  },
+  {
+    "id": "sec:u6-ms:idea:u6-ms-nitrogen",
+    "lesson": "u6-ms",
+    "kind": "idea",
+    "front": "Nitrogen's own mass, 14, is even, but each N brings one extra H into the formula, so one N tips the total to odd. That is the nitrogen rule. An odd molecular ion means ____.",
+    "back": "an odd number of nitrogens",
+    "why": "The nitrogen rule says an odd molecular ion means an odd number of nitrogens. Nitrogen's own mass, 14, is even, but each N brings one extra H to the formula, so one N tips the total to odd."
+  },
+  {
+    "id": "sec:u6-uv:idea:u6-uv-meet",
+    "lesson": "u6-uv",
+    "kind": "idea",
+    "front": "Every pi bond you add to a conjugated system narrows the HOMO-LUMO gap. A narrower gap takes less energy to cross, so the molecule absorbs at a ____.",
+    "back": "longer wavelength",
+    "why": "Each pi bond added to a conjugated system narrows the HOMO-LUMO gap. Less energy then lifts an electron across it, so the absorption moves to longer wavelength."
+  },
+  {
+    "id": "sec:u6-uv:idea:u6-uv-conj-diene",
+    "lesson": "u6-uv",
+    "kind": "idea",
+    "front": "Conjugated pi bonds alternate with single bonds. An sp³ carbon has ____, so one sitting between two pi bonds breaks the overlap and leaves them isolated.",
+    "back": "no p orbital",
+    "why": "Conjugated pi bonds alternate with single bonds. One sp³ carbon in between isolates them, because it has no p orbital to carry the overlap across."
+  },
+  {
+    "id": "sec:u6-uv:slip:u6-uv-ring",
+    "lesson": "u6-uv",
+    "kind": "slip",
+    "front": "Spot the slip: Counting every C=C toward the wavelength.",
+    "back": "Only pi bonds joined in one conjugated system shrink the gap together. An isolated C=C absorbs like a lone alkene, so it adds nothing to the wavelength.",
+    "why": "Counting C=C is not enough. Only pi bonds in one conjugated system shrink the HOMO-LUMO gap, so only they lengthen the wavelength."
+  },
+  {
     "id": "sec:u6-topicity:idea:u6-top-meet",
     "lesson": "u6-topicity",
     "kind": "idea",
@@ -379,53 +427,5 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "Spot the slip: Expecting a C=O carbon in HSQC.",
     "back": "HSQC only sees carbons that carry an H, so a carbon with none never appears there and HMBC has to place it.",
     "why": "A carbon with no H is invisible in HSQC, so HMBC has to place it instead."
-  },
-  {
-    "id": "sec:u6-uv:idea:u6-uv-meet",
-    "lesson": "u6-uv",
-    "kind": "idea",
-    "front": "Every pi bond you add to a conjugated system narrows the HOMO-LUMO gap. A narrower gap takes less energy to cross, so the molecule absorbs at a ____.",
-    "back": "longer wavelength",
-    "why": "Each pi bond added to a conjugated system narrows the HOMO-LUMO gap. Less energy then lifts an electron across it, so the absorption moves to longer wavelength."
-  },
-  {
-    "id": "sec:u6-uv:idea:u6-uv-conj-diene",
-    "lesson": "u6-uv",
-    "kind": "idea",
-    "front": "Conjugated pi bonds alternate with single bonds. An sp³ carbon has ____, so one sitting between two pi bonds breaks the overlap and leaves them isolated.",
-    "back": "no p orbital",
-    "why": "Conjugated pi bonds alternate with single bonds. One sp³ carbon in between isolates them, because it has no p orbital to carry the overlap across."
-  },
-  {
-    "id": "sec:u6-uv:slip:u6-uv-ring",
-    "lesson": "u6-uv",
-    "kind": "slip",
-    "front": "Spot the slip: Counting every C=C toward the wavelength.",
-    "back": "Only pi bonds joined in one conjugated system shrink the gap together. An isolated C=C absorbs like a lone alkene, so it adds nothing to the wavelength.",
-    "why": "Counting C=C is not enough. Only pi bonds in one conjugated system shrink the HOMO-LUMO gap, so only they lengthen the wavelength."
-  },
-  {
-    "id": "sec:u6-ms:idea:u6-ms-meet-mplus",
-    "lesson": "u6-ms",
-    "kind": "idea",
-    "front": "Knock one electron off the intact molecule and you have the molecular ion. Nothing has broken away, so its m/z is ____.",
-    "back": "the molecular mass",
-    "why": "The molecular ion is the intact molecule with one electron removed, which is why its m/z is the molecular mass."
-  },
-  {
-    "id": "sec:u6-ms:idea:u6-ms-br",
-    "lesson": "u6-ms",
-    "kind": "idea",
-    "front": "Bromine comes as ⁷⁹Br and ⁸¹Br in nearly equal amounts, so one Br gives two molecular ion peaks, two units apart and ____.",
-    "back": "almost the same height",
-    "why": "One Br gives two molecular ion peaks two units apart at nearly the same height, because ⁷⁹Br is about as common as ⁸¹Br."
-  },
-  {
-    "id": "sec:u6-ms:idea:u6-ms-nitrogen",
-    "lesson": "u6-ms",
-    "kind": "idea",
-    "front": "Nitrogen's own mass, 14, is even, but each N brings one extra H into the formula, so one N tips the total to odd. That is the nitrogen rule. An odd molecular ion means ____.",
-    "back": "an odd number of nitrogens",
-    "why": "The nitrogen rule says an odd molecular ion means an odd number of nitrogens. Nitrogen's own mass, 14, is even, but each N brings one extra H to the formula, so one N tips the total to odd."
   }
 ];

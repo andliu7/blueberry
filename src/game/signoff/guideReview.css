@@ -1,0 +1,225 @@
+/* The dev-only guide review page (GuideReviewPage.tsx). The guides themselves
+   keep guide.css; this file only lays out the bar, the units and the review
+   boxes. Game tokens only, so light and dark follow the game's own theme. */
+
+/* The student's guide leaves room for the app's side rail. There is no rail here. */
+.ug-overlay.gr {
+  left: 0;
+  /* How tall the bar at the top is; the page measures it (GuideReviewPage.tsx), and a jump stops below it. */
+  --gr-bar: 9rem;
+}
+
+.gr-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--bb-card);
+  border-bottom: 2px solid var(--bb-border);
+}
+.gr-bar__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 0.25rem;
+}
+.gr-bar__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+.gr-bar__count,
+.gr-bar__saved {
+  margin: 0;
+  font-size: 0.875rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+.gr-bar__count {
+  flex: 1 1 14rem;
+  font-variant-numeric: tabular-nums;
+}
+.gr-bar__saved {
+  flex-basis: 100%;
+}
+/* On a phone the bar keeps to what he taps. A save that failed still says so. */
+@media (max-width: 47.99rem) {
+  .gr-bar__saved:not([data-trouble]) {
+    display: none;
+  }
+}
+
+/* Jump links: one row that scrolls sideways, so the bar never eats the page. */
+.gr-units {
+  display: flex;
+  gap: 0.375rem;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 0.25rem 1rem 0.5rem;
+  overflow-x: auto;
+}
+/* With room, every unit shows at once, on a second row if it must. */
+@media (min-width: 48rem) {
+  .gr-units {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+  }
+}
+.gr-unit {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.125rem 0.5rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 12px;
+  background: var(--bb-background);
+  color: var(--bb-foreground);
+  cursor: pointer;
+}
+.gr-unit[data-done] {
+  border-color: transparent;
+  background: var(--good-soft);
+  color: var(--good-ink);
+}
+.gr-unit__name {
+  font-size: 0.875rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.gr-unit__count {
+  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.gr-unit:focus-visible,
+.gr-box__note:focus-visible,
+.gr-box__tick input:focus-visible {
+  outline: 3px solid var(--bb-ring);
+  outline-offset: 2px;
+}
+
+.gr-main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1rem 6rem;
+}
+.gr-unitblock {
+  padding: 1.5rem 0 2rem;
+  border-bottom: 2px solid var(--bb-border);
+  scroll-margin-top: var(--gr-bar);
+}
+.gr-eyebrow {
+  margin: 0;
+  font-size: var(--h-eyebrow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bb-primary-ink);
+}
+.gr-noguide {
+  margin: 0.25rem 0 0.5rem;
+  font-size: var(--h-2);
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+.gr-note {
+  max-width: 38rem;
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--bb-muted-foreground);
+}
+.gr-note--warn {
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  background: var(--warn-soft-solid);
+  color: var(--warn-ink-strong);
+}
+.gr-loading {
+  padding: 2rem 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--bb-muted-foreground);
+}
+
+/* A lesson with its review box: under it on a phone, beside it when there is room. */
+.ug-reviewrow {
+  display: grid;
+  /* minmax(0, ...) lets the column be narrower than its widest drawing name, so a phone never scrolls sideways. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.gr .ug-lesson {
+  scroll-margin-top: calc(var(--gr-bar) + 0.5rem);
+}
+.gr-box {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 0.25rem;
+  padding: 0.5rem 0.875rem 0.875rem;
+  border: 2px solid var(--bb-border);
+  border-radius: 16px;
+  background: var(--bb-card);
+}
+.gr-box[data-reviewed] {
+  border-color: var(--good-ink);
+}
+.gr-box__tick {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  cursor: pointer;
+}
+.gr-box__tick input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--bb-primary);
+}
+.gr-box__label {
+  font-size: 0.875rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.gr-box__note {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--bb-input);
+  border-radius: 12px;
+  background: var(--bb-background);
+  color: var(--bb-foreground);
+  /* 16px, so a phone does not zoom the page when he taps in. */
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+@media (min-width: 60rem) {
+  .ug-reviewrow {
+    grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .gr-box {
+    position: sticky;
+    top: calc(var(--gr-bar) + 0.5rem);
+  }
+  /* The rest of a stage keeps the student's reading width. */
+  .gr .ug-hero,
+  .gr .ug-stage__h,
+  .gr .ug-tip,
+  .gr .ug-check {
+    max-width: 38rem;
+  }
+}

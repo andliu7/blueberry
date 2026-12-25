@@ -12,76 +12,80 @@
  * in one tinted capsule (round 4: a separate disc with the sign on its rim
  * read as a grey smudge with a badge in the dark theme).
  */
-import { doubleBondSide, formulaRuns, stereoShape } from "../onboarding/figures";
+import { formulaRuns } from "../onboarding/figures";
+import { inked, STRUCTURE_FONT, type Inked } from "../onboarding/houseStyle";
 import { withStereoRule } from "../onboarding/stereoRule";
-import type { GuideBond, GuideFigure, GuideLabel } from "./types";
+import type { GuideFigure, GuideLabel } from "./types";
 
-const STROKE = 2.2;
-/** Half the spacing of a chain double bond's two lines. */
-const DOUBLE_HALF = 2.4;
-/** How far a one sided double bond's second line sits from the first (ring or chain). */
-const RING_GAP = 4.6;
 /** Matches HALO in scripts/guide_u1.py: the capsule's half width. */
 const HALO = 9;
 /** Matches SIGN_R in scripts/guide_u1.py, which keeps this circle clear of every bond. */
 const SIGN_R = 6.5;
 
-/**
- * `side` is the chain rule for a double bond the script did not mark `inner`
- * (doubleBondSide in figures.ts): 1 or -1 draws the second line on that side,
- * 0 centres both lines.
- */
-function Bond({ bond, side = 0 }: { readonly bond: GuideBond; readonly side?: 1 | -1 | 0 }) {
-  const { x1, y1, x2, y2 } = bond;
-  const cls = bond.hi === true ? "ug-hi-ink" : undefined;
-  if (bond.stereo !== undefined) {
-    const shape = stereoShape({ x1, y1, x2, y2, stereo: bond.stereo });
-    if (shape.kind === "wedge") {
-      return (
+/** The bonds, at the proportions every structure on the site shares (onboarding/houseStyle.ts). */
+function Bonds({ ink, hi }: { readonly ink: Inked; readonly hi: (bond: number) => boolean }) {
+  const cls = (bond: number | undefined) => (bond !== undefined && hi(bond) ? "ug-hi-ink" : undefined);
+  return (
+    <g strokeWidth={ink.stroke} strokeLinecap="round">
+      {ink.lines.map(([x1, y1, x2, y2], index) => (
+        <line key={`l${index}`} className={cls(ink.bondOf.lines[index])} stroke="currentColor" x1={x1} y1={y1} x2={x2} y2={y2} />
+      ))}
+      {ink.hashes.map(([x1, y1, x2, y2], index) => (
+        <line key={`h${index}`} className={cls(ink.bondOf.hashes[index])} stroke="currentColor" strokeLinecap="butt" x1={x1} y1={y1} x2={x2} y2={y2} />
+      ))}
+      {ink.wedges.map((wedge, index) => (
         <polygon
-          className={cls}
-          points={shape.points.map(([x, y]) => `${x},${y}`).join(" ")}
+          key={`w${index}`}
+          className={cls(ink.bondOf.wedges[index])}
+          points={wedge.map(([x, y]) => `${x},${y}`).join(" ")}
           fill="currentColor"
           stroke="currentColor"
-          strokeWidth={0.8}
+          strokeWidth={ink.stroke * 0.4}
           strokeLinejoin="round"
         />
-      );
-    }
-    return (
-      <g className={cls} stroke="currentColor" strokeWidth={1.7} strokeLinecap="round">
-        {shape.rungs.map(([ax, ay, bx, by], index) => (
-          <line key={index} x1={ax} y1={ay} x2={bx} y2={by} />
-        ))}
-      </g>
-    );
-  }
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const length = Math.hypot(dx, dy) || 1;
-  // The left normal, which the second (and third) line is offset along.
-  const nx = -dy / length;
-  const ny = dx / length;
-  const lines: [number, number, number, number][] = [];
-  const inner = bond.inner ?? (side === 0 ? undefined : side);
-  if (bond.order === 2 && inner !== undefined) {
-    // One line where a single bond would be, a shorter one inside the ring or
-    // on the inner side of the chain's angle (owner, 20 Oct).
-    const o = RING_GAP * inner;
-    const trim = 0.16;
-    lines.push([x1, y1, x2, y2]);
-    lines.push([x1 + dx * trim + nx * o, y1 + dy * trim + ny * o, x2 - dx * trim + nx * o, y2 - dy * trim + ny * o]);
-  } else {
-    const offsets = bond.order === 2 ? [DOUBLE_HALF, -DOUBLE_HALF] : bond.order === 3 ? [RING_GAP, 0, -RING_GAP] : [0];
-    for (const o of offsets) lines.push([x1 + nx * o, y1 + ny * o, x2 + nx * o, y2 + ny * o]);
-  }
-  return (
-    <g className={cls} stroke="currentColor" strokeWidth={STROKE} strokeLinecap="round">
-      {lines.map(([ax, ay, bx, by], index) => (
-        <line key={index} x1={ax} y1={ay} x2={bx} y2={by} />
       ))}
     </g>
   );
+}
+
+/** A charge on a lettered atom (an O minus), and the electrons that go with it. */
+function Marks({ ink }: { readonly ink: Inked }) {
+  return (
+    <>
+      {ink.signs.map((sign, index) => (
+        <path
+          key={`s${index}`}
+          d={`M ${sign.x - sign.arm} ${sign.y} H ${sign.x + sign.arm}${sign.t === "+" ? ` M ${sign.x} ${sign.y - sign.arm} V ${sign.y + sign.arm}` : ""}`}
+          stroke="currentColor"
+          strokeWidth={ink.stroke}
+          strokeLinecap="round"
+        />
+      ))}
+      {ink.dots.map(([x, y], index) => (
+        <circle key={`d${index}`} data-electron cx={x} cy={y} r={ink.dotRadius} fill="currentColor" />
+      ))}
+    </>
+  );
+}
+
+interface Spot {
+  readonly x: number;
+  readonly y: number;
+}
+
+/**
+ * A carbanion's lone pair: two dots side by side between the carbon and its
+ * minus sign. A carbon written as a letter (the methyl anion, drawn with every
+ * H) has no room there, so its pair takes the open side opposite, as `lettered`.
+ */
+function CarbanionPair({ carbon, sign, lettered }: { readonly carbon: Spot; readonly sign: Spot; readonly lettered: boolean }) {
+  const away = Math.hypot(sign.x - carbon.x, sign.y - carbon.y) || 1;
+  const ux = ((sign.x - carbon.x) / away) * (lettered ? -1 : 1);
+  const out = lettered ? 9.5 : 5;
+  const uy = (sign.y - carbon.y) / away;
+  return [2.3, -2.3].map((side) => (
+    <circle key={side} data-electron cx={carbon.x + ux * out - uy * side} cy={carbon.y + uy * out + ux * side} r={1.4} fill="currentColor" />
+  ));
 }
 
 function Label({ label }: { readonly label: GuideLabel }) {
@@ -94,7 +98,8 @@ function Label({ label }: { readonly label: GuideLabel }) {
       y={label.y}
       textAnchor={label.anchor ?? "middle"}
       fontSize={size}
-      fontWeight={800}
+      fontFamily={STRUCTURE_FONT}
+      fontWeight={label.hi === true ? 700 : 400}
       fill="currentColor"
     >
       {formulaRuns(label.t).map((run, index) => {
@@ -134,6 +139,7 @@ function Sign({ x, y, t }: { readonly x: number; readonly y: number; readonly t:
 export function GuideMol({ figure: authored }: { readonly figure: GuideFigure }) {
   // The owner's stereo rule: no wedge or dash ends on an H; it sits on a heavy substituent instead (stereoRule.ts).
   const figure = withStereoRule(authored);
+  const ink = inked(authored);
   return (
     <svg className="ug-mol__svg" viewBox={`0 0 ${figure.w} ${figure.h}`} fill="none" aria-hidden focusable="false">
       {/* The script writes halos and signs in step, one pair per charged carbon,
@@ -144,12 +150,17 @@ export function GuideMol({ figure: authored }: { readonly figure: GuideFigure })
           <line key={`h${index}`} className="ug-halo" x1={halo.x} y1={halo.y} x2={sign.x} y2={sign.y} strokeWidth={HALO * 2} strokeLinecap="round" />
         );
       })}
-      {figure.bonds.map((bond, index, bonds) => (
-        <Bond key={`b${index}`} bond={bond} side={bond.order === 2 && bond.inner === undefined ? doubleBondSide(bonds, index) : 0} />
-      ))}
-      {(figure.labels ?? []).map((label, index) => (
+      {ink === null ? null : <Bonds ink={ink} hi={(bond) => figure.bonds[bond]?.hi === true} />}
+      {(ink?.labels ?? figure.labels ?? []).map((label, index) => (
         <Label key={`l${index}`} label={label} />
       ))}
+      {ink === null ? null : <Marks ink={ink} />}
+      {(figure.signs ?? []).map((sign, index) => {
+        const carbon = figure.halos?.[index];
+        if (sign.t !== "−" || carbon === undefined) return null;
+        const lettered = (figure.labels ?? []).some((label) => label.t === "C" && Math.hypot(label.x - carbon.x, label.y - carbon.y) < 7);
+        return <CarbanionPair key={`p${index}`} carbon={carbon} sign={sign} lettered={lettered} />;
+      })}
       {(figure.signs ?? []).map((sign, index) => (
         <Sign key={`s${index}`} x={sign.x} y={sign.y} t={sign.t} />
       ))}

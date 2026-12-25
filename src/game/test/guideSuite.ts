@@ -10,7 +10,8 @@
  *     checkpoint, a drawn example for every lesson and nothing else.
  *  2. No new chemistry: every idea quotes, word for word, a question in its
  *     own lesson (a pool entry's explanation or correct option, a lesson
- *     MCQ's correct option, or the sort ladder the lesson plays); every
+ *     MCQ's correct option, the sort ladder, arrow drill or fill-the-blank
+ *     route the lesson plays); every
  *     mistake and caption quotes the unit.
  *  3. Every structure parses in RDKit, every charge sign clears every bond,
  *     and the drawings file is byte for byte what the unit's script derives.
@@ -27,8 +28,10 @@ import { describe, expect, it } from "vitest";
 
 import { sortContentById } from "../beats/sort/ladders";
 import { LADDER_FOR_NODE, lessonMcqBeats } from "../beats/template";
+import { synthesisGapsForNode } from "../beats/synthesis/corpus";
 import type { UnitPools } from "../content/u1/types";
 import { PATHWAY_UNITS } from "../demo/pathwayMap";
+import { TRAINER_REACTIONS } from "../demo/reactions";
 import { hasUnitGuide, loadUnitGuide, unitGuideFor } from "../guide";
 import { stageCount, UnitGuidePage } from "../guide/UnitGuide";
 import type { LessonDoor, UnitGuide } from "../guide/types";
@@ -71,6 +74,13 @@ export function describeUnitGuide({ unitId, guide, pools, script, minStructures 
     // A node whose lesson plays a LADDER_FOR_NODE sort ladder: its brief and each card's why.
     const ladder = LADDER_FOR_NODE[node] === source ? sortContentById(source) : undefined;
     if (ladder !== undefined) parts.push(ladder.beat.brief ?? "", ...ladder.beat.items.flatMap((item) => [item.label, item.why ?? ""]));
+    // A node that plays an arrow drill (Unit 11's phenoxide): the lines the drill shows before and after it.
+    const played = unit.nodes.find((entry) => entry.id === node)?.playable;
+    const drill = played?.kind === "reaction" && played.id === source ? TRAINER_REACTIONS.find((entry) => entry.id === source) : undefined;
+    if (drill !== undefined) parts.push(drill.brief, drill.successLine);
+    // A node that plays fill-the-blank routes (Unit 14): the route's brief, its step notes and its why.
+    const route = synthesisGapsForNode(node).find((entry) => entry.id === source);
+    if (route !== undefined) parts.push(route.brief ?? "", route.why, ...route.steps.map((step) => step.note ?? ""));
     return parts.length === 0 ? null : parts.join(" | ");
   };
   const quotedIn = (node: string, source: string, quote: string) => quotable(node, source)?.includes(quote) ?? false;

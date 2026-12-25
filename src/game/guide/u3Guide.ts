@@ -90,6 +90,30 @@ const STAGES: readonly GuideStage[] = [
         },
       },
       {
+        node: "u3-hetero-eas",
+        ideas: [
+          {
+            text: "Pyrrole reacts at C2, because that cation has three forms and attack at C3 gives only two.",
+            mark: "three forms",
+            source: "u3-het-why-site",
+            quote: "Attack at C2 gives a cation with three forms, while C3 gives two.",
+          },
+          {
+            text: "Pyrrole's N shares its lone pair, so its form with the + on N keeps every atom an octet.",
+            mark: "every atom an octet",
+            source: "u3-het-n-form",
+            quote: "every atom in that form has an octet",
+          },
+          {
+            text: "Pyridine reacts at C3, the one attack that keeps the + off its N.",
+            mark: "keeps the + off its N",
+            source: "u3-het-pyridine",
+            quote: "Only C3 attack keeps the + off pyridine's N, so C3 is the least bad site.",
+          },
+        ],
+        example: { source: "u3-het-why-site", quote: "Attack at C2 gives a cation with three forms, while C3 gives two." },
+      },
+      {
         node: "u3-activation",
         ideas: [
           {
@@ -142,30 +166,6 @@ const STAGES: readonly GuideStage[] = [
           source: "u3-two-alkyl-halo",
           quote: "When two groups disagree, the group in the faster tier wins, because it lowers the barrier to its own sites the most.",
         },
-      },
-      {
-        node: "u3-hetero-eas",
-        ideas: [
-          {
-            text: "Pyrrole reacts at C2, because that cation has three forms and attack at C3 gives only two.",
-            mark: "three forms",
-            source: "u3-het-why-site",
-            quote: "Attack at C2 gives a cation with three forms, while C3 gives two.",
-          },
-          {
-            text: "Pyrrole's N shares its lone pair, so its form with the + on N keeps every atom an octet.",
-            mark: "every atom an octet",
-            source: "u3-het-n-form",
-            quote: "every atom in that form has an octet",
-          },
-          {
-            text: "Pyridine reacts at C3, the one attack that keeps the + off its N.",
-            mark: "keeps the + off its N",
-            source: "u3-het-pyridine",
-            quote: "Only C3 attack keeps the + off pyridine's N, so C3 is the least bad site.",
-          },
-        ],
-        example: { source: "u3-het-why-site", quote: "Attack at C2 gives a cation with three forms, while C3 gives two." },
       },
     ],
     mistakes: [

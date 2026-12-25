@@ -5,9 +5,13 @@
  *
  * Unit 0's guide (u0Guide.ts) is the u0 row, opened from the Unit 0 story.
  *
+ * Unit 15 has no row: none of its nodes has a question yet, and a guide may
+ * only quote questions. test/guideCoverage.test.ts fails when a lesson a
+ * student can play is missing from its unit's guide.
+ *
  * Two kinds of row, on purpose:
  *   - GUIDES, Units 0 and 1, ship with the path, as they always have;
- *   - LATER, Units 2 to 10, are each fetched the first time a student
+ *   - LATER, Units 2 to 14, are each fetched the first time a student
  *     opens that unit's guide. The game's first load sits at its 400 KB
  *     budget, and these guides are mostly drawing data, so a static import
  *     here would put all of them on every first load. A dynamic import()
@@ -34,7 +38,10 @@ const LATER: Readonly<Record<string, () => Promise<UnitGuide>>> = {
   u8: () => import("./u8Guide").then((m) => m.U8_GUIDE),
   u9: () => import("./u9Guide").then((m) => m.U9_GUIDE),
   u10: () => import("./u10Guide").then((m) => m.U10_GUIDE),
+  u11: () => import("./u11Guide").then((m) => m.U11_GUIDE),
+  u12: () => import("./u12Guide").then((m) => m.U12_GUIDE),
   u13: () => import("./u13Guide").then((m) => m.U13_GUIDE),
+  u14: () => import("./u14Guide").then((m) => m.U14_GUIDE),
 };
 
 /** The LATER guides already fetched, so a second open is instant. */

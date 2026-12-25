@@ -13,7 +13,7 @@ import type { Card } from "../types";
 import { hrefForTab } from "../../app/routes";
 
 /** Units with a guidebook, so with premade decks (scripts/section_decks.py). */
-export const SECTION_DECK_UNITS: ReadonlySet<string> = new Set(["u0", "u1", "u2", "u3", "u4", "u5", "u6", "u7", "u8", "u9", "u10", "u13"]);
+export const SECTION_DECK_UNITS: ReadonlySet<string> = new Set(["u0", "u1", "u2", "u3", "u4", "u5", "u6", "u7", "u8", "u9", "u10", "u11", "u12", "u13", "u14"]);
 
 export function sectionDeckId(unitId: string, key: string): string {
   return `section-${unitId}-${key}`;
@@ -21,6 +21,11 @@ export function sectionDeckId(unitId: string, key: string): string {
 
 export function sectionDeckHref(unitId: string, key: string, mode?: string): string {
   return mode === undefined ? hrefForTab("cards", "section", unitId, key) : hrefForTab("cards", "section", unitId, key, mode);
+}
+
+/** The path, opened at one section's flashcards key: where "Back to the path" goes. */
+export function sectionOnPathHref(unitId: string, section: string): string {
+  return `${hrefForTab("pathway")}?unit=${encodeURIComponent(unitId)}&section=${encodeURIComponent(section)}`;
 }
 
 /** The deck a Cards tab route names (route.rest after the tab), or null. */

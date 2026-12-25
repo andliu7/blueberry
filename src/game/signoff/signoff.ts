@@ -150,41 +150,57 @@ export type FetchLike = (input: string, init?: { method?: string; headers?: Reco
 
 export type SavedTo = "file" | "browser" | "nowhere";
 
-function readBrowser(storage: SaveStorage | null): Verdicts {
-  if (storage === null) return {};
-  try {
-    const raw = storage.getItem(SIGNOFF_STORAGE_KEY);
-    return raw === null ? {} : parseVerdicts(JSON.parse(raw));
-  } catch {
-    return {};
-  }
+/** Where one review page keeps its table: the dev server address, and the browser key it falls back to. */
+export interface ReviewStore<T> {
+  readonly endpoint: string;
+  readonly storageKey: string;
+  /** Reads the table from untrusted JSON, dropping bad rows. */
+  readonly parse: (raw: unknown) => T;
 }
 
-/** The file when the dev server answers, else the browser copy. */
-export async function loadVerdicts(fetcher: FetchLike, storage: SaveStorage | null): Promise<{ verdicts: Verdicts; from: SavedTo }> {
+const UNIT1_STORE: ReviewStore<Verdicts> = { endpoint: SIGNOFF_ENDPOINT, storageKey: SIGNOFF_STORAGE_KEY, parse: parseVerdicts };
+
+/** The file when the dev server answers, else the browser copy. Shared with the guide review page. */
+export async function loadTable<T>(store: ReviewStore<T>, fetcher: FetchLike, storage: SaveStorage | null): Promise<{ table: T; from: SavedTo }> {
   try {
-    const response = await fetcher(SIGNOFF_ENDPOINT);
-    if (response.ok) return { verdicts: parseVerdicts(await response.json()), from: "file" };
+    const response = await fetcher(store.endpoint);
+    if (response.ok) return { table: store.parse(await response.json()), from: "file" };
   } catch {
     // The dev server is not answering: fall through to the browser copy.
   }
-  return { verdicts: readBrowser(storage), from: storage === null ? "nowhere" : "browser" };
+  let table = store.parse({});
+  try {
+    const raw = storage?.getItem(store.storageKey) ?? null;
+    if (raw !== null) table = store.parse(JSON.parse(raw));
+  } catch {
+    // A blocked or broken browser copy: start from nothing.
+  }
+  return { table, from: storage === null ? "nowhere" : "browser" };
 }
 
 /** Writes the whole table to the file; only if that fails, to the browser. Says where it landed. */
-export async function saveVerdicts(verdicts: Verdicts, fetcher: FetchLike, storage: SaveStorage | null): Promise<SavedTo> {
-  const body = JSON.stringify(verdicts);
+export async function saveTable<T>(store: ReviewStore<T>, table: T, fetcher: FetchLike, storage: SaveStorage | null): Promise<SavedTo> {
+  const body = JSON.stringify(table);
   try {
-    const response = await fetcher(SIGNOFF_ENDPOINT, { method: "PUT", headers: { "content-type": "application/json" }, body });
+    const response = await fetcher(store.endpoint, { method: "PUT", headers: { "content-type": "application/json" }, body });
     if (response.ok) return "file";
   } catch {
     // Fall through to the browser copy.
   }
   if (storage === null) return "nowhere";
   try {
-    storage.setItem(SIGNOFF_STORAGE_KEY, body);
+    storage.setItem(store.storageKey, body);
     return "browser";
   } catch {
     return "nowhere";
   }
+}
+
+export async function loadVerdicts(fetcher: FetchLike, storage: SaveStorage | null): Promise<{ verdicts: Verdicts; from: SavedTo }> {
+  const { table, from } = await loadTable(UNIT1_STORE, fetcher, storage);
+  return { verdicts: table, from };
+}
+
+export function saveVerdicts(verdicts: Verdicts, fetcher: FetchLike, storage: SaveStorage | null): Promise<SavedTo> {
+  return saveTable(UNIT1_STORE, verdicts, fetcher, storage);
 }

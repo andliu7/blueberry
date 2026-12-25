@@ -82,6 +82,7 @@
   flex-direction: column;
   padding-left: 0.5rem;
   font-size: 0.875rem;
+  font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.25;
   color: var(--bb-foreground);

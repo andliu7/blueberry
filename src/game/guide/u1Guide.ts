@@ -404,6 +404,24 @@ const STAGES: readonly GuideStage[] = [
         example: { source: "u1-cd-da-draw-acrolein", quote: "The new C=C goes where the diene's single bond was" },
       },
       {
+        node: "u1-ied",
+        ideas: [
+          {
+            text: "Inverse demand swaps the roles. Because the groups have swapped partners, the electron-rich alkene donates and the diene accepts.",
+            mark: "the diene accepts",
+            source: "mcq-ied-roles",
+            quote: "alkene HOMO to diene LUMO. That is inverse demand.",
+          },
+          {
+            text: "Donating groups raise the diene's HOMO, and withdrawing groups lower the dienophile's LUMO. Swap each group onto the other partner and a different gap closes. Now the alkene's HOMO feeds the diene's LUMO.",
+            mark: "the alkene's HOMO feeds the diene's LUMO",
+            source: "mcq-ied-roles",
+            quote: "Swap them and a different gap closes: alkene HOMO to diene LUMO",
+          },
+        ],
+        example: { source: "u1-cd-phile-ether-role", quote: "a vinyl ether is electron-rich and a poor normal-demand dienophile" },
+      },
+      {
         node: "u1-dienes",
         // The bridged-product idea moved to u1-da-stereo with its drawing (24 Oct, audit 23 Oct close behind).
         ideas: [
@@ -504,24 +522,6 @@ const STAGES: readonly GuideStage[] = [
           },
         ],
         example: { source: "u1-cd-3d-trans-racemate", quote: "A racemate is an equal mix of two mirror-image molecules. A chiral product from achiral starting materials forms as one." },
-      },
-      {
-        node: "u1-ied",
-        ideas: [
-          {
-            text: "Inverse demand swaps the roles. Because the groups have swapped partners, the electron-rich alkene donates and the diene accepts.",
-            mark: "the diene accepts",
-            source: "mcq-ied-roles",
-            quote: "alkene HOMO to diene LUMO. That is inverse demand.",
-          },
-          {
-            text: "Donating groups raise the diene's HOMO, and withdrawing groups lower the dienophile's LUMO. Swap each group onto the other partner and a different gap closes. Now the alkene's HOMO feeds the diene's LUMO.",
-            mark: "the alkene's HOMO feeds the diene's LUMO",
-            source: "mcq-ied-roles",
-            quote: "Swap them and a different gap closes: alkene HOMO to diene LUMO",
-          },
-        ],
-        example: { source: "u1-cd-phile-ether-role", quote: "a vinyl ether is electron-rich and a poor normal-demand dienophile" },
       },
     ],
     mistakes: [

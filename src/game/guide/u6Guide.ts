@@ -416,6 +416,58 @@ const STAGES: readonly GuideStage[] = [
     checkpoint: null,
     lessons: [
       {
+        node: "u6-ms",
+        ideas: [
+          {
+            text: "Knock one electron off the intact molecule and you have the molecular ion. Nothing has broken away, so its m/z is the molecular mass.",
+            mark: "the molecular mass",
+            source: "u6-ms-meet-mplus",
+            quote: "The molecular ion is the intact molecule with one electron removed, which is why its m/z is the molecular mass.",
+          },
+          {
+            text: "Bromine comes as ⁷⁹Br and ⁸¹Br in nearly equal amounts, so one Br gives two molecular ion peaks, two units apart and almost the same height.",
+            mark: "almost the same height",
+            source: "u6-ms-br",
+            quote: "One Br gives two molecular ion peaks two units apart at nearly the same height, because ⁷⁹Br is about as common as ⁸¹Br.",
+          },
+          {
+            text: "Because about three quarters of chlorine is ³⁵Cl and a quarter is ³⁷Cl, a compound with one Cl shows an M+2 peak about a third the height of M.",
+            source: "u6-ms-cl",
+            quote: "One Cl gives an M+2 peak about a third the height of M, since ³⁵Cl is about three quarters of chlorine and ³⁷Cl a quarter.",
+          },
+          {
+            text: "Nitrogen's own mass, 14, is even, but each N brings one extra H into the formula, so one N tips the total to odd. That is the nitrogen rule. An odd molecular ion means an odd number of nitrogens.",
+            mark: "an odd number of nitrogens",
+            source: "u6-ms-nitrogen",
+            quote: "The nitrogen rule says an odd molecular ion means an odd number of nitrogens. Nitrogen's own mass, 14, is even, but each N brings one extra H to the formula, so one N tips the total to odd.",
+          },
+        ],
+        example: { source: "u6-ms-br", quote: "One Br gives two molecular ion peaks two units apart at nearly the same height, because ⁷⁹Br is about as common as ⁸¹Br." },
+      },
+      {
+        node: "u6-uv",
+        ideas: [
+          {
+            text: "Every pi bond you add to a conjugated system narrows the HOMO-LUMO gap. A narrower gap takes less energy to cross, so the molecule absorbs at a longer wavelength.",
+            mark: "longer wavelength",
+            source: "u6-uv-meet",
+            quote: "Each pi bond added to a conjugated system narrows the HOMO-LUMO gap. Less energy then lifts an electron across it, so the absorption moves to longer wavelength.",
+          },
+          {
+            text: "Conjugated pi bonds alternate with single bonds. An sp³ carbon has no p orbital, so one sitting between two pi bonds breaks the overlap and leaves them isolated.",
+            mark: "no p orbital",
+            source: "u6-uv-conj-diene",
+            quote: "Conjugated pi bonds alternate with single bonds. One sp³ carbon in between isolates them, because it has no p orbital to carry the overlap across.",
+          },
+          {
+            text: "A C=O's pi bond is built from p orbitals, the same as a C=C's, which lets it join a conjugated system when only one single bond separates it from the next pi bond.",
+            source: "u6-uv-enone",
+            quote: "it conjugates like a C=C does when only one single bond separates it from the next pi bond",
+          },
+        ],
+        example: { source: "u6-uv-not", quote: "Look between the pi bonds. A single bond alone lets them conjugate, while an sp³ carbon isolates them" },
+      },
+      {
         node: "u6-topicity",
         ideas: [
           {
@@ -459,58 +511,6 @@ const STAGES: readonly GuideStage[] = [
           },
         ],
         example: { source: "u6-2d-hsqc-count", quote: "HSQC links each H to the carbon it sits on, which is why carbons without H are missing." },
-      },
-      {
-        node: "u6-uv",
-        ideas: [
-          {
-            text: "Every pi bond you add to a conjugated system narrows the HOMO-LUMO gap. A narrower gap takes less energy to cross, so the molecule absorbs at a longer wavelength.",
-            mark: "longer wavelength",
-            source: "u6-uv-meet",
-            quote: "Each pi bond added to a conjugated system narrows the HOMO-LUMO gap. Less energy then lifts an electron across it, so the absorption moves to longer wavelength.",
-          },
-          {
-            text: "Conjugated pi bonds alternate with single bonds. An sp³ carbon has no p orbital, so one sitting between two pi bonds breaks the overlap and leaves them isolated.",
-            mark: "no p orbital",
-            source: "u6-uv-conj-diene",
-            quote: "Conjugated pi bonds alternate with single bonds. One sp³ carbon in between isolates them, because it has no p orbital to carry the overlap across.",
-          },
-          {
-            text: "A C=O's pi bond is built from p orbitals, the same as a C=C's, which lets it join a conjugated system when only one single bond separates it from the next pi bond.",
-            source: "u6-uv-enone",
-            quote: "it conjugates like a C=C does when only one single bond separates it from the next pi bond",
-          },
-        ],
-        example: { source: "u6-uv-not", quote: "Look between the pi bonds. A single bond alone lets them conjugate, while an sp³ carbon isolates them" },
-      },
-      {
-        node: "u6-ms",
-        ideas: [
-          {
-            text: "Knock one electron off the intact molecule and you have the molecular ion. Nothing has broken away, so its m/z is the molecular mass.",
-            mark: "the molecular mass",
-            source: "u6-ms-meet-mplus",
-            quote: "The molecular ion is the intact molecule with one electron removed, which is why its m/z is the molecular mass.",
-          },
-          {
-            text: "Bromine comes as ⁷⁹Br and ⁸¹Br in nearly equal amounts, so one Br gives two molecular ion peaks, two units apart and almost the same height.",
-            mark: "almost the same height",
-            source: "u6-ms-br",
-            quote: "One Br gives two molecular ion peaks two units apart at nearly the same height, because ⁷⁹Br is about as common as ⁸¹Br.",
-          },
-          {
-            text: "Because about three quarters of chlorine is ³⁵Cl and a quarter is ³⁷Cl, a compound with one Cl shows an M+2 peak about a third the height of M.",
-            source: "u6-ms-cl",
-            quote: "One Cl gives an M+2 peak about a third the height of M, since ³⁵Cl is about three quarters of chlorine and ³⁷Cl a quarter.",
-          },
-          {
-            text: "Nitrogen's own mass, 14, is even, but each N brings one extra H into the formula, so one N tips the total to odd. That is the nitrogen rule. An odd molecular ion means an odd number of nitrogens.",
-            mark: "an odd number of nitrogens",
-            source: "u6-ms-nitrogen",
-            quote: "The nitrogen rule says an odd molecular ion means an odd number of nitrogens. Nitrogen's own mass, 14, is even, but each N brings one extra H to the formula, so one N tips the total to odd.",
-          },
-        ],
-        example: { source: "u6-ms-br", quote: "One Br gives two molecular ion peaks two units apart at nearly the same height, because ⁷⁹Br is about as common as ⁸¹Br." },
       },
     ],
     mistakes: [

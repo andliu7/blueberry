@@ -1,7 +1,7 @@
 """
 Premade flashcards for every section of the path, built from the unit guidebooks.
 
-    python scripts/section_decks.py          writes src/game/cards/sections/u0..u10 and u13 .generated.ts and index.generated.ts
+    python scripts/section_decks.py          writes src/game/cards/sections/u0..u14 .generated.ts and index.generated.ts
     python scripts/section_decks.py --check  rebuilds them in memory and fails if a file on disk differs
 
 WHERE THE CARDS COME FROM. Nothing here is new chemistry. Every card is cut
@@ -45,8 +45,9 @@ from rdkit import Chem
 ROOT = Path(__file__).resolve().parent.parent
 GUIDE_DIR = ROOT / "src" / "game" / "guide"
 CONTENT_DIR = ROOT / "src" / "game" / "content"
+QUESTION_FILES = [ROOT / "src" / "game" / "beats" / "mcq" / "content.ts", ROOT / "src" / "game" / "beats" / "synthesis" / "corpus.ts"]
 OUT_DIR = ROOT / "src" / "game" / "cards" / "sections"
-UNITS = [f"u{n}" for n in range(11)] + ["u13"]  # 10 Dec 2026 (orgo2-dec04, units-10-13): Unit 13 has a guide now
+UNITS = [f"u{n}" for n in range(15)]  # 25 Dec 2026: every unit with a guide, which is all but Unit 15
 
 FIELD = re.compile(r'^\s*(\w+):\s*"((?:[^"\\]|\\.)*)",?\s*$')
 # A pool beat names its id, then its node, in both the JSON pools and Unit 1's TS specs.
@@ -134,6 +135,12 @@ def entry_nodes() -> dict[str, str]:
     for path in sorted(CONTENT_DIR.rglob("*.ts")):
         for m in ENTRY_NODE.finditer(path.read_text(encoding="utf-8")):
             found.setdefault(m.group(1), m.group(2))
+    # Units 11 and 14 have no content folder. Their lessons play questions kept with the lesson code,
+    # so their slips are matched there. Only those two units, so no other deck changes.
+    for path in QUESTION_FILES:
+        for m in ENTRY_NODE.finditer(path.read_text(encoding="utf-8")):
+            if m.group(2).split("-")[0] in ("u11", "u14"):
+                found.setdefault(m.group(1), m.group(2))
     return found
 
 
@@ -256,8 +263,12 @@ def build_unit(unit: str, nodes_of: dict[str, str]) -> tuple[list[dict], list[st
             if at < len(ideas):
                 add(ideas[at])
         for slip in slips[node]:
+            ident = f"sec:{node}:slip:{slip['source']}"
+            while ident in taken:
+                ident += "+"
+            taken.add(ident)
             add({
-                "id": f"sec:{node}:slip:{slip['source']}",
+                "id": ident,
                 "lesson": node,
                 "kind": "slip",
                 "front": f"Spot the slip: {slip['mistake']}",

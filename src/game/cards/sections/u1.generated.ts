@@ -448,6 +448,22 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "why": "A filled orbital meets an empty one, the diene's HOMO and the dienophile's LUMO."
   },
   {
+    "id": "sec:u1-ied:idea:mcq-ied-roles",
+    "lesson": "u1-ied",
+    "kind": "idea",
+    "front": "Inverse demand swaps the roles. Because the groups have swapped partners, the electron-rich alkene donates and ____.",
+    "back": "the diene accepts",
+    "why": "alkene HOMO to diene LUMO. That is inverse demand."
+  },
+  {
+    "id": "sec:u1-ied:idea:mcq-ied-roles+",
+    "lesson": "u1-ied",
+    "kind": "idea",
+    "front": "Donating groups raise the diene's HOMO, and withdrawing groups lower the dienophile's LUMO. Swap each group onto the other partner and a different gap closes. Now ____.",
+    "back": "the alkene's HOMO feeds the diene's LUMO",
+    "why": "Swap them and a different gap closes: alkene HOMO to diene LUMO"
+  },
+  {
     "id": "sec:u1-dienes:rx0",
     "lesson": "u1-dienes",
     "kind": "reaction",
@@ -621,21 +637,5 @@ export const SECTION_CARDS: readonly SectionCardSeed[] = [
     "front": "In a norbornene, exo points toward the CH₂ bridge and endo sits under the C=C bridge, so ____",
     "back": "each label names one face of the ring.",
     "why": "In a norbornene, exo is syn to the CH2 bridge, endo is under the C=C bridge."
-  },
-  {
-    "id": "sec:u1-ied:idea:mcq-ied-roles",
-    "lesson": "u1-ied",
-    "kind": "idea",
-    "front": "Inverse demand swaps the roles. Because the groups have swapped partners, the electron-rich alkene donates and ____.",
-    "back": "the diene accepts",
-    "why": "alkene HOMO to diene LUMO. That is inverse demand."
-  },
-  {
-    "id": "sec:u1-ied:idea:mcq-ied-roles+",
-    "lesson": "u1-ied",
-    "kind": "idea",
-    "front": "Donating groups raise the diene's HOMO, and withdrawing groups lower the dienophile's LUMO. Swap each group onto the other partner and a different gap closes. Now ____.",
-    "back": "the alkene's HOMO feeds the diene's LUMO",
-    "why": "Swap them and a different gap closes: alkene HOMO to diene LUMO"
   }
 ];

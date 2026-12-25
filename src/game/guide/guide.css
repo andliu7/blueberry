@@ -128,6 +128,7 @@
 .ug-bar__label {
   flex: 1;
   min-width: 0;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--h-eyebrow);
   letter-spacing: 0.08em;
@@ -136,6 +137,7 @@
 }
 .ug-bar__count {
   flex: none;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
@@ -160,6 +162,7 @@
 }
 .ug-title {
   margin: 0 0 0.5rem;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: var(--h-display);
   line-height: 1.1;
@@ -179,6 +182,7 @@
   align-items: center;
   min-height: 44px;
   margin-top: 0.25rem;
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--bb-primary);
   text-decoration: underline;
@@ -202,6 +206,7 @@
   flex-direction: column;
 }
 .ug-next__eyebrow {
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--h-eyebrow);
   letter-spacing: 0.08em;
@@ -209,6 +214,7 @@
   color: var(--bb-primary-ink);
 }
 .ug-next__title {
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 1rem;
   line-height: 1.25;
@@ -221,6 +227,7 @@
   margin: 0.625rem 0 0;
   padding: 0.125rem 0.625rem;
   border-radius: 999px;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.8125rem;
   background: var(--warn-soft-solid);
@@ -272,6 +279,7 @@
 }
 .ug-toc__eyebrow {
   grid-area: eyebrow;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -280,6 +288,7 @@
 }
 .ug-toc__count {
   grid-area: count;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
@@ -287,6 +296,7 @@
 }
 .ug-toc__title {
   grid-area: title;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.9375rem;
   line-height: 1.25;
@@ -326,6 +336,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--h-eyebrow);
   letter-spacing: 0.08em;
@@ -335,6 +346,7 @@
 .ug-tag {
   padding: 0 0.5rem;
   border-radius: 999px;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.75rem;
   letter-spacing: 0.04em;
@@ -350,12 +362,14 @@
   color: var(--bb-muted-foreground);
 }
 .ug-stage__title {
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: var(--h-2);
   line-height: 1.2;
 }
 .ug-stage__count {
   flex: none;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
@@ -422,6 +436,7 @@
   flex: 1;
   min-width: 0;
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--h-3);
   line-height: 1.25;
@@ -460,11 +475,13 @@
 /* The one line to remember, its key words in the brand colour. */
 .ug-key {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
   line-height: 1.45;
 }
 .ug-hi {
+  font-family: var(--font-display);
   font-weight: 900;
   color: var(--bb-primary-ink);
 }
@@ -473,6 +490,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.875rem;
   color: var(--bb-primary-ink);
@@ -522,6 +540,7 @@
 }
 .ug-shut {
   margin: 0.375rem 0 0;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.875rem;
   color: var(--bb-muted-foreground);
@@ -593,14 +612,22 @@
   flex-direction: column;
   align-items: center;
   gap: 0.25rem;
-  width: calc(var(--w) * 1.3px);
+  --mw: calc(var(--w) * 1.3px);
+  width: var(--mw);
 }
 .ug-mol--focus {
-  width: calc(var(--w) * 1.9px);
+  --mw: calc(var(--w) * 1.9px);
+}
+/* Two structures in one row: each is as wide as its drawing or its name,
+   whichever is wider, so two long names never print over each other. */
+.ug-mol:has(~ .ug-mol),
+.ug-mol ~ .ug-mol {
+  width: max-content;
 }
 .ug-mol__svg {
   display: block;
-  width: 100%;
+  width: var(--mw, 100%);
+  max-width: 100%;
   height: auto;
   overflow: visible;
 }
@@ -639,13 +666,22 @@
 .ug-mol__name {
   width: max-content;
   max-width: 15rem;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.875rem;
   line-height: 1.25;
   text-align: center;
   color: var(--bb-foreground);
 }
+/* Two structures side by side: a long name takes a second line, so on a phone
+   it stays inside its half instead of running into its neighbour. */
+.ug-fork__arm .ug-mol__name,
+.ug-mol:has(~ .ug-mol) .ug-mol__name,
+.ug-mol ~ .ug-mol .ug-mol__name {
+  max-width: min(10rem, 33vw);
+}
 .ug-mol--focus .ug-mol__name {
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 0.9375rem;
   color: var(--bb-foreground);
@@ -670,11 +706,13 @@
   display: flex;
   flex-direction: column;
   white-space: nowrap;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.9375rem;
   line-height: 1.2;
 }
 .ug-down__under {
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.875rem;
   color: var(--bb-muted-foreground);
@@ -683,6 +721,7 @@
   display: inline-grid;
   flex: none;
   place-items: center;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 1.375rem;
   color: var(--bb-muted-foreground);
@@ -700,6 +739,7 @@
   gap: 0.375rem;
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 0.9375rem;
   line-height: 1.2;
@@ -736,11 +776,13 @@
 .ug-energy__axis,
 .ug-ladder__nodes {
   font-size: 12px;
+  font-family: var(--font-display);
   font-weight: 700;
   fill: var(--bb-muted-foreground);
 }
 .ug-energy__lbl {
   font-size: 13px;
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .ug-energy__lbl--k {
@@ -751,6 +793,7 @@
 }
 .ug-ladder__name {
   font-size: 14px;
+  font-family: var(--font-display);
   font-weight: 800;
   fill: currentColor;
 }
@@ -759,6 +802,7 @@
 }
 .ug-ladder__tag {
   font-size: 13px;
+  font-family: var(--font-display);
   font-weight: 900;
 }
 .ug-ladder__tag--homo {
@@ -781,6 +825,7 @@
 }
 .ug-tip__h {
   margin: 0 0 0.375rem;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: var(--h-3);
 }
@@ -797,6 +842,7 @@
   line-height: 1.45;
 }
 .ug-tip__bad {
+  font-family: var(--font-display);
   font-weight: 800;
 }
 .ug-tip__fix {
@@ -832,6 +878,7 @@
 }
 .ug-check__eyebrow {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -840,6 +887,7 @@
 }
 .ug-check__title {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 1rem;
   line-height: 1.3;
