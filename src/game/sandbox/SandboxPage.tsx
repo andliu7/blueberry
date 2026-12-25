@@ -23,6 +23,7 @@
  * sees the fixed row alone.
  */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useAuth } from "@/lib/AuthContext";
 
 import { progress } from "../app/progress";
 import { pressClassName } from "../app/ui/Press";
@@ -128,6 +129,10 @@ export default function SandboxPage({ mode, id, reducedMotion }: { readonly mode
   const lesson = useLessonMolecule(fixed === null ? id : null);
   const mol = fixed ?? (lesson === "loading" ? null : lesson) ?? stereoMolecule(DEFAULT_ID)!;
   const mirror = hashParam(HAND_PARAM) === "mirror";
+  // Scan is staff only until its two Wittig errors are fixed (25 Dec): it shows
+  // the wrong ylide in the conditions line and E where mostly Z forms.
+  const { role } = useAuth();
+  const scanOpen = role === "owner" || role === "admin";
   return (
     <div className="sbx">
       <header className="sbx__head">
@@ -153,12 +158,16 @@ export default function SandboxPage({ mode, id, reducedMotion }: { readonly mode
           <a href={hrefForSandbox("web")} aria-current={mode === "web" ? "page" : undefined}>
             Web
           </a>
-          <a href={hrefForSandbox("scan")} aria-current={mode === "scan" ? "page" : undefined}>
-            Scan
-          </a>
+          {scanOpen && (
+            <a href={hrefForSandbox("scan")} aria-current={mode === "scan" ? "page" : undefined}>
+              Scan
+            </a>
+          )}
         </nav>
       </header>
-      {mode === "scan" ? (
+      {mode === "scan" && !scanOpen ? (
+        <p className="sbx-note" role="status">Scan is coming soon.</p>
+      ) : mode === "scan" ? (
         <Suspense fallback={<p className="sbx-note" role="status">Loading the scanner</p>}>
           <ScanMode />
         </Suspense>

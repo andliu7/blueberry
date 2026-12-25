@@ -72,6 +72,10 @@ export function FeedbackButton({
   trigger?: (open: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  // False until the first press. The panel needs the page body, which does not
+  // exist when the footer is drawn to plain HTML, so it waits for a press.
+  // It stays true afterwards so the closing animation can finish.
+  const [used, setUsed] = useState(false);
 
   // The panel is sent to the end of the page body, so it shows on top even when
   // the opener sits in the footer, which is drawn on a layer under the page.
@@ -94,8 +98,11 @@ export function FeedbackButton({
   if (trigger) {
     return (
       <>
-        {trigger(() => setOpen(true))}
-        {createPortal(panel, document.body)}
+        {trigger(() => {
+          setUsed(true);
+          setOpen(true);
+        })}
+        {used && createPortal(panel, document.body)}
       </>
     );
   }
