@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import { MessageSquare } from "lucide-react";
 import { FeedbackWidget } from "@/components/ui/feedback-widget";
 import { postToAppsScript } from "@/lib/appsScript";
+import { getSupabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 
 /**
@@ -35,8 +37,23 @@ async function saveFeedback(entry: {
     /* ignore */
   }
 
-  // Fire and forget: the local copy above is the fallback, and a failed POST
-  // should never block the widget from closing.
+  // The feedback table (24 Dec) is where the owner reads it. Staff only can
+  // read it back; the sender's id is filled in by the database, not here.
+  // Failures are swallowed: the local copy above is the fallback, and a
+  // failed send should never stop the panel from closing.
+  try {
+    const supabase = await getSupabase();
+    if (supabase) {
+      await supabase.from("feedback").insert({
+        rating: entry.rating,
+        comment: entry.comment.slice(0, 2000),
+        page: location.hash.slice(0, 200) || "/",
+      });
+    }
+  } catch {
+    /* ignore */
+  }
+  // Still sent to the older Apps Script endpoint while it exists.
   await postToAppsScript("feedback", record);
 }
 
@@ -44,13 +61,44 @@ export function FeedbackButton({
   title = "How's this study guide?",
   placeholder = "What would make this more useful?",
   className,
+  trigger,
 }: {
   title?: string;
   placeholder?: string;
   /** Extra classes on the button itself. */
   className?: string;
+  /** Draws your own opener instead of the centred button, such as a footer
+      link or a Settings row. It gets the function that opens the panel. */
+  trigger?: (open: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+
+  // The panel is sent to the end of the page body, so it shows on top even when
+  // the opener sits in the footer, which is drawn on a layer under the page.
+  const panel = (
+    <AnimatePresence>
+      {open && (
+        <FeedbackWidget
+          title={title}
+          placeholder={placeholder}
+          onSubmit={async (entry) => {
+            await saveFeedback(entry);
+            setOpen(false);
+          }}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </AnimatePresence>
+  );
+
+  if (trigger) {
+    return (
+      <>
+        {trigger(() => setOpen(true))}
+        {createPortal(panel, document.body)}
+      </>
+    );
+  }
 
   return (
     <>

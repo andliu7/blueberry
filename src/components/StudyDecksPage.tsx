@@ -8,7 +8,6 @@ import { isReducedMotion } from "@/lib/motionPref";
 import { matchedDeckIds, searchDecks } from "@/lib/searchDecks";
 import { DeckSearch } from "@/components/ui/deck-search";
 import { DeckUploadTicket } from "@/components/DeckUploadTicket";
-import { FeedbackButton } from "@/components/FeedbackButton";
 import { PageHeader } from "@/components/ui/page-header";
 import { SITE_CONTAINER } from "@/components/ui/site-nav";
 import { DeckTile } from "@/components/review/DeckTile";
@@ -109,7 +108,6 @@ export function StudyDecksPage() {
         )}
 
         <DeckUploadTicket />
-        <FeedbackButton />
       </div>
     </main>
   );

@@ -56,6 +56,7 @@ import { ArrowStyleSetting } from "../../settings/ArrowStyleSetting";
 import { GroundSetting } from "../../settings/GroundSetting";
 import { FocusSetting } from "../../settings/FocusSetting";
 import { TourSettingRow } from "../../tour/TourSettingRow";
+import { FeedbackButton } from "@/components/FeedbackButton";
 import { ChestInventory } from "../../chest/ChestInventory";
 import { PaneIcon, SectionPanes, type PaneSection } from "./SectionPanes";
 import {
@@ -874,6 +875,19 @@ function SettingsScreen() {
             <GroundSetting />
             <FocusSetting />
             <TourSettingRow />
+            {/* The same feedback panel the website footer opens (owner, 24 Dec: feedback everywhere). */}
+            <FeedbackButton
+              title="How's Blueberry working for you?"
+              placeholder="What would make it more useful?"
+              trigger={(open) => (
+                <button type="button" className="me-row" onClick={open}>
+                  <span className="me-row-text">
+                    <span className="me-row-title">Send feedback</span>
+                    <span className="me-row-detail">Tell us what works and what doesn't</span>
+                  </span>
+                </button>
+              )}
+            />
             <button type="button" className="me-row" onClick={() => setLanguageOpen(true)}>
               <span className="me-row-text">
                 <span className="me-row-title">Language</span>

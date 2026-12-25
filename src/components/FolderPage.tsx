@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/ui/page-header";
 import { SITE_CONTAINER } from "@/components/ui/site-nav";
 import { DeckUploadTicket } from "@/components/DeckUploadTicket";
 import { UploadedFolderView } from "@/components/UploadedFolderView";
-import { FeedbackButton } from "@/components/FeedbackButton";
 import { DeckTile } from "@/components/review/DeckTile";
 import { matchedDeckIds, searchDecks } from "@/lib/searchDecks";
 import { cardsWord } from "@/lib/reviewProgress";
@@ -66,7 +65,6 @@ export function FolderPage({ groupId }: { groupId: DeckGroupId }) {
         )}
 
         <DeckUploadTicket />
-        <FeedbackButton />
       </div>
     </main>
   );

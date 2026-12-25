@@ -230,7 +230,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         session,
         user: session?.user ?? null,
-        role,
+        role: LOCAL_OWNER ? "owner" : role,
         loading,
         profileName: profileFor === userId ? profileName : null,
         profileDisplayName: profileFor === userId ? profileDisplayName : null,
@@ -242,5 +242,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     </AuthContext.Provider>
   );
 }
+
+/**
+ * On the owner's own computer only (owner, 24 Dec): the dev server on
+ * localhost treats whoever opens it as the owner, so staff screens show
+ * without signing in. `import.meta.env.DEV` is false in every real build, so
+ * this line never reaches the live site. It changes what the page shows, not
+ * what the server allows: database rules and Edge Functions still check the
+ * real signed-in account, so staff data and test checkout still need sign-in.
+ */
+const LOCAL_OWNER =
+  import.meta.env.DEV &&
+  import.meta.env.MODE !== "test" &&
+  typeof window !== "undefined" &&
+  ["localhost", "127.0.0.1", "[::1]", "::1"].includes(window.location.hostname);
 
 export const useAuth = () => useContext(AuthContext);

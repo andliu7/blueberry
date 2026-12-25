@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FeedbackButton } from "@/components/FeedbackButton";
 import { CircleHelp, Mail } from "lucide-react";
 import { GithubMark, LinkedinMark } from "@/components/ui/brand-marks";
 import { BlueberryMark } from "@/components/ui/blueberry-mark";
@@ -150,6 +151,18 @@ export function SiteFooter({ className }: { className?: string }) {
                 {SITE_LINKS.map((link) => (
                   <FooterItem key={link.title} link={link} />
                 ))}
+                <li>
+                  {/* On every page through the footer (owner, 24 Dec), so pages no longer carry their own copy. */}
+                  <FeedbackButton
+                    title="How's Blueberry working for you?"
+                    placeholder="What would make it more useful?"
+                    trigger={(open) => (
+                      <button type="button" onClick={open} className={cn(LINK, "cursor-pointer")}>
+                        Send feedback
+                      </button>
+                    )}
+                  />
+                </li>
               </ul>
             </div>
             <div>

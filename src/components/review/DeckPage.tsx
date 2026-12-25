@@ -5,7 +5,6 @@ import type { Status } from "@/components/QuestionCard";
 import { HoverDeck } from "@/components/ui/hover-deck";
 import { DeckAbout } from "@/components/ui/deck-about";
 import { ButtonHoldAndRelease } from "@/components/ui/hold-and-release-button";
-import { FeedbackButton } from "@/components/FeedbackButton";
 import { PageHeader } from "@/components/ui/page-header";
 import { SITE_CONTAINER } from "@/components/ui/site-nav";
 import { SITE_NAME } from "@/data/site";
@@ -374,7 +373,6 @@ export function DeckPage({ deck }: { deck: StudyDeck }) {
               you have any questions, please feel free to reach out through my feedback form below!
             </p>
           </div>
-          <FeedbackButton placeholder="What would make this more useful before the LCTA?" />
         </div>
       </div>
     </main>

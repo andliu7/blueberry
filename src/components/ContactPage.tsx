@@ -2,7 +2,6 @@
 import { Contact2 } from "@/components/ui/contact-2";
 import { GradientMenuButton } from "@/components/ui/gradient-menu";
 import { GithubMark, LinkedinMark } from "@/components/ui/brand-marks";
-import { FeedbackButton } from "@/components/FeedbackButton";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/data/site";
 
 /**
@@ -70,7 +69,6 @@ export function ContactPage() {
         />
       </div>
 
-      <FeedbackButton />
     
     </main>
   );
