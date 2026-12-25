@@ -298,6 +298,23 @@ export function addOwn(plan: StudyPlan, own: { id: string; title: string; minute
   return { ...plan, items: [...plan.items, { ...own, kind: "own", doneAt: null, doneBy: null, why: null }] };
 }
 
+/**
+ * Put course work on one day. Work already on the plan moves there instead of
+ * showing twice, and finished work stays where it was finished.
+ */
+export function addWork(plan: StudyPlan, work: readonly StudyWork[], iso: string, today: string): StudyPlan {
+  if (work.length === 0 || refusal(plan, iso, today) !== null) return plan;
+  const wanted = new Set(work.map((entry) => entry.id));
+  const have = new Set(plan.items.map((item) => item.id));
+  return {
+    ...plan,
+    items: [
+      ...plan.items.map((item) => (wanted.has(item.id) && item.doneAt === null ? { ...item, date: iso } : item)),
+      ...work.filter((entry) => !have.has(entry.id)).map((entry): StudyItem => ({ ...entry, date: iso, doneAt: null, doneBy: null, note: "" })),
+    ],
+  };
+}
+
 export function removeItem(plan: StudyPlan, id: string): StudyPlan {
   return { ...plan, items: plan.items.filter((item) => item.id !== id) };
 }

@@ -21,6 +21,7 @@ import { plural } from "@/lib/helpers";
 import { useReducedMotionPref } from "@/lib/motionPref";
 import {
   addOwn,
+  addWork,
   behind,
   createPlan,
   daysBetween,
@@ -42,12 +43,13 @@ import {
 } from "@/lib/studyPlan/plan";
 import { studyPlanStore } from "@/lib/studyPlan/store";
 import { buildWork, gameFacts, isFinished, planUnits, startedUnits } from "@/lib/studyPlan/work";
+import { AddDialog } from "./AddDialog";
 import { ItemDialog, type ItemEdit } from "./ItemDialog";
 import { LIMITS, PlanDialog, type KnownExam, type PlanChoice } from "./PlanDialog";
 import type { StudyLayer } from "./StudyLayer";
 import "./study.css";
 
-type Open = null | { kind: "create" } | { kind: "rebalance" } | { kind: "settings" } | { kind: "item"; id: string } | { kind: "new"; item: StudyItem };
+type Open = null | { kind: "create" } | { kind: "rebalance" } | { kind: "settings" } | { kind: "item"; id: string } | { kind: "add"; date: string } | { kind: "new"; item: StudyItem };
 
 export function StudyPlanner({ courseDates, children }: { courseDates: readonly CourseDate[]; children: (layer: StudyLayer | null) => ReactNode }) {
   const plan = useSyncExternalStore(studyPlanStore.subscribe, studyPlanStore.getSnapshot, () => null);
@@ -121,11 +123,7 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
           onOpen: (id) => setOpen({ kind: "item", id }),
           onToggle: (id) => change((now) => toggleDone(now, id, new Date())),
           onMove: move,
-          onAdd: (date) =>
-            setOpen({
-              kind: "new",
-              item: { id: `own:${crypto.randomUUID()}`, kind: "own", title: "", minutes: 30, date, doneAt: null, doneBy: null, why: null, note: "", color: "clay" },
-            }),
+          onAdd: (date) => setOpen({ kind: "add", date }),
           slideKey,
         };
 
@@ -214,6 +212,26 @@ export function StudyPlanner({ courseDates, children }: { courseDates: readonly 
           workFor={leftWork}
           estimate="Times are estimates."
           onDone={redo}
+          onClose={close}
+        />
+      )}
+      {open?.kind === "add" && plan !== null && (
+        <AddDialog
+          plan={plan}
+          date={open.date}
+          units={planUnits()}
+          workFor={workFor}
+          onAdd={(work) => {
+            write(addWork(plan, work, open.date, today));
+            setNotice({ text: `${plural(work.length, "item", "items")} added.`, undo: plan });
+            close();
+          }}
+          onOwn={() =>
+            setOpen({
+              kind: "new",
+              item: { id: `own:${crypto.randomUUID()}`, kind: "own", title: "", minutes: 30, date: open.date, doneAt: null, doneBy: null, why: null, note: "", color: "clay" },
+            })
+          }
           onClose={close}
         />
       )}

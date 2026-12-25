@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import type { EconomyEvent } from "@blueberry/economy";
 import {
   addOwn,
+  addWork,
   behind,
   createPlan,
   dailyLoad,
@@ -42,6 +43,24 @@ const work = (n: number, minutes = 5): StudyWork[] =>
   Array.from({ length: n }, (_, i) => ({ id: `w${i}`, kind: "lesson", title: `Lesson ${i}`, minutes: minutes + (i % 4) * 5, why: null }));
 const make = (n = 40, off = SUNDAYS) =>
   createPlan({ work: work(n), dates: { start: TODAY, examDate: EXAM, daysOff: off }, examTitle: "Midterm", unitIds: ["u1"], dailyLimit: 120, minutesFrom: "rule", now: new Date(2027, 0, 4, 9) })!;
+
+describe("adding course work to one day", () => {
+  it("adds new work, moves work already on the plan, and leaves finished work alone", () => {
+    const plan = toggleDone(make(4), "w0", new Date(2027, 0, 4, 10));
+    const was = plan.items.find((item) => item.id === "w0")!;
+    const more: StudyWork = { id: "new", kind: "cards", title: "Flashcards", minutes: 5, why: null };
+    const next = addWork(plan, [...work(2), more], "2027-01-20", TODAY);
+    expect(next.items).toHaveLength(plan.items.length + 1);
+    expect(next.items.find((item) => item.id === "w0")).toEqual(was);
+    expect(next.items.find((item) => item.id === "w1")!.date).toBe("2027-01-20");
+    expect(next.items.find((item) => item.id === "new")).toMatchObject({ date: "2027-01-20", doneAt: null, note: "" });
+  });
+
+  it("refuses a day off, a past day and a day after the exam", () => {
+    const plan = make(4);
+    for (const day of ["2027-01-10", "2027-01-13", "2027-01-03", "2027-02-02"]) expect(addWork(plan, work(1), day, TODAY)).toBe(plan);
+  });
+});
 
 describe("study days and days off", () => {
   it("runs from the start to the day before the exam, without days off", () => {

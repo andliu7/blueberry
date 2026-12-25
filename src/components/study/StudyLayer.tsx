@@ -145,7 +145,7 @@ const compact = (m: number) => (m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${m % 
 function AddButton({ iso, layer }: { iso: string; layer: StudyLayer }) {
   const day = new Date(`${iso}T12:00`).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
   return (
-    <button type="button" className="study-add relative" aria-label={`Add your own on ${day}`} onClick={() => layer.onAdd(iso)}>
+    <button type="button" className="study-add relative" aria-label={`Add to ${day}`} onClick={() => layer.onAdd(iso)}>
       <Plus aria-hidden className="size-4" />
     </button>
   );

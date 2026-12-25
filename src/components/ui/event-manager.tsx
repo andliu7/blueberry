@@ -591,7 +591,7 @@ export function CourseCalendar({
       {study !== null && study.canAdd(isoOf(selectedDay)) && (
         <button type="button" className="sch-ghost mt-3" onClick={() => study.onAdd(isoOf(selectedDay))}>
           <Plus aria-hidden className="size-4" />
-          Add your own
+          Add to this day
         </button>
       )}
     </section>
